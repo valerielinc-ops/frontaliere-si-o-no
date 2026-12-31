@@ -1,15 +1,15 @@
 {
   "crawlerKey": "new-yorker",
-  "assembledAt": "2026-12-30T22:59:41.107Z",
-  "runId": "179866446929977741",
+  "assembledAt": "2026-12-31T10:49:50.677Z",
+  "runId": "179870767229978461",
   "jobs": [
     {
       "id": "new-yorker-28757",
       "slug": "addetto-m-f-d-alle-vendite-100-new-yorker-spreitenbach-615b68df0d",
       "slugByLocale": {
-        "de": "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-spreitenbach",
         "it": "addetto-m-f-d-alle-vendite-100-new-yorker-spreitenbach-615b68df0d",
         "en": "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-spreitenbach",
+        "de": "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-spreitenbach",
         "fr": "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-spreitenbach"
       },
       "company": "New Yorker",
@@ -34,7 +34,7 @@
       "url": "https://jobs.newyorker.de/karriere-schweiz/MITARBEITER-MWD-IM-VERKAUF-80-de-j28757.html",
       "source": "New Yorker Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:23.900Z",
+      "crawledAt": "2026-12-31T10:49:34.604Z",
       "addressLocality": "Spreitenbach",
       "addressRegion": "AG",
       "streetAddress": "EKZ shopi Tivoli Landstrasse",
@@ -53,30 +53,31 @@
       "applyUrl": "https://jobs.newyorker.de/karriere-schweiz/MITARBEITER-MWD-IM-VERKAUF-80-de-j28757.html",
       "requirements": [],
       "requirementsByLocale": {},
-      "experienceLevel": "junior",
-      "previousSlugsByLocale": {
-        "en": [
-          "addetto-m-f-d-alle-vendite-100-new-yorker-spreitenbach",
-          "employee-m-f-d-in-sales-100-new-yorker-spreitenbach"
-        ],
-        "fr": [
-          "addetto-m-f-d-alle-vendite-100-new-yorker-spreitenbach",
-          "collaborateur-h-f-d-dans-la-vente-a-100-new-yorker-spreitenbach"
-        ],
-        "it": [
-          "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-spreitenbach",
-          "addetto-m-f-d-alle-vendite-100-new-yorker-spreitenbach"
-        ],
-        "de": [
-          "addetto-m-f-d-alle-vendite-100-new-yorker-spreitenbach"
-        ]
-      },
       "previousSlugs": [
         "employee-m-f-d-in-sales-100-new-yorker-spreitenbach",
         "collaborateur-h-f-d-dans-la-vente-a-100-new-yorker-spreitenbach",
         "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-spreitenbach",
         "addetto-m-f-d-alle-vendite-100-new-yorker-spreitenbach"
       ],
+      "previousSlugsByLocale": {
+        "it": [
+          "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-spreitenbach",
+          "addetto-m-f-d-alle-vendite-100-new-yorker-spreitenbach"
+        ],
+        "en": [
+          "addetto-m-f-d-alle-vendite-100-new-yorker-spreitenbach",
+          "employee-m-f-d-in-sales-100-new-yorker-spreitenbach"
+        ],
+        "de": [
+          "addetto-m-f-d-alle-vendite-100-new-yorker-spreitenbach"
+        ],
+        "fr": [
+          "addetto-m-f-d-alle-vendite-100-new-yorker-spreitenbach",
+          "collaborateur-h-f-d-dans-la-vente-a-100-new-yorker-spreitenbach"
+        ]
+      },
+      "firstSeenAt": "2026-07-08T11:40:30.635Z",
+      "experienceLevel": "junior",
       "salaryMin": 62500,
       "salaryMax": 93500,
       "salarySource": "estimated",
@@ -91,17 +92,16 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-30T22:59:23.900Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-08T11:40:30.635Z"
+      "validThrough": "2027-03-30T10:49:34.604Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "new-yorker-28756",
       "slug": "cooperazione-m-f-d-in-vendita-80-new-yorker-thun-b13c418c65",
       "slugByLocale": {
-        "de": "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-thun",
         "it": "cooperazione-m-f-d-in-vendita-80-new-yorker-thun-b13c418c65",
         "en": "cooperation-m-f-d-in-sale-80-new-yorker-thun",
+        "de": "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-thun",
         "fr": "cooperation-h-f-d-en-vente-80-new-yorker-thun"
       },
       "company": "New Yorker",
@@ -126,7 +126,7 @@
       "url": "https://jobs.newyorker.de/karriere-schweiz/MITARBEITER-MWD-IM-VERKAUF-80-de-j28756.html",
       "source": "New Yorker Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:23.321Z",
+      "crawledAt": "2026-12-31T10:49:34.010Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "streetAddress": "Bälliz 24",
@@ -145,7 +145,10 @@
       "applyUrl": "https://jobs.newyorker.de/karriere-schweiz/MITARBEITER-MWD-IM-VERKAUF-80-de-j28756.html",
       "requirements": [],
       "requirementsByLocale": {},
-      "experienceLevel": "junior",
+      "previousSlugs": [
+        "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-thun",
+        "cooperazione-m-f-d-in-vendita-80-new-yorker-thun"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-thun",
@@ -155,18 +158,16 @@
           "cooperazione-m-f-d-in-vendita-80-new-yorker-thun",
           "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-thun"
         ],
+        "de": [
+          "cooperazione-m-f-d-in-vendita-80-new-yorker-thun"
+        ],
         "fr": [
           "cooperazione-m-f-d-in-vendita-80-new-yorker-thun",
           "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-thun"
-        ],
-        "de": [
-          "cooperazione-m-f-d-in-vendita-80-new-yorker-thun"
         ]
       },
-      "previousSlugs": [
-        "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-thun",
-        "cooperazione-m-f-d-in-vendita-80-new-yorker-thun"
-      ],
+      "firstSeenAt": "2026-09-07T15:18:38.270Z",
+      "experienceLevel": "junior",
       "salaryMin": 56400,
       "salaryMax": 84400,
       "salarySource": "estimated",
@@ -181,17 +182,16 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-30T22:59:23.321Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-07T15:18:38.270Z"
+      "validThrough": "2027-03-30T10:49:34.010Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "new-yorker-28753",
       "slug": "cooperazione-m-f-d-in-vendita-80-new-yorker-bern",
       "slugByLocale": {
-        "de": "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-bern",
         "it": "cooperazione-m-f-d-in-vendita-80-new-yorker-bern",
         "en": "cooperation-m-f-d-in-sale-80-new-yorker-bern",
+        "de": "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-bern",
         "fr": "cooperation-h-f-d-en-vente-80-new-yorker-bern"
       },
       "company": "New Yorker",
@@ -216,7 +216,7 @@
       "url": "https://jobs.newyorker.de/karriere-schweiz/MITARBEITER-MWD-IM-VERKAUF-80-de-j28753.html",
       "source": "New Yorker Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:22.706Z",
+      "crawledAt": "2026-12-31T10:49:33.380Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "streetAddress": "Riedbachstrasse",
@@ -235,7 +235,9 @@
       "applyUrl": "https://jobs.newyorker.de/karriere-schweiz/MITARBEITER-MWD-IM-VERKAUF-80-de-j28753.html",
       "requirements": [],
       "requirementsByLocale": {},
-      "experienceLevel": "junior",
+      "previousSlugs": [
+        "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-bern"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-bern"
@@ -247,9 +249,8 @@
           "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-bern"
         ]
       },
-      "previousSlugs": [
-        "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-bern"
-      ],
+      "firstSeenAt": "2026-08-23T21:38:33.295Z",
+      "experienceLevel": "junior",
       "salaryMin": 56400,
       "salaryMax": 84400,
       "salarySource": "estimated",
@@ -264,17 +265,16 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-30T22:59:22.706Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-23T21:38:33.295Z"
+      "validThrough": "2027-03-30T10:49:33.380Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "new-yorker-28752",
       "slug": "cooperazione-m-f-d-in-vendita-80-new-yorker-zurich-sihlcity",
       "slugByLocale": {
-        "de": "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-zurich-sihlcity",
         "it": "cooperazione-m-f-d-in-vendita-80-new-yorker-zurich-sihlcity",
         "en": "cooperation-m-f-d-in-sale-80-new-yorker-zurich-sihlcity",
+        "de": "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-zurich-sihlcity",
         "fr": "cooperation-h-f-d-en-vente-80-new-yorker-zurich-sihlcity"
       },
       "company": "New Yorker",
@@ -299,7 +299,7 @@
       "url": "https://jobs.newyorker.de/karriere-schweiz/MITARBEITER-MWD-IM-VERKAUF-80-de-j28752.html",
       "source": "New Yorker Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:22.064Z",
+      "crawledAt": "2026-12-31T10:49:32.782Z",
       "addressLocality": "Zürich (Sihlcity)",
       "addressRegion": "ZH",
       "streetAddress": "Kalanderplatz 1",
@@ -318,7 +318,9 @@
       "applyUrl": "https://jobs.newyorker.de/karriere-schweiz/MITARBEITER-MWD-IM-VERKAUF-80-de-j28752.html",
       "requirements": [],
       "requirementsByLocale": {},
-      "experienceLevel": "junior",
+      "previousSlugs": [
+        "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-zurich-sihlcity"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-zurich-sihlcity"
@@ -330,9 +332,8 @@
           "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-zurich-sihlcity"
         ]
       },
-      "previousSlugs": [
-        "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-zurich-sihlcity"
-      ],
+      "firstSeenAt": "2026-08-23T09:49:16.749Z",
+      "experienceLevel": "junior",
       "salaryMin": 60800,
       "salaryMax": 90800,
       "salarySource": "estimated",
@@ -347,17 +348,16 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-30T22:59:22.064Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-23T09:49:16.749Z"
+      "validThrough": "2027-03-30T10:49:32.782Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "new-yorker-28748",
       "slug": "collaboratore-trice-m-w-d-im-vendita-80-new-yorker-urtenen-schonbuhl",
       "slugByLocale": {
-        "de": "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-urtenen-schonbuhl",
         "it": "collaboratore-trice-m-w-d-im-vendita-80-new-yorker-urtenen-schonbuhl",
         "en": "sales-employee-m-f-d-80-new-yorker-urtenen-schonbuhl",
+        "de": "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-urtenen-schonbuhl",
         "fr": "collaborateur-h-f-d-dans-la-vente-80-new-yorker-urtenen-schonbuhl"
       },
       "company": "New Yorker",
@@ -365,16 +365,16 @@
       "companyDomain": "newyorker.de",
       "title": "MITARBEITER (M/W/D) IM VERKAUF 80%",
       "titleByLocale": {
-        "de": "MITARBEITER (M/W/D) IM VERKAUF 80%",
         "it": "DIPENDENTE (M/F/D) NELLE VENDITE 80%",
         "en": "SALES EMPLOYEE (M/F/D) 80%",
+        "de": "MITARBEITER (M/W/D) IM VERKAUF 80%",
         "fr": "COLLABORATEUR (H/F/D) DANS LA VENTE 80%"
       },
       "description": "DAS SIND WIR „Dress for the moment.“ ist mehr als nur ein Slogan für uns. NEW YORKER macht Mode für echte Momente. Wir suchen Mitarbeiter mit Leidenschaft, Mut zu Innovationen und Spass an Kreativität, die uns mit Ihrer Persönlichkeit und Begeisterung vorantreiben und ständig aufs Neue beflügeln. Unkompliziert, inspirierend und immer bereit, in neue Welten einzutauchen und jeden Moment zu leben. Du suchst einen Einstieg in einem attraktiven und dynamischen Unternehmen, indem du jeden Tag etwas bewirken kannst? Dann starte jetzt deine Karriere in einer der schönsten Branchen der Welt! Unsere Stores sind das Aushängeschild von NEW YORKER. Hier sind wir nah an unseren Kunden und begeistern Sie für unsere Marke. Mit Leidenschaft für Mode, Trendgespür und ausgeprägter Serviceorientierung schaffen wir ein perfektes Einkaufserlebnis. Unsere 23.000 Vertriebsmitarbeiter in über 1.150 Filialen organisieren zudem den operativen Geschäftsablauf und sind massgeblich für die Steuerung des Unternehmenserfolgs verantwortlich. DAS IST DER JOB\n• Deine Präsenz in der Filiale sorgt für ein positives Einkaufserlebnis für unsere Kunden*\n• Du unterstützt dein Filialteam im Visual Merchandising; deine Kreativität zeigt unseren Kunden* neue Styles und trägt zu einer positiven Umsatzentwicklung bei\n• Mit deinem Einsatzwillen inspirierst du deine Kollegen* in der Filiale\n• Dein freundliches Auftreten an der Kasse lässt unsere Kunden* zu Stammkunden* werden DAS ÜBERZEUGT UNS\n• Du bringst idealerweise eine abgeschlossene Berufsausbildung mit\n• Erste Erfahrung in der Modebranche – ist von Vorteil, aber kein muss\n• Das Wohl unserer Kunden* liegt dir am Herzen\n• Du bist ein Teamplayer*, der mit viel Engagement zusammen mit deinen Kollegen* die Fläche rocken will\n• Flexibilität und Kommunikationsstärke zeichnen dich aus\n• Du hast Spass an Mode und identifizierst dich mit NEW YORKER DAS SPRICHT FÜR UNS\n• Sehr erfolgreiches, inhabergeführtes Familienunternehmen\n• Viele Entwicklungsperspektiven und Karrierechancen\n• Umfassende Einarbeitung und interne Schulungen\n• Attraktives Prämiensystem\n• 25 Tage Ferien\n• 30 % Personalrabatt auf unsere neueste Fashion\n• Corporate Benefits\n• 13. Monatslohn *Dein Geschlecht spielt für uns keine Rolle – Hauptsache, du passt zu uns! Aus Gründen der leichteren Lesbarkeit verwenden wir bei personenbezogenen Begriffen im Text die männliche Form. Aber NEW YORKER ist offen für alle Menschen, die zu unserem Unternehmenserfolg beitragen möchten. SO SIND WIR ERREICHBAR Haben wir dein Interesse geweckt? Dann freuen wir uns auf deine Online-Bewerbung.\n\nDAS IST DER JOB\n• Deine Präsenz in der Filiale sorgt für ein positives Einkaufserlebnis für unsere Kunden*\n• Du unterstützt dein Filialteam im Visual Merchandising; deine Kreativität zeigt unseren Kunden* neue Styles und trägt zu einer positiven Umsatzentwicklung bei\n• Mit deinem Einsatzwillen inspirierst du deine Kollegen* in der Filiale\n• Dein freundliches Auftreten an der Kasse lässt unsere Kunden* zu Stammkunden* werden\n\nDAS ÜBERZEUGT UNS\n• Du bringst idealerweise eine abgeschlossene Berufsausbildung mit\n• Erste Erfahrung in der Modebranche – ist von Vorteil, aber kein muss\n• Das Wohl unserer Kunden* liegt dir am Herzen\n• Du bist ein Teamplayer*, der mit viel Engagement zusammen mit deinen Kollegen* die Fläche rocken will\n• Flexibilität und Kommunikationsstärke zeichnen dich aus\n• Du hast Spass an Mode und identifizierst dich mit NEW YORKER\n\nDAS SPRICHT FÜR UNS\n• Sehr erfolgreiches, inhabergeführtes Familienunternehmen\n• Viele Entwicklungsperspektiven und Karrierechancen\n• Umfassende Einarbeitung und interne Schulungen\n• Attraktives Prämiensystem\n• 25 Tage Ferien\n• 30 % Personalrabatt auf unsere neueste Fashion\n• Corporate Benefits\n• 13. Monatslohn *Dein Geschlecht spielt für uns keine Rolle – Hauptsache, du passt zu uns! Aus Gründen der leichteren Lesbarkeit verwenden wir bei personenbezogenen Begriffen im Text die männliche Form. Aber NEW YORKER ist offen für alle Menschen, die zu unserem Unternehmenserfolg beitragen möchten.\n\nBereich: Vertrieb",
       "descriptionByLocale": {
-        "de": "DAS SIND WIR „Dress for the moment.“ ist mehr als nur ein Slogan für uns. NEW YORKER macht Mode für echte Momente. Wir suchen Mitarbeiter mit Leidenschaft, Mut zu Innovationen und Spass an Kreativität, die uns mit Ihrer Persönlichkeit und Begeisterung vorantreiben und ständig aufs Neue beflügeln. Unkompliziert, inspirierend und immer bereit, in neue Welten einzutauchen und jeden Moment zu leben. Du suchst einen Einstieg in einem attraktiven und dynamischen Unternehmen, indem du jeden Tag etwas bewirken kannst? Dann starte jetzt deine Karriere in einer der schönsten Branchen der Welt! Unsere Stores sind das Aushängeschild von NEW YORKER. Hier sind wir nah an unseren Kunden und begeistern Sie für unsere Marke. Mit Leidenschaft für Mode, Trendgespür und ausgeprägter Serviceorientierung schaffen wir ein perfektes Einkaufserlebnis. Unsere 23.000 Vertriebsmitarbeiter in über 1.150 Filialen organisieren zudem den operativen Geschäftsablauf und sind massgeblich für die Steuerung des Unternehmenserfolgs verantwortlich. DAS IST DER JOB\n• Deine Präsenz in der Filiale sorgt für ein positives Einkaufserlebnis für unsere Kunden*\n• Du unterstützt dein Filialteam im Visual Merchandising; deine Kreativität zeigt unseren Kunden* neue Styles und trägt zu einer positiven Umsatzentwicklung bei\n• Mit deinem Einsatzwillen inspirierst du deine Kollegen* in der Filiale\n• Dein freundliches Auftreten an der Kasse lässt unsere Kunden* zu Stammkunden* werden DAS ÜBERZEUGT UNS\n• Du bringst idealerweise eine abgeschlossene Berufsausbildung mit\n• Erste Erfahrung in der Modebranche – ist von Vorteil, aber kein muss\n• Das Wohl unserer Kunden* liegt dir am Herzen\n• Du bist ein Teamplayer*, der mit viel Engagement zusammen mit deinen Kollegen* die Fläche rocken will\n• Flexibilität und Kommunikationsstärke zeichnen dich aus\n• Du hast Spass an Mode und identifizierst dich mit NEW YORKER DAS SPRICHT FÜR UNS\n• Sehr erfolgreiches, inhabergeführtes Familienunternehmen\n• Viele Entwicklungsperspektiven und Karrierechancen\n• Umfassende Einarbeitung und interne Schulungen\n• Attraktives Prämiensystem\n• 25 Tage Ferien\n• 30 % Personalrabatt auf unsere neueste Fashion\n• Corporate Benefits\n• 13. Monatslohn *Dein Geschlecht spielt für uns keine Rolle – Hauptsache, du passt zu uns! Aus Gründen der leichteren Lesbarkeit verwenden wir bei personenbezogenen Begriffen im Text die männliche Form. Aber NEW YORKER ist offen für alle Menschen, die zu unserem Unternehmenserfolg beitragen möchten. SO SIND WIR ERREICHBAR Haben wir dein Interesse geweckt? Dann freuen wir uns auf deine Online-Bewerbung.\n\nDAS IST DER JOB\n• Deine Präsenz in der Filiale sorgt für ein positives Einkaufserlebnis für unsere Kunden*\n• Du unterstützt dein Filialteam im Visual Merchandising; deine Kreativität zeigt unseren Kunden* neue Styles und trägt zu einer positiven Umsatzentwicklung bei\n• Mit deinem Einsatzwillen inspirierst du deine Kollegen* in der Filiale\n• Dein freundliches Auftreten an der Kasse lässt unsere Kunden* zu Stammkunden* werden\n\nDAS ÜBERZEUGT UNS\n• Du bringst idealerweise eine abgeschlossene Berufsausbildung mit\n• Erste Erfahrung in der Modebranche – ist von Vorteil, aber kein muss\n• Das Wohl unserer Kunden* liegt dir am Herzen\n• Du bist ein Teamplayer*, der mit viel Engagement zusammen mit deinen Kollegen* die Fläche rocken will\n• Flexibilität und Kommunikationsstärke zeichnen dich aus\n• Du hast Spass an Mode und identifizierst dich mit NEW YORKER\n\nDAS SPRICHT FÜR UNS\n• Sehr erfolgreiches, inhabergeführtes Familienunternehmen\n• Viele Entwicklungsperspektiven und Karrierechancen\n• Umfassende Einarbeitung und interne Schulungen\n• Attraktives Prämiensystem\n• 25 Tage Ferien\n• 30 % Personalrabatt auf unsere neueste Fashion\n• Corporate Benefits\n• 13. Monatslohn *Dein Geschlecht spielt für uns keine Rolle – Hauptsache, du passt zu uns! Aus Gründen der leichteren Lesbarkeit verwenden wir bei personenbezogenen Begriffen im Text die männliche Form. Aber NEW YORKER ist offen für alle Menschen, die zu unserem Unternehmenserfolg beitragen möchten.\n\nBereich: Vertrieb",
         "it": "Che siamo “Dress per il momento.” è più di un semplice slogan per noi. NEW YORKER fa moda per momenti reali. Cerchiamo dipendenti con passione, il coraggio di innovare e il piacere della creatività, che ci spingono avanti con la loro personalità ed entusiasmo e ci ispirano costantemente di nuovo. Uncomplicato, ispiratore e sempre pronto a immergersi in nuovi mondi e vivere ogni momento. Stai cercando un ingresso in una società attraente e dinamica, potendo fare la differenza ogni giorno? Allora inizia la tua carriera in una delle industrie più belle del mondo! I nostri negozi sono il fiore all'occhiello di New York. Qui siamo vicini ai nostri clienti e ti ispirano per il nostro marchio. Con una passione per la moda, un senso di tendenza e un forte orientamento al servizio, creiamo una perfetta esperienza di shopping. I nostri 23.000 venditori in oltre 1.400 negozi organizzano anche il processo operativo e sono responsabili della gestione del successo dell’azienda. Questo è il lavoro\n• La vostra presenza nel negozio assicura un'esperienza di shopping positiva per i nostri clienti *\n• Sostieni il tuo team di branch in merchandising visivo; la tua creatività mostra i nostri clienti* nuovi stili e contribuisce ad uno sviluppo positivo delle vendite\n• Con il vostro impegno ispirate i vostri colleghi* nel negozio\n• Il vostro aspetto amichevole al checkout permette ai nostri clienti* di diventare clienti abituali* CHE CONVINCA\n• L'obiettivo è quello di portare a termine una formazione professionale\n• La prima esperienza nel settore della moda – è un vantaggio, ma non un must\n• Il benessere dei nostri clienti* è importante per voi\n• Sei un giocatore di squadra* che vuole ronzare la superficie con un sacco di impegno insieme ai tuoi colleghi*\n• Flessibilità e forza di comunicazione vi separano\n• Vi divertite nella moda e identificatevi con NEW YORKER THE SPEECH FOR US\n• Molto successo, proprietario-gestito affari di famiglia\n• Molte prospettive di sviluppo e opportunità di carriera\n• Formazione completa e formazione interna\n• Sistema premium attraente\n• 25 giorni di vacanza\n• 30% di sconto sulla nostra ultima moda\n• Prestazioni aziendali\n• 13. Il vostro genere non importa a noi – la cosa principale è che ci si adatta! Per motivi di più facile leggibilità, utilizziamo il modulo maschile per i termini personali nel testo. Ma NEW YORKER è aperto a tutte le persone che vogliono contribuire al nostro successo aziendale. Quindi siamo raggiungibili Abbiamo suscitato il vostro interesse? Allora non vediamo l'ora della vostra applicazione online.\n\nQuesto è il lavoro\n• La vostra presenza nel negozio assicura un'esperienza di shopping positiva per i nostri clienti *\n• Sostieni il tuo team di branch in merchandising visivo; la tua creatività mostra i nostri clienti* nuovi stili e contribuisce ad uno sviluppo positivo delle vendite\n• Con il vostro impegno ispirate i vostri colleghi* nel negozio\n• Il vostro aspetto amichevole al checkout rende i nostri clienti* clienti regolari*\n\nChe ci CONSULTI\n• L'obiettivo è quello di portare a termine una formazione professionale\n• La prima esperienza nel settore della moda – è un vantaggio, ma non un must\n• Il benessere dei nostri clienti* è importante per voi\n• Sei un giocatore di squadra* che vuole ronzare la superficie con un sacco di impegno insieme ai tuoi colleghi*\n• Flessibilità e forza di comunicazione vi separano\n• Ti piace la moda e ti identifichi con NEW YORKER\n\nIl discorso per noi\n• Molto successo, proprietario-gestito affari di famiglia\n• Molte prospettive di sviluppo e opportunità di carriera\n• Formazione completa e formazione interna\n• Sistema premium attraente\n• 25 giorni di vacanza\n• 30% di sconto sulla nostra ultima moda\n• Prestazioni aziendali\n• 13. Il vostro genere non importa a noi – la cosa principale è che ci si adatta! Per motivi di più facile leggibilità, utilizziamo il modulo maschile per i termini personali nel testo. Ma NEW YORKER è aperto a tutte le persone che vogliono contribuire al nostro successo aziendale.\n\nArea: Distribuzione",
         "en": "THAT WE ARE “Dress for the moment.” is more than just a slogan for us. NEW YORKER makes fashion for real moments. We are looking for employees with passion, the courage to innovate and the pleasure of creativity, who drive us forward with their personality and enthusiasm and constantly inspire us anew. Uncomplicated, inspiring and always ready to dive into new worlds and live every moment. Are you looking for an entry into an attractive and dynamic company by being able to make a difference every day? Then start your career in one of the most beautiful industries in the world! Our stores are the flagship of New York. Here we are close to our customers and inspire you for our brand. With a passion for fashion, a sense of trend and a strong service orientation, we create a perfect shopping experience. Our 23,000 salespeople in over 1,150 stores also organize the operational business process and are responsible for managing the company’s success. This is the job\n• Your presence in the store ensures a positive shopping experience for our customers *\n• You support your branch team in visual merchandising; your creativity shows our customers* new styles and contributes to a positive sales development\n• With your commitment you inspire your colleagues* in the store\n• Your friendly appearance at the checkout allows our customers* to become regular customers* THAT CONVINCES US\n• You ideally bring a completed vocational training\n• First experience in the fashion industry – is an advantage, but not a must\n• The well-being of our customers* is important to you\n• You are a team player* who wants to rock the surface with a lot of commitment together with your colleagues*\n• Flexibility and communication strength set you apart\n• You have fun in fashion and identify with NEW YORKER THE SPEECH FOR US\n• Very successful, owner-managed family business\n• Many development prospects and career opportunities\n• Comprehensive training and internal training\n• Attractive premium system\n• 25 days holiday\n• 30% discount on our latest fashion\n• Corporate benefits\n• 13. Your gender does not matter to us – the main thing is that you fit us! For reasons of easier readability, we use the masculine form for personal terms in the text. But NEW YORKER is open to all people who want to contribute to our corporate success. So we are reachable Have we aroused your interest? Then we look forward to your online application.\n\nThis is the job\n• Your presence in the store ensures a positive shopping experience for our customers *\n• You support your branch team in visual merchandising; your creativity shows our customers* new styles and contributes to a positive sales development\n• With your commitment you inspire your colleagues* in the store\n• Your friendly appearance at the checkout makes our customers* regular customers*\n\nTHAT CONSULTS US\n• You ideally bring a completed vocational training\n• First experience in the fashion industry – is an advantage, but not a must\n• The well-being of our customers* is important to you\n• You are a team player* who wants to rock the surface with a lot of commitment together with your colleagues*\n• Flexibility and communication strength set you apart\n• You enjoy fashion and identify with NEW YORKER\n\nThe Speech for Us\n• Very successful, owner-managed family business\n• Many development prospects and career opportunities\n• Comprehensive training and internal training\n• Attractive premium system\n• 25 days holiday\n• 30% discount on our latest fashion\n• Corporate benefits\n• 13. Your gender does not matter to us – the main thing is that you fit us! For reasons of easier readability, we use the masculine form for personal terms in the text. But NEW YORKER is open to all people who want to contribute to our corporate success.\n\nArea: Distribution",
+        "de": "DAS SIND WIR „Dress for the moment.“ ist mehr als nur ein Slogan für uns. NEW YORKER macht Mode für echte Momente. Wir suchen Mitarbeiter mit Leidenschaft, Mut zu Innovationen und Spass an Kreativität, die uns mit Ihrer Persönlichkeit und Begeisterung vorantreiben und ständig aufs Neue beflügeln. Unkompliziert, inspirierend und immer bereit, in neue Welten einzutauchen und jeden Moment zu leben. Du suchst einen Einstieg in einem attraktiven und dynamischen Unternehmen, indem du jeden Tag etwas bewirken kannst? Dann starte jetzt deine Karriere in einer der schönsten Branchen der Welt! Unsere Stores sind das Aushängeschild von NEW YORKER. Hier sind wir nah an unseren Kunden und begeistern Sie für unsere Marke. Mit Leidenschaft für Mode, Trendgespür und ausgeprägter Serviceorientierung schaffen wir ein perfektes Einkaufserlebnis. Unsere 23.000 Vertriebsmitarbeiter in über 1.150 Filialen organisieren zudem den operativen Geschäftsablauf und sind massgeblich für die Steuerung des Unternehmenserfolgs verantwortlich. DAS IST DER JOB\n• Deine Präsenz in der Filiale sorgt für ein positives Einkaufserlebnis für unsere Kunden*\n• Du unterstützt dein Filialteam im Visual Merchandising; deine Kreativität zeigt unseren Kunden* neue Styles und trägt zu einer positiven Umsatzentwicklung bei\n• Mit deinem Einsatzwillen inspirierst du deine Kollegen* in der Filiale\n• Dein freundliches Auftreten an der Kasse lässt unsere Kunden* zu Stammkunden* werden DAS ÜBERZEUGT UNS\n• Du bringst idealerweise eine abgeschlossene Berufsausbildung mit\n• Erste Erfahrung in der Modebranche – ist von Vorteil, aber kein muss\n• Das Wohl unserer Kunden* liegt dir am Herzen\n• Du bist ein Teamplayer*, der mit viel Engagement zusammen mit deinen Kollegen* die Fläche rocken will\n• Flexibilität und Kommunikationsstärke zeichnen dich aus\n• Du hast Spass an Mode und identifizierst dich mit NEW YORKER DAS SPRICHT FÜR UNS\n• Sehr erfolgreiches, inhabergeführtes Familienunternehmen\n• Viele Entwicklungsperspektiven und Karrierechancen\n• Umfassende Einarbeitung und interne Schulungen\n• Attraktives Prämiensystem\n• 25 Tage Ferien\n• 30 % Personalrabatt auf unsere neueste Fashion\n• Corporate Benefits\n• 13. Monatslohn *Dein Geschlecht spielt für uns keine Rolle – Hauptsache, du passt zu uns! Aus Gründen der leichteren Lesbarkeit verwenden wir bei personenbezogenen Begriffen im Text die männliche Form. Aber NEW YORKER ist offen für alle Menschen, die zu unserem Unternehmenserfolg beitragen möchten. SO SIND WIR ERREICHBAR Haben wir dein Interesse geweckt? Dann freuen wir uns auf deine Online-Bewerbung.\n\nDAS IST DER JOB\n• Deine Präsenz in der Filiale sorgt für ein positives Einkaufserlebnis für unsere Kunden*\n• Du unterstützt dein Filialteam im Visual Merchandising; deine Kreativität zeigt unseren Kunden* neue Styles und trägt zu einer positiven Umsatzentwicklung bei\n• Mit deinem Einsatzwillen inspirierst du deine Kollegen* in der Filiale\n• Dein freundliches Auftreten an der Kasse lässt unsere Kunden* zu Stammkunden* werden\n\nDAS ÜBERZEUGT UNS\n• Du bringst idealerweise eine abgeschlossene Berufsausbildung mit\n• Erste Erfahrung in der Modebranche – ist von Vorteil, aber kein muss\n• Das Wohl unserer Kunden* liegt dir am Herzen\n• Du bist ein Teamplayer*, der mit viel Engagement zusammen mit deinen Kollegen* die Fläche rocken will\n• Flexibilität und Kommunikationsstärke zeichnen dich aus\n• Du hast Spass an Mode und identifizierst dich mit NEW YORKER\n\nDAS SPRICHT FÜR UNS\n• Sehr erfolgreiches, inhabergeführtes Familienunternehmen\n• Viele Entwicklungsperspektiven und Karrierechancen\n• Umfassende Einarbeitung und interne Schulungen\n• Attraktives Prämiensystem\n• 25 Tage Ferien\n• 30 % Personalrabatt auf unsere neueste Fashion\n• Corporate Benefits\n• 13. Monatslohn *Dein Geschlecht spielt für uns keine Rolle – Hauptsache, du passt zu uns! Aus Gründen der leichteren Lesbarkeit verwenden wir bei personenbezogenen Begriffen im Text die männliche Form. Aber NEW YORKER ist offen für alle Menschen, die zu unserem Unternehmenserfolg beitragen möchten.\n\nBereich: Vertrieb",
         "fr": "QUE NOUS ÊTES --Dress pour le moment.-- est plus qu'un simple slogan pour nous. NEW YORKER fait de la mode pour de vrais moments. Nous sommes à la recherche d'employés passionnés, courageux d'innover et du plaisir de la créativité, qui nous font avancer avec leur personnalité et leur enthousiasme et nous inspirent constamment à nouveau. Compliqué, inspirant et toujours prêt à plonger dans de nouveaux mondes et vivre chaque instant. Cherchez-vous une entrée dans une entreprise attrayante et dynamique en étant capable de faire une différence chaque jour? Commencez ensuite votre carrière dans l'une des plus belles industries du monde ! Nos magasins sont le fleuron de New York. Ici, nous sommes proches de nos clients et vous inspirons pour notre marque. Avec une passion pour la mode, un sens de la tendance et une forte orientation de service, nous créons une expérience d'achat parfaite. Nos 23 000 vendeurs dans plus de 1 150 magasins organisent également le processus opérationnel et sont responsables de la gestion du succès de l'entreprise. C'est le boulot.\n• Votre présence dans le magasin assure une expérience d'achat positive pour nos clients *\n• Vous soutenez votre équipe de branche dans le merchandising visuel ; votre créativité montre à nos clients* de nouveaux styles et contribue à un développement positif des ventes\n• Avec votre engagement, vous inspirez vos collègues* dans le magasin\n• Votre apparence amicale à la caisse permet à nos clients* de devenir des clients réguliers* Qui nous convainc\n• Vous apportez idéalement une formation professionnelle complète\n• Première expérience dans l'industrie de la mode – est un avantage, mais pas un must\n• Le bien-être de nos clients* est important pour vous\n• Vous êtes un joueur d'équipe* qui veut faire du rock avec beaucoup d'engagement avec vos collègues*\n• La flexibilité et la force de communication vous distinguent\n• Vous vous amusez à la mode et vous identifiez avec NEW YORKER LE DISCOURS POUR NOUS\n• Très réussie, entreprise familiale gérée par le propriétaire\n• Nombreuses perspectives de développement et perspectives de carrière\n• Formation complète et interne\n• Système de primes attractives\n• 25 jours de vacances\n• 30% de réduction sur notre dernière mode\n• Avantages pour les entreprises\n• 13. Votre sexe n'a pas d'importance pour nous – la principale chose est que vous nous correspondez! Pour des raisons de lisibilité plus facile, nous utilisons le formulaire masculin pour les termes personnels dans le texte. Mais NEW YORKER est ouvert à tous ceux qui veulent contribuer au succès de notre entreprise. Alors, nous sommes accessibles Nous avons suscité votre intérêt ? Ensuite, nous attendons avec impatience votre demande en ligne.\n\nC'est le boulot.\n• Votre présence dans le magasin assure une expérience d'achat positive pour nos clients *\n• Vous soutenez votre équipe de branche dans le merchandising visuel ; votre créativité montre à nos clients* de nouveaux styles et contribue à un développement positif des ventes\n• Avec votre engagement, vous inspirez vos collègues* dans le magasin\n• Votre apparence amicale à la caisse fait de nos clients* des clients réguliers*\n\nQui nous consulte\n• Vous apportez idéalement une formation professionnelle complète\n• Première expérience dans l'industrie de la mode – est un avantage, mais pas un must\n• Le bien-être de nos clients* est important pour vous\n• Vous êtes un joueur d'équipe* qui veut faire du rock avec beaucoup d'engagement avec vos collègues*\n• La flexibilité et la force de communication vous distinguent\n• Vous aimez la mode et vous identifier avec NEW YORKER\n\nLe discours pour nous\n• Très réussie, entreprise familiale gérée par le propriétaire\n• Nombreuses perspectives de développement et perspectives de carrière\n• Formation complète et interne\n• Système de primes attractives\n• 25 jours de vacances\n• 30% de réduction sur notre dernière mode\n• Avantages pour les entreprises\n• 13. Votre sexe n'a pas d'importance pour nous – la principale chose est que vous nous correspondez! Pour des raisons de lisibilité plus facile, nous utilisons le formulaire masculin pour les termes personnels dans le texte. Mais NEW YORKER est ouvert à tous ceux qui veulent contribuer au succès de notre entreprise.\n\nDomaine: Distribution"
       },
       "location": "Urtenen-Schönbühl",
@@ -382,7 +382,7 @@
       "url": "https://jobs.newyorker.de/karriere-schweiz/MITARBEITER-MWD-IM-VERKAUF-80-de-j28748.html",
       "source": "New Yorker Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:21.439Z",
+      "crawledAt": "2026-12-31T10:49:32.204Z",
       "addressLocality": "Urtenen-Schönbühl",
       "addressRegion": "BE",
       "streetAddress": "EKZ Shoppyland, Industriestrasse 10",
@@ -400,10 +400,10 @@
       "postingDateSource": "reported",
       "applyUrl": "https://jobs.newyorker.de/karriere-schweiz/MITARBEITER-MWD-IM-VERKAUF-80-de-j28748.html",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
-      "experienceLevel": "junior",
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-urtenen-schonbuhl"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-urtenen-schonbuhl"
@@ -415,9 +415,8 @@
           "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-urtenen-schonbuhl"
         ]
       },
-      "previousSlugs": [
-        "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-urtenen-schonbuhl"
-      ],
+      "firstSeenAt": "2026-09-21T16:09:49.871Z",
+      "experienceLevel": "junior",
       "salaryMin": 56400,
       "salaryMax": 84400,
       "salarySource": "estimated",
@@ -432,17 +431,16 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-30T22:59:21.439Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-21T16:09:49.871Z"
+      "validThrough": "2027-03-30T10:49:32.204Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "new-yorker-28758",
       "slug": "cooperazione-m-f-d-in-vendita-70-new-yorker-spreitenbach",
       "slugByLocale": {
-        "de": "mitarbeiter-m-w-d-im-verkauf-70-new-yorker-spreitenbach",
         "it": "cooperazione-m-f-d-in-vendita-70-new-yorker-spreitenbach",
         "en": "cooperation-m-f-d-in-sale-70-new-yorker-spreitenbach",
+        "de": "mitarbeiter-m-w-d-im-verkauf-70-new-yorker-spreitenbach",
         "fr": "cooperation-h-f-d-en-vente-70-new-yorker-spreitenbach"
       },
       "company": "New Yorker",
@@ -467,7 +465,7 @@
       "url": "https://jobs.newyorker.de/karriere-schweiz/MITARBEITER-MWD-IM-VERKAUF-70-de-j28758.html",
       "source": "New Yorker Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:20.827Z",
+      "crawledAt": "2026-12-31T10:49:31.620Z",
       "addressLocality": "Spreitenbach",
       "addressRegion": "AG",
       "streetAddress": "EKZ shopi Tivoli Landstrasse",
@@ -486,7 +484,9 @@
       "applyUrl": "https://jobs.newyorker.de/karriere-schweiz/MITARBEITER-MWD-IM-VERKAUF-70-de-j28758.html",
       "requirements": [],
       "requirementsByLocale": {},
-      "experienceLevel": "junior",
+      "previousSlugs": [
+        "mitarbeiter-m-w-d-im-verkauf-70-new-yorker-spreitenbach"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-m-w-d-im-verkauf-70-new-yorker-spreitenbach"
@@ -498,9 +498,8 @@
           "mitarbeiter-m-w-d-im-verkauf-70-new-yorker-spreitenbach"
         ]
       },
-      "previousSlugs": [
-        "mitarbeiter-m-w-d-im-verkauf-70-new-yorker-spreitenbach"
-      ],
+      "firstSeenAt": "2026-07-08T11:40:27.493Z",
+      "experienceLevel": "junior",
       "salaryMin": 43800,
       "salaryMax": 65400,
       "salarySource": "estimated",
@@ -515,17 +514,16 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-30T22:59:20.827Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-08T11:40:27.493Z"
+      "validThrough": "2027-03-30T10:49:31.620Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "new-yorker-28749",
       "slug": "addetto-m-f-d-alle-vendite-70-new-yorker-urtenen-schonbuhl",
       "slugByLocale": {
-        "de": "mitarbeiter-m-w-d-im-verkauf-70-new-yorker-urtenen-schonbuhl",
         "it": "addetto-m-f-d-alle-vendite-70-new-yorker-urtenen-schonbuhl",
         "en": "mitarbeiter-m-w-d-im-verkauf-70-new-yorker-urtenen-schonbuhl",
+        "de": "mitarbeiter-m-w-d-im-verkauf-70-new-yorker-urtenen-schonbuhl",
         "fr": "mitarbeiter-m-w-d-im-verkauf-70-new-yorker-urtenen-schonbuhl"
       },
       "company": "New Yorker",
@@ -533,16 +531,16 @@
       "companyDomain": "newyorker.de",
       "title": "MITARBEITER (M/W/D) IM VERKAUF 70%",
       "titleByLocale": {
-        "de": "MITARBEITER (M/W/D) IM VERKAUF 70%",
         "it": "ADDETTO (M/F/D) ALLE VENDITE 70%",
         "en": "SALES EMPLOYEE (M/F/D) 70%",
+        "de": "MITARBEITER (M/W/D) IM VERKAUF 70%",
         "fr": "COLLABORATEUR (H/F/D) DANS LA VENTE 70%"
       },
       "description": "DAS SIND WIR „Dress for the moment.“ ist mehr als nur ein Slogan für uns. NEW YORKER macht Mode für echte Momente. Wir suchen Mitarbeiter mit Leidenschaft, Mut zu Innovationen und Spass an Kreativität, die uns mit Ihrer Persönlichkeit und Begeisterung vorantreiben und ständig aufs Neue beflügeln. Unkompliziert, inspirierend und immer bereit, in neue Welten einzutauchen und jeden Moment zu leben. Du suchst einen Einstieg in einem attraktiven und dynamischen Unternehmen, indem du jeden Tag etwas bewirken kannst? Dann starte jetzt deine Karriere in einer der schönsten Branchen der Welt! Unsere Stores sind das Aushängeschild von NEW YORKER. Hier sind wir nah an unseren Kunden und begeistern Sie für unsere Marke. Mit Leidenschaft für Mode, Trendgespür und ausgeprägter Serviceorientierung schaffen wir ein perfektes Einkaufserlebnis. Unsere 23.000 Vertriebsmitarbeiter in über 1.150 Filialen organisieren zudem den operativen Geschäftsablauf und sind massgeblich für die Steuerung des Unternehmenserfolgs verantwortlich. DAS IST DER JOB\n• Deine Präsenz in der Filiale sorgt für ein positives Einkaufserlebnis für unsere Kunden*\n• Du unterstützt dein Filialteam im Visual Merchandising; deine Kreativität zeigt unseren Kunden* neue Styles und trägt zu einer positiven Umsatzentwicklung bei\n• Mit deinem Einsatzwillen inspirierst du deine Kollegen* in der Filiale\n• Dein freundliches Auftreten an der Kasse lässt unsere Kunden* zu Stammkunden* werden DAS ÜBERZEUGT UNS\n• Du bringst idealerweise eine abgeschlossene Berufsausbildung mit\n• Erste Erfahrung in der Modebranche – ist von Vorteil, aber kein muss\n• Das Wohl unserer Kunden* liegt dir am Herzen\n• Du bist ein Teamplayer*, der mit viel Engagement zusammen mit deinen Kollegen* die Fläche rocken will\n• Flexibilität und Kommunikationsstärke zeichnen dich aus\n• Du hast Spass an Mode und identifizierst dich mit NEW YORKER DAS SPRICHT FÜR UNS\n• Sehr erfolgreiches, inhabergeführtes Familienunternehmen\n• Viele Entwicklungsperspektiven und Karrierechancen\n• Umfassende Einarbeitung und interne Schulungen\n• Attraktives Prämiensystem\n• 25 Tage Ferien\n• 30 % Personalrabatt auf unsere neueste Fashion\n• Corporate Benefits\n• 13. Monatslohn *Dein Geschlecht spielt für uns keine Rolle – Hauptsache, du passt zu uns! Aus Gründen der leichteren Lesbarkeit verwenden wir bei personenbezogenen Begriffen im Text die männliche Form. Aber NEW YORKER ist offen für alle Menschen, die zu unserem Unternehmenserfolg beitragen möchten. SO SIND WIR ERREICHBAR Haben wir dein Interesse geweckt? Dann freuen wir uns auf deine Online-Bewerbung.\n\nDAS IST DER JOB\n• Deine Präsenz in der Filiale sorgt für ein positives Einkaufserlebnis für unsere Kunden*\n• Du unterstützt dein Filialteam im Visual Merchandising; deine Kreativität zeigt unseren Kunden* neue Styles und trägt zu einer positiven Umsatzentwicklung bei\n• Mit deinem Einsatzwillen inspirierst du deine Kollegen* in der Filiale\n• Dein freundliches Auftreten an der Kasse lässt unsere Kunden* zu Stammkunden* werden\n\nDAS ÜBERZEUGT UNS\n• Du bringst idealerweise eine abgeschlossene Berufsausbildung mit\n• Erste Erfahrung in der Modebranche – ist von Vorteil, aber kein muss\n• Das Wohl unserer Kunden* liegt dir am Herzen\n• Du bist ein Teamplayer*, der mit viel Engagement zusammen mit deinen Kollegen* die Fläche rocken will\n• Flexibilität und Kommunikationsstärke zeichnen dich aus\n• Du hast Spass an Mode und identifizierst dich mit NEW YORKER\n\nDAS SPRICHT FÜR UNS\n• Sehr erfolgreiches, inhabergeführtes Familienunternehmen\n• Viele Entwicklungsperspektiven und Karrierechancen\n• Umfassende Einarbeitung und interne Schulungen\n• Attraktives Prämiensystem\n• 25 Tage Ferien\n• 30 % Personalrabatt auf unsere neueste Fashion\n• Corporate Benefits\n• 13. Monatslohn *Dein Geschlecht spielt für uns keine Rolle – Hauptsache, du passt zu uns! Aus Gründen der leichteren Lesbarkeit verwenden wir bei personenbezogenen Begriffen im Text die männliche Form. Aber NEW YORKER ist offen für alle Menschen, die zu unserem Unternehmenserfolg beitragen möchten.\n\nBereich: Vertrieb",
       "descriptionByLocale": {
-        "de": "DAS SIND WIR „Dress for the moment.“ ist mehr als nur ein Slogan für uns. NEW YORKER macht Mode für echte Momente. Wir suchen Mitarbeiter mit Leidenschaft, Mut zu Innovationen und Spass an Kreativität, die uns mit Ihrer Persönlichkeit und Begeisterung vorantreiben und ständig aufs Neue beflügeln. Unkompliziert, inspirierend und immer bereit, in neue Welten einzutauchen und jeden Moment zu leben. Du suchst einen Einstieg in einem attraktiven und dynamischen Unternehmen, indem du jeden Tag etwas bewirken kannst? Dann starte jetzt deine Karriere in einer der schönsten Branchen der Welt! Unsere Stores sind das Aushängeschild von NEW YORKER. Hier sind wir nah an unseren Kunden und begeistern Sie für unsere Marke. Mit Leidenschaft für Mode, Trendgespür und ausgeprägter Serviceorientierung schaffen wir ein perfektes Einkaufserlebnis. Unsere 23.000 Vertriebsmitarbeiter in über 1.150 Filialen organisieren zudem den operativen Geschäftsablauf und sind massgeblich für die Steuerung des Unternehmenserfolgs verantwortlich. DAS IST DER JOB\n• Deine Präsenz in der Filiale sorgt für ein positives Einkaufserlebnis für unsere Kunden*\n• Du unterstützt dein Filialteam im Visual Merchandising; deine Kreativität zeigt unseren Kunden* neue Styles und trägt zu einer positiven Umsatzentwicklung bei\n• Mit deinem Einsatzwillen inspirierst du deine Kollegen* in der Filiale\n• Dein freundliches Auftreten an der Kasse lässt unsere Kunden* zu Stammkunden* werden DAS ÜBERZEUGT UNS\n• Du bringst idealerweise eine abgeschlossene Berufsausbildung mit\n• Erste Erfahrung in der Modebranche – ist von Vorteil, aber kein muss\n• Das Wohl unserer Kunden* liegt dir am Herzen\n• Du bist ein Teamplayer*, der mit viel Engagement zusammen mit deinen Kollegen* die Fläche rocken will\n• Flexibilität und Kommunikationsstärke zeichnen dich aus\n• Du hast Spass an Mode und identifizierst dich mit NEW YORKER DAS SPRICHT FÜR UNS\n• Sehr erfolgreiches, inhabergeführtes Familienunternehmen\n• Viele Entwicklungsperspektiven und Karrierechancen\n• Umfassende Einarbeitung und interne Schulungen\n• Attraktives Prämiensystem\n• 25 Tage Ferien\n• 30 % Personalrabatt auf unsere neueste Fashion\n• Corporate Benefits\n• 13. Monatslohn *Dein Geschlecht spielt für uns keine Rolle – Hauptsache, du passt zu uns! Aus Gründen der leichteren Lesbarkeit verwenden wir bei personenbezogenen Begriffen im Text die männliche Form. Aber NEW YORKER ist offen für alle Menschen, die zu unserem Unternehmenserfolg beitragen möchten. SO SIND WIR ERREICHBAR Haben wir dein Interesse geweckt? Dann freuen wir uns auf deine Online-Bewerbung.\n\nDAS IST DER JOB\n• Deine Präsenz in der Filiale sorgt für ein positives Einkaufserlebnis für unsere Kunden*\n• Du unterstützt dein Filialteam im Visual Merchandising; deine Kreativität zeigt unseren Kunden* neue Styles und trägt zu einer positiven Umsatzentwicklung bei\n• Mit deinem Einsatzwillen inspirierst du deine Kollegen* in der Filiale\n• Dein freundliches Auftreten an der Kasse lässt unsere Kunden* zu Stammkunden* werden\n\nDAS ÜBERZEUGT UNS\n• Du bringst idealerweise eine abgeschlossene Berufsausbildung mit\n• Erste Erfahrung in der Modebranche – ist von Vorteil, aber kein muss\n• Das Wohl unserer Kunden* liegt dir am Herzen\n• Du bist ein Teamplayer*, der mit viel Engagement zusammen mit deinen Kollegen* die Fläche rocken will\n• Flexibilität und Kommunikationsstärke zeichnen dich aus\n• Du hast Spass an Mode und identifizierst dich mit NEW YORKER\n\nDAS SPRICHT FÜR UNS\n• Sehr erfolgreiches, inhabergeführtes Familienunternehmen\n• Viele Entwicklungsperspektiven und Karrierechancen\n• Umfassende Einarbeitung und interne Schulungen\n• Attraktives Prämiensystem\n• 25 Tage Ferien\n• 30 % Personalrabatt auf unsere neueste Fashion\n• Corporate Benefits\n• 13. Monatslohn *Dein Geschlecht spielt für uns keine Rolle – Hauptsache, du passt zu uns! Aus Gründen der leichteren Lesbarkeit verwenden wir bei personenbezogenen Begriffen im Text die männliche Form. Aber NEW YORKER ist offen für alle Menschen, die zu unserem Unternehmenserfolg beitragen möchten.\n\nBereich: Vertrieb",
         "it": "Che siamo “Dress per il momento.” è più di un semplice slogan per noi. NEW YORKER fa moda per momenti reali. Cerchiamo dipendenti con passione, il coraggio di innovare e il piacere della creatività, che ci spingono avanti con la loro personalità ed entusiasmo e ci ispirano costantemente di nuovo. Uncomplicato, ispiratore e sempre pronto a immergersi in nuovi mondi e vivere ogni momento. Stai cercando un ingresso in una società attraente e dinamica, potendo fare la differenza ogni giorno? Allora inizia la tua carriera in una delle industrie più belle del mondo! I nostri negozi sono il fiore all'occhiello di New York. Qui siamo vicini ai nostri clienti e ti ispirano per il nostro marchio. Con una passione per la moda, un senso di tendenza e un forte orientamento al servizio, creiamo una perfetta esperienza di shopping. I nostri 23.000 venditori in oltre 1.400 negozi organizzano anche il processo operativo e sono responsabili della gestione del successo dell’azienda. Questo è il lavoro\n• La vostra presenza nel negozio assicura un'esperienza di shopping positiva per i nostri clienti *\n• Sostieni il tuo team di branch in merchandising visivo; la tua creatività mostra i nostri clienti* nuovi stili e contribuisce ad uno sviluppo positivo delle vendite\n• Con il vostro impegno ispirate i vostri colleghi* nel negozio\n• Il vostro aspetto amichevole al checkout permette ai nostri clienti* di diventare clienti abituali* CHE CONVINCA\n• L'obiettivo è quello di portare a termine una formazione professionale\n• La prima esperienza nel settore della moda – è un vantaggio, ma non un must\n• Il benessere dei nostri clienti* è importante per voi\n• Sei un giocatore di squadra* che vuole ronzare la superficie con un sacco di impegno insieme ai tuoi colleghi*\n• Flessibilità e forza di comunicazione vi separano\n• Vi divertite nella moda e identificatevi con NEW YORKER THE SPEECH FOR US\n• Molto successo, proprietario-gestito affari di famiglia\n• Molte prospettive di sviluppo e opportunità di carriera\n• Formazione completa e formazione interna\n• Sistema premium attraente\n• 25 giorni di vacanza\n• 30% di sconto sulla nostra ultima moda\n• Prestazioni aziendali\n• 13. Il vostro genere non importa a noi – la cosa principale è che ci si adatta! Per motivi di più facile leggibilità, utilizziamo il modulo maschile per i termini personali nel testo. Ma NEW YORKER è aperto a tutte le persone che vogliono contribuire al nostro successo aziendale. Quindi siamo raggiungibili Abbiamo suscitato il vostro interesse? Allora non vediamo l'ora della vostra applicazione online.\n\nQuesto è il lavoro\n• La vostra presenza nel negozio assicura un'esperienza di shopping positiva per i nostri clienti *\n• Sostieni il tuo team di branch in merchandising visivo; la tua creatività mostra i nostri clienti* nuovi stili e contribuisce ad uno sviluppo positivo delle vendite\n• Con il vostro impegno ispirate i vostri colleghi* nel negozio\n• Il vostro aspetto amichevole al checkout rende i nostri clienti* clienti regolari*\n\nChe ci CONSULTI\n• L'obiettivo è quello di portare a termine una formazione professionale\n• La prima esperienza nel settore della moda – è un vantaggio, ma non un must\n• Il benessere dei nostri clienti* è importante per voi\n• Sei un giocatore di squadra* che vuole ronzare la superficie con un sacco di impegno insieme ai tuoi colleghi*\n• Flessibilità e forza di comunicazione vi separano\n• Ti piace la moda e ti identifichi con NEW YORKER\n\nIl discorso per noi\n• Molto successo, proprietario-gestito affari di famiglia\n• Molte prospettive di sviluppo e opportunità di carriera\n• Formazione completa e formazione interna\n• Sistema premium attraente\n• 25 giorni di vacanza\n• 30% di sconto sulla nostra ultima moda\n• Prestazioni aziendali\n• 13. Il vostro genere non importa a noi – la cosa principale è che ci si adatta! Per motivi di più facile leggibilità, utilizziamo il modulo maschile per i termini personali nel testo. Ma NEW YORKER è aperto a tutte le persone che vogliono contribuire al nostro successo aziendale.\n\nArea: Distribuzione",
         "en": "THAT WE ARE “Dress for the moment.” is more than just a slogan for us. NEW YORKER makes fashion for real moments. We are looking for employees with passion, the courage to innovate and the pleasure of creativity, who drive us forward with their personality and enthusiasm and constantly inspire us anew. Uncomplicated, inspiring and always ready to dive into new worlds and live every moment. Are you looking for an entry into an attractive and dynamic company by being able to make a difference every day? Then start your career in one of the most beautiful industries in the world! Our stores are the flagship of New York. Here we are close to our customers and inspire you for our brand. With a passion for fashion, a sense of trend and a strong service orientation, we create a perfect shopping experience. Our 23,000 salespeople in over 1,150 stores also organize the operational business process and are responsible for managing the company’s success. This is the job\n• Your presence in the store ensures a positive shopping experience for our customers *\n• You support your branch team in visual merchandising; your creativity shows our customers* new styles and contributes to a positive sales development\n• With your commitment you inspire your colleagues* in the store\n• Your friendly appearance at the checkout allows our customers* to become regular customers* THAT CONVINCES US\n• You ideally bring a completed vocational training\n• First experience in the fashion industry – is an advantage, but not a must\n• The well-being of our customers* is important to you\n• You are a team player* who wants to rock the surface with a lot of commitment together with your colleagues*\n• Flexibility and communication strength set you apart\n• You have fun in fashion and identify with NEW YORKER THE SPEECH FOR US\n• Very successful, owner-managed family business\n• Many development prospects and career opportunities\n• Comprehensive training and internal training\n• Attractive premium system\n• 25 days holiday\n• 30% discount on our latest fashion\n• Corporate benefits\n• 13. Your gender does not matter to us – the main thing is that you fit us! For reasons of easier readability, we use the masculine form for personal terms in the text. But NEW YORKER is open to all people who want to contribute to our corporate success. So we are reachable Have we aroused your interest? Then we look forward to your online application.\n\nThis is the job\n• Your presence in the store ensures a positive shopping experience for our customers *\n• You support your branch team in visual merchandising; your creativity shows our customers* new styles and contributes to a positive sales development\n• With your commitment you inspire your colleagues* in the store\n• Your friendly appearance at the checkout makes our customers* regular customers*\n\nTHAT CONSULTS US\n• You ideally bring a completed vocational training\n• First experience in the fashion industry – is an advantage, but not a must\n• The well-being of our customers* is important to you\n• You are a team player* who wants to rock the surface with a lot of commitment together with your colleagues*\n• Flexibility and communication strength set you apart\n• You enjoy fashion and identify with NEW YORKER\n\nThe Speech for Us\n• Very successful, owner-managed family business\n• Many development prospects and career opportunities\n• Comprehensive training and internal training\n• Attractive premium system\n• 25 days holiday\n• 30% discount on our latest fashion\n• Corporate benefits\n• 13. Your gender does not matter to us – the main thing is that you fit us! For reasons of easier readability, we use the masculine form for personal terms in the text. But NEW YORKER is open to all people who want to contribute to our corporate success.\n\nArea: Distribution",
+        "de": "DAS SIND WIR „Dress for the moment.“ ist mehr als nur ein Slogan für uns. NEW YORKER macht Mode für echte Momente. Wir suchen Mitarbeiter mit Leidenschaft, Mut zu Innovationen und Spass an Kreativität, die uns mit Ihrer Persönlichkeit und Begeisterung vorantreiben und ständig aufs Neue beflügeln. Unkompliziert, inspirierend und immer bereit, in neue Welten einzutauchen und jeden Moment zu leben. Du suchst einen Einstieg in einem attraktiven und dynamischen Unternehmen, indem du jeden Tag etwas bewirken kannst? Dann starte jetzt deine Karriere in einer der schönsten Branchen der Welt! Unsere Stores sind das Aushängeschild von NEW YORKER. Hier sind wir nah an unseren Kunden und begeistern Sie für unsere Marke. Mit Leidenschaft für Mode, Trendgespür und ausgeprägter Serviceorientierung schaffen wir ein perfektes Einkaufserlebnis. Unsere 23.000 Vertriebsmitarbeiter in über 1.150 Filialen organisieren zudem den operativen Geschäftsablauf und sind massgeblich für die Steuerung des Unternehmenserfolgs verantwortlich. DAS IST DER JOB\n• Deine Präsenz in der Filiale sorgt für ein positives Einkaufserlebnis für unsere Kunden*\n• Du unterstützt dein Filialteam im Visual Merchandising; deine Kreativität zeigt unseren Kunden* neue Styles und trägt zu einer positiven Umsatzentwicklung bei\n• Mit deinem Einsatzwillen inspirierst du deine Kollegen* in der Filiale\n• Dein freundliches Auftreten an der Kasse lässt unsere Kunden* zu Stammkunden* werden DAS ÜBERZEUGT UNS\n• Du bringst idealerweise eine abgeschlossene Berufsausbildung mit\n• Erste Erfahrung in der Modebranche – ist von Vorteil, aber kein muss\n• Das Wohl unserer Kunden* liegt dir am Herzen\n• Du bist ein Teamplayer*, der mit viel Engagement zusammen mit deinen Kollegen* die Fläche rocken will\n• Flexibilität und Kommunikationsstärke zeichnen dich aus\n• Du hast Spass an Mode und identifizierst dich mit NEW YORKER DAS SPRICHT FÜR UNS\n• Sehr erfolgreiches, inhabergeführtes Familienunternehmen\n• Viele Entwicklungsperspektiven und Karrierechancen\n• Umfassende Einarbeitung und interne Schulungen\n• Attraktives Prämiensystem\n• 25 Tage Ferien\n• 30 % Personalrabatt auf unsere neueste Fashion\n• Corporate Benefits\n• 13. Monatslohn *Dein Geschlecht spielt für uns keine Rolle – Hauptsache, du passt zu uns! Aus Gründen der leichteren Lesbarkeit verwenden wir bei personenbezogenen Begriffen im Text die männliche Form. Aber NEW YORKER ist offen für alle Menschen, die zu unserem Unternehmenserfolg beitragen möchten. SO SIND WIR ERREICHBAR Haben wir dein Interesse geweckt? Dann freuen wir uns auf deine Online-Bewerbung.\n\nDAS IST DER JOB\n• Deine Präsenz in der Filiale sorgt für ein positives Einkaufserlebnis für unsere Kunden*\n• Du unterstützt dein Filialteam im Visual Merchandising; deine Kreativität zeigt unseren Kunden* neue Styles und trägt zu einer positiven Umsatzentwicklung bei\n• Mit deinem Einsatzwillen inspirierst du deine Kollegen* in der Filiale\n• Dein freundliches Auftreten an der Kasse lässt unsere Kunden* zu Stammkunden* werden\n\nDAS ÜBERZEUGT UNS\n• Du bringst idealerweise eine abgeschlossene Berufsausbildung mit\n• Erste Erfahrung in der Modebranche – ist von Vorteil, aber kein muss\n• Das Wohl unserer Kunden* liegt dir am Herzen\n• Du bist ein Teamplayer*, der mit viel Engagement zusammen mit deinen Kollegen* die Fläche rocken will\n• Flexibilität und Kommunikationsstärke zeichnen dich aus\n• Du hast Spass an Mode und identifizierst dich mit NEW YORKER\n\nDAS SPRICHT FÜR UNS\n• Sehr erfolgreiches, inhabergeführtes Familienunternehmen\n• Viele Entwicklungsperspektiven und Karrierechancen\n• Umfassende Einarbeitung und interne Schulungen\n• Attraktives Prämiensystem\n• 25 Tage Ferien\n• 30 % Personalrabatt auf unsere neueste Fashion\n• Corporate Benefits\n• 13. Monatslohn *Dein Geschlecht spielt für uns keine Rolle – Hauptsache, du passt zu uns! Aus Gründen der leichteren Lesbarkeit verwenden wir bei personenbezogenen Begriffen im Text die männliche Form. Aber NEW YORKER ist offen für alle Menschen, die zu unserem Unternehmenserfolg beitragen möchten.\n\nBereich: Vertrieb",
         "fr": "QUE NOUS ÊTES --Dress pour le moment.-- est plus qu'un simple slogan pour nous. NEW YORKER fait de la mode pour de vrais moments. Nous sommes à la recherche d'employés passionnés, courageux d'innover et du plaisir de la créativité, qui nous font avancer avec leur personnalité et leur enthousiasme et nous inspirent constamment à nouveau. Compliqué, inspirant et toujours prêt à plonger dans de nouveaux mondes et vivre chaque instant. Cherchez-vous une entrée dans une entreprise attrayante et dynamique en étant capable de faire une différence chaque jour? Commencez ensuite votre carrière dans l'une des plus belles industries du monde ! Nos magasins sont le fleuron de New York. Ici, nous sommes proches de nos clients et vous inspirons pour notre marque. Avec une passion pour la mode, un sens de la tendance et une forte orientation de service, nous créons une expérience d'achat parfaite. Nos 23 000 vendeurs dans plus de 1 150 magasins organisent également le processus opérationnel et sont responsables de la gestion du succès de l'entreprise. C'est le boulot.\n• Votre présence dans le magasin assure une expérience d'achat positive pour nos clients *\n• Vous soutenez votre équipe de branche dans le merchandising visuel ; votre créativité montre à nos clients* de nouveaux styles et contribue à un développement positif des ventes\n• Avec votre engagement, vous inspirez vos collègues* dans le magasin\n• Votre apparence amicale à la caisse permet à nos clients* de devenir des clients réguliers* Qui nous convainc\n• Vous apportez idéalement une formation professionnelle complète\n• Première expérience dans l'industrie de la mode – est un avantage, mais pas un must\n• Le bien-être de nos clients* est important pour vous\n• Vous êtes un joueur d'équipe* qui veut faire du rock avec beaucoup d'engagement avec vos collègues*\n• La flexibilité et la force de communication vous distinguent\n• Vous vous amusez à la mode et vous identifiez avec NEW YORKER LE DISCOURS POUR NOUS\n• Très réussie, entreprise familiale gérée par le propriétaire\n• Nombreuses perspectives de développement et perspectives de carrière\n• Formation complète et interne\n• Système de primes attractives\n• 25 jours de vacances\n• 30% de réduction sur notre dernière mode\n• Avantages pour les entreprises\n• 13. Votre sexe n'a pas d'importance pour nous – la principale chose est que vous nous correspondez! Pour des raisons de lisibilité plus facile, nous utilisons le formulaire masculin pour les termes personnels dans le texte. Mais NEW YORKER est ouvert à tous ceux qui veulent contribuer au succès de notre entreprise. Alors, nous sommes accessibles Nous avons suscité votre intérêt ? Ensuite, nous attendons avec impatience votre demande en ligne.\n\nC'est le boulot.\n• Votre présence dans le magasin assure une expérience d'achat positive pour nos clients *\n• Vous soutenez votre équipe de branche dans le merchandising visuel ; votre créativité montre à nos clients* de nouveaux styles et contribue à un développement positif des ventes\n• Avec votre engagement, vous inspirez vos collègues* dans le magasin\n• Votre apparence amicale à la caisse fait de nos clients* des clients réguliers*\n\nQui nous consulte\n• Vous apportez idéalement une formation professionnelle complète\n• Première expérience dans l'industrie de la mode – est un avantage, mais pas un must\n• Le bien-être de nos clients* est important pour vous\n• Vous êtes un joueur d'équipe* qui veut faire du rock avec beaucoup d'engagement avec vos collègues*\n• La flexibilité et la force de communication vous distinguent\n• Vous aimez la mode et vous identifier avec NEW YORKER\n\nLe discours pour nous\n• Très réussie, entreprise familiale gérée par le propriétaire\n• Nombreuses perspectives de développement et perspectives de carrière\n• Formation complète et interne\n• Système de primes attractives\n• 25 jours de vacances\n• 30% de réduction sur notre dernière mode\n• Avantages pour les entreprises\n• 13. Votre sexe n'a pas d'importance pour nous – la principale chose est que vous nous correspondez! Pour des raisons de lisibilité plus facile, nous utilisons le formulaire masculin pour les termes personnels dans le texte. Mais NEW YORKER est ouvert à tous ceux qui veulent contribuer au succès de notre entreprise.\n\nDomaine: Distribution"
       },
       "location": "Urtenen-Schönbühl",
@@ -550,7 +548,7 @@
       "url": "https://jobs.newyorker.de/karriere-schweiz/MITARBEITER-MWD-IM-VERKAUF-70-de-j28749.html",
       "source": "New Yorker Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:20.206Z",
+      "crawledAt": "2026-12-31T10:49:30.973Z",
       "addressLocality": "Urtenen-Schönbühl",
       "addressRegion": "BE",
       "streetAddress": "EKZ Shoppyland, Industriestrasse 10",
@@ -568,10 +566,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://jobs.newyorker.de/karriere-schweiz/MITARBEITER-MWD-IM-VERKAUF-70-de-j28749.html",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
-      "experienceLevel": "junior",
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "collaboratore-trice-m-w-d-im-vendita-70-new-yorker-urtenen-schonbuhl",
+        "mitarbeiter-m-w-d-im-verkauf-70-new-yorker-urtenen-schonbuhl"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-m-w-d-im-verkauf-70-new-yorker-urtenen-schonbuhl",
@@ -587,10 +586,8 @@
           "collaboratore-trice-m-w-d-im-vendita-70-new-yorker-urtenen-schonbuhl"
         ]
       },
-      "previousSlugs": [
-        "collaboratore-trice-m-w-d-im-vendita-70-new-yorker-urtenen-schonbuhl",
-        "mitarbeiter-m-w-d-im-verkauf-70-new-yorker-urtenen-schonbuhl"
-      ],
+      "firstSeenAt": "2026-07-08T11:40:29.787Z",
+      "experienceLevel": "junior",
       "salaryMin": 49400,
       "salaryMax": 73900,
       "salarySource": "estimated",
@@ -605,17 +602,16 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-30T22:59:20.206Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-08T11:40:29.787Z"
+      "validThrough": "2027-03-30T10:49:30.973Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "new-yorker-28766",
       "slug": "cooperazione-m-f-d-in-vendita-60-new-yorker-bern",
       "slugByLocale": {
-        "de": "mitarbeiter-m-w-d-im-verkauf-60-new-yorker-bern",
         "it": "cooperazione-m-f-d-in-vendita-60-new-yorker-bern",
         "en": "cooperation-m-f-d-in-sale-60-new-yorker-bern",
+        "de": "mitarbeiter-m-w-d-im-verkauf-60-new-yorker-bern",
         "fr": "cooperation-h-f-d-en-vente-60-new-yorker-bern"
       },
       "company": "New Yorker",
@@ -640,7 +636,7 @@
       "url": "https://jobs.newyorker.de/karriere-schweiz/MITARBEITER-MWD-IM-VERKAUF-60-de-j28766.html",
       "source": "New Yorker Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:19.576Z",
+      "crawledAt": "2026-12-31T10:49:30.388Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "streetAddress": "Papiermühlestraße 85",
@@ -659,7 +655,9 @@
       "applyUrl": "https://jobs.newyorker.de/karriere-schweiz/MITARBEITER-MWD-IM-VERKAUF-60-de-j28766.html",
       "requirements": [],
       "requirementsByLocale": {},
-      "experienceLevel": "junior",
+      "previousSlugs": [
+        "mitarbeiter-m-w-d-im-verkauf-60-new-yorker-bern"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-m-w-d-im-verkauf-60-new-yorker-bern"
@@ -671,9 +669,8 @@
           "mitarbeiter-m-w-d-im-verkauf-60-new-yorker-bern"
         ]
       },
-      "previousSlugs": [
-        "mitarbeiter-m-w-d-im-verkauf-60-new-yorker-bern"
-      ],
+      "firstSeenAt": "2026-07-08T11:40:25.058Z",
+      "experienceLevel": "junior",
       "salaryMin": 42300,
       "salaryMax": 63300,
       "salarySource": "estimated",
@@ -688,17 +685,16 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-30T22:59:19.576Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-08T11:40:25.058Z"
+      "validThrough": "2027-03-30T10:49:30.388Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "new-yorker-28764",
       "slug": "cooperazione-m-f-d-in-vendita-70-new-yorker-volketswil",
       "slugByLocale": {
-        "de": "mitarbeiter-m-w-d-im-verkauf-60-new-yorker-volketswil",
         "it": "cooperazione-m-f-d-in-vendita-70-new-yorker-volketswil",
         "en": "cooperation-m-f-d-in-sale-70-new-yorker-volketswil",
+        "de": "mitarbeiter-m-w-d-im-verkauf-60-new-yorker-volketswil",
         "fr": "cooperation-h-f-d-en-vente-70-new-yorker-volketswil"
       },
       "company": "New Yorker",
@@ -723,7 +719,7 @@
       "url": "https://jobs.newyorker.de/karriere-schweiz/MITARBEITER-MWD-IM-VERKAUF-60-de-j28764.html",
       "source": "New Yorker Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:18.976Z",
+      "crawledAt": "2026-12-31T10:49:29.772Z",
       "addressLocality": "Volketswil",
       "addressRegion": "ZH",
       "streetAddress": "EKZ Volkiland, Industriestrasse 1",
@@ -742,7 +738,9 @@
       "applyUrl": "https://jobs.newyorker.de/karriere-schweiz/MITARBEITER-MWD-IM-VERKAUF-60-de-j28764.html",
       "requirements": [],
       "requirementsByLocale": {},
-      "experienceLevel": "junior",
+      "previousSlugs": [
+        "mitarbeiter-m-w-d-im-verkauf-60-new-yorker-volketswil"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-m-w-d-im-verkauf-60-new-yorker-volketswil"
@@ -754,9 +752,8 @@
           "mitarbeiter-m-w-d-im-verkauf-60-new-yorker-volketswil"
         ]
       },
-      "previousSlugs": [
-        "mitarbeiter-m-w-d-im-verkauf-60-new-yorker-volketswil"
-      ],
+      "firstSeenAt": "2026-07-08T11:40:26.650Z",
+      "experienceLevel": "junior",
       "salaryMin": 53200,
       "salaryMax": 79500,
       "salarySource": "estimated",
@@ -771,17 +768,16 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-30T22:59:18.976Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-08T11:40:26.650Z"
+      "validThrough": "2027-03-30T10:49:29.772Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "new-yorker-28750",
       "slug": "cooperazione-m-f-d-in-vendita-100-new-yorker-urtenen-schonbuhl-07a9b4314e",
       "slugByLocale": {
-        "de": "mitarbeiter-m-w-d-im-verkauf-60-new-yorker-urtenen-schonbuhl",
         "it": "cooperazione-m-f-d-in-vendita-100-new-yorker-urtenen-schonbuhl-07a9b4314e",
         "en": "cooperation-m-f-d-in-sale-100-new-yorker-urtenen-schonbuhl",
+        "de": "mitarbeiter-m-w-d-im-verkauf-60-new-yorker-urtenen-schonbuhl",
         "fr": "cooperation-h-f-d-en-vente-100-new-yorker-urtenen-schonbuhl"
       },
       "company": "New Yorker",
@@ -806,7 +802,7 @@
       "url": "https://jobs.newyorker.de/karriere-schweiz/MITARBEITER-MWD-IM-VERKAUF-60-de-j28750.html",
       "source": "New Yorker Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:18.357Z",
+      "crawledAt": "2026-12-31T10:49:29.204Z",
       "addressLocality": "Urtenen-Schönbühl",
       "addressRegion": "BE",
       "streetAddress": "EKZ Shoppyland, Industriestrasse 10",
@@ -825,7 +821,10 @@
       "applyUrl": "https://jobs.newyorker.de/karriere-schweiz/MITARBEITER-MWD-IM-VERKAUF-60-de-j28750.html",
       "requirements": [],
       "requirementsByLocale": {},
-      "experienceLevel": "junior",
+      "previousSlugs": [
+        "mitarbeiter-m-w-d-im-verkauf-60-new-yorker-urtenen-schonbuhl",
+        "cooperazione-m-f-d-in-vendita-100-new-yorker-urtenen-schonbuhl"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-m-w-d-im-verkauf-60-new-yorker-urtenen-schonbuhl",
@@ -835,18 +834,16 @@
           "cooperazione-m-f-d-in-vendita-100-new-yorker-urtenen-schonbuhl",
           "mitarbeiter-m-w-d-im-verkauf-60-new-yorker-urtenen-schonbuhl"
         ],
+        "de": [
+          "cooperazione-m-f-d-in-vendita-100-new-yorker-urtenen-schonbuhl"
+        ],
         "fr": [
           "cooperazione-m-f-d-in-vendita-100-new-yorker-urtenen-schonbuhl",
           "mitarbeiter-m-w-d-im-verkauf-60-new-yorker-urtenen-schonbuhl"
-        ],
-        "de": [
-          "cooperazione-m-f-d-in-vendita-100-new-yorker-urtenen-schonbuhl"
         ]
       },
-      "previousSlugs": [
-        "mitarbeiter-m-w-d-im-verkauf-60-new-yorker-urtenen-schonbuhl",
-        "cooperazione-m-f-d-in-vendita-100-new-yorker-urtenen-schonbuhl"
-      ],
+      "firstSeenAt": "2026-09-21T16:09:49.871Z",
+      "experienceLevel": "junior",
       "salaryMin": 70500,
       "salaryMax": 105500,
       "salarySource": "estimated",
@@ -861,17 +858,16 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-30T22:59:18.357Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-21T16:09:49.871Z"
+      "validThrough": "2027-03-30T10:49:29.204Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "new-yorker-28768",
       "slug": "cooperazione-m-f-d-in-vendita-50-new-yorker-interlaken",
       "slugByLocale": {
-        "de": "mitarbeiter-m-w-d-im-verkauf-50-new-yorker-interlaken",
         "it": "cooperazione-m-f-d-in-vendita-50-new-yorker-interlaken",
         "en": "employee-m-f-d-in-sales-50-new-yorker-interlaken",
+        "de": "mitarbeiter-m-w-d-im-verkauf-50-new-yorker-interlaken",
         "fr": "collaborateur-h-f-d-dans-la-vente-50-new-yorker-interlaken"
       },
       "company": "New Yorker",
@@ -896,7 +892,7 @@
       "url": "https://jobs.newyorker.de/karriere-schweiz/MITARBEITER-MWD-IM-VERKAUF-50-de-j28768.html",
       "source": "New Yorker Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:17.746Z",
+      "crawledAt": "2026-12-31T10:49:28.601Z",
       "addressLocality": "Interlaken",
       "addressRegion": "BE",
       "streetAddress": "Rugenparkstrasse 8-10",
@@ -915,7 +911,9 @@
       "applyUrl": "https://jobs.newyorker.de/karriere-schweiz/MITARBEITER-MWD-IM-VERKAUF-50-de-j28768.html",
       "requirements": [],
       "requirementsByLocale": {},
-      "experienceLevel": "junior",
+      "previousSlugs": [
+        "mitarbeiter-m-w-d-im-verkauf-50-new-yorker-interlaken"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-m-w-d-im-verkauf-50-new-yorker-interlaken"
@@ -927,9 +925,8 @@
           "mitarbeiter-m-w-d-im-verkauf-50-new-yorker-interlaken"
         ]
       },
-      "previousSlugs": [
-        "mitarbeiter-m-w-d-im-verkauf-50-new-yorker-interlaken"
-      ],
+      "firstSeenAt": "2026-10-05T21:40:45.467Z",
+      "experienceLevel": "junior",
       "salaryMin": 35300,
       "salaryMax": 52800,
       "salarySource": "estimated",
@@ -944,17 +941,16 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-30T22:59:17.746Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-05T21:40:45.467Z"
+      "validThrough": "2027-03-30T10:49:28.601Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "new-yorker-28767",
       "slug": "addetto-a-m-f-d-alle-vendite-50-new-yorker-bern",
       "slugByLocale": {
-        "de": "mitarbeiter-m-w-d-im-verkauf-50-new-yorker-bern",
         "it": "addetto-a-m-f-d-alle-vendite-50-new-yorker-bern",
         "en": "employee-m-f-d-in-sales-50-new-yorker-bern",
+        "de": "mitarbeiter-m-w-d-im-verkauf-50-new-yorker-bern",
         "fr": "collaborateur-h-f-d-dans-la-vente-50-new-yorker-bern"
       },
       "company": "New Yorker",
@@ -979,7 +975,7 @@
       "url": "https://jobs.newyorker.de/karriere-schweiz/MITARBEITER-MWD-IM-VERKAUF-50-de-j28767.html",
       "source": "New Yorker Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:17.145Z",
+      "crawledAt": "2026-12-31T10:49:28.023Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "streetAddress": "Papiermühlestraße 85",
@@ -998,7 +994,9 @@
       "applyUrl": "https://jobs.newyorker.de/karriere-schweiz/MITARBEITER-MWD-IM-VERKAUF-50-de-j28767.html",
       "requirements": [],
       "requirementsByLocale": {},
-      "experienceLevel": "junior",
+      "previousSlugs": [
+        "mitarbeiter-m-w-d-im-verkauf-50-new-yorker-bern"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-m-w-d-im-verkauf-50-new-yorker-bern"
@@ -1010,9 +1008,8 @@
           "mitarbeiter-m-w-d-im-verkauf-50-new-yorker-bern"
         ]
       },
-      "previousSlugs": [
-        "mitarbeiter-m-w-d-im-verkauf-50-new-yorker-bern"
-      ],
+      "firstSeenAt": "2026-08-23T21:38:22.267Z",
+      "experienceLevel": "junior",
       "salaryMin": 35300,
       "salaryMax": 52800,
       "salarySource": "estimated",
@@ -1027,17 +1024,16 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-30T22:59:17.145Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-23T21:38:22.267Z"
+      "validThrough": "2027-03-30T10:49:28.023Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "new-yorker-28763",
       "slug": "cooperazione-m-f-d-in-vendita-50-new-yorker-volketswil",
       "slugByLocale": {
-        "de": "mitarbeiter-m-w-d-im-verkauf-50-new-yorker-volketswil",
         "it": "cooperazione-m-f-d-in-vendita-50-new-yorker-volketswil",
         "en": "cooperation-m-f-d-for-sale-50-new-yorker-volketswil",
+        "de": "mitarbeiter-m-w-d-im-verkauf-50-new-yorker-volketswil",
         "fr": "cooperation-h-f-d-a-vendre-50-new-yorker-volketswil"
       },
       "company": "New Yorker",
@@ -1062,7 +1058,7 @@
       "url": "https://jobs.newyorker.de/karriere-schweiz/MITARBEITER-MWD-IM-VERKAUF-50-de-j28763.html",
       "source": "New Yorker Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:16.532Z",
+      "crawledAt": "2026-12-31T10:49:27.416Z",
       "addressLocality": "Volketswil",
       "addressRegion": "ZH",
       "streetAddress": "EKZ Volkiland, Industriestrasse 1",
@@ -1081,7 +1077,9 @@
       "applyUrl": "https://jobs.newyorker.de/karriere-schweiz/MITARBEITER-MWD-IM-VERKAUF-50-de-j28763.html",
       "requirements": [],
       "requirementsByLocale": {},
-      "experienceLevel": "junior",
+      "previousSlugs": [
+        "mitarbeiter-m-w-d-im-verkauf-50-new-yorker-volketswil"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-m-w-d-im-verkauf-50-new-yorker-volketswil"
@@ -1093,9 +1091,8 @@
           "mitarbeiter-m-w-d-im-verkauf-50-new-yorker-volketswil"
         ]
       },
-      "previousSlugs": [
-        "mitarbeiter-m-w-d-im-verkauf-50-new-yorker-volketswil"
-      ],
+      "firstSeenAt": "2026-08-23T09:49:06.181Z",
+      "experienceLevel": "junior",
       "salaryMin": 38000,
       "salaryMax": 56800,
       "salarySource": "estimated",
@@ -1110,17 +1107,16 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-30T22:59:16.532Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-23T09:49:06.181Z"
+      "validThrough": "2027-03-30T10:49:27.416Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "new-yorker-28751",
       "slug": "addetto-a-m-f-d-alle-vendite-40-new-yorker-urtenen-schonbuhl",
       "slugByLocale": {
-        "de": "mitarbeiter-m-w-d-im-verkauf-40-new-yorker-urtenen-schonbuhl",
         "it": "addetto-a-m-f-d-alle-vendite-40-new-yorker-urtenen-schonbuhl",
         "en": "employee-m-f-d-in-sales-40-new-yorker-urtenen-schonbuhl",
+        "de": "mitarbeiter-m-w-d-im-verkauf-40-new-yorker-urtenen-schonbuhl",
         "fr": "collaborateur-h-f-d-dans-la-vente-40-new-yorker-urtenen-schonbuhl"
       },
       "company": "New Yorker",
@@ -1128,16 +1124,16 @@
       "companyDomain": "newyorker.de",
       "title": "MITARBEITER (M/W/D) IM VERKAUF 40%",
       "titleByLocale": {
-        "de": "MITARBEITER (M/W/D) IM VERKAUF 40%",
         "it": "ADDETTO/A (M/F/D) ALLE VENDITE 40%",
         "en": "EMPLOYEE (M/F/D) IN SALES 40%",
+        "de": "MITARBEITER (M/W/D) IM VERKAUF 40%",
         "fr": "COLLABORATEUR (H/F/D) DANS LA VENTE 40%"
       },
       "description": "DAS SIND WIR „Dress for the moment.“ ist mehr als nur ein Slogan für uns. NEW YORKER macht Mode für echte Momente. Wir suchen Mitarbeiter mit Leidenschaft, Mut zu Innovationen und Spass an Kreativität, die uns mit Ihrer Persönlichkeit und Begeisterung vorantreiben und ständig aufs Neue beflügeln. Unkompliziert, inspirierend und immer bereit, in neue Welten einzutauchen und jeden Moment zu leben. Du suchst einen Einstieg in einem attraktiven und dynamischen Unternehmen, indem du jeden Tag etwas bewirken kannst? Dann starte jetzt deine Karriere in einer der schönsten Branchen der Welt! Unsere Stores sind das Aushängeschild von NEW YORKER. Hier sind wir nah an unseren Kunden und begeistern Sie für unsere Marke. Mit Leidenschaft für Mode, Trendgespür und ausgeprägter Serviceorientierung schaffen wir ein perfektes Einkaufserlebnis. Unsere 23.000 Vertriebsmitarbeiter in über 1.150 Filialen organisieren zudem den operativen Geschäftsablauf und sind massgeblich für die Steuerung des Unternehmenserfolgs verantwortlich. DAS IST DER JOB\n• Deine Präsenz in der Filiale sorgt für ein positives Einkaufserlebnis für unsere Kunden*\n• Du unterstützt dein Filialteam im Visual Merchandising; deine Kreativität zeigt unseren Kunden* neue Styles und trägt zu einer positiven Umsatzentwicklung bei\n• Mit deinem Einsatzwillen inspirierst du deine Kollegen* in der Filiale\n• Dein freundliches Auftreten an der Kasse lässt unsere Kunden* zu Stammkunden* werden DAS ÜBERZEUGT UNS\n• Du bringst idealerweise eine abgeschlossene Berufsausbildung mit\n• Erste Erfahrung in der Modebranche – ist von Vorteil, aber kein muss\n• Das Wohl unserer Kunden* liegt dir am Herzen\n• Du bist ein Teamplayer*, der mit viel Engagement zusammen mit deinen Kollegen* die Fläche rocken will\n• Flexibilität und Kommunikationsstärke zeichnen dich aus\n• Du hast Spass an Mode und identifizierst dich mit NEW YORKER DAS SPRICHT FÜR UNS\n• Sehr erfolgreiches, inhabergeführtes Familienunternehmen\n• Viele Entwicklungsperspektiven und Karrierechancen\n• Umfassende Einarbeitung und interne Schulungen\n• Attraktives Prämiensystem\n• 25 Tage Ferien\n• 30 % Personalrabatt auf unsere neueste Fashion\n• Corporate Benefits\n• 13. Monatslohn *Dein Geschlecht spielt für uns keine Rolle – Hauptsache, du passt zu uns! Aus Gründen der leichteren Lesbarkeit verwenden wir bei personenbezogenen Begriffen im Text die männliche Form. Aber NEW YORKER ist offen für alle Menschen, die zu unserem Unternehmenserfolg beitragen möchten. SO SIND WIR ERREICHBAR Haben wir dein Interesse geweckt? Dann freuen wir uns auf deine Online-Bewerbung.\n\nDAS IST DER JOB\n• Deine Präsenz in der Filiale sorgt für ein positives Einkaufserlebnis für unsere Kunden*\n• Du unterstützt dein Filialteam im Visual Merchandising; deine Kreativität zeigt unseren Kunden* neue Styles und trägt zu einer positiven Umsatzentwicklung bei\n• Mit deinem Einsatzwillen inspirierst du deine Kollegen* in der Filiale\n• Dein freundliches Auftreten an der Kasse lässt unsere Kunden* zu Stammkunden* werden\n\nDAS ÜBERZEUGT UNS\n• Du bringst idealerweise eine abgeschlossene Berufsausbildung mit\n• Erste Erfahrung in der Modebranche – ist von Vorteil, aber kein muss\n• Das Wohl unserer Kunden* liegt dir am Herzen\n• Du bist ein Teamplayer*, der mit viel Engagement zusammen mit deinen Kollegen* die Fläche rocken will\n• Flexibilität und Kommunikationsstärke zeichnen dich aus\n• Du hast Spass an Mode und identifizierst dich mit NEW YORKER\n\nDAS SPRICHT FÜR UNS\n• Sehr erfolgreiches, inhabergeführtes Familienunternehmen\n• Viele Entwicklungsperspektiven und Karrierechancen\n• Umfassende Einarbeitung und interne Schulungen\n• Attraktives Prämiensystem\n• 25 Tage Ferien\n• 30 % Personalrabatt auf unsere neueste Fashion\n• Corporate Benefits\n• 13. Monatslohn *Dein Geschlecht spielt für uns keine Rolle – Hauptsache, du passt zu uns! Aus Gründen der leichteren Lesbarkeit verwenden wir bei personenbezogenen Begriffen im Text die männliche Form. Aber NEW YORKER ist offen für alle Menschen, die zu unserem Unternehmenserfolg beitragen möchten.\n\nBereich: Vertrieb",
       "descriptionByLocale": {
-        "de": "DAS SIND WIR „Dress for the moment.“ ist mehr als nur ein Slogan für uns. NEW YORKER macht Mode für echte Momente. Wir suchen Mitarbeiter mit Leidenschaft, Mut zu Innovationen und Spass an Kreativität, die uns mit Ihrer Persönlichkeit und Begeisterung vorantreiben und ständig aufs Neue beflügeln. Unkompliziert, inspirierend und immer bereit, in neue Welten einzutauchen und jeden Moment zu leben. Du suchst einen Einstieg in einem attraktiven und dynamischen Unternehmen, indem du jeden Tag etwas bewirken kannst? Dann starte jetzt deine Karriere in einer der schönsten Branchen der Welt! Unsere Stores sind das Aushängeschild von NEW YORKER. Hier sind wir nah an unseren Kunden und begeistern Sie für unsere Marke. Mit Leidenschaft für Mode, Trendgespür und ausgeprägter Serviceorientierung schaffen wir ein perfektes Einkaufserlebnis. Unsere 23.000 Vertriebsmitarbeiter in über 1.150 Filialen organisieren zudem den operativen Geschäftsablauf und sind massgeblich für die Steuerung des Unternehmenserfolgs verantwortlich. DAS IST DER JOB\n• Deine Präsenz in der Filiale sorgt für ein positives Einkaufserlebnis für unsere Kunden*\n• Du unterstützt dein Filialteam im Visual Merchandising; deine Kreativität zeigt unseren Kunden* neue Styles und trägt zu einer positiven Umsatzentwicklung bei\n• Mit deinem Einsatzwillen inspirierst du deine Kollegen* in der Filiale\n• Dein freundliches Auftreten an der Kasse lässt unsere Kunden* zu Stammkunden* werden DAS ÜBERZEUGT UNS\n• Du bringst idealerweise eine abgeschlossene Berufsausbildung mit\n• Erste Erfahrung in der Modebranche – ist von Vorteil, aber kein muss\n• Das Wohl unserer Kunden* liegt dir am Herzen\n• Du bist ein Teamplayer*, der mit viel Engagement zusammen mit deinen Kollegen* die Fläche rocken will\n• Flexibilität und Kommunikationsstärke zeichnen dich aus\n• Du hast Spass an Mode und identifizierst dich mit NEW YORKER DAS SPRICHT FÜR UNS\n• Sehr erfolgreiches, inhabergeführtes Familienunternehmen\n• Viele Entwicklungsperspektiven und Karrierechancen\n• Umfassende Einarbeitung und interne Schulungen\n• Attraktives Prämiensystem\n• 25 Tage Ferien\n• 30 % Personalrabatt auf unsere neueste Fashion\n• Corporate Benefits\n• 13. Monatslohn *Dein Geschlecht spielt für uns keine Rolle – Hauptsache, du passt zu uns! Aus Gründen der leichteren Lesbarkeit verwenden wir bei personenbezogenen Begriffen im Text die männliche Form. Aber NEW YORKER ist offen für alle Menschen, die zu unserem Unternehmenserfolg beitragen möchten. SO SIND WIR ERREICHBAR Haben wir dein Interesse geweckt? Dann freuen wir uns auf deine Online-Bewerbung.\n\nDAS IST DER JOB\n• Deine Präsenz in der Filiale sorgt für ein positives Einkaufserlebnis für unsere Kunden*\n• Du unterstützt dein Filialteam im Visual Merchandising; deine Kreativität zeigt unseren Kunden* neue Styles und trägt zu einer positiven Umsatzentwicklung bei\n• Mit deinem Einsatzwillen inspirierst du deine Kollegen* in der Filiale\n• Dein freundliches Auftreten an der Kasse lässt unsere Kunden* zu Stammkunden* werden\n\nDAS ÜBERZEUGT UNS\n• Du bringst idealerweise eine abgeschlossene Berufsausbildung mit\n• Erste Erfahrung in der Modebranche – ist von Vorteil, aber kein muss\n• Das Wohl unserer Kunden* liegt dir am Herzen\n• Du bist ein Teamplayer*, der mit viel Engagement zusammen mit deinen Kollegen* die Fläche rocken will\n• Flexibilität und Kommunikationsstärke zeichnen dich aus\n• Du hast Spass an Mode und identifizierst dich mit NEW YORKER\n\nDAS SPRICHT FÜR UNS\n• Sehr erfolgreiches, inhabergeführtes Familienunternehmen\n• Viele Entwicklungsperspektiven und Karrierechancen\n• Umfassende Einarbeitung und interne Schulungen\n• Attraktives Prämiensystem\n• 25 Tage Ferien\n• 30 % Personalrabatt auf unsere neueste Fashion\n• Corporate Benefits\n• 13. Monatslohn *Dein Geschlecht spielt für uns keine Rolle – Hauptsache, du passt zu uns! Aus Gründen der leichteren Lesbarkeit verwenden wir bei personenbezogenen Begriffen im Text die männliche Form. Aber NEW YORKER ist offen für alle Menschen, die zu unserem Unternehmenserfolg beitragen möchten.\n\nBereich: Vertrieb",
         "it": "Che siamo “Dress per il momento.” è più di un semplice slogan per noi. NEW YORKER fa moda per momenti reali. Cerchiamo dipendenti con passione, il coraggio di innovare e il piacere della creatività, che ci spingono avanti con la loro personalità ed entusiasmo e ci ispirano costantemente di nuovo. Uncomplicato, ispiratore e sempre pronto a immergersi in nuovi mondi e vivere ogni momento. Stai cercando un ingresso in una società attraente e dinamica, potendo fare la differenza ogni giorno? Allora inizia la tua carriera in una delle industrie più belle del mondo! I nostri negozi sono il fiore all'occhiello di New York. Qui siamo vicini ai nostri clienti e ti ispirano per il nostro marchio. Con una passione per la moda, un senso di tendenza e un forte orientamento al servizio, creiamo una perfetta esperienza di shopping. I nostri 23.000 venditori in oltre 1.400 negozi organizzano anche il processo operativo e sono responsabili della gestione del successo dell’azienda. Questo è il lavoro\n• La vostra presenza nel negozio assicura un'esperienza di shopping positiva per i nostri clienti *\n• Sostieni il tuo team di branch in merchandising visivo; la tua creatività mostra i nostri clienti* nuovi stili e contribuisce ad uno sviluppo positivo delle vendite\n• Con il vostro impegno ispirate i vostri colleghi* nel negozio\n• Il vostro aspetto amichevole al checkout permette ai nostri clienti* di diventare clienti abituali* CHE CONVINCA\n• L'obiettivo è quello di portare a termine una formazione professionale\n• La prima esperienza nel settore della moda – è un vantaggio, ma non un must\n• Il benessere dei nostri clienti* è importante per voi\n• Sei un giocatore di squadra* che vuole ronzare la superficie con un sacco di impegno insieme ai tuoi colleghi*\n• Flessibilità e forza di comunicazione vi separano\n• Vi divertite nella moda e identificatevi con NEW YORKER THE SPEECH FOR US\n• Molto successo, proprietario-gestito affari di famiglia\n• Molte prospettive di sviluppo e opportunità di carriera\n• Formazione completa e formazione interna\n• Sistema premium attraente\n• 25 giorni di vacanza\n• 30% di sconto sulla nostra ultima moda\n• Prestazioni aziendali\n• 13. Il vostro genere non importa a noi – la cosa principale è che ci si adatta! Per motivi di più facile leggibilità, utilizziamo il modulo maschile per i termini personali nel testo. Ma NEW YORKER è aperto a tutte le persone che vogliono contribuire al nostro successo aziendale. Quindi siamo raggiungibili Abbiamo suscitato il vostro interesse? Allora non vediamo l'ora della vostra applicazione online.\n\nQuesto è il lavoro\n• La vostra presenza nel negozio assicura un'esperienza di shopping positiva per i nostri clienti *\n• Sostieni il tuo team di branch in merchandising visivo; la tua creatività mostra i nostri clienti* nuovi stili e contribuisce ad uno sviluppo positivo delle vendite\n• Con il vostro impegno ispirate i vostri colleghi* nel negozio\n• Il vostro aspetto amichevole al checkout rende i nostri clienti* clienti regolari*\n\nChe ci CONSULTI\n• L'obiettivo è quello di portare a termine una formazione professionale\n• La prima esperienza nel settore della moda – è un vantaggio, ma non un must\n• Il benessere dei nostri clienti* è importante per voi\n• Sei un giocatore di squadra* che vuole ronzare la superficie con un sacco di impegno insieme ai tuoi colleghi*\n• Flessibilità e forza di comunicazione vi separano\n• Ti piace la moda e ti identifichi con NEW YORKER\n\nIl discorso per noi\n• Molto successo, proprietario-gestito affari di famiglia\n• Molte prospettive di sviluppo e opportunità di carriera\n• Formazione completa e formazione interna\n• Sistema premium attraente\n• 25 giorni di vacanza\n• 30% di sconto sulla nostra ultima moda\n• Prestazioni aziendali\n• 13. Il vostro genere non importa a noi – la cosa principale è che ci si adatta! Per motivi di più facile leggibilità, utilizziamo il modulo maschile per i termini personali nel testo. Ma NEW YORKER è aperto a tutte le persone che vogliono contribuire al nostro successo aziendale.\n\nArea: Distribuzione",
         "en": "THAT WE ARE “Dress for the moment.” is more than just a slogan for us. NEW YORKER makes fashion for real moments. We are looking for employees with passion, the courage to innovate and the pleasure of creativity, who drive us forward with their personality and enthusiasm and constantly inspire us anew. Uncomplicated, inspiring and always ready to dive into new worlds and live every moment. Are you looking for an entry into an attractive and dynamic company by being able to make a difference every day? Then start your career in one of the most beautiful industries in the world! Our stores are the flagship of New York. Here we are close to our customers and inspire you for our brand. With a passion for fashion, a sense of trend and a strong service orientation, we create a perfect shopping experience. Our 23,000 salespeople in over 1,150 stores also organize the operational business process and are responsible for managing the company’s success. This is the job\n• Your presence in the store ensures a positive shopping experience for our customers *\n• You support your branch team in visual merchandising; your creativity shows our customers* new styles and contributes to a positive sales development\n• With your commitment you inspire your colleagues* in the store\n• Your friendly appearance at the checkout allows our customers* to become regular customers* THAT CONVINCES US\n• You ideally bring a completed vocational training\n• First experience in the fashion industry – is an advantage, but not a must\n• The well-being of our customers* is important to you\n• You are a team player* who wants to rock the surface with a lot of commitment together with your colleagues*\n• Flexibility and communication strength set you apart\n• You have fun in fashion and identify with NEW YORKER THE SPEECH FOR US\n• Very successful, owner-managed family business\n• Many development prospects and career opportunities\n• Comprehensive training and internal training\n• Attractive premium system\n• 25 days holiday\n• 30% discount on our latest fashion\n• Corporate benefits\n• 13. Your gender does not matter to us – the main thing is that you fit us! For reasons of easier readability, we use the masculine form for personal terms in the text. But NEW YORKER is open to all people who want to contribute to our corporate success. So we are reachable Have we aroused your interest? Then we look forward to your online application.\n\nThis is the job\n• Your presence in the store ensures a positive shopping experience for our customers *\n• You support your branch team in visual merchandising; your creativity shows our customers* new styles and contributes to a positive sales development\n• With your commitment you inspire your colleagues* in the store\n• Your friendly appearance at the checkout makes our customers* regular customers*\n\nTHAT CONSULTS US\n• You ideally bring a completed vocational training\n• First experience in the fashion industry – is an advantage, but not a must\n• The well-being of our customers* is important to you\n• You are a team player* who wants to rock the surface with a lot of commitment together with your colleagues*\n• Flexibility and communication strength set you apart\n• You enjoy fashion and identify with NEW YORKER\n\nThe Speech for Us\n• Very successful, owner-managed family business\n• Many development prospects and career opportunities\n• Comprehensive training and internal training\n• Attractive premium system\n• 25 days holiday\n• 30% discount on our latest fashion\n• Corporate benefits\n• 13. Your gender does not matter to us – the main thing is that you fit us! For reasons of easier readability, we use the masculine form for personal terms in the text. But NEW YORKER is open to all people who want to contribute to our corporate success.\n\nArea: Distribution",
+        "de": "DAS SIND WIR „Dress for the moment.“ ist mehr als nur ein Slogan für uns. NEW YORKER macht Mode für echte Momente. Wir suchen Mitarbeiter mit Leidenschaft, Mut zu Innovationen und Spass an Kreativität, die uns mit Ihrer Persönlichkeit und Begeisterung vorantreiben und ständig aufs Neue beflügeln. Unkompliziert, inspirierend und immer bereit, in neue Welten einzutauchen und jeden Moment zu leben. Du suchst einen Einstieg in einem attraktiven und dynamischen Unternehmen, indem du jeden Tag etwas bewirken kannst? Dann starte jetzt deine Karriere in einer der schönsten Branchen der Welt! Unsere Stores sind das Aushängeschild von NEW YORKER. Hier sind wir nah an unseren Kunden und begeistern Sie für unsere Marke. Mit Leidenschaft für Mode, Trendgespür und ausgeprägter Serviceorientierung schaffen wir ein perfektes Einkaufserlebnis. Unsere 23.000 Vertriebsmitarbeiter in über 1.150 Filialen organisieren zudem den operativen Geschäftsablauf und sind massgeblich für die Steuerung des Unternehmenserfolgs verantwortlich. DAS IST DER JOB\n• Deine Präsenz in der Filiale sorgt für ein positives Einkaufserlebnis für unsere Kunden*\n• Du unterstützt dein Filialteam im Visual Merchandising; deine Kreativität zeigt unseren Kunden* neue Styles und trägt zu einer positiven Umsatzentwicklung bei\n• Mit deinem Einsatzwillen inspirierst du deine Kollegen* in der Filiale\n• Dein freundliches Auftreten an der Kasse lässt unsere Kunden* zu Stammkunden* werden DAS ÜBERZEUGT UNS\n• Du bringst idealerweise eine abgeschlossene Berufsausbildung mit\n• Erste Erfahrung in der Modebranche – ist von Vorteil, aber kein muss\n• Das Wohl unserer Kunden* liegt dir am Herzen\n• Du bist ein Teamplayer*, der mit viel Engagement zusammen mit deinen Kollegen* die Fläche rocken will\n• Flexibilität und Kommunikationsstärke zeichnen dich aus\n• Du hast Spass an Mode und identifizierst dich mit NEW YORKER DAS SPRICHT FÜR UNS\n• Sehr erfolgreiches, inhabergeführtes Familienunternehmen\n• Viele Entwicklungsperspektiven und Karrierechancen\n• Umfassende Einarbeitung und interne Schulungen\n• Attraktives Prämiensystem\n• 25 Tage Ferien\n• 30 % Personalrabatt auf unsere neueste Fashion\n• Corporate Benefits\n• 13. Monatslohn *Dein Geschlecht spielt für uns keine Rolle – Hauptsache, du passt zu uns! Aus Gründen der leichteren Lesbarkeit verwenden wir bei personenbezogenen Begriffen im Text die männliche Form. Aber NEW YORKER ist offen für alle Menschen, die zu unserem Unternehmenserfolg beitragen möchten. SO SIND WIR ERREICHBAR Haben wir dein Interesse geweckt? Dann freuen wir uns auf deine Online-Bewerbung.\n\nDAS IST DER JOB\n• Deine Präsenz in der Filiale sorgt für ein positives Einkaufserlebnis für unsere Kunden*\n• Du unterstützt dein Filialteam im Visual Merchandising; deine Kreativität zeigt unseren Kunden* neue Styles und trägt zu einer positiven Umsatzentwicklung bei\n• Mit deinem Einsatzwillen inspirierst du deine Kollegen* in der Filiale\n• Dein freundliches Auftreten an der Kasse lässt unsere Kunden* zu Stammkunden* werden\n\nDAS ÜBERZEUGT UNS\n• Du bringst idealerweise eine abgeschlossene Berufsausbildung mit\n• Erste Erfahrung in der Modebranche – ist von Vorteil, aber kein muss\n• Das Wohl unserer Kunden* liegt dir am Herzen\n• Du bist ein Teamplayer*, der mit viel Engagement zusammen mit deinen Kollegen* die Fläche rocken will\n• Flexibilität und Kommunikationsstärke zeichnen dich aus\n• Du hast Spass an Mode und identifizierst dich mit NEW YORKER\n\nDAS SPRICHT FÜR UNS\n• Sehr erfolgreiches, inhabergeführtes Familienunternehmen\n• Viele Entwicklungsperspektiven und Karrierechancen\n• Umfassende Einarbeitung und interne Schulungen\n• Attraktives Prämiensystem\n• 25 Tage Ferien\n• 30 % Personalrabatt auf unsere neueste Fashion\n• Corporate Benefits\n• 13. Monatslohn *Dein Geschlecht spielt für uns keine Rolle – Hauptsache, du passt zu uns! Aus Gründen der leichteren Lesbarkeit verwenden wir bei personenbezogenen Begriffen im Text die männliche Form. Aber NEW YORKER ist offen für alle Menschen, die zu unserem Unternehmenserfolg beitragen möchten.\n\nBereich: Vertrieb",
         "fr": "QUE NOUS ÊTES --Dress pour le moment.-- est plus qu'un simple slogan pour nous. NEW YORKER fait de la mode pour de vrais moments. Nous sommes à la recherche d'employés passionnés, courageux d'innover et du plaisir de la créativité, qui nous font avancer avec leur personnalité et leur enthousiasme et nous inspirent constamment à nouveau. Compliqué, inspirant et toujours prêt à plonger dans de nouveaux mondes et vivre chaque instant. Cherchez-vous une entrée dans une entreprise attrayante et dynamique en étant capable de faire une différence chaque jour? Commencez ensuite votre carrière dans l'une des plus belles industries du monde ! Nos magasins sont le fleuron de New York. Ici, nous sommes proches de nos clients et vous inspirons pour notre marque. Avec une passion pour la mode, un sens de la tendance et une forte orientation de service, nous créons une expérience d'achat parfaite. Nos 23 000 vendeurs dans plus de 1 150 magasins organisent également le processus opérationnel et sont responsables de la gestion du succès de l'entreprise. C'est le boulot.\n• Votre présence dans le magasin assure une expérience d'achat positive pour nos clients *\n• Vous soutenez votre équipe de branche dans le merchandising visuel ; votre créativité montre à nos clients* de nouveaux styles et contribue à un développement positif des ventes\n• Avec votre engagement, vous inspirez vos collègues* dans le magasin\n• Votre apparence amicale à la caisse permet à nos clients* de devenir des clients réguliers* Qui nous convainc\n• Vous apportez idéalement une formation professionnelle complète\n• Première expérience dans l'industrie de la mode – est un avantage, mais pas un must\n• Le bien-être de nos clients* est important pour vous\n• Vous êtes un joueur d'équipe* qui veut faire du rock avec beaucoup d'engagement avec vos collègues*\n• La flexibilité et la force de communication vous distinguent\n• Vous vous amusez à la mode et vous identifiez avec NEW YORKER LE DISCOURS POUR NOUS\n• Très réussie, entreprise familiale gérée par le propriétaire\n• Nombreuses perspectives de développement et perspectives de carrière\n• Formation complète et interne\n• Système de primes attractives\n• 25 jours de vacances\n• 30% de réduction sur notre dernière mode\n• Avantages pour les entreprises\n• 13. Votre sexe n'a pas d'importance pour nous – la principale chose est que vous nous correspondez! Pour des raisons de lisibilité plus facile, nous utilisons le formulaire masculin pour les termes personnels dans le texte. Mais NEW YORKER est ouvert à tous ceux qui veulent contribuer au succès de notre entreprise. Alors, nous sommes accessibles Nous avons suscité votre intérêt ? Ensuite, nous attendons avec impatience votre demande en ligne.\n\nC'est le boulot.\n• Votre présence dans le magasin assure une expérience d'achat positive pour nos clients *\n• Vous soutenez votre équipe de branche dans le merchandising visuel ; votre créativité montre à nos clients* de nouveaux styles et contribue à un développement positif des ventes\n• Avec votre engagement, vous inspirez vos collègues* dans le magasin\n• Votre apparence amicale à la caisse fait de nos clients* des clients réguliers*\n\nQui nous consulte\n• Vous apportez idéalement une formation professionnelle complète\n• Première expérience dans l'industrie de la mode – est un avantage, mais pas un must\n• Le bien-être de nos clients* est important pour vous\n• Vous êtes un joueur d'équipe* qui veut faire du rock avec beaucoup d'engagement avec vos collègues*\n• La flexibilité et la force de communication vous distinguent\n• Vous aimez la mode et vous identifier avec NEW YORKER\n\nLe discours pour nous\n• Très réussie, entreprise familiale gérée par le propriétaire\n• Nombreuses perspectives de développement et perspectives de carrière\n• Formation complète et interne\n• Système de primes attractives\n• 25 jours de vacances\n• 30% de réduction sur notre dernière mode\n• Avantages pour les entreprises\n• 13. Votre sexe n'a pas d'importance pour nous – la principale chose est que vous nous correspondez! Pour des raisons de lisibilité plus facile, nous utilisons le formulaire masculin pour les termes personnels dans le texte. Mais NEW YORKER est ouvert à tous ceux qui veulent contribuer au succès de notre entreprise.\n\nDomaine: Distribution"
       },
       "location": "Urtenen-Schönbühl",
@@ -1145,7 +1141,7 @@
       "url": "https://jobs.newyorker.de/karriere-schweiz/MITARBEITER-MWD-IM-VERKAUF-40-de-j28751.html",
       "source": "New Yorker Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:15.914Z",
+      "crawledAt": "2026-12-31T10:49:26.813Z",
       "addressLocality": "Urtenen-Schönbühl",
       "addressRegion": "BE",
       "streetAddress": "EKZ Shoppyland, Industriestrasse 10",
@@ -1163,10 +1159,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://jobs.newyorker.de/karriere-schweiz/MITARBEITER-MWD-IM-VERKAUF-40-de-j28751.html",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
-      "experienceLevel": "junior",
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "collaboratore-trice-m-w-d-im-vendita-40-new-yorker-urtenen-schonbuhl",
+        "mitarbeiter-m-w-d-im-verkauf-40-new-yorker-urtenen-schonbuhl"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-m-w-d-im-verkauf-40-new-yorker-urtenen-schonbuhl",
@@ -1176,18 +1173,16 @@
           "collaboratore-trice-m-w-d-im-vendita-40-new-yorker-urtenen-schonbuhl",
           "mitarbeiter-m-w-d-im-verkauf-40-new-yorker-urtenen-schonbuhl"
         ],
+        "de": [
+          "collaboratore-trice-m-w-d-im-vendita-40-new-yorker-urtenen-schonbuhl"
+        ],
         "fr": [
           "collaboratore-trice-m-w-d-im-vendita-40-new-yorker-urtenen-schonbuhl",
           "mitarbeiter-m-w-d-im-verkauf-40-new-yorker-urtenen-schonbuhl"
-        ],
-        "de": [
-          "collaboratore-trice-m-w-d-im-vendita-40-new-yorker-urtenen-schonbuhl"
         ]
       },
-      "previousSlugs": [
-        "collaboratore-trice-m-w-d-im-vendita-40-new-yorker-urtenen-schonbuhl",
-        "mitarbeiter-m-w-d-im-verkauf-40-new-yorker-urtenen-schonbuhl"
-      ],
+      "firstSeenAt": "2026-12-30T22:59:15.914Z",
+      "experienceLevel": "junior",
       "salaryMin": 28200,
       "salaryMax": 42200,
       "salarySource": "estimated",
@@ -1202,17 +1197,16 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-30T22:59:15.914Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T22:59:15.914Z"
+      "validThrough": "2027-03-30T10:49:26.813Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "new-yorker-28762",
       "slug": "addetto-a-di-supporto-m-f-d-alle-vendite-new-yorker-biel",
       "slugByLocale": {
-        "de": "aushilfe-m-w-d-im-verkauf-new-yorker-biel",
         "it": "addetto-a-di-supporto-m-f-d-alle-vendite-new-yorker-biel",
         "en": "aushilfe-m-w-d-im-verkauf-new-yorker-biel",
+        "de": "aushilfe-m-w-d-im-verkauf-new-yorker-biel",
         "fr": "aushilfe-m-w-d-im-verkauf-new-yorker-biel"
       },
       "company": "New Yorker",
@@ -1237,7 +1231,7 @@
       "url": "https://jobs.newyorker.de/karriere-schweiz/AUSHILFE-MWD-IM-VERKAUF-de-j28762.html",
       "source": "New Yorker Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:15.338Z",
+      "crawledAt": "2026-12-31T10:49:26.214Z",
       "addressLocality": "Biel",
       "addressRegion": "BE",
       "streetAddress": "Bahnhofstrasse 54",
@@ -1256,15 +1250,16 @@
       "applyUrl": "https://jobs.newyorker.de/karriere-schweiz/AUSHILFE-MWD-IM-VERKAUF-de-j28762.html",
       "requirements": [],
       "requirementsByLocale": {},
-      "experienceLevel": "junior",
+      "previousSlugs": [
+        "aushilfe-m-w-d-im-verkauf-new-yorker-biel"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "aushilfe-m-w-d-im-verkauf-new-yorker-biel"
         ]
       },
-      "previousSlugs": [
-        "aushilfe-m-w-d-im-verkauf-new-yorker-biel"
-      ],
+      "firstSeenAt": "2026-11-21T21:51:11.084Z",
+      "experienceLevel": "junior",
       "salaryMin": 70500,
       "salaryMax": 105500,
       "salarySource": "estimated",
@@ -1279,17 +1274,16 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-30T22:59:15.338Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-21T21:51:11.084Z"
+      "validThrough": "2027-03-30T10:49:26.214Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "new-yorker-28761",
       "slug": "aushilfe-m-w-d-im-vendita-new-yorker-bern",
       "slugByLocale": {
-        "de": "aushilfe-m-w-d-im-verkauf-new-yorker-bern",
         "it": "aushilfe-m-w-d-im-vendita-new-yorker-bern",
         "en": "temporary-sales-assistant-m-f-d-new-yorker-bern",
+        "de": "aushilfe-m-w-d-im-verkauf-new-yorker-bern",
         "fr": "auxiliaire-h-f-d-dans-la-vente-new-yorker-bern-0c413a"
       },
       "company": "New Yorker",
@@ -1297,16 +1291,16 @@
       "companyDomain": "newyorker.de",
       "title": "AUSHILFE (M/W/D) IM VERKAUF",
       "titleByLocale": {
-        "de": "AUSHILFE (M/W/D) IM VERKAUF",
         "it": "PERSONALE AUSILIARIO (M/F/D) NELLE VENDITE",
         "en": "TEMPORARY SALES ASSISTANT (M/F/D)",
+        "de": "AUSHILFE (M/W/D) IM VERKAUF",
         "fr": "AUXILIAIRE (H/F/D) DANS LA VENTE"
       },
       "description": "DAS SIND WIR „Dress for the moment.“ ist mehr als nur ein Slogan für uns. NEW YORKER macht Mode für echte Momente. Wir suchen Mitarbeiter mit Leidenschaft, Mut zu Innovationen und Spass an Kreativität, die uns mit Ihrer Persönlichkeit und Begeisterung vorantreiben und ständig aufs Neue beflügeln. Unkompliziert, inspirierend und immer bereit, in neue Welten einzutauchen und jeden Moment zu leben. Du suchst einen Einstieg in einem attraktiven und dynamischen Unternehmen, indem du jeden Tag etwas bewirken kannst? Dann starte jetzt deine Karriere in einer der schönsten Branchen der Welt! Unsere Stores sind das Aushängeschild von NEW YORKER. Hier sind wir nah an unseren Kunden und begeistern Sie für unsere Marke. Mit Leidenschaft für Mode, Trendgespür und ausgeprägter Serviceorientierung schaffen wir ein perfektes Einkaufserlebnis. Unsere 23.000 Vertriebsmitarbeiter in über 1.150 Filialen organisieren zudem den operativen Geschäftsablauf und sind massgeblich für die Steuerung des Unternehmenserfolgs verantwortlich DAS IST DER JOB\n• Deine Präsenz in der Filiale sorgt für ein positives Einkaufserlebnis für unsere Kunden*\n• Du unterstützt dein Filialteam im Visual Merchandising; deine Kreativität zeigt unseren Kunden* neue Styles und trägt zu einer positiven Umsatzentwicklung bei\n• Mit deinem Einsatzwillen inspirierst du deine Kollegen* in der Filiale\n• Dein freundliches Auftreten an der Kasse lässt unsere Kunden* zu Stammkunden* werden DAS ÜBERZEUGT UNS\n• Das Wohl unserer Kunden* liegt dir am Herzen\n• Du bist ein Teamplayer*, der mit viel Engagement zusammen mit deinen Kollegen* die Fläche rocken will\n• Flexibilität und Kommunikationsstärke zeichnen dich aus\n• Du hast Spass an Mode und identifizierst dich mit NEW YORKER DAS SPRICHT FÜR UNS\n• Sehr erfolgreiches, inhabergeführtes Familienunternehmen\n• Viele Entwicklungsperspektiven und Karrierechancen\n• Umfassende Einarbeitung und interne Schulungen\n• 30 % Personalrabatt auf unsere neueste Fashion\n• Corporate Benefits *Dein Geschlecht spielt für uns keine Rolle – Hauptsache, du passt zu uns! Aus Gründen der leichteren Lesbarkeit verwenden wir bei personenbezogenen Begriffen im Text die männliche Form. Aber NEW YORKER ist offen für alle Menschen, die zu unserem Unternehmenserfolg beitragen möchten. SO SIND WIR ERREICHBAR Haben wir dein Interesse geweckt? Dann freuen wir uns auf deine Online-Bewerbung.\n\nDAS IST DER JOB\n• Deine Präsenz in der Filiale sorgt für ein positives Einkaufserlebnis für unsere Kunden*\n• Du unterstützt dein Filialteam im Visual Merchandising; deine Kreativität zeigt unseren Kunden* neue Styles und trägt zu einer positiven Umsatzentwicklung bei\n• Mit deinem Einsatzwillen inspirierst du deine Kollegen* in der Filiale\n• Dein freundliches Auftreten an der Kasse lässt unsere Kunden* zu Stammkunden* werden\n\nDAS ÜBERZEUGT UNS\n• Das Wohl unserer Kunden* liegt dir am Herzen\n• Du bist ein Teamplayer*, der mit viel Engagement zusammen mit deinen Kollegen* die Fläche rocken will\n• Flexibilität und Kommunikationsstärke zeichnen dich aus\n• Du hast Spass an Mode und identifizierst dich mit NEW YORKER\n\nDAS SPRICHT FÜR UNS\n• Sehr erfolgreiches, inhabergeführtes Familienunternehmen\n• Viele Entwicklungsperspektiven und Karrierechancen\n• Umfassende Einarbeitung und interne Schulungen\n• 30 % Personalrabatt auf unsere neueste Fashion\n• Corporate Benefits *Dein Geschlecht spielt für uns keine Rolle – Hauptsache, du passt zu uns! Aus Gründen der leichteren Lesbarkeit verwenden wir bei personenbezogenen Begriffen im Text die männliche Form. Aber NEW YORKER ist offen für alle Menschen, die zu unserem Unternehmenserfolg beitragen möchten.\n\nBereich: Vertrieb",
       "descriptionByLocale": {
-        "de": "DAS SIND WIR „Dress for the moment.“ ist mehr als nur ein Slogan für uns. NEW YORKER macht Mode für echte Momente. Wir suchen Mitarbeiter mit Leidenschaft, Mut zu Innovationen und Spass an Kreativität, die uns mit Ihrer Persönlichkeit und Begeisterung vorantreiben und ständig aufs Neue beflügeln. Unkompliziert, inspirierend und immer bereit, in neue Welten einzutauchen und jeden Moment zu leben. Du suchst einen Einstieg in einem attraktiven und dynamischen Unternehmen, indem du jeden Tag etwas bewirken kannst? Dann starte jetzt deine Karriere in einer der schönsten Branchen der Welt! Unsere Stores sind das Aushängeschild von NEW YORKER. Hier sind wir nah an unseren Kunden und begeistern Sie für unsere Marke. Mit Leidenschaft für Mode, Trendgespür und ausgeprägter Serviceorientierung schaffen wir ein perfektes Einkaufserlebnis. Unsere 23.000 Vertriebsmitarbeiter in über 1.150 Filialen organisieren zudem den operativen Geschäftsablauf und sind massgeblich für die Steuerung des Unternehmenserfolgs verantwortlich DAS IST DER JOB\n• Deine Präsenz in der Filiale sorgt für ein positives Einkaufserlebnis für unsere Kunden*\n• Du unterstützt dein Filialteam im Visual Merchandising; deine Kreativität zeigt unseren Kunden* neue Styles und trägt zu einer positiven Umsatzentwicklung bei\n• Mit deinem Einsatzwillen inspirierst du deine Kollegen* in der Filiale\n• Dein freundliches Auftreten an der Kasse lässt unsere Kunden* zu Stammkunden* werden DAS ÜBERZEUGT UNS\n• Das Wohl unserer Kunden* liegt dir am Herzen\n• Du bist ein Teamplayer*, der mit viel Engagement zusammen mit deinen Kollegen* die Fläche rocken will\n• Flexibilität und Kommunikationsstärke zeichnen dich aus\n• Du hast Spass an Mode und identifizierst dich mit NEW YORKER DAS SPRICHT FÜR UNS\n• Sehr erfolgreiches, inhabergeführtes Familienunternehmen\n• Viele Entwicklungsperspektiven und Karrierechancen\n• Umfassende Einarbeitung und interne Schulungen\n• 30 % Personalrabatt auf unsere neueste Fashion\n• Corporate Benefits *Dein Geschlecht spielt für uns keine Rolle – Hauptsache, du passt zu uns! Aus Gründen der leichteren Lesbarkeit verwenden wir bei personenbezogenen Begriffen im Text die männliche Form. Aber NEW YORKER ist offen für alle Menschen, die zu unserem Unternehmenserfolg beitragen möchten. SO SIND WIR ERREICHBAR Haben wir dein Interesse geweckt? Dann freuen wir uns auf deine Online-Bewerbung.\n\nDAS IST DER JOB\n• Deine Präsenz in der Filiale sorgt für ein positives Einkaufserlebnis für unsere Kunden*\n• Du unterstützt dein Filialteam im Visual Merchandising; deine Kreativität zeigt unseren Kunden* neue Styles und trägt zu einer positiven Umsatzentwicklung bei\n• Mit deinem Einsatzwillen inspirierst du deine Kollegen* in der Filiale\n• Dein freundliches Auftreten an der Kasse lässt unsere Kunden* zu Stammkunden* werden\n\nDAS ÜBERZEUGT UNS\n• Das Wohl unserer Kunden* liegt dir am Herzen\n• Du bist ein Teamplayer*, der mit viel Engagement zusammen mit deinen Kollegen* die Fläche rocken will\n• Flexibilität und Kommunikationsstärke zeichnen dich aus\n• Du hast Spass an Mode und identifizierst dich mit NEW YORKER\n\nDAS SPRICHT FÜR UNS\n• Sehr erfolgreiches, inhabergeführtes Familienunternehmen\n• Viele Entwicklungsperspektiven und Karrierechancen\n• Umfassende Einarbeitung und interne Schulungen\n• 30 % Personalrabatt auf unsere neueste Fashion\n• Corporate Benefits *Dein Geschlecht spielt für uns keine Rolle – Hauptsache, du passt zu uns! Aus Gründen der leichteren Lesbarkeit verwenden wir bei personenbezogenen Begriffen im Text die männliche Form. Aber NEW YORKER ist offen für alle Menschen, die zu unserem Unternehmenserfolg beitragen möchten.\n\nBereich: Vertrieb",
         "it": "Che siamo “Dress per il momento.” è più di un semplice slogan per noi. NEW YORKER fa moda per momenti reali. Cerchiamo dipendenti con passione, il coraggio di innovare e il piacere della creatività, che ci spingono avanti con la loro personalità ed entusiasmo e ci ispirano costantemente di nuovo. Uncomplicato, ispiratore e sempre pronto a immergersi in nuovi mondi e vivere ogni momento. Stai cercando un ingresso in una società attraente e dinamica, potendo fare la differenza ogni giorno? Allora inizia la tua carriera in una delle industrie più belle del mondo! I nostri negozi sono il fiore all'occhiello di New York. Qui siamo vicini ai nostri clienti e ti ispirano per il nostro marchio. Con una passione per la moda, un senso di tendenza e un forte orientamento al servizio, creiamo una perfetta esperienza di shopping. I nostri 23.000 venditori in oltre 1.400 negozi organizzano anche il processo operativo e sono significativamente responsabili della gestione del successo dell’azienda\n• La vostra presenza nel negozio assicura un'esperienza di shopping positiva per i nostri clienti *\n• Sostieni il tuo team di branch in merchandising visivo; la tua creatività mostra i nostri clienti* nuovi stili e contribuisce ad uno sviluppo positivo delle vendite\n• Con il vostro impegno ispirate i vostri colleghi* nel negozio\n• Il vostro aspetto amichevole al checkout permette ai nostri clienti* di diventare clienti abituali* CHE CONVINCA\n• Il benessere dei nostri clienti* è importante per voi\n• Sei un giocatore di squadra* che vuole ronzare la superficie con un sacco di impegno insieme ai tuoi colleghi*\n• Flessibilità e forza di comunicazione vi separano\n• Vi divertite nella moda e identificatevi con NEW YORKER THE SPEECH FOR US\n• Molto successo, proprietario-gestito affari di famiglia\n• Molte prospettive di sviluppo e opportunità di carriera\n• Formazione completa e formazione interna\n• 30% di sconto sulla nostra ultima moda\n• Vantaggi aziendali *Il tuo genere non importa a noi – la cosa principale è che ci si adatta! Per motivi di più facile leggibilità, utilizziamo il modulo maschile per i termini personali nel testo. Ma NEW YORKER è aperto a tutte le persone che vogliono contribuire al nostro successo aziendale. Quindi siamo raggiungibili Abbiamo suscitato il vostro interesse? Allora non vediamo l'ora della vostra applicazione online.\n\nQuesto è il lavoro\n• La vostra presenza nel negozio assicura un'esperienza di shopping positiva per i nostri clienti *\n• Sostieni il tuo team di branch in merchandising visivo; la tua creatività mostra i nostri clienti* nuovi stili e contribuisce ad uno sviluppo positivo delle vendite\n• Con il vostro impegno ispirate i vostri colleghi* nel negozio\n• Il vostro aspetto amichevole al checkout rende i nostri clienti* clienti regolari*\n\nChe ci CONSULTI\n• Il benessere dei nostri clienti* è importante per voi\n• Sei un giocatore di squadra* che vuole ronzare la superficie con un sacco di impegno insieme ai tuoi colleghi*\n• Flessibilità e forza di comunicazione vi separano\n• Ti piace la moda e ti identifichi con NEW YORKER\n\nIl discorso per noi\n• Molto successo, proprietario-gestito affari di famiglia\n• Molte prospettive di sviluppo e opportunità di carriera\n• Formazione completa e formazione interna\n• 30% di sconto sulla nostra ultima moda\n• Vantaggi aziendali *Il tuo genere non importa a noi – la cosa principale è che ci si adatta! Per motivi di più facile leggibilità, utilizziamo il modulo maschile per i termini personali nel testo. Ma NEW YORKER è aperto a tutte le persone che vogliono contribuire al nostro successo aziendale.\n\nArea: Distribuzione",
         "en": "THAT WE ARE “Dress for the moment.” is more than just a slogan for us. NEW YORKER makes fashion for real moments. We are looking for employees with passion, the courage to innovate and the pleasure of creativity, who drive us forward with their personality and enthusiasm and constantly inspire us anew. Uncomplicated, inspiring and always ready to dive into new worlds and live every moment. Are you looking for an entry into an attractive and dynamic company by being able to make a difference every day? Then start your career in one of the most beautiful industries in the world! Our stores are the flagship of New York. Here we are close to our customers and inspire you for our brand. With a passion for fashion, a sense of trend and a strong service orientation, we create a perfect shopping experience. Our 23,000 salespeople in over 1,150 stores also organize the operational business process and are significantly responsible for managing the company’s success THE IS THE JOB\n• Your presence in the store ensures a positive shopping experience for our customers *\n• You support your branch team in visual merchandising; your creativity shows our customers* new styles and contributes to a positive sales development\n• With your commitment you inspire your colleagues* in the store\n• Your friendly appearance at the checkout allows our customers* to become regular customers* THAT CONVINCES US\n• The well-being of our customers* is important to you\n• You are a team player* who wants to rock the surface with a lot of commitment together with your colleagues*\n• Flexibility and communication strength set you apart\n• You have fun in fashion and identify with NEW YORKER THE SPEECH FOR US\n• Very successful, owner-managed family business\n• Many development prospects and career opportunities\n• Comprehensive training and internal training\n• 30% discount on our latest fashion\n• Corporate Benefits *Your gender does not matter to us – the main thing is that you fit us! For reasons of easier readability, we use the masculine form for personal terms in the text. But NEW YORKER is open to all people who want to contribute to our corporate success. So we are reachable Have we aroused your interest? Then we look forward to your online application.\n\nThis is the job\n• Your presence in the store ensures a positive shopping experience for our customers *\n• You support your branch team in visual merchandising; your creativity shows our customers* new styles and contributes to a positive sales development\n• With your commitment you inspire your colleagues* in the store\n• Your friendly appearance at the checkout makes our customers* regular customers*\n\nTHAT CONSULTS US\n• The well-being of our customers* is important to you\n• You are a team player* who wants to rock the surface with a lot of commitment together with your colleagues*\n• Flexibility and communication strength set you apart\n• You enjoy fashion and identify with NEW YORKER\n\nThe Speech for Us\n• Very successful, owner-managed family business\n• Many development prospects and career opportunities\n• Comprehensive training and internal training\n• 30% discount on our latest fashion\n• Corporate Benefits *Your gender does not matter to us – the main thing is that you fit us! For reasons of easier readability, we use the masculine form for personal terms in the text. But NEW YORKER is open to all people who want to contribute to our corporate success.\n\nArea: Distribution",
+        "de": "DAS SIND WIR „Dress for the moment.“ ist mehr als nur ein Slogan für uns. NEW YORKER macht Mode für echte Momente. Wir suchen Mitarbeiter mit Leidenschaft, Mut zu Innovationen und Spass an Kreativität, die uns mit Ihrer Persönlichkeit und Begeisterung vorantreiben und ständig aufs Neue beflügeln. Unkompliziert, inspirierend und immer bereit, in neue Welten einzutauchen und jeden Moment zu leben. Du suchst einen Einstieg in einem attraktiven und dynamischen Unternehmen, indem du jeden Tag etwas bewirken kannst? Dann starte jetzt deine Karriere in einer der schönsten Branchen der Welt! Unsere Stores sind das Aushängeschild von NEW YORKER. Hier sind wir nah an unseren Kunden und begeistern Sie für unsere Marke. Mit Leidenschaft für Mode, Trendgespür und ausgeprägter Serviceorientierung schaffen wir ein perfektes Einkaufserlebnis. Unsere 23.000 Vertriebsmitarbeiter in über 1.150 Filialen organisieren zudem den operativen Geschäftsablauf und sind massgeblich für die Steuerung des Unternehmenserfolgs verantwortlich DAS IST DER JOB\n• Deine Präsenz in der Filiale sorgt für ein positives Einkaufserlebnis für unsere Kunden*\n• Du unterstützt dein Filialteam im Visual Merchandising; deine Kreativität zeigt unseren Kunden* neue Styles und trägt zu einer positiven Umsatzentwicklung bei\n• Mit deinem Einsatzwillen inspirierst du deine Kollegen* in der Filiale\n• Dein freundliches Auftreten an der Kasse lässt unsere Kunden* zu Stammkunden* werden DAS ÜBERZEUGT UNS\n• Das Wohl unserer Kunden* liegt dir am Herzen\n• Du bist ein Teamplayer*, der mit viel Engagement zusammen mit deinen Kollegen* die Fläche rocken will\n• Flexibilität und Kommunikationsstärke zeichnen dich aus\n• Du hast Spass an Mode und identifizierst dich mit NEW YORKER DAS SPRICHT FÜR UNS\n• Sehr erfolgreiches, inhabergeführtes Familienunternehmen\n• Viele Entwicklungsperspektiven und Karrierechancen\n• Umfassende Einarbeitung und interne Schulungen\n• 30 % Personalrabatt auf unsere neueste Fashion\n• Corporate Benefits *Dein Geschlecht spielt für uns keine Rolle – Hauptsache, du passt zu uns! Aus Gründen der leichteren Lesbarkeit verwenden wir bei personenbezogenen Begriffen im Text die männliche Form. Aber NEW YORKER ist offen für alle Menschen, die zu unserem Unternehmenserfolg beitragen möchten. SO SIND WIR ERREICHBAR Haben wir dein Interesse geweckt? Dann freuen wir uns auf deine Online-Bewerbung.\n\nDAS IST DER JOB\n• Deine Präsenz in der Filiale sorgt für ein positives Einkaufserlebnis für unsere Kunden*\n• Du unterstützt dein Filialteam im Visual Merchandising; deine Kreativität zeigt unseren Kunden* neue Styles und trägt zu einer positiven Umsatzentwicklung bei\n• Mit deinem Einsatzwillen inspirierst du deine Kollegen* in der Filiale\n• Dein freundliches Auftreten an der Kasse lässt unsere Kunden* zu Stammkunden* werden\n\nDAS ÜBERZEUGT UNS\n• Das Wohl unserer Kunden* liegt dir am Herzen\n• Du bist ein Teamplayer*, der mit viel Engagement zusammen mit deinen Kollegen* die Fläche rocken will\n• Flexibilität und Kommunikationsstärke zeichnen dich aus\n• Du hast Spass an Mode und identifizierst dich mit NEW YORKER\n\nDAS SPRICHT FÜR UNS\n• Sehr erfolgreiches, inhabergeführtes Familienunternehmen\n• Viele Entwicklungsperspektiven und Karrierechancen\n• Umfassende Einarbeitung und interne Schulungen\n• 30 % Personalrabatt auf unsere neueste Fashion\n• Corporate Benefits *Dein Geschlecht spielt für uns keine Rolle – Hauptsache, du passt zu uns! Aus Gründen der leichteren Lesbarkeit verwenden wir bei personenbezogenen Begriffen im Text die männliche Form. Aber NEW YORKER ist offen für alle Menschen, die zu unserem Unternehmenserfolg beitragen möchten.\n\nBereich: Vertrieb",
         "fr": "QUE NOUS ÊTES --Dress pour le moment.-- est plus qu'un simple slogan pour nous. NEW YORKER fait de la mode pour de vrais moments. Nous sommes à la recherche d'employés passionnés, courageux d'innover et du plaisir de la créativité, qui nous font avancer avec leur personnalité et leur enthousiasme et nous inspirent constamment à nouveau. Compliqué, inspirant et toujours prêt à plonger dans de nouveaux mondes et vivre chaque instant. Cherchez-vous une entrée dans une entreprise attrayante et dynamique en étant capable de faire une différence chaque jour? Commencez ensuite votre carrière dans l'une des plus belles industries du monde ! Nos magasins sont le fleuron de New York. Ici, nous sommes proches de nos clients et vous inspirons pour notre marque. Avec une passion pour la mode, un sens de la tendance et une forte orientation de service, nous créons une expérience d'achat parfaite. Nos 23 000 vendeurs dans plus de 1 150 magasins organisent également le processus opérationnel et sont significativement responsables de la gestion du succès de l'entreprise.\n• Votre présence dans le magasin assure une expérience d'achat positive pour nos clients *\n• Vous soutenez votre équipe de branche dans le merchandising visuel ; votre créativité montre à nos clients* de nouveaux styles et contribue à un développement positif des ventes\n• Avec votre engagement, vous inspirez vos collègues* dans le magasin\n• Votre apparence amicale à la caisse permet à nos clients* de devenir des clients réguliers* Qui nous convainc\n• Le bien-être de nos clients* est important pour vous\n• Vous êtes un joueur d'équipe* qui veut faire du rock avec beaucoup d'engagement avec vos collègues*\n• La flexibilité et la force de communication vous distinguent\n• Vous vous amusez à la mode et vous identifiez avec NEW YORKER LE DISCOURS POUR NOUS\n• Très réussie, entreprise familiale gérée par le propriétaire\n• Nombreuses perspectives de développement et perspectives de carrière\n• Formation complète et interne\n• 30% de réduction sur notre dernière mode\n• Avantages sociaux *Votre sexe n'a pas d'importance pour nous – la principale chose est que vous nous correspondez! Pour des raisons de lisibilité plus facile, nous utilisons le formulaire masculin pour les termes personnels dans le texte. Mais NEW YORKER est ouvert à tous ceux qui veulent contribuer au succès de notre entreprise. Alors, nous sommes accessibles Nous avons suscité votre intérêt ? Ensuite, nous attendons avec impatience votre demande en ligne.\n\nC'est le boulot.\n• Votre présence dans le magasin assure une expérience d'achat positive pour nos clients *\n• Vous soutenez votre équipe de branche dans le merchandising visuel ; votre créativité montre à nos clients* de nouveaux styles et contribue à un développement positif des ventes\n• Avec votre engagement, vous inspirez vos collègues* dans le magasin\n• Votre apparence amicale à la caisse fait de nos clients* des clients réguliers*\n\nQui nous consulte\n• Le bien-être de nos clients* est important pour vous\n• Vous êtes un joueur d'équipe* qui veut faire du rock avec beaucoup d'engagement avec vos collègues*\n• La flexibilité et la force de communication vous distinguent\n• Vous aimez la mode et vous identifier avec NEW YORKER\n\nLe discours pour nous\n• Très réussie, entreprise familiale gérée par le propriétaire\n• Nombreuses perspectives de développement et perspectives de carrière\n• Formation complète et interne\n• 30% de réduction sur notre dernière mode\n• Avantages sociaux *Votre sexe n'a pas d'importance pour nous – la principale chose est que vous nous correspondez! Pour des raisons de lisibilité plus facile, nous utilisons le formulaire masculin pour les termes personnels dans le texte. Mais NEW YORKER est ouvert à tous ceux qui veulent contribuer au succès de notre entreprise.\n\nDomaine: Distribution"
       },
       "location": "Bern",
@@ -1314,7 +1308,7 @@
       "url": "https://jobs.newyorker.de/karriere-schweiz/AUSHILFE-MWD-IM-VERKAUF-de-j28761.html",
       "source": "New Yorker Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:14.754Z",
+      "crawledAt": "2026-12-31T10:49:25.602Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "streetAddress": "Papiermühlestraße 85",
@@ -1332,10 +1326,10 @@
       "postingDateSource": "reported",
       "applyUrl": "https://jobs.newyorker.de/karriere-schweiz/AUSHILFE-MWD-IM-VERKAUF-de-j28761.html",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
-      "experienceLevel": "junior",
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "aushilfe-m-w-d-im-verkauf-new-yorker-bern"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "aushilfe-m-w-d-im-verkauf-new-yorker-bern"
@@ -1347,9 +1341,8 @@
           "aushilfe-m-w-d-im-verkauf-new-yorker-bern"
         ]
       },
-      "previousSlugs": [
-        "aushilfe-m-w-d-im-verkauf-new-yorker-bern"
-      ],
+      "firstSeenAt": "2026-07-06T22:24:07.553Z",
+      "experienceLevel": "junior",
       "salaryMin": 70500,
       "salaryMax": 105500,
       "salarySource": "estimated",
@@ -1364,17 +1357,16 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-30T22:59:14.754Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-06T22:24:07.553Z"
+      "validThrough": "2027-03-30T10:49:25.602Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "new-yorker-28760",
       "slug": "addetto-a-di-supporto-m-f-d-alle-vendite-new-yorker-spreitenbach-64d9b04b8f",
       "slugByLocale": {
-        "de": "aushilfe-m-w-d-im-verkauf-new-yorker-spreitenbach",
         "it": "addetto-a-di-supporto-m-f-d-alle-vendite-new-yorker-spreitenbach-64d9b04b8f",
         "en": "temporary-assistant-m-f-d-in-sales-new-yorker-spreitenbach",
+        "de": "aushilfe-m-w-d-im-verkauf-new-yorker-spreitenbach",
         "fr": "auxiliaire-h-f-d-dans-la-vente-new-yorker-spreitenbach"
       },
       "company": "New Yorker",
@@ -1399,7 +1391,7 @@
       "url": "https://jobs.newyorker.de/karriere-schweiz/AUSHILFE-MWD-IM-VERKAUF-de-j28760.html",
       "source": "New Yorker Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:14.125Z",
+      "crawledAt": "2026-12-31T10:49:24.936Z",
       "addressLocality": "Spreitenbach",
       "addressRegion": "AG",
       "streetAddress": "EKZ shopi Tivoli Landstrasse",
@@ -1418,7 +1410,10 @@
       "applyUrl": "https://jobs.newyorker.de/karriere-schweiz/AUSHILFE-MWD-IM-VERKAUF-de-j28760.html",
       "requirements": [],
       "requirementsByLocale": {},
-      "experienceLevel": "junior",
+      "previousSlugs": [
+        "aushilfe-m-w-d-im-verkauf-new-yorker-spreitenbach",
+        "addetto-a-di-supporto-m-f-d-alle-vendite-new-yorker-spreitenbach"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "aushilfe-m-w-d-im-verkauf-new-yorker-spreitenbach",
@@ -1428,18 +1423,16 @@
           "addetto-a-di-supporto-m-f-d-alle-vendite-new-yorker-spreitenbach",
           "aushilfe-m-w-d-im-verkauf-new-yorker-spreitenbach"
         ],
+        "de": [
+          "addetto-a-di-supporto-m-f-d-alle-vendite-new-yorker-spreitenbach"
+        ],
         "fr": [
           "addetto-a-di-supporto-m-f-d-alle-vendite-new-yorker-spreitenbach",
           "aushilfe-m-w-d-im-verkauf-new-yorker-spreitenbach"
-        ],
-        "de": [
-          "addetto-a-di-supporto-m-f-d-alle-vendite-new-yorker-spreitenbach"
         ]
       },
-      "previousSlugs": [
-        "aushilfe-m-w-d-im-verkauf-new-yorker-spreitenbach",
-        "addetto-a-di-supporto-m-f-d-alle-vendite-new-yorker-spreitenbach"
-      ],
+      "firstSeenAt": "2026-07-10T12:23:11.917Z",
+      "experienceLevel": "junior",
       "salaryMin": 62500,
       "salaryMax": 93500,
       "salarySource": "estimated",
@@ -1454,17 +1447,16 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-30T22:59:14.125Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-10T12:23:11.917Z"
+      "validThrough": "2027-03-30T10:49:24.936Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "new-yorker-28759",
       "slug": "aid-m-f-d-in-vendita-new-yorker-volketswil",
       "slugByLocale": {
-        "de": "aushilfe-m-w-d-im-verkauf-new-yorker-volketswil",
         "it": "aid-m-f-d-in-vendita-new-yorker-volketswil",
         "en": "aid-m-f-d-in-sale-new-yorker-volketswil",
+        "de": "aushilfe-m-w-d-im-verkauf-new-yorker-volketswil",
         "fr": "aide-h-f-d-en-vente-new-yorker-volketswil"
       },
       "company": "New Yorker",
@@ -1489,7 +1481,7 @@
       "url": "https://jobs.newyorker.de/karriere-schweiz/AUSHILFE-MWD-IM-VERKAUF-de-j28759.html",
       "source": "New Yorker Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:13.547Z",
+      "crawledAt": "2026-12-31T10:49:24.282Z",
       "addressLocality": "Volketswil",
       "addressRegion": "ZH",
       "streetAddress": "EKZ Volkiland, Industriestrasse 1",
@@ -1508,7 +1500,9 @@
       "applyUrl": "https://jobs.newyorker.de/karriere-schweiz/AUSHILFE-MWD-IM-VERKAUF-de-j28759.html",
       "requirements": [],
       "requirementsByLocale": {},
-      "experienceLevel": "junior",
+      "previousSlugs": [
+        "aushilfe-m-w-d-im-verkauf-new-yorker-volketswil"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "aushilfe-m-w-d-im-verkauf-new-yorker-volketswil"
@@ -1520,9 +1514,8 @@
           "aushilfe-m-w-d-im-verkauf-new-yorker-volketswil"
         ]
       },
-      "previousSlugs": [
-        "aushilfe-m-w-d-im-verkauf-new-yorker-volketswil"
-      ],
+      "firstSeenAt": "2026-07-06T22:24:06.041Z",
+      "experienceLevel": "junior",
       "salaryMin": 76000,
       "salaryMax": 113500,
       "salarySource": "estimated",
@@ -1537,17 +1530,16 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-30T22:59:13.547Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-07-06T22:24:06.041Z"
+      "validThrough": "2027-03-30T10:49:24.282Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "new-yorker-28755",
       "slug": "aushilfe-m-w-d-im-vendita-new-yorker-urtenen-schonbuhl",
       "slugByLocale": {
-        "de": "aushilfe-m-w-d-im-verkauf-new-yorker-urtenen-schonbuhl",
         "it": "aushilfe-m-w-d-im-vendita-new-yorker-urtenen-schonbuhl",
         "en": "aushilfe-m-w-d-im-verkauf-new-yorker-urtenen-schonbuhl",
+        "de": "aushilfe-m-w-d-im-verkauf-new-yorker-urtenen-schonbuhl",
         "fr": "aushilfe-m-w-d-im-verkauf-new-yorker-urtenen-schonbuhl"
       },
       "company": "New Yorker",
@@ -1555,16 +1547,16 @@
       "companyDomain": "newyorker.de",
       "title": "AUSHILFE (M/W/D) IM VERKAUF",
       "titleByLocale": {
-        "de": "AUSHILFE (M/W/D) IM VERKAUF",
         "it": "PERSONALE AUSILIARIO (M/F/D) NELLE VENDITE",
         "en": "TEMPORARY SALES ASSISTANT (M/F/D)",
+        "de": "AUSHILFE (M/W/D) IM VERKAUF",
         "fr": "AUXILIAIRE (H/F/D) DANS LA VENTE"
       },
       "description": "DAS SIND WIR „Dress for the moment.“ ist mehr als nur ein Slogan für uns. NEW YORKER macht Mode für echte Momente. Wir suchen Mitarbeiter mit Leidenschaft, Mut zu Innovationen und Spass an Kreativität, die uns mit Ihrer Persönlichkeit und Begeisterung vorantreiben und ständig aufs Neue beflügeln. Unkompliziert, inspirierend und immer bereit, in neue Welten einzutauchen und jeden Moment zu leben. Du suchst einen Einstieg in einem attraktiven und dynamischen Unternehmen, indem du jeden Tag etwas bewirken kannst? Dann starte jetzt deine Karriere in einer der schönsten Branchen der Welt! Unsere Stores sind das Aushängeschild von NEW YORKER. Hier sind wir nah an unseren Kunden und begeistern Sie für unsere Marke. Mit Leidenschaft für Mode, Trendgespür und ausgeprägter Serviceorientierung schaffen wir ein perfektes Einkaufserlebnis. Unsere 23.000 Vertriebsmitarbeiter in über 1.150 Filialen organisieren zudem den operativen Geschäftsablauf und sind massgeblich für die Steuerung des Unternehmenserfolgs verantwortlich DAS IST DER JOB\n• Deine Präsenz in der Filiale sorgt für ein positives Einkaufserlebnis für unsere Kunden*\n• Du unterstützt dein Filialteam im Visual Merchandising; deine Kreativität zeigt unseren Kunden* neue Styles und trägt zu einer positiven Umsatzentwicklung bei\n• Mit deinem Einsatzwillen inspirierst du deine Kollegen* in der Filiale\n• Dein freundliches Auftreten an der Kasse lässt unsere Kunden* zu Stammkunden* werden DAS ÜBERZEUGT UNS\n• Das Wohl unserer Kunden* liegt dir am Herzen\n• Du bist ein Teamplayer*, der mit viel Engagement zusammen mit deinen Kollegen* die Fläche rocken will\n• Flexibilität und Kommunikationsstärke zeichnen dich aus\n• Du hast Spass an Mode und identifizierst dich mit NEW YORKER DAS SPRICHT FÜR UNS\n• Sehr erfolgreiches, inhabergeführtes Familienunternehmen\n• Viele Entwicklungsperspektiven und Karrierechancen\n• Umfassende Einarbeitung und interne Schulungen\n• 30 % Personalrabatt auf unsere neueste Fashion\n• Corporate Benefits *Dein Geschlecht spielt für uns keine Rolle – Hauptsache, du passt zu uns! Aus Gründen der leichteren Lesbarkeit verwenden wir bei personenbezogenen Begriffen im Text die männliche Form. Aber NEW YORKER ist offen für alle Menschen, die zu unserem Unternehmenserfolg beitragen möchten. SO SIND WIR ERREICHBAR Haben wir dein Interesse geweckt? Dann freuen wir uns auf deine Online-Bewerbung.\n\nDAS IST DER JOB\n• Deine Präsenz in der Filiale sorgt für ein positives Einkaufserlebnis für unsere Kunden*\n• Du unterstützt dein Filialteam im Visual Merchandising; deine Kreativität zeigt unseren Kunden* neue Styles und trägt zu einer positiven Umsatzentwicklung bei\n• Mit deinem Einsatzwillen inspirierst du deine Kollegen* in der Filiale\n• Dein freundliches Auftreten an der Kasse lässt unsere Kunden* zu Stammkunden* werden\n\nDAS ÜBERZEUGT UNS\n• Das Wohl unserer Kunden* liegt dir am Herzen\n• Du bist ein Teamplayer*, der mit viel Engagement zusammen mit deinen Kollegen* die Fläche rocken will\n• Flexibilität und Kommunikationsstärke zeichnen dich aus\n• Du hast Spass an Mode und identifizierst dich mit NEW YORKER\n\nDAS SPRICHT FÜR UNS\n• Sehr erfolgreiches, inhabergeführtes Familienunternehmen\n• Viele Entwicklungsperspektiven und Karrierechancen\n• Umfassende Einarbeitung und interne Schulungen\n• 30 % Personalrabatt auf unsere neueste Fashion\n• Corporate Benefits *Dein Geschlecht spielt für uns keine Rolle – Hauptsache, du passt zu uns! Aus Gründen der leichteren Lesbarkeit verwenden wir bei personenbezogenen Begriffen im Text die männliche Form. Aber NEW YORKER ist offen für alle Menschen, die zu unserem Unternehmenserfolg beitragen möchten.\n\nBereich: Vertrieb",
       "descriptionByLocale": {
-        "de": "DAS SIND WIR „Dress for the moment.“ ist mehr als nur ein Slogan für uns. NEW YORKER macht Mode für echte Momente. Wir suchen Mitarbeiter mit Leidenschaft, Mut zu Innovationen und Spass an Kreativität, die uns mit Ihrer Persönlichkeit und Begeisterung vorantreiben und ständig aufs Neue beflügeln. Unkompliziert, inspirierend und immer bereit, in neue Welten einzutauchen und jeden Moment zu leben. Du suchst einen Einstieg in einem attraktiven und dynamischen Unternehmen, indem du jeden Tag etwas bewirken kannst? Dann starte jetzt deine Karriere in einer der schönsten Branchen der Welt! Unsere Stores sind das Aushängeschild von NEW YORKER. Hier sind wir nah an unseren Kunden und begeistern Sie für unsere Marke. Mit Leidenschaft für Mode, Trendgespür und ausgeprägter Serviceorientierung schaffen wir ein perfektes Einkaufserlebnis. Unsere 23.000 Vertriebsmitarbeiter in über 1.150 Filialen organisieren zudem den operativen Geschäftsablauf und sind massgeblich für die Steuerung des Unternehmenserfolgs verantwortlich DAS IST DER JOB\n• Deine Präsenz in der Filiale sorgt für ein positives Einkaufserlebnis für unsere Kunden*\n• Du unterstützt dein Filialteam im Visual Merchandising; deine Kreativität zeigt unseren Kunden* neue Styles und trägt zu einer positiven Umsatzentwicklung bei\n• Mit deinem Einsatzwillen inspirierst du deine Kollegen* in der Filiale\n• Dein freundliches Auftreten an der Kasse lässt unsere Kunden* zu Stammkunden* werden DAS ÜBERZEUGT UNS\n• Das Wohl unserer Kunden* liegt dir am Herzen\n• Du bist ein Teamplayer*, der mit viel Engagement zusammen mit deinen Kollegen* die Fläche rocken will\n• Flexibilität und Kommunikationsstärke zeichnen dich aus\n• Du hast Spass an Mode und identifizierst dich mit NEW YORKER DAS SPRICHT FÜR UNS\n• Sehr erfolgreiches, inhabergeführtes Familienunternehmen\n• Viele Entwicklungsperspektiven und Karrierechancen\n• Umfassende Einarbeitung und interne Schulungen\n• 30 % Personalrabatt auf unsere neueste Fashion\n• Corporate Benefits *Dein Geschlecht spielt für uns keine Rolle – Hauptsache, du passt zu uns! Aus Gründen der leichteren Lesbarkeit verwenden wir bei personenbezogenen Begriffen im Text die männliche Form. Aber NEW YORKER ist offen für alle Menschen, die zu unserem Unternehmenserfolg beitragen möchten. SO SIND WIR ERREICHBAR Haben wir dein Interesse geweckt? Dann freuen wir uns auf deine Online-Bewerbung.\n\nDAS IST DER JOB\n• Deine Präsenz in der Filiale sorgt für ein positives Einkaufserlebnis für unsere Kunden*\n• Du unterstützt dein Filialteam im Visual Merchandising; deine Kreativität zeigt unseren Kunden* neue Styles und trägt zu einer positiven Umsatzentwicklung bei\n• Mit deinem Einsatzwillen inspirierst du deine Kollegen* in der Filiale\n• Dein freundliches Auftreten an der Kasse lässt unsere Kunden* zu Stammkunden* werden\n\nDAS ÜBERZEUGT UNS\n• Das Wohl unserer Kunden* liegt dir am Herzen\n• Du bist ein Teamplayer*, der mit viel Engagement zusammen mit deinen Kollegen* die Fläche rocken will\n• Flexibilität und Kommunikationsstärke zeichnen dich aus\n• Du hast Spass an Mode und identifizierst dich mit NEW YORKER\n\nDAS SPRICHT FÜR UNS\n• Sehr erfolgreiches, inhabergeführtes Familienunternehmen\n• Viele Entwicklungsperspektiven und Karrierechancen\n• Umfassende Einarbeitung und interne Schulungen\n• 30 % Personalrabatt auf unsere neueste Fashion\n• Corporate Benefits *Dein Geschlecht spielt für uns keine Rolle – Hauptsache, du passt zu uns! Aus Gründen der leichteren Lesbarkeit verwenden wir bei personenbezogenen Begriffen im Text die männliche Form. Aber NEW YORKER ist offen für alle Menschen, die zu unserem Unternehmenserfolg beitragen möchten.\n\nBereich: Vertrieb",
         "it": "Che siamo “Dress per il momento.” è più di un semplice slogan per noi. NEW YORKER fa moda per momenti reali. Cerchiamo dipendenti con passione, il coraggio di innovare e il piacere della creatività, che ci spingono avanti con la loro personalità ed entusiasmo e ci ispirano costantemente di nuovo. Uncomplicato, ispiratore e sempre pronto a immergersi in nuovi mondi e vivere ogni momento. Stai cercando un ingresso in una società attraente e dinamica, potendo fare la differenza ogni giorno? Allora inizia la tua carriera in una delle industrie più belle del mondo! I nostri negozi sono il fiore all'occhiello di New York. Qui siamo vicini ai nostri clienti e ti ispirano per il nostro marchio. Con una passione per la moda, un senso di tendenza e un forte orientamento al servizio, creiamo una perfetta esperienza di shopping. I nostri 23.000 venditori in oltre 1.400 negozi organizzano anche il processo operativo e sono significativamente responsabili della gestione del successo dell’azienda\n• La vostra presenza nel negozio assicura un'esperienza di shopping positiva per i nostri clienti *\n• Sostieni il tuo team di branch in merchandising visivo; la tua creatività mostra i nostri clienti* nuovi stili e contribuisce ad uno sviluppo positivo delle vendite\n• Con il vostro impegno ispirate i vostri colleghi* nel negozio\n• Il vostro aspetto amichevole al checkout permette ai nostri clienti* di diventare clienti abituali* CHE CONVINCA\n• Il benessere dei nostri clienti* è importante per voi\n• Sei un giocatore di squadra* che vuole ronzare la superficie con un sacco di impegno insieme ai tuoi colleghi*\n• Flessibilità e forza di comunicazione vi separano\n• Vi divertite nella moda e identificatevi con NEW YORKER THE SPEECH FOR US\n• Molto successo, proprietario-gestito affari di famiglia\n• Molte prospettive di sviluppo e opportunità di carriera\n• Formazione completa e formazione interna\n• 30% di sconto sulla nostra ultima moda\n• Vantaggi aziendali *Il tuo genere non importa a noi – la cosa principale è che ci si adatta! Per motivi di più facile leggibilità, utilizziamo il modulo maschile per i termini personali nel testo. Ma NEW YORKER è aperto a tutte le persone che vogliono contribuire al nostro successo aziendale. Quindi siamo raggiungibili Abbiamo suscitato il vostro interesse? Allora non vediamo l'ora della vostra applicazione online.\n\nQuesto è il lavoro\n• La vostra presenza nel negozio assicura un'esperienza di shopping positiva per i nostri clienti *\n• Sostieni il tuo team di branch in merchandising visivo; la tua creatività mostra i nostri clienti* nuovi stili e contribuisce ad uno sviluppo positivo delle vendite\n• Con il vostro impegno ispirate i vostri colleghi* nel negozio\n• Il vostro aspetto amichevole al checkout rende i nostri clienti* clienti regolari*\n\nChe ci CONSULTI\n• Il benessere dei nostri clienti* è importante per voi\n• Sei un giocatore di squadra* che vuole ronzare la superficie con un sacco di impegno insieme ai tuoi colleghi*\n• Flessibilità e forza di comunicazione vi separano\n• Ti piace la moda e ti identifichi con NEW YORKER\n\nIl discorso per noi\n• Molto successo, proprietario-gestito affari di famiglia\n• Molte prospettive di sviluppo e opportunità di carriera\n• Formazione completa e formazione interna\n• 30% di sconto sulla nostra ultima moda\n• Vantaggi aziendali *Il tuo genere non importa a noi – la cosa principale è che ci si adatta! Per motivi di più facile leggibilità, utilizziamo il modulo maschile per i termini personali nel testo. Ma NEW YORKER è aperto a tutte le persone che vogliono contribuire al nostro successo aziendale.\n\nArea: Distribuzione",
         "en": "THAT WE ARE “Dress for the moment.” is more than just a slogan for us. NEW YORKER makes fashion for real moments. We are looking for employees with passion, the courage to innovate and the pleasure of creativity, who drive us forward with their personality and enthusiasm and constantly inspire us anew. Uncomplicated, inspiring and always ready to dive into new worlds and live every moment. Are you looking for an entry into an attractive and dynamic company by being able to make a difference every day? Then start your career in one of the most beautiful industries in the world! Our stores are the flagship of New York. Here we are close to our customers and inspire you for our brand. With a passion for fashion, a sense of trend and a strong service orientation, we create a perfect shopping experience. Our 23,000 salespeople in over 1,150 stores also organize the operational business process and are significantly responsible for managing the company’s success THE IS THE JOB\n• Your presence in the store ensures a positive shopping experience for our customers *\n• You support your branch team in visual merchandising; your creativity shows our customers* new styles and contributes to a positive sales development\n• With your commitment you inspire your colleagues* in the store\n• Your friendly appearance at the checkout allows our customers* to become regular customers* THAT CONVINCES US\n• The well-being of our customers* is important to you\n• You are a team player* who wants to rock the surface with a lot of commitment together with your colleagues*\n• Flexibility and communication strength set you apart\n• You have fun in fashion and identify with NEW YORKER THE SPEECH FOR US\n• Very successful, owner-managed family business\n• Many development prospects and career opportunities\n• Comprehensive training and internal training\n• 30% discount on our latest fashion\n• Corporate Benefits *Your gender does not matter to us – the main thing is that you fit us! For reasons of easier readability, we use the masculine form for personal terms in the text. But NEW YORKER is open to all people who want to contribute to our corporate success. So we are reachable Have we aroused your interest? Then we look forward to your online application.\n\nThis is the job\n• Your presence in the store ensures a positive shopping experience for our customers *\n• You support your branch team in visual merchandising; your creativity shows our customers* new styles and contributes to a positive sales development\n• With your commitment you inspire your colleagues* in the store\n• Your friendly appearance at the checkout makes our customers* regular customers*\n\nTHAT CONSULTS US\n• The well-being of our customers* is important to you\n• You are a team player* who wants to rock the surface with a lot of commitment together with your colleagues*\n• Flexibility and communication strength set you apart\n• You enjoy fashion and identify with NEW YORKER\n\nThe Speech for Us\n• Very successful, owner-managed family business\n• Many development prospects and career opportunities\n• Comprehensive training and internal training\n• 30% discount on our latest fashion\n• Corporate Benefits *Your gender does not matter to us – the main thing is that you fit us! For reasons of easier readability, we use the masculine form for personal terms in the text. But NEW YORKER is open to all people who want to contribute to our corporate success.\n\nArea: Distribution",
+        "de": "DAS SIND WIR „Dress for the moment.“ ist mehr als nur ein Slogan für uns. NEW YORKER macht Mode für echte Momente. Wir suchen Mitarbeiter mit Leidenschaft, Mut zu Innovationen und Spass an Kreativität, die uns mit Ihrer Persönlichkeit und Begeisterung vorantreiben und ständig aufs Neue beflügeln. Unkompliziert, inspirierend und immer bereit, in neue Welten einzutauchen und jeden Moment zu leben. Du suchst einen Einstieg in einem attraktiven und dynamischen Unternehmen, indem du jeden Tag etwas bewirken kannst? Dann starte jetzt deine Karriere in einer der schönsten Branchen der Welt! Unsere Stores sind das Aushängeschild von NEW YORKER. Hier sind wir nah an unseren Kunden und begeistern Sie für unsere Marke. Mit Leidenschaft für Mode, Trendgespür und ausgeprägter Serviceorientierung schaffen wir ein perfektes Einkaufserlebnis. Unsere 23.000 Vertriebsmitarbeiter in über 1.150 Filialen organisieren zudem den operativen Geschäftsablauf und sind massgeblich für die Steuerung des Unternehmenserfolgs verantwortlich DAS IST DER JOB\n• Deine Präsenz in der Filiale sorgt für ein positives Einkaufserlebnis für unsere Kunden*\n• Du unterstützt dein Filialteam im Visual Merchandising; deine Kreativität zeigt unseren Kunden* neue Styles und trägt zu einer positiven Umsatzentwicklung bei\n• Mit deinem Einsatzwillen inspirierst du deine Kollegen* in der Filiale\n• Dein freundliches Auftreten an der Kasse lässt unsere Kunden* zu Stammkunden* werden DAS ÜBERZEUGT UNS\n• Das Wohl unserer Kunden* liegt dir am Herzen\n• Du bist ein Teamplayer*, der mit viel Engagement zusammen mit deinen Kollegen* die Fläche rocken will\n• Flexibilität und Kommunikationsstärke zeichnen dich aus\n• Du hast Spass an Mode und identifizierst dich mit NEW YORKER DAS SPRICHT FÜR UNS\n• Sehr erfolgreiches, inhabergeführtes Familienunternehmen\n• Viele Entwicklungsperspektiven und Karrierechancen\n• Umfassende Einarbeitung und interne Schulungen\n• 30 % Personalrabatt auf unsere neueste Fashion\n• Corporate Benefits *Dein Geschlecht spielt für uns keine Rolle – Hauptsache, du passt zu uns! Aus Gründen der leichteren Lesbarkeit verwenden wir bei personenbezogenen Begriffen im Text die männliche Form. Aber NEW YORKER ist offen für alle Menschen, die zu unserem Unternehmenserfolg beitragen möchten. SO SIND WIR ERREICHBAR Haben wir dein Interesse geweckt? Dann freuen wir uns auf deine Online-Bewerbung.\n\nDAS IST DER JOB\n• Deine Präsenz in der Filiale sorgt für ein positives Einkaufserlebnis für unsere Kunden*\n• Du unterstützt dein Filialteam im Visual Merchandising; deine Kreativität zeigt unseren Kunden* neue Styles und trägt zu einer positiven Umsatzentwicklung bei\n• Mit deinem Einsatzwillen inspirierst du deine Kollegen* in der Filiale\n• Dein freundliches Auftreten an der Kasse lässt unsere Kunden* zu Stammkunden* werden\n\nDAS ÜBERZEUGT UNS\n• Das Wohl unserer Kunden* liegt dir am Herzen\n• Du bist ein Teamplayer*, der mit viel Engagement zusammen mit deinen Kollegen* die Fläche rocken will\n• Flexibilität und Kommunikationsstärke zeichnen dich aus\n• Du hast Spass an Mode und identifizierst dich mit NEW YORKER\n\nDAS SPRICHT FÜR UNS\n• Sehr erfolgreiches, inhabergeführtes Familienunternehmen\n• Viele Entwicklungsperspektiven und Karrierechancen\n• Umfassende Einarbeitung und interne Schulungen\n• 30 % Personalrabatt auf unsere neueste Fashion\n• Corporate Benefits *Dein Geschlecht spielt für uns keine Rolle – Hauptsache, du passt zu uns! Aus Gründen der leichteren Lesbarkeit verwenden wir bei personenbezogenen Begriffen im Text die männliche Form. Aber NEW YORKER ist offen für alle Menschen, die zu unserem Unternehmenserfolg beitragen möchten.\n\nBereich: Vertrieb",
         "fr": "QUE NOUS ÊTES --Dress pour le moment.-- est plus qu'un simple slogan pour nous. NEW YORKER fait de la mode pour de vrais moments. Nous sommes à la recherche d'employés passionnés, courageux d'innover et du plaisir de la créativité, qui nous font avancer avec leur personnalité et leur enthousiasme et nous inspirent constamment à nouveau. Compliqué, inspirant et toujours prêt à plonger dans de nouveaux mondes et vivre chaque instant. Cherchez-vous une entrée dans une entreprise attrayante et dynamique en étant capable de faire une différence chaque jour? Commencez ensuite votre carrière dans l'une des plus belles industries du monde ! Nos magasins sont le fleuron de New York. Ici, nous sommes proches de nos clients et vous inspirons pour notre marque. Avec une passion pour la mode, un sens de la tendance et une forte orientation de service, nous créons une expérience d'achat parfaite. Nos 23 000 vendeurs dans plus de 1 150 magasins organisent également le processus opérationnel et sont significativement responsables de la gestion du succès de l'entreprise.\n• Votre présence dans le magasin assure une expérience d'achat positive pour nos clients *\n• Vous soutenez votre équipe de branche dans le merchandising visuel ; votre créativité montre à nos clients* de nouveaux styles et contribue à un développement positif des ventes\n• Avec votre engagement, vous inspirez vos collègues* dans le magasin\n• Votre apparence amicale à la caisse permet à nos clients* de devenir des clients réguliers* Qui nous convainc\n• Le bien-être de nos clients* est important pour vous\n• Vous êtes un joueur d'équipe* qui veut faire du rock avec beaucoup d'engagement avec vos collègues*\n• La flexibilité et la force de communication vous distinguent\n• Vous vous amusez à la mode et vous identifiez avec NEW YORKER LE DISCOURS POUR NOUS\n• Très réussie, entreprise familiale gérée par le propriétaire\n• Nombreuses perspectives de développement et perspectives de carrière\n• Formation complète et interne\n• 30% de réduction sur notre dernière mode\n• Avantages sociaux *Votre sexe n'a pas d'importance pour nous – la principale chose est que vous nous correspondez! Pour des raisons de lisibilité plus facile, nous utilisons le formulaire masculin pour les termes personnels dans le texte. Mais NEW YORKER est ouvert à tous ceux qui veulent contribuer au succès de notre entreprise. Alors, nous sommes accessibles Nous avons suscité votre intérêt ? Ensuite, nous attendons avec impatience votre demande en ligne.\n\nC'est le boulot.\n• Votre présence dans le magasin assure une expérience d'achat positive pour nos clients *\n• Vous soutenez votre équipe de branche dans le merchandising visuel ; votre créativité montre à nos clients* de nouveaux styles et contribue à un développement positif des ventes\n• Avec votre engagement, vous inspirez vos collègues* dans le magasin\n• Votre apparence amicale à la caisse fait de nos clients* des clients réguliers*\n\nQui nous consulte\n• Le bien-être de nos clients* est important pour vous\n• Vous êtes un joueur d'équipe* qui veut faire du rock avec beaucoup d'engagement avec vos collègues*\n• La flexibilité et la force de communication vous distinguent\n• Vous aimez la mode et vous identifier avec NEW YORKER\n\nLe discours pour nous\n• Très réussie, entreprise familiale gérée par le propriétaire\n• Nombreuses perspectives de développement et perspectives de carrière\n• Formation complète et interne\n• 30% de réduction sur notre dernière mode\n• Avantages sociaux *Votre sexe n'a pas d'importance pour nous – la principale chose est que vous nous correspondez! Pour des raisons de lisibilité plus facile, nous utilisons le formulaire masculin pour les termes personnels dans le texte. Mais NEW YORKER est ouvert à tous ceux qui veulent contribuer au succès de notre entreprise.\n\nDomaine: Distribution"
       },
       "location": "Urtenen-Schönbühl",
@@ -1572,7 +1564,7 @@
       "url": "https://jobs.newyorker.de/karriere-schweiz/AUSHILFE-MWD-IM-VERKAUF-de-j28755.html",
       "source": "New Yorker Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:12.981Z",
+      "crawledAt": "2026-12-31T10:49:23.651Z",
       "addressLocality": "Urtenen-Schönbühl",
       "addressRegion": "BE",
       "streetAddress": "EKZ Shoppyland, Industriestrasse 10",
@@ -1590,18 +1582,17 @@
       "postingDateSource": "reported",
       "applyUrl": "https://jobs.newyorker.de/karriere-schweiz/AUSHILFE-MWD-IM-VERKAUF-de-j28755.html",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
-      "experienceLevel": "junior",
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "aushilfe-m-w-d-im-verkauf-new-yorker-urtenen-schonbuhl"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "aushilfe-m-w-d-im-verkauf-new-yorker-urtenen-schonbuhl"
         ]
       },
-      "previousSlugs": [
-        "aushilfe-m-w-d-im-verkauf-new-yorker-urtenen-schonbuhl"
-      ],
+      "firstSeenAt": "2026-12-30T22:59:12.981Z",
+      "experienceLevel": "junior",
       "salaryMin": 70500,
       "salaryMax": 105500,
       "salarySource": "estimated",
@@ -1616,9 +1607,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-30T22:59:12.981Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T22:59:12.981Z"
+      "validThrough": "2027-03-30T10:49:23.651Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "new-yorker-28441",

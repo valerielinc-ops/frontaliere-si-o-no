@@ -1,7 +1,7 @@
 {
   "crawlerKey": "implenia",
-  "assembledAt": "2026-12-30T22:59:56.812Z",
-  "runId": "179866446929977741",
+  "assembledAt": "2026-12-31T10:50:09.088Z",
+  "runId": "179870767229978461",
   "jobs": [
     {
       "id": "implenia-e84e021a1a46",
@@ -34,7 +34,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Elektroplanung-%28mwd%29%2C-Gisikon-Opfikon-Bern%29/13041-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:42.046Z",
+      "crawledAt": "2026-12-31T10:49:54.161Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -90,7 +90,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T22:59:42.046Z",
+      "validThrough": "2027-01-30T10:49:54.161Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -124,7 +124,7 @@
       "url": "https://jobs.implenia.com/job/Leiter-Kalkulation-Zentralschweiz-%28wmd%29%2C-80-100/12911-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:41.931Z",
+      "crawledAt": "2026-12-31T10:49:54.012Z",
       "addressLocality": "Aarau",
       "postalCode": "5000",
       "streetAddress": "Aarau",
@@ -182,7 +182,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T22:59:41.931Z",
+      "validThrough": "2027-01-30T10:49:54.012Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -216,7 +216,7 @@
       "url": "https://jobs.implenia.com/job/Leiter-Ausf%C3%BChrung-Instandsetzung-%28wmd%29/13602-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:41.728Z",
+      "crawledAt": "2026-12-31T10:49:52.861Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -265,7 +265,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T22:59:41.728Z",
+      "validThrough": "2027-01-30T10:49:52.861Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -299,7 +299,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-Verkehrswegebau-Tiefbau/14295-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:41.664Z",
+      "crawledAt": "2026-12-31T10:49:51.776Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -350,7 +350,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:59:41.664Z",
+      "validThrough": "2027-03-18T10:49:51.776Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -434,7 +434,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T22:59:41.410Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-31T10:49:54.180Z"
     },
     {
       "id": "implenia-1224f84b9f44",
@@ -467,7 +469,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Angebotsentwicklung-Modernisierung-%28wmd%29%2C-80-100%2C-Opfikon/14135-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:41.285Z",
+      "crawledAt": "2026-12-31T10:49:51.283Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -523,7 +525,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-17T22:59:41.285Z",
+      "validThrough": "2027-02-18T10:49:51.283Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -557,7 +559,7 @@
       "url": "https://jobs.implenia.com/job/Bauleiter-HLKS-f%C3%BCr-Datacenter-%28wmd%29-100%2C-Opfikon/13777-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:41.057Z",
+      "crawledAt": "2026-12-31T10:49:52.488Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -609,7 +611,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:59:41.057Z",
+      "validThrough": "2027-03-18T10:49:52.488Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -687,7 +689,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T22:59:40.876Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-31T10:49:54.180Z"
     },
     {
       "id": "implenia-6757e4009d22",
@@ -770,7 +774,9 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-18T22:59:40.724Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-31T10:49:54.180Z"
     },
     {
       "id": "implenia-13c7ac911508",
@@ -803,7 +809,7 @@
       "url": "https://jobs.implenia.com/job/Vertragsmanager-%28wmd%29-80-100/11477-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:40.514Z",
+      "crawledAt": "2026-12-31T10:49:53.057Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Opfikon",
@@ -856,7 +862,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T22:59:40.514Z",
+      "validThrough": "2027-03-19T10:49:53.057Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -890,7 +896,7 @@
       "url": "https://jobs.implenia.com/job/Bauleiter-%28wmd%29-Innenausbau-%C2%ABThe-Alpinist%C2%BB%2C-100%2C-Andermatt/14324-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:40.439Z",
+      "crawledAt": "2026-12-31T10:49:53.196Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -941,7 +947,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:59:40.439Z",
+      "validThrough": "2027-03-18T10:49:53.196Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -975,7 +981,7 @@
       "url": "https://jobs.implenia.com/job/Senior-Expert-Logistics-&-Sales-%28mwd%29%2C-Opfikon%2C-80-100/14278-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:40.256Z",
+      "crawledAt": "2026-12-31T10:49:50.993Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -1009,6 +1015,7 @@
           "senior-expert-logistics-sales-m-w-d-opfikon-80-100-implenia-ch"
         ]
       },
+      "needsRetranslation": true,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 6331,
       "retranslationAttempts": 12,
@@ -1027,9 +1034,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T22:59:40.256Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-03-17T10:49:50.993Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-7803783c62eb",
@@ -1062,7 +1068,7 @@
       "url": "https://jobs.implenia.com/job/Junior-Technischer-Leiterin-%28mwd%29%2C-Z%C3%BCrich%2C-80/14078-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:40.084Z",
+      "crawledAt": "2026-12-31T10:49:50.874Z",
       "addressLocality": "Zürich (Masch",
       "postalCode": "8005",
       "streetAddress": "Maschinenstrasse 11",
@@ -1111,7 +1117,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T22:59:40.084Z",
+      "validThrough": "2027-02-11T10:49:50.874Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1145,7 +1151,7 @@
       "url": "https://jobs.implenia.com/job/Sachbearbeiter-Immobilienbewirtschaftung-%28mwd%29%2C-Zug%2C-70-100/13437-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:39.810Z",
+      "crawledAt": "2026-12-31T10:49:50.618Z",
       "addressLocality": "Zug",
       "postalCode": "6300",
       "streetAddress": "Feldpark 3",
@@ -1197,14 +1203,14 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-15T22:59:39.810Z",
+      "validThrough": "2027-02-15T10:49:50.618Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-d0ca2c2701bf",
       "slug": "project-manager-contatto-centro-trasformazione-m-w-d-winterthur-80-100-implenia-winterthur-roter-turm",
       "slugByLocale": {
-        "it": "projektleiter-contact-center-transformation-m-w-d-winterthur-80-100-implenia-winterthur-roter-turm",
+        "it": "project-manager-contatto-centro-trasformazione-m-w-d-winterthur-80-100-implenia-winterthur-roter-turm",
         "en": "project-manager-contact-center-transformation-m-f-d-winterthur-80-100-implenia-winterthur-roter-turm",
         "de": "projektleiter-contact-center-transformation-m-w-d-winterthur-80-100-implenia-ch",
         "fr": "gestionnaire-de-projet-centre-de-contact-transformation-h-f-d-winterthur-80-100-implenia-winterthur-roter-turm"
@@ -1231,7 +1237,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Contact-Center-Transformation-%28mwd%29%2C-Winterthur%2C-80-100/14165-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:39.637Z",
+      "crawledAt": "2026-12-31T10:49:50.374Z",
       "addressLocality": "Winterthur (Roter Turm)",
       "postalCode": "8400",
       "streetAddress": "Theaterstrasse 17",
@@ -1254,12 +1260,14 @@
       "previousSlugs": [
         "projektleiter-contact-center-transformation-m-w-d-winterthur-80-100-implenia-ch",
         "project-manager-contatto-centro-trasformazione-m-f-d-winterthur-80-100-implenia-winterthur-roter-turm",
-        "project-manager-contatto-centro-trasformazione-m-w-d-winterthur-80-100-implenia-winterthur-roter-turm"
+        "project-manager-contatto-centro-trasformazione-m-w-d-winterthur-80-100-implenia-winterthur-roter-turm",
+        "projektleiter-contact-center-transformation-m-w-d-winterthur-80-100-implenia-winterthur-roter-turm"
       ],
       "previousSlugsByLocale": {
         "it": [
           "projektleiter-contact-center-transformation-m-w-d-winterthur-80-100-implenia-ch",
-          "project-manager-contatto-centro-trasformazione-m-f-d-winterthur-80-100-implenia-winterthur-roter-turm"
+          "project-manager-contatto-centro-trasformazione-m-f-d-winterthur-80-100-implenia-winterthur-roter-turm",
+          "projektleiter-contact-center-transformation-m-w-d-winterthur-80-100-implenia-winterthur-roter-turm"
         ],
         "en": [
           "projektleiter-contact-center-transformation-m-w-d-winterthur-80-100-implenia-ch",
@@ -1291,7 +1299,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T22:59:39.637Z",
+      "validThrough": "2027-02-22T10:49:50.374Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1325,7 +1333,7 @@
       "url": "https://jobs.implenia.com/job/Customer-Consultant-Bewirtschaftung-%28mwd%29%2C-Winterthur%2C-60-100/12689-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:39.372Z",
+      "crawledAt": "2026-12-31T10:49:50.183Z",
       "addressLocality": "Winterthur (Roter Turm)",
       "postalCode": "8400",
       "streetAddress": "Theaterstrasse 17",
@@ -1381,7 +1389,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-29T22:59:39.372Z",
+      "validThrough": "2027-01-30T10:49:50.183Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1415,7 +1423,7 @@
       "url": "https://jobs.implenia.com/job/Projektleitung-Immobilienbuchhaltung-%28mwd%29%2C-Winterthur-oder-Opfikon%2C-60-100/13858-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:39.164Z",
+      "crawledAt": "2026-12-31T10:49:49.878Z",
       "addressLocality": "Technikumstrasse 61 Postfach-8400 Winterthur",
       "postalCode": "8400",
       "streetAddress": "Technikumstrasse 61 Postfach-8400 Winterthur",
@@ -1464,7 +1472,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T22:59:39.164Z",
+      "validThrough": "2027-01-30T10:49:49.878Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1498,7 +1506,7 @@
       "url": "https://jobs.implenia.com/job/Maschineningenieur-%28wmd%29/13248-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:39.005Z",
+      "crawledAt": "2026-12-31T10:49:49.747Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -1547,7 +1555,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T22:59:39.005Z",
+      "validThrough": "2027-03-17T10:49:49.747Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1581,7 +1589,7 @@
       "url": "https://jobs.implenia.com/job/Junior-Fachspezialist-Bauphysik-&-Akustik-%28mwd%29%2C-Opfikon%2C-80-100/12967-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:38.944Z",
+      "crawledAt": "2026-12-31T10:49:49.674Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -1630,7 +1638,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-29T22:59:38.944Z",
+      "validThrough": "2027-01-30T10:49:49.674Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1664,7 +1672,7 @@
       "url": "https://jobs.implenia.com/job/Global-Strategy-Business-Partner-Buildings-%28mwd%29%2C-Opfikon%2C-100/14277-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:38.832Z",
+      "crawledAt": "2026-12-31T10:49:49.517Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -1698,6 +1706,7 @@
           "global-strategy-business-partner-buildings-m-w-d-opfikon-100-implenia-ch"
         ]
       },
+      "needsRetranslation": true,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 4800,
       "retranslationAttempts": 16,
@@ -1716,9 +1725,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T22:59:38.832Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-03-19T10:49:49.517Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-7de2374bd8e6",
@@ -1751,7 +1759,7 @@
       "url": "https://jobs.implenia.com/job/Projektingenieur-%28wmd%29-Civil%2C-Structural-&-Architectural-Data-Center/13775-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:38.678Z",
+      "crawledAt": "2026-12-31T10:49:49.350Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -1800,7 +1808,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-29T22:59:38.678Z",
+      "validThrough": "2027-01-30T10:49:49.350Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1834,7 +1842,7 @@
       "url": "https://jobs.implenia.com/job/Standortleiter-Wohnimmobilien-%28mwd%29%2C-Luzern%2C-80-100/14254-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:38.510Z",
+      "crawledAt": "2026-12-31T10:49:49.215Z",
       "addressLocality": "Zihlmattweg 46 Postfach-6002 Luzern",
       "postalCode": "6003",
       "streetAddress": "Zihlmattweg 46 Postfach-6002 Luzern",
@@ -1883,7 +1891,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:59:38.510Z",
+      "validThrough": "2027-03-17T10:49:49.215Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1917,7 +1925,7 @@
       "url": "https://jobs.implenia.com/job/Real-Estate-Site-Manager-%28mwd%29%2C-Zentralschweiz%2C-80-100/14038-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:38.206Z",
+      "crawledAt": "2026-12-31T10:49:48.908Z",
       "addressLocality": "Lucerna",
       "postalCode": "6010",
       "streetAddress": "Lucerna",
@@ -1966,7 +1974,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T22:59:38.206Z",
+      "validThrough": "2027-02-17T10:49:48.908Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2000,7 +2008,7 @@
       "url": "https://jobs.implenia.com/job/Bauleiter-%28wmd%29-Rohbau%2C-Ausbau-und-Architektur-Data-Center/13774-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:38.086Z",
+      "crawledAt": "2026-12-31T10:49:48.667Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -2056,7 +2064,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-29T22:59:38.086Z",
+      "validThrough": "2027-01-30T10:49:48.667Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2090,7 +2098,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Digitales-Bauen-%28wmd%29%2C-80-100%2C-Gisikon/14271-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:37.948Z",
+      "crawledAt": "2026-12-31T10:49:48.607Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -2141,7 +2149,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:59:37.948Z",
+      "validThrough": "2027-03-17T10:49:48.607Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2175,7 +2183,7 @@
       "url": "https://jobs.implenia.com/job/Sachbearbeiter-Kommerzielle-Immobilien-%28mwd%29%2C-Basel-%28St%C3%BCcki-Park%29%2C-60/14151-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:37.728Z",
+      "crawledAt": "2026-12-31T10:49:47.860Z",
       "addressLocality": "Basilea Città",
       "postalCode": "4057",
       "streetAddress": "Basilea Città",
@@ -2227,7 +2235,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T22:59:37.728Z",
+      "validThrough": "2027-03-03T10:49:47.860Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2261,7 +2269,7 @@
       "url": "https://jobs.implenia.com/job/Junior-Geologe-%28wmd%29/14257-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:37.608Z",
+      "crawledAt": "2026-12-31T10:49:47.669Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -2310,7 +2318,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T22:59:37.608Z",
+      "validThrough": "2027-03-17T10:49:47.669Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2344,7 +2352,7 @@
       "url": "https://jobs.implenia.com/job/Sachbearbeiter-Immobilienbewirtschaftung-mit-Vermietungsaufgaben-%28mwd%29%2C-Baden%2C-50/14060-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:37.434Z",
+      "crawledAt": "2026-12-31T10:49:47.441Z",
       "addressLocality": "Baden",
       "postalCode": "5400",
       "streetAddress": "Badstrasse 4",
@@ -2393,7 +2401,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T22:59:37.434Z",
+      "validThrough": "2027-02-12T10:49:47.441Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2427,7 +2435,7 @@
       "url": "https://jobs.implenia.com/job/Sachbearbeiter-CMSM-%28mwd%29%2C-Bern%2C-80-100/14202-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:37.185Z",
+      "crawledAt": "2026-12-31T10:49:47.121Z",
       "addressLocality": "Laupenstrasse 19 Postfach-3001 Bern",
       "postalCode": "3004",
       "streetAddress": "Laupenstrasse 19 Postfach-3001 Bern",
@@ -2476,7 +2484,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T22:59:37.185Z",
+      "validThrough": "2027-03-03T10:49:47.121Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2510,7 +2518,7 @@
       "url": "https://jobs.implenia.com/job/Immobilienbewirtschafter-%28mwd%29%2C-Wallisellen%2C-80-100/14169-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:36.895Z",
+      "crawledAt": "2026-12-31T10:49:46.798Z",
       "addressLocality": "Wallisellen",
       "postalCode": "8304",
       "streetAddress": "Industriestrasse 43",
@@ -2559,7 +2567,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-23T22:59:36.895Z",
+      "validThrough": "2027-02-23T10:49:46.798Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2593,7 +2601,7 @@
       "url": "https://jobs.implenia.com/job/Immobilienbewirtschafter-%28mwd%29%2C-Baden%2C-80-100/14066-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:36.542Z",
+      "crawledAt": "2026-12-31T10:49:46.507Z",
       "addressLocality": "Baden",
       "postalCode": "5400",
       "streetAddress": "Badstrasse 4",
@@ -2642,7 +2650,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T22:59:36.542Z",
+      "validThrough": "2027-02-12T10:49:46.507Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2676,7 +2684,7 @@
       "url": "https://jobs.implenia.com/job/Kalkulator-Tunnelbau-%28mwd%29-80-100/9854-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:36.102Z",
+      "crawledAt": "2026-12-31T10:49:46.064Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Opfikon",
@@ -2743,7 +2751,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T22:59:36.102Z",
+      "validThrough": "2027-01-30T10:49:46.064Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2777,7 +2785,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Tunnelbau-%28mwd%29-80-100/10973-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:35.957Z",
+      "crawledAt": "2026-12-31T10:49:45.979Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Opfikon",
@@ -2826,7 +2834,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T22:59:35.957Z",
+      "validThrough": "2027-01-30T10:49:45.979Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2860,7 +2868,7 @@
       "url": "https://jobs.implenia.com/job/Senior-Projektleiterin-Spezialtiefbau%2C-80-100/11845-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:35.809Z",
+      "crawledAt": "2026-12-31T10:49:45.793Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Opfikon",
@@ -2924,7 +2932,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T22:59:35.809Z",
+      "validThrough": "2027-01-30T10:49:45.793Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2958,7 +2966,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-%28wmd%29-Umbau%2C-Opfikon/10421-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:35.641Z",
+      "crawledAt": "2026-12-31T10:49:45.569Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Opfikon",
@@ -3010,7 +3018,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T22:59:35.641Z",
+      "validThrough": "2027-03-03T10:49:45.569Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3044,7 +3052,7 @@
       "url": "https://jobs.implenia.com/job/Juniorprojektleiter-Elektro-%28mwd%29%2C-Gisikon%2C-80-100/13043-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:35.494Z",
+      "crawledAt": "2026-12-31T10:49:45.485Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "An der Reuss 5",
@@ -3098,7 +3106,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-29T22:59:35.494Z",
+      "validThrough": "2027-01-30T10:49:45.485Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3132,7 +3140,7 @@
       "url": "https://jobs.implenia.com/job/Sicherheitsw%C3%A4rter-Sicherheitschef/12496-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:35.434Z",
+      "crawledAt": "2026-12-31T10:49:45.331Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Opfikon",
@@ -3185,7 +3193,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T22:59:35.434Z",
+      "validThrough": "2027-01-30T10:49:45.331Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3219,7 +3227,7 @@
       "url": "https://jobs.implenia.com/job/Senior-Project-Manager-Data-Center-%28mfd%29%2C-Opfikon%2C-80-100/14180-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T22:59:35.346Z",
+      "crawledAt": "2026-12-31T10:49:45.091Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -3268,7 +3276,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T22:59:35.346Z",
+      "validThrough": "2027-03-03T10:49:45.091Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3352,7 +3360,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T22:59:35.143Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-31T10:49:54.180Z"
     },
     {
       "id": "implenia-40bc05cb1040",
@@ -3385,7 +3395,7 @@
       "url": "https://jobs.implenia.com/job/IT-Business-Partner-%28mwd%29%2C-Opfikon%2C-80-100/13797-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:34.998Z",
+      "crawledAt": "2026-12-31T10:49:44.846Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -3428,7 +3438,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-29T22:59:34.998Z",
+      "validThrough": "2027-01-30T10:49:44.846Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3462,7 +3472,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-im-Infrastrukturbereich-%28wmd%29/12818-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:34.930Z",
+      "crawledAt": "2026-12-31T10:49:45.259Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -3511,7 +3521,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:59:34.930Z",
+      "validThrough": "2027-03-17T10:49:45.259Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3545,7 +3555,7 @@
       "url": "https://jobs.implenia.com/job/Payroll-Generalist-%28mwd%29-60%2C-Opfikon/14199-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:34.856Z",
+      "crawledAt": "2026-12-31T10:49:44.682Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -3588,7 +3598,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T22:59:34.856Z",
+      "validThrough": "2027-03-17T10:49:44.682Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3622,7 +3632,7 @@
       "url": "https://jobs.implenia.com/job/Leiter-Elektrotechnik-%28wmd%29/13245-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:34.706Z",
+      "crawledAt": "2026-12-31T10:49:44.605Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -3678,7 +3688,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-29T22:59:34.706Z",
+      "validThrough": "2027-01-30T10:49:44.605Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3712,7 +3722,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Angebotsentwicklung-GUTU-%28wmd%29%2C-80-100%2C-Luzern/14191-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:34.640Z",
+      "crawledAt": "2026-12-31T10:49:44.438Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -3763,7 +3773,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T22:59:34.640Z",
+      "validThrough": "2027-03-08T10:49:44.438Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3850,7 +3860,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-29T22:59:34.494Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-31T10:49:54.180Z"
     },
     {
       "id": "implenia-b1477be2b20d",
@@ -3933,7 +3945,9 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-29T22:59:34.350Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-31T10:49:54.180Z"
     },
     {
       "id": "implenia-f6bd8e90cfec",
@@ -4021,7 +4035,9 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-03T22:59:34.129Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-31T10:49:54.180Z"
     },
     {
       "id": "implenia-8c30bab3763b",
@@ -4054,7 +4070,7 @@
       "url": "https://jobs.implenia.com/job/Bauleiter-%28wmd%29-Umbau%2C-Opfikon/13438-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:33.976Z",
+      "crawledAt": "2026-12-31T10:49:43.715Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -4100,7 +4116,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T22:59:33.976Z",
+      "validThrough": "2027-03-03T10:49:43.715Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4134,7 +4150,7 @@
       "url": "https://jobs.implenia.com/job/Werkstudent-Tax-Compliance-%28mwd%29%2C-Opfikon%2C-60/14013-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:33.899Z",
+      "crawledAt": "2026-12-31T10:49:43.522Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -4183,7 +4199,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-29T22:59:33.899Z",
+      "validThrough": "2027-01-30T10:49:43.522Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4217,7 +4233,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-%28wmd%29-GUTU-Spezialprojekte%2C-Opfikon/13876-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:33.746Z",
+      "crawledAt": "2026-12-31T10:49:43.373Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -4269,7 +4285,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T22:59:33.746Z",
+      "validThrough": "2027-03-03T10:49:43.373Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4303,7 +4319,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiterin-Lehrger%C3%BCstbau-und-Br%C3%BCckenbau%2C-80-100/12594-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:33.676Z",
+      "crawledAt": "2026-12-31T10:49:43.198Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -4352,7 +4368,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-29T22:59:33.676Z",
+      "validThrough": "2027-01-30T10:49:43.198Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4386,7 +4402,7 @@
       "url": "https://jobs.implenia.com/job/Health-and-Safety-Manager-Data-Center-%28mwd%29%2C-Opfikon%2C-100/14064-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T22:59:33.608Z",
+      "crawledAt": "2026-12-31T10:49:43.049Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -4438,7 +4454,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T22:59:33.608Z",
+      "validThrough": "2027-03-03T10:49:43.049Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4472,7 +4488,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-%28wmd%29-Neubau-GUTU%2C-Gisikon/12695-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:33.537Z",
+      "crawledAt": "2026-12-31T10:49:42.877Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -4528,7 +4544,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T22:59:33.537Z",
+      "validThrough": "2027-03-03T10:49:42.877Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4562,7 +4578,7 @@
       "url": "https://jobs.implenia.com/job/Vorarbeiter-Holzbau-%28mwd%29%2C-80-100/12920-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:33.447Z",
+      "crawledAt": "2026-12-31T10:49:42.796Z",
       "addressLocality": "Rümlang",
       "postalCode": "8153",
       "streetAddress": "Rümlang",
@@ -4628,7 +4644,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T22:59:33.447Z",
+      "validThrough": "2027-01-30T10:49:42.796Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4662,7 +4678,7 @@
       "url": "https://jobs.implenia.com/job/Polier-Holzbau-%28mwd%29%2C-80-100/12918-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:33.347Z",
+      "crawledAt": "2026-12-31T10:49:42.566Z",
       "addressLocality": "Rümlang",
       "postalCode": "8153",
       "streetAddress": "Wibachstrasse 12",
@@ -4723,7 +4739,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-29T22:59:33.347Z",
+      "validThrough": "2027-01-30T10:49:42.566Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4757,7 +4773,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-Neubau-Gisikon-%28wmd%29/13684-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:33.159Z",
+      "crawledAt": "2026-12-31T10:49:42.422Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -4806,7 +4822,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T22:59:33.159Z",
+      "validThrough": "2027-01-30T10:49:42.422Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4840,7 +4856,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Heizung-%28mwd%29%2C-Gisikon%2C-80-100/10333-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:33.009Z",
+      "crawledAt": "2026-12-31T10:49:42.277Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "An der Reuss 5",
@@ -4891,7 +4907,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-29T22:59:33.009Z",
+      "validThrough": "2027-01-30T10:49:42.277Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4925,7 +4941,7 @@
       "url": "https://jobs.implenia.com/job/Kalkulator-Holzbau%2C-%28mwd%29%2C-80-100/12872-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:32.824Z",
+      "crawledAt": "2026-12-31T10:49:42.132Z",
       "addressLocality": "Rümlang",
       "postalCode": "8153",
       "streetAddress": "Wibachstrasse 12",
@@ -4981,7 +4997,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-29T22:59:32.824Z",
+      "validThrough": "2027-01-30T10:49:42.132Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5015,7 +5031,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Baumeister-Luzern-%28wmd%29/12839-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:32.554Z",
+      "crawledAt": "2026-12-31T10:49:41.872Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -5073,7 +5089,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T22:59:32.554Z",
+      "validThrough": "2027-01-30T10:49:41.872Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5107,7 +5123,7 @@
       "url": "https://jobs.implenia.com/job/Projektassistenz-GUTU-%28wmd%29%2C-Gisikon%2C-80-100/14101-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:32.421Z",
+      "crawledAt": "2026-12-31T10:49:41.694Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -5156,7 +5172,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T22:59:32.421Z",
+      "validThrough": "2027-02-12T10:49:41.694Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5190,7 +5206,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-Holzbau%2C-%28mwd%29%2C-80-100/10512-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:32.337Z",
+      "crawledAt": "2026-12-31T10:49:41.502Z",
       "addressLocality": "Rümlang",
       "postalCode": "8153",
       "streetAddress": "Rümlang",
@@ -5255,7 +5271,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T22:59:32.337Z",
+      "validThrough": "2027-01-30T10:49:41.502Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5289,7 +5305,7 @@
       "url": "https://jobs.implenia.com/job/Zimmermann-EFZ-%28mwd%29%2C-80-100/13057-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:59:32.106Z",
+      "crawledAt": "2026-12-31T10:49:41.340Z",
       "addressLocality": "Rümlang",
       "postalCode": "8153",
       "streetAddress": "Rümlang",
@@ -5341,7 +5357,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T22:59:32.106Z",
+      "validThrough": "2027-01-30T10:49:41.340Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5558,7 +5574,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Sanit%C3%A4r-%28mwd%29%2C-Opfikon%2C-100/13680-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:06:11.532Z",
+      "crawledAt": "2026-12-31T10:49:44.292Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -5616,10 +5632,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-29T11:06:11.532Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-30T22:59:42.062Z"
+      "validThrough": "2027-01-30T10:49:44.292Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-6b906ce1c464",
@@ -5652,7 +5666,7 @@
       "url": "https://jobs.implenia.com/job/Polier-im-Lehrger%C3%BCst-und-Br%C3%BCckenbau-100-%28wm%29/12585-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:06:11.086Z",
+      "crawledAt": "2026-12-31T10:49:44.082Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -5716,10 +5730,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-29T11:06:11.086Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-30T22:59:42.062Z"
+      "validThrough": "2027-01-30T10:49:44.082Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-244cbaab6797",
@@ -5752,7 +5764,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Bauphysik-&-Nachhaltigkeit-%28mwd%29/13800-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:06:10.410Z",
+      "crawledAt": "2026-12-31T10:49:43.940Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -5800,10 +5812,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-29T11:06:10.410Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-30T22:59:42.062Z"
+      "validThrough": "2027-01-30T10:49:43.940Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-6f24131d849a",
@@ -5836,7 +5846,7 @@
       "url": "https://jobs.implenia.com/job/Senior-Cost-Manager-Data-Center-%28mwd%29%2C-Opfikon%2C-80-100/13859-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:06:10.174Z",
+      "crawledAt": "2026-12-31T10:49:43.780Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -5893,10 +5903,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-29T11:06:10.174Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-30T22:59:42.062Z"
+      "validThrough": "2027-01-30T10:49:43.780Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-29af41f9fd97",
@@ -6498,7 +6506,7 @@
       "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-Br%C3%BCckenbau-Betonbau-100-%28mwd%29/12524-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T23:09:59.557Z",
+      "crawledAt": "2026-12-31T10:49:52.644Z",
       "addressLocality": "St. Gallen",
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
@@ -6563,10 +6571,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T23:09:59.557Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-30T11:06:26.370Z"
+      "validThrough": "2027-03-31T10:49:52.644Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-89adb2a73e69",
@@ -6599,7 +6605,7 @@
       "url": "https://jobs.implenia.com/job/Vorarbeiter-Schadstoffsanierung-%28wmd%29/14246-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T23:09:59.269Z",
+      "crawledAt": "2026-12-31T10:49:52.272Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -6652,10 +6658,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T23:09:59.269Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-30T11:06:26.370Z"
+      "validThrough": "2027-03-18T10:49:52.272Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-12b51483c080",
@@ -6688,7 +6692,7 @@
       "url": "https://jobs.implenia.com/job/Projektleiter-Penth%C3%A4user-%28wmd%29%2C-100%2C-Andermatt/14155-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T23:09:59.118Z",
+      "crawledAt": "2026-12-31T10:49:52.423Z",
       "addressLocality": "Gisikon",
       "postalCode": "6038",
       "streetAddress": "Gisikon",
@@ -6739,10 +6743,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:09:59.118Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-30T11:06:26.370Z"
+      "validThrough": "2027-03-18T10:49:52.423Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "implenia-36fabaac59f6",
@@ -6775,7 +6777,7 @@
       "url": "https://jobs.implenia.com/job/Teamleitung-HLKSE-%28mwd%29-80-100%2COpfikon/13574-de_DE",
       "source": "Implenia Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T23:09:58.979Z",
+      "crawledAt": "2026-12-31T10:49:51.139Z",
       "addressLocality": "Glattpark (Opfikon)",
       "postalCode": "8152",
       "streetAddress": "Thurgauerstrasse 101A",
@@ -6831,10 +6833,183 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T23:09:58.979Z",
+      "validThrough": "2027-03-17T10:49:51.139Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "implenia-2067316acf69",
+      "slug": "capocantiere-ingegneria-civile-costruzioni-in-calcestruzzo-implenia-glattpark-opfikon",
+      "slugByLocale": {
+        "de": "baufuhrer-ingenieurbau-betonbau-implenia-ch",
+        "it": "capocantiere-ingegneria-civile-costruzioni-in-calcestruzzo-implenia-glattpark-opfikon",
+        "en": "site-manager-for-civil-engineering-concrete-construction-implenia-glattpark-opfikon",
+        "fr": "chef-de-chantier-genie-civil-construction-en-beton-implenia-glattpark-opfikon"
+      },
+      "company": "Implenia",
+      "companyKey": "implenia",
+      "companyDomain": "implenia.com",
+      "title": "Bauführer Ingenieurbau / Betonbau",
+      "titleByLocale": {
+        "de": "Bauführer Ingenieurbau / Betonbau",
+        "it": "Bauführer ingegneria civile / Betonbau",
+        "en": "Bauführer Ingenieurbau / Betonbau",
+        "fr": "Bauführer Ingenieurbau / Betonbau"
+      },
+      "description": "Für die Division Civil Engineering suchen wir für den Bereich Tiefbau in unserer Baueinheit Zürich einen erfahrenen Bauführer Ingenieurbau / Betonbau (w/m/d). Dein Anstellungsort wird Opfikon sein.\n\n## Aufgaben\n\nWelche Aufgaben erwarten dich als Bauführer Ingenieurbau / Betonbau?\n\n• Selbstständige Leitung und Abwicklung anspruchsvoller Bauprojekte im Ingenieurbau und Betonbau\n\n• Verantwortung für die termin-, kosten- und qualitätsgerechte Ausführung der Bauvorhaben\n\n• Planung, Organisation und Koordination der Baustellenabläufe sowie der benötigten Ressourcen\n\n• Führung und Unterstützung der Baustellenteams in enger Zusammenarbeit mit Polieren und Projektleitern\n\n• Koordination und Abstimmung mit Bauherren, Planern, Subunternehmen und weiteren Projektbeteiligten\n\n• Sicherstellung der Einhaltung von Arbeitssicherheits-, Umwelt- und Qualitätsstandards\n\n• Überwachung des Baufortschritts sowie Durchführung von Kostenkontrollen und Nachtragsmanagement\n\n• Mitwirkung bei der Arbeitsvorbereitung, Ausmasskontrolle und Abrechnung der Bauleistungen\n\n## Anforderungen\n\nWelche Anforderungen bringst du mit als Bauführer Ingenieurbau / Betonbau?\n\n• Abgeschlossene Ausbildung als dipl. Bauführer HF, Bauingenieur FH/ETH oder eine vergleichbare Qualifikation\n\n• Mehrjährige Berufserfahrung in der Bauführung, idealerweise im Ingenieurbau und Betonbau\n\n• Fundierte Kenntnisse in der Ausführung anspruchsvoller Beton- und Stahlbetonkonstruktionen\n\n• Erfahrung in der Umsetzung komplexer Bauprojekte, beispielsweise im Brückenbau, bei Kunstbauten oder anderen Infrastrukturbauwerken\n\n• Gute Kenntnisse der Schweizer Baunormen, insbesondere der relevanten SIA-Normen\n\n• Ausgeprägtes Kosten-, Qualitäts- und Terminbewusstsein\n\n• Selbstständige, strukturierte und lösungsorientierte Arbeitsweise\n\n• Kommunikationsstärke, Durchsetzungsvermögen und Freude an der Führung von Baustellenteams\n\n• Sehr gute Deutschkenntnisse sowie sicherer Umgang mit gängigen IT-Anwendungen\n\n• Führerausweis Kategorie B\n\n## Benefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\n• Eine hervorragende Reiseversicherung für dich und im gleichen Haushalt lebende Personen\n\n• Eine spannende Auswahl an Benefits:\n\n• 5 Wochen Ferien (6 Wochen ab dem 50. Lebensjahr) und 9 bezahlte Brückentage\n\n• eine hauseigene Pensionskasse mit sehr gutem Deckungsgrad und 3 Beitragsstufen\n\n• zahlreiche Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar.",
+      "descriptionByLocale": {
+        "de": "Für die Division Civil Engineering suchen wir für den Bereich Tiefbau in unserer Baueinheit Zürich einen erfahrenen Bauführer Ingenieurbau / Betonbau (w/m/d). Dein Anstellungsort wird Opfikon sein.\n\n## Aufgaben\n\nWelche Aufgaben erwarten dich als Bauführer Ingenieurbau / Betonbau?\n\n• Selbstständige Leitung und Abwicklung anspruchsvoller Bauprojekte im Ingenieurbau und Betonbau\n\n• Verantwortung für die termin-, kosten- und qualitätsgerechte Ausführung der Bauvorhaben\n\n• Planung, Organisation und Koordination der Baustellenabläufe sowie der benötigten Ressourcen\n\n• Führung und Unterstützung der Baustellenteams in enger Zusammenarbeit mit Polieren und Projektleitern\n\n• Koordination und Abstimmung mit Bauherren, Planern, Subunternehmen und weiteren Projektbeteiligten\n\n• Sicherstellung der Einhaltung von Arbeitssicherheits-, Umwelt- und Qualitätsstandards\n\n• Überwachung des Baufortschritts sowie Durchführung von Kostenkontrollen und Nachtragsmanagement\n\n• Mitwirkung bei der Arbeitsvorbereitung, Ausmasskontrolle und Abrechnung der Bauleistungen\n\n## Anforderungen\n\nWelche Anforderungen bringst du mit als Bauführer Ingenieurbau / Betonbau?\n\n• Abgeschlossene Ausbildung als dipl. Bauführer HF, Bauingenieur FH/ETH oder eine vergleichbare Qualifikation\n\n• Mehrjährige Berufserfahrung in der Bauführung, idealerweise im Ingenieurbau und Betonbau\n\n• Fundierte Kenntnisse in der Ausführung anspruchsvoller Beton- und Stahlbetonkonstruktionen\n\n• Erfahrung in der Umsetzung komplexer Bauprojekte, beispielsweise im Brückenbau, bei Kunstbauten oder anderen Infrastrukturbauwerken\n\n• Gute Kenntnisse der Schweizer Baunormen, insbesondere der relevanten SIA-Normen\n\n• Ausgeprägtes Kosten-, Qualitäts- und Terminbewusstsein\n\n• Selbstständige, strukturierte und lösungsorientierte Arbeitsweise\n\n• Kommunikationsstärke, Durchsetzungsvermögen und Freude an der Führung von Baustellenteams\n\n• Sehr gute Deutschkenntnisse sowie sicherer Umgang mit gängigen IT-Anwendungen\n\n• Führerausweis Kategorie B\n\n## Benefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\n• Eine hervorragende Reiseversicherung für dich und im gleichen Haushalt lebende Personen\n\n• Eine spannende Auswahl an Benefits:\n\n• 5 Wochen Ferien (6 Wochen ab dem 50. Lebensjahr) und 9 bezahlte Brückentage\n\n• eine hauseigene Pensionskasse mit sehr gutem Deckungsgrad und 3 Beitragsstufen\n\n• zahlreiche Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar.",
+        "it": "Für die Division Civil Engineering suchen wir für den Bereich Tiefbau in unserer Baueinheit Zürich einen erfahrenen Bauführer Ingenieurbau / Betonbau (w/m/d). Dein Anstellungsort wird Opfikon sein.\n\n## Aufgaben\n\nWelche Aufgaben erwarten dich als Bauführer Ingenieurbau / Betonbau?\n\n• Selbstständige Leitung und Abwicklung anspruchsvoller Bauprojekte im Ingenieurbau und Betonbau\n\n• Verantwortung für die termin-, kosten- und qualitätsgerechte Ausführung der Bauvorhaben\n\n• Planung, Organisation und Koordination der Baustellenabläufe sowie der benötigten Ressourcen\n\n• Führung und Unterstützung der Baustellenteams in enger Zusammenarbeit mit Polieren und Projektleitern\n\n• Koordination und Abstimmung mit Bauherren, Planern, Subunternehmen und weiteren Projektbeteiligten\n\n• Sicherstellung der Einhaltung von Arbeitssicherheits-, Umwelt- und Qualitätsstandards\n\n• Überwachung des Baufortschritts sowie Durchführung von Kostenkontrollen und Nachtragsmanagement\n\n• Mitwirkung bei der Arbeitsvorbereitung, Ausmasskontrolle und Abrechnung der Bauleistungen\n\n## Anforderungen\n\nWelche Anforderungen bringst du mit als Bauführer Ingenieurbau / Betonbau?\n\n• Abgeschlossene Ausbildung als dipl. Bauführer HF, Bauingenieur FH/ETH oder eine vergleichbare Qualifikation\n\n• Mehrjährige Berufserfahrung in der Bauführung, idealerweise im Ingenieurbau und Betonbau\n\n• Fundierte Kenntnisse in der Ausführung anspruchsvoller Beton- und Stahlbetonkonstruktionen\n\n• Erfahrung in der Umsetzung komplexer Bauprojekte, beispielsweise im Brückenbau, bei Kunstbauten oder anderen Infrastrukturbauwerken\n\n• Gute Kenntnisse der Schweizer Baunormen, insbesondere der relevanten SIA-Normen\n\n• Ausgeprägtes Kosten-, Qualitäts- und Terminbewusstsein\n\n• Selbstständige, strukturierte und lösungsorientierte Arbeitsweise\n\n• Kommunikationsstärke, Durchsetzungsvermögen und Freude an der Führung von Baustellenteams\n\n• Sehr gute Deutschkenntnisse sowie sicherer Umgang mit gängigen IT-Anwendungen\n\n• Führerausweis Kategorie B\n\n## Benefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\n• Eine hervorragende Reiseversicherung für dich und im gleichen Haushalt lebende Personen\n\n• Eine spannende Auswahl an Benefits:\n\n• 5 Wochen Ferien (6 Wochen ab dem 50. Lebensjahr) und 9 bezahlte Brückentage\n\n• eine hauseigene Pensionskasse mit sehr gutem Deckungsgrad und 3 Beitragsstufen\n\n• zahlreiche Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar.",
+        "en": "Für die Division Civil Engineering suchen wir für den Bereich Tiefbau in unserer Baueinheit Zürich einen erfahrenen Bauführer Ingenieurbau / Betonbau (w/m/d). Dein Anstellungsort wird Opfikon sein.\n\n## Aufgaben\n\nWelche Aufgaben erwarten dich als Bauführer Ingenieurbau / Betonbau?\n\n• Selbstständige Leitung und Abwicklung anspruchsvoller Bauprojekte im Ingenieurbau und Betonbau\n\n• Verantwortung für die termin-, kosten- und qualitätsgerechte Ausführung der Bauvorhaben\n\n• Planung, Organisation und Koordination der Baustellenabläufe sowie der benötigten Ressourcen\n\n• Führung und Unterstützung der Baustellenteams in enger Zusammenarbeit mit Polieren und Projektleitern\n\n• Koordination und Abstimmung mit Bauherren, Planern, Subunternehmen und weiteren Projektbeteiligten\n\n• Sicherstellung der Einhaltung von Arbeitssicherheits-, Umwelt- und Qualitätsstandards\n\n• Überwachung des Baufortschritts sowie Durchführung von Kostenkontrollen und Nachtragsmanagement\n\n• Mitwirkung bei der Arbeitsvorbereitung, Ausmasskontrolle und Abrechnung der Bauleistungen\n\n## Anforderungen\n\nWelche Anforderungen bringst du mit als Bauführer Ingenieurbau / Betonbau?\n\n• Abgeschlossene Ausbildung als dipl. Bauführer HF, Bauingenieur FH/ETH oder eine vergleichbare Qualifikation\n\n• Mehrjährige Berufserfahrung in der Bauführung, idealerweise im Ingenieurbau und Betonbau\n\n• Fundierte Kenntnisse in der Ausführung anspruchsvoller Beton- und Stahlbetonkonstruktionen\n\n• Erfahrung in der Umsetzung komplexer Bauprojekte, beispielsweise im Brückenbau, bei Kunstbauten oder anderen Infrastrukturbauwerken\n\n• Gute Kenntnisse der Schweizer Baunormen, insbesondere der relevanten SIA-Normen\n\n• Ausgeprägtes Kosten-, Qualitäts- und Terminbewusstsein\n\n• Selbstständige, strukturierte und lösungsorientierte Arbeitsweise\n\n• Kommunikationsstärke, Durchsetzungsvermögen und Freude an der Führung von Baustellenteams\n\n• Sehr gute Deutschkenntnisse sowie sicherer Umgang mit gängigen IT-Anwendungen\n\n• Führerausweis Kategorie B\n\n## Benefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\n• Eine hervorragende Reiseversicherung für dich und im gleichen Haushalt lebende Personen\n\n• Eine spannende Auswahl an Benefits:\n\n• 5 Wochen Ferien (6 Wochen ab dem 50. Lebensjahr) und 9 bezahlte Brückentage\n\n• eine hauseigene Pensionskasse mit sehr gutem Deckungsgrad und 3 Beitragsstufen\n\n• zahlreiche Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar.",
+        "fr": "Für die Division Civil Engineering suchen wir für den Bereich Tiefbau in unserer Baueinheit Zürich einen erfahrenen Bauführer Ingenieurbau / Betonbau (w/m/d). Dein Anstellungsort wird Opfikon sein.\n\n## Aufgaben\n\nWelche Aufgaben erwarten dich als Bauführer Ingenieurbau / Betonbau?\n\n• Selbstständige Leitung und Abwicklung anspruchsvoller Bauprojekte im Ingenieurbau und Betonbau\n\n• Verantwortung für die termin-, kosten- und qualitätsgerechte Ausführung der Bauvorhaben\n\n• Planung, Organisation und Koordination der Baustellenabläufe sowie der benötigten Ressourcen\n\n• Führung und Unterstützung der Baustellenteams in enger Zusammenarbeit mit Polieren und Projektleitern\n\n• Koordination und Abstimmung mit Bauherren, Planern, Subunternehmen und weiteren Projektbeteiligten\n\n• Sicherstellung der Einhaltung von Arbeitssicherheits-, Umwelt- und Qualitätsstandards\n\n• Überwachung des Baufortschritts sowie Durchführung von Kostenkontrollen und Nachtragsmanagement\n\n• Mitwirkung bei der Arbeitsvorbereitung, Ausmasskontrolle und Abrechnung der Bauleistungen\n\n## Anforderungen\n\nWelche Anforderungen bringst du mit als Bauführer Ingenieurbau / Betonbau?\n\n• Abgeschlossene Ausbildung als dipl. Bauführer HF, Bauingenieur FH/ETH oder eine vergleichbare Qualifikation\n\n• Mehrjährige Berufserfahrung in der Bauführung, idealerweise im Ingenieurbau und Betonbau\n\n• Fundierte Kenntnisse in der Ausführung anspruchsvoller Beton- und Stahlbetonkonstruktionen\n\n• Erfahrung in der Umsetzung komplexer Bauprojekte, beispielsweise im Brückenbau, bei Kunstbauten oder anderen Infrastrukturbauwerken\n\n• Gute Kenntnisse der Schweizer Baunormen, insbesondere der relevanten SIA-Normen\n\n• Ausgeprägtes Kosten-, Qualitäts- und Terminbewusstsein\n\n• Selbstständige, strukturierte und lösungsorientierte Arbeitsweise\n\n• Kommunikationsstärke, Durchsetzungsvermögen und Freude an der Führung von Baustellenteams\n\n• Sehr gute Deutschkenntnisse sowie sicherer Umgang mit gängigen IT-Anwendungen\n\n• Führerausweis Kategorie B\n\n## Benefits\n\n• Ein multikulturelles Arbeitsumfeld mit der Chance, eine lebenswerte Zukunft mitzugestalten\n\n• Modernste Technologien und einen zeitgemässen Arbeitsplatz bei einem nachhaltigen Unternehmen\n\n• Ein Unternehmen, das Talente und die Weiterbildung seiner Mitarbeitenden fördert\n\n• Die Sicherheit eines finanziell gesunden, breit aufgestellten Konzerns mit starken Wurzeln in der Schweiz\n\n• Flexible Arbeitsmodelle mit bis zu 40% Homeoffice\n\n• Eine hervorragende Reiseversicherung für dich und im gleichen Haushalt lebende Personen\n\n• Eine spannende Auswahl an Benefits:\n\n• 5 Wochen Ferien (6 Wochen ab dem 50. Lebensjahr) und 9 bezahlte Brückentage\n\n• eine hauseigene Pensionskasse mit sehr gutem Deckungsgrad und 3 Beitragsstufen\n\n• zahlreiche Preisnachlässe auf namhafte Anbieter von Produkt- und Dienstleistungen\n\nWieso unsere Mitarbeitenden gerne bei uns arbeiten, sagen sie dir gleich selbst in folgendem Video: https://youtu.be/wtuhlIfjJq8.\n\n## Wie läuft der Bewerbungsprozess bei Implenia ab?\n\nBei Implenia erwartet dich ein einfacher und transparenter Bewerbungsprozess:\n\n• Online-Bewerbung mit Lebenslauf\n\n• Persönliches Erstgespräch per Telefon, digital oder vor Ort\n\n• Zweitgespräch und Angebotsphase\n\n## Was uns noch wichtig ist\n\nBei Implenia schätzen und leben wir Diversität. Unser Rekrutierungsprozess ist daher auf die Förderung von Vielfalt, Gleichberechtigung und Inklusion ausgerichtet.\n\n## Über Implenia\n\nAls führender Schweizer Bau- und Immobiliendienstleister entwickelt, realisiert und bewirtschaftet Implenia Lebensräume, Arbeitswelten und Infrastruktur für künftige Generationen in der Schweiz und in Deutschland. Zudem bietet Implenia in weiteren Märkten Tunnelbau- und damit verbundene Infrastrukturprojekte. Das Unternehmen fasst das Know-how aus hochqualifizierten Beratungs-, Entwicklungs-, Planungs- und Ausführungseinheiten unter einem Dach zu einem integrierten, multinational führenden Bau- und Immobiliendienstleister zusammen. Mit Hauptsitz in Opfikon bei Zürich beschäftigt Implenia europaweit über 8 000 Mitarbeitende (FTE) und erzielte im Jahr 2025 einen Umsatz von CHF 3,5 Mrd. Weitere Informationen unter implenia .com\n\n*Wir bitten die Personalvermittler, keine unaufgeforderten Lebensläufe einzureichen. Alle Einsendungen werden nicht berücksichtigt und stellen keine Verpflichtung dar."
+      },
+      "location": "Glattpark (Opfikon)",
+      "canton": "ZH",
+      "url": "https://jobs.implenia.com/job/Bauf%C3%BChrer-Ingenieurbau-Betonbau/14294-de_DE",
+      "source": "Implenia Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-31T10:49:52.057Z",
+      "addressLocality": "Glattpark (Opfikon)",
+      "postalCode": "8152",
+      "streetAddress": "Thurgauerstrasse 101A",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "engineering",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Construction & Construction Services (civil engineering, building construction, real estate)",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.implenia.com/job/Bauf%C3%BChrer-Ingenieurbau-Betonbau/14294-de_DE",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "baufuhrer-ingenieurbau-betonbau-implenia-ch"
+        ],
+        "en": [
+          "baufuhrer-ingenieurbau-betonbau-implenia-ch"
+        ],
+        "fr": [
+          "baufuhrer-ingenieurbau-betonbau-implenia-ch"
+        ]
+      },
+      "previousSlugs": [
+        "baufuhrer-ingenieurbau-betonbau-implenia-ch"
+      ],
+      "salaryMin": 79000,
+      "salaryMax": 116000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 79000,
+          "maxValue": 116000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-18T10:49:52.057Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-30T11:06:26.370Z"
+      "firstSeenAt": "2026-12-18T02:25:01.490Z"
+    },
+    {
+      "id": "implenia-d26fcb218013",
+      "slug": "contatori-immobiliari-m-f-d-olten-60-implenia-aarauerstrasse-11-postfach-4601-olten",
+      "slugByLocale": {
+        "de": "immobilienbuchhalter-m-w-d-olten-60-implenia-ch",
+        "it": "contatori-immobiliari-m-f-d-olten-60-implenia-aarauerstrasse-11-postfach-4601-olten",
+        "en": "real-estate-accountants-m-f-d-olten-60-implenia-aarauerstrasse-11-postfach-4601-olten",
+        "fr": "comptables-immobiliers-h-f-d-olten-60-implenia-aarauerstrasse-11-postfach-4601-olten"
+      },
+      "company": "Implenia",
+      "companyKey": "implenia",
+      "companyDomain": "implenia.com",
+      "title": "Immobilienbuchhalter (m/w/d), Olten und Bern, 80%",
+      "titleByLocale": {
+        "de": "Immobilienbuchhalter (m/w/d), Olten und Bern, 80%",
+        "it": "Immobilienbuchhalter (m/w/d), Olten e Bern, 80%",
+        "en": "Immobilienbuchhalter (m/w/d), Olten und Bern, 80%",
+        "fr": "Immobilienbuchhalter (m/w/d), Olten und Bern, 80%"
+      },
+      "description": "Unser Customer Competence Center fasst für unsere Immobilieneigentümer eine Vielzahl an betriebswirtschaftlichen Tätigkeiten zusammen. Ziel ist es, unseren Eigentümerkunden einen qualitativen Rundumservice effizient zur Verfügung zu stellen.\n\nDu hast bereits fundierte Buchhaltungskenntnisse, bevorzugt im Immobilienbereich gesammelt? Du arbeitest gerne hybrid in einem dynamischen Umfeld mit modernen Arbeitsformen und Methoden? Möchtest du mit uns die Übernahme weiterer buchhalterischer Aufgaben in unserem Team aktiv vorantreiben? Dann freuen wir uns auf deine Bewerbung als\n\nImmobilienbuchhalter (m/w/d)\n\nOlten oder Bern, 60%\n\nDas bewegst du:\n\n• Du betreust eigenständig ein Portfolio mit speziellen Liegenschaften, erledigst Aufträge unserer internen Kunden termingerecht und sicherst dabei eine hohe Qualität\n\n• In der Immobilienbuchhaltung bist du zuständig für die Monats-, Quartals- sowie Jahresabschlüsse, tätigst diverse Korrektur- sowie Umbuchungen und dir obliegt die Kontierung und die Verbuchung von Kreditorenrechnungen\n\n• Die Pflege und Aktualisierung von Stammdaten, die Bearbeitung von Mandatszu- und -abgängen sowie die Abwicklung des Finanzverkehrs gehören zu Deinem Arbeitsalltag\n\n• Du pflegst den buchhalterischen Kontakt zu unseren Kunden, führst Eigentümerbankkonten und stellst die Liquiditätsplanung sicher\n\n• Bestehende Prozesse analysierst Du laufend, entwickelst Optimierungsvorschläge und behältst offene Arbeiten sowie Pendenzen jederzeit im Blick\n\nDeshalb gelingt es dir:\n\n• Du verfügst über eine kaufmännische Grundausbildung und fundierte Buchhaltungskenntnisse in der Immobilienbranche\n\n• Dein buchhalterisches Fachwissen hast du vorzugsweise mit einer relevanten Weiterbildung vertieft, bspw. als Sachbearbeiter Finanz- und Rechnungswesen oder in der Immobilienbewirtschaftung\n\n• Mit deiner flexiblen und exakten Arbeitsweise arbeitest du selbständig an deinen Aufgaben\n\n• Du hast eine rasche Auffassungsgabe und punktest mit deinem analytischen Denkvermögen\n\n• Du bist dienstleistungsorientiert, kontaktfreudig und aufgeschlossen und dir gelingt der konstruktive Dialog mit deinen Partnern in der Bewirtschaftung und im Center Management\n\n• Du verfügst über sehr gute Sprachkenntnisse in Deutsch, Französisch ist von Vorteil\n\nHier einige unserer Benefits:\n\n• Arbeitszeiten: Wir leben mobiles Arbeiten mit individueller (Jahres)-Arbeitszeit und/oder Teilzeitarbeit. Bis zu 40% Home-Office sind möglich. Work-Life-Balance wird bei uns grossgeschrieben, denn ausgeglichene und erholte Mitarbeitende sind uns wichtig. Der Kauf von zusätzlichen Ferien ist möglich.\n\n• Mobilität und Verpflegung: Du erhältst einen Beitrag für das Mobiltelefon. Für deine Verpflegung leisten wir ebenfalls einen Beitrag.\n\n• Aus- und Weiterbildung: Das Fördern von Mitarbeitenden ist ein wichtiger Bestandteil unserer Kultur. Profitiere von einer grosszügigen Unterstützung bei internen und externen Aus- und Weiterbildungen. Wir bieten Laufbahnmöglichkeiten in Führungs-, Fach- und Projektfunktionen\n\n• Salär: Bei uns erwartet dich eine marktgerechte Entlöhnung mit absoluter Lohngleichheit für alle Geschlechter. Die Pensionskassenleistungen sind attraktiv und du kannst aus verschiedenen Modellen das für dich passende wählen. Die Unfallschutzversicherung deckt die private Spitalabteilung ab.\n\nWeitere Informationen zu unseren Benefits findest du auf unserer Karriereseite.\n\n#Wincasa",
+      "descriptionByLocale": {
+        "de": "Unser Customer Competence Center fasst für unsere Immobilieneigentümer eine Vielzahl an betriebswirtschaftlichen Tätigkeiten zusammen. Ziel ist es, unseren Eigentümerkunden einen qualitativen Rundumservice effizient zur Verfügung zu stellen.\n\nDu hast bereits fundierte Buchhaltungskenntnisse, bevorzugt im Immobilienbereich gesammelt? Du arbeitest gerne hybrid in einem dynamischen Umfeld mit modernen Arbeitsformen und Methoden? Möchtest du mit uns die Übernahme weiterer buchhalterischer Aufgaben in unserem Team aktiv vorantreiben? Dann freuen wir uns auf deine Bewerbung als\n\nImmobilienbuchhalter (m/w/d)\n\nOlten oder Bern, 60%\n\nDas bewegst du:\n\n• Du betreust eigenständig ein Portfolio mit speziellen Liegenschaften, erledigst Aufträge unserer internen Kunden termingerecht und sicherst dabei eine hohe Qualität\n\n• In der Immobilienbuchhaltung bist du zuständig für die Monats-, Quartals- sowie Jahresabschlüsse, tätigst diverse Korrektur- sowie Umbuchungen und dir obliegt die Kontierung und die Verbuchung von Kreditorenrechnungen\n\n• Die Pflege und Aktualisierung von Stammdaten, die Bearbeitung von Mandatszu- und -abgängen sowie die Abwicklung des Finanzverkehrs gehören zu Deinem Arbeitsalltag\n\n• Du pflegst den buchhalterischen Kontakt zu unseren Kunden, führst Eigentümerbankkonten und stellst die Liquiditätsplanung sicher\n\n• Bestehende Prozesse analysierst Du laufend, entwickelst Optimierungsvorschläge und behältst offene Arbeiten sowie Pendenzen jederzeit im Blick\n\nDeshalb gelingt es dir:\n\n• Du verfügst über eine kaufmännische Grundausbildung und fundierte Buchhaltungskenntnisse in der Immobilienbranche\n\n• Dein buchhalterisches Fachwissen hast du vorzugsweise mit einer relevanten Weiterbildung vertieft, bspw. als Sachbearbeiter Finanz- und Rechnungswesen oder in der Immobilienbewirtschaftung\n\n• Mit deiner flexiblen und exakten Arbeitsweise arbeitest du selbständig an deinen Aufgaben\n\n• Du hast eine rasche Auffassungsgabe und punktest mit deinem analytischen Denkvermögen\n\n• Du bist dienstleistungsorientiert, kontaktfreudig und aufgeschlossen und dir gelingt der konstruktive Dialog mit deinen Partnern in der Bewirtschaftung und im Center Management\n\n• Du verfügst über sehr gute Sprachkenntnisse in Deutsch, Französisch ist von Vorteil\n\nHier einige unserer Benefits:\n\n• Arbeitszeiten: Wir leben mobiles Arbeiten mit individueller (Jahres)-Arbeitszeit und/oder Teilzeitarbeit. Bis zu 40% Home-Office sind möglich. Work-Life-Balance wird bei uns grossgeschrieben, denn ausgeglichene und erholte Mitarbeitende sind uns wichtig. Der Kauf von zusätzlichen Ferien ist möglich.\n\n• Mobilität und Verpflegung: Du erhältst einen Beitrag für das Mobiltelefon. Für deine Verpflegung leisten wir ebenfalls einen Beitrag.\n\n• Aus- und Weiterbildung: Das Fördern von Mitarbeitenden ist ein wichtiger Bestandteil unserer Kultur. Profitiere von einer grosszügigen Unterstützung bei internen und externen Aus- und Weiterbildungen. Wir bieten Laufbahnmöglichkeiten in Führungs-, Fach- und Projektfunktionen\n\n• Salär: Bei uns erwartet dich eine marktgerechte Entlöhnung mit absoluter Lohngleichheit für alle Geschlechter. Die Pensionskassenleistungen sind attraktiv und du kannst aus verschiedenen Modellen das für dich passende wählen. Die Unfallschutzversicherung deckt die private Spitalabteilung ab.\n\nWeitere Informationen zu unseren Benefits findest du auf unserer Karriereseite.\n\n#Wincasa",
+        "it": "Unser Customer Competence Center fasst für unsere Immobilieneigentümer eine Vielzahl an betriebswirtschaftlichen Tätigkeiten zusammen. Ziel ist es, unseren Eigentümerkunden einen qualitativen Rundumservice effizient zur Verfügung zu stellen.\n\nDu hast bereits fundierte Buchhaltungskenntnisse, bevorzugt im Immobilienbereich gesammelt? Du arbeitest gerne hybrid in einem dynamischen Umfeld mit modernen Arbeitsformen und Methoden? Möchtest du mit uns die Übernahme weiterer buchhalterischer Aufgaben in unserem Team aktiv vorantreiben? Dann freuen wir uns auf deine Bewerbung als\n\nImmobilienbuchhalter (m/w/d)\n\nOlten oder Bern, 60%\n\nDas bewegst du:\n\n• Du betreust eigenständig ein Portfolio mit speziellen Liegenschaften, erledigst Aufträge unserer internen Kunden termingerecht und sicherst dabei eine hohe Qualität\n\n• In der Immobilienbuchhaltung bist du zuständig für die Monats-, Quartals- sowie Jahresabschlüsse, tätigst diverse Korrektur- sowie Umbuchungen und dir obliegt die Kontierung und die Verbuchung von Kreditorenrechnungen\n\n• Die Pflege und Aktualisierung von Stammdaten, die Bearbeitung von Mandatszu- und -abgängen sowie die Abwicklung des Finanzverkehrs gehören zu Deinem Arbeitsalltag\n\n• Du pflegst den buchhalterischen Kontakt zu unseren Kunden, führst Eigentümerbankkonten und stellst die Liquiditätsplanung sicher\n\n• Bestehende Prozesse analysierst Du laufend, entwickelst Optimierungsvorschläge und behältst offene Arbeiten sowie Pendenzen jederzeit im Blick\n\nDeshalb gelingt es dir:\n\n• Du verfügst über eine kaufmännische Grundausbildung und fundierte Buchhaltungskenntnisse in der Immobilienbranche\n\n• Dein buchhalterisches Fachwissen hast du vorzugsweise mit einer relevanten Weiterbildung vertieft, bspw. als Sachbearbeiter Finanz- und Rechnungswesen oder in der Immobilienbewirtschaftung\n\n• Mit deiner flexiblen und exakten Arbeitsweise arbeitest du selbständig an deinen Aufgaben\n\n• Du hast eine rasche Auffassungsgabe und punktest mit deinem analytischen Denkvermögen\n\n• Du bist dienstleistungsorientiert, kontaktfreudig und aufgeschlossen und dir gelingt der konstruktive Dialog mit deinen Partnern in der Bewirtschaftung und im Center Management\n\n• Du verfügst über sehr gute Sprachkenntnisse in Deutsch, Französisch ist von Vorteil\n\nHier einige unserer Benefits:\n\n• Arbeitszeiten: Wir leben mobiles Arbeiten mit individueller (Jahres)-Arbeitszeit und/oder Teilzeitarbeit. Bis zu 40% Home-Office sind möglich. Work-Life-Balance wird bei uns grossgeschrieben, denn ausgeglichene und erholte Mitarbeitende sind uns wichtig. Der Kauf von zusätzlichen Ferien ist möglich.\n\n• Mobilität und Verpflegung: Du erhältst einen Beitrag für das Mobiltelefon. Für deine Verpflegung leisten wir ebenfalls einen Beitrag.\n\n• Aus- und Weiterbildung: Das Fördern von Mitarbeitenden ist ein wichtiger Bestandteil unserer Kultur. Profitiere von einer grosszügigen Unterstützung bei internen und externen Aus- und Weiterbildungen. Wir bieten Laufbahnmöglichkeiten in Führungs-, Fach- und Projektfunktionen\n\n• Salär: Bei uns erwartet dich eine marktgerechte Entlöhnung mit absoluter Lohngleichheit für alle Geschlechter. Die Pensionskassenleistungen sind attraktiv und du kannst aus verschiedenen Modellen das für dich passende wählen. Die Unfallschutzversicherung deckt die private Spitalabteilung ab.\n\nWeitere Informationen zu unseren Benefits findest du auf unserer Karriereseite.\n\n#Wincasa",
+        "en": "Unser Customer Competence Center fasst für unsere Immobilieneigentümer eine Vielzahl an betriebswirtschaftlichen Tätigkeiten zusammen. Ziel ist es, unseren Eigentümerkunden einen qualitativen Rundumservice effizient zur Verfügung zu stellen.\n\nDu hast bereits fundierte Buchhaltungskenntnisse, bevorzugt im Immobilienbereich gesammelt? Du arbeitest gerne hybrid in einem dynamischen Umfeld mit modernen Arbeitsformen und Methoden? Möchtest du mit uns die Übernahme weiterer buchhalterischer Aufgaben in unserem Team aktiv vorantreiben? Dann freuen wir uns auf deine Bewerbung als\n\nImmobilienbuchhalter (m/w/d)\n\nOlten oder Bern, 60%\n\nDas bewegst du:\n\n• Du betreust eigenständig ein Portfolio mit speziellen Liegenschaften, erledigst Aufträge unserer internen Kunden termingerecht und sicherst dabei eine hohe Qualität\n\n• In der Immobilienbuchhaltung bist du zuständig für die Monats-, Quartals- sowie Jahresabschlüsse, tätigst diverse Korrektur- sowie Umbuchungen und dir obliegt die Kontierung und die Verbuchung von Kreditorenrechnungen\n\n• Die Pflege und Aktualisierung von Stammdaten, die Bearbeitung von Mandatszu- und -abgängen sowie die Abwicklung des Finanzverkehrs gehören zu Deinem Arbeitsalltag\n\n• Du pflegst den buchhalterischen Kontakt zu unseren Kunden, führst Eigentümerbankkonten und stellst die Liquiditätsplanung sicher\n\n• Bestehende Prozesse analysierst Du laufend, entwickelst Optimierungsvorschläge und behältst offene Arbeiten sowie Pendenzen jederzeit im Blick\n\nDeshalb gelingt es dir:\n\n• Du verfügst über eine kaufmännische Grundausbildung und fundierte Buchhaltungskenntnisse in der Immobilienbranche\n\n• Dein buchhalterisches Fachwissen hast du vorzugsweise mit einer relevanten Weiterbildung vertieft, bspw. als Sachbearbeiter Finanz- und Rechnungswesen oder in der Immobilienbewirtschaftung\n\n• Mit deiner flexiblen und exakten Arbeitsweise arbeitest du selbständig an deinen Aufgaben\n\n• Du hast eine rasche Auffassungsgabe und punktest mit deinem analytischen Denkvermögen\n\n• Du bist dienstleistungsorientiert, kontaktfreudig und aufgeschlossen und dir gelingt der konstruktive Dialog mit deinen Partnern in der Bewirtschaftung und im Center Management\n\n• Du verfügst über sehr gute Sprachkenntnisse in Deutsch, Französisch ist von Vorteil\n\nHier einige unserer Benefits:\n\n• Arbeitszeiten: Wir leben mobiles Arbeiten mit individueller (Jahres)-Arbeitszeit und/oder Teilzeitarbeit. Bis zu 40% Home-Office sind möglich. Work-Life-Balance wird bei uns grossgeschrieben, denn ausgeglichene und erholte Mitarbeitende sind uns wichtig. Der Kauf von zusätzlichen Ferien ist möglich.\n\n• Mobilität und Verpflegung: Du erhältst einen Beitrag für das Mobiltelefon. Für deine Verpflegung leisten wir ebenfalls einen Beitrag.\n\n• Aus- und Weiterbildung: Das Fördern von Mitarbeitenden ist ein wichtiger Bestandteil unserer Kultur. Profitiere von einer grosszügigen Unterstützung bei internen und externen Aus- und Weiterbildungen. Wir bieten Laufbahnmöglichkeiten in Führungs-, Fach- und Projektfunktionen\n\n• Salär: Bei uns erwartet dich eine marktgerechte Entlöhnung mit absoluter Lohngleichheit für alle Geschlechter. Die Pensionskassenleistungen sind attraktiv und du kannst aus verschiedenen Modellen das für dich passende wählen. Die Unfallschutzversicherung deckt die private Spitalabteilung ab.\n\nWeitere Informationen zu unseren Benefits findest du auf unserer Karriereseite.\n\n#Wincasa",
+        "fr": "Unser Customer Competence Center fasst für unsere Immobilieneigentümer eine Vielzahl an betriebswirtschaftlichen Tätigkeiten zusammen. Ziel ist es, unseren Eigentümerkunden einen qualitativen Rundumservice effizient zur Verfügung zu stellen.\n\nDu hast bereits fundierte Buchhaltungskenntnisse, bevorzugt im Immobilienbereich gesammelt? Du arbeitest gerne hybrid in einem dynamischen Umfeld mit modernen Arbeitsformen und Methoden? Möchtest du mit uns die Übernahme weiterer buchhalterischer Aufgaben in unserem Team aktiv vorantreiben? Dann freuen wir uns auf deine Bewerbung als\n\nImmobilienbuchhalter (m/w/d)\n\nOlten oder Bern, 60%\n\nDas bewegst du:\n\n• Du betreust eigenständig ein Portfolio mit speziellen Liegenschaften, erledigst Aufträge unserer internen Kunden termingerecht und sicherst dabei eine hohe Qualität\n\n• In der Immobilienbuchhaltung bist du zuständig für die Monats-, Quartals- sowie Jahresabschlüsse, tätigst diverse Korrektur- sowie Umbuchungen und dir obliegt die Kontierung und die Verbuchung von Kreditorenrechnungen\n\n• Die Pflege und Aktualisierung von Stammdaten, die Bearbeitung von Mandatszu- und -abgängen sowie die Abwicklung des Finanzverkehrs gehören zu Deinem Arbeitsalltag\n\n• Du pflegst den buchhalterischen Kontakt zu unseren Kunden, führst Eigentümerbankkonten und stellst die Liquiditätsplanung sicher\n\n• Bestehende Prozesse analysierst Du laufend, entwickelst Optimierungsvorschläge und behältst offene Arbeiten sowie Pendenzen jederzeit im Blick\n\nDeshalb gelingt es dir:\n\n• Du verfügst über eine kaufmännische Grundausbildung und fundierte Buchhaltungskenntnisse in der Immobilienbranche\n\n• Dein buchhalterisches Fachwissen hast du vorzugsweise mit einer relevanten Weiterbildung vertieft, bspw. als Sachbearbeiter Finanz- und Rechnungswesen oder in der Immobilienbewirtschaftung\n\n• Mit deiner flexiblen und exakten Arbeitsweise arbeitest du selbständig an deinen Aufgaben\n\n• Du hast eine rasche Auffassungsgabe und punktest mit deinem analytischen Denkvermögen\n\n• Du bist dienstleistungsorientiert, kontaktfreudig und aufgeschlossen und dir gelingt der konstruktive Dialog mit deinen Partnern in der Bewirtschaftung und im Center Management\n\n• Du verfügst über sehr gute Sprachkenntnisse in Deutsch, Französisch ist von Vorteil\n\nHier einige unserer Benefits:\n\n• Arbeitszeiten: Wir leben mobiles Arbeiten mit individueller (Jahres)-Arbeitszeit und/oder Teilzeitarbeit. Bis zu 40% Home-Office sind möglich. Work-Life-Balance wird bei uns grossgeschrieben, denn ausgeglichene und erholte Mitarbeitende sind uns wichtig. Der Kauf von zusätzlichen Ferien ist möglich.\n\n• Mobilität und Verpflegung: Du erhältst einen Beitrag für das Mobiltelefon. Für deine Verpflegung leisten wir ebenfalls einen Beitrag.\n\n• Aus- und Weiterbildung: Das Fördern von Mitarbeitenden ist ein wichtiger Bestandteil unserer Kultur. Profitiere von einer grosszügigen Unterstützung bei internen und externen Aus- und Weiterbildungen. Wir bieten Laufbahnmöglichkeiten in Führungs-, Fach- und Projektfunktionen\n\n• Salär: Bei uns erwartet dich eine marktgerechte Entlöhnung mit absoluter Lohngleichheit für alle Geschlechter. Die Pensionskassenleistungen sind attraktiv und du kannst aus verschiedenen Modellen das für dich passende wählen. Die Unfallschutzversicherung deckt die private Spitalabteilung ab.\n\nWeitere Informationen zu unseren Benefits findest du auf unserer Karriereseite.\n\n#Wincasa"
+      },
+      "location": "Aarauerstrasse 11 Postfach-4601 Olten",
+      "canton": "SO",
+      "url": "https://jobs.implenia.com/job/Immobilienbuchhalter-%28mwd%29%2C-Olten-und-Bern%2C-80/13663-de_DE",
+      "source": "Implenia Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-31T10:49:51.573Z",
+      "addressLocality": "Aarauerstrasse 11 Postfach-4601 Olten",
+      "postalCode": "4600",
+      "streetAddress": "Aarauerstrasse 11 Postfach-4601 Olten",
+      "addressRegion": "SO",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Finanza",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Construction & Construction Services (civil engineering, building construction, real estate)",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.implenia.com/job/Immobilienbuchhalter-%28mwd%29%2C-Olten-und-Bern%2C-80/13663-de_DE",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "immobilienbuchhalter-m-w-d-olten-und-bern-80-implenia-ch"
+        ],
+        "en": [
+          "immobilienbuchhalter-m-w-d-olten-und-bern-80-implenia-ch"
+        ],
+        "de": [
+          "immobilienbuchhalter-m-w-d-olten-und-bern-80-implenia-ch"
+        ],
+        "fr": [
+          "immobilienbuchhalter-m-w-d-olten-und-bern-80-implenia-ch"
+        ]
+      },
+      "previousSlugs": [
+        "immobilienbuchhalter-m-w-d-olten-und-bern-80-implenia-ch"
+      ],
+      "salaryMin": 78800,
+      "salaryMax": 167600,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 78800,
+          "maxValue": 167600,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-17T10:49:51.573Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-16T23:11:43.196Z"
     }
   ]
 }
