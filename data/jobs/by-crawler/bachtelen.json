@@ -1,7 +1,7 @@
 {
   "crawlerKey": "bachtelen",
-  "assembledAt": "2026-12-31T10:27:21.745Z",
-  "runId": "179870767229978461",
+  "assembledAt": "2026-12-31T22:03:44.094Z",
+  "runId": "179875087229979181",
   "jobs": [
     {
       "id": "bachtelen-4837e191cd07",
@@ -35,7 +35,7 @@
       "url": "https://www.bachtelen.ch/stelle/fachangestellter-betreuung-kindheit-sozialpaedagogin-40-60/",
       "source": "Bachtelen Dedicated Parser (WP REST stelle)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T10:27:08.177Z",
+      "crawledAt": "2026-12-31T22:03:33.032Z",
       "addressLocality": "Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -96,7 +96,7 @@
       },
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T10:27:08.177Z",
+      "validThrough": "2027-01-30T22:03:33.032Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -131,7 +131,7 @@
       "url": "https://www.bachtelen.ch/stelle/sozialpaedagoge-sozialpaedagogin-fh-hf-80/",
       "source": "Bachtelen Dedicated Parser (WP REST stelle)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T10:27:08.177Z",
+      "crawledAt": "2026-12-31T22:03:33.032Z",
       "addressLocality": "Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -185,7 +185,7 @@
       },
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T10:27:08.177Z",
+      "validThrough": "2027-01-30T22:03:33.032Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -220,7 +220,7 @@
       "url": "https://www.bachtelen.ch/stelle/praktikantinnen-schulsozialpaedagogik-70/",
       "source": "Bachtelen Dedicated Parser (WP REST stelle)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T10:27:08.176Z",
+      "crawledAt": "2026-12-31T22:03:33.031Z",
       "addressLocality": "Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -269,7 +269,7 @@
       },
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T10:27:08.176Z",
+      "validThrough": "2027-01-30T22:03:33.031Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -303,7 +303,7 @@
       "url": "https://www.bachtelen.ch/stelle/heilpaedagogen-heilpaedagoginnen-resp-lehrpersonen-60-100/",
       "source": "Bachtelen Dedicated Parser (WP REST stelle)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T10:27:08.176Z",
+      "crawledAt": "2026-12-31T22:03:33.031Z",
       "addressLocality": "Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -369,7 +369,7 @@
       },
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T10:27:08.176Z",
+      "validThrough": "2027-01-30T22:03:33.031Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -404,7 +404,7 @@
       "url": "https://www.bachtelen.ch/stelle/schulischer-heilpaedagogin-resp-lehrperson-einer-zyklusdurchmischten-klasse-zyklus-1-und-2/",
       "source": "Bachtelen Dedicated Parser (WP REST stelle)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T10:27:08.175Z",
+      "crawledAt": "2026-12-31T22:03:33.030Z",
       "addressLocality": "Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -455,7 +455,7 @@
       },
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T10:27:08.175Z",
+      "validThrough": "2027-01-30T22:03:33.030Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -490,7 +490,7 @@
       "url": "https://www.bachtelen.ch/stelle/fruehlogopaedin-fruehlogopaede-50-70/",
       "source": "Bachtelen Dedicated Parser (WP REST stelle)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T10:27:08.175Z",
+      "crawledAt": "2026-12-31T22:03:33.030Z",
       "addressLocality": "Solothurn und Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -545,181 +545,7 @@
       },
       "streetAddress": "Solothurn und Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T10:27:08.175Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "bachtelen-7eb69d7df2a3",
-      "slug": "pedagogista-curativo-a-scolastico-a-risp-docente-stiftung-bachtelen-grenchen",
-      "slugByLocale": {
-        "it": "pedagogista-curativo-a-scolastico-a-risp-docente-stiftung-bachtelen-grenchen",
-        "en": "school-based-special-education-teacher-or-teacher-stiftung-bachtelen-grenchen",
-        "de": "schulische-r-heilpadagog-in-resp-lehrperson-bachtelen-grenchen",
-        "fr": "pedagogue-specialise-e-scolaire-ou-enseignant-e-stiftung-bachtelen-grenchen"
-      },
-      "company": "Stiftung Bachtelen",
-      "companyKey": "bachtelen",
-      "companyDomain": "bachtelen.ch",
-      "title": "Schulische:r Heilpädagog:in resp. Lehrperson",
-      "titleByLocale": {
-        "it": "Pedagogista curativo/a scolastico/a risp. docente",
-        "en": "School-based special education teacher or teacher",
-        "de": "Schulische:r Heilpädagog:in resp. Lehrperson",
-        "fr": "Pédagogue spécialisé·e scolaire ou enseignant·e"
-      },
-      "description": "Das Bachtelen engagiert sich im Kanton Solothurn für die individuelle Förderung von Kindern, Jugendlichen und jungen Erwachsenen. Ebenso setzen wir uns ein für die Integration junger Menschen, die in verschiedener Hinsicht beeinträchtigt sind: im Verhalten, in der Sprache, Kommunikation, Interaktion oder Kognition.\nUm unsere Ziele zu erreichen, führen wir Kindertagesstätten, Tagesschulen, Wohnangebote, Angebote der individuellen Förderung sowie therapeutische und beratende Angebote.\n In der Schule an der Bachtelenstrasse 38 in Grenchen werden normalbegabte Schüler:innen mit besonderem Bildungsbedarf in den Bereichen Verhalten, Lernen und Kommunikation ganzheitlich gefördert. Der Unterricht erfolgt in kleinen Klassen und zeichnet sich durch individualisierte, dem Lehrplan 21 folgende Förderung aus.\n Wir suchen ab sofort oder nach Vereinbarung:\n Schulische:r Heilpädagog:in resp. Lehrperson (16 Lektionen)\n Aufgaben\n\n• Unterrichten und Fördern von normalbegabten Schüler:innen mit besonderem Bildungsbedarf in den Bereichen Verhalten, Lernen und Kommunikation\n\n• Klassenführung einer altersdurchmischten Klasse von 10 Schüler:innen im Zyklus 1\n\n• Enge Zusammenarbeit in einem multiprofessionellen Team, bestehend aus den Fachdisziplinen Heilpädagogik, Sozialpädagogik, Therapie & Beratung\n Wir freuen uns über eine Persönlichkeit, die\n\n• Freude daran hat, auch neue pädagogische Wege zu gehen, beispielsweise durch Lernen in der Natur oder handlungsorientierten Unterricht\n\n• Begeisterung für den Beruf mitbringt und Kinder auf ihrem individuellen Entwicklungsstand fördert und fordert\n\n• Interesse hat, sich in den Bereichen Traumapädagogik, bindungsgeleitete Pädagogik und Neue Autorität weiterzuentwickeln\n\n• gerne in einem multiprofessionellen Team arbeitet und Verantwortung übernimmt\n Wir bieten unter anderem\n\n• grossen Gestaltungsspielraum im Unterricht\n\n• die Zusammenarbeit in einem engagierten und unterstützenden Team\n\n• Unterstützung durch Teammitglieder und Leitung\n\n• vielfältige Weiterbildungsangebote sowie Möglichkeiten zur Reflexion und Intervision\n\n• Anstellungsbedingungen nach kantonalen Richtlinien\n\nKontakt\n\nFabienne\n\nBill\n\nLeiterin HR\n\n032 654 85 38\n\nE-Mail\nStiftung Bachtelen — Sonder- und sozialpädagogische Stiftung im Kanton Solothurn.",
-      "descriptionByLocale": {
-        "it": "Bachtelen si impegna per la promozione individuale di bambini, giovani e giovani adulti nel cantone di Solothurn. Ci impegniamo anche all'integrazione dei giovani che sono danneggiati in vari modi: nel comportamento, nella lingua, nella comunicazione, nell'interazione o nella cognizione.\n\nPer raggiungere i nostri obiettivi, gestiamo centri di assistenza, scuole diurne, offerte di alloggio, offerte di supporto individuale e offerte terapeutiche e consultive.\n\nNella scuola di Bachtelenstrasse 38 a Grenchen, gli allievi normalmente dotati sono sostenuti olisticamente nelle aree di comportamento, apprendimento e comunicazione. Le lezioni si svolgono in piccole classi e sono caratterizzate da supporto individualizzato seguendo il curriculum 21.\n\nStiamo cercando immediatamente o d'accordo:\n\nScuola:r Heilpädagog:in resp. Maestro (16 lezioni)\n\nCompiti\n\n• Insegnamento e supporto agli studenti normalmente dotati: donne con bisogni educativi speciali nelle aree di comportamento, apprendimento e comunicazione\n\n• Leader di classe di una classe mista di età di 10 studenti:in ciclo 1\n\n• stretta collaborazione in un team multi-professionale composto dalle discipline specialistiche di pedagogia curativa, pedagogia sociale, terapia e consulenza\n\nAttendiamo con ansia una personalità che\n\n• Desideri prendere nuovi percorsi pedagogici, per esempio attraverso l'apprendimento in natura o l'insegnamento orientato all'azione\n\n• porta l'entusiasmo per la professione e promuove e chiede ai bambini a livello di sviluppo individuale\n\n• è interessato a sviluppare ulteriormente nelle aree di trauma pedagogia, pedagogia legata e Nuova Autorità\n\n• godere di lavorare in un team multi-professionale e assumersi la responsabilità\n\nTra le altre cose, offriamo\n\n• Grande spazio per la manovra nell'insegnamento\n\n• Lavorare in un team dedicato e di supporto\n\n• Supporto da membri del team e leadership\n\n• Varie offerte di formazione e opportunità di riflessione e di intervisione\n\n• Condizioni di lavoro secondo gli orientamenti cantonali\n\nInformazioni di contatto\n\nMelanie\n\nHowald\n\nCapo della scuola\n\n032 654 85 41\n\nE-mail\nBachtelen Foundation — Special and Social Education Foundation nel Cantone di Solothurn.",
-        "en": "Bachtelen is committed to the individual promotion of children, young people and young adults in the canton of Solothurn. We are also committed to the integration of young people who are impaired in various ways: in behavior, language, communication, interaction or cognition.\n\nIn order to achieve our goals, we run day care centers, day schools, housing offers, offers of individual support as well as therapeutic and advisory offers.\n\nIn the school at Bachtelenstrasse 38 in Grenchen, normally gifted pupils are holistically supported in the areas of behavior, learning and communication. Lessons take place in small classes and are characterized by individualized support following the curriculum 21.\n\nWe are looking for immediately or by agreement:\n\nSchool:r Heilpädagog:in resp. Teacher (16 lessons)\n\nTasks\n\n• Teaching and supporting normally gifted students: women with special educational needs in the areas of behavior, learning and communication\n\n• Class leadership of an age-mixed class of 10 students:in cycle 1\n\n• Close cooperation in a multi-professional team consisting of the specialist disciplines of curative pedagogy, social pedagogy, therapy & counselling\n\nWe look forward to a personality that\n\n• Delights in taking new pedagogical paths, for example through learning in nature or action-oriented teaching\n\n• brings enthusiasm for the profession and promotes and demands children at their individual development level\n\n• is interested in further developing in the areas of trauma pedagogy, bond-led pedagogy and New Authority\n\n• enjoy working in a multi-professional team and taking responsibility\n\nAmong other things, we offer\n\n• Great room for manoeuvre in teaching\n\n• Working in a dedicated and supportive team\n\n• Support from team members and leadership\n\n• Various training offers as well as opportunities for reflection and intervision\n\n• Conditions of employment according to cantonal guidelines\n\nContact details\n\nMelanie\n\nHowald\n\nHead of school\n\n032 654 85 41\n\nE-mail\nBachtelen Foundation — Special and Social Education Foundation in the Canton of Solothurn.",
-        "de": "Das Bachtelen engagiert sich im Kanton Solothurn für die individuelle Förderung von Kindern, Jugendlichen und jungen Erwachsenen. Ebenso setzen wir uns ein für die Integration junger Menschen, die in verschiedener Hinsicht beeinträchtigt sind: im Verhalten, in der Sprache, Kommunikation, Interaktion oder Kognition.\nUm unsere Ziele zu erreichen, führen wir Kindertagesstätten, Tagesschulen, Wohnangebote, Angebote der individuellen Förderung sowie therapeutische und beratende Angebote.\nIn der Schule an der Bachtelenstrasse 38 in Grenchen werden normalbegabte Schüler:innen mit besonderem Bildungsbedarf in den Bereichen Verhalten, Lernen und Kommunikation ganzheitlich gefördert. Der Unterricht erfolgt in kleinen Klassen und zeichnet sich durch individualisierte, dem Lehrplan 21 folgende Förderung aus.\nWir suchen ab sofort oder nach Vereinbarung:\nSchulische:r Heilpädagog:in resp. Lehrperson (16 Lektionen)\nAufgaben\n\n• Unterrichten und Fördern von normalbegabten Schüler:innen mit besonderem Bildungsbedarf in den Bereichen Verhalten, Lernen und Kommunikation\n\n• Klassenführung einer altersdurchmischten Klasse von 10 Schüler:innen im Zyklus 1\n\n• Enge Zusammenarbeit in einem multiprofessionellen Team, bestehend aus den Fachdisziplinen Heilpädagogik, Sozialpädagogik, Therapie & Beratung\nWir freuen uns über eine Persönlichkeit, die\n\n• Freude daran hat, auch neue pädagogische Wege zu gehen, beispielsweise durch Lernen in der Natur oder handlungsorientierten Unterricht\n\n• Begeisterung für den Beruf mitbringt und Kinder auf ihrem individuellen Entwicklungsstand fördert und fordert\n\n• Interesse hat, sich in den Bereichen Traumapädagogik, bindungsgeleitete Pädagogik und Neue Autorität weiterzuentwickeln\n\n• gerne in einem multiprofessionellen Team arbeitet und Verantwortung übernimmt\nWir bieten unter anderem\n\n• grossen Gestaltungsspielraum im Unterricht\n\n• die Zusammenarbeit in einem engagierten und unterstützenden Team\n\n• Unterstützung durch Teammitglieder und Leitung\n\n• vielfältige Weiterbildungsangebote sowie Möglichkeiten zur Reflexion und Intervision\n\n• Anstellungsbedingungen nach kantonalen Richtlinien\n\nKontakt\n\nFabienne\n\nBill\n\nLeiterin HR\n\n032 654 85 38\n\nE-Mail\nStiftung Bachtelen — Sonder- und sozialpädagogische Stiftung im Kanton Solothurn.",
-        "fr": "Bachtelen s'engage dans la promotion individuelle des enfants, des jeunes et des jeunes adultes dans le canton de Soleure. Nous sommes également engagés dans l'intégration des jeunes handicapés de diverses manières : comportement, langage, communication, interaction ou cognition.\n\nAfin d'atteindre nos objectifs, nous gérons des garderies, des écoles de jour, des offres de logement, des offres de soutien individuel ainsi que des offres thérapeutiques et de conseil.\n\nDans l'école de Bachtelenstrasse 38 à Grenchen, les élèves doués sont généralement soutenus de manière holistique dans les domaines du comportement, de l'apprentissage et de la communication. Les cours ont lieu dans de petites classes et sont caractérisés par un soutien individualisé suivant le programme 21.\n\nNous cherchons immédiatement ou d'un commun accord:\n\nEcole:r Heilpädagog:in resp. Enseignant (16 leçons)\n\nTâche\n\n• Enseignement et soutien aux étudiants doués : femmes ayant des besoins éducatifs particuliers dans les domaines du comportement, de l'apprentissage et de la communication\n\n• Leadership de classe d'une classe mixte d'âge de 10 étudiants:en cycle 1\n\n• Coopération étroite au sein d'une équipe multiprofessionnelle composée des disciplines spécialisées de pédagogie curative, pédagogie sociale, thérapie et conseil\n\nNous attendons avec impatience une personnalité qui\n\n• Plaisirs d'emprunter de nouvelles voies pédagogiques, par exemple par l'apprentissage de la nature ou l'enseignement orienté vers l'action\n\n• apporte de l'enthousiasme pour la profession et favorise et exige les enfants au niveau de leur développement individuel\n\n• s'intéresse à la poursuite du développement dans les domaines de la pédagogie des traumatismes, de la pédagogie des liens et de la nouvelle autorité\n\n• profiter de travailler dans une équipe multi-professionnelle et prendre la responsabilité\n\nEntre autres, nous offrons\n\n• Grande marge de manœuvre dans l'enseignement\n\n• Travailler dans une équipe dévouée et solidaire\n\n• Appui des membres de l'équipe et leadership\n\n• Différentes offres de formation ainsi que des possibilités de réflexion et d'intervision\n\n• Conditions d'emploi selon les directives cantonales\n\nCoordonnées\n\nMélanie\n\nChoux\n\nChef d ' école\n\n032 654 85 41\n\nCourriel\nFondation Bachtelen — Fondation pour l'éducation spéciale et sociale dans le canton de Soleure."
-      },
-      "needsRetranslation": false,
-      "location": "Grenchen",
-      "canton": "SO",
-      "url": "https://www.bachtelen.ch/stelle/schulischer-heilpaedagogin-resp-lehrperson/",
-      "source": "Bachtelen Dedicated Parser (WP REST stelle)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-31T10:27:08.174Z",
-      "addressLocality": "Grenchen",
-      "addressRegion": "SO",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "2540",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "senior",
-      "sector": "Sociale / Educazione",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-15T14:17:07Z",
-      "postedDate": "2026-10-15T14:17:07Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.bachtelen.ch/stelle/schulischer-heilpaedagogin-resp-lehrperson/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "schulische-r-heilpadagog-in-resp-lehrperson-bachtelen-grenchen"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "schulische-r-heilpadagog-in-resp-lehrperson-bachtelen-grenchen"
-        ],
-        "en": [
-          "schulische-r-heilpadagog-in-resp-lehrperson-bachtelen-grenchen"
-        ],
-        "fr": [
-          "schulische-r-heilpadagog-in-resp-lehrperson-bachtelen-grenchen"
-        ]
-      },
-      "firstSeenAt": "2026-10-08T09:52:09.572Z",
-      "salaryMin": 84000,
-      "salaryMax": 119000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 84000,
-          "maxValue": 119000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Grenchen",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T10:27:08.174Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "bachtelen-29bfdbc3c9c9",
-      "slug": "coeducatore-trice-e-responsabile-del-trasporto-scolastico-40-stiftung-bachtelen-lommiswil",
-      "slugByLocale": {
-        "it": "coeducatore-trice-e-responsabile-del-trasporto-scolastico-40-stiftung-bachtelen-lommiswil",
-        "en": "co-educator-and-student-transport-coordinator-40-stiftung-bachtelen-lommiswil",
-        "de": "miterzieher-in-und-verantwortliche-r-schulertransport-40-bachtelen-lommiswil",
-        "fr": "co-educateur-trice-et-responsable-du-transport-scolaire-a-40-stiftung-bachtelen-lommiswil"
-      },
-      "company": "Stiftung Bachtelen",
-      "companyKey": "bachtelen",
-      "companyDomain": "bachtelen.ch",
-      "title": "Miterzieher:in und Verantwortliche:r Schülertransport 40%",
-      "titleByLocale": {
-        "it": "Coeducatore/trice e responsabile del trasporto scolastico 40%",
-        "en": "Co-educator and Student Transport Coordinator 40%",
-        "de": "Miterzieher:in und Verantwortliche:r Schülertransport 40%",
-        "fr": "Co-éducateur/-trice et responsable du transport scolaire à 40 %"
-      },
-      "description": "Das Bachtelen engagiert sich im Kanton Solothurn mit vielfältigen Angeboten für die Förderung, Begleitung und Integration junger Menschen. Dazu gehören Sonderschulen, verschiedene Wohnangebote, individuell abgestimmte Therapieangebote sowie Beratungen und Kindertagesstätten. Das Bachtelen beschäftigt rund 550 Mitarbeitende.\n In Grenchen führt das Bachtelen vier Kindertagesstätten , die Kita Villa Kunterbunt, die Kita Märlihus und die Kita Teddybär sowie in Lommiswil einen Hort und die Kita Lommiswil. Diese Kindertagesstätten bieten den Kindern eine vielfältige Lern- und Lebenswelt.\n Für die Kita Lommiswil suchen wir per sofort ein:e\n Miterzieher:in und Verantwortliche:r Schülertransport 40%\n Im Stundenlohn.\nFür den Schülertransport steht ein Geschäftsauto zur Verfügung.\n Deine Arbeit beinhaltet:\n\n• Du holst und bringst unsere Hort-Kinder mit dem Auto in Oberdorf ab oder begleitest unsere Kindergarten-Kinder auf dem Kindgsi-Weg\n\n• Während dem Mittagstisch betreust du unsere Hort-Kinder mit einem altersgerechten Spielangebot\n\n• Gelegentlich unterstützt du das Kita-Team in der Betreuung der Kita-Kinder\n\nDas bringst du mit:\n\n• Freude, Hort-Kinder in ihrem Alltag zu begleiten\n\n• Einen Führerausweis Kategorie B mit dem Zusatz vom BPT 122 (oder die Offenheit die Prüfung zu absolvieren)\n\n• Kreativität, Flexibilität und ein hohes Engagement zeichnet deine Persönlichkeit aus\n\nDas bieten wir dir:\n\n• Einen attraktiven Arbeitsplatz mit viel Raum für Eigeninitiative und Mitgestaltung\n\n• Flache Hierarchien, kurze Entscheidungswege und ein offenes, wertschätzendes Miteinander\n\n• Verschiedene Mitarbeiterevents\n\n• Zeitgemässe Anstellungsbedingungen nach kantonalen Richtlinien\n\n• Ein sinnstiftendes Arbeitsumfeld, in dem deine Arbeit einen echten Unterschied macht\n\n• Grosszügige Unterstützung (Geld und/oder Zeit) bei Weiterbildungen\n Du hast Fragen?\n Gerne gibt dir Olivia Steiner, Leiterin Kitas Bachtelen unter 032 531 08 01 oder olivia.steiner@bachtelen.ch Auskunft.\n Wir freuen uns auf deine Bewerbung!\n\nKontakt\n\nOlivia\n\nSteiner\n\nLeitung Kitas Bachtelen\n\n032 531 08 01\n\nE-Mail\nStiftung Bachtelen — Sonder- und sozialpädagogische Stiftung im Kanton Solothurn.",
-      "descriptionByLocale": {
-        "it": "Bachtelen è coinvolto nel cantone di Solothurn con una vasta gamma di offerte per la promozione, il supporto e l'integrazione dei giovani. Questo include scuole speciali, varie offerte di alloggi, offerte terapeutiche coordinate individualmente, nonché consultazioni e centri di assistenza. Bachtelen impiega circa 550 persone.\nA Grenchen, Bachtelen gestisce quattro centri diurni, la Kita Villa Kunterbunt, la Kita Märlihus e la Kita Teddybär e a Lommiswil un vivaio e la Kita Lommiswil. Questi centri di asilo offrono ai bambini un mondo di apprendimento e di vita diverso.\nPer la Kita Lommiswil cerchiamo subito:e\nEducatore:in e responsabile:r Schülertrasporto 40 %\nNel salario orario.\nUn'auto da lavoro è disponibile per il trasporto degli studenti.\nIl vostro lavoro comprende:\n\n• Raccogliete e prendete i nostri bambini Hort in auto a Oberdorf o accompagnate i nostri bambini all'asilo sul sentiero Kindergsi\n\n• Durante il pranzo si prenderanno cura dei nostri bambini hoard con un'offerta di gioco adeguata all'età\n\n• Occasionalmente supporti la squadra dell'asilo nella cura dei bambini dell'asilo\n\nQuesto è ciò che portate con voi:\n\n• Gioia di accompagnare i bambini Hort nella loro vita quotidiana\n\n• Una patente di guida di categoria B con aggiunta del BPT 122 (o apertura per sostenere l'esame)\n\n• Creatività, flessibilità e alto impegno caratterizza la tua personalità\n\nQuesto è ciò che vi offriamo:\n\n• Un posto di lavoro attraente con un sacco di spazio per iniziativa e partecipazione\n\n• Gerarchie piatte, brevi percorsi decisionali e una cooperazione aperta e apprezzata\n\n• Vari eventi sui dipendenti\n\n• Condizioni di lavoro contemporanee secondo gli orientamenti cantonali\n\n• Un ambiente di lavoro significativo in cui il tuo lavoro fa una vera differenza\n\n• Supporto genetico (money e/o time) per un'ulteriore formazione\nHai delle domande?\nOlivia Steiner, Responsabile Kitas Bachtelen, è lieta di fornirvi informazioni su 032 531 08 01 o olivia.steiner@bachtelen.ch.\nAttendiamo con ansia la vostra applicazione!\n\nInformazioni di contatto\n\nOlivia\n\nPietre\n\nCapo di Kitas Bachtelen\n\n032 531 08 01\n\nE-mail\nBachtelen Foundation — Special and Social Education Foundation nel Cantone di Solothurn.",
-        "en": "Bachtelen is involved in the canton of Solothurn with a wide range of offers for the promotion, support and integration of young people. This includes special schools, various housing offers, individually coordinated therapy offers as well as consultations and daycare centers. Bachtelen employs around 550 people.\nIn Grenchen, Bachtelen runs four daycare centers, the Kita Villa Kunterbunt, the Kita Märlihus and the Kita Teddybär as well as in Lommiswil a nursery and the Kita Lommiswil. These daycare centers offer the children a diverse learning and living world.\nFor the Kita Lommiswil we search immediately:e\nEducator:in and responsible:r Schülertransport 40 %\nIn the hourly wage.\nA business car is available for student transport.\nYour work includes:\n\n• You pick up and pick up our Hort children by car in Oberdorf or accompany our kindergarten children on the Kindergsi path\n\n• During the lunch table you will look after our hoard children with an age-appropriate play offer\n\n• Occasionally you support the kindergarten team in the care of the kindergarten children\n\nThis is what you bring with you:\n\n• Joy of accompanying Hort children in their everyday life\n\n• A category B driving licence with the addition of the BPT 122 (or the openness to take the exam)\n\n• Creativity, flexibility and high commitment characterizes your personality\n\nThis is what we offer you:\n\n• An attractive workplace with plenty of room for initiative and participation\n\n• Flat hierarchies, short decision paths and an open, appreciative cooperation\n\n• Various employee events\n\n• Contemporary employment conditions according to cantonal guidelines\n\n• A meaningful work environment where your work makes a real difference\n\n• Generous support (money and/or time) for further training\nYou have questions?\nOlivia Steiner, Head of Kitas Bachtelen, is happy to provide you with information on 032 531 08 01 or olivia.steiner@bachtelen.ch.\nWe look forward to your application!\n\nContact details\n\nOlivia\n\nStones\n\nHead of Kitas Bachtelen\n\n032 531 08 01\n\nE-mail\nBachtelen Foundation — Special and Social Education Foundation in the Canton of Solothurn.",
-        "de": "Das Bachtelen engagiert sich im Kanton Solothurn mit vielfältigen Angeboten für die Förderung, Begleitung und Integration junger Menschen. Dazu gehören Sonderschulen, verschiedene Wohnangebote, individuell abgestimmte Therapieangebote sowie Beratungen und Kindertagesstätten. Das Bachtelen beschäftigt rund 550 Mitarbeitende.\n In Grenchen führt das Bachtelen vier Kindertagesstätten , die Kita Villa Kunterbunt, die Kita Märlihus und die Kita Teddybär sowie in Lommiswil einen Hort und die Kita Lommiswil. Diese Kindertagesstätten bieten den Kindern eine vielfältige Lern- und Lebenswelt.\n Für die Kita Lommiswil suchen wir per sofort ein:e\n Miterzieher:in und Verantwortliche:r Schülertransport 40%\n Im Stundenlohn.\nFür den Schülertransport steht ein Geschäftsauto zur Verfügung.\n Deine Arbeit beinhaltet:\n\n• Du holst und bringst unsere Hort-Kinder mit dem Auto in Oberdorf ab oder begleitest unsere Kindergarten-Kinder auf dem Kindgsi-Weg\n\n• Während dem Mittagstisch betreust du unsere Hort-Kinder mit einem altersgerechten Spielangebot\n\n• Gelegentlich unterstützt du das Kita-Team in der Betreuung der Kita-Kinder\n\nDas bringst du mit:\n\n• Freude, Hort-Kinder in ihrem Alltag zu begleiten\n\n• Einen Führerausweis Kategorie B mit dem Zusatz vom BPT 122 (oder die Offenheit die Prüfung zu absolvieren)\n\n• Kreativität, Flexibilität und ein hohes Engagement zeichnet deine Persönlichkeit aus\n\nDas bieten wir dir:\n\n• Einen attraktiven Arbeitsplatz mit viel Raum für Eigeninitiative und Mitgestaltung\n\n• Flache Hierarchien, kurze Entscheidungswege und ein offenes, wertschätzendes Miteinander\n\n• Verschiedene Mitarbeiterevents\n\n• Zeitgemässe Anstellungsbedingungen nach kantonalen Richtlinien\n\n• Ein sinnstiftendes Arbeitsumfeld, in dem deine Arbeit einen echten Unterschied macht\n\n• Grosszügige Unterstützung (Geld und/oder Zeit) bei Weiterbildungen\n Du hast Fragen?\n Gerne gibt dir Olivia Steiner, Leiterin Kitas Bachtelen unter 032 531 08 01 oder olivia.steiner@bachtelen.ch Auskunft.\n Wir freuen uns auf deine Bewerbung!\n\nKontakt\n\nOlivia\n\nSteiner\n\nLeitung Kitas Bachtelen\n\n032 531 08 01\n\nE-Mail\nStiftung Bachtelen — Sonder- und sozialpädagogische Stiftung im Kanton Solothurn.",
-        "fr": "Bachtelen est impliqué dans le canton de Soleure avec un large éventail d'offres pour la promotion, le soutien et l'intégration des jeunes. Cela comprend des écoles spéciales, diverses offres de logement, des offres de thérapies coordonnées individuellement ainsi que des consultations et des garderies. Bachtelen emploie environ 550 personnes.\nÀ Grenchen, Bachtelen gère quatre garderies, la Kita Villa Kunterbunt, la Kita Märlihus et la Kita Teddybär ainsi qu'à Lommiswil une pépinière et la Kita Lommiswil. Ces garderies offrent aux enfants un monde d'apprentissage et de vie diversifié.\nPour le Kita Lommiswil nous recherchons immédiatement:e\nÉducateur:en et responsable:r Schülertransport 40 %\nDans le salaire horaire.\nUne voiture d'affaires est disponible pour le transport des étudiants.\nVotre travail comprend :\n\n• Vous ramassez et ramassez nos enfants Hort en voiture à Oberdorf ou accompagnez nos enfants de maternelle sur le chemin Kindergsi\n\n• Pendant le déjeuner, vous vous occuperez de nos enfants avec une offre de jeu adaptée à l'âge\n\n• Occasionnellement, vous aidez l'équipe maternelle dans la garde des enfants de la maternelle\n\nC'est ce que vous apportez avec vous :\n\n• Joy d'accompagner les enfants de Hort dans leur vie quotidienne\n\n• Un permis de conduire de catégorie B avec l'ajout du BPT 122 (ou l'ouverture de passer l'examen)\n\n• Créativité, flexibilité et engagement élevé caractérisent votre personnalité\n\nVoici ce que nous vous proposons :\n\n• Un lieu de travail attrayant avec beaucoup de place pour l'initiative et la participation\n\n• Hiérarchies plates, chemins de décision courts et coopération ouverte et appréciée\n\n• Divers événements pour les employés\n\n• Conditions d'emploi contemporaines selon les orientations cantonales\n\n• Un environnement de travail significatif où votre travail fait une réelle différence\n\n• Soutien généreux (argent et/ou temps) à la formation continue\nVous avez des questions ?\nOlivia Steiner, directrice de Kitas Bachtelen, est heureuse de vous fournir des informations au 032 531 08 01 ou à olivia.steiner@bachtelen.ch.\nNous nous réjouissons de votre candidature!\n\nCoordonnées\n\nOlivia\n\nPierres\n\nChef de Kitas Bachtelen\n\n032 531 08 01\n\nCourriel\nFondation Bachtelen — Fondation pour l'éducation spéciale et sociale dans le canton de Soleure."
-      },
-      "location": "Lommiswil",
-      "canton": "SO",
-      "url": "https://www.bachtelen.ch/stelle/miterzieherin-und-verantwortlicher-schuelertransport-40/",
-      "source": "Bachtelen Dedicated Parser (WP REST stelle)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-31T10:27:08.173Z",
-      "addressLocality": "Lommiswil",
-      "addressRegion": "SO",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4514",
-      "category": "IT",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "senior",
-      "sector": "Sociale / Educazione",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-12T13:05:38Z",
-      "postedDate": "2026-11-12T13:05:38Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.bachtelen.ch/stelle/miterzieherin-und-verantwortlicher-schuelertransport-40/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "miterzieher-in-und-verantwortliche-r-schulertransport-40-bachtelen-lommiswil",
-        "miterzieher-in-e-verantwortliche-r-schulertransport-40-stiftung-bachtelen-lommiswil",
-        "miterzieher-in-und-verantwortliche-r-schulertransport-40-bachtelen-grenchen"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "miterzieher-in-und-verantwortliche-r-schulertransport-40-bachtelen-lommiswil",
-          "miterzieher-in-e-verantwortliche-r-schulertransport-40-stiftung-bachtelen-lommiswil",
-          "miterzieher-in-und-verantwortliche-r-schulertransport-40-bachtelen-grenchen"
-        ],
-        "en": [
-          "miterzieher-in-und-verantwortliche-r-schulertransport-40-bachtelen-lommiswil"
-        ],
-        "de": [
-          "miterzieher-in-und-verantwortliche-r-schulertransport-40-bachtelen-grenchen"
-        ],
-        "fr": [
-          "miterzieher-in-und-verantwortliche-r-schulertransport-40-bachtelen-lommiswil"
-        ]
-      },
-      "firstSeenAt": "2026-11-12T21:42:54.469Z",
-      "salaryMin": 35000,
-      "salaryMax": 60400,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 35000,
-          "maxValue": 60400,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Lommiswil",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T10:27:08.173Z",
+      "validThrough": "2027-01-30T22:03:33.030Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -753,7 +579,7 @@
       "url": "https://www.bachtelen.ch/stelle/paedagogische-fachperson-80-100/",
       "source": "Bachtelen Dedicated Parser (WP REST stelle)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T10:27:08.173Z",
+      "crawledAt": "2026-12-31T22:03:33.029Z",
       "addressLocality": "Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -813,7 +639,181 @@
       },
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T10:27:08.173Z",
+      "validThrough": "2027-02-10T22:03:33.029Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "bachtelen-7eb69d7df2a3",
+      "slug": "pedagogista-curativo-a-scolastico-a-risp-docente-stiftung-bachtelen-grenchen",
+      "slugByLocale": {
+        "it": "pedagogista-curativo-a-scolastico-a-risp-docente-stiftung-bachtelen-grenchen",
+        "en": "school-based-special-education-teacher-or-teacher-stiftung-bachtelen-grenchen",
+        "de": "schulische-r-heilpadagog-in-resp-lehrperson-bachtelen-grenchen",
+        "fr": "pedagogue-specialise-e-scolaire-ou-enseignant-e-stiftung-bachtelen-grenchen"
+      },
+      "company": "Stiftung Bachtelen",
+      "companyKey": "bachtelen",
+      "companyDomain": "bachtelen.ch",
+      "title": "Schulische:r Heilpädagog:in resp. Lehrperson",
+      "titleByLocale": {
+        "it": "Pedagogista curativo/a scolastico/a risp. docente",
+        "en": "School-based special education teacher or teacher",
+        "de": "Schulische:r Heilpädagog:in resp. Lehrperson",
+        "fr": "Pédagogue spécialisé·e scolaire ou enseignant·e"
+      },
+      "description": "Das Bachtelen engagiert sich im Kanton Solothurn für die individuelle Förderung von Kindern, Jugendlichen und jungen Erwachsenen. Ebenso setzen wir uns ein für die Integration junger Menschen, die in verschiedener Hinsicht beeinträchtigt sind: im Verhalten, in der Sprache, Kommunikation, Interaktion oder Kognition.\nUm unsere Ziele zu erreichen, führen wir Kindertagesstätten, Tagesschulen, Wohnangebote, Angebote der individuellen Förderung sowie therapeutische und beratende Angebote.\n In der Schule an der Bachtelenstrasse 38 in Grenchen werden normalbegabte Schüler:innen mit besonderem Bildungsbedarf in den Bereichen Verhalten, Lernen und Kommunikation ganzheitlich gefördert. Der Unterricht erfolgt in kleinen Klassen und zeichnet sich durch individualisierte, dem Lehrplan 21 folgende Förderung aus.\n Wir suchen ab sofort oder nach Vereinbarung:\n Schulische:r Heilpädagog:in resp. Lehrperson (16 Lektionen)\n Aufgaben\n\n• Unterrichten und Fördern von normalbegabten Schüler:innen mit besonderem Bildungsbedarf in den Bereichen Verhalten, Lernen und Kommunikation\n\n• Klassenführung einer altersdurchmischten Klasse von 10 Schüler:innen im Zyklus 1\n\n• Enge Zusammenarbeit in einem multiprofessionellen Team, bestehend aus den Fachdisziplinen Heilpädagogik, Sozialpädagogik, Therapie & Beratung\n Wir freuen uns über eine Persönlichkeit, die\n\n• Freude daran hat, auch neue pädagogische Wege zu gehen, beispielsweise durch Lernen in der Natur oder handlungsorientierten Unterricht\n\n• Begeisterung für den Beruf mitbringt und Kinder auf ihrem individuellen Entwicklungsstand fördert und fordert\n\n• Interesse hat, sich in den Bereichen Traumapädagogik, bindungsgeleitete Pädagogik und Neue Autorität weiterzuentwickeln\n\n• gerne in einem multiprofessionellen Team arbeitet und Verantwortung übernimmt\n Wir bieten unter anderem\n\n• grossen Gestaltungsspielraum im Unterricht\n\n• die Zusammenarbeit in einem engagierten und unterstützenden Team\n\n• Unterstützung durch Teammitglieder und Leitung\n\n• vielfältige Weiterbildungsangebote sowie Möglichkeiten zur Reflexion und Intervision\n\n• Anstellungsbedingungen nach kantonalen Richtlinien\n\nKontakt\n\nFabienne\n\nBill\n\nLeiterin HR\n\n032 654 85 38\n\nE-Mail\nStiftung Bachtelen — Sonder- und sozialpädagogische Stiftung im Kanton Solothurn.",
+      "descriptionByLocale": {
+        "it": "Bachtelen si impegna per la promozione individuale di bambini, giovani e giovani adulti nel cantone di Solothurn. Ci impegniamo anche all'integrazione dei giovani che sono danneggiati in vari modi: nel comportamento, nella lingua, nella comunicazione, nell'interazione o nella cognizione.\n\nPer raggiungere i nostri obiettivi, gestiamo centri di assistenza, scuole diurne, offerte di alloggio, offerte di supporto individuale e offerte terapeutiche e consultive.\n\nNella scuola di Bachtelenstrasse 38 a Grenchen, gli allievi normalmente dotati sono sostenuti olisticamente nelle aree di comportamento, apprendimento e comunicazione. Le lezioni si svolgono in piccole classi e sono caratterizzate da supporto individualizzato seguendo il curriculum 21.\n\nStiamo cercando immediatamente o d'accordo:\n\nScuola:r Heilpädagog:in resp. Maestro (16 lezioni)\n\nCompiti\n\n• Insegnamento e supporto agli studenti normalmente dotati: donne con bisogni educativi speciali nelle aree di comportamento, apprendimento e comunicazione\n\n• Leader di classe di una classe mista di età di 10 studenti:in ciclo 1\n\n• stretta collaborazione in un team multi-professionale composto dalle discipline specialistiche di pedagogia curativa, pedagogia sociale, terapia e consulenza\n\nAttendiamo con ansia una personalità che\n\n• Desideri prendere nuovi percorsi pedagogici, per esempio attraverso l'apprendimento in natura o l'insegnamento orientato all'azione\n\n• porta l'entusiasmo per la professione e promuove e chiede ai bambini a livello di sviluppo individuale\n\n• è interessato a sviluppare ulteriormente nelle aree di trauma pedagogia, pedagogia legata e Nuova Autorità\n\n• godere di lavorare in un team multi-professionale e assumersi la responsabilità\n\nTra le altre cose, offriamo\n\n• Grande spazio per la manovra nell'insegnamento\n\n• Lavorare in un team dedicato e di supporto\n\n• Supporto da membri del team e leadership\n\n• Varie offerte di formazione e opportunità di riflessione e di intervisione\n\n• Condizioni di lavoro secondo gli orientamenti cantonali\n\nInformazioni di contatto\n\nMelanie\n\nHowald\n\nCapo della scuola\n\n032 654 85 41\n\nE-mail\nBachtelen Foundation — Special and Social Education Foundation nel Cantone di Solothurn.",
+        "en": "Bachtelen is committed to the individual promotion of children, young people and young adults in the canton of Solothurn. We are also committed to the integration of young people who are impaired in various ways: in behavior, language, communication, interaction or cognition.\n\nIn order to achieve our goals, we run day care centers, day schools, housing offers, offers of individual support as well as therapeutic and advisory offers.\n\nIn the school at Bachtelenstrasse 38 in Grenchen, normally gifted pupils are holistically supported in the areas of behavior, learning and communication. Lessons take place in small classes and are characterized by individualized support following the curriculum 21.\n\nWe are looking for immediately or by agreement:\n\nSchool:r Heilpädagog:in resp. Teacher (16 lessons)\n\nTasks\n\n• Teaching and supporting normally gifted students: women with special educational needs in the areas of behavior, learning and communication\n\n• Class leadership of an age-mixed class of 10 students:in cycle 1\n\n• Close cooperation in a multi-professional team consisting of the specialist disciplines of curative pedagogy, social pedagogy, therapy & counselling\n\nWe look forward to a personality that\n\n• Delights in taking new pedagogical paths, for example through learning in nature or action-oriented teaching\n\n• brings enthusiasm for the profession and promotes and demands children at their individual development level\n\n• is interested in further developing in the areas of trauma pedagogy, bond-led pedagogy and New Authority\n\n• enjoy working in a multi-professional team and taking responsibility\n\nAmong other things, we offer\n\n• Great room for manoeuvre in teaching\n\n• Working in a dedicated and supportive team\n\n• Support from team members and leadership\n\n• Various training offers as well as opportunities for reflection and intervision\n\n• Conditions of employment according to cantonal guidelines\n\nContact details\n\nMelanie\n\nHowald\n\nHead of school\n\n032 654 85 41\n\nE-mail\nBachtelen Foundation — Special and Social Education Foundation in the Canton of Solothurn.",
+        "de": "Das Bachtelen engagiert sich im Kanton Solothurn für die individuelle Förderung von Kindern, Jugendlichen und jungen Erwachsenen. Ebenso setzen wir uns ein für die Integration junger Menschen, die in verschiedener Hinsicht beeinträchtigt sind: im Verhalten, in der Sprache, Kommunikation, Interaktion oder Kognition.\nUm unsere Ziele zu erreichen, führen wir Kindertagesstätten, Tagesschulen, Wohnangebote, Angebote der individuellen Förderung sowie therapeutische und beratende Angebote.\nIn der Schule an der Bachtelenstrasse 38 in Grenchen werden normalbegabte Schüler:innen mit besonderem Bildungsbedarf in den Bereichen Verhalten, Lernen und Kommunikation ganzheitlich gefördert. Der Unterricht erfolgt in kleinen Klassen und zeichnet sich durch individualisierte, dem Lehrplan 21 folgende Förderung aus.\nWir suchen ab sofort oder nach Vereinbarung:\nSchulische:r Heilpädagog:in resp. Lehrperson (16 Lektionen)\nAufgaben\n\n• Unterrichten und Fördern von normalbegabten Schüler:innen mit besonderem Bildungsbedarf in den Bereichen Verhalten, Lernen und Kommunikation\n\n• Klassenführung einer altersdurchmischten Klasse von 10 Schüler:innen im Zyklus 1\n\n• Enge Zusammenarbeit in einem multiprofessionellen Team, bestehend aus den Fachdisziplinen Heilpädagogik, Sozialpädagogik, Therapie & Beratung\nWir freuen uns über eine Persönlichkeit, die\n\n• Freude daran hat, auch neue pädagogische Wege zu gehen, beispielsweise durch Lernen in der Natur oder handlungsorientierten Unterricht\n\n• Begeisterung für den Beruf mitbringt und Kinder auf ihrem individuellen Entwicklungsstand fördert und fordert\n\n• Interesse hat, sich in den Bereichen Traumapädagogik, bindungsgeleitete Pädagogik und Neue Autorität weiterzuentwickeln\n\n• gerne in einem multiprofessionellen Team arbeitet und Verantwortung übernimmt\nWir bieten unter anderem\n\n• grossen Gestaltungsspielraum im Unterricht\n\n• die Zusammenarbeit in einem engagierten und unterstützenden Team\n\n• Unterstützung durch Teammitglieder und Leitung\n\n• vielfältige Weiterbildungsangebote sowie Möglichkeiten zur Reflexion und Intervision\n\n• Anstellungsbedingungen nach kantonalen Richtlinien\n\nKontakt\n\nFabienne\n\nBill\n\nLeiterin HR\n\n032 654 85 38\n\nE-Mail\nStiftung Bachtelen — Sonder- und sozialpädagogische Stiftung im Kanton Solothurn.",
+        "fr": "Bachtelen s'engage dans la promotion individuelle des enfants, des jeunes et des jeunes adultes dans le canton de Soleure. Nous sommes également engagés dans l'intégration des jeunes handicapés de diverses manières : comportement, langage, communication, interaction ou cognition.\n\nAfin d'atteindre nos objectifs, nous gérons des garderies, des écoles de jour, des offres de logement, des offres de soutien individuel ainsi que des offres thérapeutiques et de conseil.\n\nDans l'école de Bachtelenstrasse 38 à Grenchen, les élèves doués sont généralement soutenus de manière holistique dans les domaines du comportement, de l'apprentissage et de la communication. Les cours ont lieu dans de petites classes et sont caractérisés par un soutien individualisé suivant le programme 21.\n\nNous cherchons immédiatement ou d'un commun accord:\n\nEcole:r Heilpädagog:in resp. Enseignant (16 leçons)\n\nTâche\n\n• Enseignement et soutien aux étudiants doués : femmes ayant des besoins éducatifs particuliers dans les domaines du comportement, de l'apprentissage et de la communication\n\n• Leadership de classe d'une classe mixte d'âge de 10 étudiants:en cycle 1\n\n• Coopération étroite au sein d'une équipe multiprofessionnelle composée des disciplines spécialisées de pédagogie curative, pédagogie sociale, thérapie et conseil\n\nNous attendons avec impatience une personnalité qui\n\n• Plaisirs d'emprunter de nouvelles voies pédagogiques, par exemple par l'apprentissage de la nature ou l'enseignement orienté vers l'action\n\n• apporte de l'enthousiasme pour la profession et favorise et exige les enfants au niveau de leur développement individuel\n\n• s'intéresse à la poursuite du développement dans les domaines de la pédagogie des traumatismes, de la pédagogie des liens et de la nouvelle autorité\n\n• profiter de travailler dans une équipe multi-professionnelle et prendre la responsabilité\n\nEntre autres, nous offrons\n\n• Grande marge de manœuvre dans l'enseignement\n\n• Travailler dans une équipe dévouée et solidaire\n\n• Appui des membres de l'équipe et leadership\n\n• Différentes offres de formation ainsi que des possibilités de réflexion et d'intervision\n\n• Conditions d'emploi selon les directives cantonales\n\nCoordonnées\n\nMélanie\n\nChoux\n\nChef d ' école\n\n032 654 85 41\n\nCourriel\nFondation Bachtelen — Fondation pour l'éducation spéciale et sociale dans le canton de Soleure."
+      },
+      "needsRetranslation": false,
+      "location": "Grenchen",
+      "canton": "SO",
+      "url": "https://www.bachtelen.ch/stelle/schulischer-heilpaedagogin-resp-lehrperson/",
+      "source": "Bachtelen Dedicated Parser (WP REST stelle)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-31T22:03:33.029Z",
+      "addressLocality": "Grenchen",
+      "addressRegion": "SO",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "2540",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "senior",
+      "sector": "Sociale / Educazione",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-10-15T14:17:07Z",
+      "postedDate": "2026-10-15T14:17:07Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.bachtelen.ch/stelle/schulischer-heilpaedagogin-resp-lehrperson/",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "schulische-r-heilpadagog-in-resp-lehrperson-bachtelen-grenchen"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "schulische-r-heilpadagog-in-resp-lehrperson-bachtelen-grenchen"
+        ],
+        "en": [
+          "schulische-r-heilpadagog-in-resp-lehrperson-bachtelen-grenchen"
+        ],
+        "fr": [
+          "schulische-r-heilpadagog-in-resp-lehrperson-bachtelen-grenchen"
+        ]
+      },
+      "firstSeenAt": "2026-10-08T09:52:09.572Z",
+      "salaryMin": 84000,
+      "salaryMax": 119000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 84000,
+          "maxValue": 119000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Grenchen",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-30T22:03:33.029Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "bachtelen-29bfdbc3c9c9",
+      "slug": "coeducatore-trice-e-responsabile-del-trasporto-scolastico-40-stiftung-bachtelen-lommiswil",
+      "slugByLocale": {
+        "it": "coeducatore-trice-e-responsabile-del-trasporto-scolastico-40-stiftung-bachtelen-lommiswil",
+        "en": "co-educator-and-student-transport-coordinator-40-stiftung-bachtelen-lommiswil",
+        "de": "miterzieher-in-und-verantwortliche-r-schulertransport-40-bachtelen-lommiswil",
+        "fr": "co-educateur-trice-et-responsable-du-transport-scolaire-a-40-stiftung-bachtelen-lommiswil"
+      },
+      "company": "Stiftung Bachtelen",
+      "companyKey": "bachtelen",
+      "companyDomain": "bachtelen.ch",
+      "title": "Miterzieher:in und Verantwortliche:r Schülertransport 40%",
+      "titleByLocale": {
+        "it": "Coeducatore/trice e responsabile del trasporto scolastico 40%",
+        "en": "Co-educator and Student Transport Coordinator 40%",
+        "de": "Miterzieher:in und Verantwortliche:r Schülertransport 40%",
+        "fr": "Co-éducateur/-trice et responsable du transport scolaire à 40 %"
+      },
+      "description": "Das Bachtelen engagiert sich im Kanton Solothurn mit vielfältigen Angeboten für die Förderung, Begleitung und Integration junger Menschen. Dazu gehören Sonderschulen, verschiedene Wohnangebote, individuell abgestimmte Therapieangebote sowie Beratungen und Kindertagesstätten. Das Bachtelen beschäftigt rund 550 Mitarbeitende.\n In Grenchen führt das Bachtelen vier Kindertagesstätten , die Kita Villa Kunterbunt, die Kita Märlihus und die Kita Teddybär sowie in Lommiswil einen Hort und die Kita Lommiswil. Diese Kindertagesstätten bieten den Kindern eine vielfältige Lern- und Lebenswelt.\n Für die Kita Lommiswil suchen wir per sofort ein:e\n Miterzieher:in und Verantwortliche:r Schülertransport 40%\n Im Stundenlohn.\nFür den Schülertransport steht ein Geschäftsauto zur Verfügung.\n Deine Arbeit beinhaltet:\n\n• Du holst und bringst unsere Hort-Kinder mit dem Auto in Oberdorf ab oder begleitest unsere Kindergarten-Kinder auf dem Kindgsi-Weg\n\n• Während dem Mittagstisch betreust du unsere Hort-Kinder mit einem altersgerechten Spielangebot\n\n• Gelegentlich unterstützt du das Kita-Team in der Betreuung der Kita-Kinder\n\nDas bringst du mit:\n\n• Freude, Hort-Kinder in ihrem Alltag zu begleiten\n\n• Einen Führerausweis Kategorie B mit dem Zusatz vom BPT 122 (oder die Offenheit die Prüfung zu absolvieren)\n\n• Kreativität, Flexibilität und ein hohes Engagement zeichnet deine Persönlichkeit aus\n\nDas bieten wir dir:\n\n• Einen attraktiven Arbeitsplatz mit viel Raum für Eigeninitiative und Mitgestaltung\n\n• Flache Hierarchien, kurze Entscheidungswege und ein offenes, wertschätzendes Miteinander\n\n• Verschiedene Mitarbeiterevents\n\n• Zeitgemässe Anstellungsbedingungen nach kantonalen Richtlinien\n\n• Ein sinnstiftendes Arbeitsumfeld, in dem deine Arbeit einen echten Unterschied macht\n\n• Grosszügige Unterstützung (Geld und/oder Zeit) bei Weiterbildungen\n Du hast Fragen?\n Gerne gibt dir Olivia Steiner, Leiterin Kitas Bachtelen unter 032 531 08 01 oder olivia.steiner@bachtelen.ch Auskunft.\n Wir freuen uns auf deine Bewerbung!\n\nKontakt\n\nOlivia\n\nSteiner\n\nLeitung Kitas Bachtelen\n\n032 531 08 01\n\nE-Mail\nStiftung Bachtelen — Sonder- und sozialpädagogische Stiftung im Kanton Solothurn.",
+      "descriptionByLocale": {
+        "it": "Bachtelen è coinvolto nel cantone di Solothurn con una vasta gamma di offerte per la promozione, il supporto e l'integrazione dei giovani. Questo include scuole speciali, varie offerte di alloggi, offerte terapeutiche coordinate individualmente, nonché consultazioni e centri di assistenza. Bachtelen impiega circa 550 persone.\nA Grenchen, Bachtelen gestisce quattro centri diurni, la Kita Villa Kunterbunt, la Kita Märlihus e la Kita Teddybär e a Lommiswil un vivaio e la Kita Lommiswil. Questi centri di asilo offrono ai bambini un mondo di apprendimento e di vita diverso.\nPer la Kita Lommiswil cerchiamo subito:e\nEducatore:in e responsabile:r Schülertrasporto 40 %\nNel salario orario.\nUn'auto da lavoro è disponibile per il trasporto degli studenti.\nIl vostro lavoro comprende:\n\n• Raccogliete e prendete i nostri bambini Hort in auto a Oberdorf o accompagnate i nostri bambini all'asilo sul sentiero Kindergsi\n\n• Durante il pranzo si prenderanno cura dei nostri bambini hoard con un'offerta di gioco adeguata all'età\n\n• Occasionalmente supporti la squadra dell'asilo nella cura dei bambini dell'asilo\n\nQuesto è ciò che portate con voi:\n\n• Gioia di accompagnare i bambini Hort nella loro vita quotidiana\n\n• Una patente di guida di categoria B con aggiunta del BPT 122 (o apertura per sostenere l'esame)\n\n• Creatività, flessibilità e alto impegno caratterizza la tua personalità\n\nQuesto è ciò che vi offriamo:\n\n• Un posto di lavoro attraente con un sacco di spazio per iniziativa e partecipazione\n\n• Gerarchie piatte, brevi percorsi decisionali e una cooperazione aperta e apprezzata\n\n• Vari eventi sui dipendenti\n\n• Condizioni di lavoro contemporanee secondo gli orientamenti cantonali\n\n• Un ambiente di lavoro significativo in cui il tuo lavoro fa una vera differenza\n\n• Supporto genetico (money e/o time) per un'ulteriore formazione\nHai delle domande?\nOlivia Steiner, Responsabile Kitas Bachtelen, è lieta di fornirvi informazioni su 032 531 08 01 o olivia.steiner@bachtelen.ch.\nAttendiamo con ansia la vostra applicazione!\n\nInformazioni di contatto\n\nOlivia\n\nPietre\n\nCapo di Kitas Bachtelen\n\n032 531 08 01\n\nE-mail\nBachtelen Foundation — Special and Social Education Foundation nel Cantone di Solothurn.",
+        "en": "Bachtelen is involved in the canton of Solothurn with a wide range of offers for the promotion, support and integration of young people. This includes special schools, various housing offers, individually coordinated therapy offers as well as consultations and daycare centers. Bachtelen employs around 550 people.\nIn Grenchen, Bachtelen runs four daycare centers, the Kita Villa Kunterbunt, the Kita Märlihus and the Kita Teddybär as well as in Lommiswil a nursery and the Kita Lommiswil. These daycare centers offer the children a diverse learning and living world.\nFor the Kita Lommiswil we search immediately:e\nEducator:in and responsible:r Schülertransport 40 %\nIn the hourly wage.\nA business car is available for student transport.\nYour work includes:\n\n• You pick up and pick up our Hort children by car in Oberdorf or accompany our kindergarten children on the Kindergsi path\n\n• During the lunch table you will look after our hoard children with an age-appropriate play offer\n\n• Occasionally you support the kindergarten team in the care of the kindergarten children\n\nThis is what you bring with you:\n\n• Joy of accompanying Hort children in their everyday life\n\n• A category B driving licence with the addition of the BPT 122 (or the openness to take the exam)\n\n• Creativity, flexibility and high commitment characterizes your personality\n\nThis is what we offer you:\n\n• An attractive workplace with plenty of room for initiative and participation\n\n• Flat hierarchies, short decision paths and an open, appreciative cooperation\n\n• Various employee events\n\n• Contemporary employment conditions according to cantonal guidelines\n\n• A meaningful work environment where your work makes a real difference\n\n• Generous support (money and/or time) for further training\nYou have questions?\nOlivia Steiner, Head of Kitas Bachtelen, is happy to provide you with information on 032 531 08 01 or olivia.steiner@bachtelen.ch.\nWe look forward to your application!\n\nContact details\n\nOlivia\n\nStones\n\nHead of Kitas Bachtelen\n\n032 531 08 01\n\nE-mail\nBachtelen Foundation — Special and Social Education Foundation in the Canton of Solothurn.",
+        "de": "Das Bachtelen engagiert sich im Kanton Solothurn mit vielfältigen Angeboten für die Förderung, Begleitung und Integration junger Menschen. Dazu gehören Sonderschulen, verschiedene Wohnangebote, individuell abgestimmte Therapieangebote sowie Beratungen und Kindertagesstätten. Das Bachtelen beschäftigt rund 550 Mitarbeitende.\n In Grenchen führt das Bachtelen vier Kindertagesstätten , die Kita Villa Kunterbunt, die Kita Märlihus und die Kita Teddybär sowie in Lommiswil einen Hort und die Kita Lommiswil. Diese Kindertagesstätten bieten den Kindern eine vielfältige Lern- und Lebenswelt.\n Für die Kita Lommiswil suchen wir per sofort ein:e\n Miterzieher:in und Verantwortliche:r Schülertransport 40%\n Im Stundenlohn.\nFür den Schülertransport steht ein Geschäftsauto zur Verfügung.\n Deine Arbeit beinhaltet:\n\n• Du holst und bringst unsere Hort-Kinder mit dem Auto in Oberdorf ab oder begleitest unsere Kindergarten-Kinder auf dem Kindgsi-Weg\n\n• Während dem Mittagstisch betreust du unsere Hort-Kinder mit einem altersgerechten Spielangebot\n\n• Gelegentlich unterstützt du das Kita-Team in der Betreuung der Kita-Kinder\n\nDas bringst du mit:\n\n• Freude, Hort-Kinder in ihrem Alltag zu begleiten\n\n• Einen Führerausweis Kategorie B mit dem Zusatz vom BPT 122 (oder die Offenheit die Prüfung zu absolvieren)\n\n• Kreativität, Flexibilität und ein hohes Engagement zeichnet deine Persönlichkeit aus\n\nDas bieten wir dir:\n\n• Einen attraktiven Arbeitsplatz mit viel Raum für Eigeninitiative und Mitgestaltung\n\n• Flache Hierarchien, kurze Entscheidungswege und ein offenes, wertschätzendes Miteinander\n\n• Verschiedene Mitarbeiterevents\n\n• Zeitgemässe Anstellungsbedingungen nach kantonalen Richtlinien\n\n• Ein sinnstiftendes Arbeitsumfeld, in dem deine Arbeit einen echten Unterschied macht\n\n• Grosszügige Unterstützung (Geld und/oder Zeit) bei Weiterbildungen\n Du hast Fragen?\n Gerne gibt dir Olivia Steiner, Leiterin Kitas Bachtelen unter 032 531 08 01 oder olivia.steiner@bachtelen.ch Auskunft.\n Wir freuen uns auf deine Bewerbung!\n\nKontakt\n\nOlivia\n\nSteiner\n\nLeitung Kitas Bachtelen\n\n032 531 08 01\n\nE-Mail\nStiftung Bachtelen — Sonder- und sozialpädagogische Stiftung im Kanton Solothurn.",
+        "fr": "Bachtelen est impliqué dans le canton de Soleure avec un large éventail d'offres pour la promotion, le soutien et l'intégration des jeunes. Cela comprend des écoles spéciales, diverses offres de logement, des offres de thérapies coordonnées individuellement ainsi que des consultations et des garderies. Bachtelen emploie environ 550 personnes.\nÀ Grenchen, Bachtelen gère quatre garderies, la Kita Villa Kunterbunt, la Kita Märlihus et la Kita Teddybär ainsi qu'à Lommiswil une pépinière et la Kita Lommiswil. Ces garderies offrent aux enfants un monde d'apprentissage et de vie diversifié.\nPour le Kita Lommiswil nous recherchons immédiatement:e\nÉducateur:en et responsable:r Schülertransport 40 %\nDans le salaire horaire.\nUne voiture d'affaires est disponible pour le transport des étudiants.\nVotre travail comprend :\n\n• Vous ramassez et ramassez nos enfants Hort en voiture à Oberdorf ou accompagnez nos enfants de maternelle sur le chemin Kindergsi\n\n• Pendant le déjeuner, vous vous occuperez de nos enfants avec une offre de jeu adaptée à l'âge\n\n• Occasionnellement, vous aidez l'équipe maternelle dans la garde des enfants de la maternelle\n\nC'est ce que vous apportez avec vous :\n\n• Joy d'accompagner les enfants de Hort dans leur vie quotidienne\n\n• Un permis de conduire de catégorie B avec l'ajout du BPT 122 (ou l'ouverture de passer l'examen)\n\n• Créativité, flexibilité et engagement élevé caractérisent votre personnalité\n\nVoici ce que nous vous proposons :\n\n• Un lieu de travail attrayant avec beaucoup de place pour l'initiative et la participation\n\n• Hiérarchies plates, chemins de décision courts et coopération ouverte et appréciée\n\n• Divers événements pour les employés\n\n• Conditions d'emploi contemporaines selon les orientations cantonales\n\n• Un environnement de travail significatif où votre travail fait une réelle différence\n\n• Soutien généreux (argent et/ou temps) à la formation continue\nVous avez des questions ?\nOlivia Steiner, directrice de Kitas Bachtelen, est heureuse de vous fournir des informations au 032 531 08 01 ou à olivia.steiner@bachtelen.ch.\nNous nous réjouissons de votre candidature!\n\nCoordonnées\n\nOlivia\n\nPierres\n\nChef de Kitas Bachtelen\n\n032 531 08 01\n\nCourriel\nFondation Bachtelen — Fondation pour l'éducation spéciale et sociale dans le canton de Soleure."
+      },
+      "location": "Lommiswil",
+      "canton": "SO",
+      "url": "https://www.bachtelen.ch/stelle/miterzieherin-und-verantwortlicher-schuelertransport-40/",
+      "source": "Bachtelen Dedicated Parser (WP REST stelle)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-31T22:03:33.028Z",
+      "addressLocality": "Lommiswil",
+      "addressRegion": "SO",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "4514",
+      "category": "IT",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "senior",
+      "sector": "Sociale / Educazione",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-12T13:05:38Z",
+      "postedDate": "2026-11-12T13:05:38Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.bachtelen.ch/stelle/miterzieherin-und-verantwortlicher-schuelertransport-40/",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "miterzieher-in-und-verantwortliche-r-schulertransport-40-bachtelen-lommiswil",
+        "miterzieher-in-e-verantwortliche-r-schulertransport-40-stiftung-bachtelen-lommiswil",
+        "miterzieher-in-und-verantwortliche-r-schulertransport-40-bachtelen-grenchen"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "miterzieher-in-und-verantwortliche-r-schulertransport-40-bachtelen-lommiswil",
+          "miterzieher-in-e-verantwortliche-r-schulertransport-40-stiftung-bachtelen-lommiswil",
+          "miterzieher-in-und-verantwortliche-r-schulertransport-40-bachtelen-grenchen"
+        ],
+        "en": [
+          "miterzieher-in-und-verantwortliche-r-schulertransport-40-bachtelen-lommiswil"
+        ],
+        "de": [
+          "miterzieher-in-und-verantwortliche-r-schulertransport-40-bachtelen-grenchen"
+        ],
+        "fr": [
+          "miterzieher-in-und-verantwortliche-r-schulertransport-40-bachtelen-lommiswil"
+        ]
+      },
+      "firstSeenAt": "2026-11-12T21:42:54.469Z",
+      "salaryMin": 35000,
+      "salaryMax": 60400,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 35000,
+          "maxValue": 60400,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Lommiswil",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-10T22:03:33.028Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -847,7 +847,7 @@
       "url": "https://www.bachtelen.ch/stelle/stellvertreterin-bereichsleiterin-schulen-50-80/",
       "source": "Bachtelen Dedicated Parser (WP REST stelle)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T10:27:08.170Z",
+      "crawledAt": "2026-12-31T22:03:33.025Z",
       "addressLocality": "Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -896,7 +896,7 @@
       },
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T10:27:08.170Z",
+      "validThrough": "2027-02-16T22:03:33.025Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -930,7 +930,7 @@
       "url": "https://www.bachtelen.ch/stelle/lehrerin-2-4-lektionen/",
       "source": "Bachtelen Dedicated Parser (WP REST stelle)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T10:27:08.167Z",
+      "crawledAt": "2026-12-31T22:03:33.022Z",
       "addressLocality": "Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -979,7 +979,7 @@
       },
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T10:27:08.167Z",
+      "validThrough": "2027-03-01T22:03:33.022Z",
       "validThroughSource": "last-observed-window"
     }
   ]

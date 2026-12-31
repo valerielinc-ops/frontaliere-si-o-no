@@ -1,7 +1,7 @@
 {
   "key": "giardino",
   "label": "Giardino Group",
-  "generatedAt": "2026-12-31T10:26:07.391Z",
+  "generatedAt": "2026-12-31T22:02:33.653Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -13,19 +13,22 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
+  "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 3732,
-  "avgDurationMs": 3732,
+  "unchangedCount": 1,
+  "durationMs": 10855,
+  "avgDurationMs": 10855,
   "durationHistory": [
-    3732
+    10855
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "giardino-1dfc14db67b0",
-      "slug": "florist-in-jahresanstellung-giardino-group-champfer",
+      "slug": "fiorista-con-assunzione-annuale-giardino-group-champfer",
       "company": "Giardino Group",
       "companyKey": "giardino",
       "companyDomain": "giardinohotels.ch",
@@ -35,7 +38,7 @@
       "url": "https://giardinohotels.ch/talents/job-florist-in-jahresanstellung.html",
       "source": "Giardino Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T10:26:02.976Z",
+      "crawledAt": "2026-12-31T22:02:22.218Z",
       "addressLocality": "Champfèr",
       "postalCode": "7512",
       "addressRegion": "GR",
@@ -52,26 +55,22 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "applyUrl": "https://giardinohotels.ch/talents/job-florist-in-jahresanstellung.html",
-      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-31T10:26:02.976Z",
       "salaryMin": 63500,
       "salaryMax": 79000,
       "salarySource": "estimated",
       "streetAddress": "Champfèr",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-31T10:26:02.976Z",
+      "validThrough": "2027-03-31T22:02:22.218Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T10:26:02.976Z",
-      "_qualityScore": 89,
+      "_qualityScore": 98,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 25,
-        "translation": 16,
+        "translation": 25,
         "completeness": 23
       }
     }
   ],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "0e734bbb5a0bb3bfd9627494add10e918a18c990"
+  "codeCommit": "c0ae3b4eeb00e8f613302afb9d80430bb4c679af"
 }
