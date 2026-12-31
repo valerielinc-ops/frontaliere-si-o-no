@@ -59,8 +59,12 @@ const user = { uid: 'user-42', getIdToken: async () => 'token', isAnonymous: fal
 const open = { ok: true, status: 'open', paymentProvider: 'sumup', orderId: 'order-1', checkoutId: 'checkout-1', recoveryState: 'retryable' };
 const pending = { ok: true, status: 'pending', paymentProvider: 'sumup', orderId: 'order-1', recoveryState: 'pending' };
 
+// Two turns: `act` draws what an answer changed only when it ends, and a form mounted there reports that it is
+// ready on a later timer. After both, a disabled pay button is a locked one, not a form still loading.
 async function settle() {
-  await act(async () => { await new Promise((resolve) => setTimeout(resolve, 20)); });
+  for (let turn = 0; turn < 2; turn += 1) {
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 20)); });
+  }
 }
 const payButton = () => screen.getByTestId('assisted-application-card-submit');
 const checkButton = () => screen.getByTestId('assisted-application-card-check-payment');

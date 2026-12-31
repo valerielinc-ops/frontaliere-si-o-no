@@ -684,8 +684,11 @@ export default function AssistedApplicationUpload({
         verifyPaymentStatus: true,
         expectedCheckoutId: payment.checkoutId,
       });
+      // As when the payment was opened: `authUser` may be missing while Firebase already has the session. Leaving
+      // here for that would keep the check spinning forever; a change of account is caught by the last condition.
+      const authUid = paymentContext.current.authUid;
       if (paymentContext.current.orderId !== payment.orderId
-        || (payment.user.uid && paymentContext.current.authUid !== payment.user.uid)
+        || (authUid && payment.user.uid && authUid !== payment.user.uid)
         || !sumUpResponseIsActive.current?.(payment)) return;
       if (result.status === 'paid') {
         clearLocalAssistedApplicationPaymentAttempt(payment.orderId, 'now');

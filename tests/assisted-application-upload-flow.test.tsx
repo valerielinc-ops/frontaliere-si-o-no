@@ -740,14 +740,19 @@ describe('assisted application consent and CV upload flow', () => {
     }) });
     const user = userEvent.setup();
     const payButton = () => screen.getByTestId('assisted-application-card-submit');
+    const checkPayment = async () => {
+      await user.click(await screen.findByTestId('assisted-application-card-check-payment'));
+      // The new form is mounted first, then it reports that it is ready: only that counts as an enabled button.
+      await act(async () => { await new Promise((resolve) => setTimeout(resolve, 20)); });
+      await waitFor(() => expect(payButton()).toBeEnabled());
+    };
     render(<AssistedApplicationUpload orderId={ORDER_ID} />);
     await screen.findByRole('dialog', { name: 'SumUp' });
     await waitFor(() => expect(payButton()).toBeEnabled());
 
     await user.click(screen.getByTestId('simulate-sumup-timeout'));
     expect(payButton()).toBeDisabled();
-    await user.click(await screen.findByTestId('assisted-application-card-check-payment'));
-    await waitFor(() => expect(payButton()).toBeEnabled());
+    await checkPayment();
     expect(mocks.fetch).toHaveBeenCalledTimes(2);
     expect(mocks.widgetAnswers).toHaveLength(2);
 
@@ -758,9 +763,8 @@ describe('assisted application consent and CV upload flow', () => {
     // The second attempt is uncertain too: its own check reaches the server.
     await user.click(screen.getByTestId('simulate-sumup-timeout'));
     expect(payButton()).toBeDisabled();
-    await user.click(await screen.findByTestId('assisted-application-card-check-payment'));
-    await waitFor(() => expect(mocks.fetch).toHaveBeenCalledTimes(3));
-    await waitFor(() => expect(payButton()).toBeEnabled());
+    await checkPayment();
+    expect(mocks.fetch).toHaveBeenCalledTimes(3);
 
     orderData = paidOrder();
     await user.click(screen.getByTestId('wallet-success'));
