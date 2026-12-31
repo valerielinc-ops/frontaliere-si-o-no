@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ghol",
-  "assembledAt": "2026-12-30T22:59:12.766Z",
-  "runId": "179866446929977741",
+  "assembledAt": "2026-12-31T10:55:51.725Z",
+  "runId": "179870767229978461",
   "jobs": [
     {
       "id": "ghol-52354c0ae92c",
@@ -50,7 +50,7 @@
       "applyUrl": "https://app.beehire.com/invite/Ya8SgPnfs",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T22:59:00.697Z",
+      "crawledAt": "2026-12-31T10:55:40.941Z",
       "needsRetranslation": false,
       "requirementsByLocale": {
         "it": [
@@ -112,7 +112,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T22:59:00.697Z",
+      "validThrough": "2027-01-30T10:55:40.941Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -162,7 +162,7 @@
       "applyUrl": "https://app.beehire.com/invite/I_TEMIvLa",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T22:59:00.696Z",
+      "crawledAt": "2026-12-31T10:55:40.940Z",
       "previousSlugs": [
         "medecin-assistant-e-en-cabinet-forcab-mfe-region-ouest-groupement-hospitalier-de-l-ouest"
       ],
@@ -193,7 +193,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T22:59:00.696Z",
+      "validThrough": "2027-01-30T10:55:40.940Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -243,7 +243,7 @@
       "applyUrl": "https://app.beehire.com/invite/tGAb_cui0",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T22:59:00.696Z",
+      "crawledAt": "2026-12-31T10:55:40.941Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "infirmier-ere-chef-fe-des-urgences-adultes-groupement-hospitalier-de-l-ouest-lemanique"
@@ -275,7 +275,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T22:59:00.696Z",
+      "validThrough": "2027-01-30T10:55:40.941Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -325,7 +325,7 @@
       "applyUrl": "https://app.beehire.com/invite/FbUuocJWF",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T22:59:00.696Z",
+      "crawledAt": "2026-12-31T10:55:40.941Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "assc-pour-le-service-de-medecine-et-unite-neurovasculaire-groupement-hospitalier-de-l"
@@ -357,7 +357,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T22:59:00.696Z",
+      "validThrough": "2027-01-30T10:55:40.941Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -407,7 +407,8 @@
       "applyUrl": "https://app.beehire.com/invite/6NMbh5sJz",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T22:59:00.695Z",
+      "crawledAt": "2026-12-31T10:55:40.940Z",
+      "needsRetranslation": false,
       "previousSlugs": [
         "sous-chef-de-cuisine-groupement-hospitalier-de-l-ouest-lemanique-nyon"
       ],
@@ -438,9 +439,8 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:59:00.695Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": false
+      "validThrough": "2027-02-15T10:55:40.940Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "ghol-a56d8de8120f",
@@ -489,7 +489,7 @@
       "applyUrl": "https://app.beehire.com/invite/z7t0fy8gS",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T22:59:00.695Z",
+      "crawledAt": "2026-12-31T10:55:40.940Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "medecin-chef-fe-de-clinique-service-des-urgences-groupement-hospitalier-de-l-ouest"
@@ -521,7 +521,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:59:00.695Z",
+      "validThrough": "2027-02-15T10:55:40.940Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -571,7 +571,7 @@
       "applyUrl": "https://app.beehire.com/invite/Vom0mKPyO",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T22:59:00.695Z",
+      "crawledAt": "2026-12-31T10:55:40.940Z",
       "previousSlugs": [
         "secretaire-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest",
         "assistante-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest"
@@ -609,7 +609,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T22:59:00.695Z",
+      "validThrough": "2027-02-09T10:55:40.940Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -659,7 +659,7 @@
       "applyUrl": "https://app.beehire.com/invite/NVFf6OQjf",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T22:59:00.695Z",
+      "crawledAt": "2026-12-31T10:55:40.940Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "stagiaire-maturite-professionnelle-commerciale-3-1-groupement-hospitalier-de-l-ouest"
@@ -691,7 +691,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T22:59:00.695Z",
+      "validThrough": "2027-01-30T10:55:40.940Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -741,7 +741,7 @@
       "applyUrl": "https://app.beehire.com/invite/giDi1CNGz",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T22:59:00.694Z",
+      "crawledAt": "2026-12-31T10:55:40.939Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "referent-e-de-secretariat-des-consultations-specialisees-groupement-hospitalier-de-l-ouest"
@@ -773,7 +773,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:59:00.694Z",
+      "validThrough": "2027-02-16T10:55:40.939Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -823,7 +823,8 @@
       "applyUrl": "https://app.beehire.com/invite/mINV-Y_jl",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T22:59:00.694Z",
+      "crawledAt": "2026-12-31T10:55:40.939Z",
+      "needsRetranslation": false,
       "previousSlugs": [
         "sous-chef-de-cuisine-junior-groupement-hospitalier-de-l-ouest-lemanique-nyon"
       ],
@@ -854,7 +855,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:59:00.694Z",
+      "validThrough": "2027-02-15T10:55:40.939Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -904,7 +905,7 @@
       "applyUrl": "https://app.beehire.com/invite/jvwZTe1y0",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T22:59:00.693Z",
+      "crawledAt": "2026-12-31T10:55:40.938Z",
       "previousSlugs": [
         "assistant-e-technique-specialise-e-en-salle-d-operation-groupement-hospitalier-de-l-ouest"
       ],
@@ -935,7 +936,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T22:59:00.693Z",
+      "validThrough": "2027-01-30T10:55:40.938Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -985,7 +986,7 @@
       "applyUrl": "https://app.beehire.com/invite/gu7S1rOmC",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T22:59:00.692Z",
+      "crawledAt": "2026-12-31T10:55:40.937Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "infirmier-ere-polyvalent-e-en-pediatrie-urgences-pediatriques-consultations-ambulatoires"
@@ -1017,7 +1018,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T22:59:00.692Z",
+      "validThrough": "2027-03-09T10:55:40.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1067,7 +1068,8 @@
       "applyUrl": "https://app.beehire.com/invite/Wb8tM3ocj",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T22:59:00.692Z",
+      "crawledAt": "2026-12-31T10:55:40.937Z",
+      "needsRetranslation": false,
       "previousSlugs": [
         "sous-chef-de-cuisine-groupement-hospitalier-de-l-ouest-lemanique-rolle"
       ],
@@ -1098,9 +1100,8 @@
       },
       "streetAddress": "Rolle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T22:59:00.692Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": false
+      "validThrough": "2027-03-08T10:55:40.937Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "ghol-c90ec440e3ea",
@@ -1149,7 +1150,7 @@
       "applyUrl": "https://app.beehire.com/invite/manQmgmAn",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T22:59:00.691Z",
+      "crawledAt": "2026-12-31T10:55:40.937Z",
       "previousSlugs": [
         "physiotherapeute-groupement-hospitalier-de-l-ouest-lemanique-nyon"
       ],
@@ -1180,7 +1181,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T22:59:00.691Z",
+      "validThrough": "2027-01-30T10:55:40.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1252,7 +1253,9 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T22:59:00.691Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "needsRetranslation": true,
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-31T10:55:40.950Z"
     },
     {
       "id": "ghol-130ec521106e",
@@ -1301,7 +1304,7 @@
       "applyUrl": "https://app.beehire.com/invite/wRxs1PzTf",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T22:59:00.690Z",
+      "crawledAt": "2026-12-31T10:55:40.936Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "coordinateur-trice-qualite-groupement-hospitalier-de-l-ouest-lemanique-nyon"
@@ -1333,7 +1336,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:59:00.690Z",
+      "validThrough": "2027-03-22T10:55:40.936Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1383,7 +1386,7 @@
       "applyUrl": "https://app.beehire.com/invite/thabD4Ux4",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T22:59:00.688Z",
+      "crawledAt": "2026-12-31T10:55:40.934Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "responsable-de-la-gouvernance-des-donnees-chief-data-officer-cdo-groupement-hospitalier-de"
@@ -1415,7 +1418,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T22:59:00.688Z",
+      "validThrough": "2027-03-30T10:55:40.934Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1465,7 +1468,7 @@
       "applyUrl": "https://app.beehire.com/invite/jnA3HauoK",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T22:59:00.687Z",
+      "crawledAt": "2026-12-31T10:55:40.933Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "responsable-du-bureau-de-programme-project-management-officer-pmo-groupement-hospitalier"
@@ -1494,7 +1497,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T22:59:00.687Z",
+      "validThrough": "2027-03-30T10:55:40.933Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1544,7 +1547,7 @@
       "applyUrl": "https://app.beehire.com/invite/MBBeg_myP",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T22:59:00.685Z",
+      "crawledAt": "2026-12-31T10:55:40.932Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "responsable-de-la-securite-de-l-information-ciso-groupement-hospitalier-de-l-ouest"
@@ -1576,7 +1579,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T22:59:00.685Z",
+      "validThrough": "2027-03-30T10:55:40.932Z",
       "validThroughSource": "last-observed-window"
     }
   ]
