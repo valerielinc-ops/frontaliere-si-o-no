@@ -1,7 +1,7 @@
 {
   "crawlerKey": "kiabi",
-  "assembledAt": "2026-12-30T21:04:27.963Z",
-  "runId": "179866446929977741",
+  "assembledAt": "2026-12-31T21:05:16.017Z",
+  "runId": "179875087229979181",
   "jobs": [
     {
       "id": "kiabi-8bbef78eac9b",
@@ -34,7 +34,7 @@
       "url": "https://jobs.smartrecruiters.com/KIABI/744000167652259-conseiller-de-vente-en-renfort-d-equipe-contrat-sur-appel-cdi-etudiant-e-temps-partiel-h-f-nb-kiabi-fribourg?oga=true",
       "source": "Kiabi Suisse Dedicated Parser (SmartRecruiters)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T21:04:17.595Z",
+      "crawledAt": "2026-12-31T21:05:05.220Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -84,7 +84,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:04:17.595Z",
+      "validThrough": "2027-02-15T21:05:05.220Z",
       "validThroughSource": "last-observed-window"
     }
   ]

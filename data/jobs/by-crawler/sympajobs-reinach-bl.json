@@ -1,7 +1,7 @@
 {
   "crawlerKey": "sympajobs-reinach-bl",
-  "assembledAt": "2026-12-31T09:12:50.342Z",
-  "runId": "179870767229978461",
+  "assembledAt": "2026-12-31T21:13:18.297Z",
+  "runId": "179875087229979181",
   "jobs": [
     {
       "id": "sympajobs-reinach-bl-529b9f1da27e",
@@ -35,7 +35,7 @@
       "url": "https://sympajobs.ch/job/zimmermann-m-w-d-2/",
       "source": "Sympajobs Official Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:12:37.746Z",
+      "crawledAt": "2026-12-31T21:13:04.446Z",
       "addressLocality": "Baselland",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -69,7 +69,7 @@
       },
       "streetAddress": "Baselland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:12:37.746Z",
+      "validThrough": "2027-01-30T21:13:04.446Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -104,7 +104,7 @@
       "url": "https://sympajobs.ch/job/flachdach-vorarbeiter-baufuehrer-m-w-d-2/",
       "source": "Sympajobs Official Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:12:37.746Z",
+      "crawledAt": "2026-12-31T21:13:04.446Z",
       "addressLocality": "Baselland",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -152,7 +152,89 @@
       },
       "streetAddress": "Baselland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:12:37.746Z",
+      "validThrough": "2027-01-30T21:13:04.446Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "sympajobs-reinach-bl-f9a78dd53415",
+      "slug": "gardener-m-f-d-sympajobs-ag-baselland-f9a78dd5",
+      "slugByLocale": {
+        "it": "gardener-m-f-d-sympajobs-ag-baselland-f9a78dd5",
+        "en": "gardener-m-f-d-sympajobs-ag-baselland-f9a78dd5",
+        "de": "gartner-m-w-d-baselland-sympajobs-ch-f9a78dd5",
+        "fr": "jardinier-h-f-d-sympajobs-ag-baselland-f9a78dd5"
+      },
+      "slugDisambiguator": "f9a78dd5",
+      "company": "Sympajobs AG",
+      "companyKey": "sympajobs-reinach-bl",
+      "companyDomain": "sympajobs.ch",
+      "title": "Gärtner (M/W/D)",
+      "titleByLocale": {
+        "it": "Gardener (M/F/D)",
+        "en": "Gardener (M/F/D)",
+        "de": "Gärtner (M/W/D)",
+        "fr": "Jardinier (H/F/D)"
+      },
+      "description": "Für diverse Unternehmen im Raum Basel suchen wir per sofort oder nach Vereinbarung zuverlässige und motivierte Landschaftsgärtner / innen, die Ihren Beruf mit Liebe ausführen und eine neue, sehr abwechslungsreiche Herausforderung anstreben!\nDeine Aufgaben\n- Abgeschlossene Berufsausbildung als Gärtner (mit Fachrichtung Gartenunterhalt)\n- Mindestens 1-2 Jahre Berufserfahrung\n- Unterhalt von Gartenanlagen\n- Grünflächenpflege\n- Schnitt von Hecken, Grünpflanzen und Ostbäumen\n- Friedhof- und Grabunterhalt\n- Solide Pflanzenkunde\n- Kundenberatung\n- Gepflegtes und seriöses Erscheinungsbild, gute Umgangsformen\n- Flexibel und belastbar\nDein Profil\n- Saubere und Selbständige Arbeitsweise\n- Zuverlässigkeit\n- Sehr gute Deutschkenntnisse\n- Führerschein B von Vorteil\nWir bieten\n- Gute Einarbeitung in ein bestehendes und erfahrenes Team\n- Zeitgemässe Entlohnung\n- Professionelle Betreuung\nFühlst Du dich angesprochen? Dann freuen wir uns auf Deine Bewerbung\nPer E-Mail bewerben | Per WhatsApp bewerben | Tel.: 061 690 93 93 | Mobil: 079 705 99 97\nSympajobs AG\nSeewenweg 6\n4153 Reinach\nBitte beachte, dass wir Bewerbungen per Post sehr gerne berücksichtigen, aus administrativen Gründen jedoch nicht zurückschicken können.",
+      "descriptionByLocale": {
+        "it": "Per le diverse aziende della zona di Basilea, siamo alla ricerca di paesaggisti affidabili e motivati che svolgono la loro professione con amore e si sforzano di una nuova, molto variegata sfida!\nI tuoi compiti\n- Formazione professionale completa come giardiniere (con specializzazione nella manutenzione del giardino)\n- Almeno 1-2 anni di esperienza professionale\n- manutenzione dei giardini\n- Cura della zona verde\n- Taglio di siepi, verdi e alberi orientali\n- Manutenzione cimiteriale e grave\n- Scienza delle piante solide\n- Servizi clienti\n- Aspetto attento e serio, buone maniere\n- Flessibile e resiliente\nIl tuo profilo\n- Lavoro pulito e autonomo\n- Affidabilità\n- Molto buona conoscenza del tedesco\n- Vantaggio della patente di guida B\nOffriamo\n- Buona formazione in un team esistente ed esperto\n- Retribuzione contemporanea\n- Cura professionale\nTi senti indirizzato? Attendiamo con ansia la vostra applicazione.\nApplicare via email | Applicare da WhatsApp | Tel: 061 690 93 93 | Mobile: 079 705 99 97\nSympajobs AG\nSeewweg 6\n4153 Reinserimento\nSi prega di notare che siamo felici di considerare le applicazioni per posta, ma non possono restituirle per motivi amministrativi.",
+        "en": "For various companies in the Basel area, we are looking for reliable and motivated landscapers who carry out their profession with love and strive for a new, very varied challenge!\nYour tasks\n- Completed vocational training as a gardener (with specialisation in garden maintenance)\n- At least 1-2 years of professional experience\n- Maintenance of gardens\n- Green area care\n- Cutting of hedges, greens and eastern trees\n- Cemetery and grave maintenance\n- Solid plant science\n- Customer services\n- Careful and serious appearance, good manners\n- Flexible and resilient\nYour profile\n- Clean and self-employed work\n- Reliability\n- Very good knowledge of German\n- Advantage of driving licence B\nWe offer\n- Good training in an existing and experienced team\n- Contemporary remuneration\n- Professional care\nDo you feel addressed? We look forward to your application.\nApply by email | Apply by WhatsApp | Tel.: 061 690 93 93 | Mobile: 079 705 99 97\nSympajobs AG\nSeewweg 6\n4153 Reinach\nPlease note that we are happy to consider applications by post, but cannot return them for administrative reasons.",
+        "de": "Für diverse Unternehmen im Raum Basel suchen wir per sofort oder nach Vereinbarung zuverlässige und motivierte Landschaftsgärtner / innen, die Ihren Beruf mit Liebe ausführen und eine neue, sehr abwechslungsreiche Herausforderung anstreben!\nDeine Aufgaben\n- Abgeschlossene Berufsausbildung als Gärtner (mit Fachrichtung Gartenunterhalt)\n- Mindestens 1-2 Jahre Berufserfahrung\n- Unterhalt von Gartenanlagen\n- Grünflächenpflege\n- Schnitt von Hecken, Grünpflanzen und Ostbäumen\n- Friedhof- und Grabunterhalt\n- Solide Pflanzenkunde\n- Kundenberatung\n- Gepflegtes und seriöses Erscheinungsbild, gute Umgangsformen\n- Flexibel und belastbar\nDein Profil\n- Saubere und Selbständige Arbeitsweise\n- Zuverlässigkeit\n- Sehr gute Deutschkenntnisse\n- Führerschein B von Vorteil\nWir bieten\n- Gute Einarbeitung in ein bestehendes und erfahrenes Team\n- Zeitgemässe Entlohnung\n- Professionelle Betreuung\nFühlst Du dich angesprochen? Dann freuen wir uns auf Deine Bewerbung\nPer E-Mail bewerben | Per WhatsApp bewerben | Tel.: 061 690 93 93 | Mobil: 079 705 99 97\nSympajobs AG\nSeewenweg 6\n4153 Reinach\nBitte beachte, dass wir Bewerbungen per Post sehr gerne berücksichtigen, aus administrativen Gründen jedoch nicht zurückschicken können.",
+        "fr": "Pour diverses entreprises de la région de Bâle, nous recherchons des paysagistes fiables et motivés qui exercent leur profession avec amour et qui cherchent un nouveau défi très varié !\nVos tâches\n- Formation professionnelle complète comme jardinier (avec spécialisation dans l'entretien du jardin)\n- Au moins 1-2 ans d'expérience professionnelle\n- Entretien des jardins\n- Soins en zone verte\n- Découpe des haies, des verts et des arbres de l'Est\n- Cimetière et entretien des tombes\n- Sciences des plantes solides\n- Services à la clientèle\n- Aspect prudent et sérieux, bonnes manières\n- Flexible et résistant\nVotre profil\n- Travail propre et travail indépendant\n- Fiabilité\n- Très bonne connaissance de l'allemand\n- Avantages du permis de conduire B\nNous offrons\n- Bonne formation dans une équipe existante et expérimentée\n- Rémunération contemporaine\n- Soins professionnels\nVous sentez-vous adressé ? Nous attendons avec impatience votre candidature.\nPostulez par email.\nSympajobs AG\nVoir 6\n4153 Reinach\nVeuillez noter que nous sommes heureux d'examiner les demandes par la poste, mais que nous ne pouvons pas les renvoyer pour des raisons administratives."
+      },
+      "location": "Baselland",
+      "canton": "BL",
+      "url": "https://sympajobs.ch/job/gaertner-m-w-d-2/",
+      "source": "Sympajobs Official Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-31T21:13:04.445Z",
+      "addressLocality": "Baselland",
+      "addressRegion": "BL",
+      "addressCountry": "CH",
+      "country": "CH",
+      "employmentType": "OTHER",
+      "contract": "other",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://sympajobs.ch/job/gaertner-m-w-d-2/",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "gartner-m-w-d-baselland-sympajobs-ch-f9a78dd5"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "gartner-m-w-d-baselland-sympajobs-ch-f9a78dd5"
+        ],
+        "en": [
+          "gartner-m-w-d-baselland-sympajobs-ch-f9a78dd5"
+        ],
+        "fr": [
+          "gartner-m-w-d-baselland-sympajobs-ch-f9a78dd5"
+        ]
+      },
+      "firstSeenAt": "2026-10-19T09:25:37.402Z",
+      "salaryMin": 62500,
+      "salaryMax": 93500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 62500,
+          "maxValue": 93500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Baselland",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-30T21:13:04.445Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -187,7 +269,7 @@
       "url": "https://sympajobs.ch/job/spengler-m-w-d-2/",
       "source": "Sympajobs Official Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:12:37.745Z",
+      "crawledAt": "2026-12-31T21:13:04.445Z",
       "addressLocality": "Baselland",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -235,7 +317,7 @@
       },
       "streetAddress": "Baselland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:12:37.745Z",
+      "validThrough": "2027-01-30T21:13:04.445Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -270,7 +352,7 @@
       "url": "https://sympajobs.ch/job/flachdachisoleur-m-w-d-2/",
       "source": "Sympajobs Official Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:12:37.745Z",
+      "crawledAt": "2026-12-31T21:13:04.445Z",
       "addressLocality": "Baselland",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -320,7 +402,7 @@
       },
       "streetAddress": "Baselland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:12:37.745Z",
+      "validThrough": "2027-01-30T21:13:04.445Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -355,7 +437,7 @@
       "url": "https://sympajobs.ch/job/landschaftsgaertner-m-w-d-2/",
       "source": "Sympajobs Official Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:12:37.744Z",
+      "crawledAt": "2026-12-31T21:13:04.444Z",
       "addressLocality": "Baselland",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -402,89 +484,7 @@
       },
       "streetAddress": "Baselland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:12:37.744Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "sympajobs-reinach-bl-f9a78dd53415",
-      "slug": "gardener-m-f-d-sympajobs-ag-baselland-f9a78dd5",
-      "slugByLocale": {
-        "it": "gardener-m-f-d-sympajobs-ag-baselland-f9a78dd5",
-        "en": "gardener-m-f-d-sympajobs-ag-baselland-f9a78dd5",
-        "de": "gartner-m-w-d-baselland-sympajobs-ch-f9a78dd5",
-        "fr": "jardinier-h-f-d-sympajobs-ag-baselland-f9a78dd5"
-      },
-      "slugDisambiguator": "f9a78dd5",
-      "company": "Sympajobs AG",
-      "companyKey": "sympajobs-reinach-bl",
-      "companyDomain": "sympajobs.ch",
-      "title": "Gärtner (M/W/D)",
-      "titleByLocale": {
-        "it": "Gardener (M/F/D)",
-        "en": "Gardener (M/F/D)",
-        "de": "Gärtner (M/W/D)",
-        "fr": "Jardinier (H/F/D)"
-      },
-      "description": "Für diverse Unternehmen im Raum Basel suchen wir per sofort oder nach Vereinbarung zuverlässige und motivierte Landschaftsgärtner / innen, die Ihren Beruf mit Liebe ausführen und eine neue, sehr abwechslungsreiche Herausforderung anstreben!\nDeine Aufgaben\n- Abgeschlossene Berufsausbildung als Gärtner (mit Fachrichtung Gartenunterhalt)\n- Mindestens 1-2 Jahre Berufserfahrung\n- Unterhalt von Gartenanlagen\n- Grünflächenpflege\n- Schnitt von Hecken, Grünpflanzen und Ostbäumen\n- Friedhof- und Grabunterhalt\n- Solide Pflanzenkunde\n- Kundenberatung\n- Gepflegtes und seriöses Erscheinungsbild, gute Umgangsformen\n- Flexibel und belastbar\nDein Profil\n- Saubere und Selbständige Arbeitsweise\n- Zuverlässigkeit\n- Sehr gute Deutschkenntnisse\n- Führerschein B von Vorteil\nWir bieten\n- Gute Einarbeitung in ein bestehendes und erfahrenes Team\n- Zeitgemässe Entlohnung\n- Professionelle Betreuung\nFühlst Du dich angesprochen? Dann freuen wir uns auf Deine Bewerbung\nPer E-Mail bewerben | Per WhatsApp bewerben | Tel.: 061 690 93 93 | Mobil: 079 705 99 97\nSympajobs AG\nSeewenweg 6\n4153 Reinach\nBitte beachte, dass wir Bewerbungen per Post sehr gerne berücksichtigen, aus administrativen Gründen jedoch nicht zurückschicken können.",
-      "descriptionByLocale": {
-        "it": "Per le diverse aziende della zona di Basilea, siamo alla ricerca di paesaggisti affidabili e motivati che svolgono la loro professione con amore e si sforzano di una nuova, molto variegata sfida!\nI tuoi compiti\n- Formazione professionale completa come giardiniere (con specializzazione nella manutenzione del giardino)\n- Almeno 1-2 anni di esperienza professionale\n- manutenzione dei giardini\n- Cura della zona verde\n- Taglio di siepi, verdi e alberi orientali\n- Manutenzione cimiteriale e grave\n- Scienza delle piante solide\n- Servizi clienti\n- Aspetto attento e serio, buone maniere\n- Flessibile e resiliente\nIl tuo profilo\n- Lavoro pulito e autonomo\n- Affidabilità\n- Molto buona conoscenza del tedesco\n- Vantaggio della patente di guida B\nOffriamo\n- Buona formazione in un team esistente ed esperto\n- Retribuzione contemporanea\n- Cura professionale\nTi senti indirizzato? Attendiamo con ansia la vostra applicazione.\nApplicare via email | Applicare da WhatsApp | Tel: 061 690 93 93 | Mobile: 079 705 99 97\nSympajobs AG\nSeewweg 6\n4153 Reinserimento\nSi prega di notare che siamo felici di considerare le applicazioni per posta, ma non possono restituirle per motivi amministrativi.",
-        "en": "For various companies in the Basel area, we are looking for reliable and motivated landscapers who carry out their profession with love and strive for a new, very varied challenge!\nYour tasks\n- Completed vocational training as a gardener (with specialisation in garden maintenance)\n- At least 1-2 years of professional experience\n- Maintenance of gardens\n- Green area care\n- Cutting of hedges, greens and eastern trees\n- Cemetery and grave maintenance\n- Solid plant science\n- Customer services\n- Careful and serious appearance, good manners\n- Flexible and resilient\nYour profile\n- Clean and self-employed work\n- Reliability\n- Very good knowledge of German\n- Advantage of driving licence B\nWe offer\n- Good training in an existing and experienced team\n- Contemporary remuneration\n- Professional care\nDo you feel addressed? We look forward to your application.\nApply by email | Apply by WhatsApp | Tel.: 061 690 93 93 | Mobile: 079 705 99 97\nSympajobs AG\nSeewweg 6\n4153 Reinach\nPlease note that we are happy to consider applications by post, but cannot return them for administrative reasons.",
-        "de": "Für diverse Unternehmen im Raum Basel suchen wir per sofort oder nach Vereinbarung zuverlässige und motivierte Landschaftsgärtner / innen, die Ihren Beruf mit Liebe ausführen und eine neue, sehr abwechslungsreiche Herausforderung anstreben!\nDeine Aufgaben\n- Abgeschlossene Berufsausbildung als Gärtner (mit Fachrichtung Gartenunterhalt)\n- Mindestens 1-2 Jahre Berufserfahrung\n- Unterhalt von Gartenanlagen\n- Grünflächenpflege\n- Schnitt von Hecken, Grünpflanzen und Ostbäumen\n- Friedhof- und Grabunterhalt\n- Solide Pflanzenkunde\n- Kundenberatung\n- Gepflegtes und seriöses Erscheinungsbild, gute Umgangsformen\n- Flexibel und belastbar\nDein Profil\n- Saubere und Selbständige Arbeitsweise\n- Zuverlässigkeit\n- Sehr gute Deutschkenntnisse\n- Führerschein B von Vorteil\nWir bieten\n- Gute Einarbeitung in ein bestehendes und erfahrenes Team\n- Zeitgemässe Entlohnung\n- Professionelle Betreuung\nFühlst Du dich angesprochen? Dann freuen wir uns auf Deine Bewerbung\nPer E-Mail bewerben | Per WhatsApp bewerben | Tel.: 061 690 93 93 | Mobil: 079 705 99 97\nSympajobs AG\nSeewenweg 6\n4153 Reinach\nBitte beachte, dass wir Bewerbungen per Post sehr gerne berücksichtigen, aus administrativen Gründen jedoch nicht zurückschicken können.",
-        "fr": "Pour diverses entreprises de la région de Bâle, nous recherchons des paysagistes fiables et motivés qui exercent leur profession avec amour et qui cherchent un nouveau défi très varié !\nVos tâches\n- Formation professionnelle complète comme jardinier (avec spécialisation dans l'entretien du jardin)\n- Au moins 1-2 ans d'expérience professionnelle\n- Entretien des jardins\n- Soins en zone verte\n- Découpe des haies, des verts et des arbres de l'Est\n- Cimetière et entretien des tombes\n- Sciences des plantes solides\n- Services à la clientèle\n- Aspect prudent et sérieux, bonnes manières\n- Flexible et résistant\nVotre profil\n- Travail propre et travail indépendant\n- Fiabilité\n- Très bonne connaissance de l'allemand\n- Avantages du permis de conduire B\nNous offrons\n- Bonne formation dans une équipe existante et expérimentée\n- Rémunération contemporaine\n- Soins professionnels\nVous sentez-vous adressé ? Nous attendons avec impatience votre candidature.\nPostulez par email.\nSympajobs AG\nVoir 6\n4153 Reinach\nVeuillez noter que nous sommes heureux d'examiner les demandes par la poste, mais que nous ne pouvons pas les renvoyer pour des raisons administratives."
-      },
-      "location": "Baselland",
-      "canton": "BL",
-      "url": "https://sympajobs.ch/job/gaertner-m-w-d-2/",
-      "source": "Sympajobs Official Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:12:37.744Z",
-      "addressLocality": "Baselland",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "employmentType": "OTHER",
-      "contract": "other",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://sympajobs.ch/job/gaertner-m-w-d-2/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "gartner-m-w-d-baselland-sympajobs-ch-f9a78dd5"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "gartner-m-w-d-baselland-sympajobs-ch-f9a78dd5"
-        ],
-        "en": [
-          "gartner-m-w-d-baselland-sympajobs-ch-f9a78dd5"
-        ],
-        "fr": [
-          "gartner-m-w-d-baselland-sympajobs-ch-f9a78dd5"
-        ]
-      },
-      "firstSeenAt": "2026-10-19T09:25:37.402Z",
-      "salaryMin": 62500,
-      "salaryMax": 93500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 62500,
-          "maxValue": 93500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Baselland",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:12:37.744Z",
+      "validThrough": "2027-01-30T21:13:04.444Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -519,7 +519,7 @@
       "url": "https://sympajobs.ch/job/kranfuehrer-m-w-d-2/",
       "source": "Sympajobs Official Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:12:37.743Z",
+      "crawledAt": "2026-12-31T21:13:04.443Z",
       "addressLocality": "Baselland",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -567,7 +567,7 @@
       },
       "streetAddress": "Baselland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:12:37.743Z",
+      "validThrough": "2027-01-30T21:13:04.443Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -602,7 +602,7 @@
       "url": "https://sympajobs.ch/job/schreiner-m-w-d-2/",
       "source": "Sympajobs Official Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:12:37.742Z",
+      "crawledAt": "2026-12-31T21:13:04.442Z",
       "addressLocality": "Baselland",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -650,7 +650,7 @@
       },
       "streetAddress": "Baselland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:12:37.742Z",
+      "validThrough": "2027-01-30T21:13:04.442Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -685,7 +685,7 @@
       "url": "https://sympajobs.ch/job/couvreur-ferblantier-h-f-d-2/",
       "source": "Sympajobs Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-31T09:12:37.740Z",
+      "crawledAt": "2026-12-31T21:13:04.440Z",
       "addressLocality": "Baselland",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -719,7 +719,7 @@
       },
       "streetAddress": "Baselland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:12:37.740Z",
+      "validThrough": "2027-01-30T21:13:04.440Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -754,7 +754,7 @@
       "url": "https://sympajobs.ch/job/platrier-h-f-d-2/",
       "source": "Sympajobs Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-31T09:12:37.739Z",
+      "crawledAt": "2026-12-31T21:13:04.439Z",
       "addressLocality": "Baselland",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -804,7 +804,7 @@
       },
       "streetAddress": "Baselland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:12:37.739Z",
+      "validThrough": "2027-01-30T21:13:04.439Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -839,7 +839,7 @@
       "url": "https://sympajobs.ch/job/grutier-h-f-d-2/",
       "source": "Sympajobs Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-31T09:12:37.738Z",
+      "crawledAt": "2026-12-31T21:13:04.438Z",
       "addressLocality": "Baselland",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -887,7 +887,7 @@
       },
       "streetAddress": "Baselland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:12:37.738Z",
+      "validThrough": "2027-01-30T21:13:04.438Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -922,7 +922,7 @@
       "url": "https://sympajobs.ch/job/peintre-h-f-d-2/",
       "source": "Sympajobs Official Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-31T09:12:37.738Z",
+      "crawledAt": "2026-12-31T21:13:04.438Z",
       "addressLocality": "Baselland",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -964,7 +964,7 @@
       },
       "streetAddress": "Baselland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:12:37.738Z",
+      "validThrough": "2027-01-30T21:13:04.438Z",
       "validThroughSource": "last-observed-window"
     }
   ]
