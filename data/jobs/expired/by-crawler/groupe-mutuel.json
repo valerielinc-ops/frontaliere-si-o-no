@@ -152,8 +152,66 @@
         "slug": "gestionnaire-gerer-poursuite-h-f-100-temporaire-12-mois-groupe-mutuel",
         "path": "/de/jobs-im-wallis/gestionnaire-gerer-poursuite-h-f-100-temporaire-12-mois-groupe-mutuel",
         "canton": "VS"
+      },
+      {
+        "locale": "it",
+        "slug": "gestione-gestire-l-esecuzione-m-f-100-temporary-12-mesi-groupe-mutuel-sion",
+        "path": "/cerca-lavoro-ticino/gestione-gestire-l-esecuzione-m-f-100-temporary-12-mesi-groupe-mutuel-sion",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "gestione-gestire-l-esecuzione-m-f-100-temporary-12-mesi-groupe-mutuel-sion",
+        "path": "/en/find-jobs-valais/gestione-gestire-l-esecuzione-m-f-100-temporary-12-mesi-groupe-mutuel-sion",
+        "canton": "VS"
+      },
+      {
+        "locale": "de",
+        "slug": "gestione-gestire-l-esecuzione-m-f-100-temporary-12-mesi-groupe-mutuel-sion",
+        "path": "/de/jobs-im-wallis/gestione-gestire-l-esecuzione-m-f-100-temporary-12-mesi-groupe-mutuel-sion",
+        "canton": "VS"
+      },
+      {
+        "locale": "fr",
+        "slug": "gestione-gestire-l-esecuzione-m-f-100-temporary-12-mesi-groupe-mutuel-sion",
+        "path": "/fr/trouver-emploi-valais/gestione-gestire-l-esecuzione-m-f-100-temporary-12-mesi-groupe-mutuel-sion",
+        "canton": "VS"
       }
-    ]
+    ],
+    "previousSlugsByLocale": {
+      "it": [
+        "gestione-gestire-l-esecuzione-m-f-100-temporary-12-mesi-groupe-mutuel-sion",
+        "gestionnaire-gerer-poursuite-m-w-d-100-temporaire-12-mois-groupe-mutuel-sion"
+      ],
+      "en": [
+        "manager-manage-prosecution-m-f-100-temporary-12-months-groupe-mutuel-sion",
+        "gestionnaire-gerer-poursuite-m-w-d-100-temporaire-12-mois-groupe-mutuel-sion"
+      ],
+      "de": [
+        "manager-verwalten-der-strafverfolgung-m-w-100-temporare-12-monate-groupe-mutuel-sion",
+        "gestionnaire-gerer-poursuite-m-w-d-100-temporaire-12-mois-groupe-mutuel-sion"
+      ],
+      "fr": [
+        "gestionnaire-gerer-poursuite-m-w-d-100-temporaire-12-mois-groupe-mutuel-sion"
+      ]
+    },
+    "previousSlugCantonByLocale": {
+      "it": {
+        "gestionnaire-gerer-poursuite-m-w-d-100-temporaire-12-mois-groupe-mutuel-sion": "VS"
+      },
+      "en": {
+        "manager-manage-prosecution-m-f-100-temporary-12-months-groupe-mutuel-sion": "VS",
+        "gestionnaire-gerer-poursuite-m-w-d-100-temporaire-12-mois-groupe-mutuel-sion": "VS"
+      },
+      "de": {
+        "manager-verwalten-der-strafverfolgung-m-w-100-temporare-12-monate-groupe-mutuel-sion": "VS",
+        "gestionnaire-gerer-poursuite-m-w-d-100-temporaire-12-mois-groupe-mutuel-sion": "VS"
+      },
+      "fr": {
+        "gestionnaire-gerer-poursuite-m-w-d-100-temporaire-12-mois-groupe-mutuel-sion": "VS"
+      }
+    },
+    "id": "groupe-mutuel-f9e25089ca3d"
   },
   {
     "id": "groupe-mutuel-e94705bc08e4",
