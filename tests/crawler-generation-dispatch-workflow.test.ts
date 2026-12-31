@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import YAML from 'yaml';
 import { describe, expect, it } from 'vitest';
@@ -363,6 +363,18 @@ describe('crawler generation PR B workflow wiring', () => {
     expect(waveOutcome.run).toContain('crawler generation wave not launched');
     expect(waveOutcome.run).toContain('$GENERATION_PREFLIGHT_REASONS');
     expect(waveOutcome.run).toContain('dry-run=true');
+    // #6876: the declared pause is green, any other preflight that is not ready stays red.
+    const assertOutcome = (env: Record<string, string>) => spawnSync('bash', ['-c', waveOutcome.run], {
+      encoding: 'utf8',
+      env: {
+        PATH: process.env.PATH ?? '', DRY_RUN: 'false', GENERATION_PREFLIGHT_READY: 'false', GENERATION_PREFLIGHT_REASONS: 'prova',
+        GENERATION_WAVE_OUTCOME: 'skipped', GENERATION_WAVE_STARTED: 'false', ...env,
+      },
+    }).status;
+    expect(assertOutcome({ GENERATION_PREFLIGHT_MODE: 'paused' })).toBe(0);
+    expect(assertOutcome({ GENERATION_PREFLIGHT_MODE: 'blocked' })).toBe(1);
+    expect(assertOutcome({ GENERATION_PREFLIGHT_MODE: 'unknown' })).toBe(1);
+    expect(assertOutcome({ GENERATION_PREFLIGHT_MODE: 'shadow', GENERATION_PREFLIGHT_READY: 'true' })).toBe(1);
     const checkpointUpload = steps.find((step: any) => step.name === 'Upload crawler generation dispatch checkpoint');
     expect(checkpointUpload).toMatchObject({
       if: 'always()',
