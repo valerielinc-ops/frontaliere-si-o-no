@@ -64,6 +64,7 @@ async function oerlikon(raw: string) {
     OERLIKON_COMPANY_NAME: 'Oerlikon', OERLIKON_KEY: 'oerlikon', OERLIKON_COMPANY_DOMAIN: 'oerlikon.com',
     SEARCH_API_URL: detailUrl, CAREER_HOST: 'careers.oerlikon.com', LOCALE: 'en_US', HQ: { city: 'Zurich', canton: 'ZH' }, inferAnyCanton: () => 'ZH',
     listSwissJobs: async () => [{ unifiedStandardTitle: 'Engineer', urlTitle: 'engineer', id: 123, jobLocationShort: ['Zurich'], unifiedStandardStart: '10/2/26' }], fetchJobDetail, buildOerlikonJobUrl,
+    swissListingLocation: realFunction('oerlikon', 'swissListingLocation'),
   })();
 }
 describe.each([['Selecta', selecta], ['Patek', patek], ['Oerlikon', oerlikon]] as const)('%s explicit source publication', (_name, crawl) => {

@@ -4,27 +4,27 @@
   "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
   "sourceRepository": "valerielinc-ops/frontaliere-si-o-no",
   "sourceRef": "main",
-  "sourceCommit": "294648ec0cb60c6e8f616454ade336b5acfa4dab",
-  "sourceCommitVerified": true,
+  "sourceCommit": "57837ca8eb7ee9164c89939534ed3a4720ad59e0",
+  "sourceCommitVerified": false,
   "artifactObservation": {
     "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
     "sourceRef": "main",
-    "sourceCommit": "294648ec0cb60c6e8f616454ade336b5acfa4dab"
+    "sourceCommit": "57837ca8eb7ee9164c89939534ed3a4720ad59e0"
   },
   "groupCount": 25,
   "artifactCount": 26,
   "observerCount": 8,
-  "crawlerCount": 816,
+  "crawlerCount": 815,
   "crawlerRosterCardinality": {
-    "sourceCommit": "294648ec0cb60c6e8f616454ade336b5acfa4dab",
+    "sourceCommit": "57837ca8eb7ee9164c89939534ed3a4720ad59e0",
     "groupCount": 25,
     "artifactCount": 26,
-    "crawlerCount": 816
+    "crawlerCount": 815
   },
   "crawlerGeneration": {
     "mode": "shadow",
     "rosterPath": "scripts/ci/crawler-generation-roster.json",
-    "rosterDigest": "sha256:21a175cb8b155526df9c9c4d5159c10aea90d25bdf3e25e2b67e8930f6525287",
+    "rosterDigest": "sha256:2cc850387a6b6d9dd0759789cab5b117ff4bc4f9aa5a53bbdf9f78e0cfd8d191",
     "artifactRetentionDays": 14,
     "dispatchesTranslation": false
   },
@@ -626,7 +626,6 @@
     "scripts/update-richnerstutz-ch-jobs.mjs",
     "scripts/update-ricola-jobs.mjs",
     "scripts/update-rieter-jobs.mjs",
-    "scripts/update-riri-jobs.mjs",
     "scripts/update-ritterschumacher-com-jobs.mjs",
     "scripts/update-rituals-cosmetics-jobs.mjs",
     "scripts/update-riveneuve-jobs.mjs",
@@ -1384,8 +1383,8 @@
     {
       "file": "crawler-group-13.yml",
       "sourceLogic": "crawler-group-13-logic.yml",
-      "sourceSha256": "8a4d2e20a05eed72dbb15a81cf50bda7f92390f4c390c4477d176c65418d0632",
-      "artifactSha256": "defa3d96c579af1251286bfb958915ef07ff9e1111e90d958dc347ee868b3dca",
+      "sourceSha256": "a551903ed1d0a83a69852f2d34567a27f11d45bfc56096afdb2c6f1646b6a59c",
+      "artifactSha256": "f952b0ae2219d0e744e2cf102673420543d68c487d1a158a063be5d2f3f6d230",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "pwc",
@@ -1403,7 +1402,6 @@
         "careers",
         "recruitingapp-2677",
         "pbl",
-        "riri",
         "helsana",
         "lombardi",
         "kuhn-rikon",
