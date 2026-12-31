@@ -80,6 +80,10 @@ function familyFor(url) {
 }
 
 const FAMILIES = ['events', 'articles', 'static'];
+// Article pages are produced and served outside this build
+// (scripts/lib/externally-served-paths.mjs), so their og:image is normally not
+// in dist/. An article image that does appear here is still checked.
+const REQUIRED_FAMILIES = ['events', 'static'];
 // Rows kept per family while streaming. Up to this many distinct URLs the
 // family is held in full and the sample is exact; beyond it the stride doubles
 // and only the middle pick becomes approximate (first and last stay exact).
@@ -234,7 +238,7 @@ function runIndexedOgAudit({ distDir, sampleSize, requireFamilies, policy }) {
   const sampleRate = Number.isFinite(requestedRate) && requestedRate > 0 && requestedRate <= 1 ? requestedRate : 1;
   const plan = executeIncrementalPageAudit({
     name: 'verify-og-images',
-    validatorVersion: 'verify-og-images-indexed-v1',
+    validatorVersion: 'verify-og-images-indexed-v2',
     entries,
     receiptFile: process.env.PUBLISHER_AUDIT_RECEIPT_DIR
       ? path.join(process.env.PUBLISHER_AUDIT_RECEIPT_DIR, 'verify-og-images.json')
@@ -307,7 +311,7 @@ export function verifyOgImageReferences(references, { policy, sampleSize = 3, re
   const errors = [];
   if (selected.samples.length === 0) errors.push('no og:image meta tags found in dist');
   if (requireFamilies) {
-    for (const family of ['events', 'articles', 'static']) {
+    for (const family of REQUIRED_FAMILIES) {
       if (selected.counts[family] === 0) errors.push(`representative ${family} og:image family is missing`);
     }
   }

@@ -6,6 +6,8 @@ import { expect, it, vi } from 'vitest';
 import {
   medimeoWorkplaceContinuityRoutes, prepareMedimeoWorkplaceHolds,
 } from '../scripts/lib/medimeo-workplace-hold.mjs';
+import { isWorkplaceHoldPage } from '../build-plugins/shared/workplaceHoldPage.mjs';
+import { isIntentionalJobBoardNoindexPage } from '../scripts/validate-page-seo-quality.mjs';
 import { readAllAttr, readAttr, readMetaContent, readTagByAttr } from '../scripts/lib/html-attr.mjs';
 import { writeAllKnownJobSlugs } from '../scripts/lib/all-known-job-slugs-store.mjs';
 // @ts-expect-error Worker module has no separate type declaration.
@@ -71,6 +73,11 @@ it('emits and serves exact neutral pages for a held source through the SSG and W
       expect(readAllAttr(html, 'href')).toContain(route.sourceUrl);
       expect(readAttr(readTagByAttr(html, 'rel', 'canonical'), 'href')).toBe(`https://frontaliereticino.ch${route.path}`);
       expect(readMetaContent(html, 'robots').split(',').map((part) => part.trim())).toContain('noindex');
+      expect(readMetaContent(html, 'description')).not.toBe('');
+      expect(isIntentionalJobBoardNoindexPage(html)).toBe(true);
+      expect(isWorkplaceHoldPage(html)).toBe(true);
+      // Without the directive the page is a normal one again: no exemption.
+      expect(isWorkplaceHoldPage(html.replace(/noindex/g, 'index'))).toBe(false);
       expect(html).not.toContain('__EXPIRED_JOB_DATA__');
       expect(html).not.toContain('JobPosting');
       pages.set(route.path, html);

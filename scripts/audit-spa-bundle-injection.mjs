@@ -60,6 +60,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 
 import { REDIRECT_STUB_MARKER } from '../build-plugins/shared/redirectStubMarker.mjs';
+import { isWorkplaceHoldPage } from '../build-plugins/shared/workplaceHoldPage.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const DIST = path.resolve(process.cwd(), 'dist');
@@ -325,6 +326,7 @@ async function scanIndexHtml(root, onFile) {
 let scanned = 0;
 let skippedExplicit = 0;
 let skippedRedirect = 0;
+let skippedWorkplaceHold = 0;
 // The COUNT the ratchet gates on, always exact.
 let violationsTotal = 0;
 // Offender RECORDS, for the JSON report only, and CAPPED. Everything the walk
@@ -432,6 +434,13 @@ await scanIndexHtml(DIST, (relDir, html) => {
     skippedRedirect++;
     return;
   }
+  // A held vacancy (workplace not confirmed) answers with a declared noindex
+  // page that carries no application on purpose; the producer's attribute and
+  // the noindex directive are both required.
+  if (isWorkplaceHoldPage(html)) {
+    skippedWorkplaceHold++;
+    return;
+  }
   violationsTotal++;
   const key = relDir.split('/').slice(0, 2).join('/') || '<root>';
   let group = groups.get(key);
@@ -468,7 +477,8 @@ await scanIndexHtml(DIST, (relDir, html) => {
 });
 
 console.log(
-  `[audit:spa-bundle-injection] scanned ${scanned} index.html files (skipped ${skippedExplicit} via SKIP_PATHS, ${skippedRedirect} as redirect-shape)`,
+  `[audit:spa-bundle-injection] scanned ${scanned} index.html files (skipped ${skippedExplicit} via SKIP_PATHS, ${skippedRedirect} as redirect-shape)`
+  + (skippedWorkplaceHold > 0 ? `; ${skippedWorkplaceHold} declared workplace-hold page(s)` : ''),
 );
 
 // Sort by severity first, then by the same UTF-16 key order used by the
