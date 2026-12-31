@@ -20,7 +20,7 @@ import {
   ASSISTED_APPLICATION_PRICE_EUR_CENTS,
   trackAssistedApplicationEvent,
 } from '@/services/assistedApplicationExperiment';
-import { resumeAssistedApplicationPayment } from '@/services/assistedApplicationPaymentRecovery';
+import { getAssistedApplicationPaymentRecoveryErrorCode, resumeAssistedApplicationPayment } from '@/services/assistedApplicationPaymentRecovery';
 import {
   previewExternalPosting,
   type ExternalPostingPreview,
@@ -360,9 +360,19 @@ export default function PasteLinkApplicationPage({
         freeForm({ ...payment, checkoutId: result.checkoutId, amountCents: result.amountCents ?? payment.amountCents }, null);
         return;
       }
-    } catch {
+    } catch (error) {
       // No answer from the server is no confirmation either.
       if (run !== checkoutRunRef.current) return;
+      // The posting closed: said only where `retryable` would have freed the form, for the same reason.
+      if (getAssistedApplicationPaymentRecoveryErrorCode(error) === POSTING_CLOSED_CODE
+        && !paymentSubmittedRef.current && answers === paymentAnswersRef.current) {
+        paymentUncertainRef.current = false;
+        resetPayment();
+        setPosting(null);
+        setMessage(t(POSTING_CLOSED_MESSAGE_KEY));
+        trackAssistedApplicationEvent('checkout_failed', eventContext(payment.jobId, { reason: POSTING_CLOSED_CODE }));
+        return;
+      }
     }
     setPayError(t('jobBoard.assisted.paymentProcessing'));
     setPaymentCheckStatus('pending');

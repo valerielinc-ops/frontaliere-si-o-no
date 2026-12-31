@@ -672,6 +672,16 @@ export default function AssistedApplicationUpload({
     }
   };
 
+  /** The ad closed before anything was charged: the form leaves, the message and its link stay. */
+  const showPostingClosed = useCallback(() => {
+    sumUpResponseIsActive.current = null;
+    setSumUpPayment(null);
+    setSumUpPaymentBusy(false);
+    setSumUpPaymentRecoveryStatus('pending');
+    setError(t(POSTING_CLOSED_MESSAGE_KEY));
+    trackAssistedApplicationEvent('checkout_failed', { ...orderEventContext(order), reason: POSTING_CLOSED_CODE });
+  }, [order, t]);
+
   const checkSumUpPaymentStatus = useCallback(async () => {
     const payment = sumUpPayment;
     const responseIsActive = sumUpResponseIsActive.current;
@@ -731,14 +741,21 @@ export default function AssistedApplicationUpload({
       }
       setSumUpPaymentRecoveryStatus('pending');
       setSumUpPaymentBusy(false);
-    } catch {
+    } catch (checkError) {
+      // The server says it only once SumUp confirmed that no payment is under way.
+      if (getAssistedApplicationPaymentRecoveryErrorCode(checkError) === POSTING_CLOSED_CODE
+        && sumUpResponseIsActive.current?.(payment)) {
+        clearLocalAssistedApplicationPaymentAttempt(payment.orderId, 'now');
+        showPostingClosed();
+        return;
+      }
       setSumUpPaymentRecoveryStatus('pending');
       setSumUpPaymentBusy(false);
       setError(t('jobBoard.assisted.paymentProcessing'));
     } finally {
       sumUpPaymentRecoveryCheckInFlight.current = false;
     }
-  }, [refreshOrder, sumUpPayment, sumUpPaymentRecoveryStatus, t]);
+  }, [refreshOrder, showPostingClosed, sumUpPayment, sumUpPaymentRecoveryStatus, t]);
 
   const closeSumUpPayment = () => {
     if (sumUpPaymentBusy) return;
@@ -1356,16 +1373,12 @@ export default function AssistedApplicationUpload({
                 sumUpPaymentSubmissionLockRef.current = true;
                 setSumUpPaymentRecoveryStatus('pending');
                 setSumUpPaymentBusy(false);
-                const closed = getAssistedApplicationPaymentRecoveryErrorCode(markerError) === POSTING_CLOSED_CODE;
-                const message = t(closed ? POSTING_CLOSED_MESSAGE_KEY : 'jobBoard.assisted.paymentProcessing');
-                setSumUpPaymentError(message);
-                setError(message);
-                // Nothing left the form: only the message and its link stay.
-                if (closed) {
-                  sumUpResponseIsActive.current = null;
-                  setSumUpPayment(null);
-                  trackAssistedApplicationEvent('checkout_failed', { ...orderEventContext(order), reason: POSTING_CLOSED_CODE });
+                if (getAssistedApplicationPaymentRecoveryErrorCode(markerError) === POSTING_CLOSED_CODE) {
+                  showPostingClosed();
+                  return false;
                 }
+                setSumUpPaymentError(t('jobBoard.assisted.paymentProcessing'));
+                setError(t('jobBoard.assisted.paymentProcessing'));
                 return false;
               }
             }}

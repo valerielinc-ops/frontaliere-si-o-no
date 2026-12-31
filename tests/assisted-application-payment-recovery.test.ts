@@ -943,18 +943,18 @@ describe('assisted-application payment recovery policy', () => {
       untouched();
     });
 
-    it.each([
-      ['retryable', { status: 'retryable', checkoutId: 'sumup-same' }],
-      ['expired', { status: 'terminal', checkoutId: 'sumup-same', terminalStatus: 'EXPIRED' }],
-    ])('when a status check would put the form back (%s)', async (_label, inspected) => {
-      expect(await resume({ verifyPaymentStatus: true }, vi.fn(async () => inspected)).answer).toEqual(closedAnswer);
+    it('when a status check would put the form back', async () => {
+      const inspectPayment = vi.fn(async () => ({ status: 'retryable', checkoutId: 'sumup-same' }));
+      expect(await resume({ verifyPaymentStatus: true }, inspectPayment).answer).toEqual(closedAnswer);
     });
 
     it.each([
       ['paid', { status: 'paid' }, { status: 'paid' }],
       ['under way', { status: 'pending' }, { status: 'pending', recoveryState: 'pending' }],
       ['failed at the provider', { status: 'terminal', checkoutId: 'sumup-same', terminalStatus: 'FAILED' }, { status: 'terminal' }],
-    ])('but a status check recognizes a payment %s', async (_label, inspected, body) => {
+      // Its replacement asks about the ad (above).
+      ['never made on an expired checkout', { status: 'terminal', checkoutId: 'sumup-same', terminalStatus: 'EXPIRED' }, { terminalStatus: 'EXPIRED' }],
+    ])('but a status check answers for a payment %s', async (_label, inspected, body) => {
       expect(await resume({ verifyPaymentStatus: true }, vi.fn(async () => inspected)).answer).toMatchObject({ status: 200, body });
     });
 

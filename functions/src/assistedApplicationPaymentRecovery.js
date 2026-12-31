@@ -967,8 +967,6 @@ export async function handleResumeAssistedApplicationPayment(
     }
     if (result.status === 'terminal' && result.checkoutId === checkoutIdFor(order)
       && ['FAILED', 'EXPIRED'].includes(result.terminalStatus)) {
-      // An expired checkout took no payment, and the next step would be a new one.
-      if (result.terminalStatus === 'EXPIRED' && await postingLook) return jobUnavailable;
       return { status: 200, body: {
         ok: true, status: 'terminal', paymentProvider: SUMUP_PAYMENT_PROVIDER, orderId,
         checkoutId: result.checkoutId, recoveryState: 'terminal', terminalStatus: result.terminalStatus,
