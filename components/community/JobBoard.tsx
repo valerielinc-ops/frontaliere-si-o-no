@@ -9331,16 +9331,23 @@ const JobBoard: React.FC<JobBoardProps> = ({
   checkoutId: string;
   widgetResetKey: number;
   directPayment?: boolean;
+  noPaymentAttempt?: boolean;
  }) => {
   if (!activeSumUpPayment || !isCurrentAssistedCardWidget(widgetContext)) return;
   if (type === 'invalid' && (sumUpSheetCheckout || boardSingleScreen)) setSumUpPaymentBusy(false);
   if (type === 'invalid') {
-   clearSumUpPaymentResponseTimeout();
-   sumUpPaymentRecoveryRequestRef.current += 1;
-   // Keep the order-level lock pending so a remounted panel, changed option, or re-entry cannot
-   // inherit the acknowledged marker. The current panel alone may reuse it after native invalid.
-   sumUpPaymentSubmissionLockRef.current = true;
-   updateSumUpPaymentRecoveryStatus('pending');
+   // Nothing ever left the form (a wallet sheet closed, no method chosen) and the order is not locked: there
+   // is no outcome to check, the candidate pays again at once.
+   const localValidation = widgetContext?.noPaymentAttempt === true
+    && !sumUpPaymentSubmissionLockRef.current && sumUpPaymentRecoveryStatusRef.current === 'idle';
+   if (!localValidation) {
+    clearSumUpPaymentResponseTimeout();
+    sumUpPaymentRecoveryRequestRef.current += 1;
+    // Keep the order-level lock pending so a remounted panel, changed option, or re-entry cannot
+    // inherit the acknowledged marker. The current panel alone may reuse it after native invalid.
+    sumUpPaymentSubmissionLockRef.current = true;
+    updateSumUpPaymentRecoveryStatus('pending');
+   }
    setSumUpPaymentBusy(false);
 
    const responseReason = getAssistedApplicationSumUpResponseReason(body);

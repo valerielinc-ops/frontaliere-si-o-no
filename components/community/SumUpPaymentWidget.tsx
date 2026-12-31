@@ -256,8 +256,9 @@ export default function SumUpPaymentWidget({
           ...(ownSubmit ? { showSubmitButton: false } : {}),
           ...(mode === 'register' ? { implicitCardConsent: true } : {}),
           // Saving a card is not a payment: no Google Pay on the registration.
-          // A controlled panel must start its lock before submitting; wallet buttons submit outside that host.
-          ...(googlePay && mode === 'pay' && !ownSubmit ? { googlePay } : {}),
+          // With the page's own pay button it is offered too: like Apple Pay, SumUp draws it inside the form and it
+          // pays without passing through that button, so the caller locks its button on the wallet's first answer.
+          ...(googlePay && mode === 'pay' ? { googlePay } : {}),
           onResponse: (type, body) => {
             if (!cancelled) responseRef.current(type, body);
           },

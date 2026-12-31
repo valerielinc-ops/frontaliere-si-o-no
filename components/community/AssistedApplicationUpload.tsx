@@ -620,7 +620,7 @@ export default function AssistedApplicationUpload({
     void handleResumePayment('automatic');
   }, [status, order, orderId, handleResumePayment]);
 
-  const handleSumUpResponse = (type: string, body: unknown, widgetContext?: { checkoutId: string }) => {
+  const handleSumUpResponse = (type: string, body: unknown, widgetContext?: { checkoutId: string; noPaymentAttempt?: boolean }) => {
     if (!sumUpPayment || widgetContext?.checkoutId !== sumUpPayment.checkoutId
       || !sumUpResponseIsActive.current?.(sumUpPayment)) return;
     if (type === 'success') {
@@ -636,7 +636,23 @@ export default function AssistedApplicationUpload({
       void refreshOrder();
       return;
     }
+    if (type === 'sent' || type === 'auth-screen') {
+      // A wallet pays without our button, so without `onSubmitStart`: the order is locked at its first answer.
+      if (!sumUpPaymentSubmissionLockRef.current) {
+        sumUpPaymentSubmissionLockRef.current = true;
+        setSumUpPaymentRecoveryStatus('checking');
+        setSumUpPaymentBusy(true);
+        setSumUpPaymentError(null);
+      }
+      // The bank's step has no time limit: the read-only status check is the way out if it is abandoned.
+      if (type === 'auth-screen') setSumUpPaymentRecoveryStatus('pending');
+      return;
+    }
     if (type === 'invalid') {
+      // Nothing ever left the form (a wallet sheet closed, no method chosen): the panel says why and the
+      // candidate pays again at once.
+      if (widgetContext?.noPaymentAttempt && !sumUpPaymentSubmissionLockRef.current
+        && sumUpPaymentRecoveryStatus === 'idle') return;
       // The current panel may correct native validation using its acknowledged marker; keep the order
       // pending here so another panel instance or a reload cannot inherit that local exception.
       sumUpPaymentSubmissionLockRef.current = true;
