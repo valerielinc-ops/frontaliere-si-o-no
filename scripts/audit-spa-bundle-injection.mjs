@@ -60,7 +60,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 
 import { REDIRECT_STUB_MARKER } from '../build-plugins/shared/redirectStubMarker.mjs';
-import { isWorkplaceHoldPage } from '../build-plugins/shared/workplaceHoldPage.mjs';
+import { isWorkplaceHoldPage } from './lib/workplace-hold-page.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const DIST = path.resolve(process.cwd(), 'dist');

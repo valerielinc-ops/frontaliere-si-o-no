@@ -6,7 +6,7 @@ import { expect, it, vi } from 'vitest';
 import {
   medimeoWorkplaceContinuityRoutes, prepareMedimeoWorkplaceHolds,
 } from '../scripts/lib/medimeo-workplace-hold.mjs';
-import { isWorkplaceHoldPage } from '../build-plugins/shared/workplaceHoldPage.mjs';
+import { isWorkplaceHoldPage } from '../scripts/lib/workplace-hold-page.mjs';
 import { isIntentionalJobBoardNoindexPage } from '../scripts/validate-page-seo-quality.mjs';
 import { readAllAttr, readAttr, readMetaContent, readTagByAttr } from '../scripts/lib/html-attr.mjs';
 import { writeAllKnownJobSlugs } from '../scripts/lib/all-known-job-slugs-store.mjs';

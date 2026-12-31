@@ -6,7 +6,7 @@ import { JOB_CATEGORY_LABELS, JOB_META_LABELS, jobMetaLocale } from '../services
 import { readJsonFile } from '../scripts/lib/read-large-json.mjs';
 import { readMedimeoWorkplaceContinuity } from '../scripts/lib/medimeo-workplace-hold.mjs';
 import { JOB_BOARD_NOINDEX_TARGET_MARKER } from './shared/jobBoardNoindexTargetMarker.mjs';
-import { WORKPLACE_HOLD_OWNER_ATTR } from './shared/workplaceHoldPage.mjs';
+import { WORKPLACE_HOLD_OWNER_ATTR } from './shared/workplaceHoldOwnerAttr.mjs';
 import { iterateJsonArrayFile } from '../scripts/lib/read-large-json.mjs';
 import { JOBS_ROOT_SITEMAP_DEPLOY_CAP, SITEMAP_SHARD_CAP, padShardIndex } from '../scripts/lib/sitemap-limits.mjs';
 import { createStreamingSitemapWriter } from '../scripts/lib/streaming-sitemap-writer.mjs';
