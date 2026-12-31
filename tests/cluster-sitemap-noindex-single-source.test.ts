@@ -49,12 +49,14 @@ import {
   CLUSTER_SLUG_LEAD_STOPWORDS_BY_LANG,
   clusterSlugLeadToken,
   decideClusterEmission,
+  declareClusterNoindex,
   hasClusterStopwordLead,
   hasUsableEnrichedIntro,
   isClusterBelowFloor,
   type ClusterDemandEvidence,
   type ClusterTrafficFilter,
 } from '../build-plugins/relatedSearchClustersPlugin';
+import { SEARCH_CLUSTER_NOINDEX_TARGET_MARKER } from '../build-plugins/shared/searchClusterNoindexTargetMarker.mjs';
 
 const PLUGIN_REL = 'build-plugins/relatedSearchClustersPlugin.ts';
 const PLUGIN_PATH = path.resolve(
@@ -304,6 +306,33 @@ describe('decideClusterEmission — P1 demand gate (default noindex)', () => {
     );
     expect(em.demandReason).toBe('stopword-lead');
     expect(em.sitemapEligible).toBe(false);
+  });
+});
+
+// ── 1c. The emitted declaration ─────────────────────────────────────────────
+
+describe('declareClusterNoindex — the page declares its own noindex', () => {
+  const INDEXABLE = { action: 'thin', reason: 'p' };
+  const doc = (robots: string) =>
+    `<html><head><meta name="robots" content="${robots}"></head><body><main>Offerte</main></body></html>`;
+  const markers = (html: string) => html.split(SEARCH_CLUSTER_NOINDEX_TARGET_MARKER).length - 1;
+
+  it.each([
+    ['below floor', decide({ matchingJobs: [] }, { action: 'full', reason: 'has-traffic' }), 'noindex,follow'],
+    ['inert band', decide({}, { ...INDEXABLE, noindex: true }), 'index,follow'],
+    ['no demand', decide({}, INDEXABLE, undefined, 'it', demandWith()), 'index,follow'],
+  ])('%s: noindex,follow plus exactly one marker in the head', (_reason, emission, templateRobots) => {
+    expect(emission.noindex).toBe(true);
+    const html = declareClusterNoindex(doc(templateRobots), emission);
+    expect(html).toContain('content="noindex,follow"');
+    expect(markers(html)).toBe(1);
+    expect(html.indexOf(SEARCH_CLUSTER_NOINDEX_TARGET_MARKER)).toBeLessThan(html.indexOf('</head>'));
+  });
+
+  it('an indexable page is emitted byte for byte, without the marker', () => {
+    const emission = decide({}, INDEXABLE);
+    expect(emission.noindex).toBe(false);
+    expect(declareClusterNoindex(doc('index,follow'), emission)).toBe(doc('index,follow'));
   });
 });
 

@@ -33,6 +33,9 @@ import { EVENT_ARCHIVE_NOINDEX_TARGET_MARKER } from '../../build-plugins/shared/
 import { EVENT_DETAIL_NOINDEX_TARGET_MARKER } from '../../build-plugins/shared/eventDetailNoindexTargetMarker.mjs';
 import { EVENT_SLUG_MIGRATION_BRIDGE_MARKER } from '../../build-plugins/shared/eventSlugMigrationMarker.mjs';
 import { PAGINATION_NOINDEX_TARGET_MARKER } from '../../packages/articles/engine/shared/paginationNoindexMarker.mjs';
+import { ARTICLE_NOINDEX_TARGET_MARKER } from '../../packages/articles/engine/shared/articleNoindexTargetMarker.mjs';
+import { SITE_RENDERED_ARTICLE_SECTIONS } from '../../packages/articles/engine/shared/articleSectionCore.mjs';
+import { SEARCH_CLUSTER_NOINDEX_TARGET_MARKER } from '../../build-plugins/shared/searchClusterNoindexTargetMarker.mjs';
 import { PLATE_AUCTION_NOINDEX_TARGET_MARKER } from '../../build-plugins/shared/plateAuctionNoindexTargetMarker.mjs';
 import { JOB_BOARD_EDITORIAL_NOINDEX_BRIDGE_MARKER } from '../../build-plugins/shared/jobBoardEditorialBridgeMarker.mjs';
 import { REDIRECT_STUB_MARKER } from '../../build-plugins/shared/redirectStubMarker.mjs';
@@ -138,6 +141,16 @@ const EVENT_CANTON_SLUGS_BY_LOCALE = (() => {
 const JOB_BOARD_DETAIL_SLUG_RE = /^[a-z0-9][a-z0-9-]*$/;
 const PLATE_AUCTION_CANTON_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*-[a-z]{2}$/;
 const PLATE_AUCTION_DETAIL_SLUG_RE = /^[a-z]{2}\d+(?:-(?:moto|rimorchio|altro))?$/;
+
+// The full archive and the topic index sit where an article slug would. Their
+// producers are TypeScript (seoHubsData, topicTaxonomy), which this raw-node
+// script cannot import: the crawler test checks this list against them.
+const ARTICLE_HUB_CHILD_SEGMENTS = Object.freeze({
+  it: ['tutti', 'argomenti'],
+  en: ['all', 'topics'],
+  de: ['alle', 'themen'],
+  fr: ['tous', 'sujets'],
+});
 
 function pathnameAndOrigin(value) {
   try {
@@ -533,6 +546,47 @@ export function isPlateAuctionDetailPath(value) {
 export function isDeclaredPlateAuctionTarget({ url, html }) {
   return String(html || '').includes(PLATE_AUCTION_NOINDEX_TARGET_MARKER)
     && isPlateAuctionDetailPath(url);
+}
+
+/**
+ * Match only an article detail: a localized article section followed by one
+ * slug. The section hub, its archive, the topic index and nested routes stay
+ * outside this shape.
+ */
+export function isArticleDetailPath(value) {
+  const source = pathnameAndOrigin(value);
+  if (!source || source.origin !== new URL(DEFAULT_BASE_URL).origin) return false;
+  const segments = source.pathname.split('/').filter(Boolean);
+  const locale = ['en', 'de', 'fr'].includes(segments[0]) ? segments.shift() : 'it';
+  if (segments.length !== 2) return false;
+  const [section, slug] = segments;
+  return SITE_RENDERED_ARTICLE_SECTIONS.some((entry) => entry.indexSlug[locale] === section)
+    && DETAIL_SLUG_RE.test(slug)
+    && !ARTICLE_HUB_CHILD_SEGMENTS[locale].includes(slug);
+}
+
+/**
+ * Recognise the explicit noindex contract emitted by the article engine for
+ * articles withheld from the index (index-exclusion ledger, unfinished
+ * translation). Marker and exact detail route are both required.
+ */
+export function isDeclaredArticleTarget({ url, html }) {
+  return String(html || '').includes(ARTICLE_NOINDEX_TARGET_MARKER)
+    && isArticleDetailPath(url);
+}
+
+/**
+ * Recognise the explicit noindex contract emitted by
+ * relatedSearchClustersPlugin for a national search page. Per-canton copies
+ * may carry the same marker, but they answer to isDeclaredRelatedSearchMirror:
+ * only the Switzerland-wide section is accepted here.
+ */
+export function isDeclaredSearchClusterTarget({ url, html }) {
+  if (!String(html || '').includes(SEARCH_CLUSTER_NOINDEX_TARGET_MARKER)) return false;
+  const source = relatedSearchPathInfo(url);
+  return Boolean(source
+    && source.origin === new URL(DEFAULT_BASE_URL).origin
+    && source.section === RELATED_SEARCH_AGGREGATE_SECTION_BY_LOCALE[source.locale]);
 }
 
 // Pharmacy directory and duty roots in every locale (services/pharmacies).
@@ -1309,7 +1363,21 @@ export function classifyDocument({
     && isDeclaredJobMarketSnapshotTarget({ url: finalUrl || url, html })
     ? 'job-market-snapshot-target'
     : null;
+  const articleTarget = isFrontier
+    && noindex
+    && followableNoindex
+    && isDeclaredArticleTarget({ url: finalUrl || url, html })
+    ? 'article-target'
+    : null;
+  const searchClusterTarget = isFrontier
+    && noindex
+    && followableNoindex
+    && isDeclaredSearchClusterTarget({ url: finalUrl || url, html })
+    ? 'search-cluster-target'
+    : null;
   const declaredTarget = declaredNoindexTarget
+    || articleTarget
+    || searchClusterTarget
     || newsletterPreferencesTarget
     || currencyWidgetTarget
     || jobMarketSnapshotTarget;
