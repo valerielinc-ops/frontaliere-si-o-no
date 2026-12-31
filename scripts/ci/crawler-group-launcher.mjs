@@ -693,10 +693,21 @@ export async function runGroup({
     await execute(member.result, { id: `crawler-${member.slug}` });
   }
   // Segnala i membri respinti dalla rete o col conteggio crollato, da rilanciare dalla Svizzera.
+  let egressLine = null;
   if (env.CRAWLER_EGRESS_FALLBACK === '1') {
     const suspects = egressSuspects({ members: activeMembers, memberStateDir, workDir, baselines: egressBaselines });
-    if (suspects.length) log(egressSuspectsLine(groupId, suspects));
+    if (suspects.length) {
+      egressLine = egressSuspectsLine(groupId, suspects);
+      log(egressLine);
+    }
   }
+  // Il conto si fa qui sopra, prima che la consegna riporti alla base i file dei membri, ma la riga si ripete in
+  // fondo: run-wave.mjs legge solo le ultime 4000 righe del container e aggregato, commit e ledger di un gruppo
+  // grande le riempiono da soli. Dal 24 al 31-12-2026 il gruppo 22 ha perso cosi' ogni rilancio di stadt-zuerich.
+  const finish = (outcome) => {
+    if (egressLine) log(egressLine);
+    return outcome;
+  };
   // Nel lancio di ripiego: chi non legge piu' di Milano va in sosta.
   if (milanCounts && mode === 'commit') {
     await recordSwissOutcomes({
@@ -725,7 +736,7 @@ export async function runGroup({
     if (failed) {
       if (failed.phase === 'gap-check') log(`crawler group ${groupId}: controllo delle lacune fallito (exit ${failed.code}): nessuna consegna`);
       result.ok = false; result.phase = failed.phase; result.exitCode = failed.code;
-      return result;
+      return finish(result);
     }
     if (nothingLeft) log(`crawler group ${groupId}: nessun membro da consegnare oltre il commit intermedio`);
     result.commit = nothingLeft ? 0 : await execute(resolved.commit, { id: STEP.commit });
@@ -743,7 +754,7 @@ export async function runGroup({
   }
   // Informational, as in Actions the verdict of the group lists failed members.
   result.failGate = await execute(resolved.failGate, { id: 'fail-gate' });
-  return result;
+  return finish(result);
 }
 
 // ---------------------------------------------------------------------------
