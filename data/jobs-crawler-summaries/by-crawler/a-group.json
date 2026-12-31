@@ -1,77 +1,26 @@
 {
   "key": "a-group",
   "label": "a-plus-plus-group",
-  "generatedAt": "2026-12-31T10:42:05.640Z",
-  "total": 4,
-  "discovered": 6,
-  "parsed": 4,
-  "written": 4,
+  "generatedAt": "2026-12-31T22:39:13.444Z",
+  "total": 0,
+  "discovered": 0,
+  "parsed": 0,
+  "written": 0,
   "lastFetchOutcome": "ok",
-  "authoritativeEmptySnapshot": false,
-  "authoritativeSnapshotVerified": false,
+  "authoritativeEmptySnapshot": true,
+  "authoritativeSnapshotVerified": true,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 1,
-  "unchangedCount": 4,
-  "durationMs": 3761,
-  "avgDurationMs": 3761,
+  "removedCount": 4,
+  "unchangedCount": 0,
+  "durationMs": 1396,
+  "avgDurationMs": 1396,
   "durationHistory": [
-    3761
+    1396
   ],
   "newJobs": [],
   "updatedJobs": [],
   "removedJobs": [
-    {
-      "title": "Real Estate Project Manager & Property Manager/Gestore Immobiliare 100%",
-      "slug": "real-estate-project-manager-a-plus-plus-group-massagno",
-      "url": "https://inrecruiting.intervieweb.it/a2plus/jobs/real-estate-project-manager-689356/en/",
-      "applyUrl": "https://inrecruiting.intervieweb.it/a2plus/jobs/real-estate-project-manager-689356/en/",
-      "company": "A++ Group",
-      "companyKey": "a-group",
-      "companyDomain": "a2plus.green",
-      "location": "Massagno",
-      "addressLocality": "Massagno",
-      "postalCode": "6900",
-      "streetAddress": "Via Molinazzo 4",
-      "addressRegion": "TI",
-      "addressCountry": "CH",
-      "canton": "TI",
-      "country": "CH",
-      "category": "tech",
-      "sector": "Architettura & Design",
-      "source": "a-plus-plus-dedicated-crawler",
-      "sourceLang": "it",
-      "postedDate": "",
-      "employmentType": "full-time",
-      "contractType": "full-time",
-      "validThrough": "2027-01-29T10:33:53.781Z",
-      "id": "a-group-cf1b4e6d7133",
-      "salaryMin": 61500,
-      "salaryMax": 106500,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "firstSeenAt": "2026-09-30T21:18:38.350Z",
-      "sourceIdentity": "url:https://inrecruiting.intervieweb.it/a2plus/jobs/real-estate-project-manager-689356/en",
-      "datePosted": "",
-      "postingDateSource": "unknown",
-      "streetAddressSource": "listing-source",
-      "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-30T10:33:53.781Z",
-      "crawledAtSource": "slice-writer",
-      "retranslationAttempts": 9,
-      "localeMismatchSuppressed": true,
-      "localeMismatchSuppressedLen": 2273,
-      "needsRetranslation": true,
-      "_qualityScore": 97,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 24,
-        "translation": 25,
-        "completeness": 23
-      }
-    }
-  ],
-  "unchangedJobs": [
     {
       "title": "Booking & Revenue Specialist – Luxury Hospitality",
       "slug": "booking-revenue-specialista-luxury-hospitality-a-group-massagno",
@@ -253,5 +202,6 @@
       }
     }
   ],
-  "codeCommit": "0e734bbb5a0bb3bfd9627494add10e918a18c990"
+  "unchangedJobs": [],
+  "codeCommit": "c0ae3b4eeb00e8f613302afb9d80430bb4c679af"
 }

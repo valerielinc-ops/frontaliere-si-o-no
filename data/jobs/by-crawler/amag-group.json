@@ -1,7 +1,7 @@
 {
   "crawlerKey": "amag-group",
-  "assembledAt": "2026-12-31T10:43:23.777Z",
-  "runId": "179870767229978461",
+  "assembledAt": "2026-12-31T22:40:45.856Z",
+  "runId": "179875087229979181",
   "jobs": [
     {
       "title": "Consulente tecnico di carrozzeria e officina (m/f) - 100%",
@@ -42,9 +42,9 @@
       },
       "slugByLocale": {
         "it": "consulente-tecnico-di-carrozzeria-e-officina-m-f-100",
-        "en": "consulente-tecnico-di-carrozzeria-e-officina-m-f-100",
+        "en": "consulente-technician-di-carrozzeria-e-officina-m-f-100-amag-group-mendrisio",
         "de": "technischer-berater-fur-karosserie-und-werkstatt-m-w-100-amag-group-mendrisio",
-        "fr": "consulente-tecnico-di-carrozzeria-e-officina-m-f-100"
+        "fr": "consulente-technicien-di-carrozzeria-e-officina-m-f-100-amag-group-mendrisio"
       },
       "id": "amag-group-6c37ecd6aa0b",
       "salaryMin": 54500,
@@ -62,7 +62,7 @@
         }
       },
       "postalCode": "6850",
-      "crawledAt": "2026-12-31T10:43:23.392Z",
+      "crawledAt": "2026-12-31T22:40:45.316Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Mendrisio",
       "streetAddressSource": "to-enrich",
@@ -71,8 +71,17 @@
       "previousSlugsByLocale": {
         "de": [
           "consulente-tecnico-di-carrozzeria-e-officina-m-f-100"
+        ],
+        "en": [
+          "consulente-tecnico-di-carrozzeria-e-officina-m-f-100"
+        ],
+        "fr": [
+          "consulente-tecnico-di-carrozzeria-e-officina-m-f-100"
         ]
-      }
+      },
+      "previousSlugs": [
+        "consulente-tecnico-di-carrozzeria-e-officina-m-f-100"
+      ]
     },
     {
       "title": "Apprendista meccanico/a di manutenzione d'auto AFC (m/f) - AMAG Sopraceneri e Coldrerio - estate 2027",
@@ -132,7 +141,7 @@
           "unitText": "YEAR"
         }
       },
-      "crawledAt": "2026-12-31T10:43:23.392Z",
+      "crawledAt": "2026-12-31T22:40:45.316Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Tutti",
       "streetAddressSource": "to-enrich",
@@ -229,7 +238,7 @@
         }
       },
       "postalCode": "6512",
-      "crawledAt": "2026-12-31T10:43:23.392Z",
+      "crawledAt": "2026-12-31T22:40:45.316Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Giubiasco",
       "streetAddressSource": "to-enrich",
@@ -312,7 +321,7 @@
         }
       },
       "postalCode": "6512",
-      "crawledAt": "2026-12-31T10:43:23.392Z",
+      "crawledAt": "2026-12-31T22:40:45.316Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Giubiasco",
       "streetAddressSource": "to-enrich",
@@ -378,7 +387,7 @@
         }
       },
       "postalCode": "6512",
-      "crawledAt": "2026-12-31T10:43:23.392Z",
+      "crawledAt": "2026-12-31T22:40:45.316Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Giubiasco",
       "streetAddressSource": "to-enrich",
@@ -455,7 +464,7 @@
         }
       },
       "postalCode": "6596",
-      "crawledAt": "2026-12-31T10:43:23.392Z",
+      "crawledAt": "2026-12-31T22:40:45.316Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Gordola",
       "streetAddressSource": "to-enrich",
@@ -536,7 +545,7 @@
       "firstSeenAt": "2026-10-09T21:30:03.052Z",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "crawledAt": "2026-12-31T10:43:23.392Z",
+      "crawledAt": "2026-12-31T22:40:45.316Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://jobs.amag-group.ch/apprendista-impiegatoa-in-logistica-afc-2027-it-j23749.html"
     },
@@ -603,7 +612,7 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "crawledAt": "2026-12-31T10:43:23.392Z",
+      "crawledAt": "2026-12-31T22:40:45.316Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://jobs.amag-group.ch/apprendista-carrozzierea-verniciatore-trice-afc-mf-estate--it-j20676.html"
     },
@@ -670,7 +679,7 @@
       "streetAddress": "Tutti",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "crawledAt": "2026-12-31T10:43:23.392Z",
+      "crawledAt": "2026-12-31T22:40:45.316Z",
       "crawledAtSource": "slice-writer"
     }
   ]

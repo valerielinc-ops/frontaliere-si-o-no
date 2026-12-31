@@ -1,18 +1,19 @@
 {
   "key": "amag-group",
   "label": "AMAG Group",
-  "generatedAt": "2026-12-31T10:43:24.211Z",
+  "generatedAt": "2026-12-31T22:40:46.254Z",
   "total": 9,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 8,
-  "durationMs": 138114,
-  "avgDurationMs": 138114,
+  "durationMs": 129693,
+  "avgDurationMs": 129693,
   "durationHistory": [
-    138114
+    129693
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "title": "Consulente tecnico di carrozzeria e officina (m/f) - 100%",
       "slug": "consulente-tecnico-di-carrozzeria-e-officina-m-f-100",
@@ -38,28 +39,26 @@
       "contractType": "full-time",
       "validThrough": "2027-03-31T23:59:59.999Z",
       "id": "amag-group-6c37ecd6aa0b",
-      "needsRetranslation": true,
       "salaryMin": 54500,
       "salaryMax": 87500,
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6850",
-      "crawledAt": "2026-12-31T10:43:23.392Z",
+      "crawledAt": "2026-12-31T22:40:45.316Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Mendrisio",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-31T10:43:23.392Z",
-      "_qualityScore": 89,
+      "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 18,
-        "translation": 21,
+        "translation": 25,
         "completeness": 25
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [
     {
@@ -91,7 +90,7 @@
       "salaryMax": 13200,
       "currency": "CHF",
       "salarySource": "estimated",
-      "crawledAt": "2026-12-31T10:43:23.392Z",
+      "crawledAt": "2026-12-31T22:40:45.316Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Tutti",
       "streetAddressSource": "to-enrich",
@@ -135,7 +134,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6512",
-      "crawledAt": "2026-12-31T10:43:23.392Z",
+      "crawledAt": "2026-12-31T22:40:45.316Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Giubiasco",
       "streetAddressSource": "to-enrich",
@@ -179,7 +178,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6512",
-      "crawledAt": "2026-12-31T10:43:23.392Z",
+      "crawledAt": "2026-12-31T22:40:45.316Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Giubiasco",
       "streetAddressSource": "to-enrich",
@@ -223,7 +222,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6512",
-      "crawledAt": "2026-12-31T10:43:23.392Z",
+      "crawledAt": "2026-12-31T22:40:45.316Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Giubiasco",
       "streetAddressSource": "to-enrich",
@@ -267,7 +266,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6596",
-      "crawledAt": "2026-12-31T10:43:23.392Z",
+      "crawledAt": "2026-12-31T22:40:45.316Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Gordola",
       "streetAddressSource": "to-enrich",
@@ -315,7 +314,7 @@
       "firstSeenAt": "2026-10-09T21:30:03.052Z",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "crawledAt": "2026-12-31T10:43:23.392Z",
+      "crawledAt": "2026-12-31T22:40:45.316Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://jobs.amag-group.ch/apprendista-impiegatoa-in-logistica-afc-2027-it-j23749.html",
       "_qualityScore": 93,
@@ -360,7 +359,7 @@
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "crawledAt": "2026-12-31T10:43:23.392Z",
+      "crawledAt": "2026-12-31T22:40:45.316Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://jobs.amag-group.ch/apprendista-carrozzierea-verniciatore-trice-afc-mf-estate--it-j20676.html",
       "_qualityScore": 93,
@@ -405,7 +404,7 @@
       "streetAddress": "Tutti",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "crawledAt": "2026-12-31T10:43:23.392Z",
+      "crawledAt": "2026-12-31T22:40:45.316Z",
       "crawledAtSource": "slice-writer",
       "_qualityScore": 90,
       "_qualityBreakdown": {
@@ -416,5 +415,5 @@
       }
     }
   ],
-  "codeCommit": "0e734bbb5a0bb3bfd9627494add10e918a18c990"
+  "codeCommit": "c0ae3b4eeb00e8f613302afb9d80430bb4c679af"
 }
