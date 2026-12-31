@@ -1,4 +1,72 @@
 {
   "schemaVersion": 1,
-  "pending": []
+  "pending": [
+    {
+      "id": "article-2026-12-30",
+      "channel": "instagram",
+      "kind": "article",
+      "day": "2026-12-30",
+      "caption": "NASpI: 68 giorni sono davvero un margine comodo?\n\nRequisiti, scadenza e documenti per chiedere la NASpI dopo un impiego in Svizzera.\n\n💬 Mandalo a chi lavora in Svizzera\n🔎 Per dettagli e fonti: link in bio.\n\n#frontalieri #Ticino #NASpI #disoccupazione",
+      "imageUrls": [
+        "https://cdn.frontaliereticino.ch/images/social/instagram/article-2026-12-30-0.jpg"
+      ],
+      "video": {
+        "url": "https://cdn.frontaliereticino.ch/images/social/instagram/article-2026-12-30.mp4",
+        "bytes": 11687108,
+        "sha256": "265ae3f605bdd398f59ac11c752a9aeb535c841cbdea061e0ab3cacbfd674518",
+        "durationMs": 54466,
+        "width": 1080,
+        "height": 1920,
+        "creativeVariant": "explainer-v1",
+        "explainer": {
+          "kitVersion": "2.0.0+e173d959",
+          "voiceId": "cedar",
+          "voiceDirection": "openai-realtime-direction-1/naturale",
+          "hookMotif": "question",
+          "hookType": "titolo",
+          "qaOutcome": "ok · 17/17 superati",
+          "aiDisclosureInVideo": false,
+          "searchKeyword": "NASpI: 68 giorni sono davvero un margine comodo?",
+          "searchKeywordSource": "domanda",
+          "hookFamily": "confronto-it-ch",
+          "theme": "attuale"
+        }
+      },
+      "ledgerEntries": [
+        {
+          "id": "naspi-ex-frontalieri-2026",
+          "kind": "article",
+          "url": "https://frontaliereticino.ch/articoli-frontaliere/naspi-ex-frontalieri-2026/?utm_source=instagram&utm_medium=social&utm_campaign=instagram_daily_article&utm_content=explainer-v1--naspi-ex-frontalieri-2026",
+          "day": "2026-12-30",
+          "views": 8,
+          "creativeId": "explainer-v1",
+          "creativeBaseId": "explainer",
+          "creativeVariant": "explainer-v1",
+          "creativeLabel": "Video explainer con voce",
+          "kitVersion": "2.0.0+e173d959",
+          "voiceId": "cedar",
+          "voiceDirection": "openai-realtime-direction-1/naturale",
+          "hookMotif": "question",
+          "hookType": "titolo",
+          "qaOutcome": "ok · 17/17 superati",
+          "aiDisclosureInVideo": false,
+          "searchKeyword": "NASpI: 68 giorni sono davvero un margine comodo?",
+          "searchKeywordSource": "domanda",
+          "hookFamily": "confronto-it-ch",
+          "theme": "attuale",
+          "creativeObjective": "follow",
+          "primaryMetric": "follows",
+          "engagementMechanic": "profile-follow",
+          "attentionMechanic": "animated-explainer",
+          "engagementLoop": "follow-then-comment",
+          "followUpFormat": "none",
+          "creativeFormat": "reel"
+        }
+      ],
+      "createdAt": "2026-12-31T12:48:30.783Z",
+      "expiresAt": "2027-01-02T00:48:30.783Z",
+      "story": true,
+      "aiDisclosureInVideo": false
+    }
+  ]
 }
