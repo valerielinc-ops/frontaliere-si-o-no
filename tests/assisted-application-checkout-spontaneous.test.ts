@@ -323,6 +323,18 @@ describe('spontaneous application checkout', () => {
       .resolves.toMatchObject({ status: 409, body: { error: 'spontaneous_channel_unavailable' } });
   });
 
+  it('refuses a channel that opens a list of roles: no order, no payment session', async () => {
+    const listFile = { ...channelFile, channels: [{ ...channelFile.channels[0], listing: true }] };
+    vi.stubGlobal('fetch', vi.fn(async () => ({
+      ok: true, status: 200, headers: { get: () => null }, text: async () => JSON.stringify(listFile), json: async () => listFile,
+    })));
+    const { handleCreateAssistedApplicationCheckout } = await loadCheckout();
+    await expect(handleCreateAssistedApplicationCheckout(spontaneousRequest()))
+      .resolves.toMatchObject({ status: 409, body: { error: 'spontaneous_channel_unavailable' } });
+    expect(store.assisted_applications).toBeUndefined();
+    expect(stripeCheckoutSessionsCreate).not.toHaveBeenCalled();
+  });
+
   it('refuses a second application to the same employer within six months, not another employer', async () => {
     const { handleCreateAssistedApplicationCheckout } = await loadCheckout();
     await handleCreateAssistedApplicationCheckout(spontaneousRequest());

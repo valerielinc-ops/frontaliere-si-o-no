@@ -24,6 +24,7 @@
  *   - slugify() / stripHtml()  — Re-exported from crawler-template.mjs
  */
 import { sourcePostingDateFields } from './source-posting-date.mjs';
+import { recordSpontaneousChannel } from './spontaneous-channels.mjs';
 import { extractJobPostingField } from './jobposting-jsonld.mjs';
 import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
@@ -240,7 +241,7 @@ export function lookupPostalCode(city = '') {
  *   - 1152494: department (e.g. "Abteilung: Rooms Division")
  *   - 1152495: location (e.g. "Ascona, Tessin")
  */
-export function parseTschuggenListingPage(html = '') {
+export function parseTschuggenListingPage(html = '', { onSpontaneous } = {}) {
   const results = [];
   const seen = new Set();
 
@@ -266,7 +267,12 @@ export function parseTschuggenListingPage(html = '') {
     if (!title || title.length < 3) continue;
 
     // Skip spontaneous applications
-    if (/^(initiativbewerbung|spontanbewerbung|blindbewerbung)$/i.test(title.trim())) continue;
+    if (/^(initiativbewerbung|spontanbewerbung|blindbewerbung)$/i.test(title.trim())) {
+      // The group has hotels in several cantons: the place is the one the row states, or none.
+      const place = extractSpanText(rowHtml, '1152495') || extractSpanText(rowHtml, '26475');
+      onSpontaneous?.({ title, url: `${BASE_URL}/Vacancies/${vacancyId}/Description/1`, location: place && extractLocation(place) });
+      continue;
+    }
 
     // Extract other fields using element class IDs
     const entryLevelRaw = extractSpanText(rowHtml, '1152493') || extractSpanText(rowHtml, '1151426');
@@ -418,11 +424,16 @@ export async function fetchAllTschuggenJobs() {
   // vacancy id so the canonical crawler keeps every listing found by either.
   // Sequential (no Promise.all) by design: mergeTschuggenListing relies on
   // `existing` being the first-seen view, and this loop is what guarantees that order.
+  // Dropped from the vacancies as before; kept apart as the employer's own channel.
+  const onSpontaneous = ({ title, url, location }) => recordSpontaneousChannel({
+    company: TSCHUGGEN_COMPANY_NAME, companyKey: TSCHUGGEN_KEY, title, url,
+    canton: inferAnyCanton(location) || '', location, sourceCrawler: TSCHUGGEN_KEY,
+  });
   const listingsById = new Map();
   for (const listingUrl of LISTING_URLS) {
     try {
       const listingHtml = await fetchPage(listingUrl);
-      for (const listing of parseTschuggenListingPage(listingHtml)) {
+      for (const listing of parseTschuggenListingPage(listingHtml, { onSpontaneous })) {
         const existing = listingsById.get(listing.vacancyId);
         listingsById.set(
           listing.vacancyId,

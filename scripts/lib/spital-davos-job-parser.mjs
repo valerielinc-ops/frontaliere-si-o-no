@@ -29,6 +29,7 @@
  *   - slugify() / stripHtml()    — Re-exported from crawler-template.mjs
  */
 import { sourcePostingDateFields } from './source-posting-date.mjs';
+import { recordSpontaneousChannel } from './spontaneous-channels.mjs';
 import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
@@ -226,7 +227,7 @@ function extractPensum(title = '') {
  *   - 1184120 / 1184177: Organisationseinheit (department)
  *   - 1152500 / 156602: apply link
  */
-export function parseSpitalDavosListingPage(html = '') {
+export function parseSpitalDavosListingPage(html = '', { onSpontaneous } = {}) {
   const results = [];
   const seen = new Set();
 
@@ -252,7 +253,10 @@ export function parseSpitalDavosListingPage(html = '') {
     if (!title || title.length < 3) continue;
 
     // Skip initiative/spontaneous application placeholders
-    if (/^(initiativbewerbung|spontanbewerbung|blindbewerbung)$/i.test(title.trim())) continue;
+    if (/^(initiativbewerbung|spontanbewerbung|blindbewerbung)$/i.test(title.trim())) {
+      onSpontaneous?.({ title, url: `${BASE_URL}/Vacancies/${vacancyId}/Description/1` });
+      continue;
+    }
 
     // Extract snippet from element 1184115
     const snippet = extractElementText(rowHtml, '1184115') || extractElementText(rowHtml, '1184171');
@@ -390,11 +394,16 @@ export async function fetchAllSpitalDavosJobs() {
   // crawler retains every row previously covered by either view.
   // Sequential (no Promise.all) by design: mergeSpitalDavosListing relies on
   // `existing` being the first-seen view, and this loop is what guarantees that order.
+  // Dropped from the vacancies as before; kept apart as the employer's own channel.
+  const onSpontaneous = ({ title, url }) => recordSpontaneousChannel({
+    company: SPITAL_DAVOS_COMPANY_NAME, companyKey: SPITAL_DAVOS_KEY, title, url,
+    canton: 'GR', location: 'Davos', sourceCrawler: SPITAL_DAVOS_KEY,
+  });
   const listingsById = new Map();
   for (const listingUrl of LISTING_URLS) {
     try {
       const listingHtml = await fetchPage(listingUrl);
-      for (const listing of parseSpitalDavosListingPage(listingHtml)) {
+      for (const listing of parseSpitalDavosListingPage(listingHtml, { onSpontaneous })) {
         const existing = listingsById.get(listing.vacancyId);
         listingsById.set(
           listing.vacancyId,

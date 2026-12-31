@@ -70,6 +70,13 @@ export function spontaneousOrderTitle(locale, desiredRole) {
   return desiredRole ? `${label}: ${desiredRole}` : label;
 }
 
+/**
+ * Il link del canale apre un elenco di voci per ruolo, non il modulo di una candidatura (`listing: true` nel
+ * dato; assente = un modulo solo). Al candidato si da' il link ufficiale; la candidatura assistita, che parte da
+ * un modulo, non si offre e il server la rifiuta.
+ */
+export const isSpontaneousChannelListing = (record) => record?.listing === true;
+
 function timeOf(value) {
   const time = Date.parse(String(value || ''));
   return Number.isFinite(time) ? time : null;

@@ -22,6 +22,8 @@ const mocks = vi.hoisted(() => ({
   openWindow: vi.fn(),
   widgetSubmit: vi.fn(),
   nextWidgetResponse: 'fail' as string,
+  /** One per mounted form: what an answer still addressed to that form would call. */
+  widgetAnswers: [] as Array<(type: string) => void>,
 }));
 
 vi.mock('@/components/community/SumUpPaymentWidget', () => ({
@@ -41,6 +43,7 @@ vi.mock('@/components/community/SumUpPaymentWidget', () => ({
     footer?: React.ReactNode;
   }) => {
     React.useEffect(() => {
+      mocks.widgetAnswers.push((type) => onResponse(type, {}));
       submitRef.current = () => {
         mocks.widgetSubmit();
         const type = mocks.nextWidgetResponse;
@@ -166,6 +169,7 @@ describe('assisted application consent and CV upload flow', () => {
     mocks.uploadBytes.mockResolvedValue({ metadata: { fullPath: `assisted-application-uploads/${ORDER_ID}/cv.pdf` } });
     mocks.fetch.mockResolvedValue({ ok: true, status: 200, json: async () => ({}) });
     mocks.nextWidgetResponse = 'fail';
+    mocks.widgetAnswers.length = 0;
   });
 
   afterEach(() => {
@@ -722,6 +726,45 @@ describe('assisted application consent and CV upload flow', () => {
     // Nothing went out through our own button.
     expect(mocks.widgetSubmit).not.toHaveBeenCalled();
     expect(mocks.fetch).toHaveBeenCalledTimes(1);
+
+    orderData = paidOrder();
+    await user.click(screen.getByTestId('wallet-success'));
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'SumUp' })).toBeNull());
+    await screen.findByRole('button', { name: itCore['jobBoard.assisted.confirmConsent'] });
+  });
+
+  it('hears the retry allowed by a status check like the first attempt, and no longer the previous one', async () => {
+    orderData = paidOrder({ paymentStatus: 'pending', submissionStatus: 'awaiting_payment', paymentProvider: 'sumup', sumupCheckoutId: 'sumup-retry' });
+    mocks.fetch.mockResolvedValue({ ok: true, status: 200, json: async () => ({
+      ok: true, status: 'open', paymentProvider: 'sumup', checkoutId: 'sumup-retry', orderId: ORDER_ID, recoveryState: 'retryable',
+    }) });
+    const user = userEvent.setup();
+    const payButton = () => screen.getByTestId('assisted-application-card-submit');
+    const checkPayment = async () => {
+      await user.click(await screen.findByTestId('assisted-application-card-check-payment'));
+      // The new form is mounted first, then it reports that it is ready: only that counts as an enabled button.
+      await act(async () => { await new Promise((resolve) => setTimeout(resolve, 20)); });
+      await waitFor(() => expect(payButton()).toBeEnabled());
+    };
+    render(<AssistedApplicationUpload orderId={ORDER_ID} />);
+    await screen.findByRole('dialog', { name: 'SumUp' });
+    await waitFor(() => expect(payButton()).toBeEnabled());
+
+    await user.click(screen.getByTestId('simulate-sumup-timeout'));
+    expect(payButton()).toBeDisabled();
+    await checkPayment();
+    expect(mocks.fetch).toHaveBeenCalledTimes(2);
+    expect(mocks.widgetAnswers).toHaveLength(2);
+
+    act(() => mocks.widgetAnswers[0]('success'));
+    expect(screen.getByRole('dialog', { name: 'SumUp' })).toBeTruthy();
+    expect(payButton()).toBeEnabled();
+
+    // The second attempt is uncertain too: its own check reaches the server.
+    await user.click(screen.getByTestId('simulate-sumup-timeout'));
+    expect(payButton()).toBeDisabled();
+    await checkPayment();
+    expect(mocks.fetch).toHaveBeenCalledTimes(3);
 
     orderData = paidOrder();
     await user.click(screen.getByTestId('wallet-success'));

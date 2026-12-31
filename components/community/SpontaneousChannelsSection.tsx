@@ -6,6 +6,7 @@ import {
   channelsOfCompany,
   spontaneousJobFromChannel,
   isSpontaneousChannelFresh,
+  isSpontaneousChannelListing,
   takeSpontaneousBoardDraft,
   useSpontaneousApplicationsStatus,
   useSpontaneousChannels,
@@ -65,7 +66,7 @@ export default function SpontaneousChannelsSection({ mode, company, companyKey, 
     if (!channel) return;
     setFilterOn(true);
     setEntry({ channel, choice: choice ?? { desiredRole: '' } });
-    if (choice?.desiredRole && offerAvailable) apply(channel, choice);
+    if (choice?.desiredRole && offerAvailable && !isSpontaneousChannelListing(channel)) apply(channel, choice);
   });
 
   if (!enabled || !channels?.length) return null;

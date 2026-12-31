@@ -20,6 +20,9 @@
  *  - un sidecar non si riduce mai per assenza: una voce che non compare piu' nel
  *    feed non la toglie nessuno, la toglie solo la verifica (due fallite =
  *    `inactive`), quindi un feed vuoto o guasto non cancella niente;
+ *  - `listing: true` dice che il link apre un elenco di voci per ruolo e non un
+ *    modulo solo: il sito da' il link e non vende la candidatura assistita. Il
+ *    segno segue il link in ogni passaggio; assente = un modulo, come sempre;
  *  - la verifica (https 200, host ammesso dopo i redirect) si fa ogni 30 giorni,
  *    una richiesta alla volta e a ritmo basso. Una pagina che conferma vale
  *    `active` con evidenza `page`; una pagina che non dice ne' si' ne' no
@@ -179,6 +182,16 @@ export function channelEmployerKey({ company, companyKey } = {}) {
 }
 
 /**
+ * Il segno «il link apre un elenco», presente solo quando vale: gli altri record
+ * restano identici. Sito e server lo leggono con `isSpontaneousChannelListing`
+ * (functions/src/lib/spontaneousApplication.js), che qui non si importa: molti
+ * checkout sparse dei crawler non hanno quel file.
+ */
+export function listingMark(record) {
+  return record?.listing === true ? { listing: true } : {};
+}
+
+/**
  * Normalizza una voce scartata in un avvistamento, o null se non si puo'
  * registrare (datore ignoto, link non ammesso, crawler senza nome valido).
  */
@@ -204,6 +217,7 @@ export function normalizeSighting(entry = {}) {
     sourceCrawler,
     // false = voce ripresa dalla slice gia' salvata e non dal feed di questo giro
     seenInFeed: entry.seenInFeed !== false,
+    ...listingMark(entry),
   };
 }
 
@@ -263,6 +277,7 @@ export function recordSpontaneousChannel(entry, { buffer = defaultBuffer } = {})
     location: winner.location || loser.location,
     titleLang: winner.titleLang || loser.titleLang,
     seenInFeed: winner.seenInFeed || loser.seenInFeed,
+    ...(winner.url === loser.url ? listingMark(loser) : {}),
   });
   return true;
 }
@@ -419,6 +434,7 @@ export function mergeSightingsIntoChannels(existing, sightings, { now = new Date
         canton: sighting.canton,
         location: sighting.location,
         titleLang: sighting.titleLang,
+        ...listingMark(sighting),
         sourceCrawler: sighting.sourceCrawler,
         firstSeenAt: nowIso,
         lastSeenAt: sighting.seenInFeed ? nowIso : null,
@@ -440,6 +456,7 @@ export function mergeSightingsIntoChannels(existing, sightings, { now = new Date
       }
       if (previous.status === CHANNEL_STATUS.INACTIVE) {
         if (previous.url !== sighting.url) {
+          delete previous.listing;
           Object.assign(previous, {
             url: sighting.url,
             lastCheckedAt: null,
@@ -455,6 +472,11 @@ export function mergeSightingsIntoChannels(existing, sightings, { now = new Date
           changed = true;
         }
       }
+    }
+    // Il segno descrive il link salvato: un avvistamento dello stesso link lo aggiunge, nessuno lo toglie.
+    if (sighting.listing && previous.url === sighting.url && !previous.listing) {
+      previous.listing = true;
+      changed = true;
     }
     for (const field of ['canton', 'location', 'titleLang']) {
       if (!previous[field] && sighting[field]) {
@@ -534,9 +556,12 @@ export function isVerificationDue(record, { now = new Date() } = {}) {
  *    429; redirect fuori dagli host ammessi o alla home del dominio; una pagina
  *    che dice che l'offerta e' chiusa;
  *  - `transient`: rete, timeout, 429, 5xx: non conta, si ritenta.
+ * `listing`: la pagina e' un elenco. Una riga che dice «posizione chiusa» parla di
+ * quella voce e non del canale, quindi non e' una prova negativa: decidono le altre
+ * regole, tutte invariate (senza conferma vale solo se il crawler l'ha letto da poco).
  * @returns {Promise<{outcome: 'ok'|'inconclusive'|'failed'|'transient', reason: string}>}
  */
-export async function verifyChannelUrl(url, { fetchImpl = globalThis.fetch, userAgent = DEFAULT_USER_AGENT, timeoutMs = FETCH_TIMEOUT_MS } = {}) {
+export async function verifyChannelUrl(url, { fetchImpl = globalThis.fetch, userAgent = DEFAULT_USER_AGENT, timeoutMs = FETCH_TIMEOUT_MS, listing = false } = {}) {
   if (!normalizeChannelUrl(url)) return { outcome: 'failed', reason: 'url-not-allowed' };
   let response;
   try {
@@ -565,7 +590,7 @@ export async function verifyChannelUrl(url, { fetchImpl = globalThis.fetch, user
   } catch {
     return { outcome: 'transient', reason: 'body-unreadable' };
   }
-  if (pageSaysOfferClosed(body)) return { outcome: 'failed', reason: 'offer-closed' };
+  if (!listing && pageSaysOfferClosed(body)) return { outcome: 'failed', reason: 'offer-closed' };
   if (!pageMentionsSpontaneousApplication(body)) return { outcome: 'inconclusive', reason: 'page-without-mention' };
   return { outcome: 'ok', reason: 'verified' };
 }
@@ -655,7 +680,7 @@ export async function verifyDueChannels({
         continue;
       }
       if (summary.checked > 0) await sleep(delayMs);
-      const verdict = await verifyChannelUrl(record.url, { fetchImpl });
+      const verdict = await verifyChannelUrl(record.url, { fetchImpl, listing: record.listing === true });
       const next = applyVerification(record, verdict, { now });
       summary.checked += 1;
       summary[verdict.outcome] += 1;
@@ -714,6 +739,7 @@ export function buildCompactChannels(sidecars) {
       canton: r.canton || '',
       location: r.location || '',
       titleLang: r.titleLang || '',
+      ...listingMark(r),
       sourceCrawler: r.sourceCrawler,
       firstSeenAt: r.firstSeenAt,
       // `page`: la pagina del datore parla di candidatura spontanea; `feed`: la pagina non lo dice

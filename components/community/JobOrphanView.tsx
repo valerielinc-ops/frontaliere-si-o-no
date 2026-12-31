@@ -18,6 +18,7 @@ import { ArrowLeft, ArrowRight, Briefcase, Building2, CheckCircle2, ChevronDown,
 import { useLocale, t, type Locale } from '@/services/i18n';
 import EmployerHubCta from '@/components/community/EmployerHubCta';
 import CompanyFollowCta from '@/components/community/CompanyFollowCta';
+import JobPageSpontaneousChannel from '@/components/community/JobPageSpontaneousChannel';
 import { Analytics } from '@/services/analytics';
 import { useNavExperiment } from '@/hooks/useNavExperiment';
 import { followsPublishedPage } from '@/services/navExperiment';
@@ -647,6 +648,11 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
  <EmployerHubCta company={employer?.company} companyKey={employer?.companyKey} locale={locale as Locale} />
  );
 
+ // Same rule as the two links above: only an employer an open vacancy names, and after the gate.
+ const spontaneousChannel = (
+ <JobPageSpontaneousChannel company={employer?.company} companyKey={employer?.companyKey} boardPath={allJobs.href} />
+ );
+
  const jobHeaderCard = (
  <JobDetailHeaderCard data-no-auto-ads="inside" onCopy={handleGateCopy}>
  <div className={JOB_DETAIL_HEADER_CONTENT_CLASS}>
@@ -802,6 +808,7 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
  )}
 
  {staticContentDetails}
+ {spontaneousChannel}
  </article>
 
  <aside className="lg:col-span-4 lg:self-start">
@@ -1016,6 +1023,7 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
  {/* The complete static source is rendered only in the unlocked branch. */}
 
  {/* Never above the gate: the owner's rule of 23/12/2026 (same as JobExpiredView). */}
+ {spontaneousChannel}
  {activeJobsSection}
 
  {/* Job alert opt-in */}

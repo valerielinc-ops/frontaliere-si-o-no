@@ -150,6 +150,43 @@ describe('SpontaneousChannelsSection', () => {
     }
   });
 
+  describe('a channel that opens a list of roles', () => {
+    const list = { ...file.channels[1], listing: true as const };
+    beforeEach(() => {
+      fetchMock.mockImplementation(async () => ({ ok: true, json: async () => ({ ...file, channels: [file.channels[0], list] }) }));
+    });
+    const expectLinkOnly = (card: HTMLElement) => {
+      expect(card.querySelector('a')?.getAttribute('href')).toBe(list.url);
+      expect(card.querySelectorAll('a')).toHaveLength(1);
+      expect(card.querySelector('button, form, input')).toBeNull();
+    };
+
+    it.each([
+      ['the board', { offerAvailable: true, onApply: vi.fn() }],
+      ['a static or closed-ad page', { offerAvailable: false, boardPath: '/cerca-lavoro-ticino/' }],
+    ])('company card on %s: the official link and nothing to buy', async (_place, props) => {
+      const { unmount } = render(<SpontaneousChannelsSection mode="company" company="Prova SA" companyKey="prova-sa" {...props} />);
+      expectLinkOnly(await screen.findByTestId('spontaneous-application-card'));
+      unmount();
+      // The channel of one form, in the same file and place, is offered as before.
+      render(<SpontaneousChannelsSection mode="company" company="Demo AG" companyKey="demo-ag" {...props} />);
+      expect(await screen.findByRole('button', { name: 'jobBoard.spontaneous.open' })).toBeTruthy();
+    });
+
+    it('search: link only, even from an address and a draft that ask for the offer', async () => {
+      const onApply = vi.fn();
+      storeSpontaneousBoardDraft(list.id, { desiredRole: 'Infermiere' });
+      window.history.replaceState(null, '', `/cerca-lavoro-ticino/?spontanea=${list.id}`);
+      render(<SpontaneousChannelsSection mode="search" query="" offerAvailable onApply={onApply} />);
+      const cards = await screen.findAllByTestId('spontaneous-application-card');
+      expect(cards.map((card) => card.dataset.channelId)).toEqual([list.id, file.channels[0].id]);
+      expectLinkOnly(cards[0]);
+      expect(cards[1].querySelector('button')).not.toBeNull();
+      expect(onApply).not.toHaveBeenCalled();
+      expect(window.location.search).toBe('');
+    });
+  });
+
   it('keeps the hub handoff through the auth-keyed board remount', async () => {
     const id = file.channels[1].id;
     const path = '/cerca-lavoro-ticino/';

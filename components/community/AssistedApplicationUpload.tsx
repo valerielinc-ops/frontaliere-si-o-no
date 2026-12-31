@@ -674,8 +674,9 @@ export default function AssistedApplicationUpload({
 
   const checkSumUpPaymentStatus = useCallback(async () => {
     const payment = sumUpPayment;
+    const responseIsActive = sumUpResponseIsActive.current;
     if (!payment || !sumUpPaymentSubmissionLockRef.current || sumUpPaymentRecoveryCheckInFlight.current
-      || !sumUpResponseIsActive.current?.(payment)) return;
+      || !responseIsActive?.(payment)) return;
     sumUpPaymentRecoveryCheckInFlight.current = true;
     setSumUpPaymentRecoveryStatus('checking');
     setSumUpPaymentError(null);
@@ -684,8 +685,11 @@ export default function AssistedApplicationUpload({
         verifyPaymentStatus: true,
         expectedCheckoutId: payment.checkoutId,
       });
+      // As when the payment was opened: `authUser` may be missing while Firebase already has the session. Leaving
+      // here for that would keep the check spinning forever; a change of account is caught by the last condition.
+      const authUid = paymentContext.current.authUid;
       if (paymentContext.current.orderId !== payment.orderId
-        || (payment.user.uid && paymentContext.current.authUid !== payment.user.uid)
+        || (authUid && payment.user.uid && authUid !== payment.user.uid)
         || !sumUpResponseIsActive.current?.(payment)) return;
       if (result.status === 'paid') {
         clearLocalAssistedApplicationPaymentAttempt(payment.orderId, 'now');
@@ -713,10 +717,11 @@ export default function AssistedApplicationUpload({
       if (result.paymentProvider === 'sumup' && result.status === 'open'
         && result.recoveryState === 'retryable' && result.checkoutId) {
         clearLocalAssistedApplicationPaymentAttempt(payment.orderId, 'now');
-        setSumUpPayment((current) => current?.orderId === payment.orderId
-          ? { ...current, checkoutId: result.checkoutId as string, amountCents: result.amountCents ?? current.amountCents }
-          : current);
-        sumUpResponseIsActive.current = null;
+        // The retry is a payment of its own: it is heard as the first one was (same page, order and account),
+        // while an answer still addressed to the previous attempt no longer matches.
+        const retry = { ...payment, checkoutId: result.checkoutId, amountCents: result.amountCents ?? payment.amountCents };
+        sumUpResponseIsActive.current = (candidate) => candidate === retry && responseIsActive(payment);
+        setSumUpPayment(retry);
         sumUpPaymentSubmissionLockRef.current = false;
         setSumUpPaymentRecoveryStatus('idle');
         setSumUpPaymentBusy(false);

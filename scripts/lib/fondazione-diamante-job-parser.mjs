@@ -10,6 +10,7 @@ import {
 } from './public-employer-source.mjs';
 import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 import { slugify } from './crawler-template.mjs';
+import { recordSpontaneousChannel } from './spontaneous-channels.mjs';
 import { htmlToTextLines } from './html-to-text-lines.mjs';
 import { extractDeadline } from './ticino-comuni-notice.mjs';
 
@@ -45,7 +46,7 @@ function parseOdooDate(raw) {
   return match ? isoSourceDate(`${match[1]}.${match[2]}.${match[3]}`) : isoSourceDate(value);
 }
 
-export function parseFondazioneDiamanteListing(html = '', pageUrl = FONDAZIONE_DIAMANTE_LISTING_URL) {
+export function parseFondazioneDiamanteListing(html = '', pageUrl = FONDAZIONE_DIAMANTE_LISTING_URL, { onSpontaneous } = {}) {
   const source = String(html || '');
   if (CHALLENGE_RX.test(source)) throw failure('access or anti-robot challenge', 'DIAMANTE_ACCESS_BLOCKED');
   const dom = new JSDOM(source);
@@ -64,7 +65,10 @@ export function parseFondazioneDiamanteListing(html = '', pageUrl = FONDAZIONE_D
         throw failure('a job card has no readable title or same-site URL');
       }
       // Standing forms of the foundation, not vacancies.
-      if (/^(?:candidatura spontanea|richiesta di stage)$/i.test(title)) continue;
+      if (/^(?:candidatura spontanea|richiesta di stage)$/i.test(title)) {
+        if (/^candidatura/i.test(title)) onSpontaneous?.({ title, url: href.href });
+        continue;
+      }
       // The board leaves a filled vacancy online with «0 posizioni aperte».
       if (/\b0\s+posizion[ei]\s+apert[ae]/i.test(card.textContent || '')) continue;
       const dateText = card.querySelector('[data-oe-expression="job.write_date"]')?.textContent || '';
@@ -128,7 +132,14 @@ export function parseFondazioneDiamanteDetail(html = '', entry = {}) {
 export async function fetchAllFondazioneDiamanteJobs(options = {}) {
   return withPublicReader(options, { origins: FONDAZIONE_DIAMANTE_EMPLOYER.origins, delayMs: 1100 }, async (read) => {
     const response = await read(FONDAZIONE_DIAMANTE_LISTING_URL);
-    const parsed = parseFondazioneDiamanteListing(response.body);
+    const parsed = parseFondazioneDiamanteListing(response.body, FONDAZIONE_DIAMANTE_LISTING_URL, {
+      // Dropped from the vacancies as before; kept apart as the employer's own channel.
+      onSpontaneous: ({ title, url }) => recordSpontaneousChannel({
+        company: FONDAZIONE_DIAMANTE_EMPLOYER.name, companyKey: FONDAZIONE_DIAMANTE_KEY, title, url,
+        canton: FONDAZIONE_DIAMANTE_EMPLOYER.canton, location: FONDAZIONE_DIAMANTE_EMPLOYER.city,
+        sourceCrawler: FONDAZIONE_DIAMANTE_KEY,
+      }),
+    });
     if (parsed.entries.length + 1 > 25) throw failure('source exceeds the 25-request run limit');
     const jobs = [];
     for (const entry of parsed.entries) {

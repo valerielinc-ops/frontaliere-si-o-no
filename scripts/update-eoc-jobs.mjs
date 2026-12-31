@@ -33,6 +33,11 @@ import {
   addPreviousSlugForLocale,
   restoreLocaleSlug,
 } from './lib/dedicated-crawler-common.mjs';
+import {
+  flushSpontaneousChannels,
+  recordSpontaneousChannel,
+  spontaneousChannelsDir,
+} from './lib/spontaneous-channels.mjs';
 import { capSlugArray } from './lib/slug-history-journal.mjs';
 import { normalizeDescriptionBullets, exitCrawlerOnError } from './lib/crawler-template.mjs';
 import { detectLanguage } from './lib/detect-language.mjs';
@@ -251,6 +256,17 @@ function extractSearchToken(html) {
   return m ? m[1] : null;
 }
 
+/** First page of an EOC listing view, with the institute filter the source publishes for it. */
+function eocListingUrl(view) {
+  const url = new URL('/Jobs/4', UMANTIS_BASE);
+  url.search = new URLSearchParams({
+    CompanyID: EOC_LISTING_INSTITUTES[view], DesignID: '10003', lang: 'ita',
+  }).toString();
+  return url.href;
+}
+
+const EOC_LISTING_START = '&Reset=G&Search=Cerca';
+
 function listingInteger(value) {
   if (!/^\d+$/.test(String(value))) return null;
   const number = Number(value);
@@ -345,11 +361,8 @@ export async function fetchEocJobDetailUrls(options = {}) {
 
   const view = options.view ?? 'vacancies';
   if (!Object.hasOwn(EOC_LISTING_INSTITUTES, view)) throw new Error('Unknown EOC listing view.');
-  const listingUrl = new URL('/Jobs/4', UMANTIS_BASE);
-  listingUrl.search = new URLSearchParams({
-    CompanyID: EOC_LISTING_INSTITUTES[view], DesignID: '10003', lang: 'ita',
-  }).toString();
-  const page1Html = await fetchPageImpl(`${listingUrl}&Reset=G&Search=Cerca`);
+  const listingUrl = eocListingUrl(view);
+  const page1Html = await fetchPageImpl(`${listingUrl}${EOC_LISTING_START}`);
   if (!page1Html) {
     throw new Error('EOC discovery failed: Umantis listing page 1 was unavailable.');
   }
@@ -946,6 +959,30 @@ export function partitionEocVacancies(current, previous, vacancies, spontaneous,
   };
 }
 
+/**
+ * EOC's own way in for a spontaneous application, or null when the source shows
+ * no entry that is only a spontaneous one.
+ *
+ * The pool has one entry per role and hospital (cook, nurse, assistant doctor)
+ * and none for everybody, so the channel is the "Candidature spontanee" listing
+ * this run has just read: a single entry would send a nurse to the cook's form.
+ */
+export function eocSpontaneousChannel(vacancies, spontaneous) {
+  const open = new Set(vacancies);
+  if (!spontaneous.some((url) => !open.has(url))) return null;
+  return {
+    company: EOC_COMPANY_NAME,
+    companyKey: EOC_KEY,
+    title: 'Candidatura spontanea',
+    url: `${eocListingUrl('spontaneous')}${EOC_LISTING_START}`,
+    canton: 'TI',
+    location: HQ.city,
+    titleLang: 'it',
+    listing: true,
+    sourceCrawler: EOC_KEY,
+  };
+}
+
 function logEocJobStats(eocJobs, beforeSnapshot) {
   const ticinoJobs = eocJobs.filter((job) => normalize(job?.canton) === 'ti');
   const nonTicino = eocJobs.length - ticinoJobs.length;
@@ -1003,6 +1040,10 @@ async function main() {
     );
   }
   const pool = await fetchEocJobDetailUrls({ view: 'spontaneous' });
+  // Kept out of the vacancies below; the slice writer saves the channel apart.
+  // An empty pool records nothing, and a known channel is never dropped for it.
+  const channel = eocSpontaneousChannel(discovery.urls, pool.urls);
+  if (channel) recordSpontaneousChannel(channel);
   const previous = readExistingCrawlerJobs(EOC_KEY, DATA_JOBS).filter(isEocJob);
   const beforeSnapshot = snapshotJobSlugs(previous);
   let current = previous;
@@ -1028,6 +1069,8 @@ async function main() {
   console.log(`  🧾 EOC active listing coverage verified (${discovery.urls.length} IDs, ${discovery.termination}).`);
   if (discovery.sourceZero && housekeepingProof.length === 0) {
     console.log('ℹ️ Verified empty EOC vacancies view. No source-confirmed pool rows to retire.');
+    // No slice is written on this path, and the slice writer is what saves the channel.
+    flushSpontaneousChannels(EOC_KEY, { dir: spontaneousChannelsDir(ROOT) });
     return;
   }
 

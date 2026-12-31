@@ -14,6 +14,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, Briefcase, Building2, Calendar, Ch
 import { useLocale, t, type Locale } from '@/services/i18n';
 import EmployerHubCta from '@/components/community/EmployerHubCta';
 import CompanyFollowCta from '@/components/community/CompanyFollowCta';
+import JobPageSpontaneousChannel from '@/components/community/JobPageSpontaneousChannel';
 import { Analytics } from '@/services/analytics';
 import { useNavExperiment } from '@/hooks/useNavExperiment';
 import { followsPublishedPage } from '@/services/navExperiment';
@@ -655,6 +656,11 @@ export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAcces
  </>
  );
 
+ // The closed ad stays closed: this is the employer's own spontaneous application, after the gate.
+ const spontaneousChannel = (
+ <JobPageSpontaneousChannel company={job.company} companyKey={job.companyKey} boardPath={allJobs.href} />
+ );
+
  const relatedJobsSection = relatedJobs.length > 0 && (
  <section className="rounded-2xl border border-edge bg-surface p-5">
  <h2 className="text-lg font-bold font-display text-heading mb-4">{RELATED_COPY[locale] ?? RELATED_COPY.it}</h2>
@@ -832,6 +838,7 @@ export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAcces
  />
  )}
 
+ {spontaneousChannel}
  {companyBanner}
 
  {/* Between-sections ad */}
@@ -1196,6 +1203,7 @@ export default function JobExpiredView({ job, relatedJobs = [], onBack, hasAcces
 
  {/* Keep the remaining detail content inside the same full-width center
      column as the gate and between the desktop ad rails. */}
+ {spontaneousChannel}
  {companyBanner}
  {relatedJobsSection}
  <JobAlertSection initialKeyword={job.title || ''} />
