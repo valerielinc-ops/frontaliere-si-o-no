@@ -367,7 +367,7 @@ export async function recordMember({
   const stop = recorder.stop;
   const entries = recorder.entries;
   log(`crawl: ${recorder.requests} richieste in ${Math.round((now() - startedAt) / 1000)} s, ${entries.length} risposte 2xx registrate, `
-    + `stati ${JSON.stringify(recorder.byStatus)}, ${jobs} annunci${stop ? `, STOP ${stop.reason}` : ''}${crawlError ? `, errore: ${crawlError}` : ''}`
+    + `stati ${JSON.stringify(recorder.byStatus)}, ${recorder.networkErrors ? `richieste senza risposta ${JSON.stringify(recorder.networkErrorKinds)}, ` : ''}${jobs} annunci${stop ? `, STOP ${stop.reason}` : ''}${crawlError ? `, errore: ${crawlError}` : ''}`
     + `${Object.keys(recorder.foreignHosts).length ? `, richieste a host fuori dall'insieme ammesso (rifiutate, store incompleto): ${JSON.stringify(recorder.foreignHosts)}` : ''}`);
 
   let complete = !stop && !crawlError && entries.length > 0 && recorder.allAttemptedStored && recorder.refused === 0;

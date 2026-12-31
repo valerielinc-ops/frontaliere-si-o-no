@@ -31,6 +31,7 @@ import { truncateSlugAtWordBoundary } from './slug-truncate.mjs';
 import { JSDOM } from 'jsdom';
 import { inferAnyCanton, normalizeCantonCode } from './target-swiss-locations.mjs';
 import { extractJobPostingField } from './jobposting-jsonld.mjs';
+import { transportErrorKind } from './transient-fetch.mjs';
 
 const BASE_URL = 'https://jobs.axa.ch';
 
@@ -469,7 +470,9 @@ export async function fetchAxaJibeListings({
     try {
       parsed = parseAxaJibeListing(await fetchJson(url));
     } catch (error) {
-      throw new Error(`AXA listing page ${page} failed after ${received}/${total || '?'} postings: ${error?.message || error}`);
+      // The network cause sits under `cause` and this error does not carry it: say it here.
+      const kind = transportErrorKind(error);
+      throw new Error(`AXA listing page ${page} failed after ${received}/${total || '?'} postings: ${error?.message || error}${kind === 'other' ? '' : ` (${kind})`}`);
     }
     total = parsed.total || total;
     received += parsed.seen;
