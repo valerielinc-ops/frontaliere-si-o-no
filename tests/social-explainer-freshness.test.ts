@@ -6,6 +6,7 @@ import {
   sourceFreshnessProblems,
 } from '../scripts/lib/social-explainer-freshness.mjs';
 import {
+  buildFreshnessMessages,
   buildMeaningMessages,
   extractClaims,
   loadMeaningPrompt,
@@ -218,6 +219,68 @@ describe('the article of the day is chosen by visits, so its age is checked', ()
     expect(result.attempts[0].errors[0]).toMatch(/notizia superata: la consultazione è chiusa/);
     expect(result.meaning.freshness.verdetto).toBe('attuale');
     expect(result.superseded).toEqual([{ slug: 'alfa', motivo: result.attempts[0].errors.at(-1) }]);
+  });
+
+  describe('the question asked before the first draft', () => {
+    const passage = source.text.split(/\n+/).find((l) => l.length > 40)!.slice(0, 90);
+    const says = (verdetto: string, citazione = passage) => JSON.stringify({ attualita: { verdetto, motivo: 'la consultazione è chiusa', citazione } });
+    const build = (screen: unknown, extra = {}) => {
+      const generate = vi.fn(async () => raw);
+      const verify = reviewer(source);
+      const logs: string[] = [];
+      const run = buildArticleScript({
+        candidates, recent: new Set(), day: '2026-12-16', today: TODAY, generate, verify, screen,
+        fetchSource: async () => fresh, log: (l: string) => logs.push(l), ...extra,
+      } as Parameters<typeof buildArticleScript>[0]);
+      return { run, generate, verify, logs };
+    };
+
+    it('drops a superseded article with one call and nothing written, and gives the try back', async () => {
+      const screen = vi.fn(async (_messages: { content: string }[], _meta: object) => says('superata'));
+      screen.mockResolvedValueOnce(says('superata')).mockResolvedValueOnce(says('superata')).mockResolvedValueOnce(says('attuale'));
+      const { run, generate, verify } = build(screen, { maxArticles: 1 });
+      const result = await run;
+      expect(result.pick.slug).toBe('gamma');
+      expect(generate).toHaveBeenCalledTimes(1);
+      expect(verify).toHaveBeenCalledTimes(1);
+      expect(result.superseded).toEqual(['alfa', 'beta'].map((slug) => ({ slug, motivo: 'notizia superata: la consultazione è chiusa' })));
+      expect(result.meaning.modelCalls).toBe(5); // three questions, one draft, one review
+      const [messages, meta] = screen.mock.calls[0];
+      expect(meta).toMatchObject({ slug: 'alfa', purpose: 'freshness' });
+      expect(messages[1].content).toContain('OGGI (giorno in cui il video esce): 2026-12-17');
+      expect(messages[1].content).toContain(source.text);
+    });
+
+    it.each([
+      ['no answer', async () => { throw new Error('modello giù'); }, /modello giù/],
+      ['an unreadable answer', async () => 'boh', /JSON valido/],
+      ['an answer without the field', async () => '{}', /attualita/],
+      ['«superata» without a passage of the source', async () => says('superata', 'una frase che nella fonte non esiste'), /manca il passaggio/],
+    ])('%s leaves the article to the writer and to the review', async (_name, answer, reason) => {
+      const { run, generate, verify, logs } = build(vi.fn(answer));
+      const result = await run;
+      expect(result.pick.slug).toBe('alfa');
+      expect(result.superseded).toEqual([]);
+      expect(generate).toHaveBeenCalledTimes(1);
+      expect(verify).toHaveBeenCalledTimes(1);
+      expect(logs.find((l) => /attualità non decisa/.test(l))).toMatch(reason);
+    });
+
+    it('counts in the ceiling of model calls, and what was found is kept when the ceiling stops the run', async () => {
+      const { run, generate } = build(vi.fn(async () => says('superata')), { maxModelCalls: 2 });
+      const failure = await run.catch((e) => e);
+      expect(failure).toBeInstanceOf(ExplainerScriptError);
+      expect(failure.message).toMatch(/tetto di invocazioni del modello raggiunto \(2\)/);
+      expect(failure.superseded.map((s: { slug: string }) => s.slug)).toEqual(['alfa', 'beta']);
+      expect(generate).not.toHaveBeenCalled();
+    });
+
+    it('judges by the same rules as the final review', () => {
+      const [system] = buildFreshnessMessages({ source, when: { today: TODAY } });
+      const rules = /ATTUALITÀ\.[\s\S]*?una regola che continua a valere\./.exec(loadMeaningPrompt())![0];
+      expect(system.content).toContain(rules);
+      expect(loadMeaningPrompt()).not.toContain('{{');
+    });
   });
 
   it('carries the reviewer rejection when the next writer is unavailable', async () => {

@@ -524,6 +524,35 @@ describe('superseded article memory', () => {
     }
   });
 
+  it('asks whether an article is still current before writing, and remembers the ones that are not', async () => {
+    const world = makeWorld();
+    const passage = 'La consultazione pubblica sulle alternative si è chiusa in ottobre.';
+    const rememberSuperseded = vi.fn();
+    const generate = vi.fn();
+    const screen = vi.fn(async () => JSON.stringify({ attualita: { verdetto: 'superata', motivo: 'consultazione chiusa', citazione: passage } }));
+    Object.assign(world.deps.article, {
+      candidates: async () => [{ slug: 'chiusa', path: '/articoli-frontaliere/chiusa', views: 9 }],
+      fetchSource: async () => ({ title: 'A', text: passage, publishedAt: '2026-10-09' }),
+      generate, screen, rememberSuperseded,
+    });
+    try {
+      const result = await run(world, { only: 'article' });
+      expect(result.ok).toBe(false);
+      expect(screen).toHaveBeenCalledTimes(1);
+      expect(generate).not.toHaveBeenCalled();
+      expect(rememberSuperseded).toHaveBeenCalledExactlyOnceWith([
+        { slug: 'chiusa', motivo: 'notizia superata: consultazione chiusa' },
+      ], '2026-12-17');
+    } finally {
+      fs.rmSync(world.dir, { recursive: true, force: true });
+    }
+  });
+
+  it('the live run has the model to ask', () => {
+    const { article } = createDeps({ day: '2026-12-16', outRoot: os.tmpdir(), root: os.tmpdir(), log: () => {} });
+    expect(article.screen).toBeTypeOf('function');
+  });
+
   it('reads, updates and prunes the versioned file in the injected root', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'explainer-superseded-'));
     const today = '2026-12-17';

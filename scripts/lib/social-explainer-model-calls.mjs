@@ -47,7 +47,8 @@ export function createModelCaller({ callLLM, codexModel, codexAllowed = () => tr
     state.startedAt ??= now();
     const left = limits.scriptTotalMs - (now() - state.startedAt);
     if (left <= 0) throw new ScriptTimeError(limits);
-    const reviewing = meta.purpose === 'verify';
+    const screening = meta.purpose === 'freshness';
+    const reviewing = screening || meta.purpose === 'verify';
     const common = {
       temperature: reviewing ? 0 : 0.3,
       maxTokens: reviewing ? 6000 : 3500,
@@ -57,7 +58,7 @@ export function createModelCaller({ callLLM, codexModel, codexAllowed = () => tr
     const describe = (ref, ms) => {
       const model = ref.model ?? 'modello sconosciuto';
       state.calls.push({ slug: meta.slug ?? null, round: meta.round ?? 0, purpose: meta.purpose ?? 'write', model, ms });
-      log(`🤖 ${meta.slug ?? ''} giro ${meta.round ?? 0}${reviewing ? ' (revisione del senso)' : meta.purpose === 'patch' ? ' (correzione di poche scene)' : ''}: ${model} (${Math.round(ms / 1000)} s)`);
+      log(`🤖 ${meta.slug ?? ''} giro ${meta.round ?? 0}${screening ? ' (attualità)' : reviewing ? ' (revisione del senso)' : meta.purpose === 'patch' ? ' (correzione di poche scene)' : ''}: ${model} (${Math.round(ms / 1000)} s)`);
     };
 
     // 1) Codex first, inside its per-call and total time

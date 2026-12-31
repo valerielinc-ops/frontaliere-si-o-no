@@ -92,7 +92,7 @@ GA4 ranking / job index / border-wait history
 
 | I want to change… | …I edit |
 |---|---|
-| Tone, hooks, rules of the article videos | `scripts/lib/social-explainer-article-prompt.md` (writer) and `social-explainer-meaning-prompt.md` (reviewer) |
+| Tone, hooks, rules of the article videos | `scripts/lib/social-explainer-article-prompt.md` (writer) and `social-explainer-meaning-prompt.md` (reviewer), `social-explainer-freshness-rules.md` (what is still current) |
 | Texts of the border and job videos (hooks, intros, outros, role wording) | `social-explainer-script-border.mjs`, `social-explainer-script-job.mjs`, `social-explainer-speech.mjs`, `social-explainer-border-hours.mjs` |
 | Scenes, themes, voice, expressiveness, durations, check thresholds | the kit: `scripts/social-video/**` and its single configuration `scripts/social-video/config/explainer.json` |
 | Which videos go out, when, with which caption and ledger fields | `social-explainer-run.mjs`, `social-explainer-publish.mjs`, the workflow |
