@@ -291,6 +291,7 @@ describe('the article of the day is chosen by visits, so its age is checked', ()
     }).catch((e) => e);
     expect(failure).toBeInstanceOf(ExplainerScriptError);
     expect(failure.message).toMatch(/nessun modello/);
+    expect(failure.rejected).toEqual([]); // a model that is down says nothing about the article
     expect(failure.superseded).toEqual([{ slug: 'alfa', motivo: failure.attempts[0].errors.at(-1) }]);
   });
 
