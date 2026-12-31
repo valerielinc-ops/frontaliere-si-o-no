@@ -165,8 +165,8 @@ describe('rehydrate-section-shards.sh — structural invariants (issue #4881 def
     expect(script).toContain('local zip_timeout="${REHYDRATE_ZIP_TIMEOUT:-150}"');
     expect(script.slice(cloneIdx - 30, cloneIdx)).toContain('timeout 300');
     // #7392: an expired artifact stays listed and would only fail on the zip.
-    expect(script).toContain('select(.expired == false)');
-    expect(script).toContain('startsWith($name + "-retry-")');
+    expect(script).toContain('select(.expired == false and (');
+    expect(script).toContain('startswith($name + "-retry-")');
     const liveCode = script.split('\n').filter((line) => !/^\s*#/.test(line)).join('\n');
     expect(liveCode).not.toContain('gh run download');
     expect(script).toMatch(/batch_download_ok=1[\s\S]*for attempt in 1 2; do/);

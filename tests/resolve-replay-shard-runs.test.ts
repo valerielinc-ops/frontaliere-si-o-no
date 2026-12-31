@@ -10,6 +10,7 @@ import { join, resolve } from 'node:path';
 // retain their locale-dist artifacts on the same publisher run.
 
 const SCRIPT = resolve('scripts/ci/resolve-replay-shard-runs.sh');
+const SCRIPT_TEXT = readFileSync(SCRIPT, 'utf8');
 const LOCAL_REVALIDATE = readFileSync(resolve('scripts/ci/revalidate-dist-locally.sh'), 'utf8');
 const SECTION_REHYDRATE = readFileSync(resolve('scripts/lib/rehydrate-section-shards.sh'), 'utf8');
 const REHYDRATE_PROVENANCE = readFileSync(resolve('scripts/lib/rehydrate-provenance.sh'), 'utf8');
@@ -125,7 +126,7 @@ describe('local dist revalidation artifact handoff', () => {
   });
 
   it('accepts only canonical or attempt-scoped retry shard batches in every replay selector', () => {
-    expect(SCRIPT).toContain('(-retry-[1-9][0-9]*)?');
+    expect(SCRIPT_TEXT).toContain('(-retry-[1-9][0-9]*)?');
     expect(LOCAL_REVALIDATE).toContain('grep -Exq "shard-batch-$batch-dist-$loc-$rid(-retry-[1-9][0-9]*)?"');
     expect(FULL_PUBLISHED_AUDIT).toContain('has_batch_name "$publisher_names" "$batch" "$locale" "$publisher_id"');
     expect(FULL_PUBLISHED_AUDIT).toContain('(-retry-[1-9][0-9]*)?');
