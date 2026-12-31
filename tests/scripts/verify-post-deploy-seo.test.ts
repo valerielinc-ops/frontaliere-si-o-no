@@ -1,7 +1,11 @@
-import { describe, expect, it } from 'vitest';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { afterEach, describe, expect, it } from 'vitest';
 import {
   classifyLiveJobCandidate,
   hasConfirmedExpiredJobArchive,
+  loadActiveJobSlugs,
   crawlIsAfterBuild,
   extractRichResultsIssues,
   isLikelyJobDetailUrl,
@@ -395,5 +399,123 @@ describe('post-deploy SEO verification', () => {
     expect(crawlIsAfterBuild('2026-10-27T00:59:59.000Z', build)).toBe(false);
     expect(crawlIsAfterBuild(null, build)).toBe(false);
     expect(crawlIsAfterBuild(null, null)).toBe(true);
+  });
+});
+
+// #15672: builds ship several times a day and Google reads a noindex page every
+// few days, so its latest crawl of a correct archive almost always predates them.
+describe('expired archive whose latest GSC crawl predates the live build', () => {
+  const DAY = 86_400_000;
+  const slug = 'magazziniere-ditta-di-prova-bellinzona';
+  const pageUrl = `https://frontaliereticino.ch/cerca-lavoro-ticino/${slug}/`;
+  const buildTimestamp = Date.now();
+  const closed = new Set(['altro-annuncio-aperto']);
+  const olderNoindexCrawl = {
+    canonical: pageUrl,
+    crawlTime: new Date(buildTimestamp - 3 * DAY).toISOString(),
+    indexingState: 'BLOCKED_BY_META_TAG',
+    pageFetchState: 'SUCCESSFUL',
+  };
+  const newerNoindexCrawl = {
+    ...olderNoindexCrawl,
+    crawlTime: new Date(buildTimestamp + DAY).toISOString(),
+  };
+  const breadcrumb = jsonLd({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [] });
+  const page = ({ robots = 'noindex,follow', archivePath = new URL(pageUrl).pathname, body = breadcrumb } = {}) =>
+    inspectLiveJobPostingHtml(
+      `<meta name=robots content="${robots}"><link rel=canonical href="${pageUrl}">`
+      + (archivePath
+        ? `<main data-expired-static-body=true data-expired-static-path="${archivePath}"><article class="ft-expired-page"></article></main>`
+        : '<main></main>')
+      + body,
+    );
+  const confirmed = (live: unknown, inspection: unknown = olderNoindexCrawl, activeSlugs: Set<string> | null = closed) =>
+    hasConfirmedExpiredJobArchive(pageUrl, live as never, inspection as never, buildTimestamp, activeSlugs as never);
+
+  it('accepts it when the live page is still that archive and the data says the job is closed', () => {
+    expect(classifyLiveJobCandidate(pageUrl, page(), new Map()))
+      .toMatchObject({ issue: 'missing-jobposting', inspectArchive: true });
+    expect(confirmed(page())).toBe(true);
+  });
+
+  it('keeps an active live page without JobPosting red', () => {
+    const live = page({ robots: 'index,follow', archivePath: '' });
+
+    expect(classifyLiveJobCandidate(pageUrl, live, new Map()))
+      .toMatchObject({ issue: 'missing-jobposting', inspectArchive: false, skipped: false });
+    expect(confirmed(live)).toBe(false);
+    // Archive body, but indexable: not the page Google was told to drop.
+    expect(confirmed(page({ robots: 'index,follow' }))).toBe(false);
+  });
+
+  it('does not excuse an active live page that Google still sees as noindex', () => {
+    const live = page({ robots: 'index,follow', archivePath: '', body: jsonLd(completeJobPosting) });
+
+    expect(live.isJobPage).toBe(true);
+    expect(confirmed(live)).toBe(false);
+    expect(confirmed(live, olderNoindexCrawl, new Set([slug]))).toBe(false);
+  });
+
+  it('does not confirm an archive from a live page that does not answer', () => {
+    expect(confirmed({ error: 'http-503' })).toBe(false);
+    expect(confirmed({ error: 'timeout' })).toBe(false);
+    expect(confirmed(undefined)).toBe(false);
+  });
+
+  it('keeps the archive of a job that the data says is active red, whatever the crawl date', () => {
+    expect(confirmed(page(), olderNoindexCrawl, new Set([slug]))).toBe(false);
+    expect(confirmed(page(), newerNoindexCrawl, new Set([slug]))).toBe(false);
+    expect(confirmed(page(), newerNoindexCrawl, closed)).toBe(true);
+  });
+
+  it('falls back to a crawl of the live build when the data cannot answer', () => {
+    for (const noAnswer of [null, new Set<string>()]) {
+      expect(confirmed(page(), olderNoindexCrawl, noAnswer)).toBe(false);
+      expect(confirmed(page(), newerNoindexCrawl, noAnswer)).toBe(true);
+    }
+  });
+
+  it('still needs Google to have read this exact page and its noindex tag', () => {
+    expect(confirmed(page(), { ...olderNoindexCrawl, indexingState: 'INDEXING_ALLOWED' })).toBe(false);
+    expect(confirmed(page(), { ...olderNoindexCrawl, pageFetchState: 'SOFT_404' })).toBe(false);
+    expect(confirmed(page(), { ...olderNoindexCrawl, canonical: 'https://frontaliereticino.ch/' })).toBe(false);
+    expect(confirmed(page(), { ...olderNoindexCrawl, crawlTime: null })).toBe(false);
+    expect(confirmed(page(), { error: 'quota' })).toBe(false);
+    expect(confirmed(page({ archivePath: '/cerca-lavoro-ticino/altro/' }))).toBe(false);
+  });
+});
+
+describe('active job addresses read from the dataset', () => {
+  let dir = '';
+  const dataset = (content: string) => {
+    dir ||= mkdtempSync(path.join(tmpdir(), 'active-job-slugs-'));
+    const file = path.join(dir, 'jobs.json');
+    writeFileSync(file, content);
+    return file;
+  };
+  afterEach(() => {
+    if (dir) rmSync(dir, { recursive: true, force: true });
+    dir = '';
+  });
+
+  it('collects current and previous slugs in every locale', () => {
+    const slugs = loadActiveJobSlugs(dataset(JSON.stringify([
+      {
+        slug: 'cuoco-prova',
+        slugByLocale: { it: 'cuoco-prova', de: 'koch-probe' },
+        previousSlugs: ['cuoco-vecchio'],
+        previousSlugsByLocale: { fr: ['cuisinier-ancien'], en: [] },
+      },
+      { slug: 'cameriera-prova', previousSlugs: null },
+    ])));
+
+    expect([...(slugs ?? [])].sort())
+      .toEqual(['cameriera-prova', 'cuisinier-ancien', 'cuoco-prova', 'cuoco-vecchio', 'koch-probe']);
+  });
+
+  it('gives no answer instead of "closed" when the dataset is missing, empty or cut', () => {
+    expect(loadActiveJobSlugs(dataset('[]'))).toBeNull();
+    expect(loadActiveJobSlugs(dataset('[{"slug":"cuoco-prova"},{"slug":"camer'))).toBeNull();
+    expect(loadActiveJobSlugs(path.join(dir, 'assente.json'))).toBeNull();
   });
 });
