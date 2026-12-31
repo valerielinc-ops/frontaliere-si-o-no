@@ -1083,6 +1083,61 @@ describe('issue #6759 reconciliation', () => {
     }
   });
 
+  describe('a canonical archive whose own rows already share an unresolved route', () => {
+    const sharedAlias = 'shared-alias-of-two-rows-without-canton';
+    const daysAgo = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
+    const row = (slug: string, source: string, days: number) => ({
+      company: 'SOH',
+      companyKey: 'soh-solothurner-spitaeler',
+      slug,
+      title: slug,
+      expiredAt: daysAgo(days),
+      slugByLocale: { it: slug },
+      previousSlugs: [],
+      previousSlugsByLocale: { en: [sharedAlias] },
+      sourceIdentity: `url:https://jobs.so-h.ch/offene-stellen/${source}`,
+    });
+    const withArchive = (rows: object[], check: (file: string, runApply: () => unknown) => void) => {
+      const root = mkdtempSync(join(tmpdir(), 'soh-already-reconciled-'));
+      const activeDir = join(root, 'active');
+      const expiredDir = join(root, 'expired');
+      mkdirSync(activeDir, { recursive: true });
+      mkdirSync(expiredDir, { recursive: true });
+      const file = join(expiredDir, 'soh-solothurner-spitaeler.json');
+      writeFileSync(file, JSON.stringify(rows));
+      try {
+        check(file, () => run({ apply: true, slicesDir: activeDir, expiredSlicesDir: expiredDir }));
+      } finally {
+        rmSync(root, { recursive: true, force: true });
+      }
+    };
+
+    it('does not stop the run when the retired slice is gone and the merge writes nothing', () => {
+      withArchive([row('first-row', 'a', 3), row('second-row', 'b', 4)], (file, runApply) => {
+        const before = readFileSync(file, 'utf8');
+        const report = runApply() as Array<{ retired?: string; archive?: { skipped?: string } }>;
+
+        expect(report.find((item) => item.retired === 'solothurner-spitaeler')?.archive?.skipped)
+          .toContain('already absent');
+        // The later retirements are reached too.
+        expect(report.filter((item) => item.retired)).toHaveLength(RETIREMENTS.length);
+        expect(readFileSync(file, 'utf8')).toBe(before);
+      });
+    });
+
+    it('still refuses to write that archive when a repair would rewrite it', () => {
+      const unparsableDate = { ...row('second-row', 'b', 4), expiredAt: 'not-a-date' };
+      withArchive([row('first-row', 'a', 3), unparsableDate], (file, runApply) => {
+        const before = readFileSync(file, 'utf8');
+
+        expect(runApply).toThrow(
+          `archive merge: route unresolved:${JSON.stringify(['en', sharedAlias])} is owned by more than one job`,
+        );
+        expect(readFileSync(file, 'utf8')).toBe(before);
+      });
+    });
+  });
+
   it('merges expired aliases by locale route without losing soft landings', () => {
     const canonical = job('canonical', '1', 'canonical-current');
     canonical.previousSlugs = [];
