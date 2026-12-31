@@ -7,6 +7,11 @@
  * that exact comment releases it, and an expiry makes a crashed run recoverable.
  * The parser is deliberately strict.  A ledger that cannot be read or parsed
  * is not an empty ledger; callers must stop before starting a provider.
+ *
+ * GitHub refuses new comments past 2500 per thread, and a crashed run or a
+ * reservation reused by another run never deletes its own comment. Acquisition
+ * therefore first removes a bounded batch of dead markers when the ledger that
+ * this process just read is over QUOTA_FLOOR_CLEANUP_THRESHOLD.
  */
 import { execFileSync } from 'node:child_process';
 
@@ -15,6 +20,14 @@ import { execFileSync } from 'node:child_process';
 
 export const QUOTA_FLOOR_LEDGER_ISSUE = '12604';
 export const QUOTA_FLOOR_LEASE_TTL_SEC = 6 * 60 * 60;
+// The identity that writes the reservations. Markers from anyone else stay.
+export const QUOTA_FLOOR_LEDGER_AUTHOR = 'frontaliere-automation[bot]';
+export const QUOTA_FLOOR_CLEANUP_THRESHOLD = 1_500;
+export const QUOTA_FLOOR_CLEANUP_MAX_DELETES = 100;
+// The drainer job lasts at most 6 minutes, setup included.
+export const QUOTA_FLOOR_CLEANUP_MAX_MS = 45_000;
+// Clock-skew margin: a lease that expired a moment ago is still kept.
+export const QUOTA_FLOOR_CLEANUP_GRACE_SEC = 60 * 60;
 export const QUOTA_FLOOR_LEASE_KINDS = Object.freeze(['repair', 'issue-fix']);
 
 const LEASE_PREFIX = '<!-- QUOTA_FLOOR_LEASE';
@@ -45,6 +58,14 @@ function flattenComments(raw) {
     ? comments
     : null;
 }
+
+/**
+ * Ledgers over the threshold, as read by this process, waiting for the cleanup
+ * that precedes the next acquisition. The outcome replaces the snapshot, so a
+ * process runs one batch at most and a failed cleanup keeps blocking it.
+ * @type {Map<string, {comments?: any[], nowSec?: number, result?: any}>}
+ */
+const pendingCleanups = new Map();
 
 /** @param {string[]} args */
 function defaultRunJson(args) {
@@ -132,6 +153,7 @@ export function parseQuotaFloorLedger(raw, { nowSec = Math.floor(Date.now() / 10
   }
 
   const released = new Set();
+  const releases = [];
   const byOwner = new Map();
   let malformed = false;
   for (const comment of comments) {
@@ -166,6 +188,7 @@ export function parseQuotaFloorLedger(raw, { nowSec = Math.floor(Date.now() / 10
       }
       const owner = match[1];
       released.add(owner);
+      releases.push({ owner, commentId: comment.id ?? null });
       const current = byOwner.get(owner);
       if (current) current.released = true;
     }
@@ -179,6 +202,7 @@ export function parseQuotaFloorLedger(raw, { nowSec = Math.floor(Date.now() / 10
   return {
     ok: true,
     leases,
+    releases,
     activeLeases,
     activeCounts: {
       repair: activeLeases.filter((lease) => lease.kind === 'repair').length,
@@ -188,15 +212,41 @@ export function parseQuotaFloorLedger(raw, { nowSec = Math.floor(Date.now() / 10
 }
 
 /**
+ * Read every comment. A concurrent cleanup deletes old comments and shifts the
+ * later pages back, so a multi-page read can skip a recent one. Reading the
+ * recent window again closes that gap: cleanup never deletes expired leases
+ * that are young enough to be in it.
+ * @param {{repo: string, ledgerIssue: string, nowSec: number, runJson: QuotaFloorJsonReader}} options
+ */
+function readLedgerComments({ repo, ledgerIssue, nowSec, runJson }) {
+  const args = quotaFloorLedgerArgs({ repo, ledgerIssue });
+  const raw = runJson(args);
+  const comments = flattenComments(raw);
+  if (!comments || raw.filter(Array.isArray).length < 2) return comments;
+
+  const since = new Date((nowSec - QUOTA_FLOOR_LEASE_TTL_SEC - QUOTA_FLOOR_CLEANUP_GRACE_SEC) * 1000).toISOString();
+  const recent = flattenComments(runJson(args.map((arg, index) =>
+    (index === 1 ? `${arg}?per_page=100&since=${since}` : arg))));
+  if (!recent) return null;
+  const seen = new Set(comments.map((comment) => comment.id));
+  return [...comments, ...recent.filter((comment) => !seen.has(comment.id))];
+}
+
+/**
  * @param {{repo?: string, ledgerIssue?: string, nowSec?: number, runJson?: QuotaFloorJsonReader}} [options]
  */
-export function readQuotaFloorLedger({ repo, ledgerIssue = QUOTA_FLOOR_LEDGER_ISSUE, nowSec, runJson = defaultRunJson } = {}) {
+export function readQuotaFloorLedger({ repo, ledgerIssue = QUOTA_FLOOR_LEDGER_ISSUE, nowSec = Math.floor(Date.now() / 1000), runJson = defaultRunJson } = {}) {
   if (!repo) return { ok: false, reason: 'quota floor repository missing', leases: [], activeLeases: [] };
   try {
-    return {
-      ...parseQuotaFloorLedger(runJson(quotaFloorLedgerArgs({ repo, ledgerIssue })), { nowSec }),
-      ledgerIssue: String(ledgerIssue),
-    };
+    const comments = readLedgerComments({ repo, ledgerIssue, nowSec, runJson });
+    const ledger = parseQuotaFloorLedger(comments, { nowSec });
+    const key = `${repo}#${ledgerIssue}`;
+    if (ledger.ok && comments && comments.length > QUOTA_FLOOR_CLEANUP_THRESHOLD) {
+      pendingCleanups.set(key, { comments, nowSec });
+    } else {
+      pendingCleanups.delete(key);
+    }
+    return { ...ledger, ledgerIssue: String(ledgerIssue) };
   } catch (error) {
     return {
       ok: false,
@@ -242,10 +292,94 @@ export function quotaFloorLeaseDecision(ledger, { kind, subject, fairnessHold = 
 }
 
 /**
+ * Dead markers of this ledger, oldest first: leases expired past the grace
+ * period or released, and releases whose lease is gone. A release stays while
+ * its lease is listed, because removing it first would reactivate the lease.
+ * @param {any} raw
+ * @param {{nowSec?: number}} [options]
+ * @returns {number[] | null} comment ids, or null when the ledger is unreadable
+ */
+export function quotaFloorCleanupCandidates(raw, { nowSec = Math.floor(Date.now() / 1000) } = {}) {
+  const ledger = parseQuotaFloorLedger(raw, { nowSec });
+  if (!ledger.ok) return null;
+  const own = new Set(flattenComments(raw)
+    .filter((comment) => comment.user?.type === 'Bot' && comment.user.login === QUOTA_FLOOR_LEDGER_AUTHOR)
+    .map((comment) => comment.id));
+  const leaseOwners = new Set(ledger.leases.map((lease) => lease.owner));
+  return [
+    ...ledger.leases.filter((lease) =>
+      lease.released || lease.expiresAt + QUOTA_FLOOR_CLEANUP_GRACE_SEC <= nowSec),
+    ...ledger.releases.filter((release) => !leaseOwners.has(release.owner)),
+  ]
+    .map((marker) => marker.commentId)
+    .filter((id) => Number.isSafeInteger(id) && id > 0 && own.has(id))
+    .sort((a, b) => a - b);
+}
+
+/**
+ * Delete one bounded batch of dead markers. Running out of time or candidates
+ * is a normal end; any refusal other than "already deleted" is a failure.
+ * @param {{repo?: string, comments?: any, nowSec?: number, maxDeletes?: number, maxMs?: number, clockMs?: () => number, runCommand?: QuotaFloorCommand}} [options]
+ */
+export function cleanupQuotaFloorLedger({
+  repo,
+  comments,
+  nowSec,
+  maxDeletes = QUOTA_FLOOR_CLEANUP_MAX_DELETES,
+  maxMs = QUOTA_FLOOR_CLEANUP_MAX_MS,
+  clockMs = Date.now,
+  runCommand = defaultRunCommand,
+} = {}) {
+  let deleted = 0;
+  let alreadyGone = 0;
+  try {
+    const candidates = quotaFloorCleanupCandidates(comments, { nowSec });
+    if (!candidates) throw new Error('ledger malformed');
+    const deadline = clockMs() + maxMs;
+    for (const id of candidates.slice(0, maxDeletes)) {
+      if (clockMs() >= deadline) break;
+      try {
+        runCommand(['api', '--method', 'DELETE', `repos/${token(repo, 'repo')}/issues/comments/${id}`]);
+        deleted += 1;
+      } catch (error) {
+        if (!/\bHTTP 404\b/.test(error?.message || String(error))) throw error;
+        alreadyGone += 1;
+      }
+    }
+    return { ok: true, deleted, alreadyGone, remaining: candidates.length - deleted - alreadyGone };
+  } catch (error) {
+    return {
+      ok: false,
+      deleted,
+      alreadyGone,
+      reason: `quota floor ledger cleanup failed: ${error?.message || String(error)}`,
+    };
+  }
+}
+
+/** @param {{repo?: string, ledgerIssue: string, runCommand: QuotaFloorCommand}} options */
+function runPendingCleanup({ repo, ledgerIssue, runCommand }) {
+  const pending = pendingCleanups.get(`${repo}#${ledgerIssue}`);
+  if (!pending) return { ok: true };
+  if (!pending.result) {
+    const { comments, nowSec } = pending;
+    const result = cleanupQuotaFloorLedger({ repo, comments, nowSec, runCommand });
+    pendingCleanups.set(`${repo}#${ledgerIssue}`, { result });
+    console.log(result.ok
+      ? `quota floor ledger cleanup: ${comments.length} comments read, ${result.deleted} deleted, ${result.alreadyGone} already gone, ${result.remaining} dead markers left.`
+      : `::warning::${String(result.reason).replace(/[\r\n]+/gu, ' ')} (${result.deleted} deleted before the error).`);
+    return result;
+  }
+  return pending.result;
+}
+
+/**
  * @param {{repo?: string, ledgerIssue?: string, kind?: string, subject?: string, owner?: string, expiresAt?: number, runCommand?: QuotaFloorCommand}} [options]
  */
 export function acquireQuotaFloorLease({ repo, ledgerIssue = QUOTA_FLOOR_LEDGER_ISSUE, kind, subject, owner, expiresAt, runCommand = defaultRunCommand } = {}) {
   const marker = quotaFloorLeaseMarker({ kind, subject, owner, expiresAt });
+  const cleanup = runPendingCleanup({ repo, ledgerIssue, runCommand });
+  if (!cleanup.ok) return { ok: false, reason: `quota floor lease acquisition failed: ${cleanup.reason}` };
   try {
     const raw = runCommand(quotaFloorCommentArgs({ repo, ledgerIssue, body: marker }));
     const response = typeof raw === 'string' ? JSON.parse(raw) : raw;
