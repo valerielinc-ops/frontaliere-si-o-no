@@ -97,12 +97,12 @@ export const TICINO_FESTIVAL_LANDINGS: readonly TicinoFestivalLanding[] = [
     },
   },
   {
-    source: 'https://www.ticino.ch/it/evento/festa-delle-castagne-ascona/826211f0-276c-41a5-931c-035d9c8ed892',
+    source: 'https://www.ticino.ch/it/evento/castagnate-al-lago-maggiore/a7fab0b5-0986-4d20-a6a5-f0b7b86acd50',
     confirmedDates: {
-      it: 'Ascona: 16 ottobre 2027. Le date delle altre castagnate non sono ancora note.',
-      de: 'Ascona: 16. Oktober 2027. Die Termine der anderen Kastanienfeste stehen noch aus.',
-      fr: 'Ascona : 16 octobre 2027. Les dates des autres fêtes restent à annoncer.',
-      en: 'Ascona: 16 October 2027. Dates for the other chestnut festivals are still to be announced.',
+      it: 'Ascona: Sagra d’autunno il 9 ottobre 2027 e Festa delle castagne il 16 ottobre 2027. Le date delle altre castagnate ticinesi non sono ancora note.',
+      de: 'Ascona: Herbstfest am 9. Oktober 2027 und Kastanienfest am 16. Oktober 2027. Die Termine der anderen Kastanienfeste im Tessin stehen noch aus.',
+      fr: 'Ascona : Sagra d’autunno le 9 octobre 2027 et fête de la châtaigne le 16 octobre 2027. Les dates des autres fêtes de la châtaigne au Tessin restent à annoncer.',
+      en: 'Ascona: Sagra d’autunno on 9 October 2027 and Chestnut Festival on 16 October 2027. Dates for the other chestnut festivals in Ticino are still to be announced.',
     },
     copy: {
       it: {

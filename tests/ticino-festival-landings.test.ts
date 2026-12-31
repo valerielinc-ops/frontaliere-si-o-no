@@ -58,7 +58,7 @@ describe('permanent Ticino festival guides', () => {
       }
     }
     expect(TICINO_FESTIVAL_LANDINGS.flatMap((festival) => festival.confirmedDates?.it ?? [])).toEqual([
-      'Ascona: 16 ottobre 2027. Le date delle altre castagnate non sono ancora note.',
+      'Ascona: Sagra d’autunno il 9 ottobre 2027 e Festa delle castagne il 16 ottobre 2027. Le date delle altre castagnate ticinesi non sono ancora note.',
       '80ª edizione: dal 4 al 14 agosto 2027.',
     ]);
   });
