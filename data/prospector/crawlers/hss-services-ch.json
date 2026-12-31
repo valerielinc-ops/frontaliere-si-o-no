@@ -1,0 +1,24 @@
+{
+  "companyKey": "hss-services-ch",
+  "companyName": "HSS Services AG",
+  "companyHost": "hss-services.ch",
+  "verifiedEmployerDomain": "hss-services.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.hss-services.ch/jobs/stelleninserate"
+  ],
+  "detailTemplate": "/jobs/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Arbeiten in der Siloah",
+    "Bildung in der Siloah"
+  ],
+  "canton": "BE",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-31T14:01:26.034Z",
+  "candidateKey": "hss-services@englisberg"
+}

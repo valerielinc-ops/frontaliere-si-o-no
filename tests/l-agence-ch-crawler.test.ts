@@ -1,73 +1,52 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import {
-  RIRI_KEY,
-  RIRI_COMPANY_NAME,
-  fetchAllRiriJobs,
-  isRiriJob,
+  L_AGENCE_CH_KEY,
+  L_AGENCE_CH_COMPANY_NAME,
+  isLAgenceChJob,
   isTrustedDomain,
-} from '../scripts/lib/riri-job-parser.mjs';
+} from '../scripts/lib/l-agence-ch-job-parser.mjs';
 import { slugify } from '../scripts/lib/crawler-template.mjs';
 
-describe('Riri Group crawler parser', () => {
+describe('L-Agence SA crawler parser', () => {
   // ── Constants ──
   it('exports valid company key and name', () => {
-    expect(RIRI_KEY).toBe('riri');
-    expect(RIRI_COMPANY_NAME).toBe('Riri Group');
-  });
-
-  it('fails closed before requesting the robots-disallowed feed and emits a typed receipt', async () => {
-    const networkFetch = vi.fn();
-    vi.stubGlobal('fetch', networkFetch);
-    try {
-      await expect(fetchAllRiriJobs()).rejects.toMatchObject({
-        fetchOutcome: 'robots_disallowed',
-        specFetchReceipt: {
-          specKey: 'riri',
-          pages: 0,
-          httpStatuses: [],
-          listingTerminalStatus: null,
-          fetchOutcome: 'robots_disallowed',
-        },
-      });
-      expect(networkFetch).not.toHaveBeenCalled();
-    } finally {
-      vi.unstubAllGlobals();
-    }
+    expect(L_AGENCE_CH_KEY).toBe('l-agence-ch');
+    expect(L_AGENCE_CH_COMPANY_NAME).toBe('L-Agence SA');
   });
 
   // ── isCompanyJob ──
-  describe('isRiriJob', () => {
+  describe('isLAgenceChJob', () => {
     it('matches by companyKey', () => {
-      expect(isRiriJob({ companyKey: 'riri' })).toBe(true);
+      expect(isLAgenceChJob({ companyKey: 'l-agence-ch' })).toBe(true);
     });
 
     it('matches by company name', () => {
-      expect(isRiriJob({ company: 'Riri Group' })).toBe(true);
+      expect(isLAgenceChJob({ company: 'L-Agence SA' })).toBe(true);
     });
 
     it('matches by URL domain', () => {
-      expect(isRiriJob({ url: 'https://rfriri.com/jobs/123' })).toBe(true);
+      expect(isLAgenceChJob({ url: 'https://l-agence.ch/jobs/123' })).toBe(true);
     });
 
     it('rejects unrelated jobs', () => {
-      expect(isRiriJob({ companyKey: 'other-company', company: 'Other', url: 'https://other.com/jobs' })).toBe(false);
+      expect(isLAgenceChJob({ companyKey: 'other-company', company: 'Other', url: 'https://other.com/jobs' })).toBe(false);
     });
 
     it('handles null/undefined gracefully', () => {
-      expect(isRiriJob(null)).toBe(false);
-      expect(isRiriJob(undefined)).toBe(false);
-      expect(isRiriJob({})).toBe(false);
+      expect(isLAgenceChJob(null)).toBe(false);
+      expect(isLAgenceChJob(undefined)).toBe(false);
+      expect(isLAgenceChJob({})).toBe(false);
     });
   });
 
   // ── isTrustedDomain ──
   describe('isTrustedDomain', () => {
     it('trusts primary domain', () => {
-      expect(isTrustedDomain('https://riri.com/careers/job-123')).toBe(true);
+      expect(isTrustedDomain('https://l-agence.ch/careers/job-123')).toBe(true);
     });
 
     it('trusts subdomains', () => {
-      expect(isTrustedDomain('https://careers.oerlikon.com/job/456')).toBe(true);
+      expect(isTrustedDomain('https://careers.l-agence.ch/job/456')).toBe(true);
     });
 
     it('rejects other domains', () => {
@@ -92,7 +71,7 @@ describe('Riri Group crawler parser', () => {
     });
 
     it('builds slug with company suffix inline', () => {
-      expect(slugify('Developer riri ch')).toBe('developer-riri-ch');
+      expect(slugify('Developer l-agence-ch ch')).toBe('developer-l-agence-ch-ch');
     });
 
     it('respects max length', () => {
@@ -105,20 +84,20 @@ describe('Riri Group crawler parser', () => {
   describe('job shape', () => {
     // A minimal valid job for reference
     const validJob = {
-      id: 'riri-abc123',
-      slug: 'test-position-riri-ch',
-      slugByLocale: { it: 'test-position-riri-ch' },
-      company: 'Riri Group',
-      companyKey: 'riri',
+      id: 'l-agence-ch-abc123',
+      slug: 'test-position-l-agence-ch-ch',
+      slugByLocale: { fr: 'test-position-l-agence-ch-ch' },
+      company: 'L-Agence SA',
+      companyKey: 'l-agence-ch',
       title: 'Test Position',
-      titleByLocale: { it: 'Test Position' },
+      titleByLocale: { fr: 'Test Position' },
       description: 'A test job description for validation.',
-      descriptionByLocale: { it: 'A test job description for validation.' },
+      descriptionByLocale: { fr: 'A test job description for validation.' },
       location: 'Lugano',
       canton: 'TI',
-      url: 'https://rfriri.com/jobs/test',
-      source: 'Riri Group Dedicated Parser',
-      sourceLang: 'it',
+      url: 'https://l-agence.ch/jobs/test',
+      source: 'L-Agence SA Dedicated Parser',
+      sourceLang: 'fr',
       crawledAt: new Date().toISOString(),
     };
 
@@ -140,7 +119,7 @@ describe('Riri Group crawler parser', () => {
     });
 
     it('id starts with company key', () => {
-      expect(validJob.id).toMatch(/^riri-/);
+      expect(validJob.id).toMatch(/^l-agence-ch-/);
     });
 
     it('slug is URL-safe', () => {

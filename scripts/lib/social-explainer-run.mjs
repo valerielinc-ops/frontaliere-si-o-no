@@ -114,12 +114,17 @@ async function scriptForArticle({ deps, day, todayIso, now, log }) {
   if (!candidates?.length) throw new Error(`nessun dato GA4 per ${day}: nessun articolo candidato`);
   const recent = usedSources(deps, 'article', now, day);
   for (const slug of (await deps.article.superseded?.(todayIso)) ?? []) recent.add(slug);
-  const remember = async (list) => {
-    if (list?.length) await deps.article.rememberSuperseded?.(list, todayIso);
+  // An article whose script was rejected goes behind the ones not tried yet. The passes of 24, 26 and 28 December asked
+  // for the same three articles five to seven times each, and every one of them ended without a video.
+  const rejected = new Set((await deps.article.rejected?.(todayIso)) ?? []);
+  const ranked = [...candidates.filter((c) => !rejected.has(c.slug)), ...candidates.filter((c) => rejected.has(c.slug))];
+  const remember = async (outcome) => {
+    if (outcome.superseded?.length) await deps.article.rememberSuperseded?.(outcome.superseded, todayIso);
+    if (outcome.rejected?.length) await deps.article.rememberRejected?.(outcome.rejected, todayIso);
   };
   const profile = isLongCutDay(deps.env, todayIso) ? 'long' : 'standard';
   const result = await buildArticleScript({
-    candidates,
+    candidates: ranked,
     recent,
     day,
     // the run date: the writer and the reviewer are told it, and a past deadline told as current stops the article
@@ -135,10 +140,10 @@ async function scriptForArticle({ deps, day, todayIso, now, log }) {
     maxModelCalls: deps.article.maxModelCalls,
     log,
   }).catch(async (error) => {
-    await remember(error.superseded);
+    await remember(error);
     throw error;
   });
-  await remember(result.superseded);
+  await remember(result);
   const pick = result.pick;
   return {
     script: result.script,

@@ -1349,7 +1349,7 @@ const enCore: Record<string, string> = {
  'jobBoard.assisted.paymentTitle': 'Complete payment',
  'jobBoard.assisted.paymentResumeError': 'We could not resume the payment. Please try again shortly.',
  'jobBoard.assisted.paymentProcessing': 'Your payment is being verified. Wait a moment and refresh the page.',
- 'jobBoard.assisted.paymentJobUnavailable': 'This listing is no longer available. No new payment was started.',
+ 'jobBoard.assisted.paymentJobUnavailable': 'The employer has just closed this listing: we have not charged you anything.',
  'jobBoard.assisted.paymentFailed': 'Payment was not confirmed. Do not upload data; try again from the listing link.',
  'jobBoard.assisted.checkoutError': 'We could not start the payment. Please try again shortly.',
  'jobBoard.spontaneous.badge': 'Spontaneous application',

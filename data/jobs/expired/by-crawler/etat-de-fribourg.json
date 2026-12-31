@@ -9644,12 +9644,11 @@
       "it": "fuochi-d-artificio-etat-de-fribourg-estavayer-le-lac",
       "en": "bailiff-etat-de-fribourg-estavayer-le-lac",
       "de": "feuerwerk-etat-de-fribourg-estavayer-le-lac",
-      "fr": "huissier-ere-etat-de-fribourg-ch"
+      "fr": "huissier-ere-etat-de-fribourg-ch-b7d64c71"
     },
     "sector": "Amministrazione Pubblica",
     "expiredAt": "2026-11-15T09:37:24.284Z",
     "previousSlugs": [
-      "huissier-ere-etat-de-fribourg-ch",
       "ufficiale-giudiziario-etat-de-fribourg-fribourg-75ccb9b4",
       "fireworks-etat-de-fribourg-fribourg",
       "fireworks-etat-de-fribourg-fribourg-d6dbd415",
@@ -9658,35 +9657,39 @@
       "husband-era-etat-de-fribourg-fribourg",
       "husband-era-etat-de-fribourg-fribourg-714f03a2",
       "ehegattenzeit-etat-de-fribourg-fribourg",
-      "ehegattenzeit-etat-de-fribourg-fribourg-bfb42685"
+      "ehegattenzeit-etat-de-fribourg-fribourg-bfb42685",
+      "huissier-ere-etat-de-fribourg-ch"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "huissier-ere-etat-de-fribourg-ch",
+        "huissier-ere-etat-de-fribourg-ch-b7d64c71",
         "ufficiale-giudiziario-etat-de-fribourg-fribourg-75ccb9b4",
         "fireworks-etat-de-fribourg-fribourg-d6dbd415",
         "feuerwerk-etat-de-fribourg-fribourg-01a0fd2d",
         "husband-era-etat-de-fribourg-fribourg-714f03a2",
-        "ehegattenzeit-etat-de-fribourg-fribourg-bfb42685"
+        "ehegattenzeit-etat-de-fribourg-fribourg-bfb42685",
+        "huissier-ere-etat-de-fribourg-ch"
       ],
       "en": [
-        "huissier-ere-etat-de-fribourg-ch",
+        "huissier-ere-etat-de-fribourg-ch-b7d64c71",
         "fireworks-etat-de-fribourg-fribourg-d6dbd415",
         "husband-era-etat-de-fribourg-fribourg-714f03a2",
         "ufficiale-giudiziario-etat-de-fribourg-fribourg",
         "fireworks-etat-de-fribourg-fribourg",
         "feuerwerk-etat-de-fribourg-fribourg-01a0fd2d",
         "husband-era-etat-de-fribourg-fribourg",
-        "ehegattenzeit-etat-de-fribourg-fribourg-bfb42685"
+        "ehegattenzeit-etat-de-fribourg-fribourg-bfb42685",
+        "huissier-ere-etat-de-fribourg-ch"
       ],
       "de": [
-        "huissier-ere-etat-de-fribourg-ch",
+        "huissier-ere-etat-de-fribourg-ch-b7d64c71",
         "feuerwerk-etat-de-fribourg-fribourg-01a0fd2d",
         "ehegattenzeit-etat-de-fribourg-fribourg-bfb42685",
         "ufficiale-giudiziario-etat-de-fribourg-fribourg",
         "fireworks-etat-de-fribourg-fribourg-d6dbd415",
         "husband-era-etat-de-fribourg-fribourg-714f03a2",
-        "ehegattenzeit-etat-de-fribourg-fribourg"
+        "ehegattenzeit-etat-de-fribourg-fribourg",
+        "huissier-ere-etat-de-fribourg-ch"
       ],
       "fr": [
         "ufficiale-giudiziario-etat-de-fribourg-fribourg",
@@ -9719,38 +9722,39 @@
     "canton": "FR",
     "previousSlugCantonByLocale": {
       "it": {
-        "huissier-ere-etat-de-fribourg-ch": "FR",
         "husband-era-etat-de-fribourg-fribourg-714f03a2": "FR",
         "ehegattenzeit-etat-de-fribourg-fribourg-bfb42685": "FR",
         "ufficiale-giudiziario-etat-de-fribourg-fribourg-75ccb9b4": "FR",
         "fireworks-etat-de-fribourg-fribourg-d6dbd415": "FR",
-        "feuerwerk-etat-de-fribourg-fribourg-01a0fd2d": "FR"
+        "feuerwerk-etat-de-fribourg-fribourg-01a0fd2d": "FR",
+        "huissier-ere-etat-de-fribourg-ch-b7d64c71": "FR"
       },
       "en": {
-        "huissier-ere-etat-de-fribourg-ch": "FR",
         "husband-era-etat-de-fribourg-fribourg-714f03a2": "FR",
         "ehegattenzeit-etat-de-fribourg-fribourg-bfb42685": "FR",
         "fireworks-etat-de-fribourg-fribourg-d6dbd415": "FR",
         "ufficiale-giudiziario-etat-de-fribourg-fribourg": "FR",
         "fireworks-etat-de-fribourg-fribourg": "FR",
         "feuerwerk-etat-de-fribourg-fribourg-01a0fd2d": "FR",
-        "husband-era-etat-de-fribourg-fribourg": "FR"
+        "husband-era-etat-de-fribourg-fribourg": "FR",
+        "huissier-ere-etat-de-fribourg-ch-b7d64c71": "FR"
       },
       "de": {
-        "huissier-ere-etat-de-fribourg-ch": "FR",
         "husband-era-etat-de-fribourg-fribourg-714f03a2": "FR",
         "ehegattenzeit-etat-de-fribourg-fribourg-bfb42685": "FR",
         "feuerwerk-etat-de-fribourg-fribourg-01a0fd2d": "FR",
         "ufficiale-giudiziario-etat-de-fribourg-fribourg": "FR",
         "fireworks-etat-de-fribourg-fribourg-d6dbd415": "FR",
-        "ehegattenzeit-etat-de-fribourg-fribourg": "FR"
+        "ehegattenzeit-etat-de-fribourg-fribourg": "FR",
+        "huissier-ere-etat-de-fribourg-ch-b7d64c71": "FR"
       },
       "fr": {
         "husband-era-etat-de-fribourg-fribourg-714f03a2": "FR",
         "ehegattenzeit-etat-de-fribourg-fribourg-bfb42685": "FR",
         "ufficiale-giudiziario-etat-de-fribourg-fribourg": "FR",
         "fireworks-etat-de-fribourg-fribourg-d6dbd415": "FR",
-        "feuerwerk-etat-de-fribourg-fribourg-01a0fd2d": "FR"
+        "feuerwerk-etat-de-fribourg-fribourg-01a0fd2d": "FR",
+        "huissier-ere-etat-de-fribourg-ch-b7d64c71": "FR"
       }
     }
   },
@@ -49449,26 +49453,29 @@
       "greffier-ere-civil-de-1ere-instance-etat-de-fribourg",
       "registrar-der-ersten-instanz-etat-de-fribourg-fribourg",
       "greffier-ere-de-premiere-instance-etat-de-fribourg-ch",
-      "greffier-iere-de-1ere-instance-etat-de-fribourg-ch",
       "greffier-iere-de-1ere-instance-etat-de-fribourg-ch-8bcafbf3",
       "registratore-di-primo-grado-etat-de-fribourg-bulle",
       "registrar-of-first-instance-etat-de-fribourg-bulle",
-      "registrar-der-ersten-instanz-etat-de-fribourg-bulle"
+      "registrar-der-ersten-instanz-etat-de-fribourg-bulle",
+      "greffier-iere-de-1ere-instance-etat-de-fribourg-ch",
+      "greffier-iere-de-1ere-instance-etat-de-fribourg-ch-b97139c8"
     ],
     "previousSlugsByLocale": {
       "it": [
         "greffier-iere-de-1ere-instance-etat-de-fribourg-ch-8bcafbf3",
         "registratore-di-primo-grado-etat-de-fribourg-fribourg",
         "greffier-ere-civil-de-1ere-instance-etat-de-fribourg-ch",
-        "greffier-iere-de-1ere-instance-etat-de-fribourg-ch",
-        "registratore-di-primo-grado-etat-de-fribourg-bulle"
+        "greffier-iere-de-1ere-instance-etat-de-fribourg-ch-b97139c8",
+        "registratore-di-primo-grado-etat-de-fribourg-bulle",
+        "greffier-iere-de-1ere-instance-etat-de-fribourg-ch"
       ],
       "en": [
         "greffier-iere-de-1ere-instance-etat-de-fribourg-ch-8bcafbf3",
         "civil-registrar-of-first-instance-etat-de-fribourg-fribourg",
         "greffier-ere-civil-de-1ere-instance-etat-de-fribourg-ch",
-        "greffier-iere-de-1ere-instance-etat-de-fribourg-ch",
-        "registrar-of-first-instance-etat-de-fribourg-bulle"
+        "greffier-iere-de-1ere-instance-etat-de-fribourg-ch-b97139c8",
+        "registrar-of-first-instance-etat-de-fribourg-bulle",
+        "greffier-iere-de-1ere-instance-etat-de-fribourg-ch"
       ],
       "de": [
         "greffier-iere-de-1ere-instance-etat-de-fribourg-ch-8bcafbf3",
@@ -49478,12 +49485,14 @@
         "greffier-ere-civil-de-1ere-instance-etat-de-fribourg-ch",
         "greffier-ere-civil-de-1ere-instance-etat-de-fribourg",
         "registrar-der-ersten-instanz-etat-de-fribourg-fribourg",
-        "greffier-iere-de-1ere-instance-etat-de-fribourg-ch",
-        "registrar-der-ersten-instanz-etat-de-fribourg-bulle"
+        "greffier-iere-de-1ere-instance-etat-de-fribourg-ch-b97139c8",
+        "registrar-der-ersten-instanz-etat-de-fribourg-bulle",
+        "greffier-iere-de-1ere-instance-etat-de-fribourg-ch"
       ],
       "fr": [
         "greffier-ere-civil-de-1ere-instance-etat-de-fribourg-ch",
         "greffier-ere-de-premiere-instance-etat-de-fribourg-ch",
+        "greffier-iere-de-1ere-instance-etat-de-fribourg-ch-b97139c8",
         "greffier-iere-de-1ere-instance-etat-de-fribourg-ch"
       ]
     },
@@ -49520,21 +49529,20 @@
     "canton": "FR",
     "previousSlugCantonByLocale": {
       "it": {
-        "greffier-iere-de-1ere-instance-etat-de-fribourg-ch": "FR",
         "greffier-iere-de-1ere-instance-etat-de-fribourg-ch-8bcafbf3": "FR",
         "registratore-di-primo-grado-etat-de-fribourg-fribourg": "FR",
         "greffier-ere-civil-de-1ere-instance-etat-de-fribourg-ch": "FR",
-        "registratore-di-primo-grado-etat-de-fribourg-bulle": "FR"
+        "registratore-di-primo-grado-etat-de-fribourg-bulle": "FR",
+        "greffier-iere-de-1ere-instance-etat-de-fribourg-ch-b97139c8": "FR"
       },
       "en": {
-        "greffier-iere-de-1ere-instance-etat-de-fribourg-ch": "FR",
         "greffier-iere-de-1ere-instance-etat-de-fribourg-ch-8bcafbf3": "FR",
         "civil-registrar-of-first-instance-etat-de-fribourg-fribourg": "FR",
         "greffier-ere-civil-de-1ere-instance-etat-de-fribourg-ch": "FR",
-        "registrar-of-first-instance-etat-de-fribourg-bulle": "FR"
+        "registrar-of-first-instance-etat-de-fribourg-bulle": "FR",
+        "greffier-iere-de-1ere-instance-etat-de-fribourg-ch-b97139c8": "FR"
       },
       "de": {
-        "greffier-iere-de-1ere-instance-etat-de-fribourg-ch": "FR",
         "kanzler-der-ersten-instanz-etat-de-fribourg-fribourg": "FR",
         "greffier-iere-de-1ere-instance-etat-de-fribourg": "FR",
         "greffier-iere-de-1ere-instance-etat-de-fribourg-ch-8bcafbf3": "FR",
@@ -49542,12 +49550,13 @@
         "greffier-ere-civil-de-1ere-instance-etat-de-fribourg-ch": "FR",
         "greffier-ere-civil-de-1ere-instance-etat-de-fribourg": "FR",
         "registrar-der-ersten-instanz-etat-de-fribourg-fribourg": "FR",
-        "registrar-der-ersten-instanz-etat-de-fribourg-bulle": "FR"
+        "registrar-der-ersten-instanz-etat-de-fribourg-bulle": "FR",
+        "greffier-iere-de-1ere-instance-etat-de-fribourg-ch-b97139c8": "FR"
       },
       "fr": {
-        "greffier-iere-de-1ere-instance-etat-de-fribourg-ch": "FR",
         "greffier-ere-civil-de-1ere-instance-etat-de-fribourg-ch": "FR",
-        "greffier-ere-de-premiere-instance-etat-de-fribourg-ch": "FR"
+        "greffier-ere-de-premiere-instance-etat-de-fribourg-ch": "FR",
+        "greffier-iere-de-1ere-instance-etat-de-fribourg-ch-b97139c8": "FR"
       }
     }
   },
@@ -51047,10 +51056,11 @@
       "secretaire-de-juge-etat-de-fribourg-ch-8c051c1e",
       "secretaire-de-juge-etat-de-fribourg-ch-de9e9d0d",
       "secretaire-de-juge-etat-de-fribourg-ch-f35aa3e5",
-      "secretaire-de-juge-etat-de-fribourg-ch",
       "segretario-del-giudice-etat-de-fribourg-bulle",
       "secretary-of-judge-etat-de-fribourg-bulle",
-      "richtersekretar-etat-de-fribourg-bulle"
+      "richtersekretar-etat-de-fribourg-bulle",
+      "secretaire-de-juge-etat-de-fribourg-ch",
+      "secretaire-de-juge-etat-de-fribourg-ch-c9cffaef"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -51156,8 +51166,9 @@
         "secretaire-de-juge-etat-de-fribourg-ch-8c051c1e",
         "secretaire-de-juge-etat-de-fribourg-ch-de9e9d0d",
         "secretaire-de-juge-etat-de-fribourg-ch-f35aa3e5",
-        "secretaire-de-juge-etat-de-fribourg-ch",
-        "segretario-del-giudice-etat-de-fribourg-bulle"
+        "secretaire-de-juge-etat-de-fribourg-ch-c9cffaef",
+        "segretario-del-giudice-etat-de-fribourg-bulle",
+        "secretaire-de-juge-etat-de-fribourg-ch"
       ],
       "en": [
         "secretaire-de-juge-etat-de-fribourg-ch-def987ba",
@@ -51262,8 +51273,9 @@
         "secretaire-de-juge-etat-de-fribourg-ch-8c051c1e",
         "secretaire-de-juge-etat-de-fribourg-ch-de9e9d0d",
         "secretaire-de-juge-etat-de-fribourg-ch-f35aa3e5",
-        "secretaire-de-juge-etat-de-fribourg-ch",
-        "secretary-of-judge-etat-de-fribourg-bulle"
+        "secretaire-de-juge-etat-de-fribourg-ch-c9cffaef",
+        "secretary-of-judge-etat-de-fribourg-bulle",
+        "secretaire-de-juge-etat-de-fribourg-ch"
       ],
       "de": [
         "secretaire-de-juge-etat-de-fribourg-ch-def987ba",
@@ -51368,8 +51380,9 @@
         "secretaire-de-juge-etat-de-fribourg-ch-8c051c1e",
         "secretaire-de-juge-etat-de-fribourg-ch-de9e9d0d",
         "secretaire-de-juge-etat-de-fribourg-ch-f35aa3e5",
-        "secretaire-de-juge-etat-de-fribourg-ch",
-        "richtersekretar-etat-de-fribourg-bulle"
+        "secretaire-de-juge-etat-de-fribourg-ch-c9cffaef",
+        "richtersekretar-etat-de-fribourg-bulle",
+        "secretaire-de-juge-etat-de-fribourg-ch"
       ],
       "fr": [
         "secretaire-de-juge-etat-de-fribourg-ch-3a722f4f",
@@ -51420,6 +51433,7 @@
         "secretaire-de-juge-etat-de-fribourg-ch-ad3b0b24",
         "secretaire-de-juge-etat-de-fribourg-ch-608d635a",
         "secretaire-de-juge-etat-de-fribourg-ch-2d3a6086",
+        "secretaire-de-juge-etat-de-fribourg-ch-c9cffaef",
         "secretaire-de-juge-etat-de-fribourg-ch"
       ]
     },
@@ -51446,7 +51460,6 @@
     "canton": "FR",
     "previousSlugCantonByLocale": {
       "it": {
-        "secretaire-de-juge-etat-de-fribourg-ch": "FR",
         "secretaire-de-juge-etat-de-fribourg-ch-def987ba": "FR",
         "secretaire-de-juge-etat-de-fribourg-ch-3a722f4f": "FR",
         "secretaire-de-juge-etat-de-fribourg-ch-6470d37f": "FR",
@@ -51549,10 +51562,10 @@
         "secretaire-de-juge-etat-de-fribourg-ch-8c051c1e": "FR",
         "secretaire-de-juge-etat-de-fribourg-ch-de9e9d0d": "FR",
         "secretaire-de-juge-etat-de-fribourg-ch-f35aa3e5": "FR",
-        "segretario-del-giudice-etat-de-fribourg-bulle": "FR"
+        "segretario-del-giudice-etat-de-fribourg-bulle": "FR",
+        "secretaire-de-juge-etat-de-fribourg-ch-c9cffaef": "FR"
       },
       "en": {
-        "secretaire-de-juge-etat-de-fribourg-ch": "FR",
         "secretaire-de-juge-etat-de-fribourg-ch-def987ba": "FR",
         "secretaire-de-juge-etat-de-fribourg-ch-3a722f4f": "FR",
         "secretaire-de-juge-etat-de-fribourg-ch-6470d37f": "FR",
@@ -51655,10 +51668,10 @@
         "secretaire-de-juge-etat-de-fribourg-ch-8c051c1e": "FR",
         "secretaire-de-juge-etat-de-fribourg-ch-de9e9d0d": "FR",
         "secretaire-de-juge-etat-de-fribourg-ch-f35aa3e5": "FR",
-        "secretary-of-judge-etat-de-fribourg-bulle": "FR"
+        "secretary-of-judge-etat-de-fribourg-bulle": "FR",
+        "secretaire-de-juge-etat-de-fribourg-ch-c9cffaef": "FR"
       },
       "de": {
-        "secretaire-de-juge-etat-de-fribourg-ch": "FR",
         "secretaire-de-juge-etat-de-fribourg-ch-def987ba": "FR",
         "secretaire-de-juge-etat-de-fribourg-ch-3a722f4f": "FR",
         "secretaire-de-juge-etat-de-fribourg-ch-6470d37f": "FR",
@@ -51761,10 +51774,10 @@
         "secretaire-de-juge-etat-de-fribourg-ch-8c051c1e": "FR",
         "secretaire-de-juge-etat-de-fribourg-ch-de9e9d0d": "FR",
         "secretaire-de-juge-etat-de-fribourg-ch-f35aa3e5": "FR",
-        "richtersekretar-etat-de-fribourg-bulle": "FR"
+        "richtersekretar-etat-de-fribourg-bulle": "FR",
+        "secretaire-de-juge-etat-de-fribourg-ch-c9cffaef": "FR"
       },
       "fr": {
-        "secretaire-de-juge-etat-de-fribourg-ch": "FR",
         "secretaire-de-juge-etat-de-fribourg-ch-3a722f4f": "FR",
         "secretaire-de-juge-etat-de-fribourg-ch-6470d37f": "FR",
         "secretaire-de-juge-etat-de-fribourg-ch-fd0a816e": "FR",
@@ -51812,7 +51825,8 @@
         "secretaire-de-juge-etat-de-fribourg-ch-7db5e7a2": "FR",
         "secretaire-de-juge-etat-de-fribourg-ch-ad3b0b24": "FR",
         "secretaire-de-juge-etat-de-fribourg-ch-608d635a": "FR",
-        "secretaire-de-juge-etat-de-fribourg-ch-2d3a6086": "FR"
+        "secretaire-de-juge-etat-de-fribourg-ch-2d3a6086": "FR",
+        "secretaire-de-juge-etat-de-fribourg-ch-c9cffaef": "FR"
       }
     }
   },

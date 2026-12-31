@@ -24,6 +24,7 @@ import {
   resolveSpecRowSwissGeography,
   sourceBackedSwissJobAddressFields,
 } from './prospector/location-evidence.mjs';
+import { createResidentialRecordRuntime } from './hotelcareer-employer-page.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -128,9 +129,9 @@ function detectEmploymentType(text = '') {
  * Spec: data/prospector/crawlers/{key}.json — seed, modalita' di estrazione e
  * template degli URL di dettaglio, appresi dalla pagina reale.
  */
-async function fetchJobListings() {
+async function fetchJobListings({ runtime } = {}) {
   const spec = loadSpec(GASTHOFSCHUETZEN_CH_KEY);
-  return runSpecInProduction(spec);
+  return runSpecInProduction(spec, runtime);
 }
 
 /**
@@ -140,11 +141,11 @@ async function fetchJobListings() {
  * IMPORTANT: Only set source-locale fields. Other locales are filled
  * by the AI localization step and translate-pending pipeline.
  */
-export async function fetchAllGasthofschuetzenChJobs() {
+export async function fetchAllGasthofschuetzenChJobs({ fetchListings = fetchJobListings } = {}) {
   console.log(`🔍 Fetching Gasthof zum Schützen jobs`);
   console.log(`   Source: ${CAREER_URL}\n`);
 
-  const listings = await fetchJobListings();
+  const listings = await fetchListings();
   if (!listings || listings.length === 0) {
     console.warn('⚠️ No job listings returned.');
     return copySpecFetchMetadata([], listings || []);
@@ -246,4 +247,18 @@ export async function fetchAllGasthofschuetzenChJobs() {
 
   console.log(`\n📋 Total Gasthof zum Schützen jobs discovered: ${jobs.length}`);
   return copySpecFetchMetadata(jobs, listings || []);
+}
+
+/**
+ * Crawl of the residential recorder (registry `scripts/residential/members.json`, family `http`): same
+ * contract as `crawlBlattersHotelForResidentialStore` — the Mac records the plain-GET requests Hotelcareer
+ * serves to a residential IP, with the Jina rescue off, and the VM replays them from the store.
+ */
+export async function crawlGasthofschuetzenChForResidentialStore() {
+  const record = createResidentialRecordRuntime();
+  const jobs = await fetchAllGasthofschuetzenChJobs({
+    fetchListings: () => fetchJobListings({ runtime: record.runtime }),
+  });
+  record.assertClean();
+  return jobs;
 }

@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { ArrowUpRight, Building2, MapPin } from 'lucide-react';
 import { useTranslation } from '@/services/i18n';
 import {
+  isSpontaneousChannelListing,
   normalizeDesiredArea,
   normalizeDesiredRole,
   storeSpontaneousBoardDraft,
@@ -24,8 +25,10 @@ interface SpontaneousApplicationCardProps {
  * «Candidatura spontanea»: not a vacancy. It carries its own label, says plainly that the employer is not looking
  * for a specific person, and emits no structured data: nothing here is a `JobPosting`.
  */
-export default function SpontaneousApplicationCard({ channel, offerAvailable, onApply, startOpen = false, initialChoice, boardPath }: SpontaneousApplicationCardProps) {
+export default function SpontaneousApplicationCard({ channel, offerAvailable: boardOffer, onApply, startOpen = false, initialChoice, boardPath }: SpontaneousApplicationCardProps) {
   const { t } = useTranslation();
+  // The assisted application starts from one form: a list of roles gets the employer's link alone.
+  const offerAvailable = boardOffer && !isSpontaneousChannelListing(channel);
   const [open, setOpen] = useState(startOpen);
   const [role, setRole] = useState(initialChoice?.desiredRole ?? '');
   const [area, setArea] = useState(initialChoice?.desiredArea ?? '');

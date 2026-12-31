@@ -1,7 +1,7 @@
 {
   "key": "clinica-holistica-engiadina",
   "label": "Clinica Holistica Engiadina",
-  "generatedAt": "2026-12-30T22:15:01.899Z",
+  "generatedAt": "2026-12-31T10:26:50.415Z",
   "total": 7,
   "discovered": null,
   "parsed": 7,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 6,
-  "durationMs": 26153,
-  "avgDurationMs": 26153,
+  "unchangedCount": 7,
+  "durationMs": 23795,
+  "avgDurationMs": 23795,
   "durationHistory": [
-    26153
+    23795
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "clinica-holistica-engiadina-72c9c3974d19",
       "slug": "medico-senior-o-medico-senior-con-titolo-specialistico-in-psichiatria-e-psicoterapia-80-100-se-adatto-lavoro-come-medico",
@@ -52,7 +54,7 @@
       "applyUrl": "https://www.clinica-holistica.ch/de/job/oberaerztin-oder-oberarzt-mit-facharzttitel-psychiatrie-und-psychotherapie-80-100-bei",
       "source": "Clinica Holistica Engiadina Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:14:49.733Z",
+      "crawledAt": "2026-12-31T10:26:38.684Z",
       "needsRetranslation": false,
       "firstSeenAt": "2026-05-20T05:16:31.365Z",
       "salaryMin": 109000,
@@ -60,7 +62,7 @@
       "salarySource": "estimated",
       "streetAddress": "Susch",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T22:14:49.733Z",
+      "validThrough": "2027-01-30T10:26:38.684Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -69,10 +71,7 @@
         "translation": 25,
         "completeness": 23
       }
-    }
-  ],
-  "removedJobs": [],
-  "unchangedJobs": [
+    },
     {
       "id": "clinica-holistica-engiadina-fb15ab723e90",
       "slug": "medico-somatico-titolo-specialistico-medicina-generale-medicina-interna-medicina-pisica-e-riabilitazione-clinica",
@@ -101,7 +100,7 @@
       "applyUrl": "https://www.clinica-holistica.ch/de/node/293",
       "source": "Clinica Holistica Engiadina Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:14:48.232Z",
+      "crawledAt": "2026-12-31T10:26:37.156Z",
       "needsRetranslation": false,
       "firstSeenAt": "2026-05-20T05:16:26.552Z",
       "salaryMin": 81000,
@@ -109,7 +108,7 @@
       "salarySource": "estimated",
       "streetAddress": "Susch",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T22:14:48.232Z",
+      "validThrough": "2027-01-30T10:26:37.156Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -147,7 +146,7 @@
       "applyUrl": "https://www.clinica-holistica.ch/de/job/tanz-und-bewegungstherapeutin",
       "source": "Clinica Holistica Engiadina Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:14:46.723Z",
+      "crawledAt": "2026-12-31T10:26:35.539Z",
       "needsRetranslation": false,
       "firstSeenAt": "2026-09-24T14:43:36.062Z",
       "salaryMin": 81000,
@@ -155,7 +154,7 @@
       "salarySource": "estimated",
       "streetAddress": "Susch",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T22:14:46.723Z",
+      "validThrough": "2027-01-30T10:26:35.539Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -193,7 +192,7 @@
       "applyUrl": "https://www.clinica-holistica.ch/de/job/leiterin-kunsttherapie",
       "source": "Clinica Holistica Engiadina Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:14:45.252Z",
+      "crawledAt": "2026-12-31T10:26:33.950Z",
       "needsRetranslation": false,
       "firstSeenAt": "2026-08-03T13:10:25.665Z",
       "salaryMin": 109000,
@@ -201,7 +200,7 @@
       "salarySource": "estimated",
       "streetAddress": "Susch",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T22:14:45.252Z",
+      "validThrough": "2027-01-30T10:26:33.950Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -239,7 +238,7 @@
       "applyUrl": "https://www.clinica-holistica.ch/de/job/raumpflegerin",
       "source": "Clinica Holistica Engiadina Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:14:43.797Z",
+      "crawledAt": "2026-12-31T10:26:32.346Z",
       "needsRetranslation": false,
       "firstSeenAt": "2026-07-29T22:12:41.672Z",
       "salaryMin": 81000,
@@ -247,7 +246,7 @@
       "salarySource": "estimated",
       "streetAddress": "Susch",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T22:14:43.797Z",
+      "validThrough": "2027-01-30T10:26:32.346Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -285,7 +284,7 @@
       "applyUrl": "https://www.clinica-holistica.ch/de/job/hilfskoch-kuechenhilfe-mwd",
       "source": "Clinica Holistica Engiadina Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:14:42.314Z",
+      "crawledAt": "2026-12-31T10:26:30.793Z",
       "needsRetranslation": false,
       "firstSeenAt": "2026-05-20T05:16:24.218Z",
       "salaryMin": 63500,
@@ -293,7 +292,7 @@
       "salarySource": "estimated",
       "streetAddress": "Susch",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T22:14:42.314Z",
+      "validThrough": "2027-01-30T10:26:30.793Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -331,7 +330,7 @@
       "applyUrl": "https://www.clinica-holistica.ch/de/job/kunsttherapeutin-fachrichtung-gestaltungs-und-maltherapie-oder-intermediale-therapie",
       "source": "Clinica Holistica Engiadina Dedicated Parser (Playwright)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:14:40.590Z",
+      "crawledAt": "2026-12-31T10:26:29.145Z",
       "needsRetranslation": false,
       "firstSeenAt": "2026-09-24T14:43:39.529Z",
       "salaryMin": 81000,
@@ -339,7 +338,7 @@
       "salarySource": "estimated",
       "streetAddress": "Susch",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T22:14:40.590Z",
+      "validThrough": "2027-01-30T10:26:29.145Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -350,5 +349,5 @@
       }
     }
   ],
-  "codeCommit": "f2032e2d1c0459c145954df9cefb131a416b6d94"
+  "codeCommit": "0e734bbb5a0bb3bfd9627494add10e918a18c990"
 }

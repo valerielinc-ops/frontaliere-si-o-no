@@ -1,0 +1,24 @@
+{
+  "companyKey": "geschool-ch",
+  "companyName": "G.E.S. Secondary Campus",
+  "companyHost": "tes.com",
+  "verifiedEmployerDomain": "geschool.ch",
+  "platform": "tes.com",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.tes.com/jobs/employer/geneva-english-school-1221086"
+  ],
+  "detailTemplate": "/jobs/browse/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Primary",
+    "Secondary"
+  ],
+  "canton": "GE",
+  "sourceLang": "en",
+  "learnedAt": "2026-12-31T13:55:33.342Z",
+  "candidateKey": "geschool.ch"
+}

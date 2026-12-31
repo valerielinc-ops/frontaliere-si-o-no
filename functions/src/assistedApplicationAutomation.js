@@ -26,6 +26,7 @@
 
 import { answerConfirmationHash } from './assistedApplicationAnswerConfirmation.js';
 import { clampRetryAfterMs } from './lib/retryAfter.js';
+import { lookWithin } from './lib/lookWithin.js';
 import { FieldValue } from 'firebase-admin/firestore';
 import { randomUUID } from 'node:crypto';
 import {
@@ -1081,15 +1082,6 @@ export const POSTING_LOOK_MS = 15_000;
 // 50 / 10 × 15 s = 75 s at worst, inside the 120 s of the scheduled sweep (functions/index.js) with room for
 // the ticks; one at a time it would take 750 s (review of #12366).
 export const POSTING_LOOKS_AT_ONCE = 10;
-
-/** The look's answer (true, or postingClosureForOrder's closure), or false when it fails or outlasts `ms`. */
-function lookWithin(look, ms) {
-  return new Promise((resolve) => {
-    const timer = setTimeout(() => resolve(false), ms);
-    timer.unref?.();
-    Promise.resolve().then(look).then((closed) => resolve(closed || false), () => resolve(false)).finally(() => clearTimeout(timer));
-  });
-}
 
 /** `work` over `items`, at most `size` at a time. */
 async function pooled(items, size, work) {

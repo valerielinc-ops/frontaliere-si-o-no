@@ -165,6 +165,38 @@ export function extractPromanFleurierListingCandidates(html = '', pageUrl = CARE
   return recognizedCards ? rows : null;
 }
 
+/** The canton a card states: the reviewed labels first, then the shared resolver. */
+function promanCardCanton(location) {
+  return PROMAN_SOURCE_LOCATION_CANTONS.get(locationKey(location))
+    || resolvePromanDetailGeography({ location }).geography?.canton
+    || '';
+}
+
+/**
+ * The number of cards on the board when the page proves that none of them is in
+ * the target canton, 0 when it proves nothing. The board prints every vacancy
+ * on one page, so the proof needs the whole list, no way to a further page and
+ * a known canton on every card: one unknown place could be ours.
+ */
+export function countPromanCardsOutsideTarget(html = '') {
+  const isCard = ({ raw }) => hasClass(raw, 'u-job-item');
+  const list = classContainer(html, 'u-job-list');
+  const cards = scanStartTags(list, 'li').filter(isCard);
+  if (!cards.length || cards.length !== scanStartTags(html, 'li').filter(isCard).length) return 0;
+  const paged = scanStartTags(html).some(({ raw }) => (
+    /pag(?:er|inat)/i.test(readAttr(raw, 'class') || '')
+      || /\bnext\b/i.test(readAttr(raw, 'rel') || '')
+      || /[?&;]page=/i.test(readAttr(raw, 'href') || readAttr(raw, 'link') || '')
+  ));
+  if (paged) return 0;
+  const allElsewhere = cards.every((opening) => {
+    const card = extractBalancedTagBlock(list.slice(opening.end), 'li');
+    const canton = promanCardCanton(extractPromanInfoValue(card, '24/job/location', /^lieu\s*/i));
+    return canton && canton !== TARGET_CANTON;
+  });
+  return allElsewhere ? cards.length : 0;
+}
+
 function extractPromanDetailMarkup(html = '') {
   const title = sourceText(firstTagBlock(html, 'h1'));
   const location = extractPromanInfoValue(html, '24/job/location', /^lieu\s*/i);
@@ -278,12 +310,33 @@ export function isTrustedDomain(rawUrl = '') {
 }
 
 async function fetchJobListings(runtime = {}) {
-  return runSpecInProduction(loadSpec(PROMAN_FLEURIER_KEY), {
+  const pages = [];
+  const listings = await runSpecInProduction(loadSpec(PROMAN_FLEURIER_KEY), {
     ...runtime,
-    listingExtractor: extractPromanFleurierListingCandidates,
+    listingExtractor(html, pageUrl) {
+      pages.push(html);
+      return extractPromanFleurierListingCandidates(html, pageUrl);
+    },
     detailExtractor: extractPromanFleurierDetailFields,
     isExpectedDetailFilter: isPromanFleurierExpectedDetailFilter,
   });
+  // The shared runtime cannot tell «no card is ours» from «no card was read»:
+  // both are an empty list without an outcome. Say which one it was.
+  if (listings.length === 0 && listings.fetchOutcome == null && pages.length === 1
+    && listings.fetchReceipt?.listingTerminalStatus === 200) {
+    const outside = countPromanCardsOutsideTarget(pages[0]);
+    if (outside > 0) {
+      const verdict = { fetchOutcome: 'filtered_empty', listingCompletion: 'complete' };
+      return copySpecFetchMetadata(listings, {
+        ...verdict,
+        discoveredCount: outside,
+        expectedFilterCount: outside,
+        expectedFilters: { source_geography: outside },
+        fetchReceipt: { ...listings.fetchReceipt, ...verdict },
+      });
+    }
+  }
+  return listings;
 }
 
 export async function fetchAllPromanFleurierJobs(runtime = {}) {

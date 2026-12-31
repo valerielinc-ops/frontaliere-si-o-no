@@ -24,6 +24,7 @@
 
 import { JSDOM } from 'jsdom';
 import { XMLParser } from 'fast-xml-parser';
+import { sharedEndTime } from './event-occurrences.mjs';
 import { eventStableId, cleanEventText, resolveComuneNationwide, resolveComune, loadCantonComuni, isEventImageSourceAllowed } from './events-utils.mjs';
 
 const ISO_DAY_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
@@ -245,7 +246,7 @@ export function parseIcmsAnlaesseHtml(html, { sourceKey, canton, origin, today =
  *
  * `description` is the organizer's text. The caller asks for it only where
  * the site allows it, and it goes to the private rewrite input, never to git.
- * @returns {{ startTime?: string, street?: string, postalCode?: string, locality?: string, description?: string } | null}
+ * @returns {{ startTime?: string, endTime?: string, street?: string, postalCode?: string, locality?: string, description?: string } | null}
  */
 export function parseIcmsEventDetail(html, { text = false } = {}) {
   const dom = new JSDOM(String(html || ''));
@@ -258,8 +259,12 @@ export function parseIcmsEventDetail(html, { text = false } = {}) {
     const placeIndex = lines.findIndex((line) => /^\d{4}\s+\p{L}/u.test(line));
     const [, postalCode, locality] = /^(\d{4})\s+(.+)$/u.exec(lines[placeIndex] || '') || [];
     const street = placeIndex >= 2 && !/@|\d{5,}/.test(lines[placeIndex - 1]) ? lines[placeIndex - 1] : undefined;
-    const clock = lines.map((line) => /\b\d{4},\s*(\d{1,2}[.:]\d{2})\s*Uhr/u.exec(line)?.[1]).find(Boolean);
-    const startTime = parseIcmsTime(clock);
+    const clock = lines
+      .map((line) => /\b\d{4},\s*(\d{1,2}[.:]\d{2})\s*Uhr(?:\s*[-–]\s*(\d{1,2}[.:]\d{2})\s*Uhr)?/u.exec(line))
+      .find(Boolean);
+    const startTime = parseIcmsTime(clock?.[1]);
+    // Both hours stand after one date, so they belong to the same day.
+    const endTime = sharedEndTime([{ start: { time: startTime }, end: { time: parseIcmsTime(clock?.[2]) } }]);
     const description = text
       ? cleanEventText([...doc.querySelectorAll('.icms-text-container > .icms-wysiwyg')].map((el) => el.innerHTML).join(' '))
         .replace(/[\w.+-]+@[\w.-]+\.\w+/gu, '')
@@ -269,6 +274,7 @@ export function parseIcmsEventDetail(html, { text = false } = {}) {
       : '';
     return {
       ...(startTime && startTime !== '00:00' ? { startTime } : {}),
+      ...(endTime ? { endTime } : {}),
       ...(street ? { street } : {}),
       ...(postalCode ? { postalCode, locality } : {}),
       ...(description ? { description } : {}),
@@ -279,7 +285,7 @@ export function parseIcmsEventDetail(html, { text = false } = {}) {
 }
 
 /** The listing's own values win; the event page only fills what the listing lacks. */
-function withDetail(event, { startTime, street, postalCode, locality, description }) {
+function withDetail(event, { startTime, endTime, street, postalCode, locality, description }) {
   const address = {
     ...(street ? { street } : {}),
     ...(postalCode ? { postalCode } : {}),
@@ -288,6 +294,8 @@ function withDetail(event, { startTime, street, postalCode, locality, descriptio
   return {
     ...event,
     ...(event.startTime || !startTime ? {} : { startTime }),
+    // An end hour counts only with the start hour it was printed with.
+    ...(endTime && !event.endTime && (event.startTime || startTime) === startTime ? { endTime } : {}),
     ...(Object.keys(address).length ? { address } : {}),
     ...(description ? { description } : {}),
   };
@@ -335,10 +343,10 @@ export async function addIcmsEventDetails(events, {
   const rows = events.map((event) => {
     if (details.has(event.id)) return withDetail(event, details.get(event.id));
     if (!isRead(event)) return event;
-    const { startTime, address, sourceDescriptionHash } = previousById.get(event.id);
+    const { startTime, endTime, address, sourceDescriptionHash } = previousById.get(event.id);
     // The hash ties the row to the description written from its source text.
     return {
-      ...withDetail(event, { startTime, ...address }),
+      ...withDetail(event, { startTime, endTime, ...address }),
       ...(sourceDescriptionHash ? { sourceDescriptionHash } : {}),
     };
   });
@@ -390,6 +398,7 @@ export function parseIcmsTermineRss(xml, { sourceKey, canton, origin }) {
       continue;
     }
     const end = parseRssEventDate(textOf(item?.['ev:enddate']));
+    const endTime = sharedEndTime([{ start, end }]);
     const descriptionHtml = textOf(item?.description);
     const description = cleanEventText(descriptionHtml);
     const imageUrl = isEventImageSourceAllowed(sourceKey)
@@ -403,6 +412,7 @@ export function parseIcmsTermineRss(xml, { sourceKey, canton, origin }) {
       startDate: start.day,
       ...(end && end.day > start.day ? { endDate: end.day } : {}),
       ...(start.time ? { startTime: start.time } : {}),
+      ...(endTime ? { endTime } : {}),
       ...(description ? { description } : {}),
       ...(comune ? { comune, comuneMatch: method } : {}),
       canton,

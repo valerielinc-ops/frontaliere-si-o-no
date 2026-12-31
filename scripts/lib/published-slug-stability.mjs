@@ -51,6 +51,7 @@ import { JOB_BOARD_COMPANY_HUB_PATH_RX } from './jobBoardCompanyHubPath.mjs';
 import { slugify, slugTokenSet } from './regenerate-slugs-helpers.mjs';
 import {
   activeJobEmittedRouteSlugsForLocale,
+  activeJobPersistedSlugForLocale,
 } from './active-job-route-slug.mjs';
 import { introducesOffensiveTerm, jobOffensiveSourceTitle } from './offensive-term-guard.mjs';
 import { slugHasPlaceholderArtifact } from './placeholder-artifact.mjs';
@@ -301,6 +302,41 @@ export function jobDetailOwnershipPathsFor(locale, slug, job = null, { expired =
 
   const paths = detailPathsInCanton(locale, slug, canton, expired ? undefined : job.slug);
   return paths.length > 0 ? { canton, paths } : null;
+}
+
+/** `COMPANY_ROUTE_PREFIX` of build-plugins/shared/cantonSection.ts (TS-only, parity in tests). */
+const COMPANY_HUB_SLUG_PREFIX = { it: 'azienda-', en: 'company-', de: 'unternehmen-', fr: 'entreprise-' };
+
+/**
+ * The pages jobsSeoPagesPlugin also writes in the legacy Ticino section for
+ * the previous slugs of an active job in another canton, in each slug's own
+ * language (its `legacyTiMirror` bridges). They are kept out of the ownership
+ * claims: many jobs share that section, so such a page proves that an address
+ * still answers, never that this job owns it.
+ *
+ * @param {object | null} job an active job
+ * @returns {string[]}
+ */
+export function activeLegacyTicinoAliasPathsFor(job) {
+  if (!job || typeof job !== 'object' || typeof job.canton !== 'string' || !job.canton.trim()) return [];
+  const canton = knownCanton(job.canton);
+  if (!canton || canton === 'TI') return [];
+  const aliasesOf = (locale) => {
+    const aliases = job.previousSlugsByLocale?.[locale];
+    return Array.isArray(aliases) ? aliases : [];
+  };
+  const locales = Object.keys(COMPANY_HUB_SLUG_PREFIX);
+  const attributed = new Set(locales.flatMap(aliasesOf));
+  const flat = (Array.isArray(job.previousSlugs) ? job.previousSlugs : []).filter((slug) => !attributed.has(slug));
+  const paths = new Set();
+  for (const locale of locales) {
+    const current = activeJobPersistedSlugForLocale(job, locale);
+    for (const slug of [...aliasesOf(locale), ...flat]) {
+      if (typeof slug !== 'string' || slug === current || slug.startsWith(COMPANY_HUB_SLUG_PREFIX[locale])) continue;
+      for (const routePath of detailPathsInCanton(locale, slug, 'TI')) paths.add(routePath);
+    }
+  }
+  return [...paths];
 }
 
 export const EXPIRED_ROUTE_OWNER_FIELDS = [

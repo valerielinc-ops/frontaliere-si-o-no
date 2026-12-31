@@ -2,30 +2,6 @@
   "schemaVersion": 1,
   "posted": [
     {
-      "id": "emolumenti-svizzera-tassazione-italia",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/emolumenti-svizzera-tassazione-italia/",
-      "ts": "2026-05-08T20:32:48.595Z",
-      "seed": true
-    },
-    {
-      "id": "assicurazione-malattie-pilota-ticino",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/assicurazione-malattie-pilota-ticino/",
-      "ts": "2026-05-08T21:33:36.873Z",
-      "seed": true
-    },
-    {
-      "id": "revoca-permesso-g-steiner-ticino",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/revoca-permesso-g-steiner-ticino/",
-      "ts": "2026-05-08T21:46:10.531Z",
-      "seed": true
-    },
-    {
-      "id": "rientro-lento-a2-frontalieri",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/rientro-lento-a2-frontalieri/",
-      "ts": "2026-05-08T21:55:02.596Z",
-      "seed": true
-    },
-    {
       "id": "addio-tutto-compreso-ai-costi",
       "url": "https://frontaliereticino.ch/articoli-frontaliere/addio-tutto-compreso-ai-costi/",
       "ts": "2026-05-08T22:20:27.976Z",
@@ -7793,6 +7769,74 @@
       "copyAngleIntent": "both",
       "copyHook": "Sulla mobilità, quale passaggio della guida vuoi verificare?",
       "copyCta": "Approfondisci la guida alla mobilità."
+    },
+    {
+      "id": "cassa-malati-tre-mesi",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/cassa-malati-tre-mesi/",
+      "ts": "2026-12-31T15:30:26.686Z",
+      "fbPostId": "951226518080080_122135494443272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-domanda",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Sulla mobilità, quale passaggio della guida vuoi verificare?",
+      "copyCta": "Approfondisci la guida alla mobilità."
+    },
+    {
+      "id": "rendite-orfani-vedovi-avs",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/rendite-orfani-vedovi-avs/",
+      "ts": "2026-12-31T15:30:33.606Z",
+      "fbPostId": "951226518080080_122135494485272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-contesto",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "Per il lavoro oltreconfine, separa la regola citata dal caso descritto.",
+      "copyCta": "Leggi il contesto sul lavoro oltreconfine."
+    },
+    {
+      "id": "disdetta-cassa-malati-giugno",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/disdetta-cassa-malati-giugno/",
+      "ts": "2026-12-31T15:30:39.427Z",
+      "fbPostId": "951226518080080_122135494509272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-domanda",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Sulla mobilità, quale passaggio della guida vuoi verificare?",
+      "copyCta": "Approfondisci la guida alla mobilità."
+    },
+    {
+      "id": "part-time-copertura-infortuni",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/part-time-copertura-infortuni/",
+      "ts": "2026-12-31T15:30:47.514Z",
+      "fbPostId": "951226518080080_122135494545272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-passo",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Redditi esteri: il riferimento citato aiuta a circoscrivere il dubbio.",
+      "copyCta": "Consulta la fonte riportata nella guida."
     }
   ]
 }

@@ -30,7 +30,14 @@ import { extractJobPostingLd } from './jsonld-jobposting.mjs';
  */
 import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
-import { fetchHtml, slugify, stripScriptsAndStyles } from './crawler-template.mjs';
+import {
+  fetchFollowingValidatedRedirects,
+  fetchHtml,
+  slugify,
+  stripScriptsAndStyles,
+} from './crawler-template.mjs';
+import { resolveProspectorFetch } from './prospector/public-fetch-policy.mjs';
+import { createExtraCaFetch, SWISSSIGN_RSA_TLS_DV_ICA_2026_1_PEM } from './extra-ca-fetch.mjs';
 import {
   decodeEntities,
   normalizeSpace,
@@ -41,6 +48,26 @@ import {
   USER_AGENT,
 } from './hospital-custom-html-helpers.mjs';
 
+/**
+ * www.riveneuve.ch serves its leaf certificate (renewed on 2026-12-16) without the SwissSign intermediate that
+ * signed it. curl and browsers rebuild the chain, Node does not: every fetch ended with "fetch failed", from the
+ * datacenter and from a residential IP alike. The public intermediate is supplied for riveneuve.ch only; the choice
+ * is made at every redirect hop, so another host keeps the stock verification.
+ */
+export function createRiveneuveFetch({
+  intermediateFetch = createExtraCaFetch({
+    extraCa: [SWISSSIGN_RSA_TLS_DV_ICA_2026_1_PEM],
+    // The npm undici that owns the dispatcher, or the global fetch a test replaced.
+    fetchImpl: (url, init) => resolveProspectorFetch()(url, init),
+  }),
+  stockFetch = (url, init) => fetch(url, init),
+} = {}) {
+  const hopFetch = (url, init) => (isTrustedDomain(url) ? intermediateFetch : stockFetch)(url, init);
+  return (url, requestOptions) => fetchFollowingValidatedRedirects(url, { fetchImpl: hopFetch, requestOptions });
+}
+
+const riveneuveFetch = createRiveneuveFetch();
+
 // Rive-Neuve's Apache/Tomcat resets the connection if the Accept header
 // includes "application/rss+xml" with a wildcard fallback (the value used
 // by the shared fetchHtml helper). Use a strict "text/html" Accept instead.
@@ -48,7 +75,8 @@ async function fetchRiveneuveHtml(url) {
   const t = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20000;
   return fetchHtml(url, {
     timeoutMs: t,
-      headers: { Accept: 'text/html', 'User-Agent': USER_AGENT },
+    fetchImpl: riveneuveFetch,
+    headers: { Accept: 'text/html', 'User-Agent': USER_AGENT },
   });
 }
 

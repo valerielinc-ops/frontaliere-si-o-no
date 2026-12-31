@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "indexSha256": "1f64d20fbdf49c250a3377a75388ea5f110d8cdc66dbdad7c047d60103370485",
-  "sitemapSha256": "468cbdbff1e76d74e4fd85d1a63e177871b58b96b7807fbc8096fa7e3c71c7d8",
+  "indexSha256": "90c02b0d4c3c3322861a33fc222b83a428b77576a869a682b484d8f94be57e0d",
+  "sitemapSha256": "a67ebeed8721358d73556907bd8925256ebc7cb493f5b32ca57b99e8a53ed400",
   "videos": [
     {
       "kind": "border",
@@ -501,6 +501,61 @@
       "socialImageUrl": "https://cdn.frontaliereticino.ch/videos/web/franco-forte-nel-2027-dollaro-atteso-a-79-centesimi-2026-12-29-5083cb42-og.jpg",
       "socialImageSha256": "5083cb42698080d810e7bce80c239c63f1eff80ac4c50617184a351c483ccc5f",
       "pageSha256": "9301ed05ed652faecb86bcb85484861c98471fbf3cdc30970522b40f373a6ace"
+    },
+    {
+      "kind": "article",
+      "slotDay": "2026-12-30",
+      "sourceUrl": "https://frontaliereticino.ch/articoli-frontaliere/naspi-ex-frontalieri-2026/",
+      "sourceLabel": "NASpI ex frontalieri 2026: guida completa, requisiti…",
+      "publishedAt": "2026-12-31T12:48:30.783Z",
+      "durationMs": 54466,
+      "width": 1080,
+      "height": 1920,
+      "sha256": "265ae3f605bdd398f59ac11c752a9aeb535c841cbdea061e0ab3cacbfd674518",
+      "sources": {
+        "video": [
+          "https://cdn.frontaliereticino.ch/images/social/instagram/article-2026-12-30.mp4",
+          "https://cdn.frontaliereticino.ch/images/social/tiktok/article-2026-12-30.mp4"
+        ],
+        "poster": [
+          "https://cdn.frontaliereticino.ch/images/social/instagram/article-2026-12-30-0.jpg",
+          "https://cdn.frontaliereticino.ch/images/social/tiktok/article-2026-12-30-0.jpg"
+        ]
+      },
+      "sections": [
+        {
+          "text": "NASpI: 68 giorni sono davvero un margine comodo?"
+        },
+        {
+          "heading": "Contribuzione negli ultimi 4 anni",
+          "text": "Servono almeno 13 settimane di contribuzione negli ultimi 4 anni, periodi svizzeri compresi. Devi aver perso involontariamente il lavoro."
+        },
+        {
+          "heading": "Domanda NASpI",
+          "text": "Invia domanda all'INPS entro 68 giorni dalla cessazione. Non aspettare l'ultimo giorno utile."
+        },
+        {
+          "heading": "Documenti da preparare",
+          "text": "Prepara lettera, contratti, ultime buste paga, IBAN e documenti contributivi."
+        },
+        {
+          "heading": "Residenza durante l'impiego",
+          "text": "Per il frontaliere disoccupato completo, l'indennità spetta allo Stato di residenza. Serve aver risieduto in Italia durante l'ultimo impiego svizzero."
+        },
+        {
+          "heading": "In breve",
+          "text": "In breve, almeno 13 settimane negli ultimi 4 anni. Domanda entro 68 giorni dalla cessazione."
+        }
+      ],
+      "slug": "naspi-ex-frontalieri-2026-guida-completa-requisiti-2026-12-30",
+      "title": "NASpI ex frontalieri 2026: guida completa, requisiti…",
+      "description": "Requisiti, scadenza e documenti per chiedere la NASpI dopo un impiego in Svizzera.",
+      "videoUrl": "https://cdn.frontaliereticino.ch/videos/web/naspi-ex-frontalieri-2026-guida-completa-requisiti-2026-12-30-265ae3f6.mp4",
+      "posterUrl": "https://cdn.frontaliereticino.ch/videos/web/naspi-ex-frontalieri-2026-guida-completa-requisiti-2026-12-30-265ae3f6.jpg",
+      "mediaSha256": "265ae3f605bdd398f59ac11c752a9aeb535c841cbdea061e0ab3cacbfd674518",
+      "socialImageUrl": "https://cdn.frontaliereticino.ch/videos/web/naspi-ex-frontalieri-2026-guida-completa-requisiti-2026-12-30-265ae3f6-og.jpg",
+      "socialImageSha256": "265ae3f605bdd398f59ac11c752a9aeb535c841cbdea061e0ab3cacbfd674518",
+      "pageSha256": "b1968045f32d3083dd31bf4c2aee7343e7649e4c3c491ee33fb2570d44a0bb3d"
     }
   ]
 }

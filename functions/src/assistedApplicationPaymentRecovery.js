@@ -31,6 +31,7 @@ import {
 } from './sumupAssistedApplicationCore.js';
 import { applyAssistedApplicationSumUpCheckout } from './assistedApplicationSumupWebhook.js';
 import { postingClosedForOrder } from './assistedApplicationAutomation.js';
+import { postingClosedForSale } from './assistedApplicationSaleCheck.js';
 import { isCrossChannelStop } from './lib/emailSuppression.js';
 import {
   buildOrderPageUrl,
@@ -866,7 +867,7 @@ export async function handleResumeAssistedApplicationPayment(
   {
     db = defaultDb(),
     nowMs = Date.now(),
-    postingClosed = postingClosedForOrder,
+    postingClosed = ({ order }) => postingClosedForSale(order, { entry: 'resume' }),
     inspectPayment = inspectPendingAssistedApplicationPayment,
   } = {},
 ) {
@@ -895,12 +896,19 @@ export async function handleResumeAssistedApplicationPayment(
     return { status: 409, body: { ok: false, error: 'payment_not_resumable' } };
   }
   if (!validJobForRecovery(order)) return { status: 409, body: { ok: false, error: 'invalid_job' } };
+  const markPaymentAttemptStarted = req.body?.markPaymentAttemptStarted === true;
+  const verifyPaymentStatus = req.body?.verifyPaymentStatus === true;
+  const retryTerminalCheckout = req.body?.retryTerminalCheckout === true;
+  const jobUnavailable = { status: 409, body: { ok: false, error: 'job_unavailable' } };
   // The application is already sent: a posting that closed since changes nothing about the fee owed.
-  if (!failedCharge && await postingClosed({ db, orderId, order })) {
-    return { status: 409, body: { ok: false, error: 'job_unavailable' } };
-  }
+  const postingLook = failedCharge ? false : postingClosed({ db, orderId, order });
+  // SumUp opens nothing for a status check or for the marker, so they ask it first: a payment already made is
+  // recognized whatever the ad says now. Anything else can open a checkout, and the ad comes first.
+  const providerFirst = paymentProviderFor(order) === SUMUP_PAYMENT_PROVIDER
+    && (markPaymentAttemptStarted || (verifyPaymentStatus && !retryTerminalCheckout));
+  if (!providerFirst && await postingLook) return jobUnavailable;
 
-  if (req.body?.markPaymentAttemptStarted === true) {
+  if (markPaymentAttemptStarted) {
     const expectedCheckoutId = boundedString(req.body?.expectedCheckoutId, 200);
     if (!expectedCheckoutId || paymentProviderFor(order) !== SUMUP_PAYMENT_PROVIDER
       || checkoutIdFor(order) !== expectedCheckoutId) {
@@ -910,6 +918,7 @@ export async function handleResumeAssistedApplicationPayment(
     if (providerCheck.status !== 'retryable' || providerCheck.checkoutId !== expectedCheckoutId) {
       return { status: 409, body: { ok: false, error: 'payment_processing' } };
     }
+    if (await postingLook) return jobUnavailable;
     const marked = await db.runTransaction(async (transaction) => {
       const latestSnapshot = await transaction.get(ref);
       const latest = latestSnapshot.exists ? latestSnapshot.data() || {} : {};
@@ -929,8 +938,6 @@ export async function handleResumeAssistedApplicationPayment(
       : { status: 409, body: { ok: false, error: 'payment_processing' } };
   }
 
-  const verifyPaymentStatus = req.body?.verifyPaymentStatus === true;
-  const retryTerminalCheckout = req.body?.retryTerminalCheckout === true;
   if (retryTerminalCheckout && (!verifyPaymentStatus || paymentProviderFor(order) !== SUMUP_PAYMENT_PROVIDER
     || boundedString(req.body?.expectedCheckoutId, 200) !== checkoutIdFor(order))) {
     return { status: 409, body: { ok: false, error: 'payment_processing' } };
@@ -951,6 +958,8 @@ export async function handleResumeAssistedApplicationPayment(
       } };
     }
     if (result.status === 'retryable' && result.checkoutId) {
+      // The answer puts the payment form back on screen.
+      if (await postingLook) return jobUnavailable;
       return { status: 200, body: {
         ok: true, status: 'open', paymentProvider: SUMUP_PAYMENT_PROVIDER, orderId,
         checkoutId: result.checkoutId, amountCents: assistedApplicationExpectedAmountCents(order), recoveryState: 'retryable',

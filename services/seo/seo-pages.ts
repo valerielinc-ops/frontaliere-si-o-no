@@ -3164,11 +3164,11 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "description": "Elenco aggiornato di offerte di lavoro in Canton Ticino per frontalieri italiani",
  "itemListOrder": "https://schema.org/ItemListOrderDescending",
  "itemListElement": [
- { "@type": "ListItem", "position": 1, "name": "Lavoro Lugano", "url": `${BASE_URL}/cerca-lavoro-ticino/ricerca-lugano/` },
- { "@type": "ListItem", "position": 2, "name": "Lavoro Mendrisio", "url": `${BASE_URL}/cerca-lavoro-ticino/ricerca-mendrisio/` },
- { "@type": "ListItem", "position": 3, "name": "Lavoro Bellinzona", "url": `${BASE_URL}/cerca-lavoro-ticino/ricerca-bellinzona/` },
- { "@type": "ListItem", "position": 4, "name": "Lavoro Locarno", "url": `${BASE_URL}/cerca-lavoro-ticino/ricerca-locarno/` },
- { "@type": "ListItem", "position": 5, "name": "Lavoro Chiasso", "url": `${BASE_URL}/cerca-lavoro-ticino/ricerca-chiasso/` }
+ { "@type": "ListItem", "position": 1, "name": "Lavoro Lugano", "url": `${BASE_URL}/cerca-lavoro-ticino/lugano/` },
+ { "@type": "ListItem", "position": 2, "name": "Lavoro Mendrisio", "url": `${BASE_URL}/cerca-lavoro-ticino/mendrisio/` },
+ { "@type": "ListItem", "position": 3, "name": "Lavoro Bellinzona", "url": `${BASE_URL}/cerca-lavoro-ticino/bellinzona/` },
+ { "@type": "ListItem", "position": 4, "name": "Lavoro Locarno", "url": `${BASE_URL}/cerca-lavoro-ticino/locarno/` },
+ { "@type": "ListItem", "position": 5, "name": "Lavoro Chiasso", "url": `${BASE_URL}/cerca-lavoro-ticino/chiasso/` }
  ]
  }
  },

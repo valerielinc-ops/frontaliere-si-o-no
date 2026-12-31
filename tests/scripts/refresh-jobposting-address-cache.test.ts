@@ -11,7 +11,7 @@ import {
   registryNameKey,
   collectUnmatchedCacheLookups,
   jobPostalCodeCoverage,
-  assertRetryJobPostalCodeCoverage,
+  retryPostalCodeCoverage,
   sameLocality,
 } from '../../scripts/refresh-jobposting-address-cache.mjs';
 import { JOBPOSTING_ADDRESS_CACHE_TTL_MS } from '../../scripts/lib/jobposting-address-cache.mjs';
@@ -285,9 +285,13 @@ describe('Zefix LINDAS JobPosting address refresh', () => {
     ])).toEqual({ withPostal: 1, total: 3, coverage: 1 / 3 });
     expect(jobPostalCodeCoverage([])).toEqual({ withPostal: 0, total: 0, coverage: 0 });
 
-    expect(() => assertRetryJobPostalCodeCoverage([
+    // One job without a postcode skips the retry; it does not fail the snapshot (#19849).
+    expect(retryPostalCodeCoverage([
       { company: 'Cached Company AG', postalCode: '' },
-    ])).toThrow(/postcode coverage is 0\/1 \(0\)/);
+      { company: 'Cached Company AG', postalCode: '6900' },
+    ])).toEqual({ verified: false, coverage: { withPostal: 1, total: 2, coverage: 0.5 } });
+    expect(retryPostalCodeCoverage([{ company: 'Cached Company AG', postalCode: '6900' }]).verified).toBe(true);
+    expect(() => retryPostalCodeCoverage([])).toThrow(/active inventory is empty/);
   });
 
   it('does not retry a cache record when the active inventory has ambiguous postcodes', () => {

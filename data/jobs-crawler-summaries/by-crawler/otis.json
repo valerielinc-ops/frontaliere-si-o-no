@@ -1,7 +1,7 @@
 {
   "key": "otis",
   "label": "Otis",
-  "generatedAt": "2026-12-30T10:33:16.375Z",
+  "generatedAt": "2026-12-31T10:27:28.998Z",
   "total": 0,
   "discovered": null,
   "parsed": null,
@@ -21,13 +21,13 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "58a0d05a56bdceb1d6d3bcd9f2dbcd46fd7303c6",
+  "codeCommit": "0e734bbb5a0bb3bfd9627494add10e918a18c990",
   "workdayRateLimit": {
     "tenant": "https://otis.wd504.myworkdayjobs.com/wday/cxs/otis/REC_Ext_Gateway",
     "firstRateLimitedAt": "2026-12-29T22:29:37.746Z",
-    "lastRateLimitedAt": "2026-12-30T10:33:16.380Z",
-    "consecutiveRuns": 2,
-    "nextAttemptAfter": "2026-12-30T22:33:16.380Z",
+    "lastRateLimitedAt": "2026-12-31T10:27:29.009Z",
+    "consecutiveRuns": 3,
+    "nextAttemptAfter": "2027-01-01T10:27:29.009Z",
     "outcome": "rate-limited"
   }
 }

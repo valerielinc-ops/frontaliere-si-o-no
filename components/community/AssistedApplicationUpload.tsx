@@ -9,6 +9,7 @@ import { buildPath } from '@/services/router';
 import { SumUpPaymentSheet } from '@/components/community/SumUpPaymentWidget';
 import AssistedApplicationCardPanel from '@/components/community/AssistedApplicationCardPanel';
 import { preloadSumUpPaymentWidget } from '@/components/community/preloadSumUpPaymentWidget';
+import { AssistedPostingClosedLink, POSTING_CLOSED_CODE, POSTING_CLOSED_MESSAGE_KEY } from '@/components/community/AssistedPostingClosedLink';
 import { trackAssistedApplicationCompletionOnce } from '@/services/assistedApplicationCompletionTracking';
 import { trackAssistedApplicationOrderConfirmedOnce } from '@/services/assistedApplicationOrderConfirmationTracking';
 import { hasAssistedApplicationConsent, isAssistedApplicationOrderActive } from '@/functions/src/assistedApplicationConstants.js';
@@ -620,7 +621,7 @@ export default function AssistedApplicationUpload({
     void handleResumePayment('automatic');
   }, [status, order, orderId, handleResumePayment]);
 
-  const handleSumUpResponse = (type: string, body: unknown, widgetContext?: { checkoutId: string }) => {
+  const handleSumUpResponse = (type: string, body: unknown, widgetContext?: { checkoutId: string; noPaymentAttempt?: boolean }) => {
     if (!sumUpPayment || widgetContext?.checkoutId !== sumUpPayment.checkoutId
       || !sumUpResponseIsActive.current?.(sumUpPayment)) return;
     if (type === 'success') {
@@ -636,7 +637,23 @@ export default function AssistedApplicationUpload({
       void refreshOrder();
       return;
     }
+    if (type === 'sent' || type === 'auth-screen') {
+      // A wallet pays without our button, so without `onSubmitStart`: the order is locked at its first answer.
+      if (!sumUpPaymentSubmissionLockRef.current) {
+        sumUpPaymentSubmissionLockRef.current = true;
+        setSumUpPaymentRecoveryStatus('checking');
+        setSumUpPaymentBusy(true);
+        setSumUpPaymentError(null);
+      }
+      // The bank's step has no time limit: the read-only status check is the way out if it is abandoned.
+      if (type === 'auth-screen') setSumUpPaymentRecoveryStatus('pending');
+      return;
+    }
     if (type === 'invalid') {
+      // Nothing ever left the form (a wallet sheet closed, no method chosen): the panel says why and the
+      // candidate pays again at once.
+      if (widgetContext?.noPaymentAttempt && !sumUpPaymentSubmissionLockRef.current
+        && sumUpPaymentRecoveryStatus === 'idle') return;
       // The current panel may correct native validation using its acknowledged marker; keep the order
       // pending here so another panel instance or a reload cannot inherit that local exception.
       sumUpPaymentSubmissionLockRef.current = true;
@@ -655,10 +672,21 @@ export default function AssistedApplicationUpload({
     }
   };
 
+  /** The ad closed before anything was charged: the form leaves, the message and its link stay. */
+  const showPostingClosed = useCallback(() => {
+    sumUpResponseIsActive.current = null;
+    setSumUpPayment(null);
+    setSumUpPaymentBusy(false);
+    setSumUpPaymentRecoveryStatus('pending');
+    setError(t(POSTING_CLOSED_MESSAGE_KEY));
+    trackAssistedApplicationEvent('checkout_failed', { ...orderEventContext(order), reason: POSTING_CLOSED_CODE });
+  }, [order, t]);
+
   const checkSumUpPaymentStatus = useCallback(async () => {
     const payment = sumUpPayment;
+    const responseIsActive = sumUpResponseIsActive.current;
     if (!payment || !sumUpPaymentSubmissionLockRef.current || sumUpPaymentRecoveryCheckInFlight.current
-      || !sumUpResponseIsActive.current?.(payment)) return;
+      || !responseIsActive?.(payment)) return;
     sumUpPaymentRecoveryCheckInFlight.current = true;
     setSumUpPaymentRecoveryStatus('checking');
     setSumUpPaymentError(null);
@@ -667,8 +695,11 @@ export default function AssistedApplicationUpload({
         verifyPaymentStatus: true,
         expectedCheckoutId: payment.checkoutId,
       });
+      // As when the payment was opened: `authUser` may be missing while Firebase already has the session. Leaving
+      // here for that would keep the check spinning forever; a change of account is caught by the last condition.
+      const authUid = paymentContext.current.authUid;
       if (paymentContext.current.orderId !== payment.orderId
-        || (payment.user.uid && paymentContext.current.authUid !== payment.user.uid)
+        || (authUid && payment.user.uid && authUid !== payment.user.uid)
         || !sumUpResponseIsActive.current?.(payment)) return;
       if (result.status === 'paid') {
         clearLocalAssistedApplicationPaymentAttempt(payment.orderId, 'now');
@@ -696,10 +727,11 @@ export default function AssistedApplicationUpload({
       if (result.paymentProvider === 'sumup' && result.status === 'open'
         && result.recoveryState === 'retryable' && result.checkoutId) {
         clearLocalAssistedApplicationPaymentAttempt(payment.orderId, 'now');
-        setSumUpPayment((current) => current?.orderId === payment.orderId
-          ? { ...current, checkoutId: result.checkoutId as string, amountCents: result.amountCents ?? current.amountCents }
-          : current);
-        sumUpResponseIsActive.current = null;
+        // The retry is a payment of its own: it is heard as the first one was (same page, order and account),
+        // while an answer still addressed to the previous attempt no longer matches.
+        const retry = { ...payment, checkoutId: result.checkoutId, amountCents: result.amountCents ?? payment.amountCents };
+        sumUpResponseIsActive.current = (candidate) => candidate === retry && responseIsActive(payment);
+        setSumUpPayment(retry);
         sumUpPaymentSubmissionLockRef.current = false;
         setSumUpPaymentRecoveryStatus('idle');
         setSumUpPaymentBusy(false);
@@ -709,14 +741,21 @@ export default function AssistedApplicationUpload({
       }
       setSumUpPaymentRecoveryStatus('pending');
       setSumUpPaymentBusy(false);
-    } catch {
+    } catch (checkError) {
+      // The server says it only once SumUp confirmed that no payment is under way.
+      if (getAssistedApplicationPaymentRecoveryErrorCode(checkError) === POSTING_CLOSED_CODE
+        && sumUpResponseIsActive.current?.(payment)) {
+        clearLocalAssistedApplicationPaymentAttempt(payment.orderId, 'now');
+        showPostingClosed();
+        return;
+      }
       setSumUpPaymentRecoveryStatus('pending');
       setSumUpPaymentBusy(false);
       setError(t('jobBoard.assisted.paymentProcessing'));
     } finally {
       sumUpPaymentRecoveryCheckInFlight.current = false;
     }
-  }, [refreshOrder, sumUpPayment, sumUpPaymentRecoveryStatus, t]);
+  }, [refreshOrder, showPostingClosed, sumUpPayment, sumUpPaymentRecoveryStatus, t]);
 
   const closeSumUpPayment = () => {
     if (sumUpPaymentBusy) return;
@@ -1294,6 +1333,7 @@ export default function AssistedApplicationUpload({
         {error && (
           <div role="alert" className="rounded-xl border border-danger-border bg-danger-subtle p-3 text-sm text-danger">
             {error}
+            <AssistedPostingClosedLink message={error} />
             {status === 'error' && <button type="button" onClick={() => { setStatus('loading'); void refreshOrder(); }} className="ml-2 font-semibold underline">{t('jobBoard.assisted.retry')}</button>}
           </div>
         )}
@@ -1329,10 +1369,14 @@ export default function AssistedApplicationUpload({
                   sumUpPayment.orderId, sumUpPayment.checkoutId, 'now', locale, sumUpPayment.user,
                 );
                 return true;
-              } catch {
+              } catch (markerError) {
                 sumUpPaymentSubmissionLockRef.current = true;
                 setSumUpPaymentRecoveryStatus('pending');
                 setSumUpPaymentBusy(false);
+                if (getAssistedApplicationPaymentRecoveryErrorCode(markerError) === POSTING_CLOSED_CODE) {
+                  showPostingClosed();
+                  return false;
+                }
                 setSumUpPaymentError(t('jobBoard.assisted.paymentProcessing'));
                 setError(t('jobBoard.assisted.paymentProcessing'));
                 return false;

@@ -1,14 +1,17 @@
 import { sha256 } from '@noble/hashes/sha2.js';
 
+import { DUTY_CALENDAR_HORIZON_DAYS, calendarDaysInclusive, shiftDateKey } from './dutyCalendar.mjs';
+
 export const GENEVA_DUTY_RELEASE_VERSION = 1;
 export const GENEVA_DUTY_RELEASE_TIMEZONE = 'Europe/Zurich';
 export const GENEVA_DUTY_RELEASE_CANTON = 'GE';
+// Opaque identifier of the source, not a calendar year: duty ids and published
+// releases carry it, so it stays the same when the page moves to the next year.
 export const GENEVA_DUTY_RELEASE_SOURCE_KEY = 'pharmageneve-garde-2026';
 export const GENEVA_DUTY_RELEASE_SOURCE_URL = 'https://pharmageneve.swiss/pharmacie-de-garde/';
 export const GENEVA_DUTY_RELEASE_COVERAGE_NAME = 'Genève';
-export const GENEVA_DUTY_RELEASE_VALID_FROM = '2026-01-01';
-export const GENEVA_DUTY_RELEASE_VALID_TO = '2026-12-31';
-export const GENEVA_DUTY_RELEASE_MINIMUM_CALENDAR_DAYS = 365;
+// The years come from the page title (see the parser), never from a constant.
+export const GENEVA_DUTY_RELEASE_CALENDAR = 'source-page-years';
 export const GENEVA_DUTY_RELEASE_PREFIX = 'pharmacy-geneva-v1-';
 export const GENEVA_DUTY_RELEASE_MAX_AGE_MS = 72 * 60 * 60 * 1000;
 
@@ -38,6 +41,21 @@ function isCalendarDate(value) {
   return candidate.getUTCFullYear() === year
     && candidate.getUTCMonth() === month - 1
     && candidate.getUTCDate() === day;
+}
+
+/**
+ * Days a Geneva coverage window must contain, or null when the window is not
+ * one the parser can declare: whole calendar years (one, or two adjacent),
+ * plus at most the horizon of the undated 24/7 service.
+ */
+export function genevaDutyCalendarDays(coverage) {
+  if (!isRecord(coverage) || !isCalendarDate(coverage.validFrom) || !isCalendarDate(coverage.validTo)) return null;
+  const { validFrom, validTo } = coverage;
+  const firstYear = Number(validFrom.slice(0, 4));
+  if (validFrom !== `${firstYear}-01-01`
+    || validTo < `${firstYear}-12-31`
+    || validTo > shiftDateKey(`${firstYear + 1}-12-31`, DUTY_CALENDAR_HORIZON_DAYS)) return null;
+  return calendarDaysInclusive(validFrom, validTo);
 }
 
 function stringValue(value) {
@@ -71,17 +89,9 @@ export function validateGenevaDutySourceRegistry(registry) {
 
   const coverage = registry.coverage;
   if (!isRecord(coverage)
-    || coverage.validFrom !== GENEVA_DUTY_RELEASE_VALID_FROM
-    || coverage.validTo !== GENEVA_DUTY_RELEASE_VALID_TO
-    || coverage.minimumCalendarDays !== GENEVA_DUTY_RELEASE_MINIMUM_CALENDAR_DAYS
+    || coverage.calendar !== GENEVA_DUTY_RELEASE_CALENDAR
     || coverage.requireContiguous !== true) {
-    errors.push('source registry: coverage must require the complete contiguous 2026 calendar');
-  }
-  if (isRecord(coverage)) {
-    if (!isCalendarDate(coverage.validFrom) || !isCalendarDate(coverage.validTo)) {
-      errors.push('source registry: coverage dates must be valid calendar dates');
-    }
-    if (coverage.validFrom > coverage.validTo) errors.push('source registry: coverage window is inverted');
+    errors.push('source registry: coverage must require the complete contiguous calendar of the years on the source page');
   }
 
   if (!Array.isArray(registry.sources) || registry.sources.length !== 1) {
@@ -183,6 +193,7 @@ function releaseState(duties, status, sources) {
   const dutyErrors = isRecord(duties) && Array.isArray(duties._errors) ? duties._errors : null;
   const coverage = isRecord(status?._coverage) ? status._coverage : null;
   const dutyRows = isRecord(duties) && Array.isArray(duties.duties) ? duties.duties : null;
+  const calendarDays = genevaDutyCalendarDays(coverage);
   if (sourceErrors.length > 0
     || source?.status !== 'active'
     || statusErrors === null
@@ -198,7 +209,9 @@ function releaseState(duties, status, sources) {
     || statusErrors.length > 0
     || dutyErrors.length > 0
     || coverage.coverage !== 'covered'
-    || coverage.observedCalendarDays !== GENEVA_DUTY_RELEASE_MINIMUM_CALENDAR_DAYS
+    || calendarDays === null
+    || coverage.minimumCalendarDays !== calendarDays
+    || coverage.observedCalendarDays !== calendarDays
     || coverage.uncoveredCalendarDays !== 0
     || dutyRows.length === 0) {
     return 'not_published';
@@ -288,16 +301,15 @@ export function validateGenevaDutyRelease(release) {
     || release.source.url !== GENEVA_DUTY_RELEASE_SOURCE_URL) {
     errors.push('release.source: must be the allowlisted Pharma Genève source');
   }
-  if (!isRecord(release.coverage)
-    || release.coverage.validFrom !== GENEVA_DUTY_RELEASE_VALID_FROM
-    || release.coverage.validTo !== GENEVA_DUTY_RELEASE_VALID_TO
-    || release.coverage.minimumCalendarDays !== GENEVA_DUTY_RELEASE_MINIMUM_CALENDAR_DAYS
+  const calendarDays = genevaDutyCalendarDays(release.coverage);
+  if (calendarDays === null
+    || release.coverage.minimumCalendarDays !== calendarDays
     || !['covered', 'partial', 'not_published', 'unknown'].includes(release.coverage.coverage)
     || !Number.isInteger(release.coverage.observedCalendarDays)
     || release.coverage.observedCalendarDays < 0
     || !Number.isInteger(release.coverage.uncoveredCalendarDays)
     || release.coverage.uncoveredCalendarDays < 0) {
-    errors.push('release.coverage: invalid 2026 coverage metadata');
+    errors.push('release.coverage: invalid calendar coverage metadata');
   }
   if (!isRecord(release.snapshots)) errors.push('release.snapshots: missing');
   else {

@@ -1,0 +1,372 @@
+{
+  "version": 1,
+  "kind": "article",
+  "slotDay": "2026-12-30",
+  "builtAt": "2026-12-31T12:48:30.783Z",
+  "script": {
+    "version": 1,
+    "id": "article-2026-12-30",
+    "kind": "article",
+    "day": "2026-12-30",
+    "sourceUrl": "https://frontaliereticino.ch/articoli-frontaliere/naspi-ex-frontalieri-2026/",
+    "sourceLabel": "frontaliereticino.ch · NASpI ex frontalieri 2026: guida completa, requisiti…",
+    "scenes": [
+      {
+        "type": "hook",
+        "show": {
+          "kicker": "NASpI",
+          "title": "NASpI, 68 giorni sono davvero un margine comodo?"
+        },
+        "say": "NASpI: 68 giorni sono davvero un margine comodo?"
+      },
+      {
+        "type": "number",
+        "say": "Servono almeno 13 settimane di contribuzione negli ultimi 4 anni, periodi svizzeri compresi. Devi aver perso involontariamente il lavoro.",
+        "show": {
+          "label": "Contribuzione negli ultimi 4 anni",
+          "value": 13,
+          "unit": "sett.",
+          "note": "Periodi svizzeri compresi"
+        }
+      },
+      {
+        "type": "steps",
+        "say": "Invia domanda all'INPS entro 68 giorni dalla cessazione. Non aspettare l'ultimo giorno utile.",
+        "show": {
+          "title": "Domanda NASpI",
+          "items": [
+            "Entro 68 giorni dalla cessazione",
+            "Non aspettare l'ultimo giorno utile"
+          ]
+        }
+      },
+      {
+        "type": "document",
+        "say": "Prepara lettera, contratti, ultime buste paga, IBAN e documenti contributivi.",
+        "show": {
+          "title": "Documenti da preparare",
+          "lines": [
+            "Lettera di cessazione",
+            "Contratti e ultime buste paga",
+            "IBAN e documenti contributivi"
+          ]
+        }
+      },
+      {
+        "type": "follow",
+        "say": "Seguimi per indicazioni pratiche sulla domanda NASpI dopo un impiego in Svizzera. Salva questo promemoria.",
+        "show": {
+          "text": "Domanda NASpI dopo un impiego in Svizzera"
+        }
+      },
+      {
+        "type": "document",
+        "say": "Per il frontaliere disoccupato completo, l'indennità spetta allo Stato di residenza. Serve aver risieduto in Italia durante l'ultimo impiego svizzero.",
+        "show": {
+          "title": "Residenza durante l'impiego",
+          "lines": [
+            "Conta lo Stato di residenza",
+            "Residenza in Italia durante l'impiego svizzero"
+          ]
+        }
+      },
+      {
+        "type": "recap",
+        "say": "In breve, almeno 13 settimane negli ultimi 4 anni. Domanda entro 68 giorni dalla cessazione.",
+        "show": {
+          "title": "In breve",
+          "rows": [
+            {
+              "badge": "Requisito",
+              "text": "Almeno 13 settimane negli ultimi 4 anni"
+            },
+            {
+              "badge": "Domanda",
+              "text": "Entro 68 giorni dalla cessazione"
+            }
+          ]
+        }
+      },
+      {
+        "type": "outro",
+        "say": "Mandalo a chi lavora in Svizzera. Leggi l'articolo completo sul sito, link in bio.",
+        "show": {
+          "question": "Mandalo a chi lavora in Svizzera",
+          "cta": "Articolo completo: link in bio"
+        }
+      }
+    ],
+    "summary": "Requisiti, scadenza e documenti per chiedere la NASpI dopo un impiego in Svizzera.",
+    "searchKeyword": "NASpI: 68 giorni sono davvero un margine comodo?",
+    "searchKeywordSource": "domanda",
+    "hookFamily": "confronto-it-ch",
+    "hashtags": [
+      "#frontalieri",
+      "#Ticino",
+      "#NASpI",
+      "#disoccupazione"
+    ]
+  },
+  "ledgerItems": [
+    {
+      "id": "naspi-ex-frontalieri-2026",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/naspi-ex-frontalieri-2026/",
+      "views": 8
+    }
+  ],
+  "lines": [],
+  "video": {
+    "bytes": 11687108,
+    "sha256": "265ae3f605bdd398f59ac11c752a9aeb535c841cbdea061e0ab3cacbfd674518",
+    "durationMs": 54466,
+    "width": 1080,
+    "height": 1920
+  },
+  "trace": {
+    "kitVersion": "2.0.0+e173d959",
+    "voiceId": "cedar",
+    "voiceDirection": "openai-realtime-direction-1/naturale",
+    "hookMotif": "question",
+    "hookType": "titolo",
+    "qaOutcome": "ok · 17/17 superati",
+    "aiDisclosureInVideo": false,
+    "searchKeyword": "NASpI: 68 giorni sono davvero un margine comodo?",
+    "searchKeywordSource": "domanda",
+    "hookFamily": "confronto-it-ch",
+    "theme": "attuale",
+    "voiceProvider": "openai-realtime"
+  },
+  "story": true,
+  "aiDisclosureInVideo": false,
+  "meaning": {
+    "calls": 13,
+    "claims": [
+      {
+        "n": 1,
+        "scene": 1,
+        "channel": "card",
+        "text": "NASpI, 68 giorni sono davvero un margine comodo?",
+        "verdetto": "sostenuta",
+        "citazione": "aspettare troppo pensando che i 68 giorni siano un margine comodo;",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 2,
+        "scene": 2,
+        "channel": "voce",
+        "text": "Servono almeno 13 settimane di contribuzione negli ultimi 4 anni, periodi svizzeri compresi.",
+        "verdetto": "sostenuta",
+        "citazione": "Per accedere alla NASpI servono almeno 13 settimane di contribuzione nei 4 anni precedenti, contando anche i periodi svizzeri, oltre alla perdita involontaria del lavoro.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 3,
+        "scene": 2,
+        "channel": "voce",
+        "text": "Devi aver perso involontariamente il lavoro.",
+        "verdetto": "sostenuta",
+        "citazione": "Per accedere alla NASpI servono almeno 13 settimane di contribuzione nei 4 anni precedenti, contando anche i periodi svizzeri, oltre alla perdita involontaria del lavoro.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 4,
+        "scene": 2,
+        "channel": "card",
+        "text": "Contribuzione negli ultimi 4 anni: 13 sett. (Periodi svizzeri compresi)",
+        "verdetto": "sostenuta",
+        "citazione": "Requisiti NASpI: Almeno 13 settimane di contribuzione negli ultimi 4 anni, periodi svizzeri compresi; le 30 giornate di lavoro non sono più richieste dal 2022",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 5,
+        "scene": 3,
+        "channel": "voce",
+        "text": "Invia domanda all'INPS entro 68 giorni dalla cessazione.",
+        "verdetto": "sostenuta",
+        "citazione": "La domanda va inviata all'INPS entro 68 giorni.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 6,
+        "scene": 3,
+        "channel": "voce",
+        "text": "Non aspettare l'ultimo giorno utile.",
+        "verdetto": "sostenuta",
+        "citazione": "Presenta la domanda il prima possibile, senza aspettare l'ultimo giorno utile.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 7,
+        "scene": 3,
+        "channel": "card",
+        "text": "Entro 68 giorni dalla cessazione",
+        "verdetto": "sostenuta",
+        "citazione": "La domanda va inviata all'INPS entro 68 giorni.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 8,
+        "scene": 3,
+        "channel": "card",
+        "text": "Non aspettare l'ultimo giorno utile",
+        "verdetto": "sostenuta",
+        "citazione": "Presenta la domanda il prima possibile, senza aspettare l'ultimo giorno utile.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 9,
+        "scene": 4,
+        "channel": "voce",
+        "text": "Prepara lettera, contratti, ultime buste paga, IBAN e documenti contributivi.",
+        "verdetto": "sostenuta",
+        "citazione": "recuperare lettera di cessazione, contratti, ultime buste paga e IBAN;",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 10,
+        "scene": 4,
+        "channel": "card",
+        "text": "Documenti da preparare: Lettera di cessazione Contratti e ultime buste paga IBAN e documenti contributivi",
+        "verdetto": "sostenuta",
+        "citazione": "Documenti necessari: Lettera di cessazione, contratti, ultime buste paga, IBAN, documenti contributivi",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 11,
+        "scene": 6,
+        "channel": "voce",
+        "text": "Per il frontaliere disoccupato completo, l'indennità spetta allo Stato di residenza.",
+        "verdetto": "sostenuta",
+        "citazione": "Per il frontaliere disoccupato completo sì: in base all'art. 65 del regolamento (CE) 883/2004 l'indennità la paga lo Stato di residenza, cioè l'INPS, e non la cassa disoccupazione svizzera, ma con le regole, gli importi e la durata della NASpI.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 12,
+        "scene": 6,
+        "channel": "voce",
+        "text": "Serve aver risieduto in Italia durante l'ultimo impiego svizzero.",
+        "verdetto": "sostenuta",
+        "citazione": "Residenza richiesta: Residenza in Italia durante l'ultimo impiego in Svizzera (art. 65 regolamento CE 883/2004)",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 13,
+        "scene": 6,
+        "channel": "card",
+        "text": "Residenza durante l'impiego: Conta lo Stato di residenza Residenza in Italia durante l'impiego svizzero",
+        "verdetto": "sostenuta",
+        "citazione": "Residenza richiesta: Residenza in Italia durante l'ultimo impiego in Svizzera (art. 65 regolamento CE 883/2004)",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 14,
+        "scene": 7,
+        "channel": "voce",
+        "text": "In breve, almeno 13 settimane negli ultimi 4 anni.",
+        "verdetto": "sostenuta",
+        "citazione": "Per accedere alla NASpI servono almeno 13 settimane di contribuzione nei 4 anni precedenti, contando anche i periodi svizzeri, oltre alla perdita involontaria del lavoro.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 15,
+        "scene": 7,
+        "channel": "voce",
+        "text": "Domanda entro 68 giorni dalla cessazione.",
+        "verdetto": "sostenuta",
+        "citazione": "La domanda va inviata all'INPS entro 68 giorni.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 16,
+        "scene": 7,
+        "channel": "card",
+        "text": "Requisito: Almeno 13 settimane negli ultimi 4 anni",
+        "verdetto": "sostenuta",
+        "citazione": "Requisiti NASpI: Almeno 13 settimane di contribuzione negli ultimi 4 anni, periodi svizzeri compresi; le 30 giornate di lavoro non sono più richieste dal 2022",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 17,
+        "scene": 7,
+        "channel": "card",
+        "text": "Domanda: Entro 68 giorni dalla cessazione",
+        "verdetto": "sostenuta",
+        "citazione": "La domanda va inviata all'INPS entro 68 giorni.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      }
+    ],
+    "hooks": [
+      {
+        "g": 0,
+        "text": "NASpI: 68 giorni sono davvero un margine comodo?",
+        "verdetto": "sostenuta",
+        "ok": true,
+        "citazione": "aspettare troppo pensando che i 68 giorni siano un margine comodo;",
+        "concretezza": 3,
+        "posta": 2,
+        "sorpresa": 2,
+        "punti": 7
+      },
+      {
+        "g": 1,
+        "text": "Le 30 giornate servono ancora per la NASpI?",
+        "verdetto": "sostenuta",
+        "ok": true,
+        "citazione": "Il requisito delle 30 giornate di lavoro effettivo non si applica più alle cessazioni dal 1° gennaio 2022.",
+        "concretezza": 3,
+        "posta": 2,
+        "sorpresa": 2,
+        "punti": 7
+      },
+      {
+        "g": 2,
+        "text": "NASpI: paga l'Italia o la Svizzera?",
+        "verdetto": "sostenuta",
+        "ok": true,
+        "citazione": "Per il frontaliere disoccupato completo sì: in base all'art. 65 del regolamento (CE) 883/2004 l'indennità la paga lo Stato di residenza, cioè l'INPS, e non la cassa disoccupazione svizzera, ma con le regole, gli importi e la durata della NASpI.",
+        "concretezza": 2,
+        "posta": 3,
+        "sorpresa": 2,
+        "punti": 7
+      }
+    ],
+    "hookChoice": {
+      "writer": 0,
+      "final": 0,
+      "swapped": false
+    },
+    "freshness": {
+      "verdetto": "attuale",
+      "motivo": "La guida descrive requisiti e procedura NASpI che restano validi, non una scadenza o un evento già passato.",
+      "citazione": "Per accedere alla NASpI servono almeno 13 settimane di contribuzione nei 4 anni precedenti, contando anche i periodi svizzeri, oltre alla perdita involontaria del lavoro."
+    },
+    "modelCalls": 13
+  },
+  "urls": {
+    "instagram": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/instagram/article-2026-12-30.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/instagram/article-2026-12-30-0.jpg"
+    },
+    "tiktok": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/tiktok/article-2026-12-30.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/tiktok/article-2026-12-30-0.jpg"
+    }
+  }
+}

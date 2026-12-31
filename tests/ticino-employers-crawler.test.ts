@@ -111,6 +111,25 @@ it('Energy Vault richiede il paese CH e mantiene il remoto senza cantone', () =>
   ]);
 });
 
+it('Grotto pubblica tutto il testo della pagina, non solo offerta e primo paragrafo del profilo', async () => {
+  const page = '<nav>Menu Prenota</nav><article class="sa"><h2>Lavora con noi</h2>'
+    + '<p>Per i due locali cerchiamo nuove persone, per tutto l’anno o per la stagione.</p>'
+    + '<p>Posizioni aperte</p><ul><li>Ruolo in sala</li><li>Ruolo in cucina</li></ul>'
+    + '<p>Cosa offriamo</p><ul><li>' + body + '</li></ul>'
+    + '<p>Chi cerchiamo</p><p>Persone puntuali e organizzate.</p>'
+    + '<p>Per il ruolo in cucina serve un attestato di cuoco.</p>'
+    + '<p>Come candidarti</p><p>I colloqui si svolgono in presenza.</p><p> </p></article><footer>Privacy</footer>';
+  const jobs = await fetchEmployerJobs('grotto-ca-nostra', { fetchSource: async () => new Response(page) });
+  expect(jobs.map((job) => job.title)).toEqual(['Ruolo in sala', 'Ruolo in cucina']);
+  for (const { description } of jobs) {
+    for (const passage of [
+      'Per i due locali cerchiamo', 'Ruolo in sala', 'La persona collabora', 'Persone puntuali',
+      'serve un attestato di cuoco', 'I colloqui si svolgono in presenza',
+    ]) expect(description).toContain(passage);
+    expect(description).not.toMatch(/Menu Prenota|Privacy/);
+  }
+});
+
 it.each([['isotech-ticino', 6, 10_000], ['lifetech', 12, 12_000]] as const)(
   '%s applica il massimo tra il minimo configurato e Crawl-delay',
   async (key, robotsDelay, expectedGap) => {

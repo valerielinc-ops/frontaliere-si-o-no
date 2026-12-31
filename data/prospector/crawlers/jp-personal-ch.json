@@ -1,0 +1,27 @@
+{
+  "companyKey": "jp-personal-ch",
+  "companyName": "JP-Personal AG",
+  "companyHost": "jp-personal.ch",
+  "verifiedEmployerDomain": "jp-personal.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://jp-personal.ch/jobs/"
+  ],
+  "detailTemplate": "/job/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 21,
+  "sampleTitles": [
+    "Umzugsmitarbeiter für Möbeltransport & Aufbau (m/w/d)",
+    "Spritzgussmitarbeiter (m/w/d) – Primärverpackung von Medikamenten",
+    "Produktionsmitarbeiter in der Laserproduktionstechnik (m/w/d)",
+    "Produktionsmitarbeiter in der elektrischen Antriebstechnik (m/w/d)",
+    "Produktionsmitarbeiter (m/w/d) – Herstellung Laminate"
+  ],
+  "canton": "TG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-31T13:56:45.932Z",
+  "candidateKey": "jp-personal@zurich"
+}

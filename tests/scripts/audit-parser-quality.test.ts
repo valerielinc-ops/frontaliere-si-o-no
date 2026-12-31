@@ -2953,6 +2953,48 @@ describe('applyDuplicateDescriptionRatchet', () => {
   });
 });
 
+describe('one body for several roles that the source lists on one page (grotto-ca-nostra)', () => {
+  const titles = ['Cameriere', 'Barista', 'Runner', 'Pizzaiolo', 'Lavapiatti', 'Aiuto cuoco'];
+  const text = 'Contratto annuale o stagionale, cinque settimane di ferie e orari flessibili concordati con la squadra. '
+    + 'Cerchiamo persone puntuali e organizzate, con almeno un anno di esperienza nella ristorazione. '
+    + 'Per la cucina chiediamo una formazione completa, conoscenza delle derrate alimentari e delle procedure di igiene.';
+  const fullText = `Posizioni aperte ${titles.join(' ')} Cosa offriamo ${text}`;
+  const page = `<html><body><nav>Menu Prenota Dove siamo</nav><main><article><h2>Lavora con noi</h2><p>Posizioni aperte</p>
+    <ul>${titles.map((title) => `<li>${title}</li>`).join('')}</ul><p>Cosa offriamo</p><p>${text}</p></article></main></body></html>`;
+  const jobsWith = (description: string, url = (i: number) => `https://grotto.example/lavora-con-noi/?jobid=${i}#:~:text=x`) => titles
+    .map((title, i) => ({ title, description, url: url(i), location: 'Brione', sourceLang: 'it' }));
+  type Page = { ok: boolean; status: number; url: string; body: string; host: string };
+  const ratchet = async (jobs: ReturnType<typeof jobsWith>, answer: (url: string) => Partial<Page> = () => ({})) => {
+    const report: Record<string, Entry> = { grotto: makeDuplicateEntry(jobs.length, jobs.length) };
+    const samples = sourceDetailSamplesForCrawler('grotto', jobs);
+    const results = await checkSourceDetailsBatch(samples, 1, {
+      fetchPage: async (url: string) => ({ ok: true, status: 200, url, body: page, host: 'grotto.example', ...answer(url) }),
+    });
+    applySourceDetailResults(report, results, samples.length);
+    return applyDuplicateDescriptionRatchet(report);
+  };
+
+  it('does not call it chrome when the fetched pages prove the body is the whole source text', async () => {
+    expect(await ratchet(jobsWith(fullText))).toEqual([]);
+  });
+
+  it.each([
+    ['the body is an excerpt of the page', jobsWith(text), undefined],
+    ['the body carries the page navigation too', jobsWith(`${fullText} ${'menu prenota dove siamo gallerie eventi newsletter contatti privacy cookie lingua '.repeat(2)} telefono mappa parcheggio terrazza`), undefined],
+    ['each job has a page of its own', jobsWith(fullText, (i) => `https://grotto.example/lavoro/${i}`), undefined],
+    ['the page does not list the other roles', jobsWith(text), () => ({ body: `<html><body><main><h1>Cameriere</h1><p>${text}</p></main></body></html>` })],
+    ['the request ends on another document', jobsWith(fullText), () => ({ url: 'https://grotto.example/' })],
+    ['one of the sampled pages cannot be read', jobsWith(fullText), (url: string) => (url.includes('jobid=1') ? { ok: false, status: 503, body: '' } : {})],
+  ] as const)('still escalates when %s', async (_reason, jobs, answer) => {
+    expect(await ratchet([...jobs], answer)).toMatchObject([{ key: 'grotto', kind: 'chrome-scraping' }]);
+  });
+
+  it('still escalates without the source-detail pass', () => {
+    const report: Record<string, Entry> = { grotto: makeDuplicateEntry(6, 6) };
+    expect(applyDuplicateDescriptionRatchet(report)).toHaveLength(1);
+  });
+});
+
 describe('fingerprintsForCrawler (location-aware title-aware mode)', () => {
   // Regression: fielmann (Workday store-chain) ships the same role title verbatim
   // across many stores — 37 "Augenoptiker (w/m/d)" across 35 cities with a

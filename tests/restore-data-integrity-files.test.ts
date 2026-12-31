@@ -25,7 +25,7 @@ describe('data-integrity conflict recovery', () => {
     expect(SOURCE).toContain('process.env.VIOLATIONS');
     expect(SOURCE).toContain('pairedRestorePaths');
     expect(SOURCE).toContain('restorePathsForViolations');
-    expect(SOURCE).toContain("['checkout', '--ignore-skip-worktree-bits', before, '--', file]");
+    expect(SOURCE).toContain("['checkout', '--ignore-skip-worktree-bits', ref, '--', file]");
     expect(SOURCE).toContain("['add', '--sparse', '--', file]");
     expect(SOURCE).toContain('Array.isArray(violations)');
   });

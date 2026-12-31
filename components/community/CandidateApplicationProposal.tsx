@@ -5,9 +5,10 @@ import { Analytics } from '@/services/analytics';
 import { useTranslation } from '@/services/i18n';
 import { buildPath } from '@/services/router';
 import { declineCandidateProposal } from '@/services/candidateJobProfile';
-import { createAssistedApplicationCheckout } from '@/services/assistedApplicationCheckout';
+import { createAssistedApplicationCheckout, getAssistedApplicationCheckoutErrorCode } from '@/services/assistedApplicationCheckout';
 import type { UserCvProfileRecord } from '@/services/profileFirestore';
 import { preloadSumUpPaymentWidget } from '@/components/community/preloadSumUpPaymentWidget';
+import { AssistedPostingClosedLink, POSTING_CLOSED_CODE, POSTING_CLOSED_MESSAGE_KEY } from '@/components/community/AssistedPostingClosedLink';
 
 const SumUpPaymentWidget = lazy(() => import('@/components/community/SumUpPaymentWidget'));
 
@@ -20,6 +21,7 @@ export default function CandidateApplicationProposal({ proposal, user, onListing
   const [busy, setBusy] = useState(false);
   const [declined, setDeclined] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [postingClosed, setPostingClosed] = useState(false);
   const [payment, setPayment] = useState<{ checkoutId: string; orderId: string; amountCents?: number } | null>(null);
   const successUrl = () => new URL(buildPath({ activeTab: 'job-board' }, locale), window.location.origin);
 
@@ -27,6 +29,7 @@ export default function CandidateApplicationProposal({ proposal, user, onListing
     preloadSumUpPaymentWidget();
     setBusy(true);
     setFailed(false);
+    setPostingClosed(false);
     Analytics.trackEvent('candidate_proposal_checkout_started');
     try {
       const result = await createAssistedApplicationCheckout({
@@ -37,8 +40,10 @@ export default function CandidateApplicationProposal({ proposal, user, onListing
       }, user);
       if (result.paymentProvider === 'sumup') setPayment(result);
       else window.location.assign(result.url);
-    } catch {
-      Analytics.trackEvent('candidate_proposal_checkout_failed');
+    } catch (error) {
+      const closed = getAssistedApplicationCheckoutErrorCode(error) === POSTING_CLOSED_CODE;
+      Analytics.trackEvent('candidate_proposal_checkout_failed', closed ? { reason: POSTING_CLOSED_CODE } : undefined);
+      setPostingClosed(closed);
       setFailed(true);
     } finally {
       setBusy(false);
@@ -48,6 +53,7 @@ export default function CandidateApplicationProposal({ proposal, user, onListing
   const decline = async () => {
     setBusy(true);
     setFailed(false);
+    setPostingClosed(false);
     try {
       await declineCandidateProposal(user.uid, proposal.proposalId);
       setDeclined(true);
@@ -61,6 +67,7 @@ export default function CandidateApplicationProposal({ proposal, user, onListing
 
   if (declined) return <p role="status" className="p-4 text-sm text-body">{t('profile.cv.proposal.declined')}</p>;
 
+  const failure = t(postingClosed ? POSTING_CLOSED_MESSAGE_KEY : 'jobBoard.assisted.checkoutError');
   const reasons: string[] = proposal.reasonDetails?.length ? formatCandidateProposalReasons(proposal.reasonDetails, locale) : proposal.reasons;
 
   return (
@@ -88,7 +95,7 @@ export default function CandidateApplicationProposal({ proposal, user, onListing
         className="min-h-[44px] rounded-md px-3 text-sm text-body">
         {t('profile.cv.proposal.decline')}
       </button>
-      {failed && <p role="alert" className="text-sm">{t('jobBoard.assisted.checkoutError')}</p>}
+      {failed && <p role="alert" className="text-sm">{failure}<AssistedPostingClosedLink message={failure} /></p>}
       {payment && (
         <Suspense fallback={null}>
           <SumUpPaymentWidget checkoutId={payment.checkoutId} amountCents={payment.amountCents} locale={locale} busy={busy}

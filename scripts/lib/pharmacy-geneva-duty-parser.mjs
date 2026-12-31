@@ -1,14 +1,18 @@
+import {
+  DUTY_CALENDAR_HORIZON_DAYS,
+  calendarDaysInclusive,
+  shiftDateKey,
+  yearRoundDutyWindow,
+  zurichDateKey,
+} from '../../services/pharmacies/dutyCalendar.mjs';
 import { localDateTimeToIso } from '../../services/pharmacies/time.mjs';
 import {
   GENEVA_DUTY_RELEASE_CANTON,
   GENEVA_DUTY_RELEASE_COVERAGE_NAME,
   GENEVA_DUTY_RELEASE_MAX_AGE_MS,
-  GENEVA_DUTY_RELEASE_MINIMUM_CALENDAR_DAYS,
   GENEVA_DUTY_RELEASE_SOURCE_KEY,
   GENEVA_DUTY_RELEASE_SOURCE_URL,
   GENEVA_DUTY_RELEASE_TIMEZONE,
-  GENEVA_DUTY_RELEASE_VALID_FROM,
-  GENEVA_DUTY_RELEASE_VALID_TO,
   validateGenevaDutySourceRegistry,
 } from '../../services/pharmacies/genevaReleaseContract.mjs';
 
@@ -37,6 +41,8 @@ const DATE_RANGE_RE = new RegExp(
   `(?:du\\s+)?(?:${FRENCH_WEEKDAYS}\\s+)?(\\d{1,2})\\s+([a-zàâçéèêëîïôûùüÿœæ]+)(?:\\s+(20\\d{2}))?\\s+(?:au|a|à)\\s+(?:${FRENCH_WEEKDAYS}\\s+)?(\\d{1,2})\\s+([a-zàâçéèêëîïôûùüÿœæ]+)\\s+(20\\d{2})`,
   'i',
 );
+// «Pharmacies de garde 2026», or both years: «2026 – 2027», «2026/2027», «2026 et 2027».
+const PAGE_YEARS_RE = /Pharmacies\s+de\s+garde\s+(20\d{2})(?!\d)(?:\s*(?:[-–—−/&+]|et|à|au)\s*(20\d{2})(?!\d))?/gi;
 const TIME_RANGE_RE = /(\d{1,2}):(\d{2})\s*[−–-]\s*(\d{1,2}):(\d{2})/;
 const POSTAL_CITY_RE = /^(\d{4})\s+(.+)$/;
 const HTML_TEXT_MODULE_RE = /<div\b[^>]*class=["'][^"']*\bet_pb_text\b[^"']*["'][^>]*>[\s\S]*?<div\b[^>]*class=["'][^"']*\bet_pb_text_inner\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/gi;
@@ -131,7 +137,8 @@ function parseDateRange(value) {
   const startMonth = FRENCH_MONTHS[match[2].toLocaleLowerCase('fr-FR')];
   const endMonth = FRENCH_MONTHS[match[5].toLocaleLowerCase('fr-FR')];
   const endYear = Number(match[6]);
-  const startYear = match[3] ? Number(match[3]) : endYear;
+  // «samedi 26 décembre au vendredi 1 janvier 2027» starts in the year before.
+  const startYear = match[3] ? Number(match[3]) : startMonth > endMonth ? endYear - 1 : endYear;
   const start = calendarDate(startYear, startMonth, Number(match[1]));
   const end = calendarDate(endYear, endMonth, Number(match[4]));
   if (!start || !end || dateKey(start) > dateKey(end)) return null;
@@ -295,34 +302,64 @@ function sourceFreshness(fetchedAt, asOf, maxAgeMs = GENEVA_DUTY_RELEASE_MAX_AGE
   return age < -60 * 60 * 1000 || age > maxAgeMs ? 'stale' : 'fresh';
 }
 
-function dateWithinWindow(date) {
-  const key = dateKey(date);
-  return key >= GENEVA_DUTY_RELEASE_VALID_FROM && key <= GENEVA_DUTY_RELEASE_VALID_TO;
-}
-
-function coverageDays(cards) {
-  const days = new Set();
-  if (cards.some((candidate) => candidate.kind === 'permanent')) {
-    for (const key of dateKeysBetween(
-      dateFromKey(GENEVA_DUTY_RELEASE_VALID_FROM),
-      dateFromKey(GENEVA_DUTY_RELEASE_VALID_TO),
-    )) days.add(key);
+/**
+ * Resolves the calendar the page declares, from its title and the collection
+ * date. The dated rota belongs to the titled years only. The 24/7 card carries
+ * no date, so it holds as long as the page is current: it extends the window
+ * a few weeks past the collection, and never more than
+ * DUTY_CALENDAR_HORIZON_DAYS past the last titled year. A page left on an old
+ * year beyond that limit is refused.
+ */
+function resolvePageCalendar(pageText, fetchedAt, hasPermanentService) {
+  // Without a usable title or timestamp the release is refused anyway; the
+  // collection year only keeps the diagnostics well formed.
+  const collected = yearRoundDutyWindow(fetchedAt) || yearRoundDutyWindow(new Date().toISOString());
+  const collectedOn = zurichDateKey(fetchedAt);
+  const collectionYear = Number(collected.validFrom.slice(0, 4));
+  const errors = [];
+  let years = [...pageText.matchAll(PAGE_YEARS_RE)]
+    .flatMap((match) => [match[1], match[2]])
+    .filter(Boolean)
+    .map(Number);
+  if (years.length === 0) {
+    errors.push('official source title does not identify the year of the Geneva duty page');
+    years = [collectionYear];
   }
-  for (const card of cards.filter((candidate) => candidate.kind === 'dated')) {
-    for (const key of dateKeysBetween(card.start, card.end)) days.add(key);
+  let firstYear = Math.min(...years);
+  let lastYear = Math.max(...years);
+  if (lastYear - firstYear > 1) {
+    errors.push(`official source title declares non-adjacent years: ${firstYear}-${lastYear}`);
+    firstYear = collectionYear;
+    lastYear = collectionYear;
   }
-  return days;
+
+  const earliest = shiftDateKey(`${firstYear}-01-01`, -DUTY_CALENDAR_HORIZON_DAYS);
+  const latest = shiftDateKey(`${lastYear}-12-31`, DUTY_CALENDAR_HORIZON_DAYS);
+  let validFrom = `${firstYear}-01-01`;
+  let validTo = `${lastYear}-12-31`;
+  if (collectedOn && (collectedOn < earliest || collectedOn > latest)) {
+    errors.push(`official source page is for ${firstYear === lastYear ? firstYear : `${firstYear}-${lastYear}`}, not for the collection date ${collectedOn}`);
+  } else if (collectedOn && hasPermanentService) {
+    if (collectionYear < firstYear) validFrom = collected.validFrom;
+    const horizon = shiftDateKey(collectedOn, DUTY_CALENDAR_HORIZON_DAYS);
+    if (horizon > validTo) validTo = horizon < latest ? horizon : latest;
+  } else if (collectedOn && (collectedOn < validFrom || collectedOn > validTo)) {
+    errors.push(`official duty calendar does not include the collection date ${collectedOn}`);
+  }
+  return { validFrom, validTo, earliest, latest, calendarDays: calendarDaysInclusive(validFrom, validTo), errors };
 }
 
-function uncoveredCalendarDays(days) {
-  return dateKeysBetween(
-    dateFromKey(GENEVA_DUTY_RELEASE_VALID_FROM),
-    dateFromKey(GENEVA_DUTY_RELEASE_VALID_TO),
-  ).filter((date) => !days.has(date)).length;
+function calendarKeys(calendar) {
+  return dateKeysBetween(dateFromKey(calendar.validFrom), dateFromKey(calendar.validTo));
 }
 
-function hasGap(days) {
-  return uncoveredCalendarDays(days) > 0;
+function coverageDays(cards, calendar) {
+  const keys = calendarKeys(calendar);
+  if (cards.some((candidate) => candidate.kind === 'permanent')) return new Set(keys);
+  const dated = new Set(cards
+    .filter((candidate) => candidate.kind === 'dated')
+    .flatMap((card) => dateKeysBetween(card.start, card.end)));
+  return new Set(keys.filter((key) => dated.has(key)));
 }
 
 function intervalOverlaps(cards) {
@@ -373,13 +410,10 @@ function toObservedDuties(card, source, identity, fetchedAt, asOf) {
   return duties;
 }
 
-function toPermanentDuties(source, identity, fetchedAt, asOf) {
+function toPermanentDuties(source, identity, fetchedAt, asOf, calendar) {
   if (!source) return null;
   const duties = [];
-  for (const key of dateKeysBetween(
-    dateFromKey(GENEVA_DUTY_RELEASE_VALID_FROM),
-    dateFromKey(GENEVA_DUTY_RELEASE_VALID_TO),
-  )) {
+  for (const key of calendarKeys(calendar)) {
     const date = dateFromKey(key);
     const startsAt = localDateTimeToGenevaIso(date, '00:00');
     const endsAt = localDateTimeToGenevaIso(nextDate(date), '00:00');
@@ -427,12 +461,12 @@ export function parseGenevaDutySource(rawHtml, registry, {
   if (freshness === 'stale') errors.push('official source fetch is stale');
   if (!isIsoTimestamp(asOf)) errors.push('source evaluation timestamp is missing or invalid');
 
-  const pageText = textValue(rawHtml);
-  if (!/Pharmacies\s+de\s+garde\s+2026/i.test(pageText)) errors.push('official source title does not identify the 2026 Geneva duty page');
   const parsed = parseGenevaDutyCards(rawHtml);
   warnings.push(...parsed.warnings);
   const datedCards = parsed.cards.filter((card) => card.kind === 'dated');
   const permanentCards = parsed.cards.filter((card) => card.kind === 'permanent');
+  const calendar = resolvePageCalendar(textValue(rawHtml), fetchedAt, permanentCards.length > 0);
+  errors.push(...calendar.errors);
   if (permanentCards.length > 0) {
     warnings.push('permanent 24/7 cards are expanded into explicit daily 24h duty intervals');
   }
@@ -441,15 +475,15 @@ export function parseGenevaDutySource(rawHtml, registry, {
   }
   if (datedCards.length === 0) errors.push('official source contains no dated Geneva duty window');
 
-  const days = coverageDays(parsed.cards);
-  const outOfWindow = datedCards.filter((card) => !dateWithinWindow(card.start) || !dateWithinWindow(card.end));
-  if (outOfWindow.length > 0) errors.push(`official duty window is outside the declared 2026 calendar: ${outOfWindow.length} card(s)`);
+  const days = coverageDays(parsed.cards, calendar);
+  const outOfWindow = datedCards.filter((card) => dateKey(card.start) < calendar.earliest || dateKey(card.end) > calendar.latest);
+  if (outOfWindow.length > 0) errors.push(`official duty window is outside the declared calendar: ${outOfWindow.length} card(s)`);
   if (intervalOverlaps(datedCards)) errors.push('official duty windows overlap; coverage is conflicting');
-  if (days.size < GENEVA_DUTY_RELEASE_MINIMUM_CALENDAR_DAYS) {
-    errors.push(`official calendar coverage is incomplete: ${days.size}/${GENEVA_DUTY_RELEASE_MINIMUM_CALENDAR_DAYS} distinct calendar days`);
+  const uncoveredDays = calendar.calendarDays - days.size;
+  if (uncoveredDays > 0) {
+    errors.push(`official calendar coverage is incomplete: ${days.size}/${calendar.calendarDays} distinct calendar days`);
+    errors.push('official calendar has uncovered days in the declared window');
   }
-  const uncoveredDays = uncoveredCalendarDays(days);
-  if (uncoveredDays > 0) errors.push('official calendar has uncovered days in the declared 2026 window');
 
   const observedDuties = [];
   const unresolvedIdentities = [];
@@ -465,7 +499,7 @@ export function parseGenevaDutySource(rawHtml, registry, {
       continue;
     }
     const duties = card.kind === 'permanent'
-      ? toPermanentDuties(source, identity, fetchedAt, asOf)
+      ? toPermanentDuties(source, identity, fetchedAt, asOf, calendar)
       : toObservedDuties(card, source, identity, fetchedAt, asOf);
     if (!duties) {
       errors.push(`source card ${card.index} has an invalid ${GENEVA_DUTY_RELEASE_TIMEZONE} boundary`);
@@ -474,7 +508,7 @@ export function parseGenevaDutySource(rawHtml, registry, {
     observedDuties.push(...duties);
   }
 
-  const coverage = errors.length === 0 && days.size === GENEVA_DUTY_RELEASE_MINIMUM_CALENDAR_DAYS && !hasGap(days)
+  const coverage = errors.length === 0 && uncoveredDays === 0
     ? 'covered'
     : datedCards.length === 0 ? 'not_published' : 'partial';
   const duties = errors.length === 0 && coverage === 'covered' && observedDuties.length > 0
@@ -493,6 +527,9 @@ export function parseGenevaDutySource(rawHtml, registry, {
     coverage,
     cards: parsed.cards,
     observations: parsed.cards,
+    validFrom: calendar.validFrom,
+    validTo: calendar.validTo,
+    minimumCalendarDays: calendar.calendarDays,
     observedCalendarDays: days.size,
     uncoveredCalendarDays: uncoveredDays,
     observedDuties,

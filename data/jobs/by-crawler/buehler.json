@@ -1,7 +1,7 @@
 {
   "crawlerKey": "buehler",
-  "assembledAt": "2026-12-30T22:29:01.877Z",
-  "runId": "179866446929977741",
+  "assembledAt": "2026-12-31T10:34:07.592Z",
+  "runId": "179870767229978461",
   "jobs": [
     {
       "id": "buehler-ae8cf27a10c0",
@@ -85,7 +85,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-29T22:28:50.507Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-31T10:33:56.092Z"
     },
     {
       "id": "buehler-54fcdae4af26",
@@ -119,7 +121,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/complaint-officer-spezialist-in-beschwerdemanagement/4d026bb7-a22d-4f8a-a56d-371088f8cd5a",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:28:50.501Z",
+      "crawledAt": "2026-12-31T10:33:56.075Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -172,7 +174,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-03T22:28:50.501Z",
+      "validThrough": "2027-02-03T10:33:56.075Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -206,7 +208,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/team-lead-for-project-directors/b3888007-cb11-4e91-a503-25b37bddfae8",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T22:28:50.499Z",
+      "crawledAt": "2026-12-31T10:33:56.074Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -255,7 +257,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T22:28:50.499Z",
+      "validThrough": "2027-02-09T10:33:56.074Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -289,7 +291,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/solution-architect-customer-service-systems/54fa09f0-053b-4161-b472-5940e89039c7",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T22:28:50.497Z",
+      "crawledAt": "2026-12-31T10:33:56.072Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -344,7 +346,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-29T22:28:50.497Z",
+      "validThrough": "2027-01-30T10:33:56.072Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -379,7 +381,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/muellereitechnolog-in-getreidemuellerei/1a9c7cd0-b9b3-4881-a602-881580a9e039",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:28:50.496Z",
+      "crawledAt": "2026-12-31T10:33:56.070Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -437,7 +439,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T22:28:50.496Z",
+      "validThrough": "2027-02-21T10:33:56.070Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -471,7 +473,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/process-commissioning-engineer-wheat-rye/bd996559-3042-4d4c-bfb1-9cd9d55b7fd3",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T22:28:50.496Z",
+      "crawledAt": "2026-12-31T10:33:56.070Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -526,7 +528,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T22:28:50.496Z",
+      "validThrough": "2027-02-21T10:33:56.070Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -560,7 +562,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/process-engineer-wheat-rye/0b172876-6452-4bee-8d6c-f8dd73fb6926",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T22:28:50.496Z",
+      "crawledAt": "2026-12-31T10:33:56.071Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -615,7 +617,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T22:28:50.496Z",
+      "validThrough": "2027-02-21T10:33:56.071Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -649,7 +651,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/getreidemueller-in/f1862e52-897d-4b6f-9b7c-fb44b3b701cc",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:28:50.495Z",
+      "crawledAt": "2026-12-31T10:33:56.069Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -707,7 +709,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T22:28:50.495Z",
+      "validThrough": "2027-02-21T10:33:56.069Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -741,7 +743,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/business-risk-advisor-internal-audit/54798928-4428-43ac-9995-95aa558f3f4c",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T22:28:50.494Z",
+      "crawledAt": "2026-12-31T10:33:56.067Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -790,7 +792,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T22:28:50.494Z",
+      "validThrough": "2027-03-03T10:33:56.067Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -824,7 +826,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/automation-engineer-r-d/9b323f51-c393-4edd-81e6-fa19c66a562f",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:28:50.493Z",
+      "crawledAt": "2026-12-31T10:33:56.066Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -870,7 +872,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T22:28:50.493Z",
+      "validThrough": "2027-03-03T10:33:56.066Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -896,7 +898,7 @@
       "descriptionByLocale": {
         "it": "Descrizione\n\nDagli alimenti per animali alla pasta e ai noodles asiatici, dai prodotti proteici vegetali ai cereali e agli snack: le innovative soluzioni di processo della nostra Business Area Value Nutrition sono presenti ovunque. In qualità di Senior Automation Engineer, si concentrerà sulla progettazione elettrica di complessi sistemi di controllo degli impianti. Supporterà il team di automazione mettendo a disposizione le sue competenze in ambito elettrotecnico. Se desidera entrare a far parte di un team motivato e nutre una passione per l’elettrotecnica e l’automazione, saremo lieti di ricevere la sua candidatura!\n\nAttività\n\n- Definisce il concetto hardware sulla base di specifiche e norme ed elabora concetti di controllo degli impianti con ampie reti di bus di campo\n- È responsabile del coordinamento periodico dei progetti con gli ingegneri meccanici, del software e dell’installazione elettrica\n- Elabora gli schemi elettrici per i sistemi di controllo di impianti e macchine utilizzando diversi sistemi ECAD (Ruplan, EBase e Comos), nonché le relative distinte materiali\n- Coordina la produzione dei quadri elettrici con la fabbrica, compreso il successivo FAT\n- Fornisce supporto nei test IO e nella messa in servizio\n\nRequisiti\n\n- Formazione tecnica completata: apprendistato e/o diploma HF in automazione o in un ambito comparabile\n- Esperienza pratica nell’automazione dei processi industriali e conoscenza nell’uso di un sistema ECAD, oppure disponibilità ad apprenderne l’utilizzo\n- Buone capacità comunicative orali e scritte in tedesco e inglese\n- Personalità dinamica, desiderosa di imparare e flessibile\n- Disponibilità a viaggiare del 10%\n\nOffriamo\n\n- Ristorante aziendale VIVA\nOffriamo ai nostri collaboratori un menu fitness giornaliero a partire da 9, 00 CHF.\n- Interessante piano di mobilità\nOffriamo un OSTWIND ZVV / Z-Pass + Halbtax a 365 CHF + 400CHF di credito per il trasporto pubblico, nonché un interessante abbonamento di prima classe o parcheggi gratuiti.\n- Porto sanitario\nCi impegniamo nella prevenzione sanitaria offrendo analisi di laboratorio, massaggi, consulenza nutrizionale, fisioterapia, corsi di gruppo e un medico aziendale.\n- Piano pensionistico finanziato dal datore di lavoro\nLa cassa pensioni Bühler offre ai suoi collaboratori una cassa pensioni indipendente, che garantisce una sicurezza finanziaria affidabile durante la pensione: www.pk-buhler.ch\n- Interessante diritto alle ferie\nTempo sufficiente per il riposo e gli interessi personali: offriamo da 25 fino a 30 giorni di ferie all’anno, a seconda dell’età.\n- Abbonamenti di telefonia mobile\nOffriamo condizioni speciali per gli abbonamenti di telefonia mobile tramite Mobilezone presso Sunrise e Swisscom.\n\nInformazioni su Bühler\n\nDue miliardi di persone consumano ogni giorno alimenti prodotti su impianti Bühler. Un miliardo di persone viaggia in veicoli i cui componenti sono stati prodotti con tecnologie Bühler.\n\nCon ogni decisione, Bühler persegue l'obiettivo di conciliare le esigenze dell'economia, delle persone e della natura. In questo modo sviluppiamo soluzioni che aprono opportunità commerciali sostenibili nei settori globali dell'industria alimentare, dei mangimi e della mobilità.\n\nVogliamo creare innovazioni per un mondo migliore, con particolare attenzione a soluzioni sane, sicure e sostenibili. Per questo collaboriamo con clienti, start-up, multinazionali e scienziati per ottenere insieme un impatto più rapido.",
         "en": "From animal feed to pasta and Asian pasta, vegetable protein products to Zerealien and snacks, the innovative process solutions of our Business Area Value Nutrition are found everywhere. As Senior Automation Engineer, you focus on the electrical planning of complex plant control systems. You support the automation team with their expertise in the field of electrical engineering. If you want to become part of a motivated team and have a fascination for electrical engineering and automation, we look forward to receiving your application!\n\nResponsibilities:\n• They define the hardware concept based on specifications and standards and create system control concepts with large fieldbus networks\n\n• You are responsible for the regular project co-ordination with mechanical, software and electrical installation engineers\n\n• They create the electrical diagrams for plant and machine controls using various ECAD systems (Ruplan, EBase and Comos) and the associated material parts lists\n\n• They coordinate the control cabinet production with the factory including subsequent FAT\n\n• They support IO tests and commissioning\n\nRequirements:\n• Completed technical training – apprenticeship and/or HF degree in automation technology or in a comparable field\n\n• Practical experience in industrial process automation as well as knowledge in handling an ECAD system or the willingness to learn such a system\n\n• Good oral and written communication skills in German and English\n\n• Dynamic, learning and flexible personality\n\n• 10% willingness to travel\n\nWe offer:\nStaff restaurant VIVA\nWe offer our employees a daily fitness menu starting from 9 00 CHF.\n\nAttractive mobility concept\nWe offer an OSTWIND ZVV / Z-Pass + Half-tax for 365 CHF + 400CHF ÖV-credit as well as an attractive first-class subscription or free parking.\n\nHealth port\nWe are committed to health prevention through laboratory analyses, massages, nutrition advice, physiotherapy, group courses and a company doctor.\n\nEmployer-funded pension plan\nBühler Pensionskasse offers its employees an independent pension fund that ensures a reliable financial retirement: www.pk-buhler.ch\n\nAttractive holiday entitlement\nSufficient time for recreation and personal interests - we offer from 25 to 30 days of holidays per year depending on the age of one.\n\nMobile subscriptions\nWe offer special conditions for mobile subscriptions via mobile zone at Sunrise and at S.W.O.\n\nTwo billion people eat food every day, produced on Bühler plants. One billion people travel in vehicles whose parts were produced with Bühler technology.\nWith every decision, Bühler pursues the goal of reconciling the needs of business, people and nature. We develop solutions that open up sustainable business opportunities in the global food, feed and mobility industries.\nWe want to create innovations for a better world, with a particular focus on healthy, safe and sustainable solutions. That's why we work with customers, start-ups, multinational corporations and scientists to achieve a faster impact together.",
-        "de": "Von Tierfutter über Teigwaren und asiatische Nudeln, pflanzliche Eiweissprodukte bis hin zu Zerealien und Snacks; überall finden sich die innovativen Prozesslösungen unserer Business Area Value Nutrition wieder. Als Senior Automation Engineer<strong> </strong>setzen Sie den Fokus<strong> </strong>auf die Elektroplanung von komplexen Anlagensteuerungen. Dabei unterstützen Sie das Automationsteam mit ihrem Fachwissen im Bereich der Elektrotechnik. Wenn sie Teil eines motivierten Teams werden möchten und eine Faszination für Elektrotechnik und Automation haben, freuen wir uns auf Ihre Bewerbung!\n\nAufgaben:\n• Sie definieren das Hardwarekonzept anhand von Spezifikationen und Normen und erstellen Anlagensteuerungskonzepte mit grossen Feldbus Netzwerken\n\n• Sie sind verantwortlich für die regelmässige Projektkoordination mit Mechanik-, Software- sowie Elektroinstallationsingenieuren\n\n• Sie erstellen die Elektroschemata für Anlagen- und Maschinensteuerungen mittels verschiedener ECAD-Systeme (Ruplan, EBase sowie Comos) sowie die zugehörigen Materialstücklisten\n\n• Sie koordinieren die Schaltschrankproduktion mit der Fabrik inklusive anschliessendem FAT\n\n• Sie unterstützen bei IO-Tests und Inbetriebnahmen\n\nAnforderungen:\n• Abgeschlossene technische Ausbildung – Lehre und/oder HF-Abschluss im Bereich Automatisierungstechnik oder in einem vergleichbaren Feld\n\n• Praktische Erfahrung in der industriellen Prozess-Automation sowie Kenntnisse im Umgang mit einem ECAD-System oder die Bereitschaft, ein solches zu erlernen\n\n• Gute mündliche und schriftliche Kommunikationsfähigkeiten in Deutsch und Englisch\n\n• Dynamische, lernbereite und flexible Persönlichkeit\n\n• Reisebereitschaft von 10%\n\nWir bieten:\nPersonalrestaurant VIVA\nWir bieten unseren Mitarbeitenden ein tägliches Fitnessmenü ab 9, 00 CHF.\n\nAttraktives Mobilitätskonzept\nWir bieten ein OSTWIND ZVV / Z-Pass + Halbtax für 365 CHF + 400CHF ÖV-Guthaben sowie ein attraktives Erstklass-Abonnement oder kostenlose Parkplätze.\n\nHealth-Port\nWir setzen uns für Gesundheitsprävention durch Laboranalysen, Massagen, Ernährungsberatung, Physiotherapie, Gruppenkurse sowie einen Betriebsarzt ein.\n\nArbeitgeberfinanzierter Pensionsplan\nDie Bühler Pensionskasse bietet ihren Mitarbeitenden eine eigenständige Pensionskasse, die eine verlässliche finanzielle Abischerung im Ruhestand sicherstellt: www.pk-buhler.ch\n\nAttraktiver Ferienanspruch\nAusreichend Zeit für Erholung und persönliche Interessen - wir bieten von 25 bis zu 30 Tage Ferien pro Jahr abhängig vom Lebensjahr.\n\nHandy-Abonnements\nWir bieten Spezialkonditionen bei Handyabonnements über Mobilezone bei Sunrise und Swisscom.\n\nZwei Milliarden Menschen essen täglich Lebensmittel, die auf Anlagen von Bühler hergestellt wurden. Eine Milliarde Menschen reisen in Fahrzeugen, deren Teile mit Technologien von Bühler produziert wurden.\nMit jeder Entscheidung verfolgt Bühler das Ziel, die Bedürfnisse von Wirtschaft, Mensch und Natur in Einklang zu bringen. So entwickeln wir Lösungen, die nachhaltige Geschäftsmöglichkeiten in der globalen Lebensmittel-, Futtermittel- und Mobilitätsindustrie eröffnen.\nWir wollen Innovationen für eine bessere Welt schaffen, mit besonderem Fokus auf gesunde, sichere und nachhaltige Lösungen. Deshalb arbeiten wir mit Kunden, Start-ups, multinationalen Konzernen und Wissenschaftlern zusammen, um gemeinsam eine schnellere Wirkung zu erzielen.",
+        "de": "Von Tierfutter über Teigwaren und asiatische Nudeln, pflanzliche Eiweissprodukte bis hin zu Zerealien und Snacks; überall finden sich die innovativen Prozesslösungen unserer Business Area Value Nutrition wieder. Als Senior Automation Engineer setzen Sie den Fokus auf die Elektroplanung von komplexen Anlagensteuerungen. Dabei unterstützen Sie das Automationsteam mit ihrem Fachwissen im Bereich der Elektrotechnik. Wenn sie Teil eines motivierten Teams werden möchten und eine Faszination für Elektrotechnik und Automation haben, freuen wir uns auf Ihre Bewerbung!\n\nAufgaben:\n• Sie definieren das Hardwarekonzept anhand von Spezifikationen und Normen und erstellen Anlagensteuerungskonzepte mit grossen Feldbus Netzwerken\n\n• Sie sind verantwortlich für die regelmässige Projektkoordination mit Mechanik-, Software- sowie Elektroinstallationsingenieuren\n\n• Sie erstellen die Elektroschemata für Anlagen- und Maschinensteuerungen mittels verschiedener ECAD-Systeme (Ruplan, EBase sowie Comos) sowie die zugehörigen Materialstücklisten\n\n• Sie koordinieren die Schaltschrankproduktion mit der Fabrik inklusive anschliessendem FAT\n\n• Sie unterstützen bei IO-Tests und Inbetriebnahmen\n\nAnforderungen:\n• Abgeschlossene technische Ausbildung – Lehre und/oder HF-Abschluss im Bereich Automatisierungstechnik oder in einem vergleichbaren Feld\n\n• Praktische Erfahrung in der industriellen Prozess-Automation sowie Kenntnisse im Umgang mit einem ECAD-System oder die Bereitschaft, ein solches zu erlernen\n\n• Gute mündliche und schriftliche Kommunikationsfähigkeiten in Deutsch und Englisch\n\n• Dynamische, lernbereite und flexible Persönlichkeit\n\n• Reisebereitschaft von 10%\n\nWir bieten:\nPersonalrestaurant VIVA\nWir bieten unseren Mitarbeitenden ein tägliches Fitnessmenü ab 9, 00 CHF.\n\nAttraktives Mobilitätskonzept\nWir bieten ein OSTWIND ZVV / Z-Pass + Halbtax für 365 CHF + 400CHF ÖV-Guthaben sowie ein attraktives Erstklass-Abonnement oder kostenlose Parkplätze.\n\nHealth-Port\nWir setzen uns für Gesundheitsprävention durch Laboranalysen, Massagen, Ernährungsberatung, Physiotherapie, Gruppenkurse sowie einen Betriebsarzt ein.\n\nArbeitgeberfinanzierter Pensionsplan\nDie Bühler Pensionskasse bietet ihren Mitarbeitenden eine eigenständige Pensionskasse, die eine verlässliche finanzielle Abischerung im Ruhestand sicherstellt: www.pk-buhler.ch\n\nAttraktiver Ferienanspruch\nAusreichend Zeit für Erholung und persönliche Interessen - wir bieten von 25 bis zu 30 Tage Ferien pro Jahr abhängig vom Lebensjahr.\n\nHandy-Abonnements\nWir bieten Spezialkonditionen bei Handyabonnements über Mobilezone bei Sunrise und Swisscom.\n\nZwei Milliarden Menschen essen täglich Lebensmittel, die auf Anlagen von Bühler hergestellt wurden. Eine Milliarde Menschen reisen in Fahrzeugen, deren Teile mit Technologien von Bühler produziert wurden.\nMit jeder Entscheidung verfolgt Bühler das Ziel, die Bedürfnisse von Wirtschaft, Mensch und Natur in Einklang zu bringen. So entwickeln wir Lösungen, die nachhaltige Geschäftsmöglichkeiten in der globalen Lebensmittel-, Futtermittel- und Mobilitätsindustrie eröffnen.\nWir wollen Innovationen für eine bessere Welt schaffen, mit besonderem Fokus auf gesunde, sichere und nachhaltige Lösungen. Deshalb arbeiten wir mit Kunden, Start-ups, multinationalen Konzernen und Wissenschaftlern zusammen, um gemeinsam eine schnellere Wirkung zu erzielen.",
         "fr": "Description\n\nDe l’alimentation animale aux pâtes et nouilles asiatiques, en passant par les produits protéinés d’origine végétale, les céréales et les snacks, les solutions de traitement innovantes de notre Business Area Value Nutrition sont présentes partout. En tant qu’ingénieur senior en automatisation, vous vous concentrez sur la conception électrique de systèmes de commande complexes. Vous apportez à l’équipe d’automatisation votre expertise en électrotechnique. Si vous souhaitez rejoindre une équipe motivée et que l’électrotechnique et l’automatisation vous passionnent, nous nous réjouissons de recevoir votre candidature !\n\nTâches\n\n- Vous définissez le concept matériel en vous basant sur les spécifications et les normes, et élaborez des concepts de commande d’installations avec de grands réseaux de bus de terrain\n- Vous êtes responsable de la coordination régulière des projets avec les ingénieurs en mécanique, en logiciel et en installation électrique\n- Vous élaborez les schémas électriques des systèmes de commande d’installations et de machines à l’aide de différents systèmes ECAD (Ruplan, EBase ainsi que Comos), ainsi que les listes de matériel correspondantes\n- Vous coordonnez la production des armoires électriques avec l’usine, y compris le FAT qui s’ensuit\n- Vous apportez votre soutien lors des tests IO et des mises en service\n\nExigences\n\n- Formation technique achevée – apprentissage et/ou diplôme HF dans le domaine de la technique d’automatisation ou dans un domaine comparable\n- Expérience pratique en automatisation des processus industriels, ainsi que connaissances dans l’utilisation d’un système ECAD ou volonté d’en apprendre l’utilisation\n- Bonnes compétences en communication orale et écrite en allemand et en anglais\n- Personnalité dynamique, désireuse d’apprendre et flexible\n- Disponibilité à voyager à hauteur de 10%\n\nNous proposons\n\n- Restaurant du personnel VIVA\nNous proposons à nos collaborateurs un menu fitness quotidien à partir de 9, 00 CHF.\n- Concept de mobilité attrayant\nNous proposons un OSTWIND ZVV / Z-Pass + Halbtax pour 365 CHF + 400CHF de crédit pour les transports publics, ainsi qu'un abonnement de première classe attrayant ou des places de stationnement gratuites.\n- Port sanitaire\nNous nous engageons en faveur de la prévention en matière de santé par le biais d'analyses de laboratoire, de massages, de conseils en nutrition, de physiothérapie, de cours collectifs ainsi que d'un médecin d'entreprise.\n- Plan de prévoyance financé par l'employeur\nLa caisse de pension Bühler offre à ses employés une caisse de pension indépendante qui garantit une sécurité financière fiable à la retraite : www.pk-buhler.ch\n- Un droit aux vacances attractif\nSuffisamment de temps pour se reposer et s’adonner à ses intérêts personnels : nous proposons de 25 à 30 jours de vacances par an, selon votre âge.\n- Abonnements de téléphonie mobile\nNous proposons des conditions spéciales sur les abonnements de téléphonie mobile via Mobilezone chez Sunrise et Swisscom.\n\nÀ propos de Bühler\n\nDeux milliards de personnes consomment chaque jour des aliments fabriqués sur des équipements de Bühler. Un milliard de personnes se déplacent dans des véhicules dont les pièces ont été produites à l’aide des technologies de Bühler.\n\nÀ chaque décision, Bühler vise à concilier les besoins de l’économie, des personnes et de la nature. Nous développons ainsi des solutions qui ouvrent des perspectives commerciales durables dans les secteurs mondiaux de l’alimentation, de l’alimentation animale et de la mobilité.\n\nNous voulons créer des innovations pour un monde meilleur, en mettant particulièrement l’accent sur des solutions saines, sûres et durables. C’est pourquoi nous collaborons avec des clients, des start-up, des multinationales et des scientifiques afin d’obtenir ensemble un impact plus rapide."
       },
       "needsRetranslation": true,
@@ -905,7 +907,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/senior-automation-engineer/1355233a-01d3-4c1a-b070-75d56c8ec88d",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:28:50.492Z",
+      "crawledAt": "2026-12-31T10:33:56.064Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -943,7 +945,7 @@
       },
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 3389,
-      "retranslationAttempts": 16,
+      "retranslationAttempts": 17,
       "firstSeenAt": "2026-11-18T21:18:54.099Z",
       "salaryMin": 109000,
       "salaryMax": 155000,
@@ -959,7 +961,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-16T22:28:50.492Z",
+      "validThrough": "2027-02-17T10:33:56.064Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -994,7 +996,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/senior-installation-supervisor/06d9b391-fd2d-4d74-9093-a8866cc21c0f",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T22:28:50.492Z",
+      "crawledAt": "2026-12-31T10:33:56.065Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1045,7 +1047,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-31T22:28:50.492Z",
+      "validThrough": "2027-02-01T10:33:56.065Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1079,7 +1081,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/assistant-to-the-r-d-management-team/365d8565-df57-4d4f-963b-ff49aff4170d",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T22:28:50.491Z",
+      "crawledAt": "2026-12-31T10:33:56.062Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1131,7 +1133,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T22:28:50.491Z",
+      "validThrough": "2027-03-04T10:33:56.062Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1166,7 +1168,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/elektroplaner-in-automatisierungstechnik-hardware-engineer-automation/644fdefb-efe7-44f8-9324-f9ed575fc92c",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:28:50.490Z",
+      "crawledAt": "2026-12-31T10:33:56.061Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1221,7 +1223,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T22:28:50.490Z",
+      "validThrough": "2027-03-04T10:33:56.061Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1256,7 +1258,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/scrum-master/2b7b2ad3-de01-4b40-91cb-9400d67da85d",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T22:28:50.489Z",
+      "crawledAt": "2026-12-31T10:33:56.060Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1305,7 +1307,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:28:50.489Z",
+      "validThrough": "2027-03-08T10:33:56.060Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1339,7 +1341,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/head-of-business-development-advanced-materials/0111ca20-1f18-467b-82ee-d4f951c5f760",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T22:28:50.485Z",
+      "crawledAt": "2026-12-31T10:33:56.055Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1388,7 +1390,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:28:50.485Z",
+      "validThrough": "2027-03-18T10:33:56.055Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1423,7 +1425,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/senior-team-coach-scrum-master/dda1d96a-6082-4df7-9b90-5b95788493c5",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T22:28:50.480Z",
+      "crawledAt": "2026-12-31T10:33:56.053Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1472,7 +1474,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T22:28:50.480Z",
+      "validThrough": "2027-03-19T10:33:56.053Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1507,7 +1509,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/industrielackierer-in/0b9db333-ec32-4dc5-8638-f46c9249472a",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:28:50.479Z",
+      "crawledAt": "2026-12-31T10:33:56.052Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1556,7 +1558,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:28:50.479Z",
+      "validThrough": "2027-03-21T10:33:56.052Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1590,7 +1592,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/shipping-specialist/55e7273c-4cec-47ff-8d59-fa612cafc66a",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:28:50.479Z",
+      "crawledAt": "2026-12-31T10:33:56.053Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1639,7 +1641,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-29T22:28:50.479Z",
+      "validThrough": "2027-01-30T10:33:56.053Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1673,7 +1675,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/team-architect-net-c-angular/c28aa94c-0e09-474f-8487-8fe5ac9d0679",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T22:28:50.479Z",
+      "crawledAt": "2026-12-31T10:33:56.053Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1722,7 +1724,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T22:28:50.479Z",
+      "validThrough": "2027-03-19T10:33:56.053Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1756,7 +1758,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/life-cycle-manager-r-d/c27c9f2d-b930-4d9a-a931-f8c678787cce",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T22:28:50.478Z",
+      "crawledAt": "2026-12-31T10:33:56.051Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1805,7 +1807,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:28:50.478Z",
+      "validThrough": "2027-03-21T10:33:56.051Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1840,7 +1842,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/project-manager-grinding-dispersing/e7fc5c56-12f7-490f-9a8d-8a3bb91794a6",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:28:50.477Z",
+      "crawledAt": "2026-12-31T10:33:56.051Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1889,7 +1891,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-29T22:28:50.477Z",
+      "validThrough": "2027-01-30T10:33:56.051Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1924,7 +1926,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/team-manager-field-service/98a54706-1655-4146-9326-1ef03f5a6b97",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:28:50.476Z",
+      "crawledAt": "2026-12-31T10:33:56.049Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1970,7 +1972,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:28:50.476Z",
+      "validThrough": "2027-03-22T10:33:56.049Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2005,7 +2007,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/sachbearbeiter-in-auftragsabwicklung-customer-service/c3340dbd-ee69-4c19-8aba-0fb3eb916c75",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:28:50.471Z",
+      "crawledAt": "2026-12-31T10:33:56.044Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2054,7 +2056,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T22:28:50.471Z",
+      "validThrough": "2027-03-23T10:33:56.044Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2088,7 +2090,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/intern-software-development-ai-6-monate/feb98a72-4628-4a62-8f08-3f209b2ea920",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:28:50.469Z",
+      "crawledAt": "2026-12-31T10:33:56.043Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2137,7 +2139,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:28:50.469Z",
+      "validThrough": "2027-03-24T10:33:56.043Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2172,7 +2174,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/senior-process-engineer-die-casting/e9a28721-0d61-4772-88ec-99c4f8f018df",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:28:50.466Z",
+      "crawledAt": "2026-12-31T10:33:56.041Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2228,96 +2230,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-29T22:28:50.466Z",
+      "validThrough": "2027-01-30T10:33:56.041Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "buehler-a037706e7c7b",
-      "slug": "apprendistato-come-industrielackierer-in-cfc-buhler-group-uzwil",
-      "slugByLocale": {
-        "it": "apprendistato-come-industrielackierer-in-cfc-buhler-group-uzwil",
-        "en": "teaching-as-an-industrial-painter-in-efz-buhler-group-uzwil",
-        "de": "lehre-als-industrielackierer-in-efz-buehler-uzwil",
-        "fr": "enseignement-en-tant-que-peintre-industriel-en-efz-buhler-group-uzwil"
-      },
-      "company": "Bühler Group",
-      "companyKey": "buehler",
-      "companyDomain": "buhlergroup.com",
-      "title": "Lehre als Industrielackierer:in EFZ",
-      "titleByLocale": {
-        "it": "Insegnamento come pittore industriale EFZ",
-        "en": "Teaching as an industrial painter EFZ",
-        "de": "Lehre als Industrielackierer:in EFZ",
-        "fr": "Enseignement en tant que peintre industriel: en EFZ"
-      },
-      "description": "Starte jetzt. Gestalte morgen. BFuture.<br/><br/><br/>Farben sind dein Ding und du willst sehen, wie Technik und Gestaltung zusammenkommen? Dann ist die Lehrstelle als Industrielackierer:in EFZ bei Bühler genau das Richtige für dich!<br/><br/><br/>Bewerbe dich jetzt mit deinen vollständigen Bewerbungsunterlagen (Motivationsschreiben, Lebenslauf, Zeugnisse) und starte deine Zukunft mit uns!\n\nAufgaben:\n• Du reinigst und deckst Bauteile fachgerecht für die Weiterverarbeitung ab\n\n• Du grundierst und lackierst Flächen präzise nach Vorgaben\n\n• Du führst Pulverbeschichtungen durch\n\n• Du kontrollierst und bearbeitest Oberflächen und sorgst für eine einwandfreie Qualität\n\n• Du montierst Bedienungsschilder und stellst Materialien für die Auslieferung bereit\n\nAnforderungen:\n• Bewusstsein für Farben\n\n• Handwerkliches Geschick und praktisches Verständnis\n\n• Exakte Arbeitsweise\n\n• Zuverlässigkeit und Verantwortungsbewusstsein\n\n• Teamfähigkeit\n\nWir bieten:\nAttraktiver Ferienanspruch\nAusreichend Zeit für Erholung und persönliche Interessen - wir bieten von 25 bis zu 30 Tage Ferien pro Jahr abhängig vom Lebensjahr.\n\nAttraktives Mobilitätskonzept\nWir bieten ein OSTWIND ZVV / Z-Pass + Halbtax für 365 CHF + 400CHF ÖV-Guthaben sowie ein attraktives Erstklass-Abonnement oder kostenlose Parkplätze.\n\nPersonalrestaurant VIVA\nWir bieten unseren Mitarbeitenden ein tägliches Fitnessmenü ab 9, 00 CHF.\n\nHandy-Abonnements\nWir bieten Spezialkonditionen bei Handyabonnements über Mobilezone bei Sunrise und Swisscom.\n\nHealth-Port\nWir setzen uns für Gesundheitsprävention durch Laboranalysen, Massagen, Ernährungsberatung, Physiotherapie, Gruppenkurse sowie einen Betriebsarzt ein.\n\nSportangebote\nWir fördern die sportliche Betätigung durch eigenorganisiertes Zirkeltraining und Laufgruppen sowie durch Gutscheine für Update und Activ Fitness.\n\nZwei Milliarden Menschen essen täglich Lebensmittel, die auf Anlagen von Bühler hergestellt wurden. Eine Milliarde Menschen reisen in Fahrzeugen, deren Teile mit Technologien von Bühler produziert wurden.\nMit jeder Entscheidung verfolgt Bühler das Ziel, die Bedürfnisse von Wirtschaft, Mensch und Natur in Einklang zu bringen. So entwickeln wir Lösungen, die nachhaltige Geschäftsmöglichkeiten in der globalen Lebensmittel-, Futtermittel- und Mobilitätsindustrie eröffnen.\nWir wollen Innovationen für eine bessere Welt schaffen, mit besonderem Fokus auf gesunde, sichere und nachhaltige Lösungen. Deshalb arbeiten wir mit Kunden, Start-ups, multinationalen Konzernen und Wissenschaftlern zusammen, um gemeinsam eine schnellere Wirkung zu erzielen.",
-      "descriptionByLocale": {
-        "it": "Inizia subito. Progettare domani. BFuture. <br/> <br/> ̧br/> I colori sono la vostra cosa e volete vedere come la tecnologia e il design si uniscono? Allora l'apprendistato come pittore industriale: in EFZ a Bühler è esattamente la cosa giusta per voi! Applicare ora con i documenti di applicazione completi (lettera di motivazione, CV, certificati) e iniziare il tuo futuro con noi! Compiti:\n• Pulire e coprire i componenti professionalmente per un'ulteriore lavorazione\n• Si basano e verniciano le superfici esattamente secondo le specifiche\n• Si eseguono vernici a polvere\n• Controllare e processare superfici e garantire una qualità impeccabile\n• Montare i segni di controllo e fornire materiali per la consegna Requisiti\n• Consapevolezza dei colori\n• Artigianato e comprensione pratica\n• Funzionamento preciso\n• Affidabilità e responsabilità\n• Lavoro di squadra Offriamo: Attraente diritto di vacanza Tempo sufficiente per la ricreazione e gli interessi personali - offriamo da 25 a 30 giorni di vacanze all'anno a seconda dell'anno di vita. Concetto di mobilità attraente Offriamo un OSTWIND ZVV / Z-Pass + Half-Tax per 365 CHF + 400CHF credito di trasporto pubblico e un attraente abbonamento di prima classe o parcheggio gratuito. Ristorante personale VIVA Offriamo ai nostri dipendenti un menu di fitness giornaliero da 9.00 CHF. Abbonamenti mobili Offriamo condizioni speciali per gli abbonamenti mobili tramite Mobilezone a Sunrise e Swisscom. Porta salute Siamo impegnati nella prevenzione della salute attraverso analisi di laboratorio, massaggi, consigli nutrizionali, fisioterapia, corsi di gruppo e un medico aziendale. Attività sportive Promuoviamo lo sport attraverso la formazione di circuiti auto-organizzati e gruppi in esecuzione, nonché buoni per l'aggiornamento e il fitness attivo. Due miliardi di persone mangiano cibo prodotto nelle piante di Bühler ogni giorno. Un miliardo di persone viaggiano in veicoli le cui parti sono state prodotte utilizzando le tecnologie Bühler. Con ogni decisione, Bühler persegue l'obiettivo di conciliare le esigenze dell'economia, delle persone e della natura. In questo modo, sviluppiamo soluzioni che aprono opportunità di business sostenibili nel settore alimentare, alimentare e della mobilità globale. Vogliamo innovare per un mondo migliore, con particolare attenzione alle soluzioni sane, sicure e sostenibili. Ecco perché lavoriamo con clienti, start-up, multinazionali e scienziati per ottenere un impatto più veloce insieme.",
-        "en": "Start now. Design tomorrow. BFuture. <br/><br/><br/>Colors are your thing and you want to see how technology and design come together? Then the apprenticeship as an industrial painter: in EFZ at Bühler is exactly the right thing for you!<br/><br/><br/>Apply now with your complete application documents (motivation letter, CV, certificates) and start your future with us! Tasks:\n• You clean and cover components professionally for further processing\n• You base and paint surfaces precisely according to specifications\n• You perform powder coatings\n• You control and process surfaces and ensure impeccable quality\n• You mount control signs and provide materials for delivery Requirements\n• Awareness of Colors\n• Craftsmanship and practical understanding\n• Precise operation\n• Reliability and responsibility\n• Teamwork We offer: Attractive holiday entitlement Sufficient time for recreation and personal interests - we offer from 25 to 30 days of holidays per year depending on the year of life. Attractive mobility concept We offer an OSTWIND ZVV / Z-Pass + Half-Tax for 365 CHF + 400CHF public transport credit as well as an attractive first-class subscription or free parking. Staff restaurant VIVA We offer our employees a daily fitness menu from 9.00 CHF. Mobile subscriptions We offer special conditions for mobile subscriptions via Mobilezone at Sunrise and Swisscom. Health port We are committed to health prevention through laboratory analyses, massages, nutritional advice, physiotherapy, group courses and a company doctor. Sports activities We promote sport through self-organized circuit training and running groups as well as vouchers for update and active fitness. Two billion people eat food produced at Bühler plants every day. One billion people travel in vehicles whose parts were produced using Bühler technologies. With every decision, Bühler pursues the goal of reconciling the needs of the economy, people and nature. In this way, we develop solutions that open up sustainable business opportunities in the global food, feed and mobility industries. We want to innovate for a better world, with a particular focus on healthy, safe and sustainable solutions. This is why we work with customers, start-ups, multinational corporations and scientists to achieve a faster impact together.",
-        "de": "Starte jetzt. Gestalte morgen. BFuture.<br/><br/><br/>Farben sind dein Ding und du willst sehen, wie Technik und Gestaltung zusammenkommen? Dann ist die Lehrstelle als Industrielackierer:in EFZ bei Bühler genau das Richtige für dich!<br/><br/><br/>Bewerbe dich jetzt mit deinen vollständigen Bewerbungsunterlagen (Motivationsschreiben, Lebenslauf, Zeugnisse) und starte deine Zukunft mit uns!\n\nAufgaben:\n• Du reinigst und deckst Bauteile fachgerecht für die Weiterverarbeitung ab\n\n• Du grundierst und lackierst Flächen präzise nach Vorgaben\n\n• Du führst Pulverbeschichtungen durch\n\n• Du kontrollierst und bearbeitest Oberflächen und sorgst für eine einwandfreie Qualität\n\n• Du montierst Bedienungsschilder und stellst Materialien für die Auslieferung bereit\n\nAnforderungen:\n• Bewusstsein für Farben\n\n• Handwerkliches Geschick und praktisches Verständnis\n\n• Exakte Arbeitsweise\n\n• Zuverlässigkeit und Verantwortungsbewusstsein\n\n• Teamfähigkeit\n\nWir bieten:\nAttraktiver Ferienanspruch\nAusreichend Zeit für Erholung und persönliche Interessen - wir bieten von 25 bis zu 30 Tage Ferien pro Jahr abhängig vom Lebensjahr.\n\nAttraktives Mobilitätskonzept\nWir bieten ein OSTWIND ZVV / Z-Pass + Halbtax für 365 CHF + 400CHF ÖV-Guthaben sowie ein attraktives Erstklass-Abonnement oder kostenlose Parkplätze.\n\nPersonalrestaurant VIVA\nWir bieten unseren Mitarbeitenden ein tägliches Fitnessmenü ab 9, 00 CHF.\n\nHandy-Abonnements\nWir bieten Spezialkonditionen bei Handyabonnements über Mobilezone bei Sunrise und Swisscom.\n\nHealth-Port\nWir setzen uns für Gesundheitsprävention durch Laboranalysen, Massagen, Ernährungsberatung, Physiotherapie, Gruppenkurse sowie einen Betriebsarzt ein.\n\nSportangebote\nWir fördern die sportliche Betätigung durch eigenorganisiertes Zirkeltraining und Laufgruppen sowie durch Gutscheine für Update und Activ Fitness.\n\nZwei Milliarden Menschen essen täglich Lebensmittel, die auf Anlagen von Bühler hergestellt wurden. Eine Milliarde Menschen reisen in Fahrzeugen, deren Teile mit Technologien von Bühler produziert wurden.\nMit jeder Entscheidung verfolgt Bühler das Ziel, die Bedürfnisse von Wirtschaft, Mensch und Natur in Einklang zu bringen. So entwickeln wir Lösungen, die nachhaltige Geschäftsmöglichkeiten in der globalen Lebensmittel-, Futtermittel- und Mobilitätsindustrie eröffnen.\nWir wollen Innovationen für eine bessere Welt schaffen, mit besonderem Fokus auf gesunde, sichere und nachhaltige Lösungen. Deshalb arbeiten wir mit Kunden, Start-ups, multinationalen Konzernen und Wissenschaftlern zusammen, um gemeinsam eine schnellere Wirkung zu erzielen.",
-        "fr": "Commencez maintenant. Concevoir demain. BFuture. <br/><br/><br/>Les couleurs sont votre truc et vous voulez voir comment la technologie et le design se réunissent? Puis l'apprentissage en tant que peintre industriel: à l'EFZ à Bühler est exactement la bonne chose pour vous!<br/><br/><br/> Postulez maintenant avec vos documents de candidature complets (lettre de motivation, CV, certificats) et commencez votre avenir avec nous! Tâches :\n• Vous nettoyez et couvrez les composants professionnellement pour un traitement ultérieur\n• Vous basez et peignez les surfaces exactement selon les spécifications\n• Vous effectuez des revêtements de poudre\n• Vous contrôlez et traitez les surfaces et assurez une qualité impeccable\n• Vous montez des panneaux de contrôle et fournissez des matériaux pour la livraison Exigences\n• Connaissance des couleurs\n• Artisanat et compréhension pratique\n• Fonctionnement précis\n• Fiabilité et responsabilité\n• Travail d'équipe Nous offrons: Droit aux congés annuels attractifs Temps suffisant pour les loisirs et les intérêts personnels - nous offrons de 25 à 30 jours de vacances par an selon l'année de la vie. Concept de mobilité attractive Nous offrons un OSTWIND ZVV / Z-Pass + demi-taxe pour 365 CHF + 400CHF crédit de transport en commun ainsi qu'un abonnement de première classe attrayant ou un parking gratuit. Restaurant du personnel VIVA Nous offrons à nos employés un menu de fitness quotidien à partir de 9.00 CHF. Abonnements mobiles Nous offrons des conditions spéciales pour les abonnements mobiles via Mobilezone à Sunrise et Swisscom. Port sanitaire Nous sommes engagés dans la prévention de la santé par des analyses de laboratoire, des massages, des conseils nutritionnels, la physiothérapie, des cours de groupe et un médecin d'entreprise. Activités sportives Nous promouvons le sport par l'entraînement en circuit auto-organisé et des groupes de course ainsi que des bons de mise à jour et de fitness actif. Deux milliards de personnes mangent chaque jour des aliments produits dans les usines de Bühler. Un milliard de personnes voyagent dans des véhicules dont les pièces ont été produites grâce aux technologies Bühler. Avec chaque décision, Bühler poursuit l'objectif de concilier les besoins de l'économie, des personnes et de la nature. De cette manière, nous développons des solutions qui ouvrent des opportunités commerciales durables dans les industries mondiales des aliments pour animaux, des aliments pour animaux et de la mobilité. Nous voulons innover pour un monde meilleur, avec un accent particulier sur des solutions saines, sûres et durables. C'est pourquoi nous travaillons avec les clients, les start-up, les multinationales et les scientifiques pour obtenir un impact plus rapide ensemble."
-      },
-      "location": "Uzwil",
-      "canton": "SG",
-      "url": "https://jobs.buhlergroup.com/offene-stellen/lehre-als-industrielackierer-in-efz/55cb4bc5-649a-4f85-b5f0-aa3372f6245e",
-      "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-29T22:49:40.812Z",
-      "addressLocality": "Uzwil",
-      "addressRegion": "SG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "9240",
-      "streetAddress": "Gupfenstrasse 5",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.buhlergroup.com/successfactors/DC74_PROD/buhlergroup/de/apply?id=3201",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "lehre-als-industrielackierer-in-efz-buhler-group-uzwil",
-        "lehre-als-industrielackierer-in-efz-buehler-uzwil"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "lehre-als-industrielackierer-in-efz-buehler-uzwil"
-        ],
-        "en": [
-          "lehre-als-industrielackierer-in-efz-buhler-group-uzwil",
-          "lehre-als-industrielackierer-in-efz-buehler-uzwil"
-        ],
-        "fr": [
-          "lehre-als-industrielackierer-in-efz-buhler-group-uzwil",
-          "lehre-als-industrielackierer-in-efz-buehler-uzwil"
-        ]
-      },
-      "firstSeenAt": "2026-07-01T11:17:55.648Z",
-      "salaryMin": 9000,
-      "salaryMax": 15600,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 9000,
-          "maxValue": 15600,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T22:49:40.812Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-30T10:43:10.456Z"
     }
   ]
 }

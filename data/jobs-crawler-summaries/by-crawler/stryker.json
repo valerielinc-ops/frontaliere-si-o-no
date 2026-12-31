@@ -1,7 +1,7 @@
 {
   "key": "stryker",
   "label": "Stryker",
-  "generatedAt": "2026-12-30T23:08:19.975Z",
+  "generatedAt": "2026-12-31T11:03:53.366Z",
   "total": 3,
   "discovered": null,
   "parsed": 3,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 15307,
-  "avgDurationMs": 15307,
+  "durationMs": 20530,
+  "avgDurationMs": 20530,
   "durationHistory": [
-    15307
+    20530
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
       "url": "https://stryker.wd1.myworkdayjobs.com/en-US/StrykerCareers/job/Selzach-Switzerland/Lean-Specialist--m-w-d----Process-Improvement_R566531",
       "source": "Stryker Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T23:08:06.060Z",
+      "crawledAt": "2026-12-31T11:03:33.957Z",
       "addressLocality": "Selzach",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -77,7 +77,7 @@
       },
       "streetAddress": "Bohnackerweg 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-29T23:08:06.060Z",
+      "validThrough": "2027-01-30T11:03:33.957Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -100,7 +100,7 @@
       "url": "https://stryker.wd1.myworkdayjobs.com/en-US/StrykerCareers/job/Selzach-Switzerland/Berufsbildner--m-w-d-_R574592",
       "source": "Stryker Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T23:08:05.657Z",
+      "crawledAt": "2026-12-31T11:03:33.551Z",
       "addressLocality": "Selzach",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -138,7 +138,7 @@
       },
       "streetAddress": "Bohnackerweg 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-29T23:08:05.657Z",
+      "validThrough": "2027-01-30T11:03:33.551Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -160,7 +160,7 @@
       "url": "https://stryker.wd1.myworkdayjobs.com/en-US/StrykerCareers/job/Selzach-Switzerland/Mitarbeiter--m-w-d--CNC-Langdrehen---zunchst-befristet-fr-12-Monate_R580403",
       "source": "Stryker Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T23:08:05.250Z",
+      "crawledAt": "2026-12-31T11:03:33.139Z",
       "addressLocality": "Selzach",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -198,7 +198,7 @@
       },
       "streetAddress": "Bohnackerweg 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-29T23:08:05.250Z",
+      "validThrough": "2027-03-29T11:03:33.139Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -209,5 +209,5 @@
       }
     }
   ],
-  "codeCommit": "f2032e2d1c0459c145954df9cefb131a416b6d94"
+  "codeCommit": "0e734bbb5a0bb3bfd9627494add10e918a18c990"
 }

@@ -1,7 +1,7 @@
 {
   "key": "habisreutinger-swiss",
   "label": "Habisreutinger Gebäudehülle GmbH",
-  "generatedAt": "2026-12-30T22:55:16.488Z",
+  "generatedAt": "2026-12-31T10:40:51.364Z",
   "total": 2,
   "discovered": 4,
   "parsed": 2,
@@ -64,19 +64,20 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 2,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 2,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 13917,
-  "avgDurationMs": 13917,
+  "durationMs": 21006,
+  "avgDurationMs": 21006,
   "durationHistory": [
-    13917
+    21006
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "habisreutinger-swiss-070402b74c3e",
-      "slug": "bauleiter-baufuhrer-m-w-d-job-in-huttwil-habisreutinger-gebaudehulle-gmbh-huttwil",
+      "slug": "direttore-di-cantiere-capocantiere-m-f-d-lavoro-a-huttwil-habisreutinger-gebaudehulle-gmbh-huttwil-plz-4950",
       "company": "Habisreutinger Gebäudehülle GmbH",
       "companyKey": "habisreutinger-swiss",
       "companyDomain": "habisreutinger.swiss",
@@ -86,7 +87,7 @@
       "url": "https://www.habisreutinger.swiss/jobs/bauleiter-baufuehrer-m-w-d",
       "source": "Habisreutinger Gebäudehülle GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:55:12.375Z",
+      "crawledAt": "2026-12-31T10:40:40.114Z",
       "addressLocality": "Huttwil",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -104,25 +105,24 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "applyUrl": "https://www.habisreutinger.swiss/jobs/bauleiter-baufuehrer-m-w-d",
-      "needsRetranslation": true,
-      "salaryMin": 70500,
-      "salaryMax": 105500,
+      "firstSeenAt": "2026-12-30T22:55:12.375Z",
+      "salaryMin": 94500,
+      "salaryMax": 141000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-30T22:55:12.375Z",
+      "validThrough": "2027-03-31T10:40:40.114Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T22:55:12.375Z",
-      "_qualityScore": 78,
+      "_qualityScore": 87,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 14,
-        "translation": 16,
+        "translation": 25,
         "completeness": 23
       }
     },
     {
       "id": "habisreutinger-swiss-274c2f473f38",
-      "slug": "dachdecker-in-efz-job-in-huttwil-region-oberaargau-emmental-huttwil-plz-4950",
+      "slug": "lavoro-come-copritetto-afc-a-huttwil-e-nella-regione-dell-oberaargau-emmental-habisreutinger-gebaudehulle-gmbh-huttwil",
       "company": "Habisreutinger Gebäudehülle GmbH",
       "companyKey": "habisreutinger-swiss",
       "companyDomain": "habisreutinger.swiss",
@@ -132,7 +132,7 @@
       "url": "https://www.habisreutinger.swiss/jobs/dachdecker-efz-m-w-d",
       "source": "Habisreutinger Gebäudehülle GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:55:12.372Z",
+      "crawledAt": "2026-12-31T10:40:40.112Z",
       "addressLocality": "Huttwil",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -150,25 +150,23 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "applyUrl": "https://www.habisreutinger.swiss/jobs/dachdecker-efz-m-w-d",
-      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-30T22:55:12.372Z",
       "salaryMin": 73500,
       "salaryMax": 107500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-30T22:55:12.372Z",
+      "validThrough": "2027-03-31T10:40:40.112Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T22:55:12.372Z",
-      "_qualityScore": 81,
+      "_qualityScore": 87,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 14,
-        "translation": 19,
+        "translation": 25,
         "completeness": 23
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "f2032e2d1c0459c145954df9cefb131a416b6d94"
+  "codeCommit": "0e734bbb5a0bb3bfd9627494add10e918a18c990"
 }

@@ -66,6 +66,7 @@ import { DEFAULT_JSON_STRING_LIMIT, parseLargeJsonArray } from '../lib/read-larg
 import { activeJobEmittedRouteSlugsForLocale } from '../lib/active-job-route-slug.mjs';
 import {
   EXPIRED_ROUTE_OWNER_FIELDS,
+  activeLegacyTicinoAliasPathsFor,
   jobDetailOwnershipPathsFor,
   jobDetailOwnershipRouteClaimsFor,
 } from '../lib/published-slug-stability.mjs';
@@ -241,7 +242,10 @@ function isHeld(job) {
 export function measureRetiredArchiveCoverage({ baseActive, baseExpired, headActive, headExpired }) {
   const served = new Set();
   for (const rows of headActive.values()) {
-    for (const job of rows) addResolvedRoutePaths(served, job, false);
+    for (const job of rows) {
+      addResolvedRoutePaths(served, job, false);
+      for (const routePath of activeLegacyTicinoAliasPathsFor(job)) served.add(routePath);
+    }
   }
   for (const rows of headExpired.values()) {
     for (const entry of rows) {
@@ -254,7 +258,7 @@ export function measureRetiredArchiveCoverage({ baseActive, baseExpired, headAct
     for (const job of rows) addResolvedRoutePaths(headActivePaths, job, false);
   }
 
-  const retiredUnarchived = [];
+  const retiredCandidates = [];
   let retired = 0;
   for (const [crawlerKey, rows] of baseActive) {
     for (const job of rows) {
@@ -265,7 +269,11 @@ export function measureRetiredArchiveCoverage({ baseActive, baseExpired, headAct
       retired++;
       const missingRoutes = baseRoutes.filter((routePath) => !served.has(routePath));
       if (missingRoutes.length === 0) continue;
-      retiredUnarchived.push({ crawlerKey, slug: job.slug, title: job.title || '', canton: job.canton || '' });
+      retiredCandidates.push({
+        job,
+        missingRoutes,
+        finding: { crawlerKey, slug: job.slug, title: job.title || '', canton: job.canton || '' },
+      });
     }
   }
 
@@ -290,6 +298,7 @@ export function measureRetiredArchiveCoverage({ baseActive, baseExpired, headAct
           for (const routePath of routePaths) {
             if (served.has(routePath)) continue;
             localeSlugCandidates.push({
+              job,
               routePath,
               finding: {
                 crawlerKey,
@@ -311,13 +320,6 @@ export function measureRetiredArchiveCoverage({ baseActive, baseExpired, headAct
     || compareText(a.finding.baseIdentifier, b.finding.baseIdentifier)
     || compareText(a.finding.baseSlug, b.finding.baseSlug)
     || compareText(a.finding.slug, b.finding.slug));
-  const activeLocaleSlugLost = [];
-  const seenLocalePaths = new Set();
-  for (const candidate of localeSlugCandidates) {
-    if (seenLocalePaths.has(candidate.routePath)) continue;
-    seenLocalePaths.add(candidate.routePath);
-    activeLocaleSlugLost.push(candidate.finding);
-  }
 
   // A row whose canton nobody recorded has an unresolved route in both
   // revisions: it was not lost between them, so only its disappearance counts.
@@ -365,6 +367,16 @@ export function measureRetiredArchiveCoverage({ baseActive, baseExpired, headAct
     }
     return lost;
   };
+  const retiredUnarchived = retiredCandidates
+    .filter(({ job, missingRoutes }) => lostRoutesOf(job, missingRoutes).length > 0)
+    .map(({ finding }) => finding);
+  const activeLocaleSlugLost = [];
+  const seenLocalePaths = new Set();
+  for (const { job, routePath, finding } of localeSlugCandidates) {
+    if (seenLocalePaths.has(routePath) || lostRoutesOf(job, [routePath]).length === 0) continue;
+    seenLocalePaths.add(routePath);
+    activeLocaleSlugLost.push(finding);
+  }
   const archiveLost = [];
   const seenLost = new Set();
   for (const [crawlerKey, rows] of baseExpired) {

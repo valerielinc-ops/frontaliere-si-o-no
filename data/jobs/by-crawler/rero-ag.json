@@ -1,7 +1,7 @@
 {
   "crawlerKey": "rero-ag",
-  "assembledAt": "2026-12-30T23:02:38.838Z",
-  "runId": "179866446929977741",
+  "assembledAt": "2026-12-31T10:52:38.036Z",
+  "runId": "179870767229978461",
   "jobs": [
     {
       "id": "rero-ag-d460d14e8593",
@@ -34,7 +34,7 @@
       "url": "https://www.rero-ag.ch/karriere/lehrstelle-unterhalt",
       "source": "RERO AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T23:02:27.819Z",
+      "crawledAt": "2026-12-31T10:52:24.680Z",
       "addressLocality": "Waldenburg",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -94,7 +94,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-26T23:02:27.819Z",
+      "validThrough": "2027-03-27T10:52:24.680Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -128,7 +128,7 @@
       "url": "https://www.rero-ag.ch/karriere/praktikum",
       "source": "RERO AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T23:02:27.818Z",
+      "crawledAt": "2026-12-31T10:52:24.679Z",
       "addressLocality": "Waldenburg",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -186,7 +186,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-26T23:02:27.818Z",
+      "validThrough": "2027-03-27T10:52:24.679Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -220,7 +220,7 @@
       "url": "https://www.rero-ag.ch/karriere/oberflaechenbeschichter-in-efz",
       "source": "RERO AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T23:02:27.818Z",
+      "crawledAt": "2026-12-31T10:52:24.679Z",
       "addressLocality": "Waldenburg",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -280,101 +280,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-26T23:02:27.818Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "rero-ag-669bb51e866a",
-      "slug": "apprendistato-rivestitore-rivestitrice-di-superfici-eba-rero-ag-4437-waldenburg",
-      "slugByLocale": {
-        "it": "apprendistato-rivestitore-rivestitrice-di-superfici-eba-rero-ag-4437-waldenburg",
-        "en": "apprenticeship-surface-coater-eba-rero-ag-waldenburg",
-        "de": "lehrstelle-oberflachenbeschichter-in-eba-4437-waldenburg-rero-ag-ch",
-        "fr": "place-d-apprentissage-galvanoplaste-afp-rero-ag-waldenburg"
-      },
-      "company": "RERO AG",
-      "companyKey": "rero-ag",
-      "companyDomain": "rero-ag.ch",
-      "title": "Lehrstelle: Oberflächenbeschichter:in EBA",
-      "titleByLocale": {
-        "it": "Apprendistato: rivestitore/rivestitrice di superfici EBA",
-        "en": "Apprenticeship: Surface Coater EBA",
-        "de": "Lehrstelle: Oberflächenbeschichter:in EBA",
-        "fr": "Place d’apprentissage : galvanoplaste AFP"
-      },
-      "description": "alle Stellen\nLehrstelle: Oberflächenbeschichter:in EBA\nErlerne die Grundlagen der Oberflächenbeschichtung! In der zweijährigen Ausbildung erlangst du ein breites Grundlagenwissen über den Beruf des Oberflächenbeschichters. Nach bestandenem Abschluss kannst du dich zum Oberflächenbeschichter:in EFZ weiterbilden.\n• Schaue dir die Videos unserer Lernenden auf Instagram an, in denen sie dir einen Einblick in ihre Tätigkeiten und Motivation geben.\n• Dein Interesse kannst du uns mittels des untenstehenden Online-Formulars mitteilen. Wir werden uns zeitnah bei dir melden.\n• Mehr Infos\n• Jetzt bewerben",
-      "descriptionByLocale": {
-        "it": "Tutte le entità\nApprendistato: rivestimento superficiale: in EBA\nScopri le basi del rivestimento superficiale! Nell'apprendistato di due anni, si otterrà una vasta conoscenza di base sulla professione di rivestimento di superficie società. Dopo la laurea, puoi continuare la tua formazione come rivestimento superficiale: in EFZ.\n• Guarda i video dei nostri studenti su Instagram, dove ti danno una panoramica delle loro attività e motivazione.\n• Potete informarci del vostro interesse tramite il modulo online sottostante. Vi contatteremo in tempo.\n• Maggiori informazioni\n• Applicare ora",
-        "en": "All entities\nApprenticeship: Surface coater:in EBA\nLearn the basics of surface coating! In the two-year apprenticeship, you will gain a broad basic knowledge about the profession of surface coating company. After graduation, you can continue your training as a surface coater:in EFZ.\n• Watch the videos of our learners on Instagram, where they give you an insight into their activities and motivation.\n• You can inform us of your interest via the online form below. We will contact you in time.\n• More info\n• Apply now",
-        "de": "alle Stellen\nLehrstelle: Oberflächenbeschichter:in EBA\nErlerne die Grundlagen der Oberflächenbeschichtung! In der zweijährigen Ausbildung erlangst du ein breites Grundlagenwissen über den Beruf des Oberflächenbeschichters. Nach bestandenem Abschluss kannst du dich zum Oberflächenbeschichter:in EFZ weiterbilden.\n• Schaue dir die Videos unserer Lernenden auf Instagram an, in denen sie dir einen Einblick in ihre Tätigkeiten und Motivation geben.\n• Dein Interesse kannst du uns mittels des untenstehenden Online-Formulars mitteilen. Wir werden uns zeitnah bei dir melden.\n• Mehr Infos\n• Jetzt bewerben",
-        "fr": "Toutes les entités\nApprentissage: Revêtement de surface:en EBA\nApprenez les bases du revêtement de surface! Lors de l'apprentissage de deux ans, vous acquerrez une vaste connaissance de base sur la profession d'entreprise de revêtement de surface. Après l'obtention du diplôme, vous pouvez poursuivre votre formation en tant que revêtement de surface: dans EFZ.\n• Regardez les vidéos de nos apprenants sur Instagram, où ils vous donnent un aperçu de leurs activités et de leur motivation.\n• Vous pouvez nous informer de votre intérêt via le formulaire en ligne ci-dessous. Nous vous contacterons à temps.\n• Plus d'infos\n• Appliquer maintenant"
-      },
-      "location": "4437 Waldenburg",
-      "canton": "BL",
-      "url": "https://www.rero-ag.ch/karriere/oberflaechenbeschichter-in-eba",
-      "source": "RERO AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-30T23:02:27.817Z",
-      "addressLocality": "Waldenburg",
-      "addressRegion": "BL",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4437",
-      "streetAddress": "Waldenburg",
-      "category": "engineering",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.rero-ag.ch/karriere/oberflaechenbeschichter-in-eba",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "apprendistato-oberflachenbeschichter-in-afp-rero-ag-waldenburg",
-        "lehrstelle-oberflachenbeschichter-in-eba-4437-waldenburg-rero-ag-ch",
-        "apprenticeship-surface-coater-eba-rero-ag-4437-waldenburg",
-        "place-d-apprentissage-galvanoplaste-afp-rero-ag-4437-waldenburg"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "lehrstelle-oberflachenbeschichter-in-eba-4437-waldenburg-rero-ag-ch",
-          "apprendistato-oberflachenbeschichter-in-afp-rero-ag-waldenburg"
-        ],
-        "en": [
-          "apprendistato-oberflachenbeschichter-in-afp-rero-ag-waldenburg",
-          "lehrstelle-oberflachenbeschichter-in-eba-4437-waldenburg-rero-ag-ch",
-          "apprenticeship-surface-coater-eba-rero-ag-4437-waldenburg"
-        ],
-        "de": [
-          "apprendistato-oberflachenbeschichter-in-afp-rero-ag-waldenburg"
-        ],
-        "fr": [
-          "apprendistato-oberflachenbeschichter-in-afp-rero-ag-waldenburg",
-          "lehrstelle-oberflachenbeschichter-in-eba-4437-waldenburg-rero-ag-ch",
-          "place-d-apprentissage-galvanoplaste-afp-rero-ag-4437-waldenburg"
-        ]
-      },
-      "firstSeenAt": "2026-12-26T16:59:41.594Z",
-      "salaryMin": 6600,
-      "salaryMax": 8400,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 6600,
-          "maxValue": 8400,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-26T23:02:27.817Z",
+      "validThrough": "2027-03-27T10:52:24.679Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -408,7 +314,7 @@
       "url": "https://www.rero-ag.ch/karriere/kv-ausbildung",
       "source": "RERO AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T23:02:27.817Z",
+      "crawledAt": "2026-12-31T10:52:24.678Z",
       "addressLocality": "Waldenburg",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -468,7 +374,101 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-26T23:02:27.817Z",
+      "validThrough": "2027-03-27T10:52:24.678Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "rero-ag-669bb51e866a",
+      "slug": "apprendistato-rivestitore-rivestitrice-di-superfici-eba-rero-ag-4437-waldenburg",
+      "slugByLocale": {
+        "it": "apprendistato-rivestitore-rivestitrice-di-superfici-eba-rero-ag-4437-waldenburg",
+        "en": "apprenticeship-surface-coater-eba-rero-ag-waldenburg",
+        "de": "lehrstelle-oberflachenbeschichter-in-eba-4437-waldenburg-rero-ag-ch",
+        "fr": "place-d-apprentissage-galvanoplaste-afp-rero-ag-waldenburg"
+      },
+      "company": "RERO AG",
+      "companyKey": "rero-ag",
+      "companyDomain": "rero-ag.ch",
+      "title": "Lehrstelle: Oberflächenbeschichter:in EBA",
+      "titleByLocale": {
+        "it": "Apprendistato: rivestitore/rivestitrice di superfici EBA",
+        "en": "Apprenticeship: Surface Coater EBA",
+        "de": "Lehrstelle: Oberflächenbeschichter:in EBA",
+        "fr": "Place d’apprentissage : galvanoplaste AFP"
+      },
+      "description": "alle Stellen\nLehrstelle: Oberflächenbeschichter:in EBA\nErlerne die Grundlagen der Oberflächenbeschichtung! In der zweijährigen Ausbildung erlangst du ein breites Grundlagenwissen über den Beruf des Oberflächenbeschichters. Nach bestandenem Abschluss kannst du dich zum Oberflächenbeschichter:in EFZ weiterbilden.\n• Schaue dir die Videos unserer Lernenden auf Instagram an, in denen sie dir einen Einblick in ihre Tätigkeiten und Motivation geben.\n• Dein Interesse kannst du uns mittels des untenstehenden Online-Formulars mitteilen. Wir werden uns zeitnah bei dir melden.\n• Mehr Infos\n• Jetzt bewerben",
+      "descriptionByLocale": {
+        "it": "Tutte le entità\nApprendistato: rivestimento superficiale: in EBA\nScopri le basi del rivestimento superficiale! Nell'apprendistato di due anni, si otterrà una vasta conoscenza di base sulla professione di rivestimento di superficie società. Dopo la laurea, puoi continuare la tua formazione come rivestimento superficiale: in EFZ.\n• Guarda i video dei nostri studenti su Instagram, dove ti danno una panoramica delle loro attività e motivazione.\n• Potete informarci del vostro interesse tramite il modulo online sottostante. Vi contatteremo in tempo.\n• Maggiori informazioni\n• Applicare ora",
+        "en": "All entities\nApprenticeship: Surface coater:in EBA\nLearn the basics of surface coating! In the two-year apprenticeship, you will gain a broad basic knowledge about the profession of surface coating company. After graduation, you can continue your training as a surface coater:in EFZ.\n• Watch the videos of our learners on Instagram, where they give you an insight into their activities and motivation.\n• You can inform us of your interest via the online form below. We will contact you in time.\n• More info\n• Apply now",
+        "de": "alle Stellen\nLehrstelle: Oberflächenbeschichter:in EBA\nErlerne die Grundlagen der Oberflächenbeschichtung! In der zweijährigen Ausbildung erlangst du ein breites Grundlagenwissen über den Beruf des Oberflächenbeschichters. Nach bestandenem Abschluss kannst du dich zum Oberflächenbeschichter:in EFZ weiterbilden.\n• Schaue dir die Videos unserer Lernenden auf Instagram an, in denen sie dir einen Einblick in ihre Tätigkeiten und Motivation geben.\n• Dein Interesse kannst du uns mittels des untenstehenden Online-Formulars mitteilen. Wir werden uns zeitnah bei dir melden.\n• Mehr Infos\n• Jetzt bewerben",
+        "fr": "Toutes les entités\nApprentissage: Revêtement de surface:en EBA\nApprenez les bases du revêtement de surface! Lors de l'apprentissage de deux ans, vous acquerrez une vaste connaissance de base sur la profession d'entreprise de revêtement de surface. Après l'obtention du diplôme, vous pouvez poursuivre votre formation en tant que revêtement de surface: dans EFZ.\n• Regardez les vidéos de nos apprenants sur Instagram, où ils vous donnent un aperçu de leurs activités et de leur motivation.\n• Vous pouvez nous informer de votre intérêt via le formulaire en ligne ci-dessous. Nous vous contacterons à temps.\n• Plus d'infos\n• Appliquer maintenant"
+      },
+      "location": "4437 Waldenburg",
+      "canton": "BL",
+      "url": "https://www.rero-ag.ch/karriere/oberflaechenbeschichter-in-eba",
+      "source": "RERO AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-31T10:52:24.677Z",
+      "addressLocality": "Waldenburg",
+      "addressRegion": "BL",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "4437",
+      "streetAddress": "Waldenburg",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.rero-ag.ch/karriere/oberflaechenbeschichter-in-eba",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "apprendistato-oberflachenbeschichter-in-afp-rero-ag-waldenburg",
+        "lehrstelle-oberflachenbeschichter-in-eba-4437-waldenburg-rero-ag-ch",
+        "apprenticeship-surface-coater-eba-rero-ag-4437-waldenburg",
+        "place-d-apprentissage-galvanoplaste-afp-rero-ag-4437-waldenburg"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "lehrstelle-oberflachenbeschichter-in-eba-4437-waldenburg-rero-ag-ch",
+          "apprendistato-oberflachenbeschichter-in-afp-rero-ag-waldenburg"
+        ],
+        "en": [
+          "apprendistato-oberflachenbeschichter-in-afp-rero-ag-waldenburg",
+          "lehrstelle-oberflachenbeschichter-in-eba-4437-waldenburg-rero-ag-ch",
+          "apprenticeship-surface-coater-eba-rero-ag-4437-waldenburg"
+        ],
+        "de": [
+          "apprendistato-oberflachenbeschichter-in-afp-rero-ag-waldenburg"
+        ],
+        "fr": [
+          "apprendistato-oberflachenbeschichter-in-afp-rero-ag-waldenburg",
+          "lehrstelle-oberflachenbeschichter-in-eba-4437-waldenburg-rero-ag-ch",
+          "place-d-apprentissage-galvanoplaste-afp-rero-ag-4437-waldenburg"
+        ]
+      },
+      "firstSeenAt": "2026-12-26T16:59:41.594Z",
+      "salaryMin": 6600,
+      "salaryMax": 8400,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 6600,
+          "maxValue": 8400,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-27T10:52:24.677Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -502,7 +502,7 @@
       "url": "https://www.rero-ag.ch/karriere/betriebsmitarbeiter-produktion-galvanik",
       "source": "RERO AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T23:02:27.816Z",
+      "crawledAt": "2026-12-31T10:52:24.676Z",
       "addressLocality": "Waldenburg",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -557,7 +557,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-26T23:02:27.816Z",
+      "validThrough": "2027-03-27T10:52:24.676Z",
       "validThroughSource": "last-observed-window"
     }
   ]

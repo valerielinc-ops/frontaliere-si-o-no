@@ -2,21 +2,6 @@
   "schemaVersion": 1,
   "posted": [
     {
-      "id": "myswitzerland:84782b832d1f47fabe56579f778a026a",
-      "viaDigest": "weekend-digest-GR-2026-12-19",
-      "postedAt": "2026-12-18T20:54:37.271Z"
-    },
-    {
-      "id": "myswitzerland:4b783a36392c4150b7d31be4e9172d1a",
-      "viaDigest": "weekend-digest-GR-2026-12-19",
-      "postedAt": "2026-12-18T20:54:37.271Z"
-    },
-    {
-      "id": "myswitzerland:638ff4b65b164f32b9346b165f6f8ad6",
-      "viaDigest": "weekend-digest-GR-2026-12-19",
-      "postedAt": "2026-12-18T20:54:37.271Z"
-    },
-    {
       "id": "myswitzerland:a088145743a1490a93ff58eb52641424",
       "viaDigest": "weekend-digest-GR-2026-12-19",
       "postedAt": "2026-12-18T20:54:37.271Z"
@@ -5240,6 +5225,57 @@
       "copyAngleIntent": "both",
       "copyHook": "Musica in Ticino: verifica il programma nella scheda aggiornata.",
       "copyCta": "Consulta il programma dell’evento."
+    },
+    {
+      "id": "myswitzerland:b7b776f867104f3d9f559d7d13f65d33",
+      "url": "https://frontaliereticino.ch/eventi/turgovia/kreuzlingen/",
+      "postId": "951226518080080_122135502327272498",
+      "postedAt": "2026-12-31T16:53:32.695Z",
+      "copyMode": "codex",
+      "copySlot": "event",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-event-cinema",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Cinema in Ticino: quale dettaglio vuoi verificare prima di scegliere?",
+      "copyCta": "Scopri i dettagli dell’appuntamento."
+    },
+    {
+      "id": "myswitzerland:48d4b8dc1fb949ad8ee777ac56dd5895",
+      "url": "https://frontaliereticino.ch/eventi/turgovia/kreuzlingen/",
+      "postId": "951226518080080_122135502363272498",
+      "postedAt": "2026-12-31T16:53:38.334Z",
+      "copyMode": "codex",
+      "copySlot": "event",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-event-musica",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Musica in Ticino: verifica il programma nella scheda aggiornata.",
+      "copyCta": "Consulta il programma dell’evento."
+    },
+    {
+      "id": "myswitzerland:4f0dea331c5d49089b130aeb4e1f9e33",
+      "url": "https://frontaliereticino.ch/eventi/berna/biel-bienne/",
+      "postId": "951226518080080_122135502399272498",
+      "postedAt": "2026-12-31T16:53:44.398Z",
+      "copyMode": "codex",
+      "copySlot": "event",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-event-teatro",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "Per uno spettacolo in Ticino, controlla sede e programma alla fonte.",
+      "copyCta": "Apri la scheda dello spettacolo."
     }
   ]
 }

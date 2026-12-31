@@ -21,6 +21,7 @@ import { sourcePostingDateFields } from './source-posting-date.mjs';
 import { createHash } from 'node:crypto';
 import { JSDOM } from 'jsdom';
 import { detectLang } from './dedicated-crawler-common.mjs';
+import { recordSpontaneousChannel } from './spontaneous-channels.mjs';
 import { slugify } from './crawler-template.mjs';
 import {
   fetchHtml,
@@ -307,6 +308,17 @@ export const THURKLINIK_FABRICATED_DESCRIPTION_RE =
 
 /* ── Fetcher ───────────────────────────────────────────────── */
 
+/** A spontaneous row of the listing as an entry for the spontaneous-application channel. */
+export function thurklinikSpontaneousEntry(row) {
+  return {
+    company: THURKLINIK_COMPANY_NAME, companyKey: THURKLINIK_KEY,
+    // The listing title lost its prefix: without it the entry reads like a vacancy.
+    title: `Spontanbewerbung: ${row.title}`,
+    url: row.detailUrl || row.pdfUrl,
+    canton: HQ_CANTON, location: HQ_CITY, sourceCrawler: THURKLINIK_KEY,
+  };
+}
+
 export async function fetchAllThurklinikJobs() {
   console.log(`🏥 Fetching ${THURKLINIK_COMPANY_NAME} jobs`);
   console.log(`   Listing: ${THURKLINIK_CAREERS_URL}\n`);
@@ -319,7 +331,9 @@ export async function fetchAllThurklinikJobs() {
     throw err;
   }
   let rows = parseListing(listingHtml);
-  // Drop spontaneous-application placeholders, they are not real openings.
+  // Drop spontaneous-application placeholders, they are not real openings; kept
+  // apart as the clinic's own channel.
+  for (const row of rows) if (row.isSpontaneous) recordSpontaneousChannel(thurklinikSpontaneousEntry(row));
   rows = rows.filter((row) => !row.isSpontaneous);
   console.log(`  ✓ ${rows.length} concrete vacancy postings detected`);
   if (rows.length === 0) return [];

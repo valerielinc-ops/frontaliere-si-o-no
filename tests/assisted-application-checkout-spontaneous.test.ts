@@ -75,6 +75,8 @@ vi.mock('../functions/src/applicationConciergeEligibility.js', async (importOrig
   preflightSpy.mockImplementation(actual.preflightExistingCvEligibility);
   return { ...actual, preflightExistingCvEligibility: (...args: unknown[]) => preflightSpy(...args) };
 });
+const postingClosedForSale = vi.hoisted(() => vi.fn());
+vi.mock('../functions/src/assistedApplicationSaleCheck.js', () => ({ postingClosedForSale }));
 vi.mock('../functions/src/candidateApplicationProposals.js', () => ({
   resolveCandidateProposalCheckout: (...args: unknown[]) => resolveProposalCheckoutMock(...args),
 }));
@@ -264,6 +266,7 @@ beforeEach(async () => {
   generatedOrderNumber = 0;
   spontaneousFlag = 'on';
   vi.clearAllMocks();
+  postingClosedForSale.mockResolvedValue(false);
   getRemoteConfigValueMock.mockImplementation(async (key: string) => {
     if (key === 'STRIPE_SECRET_KEY') return 'sk_test_assisted';
     if (key === 'STRIPE_WEBHOOK_SECRET') return 'whsec_assisted';
@@ -303,6 +306,8 @@ describe('spontaneous application checkout', () => {
     });
     expect(order.jobTitle).toBe('Candidatura spontanea: Infermiere');
     expect(order.salaryMin).toBeUndefined();
+    // Its channel was just read from the published file: no second look.
+    expect(postingClosedForSale).not.toHaveBeenCalled();
   });
 
   it('needs the desired role', async () => {
@@ -316,6 +321,18 @@ describe('spontaneous application checkout', () => {
     const { handleCreateAssistedApplicationCheckout } = await loadCheckout();
     await expect(handleCreateAssistedApplicationCheckout(spontaneousRequest({ jobId: spontaneousJobId('unknown-employer') })))
       .resolves.toMatchObject({ status: 409, body: { error: 'spontaneous_channel_unavailable' } });
+  });
+
+  it('refuses a channel that opens a list of roles: no order, no payment session', async () => {
+    const listFile = { ...channelFile, channels: [{ ...channelFile.channels[0], listing: true }] };
+    vi.stubGlobal('fetch', vi.fn(async () => ({
+      ok: true, status: 200, headers: { get: () => null }, text: async () => JSON.stringify(listFile), json: async () => listFile,
+    })));
+    const { handleCreateAssistedApplicationCheckout } = await loadCheckout();
+    await expect(handleCreateAssistedApplicationCheckout(spontaneousRequest()))
+      .resolves.toMatchObject({ status: 409, body: { error: 'spontaneous_channel_unavailable' } });
+    expect(store.assisted_applications).toBeUndefined();
+    expect(stripeCheckoutSessionsCreate).not.toHaveBeenCalled();
   });
 
   it('refuses a second application to the same employer within six months, not another employer', async () => {
