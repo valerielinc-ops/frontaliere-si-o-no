@@ -1,7 +1,7 @@
 {
   "crawlerKey": "six-group",
-  "assembledAt": "2026-12-30T21:59:35.010Z",
-  "runId": "179866446929977741",
+  "assembledAt": "2026-12-31T10:17:34.414Z",
+  "runId": "179870767229978461",
   "jobs": [
     {
       "id": "six-group-f9e9b0e73a4f",
@@ -35,7 +35,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Senior-PAM-&-Secrets-Management-Engineer-%2880-100%29/1445127533/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T21:59:23.181Z",
+      "crawledAt": "2026-12-31T10:17:22.906Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -70,7 +70,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T21:59:23.181Z",
+      "validThrough": "2027-01-30T10:17:22.906Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -104,7 +104,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Senior-Product-Manager-International-Custody-%2880-100%29/1455165933/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T21:59:22.814Z",
+      "crawledAt": "2026-12-31T10:17:22.454Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -153,7 +153,77 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T21:59:22.814Z",
+      "validThrough": "2027-02-04T10:17:22.454Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "six-group-bb7d7018f33b",
+      "slug": "system-engineer-backup-80-100-six-group-zurich",
+      "slugByLocale": {
+        "it": "system-engineer-backup-80-100-six-group-zurich",
+        "en": "system-engineer-backup-80-100-six-group-zurich",
+        "de": "system-engineer-backup-80-100-six-group-zurich",
+        "fr": "system-engineer-backup-80-100-six-group-zurich"
+      },
+      "company": "SIX Group",
+      "companyKey": "six-group",
+      "companyDomain": "six-group.com",
+      "title": "System Engineer Backup (80-100%)",
+      "titleByLocale": {
+        "it": "System Ingegnere Backup (80-100%)",
+        "en": "System Engineer Backup (80-100%)",
+        "de": "System Ingenieur Backup (80-100%)",
+        "fr": "System Ingénieur Backup (80-100%)"
+      },
+      "description": "SIX drives the transformation of financial markets.\n\nWhat sets us apart drives us ahead: between local roots and global relevance, we are a unique blend of tradition and future, of foundation and growth. We value bright minds and inspire them to grow with their ideas. Come and shape the future of finance with us.\n\nSystem Engineer Backup (80-100%)\n\nZurich |  up to 40% home office possible | Reference 8461\n\nLooking for your next challenge in Backup and Data Protection?\n\nJoin our international Data Protection team and help us operate and evolve backup services that support critical business environments. You will work with colleagues across multiple locations, collaborate with different business units, and interact with both internal customers and external partners.\n\nWe are looking for someone who enjoys solving technical challenges, sharing ideas, and taking ownership. If you want to make an impact while growing your expertise in an international environment, we would like to meet you.\n\nWhat You Will Do\n\n• engineer, operate, upgrade, and maintain enterprise backup solutions based on NetBackup, NetWorker, Data Domain, Tape Libraries, and Cyber Recovery\n\n• monitor backup platforms, ensuring availability, capacity, performance, and reliability\n\n• configure and maintain backup policies, retention, replication, storage targets, and media operations\n\n• troubleshoot complex backup, storage, Linux, and network-related issues, driving root-cause analysis and sustainable solutions\n\n• ensure the security and resilience of backup platforms, including access management, hardening, vulnerability remediation, encryption, and immutability\n\n• drive platform lifecycle and service improvements, including upgrades, capacity planning, performance tuning, and infrastructure evolution\n\n• develop and maintain automation, documentation, monitoring, and reporting, using scripting, GitLab, Elastic, and related tools\n\nWhat You Bring\n\n• Minimum 3 years of hands-on experience in enterprise backup and recovery environments\n\n• Practical experience managing backup platforms, including policies, retention, replication, capacity, performance, and lifecycle management. Data Domain knowledge is a plus\n\n• Good Linux/Unix, networking, troubleshooting, and scripting skills, along with experience using GitLab and version control\n\n• Good understanding of backup security and resilience, including IAM, encryption, hardening, immutability and Cyber Recovery\n\n• Collaborative team player, able to work effectively across infrastructure, security, application teams, and external providers\n\n• Fluent English required; German a strong plus\n\nIf you have any questions, check out our FAQ page or call Adrian Staniszewski  at .\n\nFor this vacancy we only accept direct applications.\n\nDiversity is important to us. Therefore, we are looking to receiving applications regardless of any personal background.",
+      "descriptionByLocale": {
+        "it": "SIX guida la trasformazione dei mercati finanziari.\n\nCiò che ci distingue ci spinge avanti: tra radici locali e rilevanza globale, siamo un mix unico di tradizione e futuro, di fondazione e crescita. Apprezziamo le menti luminose e le ispiramo a crescere con le loro idee. Vieni a plasmare il futuro della finanza con noi.\n\nBackup dell'ingegnere di sistema (80-100%)\n\nZurigo | Fino al 40% home office possibile | Riferimento 8461\n\nAlla ricerca della tua prossima sfida in Backup e protezione dei dati?\n\nUnisciti al nostro team internazionale per la protezione dei dati e aiutaci a gestire ed evolvere i servizi di backup che supportano ambienti aziendali critici. Potrai lavorare con colleghi in più sedi, collaborare con diverse unità aziendali, e interagire con clienti interni e partner esterni.\n\nStiamo cercando qualcuno che si diverte a risolvere sfide tecniche, condividere idee e prendere la proprietà. Se si desidera avere un impatto mentre cresce la vostra esperienza in un ambiente internazionale, vorremmo incontrarvi.\n\nCosa farai\n\n• ingegnere, operare, aggiornare e mantenere le soluzioni di backup aziendali basate su NetBackup, NetWorker, Data Domain, Tape Libraries e Cyber Recovery\n\n• monitorare le piattaforme di backup, garantendo disponibilità, capacità, prestazioni e affidabilità\n\n• configurare e mantenere le politiche di backup, la ritenzione, la replica, gli obiettivi di archiviazione e le operazioni multimediali\n\n• risolvere problemi complessi di backup, storage, Linux e problemi legati alla rete, guidando l'analisi root-cause e soluzioni sostenibili\n\n• garantire la sicurezza e la resilienza delle piattaforme di backup, compresa la gestione degli accessi, l'indurimento, la riparazione delle vulnerabilità, la crittografia e l'immutabilità\n\n• migliorare il ciclo di vita e il servizio della piattaforma di trasmissione, compresi gli aggiornamenti, la pianificazione della capacità, la messa a punto delle prestazioni e l'evoluzione delle infrastrutture\n\n• sviluppare e mantenere l'automazione, la documentazione, il monitoraggio e la segnalazione, utilizzando script, GitLab, Elastico e strumenti correlati\n\nChe cosa porta\n\n• Minimo 3 anni di esperienza pratica negli ambienti di backup e ripristino aziendali\n\n• Esperienza pratica gestione piattaforme di backup, tra cui politiche, ritenzione, replicazione, capacità, prestazioni e gestione del ciclo di vita. La conoscenza del dominio dei dati è un plus\n\n• Buon Linux/Unix, networking, risoluzione dei problemi e abilità di scripting, insieme all'esperienza con GitLab e il controllo delle versioni\n\n• Buona comprensione della sicurezza di backup e resilienza, tra cui IAM, crittografia, indurimento, immutabilità e Cyber Recovery\n\n• Giocatore di squadra collaborativo, in grado di lavorare efficacemente in infrastrutture, sicurezza, team di applicazioni e fornitori esterni\n\n• Inglese fluente richiesto; Tedesco un forte plus\n\nSe hai domande, consulta la nostra pagina FAQ o chiama Adrian Staniszewski .\n\nPer questa vacanza accettiamo solo applicazioni dirette.\n\nLa diversità è importante per noi. Pertanto, stiamo cercando di ricevere applicazioni indipendentemente da qualsiasi background personale.",
+        "en": "SIX drives the transformation of financial markets.\n\nWhat sets us apart drives us ahead: between local roots and global relevance, we are a unique blend of tradition and future, of foundation and growth. We value bright minds and inspire them to grow with their ideas. Come and shape the future of finance with us.\n\nSystem Engineer Backup (80-100%)\n\nZurich | up to 40% home office possible | Reference 8461\n\nLooking for your next challenge in Backup and Data Protection?\n\nJoin our international Data Protection team and help us operate and evolve backup services that support critical business environments. You will work with colleagues across multiple locations, collaborate with different business units, and interact with both internal customers and external partners.\n\nWe are looking for someone who enjoys solving technical challenges, sharing ideas, and taking ownership. If you want to make an impact while growing your expertise in an international environment, we would like to meet you.\n\nWhat You Will Do\n\n• engineer, operate, upgrade, and maintain enterprise backup solutions based on NetBackup, NetWorker, Data Domain, Tape Libraries, and Cyber Recovery\n\n• monitor backup platforms, ensuring availability, capacity, performance, and reliability\n\n• configure and maintain backup policies, retention, replication, storage targets, and media operations\n\n• troubleshoot complex backup, storage, Linux, and network-related issues, driving root-cause analysis and sustainable solutions\n\n• ensure the security and resilience of backup platforms, including access management, hardening, vulnerability remediation, encryption, and immutability\n\n• drive platform lifecycle and service improvements, including upgrades, capacity planning, performance tuning, and infrastructure evolution\n\n• develop and maintain automation, documentation, monitoring, and reporting, using scripting, GitLab, Elastic, and related tools\n\nWhat You Bring\n\n• Minimum 3 years of hands-on experience in enterprise backup and recovery environments\n\n• Practical experience managing backup platforms, including policies, retention, replication, capacity, performance, and lifecycle management. Data Domain knowledge is a plus\n\n• Good Linux/Unix, networking, troubleshooting, and scripting skills, along with experience using GitLab and version control\n\n• Good understanding of backup security and resilience, including IAM, encryption, hardening, immutability and Cyber Recovery\n\n• Collaborative team player, able to work effectively across infrastructure, security, application teams, and external providers\n\n• Fluent English required; German a strong plus\n\nIf you have any questions, check out our FAQ page or call Adrian Staniszewski at .\n\nFor this vacancy we only accept direct applications.\n\nDiversity is important to us. Therefore, we are looking to receiving applications regardless of any personal background.",
+        "de": "SIX treibt die Transformation der Finanzmärkte voran.\n\nWas uns auszeichnet, treibt uns voran: zwischen lokalen Wurzeln und globaler Relevanz sind wir eine einzigartige Mischung aus Tradition und Zukunft, von Fundament und Wachstum. Wir schätzen kluge Köpfe und inspirieren sie, mit ihren Ideen zu wachsen. Kommen Sie und gestalten Sie mit uns die Zukunft der Finanzen.\n\nSystem Engineer Backup (80-100%)\n\nZürich | bis zu 40% Home Office möglich | Referenz 8461\n\nSie suchen Ihre nächste Herausforderung im Bereich Backup und Datenschutz?\n\nTreten Sie unserem internationalen Datenschutzteam bei und helfen Sie uns, Backup-Services zu betreiben und weiterzuentwickeln, die kritische Geschäftsumgebungen unterstützen. Sie arbeiten mit Kollegen an mehreren Standorten zusammen, arbeiten mit verschiedenen Geschäftseinheiten zusammen und interagieren sowohl mit internen Kunden als auch mit externen Partnern.\n\nWir suchen jemanden, der gerne technische Herausforderungen löst, Ideen teilt und Verantwortung übernimmt. Wenn Sie etwas bewirken und gleichzeitig Ihre Expertise in einem internationalen Umfeld ausbauen möchten, würden wir Sie gerne treffen.\n\nWas Sie tun werden\n\n• Engineering, Betrieb, Upgrade und Wartung von Backup-Lösungen für Unternehmen auf Basis von NetBackup, NetWorker, Data Domain, Tape Libraries und Cyber Recovery\n\n• Backup-Plattformen überwachen und so Verfügbarkeit, Kapazität, Leistung und Zuverlässigkeit sicherstellen\n\n• Konfigurieren und Pflegen von Sicherungsrichtlinien, Aufbewahrung, Replikation, Speicherzielen und Medienbetrieben\n\n• Beheben Sie komplexe Backup-, Storage-, Linux- und Netzwerkprobleme, treiben Sie die Ursachenanalyse und nachhaltige Lösungen voran\n\n• Gewährleistung der Sicherheit und Widerstandsfähigkeit von Backup-Plattformen, einschließlich Zugriffsmanagement, Härtung, Behebung von Schwachstellen, Verschlüsselung und Unveränderlichkeit\n\n• Verbesserungen des Drive Platform Lifecycle und Service, einschließlich Upgrades, Kapazitätsplanung, Performance Tuning und Infrastrukturentwicklung\n\n• Entwicklung und Pflege von Automatisierung, Dokumentation, Überwachung und Reporting unter Verwendung von Scripting, GitLab, Elastic und verwandten Tools\n\nWas du mitbringst\n\n• Mindestens 3 Jahre praktische Erfahrung in Backup- und Wiederherstellungsumgebungen für Unternehmen\n\n• Praktische Erfahrung im Management von Backup-Plattformen, einschließlich Richtlinien, Aufbewahrung, Replikation, Kapazität, Leistung und Lifecycle-Management. Data Domain Wissen ist ein Plus\n\n• Gute Linux/Unix-, Netzwerk-, Fehlerbehebungs- und Skriptfähigkeiten sowie Erfahrung mit GitLab und Versionskontrolle\n\n• Gutes Verständnis von Backup-Sicherheit und -Resilienz, einschließlich IAM, Verschlüsselung, Härten, Unveränderlichkeit und Cyber Recovery\n\n• Collaborative Team Player, in der Lage, effektiv über Infrastruktur-, Sicherheits-, Anwendungsteams und externe Anbieter zu arbeiten\n\n• Fließend Englisch erforderlich; Deutsch ein starkes Plus\n\nWenn Sie Fragen haben, besuchen Sie unsere FAQ-Seite oder rufen Sie Adrian Staniszewski an.\n\nFür diese Vakanz akzeptieren wir nur Direktbewerbungen.\n\nVielfalt ist uns wichtig. Daher suchen wir nach Bewerbungen unabhängig vom persönlichen Hintergrund.",
+        "fr": "SIX stimule la transformation des marchés financiers.\n\nCe qui nous distingue nous pousse vers l'avenir : entre racines locales et pertinence mondiale, nous sommes un mélange unique de tradition et d'avenir, de fondement et de croissance. Nous apprécions les esprits brillants et les inspirons à grandir avec leurs idées. Venez façonner l'avenir de la finance avec nous.\n\nSauvegarde de l'ingénieur système (80-100%)\n\nZurich jusqu'à 40% bureau à domicile possible\n\nVous cherchez votre prochain défi en Sauvegarde et Protection des Données ?\n\nRejoignez notre équipe internationale de protection des données et aidez-nous à exploiter et à développer des services de sauvegarde qui soutiennent des environnements commerciaux critiques. Vous travaillerez avec des collègues à plusieurs endroits, collaborerez avec différentes unités d'affaires et interagirez avec des clients internes et des partenaires externes.\n\nNous cherchons quelqu'un qui aime résoudre les défis techniques, partager des idées et s'approprier. Si vous voulez avoir un impact tout en développant votre expertise dans un environnement international, nous aimerions vous rencontrer.\n\nCe que vous ferez\n\n• des solutions de sauvegarde d'entreprise basées sur NetBackup, NetWorker, Data Domain, Tape Libraries et Cyber Recovery\n\n• surveiller les plateformes de sauvegarde, assurer la disponibilité, la capacité, les performances et la fiabilité\n\n• configurer et maintenir les politiques de sauvegarde, la conservation, la réplication, les cibles de stockage et les opérations médias\n\n• dépanner les problèmes complexes de sauvegarde, de stockage, de Linux et de réseau, conduire l'analyse des causes profondes et des solutions durables\n\n• assurer la sécurité et la résilience des plateformes de secours, y compris la gestion de l'accès, le durcissement, l'assainissement de la vulnérabilité, le chiffrement et l'immutabilité\n\n• améliorer le cycle de vie et les services de la plate-forme, y compris les améliorations, la planification des capacités, le réglage des performances et l'évolution de l'infrastructure;\n\n• développer et maintenir l'automatisation, la documentation, la surveillance et les rapports, en utilisant des scripts, GitLab, Elastic et des outils connexes\n\nCe que vous apportez\n\n• Minimum 3 ans d'expérience pratique dans les environnements de sauvegarde et de récupération d'entreprise\n\n• Expérience pratique de gestion des plateformes de sauvegarde, y compris les politiques, la rétention, la réplication, la capacité, la performance et la gestion du cycle de vie. La connaissance du domaine de données est un plus\n\n• Bon Linux/Unix, réseau, dépannage et compétences de script, ainsi que l'expérience avec GitLab et le contrôle de version\n\n• Bonne compréhension de la sécurité et de la résilience de sauvegarde, y compris IAM, cryptage, durcissement, immuabilité et Cyber Recovery\n\n• Collaborateur, capable de travailler efficacement dans l'infrastructure, la sécurité, les équipes d'application et les fournisseurs externes\n\n• Anglais fluide requis; allemand un fort plus\n\nSi vous avez des questions, consultez notre page FAQ ou appelez Adrian Staniszewski à .\n\nPour cette vacance, nous n'acceptons que les candidatures directes.\n\nLa diversité est importante pour nous. Par conséquent, nous cherchons à recevoir des demandes indépendamment de tout contexte personnel."
+      },
+      "needsRetranslation": false,
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://jobs.six-group.com/job/Zurich-System-Engineer-Backup-%2880-100%29/1463787133/",
+      "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-31T10:17:21.967Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "category": "IT",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Finanza",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-07T00:00:00Z",
+      "postedDate": "2026-12-07T00:00:00Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.six-group.com/talentcommunity/apply/1463787133/?locale=en_US",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "firstSeenAt": "2026-12-17T22:46:07.140Z",
+      "salaryMin": 94000,
+      "salaryMax": 162500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 94000,
+          "maxValue": 162500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-07T10:17:21.967Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -187,7 +257,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Working-Student-Employee-&-Leadership-Communications-60/1463844133/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T21:59:22.213Z",
+      "crawledAt": "2026-12-31T10:17:21.462Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -236,77 +306,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:59:22.213Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "six-group-bb7d7018f33b",
-      "slug": "system-engineer-backup-80-100-six-group-zurich",
-      "slugByLocale": {
-        "it": "system-engineer-backup-80-100-six-group-zurich",
-        "en": "system-engineer-backup-80-100-six-group-zurich",
-        "de": "system-engineer-backup-80-100-six-group-zurich",
-        "fr": "system-engineer-backup-80-100-six-group-zurich"
-      },
-      "company": "SIX Group",
-      "companyKey": "six-group",
-      "companyDomain": "six-group.com",
-      "title": "System Engineer Backup (80-100%)",
-      "titleByLocale": {
-        "it": "System Ingegnere Backup (80-100%)",
-        "en": "System Engineer Backup (80-100%)",
-        "de": "System Ingenieur Backup (80-100%)",
-        "fr": "System Ingénieur Backup (80-100%)"
-      },
-      "description": "SIX drives the transformation of financial markets.\n\nWhat sets us apart drives us ahead: between local roots and global relevance, we are a unique blend of tradition and future, of foundation and growth. We value bright minds and inspire them to grow with their ideas. Come and shape the future of finance with us.\n\nSystem Engineer Backup (80-100%)\n\nZurich |  up to 40% home office possible | Reference 8461\n\nLooking for your next challenge in Backup and Data Protection?\n\nJoin our international Data Protection team and help us operate and evolve backup services that support critical business environments. You will work with colleagues across multiple locations, collaborate with different business units, and interact with both internal customers and external partners.\n\nWe are looking for someone who enjoys solving technical challenges, sharing ideas, and taking ownership. If you want to make an impact while growing your expertise in an international environment, we would like to meet you.\n\nWhat You Will Do\n\n• engineer, operate, upgrade, and maintain enterprise backup solutions based on NetBackup, NetWorker, Data Domain, Tape Libraries, and Cyber Recovery\n\n• monitor backup platforms, ensuring availability, capacity, performance, and reliability\n\n• configure and maintain backup policies, retention, replication, storage targets, and media operations\n\n• troubleshoot complex backup, storage, Linux, and network-related issues, driving root-cause analysis and sustainable solutions\n\n• ensure the security and resilience of backup platforms, including access management, hardening, vulnerability remediation, encryption, and immutability\n\n• drive platform lifecycle and service improvements, including upgrades, capacity planning, performance tuning, and infrastructure evolution\n\n• develop and maintain automation, documentation, monitoring, and reporting, using scripting, GitLab, Elastic, and related tools\n\nWhat You Bring\n\n• Minimum 3 years of hands-on experience in enterprise backup and recovery environments\n\n• Practical experience managing backup platforms, including policies, retention, replication, capacity, performance, and lifecycle management. Data Domain knowledge is a plus\n\n• Good Linux/Unix, networking, troubleshooting, and scripting skills, along with experience using GitLab and version control\n\n• Good understanding of backup security and resilience, including IAM, encryption, hardening, immutability and Cyber Recovery\n\n• Collaborative team player, able to work effectively across infrastructure, security, application teams, and external providers\n\n• Fluent English required; German a strong plus\n\nIf you have any questions, check out our FAQ page or call Adrian Staniszewski  at .\n\nFor this vacancy we only accept direct applications.\n\nDiversity is important to us. Therefore, we are looking to receiving applications regardless of any personal background.",
-      "descriptionByLocale": {
-        "it": "SIX guida la trasformazione dei mercati finanziari.\n\nCiò che ci distingue ci spinge avanti: tra radici locali e rilevanza globale, siamo un mix unico di tradizione e futuro, di fondazione e crescita. Apprezziamo le menti luminose e le ispiramo a crescere con le loro idee. Vieni a plasmare il futuro della finanza con noi.\n\nBackup dell'ingegnere di sistema (80-100%)\n\nZurigo | Fino al 40% home office possibile | Riferimento 8461\n\nAlla ricerca della tua prossima sfida in Backup e protezione dei dati?\n\nUnisciti al nostro team internazionale per la protezione dei dati e aiutaci a gestire ed evolvere i servizi di backup che supportano ambienti aziendali critici. Potrai lavorare con colleghi in più sedi, collaborare con diverse unità aziendali, e interagire con clienti interni e partner esterni.\n\nStiamo cercando qualcuno che si diverte a risolvere sfide tecniche, condividere idee e prendere la proprietà. Se si desidera avere un impatto mentre cresce la vostra esperienza in un ambiente internazionale, vorremmo incontrarvi.\n\nCosa farai\n\n• ingegnere, operare, aggiornare e mantenere le soluzioni di backup aziendali basate su NetBackup, NetWorker, Data Domain, Tape Libraries e Cyber Recovery\n\n• monitorare le piattaforme di backup, garantendo disponibilità, capacità, prestazioni e affidabilità\n\n• configurare e mantenere le politiche di backup, la ritenzione, la replica, gli obiettivi di archiviazione e le operazioni multimediali\n\n• risolvere problemi complessi di backup, storage, Linux e problemi legati alla rete, guidando l'analisi root-cause e soluzioni sostenibili\n\n• garantire la sicurezza e la resilienza delle piattaforme di backup, compresa la gestione degli accessi, l'indurimento, la riparazione delle vulnerabilità, la crittografia e l'immutabilità\n\n• migliorare il ciclo di vita e il servizio della piattaforma di trasmissione, compresi gli aggiornamenti, la pianificazione della capacità, la messa a punto delle prestazioni e l'evoluzione delle infrastrutture\n\n• sviluppare e mantenere l'automazione, la documentazione, il monitoraggio e la segnalazione, utilizzando script, GitLab, Elastico e strumenti correlati\n\nChe cosa porta\n\n• Minimo 3 anni di esperienza pratica negli ambienti di backup e ripristino aziendali\n\n• Esperienza pratica gestione piattaforme di backup, tra cui politiche, ritenzione, replicazione, capacità, prestazioni e gestione del ciclo di vita. La conoscenza del dominio dei dati è un plus\n\n• Buon Linux/Unix, networking, risoluzione dei problemi e abilità di scripting, insieme all'esperienza con GitLab e il controllo delle versioni\n\n• Buona comprensione della sicurezza di backup e resilienza, tra cui IAM, crittografia, indurimento, immutabilità e Cyber Recovery\n\n• Giocatore di squadra collaborativo, in grado di lavorare efficacemente in infrastrutture, sicurezza, team di applicazioni e fornitori esterni\n\n• Inglese fluente richiesto; Tedesco un forte plus\n\nSe hai domande, consulta la nostra pagina FAQ o chiama Adrian Staniszewski .\n\nPer questa vacanza accettiamo solo applicazioni dirette.\n\nLa diversità è importante per noi. Pertanto, stiamo cercando di ricevere applicazioni indipendentemente da qualsiasi background personale.",
-        "en": "SIX drives the transformation of financial markets.\n\nWhat sets us apart drives us ahead: between local roots and global relevance, we are a unique blend of tradition and future, of foundation and growth. We value bright minds and inspire them to grow with their ideas. Come and shape the future of finance with us.\n\nSystem Engineer Backup (80-100%)\n\nZurich | up to 40% home office possible | Reference 8461\n\nLooking for your next challenge in Backup and Data Protection?\n\nJoin our international Data Protection team and help us operate and evolve backup services that support critical business environments. You will work with colleagues across multiple locations, collaborate with different business units, and interact with both internal customers and external partners.\n\nWe are looking for someone who enjoys solving technical challenges, sharing ideas, and taking ownership. If you want to make an impact while growing your expertise in an international environment, we would like to meet you.\n\nWhat You Will Do\n\n• engineer, operate, upgrade, and maintain enterprise backup solutions based on NetBackup, NetWorker, Data Domain, Tape Libraries, and Cyber Recovery\n\n• monitor backup platforms, ensuring availability, capacity, performance, and reliability\n\n• configure and maintain backup policies, retention, replication, storage targets, and media operations\n\n• troubleshoot complex backup, storage, Linux, and network-related issues, driving root-cause analysis and sustainable solutions\n\n• ensure the security and resilience of backup platforms, including access management, hardening, vulnerability remediation, encryption, and immutability\n\n• drive platform lifecycle and service improvements, including upgrades, capacity planning, performance tuning, and infrastructure evolution\n\n• develop and maintain automation, documentation, monitoring, and reporting, using scripting, GitLab, Elastic, and related tools\n\nWhat You Bring\n\n• Minimum 3 years of hands-on experience in enterprise backup and recovery environments\n\n• Practical experience managing backup platforms, including policies, retention, replication, capacity, performance, and lifecycle management. Data Domain knowledge is a plus\n\n• Good Linux/Unix, networking, troubleshooting, and scripting skills, along with experience using GitLab and version control\n\n• Good understanding of backup security and resilience, including IAM, encryption, hardening, immutability and Cyber Recovery\n\n• Collaborative team player, able to work effectively across infrastructure, security, application teams, and external providers\n\n• Fluent English required; German a strong plus\n\nIf you have any questions, check out our FAQ page or call Adrian Staniszewski at .\n\nFor this vacancy we only accept direct applications.\n\nDiversity is important to us. Therefore, we are looking to receiving applications regardless of any personal background.",
-        "de": "SIX treibt die Transformation der Finanzmärkte voran.\n\nWas uns auszeichnet, treibt uns voran: zwischen lokalen Wurzeln und globaler Relevanz sind wir eine einzigartige Mischung aus Tradition und Zukunft, von Fundament und Wachstum. Wir schätzen kluge Köpfe und inspirieren sie, mit ihren Ideen zu wachsen. Kommen Sie und gestalten Sie mit uns die Zukunft der Finanzen.\n\nSystem Engineer Backup (80-100%)\n\nZürich | bis zu 40% Home Office möglich | Referenz 8461\n\nSie suchen Ihre nächste Herausforderung im Bereich Backup und Datenschutz?\n\nTreten Sie unserem internationalen Datenschutzteam bei und helfen Sie uns, Backup-Services zu betreiben und weiterzuentwickeln, die kritische Geschäftsumgebungen unterstützen. Sie arbeiten mit Kollegen an mehreren Standorten zusammen, arbeiten mit verschiedenen Geschäftseinheiten zusammen und interagieren sowohl mit internen Kunden als auch mit externen Partnern.\n\nWir suchen jemanden, der gerne technische Herausforderungen löst, Ideen teilt und Verantwortung übernimmt. Wenn Sie etwas bewirken und gleichzeitig Ihre Expertise in einem internationalen Umfeld ausbauen möchten, würden wir Sie gerne treffen.\n\nWas Sie tun werden\n\n• Engineering, Betrieb, Upgrade und Wartung von Backup-Lösungen für Unternehmen auf Basis von NetBackup, NetWorker, Data Domain, Tape Libraries und Cyber Recovery\n\n• Backup-Plattformen überwachen und so Verfügbarkeit, Kapazität, Leistung und Zuverlässigkeit sicherstellen\n\n• Konfigurieren und Pflegen von Sicherungsrichtlinien, Aufbewahrung, Replikation, Speicherzielen und Medienbetrieben\n\n• Beheben Sie komplexe Backup-, Storage-, Linux- und Netzwerkprobleme, treiben Sie die Ursachenanalyse und nachhaltige Lösungen voran\n\n• Gewährleistung der Sicherheit und Widerstandsfähigkeit von Backup-Plattformen, einschließlich Zugriffsmanagement, Härtung, Behebung von Schwachstellen, Verschlüsselung und Unveränderlichkeit\n\n• Verbesserungen des Drive Platform Lifecycle und Service, einschließlich Upgrades, Kapazitätsplanung, Performance Tuning und Infrastrukturentwicklung\n\n• Entwicklung und Pflege von Automatisierung, Dokumentation, Überwachung und Reporting unter Verwendung von Scripting, GitLab, Elastic und verwandten Tools\n\nWas du mitbringst\n\n• Mindestens 3 Jahre praktische Erfahrung in Backup- und Wiederherstellungsumgebungen für Unternehmen\n\n• Praktische Erfahrung im Management von Backup-Plattformen, einschließlich Richtlinien, Aufbewahrung, Replikation, Kapazität, Leistung und Lifecycle-Management. Data Domain Wissen ist ein Plus\n\n• Gute Linux/Unix-, Netzwerk-, Fehlerbehebungs- und Skriptfähigkeiten sowie Erfahrung mit GitLab und Versionskontrolle\n\n• Gutes Verständnis von Backup-Sicherheit und -Resilienz, einschließlich IAM, Verschlüsselung, Härten, Unveränderlichkeit und Cyber Recovery\n\n• Collaborative Team Player, in der Lage, effektiv über Infrastruktur-, Sicherheits-, Anwendungsteams und externe Anbieter zu arbeiten\n\n• Fließend Englisch erforderlich; Deutsch ein starkes Plus\n\nWenn Sie Fragen haben, besuchen Sie unsere FAQ-Seite oder rufen Sie Adrian Staniszewski an.\n\nFür diese Vakanz akzeptieren wir nur Direktbewerbungen.\n\nVielfalt ist uns wichtig. Daher suchen wir nach Bewerbungen unabhängig vom persönlichen Hintergrund.",
-        "fr": "SIX stimule la transformation des marchés financiers.\n\nCe qui nous distingue nous pousse vers l'avenir : entre racines locales et pertinence mondiale, nous sommes un mélange unique de tradition et d'avenir, de fondement et de croissance. Nous apprécions les esprits brillants et les inspirons à grandir avec leurs idées. Venez façonner l'avenir de la finance avec nous.\n\nSauvegarde de l'ingénieur système (80-100%)\n\nZurich jusqu'à 40% bureau à domicile possible\n\nVous cherchez votre prochain défi en Sauvegarde et Protection des Données ?\n\nRejoignez notre équipe internationale de protection des données et aidez-nous à exploiter et à développer des services de sauvegarde qui soutiennent des environnements commerciaux critiques. Vous travaillerez avec des collègues à plusieurs endroits, collaborerez avec différentes unités d'affaires et interagirez avec des clients internes et des partenaires externes.\n\nNous cherchons quelqu'un qui aime résoudre les défis techniques, partager des idées et s'approprier. Si vous voulez avoir un impact tout en développant votre expertise dans un environnement international, nous aimerions vous rencontrer.\n\nCe que vous ferez\n\n• des solutions de sauvegarde d'entreprise basées sur NetBackup, NetWorker, Data Domain, Tape Libraries et Cyber Recovery\n\n• surveiller les plateformes de sauvegarde, assurer la disponibilité, la capacité, les performances et la fiabilité\n\n• configurer et maintenir les politiques de sauvegarde, la conservation, la réplication, les cibles de stockage et les opérations médias\n\n• dépanner les problèmes complexes de sauvegarde, de stockage, de Linux et de réseau, conduire l'analyse des causes profondes et des solutions durables\n\n• assurer la sécurité et la résilience des plateformes de secours, y compris la gestion de l'accès, le durcissement, l'assainissement de la vulnérabilité, le chiffrement et l'immutabilité\n\n• améliorer le cycle de vie et les services de la plate-forme, y compris les améliorations, la planification des capacités, le réglage des performances et l'évolution de l'infrastructure;\n\n• développer et maintenir l'automatisation, la documentation, la surveillance et les rapports, en utilisant des scripts, GitLab, Elastic et des outils connexes\n\nCe que vous apportez\n\n• Minimum 3 ans d'expérience pratique dans les environnements de sauvegarde et de récupération d'entreprise\n\n• Expérience pratique de gestion des plateformes de sauvegarde, y compris les politiques, la rétention, la réplication, la capacité, la performance et la gestion du cycle de vie. La connaissance du domaine de données est un plus\n\n• Bon Linux/Unix, réseau, dépannage et compétences de script, ainsi que l'expérience avec GitLab et le contrôle de version\n\n• Bonne compréhension de la sécurité et de la résilience de sauvegarde, y compris IAM, cryptage, durcissement, immuabilité et Cyber Recovery\n\n• Collaborateur, capable de travailler efficacement dans l'infrastructure, la sécurité, les équipes d'application et les fournisseurs externes\n\n• Anglais fluide requis; allemand un fort plus\n\nSi vous avez des questions, consultez notre page FAQ ou appelez Adrian Staniszewski à .\n\nPour cette vacance, nous n'acceptons que les candidatures directes.\n\nLa diversité est importante pour nous. Par conséquent, nous cherchons à recevoir des demandes indépendamment de tout contexte personnel."
-      },
-      "needsRetranslation": false,
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://jobs.six-group.com/job/Zurich-System-Engineer-Backup-%2880-100%29/1463787133/",
-      "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-30T21:59:21.832Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "category": "IT",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Finanza",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-07T00:00:00Z",
-      "postedDate": "2026-12-07T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.six-group.com/talentcommunity/apply/1463787133/?locale=en_US",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-17T22:46:07.140Z",
-      "salaryMin": 94000,
-      "salaryMax": 162500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 94000,
-          "maxValue": 162500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:59:21.832Z",
+      "validThrough": "2027-03-07T10:17:21.462Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -341,7 +341,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-%28Senior%29-IAM-Business-Analyst-%2880-100%29/1436066033/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T21:59:21.421Z",
+      "crawledAt": "2026-12-31T10:17:21.084Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -394,7 +394,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T21:59:21.421Z",
+      "validThrough": "2027-01-30T10:17:21.084Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -428,7 +428,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Customer-Operations-Specialist-100/1464282333/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T21:59:20.994Z",
+      "crawledAt": "2026-12-31T10:17:20.691Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -463,7 +463,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T21:59:20.994Z",
+      "validThrough": "2027-03-08T10:17:20.691Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -497,7 +497,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Working-Student-Social-Marketing-60/1465568833/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T21:59:20.041Z",
+      "crawledAt": "2026-12-31T10:17:19.436Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -546,7 +546,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T21:59:20.041Z",
+      "validThrough": "2027-03-11T10:17:19.436Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -581,7 +581,7 @@
       "url": "https://jobs.six-group.com/job/Olten-Application-Manager-%2880-100%29/1456755333/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T21:59:19.648Z",
+      "crawledAt": "2026-12-31T10:17:19.051Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -627,7 +627,7 @@
       },
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T21:59:19.648Z",
+      "validThrough": "2027-02-10T10:17:19.051Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -662,7 +662,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Head-Cyber-Controls/1456951433/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T21:59:19.277Z",
+      "crawledAt": "2026-12-31T10:17:18.676Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -708,7 +708,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T21:59:19.277Z",
+      "validThrough": "2027-02-10T10:17:18.676Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -743,7 +743,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Head-Cyber-Security-%2880-100%29/1456953033/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T21:59:18.869Z",
+      "crawledAt": "2026-12-31T10:17:18.270Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -798,7 +798,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T21:59:18.869Z",
+      "validThrough": "2027-02-10T10:17:18.270Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -833,7 +833,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Senior-Software-Engineer-%2880-100%29/1437516233/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T21:59:18.455Z",
+      "crawledAt": "2026-12-31T10:17:17.810Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -895,7 +895,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T21:59:18.455Z",
+      "validThrough": "2027-01-30T10:17:17.810Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -930,7 +930,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Legal-Counsel-%28100%29/1465846733/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T21:59:17.699Z",
+      "crawledAt": "2026-12-31T10:17:16.872Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -976,7 +976,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T21:59:17.699Z",
+      "validThrough": "2027-03-14T10:17:16.872Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1011,7 +1011,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Senior-Pricing-Analyst-%2880-100%29/1466430933/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T21:59:17.363Z",
+      "crawledAt": "2026-12-31T10:17:16.452Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1046,7 +1046,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:59:17.363Z",
+      "validThrough": "2027-03-15T10:17:16.452Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1081,7 +1081,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Pricing-Data-Analyst-%2880-100%29/1466430433/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T21:59:16.954Z",
+      "crawledAt": "2026-12-31T10:17:16.064Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1124,7 +1124,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:59:16.954Z",
+      "validThrough": "2027-03-15T10:17:16.064Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1159,7 +1159,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Senior-Solution-Designer/1466845633/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T21:59:16.393Z",
+      "crawledAt": "2026-12-31T10:17:15.420Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1208,7 +1208,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T21:59:16.393Z",
+      "validThrough": "2027-03-16T10:17:15.420Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1243,7 +1243,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-System-Engineer-%2880-100%29/1466878133/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T21:59:16.045Z",
+      "crawledAt": "2026-12-31T10:17:15.070Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1278,7 +1278,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T21:59:16.045Z",
+      "validThrough": "2027-03-16T10:17:15.070Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1312,7 +1312,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Internship-Quant-Research-&-Data-Products/1467096733/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T21:59:14.992Z",
+      "crawledAt": "2026-12-31T10:17:13.919Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1347,76 +1347,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T21:59:14.992Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "six-group-459903944f46",
-      "slug": "business-and-delivery-analyst-80-100-six-group-zurich",
-      "slugByLocale": {
-        "it": "business-and-delivery-analyst-80-100-six-group-zurich",
-        "en": "business-and-delivery-analyst-80-100-six-group-zurich",
-        "de": "business-and-delivery-analyst-80-100-six-group-zurich",
-        "fr": "business-and-delivery-analyst-80-100-six-group-zurich"
-      },
-      "company": "SIX Group",
-      "companyKey": "six-group",
-      "companyDomain": "six-group.com",
-      "title": "Business and Delivery Analyst (80-100%)",
-      "titleByLocale": {
-        "it": "Business and Delivery Analista (80-100%)",
-        "en": "Business and Delivery Analyst (80-100%)",
-        "de": "Business- und Delivery-Analyst (80-100%)",
-        "fr": "Business and Delivery Analyste (80-100%)"
-      },
-      "description": "SIX drives the transformation of financial markets.\n\nWhat sets us apart drives us ahead: between local roots and global relevance, we are a unique blend of tradition and future, of foundation and growth. We value bright minds and inspire them to grow with their ideas. Come and shape the future of finance with us.\n\nBusiness and Delivery Analyst (80-100%)\n\nZurich |  Up to 40% working from home possible | Reference 8495\n\nJoin our Surveillance Assurance & Development (SAD) team at SIX Exchange Regulation, where we enhance trade surveillance systems and support effective market oversight.\n\nWe are looking for an experienced Business & Delivery Analyst to bridge business and IT, drive system changes and ensure high-quality delivery. You will also help us use AI and automation to simplify processes and improve efficiency.\n\nWhat You Will Do\n\n• business Analysis: Analyze business requirements, define solutions and prepare user stories, functional specifications and acceptance criteria.\n\n• delivery & Release Management: Drive business-side delivery of system changes and releases, coordinate stakeholders and IT, and manage defects and production issues.\n\n• testing & Documentation: Perform functional testing, coordinate UAT and maintain documentation.\n\n• AI & Automation: Actively use AI tools to streamline requirements, documentation, testing and delivery processes.\n\nWhat You Bring\n\n• experience: At least 5 years in business analysis or IT delivery within financial services, with a relevant university degree or equivalent experience.\n\n• business & Technical Skills: Good understanding of financial markets, strong analytical skills and hands-on SQL experience.\n\n• delivery & AI: Experience with agile delivery, functional testing and release coordination, and practical experience using AI to improve workflows.\n\n• personal Skills: Strong communication, stakeholder management and problem-solving skills, with an independent and proactive approach. Fluent English; German is a strong plus.\n\nIf you have any questions, check out our FAQ page or call Adrian Staniszewski  at .\n\nFor this vacancy we only accept direct applications.\n\nDiversity is important to us. Therefore, we are looking to receiving applications regardless of any personal background.",
-      "descriptionByLocale": {
-        "it": "SIX guida la trasformazione dei mercati finanziari.\n\nCiò che ci distingue ci spinge avanti: tra radici locali e rilevanza globale, siamo un mix unico di tradizione e futuro, di fondazione e crescita. Apprezziamo le menti luminose e le ispiramo a crescere con le loro idee. Vieni a plasmare il futuro della finanza con noi.\n\nAnalista di affari e di consegna (80-100%)\n\nZurigo | Fino al 40% di lavoro da casa possibile | Riferimento 8495\n\nUnisciti al nostro team di Sorveglianza e Sviluppo (SAD) di SIX Exchange Regulation, dove miglioriamo i sistemi di sorveglianza commerciale e sosteniamo la supervisione del mercato efficace.\n\nStiamo cercando un esperto Business & Delivery Analyst per collegare business e IT, cambi di sistema di azionamento e garantire la consegna di alta qualità. Ci aiuterà anche a utilizzare AI e automazione per semplificare i processi e migliorare l'efficienza.\n\nCosa farai\n\n• Analisi aziendale: Analizzare i requisiti aziendali, definire le soluzioni e preparare le storie degli utenti, le specifiche funzionali e i criteri di accettazione.\n\n• delivery & Release Management: Drive business-side delivery of system change and releases, coordinate stakeholders e IT, e gestire difetti e problemi di produzione.\n\n• Test & Documentazione: Eseguire test funzionali, coordinare UAT e mantenere la documentazione.\n\n• AI & Automation: Utilizzare attivamente gli strumenti AI per semplificare i requisiti, la documentazione, i test e i processi di consegna.\n\nChe cosa porta\n\n• esperienza: almeno 5 anni di analisi aziendale o di consegna IT all'interno di servizi finanziari, con una laurea o un'esperienza equivalente rilevante.\n\n• business & Technical Skills: Buona comprensione dei mercati finanziari, forti competenze analitiche e pratici esperienza SQL.\n\n• delivery & AI: Esperienza con consegna agile, collaudo funzionale e coordinamento release, e esperienza pratica utilizzando AI per migliorare i flussi di lavoro.\n\n• competenze personali: comunicazione forte, gestione degli stakeholder e capacità di problem solving, con un approccio indipendente e proattivo. Inglese fluente; tedesco è un forte plus.\n\nSe hai domande, consulta la nostra pagina FAQ o chiama Adrian Staniszewski .\n\nPer questa vacanza accettiamo solo applicazioni dirette.\n\nLa diversità è importante per noi. Pertanto, stiamo cercando di ricevere applicazioni indipendentemente da qualsiasi background personale.",
-        "en": "SIX drives the transformation of financial markets.\n\nWhat sets us apart drives us ahead: between local roots and global relevance, we are a unique blend of tradition and future, of foundation and growth. We value bright minds and inspire them to grow with their ideas. Come and shape the future of finance with us.\n\nBusiness and Delivery Analyst (80-100%)\n\nZurich | Up to 40% working from home possible | Reference 8495\n\nJoin our Surveillance Assurance & Development (SAD) team at SIX Exchange Regulation, where we enhance trade surveillance systems and support effective market oversight.\n\nWe are looking for an experienced Business & Delivery Analyst to bridge business and IT, drive system changes and ensure high-quality delivery. You will also help us use AI and automation to simplify processes and improve efficiency.\n\nWhat You Will Do\n\n• business Analysis: Analyze business requirements, define solutions and prepare user stories, functional specifications and acceptance criteria.\n\n• delivery & Release Management: Drive business-side delivery of system changes and releases, coordinate stakeholders and IT, and manage defects and production issues.\n\n• testing & Documentation: Perform functional testing, coordinate UAT and maintain documentation.\n\n• AI & Automation: Actively use AI tools to streamline requirements, documentation, testing and delivery processes.\n\nWhat You Bring\n\n• experience: At least 5 years in business analysis or IT delivery within financial services, with a relevant university degree or equivalent experience.\n\n• business & Technical Skills: Good understanding of financial markets, strong analytical skills and hands-on SQL experience.\n\n• delivery & AI: Experience with agile delivery, functional testing and release coordination, and practical experience using AI to improve workflows.\n\n• personal Skills: Strong communication, stakeholder management and problem-solving skills, with an independent and proactive approach. Fluent English; German is a strong plus.\n\nIf you have any questions, check out our FAQ page or call Adrian Staniszewski at .\n\nFor this vacancy we only accept direct applications.\n\nDiversity is important to us. Therefore, we are looking to receiving applications regardless of any personal background.",
-        "de": "SIX treibt die Transformation der Finanzmärkte voran.\n\nWas uns auszeichnet, treibt uns voran: zwischen lokalen Wurzeln und globaler Relevanz sind wir eine einzigartige Mischung aus Tradition und Zukunft, von Fundament und Wachstum. Wir schätzen kluge Köpfe und inspirieren sie, mit ihren Ideen zu wachsen. Kommen Sie und gestalten Sie mit uns die Zukunft der Finanzen.\n\nBusiness and Delivery Analyst (80-100%)\n\nZürich | Bis zu 40% von zu Hause aus arbeiten möglich | Referenz 8495\n\nTreten Sie unserem Surveillance Assurance & Development (SAD) Team bei SIX Exchange Regulation bei, wo wir Handelsüberwachungssysteme verbessern und eine effektive Marktaufsicht unterstützen.\n\nWir suchen einen erfahrenen Business & Delivery Analysten, der Business und IT überbrückt, Systemänderungen vorantreibt und eine qualitativ hochwertige Lieferung sicherstellt. Sie helfen uns auch, KI und Automatisierung zu nutzen, um Prozesse zu vereinfachen und die Effizienz zu verbessern.\n\nWas Sie tun werden\n\n• Business Analysis: Analysieren Sie Geschäftsanforderungen, definieren Sie Lösungen und erstellen Sie User Stories, funktionale Spezifikationen und Akzeptanzkriterien.\n\n• Delivery & Release Management: Steuerung der geschäftsseitigen Bereitstellung von Systemänderungen und -freigaben, Koordination von Stakeholdern und IT sowie Verwaltung von Defekten und Produktionsproblemen.\n\n• Testing & Dokumentation: Funktionale Tests durchführen, UAT koordinieren und die Dokumentation pflegen.\n\n• AI & Automation: Aktive Nutzung von KI-Tools zur Optimierung von Anforderungen, Dokumentation, Test- und Lieferprozessen.\n\nWas du mitbringst\n\n• Erfahrung: Mindestens 5 Jahre in der Geschäftsanalyse oder IT-Bereitstellung im Rahmen von Finanzdienstleistungen, mit einem entsprechenden Hochschulabschluss oder gleichwertiger Erfahrung.\n\n• Business & Technical Skills: Gutes Verständnis der Finanzmärkte, starke analytische Fähigkeiten und praktische SQL-Erfahrung.\n\n• Delivery & AI: Erfahrung mit agiler Delivery, funktionalen Tests und Release-Koordination sowie praktische Erfahrung mit KI zur Verbesserung von Workflows.\n\n• Persönliche Fähigkeiten: Starke Kommunikation, Stakeholder-Management und Problemlösungsfähigkeiten mit einem unabhängigen und proaktiven Ansatz. Fließend Englisch; Deutsch ist ein starkes Plus.\n\nWenn Sie Fragen haben, besuchen Sie unsere FAQ-Seite oder rufen Sie Adrian Staniszewski an.\n\nFür diese Vakanz akzeptieren wir nur Direktbewerbungen.\n\nVielfalt ist uns wichtig. Daher suchen wir nach Bewerbungen unabhängig vom persönlichen Hintergrund.",
-        "fr": "SIX stimule la transformation des marchés financiers.\n\nCe qui nous distingue nous pousse vers l'avenir : entre racines locales et pertinence mondiale, nous sommes un mélange unique de tradition et d'avenir, de fondement et de croissance. Nous apprécions les esprits brillants et les inspirons à grandir avec leurs idées. Venez façonner l'avenir de la finance avec nous.\n\nAnalyste des activités et de la prestation (80-100%)\n\nZurich: jusqu'à 40 % de travail à domicile possible\n\nRejoignez notre équipe Surveillance Assurance & Développement (SAD) à SIX Exchange Regulation, où nous améliorons les systèmes de surveillance commerciale et soutenons une surveillance efficace du marché.\n\nNous sommes à la recherche d'un analyste d'affaires et de livraison expérimenté pour relier les affaires et les TI, conduire les changements de système et assurer une livraison de haute qualité. Vous nous aiderez également à utiliser l'IA et l'automatisation pour simplifier les processus et améliorer l'efficacité.\n\nCe que vous ferez\n\n• Analyse d'entreprise: Analyser les exigences d'entreprise, définir des solutions et préparer des histoires d'utilisateurs, des spécifications fonctionnelles et des critères d'acceptation.\n\n• Gestion de la livraison et de la diffusion : Diriger la livraison des modifications et des rejets du système côté entreprise, coordonner les intervenants et les TI, et gérer les défauts et les problèmes de production.\n\n• testing & Documentation: Effectuer des tests fonctionnels, coordonner l'UTA et maintenir la documentation.\n\n• AI & Automation: Utilisez activement les outils AI pour rationaliser les exigences, la documentation, les tests et les processus de livraison.\n\nCe que vous apportez\n\n• expérience: Au moins 5 ans en analyse d'entreprise ou en prestation de TI dans le cadre de services financiers, avec un diplôme universitaire pertinent ou une expérience équivalente.\n\n• Business & Technical Skills: Bonne compréhension des marchés financiers, compétences analytiques solides et expérience pratique SQL.\n\n• livraison et IA: Expérience de la livraison agile, des tests fonctionnels et de la coordination des libérations, et expérience pratique en utilisant IA pour améliorer les flux de travail.\n\n• Compétences personnelles : Bonne communication, gestion des intervenants et résolution de problèmes, avec une approche indépendante et proactive. L'allemand est un plus fort.\n\nSi vous avez des questions, consultez notre page FAQ ou appelez Adrian Staniszewski à .\n\nPour cette vacance, nous n'acceptons que les candidatures directes.\n\nLa diversité est importante pour nous. Par conséquent, nous cherchons à recevoir des demandes indépendamment de tout contexte personnel."
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://jobs.six-group.com/job/Zurich-Business-and-Delivery-Analyst-%2880-100%29/1467120633/",
-      "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-30T21:59:14.437Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Finanza",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-17T00:00:00Z",
-      "postedDate": "2026-12-17T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.six-group.com/talentcommunity/apply/1467120633/?locale=en_US",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-29T09:57:02.966Z",
-      "salaryMin": 76000,
-      "salaryMax": 113500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 76000,
-          "maxValue": 113500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T21:59:14.437Z",
+      "validThrough": "2027-03-17T10:17:13.919Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1451,7 +1382,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-DevOps-Engineer-Cryptographic-Services-%2880-100%29/1467098233/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T21:59:14.064Z",
+      "crawledAt": "2026-12-31T10:17:13.541Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1486,7 +1417,76 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T21:59:14.064Z",
+      "validThrough": "2027-03-17T10:17:13.541Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "six-group-459903944f46",
+      "slug": "business-and-delivery-analyst-80-100-six-group-zurich",
+      "slugByLocale": {
+        "it": "business-and-delivery-analyst-80-100-six-group-zurich",
+        "en": "business-and-delivery-analyst-80-100-six-group-zurich",
+        "de": "business-and-delivery-analyst-80-100-six-group-zurich",
+        "fr": "business-and-delivery-analyst-80-100-six-group-zurich"
+      },
+      "company": "SIX Group",
+      "companyKey": "six-group",
+      "companyDomain": "six-group.com",
+      "title": "Business and Delivery Analyst (80-100%)",
+      "titleByLocale": {
+        "it": "Business and Delivery Analista (80-100%)",
+        "en": "Business and Delivery Analyst (80-100%)",
+        "de": "Business- und Delivery-Analyst (80-100%)",
+        "fr": "Business and Delivery Analyste (80-100%)"
+      },
+      "description": "SIX drives the transformation of financial markets.\n\nWhat sets us apart drives us ahead: between local roots and global relevance, we are a unique blend of tradition and future, of foundation and growth. We value bright minds and inspire them to grow with their ideas. Come and shape the future of finance with us.\n\nBusiness and Delivery Analyst (80-100%)\n\nZurich |  Up to 40% working from home possible | Reference 8495\n\nJoin our Surveillance Assurance & Development (SAD) team at SIX Exchange Regulation, where we enhance trade surveillance systems and support effective market oversight.\n\nWe are looking for an experienced Business & Delivery Analyst to bridge business and IT, drive system changes and ensure high-quality delivery. You will also help us use AI and automation to simplify processes and improve efficiency.\n\nWhat You Will Do\n\n• business Analysis: Analyze business requirements, define solutions and prepare user stories, functional specifications and acceptance criteria.\n\n• delivery & Release Management: Drive business-side delivery of system changes and releases, coordinate stakeholders and IT, and manage defects and production issues.\n\n• testing & Documentation: Perform functional testing, coordinate UAT and maintain documentation.\n\n• AI & Automation: Actively use AI tools to streamline requirements, documentation, testing and delivery processes.\n\nWhat You Bring\n\n• experience: At least 5 years in business analysis or IT delivery within financial services, with a relevant university degree or equivalent experience.\n\n• business & Technical Skills: Good understanding of financial markets, strong analytical skills and hands-on SQL experience.\n\n• delivery & AI: Experience with agile delivery, functional testing and release coordination, and practical experience using AI to improve workflows.\n\n• personal Skills: Strong communication, stakeholder management and problem-solving skills, with an independent and proactive approach. Fluent English; German is a strong plus.\n\nIf you have any questions, check out our FAQ page or call Adrian Staniszewski  at .\n\nFor this vacancy we only accept direct applications.\n\nDiversity is important to us. Therefore, we are looking to receiving applications regardless of any personal background.",
+      "descriptionByLocale": {
+        "it": "SIX guida la trasformazione dei mercati finanziari.\n\nCiò che ci distingue ci spinge avanti: tra radici locali e rilevanza globale, siamo un mix unico di tradizione e futuro, di fondazione e crescita. Apprezziamo le menti luminose e le ispiramo a crescere con le loro idee. Vieni a plasmare il futuro della finanza con noi.\n\nAnalista di affari e di consegna (80-100%)\n\nZurigo | Fino al 40% di lavoro da casa possibile | Riferimento 8495\n\nUnisciti al nostro team di Sorveglianza e Sviluppo (SAD) di SIX Exchange Regulation, dove miglioriamo i sistemi di sorveglianza commerciale e sosteniamo la supervisione del mercato efficace.\n\nStiamo cercando un esperto Business & Delivery Analyst per collegare business e IT, cambi di sistema di azionamento e garantire la consegna di alta qualità. Ci aiuterà anche a utilizzare AI e automazione per semplificare i processi e migliorare l'efficienza.\n\nCosa farai\n\n• Analisi aziendale: Analizzare i requisiti aziendali, definire le soluzioni e preparare le storie degli utenti, le specifiche funzionali e i criteri di accettazione.\n\n• delivery & Release Management: Drive business-side delivery of system change and releases, coordinate stakeholders e IT, e gestire difetti e problemi di produzione.\n\n• Test & Documentazione: Eseguire test funzionali, coordinare UAT e mantenere la documentazione.\n\n• AI & Automation: Utilizzare attivamente gli strumenti AI per semplificare i requisiti, la documentazione, i test e i processi di consegna.\n\nChe cosa porta\n\n• esperienza: almeno 5 anni di analisi aziendale o di consegna IT all'interno di servizi finanziari, con una laurea o un'esperienza equivalente rilevante.\n\n• business & Technical Skills: Buona comprensione dei mercati finanziari, forti competenze analitiche e pratici esperienza SQL.\n\n• delivery & AI: Esperienza con consegna agile, collaudo funzionale e coordinamento release, e esperienza pratica utilizzando AI per migliorare i flussi di lavoro.\n\n• competenze personali: comunicazione forte, gestione degli stakeholder e capacità di problem solving, con un approccio indipendente e proattivo. Inglese fluente; tedesco è un forte plus.\n\nSe hai domande, consulta la nostra pagina FAQ o chiama Adrian Staniszewski .\n\nPer questa vacanza accettiamo solo applicazioni dirette.\n\nLa diversità è importante per noi. Pertanto, stiamo cercando di ricevere applicazioni indipendentemente da qualsiasi background personale.",
+        "en": "SIX drives the transformation of financial markets.\n\nWhat sets us apart drives us ahead: between local roots and global relevance, we are a unique blend of tradition and future, of foundation and growth. We value bright minds and inspire them to grow with their ideas. Come and shape the future of finance with us.\n\nBusiness and Delivery Analyst (80-100%)\n\nZurich | Up to 40% working from home possible | Reference 8495\n\nJoin our Surveillance Assurance & Development (SAD) team at SIX Exchange Regulation, where we enhance trade surveillance systems and support effective market oversight.\n\nWe are looking for an experienced Business & Delivery Analyst to bridge business and IT, drive system changes and ensure high-quality delivery. You will also help us use AI and automation to simplify processes and improve efficiency.\n\nWhat You Will Do\n\n• business Analysis: Analyze business requirements, define solutions and prepare user stories, functional specifications and acceptance criteria.\n\n• delivery & Release Management: Drive business-side delivery of system changes and releases, coordinate stakeholders and IT, and manage defects and production issues.\n\n• testing & Documentation: Perform functional testing, coordinate UAT and maintain documentation.\n\n• AI & Automation: Actively use AI tools to streamline requirements, documentation, testing and delivery processes.\n\nWhat You Bring\n\n• experience: At least 5 years in business analysis or IT delivery within financial services, with a relevant university degree or equivalent experience.\n\n• business & Technical Skills: Good understanding of financial markets, strong analytical skills and hands-on SQL experience.\n\n• delivery & AI: Experience with agile delivery, functional testing and release coordination, and practical experience using AI to improve workflows.\n\n• personal Skills: Strong communication, stakeholder management and problem-solving skills, with an independent and proactive approach. Fluent English; German is a strong plus.\n\nIf you have any questions, check out our FAQ page or call Adrian Staniszewski at .\n\nFor this vacancy we only accept direct applications.\n\nDiversity is important to us. Therefore, we are looking to receiving applications regardless of any personal background.",
+        "de": "SIX treibt die Transformation der Finanzmärkte voran.\n\nWas uns auszeichnet, treibt uns voran: zwischen lokalen Wurzeln und globaler Relevanz sind wir eine einzigartige Mischung aus Tradition und Zukunft, von Fundament und Wachstum. Wir schätzen kluge Köpfe und inspirieren sie, mit ihren Ideen zu wachsen. Kommen Sie und gestalten Sie mit uns die Zukunft der Finanzen.\n\nBusiness and Delivery Analyst (80-100%)\n\nZürich | Bis zu 40% von zu Hause aus arbeiten möglich | Referenz 8495\n\nTreten Sie unserem Surveillance Assurance & Development (SAD) Team bei SIX Exchange Regulation bei, wo wir Handelsüberwachungssysteme verbessern und eine effektive Marktaufsicht unterstützen.\n\nWir suchen einen erfahrenen Business & Delivery Analysten, der Business und IT überbrückt, Systemänderungen vorantreibt und eine qualitativ hochwertige Lieferung sicherstellt. Sie helfen uns auch, KI und Automatisierung zu nutzen, um Prozesse zu vereinfachen und die Effizienz zu verbessern.\n\nWas Sie tun werden\n\n• Business Analysis: Analysieren Sie Geschäftsanforderungen, definieren Sie Lösungen und erstellen Sie User Stories, funktionale Spezifikationen und Akzeptanzkriterien.\n\n• Delivery & Release Management: Steuerung der geschäftsseitigen Bereitstellung von Systemänderungen und -freigaben, Koordination von Stakeholdern und IT sowie Verwaltung von Defekten und Produktionsproblemen.\n\n• Testing & Dokumentation: Funktionale Tests durchführen, UAT koordinieren und die Dokumentation pflegen.\n\n• AI & Automation: Aktive Nutzung von KI-Tools zur Optimierung von Anforderungen, Dokumentation, Test- und Lieferprozessen.\n\nWas du mitbringst\n\n• Erfahrung: Mindestens 5 Jahre in der Geschäftsanalyse oder IT-Bereitstellung im Rahmen von Finanzdienstleistungen, mit einem entsprechenden Hochschulabschluss oder gleichwertiger Erfahrung.\n\n• Business & Technical Skills: Gutes Verständnis der Finanzmärkte, starke analytische Fähigkeiten und praktische SQL-Erfahrung.\n\n• Delivery & AI: Erfahrung mit agiler Delivery, funktionalen Tests und Release-Koordination sowie praktische Erfahrung mit KI zur Verbesserung von Workflows.\n\n• Persönliche Fähigkeiten: Starke Kommunikation, Stakeholder-Management und Problemlösungsfähigkeiten mit einem unabhängigen und proaktiven Ansatz. Fließend Englisch; Deutsch ist ein starkes Plus.\n\nWenn Sie Fragen haben, besuchen Sie unsere FAQ-Seite oder rufen Sie Adrian Staniszewski an.\n\nFür diese Vakanz akzeptieren wir nur Direktbewerbungen.\n\nVielfalt ist uns wichtig. Daher suchen wir nach Bewerbungen unabhängig vom persönlichen Hintergrund.",
+        "fr": "SIX stimule la transformation des marchés financiers.\n\nCe qui nous distingue nous pousse vers l'avenir : entre racines locales et pertinence mondiale, nous sommes un mélange unique de tradition et d'avenir, de fondement et de croissance. Nous apprécions les esprits brillants et les inspirons à grandir avec leurs idées. Venez façonner l'avenir de la finance avec nous.\n\nAnalyste des activités et de la prestation (80-100%)\n\nZurich: jusqu'à 40 % de travail à domicile possible\n\nRejoignez notre équipe Surveillance Assurance & Développement (SAD) à SIX Exchange Regulation, où nous améliorons les systèmes de surveillance commerciale et soutenons une surveillance efficace du marché.\n\nNous sommes à la recherche d'un analyste d'affaires et de livraison expérimenté pour relier les affaires et les TI, conduire les changements de système et assurer une livraison de haute qualité. Vous nous aiderez également à utiliser l'IA et l'automatisation pour simplifier les processus et améliorer l'efficacité.\n\nCe que vous ferez\n\n• Analyse d'entreprise: Analyser les exigences d'entreprise, définir des solutions et préparer des histoires d'utilisateurs, des spécifications fonctionnelles et des critères d'acceptation.\n\n• Gestion de la livraison et de la diffusion : Diriger la livraison des modifications et des rejets du système côté entreprise, coordonner les intervenants et les TI, et gérer les défauts et les problèmes de production.\n\n• testing & Documentation: Effectuer des tests fonctionnels, coordonner l'UTA et maintenir la documentation.\n\n• AI & Automation: Utilisez activement les outils AI pour rationaliser les exigences, la documentation, les tests et les processus de livraison.\n\nCe que vous apportez\n\n• expérience: Au moins 5 ans en analyse d'entreprise ou en prestation de TI dans le cadre de services financiers, avec un diplôme universitaire pertinent ou une expérience équivalente.\n\n• Business & Technical Skills: Bonne compréhension des marchés financiers, compétences analytiques solides et expérience pratique SQL.\n\n• livraison et IA: Expérience de la livraison agile, des tests fonctionnels et de la coordination des libérations, et expérience pratique en utilisant IA pour améliorer les flux de travail.\n\n• Compétences personnelles : Bonne communication, gestion des intervenants et résolution de problèmes, avec une approche indépendante et proactive. L'allemand est un plus fort.\n\nSi vous avez des questions, consultez notre page FAQ ou appelez Adrian Staniszewski à .\n\nPour cette vacance, nous n'acceptons que les candidatures directes.\n\nLa diversité est importante pour nous. Par conséquent, nous cherchons à recevoir des demandes indépendamment de tout contexte personnel."
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://jobs.six-group.com/job/Zurich-Business-and-Delivery-Analyst-%2880-100%29/1467120633/",
+      "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-31T10:17:12.865Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "category": "Amministrazione",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Finanza",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-17T00:00:00Z",
+      "postedDate": "2026-12-17T00:00:00Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.six-group.com/talentcommunity/apply/1467120633/?locale=en_US",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "firstSeenAt": "2026-12-29T09:57:02.966Z",
+      "salaryMin": 76000,
+      "salaryMax": 113500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 76000,
+          "maxValue": 113500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-17T10:17:12.865Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1521,7 +1521,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Senior-Market-Data-Sales-Manager-%2880-100%29/1458546933/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T21:59:13.353Z",
+      "crawledAt": "2026-12-31T10:17:12.090Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1577,7 +1577,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T21:59:13.353Z",
+      "validThrough": "2027-02-16T10:17:12.090Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1612,7 +1612,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-DevOps-Software-Engineer-%28Gitlab%29/1411694233/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T21:59:12.457Z",
+      "crawledAt": "2026-12-31T10:17:11.279Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1646,7 +1646,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T21:59:12.457Z",
+      "validThrough": "2027-01-30T10:17:11.279Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1681,7 +1681,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Customer-Service-Agent-%2880-100%29/1458807633/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T21:59:12.052Z",
+      "crawledAt": "2026-12-31T10:17:10.784Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1724,7 +1724,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T21:59:12.052Z",
+      "validThrough": "2027-02-17T10:17:10.784Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1759,7 +1759,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Kubernetes-Platform-Engineer-%2880-100%29/1450290133/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T21:59:11.245Z",
+      "crawledAt": "2026-12-31T10:17:10.073Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1794,7 +1794,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T21:59:11.245Z",
+      "validThrough": "2027-01-30T10:17:10.073Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1829,7 +1829,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Senior-Application-Engineer/1440812533/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T21:59:10.166Z",
+      "crawledAt": "2026-12-31T10:17:08.589Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1875,7 +1875,91 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T21:59:10.166Z",
+      "validThrough": "2027-01-30T10:17:08.589Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "six-group-ee3c4a6b816b",
+      "slug": "devops-ingegnere-six-group-zurich",
+      "slugByLocale": {
+        "it": "devops-ingegnere-six-group-zurich",
+        "en": "devops-engineer-six-group-zurich",
+        "de": "devops-ingenieur-six-group-zurich",
+        "fr": "devops-ingenieur-six-group-zurich"
+      },
+      "company": "SIX Group",
+      "companyKey": "six-group",
+      "companyDomain": "six-group.com",
+      "title": "DevOps Engineer",
+      "titleByLocale": {
+        "it": "DevOps Ingegnere",
+        "en": "DevOps Engineer",
+        "de": "DevOps Ingenieur",
+        "fr": "DevOps Ingénieur"
+      },
+      "description": "SIX drives the transformation of financial markets.\n\nWhat sets us apart drives us ahead: between local roots and global relevance, we are a unique blend of tradition and future, of foundation and growth. We value bright minds and inspire them to grow with their ideas. Come and shape the future of finance with us.\n\nDevOps Engineer\n\nZurich |  Working from home up to 40% | Reference 8333\n\nAre you excited by the opportunity to shape reliable, high-performing application platforms in a modern DevOps environment? Do you enjoy combining automation, operations, and innovation to build resilient services that are ready for production at scale? We are looking for an Application DevOps Engineer to help drive automated deployments, GitOps-based delivery, and infrastructure-as-code across cloud and on-premise environments. In this role, you will work closely with application development teams to ensure stable, low-latency, and secure operations while continuously improving deployment workflows, monitoring, and platform resilience.\n\nWhat You Will Do\n\n• Design, implement, and maintain automated deployment workflows using Ansible and GitLab CI/CD.\n\n• Define and continuously improve monitoring, alerting, dashboards, and runbooks to strengthen operational stability and incident response.\n\n• Develop automation and integration scripts in PowerShell, Python, Perl, Bash, and CMD, and work with structured formats such as XML, JSON, and XSL where required.\n\n• Operate and support monitoring and job scheduling platforms such as Patrol, Elastic, Grafana, and Airflow.\n\n• Take operational ownership of production services throughout their lifecycle, including deployment, monitoring, troubleshooting, maintenance, recovery, and continuous improvement.\n\n• Participate in a regular on-call rotation for business-critical production systems, responding to incidents outside regular business hours when required, and taking ownership of troubleshooting, mitigation, escalation, and service restoration.\n\n• Lead or actively contribute to incident response, root-cause analysis and post-incident reviews, turning lessons learned into monitoring, automation and reliability improvements.\n\nWhat You Bring\n\n• Strong DevOps mindset with experience across the software delivery lifecycle and operating production systems.\n\n• Strong scripting skills in Python and shell, along with practical experience using GitLab CI/CD; experience with Ansible and infrastructure-as-code is highly valued.\n\n• Solid understanding of Linux, networking fundamentals\n\n• Hands-on experience operating production systems and containerized application platforms such as Kubernetes or OpenShift, including deployment, monitoring and troubleshooting.\n\n• Experience with monitoring, alerting, and logging solutions such as Prometheus, Grafana, ELK/EFK, Splunk, or similar tools in containerized environments.\n\n• Clear communication skills with the ability to explain technical topics to both technical and non-technical audiences.\n\n• Strong hands-on troubleshooting skills across applications, Linux/Windows, TCP/IP networking, DNS, firewalls, TLS and containerized platforms.\n\n• Fluent English; German and/or Spanish are an advantage.\n\nIf you have any questions, check out our FAQ page or call Yuliya Stoyko  at +34 917095993 .\n\nFor this vacancy we only accept direct applications.\n\nDiversity is important to us. Therefore, we are looking to receiving applications regardless of any personal background.",
+      "descriptionByLocale": {
+        "it": "SIX guida la trasformazione dei mercati finanziari.\n\nCiò che ci distingue ci spinge avanti: tra radici locali e rilevanza globale, siamo un mix unico di tradizione e futuro, di fondazione e crescita. Apprezziamo le menti luminose e le ispiramo a crescere con le loro idee. Vieni a plasmare il futuro della finanza con noi.\n\nDevOps Engineer\n\nZurigo | Lavorare da casa fino al 40% | Riferimento 8333\n\nSei emozionato dall'opportunità di modellare piattaforme applicative affidabili e performanti in un ambiente moderno DevOps? Ti piace combinare l'automazione, le operazioni e l'innovazione per costruire servizi resilienti pronti per la produzione in scala? Stiamo cercando un ingegnere di applicazioni DevOps per aiutare a guidare implementazioni automatizzate, consegna basata su GitOps e codice infrastruttura in ambienti cloud e on-premise. In questo ruolo, lavorerai a stretto contatto con i team di sviluppo delle applicazioni per garantire operazioni stabili, a bassa latenza e sicure, migliorando continuamente i flussi di lavoro di distribuzione, il monitoraggio e la resilienza della piattaforma.\n\nCosa farai\n\n• Progettare, implementare e mantenere i flussi di lavoro automatizzati di distribuzione utilizzando Ansible e GitLab CI/CD.\n\n• Definire e migliorare continuamente monitoraggio, avvisi, dashboard e runbook per rafforzare la stabilità operativa e la risposta agli incidenti.\n\n• Sviluppare script di automazione e integrazione in PowerShell, Python, Perl, Bash e CMD, e lavorare con formati strutturati come XML, JSON e XSL dove richiesto.\n\n• Operare e supportare le piattaforme di monitoraggio e pianificazione del lavoro come Patrol, Elastico, Grafana e Airflow.\n\n• Assumere la proprietà operativa dei servizi di produzione in tutto il loro ciclo di vita, tra cui distribuzione, monitoraggio, risoluzione dei problemi, manutenzione, recupero e miglioramento continuo.\n\n• Partecipare a una rotazione regolare on-call per i sistemi di produzione business-critical, rispondendo a incidenti al di fuori delle ore di lavoro regolari quando richiesto, e prendendo la proprietà di risoluzione dei problemi, mitigazione, escalation e ripristino dei servizi.\n\n• Condurre o contribuire attivamente alla risposta degli incidenti, l'analisi delle cause principali e le recensioni post-incidenti, trasformando le lezioni apprese in monitoraggio, automazione e miglioramenti dell'affidabilità.\n\nChe cosa porta\n\n• Forte mentalità DevOps con esperienza nel ciclo di vita di consegna del software e sistemi di produzione operativi.\n\n• Forte capacità di scrittura in Python e shell, insieme con esperienza pratica utilizzando GitLab CI/CD; l'esperienza con Ansible e infrastruttura-as-code è altamente apprezzata.\n\n• Solida comprensione di Linux, fondamentali di rete\n\n• Hands-on esperienza sistemi di produzione operativi e piattaforme di applicazioni containerizzate come Kubernetes o OpenShift, tra cui distribuzione, monitoraggio e risoluzione dei problemi.\n\n• Esperienza con soluzioni di monitoraggio, allerta e registrazione come Prometheus, Grafana, ELK/EFK, Splunk o strumenti simili in ambienti containerizzati.\n\n• Competenze di comunicazione chiare con la capacità di spiegare argomenti tecnici sia al pubblico tecnico che non tecnico.\n\n• Forte capacità di risoluzione dei problemi delle mani su applicazioni, Linux/Windows, reti TCP/IP, DNS, firewall, TLS e piattaforme containerizzate.\n\n• Inglese fluente; tedesco e/o spagnolo sono un vantaggio.\n\nSe hai domande, controlla la nostra pagina FAQ o chiama Yuliya Stoyko al +34 917095993 .\n\nPer questa vacanza accettiamo solo applicazioni dirette.\n\nLa diversità è importante per noi. Pertanto, stiamo cercando di ricevere applicazioni indipendentemente da qualsiasi background personale.",
+        "en": "SIX drives the transformation of financial markets.\n\nWhat sets us apart drives us ahead: between local roots and global relevance, we are a unique blend of tradition and future, of foundation and growth. We value bright minds and inspire them to grow with their ideas. Come and shape the future of finance with us.\n\nDevOps Engineer\n\nZurich | Working from home up to 40% | Reference 8333\n\nAre you excited by the opportunity to shape reliable, high-performing application platforms in a modern DevOps environment? Do you enjoy combining automation, operations, and innovation to build resilient services that are ready for production at scale? We are looking for an Application DevOps Engineer to help drive automated deployments, GitOps-based delivery, and infrastructure-as-code across cloud and on-premise environments. In this role, you will work closely with application development teams to ensure stable, low-latency, and secure operations while continuously improving deployment workflows, monitoring, and platform resilience.\n\nWhat You Will Do\n\n• Design, implement, and maintain automated deployment workflows using Ansible and GitLab CI/CD.\n\n• Define and continuously improve monitoring, alerting, dashboards, and runbooks to strengthen operational stability and incident response.\n\n• Develop automation and integration scripts in PowerShell, Python, Perl, Bash, and CMD, and work with structured formats such as XML, JSON, and XSL where required.\n\n• Operate and support monitoring and job scheduling platforms such as Patrol, Elastic, Grafana, and Airflow.\n\n• Take operational ownership of production services throughout their lifecycle, including deployment, monitoring, troubleshooting, maintenance, recovery, and continuous improvement.\n\n• Participate in a regular on-call rotation for business-critical production systems, responding to incidents outside regular business hours when required, and taking ownership of troubleshooting, mitigation, escalation, and service restoration.\n\n• Lead or actively contribute to incident response, root-cause analysis and post-incident reviews, turning lessons learned into monitoring, automation and reliability improvements.\n\nWhat You Bring\n\n• Strong DevOps mindset with experience across the software delivery lifecycle and operating production systems.\n\n• Strong scripting skills in Python and shell, along with practical experience using GitLab CI/CD; experience with Ansible and infrastructure-as-code is highly valued.\n\n• Solid understanding of Linux, networking fundamentals\n\n• Hands-on experience operating production systems and containerized application platforms such as Kubernetes or OpenShift, including deployment, monitoring and troubleshooting.\n\n• Experience with monitoring, alerting, and logging solutions such as Prometheus, Grafana, ELK/EFK, Splunk, or similar tools in containerized environments.\n\n• Clear communication skills with the ability to explain technical topics to both technical and non-technical audiences.\n\n• Strong hands-on troubleshooting skills across applications, Linux/Windows, TCP/IP networking, DNS, firewalls, TLS and containerized platforms.\n\n• Fluent English; German and/or Spanish are an advantage.\n\nIf you have any questions, check out our FAQ page or call Yuliya Stoyko at +34 917095993 .\n\nFor this vacancy we only accept direct applications.\n\nDiversity is important to us. Therefore, we are looking to receiving applications regardless of any personal background.",
+        "de": "SIX treibt die Transformation der Finanzmärkte voran.\n\nWas uns auszeichnet, treibt uns voran: zwischen lokalen Wurzeln und globaler Relevanz sind wir eine einzigartige Mischung aus Tradition und Zukunft, von Fundament und Wachstum. Wir schätzen kluge Köpfe und inspirieren sie, mit ihren Ideen zu wachsen. Kommen Sie und gestalten Sie mit uns die Zukunft der Finanzen.\n\nDevOps Engineer\n\nZürich | Arbeiten von zu Hause bis zu 40% | Referenz 8333\n\nSind Sie begeistert von der Möglichkeit, zuverlässige, leistungsstarke Anwendungsplattformen in einer modernen DevOps-Umgebung zu gestalten? Genießen Sie es, Automatisierung, Betrieb und Innovation zu kombinieren, um belastbare Dienstleistungen aufzubauen, die für die Produktion in großem Maßstab bereit sind? Wir suchen einen Application DevOps Engineer, der automatisierte Bereitstellungen, GitOps-basierte Bereitstellung und Infrastruktur-as-Code in Cloud- und On-Premise-Umgebungen unterstützt. In dieser Rolle arbeiten Sie eng mit Anwendungsentwicklungsteams zusammen, um einen stabilen, latenzarmen und sicheren Betrieb zu gewährleisten und gleichzeitig die Bereitstellungsworkflows, die Überwachung und die Belastbarkeit der Plattform kontinuierlich zu verbessern.\n\nWas Sie tun werden\n\n• Entwerfen, Implementieren und Pflegen automatisierter Bereitstellungs-Workflows mit Ansible und GitLab CI/CD.\n\n• Definieren und verbessern Sie kontinuierlich Überwachung, Alarmierung, Dashboards und Runbooks, um die Betriebsstabilität und die Reaktion auf Vorfälle zu stärken.\n\n• Entwickeln Sie Automatisierungs- und Integrationsskripte in PowerShell, Python, Perl, Bash und CMD und arbeiten Sie bei Bedarf mit strukturierten Formaten wie XML, JSON und XSL.\n\n• Betreiben und unterstützen Sie Überwachungs- und Jobplanungsplattformen wie Patrol, Elastic, Grafana und Airflow.\n\n• Übernahme des operativen Eigentums an Produktionsdienstleistungen während ihres gesamten Lebenszyklus, einschließlich Bereitstellung, Überwachung, Fehlerbehebung, Wartung, Wiederherstellung und kontinuierlicher Verbesserung.\n\n• Nehmen Sie an einer regelmäßigen On-Call-Rotation für geschäftskritische Produktionssysteme teil, reagieren Sie bei Bedarf auf Vorfälle außerhalb der regulären Geschäftszeiten und übernehmen Sie die Verantwortung für Fehlersuche, -minderung, Eskalation und Servicewiederherstellung.\n\n• Führen oder tragen Sie aktiv zur Reaktion auf Vorfälle, zur Ursachenanalyse und zu Überprüfungen nach Zwischenfällen bei und verwandeln Sie die gewonnenen Erkenntnisse in Überwachungs-, Automatisierungs- und Zuverlässigkeitsverbesserungen.\n\nWas du mitbringst\n\n• Starke DevOps-Mentalität mit Erfahrung im gesamten Software-Delivery-Lebenszyklus und im Betrieb von Produktionssystemen.\n\n• Starke Skriptkenntnisse in Python und Shell, zusammen mit praktischer Erfahrung mit GitLab CI / CD; Erfahrung mit Ansible und Infrastructure-as-Code wird sehr geschätzt.\n\n• Solides Verständnis von Linux, Netzwerkgrundlagen\n\n• Praktische Erfahrung beim Betrieb von Produktionssystemen und containerisierten Anwendungsplattformen wie Kubernetes oder OpenShift, einschließlich Bereitstellung, Überwachung und Fehlerbehebung.\n\n• Erfahrung mit Überwachungs-, Alarmierungs- und Protokollierungslösungen wie Prometheus, Grafana, ELK/EFK, Splunk oder ähnlichen Tools in containerisierten Umgebungen.\n\n• Klare Kommunikationsfähigkeiten mit der Fähigkeit, technische Themen sowohl dem technischen als auch dem nichttechnischen Publikum zu erklären.\n\n• Starke praktische Fehlerbehebungsfähigkeiten für Anwendungen, Linux / Windows, TCP / IP-Netzwerke, DNS, Firewalls, TLS und containerisierte Plattformen.\n\n• Fließendes Englisch; Deutsch und/oder Spanisch sind von Vorteil.\n\nWenn Sie Fragen haben, besuchen Sie unsere FAQ-Seite oder rufen Sie Yuliya Stoyko unter +34 917095993 an.\n\nFür diese Vakanz akzeptieren wir nur Direktbewerbungen.\n\nVielfalt ist uns wichtig. Daher suchen wir nach Bewerbungen unabhängig vom persönlichen Hintergrund.",
+        "fr": "SIX stimule la transformation des marchés financiers.\n\nCe qui nous distingue nous pousse vers l'avenir : entre les racines locales et la pertinence mondiale, nous sommes un mélange unique de tradition et d'avenir, de fondement et de croissance. Nous apprécions les esprits brillants et les inspirons à grandir avec leurs idées. Venez façonner l'avenir de la finance avec nous.\n\nIngénieur DevOps\n\nZurich: travail à domicile jusqu'à 40 % Référence 8333\n\nÊtes-vous excité par la possibilité de façonner des plateformes d'application fiables et performantes dans un environnement DevOps moderne? Vous aimez combiner l'automatisation, les opérations et l'innovation pour construire des services résilients prêts à la production à grande échelle ? Nous sommes à la recherche d'un ingénieur d'application DevOps pour aider à conduire des déploiements automatisés, la livraison basée sur GitOps, et l'infrastructure comme code dans les environnements cloud et sur site. Dans ce rôle, vous travaillerez en étroite collaboration avec les équipes de développement d'applications pour assurer des opérations stables, à faible latence et sécurisées tout en améliorant continuellement les flux de déploiement, le suivi et la résilience des plateformes.\n\nCe que vous ferez\n\n• Concevoir, mettre en œuvre et maintenir des workflows de déploiement automatisés en utilisant Ansible et GitLab CI/CD.\n\n• Définir et améliorer continuellement la surveillance, l'alerte, les tableaux de bord et les guides d'exécution afin de renforcer la stabilité opérationnelle et l'intervention en cas d'incident.\n\n• Développez des scripts d'automatisation et d'intégration dans PowerShell, Python, Perl, Bash et CMD, et travaillez avec des formats structurés tels que XML, JSON et XSL au besoin.\n\n• Exploiter et soutenir des plateformes de surveillance et de planification des tâches telles que Patrol, Elastic, Grafana et Airflow.\n\n• Prendre en main les services de production tout au long de leur cycle de vie, y compris le déploiement, la surveillance, le dépannage, la maintenance, la récupération et l'amélioration continue.\n\n• Participer à une rotation régulière sur appel pour les systèmes de production critiques pour les entreprises, réagir aux incidents en dehors des heures normales d'ouverture au besoin, et prendre en charge le dépannage, l'atténuation, l'escalade et la restauration du service.\n\n• Diriger ou contribuer activement à l'intervention en cas d'incident, à l'analyse des causes profondes et aux examens post-incident, en transformant les leçons apprises en améliorations de la surveillance, de l'automatisation et de la fiabilité.\n\nCe que vous apportez\n\n• Fort DevOps état d'esprit avec l'expérience dans le cycle de vie de la livraison de logiciels et les systèmes de production d'exploitation.\n\n• De solides compétences de script en Python et en shell, ainsi qu'une expérience pratique avec GitLab CI/CD; l'expérience avec Ansible et infrastructure-as-code est très appréciée.\n\n• Compréhension solide de Linux, fondamentaux du réseau\n\n• Expérience pratique des systèmes de production d'exploitation et des plates-formes d'application conteneurisées comme Kubernetes ou OpenShift, y compris le déploiement, la surveillance et le dépannage.\n\n• Expérience avec des solutions de surveillance, d'alerte et d'enregistrement telles que Prometheus, Grafana, ELK/EFK, Spunk ou des outils similaires dans des environnements containerizzato.\n\n• Compétences claires en communication avec la capacité d'expliquer des sujets techniques aux publics techniques et non techniques.\n\n• Fortes compétences de dépannage pratique à travers les applications, Linux/Windows, réseau TCP/IP, DNS, pare-feu, TLS et plateformes conteneurisées.\n\n• L'anglais, l'allemand et/ou l'espagnol sont un avantage.\n\nSi vous avez des questions, consultez notre page FAQ ou appelez Yuliya Stoyko au +34 917095993 .\n\nPour cette vacance, nous n'acceptons que les candidatures directes.\n\nLa diversité est importante pour nous. Par conséquent, nous cherchons à recevoir des demandes indépendamment de tout contexte personnel."
+      },
+      "needsRetranslation": false,
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://jobs.six-group.com/job/Zurich-DevOps-Engineer/1451213733/",
+      "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-31T10:17:07.885Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "category": "Amministrazione",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Finanza",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-10-26T00:00:00Z",
+      "postedDate": "2026-10-26T00:00:00Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.six-group.com/talentcommunity/apply/1451213733/?locale=en_US",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "devops-engineer-six-group-zurich"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "devops-engineer-six-group-zurich"
+        ],
+        "de": [
+          "devops-engineer-six-group-zurich"
+        ],
+        "fr": [
+          "devops-engineer-six-group-zurich"
+        ]
+      },
+      "firstSeenAt": "2026-10-26T21:57:27.454Z",
+      "salaryMin": 76000,
+      "salaryMax": 113500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 76000,
+          "maxValue": 113500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-30T10:17:07.885Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1910,7 +1994,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Senior-Architect-%28100%29/1460165633/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T21:59:09.351Z",
+      "crawledAt": "2026-12-31T10:17:06.932Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1968,91 +2052,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:59:09.351Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "six-group-ee3c4a6b816b",
-      "slug": "devops-ingegnere-six-group-zurich",
-      "slugByLocale": {
-        "it": "devops-ingegnere-six-group-zurich",
-        "en": "devops-engineer-six-group-zurich",
-        "de": "devops-ingenieur-six-group-zurich",
-        "fr": "devops-ingenieur-six-group-zurich"
-      },
-      "company": "SIX Group",
-      "companyKey": "six-group",
-      "companyDomain": "six-group.com",
-      "title": "DevOps Engineer",
-      "titleByLocale": {
-        "it": "DevOps Ingegnere",
-        "en": "DevOps Engineer",
-        "de": "DevOps Ingenieur",
-        "fr": "DevOps Ingénieur"
-      },
-      "description": "SIX drives the transformation of financial markets.\n\nWhat sets us apart drives us ahead: between local roots and global relevance, we are a unique blend of tradition and future, of foundation and growth. We value bright minds and inspire them to grow with their ideas. Come and shape the future of finance with us.\n\nDevOps Engineer\n\nZurich |  Working from home up to 40% | Reference 8333\n\nAre you excited by the opportunity to shape reliable, high-performing application platforms in a modern DevOps environment? Do you enjoy combining automation, operations, and innovation to build resilient services that are ready for production at scale? We are looking for an Application DevOps Engineer to help drive automated deployments, GitOps-based delivery, and infrastructure-as-code across cloud and on-premise environments. In this role, you will work closely with application development teams to ensure stable, low-latency, and secure operations while continuously improving deployment workflows, monitoring, and platform resilience.\n\nWhat You Will Do\n\n• Design, implement, and maintain automated deployment workflows using Ansible and GitLab CI/CD.\n\n• Define and continuously improve monitoring, alerting, dashboards, and runbooks to strengthen operational stability and incident response.\n\n• Develop automation and integration scripts in PowerShell, Python, Perl, Bash, and CMD, and work with structured formats such as XML, JSON, and XSL where required.\n\n• Operate and support monitoring and job scheduling platforms such as Patrol, Elastic, Grafana, and Airflow.\n\n• Take operational ownership of production services throughout their lifecycle, including deployment, monitoring, troubleshooting, maintenance, recovery, and continuous improvement.\n\n• Participate in a regular on-call rotation for business-critical production systems, responding to incidents outside regular business hours when required, and taking ownership of troubleshooting, mitigation, escalation, and service restoration.\n\n• Lead or actively contribute to incident response, root-cause analysis and post-incident reviews, turning lessons learned into monitoring, automation and reliability improvements.\n\nWhat You Bring\n\n• Strong DevOps mindset with experience across the software delivery lifecycle and operating production systems.\n\n• Strong scripting skills in Python and shell, along with practical experience using GitLab CI/CD; experience with Ansible and infrastructure-as-code is highly valued.\n\n• Solid understanding of Linux, networking fundamentals\n\n• Hands-on experience operating production systems and containerized application platforms such as Kubernetes or OpenShift, including deployment, monitoring and troubleshooting.\n\n• Experience with monitoring, alerting, and logging solutions such as Prometheus, Grafana, ELK/EFK, Splunk, or similar tools in containerized environments.\n\n• Clear communication skills with the ability to explain technical topics to both technical and non-technical audiences.\n\n• Strong hands-on troubleshooting skills across applications, Linux/Windows, TCP/IP networking, DNS, firewalls, TLS and containerized platforms.\n\n• Fluent English; German and/or Spanish are an advantage.\n\nIf you have any questions, check out our FAQ page or call Yuliya Stoyko  at +34 917095993 .\n\nFor this vacancy we only accept direct applications.\n\nDiversity is important to us. Therefore, we are looking to receiving applications regardless of any personal background.",
-      "descriptionByLocale": {
-        "it": "SIX guida la trasformazione dei mercati finanziari.\n\nCiò che ci distingue ci spinge avanti: tra radici locali e rilevanza globale, siamo un mix unico di tradizione e futuro, di fondazione e crescita. Apprezziamo le menti luminose e le ispiramo a crescere con le loro idee. Vieni a plasmare il futuro della finanza con noi.\n\nDevOps Engineer\n\nZurigo | Lavorare da casa fino al 40% | Riferimento 8333\n\nSei emozionato dall'opportunità di modellare piattaforme applicative affidabili e performanti in un ambiente moderno DevOps? Ti piace combinare l'automazione, le operazioni e l'innovazione per costruire servizi resilienti pronti per la produzione in scala? Stiamo cercando un ingegnere di applicazioni DevOps per aiutare a guidare implementazioni automatizzate, consegna basata su GitOps e codice infrastruttura in ambienti cloud e on-premise. In questo ruolo, lavorerai a stretto contatto con i team di sviluppo delle applicazioni per garantire operazioni stabili, a bassa latenza e sicure, migliorando continuamente i flussi di lavoro di distribuzione, il monitoraggio e la resilienza della piattaforma.\n\nCosa farai\n\n• Progettare, implementare e mantenere i flussi di lavoro automatizzati di distribuzione utilizzando Ansible e GitLab CI/CD.\n\n• Definire e migliorare continuamente monitoraggio, avvisi, dashboard e runbook per rafforzare la stabilità operativa e la risposta agli incidenti.\n\n• Sviluppare script di automazione e integrazione in PowerShell, Python, Perl, Bash e CMD, e lavorare con formati strutturati come XML, JSON e XSL dove richiesto.\n\n• Operare e supportare le piattaforme di monitoraggio e pianificazione del lavoro come Patrol, Elastico, Grafana e Airflow.\n\n• Assumere la proprietà operativa dei servizi di produzione in tutto il loro ciclo di vita, tra cui distribuzione, monitoraggio, risoluzione dei problemi, manutenzione, recupero e miglioramento continuo.\n\n• Partecipare a una rotazione regolare on-call per i sistemi di produzione business-critical, rispondendo a incidenti al di fuori delle ore di lavoro regolari quando richiesto, e prendendo la proprietà di risoluzione dei problemi, mitigazione, escalation e ripristino dei servizi.\n\n• Condurre o contribuire attivamente alla risposta degli incidenti, l'analisi delle cause principali e le recensioni post-incidenti, trasformando le lezioni apprese in monitoraggio, automazione e miglioramenti dell'affidabilità.\n\nChe cosa porta\n\n• Forte mentalità DevOps con esperienza nel ciclo di vita di consegna del software e sistemi di produzione operativi.\n\n• Forte capacità di scrittura in Python e shell, insieme con esperienza pratica utilizzando GitLab CI/CD; l'esperienza con Ansible e infrastruttura-as-code è altamente apprezzata.\n\n• Solida comprensione di Linux, fondamentali di rete\n\n• Hands-on esperienza sistemi di produzione operativi e piattaforme di applicazioni containerizzate come Kubernetes o OpenShift, tra cui distribuzione, monitoraggio e risoluzione dei problemi.\n\n• Esperienza con soluzioni di monitoraggio, allerta e registrazione come Prometheus, Grafana, ELK/EFK, Splunk o strumenti simili in ambienti containerizzati.\n\n• Competenze di comunicazione chiare con la capacità di spiegare argomenti tecnici sia al pubblico tecnico che non tecnico.\n\n• Forte capacità di risoluzione dei problemi delle mani su applicazioni, Linux/Windows, reti TCP/IP, DNS, firewall, TLS e piattaforme containerizzate.\n\n• Inglese fluente; tedesco e/o spagnolo sono un vantaggio.\n\nSe hai domande, controlla la nostra pagina FAQ o chiama Yuliya Stoyko al +34 917095993 .\n\nPer questa vacanza accettiamo solo applicazioni dirette.\n\nLa diversità è importante per noi. Pertanto, stiamo cercando di ricevere applicazioni indipendentemente da qualsiasi background personale.",
-        "en": "SIX drives the transformation of financial markets.\n\nWhat sets us apart drives us ahead: between local roots and global relevance, we are a unique blend of tradition and future, of foundation and growth. We value bright minds and inspire them to grow with their ideas. Come and shape the future of finance with us.\n\nDevOps Engineer\n\nZurich | Working from home up to 40% | Reference 8333\n\nAre you excited by the opportunity to shape reliable, high-performing application platforms in a modern DevOps environment? Do you enjoy combining automation, operations, and innovation to build resilient services that are ready for production at scale? We are looking for an Application DevOps Engineer to help drive automated deployments, GitOps-based delivery, and infrastructure-as-code across cloud and on-premise environments. In this role, you will work closely with application development teams to ensure stable, low-latency, and secure operations while continuously improving deployment workflows, monitoring, and platform resilience.\n\nWhat You Will Do\n\n• Design, implement, and maintain automated deployment workflows using Ansible and GitLab CI/CD.\n\n• Define and continuously improve monitoring, alerting, dashboards, and runbooks to strengthen operational stability and incident response.\n\n• Develop automation and integration scripts in PowerShell, Python, Perl, Bash, and CMD, and work with structured formats such as XML, JSON, and XSL where required.\n\n• Operate and support monitoring and job scheduling platforms such as Patrol, Elastic, Grafana, and Airflow.\n\n• Take operational ownership of production services throughout their lifecycle, including deployment, monitoring, troubleshooting, maintenance, recovery, and continuous improvement.\n\n• Participate in a regular on-call rotation for business-critical production systems, responding to incidents outside regular business hours when required, and taking ownership of troubleshooting, mitigation, escalation, and service restoration.\n\n• Lead or actively contribute to incident response, root-cause analysis and post-incident reviews, turning lessons learned into monitoring, automation and reliability improvements.\n\nWhat You Bring\n\n• Strong DevOps mindset with experience across the software delivery lifecycle and operating production systems.\n\n• Strong scripting skills in Python and shell, along with practical experience using GitLab CI/CD; experience with Ansible and infrastructure-as-code is highly valued.\n\n• Solid understanding of Linux, networking fundamentals\n\n• Hands-on experience operating production systems and containerized application platforms such as Kubernetes or OpenShift, including deployment, monitoring and troubleshooting.\n\n• Experience with monitoring, alerting, and logging solutions such as Prometheus, Grafana, ELK/EFK, Splunk, or similar tools in containerized environments.\n\n• Clear communication skills with the ability to explain technical topics to both technical and non-technical audiences.\n\n• Strong hands-on troubleshooting skills across applications, Linux/Windows, TCP/IP networking, DNS, firewalls, TLS and containerized platforms.\n\n• Fluent English; German and/or Spanish are an advantage.\n\nIf you have any questions, check out our FAQ page or call Yuliya Stoyko at +34 917095993 .\n\nFor this vacancy we only accept direct applications.\n\nDiversity is important to us. Therefore, we are looking to receiving applications regardless of any personal background.",
-        "de": "SIX treibt die Transformation der Finanzmärkte voran.\n\nWas uns auszeichnet, treibt uns voran: zwischen lokalen Wurzeln und globaler Relevanz sind wir eine einzigartige Mischung aus Tradition und Zukunft, von Fundament und Wachstum. Wir schätzen kluge Köpfe und inspirieren sie, mit ihren Ideen zu wachsen. Kommen Sie und gestalten Sie mit uns die Zukunft der Finanzen.\n\nDevOps Engineer\n\nZürich | Arbeiten von zu Hause bis zu 40% | Referenz 8333\n\nSind Sie begeistert von der Möglichkeit, zuverlässige, leistungsstarke Anwendungsplattformen in einer modernen DevOps-Umgebung zu gestalten? Genießen Sie es, Automatisierung, Betrieb und Innovation zu kombinieren, um belastbare Dienstleistungen aufzubauen, die für die Produktion in großem Maßstab bereit sind? Wir suchen einen Application DevOps Engineer, der automatisierte Bereitstellungen, GitOps-basierte Bereitstellung und Infrastruktur-as-Code in Cloud- und On-Premise-Umgebungen unterstützt. In dieser Rolle arbeiten Sie eng mit Anwendungsentwicklungsteams zusammen, um einen stabilen, latenzarmen und sicheren Betrieb zu gewährleisten und gleichzeitig die Bereitstellungsworkflows, die Überwachung und die Belastbarkeit der Plattform kontinuierlich zu verbessern.\n\nWas Sie tun werden\n\n• Entwerfen, Implementieren und Pflegen automatisierter Bereitstellungs-Workflows mit Ansible und GitLab CI/CD.\n\n• Definieren und verbessern Sie kontinuierlich Überwachung, Alarmierung, Dashboards und Runbooks, um die Betriebsstabilität und die Reaktion auf Vorfälle zu stärken.\n\n• Entwickeln Sie Automatisierungs- und Integrationsskripte in PowerShell, Python, Perl, Bash und CMD und arbeiten Sie bei Bedarf mit strukturierten Formaten wie XML, JSON und XSL.\n\n• Betreiben und unterstützen Sie Überwachungs- und Jobplanungsplattformen wie Patrol, Elastic, Grafana und Airflow.\n\n• Übernahme des operativen Eigentums an Produktionsdienstleistungen während ihres gesamten Lebenszyklus, einschließlich Bereitstellung, Überwachung, Fehlerbehebung, Wartung, Wiederherstellung und kontinuierlicher Verbesserung.\n\n• Nehmen Sie an einer regelmäßigen On-Call-Rotation für geschäftskritische Produktionssysteme teil, reagieren Sie bei Bedarf auf Vorfälle außerhalb der regulären Geschäftszeiten und übernehmen Sie die Verantwortung für Fehlersuche, -minderung, Eskalation und Servicewiederherstellung.\n\n• Führen oder tragen Sie aktiv zur Reaktion auf Vorfälle, zur Ursachenanalyse und zu Überprüfungen nach Zwischenfällen bei und verwandeln Sie die gewonnenen Erkenntnisse in Überwachungs-, Automatisierungs- und Zuverlässigkeitsverbesserungen.\n\nWas du mitbringst\n\n• Starke DevOps-Mentalität mit Erfahrung im gesamten Software-Delivery-Lebenszyklus und im Betrieb von Produktionssystemen.\n\n• Starke Skriptkenntnisse in Python und Shell, zusammen mit praktischer Erfahrung mit GitLab CI / CD; Erfahrung mit Ansible und Infrastructure-as-Code wird sehr geschätzt.\n\n• Solides Verständnis von Linux, Netzwerkgrundlagen\n\n• Praktische Erfahrung beim Betrieb von Produktionssystemen und containerisierten Anwendungsplattformen wie Kubernetes oder OpenShift, einschließlich Bereitstellung, Überwachung und Fehlerbehebung.\n\n• Erfahrung mit Überwachungs-, Alarmierungs- und Protokollierungslösungen wie Prometheus, Grafana, ELK/EFK, Splunk oder ähnlichen Tools in containerisierten Umgebungen.\n\n• Klare Kommunikationsfähigkeiten mit der Fähigkeit, technische Themen sowohl dem technischen als auch dem nichttechnischen Publikum zu erklären.\n\n• Starke praktische Fehlerbehebungsfähigkeiten für Anwendungen, Linux / Windows, TCP / IP-Netzwerke, DNS, Firewalls, TLS und containerisierte Plattformen.\n\n• Fließendes Englisch; Deutsch und/oder Spanisch sind von Vorteil.\n\nWenn Sie Fragen haben, besuchen Sie unsere FAQ-Seite oder rufen Sie Yuliya Stoyko unter +34 917095993 an.\n\nFür diese Vakanz akzeptieren wir nur Direktbewerbungen.\n\nVielfalt ist uns wichtig. Daher suchen wir nach Bewerbungen unabhängig vom persönlichen Hintergrund.",
-        "fr": "SIX stimule la transformation des marchés financiers.\n\nCe qui nous distingue nous pousse vers l'avenir : entre les racines locales et la pertinence mondiale, nous sommes un mélange unique de tradition et d'avenir, de fondement et de croissance. Nous apprécions les esprits brillants et les inspirons à grandir avec leurs idées. Venez façonner l'avenir de la finance avec nous.\n\nIngénieur DevOps\n\nZurich: travail à domicile jusqu'à 40 % Référence 8333\n\nÊtes-vous excité par la possibilité de façonner des plateformes d'application fiables et performantes dans un environnement DevOps moderne? Vous aimez combiner l'automatisation, les opérations et l'innovation pour construire des services résilients prêts à la production à grande échelle ? Nous sommes à la recherche d'un ingénieur d'application DevOps pour aider à conduire des déploiements automatisés, la livraison basée sur GitOps, et l'infrastructure comme code dans les environnements cloud et sur site. Dans ce rôle, vous travaillerez en étroite collaboration avec les équipes de développement d'applications pour assurer des opérations stables, à faible latence et sécurisées tout en améliorant continuellement les flux de déploiement, le suivi et la résilience des plateformes.\n\nCe que vous ferez\n\n• Concevoir, mettre en œuvre et maintenir des workflows de déploiement automatisés en utilisant Ansible et GitLab CI/CD.\n\n• Définir et améliorer continuellement la surveillance, l'alerte, les tableaux de bord et les guides d'exécution afin de renforcer la stabilité opérationnelle et l'intervention en cas d'incident.\n\n• Développez des scripts d'automatisation et d'intégration dans PowerShell, Python, Perl, Bash et CMD, et travaillez avec des formats structurés tels que XML, JSON et XSL au besoin.\n\n• Exploiter et soutenir des plateformes de surveillance et de planification des tâches telles que Patrol, Elastic, Grafana et Airflow.\n\n• Prendre en main les services de production tout au long de leur cycle de vie, y compris le déploiement, la surveillance, le dépannage, la maintenance, la récupération et l'amélioration continue.\n\n• Participer à une rotation régulière sur appel pour les systèmes de production critiques pour les entreprises, réagir aux incidents en dehors des heures normales d'ouverture au besoin, et prendre en charge le dépannage, l'atténuation, l'escalade et la restauration du service.\n\n• Diriger ou contribuer activement à l'intervention en cas d'incident, à l'analyse des causes profondes et aux examens post-incident, en transformant les leçons apprises en améliorations de la surveillance, de l'automatisation et de la fiabilité.\n\nCe que vous apportez\n\n• Fort DevOps état d'esprit avec l'expérience dans le cycle de vie de la livraison de logiciels et les systèmes de production d'exploitation.\n\n• De solides compétences de script en Python et en shell, ainsi qu'une expérience pratique avec GitLab CI/CD; l'expérience avec Ansible et infrastructure-as-code est très appréciée.\n\n• Compréhension solide de Linux, fondamentaux du réseau\n\n• Expérience pratique des systèmes de production d'exploitation et des plates-formes d'application conteneurisées comme Kubernetes ou OpenShift, y compris le déploiement, la surveillance et le dépannage.\n\n• Expérience avec des solutions de surveillance, d'alerte et d'enregistrement telles que Prometheus, Grafana, ELK/EFK, Spunk ou des outils similaires dans des environnements containerizzato.\n\n• Compétences claires en communication avec la capacité d'expliquer des sujets techniques aux publics techniques et non techniques.\n\n• Fortes compétences de dépannage pratique à travers les applications, Linux/Windows, réseau TCP/IP, DNS, pare-feu, TLS et plateformes conteneurisées.\n\n• L'anglais, l'allemand et/ou l'espagnol sont un avantage.\n\nSi vous avez des questions, consultez notre page FAQ ou appelez Yuliya Stoyko au +34 917095993 .\n\nPour cette vacance, nous n'acceptons que les candidatures directes.\n\nLa diversité est importante pour nous. Par conséquent, nous cherchons à recevoir des demandes indépendamment de tout contexte personnel."
-      },
-      "needsRetranslation": false,
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://jobs.six-group.com/job/Zurich-DevOps-Engineer/1451213733/",
-      "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-30T21:59:08.650Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Finanza",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-26T00:00:00Z",
-      "postedDate": "2026-10-26T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.six-group.com/talentcommunity/apply/1451213733/?locale=en_US",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "devops-engineer-six-group-zurich"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "devops-engineer-six-group-zurich"
-        ],
-        "de": [
-          "devops-engineer-six-group-zurich"
-        ],
-        "fr": [
-          "devops-engineer-six-group-zurich"
-        ]
-      },
-      "firstSeenAt": "2026-10-26T21:57:27.454Z",
-      "salaryMin": 76000,
-      "salaryMax": 113500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 76000,
-          "maxValue": 113500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T21:59:08.650Z",
+      "validThrough": "2027-02-22T10:17:06.932Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2087,7 +2087,7 @@
       "url": "https://jobs.six-group.com/job/Olten-Specialist-Settlement-%2880%29/1391925233/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T21:59:07.765Z",
+      "crawledAt": "2026-12-31T10:17:05.860Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -2145,7 +2145,7 @@
       },
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T21:59:07.765Z",
+      "validThrough": "2027-01-30T10:17:05.860Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2180,7 +2180,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Specialist-Cash-&-Liquidity-Mgmt-%28100%29/1469619033/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-30T21:59:06.764Z",
+      "crawledAt": "2026-12-31T10:17:04.783Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2215,7 +2215,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T21:59:06.764Z",
+      "validThrough": "2027-03-29T10:17:04.783Z",
       "validThroughSource": "last-observed-window"
     },
     {
