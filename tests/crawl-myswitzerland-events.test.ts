@@ -187,6 +187,9 @@ describe('extractDateInfo', () => {
     const stated = infoOf([day(18), day(4), day(11)]);
     expect(stated).toMatchObject({ startDate: dates[0], endDate: dates[2], recurring: true, occurrenceDates: dates });
     expect(stated).not.toHaveProperty('startTime');
+    const daily = infoOf([day(6), day(4), day(5)]);
+    expect(daily).toMatchObject({ recurring: true, everyDay: true });
+    expect(daily).not.toHaveProperty('occurrenceDates');
 
     const uncertain = [
       infoOf([day(4), windowRule(soon(11, 8), soon(18, 16))]),
@@ -198,6 +201,7 @@ describe('extractDateInfo', () => {
     for (const info of uncertain) {
       expect(info?.recurring).toBe(true);
       expect(info).not.toHaveProperty('occurrenceDates');
+      expect(info).not.toHaveProperty('everyDay');
     }
   });
 

@@ -196,6 +196,7 @@ describe('Guidle known-event refresh', () => {
       event('FRESH01', 3, { crawledAt: daysAgo(1), endTime: '20:00' }),
       event('AGEING1', 9, { ...repeated, crawledAt: daysAgo(8), occurrenceDates: [dayOffset(9), dayOffset(16)] }),
       event('ALLDAYS', 9, { ...repeated, crawledAt: daysAgo(8), occurrenceDates: [dayOffset(9), dayOffset(40)] }),
+      event('ALWAYS1', 9, { ...repeated, crawledAt: before, everyDay: true }),
       event('RECENT1', 9, { ...repeated, crawledAt: daysAgo(2), occurrenceDates: [dayOffset(9), dayOffset(16)] }),
       event('CHANGED', 5, { crawledAt: before }),
     ];
@@ -1225,6 +1226,16 @@ describe('schedule facts of a Guidle page', () => {
     expect(unknownEnd).toMatchObject({ occurrenceDates: [day(2), day(9)] });
     expect(unknownEnd).not.toHaveProperty('endTime');
     expect(read([occurrence(2, '20:00')])).not.toHaveProperty('occurrenceDates');
+  });
+
+  it('writes "every day" instead of the list when the page gives each day up to the last', () => {
+    const days = Array.from({ length: 12 }, (_, index) => occurrence(index, '14:00', '17:00'));
+    const daily = read(days);
+    expect(daily).toMatchObject({ startDate: day(0), endDate: day(11), endTime: '17:00', everyDay: true });
+    expect(daily).not.toHaveProperty('occurrenceDates');
+    const closedOnce = read(days.filter((_, index) => index !== 4));
+    expect(closedOnce).not.toHaveProperty('everyDay');
+    expect(closedOnce?.occurrenceDates).toHaveLength(10);
   });
 
   it('takes the ticket link the page declares', () => {

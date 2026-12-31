@@ -509,6 +509,7 @@ function sameSourcePayloadKey(event) {
   delete payload.previousRoutes;
   delete payload.crawledAt;
   delete payload.endTime;
+  delete payload.everyDay;
   delete payload.occurrenceDates;
   delete payload.ticketUrl;
   return stableJson(payload);

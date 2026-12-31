@@ -67,7 +67,7 @@ import {
   resolveComuneNationwide,
 } from './lib/events-utils.mjs';
 import { fillEventPeopleDefaults } from './lib/event-metadata.mjs';
-import { eventTicketUrl, occurrenceDatesOf, sharedEndTime } from './lib/event-occurrences.mjs';
+import { eventTicketUrl, scheduleDaysOf, sharedEndTime } from './lib/event-occurrences.mjs';
 import { mergeEventsIntoSlice } from './lib/crawl-checkpoint.mjs';
 
 const SOURCE = EVENT_SOURCES.openagenda;
@@ -237,8 +237,7 @@ export function scheduleFactsFromTimings(timings, timeZone, today) {
     return start ? [{ start: { day: start.date, time: start.time }, end: end && { day: end.date, time: end.time } }] : [];
   });
   const endTime = sharedEndTime(occurrences);
-  const occurrenceDates = occurrenceDatesOf(occurrences, today);
-  return { ...(endTime ? { endTime } : {}), ...(occurrenceDates ? { occurrenceDates } : {}) };
+  return { ...(endTime ? { endTime } : {}), ...scheduleDaysOf(occurrences, eventDatesFromTimings(timings, timeZone) || {}, today) };
 }
 
 /** Pagina di prenotazione o biglietteria: solo il link, mai l'email o il telefono della registrazione. */

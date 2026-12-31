@@ -15,6 +15,7 @@ import {
   eventTicketUrl,
   MAX_OCCURRENCE_DATES,
   occurrenceDatesOf,
+  scheduleDaysOf,
   sharedEndTime,
   sourceDayTime,
   upcomingOccurrenceDates,
@@ -22,6 +23,7 @@ import {
   withSharedScheduleFacts,
 } from '../scripts/lib/event-occurrences.mjs';
 import { townNamedBySource } from '../scripts/lib/event-place-name.mjs';
+import { keepStableStart } from '../scripts/lib/events-retention.mjs';
 import { loadEventsDataset } from '../scripts/lib/events-utils.mjs';
 
 const inDays = (days: number) => new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
@@ -60,6 +62,42 @@ describe('occurrence days', () => {
 });
 
 describe('end hour', () => {
+  it('says "every day" only when the source lists each day of the range', () => {
+    const range = { startDate: inDays(-3), endDate: inDays(4) };
+    const all = Array.from({ length: 8 }, (_, index) => at(inDays(index - 3), '10:00', '17:00'));
+    expect(scheduleDaysOf(all, range, inDays(0))).toEqual({ everyDay: true });
+    // One closing day: the list of the days to come takes its place.
+    const closed = all.filter(({ start }) => start.day !== inDays(2));
+    expect(scheduleDaysOf(closed, range, inDays(0))).toEqual({
+      occurrenceDates: [inDays(0), inDays(1), inDays(3), inDays(4)],
+    });
+    // Days already over that the page no longer lists are not proven.
+    const toCome = all.filter(({ start }) => start.day >= inDays(0));
+    expect(scheduleDaysOf(toCome, range, inDays(0))).not.toHaveProperty('everyDay');
+    // A range alone lists no day.
+    expect(scheduleDaysOf([{ start: { day: inDays(-3) }, end: { day: inDays(4) } }], range, inDays(0))).toEqual({});
+    expect(scheduleDaysOf([], range, inDays(0))).toEqual({});
+  });
+
+  it('keeps "every day" from the older start only when an earlier reading proved the days before', () => {
+    const row = { id: 'guidle:AAAAAAA', sourceKey: 'guidle', recurring: true, endDate: inDays(14) };
+    const read = { ...row, startDate: inDays(0), everyDay: true };
+    const proven = keepStableStart({ ...row, startDate: inDays(-6), everyDay: true }, read);
+    expect(proven).toMatchObject({ startDate: inDays(-6), everyDay: true });
+    expect(proven).not.toHaveProperty('occurrenceDates');
+    const unknown = keepStableStart({ ...row, startDate: inDays(-6) }, read);
+    expect(unknown).not.toHaveProperty('everyDay');
+    expect(unknown.occurrenceDates).toEqual(Array.from({ length: 10 }, (_, index) => inDays(index)));
+    const nowClosed = { ...row, startDate: inDays(0), occurrenceDates: [inDays(0), inDays(2)] };
+    expect(keepStableStart({ ...row, startDate: inDays(-6), everyDay: true }, nowClosed)).not.toHaveProperty('everyDay');
+  });
+
+  it('drops "every day" from an ended event and never keeps both forms', () => {
+    const event = { startDate: inDays(-5), endDate: inDays(6), everyDay: true, occurrenceDates: [inDays(1)] };
+    expect(withCurrentSchedule(event, inDays(0))).toEqual({ startDate: inDays(-5), endDate: inDays(6), everyDay: true });
+    expect(withCurrentSchedule({ ...event, endDate: inDays(-1) }, inDays(0))).toEqual({ startDate: inDays(-5), endDate: inDays(-1) });
+  });
+
   it('reads a local value as written and converts one with an offset', () => {
     expect(sourceDayTime('2027-02-19T19:00')).toEqual({ day: '2027-02-19', time: '19:00' });
     expect(sourceDayTime('2027-02-19T19:00:00Z')).toEqual({ day: '2027-02-19', time: '20:00' });
@@ -212,6 +250,13 @@ describe('the facts reach the published dataset', () => {
     expect(withSharedScheduleFacts(otherEnd, [otherEnd, donor])).toBe(otherEnd);
   });
 
+  it('takes "every day" from the other copy, unless the kept one already lists its days', () => {
+    const donor = { ...guidle, everyDay: true };
+    expect(withSharedScheduleFacts(tio, [tio, donor])).toEqual({ ...tio, everyDay: true });
+    const listed = { ...tio, occurrenceDates: facts.occurrenceDates };
+    expect(withSharedScheduleFacts(listed, [listed, donor])).toBe(listed);
+  });
+
   it('still joins two copies of one listing when only one was read with the new facts', () => {
     const { geo: _geo, ...listing } = { ...guidle, sourceDescriptionHash: 'c'.repeat(64) };
     const { events } = dedupeFuzzy([{ ...listing, ...facts }, { ...listing, id: 'guidle:BBBBBBB', url: `${guidle.url}B` }]);
@@ -228,8 +273,9 @@ describe('the facts reach the published dataset', () => {
         ...guidle, ...facts, id: 'guidle:CCCCCCC', title: 'Rassegna delle lanterne', startDate: inDays(-9),
         occurrenceDates: [inDays(-9), inDays(-2), inDays(5)], organizer: { '@type': 'Organization', name: 'Guidle' },
       };
+      const daily = { ...guidle, id: 'guidle:DDDDDDD', title: 'Mostra dei lampioni', startDate: inDays(-9), everyDay: true };
       fs.writeFileSync(path.join(sliceDir, 'guidle.json'), JSON.stringify({
-        schemaVersion: 1, sourceKey: 'guidle', assembledAt: new Date().toISOString(), events: [{ ...guidle, ...facts }, running],
+        schemaVersion: 1, sourceKey: 'guidle', assembledAt: new Date().toISOString(), events: [{ ...guidle, ...facts }, running, daily],
       }));
       const datasetPath = path.join(root, 'data', 'events.json');
       const { publicPath } = assemble({ sliceDir, datasetPath });
@@ -240,6 +286,7 @@ describe('the facts reach the published dataset', () => {
         expect(byId.get('guidle:AAAAAAA')).toMatchObject({ ...facts, startDate: base.startDate, endDate: base.endDate, recurring: true });
         expect(byId.get('guidle:CCCCCCC')).toMatchObject({ startDate: inDays(-9), occurrenceDates: [inDays(5)] });
         expect(byId.get('guidle:CCCCCCC')).not.toHaveProperty('organizer');
+        expect(byId.get('guidle:DDDDDDD')).toMatchObject({ startDate: inDays(-9), everyDay: true });
       }
     } finally {
       fs.rmSync(root, { recursive: true, force: true });

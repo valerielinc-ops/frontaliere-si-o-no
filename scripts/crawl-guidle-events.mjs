@@ -135,7 +135,7 @@ import {
 } from './lib/event-description-policy.mjs';
 import { pickSourceText } from './lib/event-source-text.mjs';
 import { placeSlug } from './lib/event-place-name.mjs';
-import { eventTicketUrl, occurrenceDatesOf, sharedEndTime, sourceDayTime } from './lib/event-occurrences.mjs';
+import { eventTicketUrl, scheduleDaysOf, sharedEndTime, sourceDayTime } from './lib/event-occurrences.mjs';
 import { isMinimalRewriteDescription } from './lib/event-description-fallback.mjs';
 import { supportedEventBookingUrl } from './lib/event-booking-price.mjs';
 import { DETAIL_FAILURE_RATIO_THRESHOLD, isDetailFailureWithinGrace } from './lib/detail-failure-reuse-policy.mjs';
@@ -404,15 +404,14 @@ export function summarizeOccurrences(occurrences) {
   return { startDate, startTime, endDate, recurring: occurrences.length > 1 };
 }
 
-/** The end hour and the days the page lists, for the occurrences of one event. */
-function scheduleFacts(occurrences) {
+/** The end hour and the days the page lists, for the occurrences of one event between its first and last day. */
+function scheduleFacts(occurrences, range) {
   const dated = occurrences.map((occurrence) => ({
     start: sourceDayTime(occurrence.startDate),
     end: sourceDayTime(occurrence.endDate),
   }));
   const endTime = sharedEndTime(dated);
-  const occurrenceDates = occurrenceDatesOf(dated);
-  return { ...(endTime ? { endTime } : {}), ...(occurrenceDates ? { occurrenceDates } : {}) };
+  return { ...(endTime ? { endTime } : {}), ...scheduleDaysOf(dated, range) };
 }
 
 function cleanText(value) {
@@ -676,7 +675,7 @@ export function mapDetailPageToLocaleData(html, locale, baseUrl) {
     description,
     longDescription: sourceDescription,
     ...summary,
-    ...scheduleFacts(occurrences),
+    ...scheduleFacts(occurrences, summary),
     venue,
     address,
     addressLocality,
@@ -744,6 +743,7 @@ export function mapGuidleEvent(code, localeResults) {
       endDate: primary.endDate,
       startTime: primary.startTime,
       ...(primary.endTime ? { endTime: primary.endTime } : {}),
+      ...(primary.everyDay ? { everyDay: true } : {}),
       ...(primary.occurrenceDates ? { occurrenceDates: primary.occurrenceDates } : {}),
       ...(ticketUrl ? { ticketUrl } : {}),
       category: primary.category || 'Event',
@@ -966,6 +966,7 @@ function localeFromKnownEventUrl(event) {
 function needsScheduleRead(event, today) {
   const readOn = String(event.crawledAt || '').slice(0, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(readOn)) return false;
+  if (event.everyDay) return false;
   if (readOn < SCHEDULE_FACTS_SINCE && !event.endTime && !event.occurrenceDates && !event.ticketUrl) return true;
   const staleOn = new Date(Date.parse(today) - REPEATED_EVENT_REREAD_DAYS * 86_400_000).toISOString().slice(0, 10);
   return event.recurring === true && readOn <= staleOn && event.occurrenceDates?.at(-1) !== event.endDate;
@@ -1220,6 +1221,7 @@ export function mergeKnownGuidleEvent(existing, mapped, crawledAt) {
     endDate: fresh.endDate || existing.endDate,
     startTime: fresh.startTime || existing.startTime,
     endTime: fresh.endTime,
+    everyDay: fresh.everyDay,
     occurrenceDates: fresh.occurrenceDates,
     ticketUrl: fresh.ticketUrl,
     category: existing.category || fresh.category,

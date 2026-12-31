@@ -139,6 +139,9 @@ describe('OpenAgenda: mappatura sul record evento', () => {
     expect(scheduleFactsFromTimings([slot(3, '16:00', '18:00'), slot(9, '16:00', '19:00')], 'UTC')).toEqual({ occurrenceDates: [day(3), day(9)] });
     expect(scheduleFactsFromTimings([slot(3, '16:00', '18:00')], 'UTC')).toEqual({ endTime: '18:00' });
     expect(scheduleFactsFromTimings(undefined, 'UTC')).toEqual({});
+    const daily = [-2, -1, 0, 1, 2].map((days) => slot(days, '10:00', '17:00'));
+    expect(scheduleFactsFromTimings(daily, 'UTC')).toEqual({ endTime: '17:00', everyDay: true });
+    expect(scheduleFactsFromTimings(daily.filter((_, index) => index !== 1), 'UTC')).toEqual({ endTime: '17:00', occurrenceDates: [day(0), day(1), day(2)] });
     expect(mapOpenAgendaEvent(raw(70000002), ACG)!.endTime).toBe('00:30');
     expect(exhibition.endTime).toBeUndefined();
   });

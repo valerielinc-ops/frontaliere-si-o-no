@@ -17,6 +17,7 @@ import {
   OTHER_EVENTS_COMUNE_KEY,
   UNRESOLVED_CANTON_KEY,
 } from './events-utils.mjs';
+import { firstDaysBetween } from './event-occurrences.mjs';
 
 const ISO_DAY_PATTERN = /^\d{4}-\d{2}-\d{2}$/u;
 const ISO_TIME_PATTERN = /^(?:[0-9]|[01]\d|2[0-3]):[0-5]\d$/u;
@@ -77,6 +78,12 @@ export function keepStableStart(previous, incoming) {
   }
   // The end hour belongs to the start hour it was read with.
   if (stable.startTime !== incoming.startTime) delete stable.endTime;
+  // A page lists the days to come: "every day" reaches back to the older start
+  // only when an earlier reading had already found every day up to this one.
+  if (incoming.everyDay && !previous.everyDay) {
+    delete stable.everyDay;
+    stable.occurrenceDates = firstDaysBetween(newStart, incoming.endDate);
+  }
   return stable;
 }
 

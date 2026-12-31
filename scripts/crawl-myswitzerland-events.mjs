@@ -106,7 +106,7 @@ import { pickSourceText } from './lib/event-source-text.mjs';
 import {
   eventTicketUrl,
   isOneDayOccurrence,
-  occurrenceDatesOf,
+  scheduleDaysOf,
   sharedEndTime,
   sourceDayTime,
   zurichDayTime,
@@ -406,18 +406,16 @@ function statedOccurrences(rules) {
  * the event itself, so its bounds are the start and end hours: the hours this
  * index gave agreed with another source of the same event in 1,070 cases out
  * of 1,084. Repeated occurrences are marked recurring and have no inferred
- * start time; `occurrenceDates` lists their days only when every rule states
- * one. Returns null when the hit has no usable date at all.
+ * start time; `occurrenceDates` lists their days, or `everyDay` says that none
+ * is missing, only when every rule states one. Returns null when the hit has no
+ * usable date at all.
  */
 export function extractDateInfo(hit, { today } = {}) {
   const dates = extractDateBounds(hit);
   if (!dates) return null;
   const occurrences = statedOccurrences(Array.isArray(hit?.applicableDates?.rules) ? hit.applicableDates.rules : []);
   if (!occurrences) return dates;
-  if (dates.recurring) {
-    const occurrenceDates = occurrenceDatesOf(occurrences, today);
-    return occurrenceDates ? { ...dates, occurrenceDates } : dates;
-  }
+  if (dates.recurring) return { ...dates, ...scheduleDaysOf(occurrences, dates, today) };
   const [{ start }] = occurrences;
   const startTime = dates.startTime || (start.time !== '00:00' ? start.time : undefined);
   const endTime = startTime && sharedEndTime(occurrences);
@@ -1100,6 +1098,7 @@ export function mapEventRecord(objectID, perLocaleHits, enrichment = {}) {
       endDate: dateInfo.endDate,
       startTime,
       ...(endTime ? { endTime } : {}),
+      ...(dateInfo.everyDay ? { everyDay: true } : {}),
       ...(dateInfo.occurrenceDates ? { occurrenceDates: dateInfo.occurrenceDates } : {}),
       ...(ticketUrl ? { ticketUrl } : {}),
       category: humanizeCategory(detailLd?.['@type']) || 'Event',
@@ -1341,7 +1340,7 @@ function describeScheduleRead(events, existingEvents) {
     return event.startTime && previous?.startTime && previous.startDate === event.startDate && previous.startTime !== event.startTime;
   });
   return `${count((event) => event.startTime)} start time(s), ${count((event) => event.endTime)} end time(s), `
-    + `${count((event) => event.occurrenceDates)} event(s) with stated days; ${changed} start time(s) differ from the published one`;
+    + `${count((event) => event.occurrenceDates)} event(s) with stated days, ${count((event) => event.everyDay)} on every day; ${changed} start time(s) differ from the published one`;
 }
 
 async function main() {
