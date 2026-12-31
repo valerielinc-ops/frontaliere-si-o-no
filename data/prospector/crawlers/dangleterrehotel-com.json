@@ -1,0 +1,24 @@
+{
+  "companyKey": "dangleterrehotel-com",
+  "companyName": "Windows",
+  "companyHost": "redcarnationhotels.com",
+  "verifiedEmployerDomain": "dangleterrehotel.com",
+  "platform": "redcarnationhotels.com",
+  "mode": "template",
+  "seedUrls": [
+    "https://redcarnationhotels.com/careers"
+  ],
+  "detailTemplate": "/careers/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Our Career Differences",
+    "Degree Apprenticeship Programme"
+  ],
+  "canton": "GE",
+  "sourceLang": "en",
+  "learnedAt": "2026-12-31T13:55:34.826Z",
+  "candidateKey": "dangleterrehotel.com"
+}

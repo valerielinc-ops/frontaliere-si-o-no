@@ -1,0 +1,23 @@
+{
+  "companyKey": "flexsis-ch-10",
+  "companyName": "Flexsis SA - Yverdon Industrie",
+  "companyHost": "flexsis.ch",
+  "verifiedEmployerDomain": "flexsis.ch",
+  "platform": "",
+  "mode": "jsonld",
+  "seedUrls": [
+    "https://www.flexsis.ch/emploi/2400303210-paysagistes-cfc-fribourg-h-f-fr/"
+  ],
+  "detailTemplate": "/emploi/2400303210-paysagistes-cfc-fribourg-h-f-fr/",
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "Paysagistes CFC- Fribourg "
+  ],
+  "canton": "VD",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-31T13:58:12.214Z",
+  "candidateKey": "flexsis-yverdon-industrie@champagne"
+}
