@@ -2,30 +2,6 @@
   "schemaVersion": 1,
   "posted": [
     {
-      "id": "nuovo-accordo-cremona-fisco-2026",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/nuovo-accordo-cremona-fisco-2026/",
-      "ts": "2026-05-08T19:26:37.972Z",
-      "seed": true
-    },
-    {
-      "id": "lapo-elkann-lucerna-2024",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/lapo-elkann-lucerna-2024/",
-      "ts": "2026-05-08T19:47:20.611Z",
-      "seed": true
-    },
-    {
-      "id": "impatriati-fiscalita-frontalieri",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/impatriati-fiscalita-frontalieri/",
-      "ts": "2026-05-08T19:59:15.550Z",
-      "seed": true
-    },
-    {
-      "id": "svizzeri-ottimisti-finanze-2026",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/svizzeri-ottimisti-finanze-2026/",
-      "ts": "2026-05-08T20:14:41.255Z",
-      "seed": true
-    },
-    {
       "id": "emolumenti-svizzera-tassazione-italia",
       "url": "https://frontaliereticino.ch/articoli-frontaliere/emolumenti-svizzera-tassazione-italia/",
       "ts": "2026-05-08T20:32:48.595Z",
@@ -7749,6 +7725,74 @@
       "copyAngleIntent": "both",
       "copyHook": "Redditi esteri: il riferimento citato aiuta a circoscrivere il dubbio.",
       "copyCta": "Consulta la fonte riportata nella guida."
+    },
+    {
+      "id": "immobili-stranieri-svizzera",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/immobili-stranieri-svizzera/",
+      "ts": "2026-12-31T06:49:41.020Z",
+      "fbPostId": "951226518080080_122135462061272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-contesto",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "Per il lavoro oltreconfine, separa la regola citata dal caso descritto.",
+      "copyCta": "Leggi il contesto sul lavoro oltreconfine."
+    },
+    {
+      "id": "capitale-proprio-ipoteche-casa",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/capitale-proprio-ipoteche-casa/",
+      "ts": "2026-12-31T06:49:46.200Z",
+      "fbPostId": "951226518080080_122135462073272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-contesto",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "Per il lavoro oltreconfine, separa la regola citata dal caso descritto.",
+      "copyCta": "Leggi il contesto sul lavoro oltreconfine."
+    },
+    {
+      "id": "anticipo-rinvio-rendita-avs",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/anticipo-rinvio-rendita-avs/",
+      "ts": "2026-12-31T06:49:53.642Z",
+      "fbPostId": "951226518080080_122135462121272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-domanda",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Sulla mobilità, quale passaggio della guida vuoi verificare?",
+      "copyCta": "Approfondisci la guida alla mobilità."
+    },
+    {
+      "id": "trasloco-comunicazioni-casa",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/trasloco-comunicazioni-casa/",
+      "ts": "2026-12-31T06:49:59.580Z",
+      "fbPostId": "951226518080080_122135462145272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-domanda",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Sulla mobilità, quale passaggio della guida vuoi verificare?",
+      "copyCta": "Approfondisci la guida alla mobilità."
     }
   ]
 }
