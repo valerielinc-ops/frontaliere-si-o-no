@@ -15846,10 +15846,6 @@
       "applyUrl": "https://physioswiss.ch/stelleninserate/165553/mobiler-physiotherapeutin-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst-waehlen-flexible-arbeitszeiten-top-1-gehalt-wunsch-dienstwagen/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst",
-        "annuncio-di-lavoro-fisioterapista-mobile-50-100-scegli-tu-la-regione-preferita-all-interno-di-ag-zh-zg-lu-orari-di"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst",
@@ -15859,15 +15855,18 @@
           "annuncio-di-lavoro-fisioterapista-mobile-50-100-scegli-tu-la-regione-preferita-all-interno-di-ag-zh-zg-lu-orari-di",
           "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst"
         ],
-        "de": [
-          "annuncio-di-lavoro-fisioterapista-mobile-50-100-scegli-tu-la-regione-preferita-all-interno-di-ag-zh-zg-lu-orari-di"
-        ],
         "fr": [
           "annuncio-di-lavoro-fisioterapista-mobile-50-100-scegli-tu-la-regione-preferita-all-interno-di-ag-zh-zg-lu-orari-di",
           "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst"
+        ],
+        "de": [
+          "annuncio-di-lavoro-fisioterapista-mobile-50-100-scegli-tu-la-regione-preferita-all-interno-di-ag-zh-zg-lu-orari-di"
         ]
       },
-      "firstSeenAt": "2026-10-29T14:41:46.567Z",
+      "previousSlugs": [
+        "stellenanzeige-mobiler-physiotherapeut-in-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst",
+        "annuncio-di-lavoro-fisioterapista-mobile-50-100-scegli-tu-la-regione-preferita-all-interno-di-ag-zh-zg-lu-orari-di"
+      ],
       "salaryMin": 85500,
       "salaryMax": 121500,
       "salarySource": "estimated",
@@ -15884,7 +15883,8 @@
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-30T22:28:14.579Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-10-29T14:41:46.567Z"
     },
     {
       "id": "physioswiss-86ceb2d43ab8",

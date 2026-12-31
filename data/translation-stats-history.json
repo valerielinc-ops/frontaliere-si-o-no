@@ -1,185 +1,5 @@
 [
   {
-    "timestamp": "2026-12-07T00:01:24.407Z",
-    "label": "after",
-    "total": 33953,
-    "needsRetranslation": 3470,
-    "suppressed": 87,
-    "incomplete": 3280,
-    "complete": 30673,
-    "slotsPresent": 30673,
-    "flaggedAmongSlotsPresent": 334,
-    "verifiedTranslated": 30339,
-    "sourceCopyExcused": 0,
-    "slotsPresentByLength": 33846,
-    "languageVerified": 31630,
-    "missingByLocale": {
-      "it": 1487,
-      "en": 1246,
-      "de": 170,
-      "fr": 1194
-    },
-    "queueAge": {
-      "count": 3470,
-      "withTimestamp": 3470,
-      "oldestAgeDays": 237.6,
-      "p50AgeDays": 31.1,
-      "p90AgeDays": 155.5,
-      "buckets": {
-        "0-1d": 154,
-        "1-2d": 22,
-        "2-7d": 432,
-        "0-7d": 608,
-        "7-30d": 1098,
-        "30-90d": 948,
-        "90-180d": 638,
-        "180d+": 178
-      },
-      "alert": true,
-      "alertDays": 150
-    },
-    "completionAge": {
-      "count": 6,
-      "withTimestamp": 6,
-      "oldestAgeDays": 87.2,
-      "p50AgeDays": 38.1,
-      "p90AgeDays": 87.2,
-      "buckets": {
-        "0-1d": 0,
-        "1-2d": 1,
-        "2-7d": 1,
-        "0-7d": 2,
-        "7-30d": 1,
-        "30-90d": 3,
-        "90-180d": 0,
-        "180d+": 0
-      },
-      "alert": false,
-      "alertDays": 150
-    },
-    "genderFormRepair": {
-      "measured": false,
-      "status": "awaiting-retranslation",
-      "seed": 20260908,
-      "requested": 120,
-      "queuedCandidates": 998,
-      "sampled": 120,
-      "processed": 0,
-      "residual": 0,
-      "residualRate": null,
-      "window": {
-        "size": 120,
-        "processed": 120,
-        "residual": 1,
-        "residualRate": 0.008333333333333333,
-        "runs": 246,
-        "measured": true,
-        "queueCandidates": 998
-      }
-    },
-    "publicationHold": {
-      "held": 239,
-      "byCrawler": {
-        "fachkraft": 1,
-        "seco-jobroom": 238
-      }
-    },
-    "predicateVersion": "e046e187ff808461",
-    "freshCohort": {
-      "window": "24-48h",
-      "total": 155,
-      "complete": 132
-    },
-    "topPending": [
-      {
-        "company": "fachkraft.ch GmbH",
-        "pending": 667
-      },
-      {
-        "company": "Müntener & Thomas Personal- und Unternehmensberatung AG",
-        "pending": 313
-      },
-      {
-        "company": "LANDI",
-        "pending": 175
-      },
-      {
-        "company": "Coop Genossenschaft",
-        "pending": 166
-      },
-      {
-        "company": "Equans Switzerland",
-        "pending": 94
-      },
-      {
-        "company": "Medbase",
-        "pending": 88
-      },
-      {
-        "company": "groupe Micarna",
-        "pending": 66
-      },
-      {
-        "company": "Universitätsspital Zürich (USZ)",
-        "pending": 51
-      },
-      {
-        "company": "yellowshark AG",
-        "pending": 51
-      },
-      {
-        "company": "Stadt Zürich",
-        "pending": 47
-      }
-    ],
-    "codexReserve": {
-      "calls": 292,
-      "textsSent": 3157,
-      "charsSent": 219773,
-      "avgTextsPerCall": 10.811643835616438,
-      "avgCharsPerCall": 752.6472602739726,
-      "maxTextsPerCall": 25,
-      "maxCharsPerCall": 4719,
-      "failedRequests": 1,
-      "translated": 2969,
-      "rejected": 188,
-      "spentMs": 1508642,
-      "verdict": "covered",
-      "byPhase": {
-        "2b-cascade": {
-          "position": "primary",
-          "calls": 288,
-          "maxCalls": 350,
-          "textsSent": 3153,
-          "charsSent": 219677,
-          "avgTextsPerCall": 10.947916666666666,
-          "avgCharsPerCall": 762.7673611111111,
-          "maxTextsPerCall": 25,
-          "maxCharsPerCall": 4719,
-          "failedRequests": 1,
-          "translated": 2966,
-          "rejected": 187,
-          "stopReason": "budget di 1500s esaurito (FREE_TRANSLATE_CODEX_MAX_MS)"
-        },
-        "2d-titles": {
-          "position": "primary",
-          "calls": 4,
-          "maxCalls": 350,
-          "textsSent": 4,
-          "charsSent": 96,
-          "avgTextsPerCall": 1,
-          "avgCharsPerCall": 24,
-          "maxTextsPerCall": 1,
-          "maxCharsPerCall": 47,
-          "failedRequests": 0,
-          "translated": 3,
-          "rejected": 1,
-          "stopReason": null
-        }
-      }
-    }
-  },
-  {
     "timestamp": "2026-12-07T00:36:17.848Z",
     "label": "before",
     "total": 33953,
@@ -28941,5 +28761,113 @@
         }
       }
     }
+  },
+  {
+    "timestamp": "2026-12-31T20:44:45.875Z",
+    "label": "before",
+    "total": 38951,
+    "needsRetranslation": 1117,
+    "suppressed": 153,
+    "incomplete": 1161,
+    "complete": 37790,
+    "slotsPresent": 37790,
+    "flaggedAmongSlotsPresent": 30,
+    "verifiedTranslated": 37760,
+    "sourceCopyExcused": 0,
+    "slotsPresentByLength": 38934,
+    "languageVerified": 38035,
+    "missingByLocale": {
+      "it": 37,
+      "en": 39,
+      "de": 8,
+      "fr": 36
+    },
+    "queueAge": {
+      "count": 1117,
+      "withTimestamp": 1117,
+      "oldestAgeDays": 262.4,
+      "p50AgeDays": 40,
+      "p90AgeDays": 162.9,
+      "buckets": {
+        "0-1d": 37,
+        "1-2d": 69,
+        "2-7d": 103,
+        "0-7d": 209,
+        "7-30d": 304,
+        "30-90d": 238,
+        "90-180d": 287,
+        "180d+": 79
+      },
+      "alert": true,
+      "alertDays": 150
+    },
+    "completionAge": null,
+    "genderFormRepair": {
+      "measured": false,
+      "status": "cohort-captured",
+      "seed": 20260908,
+      "requested": 120,
+      "queuedCandidates": 174,
+      "sampled": 120,
+      "processed": 0,
+      "residual": 0,
+      "residualRate": null
+    },
+    "publicationHold": {
+      "held": 35,
+      "byCrawler": {
+        "ch": 2,
+        "medimeo": 2,
+        "seco-jobroom": 31
+      }
+    },
+    "predicateVersion": "4827d9e4c54ebc25",
+    "freshCohort": {
+      "window": "24-48h",
+      "total": 2006,
+      "complete": 1935
+    },
+    "topPending": [
+      {
+        "company": "ACTUAL SWITZERLAND SA, succursale de Lausanne",
+        "pending": 149
+      },
+      {
+        "company": "Coop Genossenschaft",
+        "pending": 76
+      },
+      {
+        "company": "VOLG",
+        "pending": 67
+      },
+      {
+        "company": "McDonald's Switzerland",
+        "pending": 43
+      },
+      {
+        "company": "Genossenschaft Migros Ostschweiz",
+        "pending": 41
+      },
+      {
+        "company": "Spital Lachen",
+        "pending": 26
+      },
+      {
+        "company": "Stadt Zürich",
+        "pending": 25
+      },
+      {
+        "company": "ZFV-Unternehmungen",
+        "pending": 25
+      },
+      {
+        "company": "yellowshark AG",
+        "pending": 24
+      },
+      {
+        "company": "Eraneos Switzerland AG",
+        "pending": 23
+      }
+    ]
   }
 ]

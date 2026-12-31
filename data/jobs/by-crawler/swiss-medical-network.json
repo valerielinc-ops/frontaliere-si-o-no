@@ -51,28 +51,6 @@
         "location": "Neuchâtel"
       },
       "sourceLang": "fr",
-      "previousSlugs": [
-        "responsabile-del-servizio-di-fatturazione-swiss-medical-network-neuchatel",
-        "responsable-du-service-facturation-swiss-medical-network"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "responsable-du-service-facturation-swiss-medical-network",
-          "responsabile-del-servizio-di-fatturazione-swiss-medical-network-neuchatel"
-        ],
-        "en": [
-          "responsabile-del-servizio-di-fatturazione-swiss-medical-network-neuchatel",
-          "responsable-du-service-facturation-swiss-medical-network"
-        ],
-        "de": [
-          "responsabile-del-servizio-di-fatturazione-swiss-medical-network-neuchatel",
-          "responsable-du-service-facturation-swiss-medical-network"
-        ],
-        "fr": [
-          "responsabile-del-servizio-di-fatturazione-swiss-medical-network-neuchatel"
-        ]
-      },
-      "firstSeenAt": "2026-12-15T06:50:17.266Z",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T21:04:46.892Z",
       "validThroughSource": "last-observed-window",
@@ -89,7 +67,34 @@
           "maxValue": 163000,
           "unitText": "YEAR"
         }
-      }
+      },
+      "firstSeenAt": "2026-12-15T06:50:17.266Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-du-service-facturation-swiss-medical-network",
+          "responsabile-del-servizio-di-fatturazione-swiss-medical-network-neuchatel",
+          "responsabile-del-servizio-di-fatturazione-swiss-medical-network-neuchatel-7ed5b65dcd"
+        ],
+        "en": [
+          "responsabile-del-servizio-di-fatturazione-swiss-medical-network-neuchatel",
+          "responsable-du-service-facturation-swiss-medical-network",
+          "responsabile-del-servizio-di-fatturazione-swiss-medical-network-neuchatel-7ed5b65dcd"
+        ],
+        "de": [
+          "responsabile-del-servizio-di-fatturazione-swiss-medical-network-neuchatel",
+          "responsable-du-service-facturation-swiss-medical-network",
+          "responsabile-del-servizio-di-fatturazione-swiss-medical-network-neuchatel-7ed5b65dcd"
+        ],
+        "fr": [
+          "responsabile-del-servizio-di-fatturazione-swiss-medical-network-neuchatel",
+          "responsabile-del-servizio-di-fatturazione-swiss-medical-network-neuchatel-7ed5b65dcd"
+        ]
+      },
+      "previousSlugs": [
+        "responsabile-del-servizio-di-fatturazione-swiss-medical-network-neuchatel",
+        "responsable-du-service-facturation-swiss-medical-network",
+        "responsabile-del-servizio-di-fatturazione-swiss-medical-network-neuchatel-7ed5b65dcd"
+      ]
     },
     {
       "url": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000169360899-tecnico-di-sala-operatoria",

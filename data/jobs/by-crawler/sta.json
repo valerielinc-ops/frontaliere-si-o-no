@@ -44197,11 +44197,6 @@
       "applyUrl": "https://www.sta.jobs/stellen/polymechaniker-in-cnc-fertigung-wil-sg-dauerstelle-121393/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "polymechaniker-in-cnc-fertigung-fur-einzelteile-und-prototypen-wil-sg-st-gallen-sta-ch",
-        "polymechaniker-in-cnc-fertigung-per-einzelteile-e-prototypen-sta-personal-ag-wil-sg",
-        "polymechaniker-in-cnc-fertigung-fur-einzelteile-und-prototypen-sta-personal-ag-wil-sg"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "polymechaniker-in-cnc-fertigung-fur-einzelteile-und-prototypen-wil-sg-st-gallen-sta-ch",
@@ -44210,14 +44205,18 @@
         "en": [
           "polymechaniker-in-cnc-fertigung-fur-einzelteile-und-prototypen-wil-sg-st-gallen-sta-ch"
         ],
-        "de": [
-          "polymechaniker-in-cnc-fertigung-fur-einzelteile-und-prototypen-sta-personal-ag-wil-sg"
-        ],
         "fr": [
           "polymechaniker-in-cnc-fertigung-fur-einzelteile-und-prototypen-wil-sg-st-gallen-sta-ch"
+        ],
+        "de": [
+          "polymechaniker-in-cnc-fertigung-fur-einzelteile-und-prototypen-sta-personal-ag-wil-sg"
         ]
       },
-      "firstSeenAt": "2026-12-16T23:49:37.997Z",
+      "previousSlugs": [
+        "polymechaniker-in-cnc-fertigung-fur-einzelteile-und-prototypen-wil-sg-st-gallen-sta-ch",
+        "polymechaniker-in-cnc-fertigung-per-einzelteile-e-prototypen-sta-personal-ag-wil-sg",
+        "polymechaniker-in-cnc-fertigung-fur-einzelteile-und-prototypen-sta-personal-ag-wil-sg"
+      ],
       "salaryMin": 58000,
       "salaryMax": 86500,
       "salarySource": "estimated",
@@ -44236,6 +44235,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T21:34:47.431Z",
       "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-16T23:49:37.997Z",
       "translationHoldReleasedAt": "2026-12-17T17:15:10.900Z"
     },
     {
@@ -94249,7 +94249,6 @@
           "elektroinstallateur-in-fur-serviceeinsatze-zurich-zurich-sta-ch"
         ]
       },
-      "needsRetranslation": true,
       "firstSeenAt": "2026-11-17T21:57:12.016Z",
       "salaryMin": 79000,
       "salaryMax": 116000,
@@ -94347,7 +94346,6 @@
           "elektroinstallateur-in-fur-serviceeinsatze-baden-aargau-sta-ch"
         ]
       },
-      "needsRetranslation": true,
       "firstSeenAt": "2026-11-17T21:57:12.017Z",
       "salaryMin": 70000,
       "salaryMax": 102500,
@@ -111680,11 +111678,6 @@
       "applyUrl": "https://www.sta.jobs/stellen/automatiker-in-buelach-dauerstelle-121395/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "automatiker-in-fur-robotikprojekte-bulach-zurich-sta-ch",
-        "automatiker-in-per-robotikprojekte-sta-personal-ag-bulach",
-        "automatiker-in-fur-robotikprojekte-sta-personal-ag-bulach"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "automatiker-in-fur-robotikprojekte-bulach-zurich-sta-ch",
@@ -111694,15 +111687,19 @@
           "automatiker-in-fur-robotikprojekte-bulach-zurich-sta-ch",
           "automatiker-in-fur-robotikprojekte-sta-personal-ag-bulach"
         ],
-        "de": [
-          "automatiker-in-fur-robotikprojekte-sta-personal-ag-bulach"
-        ],
         "fr": [
           "automatiker-in-fur-robotikprojekte-bulach-zurich-sta-ch",
           "automatiker-in-fur-robotikprojekte-sta-personal-ag-bulach"
+        ],
+        "de": [
+          "automatiker-in-fur-robotikprojekte-sta-personal-ag-bulach"
         ]
       },
-      "firstSeenAt": "2026-12-16T23:49:37.267Z",
+      "previousSlugs": [
+        "automatiker-in-fur-robotikprojekte-bulach-zurich-sta-ch",
+        "automatiker-in-per-robotikprojekte-sta-personal-ag-bulach",
+        "automatiker-in-fur-robotikprojekte-sta-personal-ag-bulach"
+      ],
       "salaryMin": 76000,
       "salaryMax": 113500,
       "salarySource": "estimated",
@@ -111721,6 +111718,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T21:34:47.379Z",
       "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-16T23:49:37.267Z",
       "translationHoldReleasedAt": "2026-12-17T17:15:10.900Z"
     },
     {

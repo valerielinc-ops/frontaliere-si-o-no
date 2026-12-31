@@ -80,6 +80,8 @@
         "collaboratore-trice-in-wascherei-swiss-armed-forces-vtg-sursee-kbhlas",
         "mitarbeiter-in-wascherei-swiss-armed-forces-vtg-sursee-kbhlas"
       ],
+      "salaryMin": 72000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -94,9 +96,7 @@
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-31T22:22:47.820Z",
-      "validThroughSource": "last-observed-window",
-      "salaryMin": 72000,
-      "salaryMax": 107500
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "company-sg4h4u",
