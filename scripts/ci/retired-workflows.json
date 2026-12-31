@@ -1,0 +1,67 @@
+{
+  "description": "Workflow ritirati: il loro lavoro si fa altrove. close-recovered-failure-issues.mjs chiude `not planned` le issue elencate in issueTitles (titolo esatto) e scan-unreported-failures.mjs ignora le loro run rosse, SOLO se l'API riporta il workflow disattivato o assente. Una voce si aggiunge dopo aver verificato chi fa oggi quel lavoro. Un workflow spento senza sostituto non si registra: send-daily-brief.yml è un blocco del proprietario; rerender-article-hubs.yml è spento ma nessuno rigenera le pagine /argomenti/ (ferme all'8-12-2026); compact-article-shard-history.yml è spento ma i bundle degli shard articoli su GCS non li compatta nessuno.",
+  "workflows": [
+    {
+      "name": "Sync crawler workflows to the corpus repo",
+      "path": ".github/workflows/sync-crawler-workflows-to-corpus.yml",
+      "reason": "Portava i workflow dei crawler nel repo GitHub del corpus, che non li esegue più: dal 15-12-2026 i crawler girano su Google Cloud.",
+      "replacement": "La VM `crawler-vm` e i Job `crawler-wave` eseguono i gruppi con `scripts/ci/crawler-group-launcher.mjs`, che legge le definizioni dal checkout del sito: non serve più una copia nel corpus.",
+      "issueTitles": [
+        "CI Failure: Sync crawler workflows to the corpus repo",
+        "Workflow Failure: Sync crawler workflows to the corpus repo"
+      ]
+    },
+    {
+      "name": "Sync loop-clock contract to the corpus",
+      "path": ".github/workflows/sync-loop-clock-to-corpus.yml",
+      "reason": "Portava l'input `loop_clock` nei workflow GitHub del corpus, che non girano più: l'orologio salta le voci del corpus (`LOOP_CLOCK_CORPUS_PAUSED`).",
+      "replacement": "Il Cloud Run Job `corpus-tick`, avviato da Cloud Scheduler ai minuti 7 e 37, governa generazione e pubblicazione del corpus.",
+      "issueTitles": [
+        "CI Failure: Sync loop-clock contract to the corpus",
+        "Workflow Failure: Sync loop-clock contract to the corpus"
+      ]
+    },
+    {
+      "name": "Mirror the articles engine and adapted image broker to the corpus repo",
+      "path": ".github/workflows/mirror-articles-engine.yml",
+      "reason": "Copiava `packages/articles/engine` nel repo GitHub del corpus, che non è più la sorgente: il corpus è un bundle git su Google Cloud Storage.",
+      "replacement": "Chi cambia l'engine nel sito lo porta nel corpus con un push `gcs-git` nello stesso giro (CLAUDE.md del workspace, «Confine sito-corpus»).",
+      "issueTitles": [
+        "CI Failure: Mirror the articles engine and adapted image broker to the corpus repo",
+        "Workflow Failure: Mirror the articles engine and adapted image broker to the corpus repo"
+      ]
+    },
+    {
+      "name": "Sync article sitemaps, feeds and ticker from the articles API",
+      "path": ".github/workflows/sync-articles-sitemaps.yml",
+      "reason": "Copiava sul sito le sitemap e i feed degli articoli pubblicati dal corpus su GitHub Pages. Il file è stato tolto dal commit a16e8c3cfab (PR 22636).",
+      "replacement": "`runner/steps/publish-api.sh` del corpus scrive su R2 l'API, le sitemap e i feed degli articoli a ogni pubblicazione.",
+      "issueTitles": [
+        "CI Failure: Sync article sitemaps, feeds and ticker from the articles API",
+        "Workflow Failure: Sync article sitemaps, feeds and ticker from the articles API"
+      ]
+    },
+    {
+      "name": "Rerender Article Corpus",
+      "path": ".github/workflows/rerender-article-corpus.yml",
+      "reason": "Riscriveva le pagine degli articoli negli shard GitHub, che non le servono più: le pagine escono da R2.",
+      "replacement": "`runner/tools/republish.mjs` del corpus mette gli articoli in coda e il lotto di pubblicazione successivo li rigenera e li scrive su R2. La richiesta si fa a mano: un cambio di template non la avvia da solo.",
+      "issueTitles": [
+        "CI Failure: Rerender Article Corpus",
+        "Workflow Failure: Rerender Article Corpus",
+        "rerender-article-corpus (frontaliere) failed",
+        "rerender-article-corpus (svizzera) failed"
+      ]
+    },
+    {
+      "name": "Fast Publish Article (near-instant single-article shard push)",
+      "path": ".github/workflows/fast-publish-article.yml",
+      "reason": "Pubblicava un articolo alla volta negli shard GitHub, che non lo servono più: le pagine escono da R2.",
+      "replacement": "`runner/steps/publish-batch.sh` del corpus, avviato da `corpus-tick`, pubblica i nuovi articoli su R2.",
+      "issueTitles": [
+        "CI Failure: Fast Publish Article (near-instant single-article shard push)",
+        "Workflow Failure: Fast Publish Article (near-instant single-article shard push)"
+      ]
+    }
+  ]
+}
