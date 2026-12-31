@@ -2,7 +2,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { stampContentChanges } from '../scripts/lib/event-content-changed.mjs';
-import { buildHistoricalSitemap } from '../build-plugins/eventsSeoPagesPlugin';
+import { buildHistoricalSitemap, eventPageChangedAt } from '../build-plugins/eventsSeoPagesPlugin';
 
 const event = { id: 'a', title: 'Sagra', startDate: '2026-10-03', comune: 'Lugano', canton: 'TI' };
 
@@ -14,6 +14,13 @@ describe('stampContentChanges', () => {
     expect(moved.contentChangedAt).toBe('2026-12-23');
     const [same] = stampContentChanges([event], [{ ...event, contentChangedAt: '2026-11-01' }], '2026-12-23');
     expect(same.contentChangedAt).toBe('2026-11-01');
+  });
+
+  it('stamps an event whose real dates or end time the source now states', () => {
+    for (const news of [{ endTime: '22:00' }, { occurrenceDates: ['2026-10-03', '2026-10-10'] }]) {
+      const [enriched] = stampContentChanges([{ ...event, ...news }], [event], '2026-12-23');
+      expect(enriched.contentChangedAt).toBe('2026-12-23');
+    }
   });
 
   it('invents no date for an event published before the stamp, nor on an empty dataset', () => {
@@ -33,5 +40,20 @@ describe('event sitemap lastmod', () => {
 
   it('stays absent without one, whatever the event date', () => {
     expect(buildHistoricalSitemap([{ ...entry, event: { startDate: '2026-10-03' } }])).not.toContain('<lastmod>');
+  });
+
+  it('is the day the Event markup came back, only for the pages that got it back', () => {
+    const page = { ...event, url: 'https://example.com/sagra', sourceKey: 'tio-agenda', sourceName: 'Tio.ch Agenda' };
+    const changedAt = (over: object) => eventPageChangedAt({ ...page, ...over } as never, false, '2027-01-02');
+
+    expect(changedAt({})).toBe('2026-12-31');
+    // No place: no markup, so nothing changed. Still to come then: it never lost it.
+    expect(changedAt({ comune: undefined })).toBeUndefined();
+    expect(changedAt({ startDate: '2027-01-01' })).toBeUndefined();
+    // A repeated event gets it back only with a real date still to come.
+    expect(changedAt({ recurring: true, sourceKey: 'guidle', startDate: '2027-01-05', endDate: '2027-02-05' })).toBe('2026-12-31');
+    expect(changedAt({ recurring: true, sourceKey: 'myswitzerland', startDate: '2027-01-05', endDate: '2027-02-05' })).toBeUndefined();
+    // A later recorded change wins.
+    expect(changedAt({ contentChangedAt: '2027-01-01' })).toBe('2027-01-01');
   });
 });

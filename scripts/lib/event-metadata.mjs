@@ -430,7 +430,8 @@ export function withoutFalseEventPerformers(event, source = {}) {
 export function withoutPlaceholderEventPeople(event, source, cantonNames = []) {
   const cleaned = withoutAddressPeople(event, source);
   const { organizer, performer, ...rest } = cleaned;
-  const publicOrganizer = cleanEntities(organizer, [], CATALOG_ORGANIZERS);
+  // Older records carry the agenda we read ("Tio.ch Agenda") as the host.
+  const publicOrganizer = cleanEntities(organizer, [], [...CATALOG_ORGANIZERS, foldName(source?.label)]);
   const publicPerformer = cleanEntities(performer, [], [
     ...performerPlaceNames(event), ...cantonNames,
   ].map(foldName).filter(Boolean));

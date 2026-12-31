@@ -145,7 +145,6 @@ import { validateEventStructuredData } from '../scripts/lib/event-structured-dat
 import { normalizeSchemaOrgDateTime, normalizeSchemaOrgItemAvailability } from '../scripts/lib/schema-org-values.mjs';
 import { assignEventImageAsset, prepareEventImageLibrary } from '../packages/articles/engine/shared/eventImageLibrary.mjs';
 import { facebookEventOgJpegKey } from '../scripts/lib/facebook-event-og-image.mjs';
-import { hasCompleteGoogleEventData } from '../packages/articles/engine/shared/googleEventDataQuality.mjs';
 import { generatedImageAssetIdFromPath, LICENSED_PHOTO_PROVIDERS } from '../packages/articles/engine/shared/generatedImageRegistry.mjs';
 import { LIECHTENSTEIN_ABOVE_FLOOR, LIECHTENSTEIN_BELOW_FLOOR } from './liechtensteinBorderMunicipalityData';
 import { EVENT_ARCHIVE_NOINDEX_TARGET_MARKER } from './shared/eventArchiveNoindexTargetMarker.mjs';
@@ -190,6 +189,12 @@ interface SiteEvent {
   startDate: string;
   endDate?: string;
   startTime?: string;
+  /** `HH:MM`, only when the source states it; the end day is `endDate`. */
+  endTime?: string;
+  /** Real days of a repeated event (`YYYY-MM-DD`, Europe/Zurich, ascending, unique). */
+  occurrenceDates?: string[];
+  /** Ticketing page stated by the source: an offer URL only next to a confident price. */
+  ticketUrl?: string;
   category?: string;
   region?: string;
   venue?: string;
@@ -526,6 +531,10 @@ const EVENT_STATUS_LD: Record<NonNullable<SiteEvent['eventStatus']>, string> = {
   postponed: 'https://schema.org/EventPostponed',
 };
 
+const UPCOMING_DATES_LABEL: Record<Locale, string> = {
+  it: 'Prossime date', en: 'Upcoming dates', de: 'Nächste Termine', fr: 'Prochaines dates',
+};
+
 const EVENT_STATUS_LABEL: Record<NonNullable<SiteEvent['eventStatus']>, Record<Locale, string>> = {
   cancelled: { it: 'Annullato', en: 'Cancelled', de: 'Abgesagt', fr: 'Annulé' },
   postponed: { it: 'Rinviato', en: 'Postponed', de: 'Verschoben', fr: 'Reporté' },
@@ -636,6 +645,8 @@ const LIECHTENSTEIN_LOCALITIES: ReadonlySet<string> = new Set(
   [...LIECHTENSTEIN_ABOVE_FLOOR, ...LIECHTENSTEIN_BELOW_FLOOR].map(({ name }) => normalizeText(name)),
 );
 const EVENT_DETAIL_TEXT_CHANGED_AT = '2026-12-28';
+/** Day the Event markup came back to ended details and to the next date of repeated events. */
+const EVENT_DETAIL_SCHEMA_CHANGED_AT = '2026-12-31';
 const EVENT_SITEMAP_STEM = 'sitemap-eventi';
 const BORDER_EVENT_CANTONS: ReadonlySet<string> = new Set(['TI', 'GR', 'VS']);
 const HISTORICAL_SITEMAP_NAME = 'sitemap-eventi-storici.xml';
@@ -1943,17 +1954,30 @@ function centralEuropeanOffset(d: Date): '+01:00' | '+02:00' {
   return t >= dstStart && t < dstEnd ? '+02:00' : '+01:00';
 }
 
-/** Europe/Zurich UTC offset for a given ISO date — `+02:00` in CEST (summer),
+/** Europe/Zurich UTC offset at a local date and time — `+02:00` in CEST (summer),
  * `+01:00` in CET (winter). Hardcoding one of them shifts the JSON-LD time by
- * an hour for half the year. Prefers ICU `longOffset` (authoritative on the
+ * an hour for half the year, and the offset of noon is wrong for a night that
+ * ends before the clocks change. Prefers ICU `longOffset` (authoritative on the
  * historical/future rule); falls back to a computed CET/CEST when the build
  * Node ships `small-icu` and `Intl.DateTimeFormat` either throws on the unknown
  * `Europe/Zurich` zone or yields no `longOffset` — never a fixed `+01:00`. */
-export function zurichOffset(isoDate: string): string {
-  const d = new Date(`${isoDate}T12:00:00Z`);
-  if (Number.isNaN(d.getTime())) return '+01:00';
+export function zurichOffset(isoDate: string, time = '12:00'): string {
+  for (const offset of ['+02:00', '+01:00']) {
+    const instant = new Date(`${isoDate}T${time}:00${offset}`);
+    if (!Number.isNaN(instant.getTime()) && zurichOffsetAt(instant) === offset) return offset;
+  }
+  return '+01:00';
+}
+
+let zurichOffsetFormatter: Intl.DateTimeFormat | undefined;
+
+function zurichOffsetAt(d: Date): string {
   try {
-    const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Zurich', timeZoneName: 'longOffset' }).formatToParts(d);
+    // Kept only while it comes from the current `Intl`, so an `Intl` without the zone reaches the fallback.
+    if (!(zurichOffsetFormatter instanceof Intl.DateTimeFormat)) {
+      zurichOffsetFormatter = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Zurich', timeZoneName: 'longOffset' });
+    }
+    const parts = zurichOffsetFormatter.formatToParts(d);
     const tz = parts.find((p) => p.type === 'timeZoneName')?.value ?? '';
     const m = /([+-]\d{2}:\d{2})/.exec(tz);
     if (m) return m[1];
@@ -1964,21 +1988,110 @@ export function zurichOffset(isoDate: string): string {
   return centralEuropeanOffset(d);
 }
 
+/** Google shows a few dates at most; more nodes only make the page heavier. */
+const MAX_EVENT_OCCURRENCES = 10;
+/**
+ * Sources whose `startDate` is the first real date of a repeated event
+ * (`summarizeOccurrences`, `eventDatesFromTimings`). Elsewhere, e.g.
+ * myswitzerland, it can be the opening of a window in which nothing happens.
+ */
+const FIRST_DATE_SOURCES: ReadonlySet<string> = new Set(['guidle', 'openagenda']);
+
+type EventDates = Pick<SiteEvent, 'startDate' | 'endDate' | 'startTime' | 'endTime'>;
+
+function clockTime(value: unknown): string | undefined {
+  const [, hour, minute] = /^(\d{1,2}):([0-5]\d)$/.exec(typeof value === 'string' ? value.trim() : '') ?? [];
+  return hour && Number(hour) < 24 ? `${hour.padStart(2, '0')}:${minute}` : undefined;
+}
+
+/** Every day from `start` to `end` is in `days`. */
+function coversEveryDay(days: ReadonlySet<string>, start: string, end: string): boolean {
+  const last = dateAtUtcNoon(end);
+  const day = dateAtUtcNoon(start);
+  if (!day || !last || day > last) return false;
+  for (; day <= last; day.setUTCDate(day.getUTCDate() + 1)) {
+    if (!days.has(day.toISOString().slice(0, 10))) return false;
+  }
+  return true;
+}
+
+/**
+ * The dates an event page may mark up, following Google's Event guidelines:
+ * consecutive days are one Event with a start and an end, separate dates are one
+ * Event each. Repeated events without their real dates get none.
+ */
+export function eventMarkupDates(event: SiteEvent, todayIso: string): EventDates[] {
+  const { startDate, endDate, startTime, endTime } = event;
+  const days = new Set((Array.isArray(event.occurrenceDates) ? event.occurrenceDates : [])
+    .filter((day) => typeof day === 'string' && dateAtUtcNoon(day) !== null));
+  if (event.recurring !== true && days.size < 2) return [{ startDate, endDate, startTime, endTime }];
+
+  // The source gives one time, the one of the first date: it is not repeated on
+  // the others, and it is not the length of a run of days.
+  const singleDay = (day: string): EventDates => (day === startDate
+    ? { startDate: day, endDate: day, startTime, endTime }
+    : { startDate: day, endDate: day });
+  if (days.size === 0) {
+    return FIRST_DATE_SOURCES.has(event.sourceKey) && startDate >= todayIso ? [singleDay(startDate)] : [];
+  }
+  const lastDay = endDate || startDate;
+  if (coversEveryDay(days, startDate, lastDay)) {
+    return [startDate === lastDay ? singleDay(startDate) : { startDate, endDate: lastDay }];
+  }
+  return [...days].filter((day) => day >= todayIso).sort().slice(0, MAX_EVENT_OCCURRENCES).map(singleDay);
+}
+
+/**
+ * Event nodes of one detail page, ended or still to come. A node needs what
+ * Google requires (name, start, place with an address) and valid values in
+ * every optional field it carries; a missing optional field stays missing.
+ */
+export function eventDetailLd(
+  event: SiteEvent,
+  locale: Locale,
+  canonicalUrl: string,
+  todayIso: string,
+): Record<string, unknown>[] {
+  // Tickets of an ended event are no longer for sale, whatever the last crawl read.
+  const ended = (event.endDate || event.startDate) < todayIso;
+  const price = ended && event.price ? { ...event.price, availability: undefined } : event.price;
+  return eventMarkupDates(event, todayIso)
+    .map((dates) => eventLd(
+      { ...event, startTime: undefined, endTime: undefined, ...dates, price, recurring: false },
+      locale,
+      canonicalUrl,
+    ))
+    .filter((schema): schema is Record<string, unknown> => schema !== null
+      && validateEventStructuredData(schema, canonicalUrl, { allowUnknownAddressCountry: true }).length === 0);
+}
+
+/**
+ * `<lastmod>` day of a detail page: the last recorded change of the event, or the
+ * day a release changed its text or gave it back the Event markup. Google counts
+ * a change of the structured data as a significant update of the page.
+ */
+export function eventPageChangedAt(event: SiteEvent, hasNewText: boolean, todayIso: string): string | undefined {
+  const lostMarkup = event.recurring === true || (event.endDate || event.startDate) < EVENT_DETAIL_SCHEMA_CHANGED_AT;
+  return [
+    event.contentChangedAt,
+    hasNewText ? EVENT_DETAIL_TEXT_CHANGED_AT : undefined,
+    lostMarkup && eventDetailLd(event, 'it', BASE_URL, todayIso).length > 0 ? EVENT_DETAIL_SCHEMA_CHANGED_AT : undefined,
+  ].filter((day): day is string => /^\d{4}-\d{2}-\d{2}$/.test(day ?? '')).sort().at(-1);
+}
+
 /**
  * schema.org/Event object for one agenda entry.
  *
  * A validated rewrite is used only while its facts still agree with the
- * structured event record. Unknown location, price and organizer facts stay
- * absent. Markup is reserved for one specific occurrence; recurring listings
- * do not describe a single event page.
+ * structured event record. Unknown location, country, price and organizer facts
+ * stay absent, for ended events too. The object describes one specific
+ * occurrence: `eventDetailLd()` picks the dates of a repeated event.
  */
 export function eventLd(
   event: SiteEvent,
   locale: Locale,
   canonicalUrl?: string,
-  options: { e7Future?: boolean } = {},
 ): Record<string, unknown> | null {
-  const e7Future = options.e7Future === true;
   if (event.recurring === true) return null;
 
   // Real location only (#3508): nationwide sources (guidle, myswitzerland)
@@ -1987,9 +2100,7 @@ export function eventLd(
   // name for those sources) and addressRegion is omitted when unknown.
   const rawCantonCode = cleanRenderableEventText(event.canton).toUpperCase();
   const cantonCode = SWISS_CANTON_CODES.has(rawCantonCode) ? rawCantonCode : '';
-  const cantonName = e7Future
-    ? cantonCode ? getCantonLabel(cantonCode, locale as CantonLocale) : ''
-    : event.canton ? getCantonLabel(event.canton, locale as CantonLocale) : '';
+  const cantonName = cantonCode ? getCantonLabel(cantonCode, locale as CantonLocale) : '';
   const addressLocality = cleanRenderableEventText(event.address?.locality);
   const addressStreet = cleanRenderableEventText(event.address?.street);
   const addressPostalCode = cleanRenderableEventText(event.address?.postalCode);
@@ -1998,36 +2109,37 @@ export function eventLd(
   const placeName = cleanRenderableEventText(event.placeName);
   // A municipality is a valid representative location when the event has no
   // more specific venue. A canton or country is not a venue/locality.
-  const locality = addressLocality || comune || (e7Future ? placeName : '');
+  const locality = addressLocality || comune || placeName;
   const venueName = cleanRenderableEventText(event.venue) || locality;
   const title = localizedTitle(event, locale);
   const startDate = cleanRenderableEventText(event.startDate);
   const hasLocationAddress = Boolean(locality || addressStreet || addressPostalCode);
-  if (!title || (e7Future && (isNonPublicEventTitle(event.title) || isNonPublicEventTitle(title)))
+  if (!title || isNonPublicEventTitle(event.title) || isNonPublicEventTitle(title)
     || !/^\d{4}-\d{2}-\d{2}$/.test(startDate) || !venueName || !hasLocationAddress) return null;
 
-  const offset = zurichOffset(event.startDate);
-  const startIso = event.startTime ? `${event.startDate}T${event.startTime}:00${offset}` : event.startDate;
-  // The source model has no endTime. A date-only same-day end would compare
-  // as midnight before a known start time, so omit that optional end date
-  // rather than inventing an end instant. Archived markup keeps its old form.
-  const endIso = !e7Future || !event.startTime || event.endDate !== event.startDate
-    ? event.endDate
-    : undefined;
+  const startTime = clockTime(event.startTime);
+  const endTime = clockTime(event.endTime);
+  const endDay = event.endDate || startDate;
+  const startIso = startTime ? `${startDate}T${startTime}:00${zurichOffset(startDate, startTime)}` : startDate;
+  const timedEnd = startTime && endTime ? `${endDay}T${endTime}:00${zurichOffset(endDay, endTime)}` : undefined;
+  // Without an end time a date-only same-day end would compare as midnight,
+  // before a known start time: omit that optional end date rather than
+  // inventing an end instant.
+  const endIso = timedEnd && Date.parse(timedEnd) > Date.parse(startIso)
+    ? timedEnd
+    : !startTime || event.endDate !== event.startDate ? event.endDate : undefined;
   const cat = categoryLabel(event.category, locale);
   const when = humanDateRange(event.startDate, event.endDate, locale);
   const factualDescription = `${title} — ${cat} ${COPY[locale].at} ${venueName}${locality && venueName !== locality ? ` (${locality}${cantonName ? `, ${cantonName}` : ''})` : ''}, ${when}`
-    + `${event.startTime ? ` ${event.startTime}` : ''}.`;
+    + `${startTime ? ` ${startTime}` : ''}.`;
   const rewriteDescription = event.descriptionRewriteValidated === true
     ? localizedDescription(event, locale)?.trim()
     : undefined;
   const description = rewriteDescription && rewriteDescription.length >= 30
-    && (!e7Future || !isMinimalRewriteDescription(rewriteDescription))
+    && !isMinimalRewriteDescription(rewriteDescription)
     ? rewriteDescription
     : factualDescription;
-  const addressCountry = e7Future
-    ? cantonCode ? 'CH' : LIECHTENSTEIN_LOCALITIES.has(normalizeText(locality)) ? 'LI' : undefined
-    : 'CH';
+  const addressCountry = cantonCode ? 'CH' : LIECHTENSTEIN_LOCALITIES.has(normalizeText(locality)) ? 'LI' : undefined;
   const { sourceUrl, organizer, performer } = publicEventPeople(event, title, venueName);
   const eventImage = mirroredEventImageObject(event) ?? catalogImageObjectLd(event.category, locale);
   const confidentPrice = hasConfidentPrice(event.price);
@@ -2054,6 +2166,7 @@ export function eventLd(
     : undefined;
   const validFrom = normalizeSchemaOrgDateTime(event.price?.validFrom);
   const availability = normalizeSchemaOrgItemAvailability(event.price?.availability);
+  const offerUrl = event.price?.url || (/^https?:\/\//i.test(event.ticketUrl ?? '') ? event.ticketUrl : undefined);
   const offer = confidentPrice && hasValidCurrency
     ? {
       '@type': fromPrice ? 'AggregateOffer' : 'Offer',
@@ -2063,7 +2176,7 @@ export function eventLd(
       priceCurrency: currency,
       ...(availability ? { availability } : {}),
       ...(validFrom ? { validFrom } : {}),
-      ...(event.price?.url ? { url: event.price.url } : {}),
+      ...(offerUrl ? { url: offerUrl } : {}),
     }
     : undefined;
   return {
@@ -2082,9 +2195,7 @@ export function eventLd(
         ...(addressStreet ? { streetAddress: addressStreet } : {}),
         ...(addressPostalCode ? { postalCode: addressPostalCode } : {}),
         ...(locality ? { addressLocality: locality } : {}),
-        ...(addressRegion || (e7Future ? cantonCode : event.canton)
-          ? { addressRegion: addressRegion || (e7Future ? cantonCode : event.canton) }
-          : {}),
+        ...(addressRegion || cantonCode ? { addressRegion: addressRegion || cantonCode } : {}),
         ...(addressCountry ? { addressCountry } : {}),
       },
       ...(event.geo
@@ -4802,7 +4913,7 @@ export function renderEventDetailPage(params: {
   detailHref: DetailHref;
   /** Metadata-only token used when the capped event title collides. */
   metaTitleDisambiguator?: string;
-  /** Set for a permanent archive page; preserves the source dates/status in Event JSON-LD. */
+  /** Set for a permanent archive page; Event JSON-LD keeps the source dates and status. */
   isPast?: boolean;
   /**
    * Upcoming source test records outside the border cantons are noindex.
@@ -4890,6 +5001,11 @@ export function renderEventDetailPage(params: {
   // Non-allowlisted sources use the existing site-owned category placeholder.
   const heroImage = renderEventHero(event, locale, title, visibleCategory, when, displayComune, copy.generatedImageLabel);
   const inlineAdMarker = '<!-- EVENT_INLINE_AD -->';
+  const eventSchemas = eventDetailLd(event, locale, canonicalUrl, dateStamp);
+  // Markup may only state what the reader sees: separate dates are listed.
+  const upcomingDates = eventSchemas.length > 1
+    ? eventSchemas.map((schema) => humanDate(String(schema.startDate).slice(0, 10), locale)).join(' · ')
+    : '';
 
   const body = `${EVENTS_STYLE_BLOCK}<div class="ev-wrap3" data-events-page="event_detail" data-events-path="${esc(canonicalPath)}" data-events-lifecycle="${isPast ? 'past' : 'active'}">
     <nav class="ev-crumb" aria-label="Breadcrumb">
@@ -4924,6 +5040,7 @@ export function renderEventDetailPage(params: {
 
     <dl class="ev-dl">
       ${renderMetric(dc.whenLabel, `${esc(when)}${time}`)}
+      ${upcomingDates ? renderMetric(UPCOMING_DATES_LABEL[locale], upcomingDates) : ''}
       ${renderMetric(dc.whereLabel, esc(canton === 'TI' ? venue || displayComune : place || displayComune))}
       ${visibleCategory ? renderMetric(dc.catLabel, esc(visibleCategory)) : ''}
       ${renderMetric(dc.comuneLabel, esc(displayComune))}
@@ -4975,23 +5092,15 @@ export function renderEventDetailPage(params: {
 
   </div>`;
 
-  // Archives keep their existing complete-data gate. Upcoming details use
-  // Google's required-property validator; an unknown country stays absent.
-  const eventSchema = eventLd(event, locale, canonicalUrl, { e7Future: isPast !== true });
-  const hasCompleteEventSchema = eventSchema && (isPast
-    ? hasCompleteGoogleEventData(eventSchema)
-    : validateEventStructuredData(eventSchema, canonicalPath, { allowUnknownAddressCountry: true }).length === 0);
-  const eventLdScript = hasCompleteEventSchema
-    ? inlineScriptJson(eventSchema)
+  const eventLdScript = eventSchemas.length > 0
+    ? inlineScriptJson(eventSchemas.length === 1 ? eventSchemas[0] : eventSchemas)
     : '';
   // Image licensing metadata belongs to each page occurrence independently of
   // Event rich-result eligibility. Keep it as a standalone ImageObject when
-  // the Event node is suppressed, including records that lack a performer.
-  const imageSchema = hasCompleteEventSchema
+  // the Event node is suppressed.
+  const imageSchema = eventSchemas.length > 0
     ? null
-    : (eventSchema?.image as ImageObjectLd | undefined)
-      ?? mirroredEventImageObject(event)
-      ?? catalogImageObjectLd(event.category, locale);
+    : mirroredEventImageObject(event) ?? catalogImageObjectLd(event.category, locale);
   const imageLdScript = imageSchema
     ? inlineScriptJson({ '@context': 'https://schema.org', ...imageSchema })
     : '';
@@ -6038,12 +6147,7 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
         .join(', ');
       console.log(`\x1b[36m[events-seo]\x1b[0m pagine descrittive: ${factPageDescriptive}/${factPageTotal} (>=5 fatti); per fonte: ${factSourceCounts || 'nessuna'}`);
 
-      const factChangedAt = (event: SiteEvent): string | undefined => {
-        if (!factChangedEventIds.has(event.id)) return event.contentChangedAt;
-        return /^\d{4}-\d{2}-\d{2}$/.test(event.contentChangedAt ?? '') && event.contentChangedAt! > EVENT_DETAIL_TEXT_CHANGED_AT
-          ? event.contentChangedAt
-          : EVENT_DETAIL_TEXT_CHANGED_AT;
-      };
+      const pageChangedAt = (event: SiteEvent): string | undefined => eventPageChangedAt(event, factChangedEventIds.has(event.id), dateStamp);
       const pastEventsByCanton = new Map<string, SiteEvent[]>();
       const pastComuniByCanton = new Map<string, Set<string>>();
       for (const ev of pastEvents) {
@@ -6101,7 +6205,7 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
       const demandIndexable = (entry: EventDetailKey, isPast: boolean) =>
         (isPast || !testKeys.has(eventDetailKey(entry))) && gate(entry, isPast);
       const recordDetailSlug = (event: SiteEvent, canton: string, comune: string, slug: string) => {
-        const entry = { canton, comune, slug, imageUrl: event.imageUrl, contentChangedAt: factChangedAt(event) };
+        const entry = { canton, comune, slug, imageUrl: event.imageUrl, contentChangedAt: pageChangedAt(event) };
         detailSlugs.set(event.id, entry);
         if (!BORDER_EVENT_CANTONS.has(canton) && isSourceTestRecord(event.title)) {
           testKeys.add(eventDetailKey(entry));
@@ -6568,7 +6672,9 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
         return wordCount === undefined || wordCount >= MIN_INDEXABLE_WORDS;
       };
       const detailEntries = [...detailSlugs.values()].filter((entry) => demandIndexable(entry, false) && detailContentIndexable(entry));
-      const historicalSitemapEntries = historicalDetailEntries.filter((entry) => demandIndexable(entry, true) && detailContentIndexable(entry));
+      const historicalSitemapEntries = historicalDetailEntries
+        .filter((entry) => demandIndexable(entry, true) && detailContentIndexable(entry))
+        .map((entry) => ({ ...entry, event: { ...entry.event, contentChangedAt: pageChangedAt(entry.event) } }));
       console.log(`[events-seo] upcoming detail pages in sitemap: ${detailEntries.length}/${detailSlugs.size}; historical detail pages in archive sitemap: ${historicalSitemapEntries.length}/${historicalDetailEntries.length}`);
       const eventSitemaps = buildEventSitemaps(perCantonSitemap, detailEntries);
       // Low-yield family (9.8 % of its URLs ever get an impression, F8b).

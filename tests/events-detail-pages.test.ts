@@ -11,6 +11,7 @@ import path from 'node:path';
 import { loadEventsDataset, slugifyEvent, slugifyLegacyEvent, disambiguateEventSlug, EVENTS_INDEX_PATH, OTHER_EVENTS_COMUNE_KEY, UNRESOLVED_CANTON_KEY, RESERVED_EVENTS_SEGMENT_RE, EVENT_SLUG_MAX_LENGTH } from '../scripts/lib/events-utils.mjs';
 import {
   renderEventsIndexPage,
+  eventDetailLd,
   eventLd,
   cleanEventText,
   pathForEventDetail,
@@ -276,6 +277,134 @@ describe('eventLd canonical', () => {
   it('omits Event markup when there is no source-backed physical location', () => {
     const withoutLocation = { ...EVENT, venue: '  ', comune: '', canton: '' };
     expect(eventLd(withoutLocation as never, 'it')).toBeNull();
+  });
+});
+
+describe('eventDetailLd: the dates an event page marks up', () => {
+  const DAY = 86_400_000;
+  const today = new Date().toISOString().slice(0, 10);
+  const day = (offset: number) => new Date(Date.parse(`${today}T12:00:00Z`) + offset * DAY).toISOString().slice(0, 10);
+  const url = 'https://frontaliereticino.ch/eventi/ticino/lugano/x/';
+  const nodes = (over: object, todayIso = today) =>
+    eventDetailLd({ ...EVENT, startDate: day(7), endDate: day(7), ...over } as never, 'it', url, todayIso) as Record<string, any>[];
+
+  it('gives an ended event the same rule as one still to come', () => {
+    const ended = { startDate: day(-7), endDate: day(-7), performer: undefined };
+    const [schema, ...others] = nodes(ended);
+    expect(others).toEqual([]);
+    expect(schema.name).toBe(EVENT.title);
+    expect(String(schema.startDate)).toMatch(new RegExp(`^${day(-7)}T20:00:00\\+0[12]:00$`));
+    expect(schema.location.address).toMatchObject({ addressLocality: 'Lugano', addressRegion: 'TI', addressCountry: 'CH' });
+    for (const field of ['performer', 'organizer', 'offers', 'endDate']) expect(schema).not.toHaveProperty(field);
+    expect(validateEventStructuredData(schema, url)).toEqual([]);
+
+    // A missing required fact still takes the markup away.
+    expect(nodes({ ...ended, comune: '', placeName: '', venue: '' })).toEqual([]);
+    expect(nodes({ ...ended, comune: '', placeName: '' })).toEqual([]);
+    expect(nodes({ ...ended, title: ' ' })).toEqual([]);
+  });
+
+  it('does not bring back guessed people, countries, prices or ticket states on ended events', () => {
+    const [schema] = nodes({
+      startDate: day(-7), endDate: day(-7), canton: '', comune: 'Bregenz', venue: 'Festspielhaus',
+      performer: { '@type': 'Organization', name: 'Festspielhaus' },
+      organizer: { '@type': 'Organization', name: 'Tio.ch Agenda' },
+      price: { amount: 0, currency: 'CHF', isFree: false, availability: 'https://schema.org/InStock' },
+    });
+    for (const field of ['performer', 'organizer', 'offers', 'isAccessibleForFree']) expect(schema).not.toHaveProperty(field);
+    expect(schema.location.address).not.toHaveProperty('addressCountry');
+
+    const price = { amount: 25, currency: 'CHF', isFree: false, availability: 'https://schema.org/InStock',
+      priceSource: 'guidle', priceField: 'offers.price', url: 'https://tickets.example.test/x' };
+    const sold = (offset: number) => nodes({ sourceKey: 'guidle', startDate: day(offset), endDate: day(offset), price })[0].offers;
+    expect(sold(7)).toMatchObject({ price: 25, availability: 'https://schema.org/InStock' });
+    expect(sold(-7)).toMatchObject({ price: 25, url: price.url });
+    expect(sold(-7)).not.toHaveProperty('availability');
+  });
+
+  it('marks up separate dates one by one, only those to come, at most ten', () => {
+    const weekly = Array.from({ length: 16 }, (_, week) => day((week - 2) * 7));
+    const list = nodes({ recurring: true, startDate: weekly[0], endDate: weekly.at(-1), occurrenceDates: weekly });
+    expect(list.map((schema) => schema.startDate)).toEqual(weekly.slice(2, 12));
+    for (const schema of list) {
+      expect(schema.endDate).toBe(schema.startDate);
+      expect(schema.url).toBe(url);
+      expect(validateEventStructuredData(schema, url)).toEqual([]);
+    }
+    // The only known time is the one of the first date.
+    const upcoming = nodes({ recurring: true, startDate: day(7), endDate: day(21), endTime: '22:30', occurrenceDates: [day(7), day(21)] });
+    expect(upcoming).toHaveLength(2);
+    expect(upcoming[0].startDate).toContain(`${day(7)}T20:00:00`);
+    expect(upcoming[0].endDate).toContain(`${day(7)}T22:30:00`);
+    expect(upcoming[1]).toMatchObject({ startDate: day(21), endDate: day(21) });
+  });
+
+  it('describes a run of consecutive days as one Event, ended or not', () => {
+    const run = (from: number) => {
+      const days = [0, 1, 2, 3].map((offset) => day(from + offset));
+      return nodes({ recurring: true, startDate: days[0], endDate: days[3], occurrenceDates: days });
+    };
+    expect(run(-1)).toEqual([expect.objectContaining({ startDate: day(-1), endDate: day(2) })]);
+    expect(run(-9)).toEqual([expect.objectContaining({ startDate: day(-9), endDate: day(-6) })]);
+    // The listed days do not reach the declared end: they are not the whole run.
+    const partial = [day(1), day(2), day(3)];
+    expect(nodes({ recurring: true, startDate: day(1), endDate: day(30), occurrenceDates: partial })
+      .map((schema) => String(schema.startDate).slice(0, 10))).toEqual(partial);
+  });
+
+  it('without the real dates marks up only a first date known to be one, and still to come', () => {
+    const series = { recurring: true, startDate: day(7), endDate: day(60) };
+    for (const sourceKey of ['guidle', 'openagenda']) {
+      const [first, ...others] = nodes({ ...series, sourceKey });
+      expect(others).toEqual([]);
+      expect(first.startDate).toContain(`${day(7)}T20:00:00`);
+      expect(first).not.toHaveProperty('endDate');
+      expect(nodes({ ...series, sourceKey, startDate: day(-1) })).toEqual([]);
+    }
+    // Its start can be the opening of a window, not a day the event takes place.
+    expect(nodes({ ...series, sourceKey: 'myswitzerland' })).toEqual([]);
+    expect(nodes({ ...series, sourceKey: 'myswitzerland', occurrenceDates: ['presto', '2027-02-30'] })).toEqual([]);
+  });
+
+  it('ends at the stated time with the right offset, after midnight and on the night the clocks change', () => {
+    const range = (over: object) => { const [schema] = nodes(over, '2026-01-01'); return [schema.startDate, schema.endDate]; };
+    expect(range({ startDate: '2027-01-15', endDate: '2027-01-16', endTime: '01:30' }))
+      .toEqual(['2027-01-15T20:00:00+01:00', '2027-01-16T01:30:00+01:00']);
+    // Clocks move at 02:00 on 28 March 2027 and at 03:00 on 31 October 2027.
+    expect(range({ startDate: '2027-03-27', endDate: '2027-03-28', endTime: '01:30' })[1]).toBe('2027-03-28T01:30:00+01:00');
+    expect(range({ startDate: '2027-03-27', endDate: '2027-03-28', endTime: '04:00' })[1]).toBe('2027-03-28T04:00:00+02:00');
+    expect(range({ startDate: '2027-10-30', endDate: '2027-10-31', endTime: '01:30' })[1]).toBe('2027-10-31T01:30:00+02:00');
+    // No end time, or one that cannot be: the end stays unknown, never guessed.
+    expect(range({ startDate: '2027-01-15', endDate: '2027-01-15' })[1]).toBeUndefined();
+    expect(range({ startDate: '2027-01-15', endDate: '2027-01-15', endTime: '19:00' })[1]).toBeUndefined();
+    expect(range({ startDate: '2027-01-15', endDate: '2027-01-15', endTime: '25:00' })[1]).toBeUndefined();
+  });
+
+  it('uses the ticket page only as the address of a certain price', () => {
+    const ticketUrl = 'https://tickets.example.test/x';
+    const price = { amount: 25, currency: 'CHF', isFree: false, priceSource: 'guidle', priceField: 'offers.price' };
+    const offers = (over: object) => nodes({ sourceKey: 'guidle', ...over })[0].offers;
+    expect(offers({ ticketUrl })).toBeUndefined();
+    expect(offers({ ticketUrl, price: { amount: null, currency: 'CHF', isFree: false } })).toBeUndefined();
+    expect(offers({ ticketUrl, price })).toMatchObject({ price: 25, url: ticketUrl });
+    expect(offers({ ticketUrl, price: { ...price, url: 'https://source.example.test/y' } }).url).toBe('https://source.example.test/y');
+    expect(offers({ ticketUrl: 'javascript:alert(1)', price })).not.toHaveProperty('url');
+  });
+
+  it('shows on the page the separate dates it marks up', () => {
+    const occurrenceDates = [day(7), day(14), day(28)];
+    const event = { ...EVENT, recurring: true, startDate: day(7), endDate: day(28), occurrenceDates };
+    const render = (locale: 'it' | 'de', over = {}) => renderEventDetailPage({
+      locale, event: { ...event, ...over } as never, comune: 'Lugano', eventSlug: 'x', sameComuneEvents: [],
+      dateStamp: today, distDir: os.tmpdir(), detailHref: () => null,
+    }).html;
+    const block = [...render('it').matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+      .map((match) => JSON.parse(match[1]!)).find(Array.isArray) as Record<string, any>[];
+    expect(block.map((schema) => String(schema.startDate).slice(0, 10))).toEqual(occurrenceDates);
+    expect(block.every((schema) => schema['@type'] === 'Event' && schema['@context'] === 'https://schema.org')).toBe(true);
+    expect(render('it')).toContain('Prossime date');
+    expect(render('de')).toContain('Nächste Termine');
+    expect(render('it', { recurring: false, occurrenceDates: undefined })).not.toContain('Prossime date');
   });
 });
 
@@ -1242,7 +1371,7 @@ describe('renderEventDetailPage', () => {
     expect(guidlePage.html).toContain('/images/events/catalog/');
     expect(guidlePage.html).not.toContain('/images/events/guidle-abc.jpg');
   });
-  it('keeps historical detail pages indexable without incomplete past Event JSON-LD', () => {
+  it('keeps historical detail pages indexable with their true past Event JSON-LD', () => {
     const pastEvent = { ...EVENT, startDate: '2026-05-04', endDate: '2026-05-04' };
     const pastPage = renderEventDetailPage({
       locale: 'it',
@@ -1257,12 +1386,16 @@ describe('renderEventDetailPage', () => {
     });
     expect(pastPage.html).toContain('index, follow');
     expect(pastPage.html).not.toContain('noindex');
-    expect(pastPage.html).not.toContain('"@type":"Event"');
-    const eventSchema = eventLd(pastEvent as never, 'it') as Record<string, unknown>;
+    const schemas = [...pastPage.html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+      .map((match) => JSON.parse(match[1]!) as Record<string, any>);
+    const eventSchema = schemas.find((schema) => schema['@type'] === 'Event')!;
     expect(eventSchema.startDate).toBe('2026-05-04T20:00:00+02:00');
-    expect(eventSchema.endDate).toBe('2026-05-04');
-    expect(eventSchema.endDate).not.toBe(eventSchema.startDate);
+    // The source states no end time: a date-only end would read as midnight, before the start.
+    expect(eventSchema.endDate).toBeUndefined();
     expect(eventSchema.eventStatus).toBe('https://schema.org/EventScheduled');
+    // What the source does not say stays unsaid on an ended event too.
+    expect(eventSchema.organizer).toBeUndefined();
+    expect(eventSchema.offers).toBeUndefined();
     expect(pastPage.html).toContain('"@type":"BreadcrumbList"');
     expect(pastPage.html).toContain('data-events-lifecycle=past');
     expect(pastPage.html).toContain('<strong>Evento concluso.</strong>');
@@ -2839,6 +2972,17 @@ describe('event detail links and locality presentation', () => {
       performer: [{ '@type': 'Person', name: 'Urdorf' }, performer],
     }, { label: 'guidle' }, ['Zurich']);
     expect(result).toEqual({ address, comune: 'Urdorf', performer: [performer] });
+  });
+
+  it('does not take the agenda we read for the host of its events', () => {
+    const organized = (name: string, label: string) => withoutPlaceholderEventPeople({
+      organizer: { '@type': 'Organization', name },
+    }, { label }).organizer?.name;
+
+    expect(organized('Tio.ch Agenda', 'Tio.ch Agenda')).toBeUndefined();
+    expect(organized('Stadt Prova — Termine', 'Stadt Prova — Termine')).toBeUndefined();
+    // A festival that publishes its own programme is its host.
+    expect(organized('Festival di Prova', 'Festival di Prova — Settimane Musicali')).toBe('Festival di Prova');
   });
 
   it('shows a recovered locality and year without changing the route or map query', () => {

@@ -6,7 +6,7 @@
  */
 const CONTENT_FIELDS = [
   'title', 'titleByLocale', 'description', 'descriptionByLocale', 'startDate', 'endDate',
-  'startTime', 'venue', 'comune', 'canton', 'price',
+  'startTime', 'endTime', 'occurrenceDates', 'venue', 'comune', 'canton', 'price',
 ];
 
 export function stampContentChanges(events, previousEvents, todayIso = new Date().toISOString().slice(0, 10)) {
