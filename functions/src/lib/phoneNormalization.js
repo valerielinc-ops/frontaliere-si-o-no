@@ -163,7 +163,7 @@ export function countryCodeOfLabel(value) {
     const names = Object.values(country.labels).map(fold).filter((name) => name.length > 2);
     if (names.some(hasToken)) return country.code;
   }
-  const isoToken = raw.match(/(?:^|\(|\[)\s*([A-Z]{2})\s*(?:\)|\]|$)/)?.[1]
+  const isoToken = raw.match(/(?:^|\(|\[)\s*([A-Z]{2})(?:\s*(?:\)|\]|$)|\s*\(?\s*\+?\d{1,4}\s*\)?\s*$)/)?.[1]
     || (/^[a-z]{2}$/.test(text) ? text.toUpperCase() : '');
   if (isoToken && countryByCode.has(isoToken)) return isoToken;
   for (const country of ALL_PHONE_COUNTRIES) {

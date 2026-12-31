@@ -140,6 +140,8 @@ describe('digits-only phone formatting and validation error recovery', () => {
   });
 
   it('never false-matches substring ISO tokens like CH in French Guiana or Frankreich and plans companion optional phone prefix', () => {
+    expect(countryCodeOfLabel('CH (41)')).toBe('CH');
+    expect(countryCodeOfLabel('US (1)')).toBe('US');
     expect(countryCodeOfLabel('French Guiana (+594)')).toBe('');
     expect(countryCodeOfLabel('Französisch-Guayana (+594)')).toBe('');
     expect(countryCodeOfLabel('Frankreich (+33)')).toBe('FR');

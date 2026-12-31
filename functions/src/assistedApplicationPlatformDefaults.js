@@ -1430,9 +1430,18 @@ export function basePlatformFacts(nowMs = Date.now(), locale = 'it') {
 
 // ── Questions ───────────────────────────────────────────────────────────────
 
-const label = (question) => fold([...new Set([question?.applicationQuestion, question?.question, question?.label]
-  .map((value) => (typeof value === 'string' ? value.trim() : ''))
-  .filter(Boolean))].join(' '));
+const label = (question) => {
+  const seen = new Set();
+  const parts = [];
+  for (const raw of [question?.applicationQuestion, question?.question, question?.label]) {
+    const trimmed = typeof raw === 'string' ? raw.trim() : '';
+    const key = fold(trimmed);
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    parts.push(trimmed);
+  }
+  return fold(parts.join(' '));
+};
 function optionsOf(question) {
   const raw = question?.options?.length ? question.options : question?.applicationOptions || [];
   return raw.map((option) => (typeof option === 'string' ? option : option?.label ?? option?.value))

@@ -2768,7 +2768,7 @@ function isFieldlessJobDetailRoute(value) {
     return url.protocol === 'https:'
       && !url.username && !url.password
       && ((host === 'jobs.migros.ch' && MIGROS_JOB_DETAIL_PATH_RE.test(route.pathname))
-        || (/(?:^|\.)adecco\.(?:com|ch)$/i.test(host) && ADECCO_JOB_DETAIL_PATH_RE.test(route.pathname)));
+        || (/^(?:www\.)?adecco\.(?:com|ch)$/i.test(host) && ADECCO_JOB_DETAIL_PATH_RE.test(route.pathname)));
   } catch {
     return false;
   }
