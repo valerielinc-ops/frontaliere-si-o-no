@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ibsa-institut-biochimique",
-  "assembledAt": "2026-12-30T09:03:31.551Z",
-  "runId": "179862127129977021",
+  "assembledAt": "2026-12-31T09:02:42.047Z",
+  "runId": "179870767229978461",
   "jobs": [
     {
       "id": "company-uxcw7b",
@@ -107,8 +107,8 @@
       "employmentType": "FULL_TIME",
       "streetAddress": "Collina d'Oro",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-30T21:34:18.405Z",
-      "validThroughSource": "last-observed-window",
+      "validThrough": "2027-02-14T09:02:41.733Z",
+      "validThroughSource": "build-clock-fallback",
       "sourceIdentity": "url:https://career.ibsagroup.com/job/collina-d'oro-sr-drug-safety-specialist-&-deputy-qppv-ti-6926/1372926555"
     },
     {
