@@ -74,10 +74,10 @@ describe('ripristino respinto fino all\'ultimo tentativo', () => {
     }
     expect(step(ISSUE_STEP).env?.RESTORE_OUTCOME).toBe('${{ steps.restore.outcome }}');
     expect(step(RESTORE_STEP).run).not.toContain('--max-attempts');
-    // Anche coi tre passi lunghi al loro tetto restano almeno 10 minuti per
-    // preparazione e confronto: il job non scade prima di aprire la issue.
-    const caps = [steps[0], step(RESTORE_STEP), step(ISSUE_STEP)].map((capped) => capped['timeout-minutes'] ?? Infinity);
-    expect(caps.reduce((sum, cap) => sum + cap, 10)).toBeLessThanOrEqual(workflow.jobs.guard['timeout-minutes']);
+    // Ogni passo fino alla issue ha un tetto e la somma sta in quello del job:
+    // la issue parte anche se tutti gli altri arrivano al limite.
+    const caps = steps.slice(0, steps.indexOf(step(ISSUE_STEP)) + 1).map((capped) => capped['timeout-minutes'] ?? Infinity);
+    expect(caps.reduce((sum, cap) => sum + cap, 0)).toBeLessThan(workflow.jobs.guard['timeout-minutes']);
   });
 
   it('il testo distingue ripristinato e non ripristinato e nomina il push giusto', () => {
