@@ -4475,6 +4475,10 @@ jobs:
           # Per-tier effort from the tier step; `max` when the tier step did
           # not emit one, so a missing output never lowers the effort.
           reasoning_effort: ${{ steps.tier.outputs.effort || 'max' }}
+          # Il predefinito di 15 minuti non basta a effort `max`: la review della
+          # #24298 e' scaduta cinque volte senza verdetto (#24330). Resta sotto i
+          # 45 minuti dello step.
+          exec_timeout_minutes: '30'
           # Le PR fix-issue possono essere aperte da `claude[bot]`: senza whitelist
           # il lane Codex abortisce ("non-human actor"). Whitelist esplicita
           # (hardening #898): mai `*`. `claude[bot]` copre le PR fix-issue;

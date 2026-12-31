@@ -1294,6 +1294,37 @@ describe('watchdog Codex per caller', () => {
     }
   });
 
+  // #24330: il client taglia un flusso muto dopo 300 s e ricomincia da capo; a
+  // effort max il modello ragiona piu' a lungo e la review scadeva senza verdetto.
+  it('lascia al modello meta\' del watchdog in silenzio, fra 5 e 15 minuti', () => {
+    const script = codexActionStep('Run Codex primary (bounded capacity retry)').run!;
+    const start = script.indexOf('codex_exec_timeout_seconds=$((');
+    const end = script.indexOf('codex_exec_kill_grace_seconds=30', start);
+    const provider = script.split('\n').find((line) => line.trim().startsWith('codex_provider_config='))!;
+    const providerFor = (minutes: number) => spawnSync('/bin/bash', ['-c', [
+      'set -euo pipefail',
+      `codex_exec_timeout_minutes=${minutes}`,
+      script.slice(start, end),
+      provider,
+      'printf %s "$codex_provider_config"',
+    ].join('\n')], { encoding: 'utf8' }).stdout;
+    expect(providerFor(1)).toContain('stream_idle_timeout_ms=300000}');
+    expect(providerFor(15)).toContain('stream_idle_timeout_ms=450000}');
+    expect(providerFor(110)).toContain('stream_idle_timeout_ms=900000}');
+    expect(providerFor(30)).toBe('model_providers.openai-ci={name="OpenAI", requires_openai_auth=true, supports_websockets=true, stream_idle_timeout_ms=900000}');
+    const invocation = script.slice(script.indexOf('run_codex_once() {'), script.indexOf('codex_status=${PIPESTATUS[1]}'));
+    expect(invocation).toContain(`-c 'model_provider="openai-ci"'`);
+    expect(invocation).toContain('-c "$codex_provider_config"');
+  });
+
+  it('la review delle PR ha 30 minuti, sotto il tetto del suo step', () => {
+    const workflow = YAML.parse(readFileSync(resolve(import.meta.dirname, '../.github/workflows/tests.yml'), 'utf8')) as {
+      jobs: Record<string, { steps?: Array<{ id?: string; 'timeout-minutes'?: number; with?: Record<string, string> }> }>;
+    };
+    const review = Object.values(workflow.jobs).flatMap((job) => job.steps ?? []).find((step) => step.id === 'codex_review')!;
+    expect(review.with?.exec_timeout_minutes).toBe('30');
+    expect(Number(review.with?.exec_timeout_minutes)).toBeLessThan(review['timeout-minutes']!);
+  });
 });
 
 describe('retry Codex su capacità provider', () => {

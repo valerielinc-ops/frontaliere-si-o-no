@@ -43,7 +43,7 @@ inputs:
     required: false
     default: "max"
   exec_timeout_minutes:
-    description: "Internal watchdog for the Codex process, in whole minutes (1-300). Default 15 fits reviews; agentic fixers pass a larger value that stays below their step `timeout-minutes`."
+    description: "Internal watchdog for the Codex process, in whole minutes (1-300). Callers that need more than the default 15 (PR reviews, agentic fixers) pass a larger value that stays below their step `timeout-minutes`."
     required: false
     default: "15"
   command_timeout_seconds:
@@ -1345,8 +1345,8 @@ runs:
         # shorter provider-process cap so this action can stop the bridges,
         # restore git config, publish its outcome, and let the workflow's
         # retry path run instead of leaving the review step in progress until
-        # GitHub kills the whole step. Reviews keep the 15-minute default;
-        # agentic fixers raise it via `exec_timeout_minutes`.
+        # GitHub kills the whole step. PR reviews and agentic fixers raise the
+        # 15-minute default via `exec_timeout_minutes`.
         codex_exec_timeout_minutes="${CODEX_EXEC_TIMEOUT_MINUTES:-15}"
         case "$codex_exec_timeout_minutes" in
           ''|*[!0-9]*|0*) echo "::error::Unsupported exec_timeout_minutes '$codex_exec_timeout_minutes' (whole minutes 1-300)."; exit 1 ;;
@@ -1356,6 +1356,16 @@ runs:
           exit 1
         fi
         codex_exec_timeout_seconds=$((codex_exec_timeout_minutes * 60))
+        # The client drops a stream that stays silent for
+        # `stream_idle_timeout_ms` (300 s by default) and starts the reasoning
+        # over. At effort `max` the model can think longer than that: the review
+        # of #24298 reached the watchdog five times without a verdict, four of
+        # them after such cuts (#24330). Allow half of the watchdog, so a dead
+        # connection still leaves room for one retry; 15 minutes at most and
+        # never less than the default.
+        codex_stream_idle_ms=$((codex_exec_timeout_seconds * 500))
+        if [ "$codex_stream_idle_ms" -gt 900000 ]; then codex_stream_idle_ms=900000; fi
+        if [ "$codex_stream_idle_ms" -lt 300000 ]; then codex_stream_idle_ms=300000; fi
         codex_exec_kill_grace_seconds=30
         codex_timeout_bin=/usr/bin/timeout
         [ -x "$codex_timeout_bin" ] || {
@@ -1376,6 +1386,9 @@ runs:
         # complete before the auth grep below. With both tees as unwaited
         # process substitutions, a fast refresh-token rejection could be
         # grepped before it was flushed and skip the "Codex auth down" alert.
+        # Same OpenAI endpoint and login as the built-in provider, whose ID is
+        # reserved: its idle timeout cannot be changed in place.
+        codex_provider_config="model_providers.openai-ci={name=\"OpenAI\", requires_openai_auth=true, supports_websockets=true, stream_idle_timeout_ms=$codex_stream_idle_ms}"
         run_codex_once() {
           printf '%s' "$prompt" | env -i "${codex_env[@]}" "$codex_timeout_bin" \
             --signal=TERM \
@@ -1390,6 +1403,8 @@ runs:
             -c 'permissions.codex-fallback.network.enabled=false' \
             -c "permissions.codex-fallback.filesystem=$codex_filesystem" \
             -c "model_reasoning_effort=$codex_reasoning_effort" \
+            -c 'model_provider="openai-ci"' \
+            -c "$codex_provider_config" \
             -c shell_environment_policy.ignore_default_excludes=false \
             -c "shell_environment_policy.include_only=$codex_env_patterns" \
             --output-last-message "$CODEX_OUTPUT" \
