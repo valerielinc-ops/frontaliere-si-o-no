@@ -2074,6 +2074,30 @@ export function eventDetailLd(
     });
 }
 
+/** Bytes later build steps add to every page (CDN rewrite: 651), rounded up. */
+const LATER_BUILD_BYTES = 1024;
+
+/**
+ * The page with as many of its separate dates marked up as its text can carry:
+ * the site keeps visible text above a tenth of the HTML (`audit:text-html-ratio`),
+ * and a short page with ten Event nodes falls below. The last dates go first; the
+ * reader still sees them all in the list.
+ */
+function withDatesTheTextCarries(html: string, schemas: Record<string, unknown>[], script: string): string {
+  if (schemas.length < 2) return html;
+  const text = html
+    .replace(/<!--[\s\S]*?-->|<(script|style|noscript|template|svg)\b[\s\S]*?<\/\1>|<[^>]+>|&[#\w]+;/gi, ' ')
+    .replace(/\s+/g, ' ');
+  const room = Buffer.byteLength(text) * 10 - LATER_BUILD_BYTES - (Buffer.byteLength(html) - Buffer.byteLength(script));
+  let kept = schemas.length;
+  let fitting = script;
+  while (kept > 1 && Buffer.byteLength(fitting) >= room) {
+    kept -= 1;
+    fitting = inlineScriptJson(kept === 1 ? schemas[0] : schemas.slice(0, kept));
+  }
+  return kept === schemas.length ? html : html.replace(script, () => fitting);
+}
+
 /**
  * `<lastmod>` day of the page of an event still to come: its last recorded change,
  * or the day a release changed its text or gave it back the Event markup. Ended
@@ -5151,7 +5175,7 @@ export function renderEventDetailPage(params: {
     : '';
   const bodyWithAds = body.replace(inlineAdMarker, inlineAd);
   const bodyHtml = `${bodyWithAds}${endOfContentMultiplexHtml({ indexable, contentHtml: bodyWithAds })}`;
-  const html = buildSeoPageHtml({
+  const html = withDatesTheTextCarries(buildSeoPageHtml({
     includeTwitterCard: true,
     locale,
     title: dc.metaTitle(title, routeLabel, dateToken, metaTitleDisambiguator),
@@ -5181,7 +5205,7 @@ export function renderEventDetailPage(params: {
     ],
     hubChrome: { hubKey: 'vita', activeSubTab: 'places' },
     distDir,
-  });
+  }), eventSchemas, eventLdScript);
   const declaredHtml = indexable && demandIndexable
     ? html
     : html.replace('</head>', ` ${EVENT_DETAIL_NOINDEX_TARGET_MARKER}\n </head>`);

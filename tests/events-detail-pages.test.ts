@@ -51,6 +51,7 @@ import { AD_SLOTS } from '../services/adsenseSlots';
 import { withoutPlaceholderEventPeople } from '../scripts/lib/event-metadata.mjs';
 import { buildMinimalRewriteDescriptions, isMinimalRewriteDescription } from '../scripts/lib/event-description-fallback.mjs';
 import { validateEventStructuredData } from '../scripts/lib/event-structured-data-validation.mjs';
+import { extractVisibleText } from '../scripts/audit-text-html-ratio.mjs';
 import { attachPlaceNames, retainPublishedPastEvents } from '../scripts/assemble-events-dataset.mjs';
 import { EVENT_ARCHIVE_NOINDEX_TARGET_MARKER } from '../build-plugins/shared/eventArchiveNoindexTargetMarker.mjs';
 import { EVENT_DETAIL_NOINDEX_TARGET_MARKER } from '../build-plugins/shared/eventDetailNoindexTargetMarker.mjs';
@@ -414,6 +415,36 @@ describe('eventDetailLd: the dates an event page marks up', () => {
     expect(render('it')).toContain('Prossime date');
     expect(render('de')).toContain('Nächste Termine');
     expect(render('it', { recurring: false, occurrenceDates: undefined })).not.toContain('Prossime date');
+  });
+
+  it('marks up only as many dates as the text of the page can carry, and lists them all', () => {
+    const occurrenceDates = Array.from({ length: 10 }, (_, week) => day(7 + week * 7));
+    const event = { ...EVENT, recurring: true, startDate: occurrenceDates[0], endDate: occurrenceDates[9], occurrenceDates };
+    const neighbours = Array.from({ length: 11 }, (_, index) => ({
+      ...EVENT, id: `tio-agenda:n${index}`, title: `Visita guidata numero ${index} nel centro storico`, startDate: day(3 + index), endDate: day(3 + index),
+    }));
+    const render = (sameComuneEvents: object[]) => renderEventDetailPage({
+      locale: 'it', event: event as never, comune: 'Lugano', eventSlug: 'x', sameComuneEvents: sameComuneEvents as never,
+      dateStamp: today, distDir: os.tmpdir(), detailHref: () => '/eventi/ticino/lugano/y/',
+    }).html;
+    const marked = (html: string) => [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+      .flatMap((match) => JSON.parse(match[1]!)).filter((schema) => schema['@type'] === 'Event')
+      .map((schema) => String(schema.startDate).slice(0, 10));
+    const share = (html: string) => Buffer.byteLength(extractVisibleText(html)) / Buffer.byteLength(html);
+
+    const alone = render([]);
+    const dates = marked(alone);
+    expect(dates.length).toBeGreaterThan(0);
+    expect(dates.length).toBeLessThan(10);
+    // The first ones stay, in order.
+    expect(dates).toEqual(occurrenceDates.slice(0, dates.length));
+    expect(share(alone)).toBeGreaterThan(0.1);
+    const list = (html: string) => html.match(/Prossime date[\s\S]*?<\/dd>/)?.[0].split(' · ').length;
+    expect(list(alone)).toBe(10);
+
+    const full = render(neighbours);
+    expect(marked(full).length).toBeGreaterThan(dates.length);
+    expect(share(full)).toBeGreaterThan(0.1);
   });
 });
 
