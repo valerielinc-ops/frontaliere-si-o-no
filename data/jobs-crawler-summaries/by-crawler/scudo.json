@@ -1,7 +1,7 @@
 {
   "key": "scudo",
   "label": "SCuDo – Servizio cure a domicilio del Luganese",
-  "generatedAt": "2026-12-31T09:12:58.757Z",
+  "generatedAt": "2026-12-31T21:13:36.579Z",
   "total": 4,
   "discovered": 4,
   "parsed": 4,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 4,
-  "durationMs": 16595,
-  "avgDurationMs": 16595,
+  "durationMs": 10533,
+  "avgDurationMs": 10533,
   "durationHistory": [
-    16595
+    10533
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -36,7 +36,7 @@
       "companyDomain": "scudo.ch",
       "source": "SCuDo – Servizio cure a domicilio del Luganese (scudo.ch)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-31T09:12:49.461Z",
+      "crawledAt": "2026-12-31T21:13:31.995Z",
       "title": "Operatori Assistenti di Cura Socio Sanitari ACSS",
       "url": "https://www.scudo.ch/lavora-con-noi/operatori-assistenti-di-cura-socio-sanitari-acss/",
       "applyUrl": "https://www.scudo.ch/lavora-con-noi/concorso/",
@@ -67,7 +67,7 @@
       "salaryMax": 87500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-30T09:12:49.461Z",
+      "validThrough": "2027-03-29T21:13:31.995Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -87,7 +87,7 @@
       "companyDomain": "scudo.ch",
       "source": "SCuDo – Servizio cure a domicilio del Luganese (scudo.ch)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-31T09:12:47.991Z",
+      "crawledAt": "2026-12-31T21:13:30.483Z",
       "title": "Operatori Socio Sanitari OSS",
       "needsRetranslation": false,
       "url": "https://www.scudo.ch/lavora-con-noi/operatori-socio-sanitari-oss/",
@@ -119,7 +119,7 @@
       "salaryMax": 87500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-30T09:12:47.991Z",
+      "validThrough": "2027-03-29T21:13:30.483Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -139,7 +139,7 @@
       "companyDomain": "scudo.ch",
       "source": "SCuDo – Servizio cure a domicilio del Luganese (scudo.ch)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-31T09:12:46.570Z",
+      "crawledAt": "2026-12-31T21:13:28.986Z",
       "title": "Infermieri e infermiere con specializzazioni DAS e MAS",
       "needsRetranslation": true,
       "url": "https://www.scudo.ch/lavora-con-noi/infermieri-e-infermiere-con-specializzazioni-das-e-mas/",
@@ -171,7 +171,7 @@
       "salaryMax": 87500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-30T09:12:46.570Z",
+      "validThrough": "2027-03-29T21:13:28.986Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -191,7 +191,7 @@
       "companyDomain": "scudo.ch",
       "source": "SCuDo – Servizio cure a domicilio del Luganese (scudo.ch)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-31T09:12:45.135Z",
+      "crawledAt": "2026-12-31T21:13:27.595Z",
       "title": "Infermieri formazione base SSSCI o SUPSI",
       "needsRetranslation": false,
       "url": "https://www.scudo.ch/lavora-con-noi/infermieri-formazione-base-sssci-o-supsi/",
@@ -223,7 +223,7 @@
       "salaryMax": 87500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-30T09:12:45.135Z",
+      "validThrough": "2027-03-29T21:13:27.595Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -234,5 +234,5 @@
       }
     }
   ],
-  "codeCommit": "0e734bbb5a0bb3bfd9627494add10e918a18c990"
+  "codeCommit": "c0ae3b4eeb00e8f613302afb9d80430bb4c679af"
 }

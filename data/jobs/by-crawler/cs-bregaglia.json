@@ -1,7 +1,7 @@
 {
   "crawlerKey": "cs-bregaglia",
-  "assembledAt": "2026-12-30T21:10:03.956Z",
-  "runId": "179866446929977741",
+  "assembledAt": "2026-12-31T21:11:05.469Z",
+  "runId": "179875087229979181",
   "jobs": [
     {
       "id": "cs-bregaglia-98393ca40498",
@@ -35,7 +35,7 @@
       "url": "https://www.csbregaglia.ch/it/centro-sanitario/offerte-di-lavoro/419-offerta-di-lavoro-medico-di-medicina-generale-o-internista",
       "source": "CS Bregaglia Dedicated Parser (Joomla RSS feed)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-30T21:09:59.946Z",
+      "crawledAt": "2026-12-31T21:11:01.237Z",
       "addressLocality": "Promontogno",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -81,7 +81,7 @@
       },
       "streetAddress": "Flin 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-29T21:09:59.946Z",
+      "validThrough": "2027-01-30T21:11:01.237Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -116,7 +116,7 @@
       "url": "https://www.csbregaglia.ch/it/centro-sanitario/offerte-di-lavoro/481-medico-specialista-in-urologia",
       "source": "CS Bregaglia Dedicated Parser (Joomla RSS feed)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-30T21:09:59.814Z",
+      "crawledAt": "2026-12-31T21:11:01.080Z",
       "addressLocality": "Promontogno",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -201,7 +201,7 @@
       },
       "streetAddress": "Flin 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T21:09:59.814Z",
+      "validThrough": "2027-03-03T21:11:01.080Z",
       "validThroughSource": "last-observed-window"
     }
   ]

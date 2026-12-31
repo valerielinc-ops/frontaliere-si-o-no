@@ -1,7 +1,7 @@
 {
   "crawlerKey": "scudo",
-  "assembledAt": "2026-12-30T21:12:52.191Z",
-  "runId": "179866446929977741",
+  "assembledAt": "2026-12-31T21:13:36.351Z",
+  "runId": "179875087229979181",
   "jobs": [
     {
       "id": "scudo-operatori-assistenti-di-cura-socio-sanitari-acss",
@@ -19,7 +19,7 @@
       "companyDomain": "scudo.ch",
       "source": "SCuDo – Servizio cure a domicilio del Luganese (scudo.ch)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-30T21:12:47.415Z",
+      "crawledAt": "2026-12-31T21:13:31.995Z",
       "title": "Operatori Assistenti di Cura Socio Sanitari ACSS",
       "titleByLocale": {
         "it": "Operatori Assistenti di Cura Socio Sanitari ACSS",
@@ -89,7 +89,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-29T21:12:47.415Z",
+      "validThrough": "2027-03-29T21:13:31.995Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -108,7 +108,7 @@
       "companyDomain": "scudo.ch",
       "source": "SCuDo – Servizio cure a domicilio del Luganese (scudo.ch)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-30T21:12:45.916Z",
+      "crawledAt": "2026-12-31T21:13:30.483Z",
       "title": "Operatori Socio Sanitari OSS",
       "titleByLocale": {
         "it": "Operatori Socio Sanitari OSS",
@@ -179,7 +179,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-29T21:12:45.916Z",
+      "validThrough": "2027-03-29T21:13:30.483Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -198,7 +198,7 @@
       "companyDomain": "scudo.ch",
       "source": "SCuDo – Servizio cure a domicilio del Luganese (scudo.ch)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-30T21:12:44.400Z",
+      "crawledAt": "2026-12-31T21:13:28.986Z",
       "title": "Infermieri e infermiere con specializzazioni DAS e MAS",
       "titleByLocale": {
         "it": "Infermieri e infermiere con specializzazioni DAS e MAS",
@@ -237,6 +237,9 @@
       "requirements": [],
       "requirementsByLocale": {},
       "locationOrigin": "ad",
+      "previousSlugs": [
+        "infermieri-e-infermiere-con-specializzazioni-das-e-mas-scudo-viganello-2544f566"
+      ],
       "previousSlugsByLocale": {
         "en": [
           "infermieri-e-infermiere-con-specializzazioni-das-e-mas-scudo-viganello-2544f566"
@@ -248,9 +251,6 @@
           "infermieri-e-infermiere-con-specializzazioni-das-e-mas-scudo-viganello-2544f566"
         ]
       },
-      "previousSlugs": [
-        "infermieri-e-infermiere-con-specializzazioni-das-e-mas-scudo-viganello-2544f566"
-      ],
       "firstSeenAt": "2026-12-29T09:12:49.358Z",
       "classifierHints": {
         "crossBorder": "unfit"
@@ -269,7 +269,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-29T21:12:44.400Z",
+      "validThrough": "2027-03-29T21:13:28.986Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -288,7 +288,7 @@
       "companyDomain": "scudo.ch",
       "source": "SCuDo – Servizio cure a domicilio del Luganese (scudo.ch)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-30T21:12:43.028Z",
+      "crawledAt": "2026-12-31T21:13:27.595Z",
       "title": "Infermieri formazione base SSSCI o SUPSI",
       "titleByLocale": {
         "it": "Infermieri formazione base SSSCI o SUPSI",
@@ -359,7 +359,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-29T21:12:43.028Z",
+      "validThrough": "2027-03-29T21:13:27.595Z",
       "validThroughSource": "last-observed-window"
     }
   ]
