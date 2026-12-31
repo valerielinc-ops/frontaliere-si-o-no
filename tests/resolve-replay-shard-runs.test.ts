@@ -59,7 +59,9 @@ const itArtifacts = (rid: string) => [
   `sitemaps-${rid}`,
   `sitemap-page-manifest-it-${rid}`,
   `section-page-manifest-it-${rid}`,
-  ...Array.from({ length: 6 }, (_, index) => `shard-batch-${index + 1}-dist-it-${rid}`),
+  ...Array.from({ length: 6 }, (_, index) => index === 3
+    ? `shard-batch-${index + 1}-dist-it-${rid}-retry-2`
+    : `shard-batch-${index + 1}-dist-it-${rid}`),
 ];
 
 describe('resolve-replay-shard-runs.sh', () => {
@@ -116,6 +118,8 @@ describe('local dist revalidation artifact handoff', () => {
   it('uses the selected publisher run for IT section batches while retaining source-run fallback', () => {
     expect(SECTION_REHYDRATE).toContain('artifact_run_id="$(rehydrate_artifact_run_id "$loc")"');
     expect(SECTION_REHYDRATE).toContain('shard-batch-$batch-dist-$loc-$artifact_run_id');
+    expect(SECTION_REHYDRATE).toContain('retry_attempt="$(timeout 30 gh api');
+    expect(SECTION_REHYDRATE).toContain('candidate_names=("$retry_name" "$name")');
     expect(REHYDRATE_PROVENANCE).toContain('"${!var:-${SHARD_ARTIFACT_RUN_ID:-$DEPLOY_RUN_ID}}"');
   });
 

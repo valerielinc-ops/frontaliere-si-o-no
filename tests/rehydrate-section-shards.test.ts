@@ -153,7 +153,7 @@ describe('rehydrate-section-shards.sh — structural invariants (issue #4881 def
     // The old 180-second attempt budget is split, not grown — 30 s to resolve
     // plus 150 s to download — so the losers' 390-second wait still covers
     // both attempts and the backoff.
-    const resolveIdx = script.indexOf('gh api "repos/$repo/actions/runs/$artifact_run_id/artifacts?name=$name&per_page=100"');
+    const resolveIdx = script.indexOf('gh api "repos/$repo/actions/runs/$artifact_run_id/artifacts?name=$candidate&per_page=100"');
     const downloadIdx = script.indexOf('"repos/$repo/actions/artifacts/$id/zip"');
     const cloneIdx = script.indexOf('git clone --depth 1 --single-branch --branch main');
     expect(resolveIdx).toBeGreaterThan(-1);
@@ -346,6 +346,7 @@ describe('rehydrate-section-shards.sh — batch artifacts are streamed from thei
     corrupt: string[] = [],
     artifactRunId = '42',
     prepareArtifacts = true,
+    retryArtifact = false,
   ): Fixture {
     const root = mkdtempSync(join(tmpdir(), 'rehydrate-zip-'));
     const lib = join(root, 'scripts', 'lib');
@@ -399,7 +400,8 @@ describe('rehydrate-section-shards.sh — batch artifacts are streamed from thei
           buf[at] ^= 0x20;
           writeFileSync(zip, buf);
         }
-        ids[`shard-batch-${batch}-dist-it-${artifactRunId}`] = id;
+        const base = `shard-batch-${batch}-dist-it-${artifactRunId}`;
+        ids[retryArtifact ? `${base}-retry-2` : base] = id;
       }
     }
 
@@ -418,6 +420,7 @@ describe('rehydrate-section-shards.sh — batch artifacts are streamed from thei
       '    name=$(sed -E "s/.*artifacts[?]name=([^&]+)&.*/\\1/" <<< "$*")',
       `    case "$name" in ${Object.entries(ids).map(([n, id]) => `${n}) echo ${id} ;;`).join(' ')} *) : ;; esac`,
       '    exit 0 ;;',
+      '  *"/actions/runs/"*) echo 2; exit 0 ;;',
       '  *"/actions/artifacts/"*"/zip"*)',
       '    id=$(sed -E "s#.*/actions/artifacts/([0-9]+)/zip.*#\\1#" <<< "$*")',
       `    exec cat ${JSON.stringify(zips)}/"$id".zip ;;`,
@@ -525,6 +528,17 @@ describe('rehydrate-section-shards.sh — batch artifacts are streamed from thei
       expect(status, output).toBe(0);
       expect(readFileSync(fx.ghLog, 'utf8')).toContain('artifacts?name=shard-batch-1-dist-it-84');
       expect(readFileSync(fx.ghLog, 'utf8')).not.toContain('artifacts?name=shard-batch-1-dist-it-42');
+    } finally {
+      rmSync(fx.root, { recursive: true, force: true });
+    }
+  });
+
+  it('downloads the attempt-scoped retry batch artifact when it is the successful upload', () => {
+    const fx = buildFixture({ s1: 1 }, [], [], '84', true, true);
+    try {
+      const { status, output } = run(fx, ['s1'], '84');
+      expect(status, output).toBe(0);
+      expect(readFileSync(fx.ghLog, 'utf8')).toContain('artifacts?name=shard-batch-1-dist-it-84-retry-2');
     } finally {
       rmSync(fx.root, { recursive: true, force: true });
     }

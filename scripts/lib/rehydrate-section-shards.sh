@@ -98,7 +98,8 @@ ensure_batch_downloaded() {
   artifact_run_id="$(rehydrate_artifact_run_id "$loc")"
   local name="shard-batch-$batch-dist-$loc-$artifact_run_id"
   local repo="${GH_REPO:-${GITHUB_REPOSITORY:-}}"
-  local id members
+  local id members retry_attempt retry_name candidate
+  local -a candidate_names=("$name")
   # 150 s fits the publish run, where the batch zips are fresh and the runner
   # is next to the artifact store; a ticino-sized IT batch (~10 GB) read by a
   # later replay took longer and fell back to a clone of TODAY's shard
@@ -110,27 +111,41 @@ ensure_batch_downloaded() {
   fi
   if (set -C; : > "$lock") 2>/dev/null; then
     local batch_download_ok=1
+    if [ -n "$repo" ]; then
+      retry_attempt="$(timeout 30 gh api "repos/$repo/actions/runs/$artifact_run_id" --jq '.run_attempt // empty' 2>/dev/null || true)"
+      case "$retry_attempt" in
+        ''|*[!0-9]*|0) retry_attempt='' ;;
+      esac
+      if [ -n "$retry_attempt" ]; then
+        retry_name="$name-retry-$retry_attempt"
+        candidate_names=("$retry_name" "$name")
+      fi
+    fi
     for attempt in 1 2; do
       rm -rf "$dl"; mkdir -p "$dl"
       # `.expired==false`: an expired artifact stays LISTED for a while and
       # would only fail later, on the zip, as a 410 (#7392).
-      id=""
-      if [ -n "$repo" ]; then
-        id="$(timeout 30 gh api "repos/$repo/actions/runs/$artifact_run_id/artifacts?name=$name&per_page=100" \
-                --jq '[.artifacts[] | select(.expired == false)] | sort_by(.created_at) | reverse | .[0].id // empty' 2>/dev/null)"
-      fi
-      # The listing goes through a variable, not `unzip -Z1 | grep -q`: under
-      # pipefail an early-exiting grep can SIGPIPE the lister and fail a good
-      # zip (#9361). `unzip -Z1` reads the central directory, so a truncated
-      # download fails here and takes the retry.
-      if [ -n "$id" ] \
-          && timeout "$zip_timeout" gh api -H "Accept: application/vnd.github+json" \
-               "repos/$repo/actions/artifacts/$id/zip" > "$dl/$BATCH_ZIP" 2>/dev/null \
-          && members="$(unzip -Z1 "$dl/$BATCH_ZIP" 2>/dev/null)" \
-          && grep -q -- "-dist-$loc\.tar$" <<< "$members"; then
-        batch_download_ok=0
-        break
-      fi
+      for candidate in "${candidate_names[@]}"; do
+        id=""
+        if [ -n "$repo" ]; then
+          id="$(timeout 30 gh api "repos/$repo/actions/runs/$artifact_run_id/artifacts?name=$candidate&per_page=100" \
+                  --jq '[.artifacts[] | select(.expired == false)] | sort_by(.created_at) | reverse | .[0].id // empty' 2>/dev/null)"
+        fi
+        # The listing goes through a variable, not `unzip -Z1 | grep -q`: under
+        # pipefail an early-exiting grep can SIGPIPE the lister and fail a good
+        # zip (#9361). `unzip -Z1` reads the central directory, so a truncated
+        # download fails here and takes the retry.
+        rm -f "$dl/$BATCH_ZIP"
+        if [ -n "$id" ] \
+            && timeout "$zip_timeout" gh api -H "Accept: application/vnd.github+json" \
+                 "repos/$repo/actions/artifacts/$id/zip" > "$dl/$BATCH_ZIP" 2>/dev/null \
+            && members="$(unzip -Z1 "$dl/$BATCH_ZIP" 2>/dev/null)" \
+            && grep -q -- "-dist-$loc\.tar$" <<< "$members"; then
+          batch_download_ok=0
+          break
+        fi
+      done
+      [ "$batch_download_ok" -eq 0 ] && break
       if [ "$attempt" -eq 1 ]; then
         echo "[rehydrate] section batch $batch $loc artifact download attempt 1 failed/stalled — retrying"
         sleep 5

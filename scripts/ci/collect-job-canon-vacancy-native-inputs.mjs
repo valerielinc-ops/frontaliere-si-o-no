@@ -182,8 +182,11 @@ async function main(env) {
           && row.sourcePathLayout === custody.receipt.layout && Array.isArray(row.pages)
           && JSON.stringify(row.pages.map(key).sort()) === JSON.stringify(witness.evidence.map(key).sort()),
         'Final native vacancy section disagrees with selected Git/TAR evidence');
-        const batchName = `shard-batch-${row.artifactBatch}-dist-${locale}-${publisher.publisherRunId}`;
-        requireThat(row.batchArtifactName === batchName, 'Wrong final native vacancy batch name');
+        const baseBatchName = `shard-batch-${row.artifactBatch}-dist-${locale}-${publisher.publisherRunId}`;
+        const batchName = row.batchArtifactName;
+        requireThat(batchName === baseBatchName || (typeof batchName === 'string'
+          && batchName.startsWith(baseBatchName + '-retry-')
+          && decimal.test(batchName.slice((baseBatchName + '-retry-').length))), 'Wrong final native vacancy batch name');
         const batch = findArtifact(batchName, false);
         const batchUpload = `Upload shard batch ${row.artifactBatch} dist for post-deploy validation`;
         stepUploadTime(job, batch, batchUpload);

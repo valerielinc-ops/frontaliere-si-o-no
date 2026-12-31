@@ -65,9 +65,12 @@ export function projectFinalNativeVacancyManifest({
     requireThat(matches.length === 1, 'Selected section absent or duplicated in final stock manifest');
     const [shard] = matches;
     const { artifactName, artifactDigest, artifactBatch, ...original } = shard;
-    const name = 'shard-batch-' + artifactBatch + '-dist-' + locale + '-' + plan.publisherRunId;
+    const baseName = 'shard-batch-' + artifactBatch + '-dist-' + locale + '-' + plan.publisherRunId;
+    const name = shard.artifactName;
     requireThat(Number.isInteger(artifactBatch) && artifactBatch >= 1 && artifactBatch <= 6
-      && artifactName === name && typeof artifactDigest === 'string' && sha.test(artifactDigest),
+      && (name === baseName || (typeof name === 'string' && name.startsWith(baseName + '-retry-')
+        && /^[1-9][0-9]*$/.test(name.slice((baseName + '-retry-').length)))
+      && typeof artifactDigest === 'string' && sha.test(artifactDigest),
     'Selected section has no exact native validation batch');
     const artifactRefs = finalManifest.artifactRefs.filter(ref => ref.name === name);
     const native = nativeBatches.get(artifactBatch);

@@ -494,6 +494,10 @@ describe('publisher integrity gate and asynchronous historical audits', () => {
     expect(selector).toContain('publisher_complete=true');
     expect(selector).toContain('source_it_complete=true');
     expect(selector).toContain('publisher_it_complete=true');
+    expect(selector).toContain('has_batch_name "$publisher_names" "shard-batch-$batch-dist-$locale-$publisher_id" || publisher_complete=false');
+    expect(selector).toContain('has_batch_name "$source_names" "shard-batch-$batch-dist-it-$source_id" || source_it_complete=false');
+    expect(selector).toContain('has_batch_name "$publisher_names" "shard-batch-$batch-dist-it-$publisher_id" || publisher_it_complete=false');
+    expect(selector).toContain('grep -Eq "^${2}-retry-[1-9][0-9]*$"');
     expect(selector).toContain('has_name "$source_names" "$name" || source_it_complete=false');
     expect(selector).toContain('has_name "$publisher_names" "$name" || publisher_it_complete=false');
     expect(selector).toContain('it_shard_artifact_run_id');

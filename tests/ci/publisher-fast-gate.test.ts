@@ -672,6 +672,7 @@ describe('publisher fast provenance gate', () => {
       baseArtifactName: 'github-pages',
       baseArtifactDigest: `sha256:${'0'.repeat(64)}`,
       sectionArtifactDigests: { [String(sectionBatch('ticino'))]: 'b'.repeat(64) },
+      sectionArtifactNames: { [String(sectionBatch('ticino'))]: `shard-batch-5-dist-it-${PUBLISHER_RUN_ID}-retry-3` },
       requiredSections: ['ticino'],
       manifestArtifactName: `sitemap-page-manifest-it-${PUBLISHER_RUN_ID}`,
       sitemapArtifactName: `sitemaps-${PUBLISHER_RUN_ID}`,
@@ -680,6 +681,12 @@ describe('publisher fast provenance gate', () => {
     expect(bound.artifactRefs.filter((ref: { purpose: string }) => ref.purpose === 'sitemaps')).toEqual([
       { runId: PUBLISHER_RUN_ID, name: `sitemaps-${PUBLISHER_RUN_ID}`, digest: '9'.repeat(64), purpose: 'sitemaps' },
     ]);
+    expect(bound.artifactRefs).toContainEqual({
+      runId: PUBLISHER_RUN_ID,
+      name: `shard-batch-5-dist-it-${PUBLISHER_RUN_ID}-retry-3`,
+      digest: 'b'.repeat(64),
+      purpose: 'section-shard-tar-batch',
+    });
 
     const pageManifests = [bound, ...others];
     const result = validatePublisherFastGate({
@@ -1130,9 +1137,14 @@ describe('publisher fast provenance gate', () => {
       sourceSha: SOURCE_SHA,
       artifactRunId: SOURCE_RUN_ID,
       artifactDigests: { '5': 'b'.repeat(64) },
+      artifactNames: { '5': `shard-batch-5-dist-it-${SOURCE_RUN_ID}-retry-2` },
       requiredSections: ['ticino'],
     });
-    expect(bound.shards[0]).toMatchObject({ sourcePathLayout: 'ticino-hash-v1', artifactDigest: 'b'.repeat(64) });
+    expect(bound.shards[0]).toMatchObject({
+      sourcePathLayout: 'ticino-hash-v1',
+      artifactDigest: 'b'.repeat(64),
+      artifactName: `shard-batch-5-dist-it-${SOURCE_RUN_ID}-retry-2`,
+    });
     expect(() => finalizeSectionManifestSet({
       manifests: [manifest], locale: 'it', sourceRunId: SOURCE_RUN_ID, sourceSha: SOURCE_SHA,
       artifactRunId: SOURCE_RUN_ID, artifactDigests: {}, requiredSections: ['ticino'],

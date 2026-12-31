@@ -71,6 +71,17 @@ export function sectionBatch(section) {
   throw new Error(`unknown section shard ${JSON.stringify(section)}`);
 }
 
+function sectionBatchArtifactName(locale, batch, artifactRunId, artifactNames = {}) {
+  const baseName = `shard-batch-${batch}-dist-${locale}-${artifactRunId}`;
+  const name = String(artifactNames?.[String(batch)] ?? baseName).trim();
+  if (name === baseName) return name;
+  const retryPrefix = `${baseName}-retry-`;
+  if (!name.startsWith(retryPrefix) || !/^[1-9]\d*$/u.test(name.slice(retryPrefix.length))) {
+    throw new Error(`invalid uploaded artifact name for shard batch ${batch}`);
+  }
+  return name;
+}
+
 export function refreshExpiredArchiveEvidence({ root, locale, evidenceManifestPath }) {
   if (!LOCALES.has(locale)) throw new Error(`unsupported locale ${JSON.stringify(locale)}`);
   const manifest = JSON.parse(fs.readFileSync(evidenceManifestPath, 'utf8'));
@@ -291,6 +302,7 @@ export function finalizeSectionManifestSet({
   sourceSha,
   artifactRunId,
   artifactDigests,
+  artifactNames = {},
   requiredSections = [],
   manifestArtifactName = `section-page-manifest-${locale}-${artifactRunId}`,
 }) {
@@ -317,7 +329,7 @@ export function finalizeSectionManifestSet({
 
   const shards = [...bySection.values()].map((manifest) => {
     const batch = sectionBatch(manifest.section);
-    const artifactName = `shard-batch-${batch}-dist-${locale}-${artifactRunId}`;
+    const artifactName = sectionBatchArtifactName(locale, batch, artifactRunId, artifactNames);
     const digest = String(artifactDigests?.[String(batch)] ?? '').replace(/^sha256:/u, '').toLowerCase();
     if (!/^[0-9a-f]{64}$/u.test(digest)) {
       if (required.includes(manifest.section) || manifest.pages.length > 0) {
@@ -363,6 +375,7 @@ export function bindPageManifest({
   baseArtifactName,
   baseArtifactDigest,
   sectionArtifactDigests = {},
+  sectionArtifactNames = {},
   requiredSections,
   manifestArtifactName,
   sitemapArtifactName = '',
@@ -394,7 +407,7 @@ export function bindPageManifest({
     const digest = String(sectionArtifactDigests?.[String(batch)] ?? '').replace(/^sha256:/u, '').toLowerCase();
     if (manifest.locale === 'it') {
       if (!/^[0-9a-f]{64}$/u.test(digest)) throw new Error(`missing IT shard batch ${batch} artifact digest for ${section}`);
-      const name = `shard-batch-${batch}-dist-it-${artifactRunId}`;
+      const name = sectionBatchArtifactName('it', batch, artifactRunId, sectionArtifactNames);
       if (!refs.some((ref) => ref.name === name)) refs.push({ runId: String(artifactRunId), name, digest, purpose: 'section-shard-tar-batch' });
       batchBySection.set(section, { name, digest });
     }
@@ -502,6 +515,7 @@ async function main() {
       sourceSha: args['source-sha'],
       artifactRunId: args['artifact-run-id'],
       artifactDigests: readJson(args['artifact-digests']),
+      artifactNames: args['artifact-names'] ? readJson(args['artifact-names']) : {},
       requiredSections: String(args['required-sections'] ?? '').split(',').filter(Boolean),
       manifestArtifactName: args['manifest-artifact-name'],
     });
@@ -519,6 +533,7 @@ async function main() {
       baseArtifactName: args['base-artifact-name'],
       baseArtifactDigest: args['base-artifact-digest'],
       sectionArtifactDigests: args['section-artifact-digests'] ? readJson(args['section-artifact-digests']) : {},
+      sectionArtifactNames: args['section-artifact-names'] ? readJson(args['section-artifact-names']) : {},
       requiredSections: args['required-sections'] === undefined ? undefined : String(args['required-sections']).split(',').filter(Boolean),
       manifestArtifactName: args['manifest-artifact-name'],
       sitemapArtifactName: args['sitemaps-artifact-name'] || '',

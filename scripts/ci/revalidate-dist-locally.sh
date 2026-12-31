@@ -236,7 +236,7 @@ for loc in it en de fr; do
     grep -qx "locale-dist-$loc-$rid" "$WORKDIR/artifacts-$rid.txt" || MISSING_SHARD_ARTIFACTS="$MISSING_SHARD_ARTIFACTS locale-dist-$loc"
   fi
   for batch in $(jq -r '[to_entries[] | select(.key | startswith("_") | not) | .value] | unique[]' "$REPO_ROOT/scripts/lib/section-shard-batches.json"); do
-    grep -qx "shard-batch-$batch-dist-$loc-$rid" "$WORKDIR/artifacts-$rid.txt" || MISSING_SHARD_ARTIFACTS="$MISSING_SHARD_ARTIFACTS shard-batch-$batch-dist-$loc"
+    grep -Eq "^shard-batch-$batch-dist-$loc-$rid(-retry-[1-9][0-9]*)?$" "$WORKDIR/artifacts-$rid.txt" || MISSING_SHARD_ARTIFACTS="$MISSING_SHARD_ARTIFACTS shard-batch-$batch-dist-$loc"
   done
 done
 

@@ -47,7 +47,7 @@ for rid in $publish_runs; do
     [ "$(live_artifacts "$rid" "$pattern")" -gt 0 ] || complete=false
   done
   for batch in 1 2 3 4 5 6; do
-    if [ "$(live_artifacts "$rid" "^shard-batch-$batch-dist-it-$rid\$")" -eq 0 ]; then
+    if [ "$(live_artifacts "$rid" "^shard-batch-$batch-dist-it-$rid(-retry-[1-9][0-9]*)?\$")" -eq 0 ]; then
       complete=false
     fi
   done

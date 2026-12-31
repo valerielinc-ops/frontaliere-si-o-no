@@ -162,6 +162,11 @@ describe('deploy-publish.yml artifact upload retry contract', () => {
         expect(String(retry.uses)).toMatch(/^actions\/upload-artifact@/);
         expect(retry).not.toHaveProperty('run');
 
+        if (String(retry.name).startsWith('Retry Upload shard batch ')) {
+          expect(retry.with.name).toContain('-retry-${{ github.run_attempt }}');
+          expect(retry.with).not.toHaveProperty('overwrite');
+        }
+
         const originalName = String(retry.name).replace(/^Retry /, '');
         if (nonBlockingUploadNameSet.has(originalName)) {
           expect(retry['continue-on-error']).toBe(true);

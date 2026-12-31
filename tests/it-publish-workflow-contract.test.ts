@@ -11,12 +11,15 @@ import { evaluateExpression } from './helpers/workflowNeedsSimulator';
 const root = resolve(import.meta.dirname, '..');
 const deployText = readFileSync(resolve(root, '.github/workflows/deploy.yml'), 'utf8');
 const publishText = readFileSync(resolve(root, '.github/workflows/deploy-publish.yml'), 'utf8');
+const finalProjectionText = readFileSync(resolve(root, 'scripts/lib/job-canon-vacancy-final-projection.mjs'), 'utf8');
+const nativeCollectorText = readFileSync(resolve(root, 'scripts/ci/collect-job-canon-vacancy-native-inputs.mjs'), 'utf8');
 const deploy = YAML.parse(deployText) as any;
 const publish = YAML.parse(publishText) as any;
 const buildSteps = deploy.jobs['build-locale'].steps as Array<Record<string, any>>;
 const cdnSteps = publish.jobs['publish-it-cdn'].steps as Array<Record<string, any>>;
 const groupSteps = publish.jobs['push-it-shard-groups'].steps as Array<Record<string, any>>;
 const finalizeSteps = publish.jobs['finalize-it-publish'].steps as Array<Record<string, any>>;
+const nonitSteps = publish.jobs['publish-nonit-shards'].steps as Array<Record<string, any>>;
 const namedStep = (steps: Array<Record<string, any>>, name: string) => steps.find((step) => step.name === name);
 // The CDN-gate env names are expressions: they are the real names while the
 // CDN job runs, and empty (marker poll only) when a durable receipt skipped it
@@ -146,6 +149,10 @@ describe('deploy IT build-to-publish handoff', () => {
       expect(sender.with.name).toMatch(/^job-canon-vacancy-final-/);
       expect(sender.with.name).toContain('${{ github.run_id }}-${{ github.run_attempt }}');
     }
+    expect(finalProjectionText).toContain('const name = shard.artifactName;');
+    expect(finalProjectionText).toContain("name.startsWith(baseName + '-retry-')");
+    expect(nativeCollectorText).toContain('const batchName = row.batchArtifactName;');
+    expect(nativeCollectorText).toContain('findArtifact(batchName, false)');
   });
 
   it('builds the IT plan from the canonical full-deploy section order and fails closed on an empty result', () => {
@@ -329,6 +336,8 @@ describe('deploy IT build-to-publish handoff', () => {
     const metadataIndex = finalizeSteps.findIndex((step) => step.name === 'Save deploy metadata to Firestore');
     expect(finalizeSteps[finalizeIndex].run).toContain('finalize-sections');
     expect(finalizeSteps[finalizeIndex].run).toContain('--required-sections');
+    expect(finalizeSteps[finalizeIndex].run).toContain('--artifact-names');
+    expect(finalizeSteps[finalizeIndex].env.SECTION_BATCH_NAMES).toContain('github.run_attempt');
     expect(finalizeSteps[manifestUploadIndex].with.name).toBe('section-page-manifest-it-${{ github.run_id }}');
     expect(gateName(finalizeSteps[cdnRecheckIndex].env.CDN_IT_JOB_NAME)).toBe('Publish IT CDN assets first');
     expect(finalizeIndex).toBeLessThan(manifestUploadIndex);
@@ -340,10 +349,23 @@ describe('deploy IT build-to-publish handoff', () => {
 
     for (let batch = 1; batch <= 6; batch += 1) {
       const upload = namedStep(finalizeSteps, `Upload shard batch ${batch} dist for post-deploy validation`);
+      const retry = namedStep(finalizeSteps, `Retry Upload shard batch ${batch} dist for post-deploy validation`);
       expect(upload?.if).toBeUndefined();
       expect(upload?.with?.name).toBe(`shard-batch-${batch}-dist-it-\${{ github.run_id }}`);
       expect(Number(upload?.with?.['retention-days'])).toBeGreaterThanOrEqual(8);
+      expect(retry?.with?.name).toBe(`shard-batch-${batch}-dist-it-\${{ github.run_id }}-retry-\${{ github.run_attempt }}`);
+      expect(retry?.with?.overwrite).toBeUndefined();
+
+      const nonitRetry = namedStep(nonitSteps, `Retry Upload shard batch ${batch} dist for post-deploy validation`);
+      expect(nonitRetry?.with?.name).toBe(`shard-batch-${batch}-dist-\${{ matrix.locale }}-\${{ github.run_id }}-retry-\${{ github.run_attempt }}`);
+      expect(nonitRetry?.with?.overwrite).toBeUndefined();
     }
+    const bindPage = namedStep(finalizeSteps, 'Bind sitemap page manifest to publisher artifact digests');
+    expect(bindPage?.env?.SECTION_ARTIFACT_NAMES_JSON).toContain('github.run_attempt');
+    expect(bindPage?.run).toContain('--section-artifact-names');
+    const nonitFinalize = namedStep(nonitSteps, 'Finalize non-IT section content manifests');
+    expect(nonitFinalize?.env?.SECTION_ARTIFACT_NAMES_JSON).toContain('github.run_attempt');
+    expect(nonitFinalize?.run).toContain('--artifact-names');
     expect(publish.jobs.deploy.needs).toContain('resolve-nonit-publish');
     expect(deployText).not.toMatch(/cancel-in-progress:\s*true/);
   });
