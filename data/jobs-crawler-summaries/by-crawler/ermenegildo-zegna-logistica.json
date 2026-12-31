@@ -1,16 +1,16 @@
 {
   "key": "ermenegildo-zegna-logistica",
   "label": "Zegna",
-  "generatedAt": "2026-12-30T22:47:46.659Z",
+  "generatedAt": "2026-12-31T11:06:13.862Z",
   "total": 1,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 7777,
-  "avgDurationMs": 7777,
+  "durationMs": 8159,
+  "avgDurationMs": 8159,
   "durationHistory": [
-    7777
+    8159
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -34,7 +34,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-30T22:47:42.015Z",
+      "crawledAt": "2026-12-31T11:06:09.097Z",
       "source": "zegna-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
@@ -54,7 +54,7 @@
       "streetAddress": "Via Lugano 13",
       "postalCode": "6855",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T22:47:42.015Z",
+      "validThrough": "2027-02-22T11:06:09.097Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-23T21:17:56.973Z",
       "sourceIdentity": "url:https://careers.zegnagroup.com/jobs/job-details?jobid=280476573&team=231361275",
@@ -67,5 +67,5 @@
       }
     }
   ],
-  "codeCommit": "f2032e2d1c0459c145954df9cefb131a416b6d94"
+  "codeCommit": "0e734bbb5a0bb3bfd9627494add10e918a18c990"
 }
