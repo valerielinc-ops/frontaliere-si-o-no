@@ -1450,13 +1450,15 @@ export async function collectGuidleRefreshBatch({
         event: result.mapped.event,
       });
       const updated = mergeKnownGuidleEvent(visit.existing, result.mapped, crawledAt);
-      if (visit.scheduleOnly && visit.existing.sourceDescriptionHash) {
+      if (visit.scheduleOnly) {
         // The source did not change its text. One language read now instead of
         // the four of the first reading would give it another hash, and the
-        // description already written for the event would be lost.
-        delete updated.description;
-        delete updated.descriptionByLocale;
-        updated.sourceDescriptionHash = visit.existing.sourceDescriptionHash;
+        // description already written for the event would be lost: the row keeps
+        // its text fields as they are, with or without a hash.
+        for (const field of ['description', 'descriptionByLocale', 'sourceDescriptionHash']) {
+          if (visit.existing[field] === undefined) delete updated[field];
+          else updated[field] = visit.existing[field];
+        }
       } else {
         updated.description = selectedSourceText.description;
         updated.descriptionByLocale = selectedSourceText.descriptionByLocale;

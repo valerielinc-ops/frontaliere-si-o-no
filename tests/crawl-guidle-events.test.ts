@@ -212,27 +212,38 @@ describe('Guidle known-event refresh', () => {
     expect(plan.map((visit) => visit.code)).toEqual(['CHANGED', 'AGEING1', 'SERIES1', 'SINGLE1']);
   });
 
-  it('keeps the written description of an unchanged event read for its schedule', async () => {
+  it('keeps the text fields of an unchanged event read for its schedule', async () => {
     const code = 'KEEPTXT';
     const date = dayOffset(6);
-    const existing = { ...makeCurrentEvent(code, date), crawledAt: '2026-12-28T12:00:00.000Z', sourceDescriptionHash: 'a'.repeat(64) };
-    const visit = (lastmod: string) => collectGuidleRefreshBatch({
+    const { description: _description, descriptionByLocale: _descriptionByLocale, ...bare } = makeCurrentEvent(code, date);
+    const base = { ...bare, crawledAt: '2026-12-28T12:00:00.000Z' };
+    const text = { description: 'Testo inventato già noto.', descriptionByLocale: { it: 'Testo inventato già noto.', de: 'Bekannter erfundener Text.' } };
+    const hash = { sourceDescriptionHash: 'a'.repeat(64) };
+    const visit = async (existing: Record<string, unknown>, lastmod: string) => (await collectGuidleRefreshBatch({
       sitemapComplete: true,
       catalogo: [{ code, pathSuffix: `/events/x_${code}`, locale: 'it', lastmod }],
       nostri: [existing],
-      archivio: { generatedAt: new Date().toISOString(), events: [] },
+      archivio: {
+        generatedAt: new Date().toISOString(),
+        events: [{ id: `guidle:${code}`, descriptionRewriteValidated: true, description: 'Testo riscritto inventato e completo.' }],
+      },
       visti: { [code]: '2026-12-20' },
       fetchLocale: async (_pathSuffix: string, locale: string) => ({
         status: 200, undated: false, data: { ...makeLocaleData(locale, date), endTime: '20:30' },
       }),
       crawledAt: new Date().toISOString(),
-    });
-    const [unchanged] = (await visit('2026-12-20')).updatedEvents;
-    expect(unchanged).toMatchObject({ endTime: '20:30', sourceDescriptionHash: existing.sourceDescriptionHash });
-    expect(unchanged).not.toHaveProperty('description');
-    const [changed] = (await visit('2026-12-24')).updatedEvents;
+    })).updatedEvents[0];
+    for (const known of [hash, text, { ...text, ...hash }]) {
+      const unchanged = await visit({ ...base, ...known }, '2026-12-20');
+      expect(unchanged).toMatchObject({ endTime: '20:30', ...known });
+      for (const field of ['description', 'descriptionByLocale', 'sourceDescriptionHash']) {
+        expect(field in unchanged).toBe(field in known);
+      }
+    }
+    // A page the source did change is read for its text too.
+    const changed = await visit({ ...base, ...text, ...hash }, '2026-12-24');
     expect(changed).not.toHaveProperty('sourceDescriptionHash');
-    expect(changed.descriptionByLocale).toHaveProperty('it');
+    expect(changed.description).not.toBe(text.description);
   });
 
   it('does not ask every day for a page that is gone', async () => {
