@@ -33,7 +33,6 @@
     "https://team.lidl.ch/de/jobs/ch_verkaeufer-verkaeuferin-m-w-d-20-80-schlieren-772040",
     "https://team.lidl.ch/de/jobs/ch_verkaeufer-verkaeuferin-m-w-d-20-80-schlieren-772044",
     "https://team.lidl.ch/de/jobs/ch_verkaeufer-verkaeuferin-m-w-d-20-80-spreitenbach-772042",
-    "https://team.lidl.ch/de/jobs/ch_verkaeufer-verkaeuferin-m-w-d-20-80-zuerich-775542",
     "https://team.lidl.ch/de/jobs/ch_verkaeufer-verkaeuferin-m-w-d-60-zuerich-767770",
     "https://team.lidl.ch/de/jobs/ch_verkaeufer-verkaeuferin-mit-schichtverantwortung-m-w-d-60-80-regensdorf-777944",
     "https://team.lidl.ch/de/jobs/ch_verkaeufer-verkaeuferin-mit-schichtverantwortung-m-w-d-60-80-spreitenbach-772041",
@@ -111,11 +110,9 @@
     "https://team.lidl.ch/de/jobs/mitarbeiter-mitarbeiterin-reinigung-m-w-d-30-landquart-776393",
     "https://team.lidl.ch/de/jobs/mitarbeiter-mitarbeiterin-self-checkout-und-verkauf-20-80-buchs-777900",
     "https://team.lidl.ch/de/jobs/mitarbeiter-mitarbeiterin-self-checkout-und-verkauf-40-60-schaenis-775844",
-    "https://team.lidl.ch/de/jobs/mitarbeiter-warenverraeumung-teilzeit-m-w-d-40-60-trimbach-784637",
     "https://team.lidl.ch/de/jobs/sachbearbeiter-sachbearbeiterin-administration-m-w-d-60-sevaz-782334",
     "https://team.lidl.ch/de/jobs/sachbearbeiter-sachbearbeiterin-administration-m-w-d-80-100-sevaz-775453",
     "https://team.lidl.ch/de/jobs/sachbearbeiter-sachbearbeiterin-marketing-m-w-d-80-100-weinfelden-779226",
-    "https://team.lidl.ch/de/jobs/sachbearbeiter-sachbearbeiterin-qualitaetssicherung-m-w-d-80-100-weinfelden-730812",
     "https://team.lidl.ch/de/jobs/studentenjob-verkauf-m-w-d-20-sankt-gallen-778136",
     "https://team.lidl.ch/de/jobs/stv.-filialleiter-stv.-filialleiterin-m-w-d-80-100-aarau-ag-783909",
     "https://team.lidl.ch/de/jobs/stv.-filialleiter-stv.-filialleiterin-m-w-d-80-100-aegerten-770567",
@@ -182,6 +179,7 @@
     "https://team.lidl.ch/de/jobs/verkaeufer-verkaeuferin-m-w-d-20-80-oeschgen-782710",
     "https://team.lidl.ch/de/jobs/verkaeufer-verkaeuferin-m-w-d-20-80-sarnen-760699",
     "https://team.lidl.ch/de/jobs/verkaeufer-verkaeuferin-m-w-d-20-80-seewen-772466",
+    "https://team.lidl.ch/de/jobs/verkaeufer-verkaeuferin-m-w-d-20-80-zuerich-775542",
     "https://team.lidl.ch/de/jobs/verkaeufer-verkaeuferin-m-w-d-20-st.-margrethen-775360",
     "https://team.lidl.ch/de/jobs/verkaeufer-verkaeuferin-m-w-d-40-60-1-sierre-707576",
     "https://team.lidl.ch/de/jobs/verkaeufer-verkaeuferin-m-w-d-40-60-aegerten-775600",
@@ -266,7 +264,7 @@
     "https://team.lidl.ch/it/jobs/apprendistato-nel-commercio-al-dettaglio-cfp-o-afc-riazzino-738062"
   ],
   "notes": "Dedicated Lidl crawler seeds from team.lidl.ch LiCa search API (/it/api/v1/search), drained through count-bound language partitions whose totals equal the national CH-wide feed; per-job canton inferred from source-backed city/postal signals, with unresolved CH locations failing closed.",
-  "updatedAt": "2026-12-30T22:24:28.524Z",
+  "updatedAt": "2026-12-31T10:15:40.906Z",
   "seedMetaByUrl": {
     "https://team.lidl.ch/de/jobs/verkaeufer-verkaeuferin-m-w-d-40-60-1-sierre-707576": {
       "location": "Sierre",
@@ -1411,15 +1409,6 @@
       "companyDomain": "lidl.ch",
       "contract": "Full-time"
     },
-    "https://team.lidl.ch/de/jobs/mitarbeiter-warenverraeumung-teilzeit-m-w-d-40-60-trimbach-784637": {
-      "location": "Trimbach",
-      "addressLocality": "Trimbach",
-      "canton": "SO",
-      "country": "CH",
-      "company": "Lidl Svizzera",
-      "companyDomain": "lidl.ch",
-      "contract": "Part-time"
-    },
     "https://team.lidl.ch/de/jobs/lehrstelle-detailhandel-eba-oder-efz-rueschlikon-777355": {
       "location": "Rüschlikon",
       "addressLocality": "Rüschlikon",
@@ -1708,7 +1697,7 @@
       "companyDomain": "lidl.ch",
       "contract": "Part-time"
     },
-    "https://team.lidl.ch/de/jobs/ch_verkaeufer-verkaeuferin-m-w-d-20-80-zuerich-775542": {
+    "https://team.lidl.ch/de/jobs/verkaeufer-verkaeuferin-m-w-d-20-80-zuerich-775542": {
       "location": "Zürich",
       "addressLocality": "Zürich",
       "canton": "ZH",
@@ -1789,7 +1778,7 @@
       "companyDomain": "lidl.ch",
       "contract": "Full-time"
     },
-    "https://team.lidl.ch/de/jobs/filialleiter-filialleiterin-m-w-d-80-100-zuerich-678486": {
+    "https://team.lidl.ch/de/jobs/filialleiter-filialleiterin-raum-zuerich-m-w-d-80-100-zuerich-754115": {
       "location": "Zürich",
       "addressLocality": "Zürich",
       "canton": "ZH",
@@ -1798,7 +1787,7 @@
       "companyDomain": "lidl.ch",
       "contract": "Full-time"
     },
-    "https://team.lidl.ch/de/jobs/filialleiter-filialleiterin-raum-zuerich-m-w-d-80-100-zuerich-754115": {
+    "https://team.lidl.ch/de/jobs/filialleiter-filialleiterin-m-w-d-80-100-zuerich-678486": {
       "location": "Zürich",
       "addressLocality": "Zürich",
       "canton": "ZH",
@@ -2166,15 +2155,6 @@
       "company": "Lidl Svizzera",
       "companyDomain": "lidl.ch",
       "contract": "Part-time"
-    },
-    "https://team.lidl.ch/de/jobs/sachbearbeiter-sachbearbeiterin-qualitaetssicherung-m-w-d-80-100-weinfelden-730812": {
-      "location": "Weinfelden",
-      "addressLocality": "Weinfelden",
-      "canton": "TG",
-      "country": "CH",
-      "company": "Lidl Svizzera",
-      "companyDomain": "lidl.ch",
-      "contract": "Full-time"
     },
     "https://team.lidl.ch/de/jobs/team-lead-fuhrparkmanager-autoflotte-m-w-d-80-100-weinfelden-721959": {
       "location": "Weinfelden",
