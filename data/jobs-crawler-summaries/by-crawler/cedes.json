@@ -1,16 +1,16 @@
 {
   "key": "cedes",
   "label": "CEDES",
-  "generatedAt": "2026-12-31T10:46:17.539Z",
+  "generatedAt": "2026-12-31T22:36:11.554Z",
   "total": 1,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 14691,
-  "avgDurationMs": 14691,
+  "durationMs": 14018,
+  "avgDurationMs": 14018,
   "durationHistory": [
-    14691
+    14018
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -40,7 +40,7 @@
       "url": "https://www.cedes.com/en/career/jobs/it-system-engineer/",
       "source": "CEDES Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-31T10:46:04.202Z",
+      "crawledAt": "2026-12-31T22:35:58.451Z",
       "firstSeenAt": "2026-12-19T01:41:14.598Z",
       "salaryMin": 71500,
       "salaryMax": 123500,
@@ -59,7 +59,7 @@
       },
       "streetAddress": "Kantonsstrasse 14",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T10:46:04.202Z",
+      "validThrough": "2027-03-19T22:35:58.451Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -70,5 +70,5 @@
       }
     }
   ],
-  "codeCommit": "0e734bbb5a0bb3bfd9627494add10e918a18c990"
+  "codeCommit": "c0ae3b4eeb00e8f613302afb9d80430bb4c679af"
 }
