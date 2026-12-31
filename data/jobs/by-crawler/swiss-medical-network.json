@@ -51,10 +51,24 @@
         "location": "Neuchâtel"
       },
       "sourceLang": "fr",
-      "previousSlugs": [
-        "responsabile-del-servizio-di-fatturazione-swiss-medical-network-neuchatel",
-        "responsable-du-service-facturation-swiss-medical-network"
-      ],
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-31T09:04:01.329Z",
+      "validThroughSource": "last-observed-window",
+      "salaryMin": 115000,
+      "salaryMax": 163000,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 115000,
+          "maxValue": 163000,
+          "unitText": "YEAR"
+        }
+      },
+      "firstSeenAt": "2026-12-15T06:50:17.266Z",
       "previousSlugsByLocale": {
         "it": [
           "responsable-du-service-facturation-swiss-medical-network",
@@ -72,24 +86,10 @@
           "responsabile-del-servizio-di-fatturazione-swiss-medical-network-neuchatel"
         ]
       },
-      "firstSeenAt": "2026-12-15T06:50:17.266Z",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-31T09:04:01.329Z",
-      "validThroughSource": "last-observed-window",
-      "salaryMin": 115000,
-      "salaryMax": 163000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 115000,
-          "maxValue": 163000,
-          "unitText": "YEAR"
-        }
-      }
+      "previousSlugs": [
+        "responsabile-del-servizio-di-fatturazione-swiss-medical-network-neuchatel",
+        "responsable-du-service-facturation-swiss-medical-network"
+      ]
     },
     {
       "url": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000169360899-tecnico-di-sala-operatoria",

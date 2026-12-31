@@ -48,18 +48,6 @@
       "postedDate": "2026-12-29T00:00:00.000Z",
       "postingDateSource": "reported",
       "crawledAt": "2026-12-31T10:13:15.172Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "operatore-trice-socio-sanitario-a-oss-osa-oppure-operatore-trice-educativo-a-senza"
-        ],
-        "de": [
-          "operatore-trice-socio-sanitario-a-oss-osa-oppure-operatore-trice-educativo-a-senza"
-        ],
-        "fr": [
-          "operatore-trice-socio-sanitario-a-oss-osa-oppure-operatore-trice-educativo-a-senza"
-        ]
-      },
-      "firstSeenAt": "2026-12-30T22:02:11.055Z",
       "category": "health",
       "experienceLevel": "junior",
       "salaryMin": 48700,
@@ -79,7 +67,19 @@
       "postalCode": "6500",
       "addressLocality": "Ticino",
       "streetAddress": "Ticino",
-      "streetAddressSource": "to-enrich"
+      "streetAddressSource": "to-enrich",
+      "firstSeenAt": "2026-12-30T22:02:11.055Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "operatore-trice-socio-sanitario-a-oss-osa-oppure-operatore-trice-educativo-a-senza"
+        ],
+        "de": [
+          "operatore-trice-socio-sanitario-a-oss-osa-oppure-operatore-trice-educativo-a-senza"
+        ],
+        "fr": [
+          "operatore-trice-socio-sanitario-a-oss-osa-oppure-operatore-trice-educativo-a-senza"
+        ]
+      }
     },
     {
       "id": "foglio-ufficiale-ti-b5d59f85-77ed-4487-92b0-190383768d75",
@@ -524,7 +524,6 @@
       "postedDate": "2026-12-23T00:00:00.000Z",
       "postingDateSource": "reported",
       "crawledAt": "2026-12-31T10:13:15.172Z",
-      "firstSeenAt": "2026-12-30T22:02:11.055Z",
       "salaryMin": 39600,
       "salaryMax": 59600,
       "currency": "CHF",
@@ -540,7 +539,8 @@
         }
       },
       "streetAddress": "Tenero",
-      "streetAddressSource": "to-enrich"
+      "streetAddressSource": "to-enrich",
+      "firstSeenAt": "2026-12-30T22:02:11.055Z"
     },
     {
       "id": "foglio-ufficiale-ti-3eb146c8-200d-4c87-bd30-948a7fbf0922",
@@ -799,18 +799,6 @@
       "postedDate": "2026-12-15T00:00:00.000Z",
       "postingDateSource": "reported",
       "crawledAt": "2026-12-31T10:13:15.172Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "educatore-trice-laboratorio-di-falegnameria-di-sorengo-100-opera-ticinese-per-l-assistenza"
-        ],
-        "de": [
-          "educatore-trice-laboratorio-di-falegnameria-di-sorengo-100-opera-ticinese-per-l-assistenza"
-        ],
-        "fr": [
-          "educatore-trice-laboratorio-di-falegnameria-di-sorengo-100-opera-ticinese-per-l-assistenza"
-        ]
-      },
-      "firstSeenAt": "2026-12-30T22:02:11.055Z",
       "experienceLevel": "mid",
       "salaryMin": 49500,
       "salaryMax": 74500,
@@ -829,7 +817,19 @@
       "postalCode": "6500",
       "addressLocality": "Ticino",
       "streetAddress": "Ticino",
-      "streetAddressSource": "to-enrich"
+      "streetAddressSource": "to-enrich",
+      "firstSeenAt": "2026-12-30T22:02:11.055Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "educatore-trice-laboratorio-di-falegnameria-di-sorengo-100-opera-ticinese-per-l-assistenza"
+        ],
+        "de": [
+          "educatore-trice-laboratorio-di-falegnameria-di-sorengo-100-opera-ticinese-per-l-assistenza"
+        ],
+        "fr": [
+          "educatore-trice-laboratorio-di-falegnameria-di-sorengo-100-opera-ticinese-per-l-assistenza"
+        ]
+      }
     },
     {
       "id": "foglio-ufficiale-ti-62c70723-4780-4a22-b949-a178c7e714b9",
@@ -1166,18 +1166,6 @@
       "postedDate": "2026-12-03T00:00:00.000Z",
       "postingDateSource": "reported",
       "crawledAt": "2026-12-31T10:13:15.172Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "psicologo-a-o-psicoterapeuta-fondazione-don-guanella-ticino"
-        ],
-        "de": [
-          "psicologo-a-o-psicoterapeuta-fondazione-don-guanella-ticino"
-        ],
-        "fr": [
-          "psicologo-a-o-psicoterapeuta-fondazione-don-guanella-ticino"
-        ]
-      },
-      "firstSeenAt": "2026-12-30T22:02:11.055Z",
       "category": "health",
       "experienceLevel": "mid",
       "salaryMin": 69500,
@@ -1197,7 +1185,19 @@
       "postalCode": "6500",
       "addressLocality": "Ticino",
       "streetAddress": "Ticino",
-      "streetAddressSource": "to-enrich"
+      "streetAddressSource": "to-enrich",
+      "firstSeenAt": "2026-12-30T22:02:11.055Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "psicologo-a-o-psicoterapeuta-fondazione-don-guanella-ticino"
+        ],
+        "de": [
+          "psicologo-a-o-psicoterapeuta-fondazione-don-guanella-ticino"
+        ],
+        "fr": [
+          "psicologo-a-o-psicoterapeuta-fondazione-don-guanella-ticino"
+        ]
+      }
     },
     {
       "id": "foglio-ufficiale-ti-34ee5b0f-de32-472f-a8bc-d05d974cca2c",
@@ -1244,7 +1244,6 @@
       "postedDate": "2026-12-02T00:00:00.000Z",
       "postingDateSource": "reported",
       "crawledAt": "2026-12-31T10:13:15.172Z",
-      "firstSeenAt": "2026-12-30T22:02:11.055Z",
       "category": "health",
       "salaryMin": 69500,
       "salaryMax": 99000,
@@ -1263,7 +1262,8 @@
       "postalCode": "6500",
       "addressLocality": "Ticino",
       "streetAddress": "Ticino",
-      "streetAddressSource": "to-enrich"
+      "streetAddressSource": "to-enrich",
+      "firstSeenAt": "2026-12-30T22:02:11.055Z"
     },
     {
       "id": "foglio-ufficiale-ti-63a557fe-573e-4056-a965-46d59932e8a2",
@@ -1619,18 +1619,6 @@
       "postedDate": "2026-10-16T00:00:00.000Z",
       "postingDateSource": "reported",
       "crawledAt": "2026-12-31T10:13:15.172Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "concorso-generale-2026-2027-addetti-e-di-pulizia-supplenti-comune-di-biasca-biasca"
-        ],
-        "de": [
-          "concorso-generale-2026-2027-addetti-e-di-pulizia-supplenti-comune-di-biasca-biasca"
-        ],
-        "fr": [
-          "concorso-generale-2026-2027-addetti-e-di-pulizia-supplenti-comune-di-biasca-biasca"
-        ]
-      },
-      "firstSeenAt": "2026-12-30T22:02:11.055Z",
       "salaryMin": 49500,
       "salaryMax": 74500,
       "currency": "CHF",
@@ -1648,7 +1636,19 @@
       "employmentType": "FULL_TIME",
       "postalCode": "6710",
       "streetAddress": "Biasca",
-      "streetAddressSource": "to-enrich"
+      "streetAddressSource": "to-enrich",
+      "firstSeenAt": "2026-12-30T22:02:11.055Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "concorso-generale-2026-2027-addetti-e-di-pulizia-supplenti-comune-di-biasca-biasca"
+        ],
+        "de": [
+          "concorso-generale-2026-2027-addetti-e-di-pulizia-supplenti-comune-di-biasca-biasca"
+        ],
+        "fr": [
+          "concorso-generale-2026-2027-addetti-e-di-pulizia-supplenti-comune-di-biasca-biasca"
+        ]
+      }
     },
     {
       "id": "foglio-ufficiale-ti-18fbf055-2268-440a-963f-f27742d37762",
@@ -1693,18 +1693,6 @@
       "postedDate": "2026-10-16T00:00:00.000Z",
       "postingDateSource": "reported",
       "crawledAt": "2026-12-31T10:13:15.172Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "concorso-generale-2026-2027-ausiliari-e-di-cucina-supplenti-comune-di-biasca-biasca"
-        ],
-        "de": [
-          "concorso-generale-2026-2027-ausiliari-e-di-cucina-supplenti-comune-di-biasca-biasca"
-        ],
-        "fr": [
-          "concorso-generale-2026-2027-ausiliari-e-di-cucina-supplenti-comune-di-biasca-biasca"
-        ]
-      },
-      "firstSeenAt": "2026-12-30T22:02:11.055Z",
       "category": "hospitality",
       "salaryMin": 55000,
       "salaryMax": 68500,
@@ -1723,7 +1711,19 @@
       "employmentType": "FULL_TIME",
       "postalCode": "6710",
       "streetAddress": "Biasca",
-      "streetAddressSource": "to-enrich"
+      "streetAddressSource": "to-enrich",
+      "firstSeenAt": "2026-12-30T22:02:11.055Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "concorso-generale-2026-2027-ausiliari-e-di-cucina-supplenti-comune-di-biasca-biasca"
+        ],
+        "de": [
+          "concorso-generale-2026-2027-ausiliari-e-di-cucina-supplenti-comune-di-biasca-biasca"
+        ],
+        "fr": [
+          "concorso-generale-2026-2027-ausiliari-e-di-cucina-supplenti-comune-di-biasca-biasca"
+        ]
+      }
     },
     {
       "id": "foglio-ufficiale-ti-414cf684-6c9e-4f12-a1b4-8a081ddab7e6",
@@ -1766,18 +1766,6 @@
       "postedDate": "2026-10-05T00:00:00.000Z",
       "postingDateSource": "reported",
       "crawledAt": "2026-12-31T10:13:15.172Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "infermiere-i-operatori-sociosanitari-oss-assistenti-di-cura-acss-presso-la-casa"
-        ],
-        "de": [
-          "infermiere-i-operatori-sociosanitari-oss-assistenti-di-cura-acss-presso-la-casa"
-        ],
-        "fr": [
-          "infermiere-i-operatori-sociosanitari-oss-assistenti-di-cura-acss-presso-la-casa"
-        ]
-      },
-      "firstSeenAt": "2026-12-30T22:02:11.055Z",
       "category": "health",
       "experienceLevel": "junior",
       "salaryMin": 69500,
@@ -1798,7 +1786,19 @@
       "postalCode": "6500",
       "addressLocality": "Ticino",
       "streetAddress": "Ticino",
-      "streetAddressSource": "to-enrich"
+      "streetAddressSource": "to-enrich",
+      "firstSeenAt": "2026-12-30T22:02:11.055Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "infermiere-i-operatori-sociosanitari-oss-assistenti-di-cura-acss-presso-la-casa"
+        ],
+        "de": [
+          "infermiere-i-operatori-sociosanitari-oss-assistenti-di-cura-acss-presso-la-casa"
+        ],
+        "fr": [
+          "infermiere-i-operatori-sociosanitari-oss-assistenti-di-cura-acss-presso-la-casa"
+        ]
+      }
     },
     {
       "id": "foglio-ufficiale-ti-6128930c-b3d0-44b5-b176-c885c7420fa1",
@@ -1847,18 +1847,6 @@
       "postedDate": "2026-09-25T00:00:00.000Z",
       "postingDateSource": "reported",
       "crawledAt": "2026-12-31T10:13:15.172Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "2-educatrici-della-prima-infanzia-al-60-e-all-80-associazione-il-carillon-6745-giornico"
-        ],
-        "de": [
-          "2-educatrici-della-prima-infanzia-al-60-e-all-80-associazione-il-carillon-6745-giornico"
-        ],
-        "fr": [
-          "2-educatrici-della-prima-infanzia-al-60-e-all-80-associazione-il-carillon-6745-giornico"
-        ]
-      },
-      "firstSeenAt": "2026-12-30T22:02:11.055Z",
       "experienceLevel": "junior",
       "classifierHints": {
         "crossBorder": "unfit"
@@ -1878,7 +1866,19 @@
         }
       },
       "streetAddress": "Giornico",
-      "streetAddressSource": "to-enrich"
+      "streetAddressSource": "to-enrich",
+      "firstSeenAt": "2026-12-30T22:02:11.055Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "2-educatrici-della-prima-infanzia-al-60-e-all-80-associazione-il-carillon-6745-giornico"
+        ],
+        "de": [
+          "2-educatrici-della-prima-infanzia-al-60-e-all-80-associazione-il-carillon-6745-giornico"
+        ],
+        "fr": [
+          "2-educatrici-della-prima-infanzia-al-60-e-all-80-associazione-il-carillon-6745-giornico"
+        ]
+      }
     },
     {
       "id": "foglio-ufficiale-ti-aeb225b2-2ff3-461d-b953-e2d4ea3c1bd7",

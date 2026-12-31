@@ -11852,7 +11852,7 @@
       "companyDomain": "stgag.ch",
       "title": "Dipl. Pflegefachmann/-frau HF / FH Aufsuchende Dienste ICM und PSÜB",
       "titleByLocale": {
-        "it": "Dipl. Pflegefachmann/-frau HF / FH Aufsuchende Dienste ICM e PSÜB",
+        "it": "Servizi di ricerca ICM e PSÜB",
         "en": "Diploma-Qualified Nurse (Higher Vocational College/University of Applied Sciences), Outreach Services for Intensive Case Management and Psychiatric Home Care and Transitional Support",
         "de": "Dipl. Pflegefachmann/-frau HF / FH Aufsuchende Dienste ICM und PSÜB",
         "fr": "Infirmier diplômé / infirmière diplômée HF / FH – services itinérants ICM et PSÜB"
@@ -11904,10 +11904,9 @@
           "dipl-pflegefachmann-frau-hf-fh-aufsuchende-dienste-icm-und-psub-stgag-ch"
         ]
       },
-      "needsRetranslation": true,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 3120,
-      "retranslationAttempts": 7,
+      "retranslationAttempts": 8,
       "firstSeenAt": "2026-12-16T23:41:34.712Z",
       "salaryMin": 81000,
       "salaryMax": 114500,
@@ -11925,7 +11924,8 @@
       "streetAddress": "Kreuzlingen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T22:31:59.092Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "spital-thurgau-90b6022a963e",
