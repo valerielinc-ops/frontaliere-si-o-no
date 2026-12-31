@@ -5,6 +5,7 @@ import {
   isFisbaJob,
   isTrustedDomain,
 } from '../scripts/lib/fisba-job-parser.mjs';
+import { loadSpec } from '../scripts/lib/prospector/spec-crawler.mjs';
 import { slugify } from '../scripts/lib/crawler-template.mjs';
 
 describe('FISBA AG crawler parser', () => {
@@ -12,6 +13,10 @@ describe('FISBA AG crawler parser', () => {
   it('exports valid company key and name', () => {
     expect(FISBA_KEY).toBe('fisba');
     expect(FISBA_COMPANY_NAME).toBe('FISBA AG');
+  });
+
+  it('enables browser rescue for the blocked public listing', () => {
+    expect(loadSpec(FISBA_KEY).browserRescue).toBe(true);
   });
 
   // ── isCompanyJob ──
