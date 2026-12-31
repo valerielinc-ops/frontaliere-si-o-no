@@ -5,10 +5,10 @@
   "jobs": [
     {
       "id": "kulm-hotel-be7bcb987c48",
-      "slug": "restaurant-director-new-all-day-dining-outlet-kulm-hotel-m-w-d-kulm-hotel-st-moritz",
+      "slug": "direttore-del-ristorante-nuovo-locale-aperto-tutto-il-giorno-kulm-hotel-m-f-d-kulm-hotel-st-moritz-st-moritz-f6fe28",
       "slugByLocale": {
         "en": "restaurant-director-new-all-day-dining-outlet-kulm-hotel-m-w-d-kulm-hotel-st-moritz",
-        "it": "restaurant-director-new-all-day-dining-outlet-kulm-hotel-m-w-d-kulm-hotel-st-moritz",
+        "it": "direttore-del-ristorante-nuovo-locale-aperto-tutto-il-giorno-kulm-hotel-m-f-d-kulm-hotel-st-moritz-st-moritz-f6fe28",
         "de": "restaurant-director-new-all-day-dining-outlet-kulm-hotel-m-w-d-kulm-hotel-st-moritz",
         "fr": "restaurant-director-new-all-day-dining-outlet-kulm-hotel-m-w-d-kulm-hotel-st-moritz"
       },
@@ -76,7 +76,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T21:07:27.437Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T21:07:27.437Z"
+      "firstSeenAt": "2026-12-30T21:07:27.437Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "restaurant-director-new-all-day-dining-outlet-kulm-hotel-m-w-d-kulm-hotel-st-moritz"
+        ]
+      }
     },
     {
       "id": "kulm-hotel-e033c6a0f08d",

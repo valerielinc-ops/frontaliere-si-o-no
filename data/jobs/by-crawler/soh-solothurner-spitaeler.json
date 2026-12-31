@@ -14276,12 +14276,12 @@
     },
     {
       "id": "soh-solothurner-spitaeler-4f9244981659",
-      "slug": "direktionsassistentin-direktionsassistent-standortleitung-solothurn-w-m-d-soh-solothurner",
+      "slug": "direzione-assistente-alla-gestione-del-sito-solothurn-m-f-d-solothurner-spitaler-ag-soh-solothurn",
       "slugByLocale": {
         "de": "direktionsassistentin-direktionsassistent-standortleitung-solothurn-w-m-d-soh-solothurner",
-        "it": "direktionsassistentin-direktionsassistent-standortleitung-solothurn-w-m-d-soh-solothurner",
-        "en": "direktionsassistentin-direktionsassistent-standortleitung-solothurn-w-m-d-soh-solothurner",
-        "fr": "direktionsassistentin-direktionsassistent-standortleitung-solothurn-w-m-d-soh-solothurner"
+        "it": "direzione-assistente-alla-gestione-del-sito-solothurn-m-f-d-solothurner-spitaler-ag-soh-solothurn",
+        "en": "directorate-assistant-site-management-solothurn-m-f-d-solothurner-spitaler-ag-soh-solothurn",
+        "fr": "assistant-de-direction-gestion-du-site-soleure-h-f-d-solothurner-spitaler-ag-soh-solothurn"
       },
       "company": "Solothurner Spitäler AG (soH)",
       "companyKey": "soh-solothurner-spitaeler",
@@ -14343,7 +14343,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T21:02:20.605Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T21:02:20.605Z"
+      "firstSeenAt": "2026-12-30T21:02:20.605Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "direktionsassistentin-direktionsassistent-standortleitung-solothurn-w-m-d-soh-solothurner"
+        ],
+        "en": [
+          "direktionsassistentin-direktionsassistent-standortleitung-solothurn-w-m-d-soh-solothurner"
+        ],
+        "fr": [
+          "direktionsassistentin-direktionsassistent-standortleitung-solothurn-w-m-d-soh-solothurner"
+        ]
+      }
     },
     {
       "id": "soh-solothurner-spitaeler-9fe31f74b090",

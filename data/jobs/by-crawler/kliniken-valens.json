@@ -9448,12 +9448,12 @@
     },
     {
       "id": "kliniken-valens-6574de37f97b",
-      "slug": "ernahrungsberater-in-m-w-a-30-40-kliniken-valens-walenstadtberg",
+      "slug": "consulente-nutrizionale-m-f-a-30-40-kliniken-valens-walenstadtberg",
       "slugByLocale": {
         "de": "ernahrungsberater-in-m-w-a-30-40-kliniken-valens-walenstadtberg",
-        "it": "ernahrungsberater-in-m-w-a-30-40-kliniken-valens-walenstadtberg",
-        "en": "ernahrungsberater-in-m-w-a-30-40-kliniken-valens-walenstadtberg",
-        "fr": "ernahrungsberater-in-m-w-a-30-40-kliniken-valens-walenstadtberg"
+        "it": "consulente-nutrizionale-m-f-a-30-40-kliniken-valens-walenstadtberg",
+        "en": "nutritionist-m-f-d-30-40-kliniken-valens-walenstadtberg",
+        "fr": "dieteticien-ne-h-f-a-30-40-kliniken-valens-walenstadtberg"
       },
       "company": "Kliniken Valens",
       "companyKey": "kliniken-valens",
@@ -9515,16 +9515,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T23:06:48.815Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T23:06:48.815Z"
+      "firstSeenAt": "2026-12-30T23:06:48.815Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ernahrungsberater-in-m-w-a-30-40-kliniken-valens-walenstadtberg"
+        ],
+        "en": [
+          "ernahrungsberater-in-m-w-a-30-40-kliniken-valens-walenstadtberg"
+        ],
+        "fr": [
+          "ernahrungsberater-in-m-w-a-30-40-kliniken-valens-walenstadtberg"
+        ]
+      }
     },
     {
       "id": "kliniken-valens-aa9048faa470",
-      "slug": "stv-stationsleiter-in-pflege-neurorehabilitation-m-w-a-80-100-kliniken-valens-wald-zh",
+      "slug": "vice-responsabile-di-reparto-per-l-assistenza-in-neuroriabilitazione-m-f-a-80-100-kliniken-valens-wald-zh",
       "slugByLocale": {
         "de": "stv-stationsleiter-in-pflege-neurorehabilitation-m-w-a-80-100-kliniken-valens-wald-zh",
-        "it": "stv-stationsleiter-in-pflege-neurorehabilitation-m-w-a-80-100-kliniken-valens-wald-zh",
-        "en": "stv-stationsleiter-in-pflege-neurorehabilitation-m-w-a-80-100-kliniken-valens-wald-zh",
-        "fr": "stv-stationsleiter-in-pflege-neurorehabilitation-m-w-a-80-100-kliniken-valens-wald-zh"
+        "it": "vice-responsabile-di-reparto-per-l-assistenza-in-neuroriabilitazione-m-f-a-80-100-kliniken-valens-wald-zh",
+        "en": "deputy-nursing-unit-manager-neurorehabilitation-m-f-d-80-100-kliniken-valens-wald-zh",
+        "fr": "adjoint-e-responsable-d-unite-de-soins-en-neuroreeducation-h-f-a-80-100-kliniken-valens-wald-zh"
       },
       "company": "Kliniken Valens",
       "companyKey": "kliniken-valens",
@@ -9586,7 +9597,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T23:06:48.800Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T23:06:48.800Z"
+      "firstSeenAt": "2026-12-30T23:06:48.800Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stv-stationsleiter-in-pflege-neurorehabilitation-m-w-a-80-100-kliniken-valens-wald-zh"
+        ],
+        "en": [
+          "stv-stationsleiter-in-pflege-neurorehabilitation-m-w-a-80-100-kliniken-valens-wald-zh"
+        ],
+        "fr": [
+          "stv-stationsleiter-in-pflege-neurorehabilitation-m-w-a-80-100-kliniken-valens-wald-zh"
+        ]
+      }
     }
   ]
 }

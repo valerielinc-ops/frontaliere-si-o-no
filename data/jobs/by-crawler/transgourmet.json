@@ -2809,8 +2809,8 @@
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-verkauf-getranke-transgourmet-bern",
         "it": "mitarbeiterin-addetto-a-alle-vendite-getranke-transgourmet-bern",
-        "en": "mitarbeiterin-mitarbeiter-verkauf-getranke-transgourmet-bern",
-        "fr": "mitarbeiterin-mitarbeiter-verkauf-getranke-transgourmet-bern"
+        "en": "sales-assistant-beverages-transgourmet-bern",
+        "fr": "employee-employe-de-vente-de-boissons-transgourmet-bern"
       },
       "company": "Transgourmet",
       "companyKey": "transgourmet",
@@ -2871,6 +2871,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-verkauf-getranke-transgourmet-bern"
+        ],
+        "en": [
+          "mitarbeiterin-mitarbeiter-verkauf-getranke-transgourmet-bern"
+        ],
+        "fr": [
           "mitarbeiterin-mitarbeiter-verkauf-getranke-transgourmet-bern"
         ]
       },

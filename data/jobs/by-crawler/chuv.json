@@ -6599,7 +6599,7 @@
         "it": "infermiera-presso-il-dipartimento-di-psichiatria-e-psicoterapia-adulta-west-chuv-prangins",
         "en": "nurse-at-the-department-of-psychiatry-and-adult-psychotherapy-west-chuv-prangins",
         "de": "krankenschwester-an-der-abteilung-fur-psychiatrie-und-erwachsenenpsychotherapie-west-chuv-prangins",
-        "fr": "infirmier-ere-au-service-de-psychiatrie-et-psychotherapie-adulte-ouest-chuv-320206"
+        "fr": "infirmier-ere-au-service-de-psychiatrie-et-psychotherapie-adulte-ouest-chuv-prangins"
       },
       "company": "CHUV",
       "companyKey": "chuv",
@@ -6652,6 +6652,9 @@
           "infirmier-ere-au-service-de-psychiatrie-et-psychotherapie-adulte-ouest-chuv-320206"
         ],
         "de": [
+          "infirmier-ere-au-service-de-psychiatrie-et-psychotherapie-adulte-ouest-chuv-320206"
+        ],
+        "fr": [
           "infirmier-ere-au-service-de-psychiatrie-et-psychotherapie-adulte-ouest-chuv-320206"
         ]
       },
@@ -6772,7 +6775,7 @@
         "it": "prefattore-del-dipartimento-madre-figlio-chuv-lausanne",
         "en": "pre-factor-in-the-mother-child-department-chuv-lausanne",
         "de": "vorfaktor-in-der-mutter-kind-abteilung-chuv-lausanne",
-        "fr": "prefacturiste-au-sein-du-departement-femme-mere-enfant-chuv-320209"
+        "fr": "prefacturiste-au-sein-du-departement-femme-mere-enfant-chuv-lausanne"
       },
       "company": "CHUV",
       "companyKey": "chuv",
@@ -6825,6 +6828,9 @@
           "prefacturiste-au-sein-du-departement-femme-mere-enfant-chuv-320209"
         ],
         "de": [
+          "prefacturiste-au-sein-du-departement-femme-mere-enfant-chuv-320209"
+        ],
+        "fr": [
           "prefacturiste-au-sein-du-departement-femme-mere-enfant-chuv-320209"
         ]
       },
@@ -6940,12 +6946,12 @@
     },
     {
       "id": "chuv-320226",
-      "slug": "infirmier-ere-diplome-e-a-l-unite-mobile-d-accompagnement-pediatrique-specialise-chuv",
+      "slug": "infermiere-laureata-presso-l-unita-di-supporto-paediatrico-specializzato-mobile-chuv-lausanne",
       "slugByLocale": {
         "fr": "infirmier-ere-diplome-e-a-l-unite-mobile-d-accompagnement-pediatrique-specialise-chuv",
-        "it": "infirmier-ere-diplome-e-a-l-unite-mobile-d-accompagnement-pediatrique-specialise-chuv",
-        "en": "infirmier-ere-diplome-e-a-l-unite-mobile-d-accompagnement-pediatrique-specialise-chuv",
-        "de": "infirmier-ere-diplome-e-a-l-unite-mobile-d-accompagnement-pediatrique-specialise-chuv"
+        "it": "infermiere-laureata-presso-l-unita-di-supporto-paediatrico-specializzato-mobile-chuv-lausanne",
+        "en": "graduated-nurse-at-the-specialised-mobile-paediatric-support-unit-chuv-lausanne",
+        "de": "absolventin-der-specialised-mobile-paediatric-support-unit-chuv-lausanne"
       },
       "company": "CHUV",
       "companyKey": "chuv",
@@ -7009,7 +7015,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T22:36:15.812Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T22:36:15.812Z"
+      "firstSeenAt": "2026-12-30T22:36:15.812Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ere-diplome-e-a-l-unite-mobile-d-accompagnement-pediatrique-specialise-chuv"
+        ],
+        "en": [
+          "infirmier-ere-diplome-e-a-l-unite-mobile-d-accompagnement-pediatrique-specialise-chuv"
+        ],
+        "de": [
+          "infirmier-ere-diplome-e-a-l-unite-mobile-d-accompagnement-pediatrique-specialise-chuv"
+        ]
+      }
     },
     {
       "id": "chuv-317085",
@@ -7381,12 +7398,12 @@
     },
     {
       "id": "chuv-320208",
-      "slug": "secretaire-de-desk-aupres-de-l-unite-d-hospitalisation-post-partum-chuv-lausanne",
+      "slug": "segretario-all-unita-di-ospedalizzazione-post-partum-chuv-lausanne",
       "slugByLocale": {
         "fr": "secretaire-de-desk-aupres-de-l-unite-d-hospitalisation-post-partum-chuv-320208",
-        "it": "secretaire-de-desk-aupres-de-l-unite-d-hospitalisation-post-partum-chuv-lausanne",
-        "en": "secretaire-de-desk-aupres-de-l-unite-d-hospitalisation-post-partum-chuv-lausanne",
-        "de": "secretaire-de-desk-aupres-de-l-unite-d-hospitalisation-post-partum-chuv-320208"
+        "it": "segretario-all-unita-di-ospedalizzazione-post-partum-chuv-lausanne",
+        "en": "secretary-to-the-post-partum-hospitalization-unit-chuv-lausanne",
+        "de": "sekretarin-der-post-partum-hospitalization-unit-chuv-lausanne"
       },
       "company": "CHUV",
       "companyKey": "chuv",
@@ -7435,13 +7452,23 @@
       "referenceCode": "14141-AD-213-2026",
       "previousSlugsByLocale": {
         "it": [
-          "secretaire-de-desk-aupres-de-l-unite-d-hospitalisation-post-partum-chuv-320208"
+          "secretaire-de-desk-aupres-de-l-unite-d-hospitalisation-post-partum-chuv-320208",
+          "secretaire-de-desk-aupres-de-l-unite-d-hospitalisation-post-partum-chuv-lausanne"
         ],
         "en": [
+          "secretaire-de-desk-aupres-de-l-unite-d-hospitalisation-post-partum-chuv-320208",
+          "secretaire-de-desk-aupres-de-l-unite-d-hospitalisation-post-partum-chuv-lausanne"
+        ],
+        "de": [
+          "secretaire-de-desk-aupres-de-l-unite-d-hospitalisation-post-partum-chuv-lausanne",
           "secretaire-de-desk-aupres-de-l-unite-d-hospitalisation-post-partum-chuv-320208"
+        ],
+        "fr": [
+          "secretaire-de-desk-aupres-de-l-unite-d-hospitalisation-post-partum-chuv-lausanne"
         ]
       },
       "previousSlugs": [
+        "secretaire-de-desk-aupres-de-l-unite-d-hospitalisation-post-partum-chuv-lausanne",
         "secretaire-de-desk-aupres-de-l-unite-d-hospitalisation-post-partum-chuv-320208"
       ],
       "salaryMin": 61000,
@@ -7465,12 +7492,12 @@
     },
     {
       "id": "chuv-320207",
-      "slug": "data-manager-data-steward-en-recherche-clinique-au-supaa-chuv-320207",
+      "slug": "data-manager-data-steward-in-ricerca-clinica-presso-supaa-chuv-prilly-site-de-cery",
       "slugByLocale": {
         "fr": "data-manager-data-steward-en-recherche-clinique-au-supaa-chuv-320207",
-        "it": "data-manager-data-steward-en-recherche-clinique-au-supaa-chuv-320207",
-        "en": "data-manager-data-steward-en-recherche-clinique-au-supaa-chuv-320207",
-        "de": "data-manager-data-steward-en-recherche-clinique-au-supaa-chuv-320207"
+        "it": "data-manager-data-steward-in-ricerca-clinica-presso-supaa-chuv-prilly-site-de-cery",
+        "en": "data-manager-data-steward-in-clinical-research-at-supaa-chuv-prilly-site-de-cery",
+        "de": "data-manager-data-steward-in-der-klinischen-forschung-bei-supaa-chuv-prilly-site-de-cery"
       },
       "company": "CHUV",
       "companyKey": "chuv",
@@ -7534,7 +7561,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T22:36:09.442Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T22:36:09.442Z"
+      "firstSeenAt": "2026-12-30T22:36:09.442Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "data-manager-data-steward-en-recherche-clinique-au-supaa-chuv-320207"
+        ],
+        "en": [
+          "data-manager-data-steward-en-recherche-clinique-au-supaa-chuv-320207"
+        ],
+        "de": [
+          "data-manager-data-steward-en-recherche-clinique-au-supaa-chuv-320207"
+        ]
+      }
     }
   ]
 }

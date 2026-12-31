@@ -2006,12 +2006,12 @@
     },
     {
       "id": "flury-stiftung-571408c0dbe6",
-      "slug": "arztsekretar-in-100-flury-stiftung-ch",
+      "slug": "segretario-a-di-studio-medico-100-flury-stiftung-schiers",
       "slugByLocale": {
         "de": "arztsekretar-in-100-flury-stiftung-ch",
-        "it": "arztsekretar-in-100-flury-stiftung-ch",
-        "en": "arztsekretar-in-100-flury-stiftung-ch",
-        "fr": "arztsekretar-in-100-flury-stiftung-ch"
+        "it": "segretario-a-di-studio-medico-100-flury-stiftung-schiers",
+        "en": "medical-secretary-100-flury-stiftung-schiers",
+        "fr": "secretaire-medical-e-100-flury-stiftung-schiers"
       },
       "company": "Flury Stiftung",
       "companyKey": "flury-stiftung",
@@ -2088,7 +2088,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-30T22:10:30.238Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T22:10:30.238Z"
+      "firstSeenAt": "2026-12-30T22:10:30.238Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "arztsekretar-in-100-flury-stiftung-ch"
+        ],
+        "en": [
+          "arztsekretar-in-100-flury-stiftung-ch"
+        ],
+        "fr": [
+          "arztsekretar-in-100-flury-stiftung-ch"
+        ]
+      }
     },
     {
       "id": "flury-stiftung-6989a32d2557",

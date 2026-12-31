@@ -3057,8 +3057,8 @@
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-dn2-dn1-als-nachtwache-50-80-senevita-islikon",
         "it": "dipl-pflegefachperson-hf-dn2-dn1-come-nachtwache-50-80-senevita-islikon",
-        "en": "dipl-pflegefachperson-hf-dn2-dn1-als-nachtwache-50-80-senevita-islikon",
-        "fr": "dipl-pflegefachperson-hf-dn2-dn1-als-nachtwache-50-80-senevita-islikon"
+        "en": "dipl-nurse-hf-dn2-dn1-as-night-watch-50-80-senevita-islikon",
+        "fr": "dipl-infirmiere-hf-dn2-dn1-en-garde-de-nuit-50-80-senevita-islikon"
       },
       "company": "Senevita",
       "companyKey": "senevita",
@@ -3106,6 +3106,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachperson-hf-dn2-dn1-als-nachtwache-50-80-senevita-islikon"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-dn2-dn1-als-nachtwache-50-80-senevita-islikon"
+        ],
+        "fr": [
           "dipl-pflegefachperson-hf-dn2-dn1-als-nachtwache-50-80-senevita-islikon"
         ]
       },

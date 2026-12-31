@@ -1658,12 +1658,12 @@
     },
     {
       "id": "epi-stiftung-e81618d238ab",
-      "slug": "mitarbeiterin-collaboratore-trice-reinigung-schweizerische-epilepsie-stiftung-epi-zurich",
+      "slug": "addetta-addetto-alle-pulizie-schweizerische-epilepsie-stiftung-epi-zurich",
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-reinigung-epi-stiftung-zurich",
-        "it": "mitarbeiterin-collaboratore-trice-reinigung-schweizerische-epilepsie-stiftung-epi-zurich",
-        "en": "mitarbeiterin-mitarbeiter-reinigung-epi-stiftung-zurich",
-        "fr": "mitarbeiterin-mitarbeiter-reinigung-epi-stiftung-zurich"
+        "it": "addetta-addetto-alle-pulizie-schweizerische-epilepsie-stiftung-epi-zurich",
+        "en": "employee-cleaning-schweizerische-epilepsie-stiftung-epi-zurich",
+        "fr": "nettoyage-des-employes-schweizerische-epilepsie-stiftung-epi-zurich"
       },
       "company": "Schweizerische Epilepsie-Stiftung (EPI)",
       "companyKey": "epi-stiftung",
@@ -1711,10 +1711,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-reinigung-epi-stiftung-zurich",
+          "mitarbeiterin-collaboratore-trice-reinigung-schweizerische-epilepsie-stiftung-epi-zurich"
+        ],
+        "en": [
+          "mitarbeiterin-collaboratore-trice-reinigung-schweizerische-epilepsie-stiftung-epi-zurich",
           "mitarbeiterin-mitarbeiter-reinigung-epi-stiftung-zurich"
+        ],
+        "fr": [
+          "mitarbeiterin-collaboratore-trice-reinigung-schweizerische-epilepsie-stiftung-epi-zurich",
+          "mitarbeiterin-mitarbeiter-reinigung-epi-stiftung-zurich"
+        ],
+        "de": [
+          "mitarbeiterin-collaboratore-trice-reinigung-schweizerische-epilepsie-stiftung-epi-zurich"
         ]
       },
       "previousSlugs": [
+        "mitarbeiterin-collaboratore-trice-reinigung-schweizerische-epilepsie-stiftung-epi-zurich",
         "mitarbeiterin-mitarbeiter-reinigung-epi-stiftung-zurich"
       ],
       "salaryMin": 73500,

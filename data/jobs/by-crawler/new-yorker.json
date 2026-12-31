@@ -357,8 +357,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-urtenen-schonbuhl",
         "it": "collaboratore-trice-m-w-d-im-vendita-80-new-yorker-urtenen-schonbuhl",
-        "en": "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-urtenen-schonbuhl",
-        "fr": "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-urtenen-schonbuhl"
+        "en": "sales-employee-m-f-d-80-new-yorker-urtenen-schonbuhl",
+        "fr": "collaborateur-h-f-d-dans-la-vente-80-new-yorker-urtenen-schonbuhl"
       },
       "company": "New Yorker",
       "companyKey": "new-yorker",
@@ -406,6 +406,12 @@
       "experienceLevel": "junior",
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-urtenen-schonbuhl"
+        ],
+        "en": [
+          "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-urtenen-schonbuhl"
+        ],
+        "fr": [
           "mitarbeiter-m-w-d-im-verkauf-80-new-yorker-urtenen-schonbuhl"
         ]
       },
@@ -515,10 +521,10 @@
     },
     {
       "id": "new-yorker-28749",
-      "slug": "collaboratore-trice-m-w-d-im-vendita-70-new-yorker-urtenen-schonbuhl",
+      "slug": "addetto-m-f-d-alle-vendite-70-new-yorker-urtenen-schonbuhl",
       "slugByLocale": {
         "de": "mitarbeiter-m-w-d-im-verkauf-70-new-yorker-urtenen-schonbuhl",
-        "it": "collaboratore-trice-m-w-d-im-vendita-70-new-yorker-urtenen-schonbuhl",
+        "it": "addetto-m-f-d-alle-vendite-70-new-yorker-urtenen-schonbuhl",
         "en": "mitarbeiter-m-w-d-im-verkauf-70-new-yorker-urtenen-schonbuhl",
         "fr": "mitarbeiter-m-w-d-im-verkauf-70-new-yorker-urtenen-schonbuhl"
       },
@@ -568,10 +574,21 @@
       "experienceLevel": "junior",
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-m-w-d-im-verkauf-70-new-yorker-urtenen-schonbuhl"
+          "mitarbeiter-m-w-d-im-verkauf-70-new-yorker-urtenen-schonbuhl",
+          "collaboratore-trice-m-w-d-im-vendita-70-new-yorker-urtenen-schonbuhl"
+        ],
+        "en": [
+          "collaboratore-trice-m-w-d-im-vendita-70-new-yorker-urtenen-schonbuhl"
+        ],
+        "de": [
+          "collaboratore-trice-m-w-d-im-vendita-70-new-yorker-urtenen-schonbuhl"
+        ],
+        "fr": [
+          "collaboratore-trice-m-w-d-im-vendita-70-new-yorker-urtenen-schonbuhl"
         ]
       },
       "previousSlugs": [
+        "collaboratore-trice-m-w-d-im-vendita-70-new-yorker-urtenen-schonbuhl",
         "mitarbeiter-m-w-d-im-verkauf-70-new-yorker-urtenen-schonbuhl"
       ],
       "salaryMin": 49400,
@@ -1099,12 +1116,12 @@
     },
     {
       "id": "new-yorker-28751",
-      "slug": "collaboratore-trice-m-w-d-im-vendita-40-new-yorker-urtenen-schonbuhl",
+      "slug": "addetto-a-m-f-d-alle-vendite-40-new-yorker-urtenen-schonbuhl",
       "slugByLocale": {
         "de": "mitarbeiter-m-w-d-im-verkauf-40-new-yorker-urtenen-schonbuhl",
-        "it": "collaboratore-trice-m-w-d-im-vendita-40-new-yorker-urtenen-schonbuhl",
-        "en": "mitarbeiter-m-w-d-im-verkauf-40-new-yorker-urtenen-schonbuhl",
-        "fr": "mitarbeiter-m-w-d-im-verkauf-40-new-yorker-urtenen-schonbuhl"
+        "it": "addetto-a-m-f-d-alle-vendite-40-new-yorker-urtenen-schonbuhl",
+        "en": "employee-m-f-d-in-sales-40-new-yorker-urtenen-schonbuhl",
+        "fr": "collaborateur-h-f-d-dans-la-vente-40-new-yorker-urtenen-schonbuhl"
       },
       "company": "New Yorker",
       "companyKey": "new-yorker",
@@ -1152,10 +1169,23 @@
       "experienceLevel": "junior",
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-m-w-d-im-verkauf-40-new-yorker-urtenen-schonbuhl",
+          "collaboratore-trice-m-w-d-im-vendita-40-new-yorker-urtenen-schonbuhl"
+        ],
+        "en": [
+          "collaboratore-trice-m-w-d-im-vendita-40-new-yorker-urtenen-schonbuhl",
           "mitarbeiter-m-w-d-im-verkauf-40-new-yorker-urtenen-schonbuhl"
+        ],
+        "fr": [
+          "collaboratore-trice-m-w-d-im-vendita-40-new-yorker-urtenen-schonbuhl",
+          "mitarbeiter-m-w-d-im-verkauf-40-new-yorker-urtenen-schonbuhl"
+        ],
+        "de": [
+          "collaboratore-trice-m-w-d-im-vendita-40-new-yorker-urtenen-schonbuhl"
         ]
       },
       "previousSlugs": [
+        "collaboratore-trice-m-w-d-im-vendita-40-new-yorker-urtenen-schonbuhl",
         "mitarbeiter-m-w-d-im-verkauf-40-new-yorker-urtenen-schonbuhl"
       ],
       "salaryMin": 28200,
@@ -1259,8 +1289,8 @@
       "slugByLocale": {
         "de": "aushilfe-m-w-d-im-verkauf-new-yorker-bern",
         "it": "aushilfe-m-w-d-im-vendita-new-yorker-bern",
-        "en": "aushilfe-m-w-d-im-verkauf-new-yorker-bern",
-        "fr": "aushilfe-m-w-d-im-verkauf-new-yorker-bern"
+        "en": "temporary-sales-assistant-m-f-d-new-yorker-bern",
+        "fr": "auxiliaire-h-f-d-dans-la-vente-new-yorker-bern-0c413a"
       },
       "company": "New Yorker",
       "companyKey": "new-yorker",
@@ -1308,6 +1338,12 @@
       "experienceLevel": "junior",
       "previousSlugsByLocale": {
         "it": [
+          "aushilfe-m-w-d-im-verkauf-new-yorker-bern"
+        ],
+        "en": [
+          "aushilfe-m-w-d-im-verkauf-new-yorker-bern"
+        ],
+        "fr": [
           "aushilfe-m-w-d-im-verkauf-new-yorker-bern"
         ]
       },

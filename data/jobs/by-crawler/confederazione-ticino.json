@@ -43,12 +43,18 @@
       "slugByLocale": {
         "de": "hochschulpraktikant-in-staatssekretariat-stab-abteilung-frieden-und-menschenrechte-confederazione-bern",
         "it": "hochschulpraktikant-in-staatssekretariat-stab-abteilung-frieden-e-menschenrechte-confederazione-svizzera-bern",
-        "en": "hochschulpraktikant-in-staatssekretariat-stab-abteilung-frieden-und-menschenrechte-confederazione-bern",
-        "fr": "hochschulpraktikant-in-staatssekretariat-stab-abteilung-frieden-und-menschenrechte-confederazione-bern"
+        "en": "university-intern-state-secretariat-staff-of-the-peace-and-human-rights-division-confederazione-svizzera-bern",
+        "fr": "stagiaire-universitaire-secretariat-d-etat-etat-major-de-la-division-paix-et-droits-de-l-homme-confederazione-svizzera"
       },
       "id": "confederazione-ticino-3f6304adb3b2",
       "previousSlugsByLocale": {
         "it": [
+          "hochschulpraktikant-in-staatssekretariat-stab-abteilung-frieden-und-menschenrechte-confederazione-bern"
+        ],
+        "en": [
+          "hochschulpraktikant-in-staatssekretariat-stab-abteilung-frieden-und-menschenrechte-confederazione-bern"
+        ],
+        "fr": [
           "hochschulpraktikant-in-staatssekretariat-stab-abteilung-frieden-und-menschenrechte-confederazione-bern"
         ]
       },
@@ -118,7 +124,7 @@
         "de": "ict-controller-in-confederazione-bern",
         "it": "ict-controller-in-confederazione-bern",
         "en": "ict-controller-in-confederazione-bern",
-        "fr": "ict-controller-in-confederazione-bern"
+        "fr": "controleur-euse-ict-confederazione-svizzera-bern"
       },
       "id": "confederazione-ticino-e03845b9f2b8",
       "salaryMin": 87500,
@@ -141,7 +147,12 @@
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-30T22:34:14.481Z"
+      "firstSeenAt": "2026-12-30T22:34:14.481Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "ict-controller-in-confederazione-bern"
+        ]
+      }
     },
     {
       "title": "Hochschulpraktikant/-in Controlling (1393)",

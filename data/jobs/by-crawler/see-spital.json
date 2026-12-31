@@ -4675,12 +4675,12 @@
     },
     {
       "id": "see-spital-fef4a9496cca",
-      "slug": "facharztin-arzt-mit-fahigkeitsausweis-asa-policlinic-see-spital-ch",
+      "slug": "medico-specialista-con-attestato-di-competenza-asa-policlinic-see-spital-horgen",
       "slugByLocale": {
         "de": "facharztin-arzt-mit-fahigkeitsausweis-asa-policlinic-see-spital-ch",
-        "it": "facharztin-arzt-mit-fahigkeitsausweis-asa-policlinic-see-spital-ch",
-        "en": "facharztin-arzt-mit-fahigkeitsausweis-asa-policlinic-see-spital-ch",
-        "fr": "facharztin-arzt-mit-fahigkeitsausweis-asa-policlinic-see-spital-ch"
+        "it": "medico-specialista-con-attestato-di-competenza-asa-policlinic-see-spital-horgen",
+        "en": "specialist-doctor-with-certificate-of-ability-asa-policlinic-see-spital-horgen",
+        "fr": "docteur-specialiste-avec-certificat-d-aptitude-asa-policlinique-see-spital-horgen"
       },
       "company": "See-Spital",
       "companyKey": "see-spital",
@@ -4758,7 +4758,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-30T22:37:17.294Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T22:37:17.294Z"
+      "firstSeenAt": "2026-12-30T22:37:17.294Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "facharztin-arzt-mit-fahigkeitsausweis-asa-policlinic-see-spital-ch"
+        ],
+        "en": [
+          "facharztin-arzt-mit-fahigkeitsausweis-asa-policlinic-see-spital-ch"
+        ],
+        "fr": [
+          "facharztin-arzt-mit-fahigkeitsausweis-asa-policlinic-see-spital-ch"
+        ]
+      }
     }
   ]
 }

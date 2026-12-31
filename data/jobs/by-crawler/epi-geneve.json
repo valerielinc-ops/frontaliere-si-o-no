@@ -892,12 +892,12 @@
     },
     {
       "id": "epi-geneve-ce92fc41b2aa",
-      "slug": "un-une-responsable-processus-commis-e-administratif-ive-6-5-10-006-lieu-a-definir-a-100",
+      "slug": "one-one-process-manager-administrative-communication-ive-6-5-10-006-posizione-da-definire-100-cdi-etablissements-publics",
       "slugByLocale": {
         "fr": "un-une-responsable-processus-commis-e-administratif-ive-6-5-10-006-lieu-a-definir-a-100",
-        "it": "un-une-responsable-processus-commis-e-administratif-ive-6-5-10-006-lieu-a-definir-a-100",
-        "en": "un-une-responsable-processus-commis-e-administratif-ive-6-5-10-006-lieu-a-definir-a-100",
-        "de": "un-une-responsable-processus-commis-e-administratif-ive-6-5-10-006-lieu-a-definir-a-100"
+        "it": "one-one-process-manager-administrative-communication-ive-6-5-10-006-posizione-da-definire-100-cdi-etablissements-publics",
+        "en": "one-one-process-manager-administrative-communication-ive-6-5-10-006-location-to-be-defined-100-cdi-etablissements",
+        "de": "one-one-process-manager-administrative-communication-ive-6-5-10-006-zu-definierender-standort-100-cdi-etablissements"
       },
       "company": "Établissements publics pour l'intégration",
       "companyKey": "epi-geneve",
@@ -960,7 +960,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-30T22:50:41.187Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T22:50:41.187Z"
+      "firstSeenAt": "2026-12-30T22:50:41.187Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "un-une-responsable-processus-commis-e-administratif-ive-6-5-10-006-lieu-a-definir-a-100"
+        ],
+        "en": [
+          "un-une-responsable-processus-commis-e-administratif-ive-6-5-10-006-lieu-a-definir-a-100"
+        ],
+        "de": [
+          "un-une-responsable-processus-commis-e-administratif-ive-6-5-10-006-lieu-a-definir-a-100"
+        ]
+      }
     }
   ]
 }

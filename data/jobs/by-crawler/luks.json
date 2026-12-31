@@ -19629,10 +19629,10 @@
     },
     {
       "id": "luks-18e0a04030ff",
-      "slug": "assistenzarztin-assistenzarzt-pathologie-100-luks-luzern",
+      "slug": "assistente-medico-patologia-100-luzerner-kantonsspital-luks-luzern",
       "slugByLocale": {
         "de": "assistenzarztin-assistenzarzt-pathologie-100-luks-luzern",
-        "it": "assistenzarztin-assistenzarzt-pathologie-100-luks-luzern",
+        "it": "assistente-medico-patologia-100-luzerner-kantonsspital-luks-luzern",
         "en": "assistenzarztin-assistenzarzt-pathologie-100-luks-luzern",
         "fr": "assistenzarztin-assistenzarzt-pathologie-100-luks-luzern"
       },
@@ -19696,7 +19696,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-30T22:30:43.588Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T22:30:43.588Z"
+      "firstSeenAt": "2026-12-30T22:30:43.588Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistenzarztin-assistenzarzt-pathologie-100-luks-luzern"
+        ]
+      }
     },
     {
       "id": "luks-7a3a94134cde",

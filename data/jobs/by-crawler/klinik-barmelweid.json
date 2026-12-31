@@ -4011,12 +4011,12 @@
     },
     {
       "id": "klinik-barmelweid-a9278efa22b4",
-      "slug": "ressourcenaktivierungstherapeutin-ressourcenaktivierungstherapeut-a-samstagsdienste-e-feiertage-klinik-barmelweid",
+      "slug": "terapista-per-l-attivazione-delle-risorse-a-turni-il-sabato-e-nei-giorni-festivi-klinik-barmelweid-barmelweid",
       "slugByLocale": {
         "de": "ressourcenaktivierungstherapeutin-ressourcenaktivierungstherapeut-a-samstagsdienste-und",
-        "it": "ressourcenaktivierungstherapeutin-ressourcenaktivierungstherapeut-a-samstagsdienste-e-feiertage-klinik-barmelweid",
-        "en": "ressourcenaktivierungstherapeutin-ressourcenaktivierungstherapeut-a-samstagsdienste-und-feiertage-klinik-barmelweid",
-        "fr": "ressourcenaktivierungstherapeutin-ressourcenaktivierungstherapeut-a-samstagsdienste-und-feiertage-klinik-barmelweid"
+        "it": "terapista-per-l-attivazione-delle-risorse-a-turni-il-sabato-e-nei-giorni-festivi-klinik-barmelweid-barmelweid",
+        "en": "resource-activation-therapist-a-saturday-services-and-public-holidays-klinik-barmelweid-barmelweid",
+        "fr": "activotherapie-des-ressources-a-services-du-samedi-et-jours-feries-klinik-barmelweid-barmelweid"
       },
       "company": "Klinik Barmelweid",
       "companyKey": "klinik-barmelweid",
@@ -4063,17 +4063,27 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "ressourcenaktivierungstherapeutin-ressourcenaktivierungstherapeut-a-samstagsdienste-und"
+          "ressourcenaktivierungstherapeutin-ressourcenaktivierungstherapeut-a-samstagsdienste-und",
+          "ressourcenaktivierungstherapeutin-ressourcenaktivierungstherapeut-a-samstagsdienste-e-feiertage-klinik-barmelweid"
         ],
         "en": [
-          "ressourcenaktivierungstherapeutin-ressourcenaktivierungstherapeut-a-samstagsdienste-und"
+          "ressourcenaktivierungstherapeutin-ressourcenaktivierungstherapeut-a-samstagsdienste-e-feiertage-klinik-barmelweid",
+          "ressourcenaktivierungstherapeutin-ressourcenaktivierungstherapeut-a-samstagsdienste-und",
+          "ressourcenaktivierungstherapeutin-ressourcenaktivierungstherapeut-a-samstagsdienste-und-feiertage-klinik-barmelweid"
         ],
         "fr": [
-          "ressourcenaktivierungstherapeutin-ressourcenaktivierungstherapeut-a-samstagsdienste-und"
+          "ressourcenaktivierungstherapeutin-ressourcenaktivierungstherapeut-a-samstagsdienste-e-feiertage-klinik-barmelweid",
+          "ressourcenaktivierungstherapeutin-ressourcenaktivierungstherapeut-a-samstagsdienste-und",
+          "ressourcenaktivierungstherapeutin-ressourcenaktivierungstherapeut-a-samstagsdienste-und-feiertage-klinik-barmelweid"
+        ],
+        "de": [
+          "ressourcenaktivierungstherapeutin-ressourcenaktivierungstherapeut-a-samstagsdienste-e-feiertage-klinik-barmelweid"
         ]
       },
       "previousSlugs": [
-        "ressourcenaktivierungstherapeutin-ressourcenaktivierungstherapeut-a-samstagsdienste-und"
+        "ressourcenaktivierungstherapeutin-ressourcenaktivierungstherapeut-a-samstagsdienste-e-feiertage-klinik-barmelweid",
+        "ressourcenaktivierungstherapeutin-ressourcenaktivierungstherapeut-a-samstagsdienste-und",
+        "ressourcenaktivierungstherapeutin-ressourcenaktivierungstherapeut-a-samstagsdienste-und-feiertage-klinik-barmelweid"
       ],
       "salaryMin": 77500,
       "salaryMax": 133500,

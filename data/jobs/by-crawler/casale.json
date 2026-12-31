@@ -101,7 +101,7 @@
       "slugByLocale": {
         "it": "ingegnere-di-stima-senior-casale-sa-lugano-ticino",
         "en": "senior-estimating-engineer-casale-lugano",
-        "de": "senior-estimating-engineer-casale-lugano",
+        "de": "senior-kalkulationsingenieur-casale-sa-lugano-ticino",
         "fr": "ingenieur-principal-d-estimation-casale-sa-lugano-ticino"
       },
       "slug": "senior-estimating-engineer-casale-lugano",
@@ -137,6 +137,11 @@
           "maxValue": 143000,
           "unitText": "YEAR"
         }
+      },
+      "previousSlugsByLocale": {
+        "de": [
+          "senior-estimating-engineer-casale-lugano"
+        ]
       }
     }
   ]

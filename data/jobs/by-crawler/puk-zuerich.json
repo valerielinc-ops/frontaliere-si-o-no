@@ -4842,12 +4842,12 @@
     },
     {
       "id": "puk-zuerich-046fa5483561",
-      "slug": "dipl-pflegefachmann-dipl-pflegefachfrau-hf-puk-zuerich-zurich",
+      "slug": "dipl-infermieristica-professionale-dipl-specialista-di-cura-hf-psychiatrische-universitatsklinik-zurich-zurich",
       "slugByLocale": {
         "de": "dipl-pflegefachmann-dipl-pflegefachfrau-hf-puk-zuerich-zurich",
-        "it": "dipl-pflegefachmann-dipl-pflegefachfrau-hf-puk-zuerich-zurich",
-        "en": "dipl-pflegefachmann-dipl-pflegefachfrau-hf-puk-zuerich-zurich",
-        "fr": "dipl-pflegefachmann-dipl-pflegefachfrau-hf-puk-zuerich-zurich"
+        "it": "dipl-infermieristica-professionale-dipl-specialista-di-cura-hf-psychiatrische-universitatsklinik-zurich-zurich",
+        "en": "dipl-nursing-professional-dipl-care-specialist-hf-psychiatrische-universitatsklinik-zurich-zurich",
+        "fr": "dipl-professionnels-des-soins-infirmiers-dipl-specialiste-des-soins-hf-psychiatrische-universitatsklinik-zurich-zurich"
       },
       "company": "Psychiatrische Universitätsklinik Zürich",
       "companyKey": "puk-zuerich",
@@ -4913,7 +4913,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T21:02:55.013Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T21:02:55.013Z"
+      "firstSeenAt": "2026-12-30T21:02:55.013Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachmann-dipl-pflegefachfrau-hf-puk-zuerich-zurich"
+        ],
+        "en": [
+          "dipl-pflegefachmann-dipl-pflegefachfrau-hf-puk-zuerich-zurich"
+        ],
+        "fr": [
+          "dipl-pflegefachmann-dipl-pflegefachfrau-hf-puk-zuerich-zurich"
+        ]
+      }
     },
     {
       "id": "puk-zuerich-7b6c5b8697d3",

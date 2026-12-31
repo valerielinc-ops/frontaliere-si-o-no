@@ -3759,12 +3759,12 @@
     },
     {
       "id": "decathlon-2753fd33623e",
-      "slug": "kasse-empfang-decathlon-bern-shoppyland-m-w-d-stundenlohnvertrag-decathlon-ch",
+      "slug": "cassa-reception-decathlon-berna-shoppyland-m-f-d-contratto-a-salario-orario-decathlon-urtenen-schonbuhl",
       "slugByLocale": {
         "de": "kasse-empfang-decathlon-bern-shoppyland-m-w-d-stundenlohnvertrag-decathlon-ch",
-        "it": "kasse-empfang-decathlon-bern-shoppyland-m-w-d-stundenlohnvertrag-decathlon-ch",
-        "en": "kasse-empfang-decathlon-bern-shoppyland-m-w-d-stundenlohnvertrag-decathlon-ch",
-        "fr": "kasse-empfang-decathlon-bern-shoppyland-m-w-d-stundenlohnvertrag-decathlon-ch"
+        "it": "cassa-reception-decathlon-berna-shoppyland-m-f-d-contratto-a-salario-orario-decathlon-urtenen-schonbuhl",
+        "en": "deathlon-bern-shoppyland-m-f-d-hourly-wage-contract-decathlon-urtenen-schonbuhl",
+        "fr": "caisse-reception-dec-athlon-bern-shoppyland-h-f-d-contrat-de-salaire-horaire-decathlon-urtenen-schonbuhl"
       },
       "company": "Decathlon",
       "companyKey": "decathlon",
@@ -3825,7 +3825,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T22:57:48.624Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-03T21:57:04.605Z"
+      "firstSeenAt": "2026-11-03T21:57:04.605Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kasse-empfang-decathlon-bern-shoppyland-m-w-d-stundenlohnvertrag-decathlon-ch"
+        ],
+        "en": [
+          "kasse-empfang-decathlon-bern-shoppyland-m-w-d-stundenlohnvertrag-decathlon-ch"
+        ],
+        "fr": [
+          "kasse-empfang-decathlon-bern-shoppyland-m-w-d-stundenlohnvertrag-decathlon-ch"
+        ]
+      }
     }
   ]
 }

@@ -3566,7 +3566,7 @@
       "slugByLocale": {
         "it": "tecnico-elettronico-pemsa-s-antonino",
         "en": "technician-elettronico-pemsa-s",
-        "de": "techniker-elettronico-pemsa-s",
+        "de": "elektroniktechniker-pemsa-s-antonino",
         "fr": "technicien-elettronico-pemsa-s"
       },
       "id": "pemsa-9f4011263f4a",
@@ -3598,7 +3598,8 @@
         ],
         "de": [
           "tecnico-elettronico-pemsa-s-antonino",
-          "tecnico-elettronico-pemsa-s"
+          "tecnico-elettronico-pemsa-s",
+          "techniker-elettronico-pemsa-s"
         ],
         "fr": [
           "tecnico-elettronico-pemsa-s-antonino",
@@ -3610,7 +3611,8 @@
       },
       "previousSlugs": [
         "tecnico-elettronico-pemsa-s-antonino",
-        "tecnico-elettronico-pemsa-s"
+        "tecnico-elettronico-pemsa-s",
+        "techniker-elettronico-pemsa-s"
       ]
     },
     {
@@ -6248,9 +6250,9 @@
       },
       "slugByLocale": {
         "it": "elettricista-pemsa-mendrisio-b5740ca0c0",
-        "en": "elettricista-pemsa-mendrisio-ne77nv",
-        "de": "elettricista-pemsa-mendrisio-ne77nv",
-        "fr": "elettricista-pemsa-mendrisio-ne77nv"
+        "en": "elettricista-pemsa-mendrisio",
+        "de": "elettricista-pemsa-mendrisio",
+        "fr": "elettricista-pemsa-mendrisio"
       },
       "id": "pemsa-0627de1fc3eb",
       "salaryMin": 65500,
@@ -6280,7 +6282,8 @@
         "strom-pemsa-mendrisio",
         "electricite-pemsa-mendrisio",
         "elettricista-pemsa-mendrisio-b5740ca0c0",
-        "elettricista-pemsa-mendrisio"
+        "elettricista-pemsa-mendrisio",
+        "elettricista-pemsa-mendrisio-ne77nv"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -6291,17 +6294,17 @@
         "en": [
           "electricity-pemsa-mendrisio",
           "elettricista-pemsa-mendrisio-b5740ca0c0",
-          "elettricista-pemsa-mendrisio"
+          "elettricista-pemsa-mendrisio-ne77nv"
         ],
         "de": [
           "strom-pemsa-mendrisio",
           "elettricista-pemsa-mendrisio-b5740ca0c0",
-          "elettricista-pemsa-mendrisio"
+          "elettricista-pemsa-mendrisio-ne77nv"
         ],
         "fr": [
           "electricite-pemsa-mendrisio",
           "elettricista-pemsa-mendrisio-b5740ca0c0",
-          "elettricista-pemsa-mendrisio"
+          "elettricista-pemsa-mendrisio-ne77nv"
         ]
       }
     },

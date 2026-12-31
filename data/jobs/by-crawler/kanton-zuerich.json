@@ -5301,12 +5301,12 @@
     },
     {
       "id": "kanton-zuerich-082a47485e9b",
-      "slug": "prorektor-in-kanton-zuerich-8001-zurich",
+      "slug": "prorettore-trice-kantonale-verwaltung-zurich-8001-zurich",
       "slugByLocale": {
         "de": "prorektor-in-kanton-zuerich-8001-zurich",
-        "it": "prorektor-in-kanton-zuerich-8001-zurich",
-        "en": "prorektor-in-kanton-zuerich-8001-zurich",
-        "fr": "prorektor-in-kanton-zuerich-8001-zurich"
+        "it": "prorettore-trice-kantonale-verwaltung-zurich-8001-zurich",
+        "en": "vice-rector-kantonale-verwaltung-zurich-8001-zurich",
+        "fr": "vice-recteur-trice-kantonale-verwaltung-zurich-8001-zurich"
       },
       "company": "Kantonale Verwaltung Zürich",
       "companyKey": "kanton-zuerich",
@@ -5372,7 +5372,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T22:32:43.357Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T22:32:43.357Z"
+      "firstSeenAt": "2026-12-30T22:32:43.357Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "prorektor-in-kanton-zuerich-8001-zurich"
+        ],
+        "en": [
+          "prorektor-in-kanton-zuerich-8001-zurich"
+        ],
+        "fr": [
+          "prorektor-in-kanton-zuerich-8001-zurich"
+        ]
+      }
     },
     {
       "id": "kanton-zuerich-413e761c814d",

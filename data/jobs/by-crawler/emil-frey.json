@@ -7799,12 +7799,12 @@
     },
     {
       "id": "emil-frey-b2158ccab58d",
-      "slug": "detailhandelsfachmann-frau-ersatzteillager-emil-frey-st-gallen",
+      "slug": "specialista-del-commercio-al-dettaglio-magazzino-ricambi-emil-frey-st-gallen",
       "slugByLocale": {
         "de": "detailhandelsfachmann-frau-ersatzteillager-emil-frey-st-gallen",
-        "it": "detailhandelsfachmann-frau-ersatzteillager-emil-frey-st-gallen",
-        "en": "detailhandelsfachmann-frau-ersatzteillager-emil-frey-st-gallen",
-        "fr": "detailhandelsfachmann-frau-ersatzteillager-emil-frey-st-gallen"
+        "it": "specialista-del-commercio-al-dettaglio-magazzino-ricambi-emil-frey-st-gallen",
+        "en": "retail-specialist-spare-parts-warehouse-emil-frey-st-gallen",
+        "fr": "specialiste-du-commerce-de-detail-magasin-de-pieces-de-rechange-emil-frey-st-gallen"
       },
       "company": "Emil Frey",
       "companyKey": "emil-frey",
@@ -7866,7 +7866,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-30T21:10:16.494Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T21:10:16.494Z"
+      "firstSeenAt": "2026-12-30T21:10:16.494Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "detailhandelsfachmann-frau-ersatzteillager-emil-frey-st-gallen"
+        ],
+        "en": [
+          "detailhandelsfachmann-frau-ersatzteillager-emil-frey-st-gallen"
+        ],
+        "fr": [
+          "detailhandelsfachmann-frau-ersatzteillager-emil-frey-st-gallen"
+        ]
+      }
     },
     {
       "id": "emil-frey-f6a5608f54d8",

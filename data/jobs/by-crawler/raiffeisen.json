@@ -10841,12 +10841,12 @@
     },
     {
       "id": "raiffeisen-cb49f012527d",
-      "slug": "einstieg-in-die-finanzplanung-w-m-d-raiffeisen-zurich",
+      "slug": "introduzione-alla-pianificazione-finanziaria-m-f-d-raiffeisen-zurich",
       "slugByLocale": {
         "de": "einstieg-in-die-finanzplanung-w-m-d-raiffeisen-zurich",
-        "it": "einstieg-in-die-finanzplanung-w-m-d-raiffeisen-zurich",
-        "en": "einstieg-in-die-finanzplanung-w-m-d-raiffeisen-zurich",
-        "fr": "einstieg-in-die-finanzplanung-w-m-d-raiffeisen-zurich"
+        "it": "introduzione-alla-pianificazione-finanziaria-m-f-d-raiffeisen-zurich",
+        "en": "entry-into-financial-planning-m-f-d-raiffeisen-zurich",
+        "fr": "entree-dans-la-planification-financiere-h-f-d-raiffeisen-zurich"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10908,14 +10908,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T21:04:11.671Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T21:04:11.671Z"
+      "firstSeenAt": "2026-12-30T21:04:11.671Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "einstieg-in-die-finanzplanung-w-m-d-raiffeisen-zurich"
+        ],
+        "en": [
+          "einstieg-in-die-finanzplanung-w-m-d-raiffeisen-zurich"
+        ],
+        "fr": [
+          "einstieg-in-die-finanzplanung-w-m-d-raiffeisen-zurich"
+        ]
+      }
     },
     {
       "id": "raiffeisen-5f8790d38d70",
-      "slug": "firmenkundenberater-w-m-d-raiffeisen-untersiggenthal",
+      "slug": "consulente-clienti-aziendale-m-f-d-raiffeisen-untersiggenthal",
       "slugByLocale": {
         "de": "firmenkundenberater-w-m-d-raiffeisen-untersiggenthal",
-        "it": "firmenkundenberater-w-m-d-raiffeisen-untersiggenthal",
+        "it": "consulente-clienti-aziendale-m-f-d-raiffeisen-untersiggenthal",
         "en": "firmenkundenberater-w-m-d-raiffeisen-untersiggenthal",
         "fr": "firmenkundenberater-w-m-d-raiffeisen-untersiggenthal"
       },
@@ -10979,7 +10990,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-30T21:04:11.670Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T21:04:11.670Z"
+      "firstSeenAt": "2026-12-30T21:04:11.670Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "firmenkundenberater-w-m-d-raiffeisen-untersiggenthal"
+        ]
+      }
     },
     {
       "id": "raiffeisen-c31adf583983",
@@ -11073,12 +11089,12 @@
     },
     {
       "id": "raiffeisen-0fbeb222bcb3",
-      "slug": "fachspezialist-regulatorisches-reporting-amp-accounting-w-m-d-raiffeisen-st-gallen",
+      "slug": "reporting-e-contabilita-specialistica-m-f-d-raiffeisen-st-gallen",
       "slugByLocale": {
         "de": "fachspezialist-regulatorisches-reporting-amp-accounting-w-m-d-raiffeisen-st-gallen",
-        "it": "fachspezialist-regulatorisches-reporting-amp-accounting-w-m-d-raiffeisen-st-gallen",
-        "en": "fachspezialist-regulatorisches-reporting-amp-accounting-w-m-d-raiffeisen-st-gallen",
-        "fr": "fachspezialist-regulatorisches-reporting-amp-accounting-w-m-d-raiffeisen-st-gallen"
+        "it": "reporting-e-contabilita-specialistica-m-f-d-raiffeisen-st-gallen",
+        "en": "specialist-regulatory-reporting-accounting-m-f-d-raiffeisen-st-gallen",
+        "fr": "rapports-reglementaires-specialises-et-comptabilite-h-f-d-raiffeisen-st-gallen"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -11140,7 +11156,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-30T21:04:11.653Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T21:04:11.653Z"
+      "firstSeenAt": "2026-12-30T21:04:11.653Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachspezialist-regulatorisches-reporting-amp-accounting-w-m-d-raiffeisen-st-gallen"
+        ],
+        "en": [
+          "fachspezialist-regulatorisches-reporting-amp-accounting-w-m-d-raiffeisen-st-gallen"
+        ],
+        "fr": [
+          "fachspezialist-regulatorisches-reporting-amp-accounting-w-m-d-raiffeisen-st-gallen"
+        ]
+      }
     },
     {
       "id": "raiffeisen-bdc77f0d94ff",

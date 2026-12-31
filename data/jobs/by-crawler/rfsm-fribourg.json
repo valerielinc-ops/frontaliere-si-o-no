@@ -496,12 +496,12 @@
     },
     {
       "id": "rfsm-fribourg-273ae0a96289",
-      "slug": "psychologue-psychotherapeute-en-formation-ou-rec-niv-fed-rfsm-marsens-et-vsg-rfsm-reseau-fribourgeois-sante-mentale",
+      "slug": "psicologo-psicoterapeuta-in-formazione-o-ret-niv-fed-rfsm-marsens-e-vsg-rfsm-reseau-fribourgeois-sante-mentale-marsens",
       "slugByLocale": {
         "fr": "psychologue-psychotherapeute-en-formation-ou-rec-niv-fed-rfsm-marsens-et-vsg-rfsm-fribourg",
-        "it": "psychologue-psychotherapeute-en-formation-ou-rec-niv-fed-rfsm-marsens-et-vsg-rfsm-reseau-fribourgeois-sante-mentale",
-        "en": "psychologue-psychotherapeute-en-formation-ou-rec-niv-fed-rfsm-marsens-et-vsg-rfsm-reseau-fribourgeois-sante-mentale",
-        "de": "psychologue-psychotherapeute-en-formation-ou-rec-niv-fed-rfsm-marsens-et-vsg-rfsm-fribourg"
+        "it": "psicologo-psicoterapeuta-in-formazione-o-ret-niv-fed-rfsm-marsens-e-vsg-rfsm-reseau-fribourgeois-sante-mentale-marsens",
+        "en": "psychologist-psychotherapist-in-training-or-rec-niv-fed-rfsm-marsens-and-vsg-rfsm-reseau-fribourgeois-sante-mentale",
+        "de": "psychologe-psychotherapeut-in-ausbildung-oder-rec-niv-fed-rfsm-marsens-und-vsg-rfsm-reseau-fribourgeois-sante-mentale"
       },
       "company": "RFSM - Réseau fribourgeois santé mentale",
       "companyKey": "rfsm-fribourg",
@@ -548,13 +548,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "psychologue-psychotherapeute-en-formation-ou-rec-niv-fed-rfsm-marsens-et-vsg-rfsm-fribourg"
+          "psychologue-psychotherapeute-en-formation-ou-rec-niv-fed-rfsm-marsens-et-vsg-rfsm-fribourg",
+          "psychologue-psychotherapeute-en-formation-ou-rec-niv-fed-rfsm-marsens-et-vsg-rfsm-reseau-fribourgeois-sante-mentale"
         ],
         "en": [
+          "psychologue-psychotherapeute-en-formation-ou-rec-niv-fed-rfsm-marsens-et-vsg-rfsm-fribourg",
+          "psychologue-psychotherapeute-en-formation-ou-rec-niv-fed-rfsm-marsens-et-vsg-rfsm-reseau-fribourgeois-sante-mentale"
+        ],
+        "de": [
+          "psychologue-psychotherapeute-en-formation-ou-rec-niv-fed-rfsm-marsens-et-vsg-rfsm-reseau-fribourgeois-sante-mentale",
           "psychologue-psychotherapeute-en-formation-ou-rec-niv-fed-rfsm-marsens-et-vsg-rfsm-fribourg"
+        ],
+        "fr": [
+          "psychologue-psychotherapeute-en-formation-ou-rec-niv-fed-rfsm-marsens-et-vsg-rfsm-reseau-fribourgeois-sante-mentale"
         ]
       },
       "previousSlugs": [
+        "psychologue-psychotherapeute-en-formation-ou-rec-niv-fed-rfsm-marsens-et-vsg-rfsm-reseau-fribourgeois-sante-mentale",
         "psychologue-psychotherapeute-en-formation-ou-rec-niv-fed-rfsm-marsens-et-vsg-rfsm-fribourg"
       ],
       "salaryMin": 84000,

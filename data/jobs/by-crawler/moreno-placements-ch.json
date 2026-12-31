@@ -430,12 +430,12 @@
     },
     {
       "id": "moreno-placements-ch-eb8388ddee93",
-      "slug": "menuisier-pose-menuisiere-poseuse-vevey-vd-moreno-placements-ch-ch",
+      "slug": "carpenter-di-installazione-moreno-placements-ch-vevey-vd",
       "slugByLocale": {
         "fr": "menuisier-pose-menuisiere-poseuse-vevey-vd-moreno-placements-ch-ch",
-        "it": "menuisier-pose-menuisiere-poseuse-vevey-vd-moreno-placements-ch-ch",
-        "en": "menuisier-pose-menuisiere-poseuse-vevey-vd-moreno-placements-ch-ch",
-        "de": "menuisier-pose-menuisiere-poseuse-vevey-vd-moreno-placements-ch-ch"
+        "it": "carpenter-di-installazione-moreno-placements-ch-vevey-vd",
+        "en": "installation-carpenter-moreno-placements-ch-vevey-vd",
+        "de": "installationstischler-moreno-placements-ch-vevey-vd"
       },
       "company": "moreno-placements.ch",
       "companyKey": "moreno-placements-ch",
@@ -497,7 +497,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T21:23:16.681Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T21:23:16.681Z"
+      "firstSeenAt": "2026-12-30T21:23:16.681Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "menuisier-pose-menuisiere-poseuse-vevey-vd-moreno-placements-ch-ch"
+        ],
+        "en": [
+          "menuisier-pose-menuisiere-poseuse-vevey-vd-moreno-placements-ch-ch"
+        ],
+        "de": [
+          "menuisier-pose-menuisiere-poseuse-vevey-vd-moreno-placements-ch-ch"
+        ]
+      }
     },
     {
       "id": "moreno-placements-ch-0a65db8d3127",
@@ -933,12 +944,12 @@
     },
     {
       "id": "moreno-placements-ch-a5483a8d489c",
-      "slug": "planificateur-electricien-planificatrice-electricienne-cfc-lausanne-vd-moreno-placements",
+      "slug": "pianificatore-elettrico-cfc-moreno-placements-ch-lausanne-vd",
       "slugByLocale": {
         "fr": "planificateur-electricien-planificatrice-electricienne-cfc-lausanne-vd-moreno-placements",
-        "it": "planificateur-electricien-planificatrice-electricienne-cfc-lausanne-vd-moreno-placements",
-        "en": "planificateur-electricien-planificatrice-electricienne-cfc-lausanne-vd-moreno-placements",
-        "de": "planificateur-electricien-planificatrice-electricienne-cfc-lausanne-vd-moreno-placements"
+        "it": "pianificatore-elettrico-cfc-moreno-placements-ch-lausanne-vd",
+        "en": "electric-planner-cfc-electric-planner-moreno-placements-ch-lausanne-vd",
+        "de": "elektroplaner-cfc-elektroplaner-moreno-placements-ch-lausanne-vd"
       },
       "company": "moreno-placements.ch",
       "companyKey": "moreno-placements-ch",
@@ -1000,16 +1011,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T21:23:16.680Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T21:23:16.680Z"
+      "firstSeenAt": "2026-12-30T21:23:16.680Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "planificateur-electricien-planificatrice-electricienne-cfc-lausanne-vd-moreno-placements"
+        ],
+        "en": [
+          "planificateur-electricien-planificatrice-electricienne-cfc-lausanne-vd-moreno-placements"
+        ],
+        "de": [
+          "planificateur-electricien-planificatrice-electricienne-cfc-lausanne-vd-moreno-placements"
+        ]
+      }
     },
     {
       "id": "moreno-placements-ch-f1c1318a3ddb",
-      "slug": "electricien-de-montage-electricienne-de-montage-cfc-sierre-vs-moreno-placements-ch-ch",
+      "slug": "elettricista-di-montaggio-afc-moreno-placements-ch-sierre-vs",
       "slugByLocale": {
         "fr": "electricien-de-montage-electricienne-de-montage-cfc-sierre-vs-moreno-placements-ch-ch",
-        "it": "electricien-de-montage-electricienne-de-montage-cfc-sierre-vs-moreno-placements-ch-ch",
-        "en": "electricien-de-montage-electricienne-de-montage-cfc-sierre-vs-moreno-placements-ch-ch",
-        "de": "electricien-de-montage-electricienne-de-montage-cfc-sierre-vs-moreno-placements-ch-ch"
+        "it": "elettricista-di-montaggio-afc-moreno-placements-ch-sierre-vs",
+        "en": "installation-electrician-cfc-moreno-placements-ch-sierre-vs",
+        "de": "installation-elektriker-cfc-moreno-placements-ch-sierre-vs"
       },
       "company": "moreno-placements.ch",
       "companyKey": "moreno-placements-ch",
@@ -1071,16 +1093,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T21:23:16.680Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T21:23:16.680Z"
+      "firstSeenAt": "2026-12-30T21:23:16.680Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "electricien-de-montage-electricienne-de-montage-cfc-sierre-vs-moreno-placements-ch-ch"
+        ],
+        "en": [
+          "electricien-de-montage-electricienne-de-montage-cfc-sierre-vs-moreno-placements-ch-ch"
+        ],
+        "de": [
+          "electricien-de-montage-electricienne-de-montage-cfc-sierre-vs-moreno-placements-ch-ch"
+        ]
+      }
     },
     {
       "id": "moreno-placements-ch-614b7949992c",
-      "slug": "ferblantier-couvreur-yverdon-les-bains-vd-moreno-placements-ch-ch",
+      "slug": "ferro-cover-moreno-placements-ch-yverdon-les-bains-vd",
       "slugByLocale": {
         "fr": "ferblantier-couvreur-yverdon-les-bains-vd-moreno-placements-ch-ch",
-        "it": "ferblantier-couvreur-yverdon-les-bains-vd-moreno-placements-ch-ch",
-        "en": "ferblantier-couvreur-yverdon-les-bains-vd-moreno-placements-ch-ch",
-        "de": "ferblantier-couvreur-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        "it": "ferro-cover-moreno-placements-ch-yverdon-les-bains-vd",
+        "en": "iron-cover-moreno-placements-ch-yverdon-les-bains-vd",
+        "de": "eisen-kautschuk-moreno-placements-ch-yverdon-les-bains-vd"
       },
       "company": "moreno-placements.ch",
       "companyKey": "moreno-placements-ch",
@@ -1142,16 +1175,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T21:23:16.679Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T21:23:16.679Z"
+      "firstSeenAt": "2026-12-30T21:23:16.679Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ferblantier-couvreur-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        ],
+        "en": [
+          "ferblantier-couvreur-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        ],
+        "de": [
+          "ferblantier-couvreur-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        ]
+      }
     },
     {
       "id": "moreno-placements-ch-55e507ef14c2",
-      "slug": "ferblantier-couvreur-payerne-vd-moreno-placements-ch-ch",
+      "slug": "ferro-cover-moreno-placements-ch-payerne-vd",
       "slugByLocale": {
         "fr": "ferblantier-couvreur-payerne-vd-moreno-placements-ch-ch",
-        "it": "ferblantier-couvreur-payerne-vd-moreno-placements-ch-ch",
-        "en": "ferblantier-couvreur-payerne-vd-moreno-placements-ch-ch",
-        "de": "ferblantier-couvreur-payerne-vd-moreno-placements-ch-ch"
+        "it": "ferro-cover-moreno-placements-ch-payerne-vd",
+        "en": "iron-cover-moreno-placements-ch-payerne-vd",
+        "de": "eisen-kautschuk-moreno-placements-ch-payerne-vd"
       },
       "company": "moreno-placements.ch",
       "companyKey": "moreno-placements-ch",
@@ -1213,16 +1257,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T21:23:16.679Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T21:23:16.679Z"
+      "firstSeenAt": "2026-12-30T21:23:16.679Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ferblantier-couvreur-payerne-vd-moreno-placements-ch-ch"
+        ],
+        "en": [
+          "ferblantier-couvreur-payerne-vd-moreno-placements-ch-ch"
+        ],
+        "de": [
+          "ferblantier-couvreur-payerne-vd-moreno-placements-ch-ch"
+        ]
+      }
     },
     {
       "id": "moreno-placements-ch-19a61bf5345e",
-      "slug": "ferblantier-couvreur-fribourg-fr-moreno-placements-ch-ch",
+      "slug": "ferro-cover-moreno-placements-ch-fribourg-fr",
       "slugByLocale": {
         "fr": "ferblantier-couvreur-fribourg-fr-moreno-placements-ch-ch",
-        "it": "ferblantier-couvreur-fribourg-fr-moreno-placements-ch-ch",
-        "en": "ferblantier-couvreur-fribourg-fr-moreno-placements-ch-ch",
-        "de": "ferblantier-couvreur-fribourg-fr-moreno-placements-ch-ch"
+        "it": "ferro-cover-moreno-placements-ch-fribourg-fr",
+        "en": "iron-cover-moreno-placements-ch-fribourg-fr",
+        "de": "eisen-kautschuk-moreno-placements-ch-fribourg-fr"
       },
       "company": "moreno-placements.ch",
       "companyKey": "moreno-placements-ch",
@@ -1284,7 +1339,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T21:23:16.679Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T21:23:16.679Z"
+      "firstSeenAt": "2026-12-30T21:23:16.679Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ferblantier-couvreur-fribourg-fr-moreno-placements-ch-ch"
+        ],
+        "en": [
+          "ferblantier-couvreur-fribourg-fr-moreno-placements-ch-ch"
+        ],
+        "de": [
+          "ferblantier-couvreur-fribourg-fr-moreno-placements-ch-ch"
+        ]
+      }
     },
     {
       "id": "moreno-placements-ch-21ea916d33ac",
@@ -1458,12 +1524,12 @@
     },
     {
       "id": "moreno-placements-ch-e75caf913653",
-      "slug": "macon-maconne-en-genie-civil-yverdon-les-bains-vd-moreno-placements-ch-ch",
+      "slug": "mason-in-ingegneria-civile-moreno-placements-ch-yverdon-les-bains-vd",
       "slugByLocale": {
         "fr": "macon-maconne-en-genie-civil-yverdon-les-bains-vd-moreno-placements-ch-ch",
-        "it": "macon-maconne-en-genie-civil-yverdon-les-bains-vd-moreno-placements-ch-ch",
-        "en": "macon-maconne-en-genie-civil-yverdon-les-bains-vd-moreno-placements-ch-ch",
-        "de": "macon-maconne-en-genie-civil-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        "it": "mason-in-ingegneria-civile-moreno-placements-ch-yverdon-les-bains-vd",
+        "en": "mason-in-civil-engineering-moreno-placements-ch-yverdon-les-bains-vd",
+        "de": "mason-im-bauingenieurwesen-moreno-placements-ch-yverdon-les-bains-vd"
       },
       "company": "moreno-placements.ch",
       "companyKey": "moreno-placements-ch",
@@ -1525,16 +1591,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T21:23:16.677Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T21:23:16.677Z"
+      "firstSeenAt": "2026-12-30T21:23:16.677Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "macon-maconne-en-genie-civil-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        ],
+        "en": [
+          "macon-maconne-en-genie-civil-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        ],
+        "de": [
+          "macon-maconne-en-genie-civil-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        ]
+      }
     },
     {
       "id": "moreno-placements-ch-29f88561ba4e",
-      "slug": "carrossier-tolier-carrossiere-toliere-monthey-vs-moreno-placements-ch-ch",
+      "slug": "carrozziere-lattoniere-carrozziera-lattoniera-moreno-placements-ch-monthey-vs",
       "slugByLocale": {
         "fr": "carrossier-tolier-carrossiere-toliere-monthey-vs-moreno-placements-ch-ch",
-        "it": "carrossier-tolier-carrossiere-toliere-monthey-vs-moreno-placements-ch-ch",
-        "en": "carrossier-tolier-carrossiere-toliere-monthey-vs-moreno-placements-ch-ch",
-        "de": "carrossier-tolier-carrossiere-toliere-monthey-vs-moreno-placements-ch-ch"
+        "it": "carrozziere-lattoniere-carrozziera-lattoniera-moreno-placements-ch-monthey-vs",
+        "en": "trouser-trooper-moreno-placements-ch-monthey-vs",
+        "de": "hosen-trooper-moreno-placements-ch-monthey-vs"
       },
       "company": "moreno-placements.ch",
       "companyKey": "moreno-placements-ch",
@@ -1596,7 +1673,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T21:23:16.677Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T21:23:16.677Z"
+      "firstSeenAt": "2026-12-30T21:23:16.677Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "carrossier-tolier-carrossiere-toliere-monthey-vs-moreno-placements-ch-ch"
+        ],
+        "en": [
+          "carrossier-tolier-carrossiere-toliere-monthey-vs-moreno-placements-ch-ch"
+        ],
+        "de": [
+          "carrossier-tolier-carrossiere-toliere-monthey-vs-moreno-placements-ch-ch"
+        ]
+      }
     },
     {
       "id": "moreno-placements-ch-2366cab8b65e",
@@ -1948,12 +2036,12 @@
     },
     {
       "id": "moreno-placements-ch-eddd4478c331",
-      "slug": "installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-fribourg-fr-moreno-placements-ch",
+      "slug": "cfc-o-elettricista-elettrico-installazione-moreno-placements-ch-fribourg-fr",
       "slugByLocale": {
         "fr": "installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-fribourg-fr-moreno-placements-ch",
-        "it": "installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-fribourg-fr-moreno-placements-ch",
-        "en": "installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-fribourg-fr-moreno-placements-ch",
-        "de": "installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-fribourg-fr-moreno-placements-ch"
+        "it": "cfc-o-elettricista-elettrico-installazione-moreno-placements-ch-fribourg-fr",
+        "en": "cfc-or-electrician-electrician-installation-moreno-placements-ch-fribourg-fr",
+        "de": "cfc-oder-elektriker-elektriker-installation-moreno-placements-ch-fribourg-fr"
       },
       "company": "moreno-placements.ch",
       "companyKey": "moreno-placements-ch",
@@ -2015,7 +2103,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T21:23:16.675Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T21:23:16.675Z"
+      "firstSeenAt": "2026-12-30T21:23:16.675Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-fribourg-fr-moreno-placements-ch"
+        ],
+        "en": [
+          "installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-fribourg-fr-moreno-placements-ch"
+        ],
+        "de": [
+          "installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-fribourg-fr-moreno-placements-ch"
+        ]
+      }
     },
     {
       "id": "moreno-placements-ch-23d50f3f0f85",
@@ -2189,12 +2288,12 @@
     },
     {
       "id": "moreno-placements-ch-969fcc70a40d",
-      "slug": "installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-bulle-fr-moreno-placements-ch-ch",
+      "slug": "cfc-o-elettricista-elettrico-installazione-moreno-placements-ch-bulle-fr",
       "slugByLocale": {
         "fr": "installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-bulle-fr-moreno-placements-ch-ch",
-        "it": "installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-bulle-fr-moreno-placements-ch-ch",
-        "en": "installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-bulle-fr-moreno-placements-ch-ch",
-        "de": "installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-bulle-fr-moreno-placements-ch-ch"
+        "it": "cfc-o-elettricista-elettrico-installazione-moreno-placements-ch-bulle-fr",
+        "en": "cfc-or-electrician-electrician-installation-moreno-placements-ch-bulle-fr",
+        "de": "cfc-oder-elektriker-elektriker-installation-moreno-placements-ch-bulle-fr"
       },
       "company": "moreno-placements.ch",
       "companyKey": "moreno-placements-ch",
@@ -2256,16 +2355,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T21:23:16.674Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T21:23:16.674Z"
+      "firstSeenAt": "2026-12-30T21:23:16.674Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-bulle-fr-moreno-placements-ch-ch"
+        ],
+        "en": [
+          "installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-bulle-fr-moreno-placements-ch-ch"
+        ],
+        "de": [
+          "installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-bulle-fr-moreno-placements-ch-ch"
+        ]
+      }
     },
     {
       "id": "moreno-placements-ch-20823c5c6ef2",
-      "slug": "installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-chatel-saint-denis-fr-moreno",
+      "slug": "cfc-o-elettricista-elettrico-installazione-moreno-placements-ch-chatel-saint-denis-fr",
       "slugByLocale": {
         "fr": "installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-chatel-saint-denis-fr-moreno",
-        "it": "installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-chatel-saint-denis-fr-moreno",
-        "en": "installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-chatel-saint-denis-fr-moreno",
-        "de": "installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-chatel-saint-denis-fr-moreno"
+        "it": "cfc-o-elettricista-elettrico-installazione-moreno-placements-ch-chatel-saint-denis-fr",
+        "en": "cfc-or-electrician-electrician-installation-moreno-placements-ch-chatel-saint-denis-fr",
+        "de": "cfc-oder-elektriker-elektriker-installation-moreno-placements-ch-chatel-saint-denis-fr"
       },
       "company": "moreno-placements.ch",
       "companyKey": "moreno-placements-ch",
@@ -2327,16 +2437,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T21:23:16.673Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T21:23:16.673Z"
+      "firstSeenAt": "2026-12-30T21:23:16.673Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-chatel-saint-denis-fr-moreno"
+        ],
+        "en": [
+          "installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-chatel-saint-denis-fr-moreno"
+        ],
+        "de": [
+          "installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-chatel-saint-denis-fr-moreno"
+        ]
+      }
     },
     {
       "id": "moreno-placements-ch-4b873d3dd7cf",
-      "slug": "electricien-de-reseau-electricienne-de-reseau-cfc-ou-equivalent-vallorbe-vd-moreno",
+      "slug": "rete-elettrica-cfc-rete-elettrica-o-equivalente-moreno-placements-ch-vallorbe-vd",
       "slugByLocale": {
         "fr": "electricien-de-reseau-electricienne-de-reseau-cfc-ou-equivalent-vallorbe-vd-moreno",
-        "it": "electricien-de-reseau-electricienne-de-reseau-cfc-ou-equivalent-vallorbe-vd-moreno",
-        "en": "electricien-de-reseau-electricienne-de-reseau-cfc-ou-equivalent-vallorbe-vd-moreno",
-        "de": "electricien-de-reseau-electricienne-de-reseau-cfc-ou-equivalent-vallorbe-vd-moreno"
+        "it": "rete-elettrica-cfc-rete-elettrica-o-equivalente-moreno-placements-ch-vallorbe-vd",
+        "en": "network-electrician-cfc-network-electrician-or-equivalent-moreno-placements-ch-vallorbe-vd",
+        "de": "network-electrician-cfc-network-electrician-oder-gleichwertig-moreno-placements-ch-vallorbe-vd"
       },
       "company": "moreno-placements.ch",
       "companyKey": "moreno-placements-ch",
@@ -2398,7 +2519,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T21:23:16.671Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T21:23:16.671Z"
+      "firstSeenAt": "2026-12-30T21:23:16.671Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "electricien-de-reseau-electricienne-de-reseau-cfc-ou-equivalent-vallorbe-vd-moreno"
+        ],
+        "en": [
+          "electricien-de-reseau-electricienne-de-reseau-cfc-ou-equivalent-vallorbe-vd-moreno"
+        ],
+        "de": [
+          "electricien-de-reseau-electricienne-de-reseau-cfc-ou-equivalent-vallorbe-vd-moreno"
+        ]
+      }
     }
   ]
 }

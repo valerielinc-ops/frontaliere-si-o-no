@@ -4361,12 +4361,12 @@
     },
     {
       "id": "spital-maennedorf-5613890f194e",
-      "slug": "expertin-per-wund-e-stomapflege-60-90-m-w-d-spital-mannedorf",
+      "slug": "esperta-nella-cura-delle-ferite-e-delle-stomie-60-90-m-f-d-spital-mannedorf-mannedorf",
       "slugByLocale": {
         "de": "expertin-fur-wund-und-stomapflege-60-90-m-w-d-spital-maennedorf-ch",
-        "it": "expertin-per-wund-e-stomapflege-60-90-m-w-d-spital-mannedorf",
-        "en": "expertin-fur-wund-und-stomapflege-60-90-m-w-d-spital-maennedorf-ch",
-        "fr": "expertin-fur-wund-und-stomapflege-60-90-m-w-d-spital-maennedorf-ch"
+        "it": "esperta-nella-cura-delle-ferite-e-delle-stomie-60-90-m-f-d-spital-mannedorf-mannedorf",
+        "en": "expert-in-wound-and-stoma-care-60-90-m-f-d-spital-mannedorf-mannedorf",
+        "fr": "expert-en-soin-des-plaies-et-des-stomas-60-90-h-f-d-spital-mannedorf-mannedorf"
       },
       "company": "Spital Männedorf",
       "companyKey": "spital-maennedorf",
@@ -4416,10 +4416,23 @@
       "pensum": "60 - 90%",
       "previousSlugsByLocale": {
         "it": [
+          "expertin-fur-wund-und-stomapflege-60-90-m-w-d-spital-maennedorf-ch",
+          "expertin-per-wund-e-stomapflege-60-90-m-w-d-spital-mannedorf"
+        ],
+        "en": [
+          "expertin-per-wund-e-stomapflege-60-90-m-w-d-spital-mannedorf",
           "expertin-fur-wund-und-stomapflege-60-90-m-w-d-spital-maennedorf-ch"
+        ],
+        "fr": [
+          "expertin-per-wund-e-stomapflege-60-90-m-w-d-spital-mannedorf",
+          "expertin-fur-wund-und-stomapflege-60-90-m-w-d-spital-maennedorf-ch"
+        ],
+        "de": [
+          "expertin-per-wund-e-stomapflege-60-90-m-w-d-spital-mannedorf"
         ]
       },
       "previousSlugs": [
+        "expertin-per-wund-e-stomapflege-60-90-m-w-d-spital-mannedorf",
         "expertin-fur-wund-und-stomapflege-60-90-m-w-d-spital-maennedorf-ch"
       ],
       "salaryMin": 81500,

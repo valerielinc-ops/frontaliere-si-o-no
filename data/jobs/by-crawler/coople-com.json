@@ -80,8 +80,8 @@
       "slugByLocale": {
         "de": "unterstutzung-als-servicemitarbeiter-im-restaurant-passaggio-auf-der-raststatte-pratteln",
         "it": "unterstutzung-come-servicemitarbeiter-im-restaurant-passaggio-auf-der-raststatte-coople-ag-pratteln-27e39cd2e0",
-        "en": "unterstutzung-als-servicemitarbeiter-im-restaurant-passaggio-auf-der-raststatte-pratteln",
-        "fr": "unterstutzung-als-servicemitarbeiter-im-restaurant-passaggio-auf-der-raststatte-pratteln"
+        "en": "support-as-a-service-employee-in-the-passaggio-restaurant-on-the-rest-area-coople-ag-pratteln",
+        "fr": "soutien-en-tant-qu-employe-de-service-dans-le-restaurant-passaggio-sur-la-zone-de-repos-coople-ag-pratteln"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -133,13 +133,15 @@
           "unterstutzung-come-servicemitarbeiter-im-restaurant-passaggio-auf-der-raststatte-coople-ag-pratteln"
         ],
         "en": [
-          "unterstutzung-come-servicemitarbeiter-im-restaurant-passaggio-auf-der-raststatte-coople-ag-pratteln"
+          "unterstutzung-come-servicemitarbeiter-im-restaurant-passaggio-auf-der-raststatte-coople-ag-pratteln",
+          "unterstutzung-als-servicemitarbeiter-im-restaurant-passaggio-auf-der-raststatte-pratteln"
         ],
         "de": [
           "unterstutzung-come-servicemitarbeiter-im-restaurant-passaggio-auf-der-raststatte-coople-ag-pratteln"
         ],
         "fr": [
-          "unterstutzung-come-servicemitarbeiter-im-restaurant-passaggio-auf-der-raststatte-coople-ag-pratteln"
+          "unterstutzung-come-servicemitarbeiter-im-restaurant-passaggio-auf-der-raststatte-coople-ag-pratteln",
+          "unterstutzung-als-servicemitarbeiter-im-restaurant-passaggio-auf-der-raststatte-pratteln"
         ]
       },
       "previousSlugs": [
@@ -261,8 +263,8 @@
       "slugByLocale": {
         "de": "weihnachtsaushilfe-mitarbeiter-in-verkauf-warenservice-40-60-p40-basel-coople-com-ch",
         "it": "weihnachtsaushilfe-addetto-a-alle-vendite-warenservice-40-60-p40-coople-ag-basel",
-        "en": "weihnachtsaushilfe-mitarbeiter-in-verkauf-warenservice-40-60-p40-basel-coople-com-ch",
-        "fr": "weihnachtsaushilfe-mitarbeiter-in-verkauf-warenservice-40-60-p40-basel-coople-com-ch"
+        "en": "christmas-temp-sales-merchandise-service-associate-40-60-p40-coople-ag-basel",
+        "fr": "auxiliaire-de-noel-employe-e-en-vente-et-service-des-marchandises-40-60-p40-coople-ag-basel"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -310,6 +312,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "weihnachtsaushilfe-mitarbeiter-in-verkauf-warenservice-40-60-p40-basel-coople-com-ch"
+        ],
+        "en": [
+          "weihnachtsaushilfe-mitarbeiter-in-verkauf-warenservice-40-60-p40-basel-coople-com-ch"
+        ],
+        "fr": [
           "weihnachtsaushilfe-mitarbeiter-in-verkauf-warenservice-40-60-p40-basel-coople-com-ch"
         ]
       },
@@ -512,12 +520,12 @@
     },
     {
       "id": "coople-com-efb2cbe0870b",
-      "slug": "service-aushilfe-fruhstuck-engelberg-coople-com-ch",
+      "slug": "prima-colazione-coople-ag-engelberg",
       "slugByLocale": {
         "de": "service-aushilfe-fruhstuck-engelberg-coople-com-ch",
-        "it": "service-aushilfe-fruhstuck-engelberg-coople-com-ch",
-        "en": "service-aushilfe-fruhstuck-engelberg-coople-com-ch",
-        "fr": "service-aushilfe-fruhstuck-engelberg-coople-com-ch"
+        "it": "prima-colazione-coople-ag-engelberg",
+        "en": "service-breakfast-coople-ag-engelberg",
+        "fr": "petit-dejeuner-servi-coople-ag-engelberg"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -579,7 +587,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T22:25:29.129Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T22:25:29.129Z"
+      "firstSeenAt": "2026-12-30T22:25:29.129Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "service-aushilfe-fruhstuck-engelberg-coople-com-ch"
+        ],
+        "en": [
+          "service-aushilfe-fruhstuck-engelberg-coople-com-ch"
+        ],
+        "fr": [
+          "service-aushilfe-fruhstuck-engelberg-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-09d3d27c36a6",
@@ -587,8 +606,8 @@
       "slugByLocale": {
         "de": "servicemitarbeiter-fur-selbstbedienungsrestaurant-bern-coople-com-ch",
         "it": "servicemitarbeiter-per-selbstbedienungsrestaurant-coople-ag-bern",
-        "en": "servicemitarbeiter-fur-selbstbedienungsrestaurant-bern-coople-com-ch",
-        "fr": "servicemitarbeiter-fur-selbstbedienungsrestaurant-bern-coople-com-ch"
+        "en": "service-staff-for-self-service-restaurant-coople-ag-bern",
+        "fr": "personnel-de-service-pour-restaurant-libre-service-coople-ag-bern"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -636,6 +655,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "servicemitarbeiter-fur-selbstbedienungsrestaurant-bern-coople-com-ch"
+        ],
+        "en": [
+          "servicemitarbeiter-fur-selbstbedienungsrestaurant-bern-coople-com-ch"
+        ],
+        "fr": [
           "servicemitarbeiter-fur-selbstbedienungsrestaurant-bern-coople-com-ch"
         ]
       },
@@ -994,12 +1019,12 @@
     },
     {
       "id": "coople-com-67769add5823",
-      "slug": "pflegehelfer-in-altendorf-coople-com-ch",
+      "slug": "assistente-di-cura-coople-ag-altendorf-1f2ffa",
       "slugByLocale": {
         "de": "pflegehelfer-in-altendorf-coople-com-ch",
-        "it": "pflegehelfer-in-altendorf-coople-com-ch",
-        "en": "pflegehelfer-in-altendorf-coople-com-ch",
-        "fr": "pflegehelfer-in-altendorf-coople-com-ch"
+        "it": "assistente-di-cura-coople-ag-altendorf-1f2ffa",
+        "en": "nursing-assistant-coople-ag-altendorf-1f2ffa",
+        "fr": "aide-soignant-e-coople-ag-altendorf"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1061,16 +1086,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T22:25:29.118Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:34:41.339Z"
+      "firstSeenAt": "2026-12-28T10:34:41.339Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegehelfer-in-altendorf-coople-com-ch"
+        ],
+        "en": [
+          "pflegehelfer-in-altendorf-coople-com-ch"
+        ],
+        "fr": [
+          "pflegehelfer-in-altendorf-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-30cbca284feb",
-      "slug": "fachperson-gesundheit-efz-munsingen-coople-com-ch",
+      "slug": "operatore-trice-sociosanitario-a-afc-coople-ag-munsingen",
       "slugByLocale": {
         "de": "fachperson-gesundheit-efz-munsingen-coople-com-ch",
-        "it": "fachperson-gesundheit-efz-munsingen-coople-com-ch",
-        "en": "fachperson-gesundheit-efz-munsingen-coople-com-ch",
-        "fr": "fachperson-gesundheit-efz-munsingen-coople-com-ch"
+        "it": "operatore-trice-sociosanitario-a-afc-coople-ag-munsingen",
+        "en": "health-professional-efz-coople-ag-munsingen",
+        "fr": "professionnels-de-la-sante-efz-coople-ag-munsingen"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1132,16 +1168,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T22:25:29.118Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T22:25:29.118Z"
+      "firstSeenAt": "2026-12-30T22:25:29.118Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-gesundheit-efz-munsingen-coople-com-ch"
+        ],
+        "en": [
+          "fachperson-gesundheit-efz-munsingen-coople-com-ch"
+        ],
+        "fr": [
+          "fachperson-gesundheit-efz-munsingen-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-2983ff8ccc8b",
-      "slug": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch",
+      "slug": "assistente-di-cura-srk-coople-ag-uetikon-am-see",
       "slugByLocale": {
         "de": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch",
-        "it": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch",
-        "en": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch",
-        "fr": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch"
+        "it": "assistente-di-cura-srk-coople-ag-uetikon-am-see",
+        "en": "nursing-assistant-srk-coople-ag-uetikon-am-see",
+        "fr": "auxiliaire-de-sante-crs-coople-ag-uetikon-am-see"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1203,14 +1250,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T22:25:29.117Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T22:25:29.117Z"
+      "firstSeenAt": "2026-12-30T22:25:29.117Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch"
+        ],
+        "en": [
+          "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch"
+        ],
+        "fr": [
+          "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-207c4a5619b4",
-      "slug": "backer-in-winterthur-migros-winterthur-coople-com-ch",
+      "slug": "panettiere-a-winterthur-migros-coople-ag-winterthur",
       "slugByLocale": {
         "de": "backer-in-winterthur-migros-winterthur-coople-com-ch",
-        "it": "backer-in-winterthur-migros-winterthur-coople-com-ch",
+        "it": "panettiere-a-winterthur-migros-coople-ag-winterthur",
         "en": "backer-in-winterthur-migros-winterthur-coople-com-ch",
         "fr": "backer-in-winterthur-migros-winterthur-coople-com-ch"
       },
@@ -1274,7 +1332,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T22:25:29.117Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:19:16.472Z"
+      "firstSeenAt": "2026-12-24T09:19:16.472Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "backer-in-winterthur-migros-winterthur-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-a38f60d6d280",
@@ -1361,12 +1424,12 @@
     },
     {
       "id": "coople-com-e76633aacfd1",
-      "slug": "59-feuerwerksartikel-promotion-fruhschicht-villmergen-coople-com-ch",
+      "slug": "59-promozione-fuochi-d-artificio-turno-iniziale-coople-ag-villmergen",
       "slugByLocale": {
         "de": "59-feuerwerksartikel-promotion-fruhschicht-villmergen-coople-com-ch",
-        "it": "59-feuerwerksartikel-promotion-fruhschicht-villmergen-coople-com-ch",
-        "en": "59-feuerwerksartikel-promotion-fruhschicht-villmergen-coople-com-ch",
-        "fr": "59-feuerwerksartikel-promotion-fruhschicht-villmergen-coople-com-ch"
+        "it": "59-promozione-fuochi-d-artificio-turno-iniziale-coople-ag-villmergen",
+        "en": "59-fireworks-promotion-early-shift-coople-ag-villmergen",
+        "fr": "promotion-des-feux-d-artifices-changement-precoce-coople-ag-villmergen"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1428,7 +1491,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T22:25:29.116Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T22:25:29.116Z"
+      "firstSeenAt": "2026-12-30T22:25:29.116Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "59-feuerwerksartikel-promotion-fruhschicht-villmergen-coople-com-ch"
+        ],
+        "en": [
+          "59-feuerwerksartikel-promotion-fruhschicht-villmergen-coople-com-ch"
+        ],
+        "fr": [
+          "59-feuerwerksartikel-promotion-fruhschicht-villmergen-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-a44c720f036c",
@@ -1599,8 +1673,8 @@
       "slugByLocale": {
         "de": "fruhdienst-fage-fachfrau-mann-gesundheit-und-pflege-mit-schichtverantwortung-schlieren",
         "it": "fruhdienst-fage-fachfrau-mann-gesundheit-e-pflege-con-schichtverantwortung-coople-ag-schlieren",
-        "en": "fruhdienst-fage-fachfrau-mann-gesundheit-und-pflege-mit-schichtverantwortung-schlieren",
-        "fr": "fruhdienst-fage-fachfrau-mann-gesundheit-und-pflege-mit-schichtverantwortung-schlieren"
+        "en": "early-service-fage-specialist-man-health-and-care-with-shift-responsibility-coople-ag-schlieren",
+        "fr": "service-precoce-fage-specialiste-homme-de-la-sante-et-des-soins-avec-responsabilite-de-changement-coople-ag-schlieren"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1648,6 +1722,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fruhdienst-fage-fachfrau-mann-gesundheit-und-pflege-mit-schichtverantwortung-schlieren"
+        ],
+        "en": [
+          "fruhdienst-fage-fachfrau-mann-gesundheit-und-pflege-mit-schichtverantwortung-schlieren"
+        ],
+        "fr": [
           "fruhdienst-fage-fachfrau-mann-gesundheit-und-pflege-mit-schichtverantwortung-schlieren"
         ]
       },
@@ -1925,12 +2005,12 @@
     },
     {
       "id": "coople-com-ebebe5ac644c",
-      "slug": "nach-event-dubendorf-coople-com-ch",
+      "slug": "per-evento-coople-ag-dubendorf",
       "slugByLocale": {
         "de": "nach-event-dubendorf-coople-com-ch",
-        "it": "nach-event-dubendorf-coople-com-ch",
-        "en": "nach-event-dubendorf-coople-com-ch",
-        "fr": "nach-event-dubendorf-coople-com-ch"
+        "it": "per-evento-coople-ag-dubendorf",
+        "en": "by-event-coople-ag-dubendorf",
+        "fr": "par-evenement-coople-ag-dubendorf"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1992,7 +2072,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T22:25:29.110Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T22:25:29.110Z"
+      "firstSeenAt": "2026-12-30T22:25:29.110Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "nach-event-dubendorf-coople-com-ch"
+        ],
+        "en": [
+          "nach-event-dubendorf-coople-com-ch"
+        ],
+        "fr": [
+          "nach-event-dubendorf-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-140d2c9536dc",

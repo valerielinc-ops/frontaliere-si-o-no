@@ -77,12 +77,12 @@
     },
     {
       "id": "skybris-ch-350421935177",
-      "slug": "soc-analyst-bern-canton-of-bern-skybris-ch-ch",
+      "slug": "soc-analista-skybris-gmbh-bern-canton-of-bern",
       "slugByLocale": {
         "de": "soc-analyst-bern-canton-of-bern-skybris-ch-ch",
-        "it": "soc-analyst-bern-canton-of-bern-skybris-ch-ch",
+        "it": "soc-analista-skybris-gmbh-bern-canton-of-bern",
         "en": "soc-analyst-bern-canton-of-bern-skybris-ch-ch",
-        "fr": "soc-analyst-bern-canton-of-bern-skybris-ch-ch"
+        "fr": "soc-analyste-skybris-gmbh-bern-canton-of-bern"
       },
       "company": "skybris gmbh",
       "companyKey": "skybris-ch",
@@ -145,16 +145,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-29T22:17:21.511Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T22:17:21.511Z"
+      "firstSeenAt": "2026-12-30T22:17:21.511Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "soc-analyst-bern-canton-of-bern-skybris-ch-ch"
+        ],
+        "fr": [
+          "soc-analyst-bern-canton-of-bern-skybris-ch-ch"
+        ]
+      }
     },
     {
       "id": "skybris-ch-94392ebf0057",
-      "slug": "ict-sales-manager-zurich-zurich-skybris-ch-ch",
+      "slug": "responsabile-vendite-ict-skybris-gmbh-zurich-zurich",
       "slugByLocale": {
         "de": "ict-sales-manager-zurich-zurich-skybris-ch-ch",
-        "it": "ict-sales-manager-zurich-zurich-skybris-ch-ch",
+        "it": "responsabile-vendite-ict-skybris-gmbh-zurich-zurich",
         "en": "ict-sales-manager-zurich-zurich-skybris-ch-ch",
-        "fr": "ict-sales-manager-zurich-zurich-skybris-ch-ch"
+        "fr": "directeur-des-ventes-des-tic-skybris-gmbh-zurich-zurich"
       },
       "company": "skybris gmbh",
       "companyKey": "skybris-ch",
@@ -216,7 +224,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-29T22:17:21.510Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T22:17:21.510Z"
+      "firstSeenAt": "2026-12-30T22:17:21.510Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ict-sales-manager-zurich-zurich-skybris-ch-ch"
+        ],
+        "fr": [
+          "ict-sales-manager-zurich-zurich-skybris-ch-ch"
+        ]
+      }
     },
     {
       "id": "skybris-ch-f8f565ba515c",
@@ -441,7 +457,7 @@
         "de": "new-business-sales-manager-zurich-zurich-skybris-ch-ch",
         "it": "new-business-sales-manager-zurich-zurich-skybris-ch-ch",
         "en": "new-business-sales-manager-zurich-zurich-skybris-ch-ch",
-        "fr": "new-business-sales-manager-zurich-zurich-skybris-ch-ch"
+        "fr": "nouveau-directeur-commercial-skybris-gmbh-zurich-zurich"
       },
       "company": "skybris gmbh",
       "companyKey": "skybris-ch",
@@ -504,7 +520,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-29T22:17:21.508Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T22:17:21.508Z"
+      "firstSeenAt": "2026-12-30T22:17:21.508Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "new-business-sales-manager-zurich-zurich-skybris-ch-ch"
+        ]
+      }
     },
     {
       "id": "skybris-ch-ef01de3a7a0e",
@@ -799,7 +820,7 @@
         "de": "enterprise-sales-loyalty-zug-zug-skybris-ch-ch",
         "it": "enterprise-sales-loyalty-zug-zug-skybris-ch-ch",
         "en": "enterprise-sales-loyalty-zug-zug-skybris-ch-ch",
-        "fr": "enterprise-sales-loyalty-zug-zug-skybris-ch-ch"
+        "fr": "fidelite-des-ventes-d-entreprise-skybris-gmbh-zug-zug"
       },
       "company": "skybris gmbh",
       "companyKey": "skybris-ch",
@@ -862,7 +883,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-29T22:17:21.506Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T22:17:21.506Z"
+      "firstSeenAt": "2026-12-30T22:17:21.506Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "enterprise-sales-loyalty-zug-zug-skybris-ch-ch"
+        ]
+      }
     },
     {
       "id": "skybris-ch-b560b413e346",
@@ -937,12 +963,12 @@
     },
     {
       "id": "skybris-ch-ee893bb96919",
-      "slug": "senior-system-engineer-im-bereich-engineering-sursee-lucerne-skybris-ch-ch",
+      "slug": "senior-system-engineer-nell-ambito-dell-ingegneria-skybris-gmbh-sursee-lucerne",
       "slugByLocale": {
         "de": "senior-system-engineer-im-bereich-engineering-sursee-lucerne-skybris-ch-ch",
-        "it": "senior-system-engineer-im-bereich-engineering-sursee-lucerne-skybris-ch-ch",
+        "it": "senior-system-engineer-nell-ambito-dell-ingegneria-skybris-gmbh-sursee-lucerne",
         "en": "senior-system-engineer-im-bereich-engineering-sursee-lucerne-skybris-ch-ch",
-        "fr": "senior-system-engineer-im-bereich-engineering-sursee-lucerne-skybris-ch-ch"
+        "fr": "ingenieur-systeme-senior-dans-le-domaine-de-l-ingenierie-skybris-gmbh-sursee-lucerne"
       },
       "company": "skybris gmbh",
       "companyKey": "skybris-ch",
@@ -1005,7 +1031,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-29T22:17:21.506Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T22:17:21.506Z"
+      "firstSeenAt": "2026-12-30T22:17:21.506Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-system-engineer-im-bereich-engineering-sursee-lucerne-skybris-ch-ch"
+        ],
+        "fr": [
+          "senior-system-engineer-im-bereich-engineering-sursee-lucerne-skybris-ch-ch"
+        ]
+      }
     },
     {
       "id": "skybris-ch-b02debbcc55c",
@@ -1295,12 +1329,12 @@
     },
     {
       "id": "skybris-ch-38c929afa293",
-      "slug": "senior-sap-finance-consultant-region-zurich-region-bern-skybris-ch-ch",
+      "slug": "senior-sap-finanza-consulente-skybris-gmbh-region-zurich-region-bern",
       "slugByLocale": {
         "de": "senior-sap-finance-consultant-region-zurich-region-bern-skybris-ch-ch",
-        "it": "senior-sap-finance-consultant-region-zurich-region-bern-skybris-ch-ch",
+        "it": "senior-sap-finanza-consulente-skybris-gmbh-region-zurich-region-bern",
         "en": "senior-sap-finance-consultant-region-zurich-region-bern-skybris-ch-ch",
-        "fr": "senior-sap-finance-consultant-region-zurich-region-bern-skybris-ch-ch"
+        "fr": "consultant-principal-en-finances-sap-skybris-gmbh-region-zurich-region-bern"
       },
       "company": "skybris gmbh",
       "companyKey": "skybris-ch",
@@ -1363,7 +1397,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-29T22:17:21.503Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T22:17:21.503Z"
+      "firstSeenAt": "2026-12-30T22:17:21.503Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-sap-finance-consultant-region-zurich-region-bern-skybris-ch-ch"
+        ],
+        "fr": [
+          "senior-sap-finance-consultant-region-zurich-region-bern-skybris-ch-ch"
+        ]
+      }
     },
     {
       "id": "skybris-ch-3615bad16e06",
@@ -1515,7 +1557,7 @@
         "de": "sap-real-estate-consultant-region-zurich-region-bern-skybris-ch-ch",
         "it": "sap-real-estate-consultant-region-zurich-region-bern-skybris-ch-ch",
         "en": "sap-real-estate-consultant-region-zurich-region-bern-skybris-ch-ch",
-        "fr": "sap-real-estate-consultant-region-zurich-region-bern-skybris-ch-ch"
+        "fr": "conseiller-immobilier-sap-skybris-gmbh-region-zurich-region-bern"
       },
       "company": "skybris gmbh",
       "companyKey": "skybris-ch",
@@ -1577,16 +1619,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-29T22:17:21.502Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T22:17:21.502Z"
+      "firstSeenAt": "2026-12-30T22:17:21.502Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "sap-real-estate-consultant-region-zurich-region-bern-skybris-ch-ch"
+        ]
+      }
     },
     {
       "id": "skybris-ch-0ee8a023ed05",
-      "slug": "senior-project-manager-modern-workplace-bern-canton-of-bern-skybris-ch-ch",
+      "slug": "responsabile-senior-di-progetto-per-l-ambiente-di-lavoro-moderno-skybris-gmbh-bern-canton-of-bern",
       "slugByLocale": {
         "de": "senior-project-manager-modern-workplace-bern-canton-of-bern-skybris-ch-ch",
-        "it": "senior-project-manager-modern-workplace-bern-canton-of-bern-skybris-ch-ch",
+        "it": "responsabile-senior-di-progetto-per-l-ambiente-di-lavoro-moderno-skybris-gmbh-bern-canton-of-bern",
         "en": "senior-project-manager-modern-workplace-bern-canton-of-bern-skybris-ch-ch",
-        "fr": "senior-project-manager-modern-workplace-bern-canton-of-bern-skybris-ch-ch"
+        "fr": "gestionnaire-principal-de-projet-milieu-de-travail-moderne-skybris-gmbh-bern-canton-of-bern"
       },
       "company": "skybris gmbh",
       "companyKey": "skybris-ch",
@@ -1649,7 +1696,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T22:17:21.501Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T22:17:21.501Z"
+      "firstSeenAt": "2026-12-30T22:17:21.501Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-project-manager-modern-workplace-bern-canton-of-bern-skybris-ch-ch"
+        ],
+        "fr": [
+          "senior-project-manager-modern-workplace-bern-canton-of-bern-skybris-ch-ch"
+        ]
+      }
     },
     {
       "id": "skybris-ch-2546efc7cc14",
@@ -1869,11 +1924,11 @@
     },
     {
       "id": "skybris-ch-e6908329cbf7",
-      "slug": "senior-sales-manager-swiss-romandie-region-westschweiz-skybris-ch-ch",
+      "slug": "responsabile-vendite-senior-swiss-romandie-skybris-gmbh-region-westschweiz",
       "slugByLocale": {
         "fr": "senior-sales-manager-swiss-romandie-region-westschweiz-skybris-ch-ch",
-        "it": "senior-sales-manager-swiss-romandie-region-westschweiz-skybris-ch-ch",
-        "en": "senior-sales-manager-swiss-romandie-region-westschweiz-skybris-ch-ch",
+        "it": "responsabile-vendite-senior-swiss-romandie-skybris-gmbh-region-westschweiz",
+        "en": "senior-sales-manager-french-speaking-switzerland-skybris-gmbh-region-westschweiz",
         "de": "senior-sales-manager-swiss-romandie-region-westschweiz-skybris-ch-ch"
       },
       "company": "skybris gmbh",
@@ -1936,7 +1991,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-07T22:17:21.499Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T22:17:21.499Z"
+      "firstSeenAt": "2026-12-30T22:17:21.499Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-sales-manager-swiss-romandie-region-westschweiz-skybris-ch-ch"
+        ],
+        "en": [
+          "senior-sales-manager-swiss-romandie-region-westschweiz-skybris-ch-ch"
+        ]
+      }
     },
     {
       "id": "skybris-ch-2705bfb8c363",

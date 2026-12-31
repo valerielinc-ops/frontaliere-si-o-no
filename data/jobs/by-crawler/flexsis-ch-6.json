@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "flexsis-ch-6-287fa620694c",
-      "slug": "responsable-d-exploitation-electrique-h-f-x-lausanne-flexsis-ch-6-ch",
+      "slug": "responsabile-dell-esploitazione-elettrica-m-f-x-flexsis-sa-lausanne",
       "slugByLocale": {
         "fr": "responsable-d-exploitation-electrique-h-f-x-lausanne-flexsis-ch-6-ch",
-        "it": "responsable-d-exploitation-electrique-h-f-x-lausanne-flexsis-ch-6-ch",
-        "en": "responsable-d-exploitation-electrique-h-f-x-lausanne-flexsis-ch-6-ch",
-        "de": "responsable-d-exploitation-electrique-h-f-x-lausanne-flexsis-ch-6-ch"
+        "it": "responsabile-dell-esploitazione-elettrica-m-f-x-flexsis-sa-lausanne",
+        "en": "responsible-for-electric-exploitation-m-f-x-flexsis-sa-lausanne",
+        "de": "zustandig-fur-die-elektrische-exploition-m-w-x-flexsis-sa-lausanne"
       },
       "company": "Flexsis SA",
       "companyKey": "flexsis-ch-6",
@@ -72,7 +72,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T22:02:04.886Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T22:02:04.886Z"
+      "firstSeenAt": "2026-12-30T22:02:04.886Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-d-exploitation-electrique-h-f-x-lausanne-flexsis-ch-6-ch"
+        ],
+        "en": [
+          "responsable-d-exploitation-electrique-h-f-x-lausanne-flexsis-ch-6-ch"
+        ],
+        "de": [
+          "responsable-d-exploitation-electrique-h-f-x-lausanne-flexsis-ch-6-ch"
+        ]
+      }
     }
   ]
 }

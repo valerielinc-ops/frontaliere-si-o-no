@@ -11229,12 +11229,12 @@
     {
       "id": "kanton-bern-9d0adea1-ac60-4de6-a89c-b468293d24eb",
       "externalId": "9d0adea1-ac60-4de6-a89c-b468293d24eb",
-      "slug": "hr-hochschulpraktikant-in-60-100-kanton-bern-bern-e48079b8",
+      "slug": "tirocinante-universitario-a-in-ambito-hr-60-100-kanton-bern-bern-e48079b8",
       "slugByLocale": {
         "de": "hr-hochschulpraktikant-in-60-100-kanton-bern-bern-e48079b8",
-        "it": "hr-hochschulpraktikant-in-60-100-kanton-bern-bern-e48079b8",
-        "en": "hr-hochschulpraktikant-in-60-100-kanton-bern-bern-e48079b8",
-        "fr": "hr-hochschulpraktikant-in-60-100-kanton-bern-bern-e48079b8"
+        "it": "tirocinante-universitario-a-in-ambito-hr-60-100-kanton-bern-bern-e48079b8",
+        "en": "hr-university-intern-60-100-kanton-bern-bern-e48079b8",
+        "fr": "stagiaire-universitaire-en-rh-60-100-kanton-bern-bern-e48079b8"
       },
       "slugDisambiguator": "e48079b8",
       "company": "Kanton Bern",
@@ -11300,17 +11300,28 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-30T21:16:04.789Z"
+      "firstSeenAt": "2026-12-30T21:16:04.789Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hr-hochschulpraktikant-in-60-100-kanton-bern-bern-e48079b8"
+        ],
+        "en": [
+          "hr-hochschulpraktikant-in-60-100-kanton-bern-bern-e48079b8"
+        ],
+        "fr": [
+          "hr-hochschulpraktikant-in-60-100-kanton-bern-bern-e48079b8"
+        ]
+      }
     },
     {
       "id": "kanton-bern-115a8f89-771e-4bd3-9a21-58d4a196c715",
       "externalId": "115a8f89-771e-4bd3-9a21-58d4a196c715",
-      "slug": "leitung-hausdienst-100-kanton-bern-bern-5fe96f43",
+      "slug": "gestione-del-servizio-domestico-100-kanton-bern-bern-5fe96f43",
       "slugByLocale": {
         "de": "leitung-hausdienst-100-kanton-bern-bern-5fe96f43",
-        "it": "leitung-hausdienst-100-kanton-bern-bern-5fe96f43",
-        "en": "leitung-hausdienst-100-kanton-bern-bern-5fe96f43",
-        "fr": "leitung-hausdienst-100-kanton-bern-bern-5fe96f43"
+        "it": "gestione-del-servizio-domestico-100-kanton-bern-bern-5fe96f43",
+        "en": "household-service-management-100-kanton-bern-bern-5fe96f43",
+        "fr": "gestion-des-services-aux-menages-100-kanton-bern-bern-5fe96f43"
       },
       "slugDisambiguator": "5fe96f43",
       "company": "Kanton Bern",
@@ -11376,7 +11387,18 @@
       },
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-30T21:15:35.024Z"
+      "firstSeenAt": "2026-12-30T21:15:35.024Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitung-hausdienst-100-kanton-bern-bern-5fe96f43"
+        ],
+        "en": [
+          "leitung-hausdienst-100-kanton-bern-bern-5fe96f43"
+        ],
+        "fr": [
+          "leitung-hausdienst-100-kanton-bern-bern-5fe96f43"
+        ]
+      }
     },
     {
       "id": "kanton-bern-b6413d72-4ff1-40fa-bd1d-c6a0f49dcd90",

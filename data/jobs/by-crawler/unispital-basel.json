@@ -11140,12 +11140,12 @@
     },
     {
       "id": "unispital-basel-6d7aa4bab5c0",
-      "slug": "mitarbeiterin-o-collaboratore-trice-diagnostik-support-probenannahme-labor-universitatsspital-basel",
+      "slug": "addetta-o-al-supporto-diagnostico-accettazione-campioni-di-laboratorio-universitatsspital-basel-basel",
       "slugByLocale": {
         "de": "mitarbeiterin-oder-mitarbeiter-diagnostik-support-probenannahme-labor-unispital-basel-ch",
-        "it": "mitarbeiterin-o-collaboratore-trice-diagnostik-support-probenannahme-labor-universitatsspital-basel",
-        "en": "mitarbeiterin-oder-mitarbeiter-diagnostik-support-probenannahme-labor-universitatsspital-basel-basel",
-        "fr": "mitarbeiterin-oder-mitarbeiter-diagnostik-support-probenannahme-labor-universitatsspital-basel-basel"
+        "it": "addetta-o-al-supporto-diagnostico-accettazione-campioni-di-laboratorio-universitatsspital-basel-basel",
+        "en": "employee-diagnostic-support-sample-acceptance-laboratory-universitatsspital-basel-basel",
+        "fr": "soutien-diagnostique-des-employes-laboratoire-d-acceptation-des-echantillons-universitatsspital-basel-basel"
       },
       "company": "Universitätsspital Basel",
       "companyKey": "unispital-basel",
@@ -11192,17 +11192,27 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiterin-oder-mitarbeiter-diagnostik-support-probenannahme-labor-unispital-basel-ch"
+          "mitarbeiterin-oder-mitarbeiter-diagnostik-support-probenannahme-labor-unispital-basel-ch",
+          "mitarbeiterin-o-collaboratore-trice-diagnostik-support-probenannahme-labor-universitatsspital-basel"
         ],
         "en": [
-          "mitarbeiterin-oder-mitarbeiter-diagnostik-support-probenannahme-labor-unispital-basel-ch"
+          "mitarbeiterin-o-collaboratore-trice-diagnostik-support-probenannahme-labor-universitatsspital-basel",
+          "mitarbeiterin-oder-mitarbeiter-diagnostik-support-probenannahme-labor-unispital-basel-ch",
+          "mitarbeiterin-oder-mitarbeiter-diagnostik-support-probenannahme-labor-universitatsspital-basel-basel"
         ],
         "fr": [
-          "mitarbeiterin-oder-mitarbeiter-diagnostik-support-probenannahme-labor-unispital-basel-ch"
+          "mitarbeiterin-o-collaboratore-trice-diagnostik-support-probenannahme-labor-universitatsspital-basel",
+          "mitarbeiterin-oder-mitarbeiter-diagnostik-support-probenannahme-labor-unispital-basel-ch",
+          "mitarbeiterin-oder-mitarbeiter-diagnostik-support-probenannahme-labor-universitatsspital-basel-basel"
+        ],
+        "de": [
+          "mitarbeiterin-o-collaboratore-trice-diagnostik-support-probenannahme-labor-universitatsspital-basel"
         ]
       },
       "previousSlugs": [
-        "mitarbeiterin-oder-mitarbeiter-diagnostik-support-probenannahme-labor-unispital-basel-ch"
+        "mitarbeiterin-o-collaboratore-trice-diagnostik-support-probenannahme-labor-universitatsspital-basel",
+        "mitarbeiterin-oder-mitarbeiter-diagnostik-support-probenannahme-labor-unispital-basel-ch",
+        "mitarbeiterin-oder-mitarbeiter-diagnostik-support-probenannahme-labor-universitatsspital-basel-basel"
       ],
       "salaryMin": 87500,
       "salaryMax": 124000,
@@ -11225,12 +11235,12 @@
     },
     {
       "id": "unispital-basel-4ca3edb320e4",
-      "slug": "handwerkerin-o-handwerker-instandhaltung-facility-services-universitatsspital-basel",
+      "slug": "tecnica-o-della-manutenzione-facility-services-universitatsspital-basel-basel",
       "slugByLocale": {
         "de": "handwerkerin-oder-handwerker-instandhaltung-facility-services-unispital-basel-ch",
-        "it": "handwerkerin-o-handwerker-instandhaltung-facility-services-universitatsspital-basel",
-        "en": "handwerkerin-oder-handwerker-instandhaltung-facility-services-unispital-basel-ch",
-        "fr": "handwerkerin-oder-handwerker-instandhaltung-facility-services-unispital-basel-ch"
+        "it": "tecnica-o-della-manutenzione-facility-services-universitatsspital-basel-basel",
+        "en": "craftsman-maintenance-facility-services-universitatsspital-basel-basel",
+        "fr": "artisan-entretien-services-d-installation-universitatsspital-basel-basel"
       },
       "company": "Universitätsspital Basel",
       "companyKey": "unispital-basel",
@@ -11277,10 +11287,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "handwerkerin-oder-handwerker-instandhaltung-facility-services-unispital-basel-ch",
+          "handwerkerin-o-handwerker-instandhaltung-facility-services-universitatsspital-basel"
+        ],
+        "en": [
+          "handwerkerin-o-handwerker-instandhaltung-facility-services-universitatsspital-basel",
           "handwerkerin-oder-handwerker-instandhaltung-facility-services-unispital-basel-ch"
+        ],
+        "fr": [
+          "handwerkerin-o-handwerker-instandhaltung-facility-services-universitatsspital-basel",
+          "handwerkerin-oder-handwerker-instandhaltung-facility-services-unispital-basel-ch"
+        ],
+        "de": [
+          "handwerkerin-o-handwerker-instandhaltung-facility-services-universitatsspital-basel"
         ]
       },
       "previousSlugs": [
+        "handwerkerin-o-handwerker-instandhaltung-facility-services-universitatsspital-basel",
         "handwerkerin-oder-handwerker-instandhaltung-facility-services-unispital-basel-ch"
       ],
       "salaryMin": 70000,
@@ -11304,12 +11327,12 @@
     },
     {
       "id": "unispital-basel-0bbf9d809b6b",
-      "slug": "assistentin-assistent-gesundheit-e-soziales-pa-ags-o-pflegeassistent-in-universitatsspital-basel",
+      "slug": "assistente-in-cure-e-assistenza-sociale-pa-ags-oppure-assistente-di-cura-universitatsspital-basel-basel",
       "slugByLocale": {
         "de": "assistentin-assistent-gesundheit-und-soziales-pa-ags-oder-pflegeassistent-in-unispital",
-        "it": "assistentin-assistent-gesundheit-e-soziales-pa-ags-o-pflegeassistent-in-universitatsspital-basel",
-        "en": "assistentin-assistent-gesundheit-und-soziales-pa-ags-oder-pflegeassistent-in-universitatsspital-basel-basel",
-        "fr": "assistentin-assistent-gesundheit-und-soziales-pa-ags-oder-pflegeassistent-in-universitatsspital-basel-basel"
+        "it": "assistente-in-cure-e-assistenza-sociale-pa-ags-oppure-assistente-di-cura-universitatsspital-basel-basel",
+        "en": "health-and-social-care-assistant-pa-ags-or-nursing-assistant-universitatsspital-basel-basel",
+        "fr": "assistant-e-en-sante-et-social-pa-ags-ou-assistant-e-en-soins-universitatsspital-basel-basel"
       },
       "company": "Universitätsspital Basel",
       "companyKey": "unispital-basel",
@@ -11356,17 +11379,27 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "assistentin-assistent-gesundheit-und-soziales-pa-ags-oder-pflegeassistent-in-unispital"
+          "assistentin-assistent-gesundheit-und-soziales-pa-ags-oder-pflegeassistent-in-unispital",
+          "assistentin-assistent-gesundheit-e-soziales-pa-ags-o-pflegeassistent-in-universitatsspital-basel"
         ],
         "en": [
-          "assistentin-assistent-gesundheit-und-soziales-pa-ags-oder-pflegeassistent-in-unispital"
+          "assistentin-assistent-gesundheit-e-soziales-pa-ags-o-pflegeassistent-in-universitatsspital-basel",
+          "assistentin-assistent-gesundheit-und-soziales-pa-ags-oder-pflegeassistent-in-unispital",
+          "assistentin-assistent-gesundheit-und-soziales-pa-ags-oder-pflegeassistent-in-universitatsspital-basel-basel"
         ],
         "fr": [
-          "assistentin-assistent-gesundheit-und-soziales-pa-ags-oder-pflegeassistent-in-unispital"
+          "assistentin-assistent-gesundheit-e-soziales-pa-ags-o-pflegeassistent-in-universitatsspital-basel",
+          "assistentin-assistent-gesundheit-und-soziales-pa-ags-oder-pflegeassistent-in-unispital",
+          "assistentin-assistent-gesundheit-und-soziales-pa-ags-oder-pflegeassistent-in-universitatsspital-basel-basel"
+        ],
+        "de": [
+          "assistentin-assistent-gesundheit-e-soziales-pa-ags-o-pflegeassistent-in-universitatsspital-basel"
         ]
       },
       "previousSlugs": [
-        "assistentin-assistent-gesundheit-und-soziales-pa-ags-oder-pflegeassistent-in-unispital"
+        "assistentin-assistent-gesundheit-e-soziales-pa-ags-o-pflegeassistent-in-universitatsspital-basel",
+        "assistentin-assistent-gesundheit-und-soziales-pa-ags-oder-pflegeassistent-in-unispital",
+        "assistentin-assistent-gesundheit-und-soziales-pa-ags-oder-pflegeassistent-in-universitatsspital-basel-basel"
       ],
       "salaryMin": 87500,
       "salaryMax": 124000,
@@ -11389,12 +11422,12 @@
     },
     {
       "id": "unispital-basel-d69c7adfcfb6",
-      "slug": "standortleiterin-o-standortleiter-laboradministration-pathologie-e-medizinische-genetik-universitatsspital-basel",
+      "slug": "responsabile-di-sede-dell-amministrazione-di-laboratorio-patologia-e-genetica-medica-universitatsspital-basel-basel",
       "slugByLocale": {
         "de": "standortleiterin-oder-standortleiter-laboradministration-pathologie-und-medizinische",
-        "it": "standortleiterin-o-standortleiter-laboradministration-pathologie-e-medizinische-genetik-universitatsspital-basel",
-        "en": "standortleiterin-oder-standortleiter-laboradministration-pathologie-und-medizinische",
-        "fr": "standortleiterin-oder-standortleiter-laboradministration-pathologie-und-medizinische"
+        "it": "responsabile-di-sede-dell-amministrazione-di-laboratorio-patologia-e-genetica-medica-universitatsspital-basel-basel",
+        "en": "site-manager-laboratory-administration-pathology-and-medical-genetics-universitatsspital-basel-basel",
+        "fr": "gestionnaire-de-site-administration-de-laboratoire-pathologie-et-genetique-medicale-universitatsspital-basel-basel"
       },
       "company": "Universitätsspital Basel",
       "companyKey": "unispital-basel",
@@ -11441,10 +11474,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "standortleiterin-oder-standortleiter-laboradministration-pathologie-und-medizinische",
+          "standortleiterin-o-standortleiter-laboradministration-pathologie-e-medizinische-genetik-universitatsspital-basel"
+        ],
+        "en": [
+          "standortleiterin-o-standortleiter-laboradministration-pathologie-e-medizinische-genetik-universitatsspital-basel",
           "standortleiterin-oder-standortleiter-laboradministration-pathologie-und-medizinische"
+        ],
+        "fr": [
+          "standortleiterin-o-standortleiter-laboradministration-pathologie-e-medizinische-genetik-universitatsspital-basel",
+          "standortleiterin-oder-standortleiter-laboradministration-pathologie-und-medizinische"
+        ],
+        "de": [
+          "standortleiterin-o-standortleiter-laboradministration-pathologie-e-medizinische-genetik-universitatsspital-basel"
         ]
       },
       "previousSlugs": [
+        "standortleiterin-o-standortleiter-laboradministration-pathologie-e-medizinische-genetik-universitatsspital-basel",
         "standortleiterin-oder-standortleiter-laboradministration-pathologie-und-medizinische"
       ],
       "salaryMin": 87500,
@@ -11468,12 +11514,12 @@
     },
     {
       "id": "unispital-basel-0b20ffae7ebf",
-      "slug": "biomedizinische-r-analytiker-in-hf-hamatologie-hamostase-universitatsspital-basel-basel",
+      "slug": "analista-biomedico-a-sss-ematologia-emostasi-universitatsspital-basel-basel",
       "slugByLocale": {
         "de": "biomedizinische-r-analytiker-in-hf-hamatologie-hamostase-unispital-basel-ch",
-        "it": "biomedizinische-r-analytiker-in-hf-hamatologie-hamostase-universitatsspital-basel-basel",
-        "en": "biomedizinische-r-analytiker-in-hf-hamatologie-hamostase-universitatsspital-basel-basel",
-        "fr": "biomedizinische-r-analytiker-in-hf-hamatologie-hamostase-universitatsspital-basel-basel"
+        "it": "analista-biomedico-a-sss-ematologia-emostasi-universitatsspital-basel-basel",
+        "en": "biomedical-analyst-hf-hematology-hemostasis-universitatsspital-basel-basel",
+        "fr": "analyste-biomedical-e-es-hematologie-hemostase-universitatsspital-basel-basel"
       },
       "company": "Universitätsspital Basel",
       "companyKey": "unispital-basel",
@@ -11520,16 +11566,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "biomedizinische-r-analytiker-in-hf-hamatologie-hamostase-unispital-basel-ch"
+          "biomedizinische-r-analytiker-in-hf-hamatologie-hamostase-unispital-basel-ch",
+          "biomedizinische-r-analytiker-in-hf-hamatologie-hamostase-universitatsspital-basel-basel"
         ],
         "en": [
-          "biomedizinische-r-analytiker-in-hf-hamatologie-hamostase-unispital-basel-ch"
+          "biomedizinische-r-analytiker-in-hf-hamatologie-hamostase-unispital-basel-ch",
+          "biomedizinische-r-analytiker-in-hf-hamatologie-hamostase-universitatsspital-basel-basel"
         ],
         "fr": [
-          "biomedizinische-r-analytiker-in-hf-hamatologie-hamostase-unispital-basel-ch"
+          "biomedizinische-r-analytiker-in-hf-hamatologie-hamostase-unispital-basel-ch",
+          "biomedizinische-r-analytiker-in-hf-hamatologie-hamostase-universitatsspital-basel-basel"
+        ],
+        "de": [
+          "biomedizinische-r-analytiker-in-hf-hamatologie-hamostase-universitatsspital-basel-basel"
         ]
       },
       "previousSlugs": [
+        "biomedizinische-r-analytiker-in-hf-hamatologie-hamostase-universitatsspital-basel-basel",
         "biomedizinische-r-analytiker-in-hf-hamatologie-hamostase-unispital-basel-ch"
       ],
       "salaryMin": 87500,
