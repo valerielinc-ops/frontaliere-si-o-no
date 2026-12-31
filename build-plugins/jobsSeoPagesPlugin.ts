@@ -5,6 +5,8 @@ import { renderExpiredJobFaq, renderExpiredJobFrontalierInfo } from './shared/ex
 import { JOB_CATEGORY_LABELS, JOB_META_LABELS, jobMetaLocale } from '../services/jobMetaLabels';
 import { readJsonFile } from '../scripts/lib/read-large-json.mjs';
 import { readMedimeoWorkplaceContinuity } from '../scripts/lib/medimeo-workplace-hold.mjs';
+import { JOB_BOARD_NOINDEX_TARGET_MARKER } from './shared/jobBoardNoindexTargetMarker.mjs';
+import { WORKPLACE_HOLD_OWNER_ATTR } from './shared/workplaceHoldOwnerAttr.mjs';
 import { iterateJsonArrayFile } from '../scripts/lib/read-large-json.mjs';
 import { JOBS_ROOT_SITEMAP_DEPLOY_CAP, SITEMAP_SHARD_CAP, padShardIndex } from '../scripts/lib/sitemap-limits.mjs';
 import { createStreamingSitemapWriter } from '../scripts/lib/streaming-sitemap-writer.mjs';
@@ -15176,7 +15178,7 @@ ${staticAnalyticsHtml}
    throw new Error(`[jobs-seo-pages] Cannot prove workplace hold route: ${route}`);
   }
   const [title, link] = workplaceContinuityCopy[locale];
-  const html = `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex,follow"><link rel="canonical" href="${BASE_URL}${esc(route)}"><title>${esc(title)}</title></head><body><main data-workplace-hold-owner="${esc(ownerId)}"><h1>${esc(title)}</h1><p><a href="${esc(sourceUrl)}">${esc(link)}</a></p></main></body></html>`;
+  const html = `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex,follow"><link rel="canonical" href="${BASE_URL}${esc(route)}"><title>${esc(title)}</title><meta name="description" content="${esc(`${title}. ${link}.`)}">${JOB_BOARD_NOINDEX_TARGET_MARKER}</head><body><main ${WORKPLACE_HOLD_OWNER_ATTR}="${esc(ownerId)}"><h1>${esc(title)}</h1><p><a href="${esc(sourceUrl)}">${esc(link)}</a></p></main></body></html>`;
   if (!writeSoftLandingPage(route.slice(1), html, false, locale)) {
    throw new Error(`[jobs-seo-pages] Cannot emit workplace hold route: ${route}`);
   }

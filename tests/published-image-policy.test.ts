@@ -13,6 +13,7 @@ import {
   loadPublishedImagePolicy,
 } from '../scripts/lib/published-image-policy.mjs';
 import { validatePublishedBlogImageEvidence } from '../scripts/lib/published-blog-image-evidence.mjs';
+import { facebookEventOgJpegKey } from '../scripts/lib/facebook-event-og-key.mjs';
 import { syncPublishedBlogImageEvidence } from '../scripts/sync-published-blog-image-evidence.mjs';
 import {
   collectOgImageReferences,
@@ -639,6 +640,40 @@ describe('published image policy', () => {
     expect(checkOwnedOgImage(`${SITE_ORIGIN}/images/brands/unknown.png`)).toMatchObject({
       valid: false,
       reason: 'unsupported-image-prefix',
+    });
+  });
+
+  it('accepts as og:image only the JPEG copy bound to a registered event WebP', () => {
+    withPinnedRoot((root) => {
+      const registry = JSON.parse(fs.readFileSync(path.join(root, 'data/event-image-library.json'), 'utf8'));
+      const policy = loadPublishedImagePolicy({ root });
+      const asset = registry.assets.find((entry: { imageUrl: string }) => (
+        policy.checkOg(`${IMAGE_CDN_ORIGIN}${entry.imageUrl}`).valid
+      ));
+      const jpegOf = (sha256: string) => `${IMAGE_CDN_ORIGIN}/${facebookEventOgJpegKey(asset.imageUrl, sha256)}`;
+
+      expect(policy.checkOg(jpegOf(asset.sha256))).toMatchObject({ valid: true, record: { assetId: asset.assetId } });
+      // Other bytes, or a JPEG nobody registered: still refused.
+      const refused = { valid: false, reason: 'missing-generated-record' };
+      expect(policy.checkOg(jpegOf('0'.repeat(64)))).toMatchObject(refused);
+      expect(policy.checkOg(`${IMAGE_CDN_ORIGIN}${asset.imageUrl.replace('.webp', '.jpg')}`)).toMatchObject(refused);
+      // An uploader to a third party keeps asking for the registered WebP.
+      expect(policy.check(jpegOf(asset.sha256), { requireCdn: true })).toMatchObject(refused);
+    });
+  });
+
+  it('does not require article images, which this build does not serve, and still requires the others', () => {
+    withPinnedRoot((root) => {
+      const registry = JSON.parse(fs.readFileSync(path.join(root, 'data/event-image-library.json'), 'utf8'));
+      const policy = loadPublishedImagePolicy({ root });
+      const event = { file: 'events/e/index.html', url: `${IMAGE_CDN_ORIGIN}${registry.assets[0].imageUrl}` };
+      const card = { file: 'static/index.html', url: `${SITE_ORIGIN}/og-image.png` };
+      expect(verifyOgImageReferences([event, card], { policy }).errors).toEqual([]);
+      expect(verifyOgImageReferences([card], { policy }).errors).toEqual(['representative events og:image family is missing']);
+      expect(verifyOgImageReferences([event], { policy }).errors).toEqual(['representative static og:image family is missing']);
+      // An article image that does reach this dist is still judged.
+      const uncredited = { file: 'a/index.html', url: `${IMAGE_CDN_ORIGIN}/images/blog/no-such-cover.webp` };
+      expect(verifyOgImageReferences([event, card, uncredited], { policy }).valid).toBe(false);
     });
   });
 

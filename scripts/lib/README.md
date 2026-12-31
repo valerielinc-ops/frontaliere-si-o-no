@@ -198,3 +198,6 @@ only the documented site-owned exceptions: `/og-image.png`, generated
 `/og/jobs/`, `/og/seo/` and `/og/border-wait/` cards, author photos,
 `/images/places/` and event catalog cards. Those exceptions are explicit in
 `SITE_OWNED_OG_IMAGE_ALLOWLIST`; they are not accepted by LinkedIn uploads.
+For events it also accepts the JPEG copy named `<assetId>-<sha256>.jpg`, bound by
+that hash to the registered WebP. Article pages are served outside this build,
+so the gate does not require an article image in `dist/`.

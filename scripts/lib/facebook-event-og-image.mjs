@@ -12,16 +12,7 @@ export const FACEBOOK_EVENT_OG_MAX_BYTES = 5 * 1024 * 1024;
 const MAX_RETRY_AFTER_DELAY_MS = 30_000;
 const IMAGE_FETCH_ATTEMPTS = 3;
 
-/** Build an immutable public JPEG key bound to the exact registered WebP bytes. */
-export function facebookEventOgJpegKey(imageUrl, webpSha256) {
-  if (typeof imageUrl !== 'string' || typeof webpSha256 !== 'string') return null;
-  const assetId = generatedImageAssetIdFromPath(imageUrl);
-  if (!imageUrl.startsWith('/images/events/library/')
-    || !imageUrl.endsWith('.webp')
-    || !assetId
-    || !isSha256Hex(webpSha256)) return null;
-  return `images/events/library/${assetId}-${webpSha256}.jpg`;
-}
+export { facebookEventOgJpegKey } from './facebook-event-og-key.mjs';
 
 /** Fetch the registry's current WebP bytes instead of a stale stable-path cache entry. */
 export function facebookEventWebpSourceUrl(origin, imageUrl, webpSha256) {

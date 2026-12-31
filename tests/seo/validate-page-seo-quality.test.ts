@@ -6,6 +6,7 @@ import {
   hasMetaViewport,
   isIntentionalRedirectPage,
   isIntentionalJobBoardNoindexPage,
+  isIntentionalJobOrphanBridgeNoindexPage,
   isIntentionalPharmacyNoindexPage,
   isIntentionalEventArchiveNoindexPage,
   isIntentionalEventDetailNoindexPage,
@@ -22,6 +23,7 @@ import {
 } from '../../scripts/validate-page-seo-quality.mjs';
 import { minifyHtml } from '../../build-plugins/shared/htmlMinify';
 import { JOB_BOARD_NOINDEX_TARGET_MARKER } from '../../build-plugins/shared/jobBoardNoindexTargetMarker.mjs';
+import { JOB_ORPHAN_NOINDEX_BRIDGE_MARKER } from '../../build-plugins/shared/jobOrphanNoindexBridgeMarker.mjs';
 import { REDIRECT_STUB_MARKER } from '../../build-plugins/shared/redirectStubMarker.mjs';
 import { PHARMACY_NOINDEX_TARGET_MARKER } from '../../build-plugins/shared/pharmacyNoindexTargetMarker.mjs';
 import { EVENT_ARCHIVE_NOINDEX_TARGET_MARKER } from '../../build-plugins/shared/eventArchiveNoindexTargetMarker.mjs';
@@ -195,6 +197,14 @@ describe('blocking page checks', () => {
     expect(isIntentionalJobBoardNoindexPage(`${JOB_BOARD_NOINDEX_TARGET_MARKER}${noindex}`)).toBe(true);
     expect(isIntentionalJobBoardNoindexPage(noindex)).toBe(false);
     expect(isIntentionalJobBoardNoindexPage(`${JOB_BOARD_NOINDEX_TARGET_MARKER}<meta name=robots content=index,follow>`)).toBe(false);
+  });
+
+  it('recognizes only the declared noindex fallback of a moved advert, also after minification', () => {
+    const noindex = '<meta name="robots" content="noindex,follow">';
+    const shell = (head: string) => `<!doctype html><html lang="it"><head>${head}<title>t</title></head><body><h1>t</h1></body></html>`;
+    expect(isIntentionalJobOrphanBridgeNoindexPage(minifyHtml(shell(`${JOB_ORPHAN_NOINDEX_BRIDGE_MARKER}${noindex}`)))).toBe(true);
+    expect(isIntentionalJobOrphanBridgeNoindexPage(shell(noindex))).toBe(false);
+    expect(isIntentionalJobOrphanBridgeNoindexPage(shell(JOB_ORPHAN_NOINDEX_BRIDGE_MARKER))).toBe(false);
   });
 
   // Replay 39952023039 / 40071128198: 344 pharmacy and ~2,440 municipal event

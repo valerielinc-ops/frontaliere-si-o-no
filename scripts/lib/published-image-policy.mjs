@@ -25,6 +25,7 @@ import {
 } from '../../packages/articles/engine/shared/generatedImageRegistry.mjs';
 import { coverKey, createImageCreditReader } from '../../packages/articles/engine/shared/imageCredits.mjs';
 import { loadInferredCoverDecisions } from './blog-cover-decisions.mjs';
+import { facebookEventOgJpegKey } from './facebook-event-og-key.mjs';
 import { validatePublishedBlogImageEvidence } from './published-blog-image-evidence.mjs';
 
 export const SITE_ORIGIN = 'https://frontaliereticino.ch';
@@ -81,6 +82,20 @@ function recordsByPath(records) {
   for (const record of Array.isArray(records) ? records : []) {
     const imagePath = recordPath(record);
     if (imagePath) map.set(imagePath, record);
+  }
+  return map;
+}
+
+/**
+ * Event pages name a JPEG copy of the registered WebP as `og:image`, because
+ * Facebook documents JPEG. Its name carries the SHA-256 of the WebP, so the
+ * copy maps back to exactly one record and to no other bytes.
+ */
+function eventOgJpegsByPath(records) {
+  const map = new Map();
+  for (const record of Array.isArray(records) ? records : []) {
+    const key = facebookEventOgJpegKey(recordPath(record), record?.sha256);
+    if (key) map.set(`/${key}`, record);
   }
   return map;
 }
@@ -176,11 +191,14 @@ function checkPublishedImageUrlIndexed(
     || pathname.startsWith('/images/authors/')
     || pathname.startsWith('/images/places/');
   if (generatedPrefix) {
-    const record = (indexes?.records || recordsByPath(records)).get(pathname);
+    // Only the og:image gate passes `eventOgJpegs`: an uploader that hands an
+    // image to a third party keeps asking for the registered WebP itself.
+    const ogSource = indexes?.eventOgJpegs?.get(pathname);
+    const record = ogSource || (indexes?.records || recordsByPath(records)).get(pathname);
     const registry = typeof legacyVisionRegistryForRecord === 'function'
       ? legacyVisionRegistryForRecord(record)
       : null;
-    return validGeneratedRecord(imageUrl, record, pathname, registry);
+    return validGeneratedRecord(imageUrl, record, ogSource ? recordPath(ogSource) : pathname, registry);
   }
 
   if (pathname.startsWith('/images/blog/')) {
@@ -383,6 +401,7 @@ export function loadPublishedImagePolicy({
   const ogIndexes = {
     records: recordsByPath(ogRecords),
     generatedBlogRecords: recordsByPath(generatedBlogRecords),
+    eventOgJpegs: eventOgJpegsByPath(records),
   };
 
   const imageCreditReader = createImageCreditReader(
