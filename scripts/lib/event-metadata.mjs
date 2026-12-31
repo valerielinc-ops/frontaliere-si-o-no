@@ -584,12 +584,66 @@ function performerValue(names, forceGroup = false, credited = undefined) {
   return entities.length === 1 ? entities[0] : entities;
 }
 
+/** Stands for a line break of the source: a name never continues on the next line. */
+const LINE_MARK = '\uE000';
+const LINE_BREAK_TAG_RE = /<(?:br|\/?(?:p|div|li|ul|ol|h[1-6]|table|tr|td|th|dl|dt|dd|section|article|header|footer|blockquote))\b[^>]*>/giu;
+const ORGANIZER_NAME = String.raw`([^${LINE_MARK}]+?)(?=Mitwirkende(?:\s+und\s+Zusatzinformationen)?\s*:|[.!?](?:\s|$)|${LINE_MARK}|$)`;
+const ORGANIZER_NAME_WORD = String.raw`(?:St\.|\p{Lu}[\p{L}\p{M}\p{N}'’&-]*)`;
+/** After an article a name needs two capitalized words: "dal Comune" alone names nobody. */
+const ORGANIZER_NAME_AFTER_ARTICLE = String.raw`(${ORGANIZER_NAME_WORD}(?:\s+(?:(?:di|del|dello|della|dei|degli|delle|de|du|des|für|zu|zur|zum|e|et|und|&)\s+|(?:dell|d|l)['’])?${ORGANIZER_NAME_WORD})+)`;
+
 const ORGANIZER_PATTERNS = [
-  /\b(?:präsentiert|presentiert)\s+von\s+(.+?)(?=Mitwirkende(?:\s+und\s+Zusatzinformationen)?\s*:|[.!?](?:\s|$)|$)/iu,
-  /\b(?:presentat[oaie]|présent(?:é|ée|és|ées))\s+(?:da|par)\s+(.+?)(?=Mitwirkende(?:\s+und\s+Zusatzinformationen)?\s*:|[.!?](?:\s|$)|$)/iu,
-  /\b(?:presented|organ(?:ized|ised)|organizzat[oaie]|organis(?:iert|é|ée|és|ées))\s+(?:by|da|par|von)\s+(.+?)(?=Mitwirkende(?:\s+und\s+Zusatzinformationen)?\s*:|[.!?](?:\s|$)|$)/iu,
-  /\b(?:veranstalter(?:in)?|organizzatore|organisateur(?:rice)?|organizer|organiser)\s*:\s*(.+?)(?=[.!?](?:\s|$)|$)/iu,
+  // The explicit label wins over "presented by", which may name a brand.
+  new RegExp(String.raw`(?<!\p{L})(?:veranstalter(?:in)?|organisator(?:in)?|organizzat(?:ore|rice)|organisat(?:eur|rice)|organi[sz]er)\s*:\s*(?:${LINE_MARK}\s*)*${ORGANIZER_NAME}`, 'iu'),
+  new RegExp(String.raw`(?<!\p{L})(?:präsentiert|presentiert)\s+von\s+${ORGANIZER_NAME}`, 'iu'),
+  new RegExp(String.raw`(?<!\p{L})(?:presentat[oaie]|présent(?:é|ée|és|ées))\s+(?:da|par)\s+${ORGANIZER_NAME}`, 'iu'),
+  new RegExp(String.raw`(?<!\p{L})(?:presented|organ(?:ized|ised)|organizzat[oaie]|organis(?:iert|é|ée|és|ées))\s+(?:by|da|par|von)\s+${ORGANIZER_NAME}`, 'iu'),
+  new RegExp(String.raw`(?<!\p{L})[Oo]rganizzat[oaie]\s+(?:da(?:l|llo|lla|i|gli|lle)\s+|dall['’])${ORGANIZER_NAME_AFTER_ARTICLE}`, 'u'),
+  new RegExp(String.raw`(?<!\p{L})(?:[Oo]rganisiert|[Vv]eranstaltet)\s+(?:von\s+(?:der|dem|den)|vom|durch(?:\s+(?:die|den|das))?)\s+${ORGANIZER_NAME_AFTER_ARTICLE}`, 'u'),
+  new RegExp(String.raw`(?<!\p{L})[Oo]rganis(?:é|ée|és|ées)\s+par\s+(?:l[ae]s?\s+|l['’])${ORGANIZER_NAME_AFTER_ARTICLE}`, 'u'),
 ];
+
+/** What a source prints after the organizer on the same line, when the line breaks were lost. */
+const ORGANIZER_TRAILER_RE = /\s*(?:(?:Links?|Note|Mitwirkende)\s*:|https?:\/\/|www\.|(?<=\p{Ll}{3})\.(?=\p{Lu}\p{Ll}|$)).*$/u;
+/** The name ran into the programme of the evening: where it ended is unknown. */
+const SHOW_DETAILS_RE = /(?:Türöffnung|Einlass|Beginn|Doors|Support(?:s|\s?Act)?|Altersbeschränkung)\s*:/u;
+/** Cut in the middle of a sentence, or the contact person of the organizer. */
+const NOT_AN_ORGANIZER_RE = /\s(?:des|der|die|das|den|dem|du|de|im|in|am|und|et|e|mit|con|avec)$|^(?:Herr|Frau|Mme|Madame|Monsieur|Signora|Signor|Sig\.(?:ra)?)\s/u;
+/** Texts of the source's own page that ended up in the field. */
+const PAGE_TEXT_ORGANIZERS = ['modifications pour le site', 'klicken sie hier'];
+
+/** The organizer's name without what follows it, or undefined when it is not one. */
+export function cleanOrganizerName(value) {
+  const name = String(value ?? '').replace(ORGANIZER_TRAILER_RE, '').replace(/[\s,;:/]+$/u, '').replace(/\s+statt$/u, '');
+  if (!name || SHOW_DETAILS_RE.test(name) || NOT_AN_ORGANIZER_RE.test(name)) return undefined;
+  const folded = foldName(name);
+  return CATALOG_ORGANIZERS.includes(folded) || PAGE_TEXT_ORGANIZERS.some((text) => folded.startsWith(foldName(text)))
+    ? undefined
+    : name;
+}
+
+/**
+ * MySwitzerland rows of 2026 took the contact block of the page for the
+ * organizer and gave it the address of that same page: street names, ticket
+ * desks and contact persons. The source never called any of them an organizer.
+ */
+function isPageContact(event, entry) {
+  return event.sourceKey === 'myswitzerland' && /^https:\/\/www\.myswitzerland\.com\//u.test(entry?.url || '');
+}
+
+/** Drop from a record the organizers that are not one, and what is glued to the others. */
+export function withCleanOrganizer(event) {
+  if (event?.organizer == null) return event;
+  const { organizer, ...rest } = event;
+  const isArray = Array.isArray(organizer);
+  const kept = (isArray ? organizer : [organizer]).flatMap((entry) => {
+    const isText = typeof entry === 'string';
+    const name = cleanOrganizerName(isText ? entry : entry?.name);
+    if (!name || isPageContact(event, entry)) return [];
+    return [isText ? name : name === entry.name ? entry : { ...entry, name }];
+  });
+  return kept.length ? { ...rest, organizer: isArray ? kept : kept[0] } : rest;
+}
 
 /** The source introduces these names itself, so they need no other evidence. */
 const CREDITED_PERFORMER_PATTERNS = [
@@ -626,7 +680,8 @@ export function extractEventPeopleFromText(value, options = {}) {
   const text = sourceText(value);
   if (!text) return {};
 
-  const organizerName = firstCaptured(text, ORGANIZER_PATTERNS);
+  const lines = sourceText(String(value).replace(LINE_BREAK_TAG_RE, LINE_MARK));
+  const organizerName = cleanOrganizerName(firstCaptured(lines, ORGANIZER_PATTERNS));
   const performerPatterns = options.includePerformer === false
     ? []
     : options.includePerformer === 'explicit'

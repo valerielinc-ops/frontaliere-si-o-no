@@ -66,6 +66,7 @@ describe('fr.ch events feed', () => {
       title: 'Bouger, découvrir, partager : un après-midi pour les 60+',
       startDate: '2026-10-10',
       startTime: '13:30',
+      endTime: '18:00',
       category: 'Manifestation',
       description: expect.stringContaining('Pro Senectute Fribourg'),
       venue: 'Murten',
@@ -193,7 +194,7 @@ describe('iCMS event pages', () => {
 
   it('reads time, street and postal code, and never the contact', () => {
     expect(parseIcmsEventDetail(schwyz)).toEqual({
-      startTime: '19:00', street: 'Bergstrasse 7', postalCode: '6432', locality: 'Rickenbach b. Schwyz',
+      startTime: '19:00', endTime: '21:00', street: 'Bergstrasse 7', postalCode: '6432', locality: 'Rickenbach b. Schwyz',
     });
     const withText = parseIcmsEventDetail(schwyz, { text: true });
     expect(withText?.description).toBe('Kurs für alle. Anmeldung: oder');
@@ -206,6 +207,14 @@ describe('iCMS event pages', () => {
     expect(parseIcmsEventDetail('<main>Seite nicht gefunden</main>')).toBeNull();
   });
 
+  it('reads an end hour only when it closes the same day', () => {
+    const endOf = (line: string) => parseIcmsEventDetail(page(['Dorfplatz', '6383 Dallenwil', line]))?.endTime;
+    expect(endOf('3. Apr. 2027, 9.30 Uhr – 11.00 Uhr')).toBe('11:00');
+    expect(endOf('3. Apr. 2027, 19.00 Uhr')).toBeUndefined();
+    expect(endOf('3. Apr. 2027, 19.00 Uhr - 1.00 Uhr')).toBeUndefined();
+    expect(endOf('3. Apr. 2027, 19.00 Uhr - 4. Apr. 2027, 21.00 Uhr')).toBeUndefined();
+  });
+
   const event = (id: string, startDate: string, extra = {}) => ({
     id, title: id, startDate, url: `https://www.example.ch/${id}`, address: { locality: 'Schwyz' }, ...extra,
   });
@@ -215,7 +224,7 @@ describe('iCMS event pages', () => {
     const fetchHtml = vi.fn(async () => schwyz);
     const events = [event('late', '2027-03-01'), event('known', '2027-01-02'), event('near', '2027-01-05', { startTime: '18:00' })];
     const known = {
-      ...events[1], startTime: '10:00', address: { street: 'Hauptplatz 1', locality: 'Schwyz' }, sourceDescriptionHash: 'a'.repeat(64),
+      ...events[1], startTime: '10:00', endTime: '11:30', address: { street: 'Hauptplatz 1', locality: 'Schwyz' }, sourceDescriptionHash: 'a'.repeat(64),
     };
     const { events: out, readIds } = await addIcmsEventDetails(events, {
       ...options, previousEvents: [known], readIds: ['known', 'gone'], fetchHtml, limit: 1,
@@ -225,6 +234,8 @@ describe('iCMS event pages', () => {
     expect(out[0]).toEqual(events[0]);
     expect(out[1]).toEqual(known);
     expect(out[2]).toMatchObject({ startTime: '18:00', address: { street: 'Bergstrasse 7', postalCode: '6432', locality: 'Schwyz' } });
+    // The page ends at 21:00 an event it starts at 19:00, not the listing's 18:00.
+    expect(out[2]).not.toHaveProperty('endTime');
   });
 
   it('stops after three unreadable pages in a row and keeps every listing row', async () => {
