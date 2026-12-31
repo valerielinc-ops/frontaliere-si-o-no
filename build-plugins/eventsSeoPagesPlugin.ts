@@ -645,7 +645,7 @@ const LIECHTENSTEIN_LOCALITIES: ReadonlySet<string> = new Set(
   [...LIECHTENSTEIN_ABOVE_FLOOR, ...LIECHTENSTEIN_BELOW_FLOOR].map(({ name }) => normalizeText(name)),
 );
 const EVENT_DETAIL_TEXT_CHANGED_AT = '2026-12-28';
-/** Day the Event markup came back to ended details and to the next date of repeated events. */
+/** Day the Event markup came back to the repeated events still to come. */
 const EVENT_DETAIL_SCHEMA_CHANGED_AT = '2026-12-31';
 const EVENT_SITEMAP_STEM = 'sitemap-eventi';
 const BORDER_EVENT_CANTONS: ReadonlySet<string> = new Set(['TI', 'GR', 'VS']);
@@ -2075,16 +2075,19 @@ export function eventDetailLd(
 }
 
 /**
- * `<lastmod>` day of a detail page: the last recorded change of the event, or the
- * day a release changed its text or gave it back the Event markup. Google counts
- * a change of the structured data as a significant update of the page.
+ * `<lastmod>` day of the page of an event still to come: its last recorded change,
+ * or the day a release changed its text or gave it back the Event markup. Ended
+ * events got the markup back too, but keep their own date: renewing their many
+ * pages would take Google's crawl away from the upcoming ones it does not know yet.
  */
 export function eventPageChangedAt(event: SiteEvent, hasNewText: boolean, todayIso: string): string | undefined {
-  const lostMarkup = event.recurring === true || (event.endDate || event.startDate) < EVENT_DETAIL_SCHEMA_CHANGED_AT;
+  const regainedMarkup = event.recurring === true
+    && (event.endDate || event.startDate) >= todayIso
+    && eventDetailLd(event, 'it', BASE_URL, todayIso).length > 0;
   return [
     event.contentChangedAt,
     hasNewText ? EVENT_DETAIL_TEXT_CHANGED_AT : undefined,
-    lostMarkup && eventDetailLd(event, 'it', BASE_URL, todayIso).length > 0 ? EVENT_DETAIL_SCHEMA_CHANGED_AT : undefined,
+    regainedMarkup ? EVENT_DETAIL_SCHEMA_CHANGED_AT : undefined,
   ].filter((day): day is string => /^\d{4}-\d{2}-\d{2}$/.test(day ?? '')).sort().at(-1);
 }
 
@@ -6681,9 +6684,7 @@ export function eventsSeoPagesPlugin(rootDir: string): Plugin {
         return wordCount === undefined || wordCount >= MIN_INDEXABLE_WORDS;
       };
       const detailEntries = [...detailSlugs.values()].filter((entry) => demandIndexable(entry, false) && detailContentIndexable(entry));
-      const historicalSitemapEntries = historicalDetailEntries
-        .filter((entry) => demandIndexable(entry, true) && detailContentIndexable(entry))
-        .map((entry) => ({ ...entry, event: { ...entry.event, contentChangedAt: pageChangedAt(entry.event) } }));
+      const historicalSitemapEntries = historicalDetailEntries.filter((entry) => demandIndexable(entry, true) && detailContentIndexable(entry));
       console.log(`[events-seo] upcoming detail pages in sitemap: ${detailEntries.length}/${detailSlugs.size}; historical detail pages in archive sitemap: ${historicalSitemapEntries.length}/${historicalDetailEntries.length}`);
       const eventSitemaps = buildEventSitemaps(perCantonSitemap, detailEntries);
       // Low-yield family (9.8 % of its URLs ever get an impression, F8b).

@@ -61,18 +61,23 @@ describe('event sitemap lastmod', () => {
     expect(buildHistoricalSitemap([{ ...entry, event: { startDate: '2026-10-03' } }])).not.toContain('<lastmod>');
   });
 
-  it('is the day the Event markup came back, only for the pages that got it back', () => {
+  it('is the day the Event markup came back, only for repeated events still to come', () => {
     const page = { ...event, url: 'https://example.com/sagra', sourceKey: 'tio-agenda', sourceName: 'Tio.ch Agenda' };
     const changedAt = (over: object) => eventPageChangedAt({ ...page, ...over } as never, false, '2027-01-02');
 
-    expect(changedAt({})).toBe('2026-12-31');
-    // No place: no markup, so nothing changed. Still to come then: it never lost it.
-    expect(changedAt({ comune: undefined })).toBeUndefined();
-    expect(changedAt({ startDate: '2027-01-01' })).toBeUndefined();
-    // A repeated event gets it back only with a real date still to come.
-    expect(changedAt({ recurring: true, sourceKey: 'guidle', startDate: '2027-01-05', endDate: '2027-02-05' })).toBe('2026-12-31');
-    expect(changedAt({ recurring: true, sourceKey: 'myswitzerland', startDate: '2027-01-05', endDate: '2027-02-05' })).toBeUndefined();
+    const series = { recurring: true, sourceKey: 'guidle', startDate: '2027-01-05', endDate: '2027-02-05' };
+
+    expect(changedAt(series)).toBe('2026-12-31');
+    // Without a real date, or a place, it has no markup: nothing changed.
+    expect(changedAt({ ...series, sourceKey: 'myswitzerland' })).toBeUndefined();
+    expect(changedAt({ ...series, comune: undefined })).toBeUndefined();
+    // A single date still to come never lost it.
+    expect(changedAt({ startDate: '2027-01-05' })).toBeUndefined();
+    // An ended event got it back, but its page keeps the date it had.
+    expect(changedAt({})).toBeUndefined();
+    expect(changedAt({ contentChangedAt: '2026-11-01' })).toBe('2026-11-01');
+    expect(changedAt({ recurring: true, startDate: '2026-12-01', endDate: '2026-12-03', occurrenceDates: ['2026-12-01', '2026-12-02', '2026-12-03'] })).toBeUndefined();
     // A later recorded change wins.
-    expect(changedAt({ contentChangedAt: '2027-01-01' })).toBe('2027-01-01');
+    expect(changedAt({ ...series, contentChangedAt: '2027-01-01' })).toBe('2027-01-01');
   });
 });
