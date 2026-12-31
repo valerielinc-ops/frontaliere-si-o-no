@@ -70442,7 +70442,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 115000,
       "salaryMax": 120000,
       "salarySource": "reported",
@@ -71669,7 +71668,7 @@
       "slug": "zimmermann-m-w-d-yellowshark-ag-aarau",
       "slugByLocale": {
         "it": "zimmermann-m-w-d-yellowshark-ag-aarau",
-        "en": "zimmermann-m-f-yellowshark-ag-aarau",
+        "en": "zimmermann-m-f-yellowshark-ag-aarau-bfmu0d",
         "de": "zimmermann-m-w-aarau-ag-yellowshark-ch-bfmu0d",
         "fr": "zimmermann-h-f-yellowshark-ag-aarau"
       },
@@ -71727,7 +71726,8 @@
         ],
         "en": [
           "zimmermann-m-w-aarau-ag-yellowshark-ch",
-          "zimmermann-m-w-yellowshark-ag-aarau"
+          "zimmermann-m-w-yellowshark-ag-aarau",
+          "zimmermann-m-f-yellowshark-ag-aarau"
         ],
         "fr": [
           "zimmermann-m-w-aarau-ag-yellowshark-ch",

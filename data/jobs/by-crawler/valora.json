@@ -2682,10 +2682,9 @@
           "sap-employee-central-payroll-consultant-w-m-d-valora-muttenz"
         ]
       },
-      "needsRetranslation": true,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 3070,
-      "retranslationAttempts": 25,
+      "retranslationAttempts": 26,
       "salaryMin": 77500,
       "salaryMax": 133500,
       "salarySource": "estimated",
@@ -2701,7 +2700,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T22:51:01.390Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "valora-a3b28a8fc1a9",

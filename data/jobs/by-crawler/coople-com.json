@@ -127,7 +127,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "unterstutzung-als-servicemitarbeiter-im-restaurant-passaggio-auf-der-raststatte-pratteln",
@@ -218,7 +217,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "unterstutzung-als-servicemitarbeiter-im-restaurant-passaggio-auf-der-raststatte-pratteln-2",
@@ -310,7 +308,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "weihnachtsaushilfe-mitarbeiter-in-verkauf-warenservice-40-60-p40-basel-coople-com-ch"
@@ -475,7 +472,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "unterstutzung-als-servicemitarbeiter-im-restaurant-passaggio-auf-der-raststatte-pratteln-3",
@@ -638,7 +634,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "servicemitarbeiter-fur-selbstbedienungsrestaurant-bern-coople-com-ch"
@@ -1050,7 +1045,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 85500,
       "salaryMax": 121500,
       "salarySource": "estimated",
@@ -1122,7 +1116,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -1194,7 +1187,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
@@ -1266,7 +1258,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 76000,
       "salaryMax": 113500,
       "salarySource": "estimated",
@@ -1655,7 +1646,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "fruhdienst-fage-fachfrau-mann-gesundheit-und-pflege-mit-schichtverantwortung-schlieren"
@@ -1818,7 +1808,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "backer-in-migros-hausbackerei-nacht-schaffhausen-coople-com-ch"
@@ -4522,10 +4511,17 @@
         ],
         "fr": [
           "pflegehelfer-in-altendorf-coople-com-ch"
+        ],
+        "de": [
+          "pflegehelfer-in-altendorf-coople-com-ch-8hx88i"
         ]
       },
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-30T10:15:15.345Z"
+      "crawlerMissAt": "2026-12-30T10:15:15.345Z",
+      "previousSlugs": [
+        "pflegehelfer-in-altendorf-coople-com-ch",
+        "pflegehelfer-in-altendorf-coople-com-ch-8hx88i"
+      ]
     },
     {
       "id": "coople-com-b385c5ae1a05",
