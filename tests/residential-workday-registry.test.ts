@@ -15,13 +15,13 @@ type Member = { member: string; fetcher: string; family?: string; crawl?: { modu
 const workdayMembers = () => (loadResidentialMembers() as Member[]).filter((entry) => entry.family === 'workday');
 
 describe('workday members in the residential registry', () => {
-  it('registers the 38 Workday members that the datacenter egress cannot read, with the shared fetcher', () => {
+  it('registers the 40 Workday members that the datacenter egress cannot read, with the shared fetcher', () => {
     const members = workdayMembers();
-    expect(members).toHaveLength(38);
+    expect(members).toHaveLength(40);
     for (const entry of members) {
       expect(entry.fetcher).toBe('scripts/residential/workday-store.mjs');
     }
-    for (const name of ['roche', 'lonza', 'novartis', 'swisscom-sede-ticino', 'trumpf-schweiz', 'kone', 'julius-baer']) {
+    for (const name of ['roche', 'lonza', 'novartis', 'swisscom-sede-ticino', 'trumpf-schweiz', 'kone', 'julius-baer', 'otis', 'medtronic']) {
       expect(members.map((entry) => entry.member)).toContain(name);
     }
     expect(loadResidentialMembers().map((entry: Member) => entry.member)).toContain('alten');
