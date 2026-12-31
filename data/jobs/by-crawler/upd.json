@@ -10463,12 +10463,12 @@
     },
     {
       "id": "upd-9eb6c25eaf7e",
-      "slug": "fachperson-gesundheit-stationskoordination-konig-upd-bern",
+      "slug": "specialista-salute-stazione-di-coordinamento-re-universitare-psychiatrische-dienste-bern-upd-bern",
       "slugByLocale": {
         "de": "fachperson-gesundheit-stationskoordination-konig-upd-bern",
-        "it": "fachperson-gesundheit-stationskoordination-konig-upd-bern",
-        "en": "fachperson-gesundheit-stationskoordination-konig-upd-bern",
-        "fr": "fachperson-gesundheit-stationskoordination-konig-upd-bern"
+        "it": "specialista-salute-stazione-di-coordinamento-re-universitare-psychiatrische-dienste-bern-upd-bern",
+        "en": "specialist-health-station-coordination-king-universitare-psychiatrische-dienste-bern-upd-bern",
+        "fr": "specialiste-de-la-coordination-des-postes-de-sante-roi-universitare-psychiatrische-dienste-bern-upd-bern"
       },
       "company": "Universitäre Psychiatrische Dienste Bern (UPD)",
       "companyKey": "upd",
@@ -10530,7 +10530,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-31T09:04:22.421Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T09:04:22.421Z"
+      "firstSeenAt": "2026-12-31T09:04:22.421Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-gesundheit-stationskoordination-konig-upd-bern"
+        ],
+        "en": [
+          "fachperson-gesundheit-stationskoordination-konig-upd-bern"
+        ],
+        "fr": [
+          "fachperson-gesundheit-stationskoordination-konig-upd-bern"
+        ]
+      }
     },
     {
       "id": "upd-6a966e6fcf45",

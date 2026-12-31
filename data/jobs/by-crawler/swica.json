@@ -2078,12 +2078,12 @@
     },
     {
       "id": "swica-0d8b1a0b2acd",
-      "slug": "praktikant-informatik-projects-amp-innovation-alle-swica-winterthur",
+      "slug": "scienza-informatica-progetti-e-innovazione-tutti-swica-gesundheitsorganisation-winterthur",
       "slugByLocale": {
         "de": "praktikant-informatik-projects-amp-innovation-alle-swica-winterthur",
-        "it": "praktikant-informatik-projects-amp-innovation-alle-swica-winterthur",
-        "en": "praktikant-informatik-projects-amp-innovation-alle-swica-winterthur",
-        "fr": "praktikant-informatik-projects-amp-innovation-alle-swica-winterthur"
+        "it": "scienza-informatica-progetti-e-innovazione-tutti-swica-gesundheitsorganisation-winterthur",
+        "en": "internship-computer-science-projects-innovation-all-swica-gesundheitsorganisation-winterthur",
+        "fr": "stage-en-informatique-projets-et-innovation-tous-swica-gesundheitsorganisation-winterthur"
       },
       "company": "SWICA Gesundheitsorganisation",
       "companyKey": "swica",
@@ -2145,7 +2145,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-31T10:53:43.009Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T10:53:43.009Z"
+      "firstSeenAt": "2026-12-31T10:53:43.009Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "praktikant-informatik-projects-amp-innovation-alle-swica-winterthur"
+        ],
+        "en": [
+          "praktikant-informatik-projects-amp-innovation-alle-swica-winterthur"
+        ],
+        "fr": [
+          "praktikant-informatik-projects-amp-innovation-alle-swica-winterthur"
+        ]
+      }
     }
   ]
 }

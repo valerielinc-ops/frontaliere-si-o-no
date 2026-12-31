@@ -6966,12 +6966,12 @@
     },
     {
       "id": "etat-de-fribourg-dc7ce46bc96c",
-      "slug": "greffier-iere-de-1ere-instance-etat-de-fribourg-ch",
+      "slug": "registratore-di-prima-istanza-etat-de-fribourg-romont",
       "slugByLocale": {
         "fr": "greffier-iere-de-1ere-instance-etat-de-fribourg-ch",
-        "it": "greffier-iere-de-1ere-instance-etat-de-fribourg-ch",
-        "en": "greffier-iere-de-1ere-instance-etat-de-fribourg-ch",
-        "de": "greffier-iere-de-1ere-instance-etat-de-fribourg-ch"
+        "it": "registratore-di-prima-istanza-etat-de-fribourg-romont",
+        "en": "registrar-of-first-instance-etat-de-fribourg-romont",
+        "de": "kanzler-der-ersten-instanz-etat-de-fribourg-romont"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -7037,7 +7037,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T10:46:41.930Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T10:46:41.930Z"
+      "firstSeenAt": "2026-12-31T10:46:41.930Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "greffier-iere-de-1ere-instance-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "greffier-iere-de-1ere-instance-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "greffier-iere-de-1ere-instance-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-d406396253bd",
@@ -7116,10 +7127,10 @@
     },
     {
       "id": "etat-de-fribourg-fa737e5a7d30",
-      "slug": "architecte-ict-senior-en-cybersecurite-sitel-etat-de-fribourg-ch",
+      "slug": "senior-ict-architect-in-cybersecurity-sitel-etat-de-fribourg-givisiez",
       "slugByLocale": {
         "fr": "architecte-ict-senior-en-cybersecurite-sitel-etat-de-fribourg-ch",
-        "it": "architecte-ict-senior-en-cybersecurite-sitel-etat-de-fribourg-ch",
+        "it": "senior-ict-architect-in-cybersecurity-sitel-etat-de-fribourg-givisiez",
         "en": "architecte-ict-senior-en-cybersecurite-sitel-etat-de-fribourg-ch",
         "de": "architecte-ict-senior-en-cybersecurite-sitel-etat-de-fribourg-ch"
       },
@@ -7187,16 +7198,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T10:46:40.789Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T10:46:40.789Z"
+      "firstSeenAt": "2026-12-31T10:46:40.789Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "architecte-ict-senior-en-cybersecurite-sitel-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-38cd8d74ab2e",
-      "slug": "adjoint-e-de-direction-de-l-ecole-primaire-de-la-lechere-a-bulle-cercle-scolaire-bulle-morlon-etat-de-fribourg-bulle",
+      "slug": "capo-aggiunto-della-scuola-primaria-di-la-lechere-a-bulle-crocina-bubble-morlon-etat-de-fribourg-bulle",
       "slugByLocale": {
         "fr": "adjoint-e-de-direction-de-l-ecole-primaire-de-la-lechere-a-bulle-cercle-scolaire-bulle",
-        "it": "adjoint-e-de-direction-de-l-ecole-primaire-de-la-lechere-a-bulle-cercle-scolaire-bulle-morlon-etat-de-fribourg-bulle",
-        "en": "adjoint-e-de-direction-de-l-ecole-primaire-de-la-lechere-a-bulle-cercle-scolaire-bulle",
-        "de": "adjoint-e-de-direction-de-l-ecole-primaire-de-la-lechere-a-bulle-cercle-scolaire-bulle"
+        "it": "capo-aggiunto-della-scuola-primaria-di-la-lechere-a-bulle-crocina-bubble-morlon-etat-de-fribourg-bulle",
+        "en": "deputy-head-of-the-primary-school-of-la-lechere-in-bulle-bubble-morlon-school-circle-etat-de-fribourg-bulle",
+        "de": "stellvertretender-leiter-der-grundschule-von-la-lechere-in-bulle-bubble-morlon-schulkreis-etat-de-fribourg-bulle"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -7246,10 +7262,23 @@
       "pensum": "15-20%",
       "previousSlugsByLocale": {
         "it": [
+          "adjoint-e-de-direction-de-l-ecole-primaire-de-la-lechere-a-bulle-cercle-scolaire-bulle",
+          "adjoint-e-de-direction-de-l-ecole-primaire-de-la-lechere-a-bulle-cercle-scolaire-bulle-morlon-etat-de-fribourg-bulle"
+        ],
+        "en": [
+          "adjoint-e-de-direction-de-l-ecole-primaire-de-la-lechere-a-bulle-cercle-scolaire-bulle-morlon-etat-de-fribourg-bulle",
           "adjoint-e-de-direction-de-l-ecole-primaire-de-la-lechere-a-bulle-cercle-scolaire-bulle"
+        ],
+        "de": [
+          "adjoint-e-de-direction-de-l-ecole-primaire-de-la-lechere-a-bulle-cercle-scolaire-bulle-morlon-etat-de-fribourg-bulle",
+          "adjoint-e-de-direction-de-l-ecole-primaire-de-la-lechere-a-bulle-cercle-scolaire-bulle"
+        ],
+        "fr": [
+          "adjoint-e-de-direction-de-l-ecole-primaire-de-la-lechere-a-bulle-cercle-scolaire-bulle-morlon-etat-de-fribourg-bulle"
         ]
       },
       "previousSlugs": [
+        "adjoint-e-de-direction-de-l-ecole-primaire-de-la-lechere-a-bulle-cercle-scolaire-bulle-morlon-etat-de-fribourg-bulle",
         "adjoint-e-de-direction-de-l-ecole-primaire-de-la-lechere-a-bulle-cercle-scolaire-bulle"
       ],
       "salaryMin": 61000,
@@ -7274,12 +7303,12 @@
     },
     {
       "id": "etat-de-fribourg-2350de3fd4ef",
-      "slug": "historien-ne-de-l-architecture-etat-de-fribourg-ch",
+      "slug": "storia-dell-architettura-etat-de-fribourg-fribourg",
       "slugByLocale": {
         "fr": "historien-ne-de-l-architecture-etat-de-fribourg-ch",
-        "it": "historien-ne-de-l-architecture-etat-de-fribourg-ch",
-        "en": "historien-ne-de-l-architecture-etat-de-fribourg-ch",
-        "de": "historien-ne-de-l-architecture-etat-de-fribourg-ch"
+        "it": "storia-dell-architettura-etat-de-fribourg-fribourg",
+        "en": "history-of-architecture-etat-de-fribourg-fribourg",
+        "de": "geschichte-der-architektur-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -7345,16 +7374,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-22T10:46:39.640Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T10:46:39.640Z"
+      "firstSeenAt": "2026-12-31T10:46:39.640Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "historien-ne-de-l-architecture-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "historien-ne-de-l-architecture-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "historien-ne-de-l-architecture-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-1e87a5d79a63",
-      "slug": "directeur-trice-d-ecole-primaire-cercle-scolaire-l-intyamon-etat-de-fribourg-ch",
+      "slug": "capo-della-scuola-primaria-cerchio-scolastico-l-intyamon-etat-de-fribourg-haut-intyamon",
       "slugByLocale": {
         "fr": "directeur-trice-d-ecole-primaire-cercle-scolaire-l-intyamon-etat-de-fribourg-ch",
-        "it": "directeur-trice-d-ecole-primaire-cercle-scolaire-l-intyamon-etat-de-fribourg-ch",
-        "en": "directeur-trice-d-ecole-primaire-cercle-scolaire-l-intyamon-etat-de-fribourg-ch",
-        "de": "directeur-trice-d-ecole-primaire-cercle-scolaire-l-intyamon-etat-de-fribourg-ch"
+        "it": "capo-della-scuola-primaria-cerchio-scolastico-l-intyamon-etat-de-fribourg-haut-intyamon",
+        "en": "head-of-primary-school-school-circle-the-intyamon-etat-de-fribourg-haut-intyamon",
+        "de": "leiter-der-grundschule-schulkreis-the-intyamon-etat-de-fribourg-haut-intyamon"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -7420,14 +7460,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T10:46:39.049Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T10:46:39.049Z"
+      "firstSeenAt": "2026-12-31T10:46:39.049Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "directeur-trice-d-ecole-primaire-cercle-scolaire-l-intyamon-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "directeur-trice-d-ecole-primaire-cercle-scolaire-l-intyamon-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "directeur-trice-d-ecole-primaire-cercle-scolaire-l-intyamon-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-110e2cbc0390",
-      "slug": "ict-ingenieur-systeme-orient-devsecops-sitel-etat-de-fribourg-ch",
+      "slug": "ict-ingegnere-di-sistemi-orientato-devsecops-sitel-etat-de-fribourg-givisiez",
       "slugByLocale": {
         "fr": "ict-ingenieur-systeme-orient-devsecops-sitel-etat-de-fribourg-ch",
-        "it": "ict-ingenieur-systeme-orient-devsecops-sitel-etat-de-fribourg-ch",
+        "it": "ict-ingegnere-di-sistemi-orientato-devsecops-sitel-etat-de-fribourg-givisiez",
         "en": "ict-ingenieur-systeme-orient-devsecops-sitel-etat-de-fribourg-ch",
         "de": "ict-ingenieur-systeme-orient-devsecops-sitel-etat-de-fribourg-ch"
       },
@@ -7495,16 +7546,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T10:46:38.492Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T10:46:38.492Z"
+      "firstSeenAt": "2026-12-31T10:46:38.492Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ict-ingenieur-systeme-orient-devsecops-sitel-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-935e507e0695",
-      "slug": "ingenieur-securite-sitel-etat-de-fribourg-ch",
+      "slug": "ingegnere-di-sicurezza-sitel-etat-de-fribourg-givisiez",
       "slugByLocale": {
         "fr": "ingenieur-securite-sitel-etat-de-fribourg-ch",
-        "it": "ingenieur-securite-sitel-etat-de-fribourg-ch",
-        "en": "ingenieur-securite-sitel-etat-de-fribourg-ch",
-        "de": "ingenieur-securite-sitel-etat-de-fribourg-ch"
+        "it": "ingegnere-di-sicurezza-sitel-etat-de-fribourg-givisiez",
+        "en": "security-engineer-sitel-etat-de-fribourg-givisiez",
+        "de": "sicherheitsingenieur-sitel-etat-de-fribourg-givisiez"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -7570,16 +7626,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T10:46:37.928Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T10:46:37.928Z"
+      "firstSeenAt": "2026-12-31T10:46:37.928Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ingenieur-securite-sitel-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "ingenieur-securite-sitel-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "ingenieur-securite-sitel-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-3ef1c462fdeb",
-      "slug": "ict-application-operation-manager-sitel-etat-de-fribourg-ch",
+      "slug": "gestione-delle-applicazioni-ict-sitel-etat-de-fribourg-givisiez",
       "slugByLocale": {
         "fr": "ict-application-operation-manager-sitel-etat-de-fribourg-ch",
-        "it": "ict-application-operation-manager-sitel-etat-de-fribourg-ch",
+        "it": "gestione-delle-applicazioni-ict-sitel-etat-de-fribourg-givisiez",
         "en": "ict-application-operation-manager-sitel-etat-de-fribourg-ch",
-        "de": "ict-application-operation-manager-sitel-etat-de-fribourg-ch"
+        "de": "manager-fur-den-betrieb-von-ict-anwendungen-sitel-etat-de-fribourg-givisiez"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -7645,7 +7712,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T10:46:37.347Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T10:46:37.347Z"
+      "firstSeenAt": "2026-12-31T10:46:37.347Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ict-application-operation-manager-sitel-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "ict-application-operation-manager-sitel-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-02d7d0203036",
@@ -7653,8 +7728,8 @@
       "slugByLocale": {
         "fr": "adjoint-e-de-direction-d-ecole-primaire-cercle-scolaire-gruyeres-le-paquier-etat-de",
         "it": "adjoint-e-de-direction-d-ecole-primaire-cercle-scolaire-gruyeres-le-paquier-etat-de-fribourg-epagny",
-        "en": "adjoint-e-de-direction-d-ecole-primaire-cercle-scolaire-gruyeres-le-paquier-etat-de",
-        "de": "adjoint-e-de-direction-d-ecole-primaire-cercle-scolaire-gruyeres-le-paquier-etat-de"
+        "en": "executive-assistant-gruyeres-le-paquier-school-circle-etat-de-fribourg-epagny",
+        "de": "executive-assistant-gruyeres-le-paquier-schulkreis-etat-de-fribourg-epagny"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -7704,6 +7779,12 @@
       "pensum": "15-20%",
       "previousSlugsByLocale": {
         "it": [
+          "adjoint-e-de-direction-d-ecole-primaire-cercle-scolaire-gruyeres-le-paquier-etat-de"
+        ],
+        "en": [
+          "adjoint-e-de-direction-d-ecole-primaire-cercle-scolaire-gruyeres-le-paquier-etat-de"
+        ],
+        "de": [
           "adjoint-e-de-direction-d-ecole-primaire-cercle-scolaire-gruyeres-le-paquier-etat-de"
         ]
       },
@@ -7807,12 +7888,12 @@
     },
     {
       "id": "etat-de-fribourg-3032feea8711",
-      "slug": "bauforscher-in-etat-de-fribourg-ch",
+      "slug": "ricercatore-trice-in-archeologia-dell-architettura-etat-de-fribourg-fribourg",
       "slugByLocale": {
         "de": "bauforscher-in-etat-de-fribourg-ch",
-        "it": "bauforscher-in-etat-de-fribourg-ch",
-        "en": "bauforscher-in-etat-de-fribourg-ch",
-        "fr": "bauforscher-in-etat-de-fribourg-ch"
+        "it": "ricercatore-trice-in-archeologia-dell-architettura-etat-de-fribourg-fribourg",
+        "en": "building-archaeologist-etat-de-fribourg-fribourg",
+        "fr": "archeologue-du-bati-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -7878,16 +7959,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-22T10:46:35.619Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T10:46:35.619Z"
+      "firstSeenAt": "2026-12-31T10:46:35.619Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "bauforscher-in-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "bauforscher-in-etat-de-fribourg-ch"
+        ],
+        "fr": [
+          "bauforscher-in-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-60fb425eb90f",
-      "slug": "secretaire-de-juge-etat-de-fribourg-ch",
+      "slug": "segretario-del-giudice-etat-de-fribourg-fribourg",
       "slugByLocale": {
         "fr": "secretaire-de-juge-etat-de-fribourg-ch",
-        "it": "secretaire-de-juge-etat-de-fribourg-ch",
-        "en": "secretaire-de-juge-etat-de-fribourg-ch",
-        "de": "secretaire-de-juge-etat-de-fribourg-ch"
+        "it": "segretario-del-giudice-etat-de-fribourg-fribourg",
+        "en": "secretary-of-judge-etat-de-fribourg-fribourg",
+        "de": "richtersekretar-etat-de-fribourg-fribourg"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -7953,7 +8045,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-22T10:46:35.040Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T10:46:35.040Z"
+      "firstSeenAt": "2026-12-31T10:46:35.040Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "secretaire-de-juge-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "secretaire-de-juge-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "secretaire-de-juge-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-73e5f6897b49",
@@ -8040,12 +8143,12 @@
     },
     {
       "id": "etat-de-fribourg-bd7f64f824ef",
-      "slug": "huissier-ere-etat-de-fribourg-ch",
+      "slug": "fuochi-d-artificio-etat-de-fribourg-chatel-st-denis",
       "slugByLocale": {
         "fr": "huissier-ere-etat-de-fribourg-ch",
-        "it": "huissier-ere-etat-de-fribourg-ch",
-        "en": "huissier-ere-etat-de-fribourg-ch",
-        "de": "huissier-ere-etat-de-fribourg-ch"
+        "it": "fuochi-d-artificio-etat-de-fribourg-chatel-st-denis",
+        "en": "bailiff-etat-de-fribourg-chatel-st-denis",
+        "de": "feuerwerk-etat-de-fribourg-chatel-st-denis"
       },
       "company": "Etat de Fribourg",
       "companyKey": "etat-de-fribourg",
@@ -8111,7 +8214,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T10:46:33.863Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T10:46:33.863Z"
+      "firstSeenAt": "2026-12-31T10:46:33.863Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "huissier-ere-etat-de-fribourg-ch"
+        ],
+        "en": [
+          "huissier-ere-etat-de-fribourg-ch"
+        ],
+        "de": [
+          "huissier-ere-etat-de-fribourg-ch"
+        ]
+      }
     },
     {
       "id": "etat-de-fribourg-b58d157f9803",

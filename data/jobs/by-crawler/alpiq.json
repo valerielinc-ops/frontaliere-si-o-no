@@ -951,12 +951,12 @@
     },
     {
       "id": "alpiq-96f37d6358f4",
-      "slug": "market-risk-manager-alpiq-lausanne",
+      "slug": "gestione-del-rischio-di-mercato-alpiq-lausanne",
       "slugByLocale": {
         "en": "market-risk-manager-alpiq-lausanne",
-        "it": "market-risk-manager-alpiq-lausanne",
-        "de": "market-risk-manager-alpiq-lausanne",
-        "fr": "market-risk-manager-alpiq-lausanne"
+        "it": "gestione-del-rischio-di-mercato-alpiq-lausanne",
+        "de": "marktrisikomanager-alpiq-lausanne",
+        "fr": "gestionnaire-des-risques-de-marche-alpiq-lausanne"
       },
       "company": "Alpiq",
       "companyKey": "alpiq",
@@ -1015,13 +1015,25 @@
           "unitText": "YEAR"
         }
       },
-      "firstSeenAt": "2026-12-31T10:02:48.114Z"
+      "firstSeenAt": "2026-12-31T10:02:48.114Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "market-risk-manager-alpiq-lausanne"
+        ],
+        "de": [
+          "market-risk-manager-alpiq-lausanne"
+        ],
+        "fr": [
+          "market-risk-manager-alpiq-lausanne"
+        ]
+      }
     },
     {
       "id": "alpiq-9b3bb0ca2a68",
       "slug": "head-market-risk-energy-solutions-merchant-trading-alpiq-olten",
       "slugByLocale": {
-        "en": "head-market-risk-energy-solutions-merchant-trading-alpiq-olten"
+        "en": "head-market-risk-energy-solutions-merchant-trading-alpiq-olten",
+        "fr": "risque-de-marche-pour-l-energie-et-le-commerce-alpiq-olten"
       },
       "company": "Alpiq",
       "companyKey": "alpiq",
@@ -1091,7 +1103,12 @@
           "unitText": "YEAR"
         }
       },
-      "firstSeenAt": "2026-12-31T10:02:48.114Z"
+      "firstSeenAt": "2026-12-31T10:02:48.114Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "head-market-risk-energy-solutions-merchant-trading-alpiq-olten"
+        ]
+      }
     }
   ]
 }

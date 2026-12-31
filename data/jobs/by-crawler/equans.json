@@ -10883,12 +10883,12 @@
     },
     {
       "id": "equans-2af19ac849fe",
-      "slug": "legal-amp-compliance-counsel-equans-zurich",
+      "slug": "paesi-giuridici-e-di-concorrenza-equans-switzerland-zurich",
       "slugByLocale": {
         "de": "legal-amp-compliance-counsel-equans-zurich",
-        "it": "legal-amp-compliance-counsel-equans-zurich",
+        "it": "paesi-giuridici-e-di-concorrenza-equans-switzerland-zurich",
         "en": "legal-amp-compliance-counsel-equans-zurich",
-        "fr": "legal-amp-compliance-counsel-equans-zurich"
+        "fr": "conseils-juridiques-et-de-conformite-equans-switzerland-zurich"
       },
       "company": "Equans Switzerland",
       "companyKey": "equans",
@@ -10950,7 +10950,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-31T09:43:10.360Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T14:57:35.907Z"
+      "firstSeenAt": "2026-12-02T14:57:35.907Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "legal-amp-compliance-counsel-equans-zurich"
+        ],
+        "fr": [
+          "legal-amp-compliance-counsel-equans-zurich"
+        ]
+      }
     },
     {
       "id": "equans-9bea24253afd",

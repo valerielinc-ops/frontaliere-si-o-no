@@ -2053,10 +2053,10 @@
     },
     {
       "id": "groupe-e-dd5aad65b275",
-      "slug": "ingenieur-ou-ingenieure-en-automation-80-100-groupe-e-granges-paccot-plexus",
+      "slug": "motore-di-automazione-80-100-groupe-e-granges-paccot-plexus",
       "slugByLocale": {
         "fr": "ingenieur-ou-ingenieure-en-automation-80-100-groupe-e-granges-paccot-plexus",
-        "it": "ingenieur-ou-ingenieure-en-automation-80-100-groupe-e-granges-paccot-plexus",
+        "it": "motore-di-automazione-80-100-groupe-e-granges-paccot-plexus",
         "en": "ingenieur-ou-ingenieure-en-automation-80-100-groupe-e-granges-paccot-plexus",
         "de": "ingenieur-ou-ingenieure-en-automation-80-100-groupe-e-granges-paccot-plexus"
       },
@@ -2120,7 +2120,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T10:32:55.622Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T10:32:55.622Z"
+      "firstSeenAt": "2026-12-31T10:32:55.622Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ingenieur-ou-ingenieure-en-automation-80-100-groupe-e-granges-paccot-plexus"
+        ]
+      }
     },
     {
       "id": "groupe-e-f9b7bb479cea",

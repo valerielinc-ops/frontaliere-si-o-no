@@ -5651,12 +5651,12 @@
     },
     {
       "id": "anker-swiss-00f6e6b0ef92",
-      "slug": "metallbaukonstrukteur-100-anker-swiss-ticino-ag-basel-00f6e6b0",
+      "slug": "design-in-metallo-100-anker-swiss-ticino-ag-basel-00f6e6b0",
       "slugByLocale": {
         "de": "metallbaukonstrukteur-100-anker-swiss-ticino-ag-basel-00f6e6b0",
-        "it": "metallbaukonstrukteur-100-anker-swiss-ticino-ag-basel-00f6e6b0",
-        "en": "metallbaukonstrukteur-100-anker-swiss-ticino-ag-basel-00f6e6b0",
-        "fr": "metallbaukonstrukteur-100-anker-swiss-ticino-ag-basel-00f6e6b0"
+        "it": "design-in-metallo-100-anker-swiss-ticino-ag-basel-00f6e6b0",
+        "en": "metal-construction-designer-100-anker-swiss-ticino-ag-basel-00f6e6b0",
+        "fr": "designer-de-construction-metallique-100-anker-swiss-ticino-ag-basel-00f6e6b0"
       },
       "slugDisambiguator": "00f6e6b0",
       "company": "Anker Swiss Ticino AG",
@@ -5706,24 +5706,22 @@
       "previousSlugs": [
         "design-in-metallo-100-anker-swiss-ticino-ag-basel-00f6e6b0",
         "design-in-metallo-100-anker-swiss-ticino-ag-basel-8bfa975d",
-        "metal-construction-designer-100-anker-swiss-ticino-ag-basel-00f6e6b0",
-        "designer-de-construction-metallique-100-anker-swiss-ticino-ag-basel-00f6e6b0",
         "metallbaukonstrukteur-100-anker-swiss-ticino-ag-basel-8bfa975d",
         "metal-construction-designer-100-anker-swiss-ticino-ag-basel-8bfa975d",
         "designer-de-construction-metallique-100-anker-swiss-ticino-ag-basel-8bfa975d"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "design-in-metallo-100-anker-swiss-ticino-ag-basel-00f6e6b0",
           "metallbaukonstrukteur-100-anker-swiss-ticino-ag-basel-8bfa975d",
-          "design-in-metallo-100-anker-swiss-ticino-ag-basel-8bfa975d"
+          "design-in-metallo-100-anker-swiss-ticino-ag-basel-8bfa975d",
+          "metallbaukonstrukteur-100-anker-swiss-ticino-ag-basel-00f6e6b0"
         ],
         "en": [
           "design-in-metallo-100-anker-swiss-ticino-ag-basel-00f6e6b0",
           "design-in-metallo-100-anker-swiss-ticino-ag-basel-8bfa975d",
-          "metal-construction-designer-100-anker-swiss-ticino-ag-basel-00f6e6b0",
           "metallbaukonstrukteur-100-anker-swiss-ticino-ag-basel-8bfa975d",
-          "metal-construction-designer-100-anker-swiss-ticino-ag-basel-8bfa975d"
+          "metal-construction-designer-100-anker-swiss-ticino-ag-basel-8bfa975d",
+          "metallbaukonstrukteur-100-anker-swiss-ticino-ag-basel-00f6e6b0"
         ],
         "de": [
           "design-in-metallo-100-anker-swiss-ticino-ag-basel-00f6e6b0",
@@ -5733,9 +5731,9 @@
         "fr": [
           "design-in-metallo-100-anker-swiss-ticino-ag-basel-00f6e6b0",
           "design-in-metallo-100-anker-swiss-ticino-ag-basel-8bfa975d",
-          "designer-de-construction-metallique-100-anker-swiss-ticino-ag-basel-00f6e6b0",
           "metallbaukonstrukteur-100-anker-swiss-ticino-ag-basel-8bfa975d",
-          "designer-de-construction-metallique-100-anker-swiss-ticino-ag-basel-8bfa975d"
+          "designer-de-construction-metallique-100-anker-swiss-ticino-ag-basel-8bfa975d",
+          "metallbaukonstrukteur-100-anker-swiss-ticino-ag-basel-00f6e6b0"
         ]
       },
       "salaryMin": 70000,
@@ -11564,12 +11562,12 @@
     },
     {
       "id": "anker-swiss-ac645cefaed8",
-      "slug": "maler-100-anker-swiss-ticino-ag-studen-be-ac645cef",
+      "slug": "pittura-100-anker-swiss-ticino-ag-studen-be-ac645cef",
       "slugByLocale": {
         "de": "maler-100-anker-swiss-ticino-ag-studen-be-ac645cef",
-        "it": "maler-100-anker-swiss-ticino-ag-studen-be-ac645cef",
-        "en": "maler-100-anker-swiss-ticino-ag-studen-be-ac645cef",
-        "fr": "maler-100-anker-swiss-ticino-ag-studen-be-ac645cef"
+        "it": "pittura-100-anker-swiss-ticino-ag-studen-be-ac645cef",
+        "en": "painter-100-anker-swiss-ticino-ag-studen-be-ac645cef",
+        "fr": "peintre-100-anker-swiss-ticino-ag-studen-be-ac645cef"
       },
       "slugDisambiguator": "ac645cef",
       "company": "Anker Swiss Ticino AG",
@@ -11632,7 +11630,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-31T11:06:08.795Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T11:06:08.795Z"
+      "firstSeenAt": "2026-12-31T11:06:08.795Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "maler-100-anker-swiss-ticino-ag-studen-be-ac645cef"
+        ],
+        "en": [
+          "maler-100-anker-swiss-ticino-ag-studen-be-ac645cef"
+        ],
+        "fr": [
+          "maler-100-anker-swiss-ticino-ag-studen-be-ac645cef"
+        ]
+      }
     },
     {
       "id": "anker-swiss-786ed913da64",
@@ -11804,12 +11813,12 @@
     },
     {
       "id": "anker-swiss-9cbcb68fef1b",
-      "slug": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-dudingen-9cbcb68f",
+      "slug": "costruzionisti-costruzione-industria-principale-100-anker-swiss-ticino-ag-dudingen-9cbcb68f",
       "slugByLocale": {
         "de": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-dudingen-9cbcb68f",
-        "it": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-dudingen-9cbcb68f",
-        "en": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-dudingen-9cbcb68f",
-        "fr": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-dudingen-9cbcb68f"
+        "it": "costruzionisti-costruzione-industria-principale-100-anker-swiss-ticino-ag-dudingen-9cbcb68f",
+        "en": "construction-workers-construction-main-industry-100-anker-swiss-ticino-ag-dudingen-9cbcb68f",
+        "fr": "travailleurs-de-la-construction-construction-industrie-principale-100-anker-swiss-ticino-ag-dudingen-9cbcb68f"
       },
       "slugDisambiguator": "9cbcb68f",
       "company": "Anker Swiss Ticino AG",
@@ -11872,16 +11881,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-31T11:06:08.794Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T11:06:08.794Z"
+      "firstSeenAt": "2026-12-31T11:06:08.794Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-dudingen-9cbcb68f"
+        ],
+        "en": [
+          "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-dudingen-9cbcb68f"
+        ],
+        "fr": [
+          "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-dudingen-9cbcb68f"
+        ]
+      }
     },
     {
       "id": "anker-swiss-e34e16c1a6b7",
-      "slug": "maler-100-anker-swiss-ticino-ag-bern-e34e16c1",
+      "slug": "pittura-100-anker-swiss-ticino-ag-bern-e34e16c1",
       "slugByLocale": {
         "de": "maler-100-anker-swiss-ticino-ag-bern-e34e16c1",
-        "it": "maler-100-anker-swiss-ticino-ag-bern-e34e16c1",
-        "en": "maler-100-anker-swiss-ticino-ag-bern-e34e16c1",
-        "fr": "maler-100-anker-swiss-ticino-ag-bern-e34e16c1"
+        "it": "pittura-100-anker-swiss-ticino-ag-bern-e34e16c1",
+        "en": "painter-100-anker-swiss-ticino-ag-bern-e34e16c1",
+        "fr": "peintre-100-anker-swiss-ticino-ag-bern-e34e16c1"
       },
       "slugDisambiguator": "e34e16c1",
       "company": "Anker Swiss Ticino AG",
@@ -11942,16 +11962,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-31T11:06:08.794Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T11:06:08.794Z"
+      "firstSeenAt": "2026-12-31T11:06:08.794Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "maler-100-anker-swiss-ticino-ag-bern-e34e16c1"
+        ],
+        "en": [
+          "maler-100-anker-swiss-ticino-ag-bern-e34e16c1"
+        ],
+        "fr": [
+          "maler-100-anker-swiss-ticino-ag-bern-e34e16c1"
+        ]
+      }
     },
     {
       "id": "anker-swiss-74ff60b2b044",
-      "slug": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-bern-74ff60b2",
+      "slug": "costruzionisti-costruzione-industria-principale-100-anker-swiss-ticino-ag-bern-74ff60b2",
       "slugByLocale": {
         "de": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-bern-74ff60b2",
-        "it": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-bern-74ff60b2",
-        "en": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-bern-74ff60b2",
-        "fr": "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-bern-74ff60b2"
+        "it": "costruzionisti-costruzione-industria-principale-100-anker-swiss-ticino-ag-bern-74ff60b2",
+        "en": "construction-workers-construction-main-industry-100-anker-swiss-ticino-ag-bern-74ff60b2",
+        "fr": "travailleurs-de-la-construction-construction-industrie-principale-100-anker-swiss-ticino-ag-bern-74ff60b2"
       },
       "slugDisambiguator": "74ff60b2",
       "company": "Anker Swiss Ticino AG",
@@ -12014,7 +12045,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-31T11:06:08.793Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T11:06:08.793Z"
+      "firstSeenAt": "2026-12-31T11:06:08.793Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-bern-74ff60b2"
+        ],
+        "en": [
+          "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-bern-74ff60b2"
+        ],
+        "fr": [
+          "bauarbeiter-bauhauptgewerbe-100-anker-swiss-ticino-ag-bern-74ff60b2"
+        ]
+      }
     },
     {
       "id": "anker-swiss-c33b784bf8f0",

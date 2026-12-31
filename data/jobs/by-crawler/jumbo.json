@@ -18799,12 +18799,12 @@
     },
     {
       "id": "jumbo-c59be0c7-d90",
-      "slug": "conseillere-conseiller-de-vente-garden-f-h-d-jumbo-martigny",
+      "slug": "addetto-a-alle-vendite-garden-m-f-d-jumbo-martigny",
       "slugByLocale": {
         "fr": "conseillere-conseiller-de-vente-garden-f-h-d-jumbo-martigny",
-        "it": "conseillere-conseiller-de-vente-garden-f-h-d-jumbo-martigny",
-        "en": "conseillere-conseiller-de-vente-garden-f-h-d-jumbo-martigny",
-        "de": "conseillere-conseiller-de-vente-garden-f-h-d-jumbo-martigny"
+        "it": "addetto-a-alle-vendite-garden-m-f-d-jumbo-martigny",
+        "en": "garden-sales-advisor-m-f-d-jumbo-martigny",
+        "de": "gartenverkaufsberater-m-w-d-jumbo-martigny"
       },
       "company": "JUMBO",
       "companyKey": "jumbo",
@@ -18880,7 +18880,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T09:02:24.069Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T09:02:24.069Z"
+      "firstSeenAt": "2026-12-31T09:02:24.069Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "conseillere-conseiller-de-vente-garden-f-h-d-jumbo-martigny"
+        ],
+        "en": [
+          "conseillere-conseiller-de-vente-garden-f-h-d-jumbo-martigny"
+        ],
+        "de": [
+          "conseillere-conseiller-de-vente-garden-f-h-d-jumbo-martigny"
+        ]
+      }
     },
     {
       "id": "jumbo-364f3a76-ac8",
@@ -19184,12 +19195,12 @@
     },
     {
       "id": "jumbo-6bbe10e7-0d0",
-      "slug": "verkaufsberater-in-garden-jumbo-eppenberg-woschnau",
+      "slug": "consulente-alle-vendite-garden-jumbo-eppenberg-woschnau",
       "slugByLocale": {
         "de": "verkaufsberater-in-garden-jumbo-eppenberg-woschnau",
-        "it": "verkaufsberater-in-garden-jumbo-eppenberg-woschnau",
-        "en": "verkaufsberater-in-garden-jumbo-eppenberg-woschnau",
-        "fr": "verkaufsberater-in-garden-jumbo-eppenberg-woschnau"
+        "it": "consulente-alle-vendite-garden-jumbo-eppenberg-woschnau",
+        "en": "sales-advisor-garden-jumbo-eppenberg-woschnau",
+        "fr": "conseiller-ere-de-vente-jardin-jumbo-eppenberg-woschnau"
       },
       "company": "JUMBO",
       "companyKey": "jumbo",
@@ -19265,7 +19276,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-31T09:02:24.068Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T09:02:24.068Z"
+      "firstSeenAt": "2026-12-31T09:02:24.068Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsberater-in-garden-jumbo-eppenberg-woschnau"
+        ],
+        "en": [
+          "verkaufsberater-in-garden-jumbo-eppenberg-woschnau"
+        ],
+        "fr": [
+          "verkaufsberater-in-garden-jumbo-eppenberg-woschnau"
+        ]
+      }
     },
     {
       "id": "jumbo-aec3a0d4-037",

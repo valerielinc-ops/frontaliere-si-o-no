@@ -11847,12 +11847,12 @@
     },
     {
       "id": "ottos-13d82599c7c5",
-      "slug": "aushilfe-verkaufer-in-food-non-food-ottos-zurich",
+      "slug": "addetto-a-alle-vendite-temporaneo-a-alimentari-non-alimentari-otto-s-ag-zurich",
       "slugByLocale": {
         "de": "aushilfe-verkaufer-in-food-non-food-ottos-zurich",
-        "it": "aushilfe-verkaufer-in-food-non-food-ottos-zurich",
-        "en": "aushilfe-verkaufer-in-food-non-food-ottos-zurich",
-        "fr": "aushilfe-verkaufer-in-food-non-food-ottos-zurich"
+        "it": "addetto-a-alle-vendite-temporaneo-a-alimentari-non-alimentari-otto-s-ag-zurich",
+        "en": "temporary-sales-assistant-food-non-food-otto-s-ag-zurich",
+        "fr": "vendeur-euse-auxiliaire-en-alimentaire-non-alimentaire-otto-s-ag-zurich"
       },
       "company": "OTTO'S AG",
       "companyKey": "ottos",
@@ -11919,7 +11919,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-30T11:02:32.279Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-08-24T21:57:32.424Z"
+      "firstSeenAt": "2026-08-24T21:57:32.424Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "aushilfe-verkaufer-in-food-non-food-ottos-zurich"
+        ],
+        "en": [
+          "aushilfe-verkaufer-in-food-non-food-ottos-zurich"
+        ],
+        "fr": [
+          "aushilfe-verkaufer-in-food-non-food-ottos-zurich"
+        ]
+      }
     }
   ]
 }

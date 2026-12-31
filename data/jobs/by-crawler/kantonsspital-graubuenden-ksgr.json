@@ -7831,12 +7831,12 @@
       "employmentType": "100 - 100%",
       "category": "Gesundheitswesen",
       "crawledAt": "2026-12-31T10:52:57.757Z",
-      "slug": "assistenzarztin-assistenzarzt-klinische-notfallmedizin-kantonsspital-graubunden-chur",
+      "slug": "medica-assistente-medico-assistente-in-medicina-d-urgenza-clinica-kantonsspital-graubunden-chur",
       "slugByLocale": {
         "de": "assistenzarztin-assistenzarzt-klinische-notfallmedizin-kantonsspital-graubunden-chur",
-        "it": "assistenzarztin-assistenzarzt-klinische-notfallmedizin-kantonsspital-graubunden-chur",
-        "en": "assistenzarztin-assistenzarzt-klinische-notfallmedizin-kantonsspital-graubunden-chur",
-        "fr": "assistenzarztin-assistenzarzt-klinische-notfallmedizin-kantonsspital-graubunden-chur"
+        "it": "medica-assistente-medico-assistente-in-medicina-d-urgenza-clinica-kantonsspital-graubunden-chur",
+        "en": "assistant-doctor-clinical-emergency-medicine-kantonsspital-graubunden-chur",
+        "fr": "medecin-adjoint-medecine-clinique-d-urgence-kantonsspital-graubunden-chur"
       },
       "titleByLocale": {
         "de": "Assistenzärztin / Assistenzarzt klinische Notfallmedizin",
@@ -7870,7 +7870,18 @@
       "salaryMax": 114500,
       "currency": "CHF",
       "salarySource": "reported",
-      "firstSeenAt": "2026-12-31T10:52:57.757Z"
+      "firstSeenAt": "2026-12-31T10:52:57.757Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistenzarztin-assistenzarzt-klinische-notfallmedizin-kantonsspital-graubunden-chur"
+        ],
+        "en": [
+          "assistenzarztin-assistenzarzt-klinische-notfallmedizin-kantonsspital-graubunden-chur"
+        ],
+        "fr": [
+          "assistenzarztin-assistenzarzt-klinische-notfallmedizin-kantonsspital-graubunden-chur"
+        ]
+      }
     }
   ]
 }

@@ -918,12 +918,12 @@
     },
     {
       "id": "spitex-basel-280679abf9fe",
-      "slug": "allrounder-in-empfang-amp-administration-a-per-1-mai-2027-spitex-basel-basel",
+      "slug": "figura-polivalente-per-reception-e-amministrazione-a-dal-1-maggio-2027-spitex-basel-basel",
       "slugByLocale": {
         "de": "allrounder-in-empfang-amp-administration-a-per-1-mai-2027-spitex-basel-basel",
-        "it": "allrounder-in-empfang-amp-administration-a-per-1-mai-2027-spitex-basel-basel",
-        "en": "allrounder-in-empfang-amp-administration-a-per-1-mai-2027-spitex-basel-basel",
-        "fr": "allrounder-in-empfang-amp-administration-a-per-1-mai-2027-spitex-basel-basel"
+        "it": "figura-polivalente-per-reception-e-amministrazione-a-dal-1-maggio-2027-spitex-basel-basel",
+        "en": "all-rounder-reception-administration-a-as-of-may-1-2027-spitex-basel-basel",
+        "fr": "polyvalent-e-accueil-administration-a-des-le-1er-mai-2027-spitex-basel-basel"
       },
       "company": "SPITEX BASEL",
       "companyKey": "spitex-basel",
@@ -985,7 +985,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-31T09:14:45.787Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T09:14:45.787Z"
+      "firstSeenAt": "2026-12-31T09:14:45.787Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "allrounder-in-empfang-amp-administration-a-per-1-mai-2027-spitex-basel-basel"
+        ],
+        "en": [
+          "allrounder-in-empfang-amp-administration-a-per-1-mai-2027-spitex-basel-basel"
+        ],
+        "fr": [
+          "allrounder-in-empfang-amp-administration-a-per-1-mai-2027-spitex-basel-basel"
+        ]
+      }
     },
     {
       "id": "spitex-basel-12c99797fb7e",

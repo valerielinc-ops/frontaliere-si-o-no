@@ -624,6 +624,18 @@ describe('cadenza dichiarata dal cron', () => {
     expect(maxCronGapMinutes(['0 3 1 * *'])).toBe(44640); // mensile: 31 giorni
   });
 
+  it('misura il vuoto annuale quando il cron è concentrato in un mese', () => {
+    for (const month of [1, 12]) {
+      expect(maxCronGapMinutes([`40 7 * ${month} *`])).toBe(335 * 1440);
+    }
+    const januaryGap = maxCronGapMinutes(['40 7 * 1 *'])!;
+    expect(dormancyThresholdMinutes(januaryGap)).toBe(3 * 335 * 1440);
+  });
+
+  it('misura il vuoto tra fine gennaio e fine marzo per giorni mensili combinati', () => {
+    expect(maxCronGapMinutes(['0 3 30,31 * *'])).toBe(58 * 1440);
+  });
+
   it('l\'unione di piu\' cron stringe l\'intervallo, non lo allarga', () => {
     expect(maxCronGapMinutes(['0 6 * * *', '0 18 * * *'])).toBe(720);
   });

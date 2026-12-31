@@ -19712,12 +19712,12 @@
     },
     {
       "id": "luks-d9055b80aa59",
-      "slug": "hausarztin-hausarzt-arztpraxis-menziken-40-100-jobsharing-moglich-luks-menziken",
+      "slug": "medico-familiare-ufficio-medico-familiare-menziken-40-100-condivisione-possibile-luzerner-kantonsspital-luks-menziken",
       "slugByLocale": {
         "de": "hausarztin-hausarzt-arztpraxis-menziken-40-100-jobsharing-moglich-luks-menziken",
-        "it": "hausarztin-hausarzt-arztpraxis-menziken-40-100-jobsharing-moglich-luks-menziken",
-        "en": "hausarztin-hausarzt-arztpraxis-menziken-40-100-jobsharing-moglich-luks-menziken",
-        "fr": "hausarztin-hausarzt-arztpraxis-menziken-40-100-jobsharing-moglich-luks-menziken"
+        "it": "medico-familiare-ufficio-medico-familiare-menziken-40-100-condivisione-possibile-luzerner-kantonsspital-luks-menziken",
+        "en": "family-doctor-s-office-menziken-40-100-job-sharing-possible-luzerner-kantonsspital-luks-menziken",
+        "fr": "medecin-de-famille-cabinet-de-medecin-de-famille-menziken-40-100-part-de-travail-possible-luzerner-kantonsspital-luks"
       },
       "company": "Luzerner Kantonsspital (LUKS)",
       "companyKey": "luks",
@@ -19779,7 +19779,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-31T10:35:55.420Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T10:35:55.420Z"
+      "firstSeenAt": "2026-12-31T10:35:55.420Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hausarztin-hausarzt-arztpraxis-menziken-40-100-jobsharing-moglich-luks-menziken"
+        ],
+        "en": [
+          "hausarztin-hausarzt-arztpraxis-menziken-40-100-jobsharing-moglich-luks-menziken"
+        ],
+        "fr": [
+          "hausarztin-hausarzt-arztpraxis-menziken-40-100-jobsharing-moglich-luks-menziken"
+        ]
+      }
     }
   ]
 }

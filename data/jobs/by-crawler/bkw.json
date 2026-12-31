@@ -29671,12 +29671,12 @@
     },
     {
       "id": "bkw-bdb21b9ed531",
-      "slug": "audio-video-spezialist-in-alle-bkw-ch",
+      "slug": "specialista-audio-video-tutti-bkw-kloten",
       "slugByLocale": {
         "de": "audio-video-spezialist-in-alle-bkw-ch",
-        "it": "audio-video-spezialist-in-alle-bkw-ch",
-        "en": "audio-video-spezialist-in-alle-bkw-ch",
-        "fr": "audio-video-spezialist-in-alle-bkw-ch"
+        "it": "specialista-audio-video-tutti-bkw-kloten",
+        "en": "audio-video-specialist-all-genders-bkw-kloten",
+        "fr": "specialiste-audio-video-tous-genres-bkw-kloten"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -29738,7 +29738,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-31T10:39:20.363Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T10:39:20.363Z"
+      "firstSeenAt": "2026-12-31T10:39:20.363Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "audio-video-spezialist-in-alle-bkw-ch"
+        ],
+        "en": [
+          "audio-video-spezialist-in-alle-bkw-ch"
+        ],
+        "fr": [
+          "audio-video-spezialist-in-alle-bkw-ch"
+        ]
+      }
     }
   ]
 }

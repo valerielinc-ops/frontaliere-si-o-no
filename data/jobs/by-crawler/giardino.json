@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "giardino-1dfc14db67b0",
-      "slug": "florist-in-jahresanstellung-giardino-group-champfer",
+      "slug": "fiorista-con-assunzione-annuale-giardino-group-champfer",
       "slugByLocale": {
         "de": "florist-in-jahresanstellung-giardino-group-champfer",
-        "it": "florist-in-jahresanstellung-giardino-group-champfer",
-        "en": "florist-in-jahresanstellung-giardino-group-champfer",
-        "fr": "florist-in-jahresanstellung-giardino-group-champfer"
+        "it": "fiorista-con-assunzione-annuale-giardino-group-champfer",
+        "en": "florist-in-annual-employment-giardino-group-champfer",
+        "fr": "floriste-en-emploi-annuel-giardino-group-champfer"
       },
       "company": "Giardino Group",
       "companyKey": "giardino",
@@ -88,7 +88,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-31T10:26:02.976Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T10:26:02.976Z"
+      "firstSeenAt": "2026-12-31T10:26:02.976Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "florist-in-jahresanstellung-giardino-group-champfer"
+        ],
+        "en": [
+          "florist-in-jahresanstellung-giardino-group-champfer"
+        ],
+        "fr": [
+          "florist-in-jahresanstellung-giardino-group-champfer"
+        ]
+      }
     }
   ]
 }

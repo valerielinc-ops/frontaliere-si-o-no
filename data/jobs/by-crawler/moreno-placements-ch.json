@@ -706,12 +706,12 @@
     },
     {
       "id": "moreno-placements-ch-98fd960c9595",
-      "slug": "monteur-monteuse-en-ventilation-yverdon-les-bains-vd-moreno-placements-ch-ch",
+      "slug": "montaggio-assemblaggio-di-ventilazione-moreno-placements-ch-yverdon-les-bains-vd",
       "slugByLocale": {
         "fr": "monteur-monteuse-en-ventilation-yverdon-les-bains-vd-moreno-placements-ch-ch",
-        "it": "monteur-monteuse-en-ventilation-yverdon-les-bains-vd-moreno-placements-ch-ch",
-        "en": "monteur-monteuse-en-ventilation-yverdon-les-bains-vd-moreno-placements-ch-ch",
-        "de": "monteur-monteuse-en-ventilation-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        "it": "montaggio-assemblaggio-di-ventilazione-moreno-placements-ch-yverdon-les-bains-vd",
+        "en": "mount-ventilation-assembler-moreno-placements-ch-yverdon-les-bains-vd",
+        "de": "halterung-beluftungsaggregat-moreno-placements-ch-yverdon-les-bains-vd"
       },
       "company": "moreno-placements.ch",
       "companyKey": "moreno-placements-ch",
@@ -773,7 +773,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-25T09:22:55.904Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T09:22:55.904Z"
+      "firstSeenAt": "2026-12-31T09:22:55.904Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "monteur-monteuse-en-ventilation-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        ],
+        "en": [
+          "monteur-monteuse-en-ventilation-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        ],
+        "de": [
+          "monteur-monteuse-en-ventilation-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        ]
+      }
     },
     {
       "id": "moreno-placements-ch-4b873d3dd7cf",
@@ -1217,12 +1228,12 @@
     },
     {
       "id": "moreno-placements-ch-2e233df763d5",
-      "slug": "monteur-monteuse-photovoltaique-yverdon-les-bains-vd-moreno-placements-ch-ch",
+      "slug": "mounter-montatore-fotovoltaico-moreno-placements-ch-yverdon-les-bains-vd",
       "slugByLocale": {
         "fr": "monteur-monteuse-photovoltaique-yverdon-les-bains-vd-moreno-placements-ch-ch",
-        "it": "monteur-monteuse-photovoltaique-yverdon-les-bains-vd-moreno-placements-ch-ch",
-        "en": "monteur-monteuse-photovoltaique-yverdon-les-bains-vd-moreno-placements-ch-ch",
-        "de": "monteur-monteuse-photovoltaique-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        "it": "mounter-montatore-fotovoltaico-moreno-placements-ch-yverdon-les-bains-vd",
+        "en": "mounter-pv-mounter-moreno-placements-ch-yverdon-les-bains-vd",
+        "de": "halterung-pv-halterung-moreno-placements-ch-yverdon-les-bains-vd"
       },
       "company": "moreno-placements.ch",
       "companyKey": "moreno-placements-ch",
@@ -1284,16 +1295,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-25T09:22:55.903Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T09:22:55.903Z"
+      "firstSeenAt": "2026-12-31T09:22:55.903Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "monteur-monteuse-photovoltaique-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        ],
+        "en": [
+          "monteur-monteuse-photovoltaique-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        ],
+        "de": [
+          "monteur-monteuse-photovoltaique-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        ]
+      }
     },
     {
       "id": "moreno-placements-ch-59eb8bbb9b21",
-      "slug": "monteur-monteuse-photovoltaique-payerne-vd-moreno-placements-ch-ch",
+      "slug": "mounter-montatore-fotovoltaico-moreno-placements-ch-payerne-vd",
       "slugByLocale": {
         "fr": "monteur-monteuse-photovoltaique-payerne-vd-moreno-placements-ch-ch",
-        "it": "monteur-monteuse-photovoltaique-payerne-vd-moreno-placements-ch-ch",
-        "en": "monteur-monteuse-photovoltaique-payerne-vd-moreno-placements-ch-ch",
-        "de": "monteur-monteuse-photovoltaique-payerne-vd-moreno-placements-ch-ch"
+        "it": "mounter-montatore-fotovoltaico-moreno-placements-ch-payerne-vd",
+        "en": "mounter-pv-mounter-moreno-placements-ch-payerne-vd",
+        "de": "halterung-pv-halterung-moreno-placements-ch-payerne-vd"
       },
       "company": "moreno-placements.ch",
       "companyKey": "moreno-placements-ch",
@@ -1355,16 +1377,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-25T09:22:55.903Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T09:22:55.903Z"
+      "firstSeenAt": "2026-12-31T09:22:55.903Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "monteur-monteuse-photovoltaique-payerne-vd-moreno-placements-ch-ch"
+        ],
+        "en": [
+          "monteur-monteuse-photovoltaique-payerne-vd-moreno-placements-ch-ch"
+        ],
+        "de": [
+          "monteur-monteuse-photovoltaique-payerne-vd-moreno-placements-ch-ch"
+        ]
+      }
     },
     {
       "id": "moreno-placements-ch-cc015f5cb62d",
-      "slug": "monteur-monteuse-photovoltaique-fribourg-fr-moreno-placements-ch-ch",
+      "slug": "mounter-montatore-fotovoltaico-moreno-placements-ch-fribourg-fr",
       "slugByLocale": {
         "fr": "monteur-monteuse-photovoltaique-fribourg-fr-moreno-placements-ch-ch",
-        "it": "monteur-monteuse-photovoltaique-fribourg-fr-moreno-placements-ch-ch",
-        "en": "monteur-monteuse-photovoltaique-fribourg-fr-moreno-placements-ch-ch",
-        "de": "monteur-monteuse-photovoltaique-fribourg-fr-moreno-placements-ch-ch"
+        "it": "mounter-montatore-fotovoltaico-moreno-placements-ch-fribourg-fr",
+        "en": "mounter-pv-mounter-moreno-placements-ch-fribourg-fr",
+        "de": "halterung-pv-halterung-moreno-placements-ch-fribourg-fr"
       },
       "company": "moreno-placements.ch",
       "companyKey": "moreno-placements-ch",
@@ -1426,16 +1459,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-25T09:22:55.903Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T09:22:55.903Z"
+      "firstSeenAt": "2026-12-31T09:22:55.903Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "monteur-monteuse-photovoltaique-fribourg-fr-moreno-placements-ch-ch"
+        ],
+        "en": [
+          "monteur-monteuse-photovoltaique-fribourg-fr-moreno-placements-ch-ch"
+        ],
+        "de": [
+          "monteur-monteuse-photovoltaique-fribourg-fr-moreno-placements-ch-ch"
+        ]
+      }
     },
     {
       "id": "moreno-placements-ch-56a48a428688",
-      "slug": "aide-couvreur-couvreuse-fribourg-fr-moreno-placements-ch-ch",
+      "slug": "aiuto-di-copertura-moreno-placements-ch-fribourg-fr",
       "slugByLocale": {
         "fr": "aide-couvreur-couvreuse-fribourg-fr-moreno-placements-ch-ch",
-        "it": "aide-couvreur-couvreuse-fribourg-fr-moreno-placements-ch-ch",
-        "en": "aide-couvreur-couvreuse-fribourg-fr-moreno-placements-ch-ch",
-        "de": "aide-couvreur-couvreuse-fribourg-fr-moreno-placements-ch-ch"
+        "it": "aiuto-di-copertura-moreno-placements-ch-fribourg-fr",
+        "en": "covering-aid-moreno-placements-ch-fribourg-fr",
+        "de": "deckung-der-beihilfe-moreno-placements-ch-fribourg-fr"
       },
       "company": "moreno-placements.ch",
       "companyKey": "moreno-placements-ch",
@@ -1497,16 +1541,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-25T09:22:55.901Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T09:22:55.901Z"
+      "firstSeenAt": "2026-12-31T09:22:55.901Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "aide-couvreur-couvreuse-fribourg-fr-moreno-placements-ch-ch"
+        ],
+        "en": [
+          "aide-couvreur-couvreuse-fribourg-fr-moreno-placements-ch-ch"
+        ],
+        "de": [
+          "aide-couvreur-couvreuse-fribourg-fr-moreno-placements-ch-ch"
+        ]
+      }
     },
     {
       "id": "moreno-placements-ch-ad14d2458a55",
-      "slug": "ebeniste-yverdon-les-bains-vd-moreno-placements-ch-ch",
+      "slug": "governatore-moreno-placements-ch-yverdon-les-bains-vd",
       "slugByLocale": {
         "fr": "ebeniste-yverdon-les-bains-vd-moreno-placements-ch-ch",
-        "it": "ebeniste-yverdon-les-bains-vd-moreno-placements-ch-ch",
-        "en": "ebeniste-yverdon-les-bains-vd-moreno-placements-ch-ch",
-        "de": "ebeniste-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        "it": "governatore-moreno-placements-ch-yverdon-les-bains-vd",
+        "en": "cabinetist-moreno-placements-ch-yverdon-les-bains-vd",
+        "de": "kabinettist-moreno-placements-ch-yverdon-les-bains-vd"
       },
       "company": "moreno-placements.ch",
       "companyKey": "moreno-placements-ch",
@@ -1568,16 +1623,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-25T09:22:55.901Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T09:22:55.901Z"
+      "firstSeenAt": "2026-12-31T09:22:55.901Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ebeniste-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        ],
+        "en": [
+          "ebeniste-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        ],
+        "de": [
+          "ebeniste-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        ]
+      }
     },
     {
       "id": "moreno-placements-ch-93d4a69207be",
-      "slug": "ebeniste-payerne-vd-moreno-placements-ch-ch",
+      "slug": "governatore-moreno-placements-ch-payerne-vd",
       "slugByLocale": {
         "fr": "ebeniste-payerne-vd-moreno-placements-ch-ch",
-        "it": "ebeniste-payerne-vd-moreno-placements-ch-ch",
-        "en": "ebeniste-payerne-vd-moreno-placements-ch-ch",
-        "de": "ebeniste-payerne-vd-moreno-placements-ch-ch"
+        "it": "governatore-moreno-placements-ch-payerne-vd",
+        "en": "cabinetist-moreno-placements-ch-payerne-vd",
+        "de": "kabinettist-moreno-placements-ch-payerne-vd"
       },
       "company": "moreno-placements.ch",
       "companyKey": "moreno-placements-ch",
@@ -1639,16 +1705,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-25T09:22:55.901Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T09:22:55.901Z"
+      "firstSeenAt": "2026-12-31T09:22:55.901Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ebeniste-payerne-vd-moreno-placements-ch-ch"
+        ],
+        "en": [
+          "ebeniste-payerne-vd-moreno-placements-ch-ch"
+        ],
+        "de": [
+          "ebeniste-payerne-vd-moreno-placements-ch-ch"
+        ]
+      }
     },
     {
       "id": "moreno-placements-ch-551d72467e80",
-      "slug": "ebeniste-fribourg-fr-moreno-placements-ch-ch",
+      "slug": "governatore-moreno-placements-ch-fribourg-fr",
       "slugByLocale": {
         "fr": "ebeniste-fribourg-fr-moreno-placements-ch-ch",
-        "it": "ebeniste-fribourg-fr-moreno-placements-ch-ch",
-        "en": "ebeniste-fribourg-fr-moreno-placements-ch-ch",
-        "de": "ebeniste-fribourg-fr-moreno-placements-ch-ch"
+        "it": "governatore-moreno-placements-ch-fribourg-fr",
+        "en": "cabinetist-moreno-placements-ch-fribourg-fr",
+        "de": "kabinettist-moreno-placements-ch-fribourg-fr"
       },
       "company": "moreno-placements.ch",
       "companyKey": "moreno-placements-ch",
@@ -1710,16 +1787,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-25T09:22:55.901Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T09:22:55.901Z"
+      "firstSeenAt": "2026-12-31T09:22:55.901Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "ebeniste-fribourg-fr-moreno-placements-ch-ch"
+        ],
+        "en": [
+          "ebeniste-fribourg-fr-moreno-placements-ch-ch"
+        ],
+        "de": [
+          "ebeniste-fribourg-fr-moreno-placements-ch-ch"
+        ]
+      }
     },
     {
       "id": "moreno-placements-ch-7121729b4ca7",
-      "slug": "assainisseur-en-amiante-assainisseuse-en-amiante-lausanne-vd-moreno-placements-ch-ch",
+      "slug": "asbestos-sanitizer-moreno-placements-ch-lausanne-vd",
       "slugByLocale": {
         "fr": "assainisseur-en-amiante-assainisseuse-en-amiante-lausanne-vd-moreno-placements-ch-ch",
-        "it": "assainisseur-en-amiante-assainisseuse-en-amiante-lausanne-vd-moreno-placements-ch-ch",
+        "it": "asbestos-sanitizer-moreno-placements-ch-lausanne-vd",
         "en": "assainisseur-en-amiante-assainisseuse-en-amiante-lausanne-vd-moreno-placements-ch-ch",
-        "de": "assainisseur-en-amiante-assainisseuse-en-amiante-lausanne-vd-moreno-placements-ch-ch"
+        "de": "asbestdesinfektionsmittel-moreno-placements-ch-lausanne-vd"
       },
       "company": "moreno-placements.ch",
       "companyKey": "moreno-placements-ch",
@@ -1781,16 +1869,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-25T09:22:55.900Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T09:22:55.900Z"
+      "firstSeenAt": "2026-12-31T09:22:55.900Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assainisseur-en-amiante-assainisseuse-en-amiante-lausanne-vd-moreno-placements-ch-ch"
+        ],
+        "de": [
+          "assainisseur-en-amiante-assainisseuse-en-amiante-lausanne-vd-moreno-placements-ch-ch"
+        ]
+      }
     },
     {
       "id": "moreno-placements-ch-2715d2f4a422",
-      "slug": "aide-couvreur-couvreuse-yverdon-les-bains-vd-moreno-placements-ch-ch",
+      "slug": "aiuto-di-copertura-moreno-placements-ch-yverdon-les-bains-vd",
       "slugByLocale": {
         "fr": "aide-couvreur-couvreuse-yverdon-les-bains-vd-moreno-placements-ch-ch",
-        "it": "aide-couvreur-couvreuse-yverdon-les-bains-vd-moreno-placements-ch-ch",
-        "en": "aide-couvreur-couvreuse-yverdon-les-bains-vd-moreno-placements-ch-ch",
-        "de": "aide-couvreur-couvreuse-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        "it": "aiuto-di-copertura-moreno-placements-ch-yverdon-les-bains-vd",
+        "en": "covering-aid-moreno-placements-ch-yverdon-les-bains-vd",
+        "de": "deckung-der-beihilfe-moreno-placements-ch-yverdon-les-bains-vd"
       },
       "company": "moreno-placements.ch",
       "companyKey": "moreno-placements-ch",
@@ -1852,16 +1948,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-25T09:22:55.900Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T09:22:55.900Z"
+      "firstSeenAt": "2026-12-31T09:22:55.900Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "aide-couvreur-couvreuse-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        ],
+        "en": [
+          "aide-couvreur-couvreuse-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        ],
+        "de": [
+          "aide-couvreur-couvreuse-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        ]
+      }
     },
     {
       "id": "moreno-placements-ch-7f799b15fe8b",
-      "slug": "aide-couvreur-couvreuse-payerne-vd-moreno-placements-ch-ch",
+      "slug": "aiuto-di-copertura-moreno-placements-ch-payerne-vd",
       "slugByLocale": {
         "fr": "aide-couvreur-couvreuse-payerne-vd-moreno-placements-ch-ch",
-        "it": "aide-couvreur-couvreuse-payerne-vd-moreno-placements-ch-ch",
-        "en": "aide-couvreur-couvreuse-payerne-vd-moreno-placements-ch-ch",
-        "de": "aide-couvreur-couvreuse-payerne-vd-moreno-placements-ch-ch"
+        "it": "aiuto-di-copertura-moreno-placements-ch-payerne-vd",
+        "en": "covering-aid-moreno-placements-ch-payerne-vd",
+        "de": "deckung-der-beihilfe-moreno-placements-ch-payerne-vd"
       },
       "company": "moreno-placements.ch",
       "companyKey": "moreno-placements-ch",
@@ -1923,16 +2030,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-25T09:22:55.900Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T09:22:55.900Z"
+      "firstSeenAt": "2026-12-31T09:22:55.900Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "aide-couvreur-couvreuse-payerne-vd-moreno-placements-ch-ch"
+        ],
+        "en": [
+          "aide-couvreur-couvreuse-payerne-vd-moreno-placements-ch-ch"
+        ],
+        "de": [
+          "aide-couvreur-couvreuse-payerne-vd-moreno-placements-ch-ch"
+        ]
+      }
     },
     {
       "id": "moreno-placements-ch-367e857a9390",
-      "slug": "carrossier-peintre-carrossiere-peintre-vevey-vd-moreno-placements-ch-ch",
+      "slug": "pittore-moreno-placements-ch-vevey-vd",
       "slugByLocale": {
         "fr": "carrossier-peintre-carrossiere-peintre-vevey-vd-moreno-placements-ch-ch",
-        "it": "carrossier-peintre-carrossiere-peintre-vevey-vd-moreno-placements-ch-ch",
-        "en": "carrossier-peintre-carrossiere-peintre-vevey-vd-moreno-placements-ch-ch",
-        "de": "carrossier-peintre-carrossiere-peintre-vevey-vd-moreno-placements-ch-ch"
+        "it": "pittore-moreno-placements-ch-vevey-vd",
+        "en": "painter-moreno-placements-ch-vevey-vd",
+        "de": "maler-moreno-placements-ch-vevey-vd"
       },
       "company": "moreno-placements.ch",
       "companyKey": "moreno-placements-ch",
@@ -1994,16 +2112,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-25T09:22:55.899Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T09:22:55.899Z"
+      "firstSeenAt": "2026-12-31T09:22:55.899Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "carrossier-peintre-carrossiere-peintre-vevey-vd-moreno-placements-ch-ch"
+        ],
+        "en": [
+          "carrossier-peintre-carrossiere-peintre-vevey-vd-moreno-placements-ch-ch"
+        ],
+        "de": [
+          "carrossier-peintre-carrossiere-peintre-vevey-vd-moreno-placements-ch-ch"
+        ]
+      }
     },
     {
       "id": "moreno-placements-ch-8bfb02a75899",
-      "slug": "projeteur-en-installations-de-ventilation-projeteuse-en-installations-de-ventilation",
+      "slug": "proiettore-di-impianto-di-ventilazione-moreno-placements-ch-lausanne-vd",
       "slugByLocale": {
         "fr": "projeteur-en-installations-de-ventilation-projeteuse-en-installations-de-ventilation",
-        "it": "projeteur-en-installations-de-ventilation-projeteuse-en-installations-de-ventilation",
-        "en": "projeteur-en-installations-de-ventilation-projeteuse-en-installations-de-ventilation",
-        "de": "projeteur-en-installations-de-ventilation-projeteuse-en-installations-de-ventilation"
+        "it": "proiettore-di-impianto-di-ventilazione-moreno-placements-ch-lausanne-vd",
+        "en": "ventilation-plant-projector-moreno-placements-ch-lausanne-vd",
+        "de": "beluftungsanlagenprojektor-moreno-placements-ch-lausanne-vd"
       },
       "company": "moreno-placements.ch",
       "companyKey": "moreno-placements-ch",
@@ -2065,16 +2194,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-25T09:22:55.899Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T09:22:55.899Z"
+      "firstSeenAt": "2026-12-31T09:22:55.899Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "projeteur-en-installations-de-ventilation-projeteuse-en-installations-de-ventilation"
+        ],
+        "en": [
+          "projeteur-en-installations-de-ventilation-projeteuse-en-installations-de-ventilation"
+        ],
+        "de": [
+          "projeteur-en-installations-de-ventilation-projeteuse-en-installations-de-ventilation"
+        ]
+      }
     },
     {
       "id": "moreno-placements-ch-120ab83d8b64",
-      "slug": "assainisseur-en-amiante-assainisseuse-en-amiante-vernier-ge-moreno-placements-ch-ch",
+      "slug": "asbestos-sanitizer-moreno-placements-ch-vernier-ge",
       "slugByLocale": {
         "fr": "assainisseur-en-amiante-assainisseuse-en-amiante-vernier-ge-moreno-placements-ch-ch",
-        "it": "assainisseur-en-amiante-assainisseuse-en-amiante-vernier-ge-moreno-placements-ch-ch",
+        "it": "asbestos-sanitizer-moreno-placements-ch-vernier-ge",
         "en": "assainisseur-en-amiante-assainisseuse-en-amiante-vernier-ge-moreno-placements-ch-ch",
-        "de": "assainisseur-en-amiante-assainisseuse-en-amiante-vernier-ge-moreno-placements-ch-ch"
+        "de": "asbestdesinfektionsmittel-moreno-placements-ch-vernier-ge"
       },
       "company": "moreno-placements.ch",
       "companyKey": "moreno-placements-ch",
@@ -2136,7 +2276,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-25T09:22:55.899Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T09:22:55.899Z"
+      "firstSeenAt": "2026-12-31T09:22:55.899Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assainisseur-en-amiante-assainisseuse-en-amiante-vernier-ge-moreno-placements-ch-ch"
+        ],
+        "de": [
+          "assainisseur-en-amiante-assainisseuse-en-amiante-vernier-ge-moreno-placements-ch-ch"
+        ]
+      }
     },
     {
       "id": "moreno-placements-ch-e0e2e5a9fd3b",

@@ -1259,12 +1259,12 @@
     },
     {
       "id": "ksgl-2ffcdd0ba3ed",
-      "slug": "medizinische-r-praxisassistent-in-ksgl-glarus",
+      "slug": "assistente-di-studio-medico-kantonsspital-glarus-ksgl-glarus",
       "slugByLocale": {
         "de": "medizinische-r-praxisassistent-in-ksgl-glarus",
-        "it": "medizinische-r-praxisassistent-in-ksgl-glarus",
-        "en": "medizinische-r-praxisassistent-in-ksgl-glarus",
-        "fr": "medizinische-r-praxisassistent-in-ksgl-glarus"
+        "it": "assistente-di-studio-medico-kantonsspital-glarus-ksgl-glarus",
+        "en": "medical-practice-assistant-kantonsspital-glarus-ksgl-glarus",
+        "fr": "assistant-e-medical-e-en-cabinet-kantonsspital-glarus-ksgl-glarus"
       },
       "company": "Kantonsspital Glarus (KSGL)",
       "companyKey": "ksgl",
@@ -1326,14 +1326,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-31T09:10:47.334Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T09:10:47.334Z"
+      "firstSeenAt": "2026-12-31T09:10:47.334Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "medizinische-r-praxisassistent-in-ksgl-glarus"
+        ],
+        "en": [
+          "medizinische-r-praxisassistent-in-ksgl-glarus"
+        ],
+        "fr": [
+          "medizinische-r-praxisassistent-in-ksgl-glarus"
+        ]
+      }
     },
     {
       "id": "ksgl-1e66baba0c92",
-      "slug": "collaboratore-trice-in-kuche-kantonsspital-glarus-ksgl-glarus",
+      "slug": "addetto-a-cucina-kantonsspital-glarus-ksgl-glarus",
       "slugByLocale": {
         "de": "mitarbeiter-in-kuche-ksgl-glarus",
-        "it": "collaboratore-trice-in-kuche-kantonsspital-glarus-ksgl-glarus",
+        "it": "addetto-a-cucina-kantonsspital-glarus-ksgl-glarus",
         "en": "mitarbeiter-in-kuche-ksgl-glarus",
         "fr": "mitarbeiter-in-kuche-ksgl-glarus"
       },
@@ -1382,10 +1393,21 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-kuche-ksgl-glarus"
+          "mitarbeiter-in-kuche-ksgl-glarus",
+          "collaboratore-trice-in-kuche-kantonsspital-glarus-ksgl-glarus"
+        ],
+        "en": [
+          "collaboratore-trice-in-kuche-kantonsspital-glarus-ksgl-glarus"
+        ],
+        "de": [
+          "collaboratore-trice-in-kuche-kantonsspital-glarus-ksgl-glarus"
+        ],
+        "fr": [
+          "collaboratore-trice-in-kuche-kantonsspital-glarus-ksgl-glarus"
         ]
       },
       "previousSlugs": [
+        "collaboratore-trice-in-kuche-kantonsspital-glarus-ksgl-glarus",
         "mitarbeiter-in-kuche-ksgl-glarus"
       ],
       "salaryMin": 65000,
