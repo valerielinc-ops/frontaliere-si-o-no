@@ -17,10 +17,29 @@ describe('stampContentChanges', () => {
   });
 
   it('stamps an event whose real dates or end time the source now states', () => {
-    for (const news of [{ endTime: '22:00' }, { occurrenceDates: ['2026-10-03', '2026-10-10'] }]) {
+    for (const news of [{ endTime: '22:00' }, { occurrenceDates: ['2027-01-09', '2027-01-16'] }]) {
       const [enriched] = stampContentChanges([{ ...event, ...news }], [event], '2026-12-23');
       expect(enriched.contentChangedAt).toBe('2026-12-23');
     }
+  });
+
+  it('does not take a passing day for a change of a repeated event', () => {
+    const weekly = Array.from({ length: 12 }, (_, week) => new Date(Date.UTC(2026, 9, 3 + week * 7)).toISOString().slice(0, 10));
+    const stamp = (before: string[] | undefined, after: string[] | undefined, today: string) => stampContentChanges(
+      [{ ...event, occurrenceDates: after }],
+      [{ ...event, occurrenceDates: before, contentChangedAt: '2026-09-01' }],
+      today,
+    )[0].contentChangedAt;
+
+    // 3 October is over: a short list loses it, a full one also gains the next day.
+    expect(stamp(weekly.slice(0, 3), weekly.slice(1, 3), '2026-10-04')).toBe('2026-09-01');
+    expect(stamp(weekly.slice(0, 10), weekly.slice(1, 11), '2026-10-04')).toBe('2026-09-01');
+    expect(stamp(weekly.slice(0, 1), undefined, '2026-10-04')).toBe('2026-09-01');
+    // A day cancelled, moved or added by the source is a change.
+    expect(stamp(weekly.slice(0, 3), [weekly[2]], '2026-10-04')).toBe('2026-10-04');
+    expect(stamp(weekly.slice(0, 10), [...weekly.slice(1, 9), '2026-12-06'], '2026-10-04')).toBe('2026-10-04');
+    expect(stamp(weekly.slice(0, 3), weekly.slice(1, 4), '2026-10-04')).toBe('2026-10-04');
+    expect(stamp(weekly.slice(0, 10), weekly.slice(10), '2026-12-10')).toBe('2026-12-10');
   });
 
   it('invents no date for an event published before the stamp, nor on an empty dataset', () => {

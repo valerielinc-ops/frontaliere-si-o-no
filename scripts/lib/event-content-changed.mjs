@@ -6,8 +6,23 @@
  */
 const CONTENT_FIELDS = [
   'title', 'titleByLocale', 'description', 'descriptionByLocale', 'startDate', 'endDate',
-  'startTime', 'endTime', 'occurrenceDates', 'venue', 'comune', 'canton', 'price',
+  'startTime', 'endTime', 'venue', 'comune', 'canton', 'price',
 ];
+/** A repeated event lists at most its next ten days. */
+const LISTED_DATES = 10;
+
+/**
+ * The days still to come differ from the known ones. A day that has passed, and
+ * the later day that takes its place in a full list, are the calendar moving on,
+ * not a change of the event: they would renew `<lastmod>` every day.
+ */
+function occurrenceDatesChanged(before, event, todayIso) {
+  const listed = (record) => (Array.isArray(record.occurrenceDates) ? record.occurrenceDates : []);
+  const known = listed(before).filter((day) => day >= todayIso);
+  let current = listed(event).filter((day) => day >= todayIso);
+  if (known.length > 0 && listed(before).length >= LISTED_DATES) current = current.filter((day) => day <= known.at(-1));
+  return current.join() !== known.join();
+}
 
 export function stampContentChanges(events, previousEvents, todayIso = new Date().toISOString().slice(0, 10)) {
   const previous = new Map(previousEvents.map((event) => [event.id, event]));
@@ -16,7 +31,8 @@ export function stampContentChanges(events, previousEvents, todayIso = new Date(
   return events.map((event) => {
     const before = previous.get(event.id);
     const changed = !before
-      || CONTENT_FIELDS.some((field) => JSON.stringify(before[field] ?? null) !== JSON.stringify(event[field] ?? null));
+      || CONTENT_FIELDS.some((field) => JSON.stringify(before[field] ?? null) !== JSON.stringify(event[field] ?? null))
+      || occurrenceDatesChanged(before, event, todayIso);
     const contentChangedAt = changed ? todayIso : before.contentChangedAt;
     return contentChangedAt ? { ...event, contentChangedAt } : event;
   });

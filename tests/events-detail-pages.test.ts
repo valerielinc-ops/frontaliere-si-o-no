@@ -350,6 +350,9 @@ describe('eventDetailLd: the dates an event page marks up', () => {
     const partial = [day(1), day(2), day(3)];
     expect(nodes({ recurring: true, startDate: day(1), endDate: day(30), occurrenceDates: partial })
       .map((schema) => String(schema.startDate).slice(0, 10))).toEqual(partial);
+    // Only the days left are listed: nothing says the ones before took place too.
+    expect(nodes({ recurring: true, startDate: day(-20), endDate: day(3), occurrenceDates: partial })
+      .map((schema) => schema.startDate)).toEqual(partial);
   });
 
   it('without the real dates marks up only a first date known to be one, and still to come', () => {
