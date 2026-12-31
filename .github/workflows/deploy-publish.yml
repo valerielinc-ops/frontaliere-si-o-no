@@ -1935,18 +1935,20 @@ jobs:
           compression-level: 1
           retention-days: 8
           if-no-files-found: ignore
+      # The upload action can leave its artifact name reserved when FinalizeArtifact
+      # fails transiently. Give the bounded retry a run-attempt-scoped name and
+      # bind that exact name into both manifests below.
       - name: "Retry Upload shard batch 1 dist for post-deploy validation"
         id: upload-it-shard-batch-1-retry
         if: steps.upload-it-shard-batch-1.outcome == 'failure'
         continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
-          name: shard-batch-1-dist-it-${{ github.run_id }}
+          name: shard-batch-1-dist-it-${{ github.run_id }}-retry-${{ github.run_attempt }}
           path: ${{ runner.temp }}/it-shard-validation-batches/1/*
           compression-level: 1
           retention-days: 8
           if-no-files-found: ignore
-          overwrite: true
       - name: Upload shard batch 2 dist for post-deploy validation
         id: upload-it-shard-batch-2
         continue-on-error: true
@@ -1963,12 +1965,11 @@ jobs:
         continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
-          name: shard-batch-2-dist-it-${{ github.run_id }}
+          name: shard-batch-2-dist-it-${{ github.run_id }}-retry-${{ github.run_attempt }}
           path: ${{ runner.temp }}/it-shard-validation-batches/2/*
           compression-level: 1
           retention-days: 8
           if-no-files-found: ignore
-          overwrite: true
       - name: Upload shard batch 3 dist for post-deploy validation
         id: upload-it-shard-batch-3
         continue-on-error: true
@@ -1985,12 +1986,11 @@ jobs:
         continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
-          name: shard-batch-3-dist-it-${{ github.run_id }}
+          name: shard-batch-3-dist-it-${{ github.run_id }}-retry-${{ github.run_attempt }}
           path: ${{ runner.temp }}/it-shard-validation-batches/3/*
           compression-level: 1
           retention-days: 8
           if-no-files-found: ignore
-          overwrite: true
       - name: Upload shard batch 4 dist for post-deploy validation
         id: upload-it-shard-batch-4
         continue-on-error: true
@@ -2007,12 +2007,11 @@ jobs:
         continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
-          name: shard-batch-4-dist-it-${{ github.run_id }}
+          name: shard-batch-4-dist-it-${{ github.run_id }}-retry-${{ github.run_attempt }}
           path: ${{ runner.temp }}/it-shard-validation-batches/4/*
           compression-level: 1
           retention-days: 8
           if-no-files-found: ignore
-          overwrite: true
       - name: Upload shard batch 5 dist for post-deploy validation
         id: upload-it-shard-batch-5
         continue-on-error: true
@@ -2029,12 +2028,11 @@ jobs:
         continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
-          name: shard-batch-5-dist-it-${{ github.run_id }}
+          name: shard-batch-5-dist-it-${{ github.run_id }}-retry-${{ github.run_attempt }}
           path: ${{ runner.temp }}/it-shard-validation-batches/5/*
           compression-level: 1
           retention-days: 8
           if-no-files-found: ignore
-          overwrite: true
       - name: Upload shard batch 6 dist for post-deploy validation
         id: upload-it-shard-batch-6
         continue-on-error: true
@@ -2051,12 +2049,11 @@ jobs:
         continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
-          name: shard-batch-6-dist-it-${{ github.run_id }}
+          name: shard-batch-6-dist-it-${{ github.run_id }}-retry-${{ github.run_attempt }}
           path: ${{ runner.temp }}/it-shard-validation-batches/6/*
           compression-level: 1
           retention-days: 8
           if-no-files-found: ignore
-          overwrite: true
       - name: Finalize IT section content manifests
         id: finalize-section-manifests-it
         env:
@@ -2065,10 +2062,13 @@ jobs:
           ARTIFACT_RUN_ID: ${{ github.run_id }}
           SECTION_BATCH_DIGESTS: >-
             {"1":"${{ steps.upload-it-shard-batch-1-retry.outputs.artifact-digest || steps.upload-it-shard-batch-1.outputs.artifact-digest }}","2":"${{ steps.upload-it-shard-batch-2-retry.outputs.artifact-digest || steps.upload-it-shard-batch-2.outputs.artifact-digest }}","3":"${{ steps.upload-it-shard-batch-3-retry.outputs.artifact-digest || steps.upload-it-shard-batch-3.outputs.artifact-digest }}","4":"${{ steps.upload-it-shard-batch-4-retry.outputs.artifact-digest || steps.upload-it-shard-batch-4.outputs.artifact-digest }}","5":"${{ steps.upload-it-shard-batch-5-retry.outputs.artifact-digest || steps.upload-it-shard-batch-5.outputs.artifact-digest }}","6":"${{ steps.upload-it-shard-batch-6-retry.outputs.artifact-digest || steps.upload-it-shard-batch-6.outputs.artifact-digest }}"}
+          SECTION_BATCH_NAMES: >-
+            {"1":"${{ steps.upload-it-shard-batch-1-retry.outcome == 'success' && format('shard-batch-1-dist-it-{0}-retry-{1}', github.run_id, github.run_attempt) || format('shard-batch-1-dist-it-{0}', github.run_id) }}","2":"${{ steps.upload-it-shard-batch-2-retry.outcome == 'success' && format('shard-batch-2-dist-it-{0}-retry-{1}', github.run_id, github.run_attempt) || format('shard-batch-2-dist-it-{0}', github.run_id) }}","3":"${{ steps.upload-it-shard-batch-3-retry.outcome == 'success' && format('shard-batch-3-dist-it-{0}-retry-{1}', github.run_id, github.run_attempt) || format('shard-batch-3-dist-it-{0}', github.run_id) }}","4":"${{ steps.upload-it-shard-batch-4-retry.outcome == 'success' && format('shard-batch-4-dist-it-{0}-retry-{1}', github.run_id, github.run_attempt) || format('shard-batch-4-dist-it-{0}', github.run_id) }}","5":"${{ steps.upload-it-shard-batch-5-retry.outcome == 'success' && format('shard-batch-5-dist-it-{0}-retry-{1}', github.run_id, github.run_attempt) || format('shard-batch-5-dist-it-{0}', github.run_id) }}","6":"${{ steps.upload-it-shard-batch-6-retry.outcome == 'success' && format('shard-batch-6-dist-it-{0}-retry-{1}', github.run_id, github.run_attempt) || format('shard-batch-6-dist-it-{0}', github.run_id) }}"}
         run: |
           set -euo pipefail
           required_sections="$(jq -r '.requiredSections | join(",")' "$RUNNER_TEMP/it-publish-plan/it-shard-group-plan.json")"
           printf '%s\n' "$SECTION_BATCH_DIGESTS" > "$RUNNER_TEMP/it-section-batch-digests.json"
+          printf '%s\n' "$SECTION_BATCH_NAMES" > "$RUNNER_TEMP/it-section-batch-names.json"
           node scripts/ci/shard-content-manifest.mjs finalize-sections \
             --input "$RUNNER_TEMP/shard-content-manifests/it" \
             --locale it \
@@ -2076,6 +2076,7 @@ jobs:
             --source-sha "$SOURCE_SHA" \
             --artifact-run-id "$ARTIFACT_RUN_ID" \
             --artifact-digests "$RUNNER_TEMP/it-section-batch-digests.json" \
+            --artifact-names "$RUNNER_TEMP/it-section-batch-names.json" \
             --required-sections "$required_sections" \
             --manifest-artifact-name "section-page-manifest-it-$ARTIFACT_RUN_ID" \
             --out "$RUNNER_TEMP/section-page-manifest-it.json"
@@ -2367,9 +2368,12 @@ jobs:
           SITEMAPS_ARTIFACT_DIGEST: ${{ steps.upload-sitemaps-bundle-retry.outputs.artifact-digest || steps.upload-sitemaps-bundle.outputs.artifact-digest }}
           SECTION_ARTIFACT_DIGESTS_JSON: >-
             {"1":"${{ steps.upload-it-shard-batch-1-retry.outputs.artifact-digest || steps.upload-it-shard-batch-1.outputs.artifact-digest }}","2":"${{ steps.upload-it-shard-batch-2-retry.outputs.artifact-digest || steps.upload-it-shard-batch-2.outputs.artifact-digest }}","3":"${{ steps.upload-it-shard-batch-3-retry.outputs.artifact-digest || steps.upload-it-shard-batch-3.outputs.artifact-digest }}","4":"${{ steps.upload-it-shard-batch-4-retry.outputs.artifact-digest || steps.upload-it-shard-batch-4.outputs.artifact-digest }}","5":"${{ steps.upload-it-shard-batch-5-retry.outputs.artifact-digest || steps.upload-it-shard-batch-5.outputs.artifact-digest }}","6":"${{ steps.upload-it-shard-batch-6-retry.outputs.artifact-digest || steps.upload-it-shard-batch-6.outputs.artifact-digest }}"}
+          SECTION_ARTIFACT_NAMES_JSON: >-
+            {"1":"${{ steps.upload-it-shard-batch-1-retry.outcome == 'success' && format('shard-batch-1-dist-it-{0}-retry-{1}', github.run_id, github.run_attempt) || format('shard-batch-1-dist-it-{0}', github.run_id) }}","2":"${{ steps.upload-it-shard-batch-2-retry.outcome == 'success' && format('shard-batch-2-dist-it-{0}-retry-{1}', github.run_id, github.run_attempt) || format('shard-batch-2-dist-it-{0}', github.run_id) }}","3":"${{ steps.upload-it-shard-batch-3-retry.outcome == 'success' && format('shard-batch-3-dist-it-{0}-retry-{1}', github.run_id, github.run_attempt) || format('shard-batch-3-dist-it-{0}', github.run_id) }}","4":"${{ steps.upload-it-shard-batch-4-retry.outcome == 'success' && format('shard-batch-4-dist-it-{0}-retry-{1}', github.run_id, github.run_attempt) || format('shard-batch-4-dist-it-{0}', github.run_id) }}","5":"${{ steps.upload-it-shard-batch-5-retry.outcome == 'success' && format('shard-batch-5-dist-it-{0}-retry-{1}', github.run_id, github.run_attempt) || format('shard-batch-5-dist-it-{0}', github.run_id) }}","6":"${{ steps.upload-it-shard-batch-6-retry.outcome == 'success' && format('shard-batch-6-dist-it-{0}-retry-{1}', github.run_id, github.run_attempt) || format('shard-batch-6-dist-it-{0}', github.run_id) }}"}
         run: |
           set -euo pipefail
           printf '%s\n' "$SECTION_ARTIFACT_DIGESTS_JSON" > "$RUNNER_TEMP/it-section-artifact-digests.json"
+          printf '%s\n' "$SECTION_ARTIFACT_NAMES_JSON" > "$RUNNER_TEMP/it-section-artifact-names.json"
           node scripts/ci/shard-content-manifest.mjs bind-page \
             --input "$RUNNER_TEMP/locale-sitemap-manifest-it.json" \
             --out "$RUNNER_TEMP/sitemap-page-manifest-it.json" \
@@ -2379,6 +2383,7 @@ jobs:
             --base-artifact-name github-pages \
             --base-artifact-digest "$BASE_ARTIFACT_DIGEST" \
             --section-artifact-digests "$RUNNER_TEMP/it-section-artifact-digests.json" \
+            --section-artifact-names "$RUNNER_TEMP/it-section-artifact-names.json" \
             --sitemaps-artifact-name "sitemaps-$ARTIFACT_RUN_ID" \
             --sitemaps-artifact-digest "$SITEMAPS_ARTIFACT_DIGEST" \
             --manifest-artifact-name "sitemap-page-manifest-it-$ARTIFACT_RUN_ID"
@@ -3591,13 +3596,15 @@ jobs:
           # days after the publisher run; keep the selected set on one window.
           retention-days: 8
           if-no-files-found: ignore
+      # A failed FinalizeArtifact can reserve the original artifact name.
+      # The run-attempt-scoped retry stays independently addressable in manifests.
       - name: "Retry Upload shard batch 1 dist for post-deploy validation"
         if: (matrix.locale != 'it') && steps.upload-shard-batch-1.outcome == 'failure'
         id: upload-shard-batch-1-retry
         continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
-          name: shard-batch-1-dist-${{ matrix.locale }}-${{ github.run_id }}
+          name: shard-batch-1-dist-${{ matrix.locale }}-${{ github.run_id }}-retry-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/appenzello-dist-${{ matrix.locale }}.tar
             ${{ runner.temp }}/argovia-dist-${{ matrix.locale }}.tar
@@ -3609,7 +3616,6 @@ jobs:
           # days after the publisher run; keep the selected set on one window.
           retention-days: 8
           if-no-files-found: ignore
-          overwrite: true
       - name: Upload shard batch 2 dist for post-deploy validation
         if: matrix.locale != 'it'
         id: upload-shard-batch-2
@@ -3632,7 +3638,7 @@ jobs:
         continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
-          name: shard-batch-2-dist-${{ matrix.locale }}-${{ github.run_id }}
+          name: shard-batch-2-dist-${{ matrix.locale }}-${{ github.run_id }}-retry-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/berna-dist-${{ matrix.locale }}.tar
             ${{ runner.temp }}/friburgo-dist-${{ matrix.locale }}.tar
@@ -3642,7 +3648,6 @@ jobs:
           compression-level: 1
           retention-days: 8
           if-no-files-found: ignore
-          overwrite: true
       - name: Upload shard batch 3 dist for post-deploy validation
         if: matrix.locale != 'it'
         id: upload-shard-batch-3
@@ -3665,7 +3670,7 @@ jobs:
         continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
-          name: shard-batch-3-dist-${{ matrix.locale }}-${{ github.run_id }}
+          name: shard-batch-3-dist-${{ matrix.locale }}-${{ github.run_id }}-retry-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/grigioni-dist-${{ matrix.locale }}.tar
             ${{ runner.temp }}/lucerna-dist-${{ matrix.locale }}.tar
@@ -3675,7 +3680,6 @@ jobs:
           compression-level: 1
           retention-days: 8
           if-no-files-found: ignore
-          overwrite: true
       - name: Upload shard batch 4 dist for post-deploy validation
         if: matrix.locale != 'it'
         id: upload-shard-batch-4
@@ -3698,7 +3702,7 @@ jobs:
         continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
-          name: shard-batch-4-dist-${{ matrix.locale }}-${{ github.run_id }}
+          name: shard-batch-4-dist-${{ matrix.locale }}-${{ github.run_id }}-retry-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/sangallo-dist-${{ matrix.locale }}.tar
             ${{ runner.temp }}/sciaffusa-dist-${{ matrix.locale }}.tar
@@ -3708,7 +3712,6 @@ jobs:
           compression-level: 1
           retention-days: 8
           if-no-files-found: ignore
-          overwrite: true
       - name: Upload shard batch 5 dist for post-deploy validation
         if: matrix.locale != 'it'
         id: upload-shard-batch-5
@@ -3731,7 +3734,7 @@ jobs:
         continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
-          name: shard-batch-5-dist-${{ matrix.locale }}-${{ github.run_id }}
+          name: shard-batch-5-dist-${{ matrix.locale }}-${{ github.run_id }}-retry-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/ticino-dist-${{ matrix.locale }}.tar
             ${{ runner.temp }}/turgovia-dist-${{ matrix.locale }}.tar
@@ -3741,7 +3744,6 @@ jobs:
           compression-level: 1
           retention-days: 8
           if-no-files-found: ignore
-          overwrite: true
       - name: Upload shard batch 6 dist for post-deploy validation
         if: matrix.locale != 'it'
         id: upload-shard-batch-6
@@ -3761,14 +3763,13 @@ jobs:
         continue-on-error: true
         uses: actions/upload-artifact@v7
         with:
-          name: shard-batch-6-dist-${{ matrix.locale }}-${{ github.run_id }}
+          name: shard-batch-6-dist-${{ matrix.locale }}-${{ github.run_id }}-retry-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/zugo-dist-${{ matrix.locale }}.tar
             ${{ runner.temp }}/zurigo-dist-${{ matrix.locale }}.tar
           compression-level: 1
           retention-days: 8
           if-no-files-found: ignore
-          overwrite: true
 
       - name: Finalize non-IT section content manifests
         # A failed CDN gate pushes no section, so no manifest exists. Failing
@@ -3781,11 +3782,15 @@ jobs:
           REQUIRED_SECTIONS: ${{ steps.pack-section-shards-nonit.outputs.required_sections }}
           SECTION_ARTIFACT_DIGESTS_JSON: >-
             {"1":"${{ steps.upload-shard-batch-1-retry.outputs.artifact-digest || steps.upload-shard-batch-1.outputs.artifact-digest }}","2":"${{ steps.upload-shard-batch-2-retry.outputs.artifact-digest || steps.upload-shard-batch-2.outputs.artifact-digest }}","3":"${{ steps.upload-shard-batch-3-retry.outputs.artifact-digest || steps.upload-shard-batch-3.outputs.artifact-digest }}","4":"${{ steps.upload-shard-batch-4-retry.outputs.artifact-digest || steps.upload-shard-batch-4.outputs.artifact-digest }}","5":"${{ steps.upload-shard-batch-5-retry.outputs.artifact-digest || steps.upload-shard-batch-5.outputs.artifact-digest }}","6":"${{ steps.upload-shard-batch-6-retry.outputs.artifact-digest || steps.upload-shard-batch-6.outputs.artifact-digest }}"}
+          SECTION_ARTIFACT_NAMES_JSON: >-
+            {"1":"${{ steps.upload-shard-batch-1-retry.outcome == 'success' && format('shard-batch-1-dist-{0}-{1}-retry-{2}', matrix.locale, github.run_id, github.run_attempt) || format('shard-batch-1-dist-{0}-{1}', matrix.locale, github.run_id) }}","2":"${{ steps.upload-shard-batch-2-retry.outcome == 'success' && format('shard-batch-2-dist-{0}-{1}-retry-{2}', matrix.locale, github.run_id, github.run_attempt) || format('shard-batch-2-dist-{0}-{1}', matrix.locale, github.run_id) }}","3":"${{ steps.upload-shard-batch-3-retry.outcome == 'success' && format('shard-batch-3-dist-{0}-{1}-retry-{2}', matrix.locale, github.run_id, github.run_attempt) || format('shard-batch-3-dist-{0}-{1}', matrix.locale, github.run_id) }}","4":"${{ steps.upload-shard-batch-4-retry.outcome == 'success' && format('shard-batch-4-dist-{0}-{1}-retry-{2}', matrix.locale, github.run_id, github.run_attempt) || format('shard-batch-4-dist-{0}-{1}', matrix.locale, github.run_id) }}","5":"${{ steps.upload-shard-batch-5-retry.outcome == 'success' && format('shard-batch-5-dist-{0}-{1}-retry-{2}', matrix.locale, github.run_id, github.run_attempt) || format('shard-batch-5-dist-{0}-{1}', matrix.locale, github.run_id) }}","6":"${{ steps.upload-shard-batch-6-retry.outcome == 'success' && format('shard-batch-6-dist-{0}-{1}-retry-{2}', matrix.locale, github.run_id, github.run_attempt) || format('shard-batch-6-dist-{0}-{1}', matrix.locale, github.run_id) }}"}
         run: |
           set -euo pipefail
           loc="${{ matrix.locale }}"
           digests="$RUNNER_TEMP/$loc-section-artifact-digests.json"
+          names="$RUNNER_TEMP/$loc-section-artifact-names.json"
           printf '%s\n' "$SECTION_ARTIFACT_DIGESTS_JSON" > "$digests"
+          printf '%s\n' "$SECTION_ARTIFACT_NAMES_JSON" > "$names"
           node "$PUBLISHER_ROOT/scripts/ci/shard-content-manifest.mjs" finalize-sections \
             --input "$RUNNER_TEMP/shard-content-manifests/$loc" \
             --locale "$loc" \
@@ -3793,6 +3798,7 @@ jobs:
             --source-sha "$SOURCE_SHA" \
             --artifact-run-id "$GITHUB_RUN_ID" \
             --artifact-digests "$digests" \
+            --artifact-names "$names" \
             --required-sections "$REQUIRED_SECTIONS" \
             --manifest-artifact-name "section-page-manifest-$loc-$GITHUB_RUN_ID" \
             --out "$RUNNER_TEMP/section-page-manifest-$loc.json"

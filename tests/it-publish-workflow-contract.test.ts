@@ -141,6 +141,11 @@ describe('deploy IT build-to-publish handoff', () => {
         expect(recorder.env.VACANCY_BATCH_UPLOAD_OUTPUTS).toContain(
           `steps.${stem}${batch}-retry.outputs || steps.${stem}${batch}.outputs`,
         );
+        const retry = namedStep(steps, `Retry Upload shard batch ${batch} dist for post-deploy validation`)!;
+        const localeSegment = tag === 'it' ? 'it-${{ github.run_id }}' : '${{ matrix.locale }}-${{ github.run_id }}';
+        expect(retry.with.name).toBe(`shard-batch-${batch}-dist-${localeSegment}-retry-\${{ github.run_attempt }}`);
+        expect(retry.with.overwrite).toBeUndefined();
+        expect(Number(retry.with['retention-days'])).toBeGreaterThanOrEqual(8);
       }
       expect(sender.if).toContain("steps.vacancy-final-projection.outputs.has_projection == 'true'");
       expect(sender.with.name).toMatch(/^job-canon-vacancy-final-/);
@@ -344,6 +349,12 @@ describe('deploy IT build-to-publish handoff', () => {
       expect(upload?.with?.name).toBe(`shard-batch-${batch}-dist-it-\${{ github.run_id }}`);
       expect(Number(upload?.with?.['retention-days'])).toBeGreaterThanOrEqual(8);
     }
+    const sectionFinalizer = namedStep(finalizeSteps, 'Finalize IT section content manifests')!;
+    expect(sectionFinalizer.env.SECTION_BATCH_NAMES).toContain('github.run_attempt');
+    expect(sectionFinalizer.run).toContain('--artifact-names "$RUNNER_TEMP/it-section-batch-names.json"');
+    const pageBinder = namedStep(finalizeSteps, 'Bind sitemap page manifest to publisher artifact digests')!;
+    expect(pageBinder.env.SECTION_ARTIFACT_NAMES_JSON).toContain('github.run_attempt');
+    expect(pageBinder.run).toContain('--section-artifact-names "$RUNNER_TEMP/it-section-artifact-names.json"');
     expect(publish.jobs.deploy.needs).toContain('resolve-nonit-publish');
     expect(deployText).not.toMatch(/cancel-in-progress:\s*true/);
   });

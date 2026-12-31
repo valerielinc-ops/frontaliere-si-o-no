@@ -18,6 +18,14 @@ function wantsSection(target, prefix) {
   return target.replace(/[^/]+\/$/, '') === '/' + prefix + '/';
 }
 
+export function isNativeBatchArtifactName(name, batch, locale, runId) {
+  const canonical = `shard-batch-${batch}-dist-${locale}-${runId}`;
+  if (name === canonical) return true;
+  const retryPrefix = `${canonical}-retry-`;
+  return typeof name === 'string' && name.startsWith(retryPrefix)
+    && /^[1-9][0-9]*$/.test(name.slice(retryPrefix.length));
+}
+
 /** Called after the stock finalizer from its exact JSON bytes and native successful step outputs. */
 export function projectFinalNativeVacancyManifest({
   finalBytes, finalManifest, publisher, planSha256, planBytes, scopeBytes, rawOriginalBySection, nativeBatches,
@@ -65,10 +73,11 @@ export function projectFinalNativeVacancyManifest({
     requireThat(matches.length === 1, 'Selected section absent or duplicated in final stock manifest');
     const [shard] = matches;
     const { artifactName, artifactDigest, artifactBatch, ...original } = shard;
-    const name = 'shard-batch-' + artifactBatch + '-dist-' + locale + '-' + plan.publisherRunId;
     requireThat(Number.isInteger(artifactBatch) && artifactBatch >= 1 && artifactBatch <= 6
-      && artifactName === name && typeof artifactDigest === 'string' && sha.test(artifactDigest),
+      && isNativeBatchArtifactName(artifactName, artifactBatch, locale, plan.publisherRunId)
+      && typeof artifactDigest === 'string' && sha.test(artifactDigest),
     'Selected section has no exact native validation batch');
+    const name = artifactName;
     const artifactRefs = finalManifest.artifactRefs.filter(ref => ref.name === name);
     const native = nativeBatches.get(artifactBatch);
     requireThat(artifactRefs.length === 1 && artifactRefs[0].digest === artifactDigest

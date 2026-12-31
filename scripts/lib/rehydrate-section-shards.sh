@@ -116,8 +116,15 @@ ensure_batch_downloaded() {
       # would only fail later, on the zip, as a 410 (#7392).
       id=""
       if [ -n "$repo" ]; then
-        id="$(timeout 30 gh api "repos/$repo/actions/runs/$artifact_run_id/artifacts?name=$name&per_page=100" \
-                --jq '[.artifacts[] | select(.expired == false)] | sort_by(.created_at) | reverse | .[0].id // empty' 2>/dev/null)"
+        id="$(timeout 30 gh api "repos/$repo/actions/runs/$artifact_run_id/artifacts?per_page=100" 2>/dev/null \
+              | jq -r --arg name "$name" '
+                  [.artifacts[] | select(.expired == false and (
+                    .name == $name or (
+                      (.name | startswith($name + "-retry-")) and
+                      ((.name | ltrimstr($name + "-retry-")) | test("^[1-9][0-9]*$"))
+                    )
+                  ))] | sort_by(.created_at) | reverse | .[0].id // empty
+                ' 2>/dev/null)"
       fi
       # The listing goes through a variable, not `unzip -Z1 | grep -q`: under
       # pipefail an early-exiting grep can SIGPIPE the lister and fail a good

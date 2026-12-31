@@ -95,6 +95,9 @@ jobs:
               continue
             fi
             has_name() { printf '%s\n' "$1" | grep -Fxq -- "$2"; }
+            has_batch_name() {
+              printf '%s\n' "$1" | grep -Exq -- "shard-batch-$2-dist-$3-$4(-retry-[1-9][0-9]*)?"
+            }
 
             # During the split rollout the publisher owns Pages and the
             # non-IT tails, while the source run still owns the IT sitemap,
@@ -113,7 +116,7 @@ jobs:
               has_name "$publisher_names" "locale-dist-$locale-$publisher_id" || publisher_complete=false
               has_name "$publisher_names" "section-page-manifest-$locale-$publisher_id" || publisher_complete=false
               for batch in 1 2 3 4 5 6; do
-                has_name "$publisher_names" "shard-batch-$batch-dist-$locale-$publisher_id" || publisher_complete=false
+                has_batch_name "$publisher_names" "$batch" "$locale" "$publisher_id" || publisher_complete=false
               done
             done
             source_it_complete=true
@@ -122,7 +125,7 @@ jobs:
               has_name "$source_names" "$name" || source_it_complete=false
             done
             for batch in 1 2 3 4 5 6; do
-              has_name "$source_names" "shard-batch-$batch-dist-it-$source_id" || source_it_complete=false
+              has_batch_name "$source_names" "$batch" it "$source_id" || source_it_complete=false
             done
             publisher_it_complete=true
             for name in "sitemaps-$publisher_id" \
@@ -130,7 +133,7 @@ jobs:
               has_name "$publisher_names" "$name" || publisher_it_complete=false
             done
             for batch in 1 2 3 4 5 6; do
-              has_name "$publisher_names" "shard-batch-$batch-dist-it-$publisher_id" || publisher_it_complete=false
+              has_batch_name "$publisher_names" "$batch" it "$publisher_id" || publisher_it_complete=false
             done
             if [ "$source_complete" != true ] || [ "$publisher_complete" != true ]; then
               continue

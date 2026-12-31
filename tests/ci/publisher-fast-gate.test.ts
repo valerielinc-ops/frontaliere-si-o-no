@@ -1139,6 +1139,40 @@ describe('publisher fast provenance gate', () => {
     })).toThrow('missing uploaded artifact digest');
   });
 
+  it('binds the exact retry artifact name into section and page manifests', () => {
+    const retryName = `shard-batch-5-dist-it-${SOURCE_RUN_ID}-retry-3`;
+    const manifest = {
+      kind: 'publisher-shard-content', locale: 'it', sourceRunId: SOURCE_RUN_ID,
+      sourceSha: SOURCE_SHA, artifactRunId: SOURCE_RUN_ID, section: 'ticino',
+      sourcePathLayout: 'ticino-hash-v1', population: 1, pages: [{ path: 'index.html' }],
+    };
+    const digest = 'b'.repeat(64);
+    const bound = finalizeSectionManifestSet({
+      manifests: [manifest], locale: 'it', sourceRunId: SOURCE_RUN_ID, sourceSha: SOURCE_SHA,
+      artifactRunId: SOURCE_RUN_ID, artifactDigests: { '5': digest }, artifactNames: { '5': retryName },
+      requiredSections: ['ticino'],
+    });
+    expect(bound.shards[0]).toMatchObject({ artifactName: retryName, artifactDigest: digest });
+    expect(bound.artifactRefs).toContainEqual(expect.objectContaining({ name: retryName, digest }));
+
+    const pageManifest = bindPageManifest({
+      manifest: {
+        kind: 'publisher-page-manifest', version: 2, locale: 'it', sourceRunId: SOURCE_RUN_ID,
+        sourceSha: SOURCE_SHA, entries: [{ section: 'ticino', url: 'https://frontaliereticino.ch/cerca-lavoro-ticino/' }],
+      },
+      sourceRunId: SOURCE_RUN_ID, sourceSha: SOURCE_SHA, artifactRunId: SOURCE_RUN_ID,
+      baseArtifactName: 'github-pages', baseArtifactDigest: 'a'.repeat(64),
+      sectionArtifactDigests: { '5': digest }, sectionArtifactNames: { '5': retryName }, requiredSections: ['ticino'],
+    });
+    expect(pageManifest.entries[0]).toMatchObject({ artifactName: retryName, artifactDigest: digest });
+    expect(pageManifest.artifactRefs).toContainEqual(expect.objectContaining({ name: retryName, digest }));
+    expect(() => finalizeSectionManifestSet({
+      manifests: [manifest], locale: 'it', sourceRunId: SOURCE_RUN_ID, sourceSha: SOURCE_SHA,
+      artifactRunId: SOURCE_RUN_ID, artifactDigests: { '5': digest },
+      artifactNames: { '5': `shard-batch-5-dist-it-${SOURCE_RUN_ID}-retry-other` }, requiredSections: ['ticino'],
+    })).toThrow('invalid uploaded artifact name');
+  });
+
   it('requires the Zurich hash layout in section receipts', () => {
     const root = tempRoot();
     const pageRoot = path.join(root, 'de', 'jobs-in-zurich');

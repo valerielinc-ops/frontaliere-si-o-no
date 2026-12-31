@@ -4,6 +4,7 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import { admitNativeVacancyInputs } from '../lib/job-canon-vacancy-native-inputs.mjs';
+import { isNativeBatchArtifactName } from '../lib/job-canon-vacancy-final-projection.mjs';
 import { parseJsonNoDuplicates } from '../lib/json-no-duplicates.mjs';
 
 const execute = promisify(execFile);
@@ -182,8 +183,9 @@ async function main(env) {
           && row.sourcePathLayout === custody.receipt.layout && Array.isArray(row.pages)
           && JSON.stringify(row.pages.map(key).sort()) === JSON.stringify(witness.evidence.map(key).sort()),
         'Final native vacancy section disagrees with selected Git/TAR evidence');
-        const batchName = `shard-batch-${row.artifactBatch}-dist-${locale}-${publisher.publisherRunId}`;
-        requireThat(row.batchArtifactName === batchName, 'Wrong final native vacancy batch name');
+        requireThat(isNativeBatchArtifactName(row.batchArtifactName, row.artifactBatch, locale, publisher.publisherRunId),
+          'Wrong final native vacancy batch name');
+        const batchName = row.batchArtifactName;
         const batch = findArtifact(batchName, false);
         const batchUpload = `Upload shard batch ${row.artifactBatch} dist for post-deploy validation`;
         stepUploadTime(job, batch, batchUpload);

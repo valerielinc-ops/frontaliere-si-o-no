@@ -5,11 +5,20 @@ import path from 'node:path';
 import { expect, it } from 'vitest';
 import { jobCanonV2ShardKey } from '../infra/cloudflare-worker/locale-router.js';
 import { prepareJobCanonVacancyPlan } from '../scripts/ci/prepare-job-canon-vacancy-plan.mjs';
+import { isNativeBatchArtifactName } from '../scripts/lib/job-canon-vacancy-final-projection.mjs';
 import { admitNativeVacancyInputs } from '../scripts/lib/job-canon-vacancy-native-inputs.mjs';
 import { writeVacancySourceScope } from '../scripts/lib/job-canon-vacancy-source-scope.mjs';
 
 const hash = (value: Uint8Array) => createHash('sha256').update(value).digest('hex');
 const json = (value: unknown) => Buffer.from(JSON.stringify(value));
+
+it('accepts only canonical or exact run-attempt retry shard batch names', () => {
+  expect(isNativeBatchArtifactName('shard-batch-2-dist-fr-202-retry-3', 2, 'fr', '202')).toBe(true);
+  expect(isNativeBatchArtifactName('shard-batch-2-dist-fr-202', 2, 'fr', '202')).toBe(true);
+  expect(isNativeBatchArtifactName('shard-batch-2-dist-fr-202-retry-0', 2, 'fr', '202')).toBe(false);
+  expect(isNativeBatchArtifactName('shard-batch-3-dist-fr-202-retry-3', 2, 'fr', '202')).toBe(false);
+  expect(isNativeBatchArtifactName('shard-batch-2-dist-it-202-retry-3', 2, 'fr', '202')).toBe(false);
+});
 
 it('carries only exact producer rows through the source plan and complete late native input', async () => {
   const scratch = mkdtempSync(path.join(tmpdir(), 'native-vacancy-inputs-'));

@@ -153,7 +153,7 @@ describe('rehydrate-section-shards.sh — structural invariants (issue #4881 def
     // The old 180-second attempt budget is split, not grown — 30 s to resolve
     // plus 150 s to download — so the losers' 390-second wait still covers
     // both attempts and the backoff.
-    const resolveIdx = script.indexOf('gh api "repos/$repo/actions/runs/$artifact_run_id/artifacts?name=$name&per_page=100"');
+    const resolveIdx = script.indexOf('gh api "repos/$repo/actions/runs/$artifact_run_id/artifacts?per_page=100"');
     const downloadIdx = script.indexOf('"repos/$repo/actions/artifacts/$id/zip"');
     const cloneIdx = script.indexOf('git clone --depth 1 --single-branch --branch main');
     expect(resolveIdx).toBeGreaterThan(-1);
@@ -166,6 +166,7 @@ describe('rehydrate-section-shards.sh — structural invariants (issue #4881 def
     expect(script.slice(cloneIdx - 30, cloneIdx)).toContain('timeout 300');
     // #7392: an expired artifact stays listed and would only fail on the zip.
     expect(script).toContain('select(.expired == false)');
+    expect(script).toContain('startsWith($name + "-retry-")');
     const liveCode = script.split('\n').filter((line) => !/^\s*#/.test(line)).join('\n');
     expect(liveCode).not.toContain('gh run download');
     expect(script).toMatch(/batch_download_ok=1[\s\S]*for attempt in 1 2; do/);
@@ -346,6 +347,7 @@ describe('rehydrate-section-shards.sh — batch artifacts are streamed from thei
     corrupt: string[] = [],
     artifactRunId = '42',
     prepareArtifacts = true,
+    retryBatches: number[] = [],
   ): Fixture {
     const root = mkdtempSync(join(tmpdir(), 'rehydrate-zip-'));
     const lib = join(root, 'scripts', 'lib');
@@ -399,13 +401,19 @@ describe('rehydrate-section-shards.sh — batch artifacts are streamed from thei
           buf[at] ^= 0x20;
           writeFileSync(zip, buf);
         }
-        ids[`shard-batch-${batch}-dist-it-${artifactRunId}`] = id;
+        const name = `shard-batch-${batch}-dist-it-${artifactRunId}`;
+        ids[retryBatches.includes(batch) ? `${name}-retry-3` : name] = id;
       }
     }
 
     const bin = join(root, 'bin');
     mkdirSync(bin, { recursive: true });
     const ghLog = join(root, 'gh.log');
+    writeFileSync(join(root, 'artifacts.json'), JSON.stringify({
+      artifacts: Object.entries(ids).map(([name, id], index) => ({
+        id: Number(id), name, expired: false, created_at: `2026-12-31T00:00:${String(index).padStart(2, '0')}Z`,
+      })),
+    }));
     // Fake gh: logs every call plus which batch zips exist at that moment,
     // answers the artifact listing with the fixture id and the zip endpoint
     // with the fixture bytes. Anything else (e.g. `run download`) fails.
@@ -414,10 +422,7 @@ describe('rehydrate-section-shards.sh — batch artifacts are streamed from thei
       'present=$(cd "$RUNNER_TEMP" 2>/dev/null && ls -d shard-batch-*-dist-*/batch.zip 2>/dev/null | tr "\\n" " ")',
       'echo "CALL $* || zips: $present" >> "$GH_LOG"',
       'case "$*" in',
-      '  *"/artifacts?name="*)',
-      '    name=$(sed -E "s/.*artifacts[?]name=([^&]+)&.*/\\1/" <<< "$*")',
-      `    case "$name" in ${Object.entries(ids).map(([n, id]) => `${n}) echo ${id} ;;`).join(' ')} *) : ;; esac`,
-      '    exit 0 ;;',
+      '  *"/artifacts?per_page=100"*) cat ' + JSON.stringify(join(root, 'artifacts.json')) + '; exit 0 ;;',
       '  *"/actions/artifacts/"*"/zip"*)',
       '    id=$(sed -E "s#.*/actions/artifacts/([0-9]+)/zip.*#\\1#" <<< "$*")',
       `    exec cat ${JSON.stringify(zips)}/"$id".zip ;;`,
@@ -523,8 +528,20 @@ describe('rehydrate-section-shards.sh — batch artifacts are streamed from thei
     try {
       const { status, output } = run(fx, ['s1'], '84');
       expect(status, output).toBe(0);
-      expect(readFileSync(fx.ghLog, 'utf8')).toContain('artifacts?name=shard-batch-1-dist-it-84');
-      expect(readFileSync(fx.ghLog, 'utf8')).not.toContain('artifacts?name=shard-batch-1-dist-it-42');
+      expect(readFileSync(fx.ghLog, 'utf8')).toContain('runs/84/artifacts?per_page=100');
+      expect(readFileSync(fx.ghLog, 'utf8')).not.toContain('runs/42/artifacts?per_page=100');
+    } finally {
+      rmSync(fx.root, { recursive: true, force: true });
+    }
+  });
+
+  it('rehydrates a batch uploaded under the retry-scoped artifact name', () => {
+    const fx = buildFixture({ s1: 1 }, [], [], '84', true, [1]);
+    try {
+      const { status, output } = run(fx, ['s1'], '84');
+      expect(status, output).toBe(0);
+      expect(output).toMatch(/rehydrated s1 it from tar artifact:\s+2 files \(tar listed 2\)/);
+      expect(readFileSync(fx.ghLog, 'utf8')).toContain('/actions/artifacts/1001/zip');
     } finally {
       rmSync(fx.root, { recursive: true, force: true });
     }
@@ -564,9 +581,9 @@ describe('rehydrate-section-shards.sh — batch artifacts are streamed from thei
       // s2 started after s1 had released batch 1 — and still found the zip.
       // When s5 resolves batch 3, batch 1 (read by both) and batch 2 (whose
       // last reader skipped) are already gone: released, not just swept.
-      const batch3Resolve = calls.find((c) => c.includes('artifacts?name=shard-batch-3-dist-it-42'));
-      expect(batch3Resolve, calls.join('\n')).toBeDefined();
-      expect(batch3Resolve).toMatch(/zips: *$/);
+      const batchLookups = calls.filter((c) => c.includes('runs/42/artifacts?per_page=100'));
+      expect(batchLookups).toHaveLength(3);
+      expect(batchLookups.at(-1)).toMatch(/zips: *$/);
 
       // Nothing tar-shaped ever hit the disk, and nothing is left behind.
       expect(listFiles(fx.runnerTemp).filter((f) => f.endsWith('.tar'))).toEqual([]);
@@ -590,9 +607,9 @@ describe('rehydrate-section-shards.sh — batch artifacts are streamed from thei
       expect(output).toMatch(/rehydrated s3 it from tar artifact:\s+2 files \(tar listed 2\)/);
 
       const calls = readFileSync(fx.ghLog, 'utf8').trim().split('\n');
-      const batch2Resolve = calls.find((c) => c.includes('artifacts?name=shard-batch-2-dist-it-42'));
-      expect(batch2Resolve, calls.join('\n')).toBeDefined();
-      expect(batch2Resolve).toMatch(/zips: *$/);
+      const batchLookups = calls.filter((c) => c.includes('runs/42/artifacts?per_page=100'));
+      expect(batchLookups).toHaveLength(2);
+      expect(batchLookups.at(-1)).toMatch(/zips: *$/);
       expect(listFiles(fx.runnerTemp).filter((f) => /shard-batch-/.test(f))).toEqual([]);
     } finally {
       rmSync(fx.root, { recursive: true, force: true });

@@ -13,6 +13,7 @@ const SCRIPT = resolve('scripts/ci/resolve-replay-shard-runs.sh');
 const LOCAL_REVALIDATE = readFileSync(resolve('scripts/ci/revalidate-dist-locally.sh'), 'utf8');
 const SECTION_REHYDRATE = readFileSync(resolve('scripts/lib/rehydrate-section-shards.sh'), 'utf8');
 const REHYDRATE_PROVENANCE = readFileSync(resolve('scripts/lib/rehydrate-provenance.sh'), 'utf8');
+const FULL_PUBLISHED_AUDIT = readFileSync(resolve('.github/workflows/audit-published-dist-full.yml'), 'utf8');
 const roots: string[] = [];
 afterEach(() => { while (roots.length) rmSync(roots.pop()!, { recursive: true, force: true }); });
 
@@ -61,6 +62,7 @@ const itArtifacts = (rid: string) => [
   `section-page-manifest-it-${rid}`,
   ...Array.from({ length: 6 }, (_, index) => `shard-batch-${index + 1}-dist-it-${rid}`),
 ];
+const retriedItArtifacts = (rid: string) => itArtifacts(rid).map((name) => name.startsWith('shard-batch-') ? `${name}-retry-3` : name);
 
 describe('resolve-replay-shard-runs.sh', () => {
   it('picks the publish run that HOLDS the artifacts, whatever its conclusion', () => {
@@ -79,6 +81,15 @@ describe('resolve-replay-shard-runs.sh', () => {
       'SHARD_ARTIFACT_RUN_ID_DE=200',
       'SHARD_ARTIFACT_RUN_ID_FR=200',
     ]);
+  });
+
+  it('recognizes a successful retry upload under its attempt-scoped artifact name', () => {
+    const r = run({
+      runs: [{ id: '200', title: 'Publish Pages build 100 @ abc' }],
+      artifacts: { 100: build, 200: [...retriedItArtifacts('200'), ...locales('200')] },
+    });
+    expect(r.status, r.out).toBe(0);
+    expect(r.env).toContain('SHARD_ARTIFACT_RUN_ID_IT=200');
   });
 
   it('refuses an incoherent replay when the build artifacts expired', () => {
@@ -111,6 +122,13 @@ describe('local dist revalidation artifact handoff', () => {
     expect(LOCAL_REVALIDATE).toContain('gh run download "$IT_ARTIFACT_RUN_ID"');
     expect(LOCAL_REVALIDATE).toContain('export SHARD_ARTIFACT_RUN_ID_IT SHARD_ARTIFACT_RUN_ID_EN SHARD_ARTIFACT_RUN_ID_DE SHARD_ARTIFACT_RUN_ID_FR');
     expect(LOCAL_REVALIDATE).not.toMatch(/gh run download "\$RUN_ID"[^\n]*--name github-pages/);
+  });
+
+  it('accepts only canonical or attempt-scoped retry shard batches in every replay selector', () => {
+    expect(SCRIPT).toContain('(-retry-[1-9][0-9]*)?');
+    expect(LOCAL_REVALIDATE).toContain('grep -Exq "shard-batch-$batch-dist-$loc-$rid(-retry-[1-9][0-9]*)?"');
+    expect(FULL_PUBLISHED_AUDIT).toContain('has_batch_name "$publisher_names" "$batch" "$locale" "$publisher_id"');
+    expect(FULL_PUBLISHED_AUDIT).toContain('(-retry-[1-9][0-9]*)?');
   });
 
   it('uses the selected publisher run for IT section batches while retaining source-run fallback', () => {
