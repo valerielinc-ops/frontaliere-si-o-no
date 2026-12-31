@@ -23940,12 +23940,12 @@
     "canton": "FR"
   },
   "FR::de::case-manager-elsa-group-estavayer-le-lac": {
-    "winnerJobIdentifier": "company-hd4vff",
-    "winnerCanonical": "case-manager-elsa-group-estavayer-le-lac-hd4vff",
+    "winnerJobIdentifier": "company-2quc9x",
+    "winnerCanonical": "fallmanager-elsa-group-estavayer-le-lac",
     "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
-    "score": 0.875,
-    "candidatesCount": 2,
+    "score": 0.625,
+    "candidatesCount": 1,
     "canton": "FR"
   },
   "FR::de::chauffeur-poids-lourd-grue-a-100-f-h-d-bms-building-ch": {
@@ -24687,12 +24687,12 @@
     "canton": "FR"
   },
   "FR::it::case-manager-elsa-group-estavayer-le-lac": {
-    "winnerJobIdentifier": "company-hd4vff",
-    "winnerCanonical": "case-manager-elsa-group-estavayer-le-lac-hd4vff",
+    "winnerJobIdentifier": "company-2quc9x",
+    "winnerCanonical": "gestione-dei-casi-elsa-group-estavayer-le-lac",
     "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
-    "score": 0.875,
-    "candidatesCount": 2,
+    "score": 0.5,
+    "candidatesCount": 1,
     "canton": "FR"
   },
   "FR::it::chauffeur-poids-lourd-grue-a-100-f-h-d-bms-building-ch": {
@@ -32696,6 +32696,15 @@
     "candidatesCount": 2,
     "canton": "LU"
   },
+  "LU::en::mitarbeiter-in-wascherei-swiss-armed-forces-vtg-sursee-kbhlas": {
+    "winnerJobIdentifier": "company-kbhlas",
+    "winnerCanonical": "laundry-worker-swiss-armed-forces-vtg-sursee",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.4545,
+    "candidatesCount": 2,
+    "canton": "LU"
+  },
   "LU::en::mitarbeiter-m-w-d-produktion-wikon-chrampfcheibe-ch-2-ch": {
     "winnerJobIdentifier": "chrampfcheibe-ch-2-88ef0767269e",
     "winnerCanonical": "employee-m-f-d-production-chrampfcheibe-dommen-nadig-ag-wikon",
@@ -34781,6 +34790,15 @@
     "decidedAt": "2026-12-03T00:00:00.000Z",
     "lastSeenAt": "2026-12-15T00:00:00.000Z",
     "score": 0.5556,
+    "candidatesCount": 2,
+    "canton": "LU"
+  },
+  "LU::fr::mitarbeiter-in-wascherei-swiss-armed-forces-vtg-sursee-kbhlas": {
+    "winnerJobIdentifier": "company-kbhlas",
+    "winnerCanonical": "employe-e-de-blanchisserie-swiss-armed-forces-vtg-sursee",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.3846,
     "candidatesCount": 2,
     "canton": "LU"
   },
@@ -42092,6 +42110,15 @@
     "candidatesCount": 1,
     "canton": "SG"
   },
+  "SG::de::polymechaniker-in-cnc-fertigung-fur-einzelteile-und-prototypen-sta-personal-ag-wil-sg": {
+    "winnerJobIdentifier": "sta-cfe022e8fa38",
+    "winnerCanonical": "polymechaniker-in-cnc-fertigung-fur-einzelteile-und-prototypen-wil-sg-st-gallen-sta-ch",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.6875,
+    "candidatesCount": 2,
+    "canton": "SG"
+  },
   "SG::de::polymechaniker-in-cnc-fertigung-mit-heidenhain-und-fanuc-steuerung-wil-sg-st-gallen": {
     "winnerJobIdentifier": "stellenpartner-4ccffd5144b1",
     "winnerCanonical": "polymechaniker-in-cnc-fertigung-mit-heidenhain-und-fanuc-steuerung-stellenpartner-ag-wil-sg",
@@ -46284,6 +46311,15 @@
     "lastSeenAt": "2026-12-06T00:00:00.000Z",
     "score": 0.3,
     "candidatesCount": 1,
+    "canton": "SG"
+  },
+  "SG::it::polymechaniker-in-cnc-fertigung-per-einzelteile-e-prototypen-sta-personal-ag-wil-sg": {
+    "winnerJobIdentifier": "sta-cfe022e8fa38",
+    "winnerCanonical": "polimeccanico-a-lavorazione-cnc-di-pezzi-singoli-e-prototipi-sta-personal-ag-wil-sg",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.35,
+    "candidatesCount": 2,
     "canton": "SG"
   },
   "SG::it::polymechaniker-in-fur-rohrbearbeitung-mit-cnc-rohrbiegemaschinen-wil-sg-st-gallen": {
@@ -60218,6 +60254,15 @@
     "candidatesCount": 2,
     "canton": "VD"
   },
+  "VD::de::manor-patissier-ere-manora-80-vevey": {
+    "winnerJobIdentifier": "manor-c7da35cf2a80",
+    "winnerCanonical": "geback-ohr-manora-80-manor-ag-vevey",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.4444,
+    "candidatesCount": 2,
+    "canton": "VD"
+  },
   "VD::de::optometria-swiss-medical-network-lausanne": {
     "winnerJobIdentifier": "company-6a0qf7",
     "winnerCanonical": "optometriker-swiss-medical-network-lausanne",
@@ -60701,6 +60746,15 @@
     "decidedAt": "2026-12-27T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
     "score": 0.8333,
+    "candidatesCount": 2,
+    "canton": "VD"
+  },
+  "VD::en::manor-patissier-ere-manora-80-vevey": {
+    "winnerJobIdentifier": "manor-c7da35cf2a80",
+    "winnerCanonical": "pastry-ear-manora-80-manor-ag-vevey",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.4444,
     "candidatesCount": 2,
     "canton": "VD"
   },
@@ -65465,6 +65519,15 @@
     "candidatesCount": 2,
     "canton": "ZH"
   },
+  "ZH::de::automatiker-in-fur-robotikprojekte-sta-personal-ag-bulach": {
+    "winnerJobIdentifier": "sta-622b9a63de85",
+    "winnerCanonical": "automatiker-in-fur-robotikprojekte-bulach-zurich-sta-ch",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.6,
+    "candidatesCount": 2,
+    "canton": "ZH"
+  },
   "ZH::de::backer-in-konditor-in-coop-winterthur": {
     "winnerJobIdentifier": "company-p56noc",
     "winnerCanonical": "backer-in-konditor-in-coop-genossenschaft-winterthur",
@@ -68927,6 +68990,15 @@
     "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
     "score": 0.2,
+    "candidatesCount": 2,
+    "canton": "ZH"
+  },
+  "ZH::en::automatiker-in-fur-robotikprojekte-sta-personal-ag-bulach": {
+    "winnerJobIdentifier": "sta-622b9a63de85",
+    "winnerCanonical": "automation-technician-for-robotics-projects-sta-personal-ag-bulach",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.3077,
     "candidatesCount": 2,
     "canton": "ZH"
   },
@@ -73445,6 +73517,15 @@
     "decidedAt": "2026-12-31T00:00:00.000Z",
     "lastSeenAt": "2026-12-31T00:00:00.000Z",
     "score": 0.1875,
+    "candidatesCount": 2,
+    "canton": "ZH"
+  },
+  "ZH::fr::automatiker-in-fur-robotikprojekte-sta-personal-ag-bulach": {
+    "winnerJobIdentifier": "sta-622b9a63de85",
+    "winnerCanonical": "automaticien-ne-pour-projets-de-robotique-sta-personal-ag-bulach",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.2857,
     "candidatesCount": 2,
     "canton": "ZH"
   },
@@ -78378,6 +78459,15 @@
     "lastSeenAt": "2026-12-17T00:00:00.000Z",
     "score": 0.087,
     "candidatesCount": 1,
+    "canton": "ZH"
+  },
+  "ZH::it::automatiker-in-per-robotikprojekte-sta-personal-ag-bulach": {
+    "winnerJobIdentifier": "sta-622b9a63de85",
+    "winnerCanonical": "tecnico-a-di-automazione-per-progetti-di-robotica-sta-personal-ag-bulach",
+    "decidedAt": "2026-12-31T00:00:00.000Z",
+    "lastSeenAt": "2026-12-31T00:00:00.000Z",
+    "score": 0.3571,
+    "candidatesCount": 2,
     "canton": "ZH"
   },
   "ZH::it::automobil-mechatroniker-in-confederazione-hinwil": {
