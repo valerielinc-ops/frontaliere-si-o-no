@@ -1154,7 +1154,63 @@
     "expiredAt": "2026-12-03T21:42:13.842Z",
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
-    "sourceIdentity": "url:https://jobs.postfinance.ch/job/accountmanagerin-firmenkunden/75258-de_de"
+    "sourceIdentity": "url:https://jobs.postfinance.ch/job/accountmanagerin-firmenkunden/75258-de_de",
+    "previousSlugsByLocale": {
+      "it": [
+        "account-manager-per-clienti-aziendali-postfinance-zurich-oerlikon"
+      ],
+      "en": [
+        "corporate-account-manager-postfinance-zurich-oerlikon",
+        "accountmanager-in-firmenkunden-postfinance"
+      ],
+      "de": [
+        "accountmanager-in-firmenkunden-postfinance-zurich-oerlikon"
+      ],
+      "fr": [
+        "gestionnaire-de-comptes-clients-entreprises-postfinance-zurich-oerlikon",
+        "accountmanager-in-firmenkunden-postfinance"
+      ]
+    },
+    "previousSlugCantonByLocale": {
+      "en": {
+        "corporate-account-manager-postfinance-zurich-oerlikon": "ZH",
+        "accountmanager-in-firmenkunden-postfinance": "ZH"
+      },
+      "de": {
+        "accountmanager-in-firmenkunden-postfinance-zurich-oerlikon": "ZH"
+      },
+      "fr": {
+        "gestionnaire-de-comptes-clients-entreprises-postfinance-zurich-oerlikon": "ZH",
+        "accountmanager-in-firmenkunden-postfinance": "ZH"
+      }
+    },
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "account-manager-per-clienti-aziendali-postfinance-zurich-oerlikon",
+        "path": "/cerca-lavoro-ticino/account-manager-per-clienti-aziendali-postfinance-zurich-oerlikon",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "account-manager-per-clienti-aziendali-postfinance-zurich-oerlikon",
+        "path": "/en/find-jobs-zurich/account-manager-per-clienti-aziendali-postfinance-zurich-oerlikon",
+        "canton": "ZH"
+      },
+      {
+        "locale": "de",
+        "slug": "account-manager-per-clienti-aziendali-postfinance-zurich-oerlikon",
+        "path": "/de/jobs-in-zurich/account-manager-per-clienti-aziendali-postfinance-zurich-oerlikon",
+        "canton": "ZH"
+      },
+      {
+        "locale": "fr",
+        "slug": "account-manager-per-clienti-aziendali-postfinance-zurich-oerlikon",
+        "path": "/fr/trouver-emploi-zurich/account-manager-per-clienti-aziendali-postfinance-zurich-oerlikon",
+        "canton": "ZH"
+      }
+    ],
+    "id": "postfinance-057b318c04d5"
   },
   {
     "slug": "data-engineer-analytics-plattform-postfinance",

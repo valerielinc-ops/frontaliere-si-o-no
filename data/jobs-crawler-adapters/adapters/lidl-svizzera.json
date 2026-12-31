@@ -246,13 +246,11 @@
     "https://team.lidl.ch/fr/jobs/job-etudiant-etudiante-vente-h-f-d-20-matran-780165",
     "https://team.lidl.ch/fr/jobs/vendeur-polyvalent-vendeuse-polyvalente-h-f-d-40-conthey-748464",
     "https://team.lidl.ch/fr/jobs/vendeur-polyvalent-vendeuse-polyvalente-h-f-d-40-fribourg-696136",
-    "https://team.lidl.ch/fr/jobs/vendeur-polyvalent-vendeuse-polyvalente-h-f-d-40-geneve-783412",
     "https://team.lidl.ch/fr/jobs/vendeur-polyvalent-vendeuse-polyvalente-h-f-d-40-matran-696138",
     "https://team.lidl.ch/fr/jobs/vendeur-vendeuse-h-f-d-20-40-bevaix-757426",
     "https://team.lidl.ch/fr/jobs/vendeur-vendeuse-h-f-d-40-bulle-768283",
     "https://team.lidl.ch/fr/jobs/vendeur-vendeuse-h-f-d-40-courgevaux-764812",
     "https://team.lidl.ch/fr/jobs/vendeur-vendeuse-h-f-d-40-fribourg-768484",
-    "https://team.lidl.ch/fr/jobs/vendeur-vendeuse-h-f-d-40-geneve-781827",
     "https://team.lidl.ch/fr/jobs/vendeur-vendeuse-h-f-d-40-givisiez-768482",
     "https://team.lidl.ch/fr/jobs/vendeur-vendeuse-h-f-d-40-lausanne-784182",
     "https://team.lidl.ch/fr/jobs/vendeur-vendeuse-h-f-d-40-marly-768478",
@@ -264,7 +262,7 @@
     "https://team.lidl.ch/it/jobs/apprendistato-nel-commercio-al-dettaglio-cfp-o-afc-riazzino-738062"
   ],
   "notes": "Dedicated Lidl crawler seeds from team.lidl.ch LiCa search API (/it/api/v1/search), drained through count-bound language partitions whose totals equal the national CH-wide feed; per-job canton inferred from source-backed city/postal signals, with unresolved CH locations failing closed.",
-  "updatedAt": "2026-12-31T10:15:40.906Z",
+  "updatedAt": "2026-12-31T22:16:02.062Z",
   "seedMetaByUrl": {
     "https://team.lidl.ch/de/jobs/verkaeufer-verkaeuferin-m-w-d-40-60-1-sierre-707576": {
       "location": "Sierre",
@@ -2228,15 +2226,6 @@
       "companyDomain": "lidl.ch",
       "contract": "Full-time"
     },
-    "https://team.lidl.ch/fr/jobs/vendeur-vendeuse-h-f-d-40-geneve-781827": {
-      "location": "Genève",
-      "addressLocality": "Genève",
-      "canton": "GE",
-      "country": "CH",
-      "company": "Lidl Svizzera",
-      "companyDomain": "lidl.ch",
-      "contract": "Part-time"
-    },
     "https://team.lidl.ch/fr/jobs/apprentissage-commerce-de-detail-afp-ou-cfc-debut-2027-martigny-726014": {
       "location": "Martigny",
       "addressLocality": "Martigny",
@@ -2245,15 +2234,6 @@
       "company": "Lidl Svizzera",
       "companyDomain": "lidl.ch",
       "contract": "Full-time"
-    },
-    "https://team.lidl.ch/fr/jobs/vendeur-polyvalent-vendeuse-polyvalente-h-f-d-40-geneve-783412": {
-      "location": "Genève",
-      "addressLocality": "Genève",
-      "canton": "GE",
-      "country": "CH",
-      "company": "Lidl Svizzera",
-      "companyDomain": "lidl.ch",
-      "contract": "Part-time"
     },
     "https://team.lidl.ch/fr/jobs/vendeur-polyvalent-vendeuse-polyvalente-h-f-d-40-conthey-748464": {
       "location": "Conthey",

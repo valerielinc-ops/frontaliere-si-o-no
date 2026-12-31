@@ -21976,10 +21976,20 @@
     ],
     "previousSlugsByLocale": {
       "it": [
-        "impiegata-impiegato-in-logistica-cfc-fust-oberburen"
+        "impiegata-impiegato-in-logistica-cfc-fust-oberburen",
+        "logistiker-in-efz-fust-oberburen"
       ],
       "de": [
-        "logistiker-in-efz-fust-oberburen"
+        "logistiker-in-efz-fust-oberburen",
+        "impiegata-impiegato-in-logistica-cfc-fust-oberburen"
+      ],
+      "en": [
+        "logistician-efz-fust-oberburen",
+        "impiegata-impiegato-in-logistica-cfc-fust-oberburen"
+      ],
+      "fr": [
+        "logisticien-ne-cfc-fust-oberburen",
+        "impiegata-impiegato-in-logistica-cfc-fust-oberburen"
       ]
     },
     "canton": "SG",
@@ -21989,12 +21999,30 @@
         "logistiker-in-efz-fust-oberburen": "SG"
       },
       "de": {
-        "logistiker-in-efz-fust-oberburen": "SG"
+        "logistiker-in-efz-fust-oberburen": "SG",
+        "impiegata-impiegato-in-logistica-cfc-fust-oberburen": "SG"
+      },
+      "en": {
+        "logistician-efz-fust-oberburen": "SG",
+        "impiegata-impiegato-in-logistica-cfc-fust-oberburen": "SG"
+      },
+      "fr": {
+        "logisticien-ne-cfc-fust-oberburen": "SG",
+        "impiegata-impiegato-in-logistica-cfc-fust-oberburen": "SG"
       }
     },
     "previousSlugs": [
       "impiegata-impiegato-in-logistica-cfc-fust-oberburen"
-    ]
+    ],
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "impiegata-impiegato-in-logistica-cfc-fust-oberburen",
+        "path": "/cerca-lavoro-ticino/impiegata-impiegato-in-logistica-cfc-fust-oberburen",
+        "canton": "TI"
+      }
+    ],
+    "id": "company-kasdqb"
   },
   {
     "id": "company-f5o3kz",
