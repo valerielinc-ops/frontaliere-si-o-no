@@ -60,7 +60,7 @@ afterEach(() => rmSync(repo, { recursive: true, force: true }));
 
 describe('la base del confronto è l\'ultimo commit controllato davvero', () => {
   const baseline = (
-    runs: Array<{ id: number; conclusion: string | null; head_sha: string }>,
+    runs: Array<{ id: number; conclusion: string | null; head_sha: string; created_at?: string }>,
     steps: Record<number, Record<string, string>> = {},
     ancestors: string[] = runs.map((run) => run.head_sha),
   ) => resolveGuardBaseline({
@@ -78,6 +78,13 @@ describe('la base del confronto è l\'ultimo commit controllato davvero', () => 
       { id: 3, conclusion: null, head_sha: 'c3' },
       { id: 2, conclusion: 'success', head_sha: 'c2' },
     ]).before).toBe('c2');
+  });
+
+  it('sceglie la più recente per data, non per posizione nella risposta', () => {
+    expect(baseline([
+      { id: 1, conclusion: 'success', head_sha: 'vecchio', created_at: '2026-12-29T08:00:00Z' },
+      { id: 2, conclusion: 'success', head_sha: 'recente', created_at: '2026-12-31T08:00:00Z' },
+    ]).before).toBe('recente');
   });
 
   it('non parte da un commit che non precede quello da controllare', () => {

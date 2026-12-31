@@ -23,25 +23,30 @@
 import { execFileSync } from 'node:child_process';
 import { appendFileSync } from 'node:fs';
 import { isInvokedDirectly } from '../lib/is-invoked-directly.mjs';
+import { createdSinceQuery, newestFirst } from './lib/run-listing-window.mjs';
 
 export const GUARD_WORKFLOW = 'guard-data-integrity.yml';
 export const DETECT_STEP = 'Detect catastrophic truncation';
 export const RESTORE_STEP = 'Restore truncated files';
 export const MAX_UNRESTORED_RETRIES = 3;
+// Senza finestra GitHub restituisce a tratti un elenco fermo a mesi prima
+// (vedi lib/run-listing-window.mjs): la base sarebbe vecchissima, e la guardia
+// ripristinerebbe file cambiati di proposito da allora.
+const RUN_LISTING_WINDOW_DAYS = 3;
 
 /**
  * @param {{
  *   eventBefore: string, after: string, runId?: string|number,
- *   listRuns: () => Array<{id: number|string, conclusion: string|null, head_sha: string}>,
+ *   listRuns: () => Array<{id: number|string, conclusion: string|null, head_sha: string, created_at?: string}>,
  *   stepConclusions: (runId: number|string) => Record<string, string|null>,
  *   isAncestor: (sha: string, descendant: string) => boolean,
- * }} options `listRuns` restituisce le esecuzioni concluse su main, dalla più recente.
+ * }} options `listRuns` restituisce le esecuzioni concluse su main.
  */
 export function resolveGuardBaseline({ eventBefore, after, runId, listRuns, stepConclusions, isAncestor }) {
   const fallback = (why) => ({ before: eventBefore, source: `github.event.before (${why})` });
   try {
     const unrestored = [];
-    for (const run of listRuns()) {
+    for (const run of newestFirst(listRuns())) {
       if (String(run.id) === String(runId) || run.head_sha === after) continue;
       if (run.conclusion !== 'success' && run.conclusion !== 'failure') continue;
       // Una riesecuzione vecchia vede anche run di commit successivi al suo.
@@ -84,7 +89,7 @@ function main() {
     eventBefore,
     after,
     runId,
-    listRuns: () => ghJson(`repos/${repo}/actions/workflows/${GUARD_WORKFLOW}/runs?branch=main&status=completed&per_page=100`).workflow_runs ?? [],
+    listRuns: () => ghJson(`repos/${repo}/actions/workflows/${GUARD_WORKFLOW}/runs?branch=main&status=completed&${createdSinceQuery(RUN_LISTING_WINDOW_DAYS)}&per_page=100`).workflow_runs ?? [],
     stepConclusions: (id) => Object.fromEntries(
       (ghJson(`repos/${repo}/actions/runs/${id}/jobs?per_page=10`).jobs ?? [])
         .flatMap((job) => job.steps ?? [])
