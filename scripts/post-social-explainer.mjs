@@ -245,11 +245,11 @@ export function createDeps({ day, outRoot, env = process.env, log = console.log,
         mkdirSync(recordDir, { recursive: true });
         writeFileSync(supersededFile, `${JSON.stringify({ schemaVersion: 1, articles }, null, 2)}\n`);
       },
-      // ONE model closure: the writer and the meaning reviewer share the day's Codex reservation, and the run's
-      // call ceiling (MAX_MODEL_CALLS) counts both
+      // ONE model closure: the question on the article's currency, the writer and the meaning reviewer share the
+      // day's Codex reservation, and the run's call ceiling (MAX_MODEL_CALLS) counts them all
       ...(() => {
         const model = makeArticleGenerator({ day, env, log });
-        return { generate: model, verify: model };
+        return { generate: model, verify: model, screen: model };
       })(),
     },
     job: {

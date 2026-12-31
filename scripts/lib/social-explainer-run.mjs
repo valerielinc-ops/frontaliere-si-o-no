@@ -129,6 +129,7 @@ async function scriptForArticle({ deps, day, todayIso, now, log }) {
     topSearchQuery: deps.article.topSearchQuery,
     generate: deps.article.generate,
     verify: deps.article.verify,
+    screen: deps.article.screen,
     prompt: profile === 'long' ? undefined : deps.article.prompt,
     // the day's ceiling of model calls (writer + reviewer); absent = the default of buildArticleScript
     maxModelCalls: deps.article.maxModelCalls,
