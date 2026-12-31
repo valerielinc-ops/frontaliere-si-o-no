@@ -31,7 +31,6 @@ vi.mock('@/services/i18n', () => ({
         'jobBoard.assisted.jobLocation': 'Luogo',
         'jobBoard.assisted.jobSalary': 'Retribuzione',
         'jobBoard.assisted.jobContract': 'Contratto',
-        'jobBoard.assisted.jobNotListed': 'Non indicato',
         'jobBoard.assisted.stepsLabel': 'Come funziona',
         'jobBoard.assisted.step1': 'Ci invii il CV',
         'jobBoard.assisted.step2': 'Prepariamo la candidatura',
@@ -128,7 +127,7 @@ describe('AssistedApplicationOffer', () => {
     expect(screen.getByTestId('assisted-application-job-details')).toHaveTextContent('Lugano');
     expect(screen.getByTestId('assisted-application-job-details')).toHaveTextContent('CHF 6.000 / mese');
     expect(screen.getByTestId('assisted-application-job-details')).toHaveTextContent('Tempo pieno');
-    expect(screen.getByTestId('assisted-application-job-details')).toHaveTextContent('Una descrizione sintetica della posizione.');
+    expect(screen.getByTestId('assisted-application-job-details')).not.toHaveTextContent('Una descrizione sintetica della posizione.');
     expect(screen.getByTestId('assisted-application-job-details').className).toMatch(/md:col-start-1/);
     expect(screen.getByText('Affidaci questa candidatura.').className).toMatch(/border-t/);
     expect(screen.queryByTestId('assisted-application-steps-timeline')).toBeNull();
