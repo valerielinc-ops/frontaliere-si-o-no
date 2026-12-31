@@ -1,7 +1,7 @@
 {
   "key": "ingene",
   "label": "IngEne",
-  "generatedAt": "2026-12-31T10:29:46.933Z",
+  "generatedAt": "2026-12-31T22:24:13.467Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 6615,
-  "avgDurationMs": 6615,
+  "unchangedCount": 0,
+  "durationMs": 3932,
+  "avgDurationMs": 3932,
   "durationHistory": [
-    6615
+    3932
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "ingene-1ab16d8d5a391489",
       "slug": "capo-progetto-ingene-cadenazzo",
@@ -42,15 +40,15 @@
       "applyUrl": "https://ingene.ch/wp/wp-content/uploads/Annuncio_di_lavoro_Capo_Progetto.pdf",
       "source": "ingene-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-31T10:29:42.480Z",
+      "crawledAt": "2026-12-31T22:24:10.688Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T10:29:42.480Z",
+      "validThrough": "2027-03-20T22:24:10.688Z",
       "firstSeenAt": "2026-12-20T09:14:11.813Z",
       "category": "engineering",
-      "salaryMin": 97500,
-      "salaryMax": 143000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "currency": "CHF",
       "salarySource": "estimated",
       "employmentType": "FULL_TIME",
@@ -68,5 +66,7 @@
       }
     }
   ],
-  "codeCommit": "0e734bbb5a0bb3bfd9627494add10e918a18c990"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "c0ae3b4eeb00e8f613302afb9d80430bb4c679af"
 }

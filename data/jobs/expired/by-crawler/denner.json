@@ -1072,7 +1072,12 @@
       "salesperson-denner-worb-675a07",
       "vendeur-denner-winterthur-02a09629",
       "vendeur-euse-denner-worb-675a07",
-      "verkaufer-in-denner-chur-3d15489f"
+      "verkaufer-in-denner-chur-3d15489f",
+      "verkaufer-in-denner-br49lo",
+      "verkaufer-in-denner-aeschi-bei-spiez",
+      "commesso-a-denner-aeschi-bei-spiez",
+      "sales-associate-denner-aeschi-bei-spiez",
+      "vendeur-euse-denner-aeschi-bei-spiez"
     ],
     "previousSlugsByLocale": {
       "de": [
@@ -1271,7 +1276,9 @@
         "verkaufer-in-denner-kreuzlingen-804d07b631",
         "verkaufer-in-denner-kreuzlingen-08690c340d",
         "shop-assistant-denner-winterthur",
-        "vendeur-denner-winterthur"
+        "vendeur-denner-winterthur",
+        "verkaufer-in-denner-br49lo",
+        "verkaufer-in-denner-aeschi-bei-spiez"
       ],
       "it": [
         "seller-denner-bern",
@@ -1519,7 +1526,9 @@
         "verkaufer-in-denner-kreuzlingen-08690c340d",
         "shop-assistant-denner-winterthur",
         "vendeur-denner-winterthur",
-        "verkaufer-in-denner-chur"
+        "verkaufer-in-denner-chur",
+        "commesso-a-denner-aeschi-bei-spiez",
+        "verkaufer-in-denner-aeschi-bei-spiez"
       ],
       "en": [
         "verkaufer-in-denner-5ef873bd",
@@ -1758,7 +1767,9 @@
         "verkaufer-in-denner-wetzikon-341f2f0cf7",
         "verkaufer-in-denner-kreuzlingen-804d07b631",
         "verkaufer-in-denner-kreuzlingen-08690c340d",
-        "vendeur-denner-winterthur"
+        "vendeur-denner-winterthur",
+        "sales-associate-denner-aeschi-bei-spiez",
+        "verkaufer-in-denner-aeschi-bei-spiez"
       ],
       "fr": [
         "verkaufer-in-denner-5ef873bd",
@@ -1996,7 +2007,9 @@
         "verkaufer-in-denner-wetzikon-341f2f0cf7",
         "verkaufer-in-denner-kreuzlingen-804d07b631",
         "verkaufer-in-denner-kreuzlingen-08690c340d",
-        "shop-assistant-denner-winterthur"
+        "shop-assistant-denner-winterthur",
+        "vendeur-euse-denner-aeschi-bei-spiez",
+        "verkaufer-in-denner-aeschi-bei-spiez"
       ]
     },
     "postalCode": "3004",
@@ -3102,7 +3115,8 @@
         "venditore-venditrice-denner-worb-675a07": "BE",
         "verkaufer-in-denner-worb-6645324129": "BE",
         "salesperson-denner-st-gallen": "SG",
-        "verkaufer-in-denner-chur-3d15489f": "GR"
+        "verkaufer-in-denner-chur-3d15489f": "GR",
+        "verkaufer-in-denner-aeschi-bei-spiez": "BE"
       },
       "en": {
         "verkaufer-in-denner-ag-flims-dorf-w0gyz7": "GR",
@@ -3338,7 +3352,9 @@
         "verkaufer-in-denner-wetzikon-341f2f0cf7": "ZH",
         "verkaufer-in-denner-kreuzlingen-804d07b631": "TG",
         "verkaufer-in-denner-kreuzlingen-08690c340d": "TG",
-        "shop-assistant-denner-winterthur-5960ee0c": "ZH"
+        "shop-assistant-denner-winterthur-5960ee0c": "ZH",
+        "sales-associate-denner-aeschi-bei-spiez": "BE",
+        "verkaufer-in-denner-aeschi-bei-spiez": "BE"
       },
       "de": {
         "verkaufer-in-denner-w0gyz7": "GR",
@@ -3532,7 +3548,9 @@
         "addetto-a-alle-vendite-denner-dubendorf": "ZH",
         "verkaufer-in-denner-wetzikon-341f2f0cf7": "ZH",
         "verkaufer-in-denner-kreuzlingen-804d07b631": "TG",
-        "verkaufer-in-denner-kreuzlingen-08690c340d": "TG"
+        "verkaufer-in-denner-kreuzlingen-08690c340d": "TG",
+        "verkaufer-in-denner-br49lo": "BE",
+        "verkaufer-in-denner-aeschi-bei-spiez": "BE"
       },
       "fr": {
         "verkaufer-in-denner-ag-flims-dorf-w0gyz7": "GR",
@@ -3767,7 +3785,9 @@
         "verkaufer-in-denner-wetzikon-341f2f0cf7": "ZH",
         "verkaufer-in-denner-kreuzlingen-804d07b631": "TG",
         "verkaufer-in-denner-kreuzlingen-08690c340d": "TG",
-        "vendeur-denner-winterthur-02a09629": "ZH"
+        "vendeur-denner-winterthur-02a09629": "ZH",
+        "vendeur-euse-denner-aeschi-bei-spiez": "BE",
+        "verkaufer-in-denner-aeschi-bei-spiez": "BE"
       }
     },
     "canton": "BE",
@@ -4071,6 +4091,30 @@
         "slug": "addetto-a-alle-vendite-denner-weinfelden",
         "path": "/fr/trouver-emploi-thurgovie/addetto-a-alle-vendite-denner-weinfelden",
         "canton": "TG"
+      },
+      {
+        "locale": "it",
+        "slug": "commesso-a-denner-aeschi-bei-spiez",
+        "path": "/cerca-lavoro-ticino/commesso-a-denner-aeschi-bei-spiez",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "commesso-a-denner-aeschi-bei-spiez",
+        "path": "/en/find-jobs-bern/commesso-a-denner-aeschi-bei-spiez",
+        "canton": "BE"
+      },
+      {
+        "locale": "de",
+        "slug": "commesso-a-denner-aeschi-bei-spiez",
+        "path": "/de/jobs-in-bern/commesso-a-denner-aeschi-bei-spiez",
+        "canton": "BE"
+      },
+      {
+        "locale": "fr",
+        "slug": "commesso-a-denner-aeschi-bei-spiez",
+        "path": "/fr/trouver-emploi-berne/commesso-a-denner-aeschi-bei-spiez",
+        "canton": "BE"
       }
     ],
     "id": "denner-45ac6dff57db"
@@ -13125,9 +13169,9 @@
         "verkaufer-in-denner-6",
         "verkaufer-in-denner-zumikon-f0c353a7cc",
         "verkaufer-in-denner-5",
-        "verkaufer-in-denner-4",
         "verkaufer-in-denner-2",
-        "verkaufer-in-denner-20"
+        "verkaufer-in-denner-20",
+        "verkaufer-in-denner-4"
       ],
       "en": [
         "verkaufer-in-denner-biel-bienne-be3953b6",
@@ -142201,7 +142245,7 @@
       "it": "assistente-assistente-assistente-assistente-denner-bussigny-lausanne",
       "en": "assistant-assistant-assistant-denner-bussigny-lausanne",
       "de": "assistent-adjoint-assistante-adjointe-denner-bussigny-lausanne",
-      "fr": "assistant-adjoint-assistante-adjointe-denner"
+      "fr": "assistant-adjoint-assistante-adjointe-denner-73475bf1"
     },
     "sector": "",
     "expiredAt": "2026-10-19T21:19:15.087Z",
@@ -142222,7 +142266,8 @@
       "assistant-adjoint-assistante-adjointe-denner-fhyqxc",
       "assistent-in-denner-crissier",
       "assistent-adjoint-assistante-adjointe-denner-sa-nyon-ntvc2a",
-      "assistant-adjoint-assistante-adjointe-denner-sa-nyon-ntvc2a"
+      "assistant-adjoint-assistante-adjointe-denner-sa-nyon-ntvc2a",
+      "assistant-adjoint-assistante-adjointe-denner"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -142243,6 +142288,7 @@
         "assistent-in-denner-crissier",
         "assistent-adjoint-assistante-adjointe-denner-sa-nyon-ntvc2a",
         "assistant-adjoint-assistante-adjointe-denner-sa-nyon-ntvc2a",
+        "assistant-adjoint-assistante-adjointe-denner-73475bf1",
         "assistant-adjoint-assistante-adjointe-denner"
       ],
       "en": [
@@ -142251,6 +142297,7 @@
         "assistant-assistant-assistant-denner-etoy",
         "assistant-adjoint-assistante-adjointe-denner-crissier",
         "assistant-assistant-assistant-denner-sa-nyon",
+        "assistant-adjoint-assistante-adjointe-denner-73475bf1",
         "assistant-adjoint-assistante-adjointe-denner"
       ],
       "de": [
@@ -142259,6 +142306,7 @@
         "assistent-in-denner-crissier",
         "assistant-adjoint-assistante-adjointe-denner-crissier",
         "assistent-adjoint-assistante-adjointe-denner-sa-nyon-ntvc2a",
+        "assistant-adjoint-assistante-adjointe-denner-73475bf1",
         "assistant-adjoint-assistante-adjointe-denner"
       ],
       "fr": [
@@ -142306,7 +142354,6 @@
     "canton": "VD",
     "previousSlugCantonByLocale": {
       "it": {
-        "assistant-adjoint-assistante-adjointe-denner": "VD",
         "assistente-assistente-assistente-assistente-denner-geneve": "VD",
         "assistant-assistant-assistant-denner-geneve": "VD",
         "assistant-adjoint-assistante-adjointe-denner-geneve": "VD",
@@ -142323,29 +142370,31 @@
         "assistant-adjoint-assistante-adjointe-denner-fhyqxc": "VD",
         "assistent-in-denner-crissier": "VD",
         "assistent-adjoint-assistante-adjointe-denner-sa-nyon-ntvc2a": "VD",
-        "assistant-adjoint-assistante-adjointe-denner-sa-nyon-ntvc2a": "VD"
+        "assistant-adjoint-assistante-adjointe-denner-sa-nyon-ntvc2a": "VD",
+        "assistant-adjoint-assistante-adjointe-denner-73475bf1": "VD"
       },
       "en": {
-        "assistant-adjoint-assistante-adjointe-denner": "VD",
         "assistant-assistant-assistant-denner-geneve": "VD",
         "assistant-assistant-assistant-denner-nyon": "VD",
         "assistant-assistant-assistant-denner-etoy": "VD",
         "assistant-adjoint-assistante-adjointe-denner-crissier": "VD",
-        "assistant-assistant-assistant-denner-sa-nyon": "VD"
+        "assistant-assistant-assistant-denner-sa-nyon": "VD",
+        "assistant-adjoint-assistante-adjointe-denner-73475bf1": "VD"
       },
       "de": {
-        "assistant-adjoint-assistante-adjointe-denner": "VD",
         "assistant-adjoint-assistante-adjointe-denner-k7z9u0": "VD",
         "assistant-adjoint-assistante-adjointe-denner-fhyqxc": "VD",
         "assistent-in-denner-crissier": "VD",
         "assistant-adjoint-assistante-adjointe-denner-crissier": "VD",
-        "assistent-adjoint-assistante-adjointe-denner-sa-nyon-ntvc2a": "VD"
+        "assistent-adjoint-assistante-adjointe-denner-sa-nyon-ntvc2a": "VD",
+        "assistant-adjoint-assistante-adjointe-denner-73475bf1": "VD"
       },
       "fr": {
         "assistant-adjoint-assistante-adjointe-denner-k7z9u0": "VD",
         "assistant-adjoint-assistante-adjointe-denner-fhyqxc": "VD",
         "assistant-adjoint-assistante-adjointe-denner-crissier": "VD",
-        "assistant-adjoint-assistante-adjointe-denner-sa-nyon-ntvc2a": "VD"
+        "assistant-adjoint-assistante-adjointe-denner-sa-nyon-ntvc2a": "VD",
+        "assistant-adjoint-assistante-adjointe-denner-73475bf1": "VD"
       }
     }
   },

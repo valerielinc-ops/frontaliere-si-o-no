@@ -904,21 +904,21 @@
       "it": "vendeur-vendeuse-denner-chavannes-pres-renens",
       "en": "seller-seller-denner-chavannes-pres-renens",
       "de": "verkaufer-verkaufer-denner-chavannes-pres-renens",
-      "fr": "vendeur-vendeuse-denner"
+      "fr": "vendeur-vendeuse-denner-738da221"
     },
     "sector": "",
     "expiredAt": "2026-12-29T10:23:09.724Z",
-    "previousSlugs": [
-      "vendeur-vendeuse-denner"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "vendeur-vendeuse-denner-738da221",
         "vendeur-vendeuse-denner"
       ],
       "en": [
+        "vendeur-vendeuse-denner-738da221",
         "vendeur-vendeuse-denner"
       ],
       "de": [
+        "vendeur-vendeuse-denner-738da221",
         "vendeur-vendeuse-denner"
       ]
     },
@@ -955,6 +955,23 @@
         "path": "/fr/trouver-emploi-vaud/vendeur-vendeuse-denner-chavannes-pres-renens",
         "canton": "VD"
       }
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "vendeur-vendeuse-denner-738da221": "VD"
+      },
+      "en": {
+        "vendeur-vendeuse-denner-738da221": "VD"
+      },
+      "de": {
+        "vendeur-vendeuse-denner-738da221": "VD"
+      },
+      "fr": {
+        "vendeur-vendeuse-denner-738da221": "VD"
+      }
+    },
+    "previousSlugs": [
+      "vendeur-vendeuse-denner"
     ]
   },
   {
@@ -5419,8 +5436,8 @@
       "verkaufer-in-denner",
       "vendeur-denner-mannedorf-a8bb7df9",
       "venditore-denner-zweisimmen-4d95a254b1",
-      "verkaufer-in-denner-3",
       "verkaufer-in-denner-3-6ef16fa0",
+      "verkaufer-in-denner-3",
       "verkaufer-in-denner-zweisimmen"
     ],
     "previousSlugsByLocale": {
@@ -5456,8 +5473,8 @@
         "venditore-denner-mannedorf-d0d608c4",
         "verkaufer-in-denner-rubigen-912b3f66",
         "venditore-denner-zweisimmen-4d95a254b1",
-        "verkaufer-in-denner-3",
-        "verkaufer-in-denner-zweisimmen-8b5d8982"
+        "verkaufer-in-denner-zweisimmen-8b5d8982",
+        "verkaufer-in-denner-3"
       ],
       "en": [
         "salesperson-denner-mannedorf-7c79c6e1",
@@ -5479,7 +5496,8 @@
     "previousSlugCantonByLocale": {
       "it": {
         "verkaufer-in-denner-c335bf38": "BE",
-        "verkaufer-in-denner-zweisimmen-8b5d8982": "BE"
+        "verkaufer-in-denner-zweisimmen-8b5d8982": "BE",
+        "verkaufer-in-denner-3-6ef16fa0": "BE"
       },
       "de": {
         "verkaufer-in-denner-c335bf38": "BE",

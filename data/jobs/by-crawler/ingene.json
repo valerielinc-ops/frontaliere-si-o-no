@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ingene",
-  "assembledAt": "2026-12-31T10:29:46.769Z",
-  "runId": "179870767229978461",
+  "assembledAt": "2026-12-31T22:24:13.291Z",
+  "runId": "179875087229979181",
   "jobs": [
     {
       "id": "ingene-1ab16d8d5a391489",
@@ -38,11 +38,11 @@
       "applyUrl": "https://ingene.ch/wp/wp-content/uploads/Annuncio_di_lavoro_Capo_Progetto.pdf",
       "source": "ingene-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-31T10:29:42.480Z",
+      "crawledAt": "2026-12-31T22:24:10.688Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T10:29:42.480Z",
+      "validThrough": "2027-03-20T22:24:10.688Z",
       "previousSlugsByLocale": {
         "en": [
           "capo-progetto-ingene-cadenazzo"
@@ -56,8 +56,8 @@
       },
       "firstSeenAt": "2026-12-20T09:14:11.813Z",
       "category": "engineering",
-      "salaryMin": 97500,
-      "salaryMax": 143000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -65,8 +65,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 143000,
+          "minValue": 56000,
+          "maxValue": 82000,
           "unitText": "YEAR"
         }
       },
