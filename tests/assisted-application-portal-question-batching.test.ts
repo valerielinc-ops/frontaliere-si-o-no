@@ -1150,7 +1150,7 @@ describe('assisted portal question batching', () => {
     expect(window.document.getElementById('next')?.getAttribute('data-clicked')).not.toBe('true');
   });
 
-  it('matches lazy options to the same field and frame after navigation-only polling', async () => {
+  it('waits for delayed SuccessFactors options and matches them to the same field and frame', async () => {
     const applyUrl = 'https://career5.successfactors.eu/career?company=examplep1&career_ns=job_application&career_job_req_id=4723';
     const portalCareerUrl = 'https://career5.successfactors.eu/portalcareer';
     const postingUrl = 'https://jobs.example.test/job/synthetic-role/4723/';
@@ -1158,11 +1158,18 @@ describe('assisted portal question batching', () => {
     // Use a choice the planner cannot infer from candidate facts or referral rules.
     const fixture = fakePage({ conditional: false, successFactorsPicklist: true });
     const { page, window, extractionTrace } = fixture;
+    const list = window.document.getElementById('onboarding-session-list')!;
+    list.innerHTML = '';
     // The verified posting navigates to the mounted SuccessFactors form.
     const goto = page.goto.bind(page);
     page.goto = async (target: string) => {
       const response = await goto(target);
-      if (target === postingUrl) page.setUrl(portalCareerUrl);
+      if (target === postingUrl) {
+        page.setUrl(portalCareerUrl);
+        page.after(7500, () => {
+          list.innerHTML = '<div role="option">Morning session</div><div role="option">Afternoon session</div>';
+        });
+      }
       return response;
     };
     const context: any = {
@@ -1176,8 +1183,10 @@ describe('assisted portal question batching', () => {
       identity: { email: 'candidate@example.test', address: { country: 'Italia' } },
       profile: {},
     };
+    let plannerSawLoadedOptions = false;
     const codex = async ({ prompt }: any) => {
       const text = String(prompt);
+      if (text.includes('Morning session') && text.includes('Afternoon session')) plannerSawLoadedOptions = true;
       if (text.includes('You localize questions from an online job application')) return sameLanguageLocalization(prompt);
       if (text.includes('Some required fields have no readable label')) {
         return {
@@ -1202,6 +1211,7 @@ describe('assisted portal question batching', () => {
     });
 
     expect(result.event.type, portalRunSummary(result, [], extractionTrace)).toBe('submit_needs_candidate');
+    expect(plannerSawLoadedOptions).toBe(true);
     expect(result.event.questions).toEqual(expect.arrayContaining([
       expect.objectContaining({
         applicationQuestion: 'What onboarding session would you choose? *',

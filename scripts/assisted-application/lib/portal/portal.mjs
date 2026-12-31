@@ -3784,6 +3784,68 @@ export function mergePortalChoiceOptions(current, refreshed) {
 }
 
 /**
+ * SuccessFactors can expose a required native picklist before its catalogue
+ * arrives. Wait for that exact field's options to appear and remain stable so
+ * the candidate question is built from the portal's choices, not an empty
+ * catalogue. Options are merged only onto the matching field, frame, and URL.
+ */
+async function waitForStableSuccessFactorsPicklist(page, snapshot) {
+  const expectedUrl = String(page?.url?.() || '').trim();
+  if (!isSuccessFactorsUrl(expectedUrl)) return { status: 'ready', snapshot };
+  if (!expectedUrl || String(snapshot?.url || '').trim() !== expectedUrl) {
+    return { status: 'moved', snapshot };
+  }
+
+  const pendingFields = (Array.isArray(snapshot?.fields) ? snapshot.fields : []).filter((field) =>
+    isApplicationOwnedPortalField(field)
+      && fieldRequiresNativeOptions(field)
+      && !portalHasChoiceCatalogue(field));
+  if (!pendingFields.length) return { status: 'ready', snapshot };
+
+  const pendingKeys = pendingFields.map((field) => fieldKey(snapshot, field));
+  if (pendingKeys.some((key) => !key)) return { status: 'timeout', snapshot };
+
+  let previousSignature = '';
+  let stableMs = 0;
+  let current = snapshot;
+  for (let observedMs = 0; observedMs < QUESTION_SURFACE_WAIT_MS; observedMs += QUESTION_SURFACE_POLL_MS) {
+    await page.waitForTimeout(QUESTION_SURFACE_POLL_MS);
+    if (String(page.url() || '').trim() !== expectedUrl) return { status: 'moved', snapshot: current };
+
+    const live = await extractFields(page).catch(() => null);
+    if (!live || String(live.url || '').trim() !== expectedUrl) {
+      previousSignature = '';
+      stableMs = 0;
+      continue;
+    }
+
+    current = mergePortalChoiceOptions(snapshot, live);
+    const currentByIdentity = fieldsByIdentity(current);
+    const matchedFields = pendingFields.map((field, index) => currentByIdentity.get(pendingKeys[index]));
+    if (matchedFields.some((field) => !portalHasChoiceCatalogue(field))) {
+      previousSignature = '';
+      stableMs = 0;
+      continue;
+    }
+
+    const signature = JSON.stringify(matchedFields.map((field) => (field.options || []).map((option) => [
+      String(typeof option === 'string' ? option : option?.label || ''),
+      String(typeof option === 'string' ? '' : option?.value || ''),
+      typeof option === 'string' ? false : option?.disabled === true,
+      typeof option === 'string' ? false : option?.placeholder === true,
+    ])));
+    if (signature === previousSignature) stableMs += QUESTION_SURFACE_POLL_MS;
+    else {
+      previousSignature = signature;
+      stableMs = 0;
+    }
+    if (stableMs >= QUESTION_SURFACE_STABLE_MS) return { status: 'ready', snapshot: current };
+  }
+
+  return { status: 'timeout', snapshot: current };
+}
+
+/**
  * A portal can expose a choice control before its native options have been
  * attached to the first snapshot. Re-read the live page only for that exact
  * control and carry over its catalogue; labels, ids, values and field set
@@ -17609,6 +17671,11 @@ export async function submitViaPortal(ctx) {
       // the current planning surface.
       return mergePortalChoiceOptions(current, refreshed);
     };
+    const requireStableSuccessFactorsPicklist = async (current) => {
+      const stable = await waitForStableSuccessFactorsPicklist(page, current);
+      if (stable.status !== 'ready') return await handoff('portal_needs_candidate');
+      return stable.snapshot;
+    };
     // The questions the decision engine already decided or left in this run: each is tried once.
     const engineTried = new Set();
     // One deterministic replan of a page whose required fields stayed empty (the plan can fill them once the page shows them),
@@ -17635,6 +17702,9 @@ export async function submitViaPortal(ctx) {
       const rawQuestions = Array.isArray(questions) ? questions : [];
       const blockedInputCaptcha = rawQuestions.some((item) => isCaptchaQuestion(item));
       const nonCaptchaQuestions = rawQuestions.filter((item) => !isCaptchaQuestion(item));
+      const stablePicklist = await requireStableSuccessFactorsPicklist(current);
+      if (stablePicklist?.event) return stablePicklist;
+      current = stablePicklist;
       const questionSnapshot = await snapshotWithPortalOptions(current);
       if (questionSnapshot?.captcha) return await handoff('captcha');
       const requirements = portalRequirementsFromMissingRequired(questionSnapshot.fields, nonCaptchaQuestions, {
@@ -18519,6 +18589,16 @@ export async function submitViaPortal(ctx) {
           if (foreign.some((document) => !sentAfterHeld.has(document))) return await handoff('previous_file_replacement_unavailable');
         }
       }
+
+      const stablePicklist = await waitForStableSuccessFactorsPicklist(page, snapshot);
+      if (stablePicklist.status === 'moved') {
+        pageEpoch += 1;
+        snapshot = await awaitFields(page, await extractFields(page, NAVIGATION));
+        step -= 1;
+        continue;
+      }
+      if (stablePicklist.status !== 'ready') return await handoff('portal_needs_candidate');
+      snapshot = stablePicklist.snapshot;
 
       let after = snapshot;
       let unclearQuestions = [];
