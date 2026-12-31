@@ -31,6 +31,7 @@
  *   - slugify() / stripHtml() — Re-exported from crawler-template.mjs
  */
 import { sourcePostingDateFields, mergeSourcePostingDates, withLegacyPostingDay } from './source-posting-date.mjs';
+import { recordSpontaneousChannel } from './spontaneous-channels.mjs';
 import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import {
@@ -239,7 +240,7 @@ export function extractLocation(rawLocation = '') {
  * Parse the Umantis listing page HTML and return an array of listing objects.
  * Each object: { vacancyId, title, location, department, division, artText, entryLevel, postedDate, detailUrl, applyUrl }
  */
-export function parseGkbListingPage(html = '') {
+export function parseGkbListingPage(html = '', { onSpontaneous } = {}) {
   const results = [];
   const seen = new Set();
 
@@ -265,7 +266,10 @@ export function parseGkbListingPage(html = '') {
     if (!title || title.length < 3) continue;
 
     // Skip initiative/spontaneous application placeholders
-    if (/^(initiativbewerbung|spontanbewerbung)$/i.test(title.trim())) continue;
+    if (/^(initiativbewerbung|spontanbewerbung)$/i.test(title.trim())) {
+      onSpontaneous?.({ title, url: `${BASE_URL}/Vacancies/${vacancyId}/Description/1` });
+      continue;
+    }
 
     // Extract other fields using element class IDs
     const locationRaw = extractSpanText(rowHtml, '1152495') || extractSpanText(rowHtml, '26475');
@@ -436,6 +440,11 @@ export async function fetchAllGkbJobs(runtime = {}) {
   // Union both by vacancy id: /Jobs/All alone missed 15 live listings.
   // Sequential (no Promise.all) by design: mergeGkbListing relies on `existing`
   // being the first-seen view, and this loop is what guarantees that order.
+  // Dropped from the vacancies as before; kept apart as the employer's own channel.
+  const onSpontaneous = ({ title, url }) => recordSpontaneousChannel({
+    company: GKB_COMPANY_NAME, companyKey: GKB_KEY, title, url,
+    canton: 'GR', location: 'Chur', sourceCrawler: GKB_KEY,
+  });
   const listingsById = new Map();
   for (const listingUrl of LISTING_URLS) {
     const listingHtml = await fetchPage(listingUrl, runtime, (html) => {
@@ -443,7 +452,7 @@ export async function fetchAllGkbJobs(runtime = {}) {
         throw incompleteResponse(`no vacancy rows at ${listingUrl}`);
       }
     });
-    for (const listing of parseGkbListingPage(listingHtml)) {
+    for (const listing of parseGkbListingPage(listingHtml, { onSpontaneous })) {
       const existing = listingsById.get(listing.vacancyId);
       listingsById.set(
         listing.vacancyId,
