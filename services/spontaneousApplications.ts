@@ -7,13 +7,14 @@ import {
   SPONTANEOUS_APPLICATIONS_RC_KEY,
   SPONTANEOUS_APPLICATION_KIND,
   isSpontaneousChannelFresh,
+  isSpontaneousChannelListing,
   isSpontaneousJobId,
   normalizeDesiredArea,
   normalizeDesiredRole,
   spontaneousOrderTitle,
 } from '@/functions/src/lib/spontaneousApplication.js';
 
-export { SPONTANEOUS_APPLICATIONS_RC_KEY, isSpontaneousChannelFresh, normalizeDesiredArea, normalizeDesiredRole };
+export { SPONTANEOUS_APPLICATIONS_RC_KEY, isSpontaneousChannelFresh, isSpontaneousChannelListing, normalizeDesiredArea, normalizeDesiredRole };
 
 /**
  * Candidatura spontanea: l'azienda non cerca una figura precisa, accetta candidature. NON e' un annuncio: i canali
@@ -27,6 +28,8 @@ export interface SpontaneousChannel {
   canton: string;
   location: string;
   titleLang: string;
+  /** The link opens a list of entries by role, not one form: official link only, no assisted application. */
+  listing?: true;
   evidence: 'page' | 'feed';
   lastSeenAt: string | null;
   lastVerifiedAt: string | null;

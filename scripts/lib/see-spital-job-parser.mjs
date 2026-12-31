@@ -30,6 +30,7 @@
  *   - SEE_SPITAL_KEY / _COMPANY_NAME / _COMPANY_DOMAIN constants
  */
 import { sourcePostingDateFields } from './source-posting-date.mjs';
+import { recordSpontaneousChannel } from './spontaneous-channels.mjs';
 import { extractJobPostingField } from './jobposting-jsonld.mjs';
 import { createHash } from 'node:crypto';
 import { slugify, stripHtml, normalizeSpace, normalizeDescriptionSpace, normalizeDescriptionBullets } from './crawler-template.mjs';
@@ -235,7 +236,7 @@ export function extractPagingToken(html = '') {
   return { searchToken: m[1] };
 }
 
-export function parseSeeSpitalListingPage(html = '') {
+export function parseSeeSpitalListingPage(html = '', { onSpontaneous } = {}) {
   const results = [];
   const seen = new Set();
 
@@ -257,7 +258,10 @@ export function parseSeeSpitalListingPage(html = '') {
     const title = normalizeSpace(decodeEntities(titleMatch[2]));
     if (!title || title.length < 3) continue;
 
-    if (/^(initiativbewerbung|spontanbewerbung|blindbewerbung)$/i.test(title.trim())) continue;
+    if (/^(initiativbewerbung|spontanbewerbung|blindbewerbung)$/i.test(title.trim())) {
+      onSpontaneous?.({ title, url: `${BASE_URL}/Vacancies/${vacancyId}/Description/1` });
+      continue;
+    }
 
     const snippet = extractElementText(rowHtml, '1184115');
     const department = extractColumnValue(rowHtml, '1184128') || extractColumnValue(rowHtml, '1184120');
@@ -340,7 +344,12 @@ export async function fetchAllSeeSpitalJobs() {
   const seenIds = new Set();
 
   const firstHtml = await fetchPage(LISTING_URL, cookieJar);
-  const firstListings = parseSeeSpitalListingPage(firstHtml);
+  // Dropped from the vacancies as before; kept apart as the employer's own channel.
+  const onSpontaneous = ({ title, url }) => recordSpontaneousChannel({
+    company: SEE_SPITAL_COMPANY_NAME, companyKey: SEE_SPITAL_KEY, title, url,
+    canton: 'ZH', location: 'Horgen', sourceCrawler: SEE_SPITAL_KEY,
+  });
+  const firstListings = parseSeeSpitalListingPage(firstHtml, { onSpontaneous });
   for (const l of firstListings) {
     if (!seenIds.has(l.vacancyId)) {
       seenIds.add(l.vacancyId);
@@ -359,7 +368,7 @@ export async function fetchAllSeeSpitalJobs() {
         console.warn(`  ⚠️ Page ${pageNum} fetch failed: ${err?.message}`);
         throw err;
       }
-      const pageListings = parseSeeSpitalListingPage(pageHtml);
+      const pageListings = parseSeeSpitalListingPage(pageHtml, { onSpontaneous });
       let added = 0;
       for (const l of pageListings) {
         if (!seenIds.has(l.vacancyId)) {
