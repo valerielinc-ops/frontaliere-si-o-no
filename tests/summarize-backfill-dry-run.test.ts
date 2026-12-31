@@ -137,6 +137,51 @@ describe('backfill dry-run summary gate', () => {
     }
   });
 
+  it('counts owner changes, lost routes, canton loss, and new unresolved routes in streamed evidence', async () => {
+    const before = routes('id:coop-1', 'TI')[0];
+    const changed = routes('id:coop-2', 'ZH')[0];
+    const lost = {
+      ...routes('id:coop-lost', 'BE')[0],
+      routeKey: '/cerca-lavoro-berna/consulente-coop',
+      slug: 'consulente-coop',
+    };
+    const unresolved = {
+      ...routes('id:coop-unresolved', 'TI')[0],
+      routeKey: 'unresolved:["it","coop-senza-cantone"]',
+      slug: 'coop-senza-cantone',
+      resolved: false,
+      cantons: [],
+    };
+    const input = report({
+      routeEvidenceRecords: 1,
+      reports: [{
+        ...report().reports[0],
+        lost: 1,
+        ownerChanged: 1,
+        cantonLost: 2,
+        unresolvedRoutes: 1,
+        refusedRoutes: 1,
+        routesBefore: undefined,
+        routesAfter: undefined,
+      }],
+    });
+    const routeEvidence = [
+      { type: 'snapshot-start', schemaVersion: 2, crawlerKey: 'coop-ticino', beforeCount: 2, afterCount: 2 },
+      { type: 'route-pair', crawlerKey: 'coop-ticino', routeKey: before.routeKey, before, after: changed },
+      { type: 'route-pair', crawlerKey: 'coop-ticino', routeKey: lost.routeKey, before: lost, after: null },
+      { type: 'route-pair', crawlerKey: 'coop-ticino', routeKey: unresolved.routeKey, before: null, after: unresolved },
+      { type: 'snapshot-end', crawlerKey: 'coop-ticino', routeCount: 3, beforeCount: 2, afterCount: 2 },
+    ];
+
+    const summary = await summarizeBackfillDryRun(input, { routeEvidence });
+
+    expect(summary.complete).toBe(false);
+    expect(summary.lost).toBe(1);
+    expect(summary.ownerChanged).toBe(1);
+    expect(summary.cantonLost).toBe(2);
+    expect(summary.unresolvedRoutes).toBe(1);
+  });
+
   it('fails closed when streamed route evidence has no end marker', async () => {
     const input = report({ routeEvidenceRecords: 1 });
     const summary = await summarizeBackfillDryRun(input, {
