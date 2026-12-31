@@ -1,65 +1,20 @@
 {
   "key": "davos-klosters-bergbahnen",
   "label": "Davos Klosters Bergbahnen",
-  "generatedAt": "2026-12-31T10:55:42.136Z",
+  "generatedAt": "2026-12-31T23:09:49.714Z",
   "total": 5,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 5,
-  "durationMs": 11002,
-  "avgDurationMs": 11002,
+  "durationMs": 9933,
+  "avgDurationMs": 9933,
   "durationHistory": [
-    11002
+    9933
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "davos-klosters-bergbahnen-abfcf95b4374",
-      "slug": "meccatronico-a-di-impianti-a-fune-parsenn-100-davos-klosters-bergbahnen-ag-davos",
-      "company": "Davos Klosters Bergbahnen AG",
-      "companyKey": "davos-klosters-bergbahnen-ag",
-      "companyDomain": "davosklosters.ch",
-      "title": "Seilbahnmechatroniker:in Parsenn - 100%",
-      "location": "Davos",
-      "canton": "GR",
-      "addressLocality": "Davos",
-      "addressCountry": "CH",
-      "category": "tourism",
-      "contract": "full-time",
-      "employmentType": "TEMPORARY",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Seilbahnmechatroniker-in-Parsenn-100_j_3958639",
-      "source": "Davos Klosters Bergbahnen Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-29T23:07:48.076Z",
-      "firstSeenAt": "2026-11-04T09:27:08.619Z",
-      "salaryMin": 63500,
-      "salaryMax": 79000,
-      "salarySource": "estimated",
-      "postalCode": "7270",
-      "applyUrl": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Seilbahnmechatroniker-in-Parsenn-100_j_3958639",
-      "addressRegion": "GR",
-      "streetAddress": "Davos",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T23:07:48.076Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-30T11:08:51.520Z",
-      "_qualityScore": 91,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 18,
-        "translation": 25,
-        "completeness": 23
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "id": "davos-klosters-bergbahnen-2dceff86f757",
@@ -83,7 +38,7 @@
       "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Paechter-in-Bergrestaurant-Hubelhuette-Rinerhorn_j_4066125",
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T10:55:31.448Z",
+      "crawledAt": "2026-12-31T23:09:40.168Z",
       "firstSeenAt": "2026-12-22T11:49:14.792Z",
       "salaryMin": 63500,
       "salaryMax": 79000,
@@ -93,7 +48,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-06T10:55:31.448Z",
+      "validThrough": "2027-02-05T23:09:40.168Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -125,7 +80,7 @@
       "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Housekeeping-Mountain-Hotels-WEF-100_j_4135302",
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T10:55:31.358Z",
+      "crawledAt": "2026-12-31T23:09:40.078Z",
       "firstSeenAt": "2026-12-30T11:08:51.423Z",
       "salaryMin": 63500,
       "salaryMax": 79000,
@@ -135,7 +90,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T10:55:31.358Z",
+      "validThrough": "2027-02-13T23:09:40.078Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -167,7 +122,7 @@
       "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Housekeeping-Mountain-Hotels-100_j_4135301",
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T10:55:31.256Z",
+      "crawledAt": "2026-12-31T23:09:39.990Z",
       "firstSeenAt": "2026-12-30T11:08:51.335Z",
       "salaryMin": 63500,
       "salaryMax": 79000,
@@ -177,7 +132,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T10:55:31.256Z",
+      "validThrough": "2027-02-13T23:09:39.990Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -209,7 +164,7 @@
       "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Betriebselektriker-in-Immobilienunterhalt-100_j_3958640",
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T10:55:31.167Z",
+      "crawledAt": "2026-12-31T23:09:39.902Z",
       "firstSeenAt": "2026-11-04T09:27:07.823Z",
       "salaryMin": 63500,
       "salaryMax": 79000,
@@ -219,7 +174,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T10:55:31.167Z",
+      "validThrough": "2027-01-30T23:09:39.902Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -251,7 +206,7 @@
       "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Betriebs-Mechaniker-in-Parsenn-100_j_3958638",
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T10:55:31.072Z",
+      "crawledAt": "2026-12-31T23:09:39.811Z",
       "firstSeenAt": "2026-11-03T21:58:55.152Z",
       "salaryMin": 63500,
       "salaryMax": 79000,
@@ -261,7 +216,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T10:55:31.072Z",
+      "validThrough": "2027-01-30T23:09:39.811Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -272,5 +227,5 @@
       }
     }
   ],
-  "codeCommit": "0e734bbb5a0bb3bfd9627494add10e918a18c990"
+  "codeCommit": "c0ae3b4eeb00e8f613302afb9d80430bb4c679af"
 }
