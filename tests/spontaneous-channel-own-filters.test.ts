@@ -14,6 +14,7 @@ import { parseSpitalMaennedorfListingPage } from '@/scripts/lib/spital-maennedor
 import { parseTschuggenListingPage } from '@/scripts/lib/tschuggen-job-parser.mjs';
 import { parseApiListing, parseListing as parseDiaconisListing } from '@/scripts/lib/stiftung-diaconis-job-parser.mjs';
 import { parseListing as parseThurklinikListing, thurklinikSpontaneousEntry } from '@/scripts/lib/thurklinik-job-parser.mjs';
+import { parseListing as parseLhmListing } from '@/scripts/lib/lhm-luzerner-hohenklinik-montana-job-parser.mjs';
 import { normalizeChannelUrl, normalizeSighting } from '@/scripts/lib/spontaneous-channels.mjs';
 
 type Sighting = { title: string; url: string };
@@ -107,5 +108,14 @@ describe('spontaneous entries dropped by a parser of its own', () => {
     for (const entry of entries) {
       expect(normalizeSighting(entry)).toMatchObject({ company: 'Thurklinik', url: entry.url, titleLang: 'de', sourceCrawler: 'thurklinik' });
     }
+  });
+
+  it('Luzerner Höhenklinik Montana: the spontaneous page is a channel, the overview placeholder is not', () => {
+    const base = 'https://www.lhm.ch/de/allgemein/jobs';
+    const html = ['jobs-neu', 'spontanbewerbung', 'spontanbewerbung', 'koch'].map((slug) => `<a href="${base}/${slug}">x</a>`).join('');
+    const seen: Sighting[] = [];
+    const rows = parseLhmListing(html, { onSpontaneous: (entry: Sighting) => seen.push(entry) });
+    expect(rows).toEqual([{ url: `${base}/koch`, slug: 'koch' }]);
+    expect(seen).toEqual([{ title: 'Spontanbewerbung', url: `${base}/spontanbewerbung` }]);
   });
 });
