@@ -158,18 +158,23 @@ export function countryCodeOfLabel(value) {
   const raw = String(value ?? '').replace(/\s+/g, ' ').trim();
   const text = fold(raw);
   if (!text) return '';
+  const hasToken = (name) => Boolean(name && (text === name || text.includes(` ${name} `) || text.startsWith(`${name} `) || text.endsWith(` ${name}`)));
   for (const country of PHONE_COUNTRIES) {
-    const names = [country.code.toLowerCase(), country.dial, ...Object.values(country.labels).map(fold)];
-    if (names.some((name) => text === name || text.includes(` ${name}`) || text.includes(`${name} `))) return country.code;
-    if (new RegExp(`(?:^|[ (\\[{: /\\-–—])\\+?${country.dial}(?=$|[ )\\]}: /\\-–—])`).test(raw)) return country.code;
+    const names = Object.values(country.labels).map(fold).filter((name) => name.length > 2);
+    if (names.some(hasToken)) return country.code;
   }
-  const isoToken = raw.match(/(?:^|\(|\[)\s*([A-Z]{2})\s*(?:\)|\]|$)/)?.[1];
+  const isoToken = raw.match(/(?:^|\(|\[)\s*([A-Z]{2})\s*(?:\)|\]|$)/)?.[1]
+    || (/^[a-z]{2}$/.test(text) ? text.toUpperCase() : '');
   if (isoToken && countryByCode.has(isoToken)) return isoToken;
   for (const country of ALL_PHONE_COUNTRIES) {
     if (coreCountryByCode.has(country.code)) continue;
-    if (country.foldedNames.some((name) => name.length > 2 && (text === name || text.includes(` ${name}`) || text.includes(`${name} `)))) {
+    if (country.foldedNames.some((name) => name.length > 2 && hasToken(name))) {
       return country.code;
     }
+  }
+  for (const country of PHONE_COUNTRIES) {
+    if (text === country.dial) return country.code;
+    if (new RegExp(`(?:^|[ (\\[{: /\\-–—])\\+\\s*${country.dial}(?=$|[ )\\]}: /\\-–—])`).test(raw)) return country.code;
   }
   for (const [dial, country] of countriesByDialDesc) {
     if (coreCountryByCode.has(country.code)) continue;

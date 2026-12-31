@@ -11,7 +11,7 @@ import {
   phoneNationalPart,
 } from '../functions/src/lib/phoneNormalization.js';
 import { candidateAnswerForField, guardPlan, questionTopic } from '../scripts/assisted-application/lib/portal/plan.mjs';
-import { applyActions, numericInputValue, searchHolds } from '../scripts/assisted-application/lib/portal/fill.mjs';
+import { applyActions, numericInputValue, phoneCountryOptionLabel, searchHolds } from '../scripts/assisted-application/lib/portal/fill.mjs';
 
 describe('canonical phone normalisation', () => {
   it('normalises and formats an Italian number without changing its country', () => {
@@ -137,5 +137,38 @@ describe('digits-only phone formatting and validation error recovery', () => {
     expect(results).toEqual([{ fieldId: 'f8', ok: true }]);
     expect(filledValue).toBe('3401234567');
     expect(blurred).toBe(true);
+  });
+
+  it('never false-matches substring ISO tokens like CH in French Guiana or Frankreich and plans companion optional phone prefix', () => {
+    expect(countryCodeOfLabel('French Guiana (+594)')).toBe('');
+    expect(countryCodeOfLabel('Französisch-Guayana (+594)')).toBe('');
+    expect(countryCodeOfLabel('Frankreich (+33)')).toBe('FR');
+    expect(countryCodeOfLabel('Canada (+1)')).toBe('CA');
+    expect(countryCodeOfLabel('United States (+1)')).toBe('US');
+
+    expect(phoneCountryOptionLabel('+33 6 12 34 56 78', [
+      'French Guiana (+594)',
+      'France (+33)',
+      'Switzerland (+41)',
+    ])).toBe('France (+33)');
+    expect(phoneCountryOptionLabel('+33 6 12 34 56 78', [
+      'Französisch-Guayana (+594)',
+      'Frankreich (+33)',
+      'Schweiz (+41)',
+    ])).toBe('Frankreich (+33)');
+
+    const splitFields = [
+      { id: 'f7', name: 'phonePrefix', label: 'phonePrefix', kind: 'select', required: false, section: 'Contact', options: ['Französisch-Guayana (+594)', 'Frankreich (+33)', 'Schweiz (+41)'] },
+      { id: 'f8', name: 'phone', label: 'phone', kind: 'text', required: false, section: 'Contact' },
+    ];
+    const plan = guardPlan({ actions: [], missingRequired: [] }, splitFields, {
+      identity: { email: 'a@b.test', firstName: 'Alex', lastName: 'Test', phone: '+33 6 12 34 56 78' },
+      profile: {},
+      answers: {},
+    });
+    expect(plan.actions).toEqual([
+      expect.objectContaining({ fieldId: 'f7', action: 'select', value: 'Frankreich (+33)', source: 'identity' }),
+      expect.objectContaining({ fieldId: 'f8', action: 'fill', source: 'identity' }),
+    ]);
   });
 });

@@ -305,4 +305,69 @@ describe('verified posting script entry (#17253)', () => {
       },
     })).toEqual([apply]);
   });
+
+  it('opens repeated Adecco jobsuche script CTAs alongside unowned search bar and sector copy (#21964)', () => {
+    const adeccoUrl = 'https://www.adecco.com/de-ch/jobsuche/synthetic-service-role/00000000-0000-0000-0000-000000000001';
+    const applyTop = {
+      text: 'AUF DEN JOB BEWERBEN',
+      frame: 0,
+      vacancyContext: 'Service Staff (m/w/d) Gastgewerbe / Tourismus / Freizeit Gastronomie, Tourismus und Hotelmanagement location_on Chur',
+    };
+    const applyBottom = { ...applyTop };
+    const searchFields = [
+      { id: 'f1', label: 'Jobs suchen', name: 'jobsearch-title', kind: 'text', formId: '', required: false },
+      { id: 'f2', label: 'Standort', name: '', kind: 'combobox', formId: '', required: false },
+    ];
+    const adeccoCtx = {
+      applyUrl: adeccoUrl,
+      postingUrl: adeccoUrl,
+      selectedPostingIsApplicationUrl: true,
+      allowSingleExternalApplicationEntry: true,
+      job: { company: 'Adecco', title: 'Service Staff (m/w/d)' },
+    };
+
+    expect(applicationEntryControls({ url: adeccoUrl, fields: searchFields, buttons: [applyTop, applyBottom] }, adeccoCtx))
+      .toEqual([applyTop]);
+    // Another employer/host or another label remains unresolved.
+    const otherUrl = adeccoUrl.replace('www.adecco.com', 'jobs.example.test');
+    expect(applicationEntryControls({ url: otherUrl, fields: searchFields, buttons: [applyTop, applyBottom] }, {
+      ...adeccoCtx, applyUrl: otherUrl, postingUrl: otherUrl,
+    })).toEqual([]);
+  });
+
+  it('binds repeated same-posting application links even when volatile timestamp params differ (#22433)', () => {
+    const postingUrl = 'https://jobs.thelivingcircle.ch/jobs/69641046/Synthetic-Role';
+    const link1 = {
+      text: 'Jetzt bewerben',
+      href: 'https://jobs.thelivingcircle.ch/application/649b99bd-e1ac-4d15-9e37-add1ac795c5b/69641046/?version=1&timestamp=1798681269530&locale=de',
+      frame: 0,
+    };
+    const link2 = {
+      text: 'Jetzt bewerben',
+      href: 'https://jobs.thelivingcircle.ch/application/649b99bd-e1ac-4d15-9e37-add1ac795c5b/69641046/?version=1&timestamp=1798681269535&locale=de',
+      frame: 0,
+    };
+    const baseCtx = {
+      applyUrl: postingUrl,
+      postingUrl,
+      allowSingleExternalApplicationEntry: true,
+      job: { company: 'The Living Circle', title: 'Synthetic Role' },
+    };
+
+    expect(applicationEntryControls({ url: postingUrl, fields: [], buttons: [], links: [link1, link2] }, baseCtx))
+      .toEqual([link1]);
+    // Non-volatile param mismatch, different application route, or wrong posting ID stays unresolved.
+    expect(applicationEntryControls({
+      url: postingUrl,
+      fields: [],
+      buttons: [],
+      links: [link1, { ...link2, href: link2.href.replace('locale=de', 'locale=fr') }],
+    }, baseCtx)).toEqual([]);
+    expect(applicationEntryControls({
+      url: postingUrl,
+      fields: [],
+      buttons: [],
+      links: [link1, { ...link2, href: link2.href.replace('/69641046/', '/99999999/') }],
+    }, baseCtx)).toEqual([]);
+  });
 });

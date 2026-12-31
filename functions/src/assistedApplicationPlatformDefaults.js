@@ -1430,8 +1430,9 @@ export function basePlatformFacts(nowMs = Date.now(), locale = 'it') {
 
 // ── Questions ───────────────────────────────────────────────────────────────
 
-const label = (question) => fold([question?.applicationQuestion, question?.question, question?.label]
-  .filter((value) => typeof value === 'string' && value.trim()).join(' '));
+const label = (question) => fold([...new Set([question?.applicationQuestion, question?.question, question?.label]
+  .map((value) => (typeof value === 'string' ? value.trim() : ''))
+  .filter(Boolean))].join(' '));
 function optionsOf(question) {
   const raw = question?.options?.length ? question.options : question?.applicationOptions || [];
   return raw.map((option) => (typeof option === 'string' ? option : option?.label ?? option?.value))
@@ -2288,7 +2289,7 @@ function firstLanguageValue(question, facts) {
   return languageOptionOf(question, native.code) || pickOption(question, (option) => OTHER_LANGUAGE_OPTION.test(fold(option)));
 }
 
-const CORRESPONDENCE_LANGUAGE = /^(?:korrespondenzsprache|sprache (?:der|fur die) korrespondenz|correspondence language|language (?:of|for) correspondence|preferred (?:communication |correspondence )?language|lingua (?:di|per la) corrispondenza|lingua di comunicazione|langue de correspondance|langue de communication)$/;
+const CORRESPONDENCE_LANGUAGE = /^(?:korrespondenzsprache|sprache (?:der|fur die) korrespondenz|correspondence language|language (?:of|for) correspondence|preferred ?(?:communication ?|correspondence ?)?language|lingua (?:di|per la) corrispondenza|lingua di comunicazione|langue de correspondance|langue de communication)$/;
 function isCorrespondenceLanguageQuestion(question) {
   return CORRESPONDENCE_LANGUAGE.test(label(question)) && languageOptions(question).length >= 2;
 }

@@ -218,7 +218,7 @@ export const KNOCK_OUT = /\b[abc][12]\b|anni di esperienza|years? of (profession
 // The consents an application itself needs (the prompt's rule, re-checked in code): the privacy
 // notice, the processing of the data, the terms. Never what the candidate may refuse and still
 // apply, nor a box that also declares a fact (a permit, a licence, a level).
-const OWN_CONSENT = /(privacy|datenschutz|data protection|data processing|protezione dei dati|trattamento dei (miei |tuoi |propri )?dati|informativa|protection des données|traitement de(s| mes| vos) données|terms|nutzungsbedingungen|teilnahmebedingungen|termini e (?:le )?condizioni|conditions (générales|d.utilisation))/i;
+const OWN_CONSENT = /(privacy|datenschutz|data protection|data processing|protezione dei dati|trattamento dei (miei |tuoi |propri )?dati|informativa|protection des données|traitement de(s| mes| vos) données|terms|nutzungsbedingungen|teilnahmebedingungen|(?:allgemeinen? )?(?:geschäftsbedingungen|geschaeftsbedingungen)|\bagb\b|termini e (?:le )?condizioni|conditions (générales|d.utilisation))/i;
 // Some classic portals enforce their application privacy agreement without
 // adding `required` to the checkbox (Ticino Rexx: `agbs_check`). An explicit
 // acceptance sentence is still the application's own consent, not a fact the
@@ -2158,6 +2158,18 @@ export function candidateAnswerForField(candidate, field, options = {}) {
   return valueFitsField(field, known.value, candidate) ? known : null;
 }
 
+function isSiblingPhoneCountryForIdentityPhone(field, fields = [], candidate = {}) {
+  if (!field || citesOtherPerson(field)) return false;
+  if (questionTopic(field?.label, field?.context || '', field) !== 'phone_country') return false;
+  const phone = String(candidate?.identity?.phone || '').trim();
+  if (!phone) return false;
+  return (Array.isArray(fields) ? fields : []).some((sibling) => sibling !== field
+    && !citesOtherPerson(sibling)
+    && questionTopic(sibling?.label, sibling?.context || '', sibling) === 'phone'
+    && (sibling?.form === field?.form || sibling?.form == null || field?.form == null)
+    && (!sibling?.section || !field?.section || comparableAnswer(sibling.section) === comparableAnswer(field.section)));
+}
+
 function candidateAnswerSuppressionContractForField(candidate, field) {
   const contracts = Array.isArray(candidate?.suppressedQuestionContracts) ? candidate.suppressedQuestionContracts : [];
   const labels = new Set([field?.label, field?.applicationQuestion, field?.question]
@@ -2904,7 +2916,7 @@ export function guardPlan(plan, fields, candidate = null, { errors = [] } = {}) 
       && phoneFieldRequiresDigitsOnly(field, errors)
       && Boolean(String(field.value || '').trim())
       && /\D/.test(String(field.value || '').trim());
-    if ((!effectiveRequired(field) && !exactHistoricalPermitAnswer && !phoneDigitsRecovery && !isOptionalIdentityAnswer(field, answer)) || answered.has(field.id)
+    if ((!effectiveRequired(field) && !exactHistoricalPermitAnswer && !phoneDigitsRecovery && !isOptionalIdentityAnswer(field, answer) && !isSiblingPhoneCountryForIdentityPhone(field, fields, candidate)) || answered.has(field.id)
       || (holdsValue(field) && !exactHistoricalPermitAnswer && !phoneDigitsRecovery)
       || (rejectedActionFields.has(field.id) && !exactHistoricalPermitAnswer)) continue;
     if (!answer) continue;
