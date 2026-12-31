@@ -1341,7 +1341,7 @@ describe('watchdog Codex per caller', () => {
 describe('conteggio riconnessioni stream al watchdog', () => {
   const script = codexActionStep('Run Codex primary (bounded capacity retry)').run!;
   const start = script.indexOf('codex_stream_reconnect_attempts() {');
-  const end = script.indexOf('\n        set +e', start);
+  const end = script.indexOf('\nset +e', start);
   const functionSource = script.slice(start, end);
 
   const count = (stderr: string, log: string) => {
