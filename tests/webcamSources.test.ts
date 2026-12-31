@@ -30,6 +30,15 @@ describe('webcamSources registry', () => {
   expect(new Set(ids).size).toBe(ids.length);
  });
 
+  it('keeps the Lakeview Cannobio source link-only', () => {
+    expect(WEBCAM_SOURCES.find((source) => source.id === 'lakeview-cannobio')).toMatchObject({
+      entityName: 'Lakeview Cannobio Camping Resort',
+      officialUrl: 'https://lakeview.eu/cannobio-webcam/',
+      accessMethod: 'external-link',
+      status: 'active',
+    });
+  });
+
  it('covers every distinct sourceUrl used in borderCrossings.ts webcams', () => {
   const usedUrls = distinctSourceUrls();
   const registryUrls = new Set(WEBCAM_SOURCES.map((s) => s.officialUrl));
