@@ -47,7 +47,6 @@ on:
       - 'scripts/ci/shard-*.mjs'
       - 'scripts/ci/expired-archive-*.mjs'
       - 'scripts/ci/verify-checkout-profiles.mjs'
-      - 'scripts/lib/expired-archive-lane.mjs'
       - 'scripts/lib/expired-jobs-archive.mjs'
       - 'scripts/lib/crawler-generation-*.mjs'
       - 'scripts/crawler-generation-barrier-shadow.mjs'
@@ -130,8 +129,6 @@ on:
       - 'tests/deploy-host-heartbeat.test.ts'
       - 'tests/events-derived-dataset-reconcile.test.ts'
       - 'tests/evergreen-pool-consumption.test.ts'
-      - 'tests/expired-archive-lane.test.ts'
-      - 'tests/expired-archive-new-data.test.ts'
       - 'tests/expired-sweep-parse-once.test.ts'
       - 'tests/expired-sweep-route-claims-cost.test.ts'
       - 'tests/fleet-ledger-maintenance.test.ts'
@@ -163,7 +160,6 @@ on:
       - 'tests/scripts/shrink-guard-evidence.test.ts'
       - 'tests/section-tree-layout.test.ts'
       - 'tests/seo-completeness.test.ts'
-      - 'tests/shard-retained-pages.test.ts'
       - 'tests/shard-delta-push.test.ts'
       - 'tests/shard-git-helpers.test.ts'
       - 'tests/shard-push-gate.test.ts'
@@ -310,8 +306,6 @@ jobs:
             tests/deploy-host-heartbeat.test.ts \
             tests/events-derived-dataset-reconcile.test.ts \
             tests/evergreen-pool-consumption.test.ts \
-            tests/expired-archive-lane.test.ts \
-            tests/expired-archive-new-data.test.ts \
             tests/expired-sweep-parse-once.test.ts \
             tests/expired-sweep-route-claims-cost.test.ts \
             tests/fleet-ledger-maintenance.test.ts \
@@ -343,7 +337,6 @@ jobs:
             tests/scripts/shrink-guard-evidence.test.ts \
             tests/section-tree-layout.test.ts \
             tests/seo-completeness.test.ts \
-            tests/shard-retained-pages.test.ts \
             tests/shard-delta-push.test.ts \
             tests/shard-git-helpers.test.ts \
             tests/shard-push-gate.test.ts \
