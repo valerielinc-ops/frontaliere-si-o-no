@@ -257,8 +257,7 @@ async function fetchText(url, accept) {
  * 403/406/415/451 from an egress-IP fence) even though the vacancy is live.
  * A real page without JobPosting JSON-LD still reaches the all-or-nothing
  * guard below and remains a hard failure.
- */
-/**
+ *
  * jobs.ag.ch is a Prospective tenant, and Prospective counts requests per IP
  * across all its tenants. Reading the pages one every 300 ms, next to the other
  * members of the wave, ended in a 429 on 16 runs out of 20 (22 to 31-12-2026),
