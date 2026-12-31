@@ -1,7 +1,7 @@
 {
   "key": "assura-ch",
   "label": "Assura, l’assicurazione malattie al suo fianco",
-  "generatedAt": "2026-12-30T23:09:11.391Z",
+  "generatedAt": "2026-12-31T10:53:30.583Z",
   "total": 5,
   "discovered": null,
   "parsed": 3,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 5,
-  "durationMs": 32609,
-  "avgDurationMs": 32609,
+  "durationMs": 24208,
+  "avgDurationMs": 24208,
   "durationHistory": [
-    32609
+    24208
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://www.assura.ch/fr/carriere/postes-a-pourvoir/responsable-model-ls",
       "source": "Assura, l’assicurazione malattie al suo fianco Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T23:08:49.762Z",
+      "crawledAt": "2026-12-31T10:53:17.370Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -61,7 +61,7 @@
       "postalCode": "1003",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T23:08:49.762Z",
+      "validThrough": "2027-03-30T10:53:17.370Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -83,7 +83,7 @@
       "url": "https://www.assura.ch/fr/carriere/postes-a-pourvoir/chef-de-projet-ls",
       "source": "Assura, l’assicurazione malattie al suo fianco Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T23:08:49.761Z",
+      "crawledAt": "2026-12-31T10:53:17.369Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -106,7 +106,7 @@
       "postalCode": "1003",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T23:08:49.761Z",
+      "validThrough": "2027-03-30T10:53:17.369Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -128,7 +128,7 @@
       "url": "https://www.assura.ch/fr/carriere/postes-a-pourvoir/infirmier-conseil-psy-ma",
       "source": "Assura, l’assicurazione malattie al suo fianco Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T23:08:49.760Z",
+      "crawledAt": "2026-12-31T10:53:17.367Z",
       "addressLocality": "Le Mont-sur-Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -151,7 +151,7 @@
       "postalCode": "1052",
       "streetAddress": "Le Mont-sur-Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-06T23:08:49.760Z",
+      "validThrough": "2027-02-06T10:53:17.367Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -260,5 +260,5 @@
       }
     }
   ],
-  "codeCommit": "f2032e2d1c0459c145954df9cefb131a416b6d94"
+  "codeCommit": "0e734bbb5a0bb3bfd9627494add10e918a18c990"
 }
