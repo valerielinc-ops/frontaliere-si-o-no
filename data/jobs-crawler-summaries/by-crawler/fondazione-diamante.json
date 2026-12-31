@@ -1,7 +1,7 @@
 {
   "key": "fondazione-diamante",
   "label": "Fondazione Diamante",
-  "generatedAt": "2026-12-30T21:13:00.921Z",
+  "generatedAt": "2026-12-31T09:13:08.844Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 4896,
-  "avgDurationMs": 4896,
+  "durationMs": 4999,
+  "avgDurationMs": 4999,
   "durationHistory": [
-    4896
+    4999
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -36,7 +36,7 @@
       "companyDomain": "f-diamante.ch",
       "source": "Fondazione Diamante (candidature.f-diamante.ch)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-30T21:12:57.901Z",
+      "crawledAt": "2026-12-31T09:13:05.714Z",
       "title": "CAMERIERA/E (100%)",
       "url": "https://candidature.f-diamante.ch/jobs/detail/cameriera-e-100-23",
       "applyUrl": "https://candidature.f-diamante.ch/jobs/detail/cameriera-e-100-23",
@@ -78,5 +78,5 @@
       }
     }
   ],
-  "codeCommit": "f2032e2d1c0459c145954df9cefb131a416b6d94"
+  "codeCommit": "0e734bbb5a0bb3bfd9627494add10e918a18c990"
 }

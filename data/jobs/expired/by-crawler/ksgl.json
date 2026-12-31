@@ -1174,34 +1174,37 @@
     "slugByLocale": {
       "it": "collaboratore-trice-in-kuche-kantonsspital-glarus-ksgl-glarus",
       "en": "kitchen-staff-kantonsspital-glarus-ksgl-glarus",
-      "de": "mitarbeiter-in-kuche-ksgl-glarus",
+      "de": "mitarbeiter-in-kuche-ksgl-glarus-de4e2563",
       "fr": "employe-e-de-cuisine-kantonsspital-glarus-ksgl-glarus"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-11-28T09:24:33.451Z",
-    "previousSlugs": [
-      "mitarbeiter-in-kuche-ksgl-glarus"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "mitarbeiter-in-kuche-ksgl-glarus-de4e2563",
         "mitarbeiter-in-kuche-ksgl-glarus"
       ],
       "en": [
+        "mitarbeiter-in-kuche-ksgl-glarus-de4e2563",
         "mitarbeiter-in-kuche-ksgl-glarus"
       ],
       "fr": [
+        "mitarbeiter-in-kuche-ksgl-glarus-de4e2563",
         "mitarbeiter-in-kuche-ksgl-glarus"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "mitarbeiter-in-kuche-ksgl-glarus": "GL"
+        "mitarbeiter-in-kuche-ksgl-glarus-de4e2563": "GL"
       },
       "en": {
-        "mitarbeiter-in-kuche-ksgl-glarus": "GL"
+        "mitarbeiter-in-kuche-ksgl-glarus-de4e2563": "GL"
       },
       "fr": {
-        "mitarbeiter-in-kuche-ksgl-glarus": "GL"
+        "mitarbeiter-in-kuche-ksgl-glarus-de4e2563": "GL"
+      },
+      "de": {
+        "mitarbeiter-in-kuche-ksgl-glarus-de4e2563": "GL"
       }
     },
     "postalCode": "8750",
@@ -1211,7 +1214,10 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.ksgl.ch/offene-stellen/mitarbeiter-in-kueche/042df10b-1989-4251-86af-e1f5db569886",
-    "firstSeenAt": "2026-10-27T09:26:29.209Z"
+    "firstSeenAt": "2026-10-27T09:26:29.209Z",
+    "previousSlugs": [
+      "mitarbeiter-in-kuche-ksgl-glarus"
+    ]
   },
   {
     "id": "ksgl-fd09c6862ec0",
