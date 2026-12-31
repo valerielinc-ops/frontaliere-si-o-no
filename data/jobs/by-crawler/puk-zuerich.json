@@ -1,7 +1,7 @@
 {
   "crawlerKey": "puk-zuerich",
-  "assembledAt": "2026-12-31T09:03:15.766Z",
-  "runId": "179870767229978461",
+  "assembledAt": "2026-12-31T21:04:17.716Z",
+  "runId": "179875087229979181",
   "jobs": [
     {
       "id": "puk-zuerich-ce573901194d",
@@ -35,7 +35,7 @@
       "url": "https://apply.refline.ch/163206/2867/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:03:01.919Z",
+      "crawledAt": "2026-12-31T21:04:03.374Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -99,7 +99,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T09:03:01.919Z",
+      "validThrough": "2027-03-24T21:04:03.374Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -134,7 +134,7 @@
       "url": "https://apply.refline.ch/163206/1987/pub/10/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:03:00.977Z",
+      "crawledAt": "2026-12-31T21:04:03.040Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -287,7 +287,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:03:00.977Z",
+      "validThrough": "2027-01-30T21:04:03.040Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -322,7 +322,7 @@
       "url": "https://apply.refline.ch/163206/2750/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:03:00.316Z",
+      "crawledAt": "2026-12-31T21:04:02.372Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -380,7 +380,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:03:00.316Z",
+      "validThrough": "2027-01-30T21:04:02.372Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -415,7 +415,7 @@
       "url": "https://apply.refline.ch/163206/2805/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:59.988Z",
+      "crawledAt": "2026-12-31T21:04:01.014Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -475,7 +475,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:59.988Z",
+      "validThrough": "2027-01-30T21:04:01.014Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -510,7 +510,7 @@
       "url": "https://apply.refline.ch/163206/2842/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:59.650Z",
+      "crawledAt": "2026-12-31T21:04:00.684Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -569,7 +569,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T09:02:59.650Z",
+      "validThrough": "2027-02-24T21:04:00.684Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -604,7 +604,7 @@
       "url": "https://apply.refline.ch/163206/2837/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:59.320Z",
+      "crawledAt": "2026-12-31T21:04:00.353Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -669,7 +669,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T09:02:59.320Z",
+      "validThrough": "2027-02-17T21:04:00.353Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -703,7 +703,7 @@
       "url": "https://apply.refline.ch/163206/2839/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:58.989Z",
+      "crawledAt": "2026-12-31T21:04:00.023Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -766,7 +766,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T09:02:58.989Z",
+      "validThrough": "2027-02-22T21:04:00.023Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -800,7 +800,7 @@
       "url": "https://apply.refline.ch/163206/2060/pub/2/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:58.660Z",
+      "crawledAt": "2026-12-31T21:03:59.691Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -861,7 +861,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:58.660Z",
+      "validThrough": "2027-01-30T21:03:59.691Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -896,7 +896,7 @@
       "url": "https://apply.refline.ch/163206/2496/pub/4/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:58.332Z",
+      "crawledAt": "2026-12-31T21:03:59.360Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -955,7 +955,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:58.332Z",
+      "validThrough": "2027-01-30T21:03:59.360Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -989,7 +989,7 @@
       "url": "https://apply.refline.ch/163206/2862/pub/2/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:58.001Z",
+      "crawledAt": "2026-12-31T21:03:59.031Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1045,7 +1045,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T09:02:58.001Z",
+      "validThrough": "2027-03-18T21:03:59.031Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1080,7 +1080,7 @@
       "url": "https://apply.refline.ch/163206/2560/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:57.664Z",
+      "crawledAt": "2026-12-31T21:03:58.701Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1160,7 +1160,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:57.664Z",
+      "validThrough": "2027-01-30T21:03:58.701Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1194,7 +1194,7 @@
       "url": "https://apply.refline.ch/163206/2769/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:57.332Z",
+      "crawledAt": "2026-12-31T21:03:58.371Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1251,7 +1251,7 @@
       },
       "streetAddress": "Uster",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:57.332Z",
+      "validThrough": "2027-01-30T21:03:58.371Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1285,7 +1285,7 @@
       "url": "https://apply.refline.ch/163206/2851/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:57.001Z",
+      "crawledAt": "2026-12-31T21:03:58.042Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1346,7 +1346,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T09:02:57.001Z",
+      "validThrough": "2027-03-01T21:03:58.042Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1381,7 +1381,7 @@
       "url": "https://apply.refline.ch/163206/2783/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:56.649Z",
+      "crawledAt": "2026-12-31T21:03:57.712Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1439,7 +1439,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:56.649Z",
+      "validThrough": "2027-01-30T21:03:57.712Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1474,7 +1474,7 @@
       "url": "https://apply.refline.ch/163206/2810/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:56.320Z",
+      "crawledAt": "2026-12-31T21:03:57.376Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1537,7 +1537,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:56.320Z",
+      "validThrough": "2027-01-30T21:03:57.376Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1572,7 +1572,7 @@
       "url": "https://apply.refline.ch/163206/2720/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:55.989Z",
+      "crawledAt": "2026-12-31T21:03:57.045Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1638,7 +1638,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:55.989Z",
+      "validThrough": "2027-01-30T21:03:57.045Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1673,7 +1673,7 @@
       "url": "https://apply.refline.ch/163206/2809/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:55.659Z",
+      "crawledAt": "2026-12-31T21:03:56.713Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1736,7 +1736,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:55.659Z",
+      "validThrough": "2027-01-30T21:03:56.713Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1771,7 +1771,7 @@
       "url": "https://apply.refline.ch/163206/2741/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:55.328Z",
+      "crawledAt": "2026-12-31T21:03:56.382Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1824,7 +1824,7 @@
       },
       "streetAddress": "Uster",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:55.328Z",
+      "validThrough": "2027-01-30T21:03:56.382Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1859,7 +1859,7 @@
       "url": "https://apply.refline.ch/163206/2692/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:54.997Z",
+      "crawledAt": "2026-12-31T21:03:56.052Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1912,7 +1912,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:54.997Z",
+      "validThrough": "2027-01-30T21:03:56.052Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1946,7 +1946,7 @@
       "url": "https://apply.refline.ch/163206/2712/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:54.009Z",
+      "crawledAt": "2026-12-31T21:03:55.056Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2003,7 +2003,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:54.009Z",
+      "validThrough": "2027-01-30T21:03:55.056Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2038,7 +2038,7 @@
       "url": "https://apply.refline.ch/163206/2516/pub/2/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:53.678Z",
+      "crawledAt": "2026-12-31T21:03:54.724Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2094,7 +2094,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:53.678Z",
+      "validThrough": "2027-01-30T21:03:54.724Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2129,7 +2129,7 @@
       "url": "https://apply.refline.ch/163206/2681/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:53.350Z",
+      "crawledAt": "2026-12-31T21:03:54.392Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2185,7 +2185,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:53.350Z",
+      "validThrough": "2027-01-30T21:03:54.392Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2220,7 +2220,7 @@
       "url": "https://apply.refline.ch/163206/2792/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:53.023Z",
+      "crawledAt": "2026-12-31T21:03:54.062Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2281,7 +2281,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:53.023Z",
+      "validThrough": "2027-01-30T21:03:54.062Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2315,7 +2315,7 @@
       "url": "https://apply.refline.ch/163206/2868/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:52.693Z",
+      "crawledAt": "2026-12-31T21:03:53.731Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2368,7 +2368,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T09:02:52.693Z",
+      "validThrough": "2027-03-28T21:03:53.731Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2403,7 +2403,7 @@
       "url": "https://apply.refline.ch/163206/2828/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:52.364Z",
+      "crawledAt": "2026-12-31T21:03:53.380Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2458,7 +2458,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T09:02:52.364Z",
+      "validThrough": "2027-02-10T21:03:53.380Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2493,7 +2493,7 @@
       "url": "https://apply.refline.ch/163206/2845/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:50.958Z",
+      "crawledAt": "2026-12-31T21:03:53.048Z",
       "addressLocality": "Männedorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2549,7 +2549,7 @@
       },
       "streetAddress": "Männedorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-26T09:02:50.958Z",
+      "validThrough": "2027-02-25T21:03:53.048Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2584,7 +2584,7 @@
       "url": "https://apply.refline.ch/163206/2800/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:50.627Z",
+      "crawledAt": "2026-12-31T21:03:52.717Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2637,7 +2637,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:50.627Z",
+      "validThrough": "2027-01-30T21:03:52.717Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2672,7 +2672,7 @@
       "url": "https://apply.refline.ch/163206/2855/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:50.296Z",
+      "crawledAt": "2026-12-31T21:03:52.388Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2728,7 +2728,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T09:02:50.296Z",
+      "validThrough": "2027-03-08T21:03:52.388Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2763,7 +2763,7 @@
       "url": "https://apply.refline.ch/163206/2807/pub/4/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:49.966Z",
+      "crawledAt": "2026-12-31T21:03:51.955Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2821,7 +2821,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:49.966Z",
+      "validThrough": "2027-01-30T21:03:51.955Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2856,7 +2856,7 @@
       "url": "https://apply.refline.ch/163206/2866/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:49.635Z",
+      "crawledAt": "2026-12-31T21:03:50.968Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2917,7 +2917,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T09:02:49.635Z",
+      "validThrough": "2027-03-23T21:03:50.968Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2952,7 +2952,7 @@
       "url": "https://apply.refline.ch/163206/2743/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:49.304Z",
+      "crawledAt": "2026-12-31T21:03:50.636Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3005,7 +3005,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:49.304Z",
+      "validThrough": "2027-01-30T21:03:50.636Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3039,7 +3039,7 @@
       "url": "https://apply.refline.ch/163206/2742/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:48.974Z",
+      "crawledAt": "2026-12-31T21:03:50.305Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3092,7 +3092,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:48.974Z",
+      "validThrough": "2027-01-30T21:03:50.305Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3127,7 +3127,7 @@
       "url": "https://apply.refline.ch/163206/2796/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:48.644Z",
+      "crawledAt": "2026-12-31T21:03:49.975Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3180,7 +3180,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:48.644Z",
+      "validThrough": "2027-01-30T21:03:49.975Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3215,7 +3215,7 @@
       "url": "https://apply.refline.ch/163206/2745/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:48.316Z",
+      "crawledAt": "2026-12-31T21:03:49.644Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3268,7 +3268,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:48.316Z",
+      "validThrough": "2027-01-30T21:03:49.644Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3302,7 +3302,7 @@
       "url": "https://apply.refline.ch/163206/2744/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:47.986Z",
+      "crawledAt": "2026-12-31T21:03:49.311Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3355,7 +3355,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:47.986Z",
+      "validThrough": "2027-01-30T21:03:49.311Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3389,7 +3389,7 @@
       "url": "https://apply.refline.ch/163206/2797/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:47.657Z",
+      "crawledAt": "2026-12-31T21:03:48.981Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3449,7 +3449,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:47.657Z",
+      "validThrough": "2027-01-30T21:03:48.981Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3484,7 +3484,7 @@
       "url": "https://apply.refline.ch/163206/2853/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:47.328Z",
+      "crawledAt": "2026-12-31T21:03:48.651Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3544,7 +3544,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T09:02:47.328Z",
+      "validThrough": "2027-03-03T21:03:48.651Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3579,7 +3579,7 @@
       "url": "https://apply.refline.ch/163206/2827/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:46.999Z",
+      "crawledAt": "2026-12-31T21:03:48.319Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3634,7 +3634,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:02:46.999Z",
+      "validThrough": "2027-02-08T21:03:48.319Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3668,7 +3668,7 @@
       "url": "https://apply.refline.ch/163206/2856/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:46.669Z",
+      "crawledAt": "2026-12-31T21:03:47.987Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3724,7 +3724,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T09:02:46.669Z",
+      "validThrough": "2027-03-08T21:03:47.987Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3759,7 +3759,7 @@
       "url": "https://apply.refline.ch/163206/2825/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:46.340Z",
+      "crawledAt": "2026-12-31T21:03:47.658Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3823,7 +3823,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:02:46.340Z",
+      "validThrough": "2027-02-08T21:03:47.658Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3858,7 +3858,7 @@
       "url": "https://apply.refline.ch/163206/2838/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:46.011Z",
+      "crawledAt": "2026-12-31T21:03:47.328Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3913,7 +3913,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T09:02:46.011Z",
+      "validThrough": "2027-02-21T21:03:47.328Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3928,27 +3928,27 @@
       "company": "Psychiatrische Universitätsklinik Zürich",
       "companyKey": "puk-zuerich",
       "companyDomain": "pukzh.ch",
-      "title": "Fachverantwortung Infektionsprävention und Spitalhygiene",
+      "title": "Fachverantwortung Infektionsprävention und Spitalhygiene (ohne Schichtdienst)",
       "titleByLocale": {
         "it": "Responsabile di settore Prevenzione delle infezioni e Igiene ospedaliera",
         "en": "Head of Infection Prevention and Hospital Hygiene",
-        "de": "Fachverantwortung Infektionsprävention und Spitalhygiene",
+        "de": "Fachverantwortung Infektionsprävention und Spitalhygiene (ohne Schichtdienst)",
         "fr": "Responsable de la prévention des infections et de l'hygiène hospitalière"
       },
-      "description": "Die Psychiatrische Universitätsklinik Zürich (PUK) gehört zu den führenden psychiatrischen Kliniken der Schweiz. Mit über 2'500 Mitarbeitenden engagieren wir uns täglich für die ganzheitliche Behandlung und Betreuung von Menschen mit psychischen Erkrankungen. Als universitäre Klinik verbinden wir klinische Expertise mit Forschung und Lehre – in einem Arbeitsumfeld, das von interdisziplinärer Zusammenarbeit, Vertrauen und Eigenverantwortung geprägt ist.\n40% - 100%\nDie Abteilung somatische Dienste des Kompetenzzentrums Fachentwicklung Versorgung der Direktion Pflege, Therapien und Sozialen Arbeit gewährleistet in enger Zusammenarbeit mit den verschiedenen Stakeholdern aus dem Versorgungsalltag eine optimale Behandlungsqualität. Getreu unserem Motto «Innovation durch Vielfalt» und einer Orientierung an Best Practice wird die Fachentwicklung durch das Kompetenzzentrum koordiniert und geleitet.\nWir suchen per sofort oder nach Vereinbarung eine\nIhre Aufgaben\n• Fachliche Beratung in Fragen der Infektionsprävention\n• Planung und Durchführung von Hygieneschulungen und Coachings sowie Sensibilisierung der Mitarbeitenden für hygienische Standards und Konzepte\n• Planung und Führung der Surveillance, Hygiene-Audits und Begehungen, bewerten von Risiken und Qualitätsdaten, ableiten von Verbesserungsmassnahmen und deren Umsetzung\n• Weiterentwicklung des Hygienekonzepts sowie Erstellung und Aktualisierung von Weisungen, Standards und Checklisten\n• Erhebung und Analyse hygienerelevanter Kennzahlen, Durchführung von Surveillance-Massnahmen und Ableitung geeigneter Verbesserungsmassnahmen, insbesondere in Outbreaksituationen\n• Organisation, fachliche Begleitung und Unterstützung der Hygienekommission sowie bei hygienerelevanten Beschaffungen und Umbauprojekten im interprofessionellen Kontext\nIhr Profil\n• Diplom als Pflegefachperson HF/FH oder vergleichbare Ausbildung im Gesundheitswesen\n• Abgeschlossene Weiterbildung als Fachexpertin/Fachexperte für Infektionsprävention im Gesundheitswesen (SHFV) oder Bereitschaft, diese zu absolvieren\n• Mehrjährige Berufserfahrung im Gesundheitswesen, idealerweise mit Kenntnissen in Infektionsprävention und Hygiene, Surveillance und Ausbruchsmanagement\n• Erfahrung mit Audits, Qualitätsentwicklung, Kennzahlen und Schulungen sowie eine Weiterbildung in Erwachsenenbildung ist von Vorteil\n• Selbstständiges, analytisches sowie kooperationsstarkes Arbeiten und die Fähigkeit, fachliche Anforderungen wirksam in die Praxis zu übertragen.\n• Gute digitale Anwenderkenntnisse und sehr gute Deutschkenntnisse in Wort und Schrift; Englischkenntnisse sind von Vorteil\nUnser Angebot\n• Wissen, das weiterbringt: Umfangreiche Aus-, Weiter- und Fortbildungsangebote\n• Stark im Team: Wertschätzende Zusammenarbeit und gegenseitige Unterstützung\n• Gesundheit im Fokus: Diverse Sportangebote, grüne Oasen sowie ein klinikinternes Care-Team\n• Nachhaltig unterwegs: Beteiligung am ZVV-BonusPass oder Generalabonnement\n• Gut versorgt im Arbeitsalltag: Vergünstigte Verpflegungsangebote oder Lunch-Checks\n• Zukunftsvorsorge mit Mehrwert: 60% Arbeitgeberbeitrag an die Pensionskasse\nKontakt:\nErik Uhlig\nTel. +41 (0) 44 384 23 56\nfreut sich auf Ihre vollständige online Bewerbung.\nFür diese Position nehmen wir keine Bewerbungen von Personalvermittlern entgegen.\nPsychiatrische Universitätsklinik Zürich\nLenggstrasse 31, Postfach 363\n8032 Zürich\nwww.pukzh.ch",
+      "description": "Die Psychiatrische Universitätsklinik Zürich (PUK) gehört zu den führenden psychiatrischen Kliniken der Schweiz. Mit über 2'500 Mitarbeitenden engagieren wir uns täglich für die ganzheitliche Behandlung und Betreuung von Menschen mit psychischen Erkrankungen. Als universitäre Klinik verbinden wir klinische Expertise mit Forschung und Lehre – in einem Arbeitsumfeld, das von interdisziplinärer Zusammenarbeit, Vertrauen und Eigenverantwortung geprägt ist.\n40% - 100%\nFür unsere Abteilung somatische Dienste, die in enger Zusammenarbeit mit den verschiedenen Stakeholdern aus dem Versorgungsalltag eine optimale Behandlungsqualität gewährleistet, suchen wir per sofort oder nach Vereinbarung eine\nIhre Aufgaben\n• Fachliche Beratung in Fragen der Infektionsprävention\n• Planung und Durchführung von Hygieneschulungen und Coachings sowie Sensibilisierung der Mitarbeitenden für hygienische Standards und Konzepte\n• Planung und Führung der Surveillance, Hygiene-Audits und Begehungen, bewerten von Risiken und Qualitätsdaten, ableiten von Verbesserungsmassnahmen und deren Umsetzung\n• Weiterentwicklung des Hygienekonzepts sowie Erstellung und Aktualisierung von Weisungen, Standards und Checklisten\n• Erhebung und Analyse hygienerelevanter Kennzahlen, Durchführung von Surveillance-Massnahmen und Ableitung geeigneter Verbesserungsmassnahmen, insbesondere in Outbreaksituationen\n• Organisation, fachliche Begleitung und Unterstützung der Hygienekommission sowie bei hygienerelevanten Beschaffungen und Umbauprojekten im interprofessionellen Kontext\nIhr Profil\n• Diplom als Pflegefachperson HF/FH oder vergleichbare Ausbildung im Gesundheitswesen\n• Abgeschlossene Weiterbildung als Fachexpertin/Fachexperte für Infektionsprävention im Gesundheitswesen (SHFV) oder Bereitschaft, diese zu absolvieren\n• Mehrjährige Berufserfahrung im Gesundheitswesen, idealerweise mit Kenntnissen in Infektionsprävention und Hygiene, Surveillance und Ausbruchsmanagement\n• Erfahrung mit Audits, Qualitätsentwicklung, Kennzahlen und Schulungen sowie eine Weiterbildung in Erwachsenenbildung ist von Vorteil\n• Selbstständiges, analytisches sowie kooperationsstarkes Arbeiten und die Fähigkeit, fachliche Anforderungen wirksam in die Praxis zu übertragen.\n• Gute digitale Anwenderkenntnisse und sehr gute Deutschkenntnisse in Wort und Schrift; Englischkenntnisse sind von Vorteil\nUnser Angebot\n• Flexibel Arbeiten: Keine Schichtdienste, Möglichkeit zum gelegentlichen mobilen Arbeiten sowie die Option, die Funktion im Jobsharing auszuüben\n• Wissen, das weiterbringt: Umfangreiche Aus-, Weiter- und Fortbildungsangebote\n• Stark im Team: Wertschätzende Zusammenarbeit und gegenseitige Unterstützung\n• Nachhaltig unterwegs: Beteiligung am ZVV-BonusPass oder Generalabonnement\n• Gut versorgt im Arbeitsalltag: Vergünstigte Verpflegungsangebote oder Lunch-Checks\n• Zukunftsvorsorge mit Mehrwert: 60% Arbeitgeberbeitrag an die Pensionskasse\nKontakt:\nErik Uhlig\nLeiter somatische Dienste\nTel. +41 (0) 44 384 23 56\nsteht Ihnen bei Fragen gerne zur Verfügung.\nWir freuen uns auf Ihre Bewerbung!\nPsychiatrische Universitätsklinik Zürich\nLenggstrasse 31, Postfach 363\n8032 Zürich\nwww.pukzh.ch",
       "descriptionByLocale": {
         "it": "Descrizione\n\nL'Ospedale psichiatrico universitario di Zurigo (PUK) è uno degli ospedali psichiatrici più importanti della Svizzera. Con oltre 2.500 dipendenti, ci impegniamo ogni giorno nel trattamento olistico e nella cura delle persone con malattie mentali. Come clinica universitaria, combiniamo l'esperienza clinica con la ricerca e l'insegnamento, in un ambiente di lavoro caratterizzato da collaborazione interdisciplinare, fiducia e responsabilità personale.\n\nIl dipartimento dei servizi somatici del Centro di competenza per lo sviluppo dell'assistenza specialistica nella direzione dell'assistenza, delle terapie e del lavoro sociale garantisce una qualità ottimale del trattamento in stretta collaborazione con i diversi soggetti interessati dell'assistenza quotidiana. Fedeli al nostro motto “Innovazione attraverso la diversità” e all’orientamento alle migliori pratiche, lo sviluppo specialistico è coordinato e gestito dal centro di competenza.\nNe cerchiamo uno subito o su appuntamento\n\nResponsabilità specialistica in materia di prevenzione delle infezioni e igiene ospedaliera\n\n40-100%\n\nCompiti\n\n- Consulenza di esperti su questioni di prevenzione delle infezioni\n- Pianificazione e conduzione di corsi di formazione e coaching sull'igiene, nonché sensibilizzazione dei dipendenti sugli standard e sui concetti di igiene\n- Pianificare e gestire la sorveglianza, gli audit e le ispezioni igieniche, valutare i rischi e i dati sulla qualità, ricavare misure di miglioramento e implementarle\n- Ulteriore sviluppo del concetto di igiene nonché creazione e aggiornamento di istruzioni, standard e liste di controllo\n- Raccolta e analisi di dati chiave rilevanti dal punto di vista igienico, attuazione di misure di sorveglianza e derivazione di adeguate misure di miglioramento, soprattutto in situazioni di epidemia\n- Organizzazione, supporto tecnico e supporto della commissione per l'igiene, nonché in progetti di approvvigionamento e rinnovamento legati all'igiene in un contesto interprofessionale\n\nRequisiti\n\n- Diploma di specialista infermieristico HF/FH o formazione comparabile nel settore sanitario\n- Completamento della formazione continua come specialista in prevenzione delle infezioni nel settore sanitario (SHFV) o disponibilità a completarla\n- Diversi anni di esperienza professionale nel settore sanitario, idealmente con conoscenze di prevenzione e igiene delle infezioni, sorveglianza e gestione delle epidemie\n- L'esperienza con audit, sviluppo della qualità, figure chiave e formazione, nonché perfezionamento nell'educazione degli adulti, costituisce un vantaggio\n- Lavoro indipendente, analitico e collaborativo e capacità di trasferire efficacemente i requisiti tecnici nella pratica.\n- Buone competenze di utilizzo digitale e ottime competenze di tedesco scritto e parlato; La conoscenza dell'inglese costituisce un vantaggio\n\nOffriamo\n\n- Conoscenze che ti aiutano ad andare avanti: ampie offerte di formazione, perfezionamento e formazione\n- Forte in squadra: cooperazione riconoscente e sostegno reciproco\n- Focus sulla salute: diverse attività sportive, oasi verdi e un team di assistenza interno alla clinica\n- Viaggiare in modo sostenibile: partecipazione allo ZVV-BonusPass o abbonamento generale\n- Ben curato nella vita lavorativa di tutti i giorni: pasti scontati o buoni pasto\n- Accantonamento per il futuro con valore aggiunto: contributo del datore di lavoro al 60% nella cassa pensione",
         "en": "The Psychiatric University Hospital Zurich (PUK) is one of the leading psychiatric clinics in Switzerland. With more than 2,500 employees, we are committed to the holistic treatment and care of people with mental illnesses every day. As a university clinic, we combine clinical expertise with research and teaching – in a working environment characterized by interdisciplinary cooperation, trust and personal responsibility.\n40-100%\nThe department somatic services of the competence center specialist development care of the management nursing, therapies and social work ensures an optimal treatment quality in close cooperation with the various stakeholders from everyday care. True to our motto \"Innovation through diversity\" and an orientation towards best practice, the specialist development is coordinated and guided by the competence center.\nWe are looking for an immediately or by agreement\nTheir tasks\n• Technical advice on infection prevention issues\n• Planning and implementation of hygiene training and coaching as well as sensitization of employees for hygienic standards and concepts\n• Planning and management of surveillance, hygiene audits and inspections, evaluation of risks and quality data, derivation of improvement measures and their implementation\n• Further development of the hygiene concept and creation and updating of instructions, standards and checklists\n• Collection and analysis of hygiene-relevant key figures, implementation of surveillance measures and derivation of suitable improvement measures, especially in outbreak situations\n• Organization, technical support and support of the hygiene committee as well as for hygiene-related procurement and conversion projects in an interprofessional context\nYour profile\n• Diploma as nurse HF/FH or comparable education in the health care sector\n• Completed further training as a specialist expert for infection prevention in health care (SHFV) or willingness to complete it\n• Several years of professional experience in healthcare, ideally with knowledge in infection prevention and hygiene, surveillance and outbreak management\n• Experience with audits, quality development, key figures and training as well as further training in adult education is an advantage\n• Independent, analytical and cooperative work and the ability to transfer professional requirements effectively into practice.\n• Good digital user knowledge and very good German skills in words and writing; English skills are beneficial\nOur offer\n• Knowledge that advances: Extensive initial, further and further training offers\n• Strong in the team: appreciative cooperation and mutual support\n• Focus on health: Various sports offers, green oases and an in-house care team\n• Sustainable travel: participation in the ZVV-BonusPass or general subscription\n• Well taken care of in everyday work: discounted food offers or lunch checks\n• Future provision with added value: 60% employer contribution to the pension fund\nContact details\nErik Uhlig\nHead of Somatic Services\n+41 44 384 23 56\nPsychiatric University Hospital Zurich\nLenggstrasse 31, PO Box 363\n8032 Zurich\nwww.pukzh.ch",
-        "de": "Die Psychiatrische Universitätsklinik Zürich (PUK) gehört zu den führenden psychiatrischen Kliniken der Schweiz. Mit über 2'500 Mitarbeitenden engagieren wir uns täglich für die ganzheitliche Behandlung und Betreuung von Menschen mit psychischen Erkrankungen. Als universitäre Klinik verbinden wir klinische Expertise mit Forschung und Lehre – in einem Arbeitsumfeld, das von interdisziplinärer Zusammenarbeit, Vertrauen und Eigenverantwortung geprägt ist.\n40% - 100%\nDie Abteilung somatische Dienste des Kompetenzzentrums Fachentwicklung Versorgung der Direktion Pflege, Therapien und Sozialen Arbeit gewährleistet in enger Zusammenarbeit mit den verschiedenen Stakeholdern aus dem Versorgungsalltag eine optimale Behandlungsqualität. Getreu unserem Motto «Innovation durch Vielfalt» und einer Orientierung an Best Practice wird die Fachentwicklung durch das Kompetenzzentrum koordiniert und geleitet.\nWir suchen per sofort oder nach Vereinbarung eine\nIhre Aufgaben\n• Fachliche Beratung in Fragen der Infektionsprävention\n• Planung und Durchführung von Hygieneschulungen und Coachings sowie Sensibilisierung der Mitarbeitenden für hygienische Standards und Konzepte\n• Planung und Führung der Surveillance, Hygiene-Audits und Begehungen, bewerten von Risiken und Qualitätsdaten, ableiten von Verbesserungsmassnahmen und deren Umsetzung\n• Weiterentwicklung des Hygienekonzepts sowie Erstellung und Aktualisierung von Weisungen, Standards und Checklisten\n• Erhebung und Analyse hygienerelevanter Kennzahlen, Durchführung von Surveillance-Massnahmen und Ableitung geeigneter Verbesserungsmassnahmen, insbesondere in Outbreaksituationen\n• Organisation, fachliche Begleitung und Unterstützung der Hygienekommission sowie bei hygienerelevanten Beschaffungen und Umbauprojekten im interprofessionellen Kontext\nIhr Profil\n• Diplom als Pflegefachperson HF/FH oder vergleichbare Ausbildung im Gesundheitswesen\n• Abgeschlossene Weiterbildung als Fachexpertin/Fachexperte für Infektionsprävention im Gesundheitswesen (SHFV) oder Bereitschaft, diese zu absolvieren\n• Mehrjährige Berufserfahrung im Gesundheitswesen, idealerweise mit Kenntnissen in Infektionsprävention und Hygiene, Surveillance und Ausbruchsmanagement\n• Erfahrung mit Audits, Qualitätsentwicklung, Kennzahlen und Schulungen sowie eine Weiterbildung in Erwachsenenbildung ist von Vorteil\n• Selbstständiges, analytisches sowie kooperationsstarkes Arbeiten und die Fähigkeit, fachliche Anforderungen wirksam in die Praxis zu übertragen.\n• Gute digitale Anwenderkenntnisse und sehr gute Deutschkenntnisse in Wort und Schrift; Englischkenntnisse sind von Vorteil\nUnser Angebot\n• Wissen, das weiterbringt: Umfangreiche Aus-, Weiter- und Fortbildungsangebote\n• Stark im Team: Wertschätzende Zusammenarbeit und gegenseitige Unterstützung\n• Gesundheit im Fokus: Diverse Sportangebote, grüne Oasen sowie ein klinikinternes Care-Team\n• Nachhaltig unterwegs: Beteiligung am ZVV-BonusPass oder Generalabonnement\n• Gut versorgt im Arbeitsalltag: Vergünstigte Verpflegungsangebote oder Lunch-Checks\n• Zukunftsvorsorge mit Mehrwert: 60% Arbeitgeberbeitrag an die Pensionskasse\nKontakt:\nErik Uhlig\nTel. +41 (0) 44 384 23 56\nfreut sich auf Ihre vollständige online Bewerbung.\nFür diese Position nehmen wir keine Bewerbungen von Personalvermittlern entgegen.\nPsychiatrische Universitätsklinik Zürich\nLenggstrasse 31, Postfach 363\n8032 Zürich\nwww.pukzh.ch",
+        "de": "Die Psychiatrische Universitätsklinik Zürich (PUK) gehört zu den führenden psychiatrischen Kliniken der Schweiz. Mit über 2'500 Mitarbeitenden engagieren wir uns täglich für die ganzheitliche Behandlung und Betreuung von Menschen mit psychischen Erkrankungen. Als universitäre Klinik verbinden wir klinische Expertise mit Forschung und Lehre – in einem Arbeitsumfeld, das von interdisziplinärer Zusammenarbeit, Vertrauen und Eigenverantwortung geprägt ist.\n40% - 100%\nFür unsere Abteilung somatische Dienste, die in enger Zusammenarbeit mit den verschiedenen Stakeholdern aus dem Versorgungsalltag eine optimale Behandlungsqualität gewährleistet, suchen wir per sofort oder nach Vereinbarung eine\nIhre Aufgaben\n• Fachliche Beratung in Fragen der Infektionsprävention\n• Planung und Durchführung von Hygieneschulungen und Coachings sowie Sensibilisierung der Mitarbeitenden für hygienische Standards und Konzepte\n• Planung und Führung der Surveillance, Hygiene-Audits und Begehungen, bewerten von Risiken und Qualitätsdaten, ableiten von Verbesserungsmassnahmen und deren Umsetzung\n• Weiterentwicklung des Hygienekonzepts sowie Erstellung und Aktualisierung von Weisungen, Standards und Checklisten\n• Erhebung und Analyse hygienerelevanter Kennzahlen, Durchführung von Surveillance-Massnahmen und Ableitung geeigneter Verbesserungsmassnahmen, insbesondere in Outbreaksituationen\n• Organisation, fachliche Begleitung und Unterstützung der Hygienekommission sowie bei hygienerelevanten Beschaffungen und Umbauprojekten im interprofessionellen Kontext\nIhr Profil\n• Diplom als Pflegefachperson HF/FH oder vergleichbare Ausbildung im Gesundheitswesen\n• Abgeschlossene Weiterbildung als Fachexpertin/Fachexperte für Infektionsprävention im Gesundheitswesen (SHFV) oder Bereitschaft, diese zu absolvieren\n• Mehrjährige Berufserfahrung im Gesundheitswesen, idealerweise mit Kenntnissen in Infektionsprävention und Hygiene, Surveillance und Ausbruchsmanagement\n• Erfahrung mit Audits, Qualitätsentwicklung, Kennzahlen und Schulungen sowie eine Weiterbildung in Erwachsenenbildung ist von Vorteil\n• Selbstständiges, analytisches sowie kooperationsstarkes Arbeiten und die Fähigkeit, fachliche Anforderungen wirksam in die Praxis zu übertragen.\n• Gute digitale Anwenderkenntnisse und sehr gute Deutschkenntnisse in Wort und Schrift; Englischkenntnisse sind von Vorteil\nUnser Angebot\n• Flexibel Arbeiten: Keine Schichtdienste, Möglichkeit zum gelegentlichen mobilen Arbeiten sowie die Option, die Funktion im Jobsharing auszuüben\n• Wissen, das weiterbringt: Umfangreiche Aus-, Weiter- und Fortbildungsangebote\n• Stark im Team: Wertschätzende Zusammenarbeit und gegenseitige Unterstützung\n• Nachhaltig unterwegs: Beteiligung am ZVV-BonusPass oder Generalabonnement\n• Gut versorgt im Arbeitsalltag: Vergünstigte Verpflegungsangebote oder Lunch-Checks\n• Zukunftsvorsorge mit Mehrwert: 60% Arbeitgeberbeitrag an die Pensionskasse\nKontakt:\nErik Uhlig\nLeiter somatische Dienste\nTel. +41 (0) 44 384 23 56\nsteht Ihnen bei Fragen gerne zur Verfügung.\nWir freuen uns auf Ihre Bewerbung!\nPsychiatrische Universitätsklinik Zürich\nLenggstrasse 31, Postfach 363\n8032 Zürich\nwww.pukzh.ch",
         "fr": "Descriptif\n\nL'Hôpital psychiatrique universitaire de Zurich (PUK) est l'un des principaux hôpitaux psychiatriques de Suisse. Avec plus de 2 500 collaborateurs, nous nous engageons chaque jour dans le traitement et les soins holistiques des personnes atteintes de maladies mentales. En tant que clinique universitaire, nous combinons l'expertise clinique avec la recherche et l'enseignement - dans un environnement de travail caractérisé par la collaboration interdisciplinaire, la confiance et la responsabilité personnelle.\n\nLe département des services somatiques du Centre de compétences pour le développement des soins spécialisés de la Direction des soins, des thérapies et du travail social garantit une qualité de traitement optimale en étroite collaboration avec les différents acteurs des soins quotidiens. Fidèle à notre devise « L'innovation par la diversité » et à une orientation vers les meilleures pratiques, le développement des spécialistes est coordonné et géré par le centre de compétences.\nNous en recherchons un immédiatement ou sur rendez-vous\n\nResponsabilité spécialisée en matière de prévention des infections et d'hygiène hospitalière\n\n40-100%\n\nTâches\n\n- Conseils d'experts sur les questions de prévention des infections\n- Planifier et animer des formations et du coaching en hygiène ainsi que sensibiliser les employés aux normes et concepts d'hygiène\n- Planifier et gérer la surveillance, les audits et les inspections d'hygiène, évaluer les risques et les données de qualité, élaborer des mesures d'amélioration et les mettre en œuvre\n- Développement du concept d'hygiène ainsi que création et mise à jour d'instructions, de normes et de listes de contrôle\n- Collecte et analyse de chiffres clés relatifs à l'hygiène, mise en œuvre de mesures de surveillance et élaboration de mesures d'amélioration appropriées, en particulier dans les situations d'épidémie\n- Organisation, accompagnement technique et accompagnement de la commission d'hygiène ainsi que dans les projets d'approvisionnement et de rénovation liés à l'hygiène dans un contexte interprofessionnel\n\nExigences\n\n- Diplôme d'infirmière spécialisée HF/FH ou formation comparable dans le secteur de la santé\n- Avoir suivi une formation continue en tant que spécialiste en prévention des infections dans le secteur de la santé (SHFV) ou volonté de la suivre\n- Plusieurs années d'expérience professionnelle dans le secteur de la santé, idéalement avec des connaissances en prévention et hygiène des infections, en surveillance et en gestion des épidémies\n- Une expérience en matière d'audits, de développement de la qualité, de chiffres clés et de formation ainsi que de formation continue dans l'éducation des adultes est un avantage\n- Travail indépendant, analytique et collaboratif et capacité à transférer efficacement les exigences techniques dans la pratique.\n- Bonnes compétences d'utilisateur du numérique et très bonnes compétences en allemand écrit et parlé ; La connaissance de l'anglais est un avantage\n\nNous offrons\n\n- Des connaissances qui vous aident à avancer : des offres de formations, de perfectionnement et de formation approfondies\n- Fort en équipe : Coopération appréciée et soutien mutuel\n- Focus sur la santé : diverses activités sportives, oasis de verdure et une équipe soignante interne à la clinique\n- Voyager durablement : participation au ZVV-BonusPass ou abonnement général\n- Bien soigné dans la vie professionnelle quotidienne : repas à prix réduits ou chèques déjeuner\n- Prévoyance pour l'avenir à valeur ajoutée : 60% de cotisation patronale à la caisse de pension"
       },
-      "needsRetranslation": false,
+      "needsRetranslation": true,
       "location": "Zürich",
       "canton": "ZH",
       "url": "https://apply.refline.ch/163206/2786/pub/4/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:45.681Z",
+      "crawledAt": "2026-12-31T21:03:46.996Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4004,7 +4004,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:45.681Z",
+      "validThrough": "2027-01-30T21:03:46.996Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4039,7 +4039,7 @@
       "url": "https://apply.refline.ch/163206/2820/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:45.350Z",
+      "crawledAt": "2026-12-31T21:03:46.665Z",
       "addressLocality": "Männedorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4099,7 +4099,7 @@
       },
       "streetAddress": "Männedorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T09:02:45.350Z",
+      "validThrough": "2027-02-03T21:03:46.665Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4134,7 +4134,7 @@
       "url": "https://apply.refline.ch/163206/2728/pub/4/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:45.021Z",
+      "crawledAt": "2026-12-31T21:03:46.333Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4195,7 +4195,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:45.021Z",
+      "validThrough": "2027-01-30T21:03:46.333Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4230,7 +4230,7 @@
       "url": "https://apply.refline.ch/163206/2581/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:44.691Z",
+      "crawledAt": "2026-12-31T21:03:46.004Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4290,7 +4290,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:44.691Z",
+      "validThrough": "2027-01-30T21:03:46.004Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4325,7 +4325,7 @@
       "url": "https://apply.refline.ch/163206/2715/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:44.361Z",
+      "crawledAt": "2026-12-31T21:03:45.673Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4378,7 +4378,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:44.361Z",
+      "validThrough": "2027-01-30T21:03:45.673Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4413,7 +4413,7 @@
       "url": "https://apply.refline.ch/163206/2829/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:44.031Z",
+      "crawledAt": "2026-12-31T21:03:45.341Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4468,7 +4468,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T09:02:44.031Z",
+      "validThrough": "2027-02-10T21:03:45.341Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4503,7 +4503,7 @@
       "url": "https://apply.refline.ch/163206/2710/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:43.703Z",
+      "crawledAt": "2026-12-31T21:03:45.013Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4556,7 +4556,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:43.703Z",
+      "validThrough": "2027-01-30T21:03:45.013Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4591,7 +4591,7 @@
       "url": "https://apply.refline.ch/163206/2861/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:43.372Z",
+      "crawledAt": "2026-12-31T21:03:44.681Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4649,7 +4649,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T09:02:43.372Z",
+      "validThrough": "2027-03-18T21:03:44.681Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4684,7 +4684,7 @@
       "url": "https://apply.refline.ch/163206/2854/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:43.042Z",
+      "crawledAt": "2026-12-31T21:03:44.349Z",
       "addressLocality": "Männedorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4739,7 +4739,7 @@
       },
       "streetAddress": "Männedorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T09:02:43.042Z",
+      "validThrough": "2027-03-08T21:03:44.349Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4774,7 +4774,7 @@
       "url": "https://apply.refline.ch/163206/2790/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:42.712Z",
+      "crawledAt": "2026-12-31T21:03:44.017Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4837,7 +4837,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:42.712Z",
+      "validThrough": "2027-01-30T21:03:44.017Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4872,7 +4872,7 @@
       "url": "https://apply.refline.ch/163206/2869/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:42.381Z",
+      "crawledAt": "2026-12-31T21:03:43.686Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4895,6 +4895,9 @@
       "pensumMin": 80,
       "pensumMax": 80,
       "pensum": "80%",
+      "previousSlugs": [
+        "dipl-pflegefachmann-dipl-pflegefachfrau-hf-puk-zuerich-zurich"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachmann-dipl-pflegefachfrau-hf-puk-zuerich-zurich"
@@ -4906,9 +4909,6 @@
           "dipl-pflegefachmann-dipl-pflegefachfrau-hf-puk-zuerich-zurich"
         ]
       },
-      "previousSlugs": [
-        "dipl-pflegefachmann-dipl-pflegefachfrau-hf-puk-zuerich-zurich"
-      ],
       "firstSeenAt": "2026-12-30T21:02:55.013Z",
       "salaryMin": 90500,
       "salaryMax": 128000,
@@ -4925,7 +4925,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-31T09:02:42.381Z",
+      "validThrough": "2027-03-30T21:03:43.686Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4960,7 +4960,7 @@
       "url": "https://apply.refline.ch/163206/1832/pub/6/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:41.922Z",
+      "crawledAt": "2026-12-31T21:03:43.356Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5022,7 +5022,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:41.922Z",
+      "validThrough": "2027-01-30T21:03:43.356Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5057,7 +5057,7 @@
       "url": "https://apply.refline.ch/163206/2832/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:40.779Z",
+      "crawledAt": "2026-12-31T21:03:43.025Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5115,7 +5115,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T09:02:40.779Z",
+      "validThrough": "2027-02-10T21:03:43.025Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5150,7 +5150,7 @@
       "url": "https://apply.refline.ch/163206/2823/pub/4/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:40.450Z",
+      "crawledAt": "2026-12-31T21:03:42.693Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5205,7 +5205,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T09:02:40.450Z",
+      "validThrough": "2027-02-07T21:03:42.693Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5240,7 +5240,7 @@
       "url": "https://apply.refline.ch/163206/2831/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:40.120Z",
+      "crawledAt": "2026-12-31T21:03:42.361Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5301,7 +5301,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T09:02:40.120Z",
+      "validThrough": "2027-02-10T21:03:42.361Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5336,7 +5336,7 @@
       "url": "https://apply.refline.ch/163206/2279/pub/6/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:39.789Z",
+      "crawledAt": "2026-12-31T21:03:41.920Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5399,7 +5399,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:39.789Z",
+      "validThrough": "2027-01-30T21:03:41.920Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5434,7 +5434,7 @@
       "url": "https://apply.refline.ch/163206/2763/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:39.457Z",
+      "crawledAt": "2026-12-31T21:03:40.944Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5495,7 +5495,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:39.457Z",
+      "validThrough": "2027-01-30T21:03:40.944Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5530,7 +5530,7 @@
       "url": "https://apply.refline.ch/163206/2626/pub/7/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:39.117Z",
+      "crawledAt": "2026-12-31T21:03:40.613Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5592,7 +5592,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:39.117Z",
+      "validThrough": "2027-01-30T21:03:40.613Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5627,7 +5627,7 @@
       "url": "https://apply.refline.ch/163206/2460/pub/5/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:38.784Z",
+      "crawledAt": "2026-12-31T21:03:40.280Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5685,7 +5685,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:38.784Z",
+      "validThrough": "2027-01-30T21:03:40.280Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5720,7 +5720,7 @@
       "url": "https://apply.refline.ch/163206/2738/pub/6/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:38.449Z",
+      "crawledAt": "2026-12-31T21:03:39.948Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5780,7 +5780,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:38.449Z",
+      "validThrough": "2027-01-30T21:03:39.948Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5815,7 +5815,7 @@
       "url": "https://apply.refline.ch/163206/2811/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:38.112Z",
+      "crawledAt": "2026-12-31T21:03:39.617Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5875,7 +5875,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:38.112Z",
+      "validThrough": "2027-01-30T21:03:39.617Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5910,7 +5910,7 @@
       "url": "https://apply.refline.ch/163206/2824/pub/4/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:37.781Z",
+      "crawledAt": "2026-12-31T21:03:39.285Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5968,7 +5968,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T09:02:37.781Z",
+      "validThrough": "2027-02-07T21:03:39.285Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6003,7 +6003,7 @@
       "url": "https://apply.refline.ch/163206/2859/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:37.449Z",
+      "crawledAt": "2026-12-31T21:03:38.953Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6059,7 +6059,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T09:02:37.449Z",
+      "validThrough": "2027-03-17T21:03:38.953Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6093,7 +6093,7 @@
       "url": "https://apply.refline.ch/163206/2860/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:37.115Z",
+      "crawledAt": "2026-12-31T21:03:38.621Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6148,7 +6148,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T09:02:37.115Z",
+      "validThrough": "2027-03-17T21:03:38.621Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6183,7 +6183,7 @@
       "url": "https://apply.refline.ch/163206/2175/pub/13/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:36.784Z",
+      "crawledAt": "2026-12-31T21:03:38.289Z",
       "addressLocality": "Männedorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6247,7 +6247,7 @@
       },
       "streetAddress": "Männedorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:36.784Z",
+      "validThrough": "2027-01-30T21:03:38.289Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6282,7 +6282,7 @@
       "url": "https://apply.refline.ch/163206/2766/pub/6/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:36.443Z",
+      "crawledAt": "2026-12-31T21:03:37.953Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6363,7 +6363,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:36.443Z",
+      "validThrough": "2027-01-30T21:03:37.953Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6398,7 +6398,7 @@
       "url": "https://apply.refline.ch/163206/2793/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:36.109Z",
+      "crawledAt": "2026-12-31T21:03:37.616Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6454,7 +6454,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:36.109Z",
+      "validThrough": "2027-01-30T21:03:37.616Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6488,7 +6488,7 @@
       "url": "https://apply.refline.ch/163206/2863/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:35.777Z",
+      "crawledAt": "2026-12-31T21:03:37.283Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6548,7 +6548,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T09:02:35.777Z",
+      "validThrough": "2027-03-18T21:03:37.283Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6583,7 +6583,7 @@
       "url": "https://apply.refline.ch/163206/2815/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:35.446Z",
+      "crawledAt": "2026-12-31T21:03:36.950Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6636,7 +6636,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T09:02:35.446Z",
+      "validThrough": "2027-02-01T21:03:36.950Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6671,7 +6671,7 @@
       "url": "https://apply.refline.ch/163206/0081/pub/8/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:35.113Z",
+      "crawledAt": "2026-12-31T21:03:36.616Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6733,7 +6733,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:35.113Z",
+      "validThrough": "2027-01-30T21:03:36.616Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6767,7 +6767,7 @@
       "url": "https://apply.refline.ch/163206/2816/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:34.777Z",
+      "crawledAt": "2026-12-31T21:03:36.281Z",
       "addressLocality": "Rheinau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6846,7 +6846,7 @@
       },
       "streetAddress": "Rheinau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T09:02:34.777Z",
+      "validThrough": "2027-02-01T21:03:36.281Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6880,7 +6880,7 @@
       "url": "https://apply.refline.ch/163206/2784/pub/2/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:34.429Z",
+      "crawledAt": "2026-12-31T21:03:35.945Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6945,7 +6945,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:34.429Z",
+      "validThrough": "2027-01-30T21:03:35.945Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6979,7 +6979,7 @@
       "url": "https://apply.refline.ch/163206/2657/pub/1/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:34.097Z",
+      "crawledAt": "2026-12-31T21:03:35.615Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7032,7 +7032,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:34.097Z",
+      "validThrough": "2027-01-30T21:03:35.615Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7066,7 +7066,7 @@
       "url": "https://apply.refline.ch/163206/2526/pub/3/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:33.762Z",
+      "crawledAt": "2026-12-31T21:03:35.282Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7130,7 +7130,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:33.762Z",
+      "validThrough": "2027-01-30T21:03:35.282Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7164,7 +7164,7 @@
       "url": "https://apply.refline.ch/163206/1385/pub/14/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:33.426Z",
+      "crawledAt": "2026-12-31T21:03:34.950Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7221,7 +7221,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:33.426Z",
+      "validThrough": "2027-01-30T21:03:34.950Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7255,7 +7255,7 @@
       "url": "https://apply.refline.ch/163206/2794/pub/2/index.html",
       "source": "PUK Zürich Dedicated Parser (Refline 163206)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T09:02:32.423Z",
+      "crawledAt": "2026-12-31T21:03:33.912Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7311,102 +7311,8 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:02:32.423Z",
+      "validThrough": "2027-01-30T21:03:33.912Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "puk-zuerich-a59747abc6a5",
-      "slug": "psicologa-psicologo-oppure-medica-medico-psychiatrische-universitatsklinik-zurich-zurich",
-      "slugByLocale": {
-        "it": "psicologa-psicologo-oppure-medica-medico-psychiatrische-universitatsklinik-zurich-zurich",
-        "en": "psychologist-psychologist-or-doctor-doctor-psychiatrische-universitatsklinik-zurich-zurich",
-        "de": "psychologin-psychologe-oder-arztin-arzt-psychiatrische-universitatsklinik-zurich-zurich",
-        "fr": "psychologue-psychologue-ou-medecin-medecin-psychiatrische-universitatsklinik-zurich-zurich"
-      },
-      "company": "Psychiatrische Universitätsklinik Zürich",
-      "companyKey": "puk-zuerich",
-      "companyDomain": "pukzh.ch",
-      "title": "Psychologin / Psychologe oder Ärztin / Arzt",
-      "titleByLocale": {
-        "it": "Psicologa / Psicologo oppure Medica / Medico",
-        "en": "Psychologist or doctor / doctor",
-        "de": "Psychologin / Psychologe oder Ärztin / Arzt",
-        "fr": "Psychologue ou médecin / médecin"
-      },
-      "description": "Die Psychiatrische Universitätsklinik Zürich (PUK) gehört zu den führenden psychiatrischen Kliniken der Schweiz. Mit über 2'500 Mitarbeitenden engagieren wir uns täglich für die ganzheitliche Behandlung und Betreuung von Menschen mit psychischen Erkrankungen. Als universitäre Klinik verbinden wir klinische Expertise mit Forschung und Lehre – in einem Arbeitsumfeld, das von interdisziplinärer Zusammenarbeit, Vertrauen und Eigenverantwortung geprägt ist.\n80- 100%\nFür unsere Spezialsprechstunde frühe Kindheit im Ambulatorium Zürich in der Kinder- und Jugendpsychiatrie und Psychotherapie suchen wir per 1. Januar 2027 oder nach Vereinbarung eine/n\nIhre Aufgaben\n• Fallführung mit Diagnostik und Therapie im Altersbereich bis 5 Jahre unter regelmässiger Supervision\n• Psychodiagnostik und therapeutische Interventionen nach aktuellen Leitlinien\n• Elternberatungen und Elterngruppen nach aktuellen Leitlinien\n• Mitwirken beim Planen und Durchführen von Weiterbildungen und Vorträgen\n• Tätigkeit in einem interdisziplinären Team unter psychologisch-ärztlicher Co-Leitung\nIhr Profil\n• Abgeschlossenes Studium der klinischen Psychologie (Master oder Lizenziat)\n• Abgeschlossene oder weit fortgeschrittene psychotherapeutische Weiterbildung\n• Umfassende Kenntnisse in Psychodiagnostik und Psychotherapie mit Kindern und Jugendlichen\n• Kenntnisse der Entwicklungspsychologie und -psychopathologie dieses Altersbereichs\n• Teamorientierung und Vernetzungsstärke mit guter Arbeitsorganisation und Freude am selbstständigen Arbeiten\n• Erfahrung und Flexibilität im Umgang mit verschiedenen Nationalitäten und kulturellen Hintergründen\nUnser Angebot\n• Gemeinsam für Menschen: Interdisziplinäre Zusammenarbeit für eine ganzheitliche psychiatrische Versorgung\n• Stark im Team: Wertschätzende Zusammenarbeit und gegenseitige Unterstützung\n• Wissen, das weiterbringt: Umfangreiche Aus-, Weiter- und Fortbildungsangebote\n• Flexibel arbeiten: Arbeitszeitmodelle, die zu Ihrem Leben passen\n• Zukunftsvorsorge mit Mehrwert: 60% Arbeitgeberbeitrag an die Pensionskasse\n• Nachhaltig unterwegs: Beteiligung am ZVV-BonusPass oder Generalabonnement\nKontakt:\nMarina Zulauf Logoz\nPsychologin mbA\nFlorian Kraemer\nLeitender Arzt\n+41 58 384 66 00\nstehen Ihnen bei Fragen gerne zur Verfügung.\nWir freuen uns auf Ihre Bewerbung!\nPsychiatrische Universitätsklinik Zürich\nLenggstrasse 31, Postfach 363\n8032 Zürich\nwww.pukzh.ch",
-      "descriptionByLocale": {
-        "it": "Il Psychiatric University Hospital di Zurigo (PUK) è una delle principali cliniche psichiatriche in Svizzera. Con più di 2.500 dipendenti, ci impegniamo al trattamento olistico e alla cura delle persone con malattie mentali ogni giorno. Come clinica universitaria, combiniamo competenze cliniche con la ricerca e l'insegnamento – in un ambiente di lavoro caratterizzato da cooperazione interdisciplinare, fiducia e responsabilità personale.\n80- 100%\nPer la nostra speciale ora di consultazione di prima infanzia presso l'Ambulatorium di Zurigo in psichiatria infantile e adolescente e psicoterapia stiamo cercando 1. Gennaio 2027 o d'accordo uno o più\nI loro compiti\n• Gestione dei casi con diagnosi e terapia nell'intervallo di età fino a 5 anni sotto supervisione regolare\n• Psicologia e interventi terapeutici secondo le attuali linee guida\n• Consulenza genitoriale e gruppi genitoriali secondo le linee guida attuali\n• Partecipazione alla pianificazione e all'attuazione di ulteriori studi e conferenze\n• Lavorare in un team interdisciplinare in co-direzione psicologica\nIl tuo profilo\n• Studio completo di Psicologia Clinica (Master o Licenza)\n• Formazione psicoterapeutica completa o avanzata\n• Conoscenza completa della psicodiagnosi e della psicoterapia con bambini e adolescenti\n• Conoscenza della psicologia dello sviluppo e della psicopatologia di questa fascia di età\n• L'orientamento del team e la forza di rete con una buona organizzazione del lavoro e il piacere di lavorare in modo indipendente\n• Esperienza e flessibilità nel trattare con diverse nazionalità e background culturali\nLa nostra offerta\n• Insieme per le persone: cooperazione interdisciplinare per la cura psichiatrica olistica\n• Forte nel team: cooperazione apprezzativa e sostegno reciproco\n• Conoscenza che avanza: Ampia offerta iniziale, ulteriore e ulteriore formazione\n• Lavorare in modo flessibile: modelli di tempo di lavoro che si adattano alla tua vita\n• Prestazioni future con valore aggiunto: 60% contributo del datore di lavoro al fondo pensione\n• Viaggi sostenibili: partecipazione a ZVV-BonusPass o abbonamento generale\nContatto:\nMarina Zulauf Logos\nPsicologo mbA\nFlorian Kraemer\nMedico senior\n+41 58 384 66 00\nsono a vostra disposizione per domande.\nAttendiamo con ansia la vostra applicazione!\nOspedale Universitario Psichiatrico di Zurigo\nLenggstrasse 31, PO Box 363\n8032 Zurigo\nwww.pukzh.ch",
-        "en": "The Psychiatric University Hospital Zurich (PUK) is one of the leading psychiatric clinics in Switzerland. With more than 2,500 employees, we are committed to the holistic treatment and care of people with mental illnesses every day. As a university clinic, we combine clinical expertise with research and teaching – in a working environment characterized by interdisciplinary cooperation, trust and personal responsibility.\n80- 100%\nFor our special consultation hour early childhood at the Zurich Ambulatorium in child and adolescent psychiatry and psychotherapy we are looking for 1. January 2027 or by agreement one or more\nTheir tasks\n• Case management with diagnosis and therapy in the age range up to 5 years under regular supervision\n• Psychodiagnostics and therapeutic interventions according to current guidelines\n• Parental counselling and parent groups according to current guidelines\n• Participation in the planning and implementation of further education and lectures\n• Working in an interdisciplinary team under psychological-medical co-direction\nYour profile\n• Completed Study of Clinical Psychology (Master or License)\n• Completed or advanced psychotherapeutic training\n• Comprehensive knowledge of psychodiagnostics and psychotherapy with children and adolescents\n• Knowledge of developmental psychology and psychopathology of this age range\n• Team orientation and network strength with good work organization and pleasure in working independently\n• Experience and flexibility in dealing with different nationalities and cultural backgrounds\nOur offer\n• Together for people: Interdisciplinary cooperation for holistic psychiatric care\n• Strong in the team: appreciative cooperation and mutual support\n• Knowledge that advances: Extensive initial, further and further training offers\n• Working flexibly: working time models that fit your life\n• Future provision with added value: 60% employer contribution to the pension fund\n• Sustainable travel: participation in the ZVV-BonusPass or general subscription\nContact:\nMarina Zulauf Logoz\nPsychologist mbA\nFlorian Kraemer\nSenior physician\n+41 58 384 66 00\nare at your disposal for questions.\nWe look forward to your application!\nPsychiatric University Hospital Zurich\nLenggstrasse 31, PO Box 363\n8032 Zurich\nwww.pukzh.ch",
-        "de": "Die Psychiatrische Universitätsklinik Zürich (PUK) gehört zu den führenden psychiatrischen Kliniken der Schweiz. Mit über 2'500 Mitarbeitenden engagieren wir uns täglich für die ganzheitliche Behandlung und Betreuung von Menschen mit psychischen Erkrankungen. Als universitäre Klinik verbinden wir klinische Expertise mit Forschung und Lehre – in einem Arbeitsumfeld, das von interdisziplinärer Zusammenarbeit, Vertrauen und Eigenverantwortung geprägt ist.\n80- 100%\nFür unsere Spezialsprechstunde frühe Kindheit im Ambulatorium Zürich in der Kinder- und Jugendpsychiatrie und Psychotherapie suchen wir per 1. Januar 2027 oder nach Vereinbarung eine/n\nIhre Aufgaben\n• Fallführung mit Diagnostik und Therapie im Altersbereich bis 5 Jahre unter regelmässiger Supervision\n• Psychodiagnostik und therapeutische Interventionen nach aktuellen Leitlinien\n• Elternberatungen und Elterngruppen nach aktuellen Leitlinien\n• Mitwirken beim Planen und Durchführen von Weiterbildungen und Vorträgen\n• Tätigkeit in einem interdisziplinären Team unter psychologisch-ärztlicher Co-Leitung\nIhr Profil\n• Abgeschlossenes Studium der klinischen Psychologie (Master oder Lizenziat)\n• Abgeschlossene oder weit fortgeschrittene psychotherapeutische Weiterbildung\n• Umfassende Kenntnisse in Psychodiagnostik und Psychotherapie mit Kindern und Jugendlichen\n• Kenntnisse der Entwicklungspsychologie und -psychopathologie dieses Altersbereichs\n• Teamorientierung und Vernetzungsstärke mit guter Arbeitsorganisation und Freude am selbstständigen Arbeiten\n• Erfahrung und Flexibilität im Umgang mit verschiedenen Nationalitäten und kulturellen Hintergründen\nUnser Angebot\n• Gemeinsam für Menschen: Interdisziplinäre Zusammenarbeit für eine ganzheitliche psychiatrische Versorgung\n• Stark im Team: Wertschätzende Zusammenarbeit und gegenseitige Unterstützung\n• Wissen, das weiterbringt: Umfangreiche Aus-, Weiter- und Fortbildungsangebote\n• Flexibel arbeiten: Arbeitszeitmodelle, die zu Ihrem Leben passen\n• Zukunftsvorsorge mit Mehrwert: 60% Arbeitgeberbeitrag an die Pensionskasse\n• Nachhaltig unterwegs: Beteiligung am ZVV-BonusPass oder Generalabonnement\nKontakt:\nMarina Zulauf Logoz\nPsychologin mbA\nFlorian Kraemer\nLeitender Arzt\n+41 58 384 66 00\nstehen Ihnen bei Fragen gerne zur Verfügung.\nWir freuen uns auf Ihre Bewerbung!\nPsychiatrische Universitätsklinik Zürich\nLenggstrasse 31, Postfach 363\n8032 Zürich\nwww.pukzh.ch",
-        "fr": "L'hôpital universitaire psychiatrique de Zurich (PUK) est l'une des principales cliniques psychiatriques en Suisse. Avec plus de 2 500 employés, nous nous engageons à traiter et à soigner les personnes atteintes de maladies mentales chaque jour. En tant que clinique universitaire, nous combinons expertise clinique avec recherche et enseignement – dans un environnement de travail caractérisé par la coopération interdisciplinaire, la confiance et la responsabilité personnelle.\n80- 100%\nPour notre heure de consultation spéciale la petite enfance à l'Ambulatoire de Zurich en psychiatrie et psychothérapie des enfants et des adolescents que nous recherchons 1. Janvier 2027 ou par accord un ou plusieurs\nLeurs tâches\n• Prise en charge des cas avec diagnostic et traitement dans la tranche d'âge jusqu'à 5 ans sous surveillance régulière\n• Psychodiagnostic et interventions thérapeutiques selon les lignes directrices actuelles\n• Conseil parental et groupes parentaux selon les lignes directrices actuelles\n• Participation à la planification et à la mise en œuvre de la formation et des conférences\n• Travail dans une équipe interdisciplinaire sous codirection psychologique-médicale\nVotre profil\n• Étude complète de psychologie clinique (maîtrise ou licence)\n• Formation psychothérapeutique complète ou avancée\n• Connaissance approfondie de la psychodiagnostic et de la psychothérapie chez les enfants et les adolescents\n• Connaissance de la psychologie du développement et de la psychopathologie de cette tranche d'âge\n• Orientation de l'équipe et force du réseau avec une bonne organisation du travail et plaisir à travailler de manière indépendante\n• Expérience et souplesse dans le traitement des différentes nationalités et origines culturelles\nNotre offre\n• Ensemble pour les personnes: coopération interdisciplinaire pour des soins psychiatriques holistiques\n• Forte au sein de l'équipe : coopération et soutien mutuel\n• Connaissances qui progressent: offres de formation initiale, continue et continue\n• Travailler de manière flexible : des modèles de temps de travail adaptés à votre vie\n• Provision future avec valeur ajoutée: 60% de cotisation de l'employeur au fonds de pension\n• Voyage durable : participation au ZVV-BonusPass ou abonnement général\nPersonne à contacter:\nMarina Zulauf Logoz\nPsychologue mbA\nFlorian Kraemer\nMédecin principal\n+41 58 384 66 00\nsont à votre disposition pour des questions.\nNous nous réjouissons de votre candidature!\nHôpital universitaire psychiatrique de Zurich\nLenggstrasse 31, case postale 363\n8032 Zurich\nwww.pukzh.ch"
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://apply.refline.ch/163206/2834/pub/1/index.html",
-      "source": "PUK Zürich Dedicated Parser (Refline 163206)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-29T21:03:10.882Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "category": "Sanità / Ospedali",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "senior",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-13T16:04:50.061159+00:00",
-      "postedDate": "2026-11-13T16:04:50.061159+00:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://apply.refline.ch/163206/2834/pub/1/index.html",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "externalId": "2834",
-      "pensumMin": 80,
-      "pensumMax": 80,
-      "pensum": "80%",
-      "previousSlugs": [
-        "psychologin-psychologe-oder-arztin-arzt-puk-zuerich-zurich",
-        "psychologin-psychologe-o-arztin-arzt-psychiatrische-universitatsklinik-zurich"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "psychologin-psychologe-oder-arztin-arzt-puk-zuerich-zurich",
-          "psychologin-psychologe-o-arztin-arzt-psychiatrische-universitatsklinik-zurich"
-        ],
-        "en": [
-          "psychologin-psychologe-oder-arztin-arzt-puk-zuerich-zurich"
-        ],
-        "de": [
-          "psychologin-psychologe-oder-arztin-arzt-puk-zuerich-zurich"
-        ],
-        "fr": [
-          "psychologin-psychologe-oder-arztin-arzt-puk-zuerich-zurich"
-        ]
-      },
-      "firstSeenAt": "2026-11-13T21:19:55.934Z",
-      "salaryMin": 90500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 90500,
-          "maxValue": 128000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:03:10.882Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-30T21:03:15.557Z"
     }
   ]
 }
