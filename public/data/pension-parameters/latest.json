@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "year": 2027,
-  "generatedAt": "2027-01-01T07:05:30.590Z",
+  "generatedAt": "2027-01-01T17:37:31.340Z",
   "sources": [
     {
       "id": "ahv-iv-leaflets",
@@ -62,14 +62,14 @@
       "apgPct": 0.5,
       "totalPct": 10.6,
       "employeePct": 5.3,
-      "asOf": 2026,
+      "asOf": 2027,
       "source": "https://www.ahv-iv.ch/p/2.01.d"
     },
     "unemployment": {
       "totalPct": 2.2,
       "employeePct": 1.1,
       "salaryCapCHF": 148200,
-      "asOf": 2025,
+      "asOf": 2027,
       "source": "https://www.ahv-iv.ch/p/2.08.d"
     },
     "lpp": {
