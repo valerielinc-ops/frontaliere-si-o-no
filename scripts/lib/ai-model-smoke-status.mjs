@@ -76,9 +76,13 @@ export function summarizeGitHubModelsVerification(results, bareRoster) {
 //   2026-09-22  2 (nvidia, omniroute — RC non caricato: no_key 100 su 105)
 //   2026-09-24  2 (nvidia, omniroute — 402 su mistral/hf/cerebras/sambanova,
 //                  catalogo GitHub Models non JSON, corsia Codex senza broker)
-// Sotto 3 corsie la catena di produzione non ha piu' ridondanza fra provider
-// indipendenti: e' il crollo, non una giornata con un provider giu'.
-export const MIN_HEALTHY_PROVIDER_LANES = 3;
+//   2026-12-31  1 (codex_cli, run 52982543111)
+// Minimo 1 per decisione del proprietario del 2027-01-01 (#11884): la produzione
+// usa Codex e non si tengono altri provider di riserva, quindi il vecchio minimo
+// di 3 era rosso ogni giorno. Quel provider deve essere Codex: un'altra corsia
+// che risponde non tiene in piedi la produzione e nasconderebbe il suo fermo.
+export const MIN_HEALTHY_PROVIDER_LANES = 1;
+export const PRODUCTION_PROVIDER_LANE = 'codex_cli';
 
 const RETIRED_STATUSES = new Set(['http_404', 'http_410']);
 
@@ -90,7 +94,10 @@ function lanesWithStatus(byProvider, status) {
  * @param {Array<{model: string, status: string}>} results
  * @param {(model: string) => string} providerOf
  */
-export function summarizeAiFleetHealth(results, providerOf, { minHealthyLanes = MIN_HEALTHY_PROVIDER_LANES } = {}) {
+export function summarizeAiFleetHealth(results, providerOf, {
+  minHealthyLanes = MIN_HEALTHY_PROVIDER_LANES,
+  productionLane = PRODUCTION_PROVIDER_LANE,
+} = {}) {
   const rows = results || [];
   const byProvider = {};
   for (const row of rows) {
@@ -101,10 +108,13 @@ export function summarizeAiFleetHealth(results, providerOf, { minHealthyLanes = 
     entry.statuses[row.status] = (entry.statuses[row.status] || 0) + 1;
   }
   const healthyLanes = Object.keys(byProvider).filter((lane) => byProvider[lane].pass > 0).sort();
+  const productionLaneHealthy = healthyLanes.includes(productionLane);
   return {
-    collapsed: healthyLanes.length < minHealthyLanes,
+    collapsed: !productionLaneHealthy || healthyLanes.length < minHealthyLanes,
     healthyLanes,
     minHealthyLanes,
+    productionLane,
+    productionLaneHealthy,
     passCount: rows.filter((row) => row.status === 'pass').length,
     modelCount: rows.length,
     // Cause esterne rese visibili, non trasformate in fix: credito/abbonamento
