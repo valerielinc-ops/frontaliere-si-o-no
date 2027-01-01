@@ -1,7 +1,7 @@
 {
   "crawlerKey": "talmatch-com",
-  "assembledAt": "2026-12-31T21:23:24.806Z",
-  "runId": "179875087229979181",
+  "assembledAt": "2027-01-01T09:21:14.526Z",
+  "runId": "179879407229979901",
   "jobs": [
     {
       "id": "talmatch-com-041011f67ffa",
@@ -34,7 +34,7 @@
       "url": "https://recruiting.talmatch.com/jobs/leitung-logistik",
       "source": "Talmatch GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T21:23:15.224Z",
+      "crawledAt": "2027-01-01T09:21:03.214Z",
       "addressLocality": "Muotathal",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -99,7 +99,97 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T21:23:15.224Z",
+      "validThrough": "2027-01-31T09:21:03.214Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "talmatch-com-4f2d1e22bb53",
+      "slug": "specialista-in-assicurazioni-sulla-persona-talmatch-gmbh-zurich",
+      "slugByLocale": {
+        "it": "specialista-in-assicurazioni-sulla-persona-talmatch-gmbh-zurich",
+        "en": "personal-insurance-specialist-talmatch-gmbh-zurich",
+        "de": "fachspezialist-in-personenversicherungen-talmatch-gmbh-zurich",
+        "fr": "specialiste-des-assurances-de-personnes-talmatch-gmbh-zurich"
+      },
+      "company": "Talmatch GmbH",
+      "companyKey": "talmatch-com",
+      "companyDomain": "recruiting.talmatch.com",
+      "title": "Fachspezialist/in Personenversicherungen",
+      "titleByLocale": {
+        "it": "Specialista in assicurazioni sulla persona",
+        "en": "Personal Insurance Specialist",
+        "de": "Fachspezialist/in Personenversicherungen",
+        "fr": "Spécialiste des assurances de personnes"
+      },
+      "description": "Für unsere Kundin, ein etabliertes Unternehmen im Versicherungsumfeld, suchen wir eine erfahrene und kundenorientierte Persönlichkeit als Fachspezialist/in Personenversicherungen.\nDu berätst und betreust Unternehmenskunden in sämtlichen Fragen rund um Personenversicherungen Du bewirtschaftest eigenständig dein Kundenportfolio und pflegst langfristige Kundenbeziehungen Du führst Verhandlungen mit Versicherern und vertrittst die Interessen deiner Kunden Du entwickelst massgeschneiderte und innovative Versicherungslösungen Du begleitest Projekte und unterstützt die kontinuierliche Weiterentwicklung der Dienstleistungen Du positionierst Fachthemen intern sowie extern und arbeitest eng mit Kunden, Versicherern und Stakeholdern zusammen\nDu verfügst über eine kaufmännische Grundausbildung sowie eine Weiterbildung im Bereich Sozialversicherungen oder Betriebswirtschaft Du bringst mehrjährige Erfahrung in der Betreuung und Beratung von Firmenkunden im Versicherungsumfeld mit Du kennst dich in der Kollektiv-Personenversicherung bestens aus Du überzeugst durch Verhandlungsgeschick, Präsentationsstärke und ein sicheres Auftreten Du arbeitest selbstständig, verantwortungsbewusst und mit hoher Kundenorientierung Du kommunizierst stilsicher auf Deutsch und verfügst über sehr gute Englischkenntnisse",
+      "descriptionByLocale": {
+        "it": "Per il nostro cliente, una società consolidata nel settore assicurativo, stiamo cercando una personalità esperta e orientata al cliente come specialista in assicurazione personale.\nSi consiglia e supporta i clienti aziendali in tutte le questioni relative all'assicurazione personale Gestisci in modo indipendente il tuo portafoglio clienti e mantieni relazioni a lungo termine con i clienti Lei negozia con gli assicuratori e rappresenta gli interessi dei suoi clienti Sviluppi soluzioni di assicurazione personalizzate e innovative Accompagnate progetti e sostenete il continuo sviluppo dei servizi Si posizionano argomenti specialistici internamente ed esternamente e lavorano a stretto contatto con clienti, assicuratori e stakeholder\nHai una formazione commerciale di base e un'ulteriore istruzione nel campo dell'assicurazione sociale o dell'amministrazione aziendale Porti diversi anni di esperienza nella cura e consulenza dei clienti aziendali nell'ambiente assicurativo Si conosce bene nell'assicurazione personale collettiva, si convince attraverso le competenze di negoziazione, la forza di presentazione e un aspetto sicuro Si lavora in modo indipendente, responsabile e con un alto orientamento del cliente Si comunica elegantemente in tedesco e hanno una buona conoscenza dell'inglese",
+        "en": "For our customer, an established company in the insurance industry, we are looking for an experienced and customer-oriented personality as a specialist in personal insurance.\nYou advise and support corporate customers in all matters relating to personal insurance You independently manage your customer portfolio and maintain long-term customer relationships You negotiate with insurers and represent the interests of your customers You develop customized and innovative insurance solutions You accompany projects and support the continuous development of services You position specialist topics internally and externally and work closely with customers, insurers and stakeholders\nYou have a basic commercial education and a further education in the field of social insurance or business administration You bring several years of experience in the care and advice of corporate customers in the insurance environment You know yourself in the collective personal insurance well, you convince through negotiation skills, presentation strength and a secure appearance You work independently, responsibly and with a high customer orientation You communicate stylishly in German and have a very good knowledge of English",
+        "de": "Für unsere Kundin, ein etabliertes Unternehmen im Versicherungsumfeld, suchen wir eine erfahrene und kundenorientierte Persönlichkeit als Fachspezialist/in Personenversicherungen.\nDu berätst und betreust Unternehmenskunden in sämtlichen Fragen rund um Personenversicherungen Du bewirtschaftest eigenständig dein Kundenportfolio und pflegst langfristige Kundenbeziehungen Du führst Verhandlungen mit Versicherern und vertrittst die Interessen deiner Kunden Du entwickelst massgeschneiderte und innovative Versicherungslösungen Du begleitest Projekte und unterstützt die kontinuierliche Weiterentwicklung der Dienstleistungen Du positionierst Fachthemen intern sowie extern und arbeitest eng mit Kunden, Versicherern und Stakeholdern zusammen\nDu verfügst über eine kaufmännische Grundausbildung sowie eine Weiterbildung im Bereich Sozialversicherungen oder Betriebswirtschaft Du bringst mehrjährige Erfahrung in der Betreuung und Beratung von Firmenkunden im Versicherungsumfeld mit Du kennst dich in der Kollektiv-Personenversicherung bestens aus Du überzeugst durch Verhandlungsgeschick, Präsentationsstärke und ein sicheres Auftreten Du arbeitest selbstständig, verantwortungsbewusst und mit hoher Kundenorientierung Du kommunizierst stilsicher auf Deutsch und verfügst über sehr gute Englischkenntnisse",
+        "fr": "Pour notre client, une entreprise établie dans le secteur de l'assurance, nous recherchons une personnalité expérimentée et orientée vers le client en tant que spécialiste de l'assurance personnelle.\nVous conseillez et aidez les entreprises clientes dans toutes les questions relatives à l'assurance personnelle Vous gérez votre portefeuille client de manière indépendante et maintenez des relations client à long terme Vous négociez avec les assureurs et représentez les intérêts de vos clients Vous développez des solutions d'assurance personnalisées et innovantes Vous accompagnez les projets et soutenez le développement continu des services Vous positionnez des sujets spécialisés à l'interne et à l'externe et travaillez en étroite collaboration avec les clients, les assureurs et les parties prenantes\nVous avez une formation commerciale de base et une formation complémentaire dans le domaine de l'assurance sociale ou de l'administration des entreprises Vous apportez plusieurs années d'expérience dans les soins et les conseils des clients d'entreprise dans l'environnement d'assurance Vous vous connaissez bien dans l'assurance collective personnelle, vous convainquez par des compétences de négociation, la force de la présentation et une apparence sûre Vous travaillez de manière indépendante, responsable et avec une orientation client élevée Vous communiquez avec style en allemand et avez une très bonne connaissance de l'anglais"
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://recruiting.talmatch.com/jobs/fachspezialist-in-personenversicherung",
+      "source": "Talmatch GmbH Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2027-01-01T09:21:03.214Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8001",
+      "streetAddress": "Zürich",
+      "category": "finance",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-09-11",
+      "postedDate": "2026-09-11",
+      "postingDateSource": "reported",
+      "applyUrl": "https://recruiting.talmatch.com/jobs/fachspezialist-in-personenversicherung",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "fachspezialist-in-personenversicherungen-zurich-talmatch-com-ch",
+        "fachspezialist-in-personenversicherungen-talmatch-gmbh-zurich"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "fachspezialist-in-personenversicherungen-zurich-talmatch-com-ch",
+          "fachspezialist-in-personenversicherungen-talmatch-gmbh-zurich"
+        ],
+        "en": [
+          "fachspezialist-in-personenversicherungen-zurich-talmatch-com-ch",
+          "fachspezialist-in-personenversicherungen-talmatch-gmbh-zurich"
+        ],
+        "de": [
+          "fachspezialist-in-personenversicherungen-zurich-talmatch-com-ch"
+        ],
+        "fr": [
+          "fachspezialist-in-personenversicherungen-zurich-talmatch-com-ch",
+          "fachspezialist-in-personenversicherungen-talmatch-gmbh-zurich"
+        ]
+      },
+      "firstSeenAt": "2026-12-28T09:23:26.912Z",
+      "salaryMin": 106000,
+      "salaryMax": 225000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 106000,
+          "maxValue": 225000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-31T09:21:03.214Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -133,7 +223,7 @@
       "url": "https://recruiting.talmatch.com/jobs/treuh-nder-in",
       "source": "Talmatch GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T21:23:15.223Z",
+      "crawledAt": "2027-01-01T09:21:03.213Z",
       "addressLocality": "Volketswil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -185,7 +275,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T21:23:15.223Z",
+      "validThrough": "2027-01-31T09:21:03.213Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -219,7 +309,7 @@
       "url": "https://recruiting.talmatch.com/jobs/konditor",
       "source": "Talmatch GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T21:23:15.223Z",
+      "crawledAt": "2027-01-01T09:21:03.213Z",
       "addressLocality": "Muotathal",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -280,97 +370,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T21:23:15.223Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "talmatch-com-4f2d1e22bb53",
-      "slug": "specialista-in-assicurazioni-sulla-persona-talmatch-gmbh-zurich",
-      "slugByLocale": {
-        "it": "specialista-in-assicurazioni-sulla-persona-talmatch-gmbh-zurich",
-        "en": "personal-insurance-specialist-talmatch-gmbh-zurich",
-        "de": "fachspezialist-in-personenversicherungen-talmatch-gmbh-zurich",
-        "fr": "specialiste-des-assurances-de-personnes-talmatch-gmbh-zurich"
-      },
-      "company": "Talmatch GmbH",
-      "companyKey": "talmatch-com",
-      "companyDomain": "recruiting.talmatch.com",
-      "title": "Fachspezialist/in Personenversicherungen",
-      "titleByLocale": {
-        "it": "Specialista in assicurazioni sulla persona",
-        "en": "Personal Insurance Specialist",
-        "de": "Fachspezialist/in Personenversicherungen",
-        "fr": "Spécialiste des assurances de personnes"
-      },
-      "description": "Für unsere Kundin, ein etabliertes Unternehmen im Versicherungsumfeld, suchen wir eine erfahrene und kundenorientierte Persönlichkeit als Fachspezialist/in Personenversicherungen.\nDu berätst und betreust Unternehmenskunden in sämtlichen Fragen rund um Personenversicherungen Du bewirtschaftest eigenständig dein Kundenportfolio und pflegst langfristige Kundenbeziehungen Du führst Verhandlungen mit Versicherern und vertrittst die Interessen deiner Kunden Du entwickelst massgeschneiderte und innovative Versicherungslösungen Du begleitest Projekte und unterstützt die kontinuierliche Weiterentwicklung der Dienstleistungen Du positionierst Fachthemen intern sowie extern und arbeitest eng mit Kunden, Versicherern und Stakeholdern zusammen\nDu verfügst über eine kaufmännische Grundausbildung sowie eine Weiterbildung im Bereich Sozialversicherungen oder Betriebswirtschaft Du bringst mehrjährige Erfahrung in der Betreuung und Beratung von Firmenkunden im Versicherungsumfeld mit Du kennst dich in der Kollektiv-Personenversicherung bestens aus Du überzeugst durch Verhandlungsgeschick, Präsentationsstärke und ein sicheres Auftreten Du arbeitest selbstständig, verantwortungsbewusst und mit hoher Kundenorientierung Du kommunizierst stilsicher auf Deutsch und verfügst über sehr gute Englischkenntnisse",
-      "descriptionByLocale": {
-        "it": "Per il nostro cliente, una società consolidata nel settore assicurativo, stiamo cercando una personalità esperta e orientata al cliente come specialista in assicurazione personale.\nSi consiglia e supporta i clienti aziendali in tutte le questioni relative all'assicurazione personale Gestisci in modo indipendente il tuo portafoglio clienti e mantieni relazioni a lungo termine con i clienti Lei negozia con gli assicuratori e rappresenta gli interessi dei suoi clienti Sviluppi soluzioni di assicurazione personalizzate e innovative Accompagnate progetti e sostenete il continuo sviluppo dei servizi Si posizionano argomenti specialistici internamente ed esternamente e lavorano a stretto contatto con clienti, assicuratori e stakeholder\nHai una formazione commerciale di base e un'ulteriore istruzione nel campo dell'assicurazione sociale o dell'amministrazione aziendale Porti diversi anni di esperienza nella cura e consulenza dei clienti aziendali nell'ambiente assicurativo Si conosce bene nell'assicurazione personale collettiva, si convince attraverso le competenze di negoziazione, la forza di presentazione e un aspetto sicuro Si lavora in modo indipendente, responsabile e con un alto orientamento del cliente Si comunica elegantemente in tedesco e hanno una buona conoscenza dell'inglese",
-        "en": "For our customer, an established company in the insurance industry, we are looking for an experienced and customer-oriented personality as a specialist in personal insurance.\nYou advise and support corporate customers in all matters relating to personal insurance You independently manage your customer portfolio and maintain long-term customer relationships You negotiate with insurers and represent the interests of your customers You develop customized and innovative insurance solutions You accompany projects and support the continuous development of services You position specialist topics internally and externally and work closely with customers, insurers and stakeholders\nYou have a basic commercial education and a further education in the field of social insurance or business administration You bring several years of experience in the care and advice of corporate customers in the insurance environment You know yourself in the collective personal insurance well, you convince through negotiation skills, presentation strength and a secure appearance You work independently, responsibly and with a high customer orientation You communicate stylishly in German and have a very good knowledge of English",
-        "de": "Für unsere Kundin, ein etabliertes Unternehmen im Versicherungsumfeld, suchen wir eine erfahrene und kundenorientierte Persönlichkeit als Fachspezialist/in Personenversicherungen.\nDu berätst und betreust Unternehmenskunden in sämtlichen Fragen rund um Personenversicherungen Du bewirtschaftest eigenständig dein Kundenportfolio und pflegst langfristige Kundenbeziehungen Du führst Verhandlungen mit Versicherern und vertrittst die Interessen deiner Kunden Du entwickelst massgeschneiderte und innovative Versicherungslösungen Du begleitest Projekte und unterstützt die kontinuierliche Weiterentwicklung der Dienstleistungen Du positionierst Fachthemen intern sowie extern und arbeitest eng mit Kunden, Versicherern und Stakeholdern zusammen\nDu verfügst über eine kaufmännische Grundausbildung sowie eine Weiterbildung im Bereich Sozialversicherungen oder Betriebswirtschaft Du bringst mehrjährige Erfahrung in der Betreuung und Beratung von Firmenkunden im Versicherungsumfeld mit Du kennst dich in der Kollektiv-Personenversicherung bestens aus Du überzeugst durch Verhandlungsgeschick, Präsentationsstärke und ein sicheres Auftreten Du arbeitest selbstständig, verantwortungsbewusst und mit hoher Kundenorientierung Du kommunizierst stilsicher auf Deutsch und verfügst über sehr gute Englischkenntnisse",
-        "fr": "Pour notre client, une entreprise établie dans le secteur de l'assurance, nous recherchons une personnalité expérimentée et orientée vers le client en tant que spécialiste de l'assurance personnelle.\nVous conseillez et aidez les entreprises clientes dans toutes les questions relatives à l'assurance personnelle Vous gérez votre portefeuille client de manière indépendante et maintenez des relations client à long terme Vous négociez avec les assureurs et représentez les intérêts de vos clients Vous développez des solutions d'assurance personnalisées et innovantes Vous accompagnez les projets et soutenez le développement continu des services Vous positionnez des sujets spécialisés à l'interne et à l'externe et travaillez en étroite collaboration avec les clients, les assureurs et les parties prenantes\nVous avez une formation commerciale de base et une formation complémentaire dans le domaine de l'assurance sociale ou de l'administration des entreprises Vous apportez plusieurs années d'expérience dans les soins et les conseils des clients d'entreprise dans l'environnement d'assurance Vous vous connaissez bien dans l'assurance collective personnelle, vous convainquez par des compétences de négociation, la force de la présentation et une apparence sûre Vous travaillez de manière indépendante, responsable et avec une orientation client élevée Vous communiquez avec style en allemand et avez une très bonne connaissance de l'anglais"
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://recruiting.talmatch.com/jobs/fachspezialist-in-personenversicherung",
-      "source": "Talmatch GmbH Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-31T21:23:15.223Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "streetAddress": "Zürich",
-      "category": "finance",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-09-11",
-      "postedDate": "2026-09-11",
-      "postingDateSource": "reported",
-      "applyUrl": "https://recruiting.talmatch.com/jobs/fachspezialist-in-personenversicherung",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "fachspezialist-in-personenversicherungen-zurich-talmatch-com-ch",
-        "fachspezialist-in-personenversicherungen-talmatch-gmbh-zurich"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "fachspezialist-in-personenversicherungen-zurich-talmatch-com-ch",
-          "fachspezialist-in-personenversicherungen-talmatch-gmbh-zurich"
-        ],
-        "en": [
-          "fachspezialist-in-personenversicherungen-zurich-talmatch-com-ch",
-          "fachspezialist-in-personenversicherungen-talmatch-gmbh-zurich"
-        ],
-        "de": [
-          "fachspezialist-in-personenversicherungen-zurich-talmatch-com-ch"
-        ],
-        "fr": [
-          "fachspezialist-in-personenversicherungen-zurich-talmatch-com-ch",
-          "fachspezialist-in-personenversicherungen-talmatch-gmbh-zurich"
-        ]
-      },
-      "firstSeenAt": "2026-12-28T09:23:26.912Z",
-      "salaryMin": 106000,
-      "salaryMax": 225000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 106000,
-          "maxValue": 225000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T21:23:15.223Z",
+      "validThrough": "2027-01-31T09:21:03.213Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -404,7 +404,7 @@
       "url": "https://recruiting.talmatch.com/jobs/senior-it-sales-deal-manager-datacenter-cloud-managed-services",
       "source": "Talmatch GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T21:23:15.222Z",
+      "crawledAt": "2027-01-01T09:21:03.212Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -454,7 +454,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T21:23:15.222Z",
+      "validThrough": "2027-01-31T09:21:03.212Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -488,7 +488,7 @@
       "url": "https://recruiting.talmatch.com/jobs/contract-process-manager-in",
       "source": "Talmatch GmbH Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-31T21:23:15.221Z",
+      "crawledAt": "2027-01-01T09:21:03.211Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -540,7 +540,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:23:15.221Z",
+      "validThrough": "2027-02-15T09:21:03.211Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -574,7 +574,7 @@
       "url": "https://recruiting.talmatch.com/jobs/leiter-in-agentur",
       "source": "Talmatch GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T21:23:15.221Z",
+      "crawledAt": "2027-01-01T09:21:03.211Z",
       "addressLocality": "Schaffhausen",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -626,7 +626,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T21:23:15.221Z",
+      "validThrough": "2027-01-31T09:21:03.211Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -660,7 +660,7 @@
       "url": "https://recruiting.talmatch.com/jobs/jr-bewi-sachb-bewi",
       "source": "Talmatch GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T21:23:15.221Z",
+      "crawledAt": "2027-01-01T09:21:03.211Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -716,7 +716,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T21:23:15.221Z",
+      "validThrough": "2027-01-31T09:21:03.211Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -750,7 +750,7 @@
       "url": "https://recruiting.talmatch.com/jobs/immobilienbewirtschafter-in",
       "source": "Talmatch GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T21:23:15.221Z",
+      "crawledAt": "2027-01-01T09:21:03.211Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -806,7 +806,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T21:23:15.221Z",
+      "validThrough": "2027-01-31T09:21:03.211Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -840,7 +840,7 @@
       "url": "https://recruiting.talmatch.com/jobs/service-desk-mitarbeiter-in",
       "source": "Talmatch GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T21:23:15.220Z",
+      "crawledAt": "2027-01-01T09:21:03.210Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -892,7 +892,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:23:15.220Z",
+      "validThrough": "2027-03-02T09:21:03.210Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -926,7 +926,7 @@
       "url": "https://recruiting.talmatch.com/jobs/it-supporter-baar",
       "source": "Talmatch GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T21:23:15.220Z",
+      "crawledAt": "2027-01-01T09:21:03.210Z",
       "addressLocality": "Baar ZG",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -978,7 +978,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:23:15.220Z",
+      "validThrough": "2027-03-02T09:21:03.210Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1012,7 +1012,7 @@
       "url": "https://recruiting.talmatch.com/jobs/entwickler-in-dwh-und-bi",
       "source": "Talmatch GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T21:23:15.219Z",
+      "crawledAt": "2027-01-01T09:21:03.209Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1064,7 +1064,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T21:23:15.219Z",
+      "validThrough": "2027-03-16T09:21:03.209Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1098,7 +1098,7 @@
       "url": "https://recruiting.talmatch.com/jobs/comptable-sp-cialis-e-en-caisses-de-pension",
       "source": "Talmatch GmbH Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-31T21:23:15.219Z",
+      "crawledAt": "2027-01-01T09:21:03.209Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1159,7 +1159,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T21:23:15.219Z",
+      "validThrough": "2027-03-14T09:21:03.209Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1193,7 +1193,7 @@
       "url": "https://recruiting.talmatch.com/jobs/instandhalter",
       "source": "Talmatch GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T21:23:15.218Z",
+      "crawledAt": "2027-01-01T09:21:03.208Z",
       "addressLocality": "Flawil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1249,7 +1249,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T21:23:15.218Z",
+      "validThrough": "2027-03-23T09:21:03.208Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1283,7 +1283,7 @@
       "url": "https://recruiting.talmatch.com/jobs/verkaufsmitarbeiter-shop",
       "source": "Talmatch GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T21:23:15.218Z",
+      "crawledAt": "2027-01-01T09:21:03.208Z",
       "addressLocality": "Genf",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1335,7 +1335,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T21:23:15.218Z",
+      "validThrough": "2027-02-07T09:21:03.208Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1369,7 +1369,7 @@
       "url": "https://recruiting.talmatch.com/jobs/mitarbeiter-technischer-dienst-entwicklungsm-glichkeiten-zum-betriebsleiter",
       "source": "Talmatch GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T21:23:15.217Z",
+      "crawledAt": "2027-01-01T09:21:03.207Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1438,7 +1438,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T21:23:15.217Z",
+      "validThrough": "2027-03-23T09:21:03.207Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1472,7 +1472,7 @@
       "url": "https://recruiting.talmatch.com/jobs/prozess-manager-in-planung",
       "source": "Talmatch GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T21:23:15.216Z",
+      "crawledAt": "2027-01-01T09:21:03.206Z",
       "addressLocality": "Wil SG",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1524,7 +1524,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T21:23:15.216Z",
+      "validThrough": "2027-03-24T09:21:03.206Z",
       "validThroughSource": "last-observed-window"
     }
   ]
