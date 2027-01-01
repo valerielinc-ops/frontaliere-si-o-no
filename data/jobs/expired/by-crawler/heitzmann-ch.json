@@ -207,6 +207,7 @@
         "technicien-de-service-h-f-heitzmann-ag-6105-schachen-luzern-8598af76",
         "servicetechniker-m-w-d-heitzmann-ag-schachen-fd80a159",
         "servicetechniker-m-w-heitzmann-ag-schachen-a4629d3d-a316f877",
+        "tecnico-di-servizio-m-f-heitzmann-ag-6105-schachen-luzern-59814ed4",
         "servicetechniker-m-w-d-heitzmann-ag-schachen-c9d34b2a"
       ],
       "en": [
@@ -222,7 +223,8 @@
         "servicetechniker-m-w-d-heitzmann-ag-schachen-c9d34b2a",
         "tecnico-di-servizio-m-f-heitzmann-ag-6105-schachen-luzern-09c0c688",
         "service-technician-m-f-heitzmann-ag-6105-schachen-luzern-642366c7",
-        "technicien-de-service-h-f-heitzmann-ag-6105-schachen-luzern-8598af76"
+        "technicien-de-service-h-f-heitzmann-ag-6105-schachen-luzern-8598af76",
+        "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch-c8979a0a"
       ],
       "fr": [
         "servicetechniker-m-w-heitzmann-ag-schachen-a4629d3d",
@@ -271,6 +273,18 @@
         "slug": "tecnico-di-servizio-m-f-heitzmann-ag-6105-schachen-luzern-59814ed4",
         "path": "/cerca-lavoro-lucerna/tecnico-di-servizio-m-f-heitzmann-ag-6105-schachen-luzern-59814ed4",
         "canton": "LU"
+      },
+      {
+        "locale": "it",
+        "slug": "tecnico-di-servizio-m-f-heitzmann-ag-6105-schachen-luzern-09c0c688-64ec0ec9",
+        "path": "/cerca-lavoro-lucerna/tecnico-di-servizio-m-f-heitzmann-ag-6105-schachen-luzern-09c0c688-64ec0ec9",
+        "canton": "LU"
+      },
+      {
+        "locale": "it",
+        "slug": "tecnico-di-servizio-m-f-heitzmann-ag-6105-schachen-luzern",
+        "path": "/cerca-lavoro-ticino/tecnico-di-servizio-m-f-heitzmann-ag-6105-schachen-luzern",
+        "canton": "TI"
       }
     ],
     "previousSlugCantonByLocale": {
@@ -298,7 +312,8 @@
         "service-technician-m-f-heitzmann-ag-6105-schachen-luzern-642366c7": "LU",
         "technicien-de-service-h-f-heitzmann-ag-6105-schachen-luzern-8598af76": "LU",
         "tecnico-di-servizio-m-f-heitzmann-ag-6105-schachen-luzern": "LU",
-        "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch-4f93202e-e34fe4a4": "LU"
+        "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch-4f93202e-e34fe4a4": "LU",
+        "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch-c8979a0a": "LU"
       },
       "fr": {
         "servicetechniker-m-w-heitzmann-ag-schachen-a4629d3d": "LU",
@@ -311,17 +326,19 @@
       }
     },
     "previousSlugs": [
-      "servicetechniker-m-w-heitzmann-ag-schachen-a4629d3d",
-      "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch-4f93202e",
-      "service-technician-m-f-heitzmann-ag-6105-schachen-luzern-642366c7",
-      "technicien-de-service-h-f-heitzmann-ag-6105-schachen-luzern-8598af76",
       "tecnico-di-servizio-m-f-heitzmann-ag-6105-schachen-luzern-09c0c688",
       "servicetechniker-m-w-d-heitzmann-ag-schachen-c9d34b2a-30338744",
       "servicetechniker-m-w-d-heitzmann-ag-schachen-fd80a159",
       "servicetechniker-m-w-heitzmann-ag-schachen-a4629d3d-a316f877",
       "service-technician-m-f-heitzmann-ag-6105-schachen-luzern-1b683438",
       "technicien-de-service-h-f-heitzmann-ag-6105-schachen-luzern-79bfc431",
-      "servicetechniker-m-w-d-heitzmann-ag-schachen-c9d34b2a"
+      "servicetechniker-m-w-heitzmann-ag-schachen-a4629d3d",
+      "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch-4f93202e",
+      "service-technician-m-f-heitzmann-ag-6105-schachen-luzern-642366c7",
+      "technicien-de-service-h-f-heitzmann-ag-6105-schachen-luzern-8598af76",
+      "servicetechniker-m-w-d-heitzmann-ag-schachen-c9d34b2a",
+      "tecnico-di-servizio-m-f-heitzmann-ag-6105-schachen-luzern-59814ed4",
+      "servicetechniker-m-w-6105-schachen-luzern-heitzmann-ch-ch-c8979a0a"
     ]
   }
 ]
