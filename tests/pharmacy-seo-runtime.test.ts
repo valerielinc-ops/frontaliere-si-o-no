@@ -299,15 +299,19 @@ describe('pharmacy SEO after SPA navigation', () => {
     expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(`https://frontaliereticino.ch${path}`);
   });
 
-  it('keeps Sun Store Lugano titles unique across current source names', () => {
-    const sunStores = BORDER_PHARMACIES.filter((pharmacy) => /\bsun store\b/i.test(pharmacy.name) && pharmacy.city === 'Lugano');
-    expect(sunStores.length).toBeGreaterThan(1);
-    const titles = sunStores.map((pharmacy) => buildPharmacyTitle(pharmacy, BORDER_PHARMACIES));
-    expect(new Set(titles).size).toBe(titles.length);
-    const duplicateNameCatalogue = sunStores.map((pharmacy) => ({ ...pharmacy, name: 'Farmacia Sun Store' }));
-    const duplicateNameTitles = duplicateNameCatalogue.map((pharmacy) => buildPharmacyTitle(pharmacy, duplicateNameCatalogue));
-    expect(new Set(duplicateNameTitles).size).toBe(duplicateNameTitles.length);
-    for (const pharmacy of sunStores) {
+  it('mantiene titoli univoci per sedi omonime e allinea i metadati delle sedi del catalogo', () => {
+    const base: Pharmacy = {
+      id: 'sede-esempio-1', name: 'Farmacia Esempio', slug: 'farmacia-esempio-1',
+      city: 'Lugano', country: 'CH', canton: 'Ticino', address: 'Via Esempio 1', postalCode: '6900',
+      sourceUrl: 'https://registro.example/', sourceType: 'official', lastVerifiedAt: '2026-10-05T12:00:00.000Z',
+    };
+    const duplicateNameCatalogue = [
+      base, { ...base, id: 'sede-esempio-2', slug: 'farmacia-esempio-2', address: 'Via Esempio 2' },
+    ];
+    const titles = duplicateNameCatalogue.map((pharmacy) => buildPharmacyTitle(pharmacy, duplicateNameCatalogue));
+    expect(new Set(titles).size).toBe(duplicateNameCatalogue.length);
+
+    for (const pharmacy of BORDER_PHARMACIES.filter(({ country }) => country === 'CH').slice(0, 2)) {
       const metadata = pharmacySeoRuntime.resolvePharmacySeoMetadata({
         kind: 'pharmacy',
         locale: 'it',

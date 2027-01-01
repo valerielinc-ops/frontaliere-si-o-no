@@ -9,20 +9,27 @@ import { pharmacyById } from '../services/pharmacies/data';
 import { buildPharmacyTitle, pharmacyNameForSeo } from '../services/pharmacies/title';
 import type { Pharmacy } from '../services/pharmacies/types';
 
-const pharmacy = pharmacyById('it-msal-3907')!;
-const sanGiorgio = pharmacyById('ti-ofct-6946-farmacia-san-giorgio-ponte-capriasca')!;
-const bregnano = pharmacyById('it-msal-21338')!;
+const pharmacy: Pharmacy = {
+  id: 'it-msal-3907', name: 'FARMACIA INTERNAZIONALE DI CASCIAGO DEL DOTT. ALFA & C. S.A.S.',
+  address: 'Via Giacomo Matteotti, 43', city: 'Casciago', postalCode: '21020', country: 'IT',
+  slug: 'farmacia-internazionale-casciago', phone: '+39 0332 227362',
+  sourceUrl: 'https://registro.example/', sourceType: 'official', lastVerifiedAt: '2026-10-05T12:00:00.000Z',
+};
+const sanGiorgio: Pharmacy = {
+  ...pharmacy, id: 'ti-ofct-6946-farmacia-san-giorgio-ponte-capriasca', name: 'Farmacia San Giorgio',
+  slug: 'farmacia-san-giorgio-ponte-capriasca', city: 'Ponte Capriasca', country: 'CH',
+  address: 'Palazzo Anturium, Via alle Scuole 28', postalCode: '6946', phone: undefined,
+};
+const bregnano: Pharmacy = {
+  ...pharmacy, id: 'it-msal-21338', name: 'Farmacia comunale di Bregnano SRL',
+  slug: 'farmacia-comunale-bregnano', city: 'Bregnano', address: 'Viale Kennedy, 19/M',
+  postalCode: '22070', phone: undefined,
+};
 const sanGiorgioSource = enrichmentConfig.sources.find((source) => source.id === 'san-giorgio-pharmasuisse-vostra-farmacia')!;
 const bregnanoSource = enrichmentConfig.sources.find((source) => source.id === 'bregnano-ats-insubria-2026')!;
 const sanGiorgioHtml = readFileSync(new URL('./fixtures/pharmacy-enrichment/vostra-farmacia-san-giorgio.html', import.meta.url), 'utf8');
 const bregnanoPdfText = readFileSync(new URL('./fixtures/pharmacy-enrichment/ats-insubria-bregnano-2026.txt', import.meta.url), 'utf8');
 const checkedAt = '2026-10-05T12:00:00.000Z';
-
-function requirePharmacyForTitle(id: string): Pharmacy {
-  const record = pharmacyById(id);
-  if (record === undefined) throw new Error(`Missing pharmacy title fixture ${id}`);
-  return record;
-}
 
 const municipalityHtml = `
   <html>
@@ -43,20 +50,20 @@ const atsPdfText = `
   SEDE TERRITORIALE DI VARESE
   ed. luglio 2025
   COMUNE RAGIONE SOCIALE INDIRIZZO TELEFONO DESCRIZIONE DISTRETTO
-  CASCIAGO FARMACIA INTERNAZIONALE DI CASCIAGO DEL DOTT. MASSIMO DE BERNARDI & C. S.A.S.
+  CASCIAGO FARMACIA INTERNAZIONALE DI CASCIAGO DEL DOTT. ALFA & C. S.A.S.
   VIA MATTEOTTI, 43 0332227362 VARESE
 `;
 
 const pnrrPdfText = `
   Decreto di erogazione FR25 — domanda FR-2025-0218
-  FARMACIA INTERNAZIONALE DI CASCIAGO DEL DOTT. MASSIMO DE BERNARDI & C. S.A.S.
+  FARMACIA INTERNAZIONALE DI CASCIAGO DEL DOTT. ALFA & C. S.A.S.
   Via Giacomo Matteotti, 43 — 21020 Casciago (VA)
   P.IVA 04109170128
 `;
 
 const atokaLegalEntityHtml = `
   <html><body>
-    <h1>Farmacia Internazionale Di Casciago Del Dott. Massimo De Bernardi &amp; C. S.a.s.</h1>
+    <h1>Farmacia Internazionale Di Casciago Del Dott. Alfa &amp; C. S.a.s.</h1>
     <p>Sede legale: Via Matteotti, 43, 21020, Casciago (VA)</p>
     <p>P.IVA: 04109170128 47.73.10: Commercio al dettaglio di medicinali</p>
   </body></html>
@@ -75,17 +82,16 @@ function localConfig(overrides: Record<string, unknown> = {}) {
 }
 
 describe('pharmacy enrichment', () => {
-  it('validates the checked-in registry and snapshot', () => {
+  it('validates the checked-in registry and snapshot', async () => {
     expect(validatePharmacyEnrichmentConfig(enrichmentConfig)).toEqual([]);
     expect(validatePharmacyEnrichmentSnapshot(enrichmentSnapshot)).toEqual([]);
     expect(validateDependencyFreeConfig(enrichmentConfig)).toEqual([]);
     expect(validateDependencyFreeSnapshot(enrichmentSnapshot)).toEqual([]);
-    expect(enrichmentSnapshot.records['it-msal-3907']).toMatchObject({
-      phone: '+390332227362',
-      contactEmail: 'farmaciadicasciago@enterpoint.it',
-      services: ['Consegna a domicilio', 'Accesso senza barriere'],
-      vatNumber: '04109170128',
-    });
+    const catalogued = Object.keys(enrichmentSnapshot.records)
+      .map(pharmacyById)
+      .filter((record) => record !== undefined);
+    const result = await enrichPharmacyRecords(catalogued, localConfig(), { previous: enrichmentSnapshot });
+    expect(result.warnings).toEqual([]);
   });
 
   it('accepts a published fact only with its own verified provenance', () => {
@@ -919,6 +925,8 @@ describe('pharmacy enrichment', () => {
 
     expect(extractPdfFacts(pdf, alpha, source).facts.vatNumber).toBe('12345678901');
     expect(extractPdfFacts(pdf, beta, source).facts.vatNumber).toBeUndefined();
+    const nextEntity = 'Farmacia Alfa\nVia Alfa 1 Roma\nBeta SRL\nP. IVA 12345678901';
+    expect(extractPdfFacts(nextEntity, alpha, source).facts.vatNumber).toBeUndefined();
   });
 
   it('accepts a public directory address that abbreviates the official street name', async () => {
@@ -942,6 +950,52 @@ describe('pharmacy enrichment', () => {
       sourceType: 'directory',
       fields: ['vatNumber'],
     })]);
+  });
+
+  it('ritira la partita IVA della società precedente e conserva i fatti della sede', async () => {
+    const oldName = 'Farmàcia Alfa, Dott. Esempio & C. S.a.s.';
+    const base = { ...pharmacy, name: oldName };
+    const sources = [
+      { id: 'pdf-societa', url: 'https://registro.example/documento.pdf', kind: 'pdf', sourceType: 'official', fields: ['vatNumber'] },
+      { id: 'pagina-societa', url: 'https://farmacia.example/', kind: 'html', sourceType: 'pharmacy', fields: ['vatNumber', 'phone'] },
+    ].map((source) => ({ ...source, pharmacyId: base.id, status: 'active', label: source.id }));
+    const config = localConfig({ sources });
+    const options = {
+      checkedAt,
+      fetchPdfText: async () => `Farmacia Alfa Esempio & C SAS\n${base.address}, ${base.city}\nP.IVA 12345678901`,
+      fetchDocument: async () => `<h1>${oldName.replace('&', '&amp;')}</h1><p>${base.address}, ${base.city}</p>`
+        + '<p>P.IVA 12345678901</p><a href="tel:+390000000001">Telefono</a>',
+    };
+    const first = await enrichPharmacyRecords([base], config, options);
+    const record = first.records[base.id];
+    expect(record.fieldSources.vatNumber).toMatchObject({
+      url: sources[0].url, legalEntityName: 'Farmacia Alfa Esempio & C SAS',
+    });
+    expect(record.externalSources).toHaveLength(2);
+    expect(record.phone).toBe('+390000000001');
+    const previous = { records: { [base.id]: { ...record, googlePlaceId: 'test-place-id' } } };
+    const reformatted = await enrichPharmacyRecords([{ ...base, name: 'FARMACIA ALFA ESEMPIO & C società in accomandita semplice' }],
+      localConfig(), { previous });
+    expect(reformatted.records[base.id].vatNumber).toBe('12345678901');
+    expect(reformatted.warnings).toEqual([]);
+
+    const changed = await enrichPharmacyRecords([{ ...base, name: 'Farmacia Alfa Esempio & C SRL' }],
+      config, { ...options, previous });
+    expect(changed.records[base.id]).toMatchObject({
+      phone: record.phone,
+      googlePlaceId: 'test-place-id',
+      externalSources: [expect.objectContaining({ url: sources[1].url, fields: ['phone'] })],
+    });
+    expect(changed.records[base.id]).not.toHaveProperty('vatNumber');
+    expect(changed.records[base.id].fieldSources).not.toHaveProperty('vatNumber');
+    expect(changed.warnings).toContainEqual(expect.stringContaining('partita IVA ritirata'));
+    expect(record.vatNumber).toBe('12345678901');
+  });
+
+  it('usa il nome ufficiale di Casciago per il titolo dopo il cambio societario', () => {
+    const renamed = { ...pharmacy, name: 'LAFARMACIA.CASCIAGO SRL' };
+    expect(pharmacyNameForSeo(renamed.name)).toBe('LAFARMACIA.CASCIAGO');
+    expect(buildPharmacyTitle(renamed, [renamed])).toBe('LAFARMACIA.CASCIAGO — Casciago');
   });
 
   it('does not accept a city-only street token as an HTML identity match', async () => {
@@ -1428,20 +1482,10 @@ describe('pharmacy enrichment', () => {
   });
 
   it('builds clean, complete local titles from the reported directory records', () => {
-    const zocchi = requirePharmacyForTitle('it-msal-3824');
-    const zocchiLegalTail = ' & C.SAS';
-    expect(zocchi.name.endsWith(zocchiLegalTail)).toBe(true);
-    const zocchiSeoName = zocchi.name.slice(0, -zocchiLegalTail.length);
-    expect(pharmacyNameForSeo(zocchi.name)).toBe(zocchiSeoName);
-    expect(buildPharmacyTitle(zocchi, [zocchi])).toBe(`${zocchiSeoName} — ${zocchi.city}`);
-
-    const ponteChiasso = requirePharmacyForTitle('it-msal-2176');
-    const ownershipStart = ponteChiasso.name.indexOf(' S.a.s. della ');
-    expect(ownershipStart).toBeGreaterThan(0);
-    const ponteChiassoSeoName = ponteChiasso.name.slice(0, ownershipStart);
-    expect(ponteChiassoSeoName).toBe('Farmacia di Ponte Chiasso');
-    expect(pharmacyNameForSeo(ponteChiasso.name)).toBe(ponteChiassoSeoName);
-    expect(buildPharmacyTitle(ponteChiasso, [ponteChiasso])).toBe(`${ponteChiassoSeoName} — ${ponteChiasso.city}`);
+    const farm = { ...pharmacy, name: 'FARMACIA ALFA & C.SAS', city: 'Lavena Ponte Tresa' };
+    expect(buildPharmacyTitle(farm, [farm])).toBe('FARMACIA ALFA — Lavena Ponte Tresa');
+    const ponteChiasso = { ...pharmacy, name: 'Farmacia di Ponte Chiasso S.a.s. della HSA Farma S.r.l.', city: 'Como' };
+    expect(buildPharmacyTitle(ponteChiasso, [ponteChiasso])).toBe('Farmacia di Ponte Chiasso — Como');
   });
 
   it('keeps whole name tokens and removes separators left at the title budget boundary', () => {

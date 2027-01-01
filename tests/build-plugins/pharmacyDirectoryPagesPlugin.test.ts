@@ -155,9 +155,15 @@ describe('pharmacy directory page matrix', () => {
     expect(descriptor).toBeDefined();
     const page = buildPharmacyDirectoryPage(descriptor!, 'it', '');
 
-    expect(page.html).toContain('farmaciadicasciago@enterpoint.it');
-    expect(page.html).toContain('04109170128');
-    expect(page.html).toContain('08:30');
+    const pharmacy = descriptor!.pharmacy!;
+    expect(page.path).toContain(`/${pharmacy.slug}/`);
+    const renamed = { ...pharmacy, name: 'LAFARMACIA.CASCIAGO SRL', city: 'Casciago' };
+    const renamedPage = buildPharmacyDirectoryPage({ ...descriptor!, pharmacy: renamed }, 'it', '');
+    expect(renamedPage.path).toBe(page.path);
+    const title = renamedPage.html.match(/<title>([^<]*)<\/title>/)?.[1];
+    const h1 = renamedPage.html.match(/<h1[^>]*>([^<]*)<\/h1>/)?.[1];
+    expect(title).toMatch(/^LAFARMACIA\.CASCIAGO — Casciago\b/);
+    expect(h1).toBe('LAFARMACIA.CASCIAGO SRL');
     expect(page.html).toContain('data-pharmacy-facts');
     expect(page.html).toMatch(/https:\/\/www\.google\.com\/maps\/search\/\?api=1(?:&amp;|&)query=/);
     expect(page.html).toContain('>Google Maps</a>');

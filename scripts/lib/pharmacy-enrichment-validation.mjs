@@ -67,6 +67,7 @@ export function validatePharmacyEnrichmentConfig(config) {
 const SNAPSHOT_KEYS = new Set(['schemaVersion', 'generatedAt', 'records', 'warnings', 'providerUsage']);
 const RECORD_KEYS = new Set([...FIELDS, 'checkedAt', 'fieldSources', 'externalSources', 'googlePlaceId']);
 const FIELD_SOURCE_KEYS = new Set(['url', 'sourceType', 'checkedAt', 'license']);
+const VAT_SOURCE_KEYS = new Set([...FIELD_SOURCE_KEYS, 'legalEntityName']);
 const EXTERNAL_SOURCE_KEYS = new Set([...FIELD_SOURCE_KEYS, 'label', 'fields', 'placeId', 'status', 'sourceUpdatedAt']);
 const HOURS_KEYS = new Set(['dayOfWeek', 'opens', 'closes', 'isClosed']);
 const DAYS = new Set(['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday']);
@@ -171,7 +172,9 @@ export function validatePharmacyEnrichmentSnapshot(snapshot) {
       errors.push(id + ': fieldSources has unsupported properties or shape');
     }
     for (const [field, source] of Object.entries(isObject(record.fieldSources) ? record.fieldSources : {})) {
-      if (!hasOnlyKeys(source, FIELD_SOURCE_KEYS) || !validFieldSource(source)) {
+      if (!hasOnlyKeys(source, field === 'vatNumber' ? VAT_SOURCE_KEYS : FIELD_SOURCE_KEYS)
+        || !validFieldSource(source)
+        || (field === 'vatNumber' && !nonEmptyString(source.legalEntityName))) {
         errors.push(id + '.' + field + ': field source is invalid');
       }
     }
