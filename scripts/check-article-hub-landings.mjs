@@ -61,7 +61,6 @@
  */
 
 import { appendFileSync } from 'node:fs';
-import { pathToFileURL } from 'node:url';
 
 import { SECTION_ROUTES } from '../infra/cloudflare-worker/locale-router.js';
 import {
@@ -75,6 +74,7 @@ import {
 import { ARTICLES_API_BASE as API_BASE } from './lib/articles-api-base.mjs';
 import { EXTERNALLY_SERVED_SECTIONS } from './lib/externally-served-paths.mjs';
 import { ARTICLE_HUB_CARD_LIMIT } from '../packages/articles/engine/shared/articleHubCardBudget.mjs';
+import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 
 const SITE_ORIGIN = process.env.SITE_ORIGIN ?? 'https://frontaliereticino.ch';
 const HUB_LANDINGS_FETCH_TIMEOUT_MS = (() => {
@@ -375,7 +375,7 @@ async function main() {
   console.log(`[hub-landings] all ${probed} pages healthy (${routes.length} percorsi per tipo)`);
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (isInvokedDirectly(import.meta.url)) {
   main().catch((err) => {
     console.error(`::error::${err.stack ?? err.message}`);
     process.exitCode = 1;

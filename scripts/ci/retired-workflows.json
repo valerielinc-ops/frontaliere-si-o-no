@@ -84,6 +84,16 @@
         "CI Failure: Compact article shard history",
         "Workflow Failure: Compact article shard history"
       ]
+    },
+    {
+      "name": "crawler-quarantine-review",
+      "path": ".github/workflows/crawler-quarantine-review.yml",
+      "reason": "Leggeva le ondate del gruppo di quarantena dalla storia di GitHub Actions, dove i crawler non girano più dal 15 dicembre 2026.",
+      "replacement": "Il controllo quotidiano della salute dei crawler (`data/crawler-health.json`) apre e chiude una issue per ogni crawler in errore, compreso l'unico in quarantena. Il ritiro di un crawler resta una decisione del proprietario.",
+      "issueTitles": [
+        "CI Failure: crawler-quarantine-review",
+        "Workflow Failure: crawler-quarantine-review"
+      ]
     }
   ]
 }
