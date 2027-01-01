@@ -109,6 +109,7 @@ jobs:
             /data/canton-url-slugs.json
             /data/canton-municipalities.json
             /data/cls-baseline.json
+            /data/job-historical-routes.json
           sparse-checkout-cone-mode: false
 
       - name: Retry checkout of the live validation sources after a partial-clone fetch failure

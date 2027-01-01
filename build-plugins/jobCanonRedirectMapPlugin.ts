@@ -13,8 +13,9 @@ import { createHash } from 'node:crypto';
 import { createInterface } from 'node:readline';
 import { iterateJsonArrayFile, readJsonFile } from '../scripts/lib/read-large-json.mjs';
 import { canonicalJobCanonCantonRoots } from '../scripts/lib/job-canon-canton-roots.mjs';
+import { describeRejectedHistoricalRoutes } from '../scripts/lib/job-canton-relocation-plan.mjs';
 import { parseJsonNoDuplicates } from '../scripts/lib/json-no-duplicates.mjs';
-import { canonicalJobCanonExactVacancyPaths, exactVacancyPath } from '../scripts/lib/job-canon-exact-vacancy-paths.mjs';
+import { canonicalJobCanonExactVacancyPaths, canonicalJobHistoricalRoutePaths, exactVacancyPath } from '../scripts/lib/job-canon-exact-vacancy-paths.mjs';
 import { bindExactVacancyClaims, loadExactVacancyClaims } from './shared/jobCanonExactVacancyPaths';
 import { writeVacancySourceScope } from '../scripts/lib/job-canon-vacancy-source-scope.mjs';
 import type { Plugin } from 'vite';
@@ -51,6 +52,7 @@ import {
 } from './shared/jobCanonInputs';
 import {
   emitActiveJobCanonAliases,
+  buildHistoricalJobCanonRoutes,
   JOB_CANON_LOCALES,
   JOB_CANON_REGISTRY_ALIAS_LOCALES,
   type ActiveJobAliasStats,
@@ -65,6 +67,7 @@ import {
   getExpiredRoutePrefixes,
   getMasterSlugRedirects,
   getPreviousJobAliasAdmission,
+  getProvenHistoricalJobSources,
   jobsSeoPagesFlushed,
   shouldAwaitJobsSeoPagesFlushed,
   shouldRequireJobsSeoActivePageManifest,
@@ -103,6 +106,7 @@ const WORKER_CURRENT_IN_LOCALE_SHIFT = 16;
 type StageOperation = (typeof STAGE_OPERATIONS)[number];
 type LocaleEntry = Partial<Record<JobCanonLocale, string>> & {
   exactVacancyRedirects?: ReturnType<typeof canonicalJobCanonExactVacancyPaths>;
+  exactRoutes?: ReturnType<typeof canonicalJobHistoricalRoutePaths>;
   alias?: Partial<Record<JobCanonLocale, string>>;
   activeCantonRoots?: Partial<Record<JobCanonLocale, string>>;
   cantonRootRedirects?: Partial<Record<JobCanonLocale, string>>;
@@ -219,6 +223,7 @@ function canonicalJobCanonEntry(entry: LocaleEntry): LocaleEntry {
   if (entry.cantonRootRedirects) canonical.cantonRootRedirects = entry.cantonRootRedirects;
   if (entry.exactVacancyRedirects) canonical.exactVacancyRedirects = entry.exactVacancyRedirects;
   if (entry.activeCantonRoots) canonical.activeCantonRoots = canonicalJobCanonCantonRoots(entry.activeCantonRoots);
+  if (entry.exactRoutes) canonical.exactRoutes = entry.exactRoutes;
   return canonical;
 }
 
@@ -613,6 +618,16 @@ export function restoreJobCanonOrderingHandoffFromEnv(): void {
   }
 }
 
+/** The published shape of one claim, checked alone so that a bad one cannot fail its shard. */
+function isPublishableHistoricalClaim(source: string, claim: unknown, slug: string, buildId: string): boolean {
+  try {
+    canonicalJobHistoricalRoutePaths({ [source]: claim }, slug, buildId);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function isNoJobsBuild(rootDir: string): boolean {
   const dataDir = path.resolve(rootDir, 'data');
   return fs.existsSync(dataDir)
@@ -963,6 +978,9 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
           skippedActivePrefix: 0,
         };
 
+        const buildId = process.env.DEPLOY_BUILD_ID;
+        const historyByBucket = new Map<number, Map<string, NonNullable<LocaleEntry['exactRoutes']>>>();
+        const historyFiles = new Set<string>();
         const exactVacancyByBucket = new Map<number, Map<string, NonNullable<LocaleEntry['exactVacancyRedirects']>>>();
         const exactVacancyProofSources: Array<
           NonNullable<LocaleEntry['exactVacancyRedirects']>[string] & { source: string }
@@ -1017,6 +1035,7 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
             workerFlagsBySlug.set(slug, (workerFlagsBySlug.get(slug) ?? 0) | flags);
           };
           let activeJobCount = 0;
+          let hasHistory = false;
           currentHeapPhase = 'active-prefix-staging';
           let activePrefixRows = 0;
           let activePrefixBufferRows = 0;
@@ -1029,6 +1048,9 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
             }
             const activeJob = rawJob as ActiveJobSlugMapRow;
             vacancyWitness?.observeActiveRow(activeJob);
+            if (buildId) {
+              hasHistory ||= Array.isArray(activeJob.historicalJobRoutes) && activeJob.historicalJobRoutes.length > 0;
+            }
             const job = vacancyWitness?.scopeProjectedHistory(activeJob) ?? activeJob;
             const stableId = String(job.id || job.slug || '').trim();
             const orderingFields = stableId ? orderingFieldsById.get(stableId) : undefined;
@@ -1438,6 +1460,40 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
             exactVacancyByBucket.set(index, bySlug);
           }
 
+          // After the vacancy claims: an address they already recover stays theirs.
+          // A route that fails a check is left out by itself, before its shard and
+          // the manifest inventory exist, so both describe only published routes.
+          if (hasHistory && buildId) {
+            const provenSources = getProvenHistoricalJobSources();
+            // Without the active-page manifest no destination is proven.
+            const plan = buildHistoricalJobCanonRoutes({
+              *[Symbol.iterator]() {
+                yield* iterateJsonArrayFile(slugMapPath) as Iterable<ActiveJobSlugMapRow>;
+              },
+            }, pathname => activeManifest?.has(pathname) === true);
+            const rejected = [...plan.rejected];
+            for (const { source, target, locale, ownerId, sourcePostingUrlHref } of plan.active) {
+              const { slug } = exactVacancyPath(source);
+              const index = jobSlugShardIndexForCount(slug, V2_BUCKET_COUNT);
+              const outputs = getSafeDistPageTargets(distDir, source);
+              const claim = { target, locale, ownerId, sourcePostingUrlHref, buildId };
+              const reason = provenSources && !provenSources.has(source) ? 'not_proven_by_page_build'
+                : !outputs || fs.existsSync(outputs.indexPath) || (outputs.flatPath && fs.existsSync(outputs.flatPath)) ? 'source_already_emitted'
+                  : Object.hasOwn(exactVacancyByBucket.get(index)?.get(slug) ?? {}, source) ? 'exact_vacancy_claim'
+                    : !isPublishableHistoricalClaim(source, claim, slug, buildId) ? 'invalid_claim' : null;
+              if (reason) {
+                rejected.push({ ownerId, source, reason });
+                continue;
+              }
+              const bySlug = historyByBucket.get(index) ?? new Map();
+              const paths = bySlug.get(slug) ?? Object.create(null);
+              paths[source] = claim;
+              bySlug.set(slug, paths);
+              historyByBucket.set(index, bySlug);
+            }
+            if (rejected.length) console.log(`::warning::[job-canon-redirect-map] ${describeRejectedHistoricalRoutes(rejected)}`);
+          }
+
           // Release every input/index structure before output bucket objects
           // and JSON strings are allocated.
           workerFlagsBySlug.clear();
@@ -1485,7 +1541,8 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
           const operationPath = (operation: StageOperation): string =>
             path.join(stageDir, 'v2', operation, `${key}.jsonl`);
           const exactVacancies = exactVacancyByBucket.get(Number.parseInt(key, 16));
-          if (!exactVacancies && !STAGE_OPERATIONS.some((operation) => fs.existsSync(operationPath(operation)))) return null;
+          const historicalRoutes = historyByBucket.get(Number.parseInt(key, 16));
+          if (!exactVacancies && !historicalRoutes && !STAGE_OPERATIONS.some((operation) => fs.existsSync(operationPath(operation)))) return null;
           const bucket: Record<string, LocaleEntry> = Object.create(null) as Record<string, LocaleEntry>;
           const prefixOrderBySlugLocale = new Map<string, number>();
 
@@ -1659,6 +1716,11 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
             }
             entry.exactVacancyRedirects = redirects;
           }
+          for (const [slug, claims] of historicalRoutes ?? []) {
+            const entry = entryFor(bucket, slug);
+            entry.exactRoutes = canonicalJobHistoricalRoutePaths(claims, slug, buildId);
+            historyFiles.add(`${key}.json`);
+          }
           const activeRoots = new Map<string, Partial<Record<JobCanonLocale, string>>>();
           forEachStagedLine(operationPath('active-canton-root'), (slug, locale, root) => {
             const roots = activeRoots.get(slug) ?? {};
@@ -1707,7 +1769,7 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
             const entry = canonicalJobCanonEntry(bucket[slug]);
             const roots = cantonRootRedirects.get(slug);
             if (roots) {
-              if (!Object.keys(entry).some((key) => key !== 'exactVacancyRedirects' && key !== 'activeCantonRoots') || Object.keys(roots).some((key) => {
+              if (!Object.keys(entry).some((key) => key !== 'exactVacancyRedirects' && key !== 'activeCantonRoots' && key !== 'exactRoutes') || Object.keys(roots).some((key) => {
                 const locale = key as JobCanonLocale;
                 return entry[locale] || entry.alias?.[locale] || entry.activeCantonRoots?.[locale]
                   || Object.keys(entry.exactVacancyRedirects ?? {}).some((source) => exactVacancyPath(source).locale === locale)
@@ -1773,6 +1835,7 @@ export function jobCanonRedirectMapPlugin(rootDir: string): Plugin {
             canonicalEntriesSha256: logicalEntriesDigest.digest('hex'),
           },
           v2: { files: sortFileManifest(v2FileManifest) },
+          ...(historyFiles.size > 0 && { exactRoutes: { buildId, files: [...historyFiles].sort() } }),
         };
         const manifestBytes = Buffer.from(`${JSON.stringify(manifest)}\n`);
         fs.writeFileSync(releaseManifestPath, manifestBytes);

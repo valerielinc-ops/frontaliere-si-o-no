@@ -168,8 +168,11 @@ async function main() {
   const mapDir = flags['map-dir'];
   const affectedFile = flags['affected-file'];
   const base = flags.base || process.env.CDN_PURGE_BASE || DEFAULT_CDN_BASE;
-  if (!mapDir || !affectedFile) throw new Error('usage: --map-dir=<dir> --affected-file=<file> [--base=<url>]');
-  const keys = readAffectedFile(affectedFile);
+  const manifestBuildId = flags['manifest-build-id'];
+  if (!mapDir || !affectedFile && !manifestBuildId || affectedFile && manifestBuildId) throw new Error('usage: --map-dir=<dir> --affected-file=<file> [--base=<url>]');
+  if (manifestBuildId && !/^[0-9]{1,20}$/.test(manifestBuildId)) throw new Error('Invalid manifest generation');
+  const keys = manifestBuildId ? [`job-canon/releases/${manifestBuildId}/manifest.json`] : readAffectedFile(affectedFile);
+  if (manifestBuildId && !expectedBytes(mapDir, keys[0])) throw new Error('Historical route manifest is missing');
   if (keys.length === 0) {
     console.log('job-canon publication handshake: no changed shards');
     return;

@@ -2571,6 +2571,7 @@ jobs:
             /packages/articles/
             !/packages/articles/content/
             /data/canton-url-slugs.json
+            /data/job-historical-routes.json
           sparse-checkout-cone-mode: false
 
       - name: Retry checkout source workflow SHA after a partial-clone fetch failure
@@ -2664,6 +2665,7 @@ jobs:
             /scripts/offload-generated-images-cdn.mjs
             /build-plugins/shared/
             /infra/cloudflare-worker/
+            /data/job-historical-routes.json
             /services/publicConfigConstants.mjs
           sparse-checkout-cone-mode: false
 

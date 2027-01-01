@@ -1,3 +1,4 @@
+import { planHistoricalJobRoutes } from '../../scripts/lib/job-canton-relocation-plan.mjs';
 import type { JobCanonAliasAdmission } from './jobCanonActiveOwners';
 import {
   buildCanonicalJobDetailPath,
@@ -56,6 +57,8 @@ export interface ActiveJobSlugMapRow {
   id?: unknown;
   url?: unknown;
   sourceIdentity?: unknown;
+  sourcePostingUrlHref?: string;
+  historicalJobRoutes?: unknown;
   slug?: unknown;
   datePosted?: unknown;
   firstSeenAt?: unknown;
@@ -67,6 +70,28 @@ export interface ActiveJobSlugMapRow {
   canton?: string;
   previousSlugs?: unknown;
   previousSlugsByLocale?: Partial<Record<JobCanonLocale, unknown>> | null;
+}
+
+export function buildHistoricalJobCanonRoutes(
+  rows: Iterable<ActiveJobSlugMapRow>,
+  isActivePage: (pathname: string) => boolean,
+) {
+  const plan = planHistoricalJobRoutes({
+    activeJobs: {
+      *[Symbol.iterator]() {
+        for (const row of rows) yield { ...row, url: row.sourcePostingUrlHref };
+      },
+    },
+  });
+  const active: typeof plan.active = [];
+  const rejected: typeof plan.rejected = [...plan.rejected];
+  for (const route of plan.active) {
+    const reason = !isActivePage(route.target) ? 'target_not_active'
+      : isActivePage(route.source) ? 'source_is_active_page' : null;
+    if (reason) rejected.push({ ownerId: route.ownerId, source: route.source, reason });
+    else active.push(route);
+  }
+  return { active, rejected };
 }
 
 /** Source-side admission shared by the HTML and streaming Worker planners. */

@@ -340,6 +340,7 @@ _publish_cdn_r2() {
       no-traverse) copy_flags+=(--no-traverse) ;;
       force-no-traverse) copy_flags+=(--no-traverse --ignore-times) ;;
       exact) copy_mode=sync ;;
+      defer-release-manifest) copy_flags+=(--exclude '/manifest.json') ;;
       "") ;;
       *) echo "::error::[r2] unsupported copy option for $3/: ${6}"; return 1 ;;
     esac
@@ -851,6 +852,7 @@ _publish_cdn_r2() {
   # current source key directly instead.
   _r2_sync 1800 "$stage/data"     data      "public,max-age=600" "" no-traverse
   local job_canon_target_prefix=job-canon
+  local exact_routes_manifest=""
   if [ -n "${DEPLOY_BUILD_ID:-}" ]; then
     if ! _is_valid_deploy_build_id "$DEPLOY_BUILD_ID"; then
       echo "::error::[r2] DEPLOY_BUILD_ID must contain 1–20 digits before publishing job-canon releases" >&2
@@ -858,13 +860,20 @@ _publish_cdn_r2() {
     else
       local job_canon_release_dir="$stage/job-canon/releases/$DEPLOY_BUILD_ID"
       job_canon_target_prefix="job-canon/releases/$DEPLOY_BUILD_ID"
+      local manifest_copy_option=""
+      if [ -f "$job_canon_release_dir/manifest.json" ] \
+        && jq -e 'has("exactRoutes")' "$job_canon_release_dir/manifest.json" >/dev/null; then
+        _validate_pages_job_canon_release "$job_canon_release_dir" "$DEPLOY_BUILD_ID" || return 1
+        exact_routes_manifest="$job_canon_release_dir/manifest.json"
+        manifest_copy_option=defer-release-manifest
+      fi
       if [ ! -d "$stage/job-canon" ]; then
         echo "::error::[r2] job-canon payload is incomplete: required stage directory is missing at $stage/job-canon" >&2
         ok=0
       elif [ ! -d "$job_canon_release_dir" ]; then
         echo "::error::[r2] job-canon payload is incomplete: release directory is missing at $job_canon_release_dir" >&2
         ok=0
-      elif ! _r2_sync 120 "$job_canon_release_dir" "job-canon/releases/$DEPLOY_BUILD_ID" "public,max-age=31536000,immutable" "$job_canon_log"; then
+      elif ! _r2_sync 120 "$job_canon_release_dir" "job-canon/releases/$DEPLOY_BUILD_ID" "public,max-age=31536000,immutable" "$job_canon_log" "$manifest_copy_option"; then
         echo "::error::[r2] job-canon payload is incomplete: release upload failed for $job_canon_release_dir; withholding CDN markers" >&2
         ok=0
       fi
@@ -881,6 +890,7 @@ _publish_cdn_r2() {
     && { [ -n "${DEPLOY_BUILD_ID:-}" ] || [ -d "$stage/job-canon" ]; } \
     && ! node "$DEPLOY_IT_PREP_ROOT/scripts/ci/job-canon-affected-files.mjs" \
       --current-dir="$stage/job-canon" \
+      --build-id="${DEPLOY_BUILD_ID:-}" \
       --rclone-log="$job_canon_log" \
       --rclone-prefix="$job_canon_target_prefix" \
       --output="$job_canon_affected_file"; then
@@ -1059,6 +1069,16 @@ _publish_cdn_r2() {
     echo "::error::[r2] job-canon publication handshake failed — withholding completion marker"
     _join_janitor_scan || true
     return 1
+  fi
+  if [ -n "$exact_routes_manifest" ]; then
+    if ! timeout -k 10 "$_t_obj" "${RC[@]}" copyto "$exact_routes_manifest" "$bkt/$job_canon_target_prefix/manifest.json" \
+         --header-upload 'Content-Type: application/json' --header-upload 'Cache-Control: public,max-age=31536000,immutable' \
+      || ! node "$DEPLOY_IT_PREP_ROOT/scripts/ci/job-canon-publish-handshake.mjs" \
+        --map-dir="$stage/job-canon" --manifest-build-id="$DEPLOY_BUILD_ID"; then
+      echo "::error::[r2] historical route manifest failed verification — withholding completion marker"
+      _join_janitor_scan || true
+      return 1
+    fi
   fi
   # Generation marker last (atomicity #2569): only now is this build's full
   # payload on R2 AND its changed executable assets have passed the targeted
@@ -1375,7 +1395,7 @@ _validate_pages_job_canon_release() {
   fi
   local helpers_dir
   helpers_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-  if ! node --input-type=module - "$release_dir" "$helpers_dir" <<'NODE'
+  if ! node --input-type=module - "$release_dir" "$helpers_dir" "$build_id" <<'NODE'
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -1383,7 +1403,7 @@ import { pathToFileURL } from 'node:url';
 const { canonicalJobCanonCantonRoots } = await import(pathToFileURL(path.join(process.argv[3], 'job-canon-canton-roots.mjs')));
 const { parseJsonNoDuplicates } = await import(pathToFileURL(path.join(process.argv[3], 'json-no-duplicates.mjs')));
 
-const { canonicalJobCanonExactVacancyPaths, exactVacancyPath } = await import(pathToFileURL(path.join(process.argv[3], 'job-canon-exact-vacancy-paths.mjs')));
+const { canonicalJobCanonExactVacancyPaths, canonicalJobHistoricalRoutePaths, exactVacancyPath } = await import(pathToFileURL(path.join(process.argv[3], 'job-canon-exact-vacancy-paths.mjs')));
 const releaseDir = process.argv[2];
 const failures = [];
 const LOCALES = ['it', 'en', 'de', 'fr'];
@@ -1405,7 +1425,7 @@ function hasExactKeys(value, expected) {
 
 function canonicalEntry(value, slug, label) {
   if (!isRecord(value)) throw new Error(`${label} entry ${JSON.stringify(slug)} is not an object`);
-  const allowedKeys = new Set([...LOCALES, 'alias', 'cantonRootRedirects', 'exactVacancyRedirects', 'activeCantonRoots']);
+  const allowedKeys = new Set([...LOCALES, 'alias', 'cantonRootRedirects', 'exactVacancyRedirects', 'activeCantonRoots', 'exactRoutes']);
   for (const key of Object.keys(value)) {
     if (!allowedKeys.has(key)) throw new Error(`${label} entry ${JSON.stringify(slug)} has an unknown field`);
   }
@@ -1459,6 +1479,13 @@ function canonicalEntry(value, slug, label) {
       throw new Error(`${label} entry ${JSON.stringify(slug)} has conflicting active canton-root scope`);
     }
     result.activeCantonRoots = roots;
+    fieldCount += 1;
+  }
+  if (Object.hasOwn(value, 'exactRoutes')) {
+    result.exactRoutes = canonicalJobHistoricalRoutePaths(value.exactRoutes, slug, process.argv[4]);
+    if (Object.keys(result.exactRoutes).some(source => Object.hasOwn(exact ?? {}, source))) {
+      throw new Error('Exact route appears in both historical and vacancy claims');
+    }
     fieldCount += 1;
   }
   if (fieldCount === 0) throw new Error(`${label} entry ${JSON.stringify(slug)} has no locale targets`);
@@ -1555,7 +1582,25 @@ if (!manifest || !isRecord(manifest)) {
   reportFailures();
   process.exit(1);
 }
-if (!hasExactKeys(manifest, ['schemaVersion', 'logical', 'v2'])) fail('manifest has missing or unknown top-level fields');
+const hasExact = Object.hasOwn(manifest, 'exactRoutes');
+const manifestKeys = ['schemaVersion', 'logical', 'v2'];
+if (hasExact) manifestKeys.push('exactRoutes');
+if (!hasExactKeys(manifest, manifestKeys)) fail('manifest has missing or unknown top-level fields');
+const exactFiles = new Set();
+if (hasExact) {
+  const exact = manifest.exactRoutes;
+  if (!hasExactKeys(exact, ['buildId', 'files']) || exact.buildId !== process.argv[4]
+    || !Array.isArray(exact.files) || exact.files.length === 0) {
+    fail('Invalid historical job route manifest');
+  } else {
+    for (const file of exact.files) {
+      if (typeof file !== 'string' || !Object.hasOwn(manifest.v2?.files ?? {}, file) || exactFiles.has(file)) {
+        fail('Invalid or duplicate historical route shard');
+      }
+      exactFiles.add(file);
+    }
+  }
+}
 if (manifest.schemaVersion !== 3) fail('manifest schemaVersion is unknown');
 if (!hasExactKeys(manifest.logical, ['entries', 'aliases', 'canonicalEntriesSha256'])) fail('manifest logical section has missing or unknown fields');
 if (!hasExactKeys(manifest.v2, ['files'])) fail('manifest v2 section has missing or unknown fields');
@@ -1597,6 +1642,9 @@ try {
 
 const logicalDigest = createHash('sha256');
 const seenV2 = new Set();
+const seenExactFiles = new Set();
+const exactSources = new Set();
+const exactTargets = new Set();
 let logicalEntries = 0;
 let logicalAliases = 0;
 for (const filename of v2Names) {
@@ -1619,6 +1667,13 @@ for (const filename of v2Names) {
       fail(error instanceof Error ? error.message : String(error));
       continue;
     }
+    if (entry.exactRoutes) {
+      seenExactFiles.add(filename);
+      for (const [source, { target }] of Object.entries(entry.exactRoutes)) {
+        exactSources.add(source);
+        exactTargets.add(target);
+      }
+    }
     if (seenV2.has(slug)) fail(`v2 slug ${JSON.stringify(slug)} is duplicated across shards`);
     seenV2.add(slug);
     aliases += aliasCount(entry);
@@ -1631,6 +1686,10 @@ for (const filename of v2Names) {
   if (aliases !== spec.aliases) fail(`v2 map ${filename} alias count does not match manifest`);
   if (canonicalDigest.digest('hex') !== spec.canonicalEntriesSha256) fail(`v2 map ${filename} canonical digest does not match manifest`);
 }
+if (exactFiles.size !== seenExactFiles.size || [...seenExactFiles].some(file => !exactFiles.has(file))) {
+  fail('Historical route shard inventory does not match payload');
+}
+if ([...exactTargets].some(target => exactSources.has(target))) fail('Chained historical job route');
 if (logicalEntries !== manifest.logical.entries) fail('manifest logical entry count does not match v2');
 if (logicalAliases !== manifest.logical.aliases) fail('manifest logical alias count does not match v2');
 if (logicalDigest.digest('hex') !== manifest.logical.canonicalEntriesSha256) fail('manifest logical digest does not match v2');
@@ -2007,6 +2066,7 @@ step_push_cdn() {
       if ! node "$DEPLOY_IT_PREP_ROOT/scripts/ci/job-canon-affected-files.mjs" \
         --current-dir="$stage/job-canon" \
         --previous-dir="$prev/job-canon" \
+        --build-id="$DEPLOY_BUILD_ID" \
         --output="$job_canon_affected_file"; then
         echo "::error::could not derive the affected Pages job-canon shard inventory"
         rm -rf "$prev"
@@ -2033,6 +2093,12 @@ step_push_cdn() {
       printf '%s' "" > "$stage/cdn-build-id.txt"
     else
       rm -f "$stage/cdn-build-id.txt"
+    fi
+    local deferred_exact_manifest=""
+    local exact_manifest="$stage/job-canon/releases/${DEPLOY_BUILD_ID:-}/manifest.json"
+    if [ "$pages_production_release" = 1 ] && jq -e 'has("exactRoutes")' "$exact_manifest" >/dev/null; then
+      deferred_exact_manifest="$attempt_dir/historical-job-route-manifest.json"
+      mv "$exact_manifest" "$deferred_exact_manifest" || return 1
     fi
     cd "$stage" || return 1
     git init -q || return 1
@@ -2070,6 +2136,10 @@ step_push_cdn() {
         rm -f "$keyfile"
         cd "$PREP_CWD"
         return 1
+      fi
+      if [ -n "$deferred_exact_manifest" ]; then
+        mv "$deferred_exact_manifest" "$exact_manifest" || return 1
+        git add "$exact_manifest" || return 1
       fi
       printf '%s' "$DEPLOY_BUILD_ID" > "$stage/cdn-build-id.txt"
       git add cdn-build-id.txt || return 1

@@ -13,11 +13,14 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { JSDOM } from 'jsdom';
 import { resolve } from 'node:path';
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error — plain JS Worker module, no type declarations.
 import worker, { jobCanonTarget, jobCanonV2ShardKey, resetJobRecoveryMemosForTests } from '../infra/cloudflare-worker/locale-router.js';
+import historicalRouteSeeds from '../data/job-historical-routes.json';
 import { jobSlugShardKey } from '../services/jobSlugShards';
 
 const APEX = 'https://frontaliereticino.ch';
@@ -504,7 +507,61 @@ describe('locale-router canton-drift 301', () => {
       reason: 'http-status',
       status: 500,
     });
-    expect(fetchMock).toHaveBeenCalled();
+    expect(fetchMock.mock.calls.filter(([input]) => new URL(fetchUrl(input)).pathname === '/cdn-build-id.txt')).toHaveLength(2);
+  });
+
+  it('coalesces an unavailable marker refresh and serves concurrent canonical GET and HEAD from origin', async () => {
+    vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] });
+    const canonical = historicalRouteSeeds.routes[0].path;
+    let markerAttempts = 0;
+    const originMethods: string[] = [];
+    let reportMarkerStarted!: () => void;
+    const markerStarted = new Promise<void>(resolve => { reportMarkerStarted = resolve; });
+    let releaseMarker!: (response: Response) => void;
+    const firstMarker = new Promise<Response>(resolve => { releaseMarker = resolve; });
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
+      const url = new URL(fetchUrl(input));
+      if (url.pathname === '/cdn-build-id.txt') {
+        markerAttempts += 1;
+        if (markerAttempts !== 1) return new Response(null, { status: 503 });
+        reportMarkerStarted();
+        return firstMarker;
+      }
+      expect(url.pathname).toBe(canonical);
+      originMethods.push(init?.method ?? (input instanceof Request ? input.method : 'GET'));
+      return new Response('canonical origin response');
+    });
+    const request = (method: string) => worker.fetch(new Request(APEX + canonical, { method }), {}, ctx);
+    const firstGet = request('GET');
+    await markerStarted;
+    const concurrent = Promise.all([request('HEAD'), request('GET')]);
+    await vi.advanceTimersByTimeAsync(0);
+    expect(markerAttempts).toBe(1);
+    expect(originMethods).toEqual([]);
+    const failedAt = Date.now();
+    releaseMarker(new Response(null, { status: 503 }));
+    await vi.advanceTimersByTimeAsync(50);
+    for (const response of await concurrent) {
+      expect(response.status).toBe(200);
+      expect(response.headers.get('Location')).toBeNull();
+    }
+    expect(originMethods).toEqual(expect.arrayContaining(['GET', 'HEAD']));
+    const first = await firstGet;
+    expect(first.status).toBe(200);
+    expect(first.headers.get('Location')).toBeNull();
+
+    vi.setSystemTime(failedAt + 4999);
+    const memoized = await request('HEAD');
+    expect(memoized.status).toBe(200);
+    expect(memoized.headers.get('Location')).toBeNull();
+    expect(markerAttempts).toBe(1);
+
+    vi.setSystemTime(Date.now() + 1);
+    const retried = await request('GET');
+    expect(retried.status).toBe(200);
+    expect(retried.headers.get('Location')).toBeNull();
+    expect(markerAttempts).toBe(2);
+    expect(originMethods).toHaveLength(5);
   });
 
   it('does not classify an ambiguous company-looking job URL while the marker is unavailable', async () => {
@@ -1190,4 +1247,150 @@ it('requires exact vacancy custody for both slash forms despite an old legacy ca
   expect(targetRequests.filter((init) => init.cache === 'no-store')).toHaveLength(4);
   expect(targetRequests.filter((init) => init.cf?.cacheEverything === true)).toHaveLength(4);
   expect(cachePutCount).toBe(0);
+});
+
+it('activates an exact historical redirect only once the CDN marker and current target agree', async () => {
+  const { path: source, ownerId, sourcePostingUrlHref } = historicalRouteSeeds.routes[0];
+  const slug = source.split('/').at(-2)!;
+  const target = '/cerca-lavoro-argovia/' + slug + '/';
+  const futureSource = '/cerca-lavoro-berna/' + slug + '/';
+  const buildId = '1002';
+  const file = jobCanonV2ShardKey(slug) + '.json';
+  const entry = {
+    [slug]: { exactRoutes: {
+      [source]: { target, locale: 'it', buildId, ownerId, sourcePostingUrlHref },
+      [futureSource]: { target, locale: 'it', buildId, ownerId, sourcePostingUrlHref },
+    } },
+  };
+  const shard = JSON.stringify(entry);
+  const spec = { bytes: Buffer.byteLength(shard), sha256: createHash('sha256').update(shard).digest('hex') };
+  let marker = '1001';
+  let pauseMarker: (() => Promise<Response>) | undefined;
+  let manifestValid = true;
+  let shardAvailable = true;
+  let targetState = 'missing';
+  let sourceRequests = 0;
+  let v2Requests = 0;
+  let futureOriginStatus = 200;
+  class FixtureRewriter {
+    handlers: Array<[string, { element?: (node) => void; text?: (node) => void }]> = [];
+    on(selector, handler) { this.handlers.push([selector, handler]); return this; }
+    transform(response: Response) {
+      const collectors = this.handlers;
+      const body = new ReadableStream({
+        async start(controller) {
+          const document = new JSDOM(await response.text()).window.document;
+          for (const [selector, handler] of collectors) {
+            for (const node of document.querySelectorAll(selector)) {
+              const end: Array<() => void> = [];
+              handler.element?.({ getAttribute: name => node.getAttribute(name), onEndTag: fn => end.push(fn) });
+              handler.text?.({ text: node.textContent });
+              end.forEach(fn => fn());
+            }
+          }
+          controller.close();
+        },
+      });
+      return new Response(body, { headers: response.headers });
+    }
+  }
+  vi.stubGlobal('HTMLRewriter', FixtureRewriter);
+  vi.spyOn(globalThis, 'fetch').mockImplementation(async input => {
+    const { pathname } = new URL(fetchUrl(input));
+    if (pathname === '/cdn-build-id.txt') {
+      const pause = pauseMarker;
+      pauseMarker = undefined;
+      return pause ? pause() : new Response(marker);
+    }
+    if (pathname === '/edge/expired-jobs/v1/it/manifest.json') return new Response(null, { status: 404 });
+    if (pathname === '/job-canon/releases/1001/manifest.json') return Response.json({ schemaVersion: 3 });
+    if (pathname === '/job-canon/releases/1002/manifest.json') {
+      return Response.json({
+        schemaVersion: 3, exactRoutes: { buildId, files: [file] },
+        v2: { files: { [file]: manifestValid ? spec : { ...spec, sha256: '0'.repeat(64) } } },
+      });
+    }
+    if (pathname === '/job-canon/releases/1002/v2/' + file) {
+      v2Requests += 1;
+      return shardAvailable ? new Response(shard) : new Response(null, { status: 404 });
+    }
+    if (pathname.startsWith(target)) {
+      if (targetState === 'missing') return new Response(null, { status: 404 });
+      const pageGeneration = targetState === 'stale' ? '1001' : buildId;
+      const identifier = targetState === 'foreign' ? 'different-owner' : ownerId;
+      const canonical = APEX + target;
+      const posting = JSON.stringify({ '@type': 'JobPosting', identifier: { value: identifier }, url: canonical });
+      return new Response(`<!doctype html><html><head><meta name="ft-build-id" content="${pageGeneration}"><link rel="canonical" href="${canonical}"><script type="application/ld+json">${posting}</script></head><body><main class="static-job-page"></main></body></html>`, {
+        headers: { 'Content-Type': 'text/html' },
+      });
+    }
+    if (pathname.startsWith(source)) sourceRequests += 1;
+    // Bern may probe a fanned physical path before the public pathname.
+    if (pathname.startsWith('/cerca-lavoro-berna/') && futureOriginStatus === 404) {
+      return new Response(null, { status: 404 });
+    }
+    return new Response('generic origin landing', { headers: { 'Content-Type': 'text/plain' } });
+  });
+  const request = (pathname = source) => worker.fetch(new Request(APEX + pathname), {}, ctx);
+  try {
+    expect((await request()).status).toBe(200); // new release exists, old marker
+    marker = buildId;
+    resetJobRecoveryMemosForTests();
+    shardAvailable = false;
+    expect((await request()).status).toBe(200);
+    shardAvailable = true;
+    expect((await request()).status).toBe(200); // target has not propagated
+    targetState = 'stale';
+    expect((await request()).status).toBe(200);
+    targetState = 'foreign';
+    expect((await request()).status).toBe(200);
+    targetState = 'fresh';
+    const previousSourceRequests = sourceRequests;
+    const response = await request(source + '?from=original');
+    expect(response.status).toBe(301);
+    expect(response.headers.get('location')).toBe(target + '?from=original');
+    expect(sourceRequests).toBe(previousSourceRequests);
+
+    vi.useFakeTimers({ toFake: ['Date', 'setTimeout', 'clearTimeout'] });
+    resetJobRecoveryMemosForTests();
+    const started = Promise.withResolvers<void>();
+    const refreshed = Promise.withResolvers<Response>();
+    pauseMarker = () => {
+      started.resolve();
+      return refreshed.promise;
+    };
+    const get = request(source + '?from=get');
+    await started.promise;
+    const head = worker.fetch(new Request(APEX + source + '?from=head', { method: 'HEAD' }), {}, ctx);
+    await vi.advanceTimersByTimeAsync(0);
+    refreshed.resolve(new Response(buildId));
+    await vi.advanceTimersByTimeAsync(50);
+    const [getResponse, headResponse] = await Promise.all([get, head]);
+    vi.useRealTimers();
+    expect(getResponse.status).toBe(301);
+    expect(getResponse.headers.get('location')).toBe(target + '?from=get');
+    expect(headResponse.status).toBe(301);
+    expect(headResponse.headers.get('location')).toBe(target + '?from=head');
+    expect(sourceRequests).toBe(previousSourceRequests);
+
+    const beforeFuture = v2Requests;
+    expect((await request(futureSource)).status).toBe(200);
+    expect(v2Requests).toBe(beforeFuture);
+    futureOriginStatus = 404;
+    const future = await request(futureSource);
+    expect(future.status).toBe(301);
+    expect(future.headers.get('Location')).toBe(target);
+    expect(v2Requests).toBe(beforeFuture + 1);
+    targetState = 'foreign';
+    const unproven = await request(futureSource);
+    expect(unproven.status).toBe(503);
+    expect(unproven.headers.get('Location')).toBeNull();
+    expect(v2Requests).toBe(beforeFuture + 2);
+    targetState = 'fresh';
+    manifestValid = false;
+    resetJobRecoveryMemosForTests();
+    expect((await request()).status).toBe(200);
+  } finally {
+    vi.unstubAllGlobals();
+  }
 });

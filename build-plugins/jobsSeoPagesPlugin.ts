@@ -21,7 +21,9 @@ import { buildTwitterCardMetaTags } from './shared/twitterCardMeta';
 import { resolveReportedPostingDate, type JobPostingDateProvenance } from '../scripts/lib/job-posting-date.mjs';
 import { hasSameJobSourcePosting } from '../scripts/lib/job-identity.mjs';
 import { collectSeiroArchiveContinuityCandidates, hasExactSeiroProviderEvidence } from '../scripts/lib/seiro-archive-continuity.mjs';
-import { planJobCantonRelocations } from '../scripts/lib/job-canton-relocation-plan.mjs';
+import { sourcePostingUrlHref } from '../scripts/lib/job-identity.mjs';
+import { describeRejectedHistoricalRoutes, planHistoricalJobRoutes, planJobCantonRelocations } from '../scripts/lib/job-canton-relocation-plan.mjs';
+import { loadHistoricalJobRouteSeeds } from '../scripts/lib/job-historical-route-seeds.mjs';
 import { jobDetailOwnershipRouteClaimsFor } from '../scripts/lib/published-slug-stability.mjs';
 import { NEW_JOBS_SITEMAP_FILE, NEW_JOBS_WINDOW_HOURS, createNewJobsCoverage, formatNewJobsCoverageLog, newJobFirstSeenIso, renderNewJobsSitemap } from '../scripts/lib/new-jobs-sitemap.mjs';
 import { inferOrphanSlugAliases } from '../scripts/lib/orphan-slug-fuzzy-match.mjs';
@@ -570,7 +572,7 @@ import {
  resolveJobsSeoPagesFlushed,
  shouldAwaitLocaleJobsSplitFlushed,
 } from './shared/buildSignals';
-import { registerJobsSeoPagesProducer, setExpiredOffensiveAliases, setExpiredRoutePrefixes, setMasterSlugRedirects, setPreviousJobAliasAdmission } from './shared/buildSignals';
+import { registerJobsSeoPagesProducer, setExpiredOffensiveAliases, setExpiredRoutePrefixes, setMasterSlugRedirects, setPreviousJobAliasAdmission, setProvenHistoricalJobSources } from './shared/buildSignals';
 import { createPreviousJobAliasOwnership } from './shared/previousJobAliasOwnership';
 import { getTiHubLatestJobsBlocks, setActiveJobSitemapLocs, setExpiredArchiveRows, setEmittedJobCategoryHubLocs, setHomeNewJobsBlocks, setJobSitemapAllowlist, setTiHubLatestJobsBlocks } from './shared/buildSignals';
 import { renderHomeNewJobsBlock, selectHomeNewJobs } from './shared/homeNewJobs';
@@ -2121,6 +2123,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  let expiredSliceOverflow: ExpiredSliceOverflow<ExpiredArchiveRecordWithIdentity> | undefined;
  // A previous generation's ledger must never reach the job-canon map.
  setExpiredRoutePrefixes(null);
+ setProvenHistoricalJobSources(null);
  setMasterSlugRedirects(null);
  setExpiredOffensiveAliases(null);
  setPreviousJobAliasAdmission();
@@ -3290,14 +3293,34 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
    throw new Error('[jobs-seo-pages] A workplace-held vacancy is still in active publication input');
   }
  }
+ const historicalBuildId = process.env.DEPLOY_BUILD_ID;
+ // The plan sees the active postings only: the archives are too many to hold at once and are read one slice at a
+ // time further on. There `includeOffensiveRedirectTargets` compares every archived address with the routes planned
+ // here, and a route another archived posting claims is rejected as `foreign_archived_claim` before
+ // `setProvenHistoricalJobSources`, so before any old address is written (tests/job-canton-relocation-render.test.ts).
+ const historicalPlan = historicalBuildId
+  ? planHistoricalJobRoutes({ activeJobs: validJobs, seedsByOwner: loadHistoricalJobRouteSeeds(rootDir) })
+  : { active: [], rejected: [] };
+ const exactHistoricalRoutes = new Set(historicalPlan.active);
+ const exactHistoricalSources = new Set(historicalPlan.active.map(({ source }) => source));
+ // A route that a later check cannot prove leaves alone: its address goes back
+ // to the ordinary passes and the job-canon map never hears of it.
+ const rejectHistoricalRoute = (route: (typeof historicalPlan.active)[number], reason: string): void => {
+  exactHistoricalRoutes.delete(route);
+  exactHistoricalSources.delete(route.source);
+  historicalPlan.rejected.push({ ownerId: route.ownerId, source: route.source, reason });
+ };
+ // The exact-route plan decides these addresses, also when it leaves one out:
+ // the older relocation bridge must not claim it back without that proof.
+ const historicalPlanSources = new Set([...historicalPlan.active, ...historicalPlan.rejected].map(({ source }) => source));
  type CantonRelocationRoute = { ownerId: string; locale: JobSeoLocale; source: string; target: string };
  const cantonRelocationFile = np.resolve(rootDir, 'data/job-canton-relocations.json');
  const cantonMoves = !options.fastLane && fs.existsSync(cantonRelocationFile) ? readJsonFile(cantonRelocationFile) : [];
  if (!Array.isArray(cantonMoves)) throw new Error('[jobs-seo-pages] Expected an array of canton relocations');
  const cantonRelocationPlan = cantonMoves.length
-  ? planJobCantonRelocations({ moves: cantonMoves, activeJobs: validJobs })
+  ? planJobCantonRelocations({ moves: cantonMoves, activeJobs: validJobs, followCurrentCanton: true })
   : { active: [], rejected: [] };
- const cantonRoutes: CantonRelocationRoute[] = cantonRelocationPlan.active;
+ const cantonRoutes: CantonRelocationRoute[] = cantonRelocationPlan.active.filter(({ source }: CantonRelocationRoute) => !historicalPlanSources.has(source));
  // The Italian mirror of a relocated vacancy can also be one of its previous
  // slugs. The bridge plan then owns that path: the Worker redirects it, or the
  // previous-slug pass writes its page. The plan is recorded here so that the
@@ -3347,8 +3370,19 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  if (Object.keys(canonicalOverrides).length > 0) {
   console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Loaded ${Object.keys(canonicalOverrides).length} canonical overrides`);
  }
+ // Checked here for every locale: the IT leg writes the job-canon map of all four.
+ for (const route of exactHistoricalRoutes) {
+  const override = canonicalOverrides[demandRouteSlug(route.target)];
+  if (override && override !== `${BASE_URL}${route.target}`) rejectHistoricalRoute(route, 'target_canonicalized_away');
+ }
+ const exactHistoricalOwnersByPath = new Map(
+  [...exactHistoricalRoutes].flatMap(route => [[route.source, route] as const, [route.target, route] as const]),
+ );
  const exactVacancyDestinationOwners = new Map(
-  loadExactVacancyClaims(rootDir).map(claim => [claim.destination, claim.ownerId]),
+  [
+   ...loadExactVacancyClaims(rootDir).map(claim => [claim.destination, claim.ownerId] as const),
+   ...[...exactHistoricalRoutes].map(({ target, ownerId }) => [target, ownerId] as const),
+  ],
  );
  const resolveCanonicalUrl = (slug: string, defaultUrl: string): string => {
  const override = canonicalOverrides[slug];
@@ -4110,6 +4144,8 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // sitemap and dist/ byte-for-byte consistent.
  const emittedActiveJobPaths = new Set<string>();
  const emittedActiveJobOwnerIds = new Map<string, string>();
+ // Destinations of historical routes whose page is the route owner's own.
+ const renderedHistoricalTargets = new Set<string>();
  // Percorsi canonici di OGNI pagina annuncio attiva registrata come emessa, per
  // tutti i locali (anche quelli che uno shard BUILD_LOCALE non renderizza):
  // alimenta `dist/job-pages-manifest.json`, con cui il sender dei job alert
@@ -4703,6 +4739,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  emittedActiveJobPaths.add(__activeJobKey);
  emittedActiveJobOwnerIds.set(__activeJobKey, String((job as any).id || (job as any).slug || ''));
  activeJobPagePathsForManifest.add(relPath);
+ if (exactHistoricalOwnersByPath.get(relPath)?.ownerId === job.id) renderedHistoricalTargets.add(relPath);
  claimedJobPaths.claim(localePathClaimKey(relPath));
  // Per-locale shard build (BUILD_LOCALE): the dedup Set above is fully
  // populated for EVERY locale BEFORE this skip — the sitemap shard pass
@@ -5721,7 +5758,7 @@ ${staticAnalyticsHtml}
   html = jobsSeoReuse.reusedHtml(activeReuse, STATIC_PAGE_BUILD_ID) || activeReuse.html;
  }
  if (exactVacancyDestinationOwners.get(canonicalPath) === job.id) {
-  html = stampExactVacancyDestination(html, STATIC_PAGE_BUILD_ID, stripHtmlBuildId);
+  html = stampExactVacancyDestination(html, exactHistoricalOwnersByPath.has(canonicalPath) ? historicalBuildId ?? null : STATIC_PAGE_BUILD_ID, stripHtmlBuildId);
  }
  html = markJobBoardNoindexTargetHtml(html);
  jobsSeoReuse?.finish(activeReuse, html);
@@ -14052,8 +14089,10 @@ ${staticAnalyticsHtml}
  const watchedCantonRoutes = new Set([
   ...cantonRoutes.flatMap(({ source, target }) => [source, target]),
   ...workplaceRoutes.map(({ path }) => path),
+  ...exactHistoricalOwnersByPath.keys(),
  ]);
  const archiveCantonCollisions = new Set<string>();
+ const foreignArchivedHistoricalPaths = new Set<string>();
  let expiredJobsData: any[] = [];
  // Archive files that are there and could not be read.
  const skippedExpiredFiles: string[] = [];
@@ -14166,7 +14205,12 @@ ${staticAnalyticsHtml}
    if (watchedCantonRoutes.size) {
     for (const claim of jobDetailOwnershipRouteClaimsFor(job, { expired: true })) {
      if (claim.resolved && claim.path && watchedCantonRoutes.has(withSlash(claim.path))) {
-      archiveCantonCollisions.add(withSlash(claim.path));
+      const path = withSlash(claim.path);
+      const exact = exactHistoricalOwnersByPath.get(path);
+      if (exact && (job.id !== exact.ownerId || sourcePostingUrlHref(job.url) !== exact.sourcePostingUrlHref)) {
+       foreignArchivedHistoricalPaths.add(path);
+      }
+      archiveCantonCollisions.add(path);
      }
     }
    }
@@ -14239,6 +14283,20 @@ ${staticAnalyticsHtml}
  }
  if (skippedExpiredFiles.length > 0) {
   console.log(`::warning::[jobs-seo-pages] archive files that could not be read, their pages are missing from this build: ${skippedExpiredFiles.join(', ')}`);
+ }
+ // Active pages and archive owners are both known here, before any pass writes
+ // an old address. An unread archive could hold another owner of any of them.
+ for (const route of exactHistoricalRoutes) {
+  const { source, target, locale } = route;
+  const rendered = renderedHistoricalTargets.has(target)
+   && (!shouldEmitLocale(locale) || pathWasEmitted(np.join(distDir, target.slice(1), 'index.html')));
+  if (foreignArchivedHistoricalPaths.has(source) || foreignArchivedHistoricalPaths.has(target)) rejectHistoricalRoute(route, 'foreign_archived_claim');
+  else if (skippedExpiredFiles.length) rejectHistoricalRoute(route, 'unreadable_archive');
+  else if (!rendered) rejectHistoricalRoute(route, 'target_not_rendered');
+ }
+ setProvenHistoricalJobSources(exactHistoricalSources);
+ if (historicalPlan.rejected.length) {
+  console.log(`::warning::[jobs-seo-pages] ${describeRejectedHistoricalRoutes(historicalPlan.rejected)}`);
  }
  const ownSlugs = expiredArchiveOwners.adoptOwnSlugs();
  console.log(`[jobs-seo-pages] archive slugs kept by the posting that carries them: ${ownSlugs.adopted}, of which ${ownSlugs.moved} redirected to the section of the posting`);
@@ -15135,6 +15193,7 @@ ${staticAnalyticsHtml}
  // (active jobs, company pages, search pages, editorial pages)
  const targetFile = safeTargets.indexPath;
  const canonicalPath = `/${normPath}/`;
+ if (exactHistoricalSources.has(canonicalPath)) return false;
  const intentionallyEdgeSkipped = skipForExpiredJobEdge || expiredJobEdgeStaticSkipPaths.has(canonicalPath);
  const flatTargetFile = safeTargets.flatPath;
  const existingOutput = pathWasEmitted(targetFile)
@@ -15465,6 +15524,7 @@ ${staticAnalyticsHtml}
       emittedActiveJobOwnerIds.get(activeJobPathOwnerKey(canton, locale, slug)) === jobIdentifier,
    onHeapSample: sampleBridgePlanHeap,
    canEmitBridgePath: (locale, bridgePath) => {
+    if (exactHistoricalSources.has(withSlash(bridgePath))) return false;
     const safeTargets = getSafeDistPageTargets(distDir, bridgePath, { includeFlat: false });
     if (!safeTargets) {
      unsafeBridgePathsSkipped++;
