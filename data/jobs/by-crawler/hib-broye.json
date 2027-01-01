@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hib-broye",
-  "assembledAt": "2027-01-01T10:22:14.619Z",
-  "runId": "179879876838418448",
+  "assembledAt": "2027-01-01T21:45:33.781Z",
+  "runId": "179883726829980621",
   "jobs": [
     {
       "id": "hib-broye-1195aee5f229",
@@ -34,7 +34,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/medecin-chef.fe-en-cardiologie-de-50-a-100-212",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:21:41.557Z",
+      "crawledAt": "2027-01-01T21:45:20.775Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T10:21:41.557Z",
+      "validThrough": "2027-03-08T21:45:20.775Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/responsable-secretariats-medicaux-a-80-215",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:21:41.558Z",
+      "crawledAt": "2027-01-01T21:45:20.775Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -166,259 +166,7 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:21:41.558Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "hib-broye-18f96048ba0c",
-      "slug": "apprentice-e-cooker-100-hopital-intercantonal-de-la-broye-hib-estavayer-le-lac",
-      "slugByLocale": {
-        "it": "apprentice-e-cooker-100-hopital-intercantonal-de-la-broye-hib-estavayer-le-lac",
-        "en": "apprentice-e-cooker-100-hopital-intercantonal-de-la-broye-hib-estavayer-le-lac",
-        "de": "auszubildender-e-kocher-100-hopital-intercantonal-de-la-broye-hib-estavayer-le-lac",
-        "fr": "apprenti-e-cuisinier-ere-a-100-hib-broye-estavayer-le-lac"
-      },
-      "company": "Hôpital Intercantonal de la Broye (HIB)",
-      "companyKey": "hib-broye",
-      "companyDomain": "hopital-broye.ch",
-      "title": "Apprenti-e cuisinier-ère à 100%",
-      "titleByLocale": {
-        "it": "Apprentice-e-cooker 100%",
-        "en": "Apprentice-e-cooker 100%",
-        "de": "Auszubildender-e-Kocher 100%",
-        "fr": "Apprenti-e cuisinier-ère à 100%"
-      },
-      "description": "Grâce à ses 800 collaboratrices et collaborateurs, l'Hôpital Intercantonal de la Broye (HIB) assure une mission de soins aigus et de réadaptation. Son ambition est d'être une institution de santé dynamique, novatrice et visant l'excellence au profit de la population broyarde. Pour relever les nombreux défis qui l'attendent, l'HIB est à la recherche d'un-e :\n\nApprenti-e cuisinier-ère à 100%\n\nVotre mission\n\n• Élaborer des plats pour les patients et le personnel hospitalier\n\n• Appliquer différentes méthodes de cuisson et de dressage\n\n• Travailler en équipe sous la supervision de chefs expérimentés\n\n• Participer à la gestion des stocks et des commandes\n\n• Respecter strictement les normes d’hygiène et de sécurité\n\nVos atouts\n\nVous avez achevé votre scolarité obligatoire et vous avez effectué des stages dans le domaine culinaire. Vous possédez des connaissances de base des outils informatiques usuels. Doté.e d'une personnalité dynamique positive et organisée, vous savez gérer les priorités et travailler en équipe.\n Entrée en fonction : 1er août 2027\n\nNous vous remercions de nous transmettre votre dossier complet de candidature en postulant en ligne.\n\nAfin de nous permettre d’examiner votre candidature dans les meilleures conditions, nous vous remercions de nous transmettre un dossier complet comprenant une lettre de motivation, un CV, ainsi que les copies de vos diplômes et certificats de travail. Les candidatures incomplètes pourront ne pas être prises en considération dans le processus de sélection.\n\nPour toutes questions complémentaires au sujet de ce poste, veuillez prendre contact avec M. David Barbillon, chef de cuisine, au 026 664 70 05.\n\nEn cas de difficultés techniques, nous vous invitons à contacter notre service recrutement au 026 662 81 91.\n\nUn extrait de casier judiciaire ordinaire ainsi qu'un extrait spécial vierges de moins de 3 mois seront exigés avant la signature du contrat.",
-      "descriptionByLocale": {
-        "it": "Grazie ai suoi 800 collaboratori, il Broye Intercantonal Hospital (HIB) fornisce una missione di cura e riabilitazione acuta. La sua ambizione è di essere un'istituzione sanitaria dinamica, innovativa e orientata all'eccellenza a beneficio della popolazione di Broyard. Per rispondere alle molte sfide che ci attendono, HIB sta cercando:\n\nApprentice-e-cooker 100%\n\nLa tua missione\n\n• Sviluppare piatti per pazienti e personale ospedaliero\n\n• Applicare diversi metodi di cottura e condimento\n\n• Lavorare come squadra sotto la supervisione di leader esperti\n\n• Partecipazione alla gestione dell'inventario e dell'ordine\n\n• Rigorosamente rispettare gli standard di igiene e sicurezza\n\nI vostri beni\n\nHai completato la tua istruzione obbligatoria e hai completato i corsi nel campo culinario. Hai la conoscenza di base dei soliti strumenti informatici. Con una personalità dinamica positiva e organizzata, è possibile gestire le priorità e lavorare come team.\nIngresso in ufficio: 1 agosto 2027\n\nGrazie per averci inviato il tuo modulo di domanda completo applicando online.\n\nAl fine di consentire di rivedere la vostra domanda nelle migliori condizioni possibili, vorremmo ringraziarvi per l'invio di un file completo tra cui una lettera di copertura, un CV e copie dei vostri diplomi e certificati. Le applicazioni incomplete non possono essere considerate nel processo di selezione.\n\nPer ulteriori domande in merito a questa posizione, si prega di contattare il signor David Barbillon, chef, allo 026 664 70 05.\n\nIn caso di difficoltà tecniche, vi invitiamo a contattare il nostro reparto di reclutamento allo 026 662 81 91.\n\nSarà richiesto un estratto normale di record penale e un estratto speciale vuoto di meno di 3 mesi prima della firma del contratto.",
-        "en": "Thanks to its 800 collaborators, the Broye Intercantonal Hospital (HIB) provides a mission of acute care and rehabilitation. His ambition is to be a dynamic, innovative and excellence-oriented health institution for the benefit of the Broyard population. To meet the many challenges ahead, HIB is looking for:\n\nApprentice-e-cooker 100%\n\nYour Mission\n\n• Develop dishes for patients and hospital staff\n\n• Apply different cooking and dressing methods\n\n• Working as a team under the supervision of experienced leaders\n\n• Participate in inventory and order management\n\n• Strictly comply with hygiene and safety standards\n\nYour assets\n\nYou have completed your compulsory education and have completed courses in the culinary field. You have basic knowledge of the usual computer tools. With a positive and organized dynamic personality, you can manage priorities and work as a team.\nEntry into office: 1 August 2027\n\nThank you for sending us your complete application form by applying online.\n\nIn order to allow us to review your application in the best possible conditions, we would like to thank you for sending us a complete file including a cover letter, a CV, and copies of your diplomas and certificates. Incomplete applications may not be considered in the selection process.\n\nFor further questions regarding this position, please contact Mr. David Barbillon, chef, at 026 664 70 05.\n\nIn case of technical difficulties, we invite you to contact our recruitment department at 026 662 81 91.\n\nAn ordinary criminal record extract and a blank special extract of less than 3 months will be required prior to signing the contract.",
-        "de": "Dank seiner 800 Mitarbeiter bietet das Broye Intercantonal Hospital (HIB) eine Mission der akuten Pflege und Rehabilitation. Sein Ziel ist es, eine dynamische, innovative und exzellente Gesundheitseinrichtung zum Wohle der Broyard-Bevölkerung zu sein. Um die vielen Herausforderungen zu meistern, die vor uns liegen, sucht HIB nach:\n\nAuszubildender-e-Kocher 100%\n\nDeine Mission\n\n• Gerichte für Patienten und Krankenhauspersonal entwickeln\n\n• Wenden Sie verschiedene Koch- und Dressing-Methoden an\n\n• Arbeiten als Team unter der Aufsicht erfahrener Führungskräfte\n\n• Teilnahme am Inventar- und Auftragsmanagement\n\n• strikte Einhaltung der Hygiene- und Sicherheitsstandards\n\nIhr Vermögen\n\nSie haben Ihre Pflichtausbildung abgeschlossen und Kurse im kulinarischen Bereich absolviert. Sie haben Grundkenntnisse der üblichen Computer-Tools. Mit einer positiven und organisierten dynamischen Persönlichkeit können Sie Prioritäten verwalten und als Team arbeiten.\nAmtsantritt: 1. August 2027\n\nVielen Dank, dass Sie uns Ihr vollständiges Antragsformular per Online-Bewerbung zusenden.\n\nDamit wir Ihre Bewerbung unter den bestmöglichen Bedingungen überprüfen können, möchten wir uns bei Ihnen bedanken, dass Sie uns eine vollständige Datei mit Anschreiben, Lebenslauf und Kopien Ihrer Diplome und Zeugnisse zugesandt haben. Unvollständige Bewerbungen können im Auswahlverfahren nicht berücksichtigt werden.\n\nFür weitere Fragen zu dieser Position wenden Sie sich bitte an Herrn David Barbillon, Koch, unter 026 664 70 05.\n\nBei technischen Schwierigkeiten laden wir Sie ein, sich an unsere Rekrutierungsabteilung unter 026 662 81 91 zu wenden.\n\nEin gewöhnlicher Strafregisterauszug und ein Blanko-Spezialauszug von weniger als 3 Monaten sind vor Vertragsunterzeichnung erforderlich.",
-        "fr": "Grâce à ses 800 collaboratrices et collaborateurs, l'Hôpital Intercantonal de la Broye (HIB) assure une mission de soins aigus et de réadaptation. Son ambition est d'être une institution de santé dynamique, novatrice et visant l'excellence au profit de la population broyarde. Pour relever les nombreux défis qui l'attendent, l'HIB est à la recherche d'un-e :\nApprenti-e cuisinier-ère à 100%\nVotre mission\n\n• Élaborer des plats pour les patients et le personnel hospitalier\n\n• Appliquer différentes méthodes de cuisson et de dressage\n\n• Travailler en équipe sous la supervision de chefs expérimentés\n\n• Participer à la gestion des stocks et des commandes\n\n• Respecter strictement les normes d’hygiène et de sécurité\n\nVos atouts\nVous avez achevé votre scolarité obligatoire et vous avez effectué des stages dans le domaine culinaire. Vous possédez des connaissances de base des outils informatiques usuels. Doté.e d'une personnalité dynamique positive et organisée, vous savez gérer les priorités et travailler en équipe.\nEntrée en fonction : 1er août 2027\n\nNous vous remercions de nous transmettre votre dossier complet de candidature en postulant en ligne.\n\nAfin de nous permettre d’examiner votre candidature dans les meilleures conditions, nous vous remercions de nous transmettre un dossier complet comprenant une lettre de motivation, un CV, ainsi que les copies de vos diplômes et certificats de travail. Les candidatures incomplètes pourront ne pas être prises en considération dans le processus de sélection.\n\nPour toutes questions complémentaires au sujet de ce poste, veuillez prendre contact avec M. David Barbillon, chef de cuisine, au 026 664 70 05.\n\nEn cas de difficultés techniques, nous vous invitons à contacter notre service recrutement au 026 662 81 91.\n\nUn extrait de casier judiciaire ordinaire ainsi qu'un extrait spécial vierges de moins de 3 mois seront exigés avant la signature du contrat."
-      },
-      "needsRetranslation": false,
-      "location": "Estavayer-le-Lac",
-      "canton": "FR",
-      "url": "https://emploi.hopital-broye.ch/fr/nos-offres/assistant.e-en-pharmacie-cdd-a-lheure-208",
-      "source": "HIB Dedicated Parser (VD emploi platform)",
-      "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:21:41.557Z",
-      "addressLocality": "Estavayer-le-Lac",
-      "addressRegion": "FR",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1470",
-      "category": "Tecnica",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "intern",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://emploi.hopital-broye.ch/fr/nos-offres/assistant.e-en-pharmacie-cdd-a-lheure-208",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "apprenti-e-cuisinier-ere-a-100-hib-broye-estavayer-le-lac"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "apprenti-e-cuisinier-ere-a-100-hib-broye-estavayer-le-lac"
-        ],
-        "en": [
-          "apprenti-e-cuisinier-ere-a-100-hib-broye-estavayer-le-lac"
-        ],
-        "de": [
-          "apprenti-e-cuisinier-ere-a-100-hib-broye-estavayer-le-lac"
-        ]
-      },
-      "firstSeenAt": "2026-11-24T21:15:48.111Z",
-      "salaryMin": 12200,
-      "salaryMax": 18600,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 12200,
-          "maxValue": 18600,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Estavayer-le-Lac",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T10:21:41.557Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "hib-broye-fb4a0ec63c1f",
-      "slug": "100-infermiera-di-stage-cdd-6-mesi-hopital-intercantonal-de-la-broye-hib-estavayer-le-lac",
-      "slugByLocale": {
-        "it": "100-infermiera-di-stage-cdd-6-mesi-hopital-intercantonal-de-la-broye-hib-estavayer-le-lac",
-        "en": "100-internship-nurse-cdd-6-months-hopital-intercantonal-de-la-broye-hib-estavayer-le-lac",
-        "de": "100-praktikum-krankenschwester-cdd-6-monate-hopital-intercantonal-de-la-broye-hib-estavayer-le-lac",
-        "fr": "aide-infirmier-ere-stagiaire-a-100-cdd-de-6-mois-hib-broye-estavayer-le-lac"
-      },
-      "company": "Hôpital Intercantonal de la Broye (HIB)",
-      "companyKey": "hib-broye",
-      "companyDomain": "hopital-broye.ch",
-      "title": "Aide-infirmier·ère stagiaire à 100 % (CDD de 6 mois)",
-      "titleByLocale": {
-        "it": "100% Infermiera di stage (CDD 6 mesi)",
-        "en": "100% Internship Nurse (CDD 6 months)",
-        "de": "100% Praktikum Krankenschwester (CDD 6 Monate)",
-        "fr": "Aide-infirmier·ère stagiaire à 100 % (CDD de 6 mois)"
-      },
-      "description": "Grâce à ses 800 collaboratrices et collaborateurs, l’Hôpital intercantonal de la Broye (HIB) assure une mission de soins aigus et de réadaptation. Son ambition est d’être une institution de santé dynamique, novatrice et visant l’excellence au profit de la population broyarde. Le HIB offre l’opportunité de découvrir le milieu hospitalier et de participer au fonctionnement quotidien d’un service de soins, au sein d’une équipe expérimentée. Dans ce cadre, le HIB recherche un·e :\n\nAide-infirmier·ère stagiaire à 100 % (CDD de 6 mois)\n\nVotre mission\n\nVous bénéficierez d'un accompagnement structuré vous permettant de découvrir progressivement les activités d'un service hospitalier et de développer de nouvelles compétences.\n\nVous aurez notamment l'occasion de :\n\n• Participer aux activités logistiques et à l'organisation quotidienne du service (gestion du matériel, distribution des repas, rangement et entretien des équipements).\n\n• Contribuer au maintien d'un environnement propre, agréable et sécurisé pour les patient·e·s.\n\n• Participer à l'accueil et au confort des patient·e·s, en étant attentif·ve à leurs besoins.\n\n• Collaborer avec les professionnel·le·s de l'équipe soignante et découvrir le fonctionnement d'un service hospitalier.\n\n• Accompagner progressivement les patient·e·s dans certaines activités de la vie quotidienne.\n\n• Participer, dans un second temps, à certains soins d'hygiène et de confort, selon les compétences acquises et validées, sous la supervision de l'équipe soignante.\n\nServices envisagés : médecine, chirurgie et/ou Centre de traitement et de réadaptation (CTR), sur les sites de Payerne et d'Estavayer-le-Lac.\n\nVos atouts\n\n• Vous souhaitez découvrir le domaine de la santé et acquérir une première expérience professionnelle en milieu hospitalier.\n\n• Vous êtes motivé·e à vous investir dans les différentes activités d'un service, y compris les tâches logistiques et organisationnelles.\n\n• Vous appréciez le contact humain et manifestez de l'intérêt pour l'accompagnement des personnes.\n\n• Vous faites preuve de respect, d'empathie, de discrétion et de sens des responsabilités.\n\n• Vous aimez travailler en équipe, êtes organisé·e et ouvert·e aux conseils pour progresser.\n\nNous vous offrons\n\n• Une immersion dans le milieu hospitalier et la découverte des métiers de la santé.\n\n• Un programme d'intégration structuré avec un accompagnement par des professionnel·le·s expérimenté·e·s.\n\n• Une acquisition progressive de compétences, selon les activités confiées et les validations réalisées.\n\n• Une expérience enrichissante permettant de préciser votre projet professionnel.\n\nEntrée en fonction : de suite ou à convenir.\n\nNous vous remercions de nous transmettre votre dossier complet de candidature en ligne.\n\nDes renseignements complémentaires peuvent être obtenus auprès de M. Marco Matos, Adjoint à la Direction des soins, au 026 662 81 58.\n\nEn cas de difficultés techniques, nous vous invitons à contacter notre service recrutement au 026 662 81 91.\n\nUn extrait de casier judiciaire ordinaire ainsi qu’un extrait spécial vierges de moins de 3 mois seront exigés avant la signature du contrat.",
-      "descriptionByLocale": {
-        "it": "Grazie ai suoi 800 collaboratori, il Broye Intercantonal Hospital (HIB) fornisce cure acute e riabilitazione. La sua ambizione è di essere un'istituzione sanitaria dinamica, innovativa e orientata all'eccellenza a beneficio della popolazione del cortile. L'HIB offre l'opportunità di scoprire l'ambiente ospedaliero e partecipare al funzionamento quotidiano di un servizio di assistenza, all'interno di un team esperto. In questo contesto, l'HIB sta cercando di:\n\n100% Infermiera di stage (CDD 6 mesi)\n\nLa tua missione\n\nPotrai beneficiare di supporto strutturato che consente di scoprire gradualmente le attività di un servizio ospedaliero e sviluppare nuove competenze.\n\nAvrete l'opportunità di:\n\n• Partecipare alla logistica e all'organizzazione quotidiana del servizio (gestione delle attrezzature, distribuzione dei pasti, stoccaggio e manutenzione delle attrezzature).\n\n• Per aiutare a mantenere un ambiente pulito, piacevole e sicuro per i pazienti.\n\n• Partecipa alla ricezione e al comfort dei pazienti, prestando attenzione alle loro esigenze.\n\n• Collabora con i professionisti del team di assistenza e scopri il funzionamento di un servizio ospedaliero.\n\n• Accompagnate gradualmente i pazienti in determinate attività della vita quotidiana.\n\n• Partecipare, in una seconda fase, in una certa igiene e comfort care, secondo le competenze acquisite e convalidate, sotto la supervisione del team sanitario.\n\nServizi previsti: Medicina, Chirurgia e/o Centro di Trattamento e Riabilitazione (CTR) presso i siti Payerne e Estavayer-le-Lac.\n\nI vostri beni\n\n• Vuoi scoprire il campo della salute e ottenere una prima esperienza professionale in ospedale.\n\n• Siete motivati a investire nelle varie attività di un servizio, inclusi i compiti logistici e organizzativi.\n\n• Apprezzi il contatto umano e mostra interesse per accompagnare le persone.\n\n• Mostra rispetto, empatia, discrezione e senso di responsabilità.\n\n• Ti piace lavorare come squadra, sono organizzati e aperti a consigli per il progresso.\n\nVi offriamo\n\n• Immergersi nell'ambiente ospedaliero e la scoperta di professioni sanitarie.\n\n• Un programma di integrazione strutturato con il supporto di professionisti esperti.\n\n• Una graduale acquisizione di competenze, a seconda delle attività affidate e delle validazioni svolte.\n\n• Un'esperienza arricchente per chiarire il vostro progetto professionale.\n\nInizio: immediatamente o da concordare.\n\nGrazie per averci inviato il pacchetto completo di applicazione online.\n\nUlteriori informazioni possono essere ottenute dal Sig. Marco Matos, Assistente alla Direzione della Cura, allo 026 662 81 58.\n\nIn caso di difficoltà tecniche, vi invitiamo a contattare il nostro reparto di reclutamento allo 026 662 81 91.\n\nUn estratto di record penale ordinario e un estratto speciale vuoto di meno di 3 mesi saranno richiesti prima della firma del contratto.",
-        "en": "Thanks to its 800 collaborators, the Broye Intercantonal Hospital (HIB) provides acute care and rehabilitation. Its ambition is to be a dynamic, innovative and excellence-oriented health institution for the benefit of the broyard population. The HIB offers the opportunity to discover the hospital environment and participate in the day-to-day operation of a care service, within an experienced team. In this context, the HIB is seeking to:\n\n100% Internship Nurse (CDD 6 months)\n\nYour Mission\n\nYou will benefit from structured support allowing you to gradually discover the activities of a hospital service and develop new skills.\n\nYou will have the opportunity to:\n\n• Participate in the logistics and daily organization of the service (management of equipment, distribution of meals, storage and maintenance of equipment).\n\n• To help maintain a clean, pleasant and secure environment for patients.\n\n• Participate in the reception and comfort of patients, paying attention to their needs.\n\n• Collaborate with the professionals of the care team and discover the operation of a hospital service.\n\n• Gradually accompany patients in certain activities of daily life.\n\n• Participate, in a second stage, in certain hygiene and comfort care, according to the skills acquired and validated, under the supervision of the healthcare team.\n\nServices envisaged: Medicine, surgery and/or Treatment and Rehabilitation Centre (CTR) at Payerne and Estavayer-le-Lac sites.\n\nYour assets\n\n• You want to discover the field of health and gain a first professional experience in hospital.\n\n• You are motivated to invest in the various activities of a service, including logistical and organisational tasks.\n\n• You appreciate human contact and show interest in accompanying people.\n\n• You show respect, empathy, discretion and a sense of responsibility.\n\n• You like to work as a team, are organized and open to advice for progress.\n\nWe offer you\n\n• Immersion in the hospital environment and the discovery of health professions.\n\n• A structured integration programme with support from experienced professionals.\n\n• A gradual acquisition of skills, depending on the activities entrusted and the validations carried out.\n\n• An enriching experience to clarify your professional project.\n\nStart: immediately or to be agreed.\n\nThank you for sending us your complete application package online.\n\nFurther information can be obtained from Mr. Marco Matos, Assistant to the Directorate of Care, at 026 662 81 58.\n\nIn case of technical difficulties, we invite you to contact our recruitment department at 026 662 81 91.\n\nAn ordinary criminal record extract and a blank special extract of less than 3 months will be required before the contract is signed.",
-        "de": "Dank seiner 800 Mitarbeiter bietet das Broye Intercantonal Hospital (HIB) akute Pflege und Rehabilitation. Sein Ziel ist es, eine dynamische, innovative und exzellenzorientierte Gesundheitseinrichtung zum Wohle der Bevölkerung zu sein. Das HIB bietet die Möglichkeit, das Krankenhausumfeld zu entdecken und in einem erfahrenen Team am täglichen Betrieb eines Pflegedienstes teilzunehmen. In diesem Zusammenhang will das HIB:\n\n100% Praktikum Krankenschwester (CDD 6 Monate)\n\nDeine Mission\n\nSie profitieren von einer strukturierten Unterstützung, die es Ihnen ermöglicht, nach und nach die Aktivitäten eines Krankenhausdienstes zu entdecken und neue Fähigkeiten zu entwickeln.\n\nSie haben die Möglichkeit:\n\n• Beteiligen Sie sich an der Logistik und der täglichen Organisation des Service (Verwaltung der Ausrüstung, Verteilung der Mahlzeiten, Lagerung und Wartung der Ausrüstung).\n\n• Um eine saubere, angenehme und sichere Umgebung für Patienten zu erhalten.\n\n• Nehmen Sie an der Aufnahme und dem Komfort der Patienten teil und achten Sie auf ihre Bedürfnisse.\n\n• Arbeiten Sie mit den Fachleuten des Pflegeteams zusammen und entdecken Sie den Betrieb eines Krankenhausdienstes.\n\n• Nach und nach begleiten Patienten in bestimmten Aktivitäten des täglichen Lebens.\n\n• Nehmen Sie in einer zweiten Phase an einer bestimmten Hygiene- und Komfortpflege gemäß den erworbenen und validierten Fähigkeiten unter der Aufsicht des Gesundheitsteams teil.\n\nGeplante Dienstleistungen: Zentrum für Medizin, Chirurgie und/oder Behandlung und Rehabilitation (CTR) an den Standorten Payerne und Estavayer-le-Lac.\n\nIhre Vermögenswerte\n\n• Sie möchten den Gesundheitsbereich entdecken und erste Berufserfahrung im Krankenhaus sammeln.\n\n• Sie sind motiviert, in die verschiedenen Aktivitäten einer Dienstleistung zu investieren, einschließlich logistischer und organisatorischer Aufgaben.\n\n• Sie schätzen den menschlichen Kontakt und zeigen Interesse an der Begleitung von Menschen.\n\n• Sie zeigen Respekt, Empathie, Diskretion und Verantwortungsbewusstsein.\n\n• Sie arbeiten gerne als Team, sind organisiert und offen für Ratschläge für den Fortschritt.\n\nWir bieten Ihnen\n\n• Eintauchen in die Krankenhausumgebung und die Entdeckung von Gesundheitsberufen.\n\n• Ein strukturiertes Integrationsprogramm mit Unterstützung von erfahrenen Fachleuten.\n\n• Ein schrittweiser Erwerb von Fähigkeiten in Abhängigkeit von den übertragenen Tätigkeiten und den durchgeführten Validierungen.\n\n• Eine bereichernde Erfahrung, um Ihr professionelles Projekt zu klären.\n\nStart: sofort oder noch zu vereinbaren.\n\nVielen Dank, dass Sie uns Ihr komplettes Bewerbungspaket online zusenden.\n\nWeitere Informationen erhalten Sie bei Herrn Marco Matos, Assistent der Direktion für Pflege, unter 026 662 81 58.\n\nBei technischen Schwierigkeiten laden wir Sie ein, sich an unsere Rekrutierungsabteilung unter 026 662 81 91 zu wenden.\n\nEin gewöhnlicher Strafregisterauszug und ein leerer Spezialauszug von weniger als 3 Monaten sind erforderlich, bevor der Vertrag unterzeichnet wird.",
-        "fr": "Grâce à ses 800 collaboratrices et collaborateurs, l’Hôpital intercantonal de la Broye (HIB) assure une mission de soins aigus et de réadaptation. Son ambition est d’être une institution de santé dynamique, novatrice et visant l’excellence au profit de la population broyarde. Le HIB offre l’opportunité de découvrir le milieu hospitalier et de participer au fonctionnement quotidien d’un service de soins, au sein d’une équipe expérimentée. Dans ce cadre, le HIB recherche un·e :\nAide-infirmier·ère stagiaire à 100 % (CDD de 6 mois)\nVotre mission\nVous bénéficierez d'un accompagnement structuré vous permettant de découvrir progressivement les activités d'un service hospitalier et de développer de nouvelles compétences.\n\nVous aurez notamment l'occasion de :\n\n• Participer aux activités logistiques et à l'organisation quotidienne du service (gestion du matériel, distribution des repas, rangement et entretien des équipements).\n\n• Contribuer au maintien d'un environnement propre, agréable et sécurisé pour les patient·e·s.\n\n• Participer à l'accueil et au confort des patient·e·s, en étant attentif·ve à leurs besoins.\n\n• Collaborer avec les professionnel·le·s de l'équipe soignante et découvrir le fonctionnement d'un service hospitalier.\n\n• Accompagner progressivement les patient·e·s dans certaines activités de la vie quotidienne.\n\n• Participer, dans un second temps, à certains soins d'hygiène et de confort, selon les compétences acquises et validées, sous la supervision de l'équipe soignante.\n\nServices envisagés : médecine, chirurgie et/ou Centre de traitement et de réadaptation (CTR), sur les sites de Payerne et d'Estavayer-le-Lac.\nVos atouts\n\n• Vous souhaitez découvrir le domaine de la santé et acquérir une première expérience professionnelle en milieu hospitalier.\n\n• Vous êtes motivé·e à vous investir dans les différentes activités d'un service, y compris les tâches logistiques et organisationnelles.\n\n• Vous appréciez le contact humain et manifestez de l'intérêt pour l'accompagnement des personnes.\n\n• Vous faites preuve de respect, d'empathie, de discrétion et de sens des responsabilités.\n\n• Vous aimez travailler en équipe, êtes organisé·e et ouvert·e aux conseils pour progresser.\n\nNous vous offrons\n\n• Une immersion dans le milieu hospitalier et la découverte des métiers de la santé.\n\n• Un programme d'intégration structuré avec un accompagnement par des professionnel·le·s expérimenté·e·s.\n\n• Une acquisition progressive de compétences, selon les activités confiées et les validations réalisées.\n\n• Une expérience enrichissante permettant de préciser votre projet professionnel.\n\nEntrée en fonction : de suite ou à convenir.\n\nNous vous remercions de nous transmettre votre dossier complet de candidature en ligne.\n\nDes renseignements complémentaires peuvent être obtenus auprès de M. Marco Matos, Adjoint à la Direction des soins, au 026 662 81 58.\n\nEn cas de difficultés techniques, nous vous invitons à contacter notre service recrutement au 026 662 81 91.\n\nUn extrait de casier judiciaire ordinaire ainsi qu’un extrait spécial vierges de moins de 3 mois seront exigés avant la signature du contrat."
-      },
-      "needsRetranslation": false,
-      "location": "Estavayer-le-Lac",
-      "canton": "FR",
-      "url": "https://emploi.hopital-broye.ch/fr/nos-offres/cuisinier.ere-en-dietetique-a-80-204",
-      "source": "HIB Dedicated Parser (VD emploi platform)",
-      "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:21:41.556Z",
-      "addressLocality": "Estavayer-le-Lac",
-      "addressRegion": "FR",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1470",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "intern",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://emploi.hopital-broye.ch/fr/nos-offres/cuisinier.ere-en-dietetique-a-80-204",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "aide-infirmier-ere-stagiaire-a-100-cdd-de-6-mois-hib-broye-estavayer-le-lac"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "aide-infirmier-ere-stagiaire-a-100-cdd-de-6-mois-hib-broye-estavayer-le-lac"
-        ],
-        "en": [
-          "aide-infirmier-ere-stagiaire-a-100-cdd-de-6-mois-hib-broye-estavayer-le-lac"
-        ],
-        "de": [
-          "aide-infirmier-ere-stagiaire-a-100-cdd-de-6-mois-hib-broye-estavayer-le-lac"
-        ]
-      },
-      "firstSeenAt": "2026-11-14T09:14:40.676Z",
-      "salaryMin": 34500,
-      "salaryMax": 54000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 34500,
-          "maxValue": 54000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Estavayer-le-Lac",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T10:21:41.556Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "hib-broye-bf6c11e9269f",
-      "slug": "40-dipendente-amministrativo-hopital-intercantonal-de-la-broye-hib-maison-medicalisee-de-moudon",
-      "slugByLocale": {
-        "it": "40-dipendente-amministrativo-hopital-intercantonal-de-la-broye-hib-maison-medicalisee-de-moudon",
-        "en": "40-administrative-employee-hopital-intercantonal-de-la-broye-hib-maison-medicalisee-de-moudon",
-        "de": "40-verwaltungsangestellte-hopital-intercantonal-de-la-broye-hib-maison-medicalisee-de-moudon",
-        "fr": "employe-e-d-administration-a-40-hib-broye-maison-medicalisee-de-moudon"
-      },
-      "company": "Hôpital Intercantonal de la Broye (HIB)",
-      "companyKey": "hib-broye",
-      "companyDomain": "hopital-broye.ch",
-      "title": "Employé-e d'administration à 40%",
-      "titleByLocale": {
-        "it": "40% dipendente amministrativo",
-        "en": "40% administrative employee",
-        "de": "40 % Verwaltungsangestellte",
-        "fr": "Employé-e d'administration à 40%"
-      },
-      "description": "Grâce à ses 800 collaboratrices et collaborateurs, l’Hôpital intercantonal de la Broye (HIB) assure une mission de soins aigus et de réadaptation. Son ambition est d’être une institution de santé dynamique, novatrice et visant l’excellence au profit de la population broyarde. Pour relever les nombreux défis qui l’attendent, l’HIB est à la recherche pour la polyclinique de Moudon d’un·e :\n\nEmployé-e d'administration à 40%\n\nVotre mission\n\nAssurer l’accueil physique des patients de la Policlinique de Moudon, les renseigner et les orienter vers les interlocuteurs ou les consultations appropriés. Apporter un soutien administratif aux assistantes médicales dans la gestion quotidienne des activités de la Policlinique, afin de garantir un accueil de qualité, une prise en charge fluide des patients et le bon fonctionnement de la réception et des consultations.\n\nVos activités\n\n• Accueillir les patients de façon professionnelle\n\n• Vérifier les informations personnelles des patients et mettre à jour le dossier patient\n\n• Annoncer l’arrivée des patients au médecin via UG\n\n• Orienter les patients vers la zone d’attente appropriée\n\n• Contrôler la facturation des médecins de Moudon\n\n• Contrôler les cas Opale de Moudon\n\n• Numérisation des dossiers/documents médicaux\n\n• Imprimer les étiquettes pour le laboratoire\n\n• Trier et distribuer le courrier postal\n\n• Commander le matériel e bureau\n\n• Participer à l’inventaire\n\nVos atouts\n\n• Vous êtes titulaire d'un CFC d'employé·e de commerce ou titre jugé équivalent, ou une formation de secrétaire médicale\n\n• Expérience préalable souhaitée au sein d’une réception/admission d’un établissement hospitalier ou d’une consultation médicale\n\n• Vous maîtrisez les outils informatiques usuels (Outlook, Word, Excel). La connaissance de logiciels médicaux tels qu'Opale, Soarian et , Ultragenda constitue un atout.\n\n• Sens de l'organisation, autonomie et capacité à gérer les priorités.\n\n• Aptitude à gérer les situations délicates ou les périodes de forte activité avec calme, patience et efficacité.\n\n• Esprit d'équipe et capacité à collaborer avec les équipes médico-soignantes.\n\n• Respect strict de la confidentialité, du secret professionnel et des règles relatives à la protection des données des patients.\n\nEntrée en fonction : 01.01.2027 ou à convenir\n\nNous vous remercions de nous transmettre votre dossier de candidature complet en postulant en ligne.\n\nAfin de nous permettre d’examiner votre candidature dans les meilleures conditions, nous vous remercions de nous transmettre un dossier complet comprenant une lettre de motivation, un CV, ainsi que les copies de vos diplômes et certificats de travail.Les candidatures incomplètes pourront ne pas être prises en considération dans le processus de sélection.\n\nPour toutes questions complémentaires au sujet de ce poste, veuillez prendre contact avec Mme Nathalie Erismann, au 026 662 85 52.\n\nEn cas de difficultés techniques, nous vous invitons à contacter notre service de recrutement au 026 662 81 91.\n\nUn extrait de casier judiciaire ordinaire ainsi qu’un extrait spécial vierges de moins de 3 mois seront exigés avant la signature du contrat.",
-      "descriptionByLocale": {
-        "it": "Grazie ai suoi 800 collaboratori, il Broye Intercantonal Hospital (HIB) fornisce cure acute e riabilitazione. La sua ambizione è di essere un'istituzione sanitaria dinamica, innovativa e orientata all'eccellenza a beneficio della popolazione del cortile. Al fine di rispondere alle molte sfide future, l'HIB sta cercando il Policlinico di Moudon d'un·e:\n\n40% dipendente amministrativo\n\nLa tua missione\n\nAssicurare la ricezione fisica dei pazienti al Moudon Policlinic, informarli e indirizzarli a contatti o consultazioni appropriate. Fornire supporto amministrativo agli assistenti medici nella gestione quotidiana delle attività del Policlinic, al fine di garantire la qualità della ricezione, la cura dei pazienti fluidi e il corretto funzionamento della ricezione e delle consultazioni.\n\nLe tue attività\n\n• pazienti professionalmente accoglienti\n\n• Controllare le informazioni personali del paziente e aggiornare il record del paziente\n\n• Annunciare l'arrivo del paziente al medico via UG\n\n• Pazienti diretti all'area di attesa appropriata\n\n• Controllare la fatturazione dei medici in Moudon\n\n• Control Opale de Moudon\n\n• Scansione di documenti/documenti medici\n\n• Etichette di stampa per il laboratorio\n\n• Ordinare e distribuire la posta\n\n• Ordinare attrezzature per ufficio\n\n• Partecipazione all'inventario\n\nI vostri beni\n\n• Hai un CFC o un equivalente di un commerciante, o un'addestramento di una segretaria medica\n\n• Esperienza prioritaria nella ricezione/ammissione di un ospedale o di una consultazione medica\n\n• Si padroneggiano i soliti strumenti informatici (Outlook, Word, Excel). La conoscenza del software medico come Opale, Soarian e Ultragenda è un bene.\n\n• Senso organizzativo, autonomia e capacità di gestire le priorità.\n\n• Capacità di gestire situazioni sensibili o periodi di alta attività con calma, pazienza ed efficienza.\n\n• Spirito di squadra e capacità di collaborare con team medici.\n\n• Rigoroso rispetto della riservatezza, segreto professionale e regole sulla protezione dei dati dei pazienti.\n\nEntrata in ufficio: 01.01.2027 o da concordare\n\nGrazie per averci inviato il tuo modulo di domanda completo applicando online.\n\nAl fine di consentire di rivedere la vostra domanda nelle migliori condizioni possibili, vorremmo ringraziarvi per l'invio di un file completo contenente una lettera di copertura, un CV e copie dei vostri diplomi e certificati di lavoro. Le applicazioni incomplete non possono essere considerate nel processo di selezione.\n\nPer ulteriori domande su questa posizione, si prega di contattare la signora Nathalie Erismann allo 026 662 85 52.\n\nIn caso di difficoltà tecniche, contattare il nostro reparto di reclutamento allo 026 662 81 91.\n\nUn estratto di record penale ordinario e un estratto speciale vuoto di meno di 3 mesi saranno richiesti prima della firma del contratto.",
-        "en": "Thanks to its 800 collaborators, the Broye Intercantonal Hospital (HIB) provides acute care and rehabilitation. Its ambition is to be a dynamic, innovative and excellence-oriented health institution for the benefit of the broyard population. In order to meet the many challenges ahead, the HIB is looking for the Polyclinic of Moudon d'un·e:\n\n40% administrative employee\n\nYour Mission\n\nEnsure the physical reception of patients at the Moudon Policlinic, inform them and direct them to appropriate contacts or consultations. To provide administrative support to medical assistants in the day-to-day management of the activities of the Policlinic, in order to ensure quality reception, fluid patient care and the proper functioning of reception and consultations.\n\nYour activities\n\n• Professionally welcoming patients\n\n• Check patient's personal information and update patient record\n\n• Announce patient arrival to doctor via UG\n\n• Direct patients to the appropriate waiting area\n\n• Control the billing of doctors in Moudon\n\n• Control Opale de Moudon cases\n\n• Scanning of medical records/documents\n\n• Print labels for the laboratory\n\n• Sort and distribute mail\n\n• Order office equipment\n\n• Participate in the inventory\n\nYour assets\n\n• You hold a tradesman's CFC or equivalent, or a medical secretary's training\n\n• Prior experience in reception/admission of a hospital or medical consultation\n\n• You master the usual computer tools (Outlook, Word, Excel). Knowledge of medical software such as Opale, Soarian and Ultragenda is an asset.\n\n• Organizational sense, autonomy and ability to manage priorities.\n\n• Ability to manage sensitive situations or periods of high activity with calm, patience and efficiency.\n\n• Team spirit and ability to collaborate with medical teams.\n\n• Strict compliance with confidentiality, professional secrecy and rules on patient data protection.\n\nEntry into office: 01.01.2027 or to be agreed\n\nThank you for sending us your complete application form by applying online.\n\nIn order to allow us to review your application in the best possible conditions, we would like to thank you for sending us a complete file containing a cover letter, a CV, and copies of your diplomas and certificates of employment. Incomplete applications may not be considered in the selection process.\n\nFor further questions on this position, please contact Ms. Nathalie Erismann at 026 662 85 52.\n\nIn case of technical difficulties, please contact our recruitment department at 026 662 81 91.\n\nAn ordinary criminal record extract and a blank special extract of less than 3 months will be required before the contract is signed.",
-        "de": "Dank seiner 800 Mitarbeiter bietet das Broye Intercantonal Hospital (HIB) akute Pflege und Rehabilitation. Sein Ziel ist es, eine dynamische, innovative und exzellenzorientierte Gesundheitseinrichtung zum Wohle der Bevölkerung zu sein. Um den vielen Herausforderungen zu begegnen, die vor uns liegen, sucht das HIB die Poliklinik Moudon d'un·e:\n\n40 % Verwaltungsangestellte\n\nDeine Mission\n\nGewährleistung der physischen Aufnahme von Patienten in der Moudon Policlinic, informieren sie und leiten sie zu geeigneten Kontakten oder Konsultationen. Bereitstellung administrativer Unterstützung für medizinische Assistenten bei der täglichen Verwaltung der Aktivitäten der Policlinic, um eine qualitativ hochwertige Aufnahme, flüssige Patientenversorgung und das ordnungsgemäße Funktionieren der Aufnahme und Konsultationen zu gewährleisten.\n\nIhre Aktivitäten\n\n• Patienten professionell willkommen heißen\n\n• Überprüfen Sie die persönlichen Daten des Patienten und aktualisieren Sie die Patientenakte\n\n• Kündigen Sie die Ankunft des Patienten beim Arzt über UG an\n\n• Direkte Patienten in den entsprechenden Wartebereich\n\n• Kontrolle der Abrechnung von Ärzten in Moudon\n\n• Fälle von Opale de Moudon\n\n• Scannen von Krankenakten/Dokumenten\n\n• Drucketiketten für das Labor\n\n• Sortieren und Verteilen von Post\n\n• Auftragsbüroausstattung\n\n• Teilnahme am Inventar\n\nIhre Vermögenswerte\n\n• Sie halten einen Händler CFC oder gleichwertig, oder eine medizinische Sekretär Ausbildung\n\n• Vorkenntnisse in der Aufnahme/Einweisung eines Krankenhauses oder einer ärztlichen Konsultation\n\n• Sie beherrschen die üblichen Computer-Tools (Outlook, Word, Excel). Wissen über medizinische Software wie Opale, Soarian und Ultragenda ist ein Gewinn.\n\n• Organisatorischer Sinn, Autonomie und Fähigkeit, Prioritäten zu verwalten.\n\n• Fähigkeit, sensible Situationen oder Phasen hoher Aktivität mit Ruhe, Geduld und Effizienz zu bewältigen.\n\n• Teamgeist und die Fähigkeit, mit medizinischen Teams zusammenzuarbeiten.\n\n• Strenge Einhaltung der Vertraulichkeit, des Berufsgeheimnisses und der Vorschriften zum Schutz der Patientendaten.\n\nAmtsantritt: 01.01.2027 oder noch zu vereinbaren\n\nVielen Dank, dass Sie uns Ihr vollständiges Antragsformular per Online-Bewerbung zusenden.\n\nDamit wir Ihre Bewerbung unter den bestmöglichen Bedingungen überprüfen können, möchten wir uns bei Ihnen bedanken, dass Sie uns eine vollständige Datei mit einem Anschreiben, einem Lebenslauf und Kopien Ihrer Diplome und Arbeitsbescheinigungen zugesandt haben. Unvollständige Bewerbungen können im Auswahlverfahren nicht berücksichtigt werden.\n\nFür weitere Fragen zu dieser Position wenden Sie sich bitte an Frau Nathalie Erismann unter 026 662 85 52.\n\nBei technischen Schwierigkeiten wenden Sie sich bitte an unsere Rekrutierungsabteilung unter 026 662 81 91.\n\nEin gewöhnlicher Strafregisterauszug und ein leerer Spezialauszug von weniger als 3 Monaten sind erforderlich, bevor der Vertrag unterzeichnet wird.",
-        "fr": "Grâce à ses 800 collaboratrices et collaborateurs, l’Hôpital intercantonal de la Broye (HIB) assure une mission de soins aigus et de réadaptation. Son ambition est d’être une institution de santé dynamique, novatrice et visant l’excellence au profit de la population broyarde. Pour relever les nombreux défis qui l’attendent, l’HIB est à la recherche pour la polyclinique de Moudon d’un·e :\nEmployé-e d'administration à 40%\nVotre mission\nAssurer l’accueil physique des patients de la Policlinique de Moudon, les renseigner et les orienter vers les interlocuteurs ou les consultations appropriés. Apporter un soutien administratif aux assistantes médicales dans la gestion quotidienne des activités de la Policlinique, afin de garantir un accueil de qualité, une prise en charge fluide des patients et le bon fonctionnement de la réception et des consultations.\n\nVos activités\n\n• Accueillir les patients de façon professionnelle\n\n• Vérifier les informations personnelles des patients et mettre à jour le dossier patient\n\n• Annoncer l’arrivée des patients au médecin via UG\n\n• Orienter les patients vers la zone d’attente appropriée\n\n• Contrôler la facturation des médecins de Moudon\n\n• Contrôler les cas Opale de Moudon\n\n• Numérisation des dossiers/documents médicaux\n\n• Imprimer les étiquettes pour le laboratoire\n\n• Trier et distribuer le courrier postal\n\n• Commander le matériel e bureau\n\n• Participer à l’inventaire\n\nVos atouts\n\n• Vous êtes titulaire d'un CFC d'employé·e de commerce ou titre jugé équivalent, ou une formation de secrétaire médicale\n\n• Expérience préalable souhaitée au sein d’une réception/admission d’un établissement hospitalier ou d’une consultation médicale\n\n• Vous maîtrisez les outils informatiques usuels (Outlook, Word, Excel). La connaissance de logiciels médicaux tels qu'Opale, Soarian et , Ultragenda constitue un atout.\n\n• Sens de l'organisation, autonomie et capacité à gérer les priorités.\n\n• Aptitude à gérer les situations délicates ou les périodes de forte activité avec calme, patience et efficacité.\n\n• Esprit d'équipe et capacité à collaborer avec les équipes médico-soignantes.\n\n• Respect strict de la confidentialité, du secret professionnel et des règles relatives à la protection des données des patients.\n\nEntrée en fonction : 01.01.2027 ou à convenir\n\nNous vous remercions de nous transmettre votre dossier de candidature complet en postulant en ligne.\n\nAfin de nous permettre d’examiner votre candidature dans les meilleures conditions, nous vous remercions de nous transmettre un dossier complet comprenant une lettre de motivation, un CV, ainsi que les copies de vos diplômes et certificats de travail.Les candidatures incomplètes pourront ne pas être prises en considération dans le processus de sélection.\n\nPour toutes questions complémentaires au sujet de ce poste, veuillez prendre contact avec Mme Nathalie Erismann, au 026 662 85 52.\n\nEn cas de difficultés techniques, nous vous invitons à contacter notre service de recrutement au 026 662 81 91.\n\nUn extrait de casier judiciaire ordinaire ainsi qu’un extrait spécial vierges de moins de 3 mois seront exigés avant la signature du contrat."
-      },
-      "needsRetranslation": false,
-      "location": "Maison médicalisée de Moudon",
-      "canton": "VD",
-      "url": "https://emploi.hopital-broye.ch/fr/nos-offres/employe-e-dadministration-a-40-211",
-      "source": "HIB Dedicated Parser (VD emploi platform)",
-      "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:21:41.554Z",
-      "addressLocality": "Maison médicalisée de Moudon",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1530",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://emploi.hopital-broye.ch/fr/nos-offres/employe-e-dadministration-a-40-211",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "employe-e-d-administration-a-40-hib-broye-maison-medicalisee-de-moudon"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "employe-e-d-administration-a-40-hib-broye-maison-medicalisee-de-moudon"
-        ],
-        "en": [
-          "employe-e-d-administration-a-40-hib-broye-maison-medicalisee-de-moudon"
-        ],
-        "de": [
-          "employe-e-d-administration-a-40-hib-broye-maison-medicalisee-de-moudon"
-        ]
-      },
-      "firstSeenAt": "2026-11-26T21:24:27.702Z",
-      "salaryMin": 24400,
-      "salaryMax": 36400,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 24400,
-          "maxValue": 36400,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Maison médicalisée de Moudon",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T10:21:41.554Z",
+      "validThrough": "2027-03-18T21:45:20.775Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -452,7 +200,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/employe.e-de-nettoyage-a-100-209",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:21:41.555Z",
+      "crawledAt": "2027-01-01T21:45:20.774Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -501,7 +249,175 @@
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T10:21:41.555Z",
+      "validThrough": "2027-02-23T21:45:20.774Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "hib-broye-fb4a0ec63c1f",
+      "slug": "100-infermiera-di-stage-cdd-6-mesi-hopital-intercantonal-de-la-broye-hib-estavayer-le-lac",
+      "slugByLocale": {
+        "it": "100-infermiera-di-stage-cdd-6-mesi-hopital-intercantonal-de-la-broye-hib-estavayer-le-lac",
+        "en": "100-internship-nurse-cdd-6-months-hopital-intercantonal-de-la-broye-hib-estavayer-le-lac",
+        "de": "100-praktikum-krankenschwester-cdd-6-monate-hopital-intercantonal-de-la-broye-hib-estavayer-le-lac",
+        "fr": "aide-infirmier-ere-stagiaire-a-100-cdd-de-6-mois-hib-broye-estavayer-le-lac"
+      },
+      "company": "Hôpital Intercantonal de la Broye (HIB)",
+      "companyKey": "hib-broye",
+      "companyDomain": "hopital-broye.ch",
+      "title": "Aide-infirmier·ère stagiaire à 100 % (CDD de 6 mois)",
+      "titleByLocale": {
+        "it": "100% Infermiera di stage (CDD 6 mesi)",
+        "en": "100% Internship Nurse (CDD 6 months)",
+        "de": "100% Praktikum Krankenschwester (CDD 6 Monate)",
+        "fr": "Aide-infirmier·ère stagiaire à 100 % (CDD de 6 mois)"
+      },
+      "description": "Grâce à ses 800 collaboratrices et collaborateurs, l’Hôpital intercantonal de la Broye (HIB) assure une mission de soins aigus et de réadaptation. Son ambition est d’être une institution de santé dynamique, novatrice et visant l’excellence au profit de la population broyarde. Le HIB offre l’opportunité de découvrir le milieu hospitalier et de participer au fonctionnement quotidien d’un service de soins, au sein d’une équipe expérimentée. Dans ce cadre, le HIB recherche un·e :\n\nAide-infirmier·ère stagiaire à 100 % (CDD de 6 mois)\n\nVotre mission\n\nVous bénéficierez d'un accompagnement structuré vous permettant de découvrir progressivement les activités d'un service hospitalier et de développer de nouvelles compétences.\n\nVous aurez notamment l'occasion de :\n\n• Participer aux activités logistiques et à l'organisation quotidienne du service (gestion du matériel, distribution des repas, rangement et entretien des équipements).\n\n• Contribuer au maintien d'un environnement propre, agréable et sécurisé pour les patient·e·s.\n\n• Participer à l'accueil et au confort des patient·e·s, en étant attentif·ve à leurs besoins.\n\n• Collaborer avec les professionnel·le·s de l'équipe soignante et découvrir le fonctionnement d'un service hospitalier.\n\n• Accompagner progressivement les patient·e·s dans certaines activités de la vie quotidienne.\n\n• Participer, dans un second temps, à certains soins d'hygiène et de confort, selon les compétences acquises et validées, sous la supervision de l'équipe soignante.\n\nServices envisagés : médecine, chirurgie et/ou Centre de traitement et de réadaptation (CTR), sur les sites de Payerne et d'Estavayer-le-Lac.\n\nVos atouts\n\n• Vous souhaitez découvrir le domaine de la santé et acquérir une première expérience professionnelle en milieu hospitalier.\n\n• Vous êtes motivé·e à vous investir dans les différentes activités d'un service, y compris les tâches logistiques et organisationnelles.\n\n• Vous appréciez le contact humain et manifestez de l'intérêt pour l'accompagnement des personnes.\n\n• Vous faites preuve de respect, d'empathie, de discrétion et de sens des responsabilités.\n\n• Vous aimez travailler en équipe, êtes organisé·e et ouvert·e aux conseils pour progresser.\n\nNous vous offrons\n\n• Une immersion dans le milieu hospitalier et la découverte des métiers de la santé.\n\n• Un programme d'intégration structuré avec un accompagnement par des professionnel·le·s expérimenté·e·s.\n\n• Une acquisition progressive de compétences, selon les activités confiées et les validations réalisées.\n\n• Une expérience enrichissante permettant de préciser votre projet professionnel.\n\nEntrée en fonction : de suite ou à convenir.\n\nNous vous remercions de nous transmettre votre dossier complet de candidature en ligne.\n\nDes renseignements complémentaires peuvent être obtenus auprès de M. Marco Matos, Adjoint à la Direction des soins, au 026 662 81 58.\n\nEn cas de difficultés techniques, nous vous invitons à contacter notre service recrutement au 026 662 81 91.\n\nUn extrait de casier judiciaire ordinaire ainsi qu’un extrait spécial vierges de moins de 3 mois seront exigés avant la signature du contrat.",
+      "descriptionByLocale": {
+        "it": "Grazie ai suoi 800 collaboratori, il Broye Intercantonal Hospital (HIB) fornisce cure acute e riabilitazione. La sua ambizione è di essere un'istituzione sanitaria dinamica, innovativa e orientata all'eccellenza a beneficio della popolazione del cortile. L'HIB offre l'opportunità di scoprire l'ambiente ospedaliero e partecipare al funzionamento quotidiano di un servizio di assistenza, all'interno di un team esperto. In questo contesto, l'HIB sta cercando di:\n\n100% Infermiera di stage (CDD 6 mesi)\n\nLa tua missione\n\nPotrai beneficiare di supporto strutturato che consente di scoprire gradualmente le attività di un servizio ospedaliero e sviluppare nuove competenze.\n\nAvrete l'opportunità di:\n\n• Partecipare alla logistica e all'organizzazione quotidiana del servizio (gestione delle attrezzature, distribuzione dei pasti, stoccaggio e manutenzione delle attrezzature).\n\n• Per aiutare a mantenere un ambiente pulito, piacevole e sicuro per i pazienti.\n\n• Partecipa alla ricezione e al comfort dei pazienti, prestando attenzione alle loro esigenze.\n\n• Collabora con i professionisti del team di assistenza e scopri il funzionamento di un servizio ospedaliero.\n\n• Accompagnate gradualmente i pazienti in determinate attività della vita quotidiana.\n\n• Partecipare, in una seconda fase, in una certa igiene e comfort care, secondo le competenze acquisite e convalidate, sotto la supervisione del team sanitario.\n\nServizi previsti: Medicina, Chirurgia e/o Centro di Trattamento e Riabilitazione (CTR) presso i siti Payerne e Estavayer-le-Lac.\n\nI vostri beni\n\n• Vuoi scoprire il campo della salute e ottenere una prima esperienza professionale in ospedale.\n\n• Siete motivati a investire nelle varie attività di un servizio, inclusi i compiti logistici e organizzativi.\n\n• Apprezzi il contatto umano e mostra interesse per accompagnare le persone.\n\n• Mostra rispetto, empatia, discrezione e senso di responsabilità.\n\n• Ti piace lavorare come squadra, sono organizzati e aperti a consigli per il progresso.\n\nVi offriamo\n\n• Immergersi nell'ambiente ospedaliero e la scoperta di professioni sanitarie.\n\n• Un programma di integrazione strutturato con il supporto di professionisti esperti.\n\n• Una graduale acquisizione di competenze, a seconda delle attività affidate e delle validazioni svolte.\n\n• Un'esperienza arricchente per chiarire il vostro progetto professionale.\n\nInizio: immediatamente o da concordare.\n\nGrazie per averci inviato il pacchetto completo di applicazione online.\n\nUlteriori informazioni possono essere ottenute dal Sig. Marco Matos, Assistente alla Direzione della Cura, allo 026 662 81 58.\n\nIn caso di difficoltà tecniche, vi invitiamo a contattare il nostro reparto di reclutamento allo 026 662 81 91.\n\nUn estratto di record penale ordinario e un estratto speciale vuoto di meno di 3 mesi saranno richiesti prima della firma del contratto.",
+        "en": "Thanks to its 800 collaborators, the Broye Intercantonal Hospital (HIB) provides acute care and rehabilitation. Its ambition is to be a dynamic, innovative and excellence-oriented health institution for the benefit of the broyard population. The HIB offers the opportunity to discover the hospital environment and participate in the day-to-day operation of a care service, within an experienced team. In this context, the HIB is seeking to:\n\n100% Internship Nurse (CDD 6 months)\n\nYour Mission\n\nYou will benefit from structured support allowing you to gradually discover the activities of a hospital service and develop new skills.\n\nYou will have the opportunity to:\n\n• Participate in the logistics and daily organization of the service (management of equipment, distribution of meals, storage and maintenance of equipment).\n\n• To help maintain a clean, pleasant and secure environment for patients.\n\n• Participate in the reception and comfort of patients, paying attention to their needs.\n\n• Collaborate with the professionals of the care team and discover the operation of a hospital service.\n\n• Gradually accompany patients in certain activities of daily life.\n\n• Participate, in a second stage, in certain hygiene and comfort care, according to the skills acquired and validated, under the supervision of the healthcare team.\n\nServices envisaged: Medicine, surgery and/or Treatment and Rehabilitation Centre (CTR) at Payerne and Estavayer-le-Lac sites.\n\nYour assets\n\n• You want to discover the field of health and gain a first professional experience in hospital.\n\n• You are motivated to invest in the various activities of a service, including logistical and organisational tasks.\n\n• You appreciate human contact and show interest in accompanying people.\n\n• You show respect, empathy, discretion and a sense of responsibility.\n\n• You like to work as a team, are organized and open to advice for progress.\n\nWe offer you\n\n• Immersion in the hospital environment and the discovery of health professions.\n\n• A structured integration programme with support from experienced professionals.\n\n• A gradual acquisition of skills, depending on the activities entrusted and the validations carried out.\n\n• An enriching experience to clarify your professional project.\n\nStart: immediately or to be agreed.\n\nThank you for sending us your complete application package online.\n\nFurther information can be obtained from Mr. Marco Matos, Assistant to the Directorate of Care, at 026 662 81 58.\n\nIn case of technical difficulties, we invite you to contact our recruitment department at 026 662 81 91.\n\nAn ordinary criminal record extract and a blank special extract of less than 3 months will be required before the contract is signed.",
+        "de": "Dank seiner 800 Mitarbeiter bietet das Broye Intercantonal Hospital (HIB) akute Pflege und Rehabilitation. Sein Ziel ist es, eine dynamische, innovative und exzellenzorientierte Gesundheitseinrichtung zum Wohle der Bevölkerung zu sein. Das HIB bietet die Möglichkeit, das Krankenhausumfeld zu entdecken und in einem erfahrenen Team am täglichen Betrieb eines Pflegedienstes teilzunehmen. In diesem Zusammenhang will das HIB:\n\n100% Praktikum Krankenschwester (CDD 6 Monate)\n\nDeine Mission\n\nSie profitieren von einer strukturierten Unterstützung, die es Ihnen ermöglicht, nach und nach die Aktivitäten eines Krankenhausdienstes zu entdecken und neue Fähigkeiten zu entwickeln.\n\nSie haben die Möglichkeit:\n\n• Beteiligen Sie sich an der Logistik und der täglichen Organisation des Service (Verwaltung der Ausrüstung, Verteilung der Mahlzeiten, Lagerung und Wartung der Ausrüstung).\n\n• Um eine saubere, angenehme und sichere Umgebung für Patienten zu erhalten.\n\n• Nehmen Sie an der Aufnahme und dem Komfort der Patienten teil und achten Sie auf ihre Bedürfnisse.\n\n• Arbeiten Sie mit den Fachleuten des Pflegeteams zusammen und entdecken Sie den Betrieb eines Krankenhausdienstes.\n\n• Nach und nach begleiten Patienten in bestimmten Aktivitäten des täglichen Lebens.\n\n• Nehmen Sie in einer zweiten Phase an einer bestimmten Hygiene- und Komfortpflege gemäß den erworbenen und validierten Fähigkeiten unter der Aufsicht des Gesundheitsteams teil.\n\nGeplante Dienstleistungen: Zentrum für Medizin, Chirurgie und/oder Behandlung und Rehabilitation (CTR) an den Standorten Payerne und Estavayer-le-Lac.\n\nIhre Vermögenswerte\n\n• Sie möchten den Gesundheitsbereich entdecken und erste Berufserfahrung im Krankenhaus sammeln.\n\n• Sie sind motiviert, in die verschiedenen Aktivitäten einer Dienstleistung zu investieren, einschließlich logistischer und organisatorischer Aufgaben.\n\n• Sie schätzen den menschlichen Kontakt und zeigen Interesse an der Begleitung von Menschen.\n\n• Sie zeigen Respekt, Empathie, Diskretion und Verantwortungsbewusstsein.\n\n• Sie arbeiten gerne als Team, sind organisiert und offen für Ratschläge für den Fortschritt.\n\nWir bieten Ihnen\n\n• Eintauchen in die Krankenhausumgebung und die Entdeckung von Gesundheitsberufen.\n\n• Ein strukturiertes Integrationsprogramm mit Unterstützung von erfahrenen Fachleuten.\n\n• Ein schrittweiser Erwerb von Fähigkeiten in Abhängigkeit von den übertragenen Tätigkeiten und den durchgeführten Validierungen.\n\n• Eine bereichernde Erfahrung, um Ihr professionelles Projekt zu klären.\n\nStart: sofort oder noch zu vereinbaren.\n\nVielen Dank, dass Sie uns Ihr komplettes Bewerbungspaket online zusenden.\n\nWeitere Informationen erhalten Sie bei Herrn Marco Matos, Assistent der Direktion für Pflege, unter 026 662 81 58.\n\nBei technischen Schwierigkeiten laden wir Sie ein, sich an unsere Rekrutierungsabteilung unter 026 662 81 91 zu wenden.\n\nEin gewöhnlicher Strafregisterauszug und ein leerer Spezialauszug von weniger als 3 Monaten sind erforderlich, bevor der Vertrag unterzeichnet wird.",
+        "fr": "Grâce à ses 800 collaboratrices et collaborateurs, l’Hôpital intercantonal de la Broye (HIB) assure une mission de soins aigus et de réadaptation. Son ambition est d’être une institution de santé dynamique, novatrice et visant l’excellence au profit de la population broyarde. Le HIB offre l’opportunité de découvrir le milieu hospitalier et de participer au fonctionnement quotidien d’un service de soins, au sein d’une équipe expérimentée. Dans ce cadre, le HIB recherche un·e :\nAide-infirmier·ère stagiaire à 100 % (CDD de 6 mois)\nVotre mission\nVous bénéficierez d'un accompagnement structuré vous permettant de découvrir progressivement les activités d'un service hospitalier et de développer de nouvelles compétences.\n\nVous aurez notamment l'occasion de :\n\n• Participer aux activités logistiques et à l'organisation quotidienne du service (gestion du matériel, distribution des repas, rangement et entretien des équipements).\n\n• Contribuer au maintien d'un environnement propre, agréable et sécurisé pour les patient·e·s.\n\n• Participer à l'accueil et au confort des patient·e·s, en étant attentif·ve à leurs besoins.\n\n• Collaborer avec les professionnel·le·s de l'équipe soignante et découvrir le fonctionnement d'un service hospitalier.\n\n• Accompagner progressivement les patient·e·s dans certaines activités de la vie quotidienne.\n\n• Participer, dans un second temps, à certains soins d'hygiène et de confort, selon les compétences acquises et validées, sous la supervision de l'équipe soignante.\n\nServices envisagés : médecine, chirurgie et/ou Centre de traitement et de réadaptation (CTR), sur les sites de Payerne et d'Estavayer-le-Lac.\nVos atouts\n\n• Vous souhaitez découvrir le domaine de la santé et acquérir une première expérience professionnelle en milieu hospitalier.\n\n• Vous êtes motivé·e à vous investir dans les différentes activités d'un service, y compris les tâches logistiques et organisationnelles.\n\n• Vous appréciez le contact humain et manifestez de l'intérêt pour l'accompagnement des personnes.\n\n• Vous faites preuve de respect, d'empathie, de discrétion et de sens des responsabilités.\n\n• Vous aimez travailler en équipe, êtes organisé·e et ouvert·e aux conseils pour progresser.\n\nNous vous offrons\n\n• Une immersion dans le milieu hospitalier et la découverte des métiers de la santé.\n\n• Un programme d'intégration structuré avec un accompagnement par des professionnel·le·s expérimenté·e·s.\n\n• Une acquisition progressive de compétences, selon les activités confiées et les validations réalisées.\n\n• Une expérience enrichissante permettant de préciser votre projet professionnel.\n\nEntrée en fonction : de suite ou à convenir.\n\nNous vous remercions de nous transmettre votre dossier complet de candidature en ligne.\n\nDes renseignements complémentaires peuvent être obtenus auprès de M. Marco Matos, Adjoint à la Direction des soins, au 026 662 81 58.\n\nEn cas de difficultés techniques, nous vous invitons à contacter notre service recrutement au 026 662 81 91.\n\nUn extrait de casier judiciaire ordinaire ainsi qu’un extrait spécial vierges de moins de 3 mois seront exigés avant la signature du contrat."
+      },
+      "needsRetranslation": false,
+      "location": "Estavayer-le-Lac",
+      "canton": "FR",
+      "url": "https://emploi.hopital-broye.ch/fr/nos-offres/cuisinier.ere-en-dietetique-a-80-204",
+      "source": "HIB Dedicated Parser (VD emploi platform)",
+      "sourceLang": "fr",
+      "crawledAt": "2027-01-01T21:45:20.774Z",
+      "addressLocality": "Estavayer-le-Lac",
+      "addressRegion": "FR",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1470",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "intern",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://emploi.hopital-broye.ch/fr/nos-offres/cuisinier.ere-en-dietetique-a-80-204",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "aide-infirmier-ere-stagiaire-a-100-cdd-de-6-mois-hib-broye-estavayer-le-lac"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "aide-infirmier-ere-stagiaire-a-100-cdd-de-6-mois-hib-broye-estavayer-le-lac"
+        ],
+        "en": [
+          "aide-infirmier-ere-stagiaire-a-100-cdd-de-6-mois-hib-broye-estavayer-le-lac"
+        ],
+        "de": [
+          "aide-infirmier-ere-stagiaire-a-100-cdd-de-6-mois-hib-broye-estavayer-le-lac"
+        ]
+      },
+      "firstSeenAt": "2026-11-14T09:14:40.676Z",
+      "salaryMin": 34500,
+      "salaryMax": 54000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 34500,
+          "maxValue": 54000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Estavayer-le-Lac",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-12T21:45:20.774Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "hib-broye-18f96048ba0c",
+      "slug": "apprentice-e-cooker-100-hopital-intercantonal-de-la-broye-hib-estavayer-le-lac",
+      "slugByLocale": {
+        "it": "apprentice-e-cooker-100-hopital-intercantonal-de-la-broye-hib-estavayer-le-lac",
+        "en": "apprentice-e-cooker-100-hopital-intercantonal-de-la-broye-hib-estavayer-le-lac",
+        "de": "auszubildender-e-kocher-100-hopital-intercantonal-de-la-broye-hib-estavayer-le-lac",
+        "fr": "apprenti-e-cuisinier-ere-a-100-hib-broye-estavayer-le-lac"
+      },
+      "company": "Hôpital Intercantonal de la Broye (HIB)",
+      "companyKey": "hib-broye",
+      "companyDomain": "hopital-broye.ch",
+      "title": "Apprenti-e cuisinier-ère à 100%",
+      "titleByLocale": {
+        "it": "Apprentice-e-cooker 100%",
+        "en": "Apprentice-e-cooker 100%",
+        "de": "Auszubildender-e-Kocher 100%",
+        "fr": "Apprenti-e cuisinier-ère à 100%"
+      },
+      "description": "Grâce à ses 800 collaboratrices et collaborateurs, l'Hôpital Intercantonal de la Broye (HIB) assure une mission de soins aigus et de réadaptation. Son ambition est d'être une institution de santé dynamique, novatrice et visant l'excellence au profit de la population broyarde. Pour relever les nombreux défis qui l'attendent, l'HIB est à la recherche d'un-e :\n\nApprenti-e cuisinier-ère à 100%\n\nVotre mission\n\n• Élaborer des plats pour les patients et le personnel hospitalier\n\n• Appliquer différentes méthodes de cuisson et de dressage\n\n• Travailler en équipe sous la supervision de chefs expérimentés\n\n• Participer à la gestion des stocks et des commandes\n\n• Respecter strictement les normes d’hygiène et de sécurité\n\nVos atouts\n\nVous avez achevé votre scolarité obligatoire et vous avez effectué des stages dans le domaine culinaire. Vous possédez des connaissances de base des outils informatiques usuels. Doté.e d'une personnalité dynamique positive et organisée, vous savez gérer les priorités et travailler en équipe.\n Entrée en fonction : 1er août 2027\n\nNous vous remercions de nous transmettre votre dossier complet de candidature en postulant en ligne.\n\nAfin de nous permettre d’examiner votre candidature dans les meilleures conditions, nous vous remercions de nous transmettre un dossier complet comprenant une lettre de motivation, un CV, ainsi que les copies de vos diplômes et certificats de travail. Les candidatures incomplètes pourront ne pas être prises en considération dans le processus de sélection.\n\nPour toutes questions complémentaires au sujet de ce poste, veuillez prendre contact avec M. David Barbillon, chef de cuisine, au 026 664 70 05.\n\nEn cas de difficultés techniques, nous vous invitons à contacter notre service recrutement au 026 662 81 91.\n\nUn extrait de casier judiciaire ordinaire ainsi qu'un extrait spécial vierges de moins de 3 mois seront exigés avant la signature du contrat.",
+      "descriptionByLocale": {
+        "it": "Grazie ai suoi 800 collaboratori, il Broye Intercantonal Hospital (HIB) fornisce una missione di cura e riabilitazione acuta. La sua ambizione è di essere un'istituzione sanitaria dinamica, innovativa e orientata all'eccellenza a beneficio della popolazione di Broyard. Per rispondere alle molte sfide che ci attendono, HIB sta cercando:\n\nApprentice-e-cooker 100%\n\nLa tua missione\n\n• Sviluppare piatti per pazienti e personale ospedaliero\n\n• Applicare diversi metodi di cottura e condimento\n\n• Lavorare come squadra sotto la supervisione di leader esperti\n\n• Partecipazione alla gestione dell'inventario e dell'ordine\n\n• Rigorosamente rispettare gli standard di igiene e sicurezza\n\nI vostri beni\n\nHai completato la tua istruzione obbligatoria e hai completato i corsi nel campo culinario. Hai la conoscenza di base dei soliti strumenti informatici. Con una personalità dinamica positiva e organizzata, è possibile gestire le priorità e lavorare come team.\nIngresso in ufficio: 1 agosto 2027\n\nGrazie per averci inviato il tuo modulo di domanda completo applicando online.\n\nAl fine di consentire di rivedere la vostra domanda nelle migliori condizioni possibili, vorremmo ringraziarvi per l'invio di un file completo tra cui una lettera di copertura, un CV e copie dei vostri diplomi e certificati. Le applicazioni incomplete non possono essere considerate nel processo di selezione.\n\nPer ulteriori domande in merito a questa posizione, si prega di contattare il signor David Barbillon, chef, allo 026 664 70 05.\n\nIn caso di difficoltà tecniche, vi invitiamo a contattare il nostro reparto di reclutamento allo 026 662 81 91.\n\nSarà richiesto un estratto normale di record penale e un estratto speciale vuoto di meno di 3 mesi prima della firma del contratto.",
+        "en": "Thanks to its 800 collaborators, the Broye Intercantonal Hospital (HIB) provides a mission of acute care and rehabilitation. His ambition is to be a dynamic, innovative and excellence-oriented health institution for the benefit of the Broyard population. To meet the many challenges ahead, HIB is looking for:\n\nApprentice-e-cooker 100%\n\nYour Mission\n\n• Develop dishes for patients and hospital staff\n\n• Apply different cooking and dressing methods\n\n• Working as a team under the supervision of experienced leaders\n\n• Participate in inventory and order management\n\n• Strictly comply with hygiene and safety standards\n\nYour assets\n\nYou have completed your compulsory education and have completed courses in the culinary field. You have basic knowledge of the usual computer tools. With a positive and organized dynamic personality, you can manage priorities and work as a team.\nEntry into office: 1 August 2027\n\nThank you for sending us your complete application form by applying online.\n\nIn order to allow us to review your application in the best possible conditions, we would like to thank you for sending us a complete file including a cover letter, a CV, and copies of your diplomas and certificates. Incomplete applications may not be considered in the selection process.\n\nFor further questions regarding this position, please contact Mr. David Barbillon, chef, at 026 664 70 05.\n\nIn case of technical difficulties, we invite you to contact our recruitment department at 026 662 81 91.\n\nAn ordinary criminal record extract and a blank special extract of less than 3 months will be required prior to signing the contract.",
+        "de": "Dank seiner 800 Mitarbeiter bietet das Broye Intercantonal Hospital (HIB) eine Mission der akuten Pflege und Rehabilitation. Sein Ziel ist es, eine dynamische, innovative und exzellente Gesundheitseinrichtung zum Wohle der Broyard-Bevölkerung zu sein. Um die vielen Herausforderungen zu meistern, die vor uns liegen, sucht HIB nach:\n\nAuszubildender-e-Kocher 100%\n\nDeine Mission\n\n• Gerichte für Patienten und Krankenhauspersonal entwickeln\n\n• Wenden Sie verschiedene Koch- und Dressing-Methoden an\n\n• Arbeiten als Team unter der Aufsicht erfahrener Führungskräfte\n\n• Teilnahme am Inventar- und Auftragsmanagement\n\n• strikte Einhaltung der Hygiene- und Sicherheitsstandards\n\nIhr Vermögen\n\nSie haben Ihre Pflichtausbildung abgeschlossen und Kurse im kulinarischen Bereich absolviert. Sie haben Grundkenntnisse der üblichen Computer-Tools. Mit einer positiven und organisierten dynamischen Persönlichkeit können Sie Prioritäten verwalten und als Team arbeiten.\nAmtsantritt: 1. August 2027\n\nVielen Dank, dass Sie uns Ihr vollständiges Antragsformular per Online-Bewerbung zusenden.\n\nDamit wir Ihre Bewerbung unter den bestmöglichen Bedingungen überprüfen können, möchten wir uns bei Ihnen bedanken, dass Sie uns eine vollständige Datei mit Anschreiben, Lebenslauf und Kopien Ihrer Diplome und Zeugnisse zugesandt haben. Unvollständige Bewerbungen können im Auswahlverfahren nicht berücksichtigt werden.\n\nFür weitere Fragen zu dieser Position wenden Sie sich bitte an Herrn David Barbillon, Koch, unter 026 664 70 05.\n\nBei technischen Schwierigkeiten laden wir Sie ein, sich an unsere Rekrutierungsabteilung unter 026 662 81 91 zu wenden.\n\nEin gewöhnlicher Strafregisterauszug und ein Blanko-Spezialauszug von weniger als 3 Monaten sind vor Vertragsunterzeichnung erforderlich.",
+        "fr": "Grâce à ses 800 collaboratrices et collaborateurs, l'Hôpital Intercantonal de la Broye (HIB) assure une mission de soins aigus et de réadaptation. Son ambition est d'être une institution de santé dynamique, novatrice et visant l'excellence au profit de la population broyarde. Pour relever les nombreux défis qui l'attendent, l'HIB est à la recherche d'un-e :\nApprenti-e cuisinier-ère à 100%\nVotre mission\n\n• Élaborer des plats pour les patients et le personnel hospitalier\n\n• Appliquer différentes méthodes de cuisson et de dressage\n\n• Travailler en équipe sous la supervision de chefs expérimentés\n\n• Participer à la gestion des stocks et des commandes\n\n• Respecter strictement les normes d’hygiène et de sécurité\n\nVos atouts\nVous avez achevé votre scolarité obligatoire et vous avez effectué des stages dans le domaine culinaire. Vous possédez des connaissances de base des outils informatiques usuels. Doté.e d'une personnalité dynamique positive et organisée, vous savez gérer les priorités et travailler en équipe.\nEntrée en fonction : 1er août 2027\n\nNous vous remercions de nous transmettre votre dossier complet de candidature en postulant en ligne.\n\nAfin de nous permettre d’examiner votre candidature dans les meilleures conditions, nous vous remercions de nous transmettre un dossier complet comprenant une lettre de motivation, un CV, ainsi que les copies de vos diplômes et certificats de travail. Les candidatures incomplètes pourront ne pas être prises en considération dans le processus de sélection.\n\nPour toutes questions complémentaires au sujet de ce poste, veuillez prendre contact avec M. David Barbillon, chef de cuisine, au 026 664 70 05.\n\nEn cas de difficultés techniques, nous vous invitons à contacter notre service recrutement au 026 662 81 91.\n\nUn extrait de casier judiciaire ordinaire ainsi qu'un extrait spécial vierges de moins de 3 mois seront exigés avant la signature du contrat."
+      },
+      "needsRetranslation": false,
+      "location": "Estavayer-le-Lac",
+      "canton": "FR",
+      "url": "https://emploi.hopital-broye.ch/fr/nos-offres/assistant.e-en-pharmacie-cdd-a-lheure-208",
+      "source": "HIB Dedicated Parser (VD emploi platform)",
+      "sourceLang": "fr",
+      "crawledAt": "2027-01-01T21:45:20.774Z",
+      "addressLocality": "Estavayer-le-Lac",
+      "addressRegion": "FR",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1470",
+      "category": "Tecnica",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "intern",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://emploi.hopital-broye.ch/fr/nos-offres/assistant.e-en-pharmacie-cdd-a-lheure-208",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "apprenti-e-cuisinier-ere-a-100-hib-broye-estavayer-le-lac"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "apprenti-e-cuisinier-ere-a-100-hib-broye-estavayer-le-lac"
+        ],
+        "en": [
+          "apprenti-e-cuisinier-ere-a-100-hib-broye-estavayer-le-lac"
+        ],
+        "de": [
+          "apprenti-e-cuisinier-ere-a-100-hib-broye-estavayer-le-lac"
+        ]
+      },
+      "firstSeenAt": "2026-11-24T21:15:48.111Z",
+      "salaryMin": 12200,
+      "salaryMax": 18600,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 12200,
+          "maxValue": 18600,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Estavayer-le-Lac",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-22T21:45:20.774Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -536,7 +452,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/aide-de-cuisine-a-80-217",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:21:41.554Z",
+      "crawledAt": "2027-01-01T21:45:20.773Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -582,7 +498,198 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:21:41.554Z",
+      "validThrough": "2027-03-18T21:45:20.773Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "hib-broye-bf6c11e9269f",
+      "slug": "40-dipendente-amministrativo-hopital-intercantonal-de-la-broye-hib-maison-medicalisee-de-moudon",
+      "slugByLocale": {
+        "it": "40-dipendente-amministrativo-hopital-intercantonal-de-la-broye-hib-maison-medicalisee-de-moudon",
+        "en": "40-administrative-employee-hopital-intercantonal-de-la-broye-hib-maison-medicalisee-de-moudon",
+        "de": "40-verwaltungsangestellte-hopital-intercantonal-de-la-broye-hib-maison-medicalisee-de-moudon",
+        "fr": "employe-e-d-administration-a-40-hib-broye-maison-medicalisee-de-moudon"
+      },
+      "company": "Hôpital Intercantonal de la Broye (HIB)",
+      "companyKey": "hib-broye",
+      "companyDomain": "hopital-broye.ch",
+      "title": "Employé-e d'administration à 40%",
+      "titleByLocale": {
+        "it": "40% dipendente amministrativo",
+        "en": "40% administrative employee",
+        "de": "40 % Verwaltungsangestellte",
+        "fr": "Employé-e d'administration à 40%"
+      },
+      "description": "Grâce à ses 800 collaboratrices et collaborateurs, l’Hôpital intercantonal de la Broye (HIB) assure une mission de soins aigus et de réadaptation. Son ambition est d’être une institution de santé dynamique, novatrice et visant l’excellence au profit de la population broyarde. Pour relever les nombreux défis qui l’attendent, l’HIB est à la recherche pour la polyclinique de Moudon d’un·e :\n\nEmployé-e d'administration à 40%\n\nVotre mission\n\nAssurer l’accueil physique des patients de la Policlinique de Moudon, les renseigner et les orienter vers les interlocuteurs ou les consultations appropriés. Apporter un soutien administratif aux assistantes médicales dans la gestion quotidienne des activités de la Policlinique, afin de garantir un accueil de qualité, une prise en charge fluide des patients et le bon fonctionnement de la réception et des consultations.\n\nVos activités\n\n• Accueillir les patients de façon professionnelle\n\n• Vérifier les informations personnelles des patients et mettre à jour le dossier patient\n\n• Annoncer l’arrivée des patients au médecin via UG\n\n• Orienter les patients vers la zone d’attente appropriée\n\n• Contrôler la facturation des médecins de Moudon\n\n• Contrôler les cas Opale de Moudon\n\n• Numérisation des dossiers/documents médicaux\n\n• Imprimer les étiquettes pour le laboratoire\n\n• Trier et distribuer le courrier postal\n\n• Commander le matériel e bureau\n\n• Participer à l’inventaire\n\nVos atouts\n\n• Vous êtes titulaire d'un CFC d'employé·e de commerce ou titre jugé équivalent, ou une formation de secrétaire médicale\n\n• Expérience préalable souhaitée au sein d’une réception/admission d’un établissement hospitalier ou d’une consultation médicale\n\n• Vous maîtrisez les outils informatiques usuels (Outlook, Word, Excel). La connaissance de logiciels médicaux tels qu'Opale, Soarian et , Ultragenda constitue un atout.\n\n• Sens de l'organisation, autonomie et capacité à gérer les priorités.\n\n• Aptitude à gérer les situations délicates ou les périodes de forte activité avec calme, patience et efficacité.\n\n• Esprit d'équipe et capacité à collaborer avec les équipes médico-soignantes.\n\n• Respect strict de la confidentialité, du secret professionnel et des règles relatives à la protection des données des patients.\n\nEntrée en fonction : 01.01.2027 ou à convenir\n\nNous vous remercions de nous transmettre votre dossier de candidature complet en postulant en ligne.\n\nAfin de nous permettre d’examiner votre candidature dans les meilleures conditions, nous vous remercions de nous transmettre un dossier complet comprenant une lettre de motivation, un CV, ainsi que les copies de vos diplômes et certificats de travail.Les candidatures incomplètes pourront ne pas être prises en considération dans le processus de sélection.\n\nPour toutes questions complémentaires au sujet de ce poste, veuillez prendre contact avec Mme Nathalie Erismann, au 026 662 85 52.\n\nEn cas de difficultés techniques, nous vous invitons à contacter notre service de recrutement au 026 662 81 91.\n\nUn extrait de casier judiciaire ordinaire ainsi qu’un extrait spécial vierges de moins de 3 mois seront exigés avant la signature du contrat.",
+      "descriptionByLocale": {
+        "it": "Grazie ai suoi 800 collaboratori, il Broye Intercantonal Hospital (HIB) fornisce cure acute e riabilitazione. La sua ambizione è di essere un'istituzione sanitaria dinamica, innovativa e orientata all'eccellenza a beneficio della popolazione del cortile. Al fine di rispondere alle molte sfide future, l'HIB sta cercando il Policlinico di Moudon d'un·e:\n\n40% dipendente amministrativo\n\nLa tua missione\n\nAssicurare la ricezione fisica dei pazienti al Moudon Policlinic, informarli e indirizzarli a contatti o consultazioni appropriate. Fornire supporto amministrativo agli assistenti medici nella gestione quotidiana delle attività del Policlinic, al fine di garantire la qualità della ricezione, la cura dei pazienti fluidi e il corretto funzionamento della ricezione e delle consultazioni.\n\nLe tue attività\n\n• pazienti professionalmente accoglienti\n\n• Controllare le informazioni personali del paziente e aggiornare il record del paziente\n\n• Annunciare l'arrivo del paziente al medico via UG\n\n• Pazienti diretti all'area di attesa appropriata\n\n• Controllare la fatturazione dei medici in Moudon\n\n• Control Opale de Moudon\n\n• Scansione di documenti/documenti medici\n\n• Etichette di stampa per il laboratorio\n\n• Ordinare e distribuire la posta\n\n• Ordinare attrezzature per ufficio\n\n• Partecipazione all'inventario\n\nI vostri beni\n\n• Hai un CFC o un equivalente di un commerciante, o un'addestramento di una segretaria medica\n\n• Esperienza prioritaria nella ricezione/ammissione di un ospedale o di una consultazione medica\n\n• Si padroneggiano i soliti strumenti informatici (Outlook, Word, Excel). La conoscenza del software medico come Opale, Soarian e Ultragenda è un bene.\n\n• Senso organizzativo, autonomia e capacità di gestire le priorità.\n\n• Capacità di gestire situazioni sensibili o periodi di alta attività con calma, pazienza ed efficienza.\n\n• Spirito di squadra e capacità di collaborare con team medici.\n\n• Rigoroso rispetto della riservatezza, segreto professionale e regole sulla protezione dei dati dei pazienti.\n\nEntrata in ufficio: 01.01.2027 o da concordare\n\nGrazie per averci inviato il tuo modulo di domanda completo applicando online.\n\nAl fine di consentire di rivedere la vostra domanda nelle migliori condizioni possibili, vorremmo ringraziarvi per l'invio di un file completo contenente una lettera di copertura, un CV e copie dei vostri diplomi e certificati di lavoro. Le applicazioni incomplete non possono essere considerate nel processo di selezione.\n\nPer ulteriori domande su questa posizione, si prega di contattare la signora Nathalie Erismann allo 026 662 85 52.\n\nIn caso di difficoltà tecniche, contattare il nostro reparto di reclutamento allo 026 662 81 91.\n\nUn estratto di record penale ordinario e un estratto speciale vuoto di meno di 3 mesi saranno richiesti prima della firma del contratto.",
+        "en": "Thanks to its 800 collaborators, the Broye Intercantonal Hospital (HIB) provides acute care and rehabilitation. Its ambition is to be a dynamic, innovative and excellence-oriented health institution for the benefit of the broyard population. In order to meet the many challenges ahead, the HIB is looking for the Polyclinic of Moudon d'un·e:\n\n40% administrative employee\n\nYour Mission\n\nEnsure the physical reception of patients at the Moudon Policlinic, inform them and direct them to appropriate contacts or consultations. To provide administrative support to medical assistants in the day-to-day management of the activities of the Policlinic, in order to ensure quality reception, fluid patient care and the proper functioning of reception and consultations.\n\nYour activities\n\n• Professionally welcoming patients\n\n• Check patient's personal information and update patient record\n\n• Announce patient arrival to doctor via UG\n\n• Direct patients to the appropriate waiting area\n\n• Control the billing of doctors in Moudon\n\n• Control Opale de Moudon cases\n\n• Scanning of medical records/documents\n\n• Print labels for the laboratory\n\n• Sort and distribute mail\n\n• Order office equipment\n\n• Participate in the inventory\n\nYour assets\n\n• You hold a tradesman's CFC or equivalent, or a medical secretary's training\n\n• Prior experience in reception/admission of a hospital or medical consultation\n\n• You master the usual computer tools (Outlook, Word, Excel). Knowledge of medical software such as Opale, Soarian and Ultragenda is an asset.\n\n• Organizational sense, autonomy and ability to manage priorities.\n\n• Ability to manage sensitive situations or periods of high activity with calm, patience and efficiency.\n\n• Team spirit and ability to collaborate with medical teams.\n\n• Strict compliance with confidentiality, professional secrecy and rules on patient data protection.\n\nEntry into office: 01.01.2027 or to be agreed\n\nThank you for sending us your complete application form by applying online.\n\nIn order to allow us to review your application in the best possible conditions, we would like to thank you for sending us a complete file containing a cover letter, a CV, and copies of your diplomas and certificates of employment. Incomplete applications may not be considered in the selection process.\n\nFor further questions on this position, please contact Ms. Nathalie Erismann at 026 662 85 52.\n\nIn case of technical difficulties, please contact our recruitment department at 026 662 81 91.\n\nAn ordinary criminal record extract and a blank special extract of less than 3 months will be required before the contract is signed.",
+        "de": "Dank seiner 800 Mitarbeiter bietet das Broye Intercantonal Hospital (HIB) akute Pflege und Rehabilitation. Sein Ziel ist es, eine dynamische, innovative und exzellenzorientierte Gesundheitseinrichtung zum Wohle der Bevölkerung zu sein. Um den vielen Herausforderungen zu begegnen, die vor uns liegen, sucht das HIB die Poliklinik Moudon d'un·e:\n\n40 % Verwaltungsangestellte\n\nDeine Mission\n\nGewährleistung der physischen Aufnahme von Patienten in der Moudon Policlinic, informieren sie und leiten sie zu geeigneten Kontakten oder Konsultationen. Bereitstellung administrativer Unterstützung für medizinische Assistenten bei der täglichen Verwaltung der Aktivitäten der Policlinic, um eine qualitativ hochwertige Aufnahme, flüssige Patientenversorgung und das ordnungsgemäße Funktionieren der Aufnahme und Konsultationen zu gewährleisten.\n\nIhre Aktivitäten\n\n• Patienten professionell willkommen heißen\n\n• Überprüfen Sie die persönlichen Daten des Patienten und aktualisieren Sie die Patientenakte\n\n• Kündigen Sie die Ankunft des Patienten beim Arzt über UG an\n\n• Direkte Patienten in den entsprechenden Wartebereich\n\n• Kontrolle der Abrechnung von Ärzten in Moudon\n\n• Fälle von Opale de Moudon\n\n• Scannen von Krankenakten/Dokumenten\n\n• Drucketiketten für das Labor\n\n• Sortieren und Verteilen von Post\n\n• Auftragsbüroausstattung\n\n• Teilnahme am Inventar\n\nIhre Vermögenswerte\n\n• Sie halten einen Händler CFC oder gleichwertig, oder eine medizinische Sekretär Ausbildung\n\n• Vorkenntnisse in der Aufnahme/Einweisung eines Krankenhauses oder einer ärztlichen Konsultation\n\n• Sie beherrschen die üblichen Computer-Tools (Outlook, Word, Excel). Wissen über medizinische Software wie Opale, Soarian und Ultragenda ist ein Gewinn.\n\n• Organisatorischer Sinn, Autonomie und Fähigkeit, Prioritäten zu verwalten.\n\n• Fähigkeit, sensible Situationen oder Phasen hoher Aktivität mit Ruhe, Geduld und Effizienz zu bewältigen.\n\n• Teamgeist und die Fähigkeit, mit medizinischen Teams zusammenzuarbeiten.\n\n• Strenge Einhaltung der Vertraulichkeit, des Berufsgeheimnisses und der Vorschriften zum Schutz der Patientendaten.\n\nAmtsantritt: 01.01.2027 oder noch zu vereinbaren\n\nVielen Dank, dass Sie uns Ihr vollständiges Antragsformular per Online-Bewerbung zusenden.\n\nDamit wir Ihre Bewerbung unter den bestmöglichen Bedingungen überprüfen können, möchten wir uns bei Ihnen bedanken, dass Sie uns eine vollständige Datei mit einem Anschreiben, einem Lebenslauf und Kopien Ihrer Diplome und Arbeitsbescheinigungen zugesandt haben. Unvollständige Bewerbungen können im Auswahlverfahren nicht berücksichtigt werden.\n\nFür weitere Fragen zu dieser Position wenden Sie sich bitte an Frau Nathalie Erismann unter 026 662 85 52.\n\nBei technischen Schwierigkeiten wenden Sie sich bitte an unsere Rekrutierungsabteilung unter 026 662 81 91.\n\nEin gewöhnlicher Strafregisterauszug und ein leerer Spezialauszug von weniger als 3 Monaten sind erforderlich, bevor der Vertrag unterzeichnet wird.",
+        "fr": "Grâce à ses 800 collaboratrices et collaborateurs, l’Hôpital intercantonal de la Broye (HIB) assure une mission de soins aigus et de réadaptation. Son ambition est d’être une institution de santé dynamique, novatrice et visant l’excellence au profit de la population broyarde. Pour relever les nombreux défis qui l’attendent, l’HIB est à la recherche pour la polyclinique de Moudon d’un·e :\nEmployé-e d'administration à 40%\nVotre mission\nAssurer l’accueil physique des patients de la Policlinique de Moudon, les renseigner et les orienter vers les interlocuteurs ou les consultations appropriés. Apporter un soutien administratif aux assistantes médicales dans la gestion quotidienne des activités de la Policlinique, afin de garantir un accueil de qualité, une prise en charge fluide des patients et le bon fonctionnement de la réception et des consultations.\n\nVos activités\n\n• Accueillir les patients de façon professionnelle\n\n• Vérifier les informations personnelles des patients et mettre à jour le dossier patient\n\n• Annoncer l’arrivée des patients au médecin via UG\n\n• Orienter les patients vers la zone d’attente appropriée\n\n• Contrôler la facturation des médecins de Moudon\n\n• Contrôler les cas Opale de Moudon\n\n• Numérisation des dossiers/documents médicaux\n\n• Imprimer les étiquettes pour le laboratoire\n\n• Trier et distribuer le courrier postal\n\n• Commander le matériel e bureau\n\n• Participer à l’inventaire\n\nVos atouts\n\n• Vous êtes titulaire d'un CFC d'employé·e de commerce ou titre jugé équivalent, ou une formation de secrétaire médicale\n\n• Expérience préalable souhaitée au sein d’une réception/admission d’un établissement hospitalier ou d’une consultation médicale\n\n• Vous maîtrisez les outils informatiques usuels (Outlook, Word, Excel). La connaissance de logiciels médicaux tels qu'Opale, Soarian et , Ultragenda constitue un atout.\n\n• Sens de l'organisation, autonomie et capacité à gérer les priorités.\n\n• Aptitude à gérer les situations délicates ou les périodes de forte activité avec calme, patience et efficacité.\n\n• Esprit d'équipe et capacité à collaborer avec les équipes médico-soignantes.\n\n• Respect strict de la confidentialité, du secret professionnel et des règles relatives à la protection des données des patients.\n\nEntrée en fonction : 01.01.2027 ou à convenir\n\nNous vous remercions de nous transmettre votre dossier de candidature complet en postulant en ligne.\n\nAfin de nous permettre d’examiner votre candidature dans les meilleures conditions, nous vous remercions de nous transmettre un dossier complet comprenant une lettre de motivation, un CV, ainsi que les copies de vos diplômes et certificats de travail.Les candidatures incomplètes pourront ne pas être prises en considération dans le processus de sélection.\n\nPour toutes questions complémentaires au sujet de ce poste, veuillez prendre contact avec Mme Nathalie Erismann, au 026 662 85 52.\n\nEn cas de difficultés techniques, nous vous invitons à contacter notre service de recrutement au 026 662 81 91.\n\nUn extrait de casier judiciaire ordinaire ainsi qu’un extrait spécial vierges de moins de 3 mois seront exigés avant la signature du contrat."
+      },
+      "needsRetranslation": false,
+      "location": "Maison médicalisée de Moudon",
+      "canton": "VD",
+      "url": "https://emploi.hopital-broye.ch/fr/nos-offres/employe-e-dadministration-a-40-211",
+      "source": "HIB Dedicated Parser (VD emploi platform)",
+      "sourceLang": "fr",
+      "crawledAt": "2027-01-01T21:45:20.773Z",
+      "addressLocality": "Maison médicalisée de Moudon",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1530",
+      "category": "Amministrazione",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://emploi.hopital-broye.ch/fr/nos-offres/employe-e-dadministration-a-40-211",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "employe-e-d-administration-a-40-hib-broye-maison-medicalisee-de-moudon"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "employe-e-d-administration-a-40-hib-broye-maison-medicalisee-de-moudon"
+        ],
+        "en": [
+          "employe-e-d-administration-a-40-hib-broye-maison-medicalisee-de-moudon"
+        ],
+        "de": [
+          "employe-e-d-administration-a-40-hib-broye-maison-medicalisee-de-moudon"
+        ]
+      },
+      "firstSeenAt": "2026-11-26T21:24:27.702Z",
+      "salaryMin": 24400,
+      "salaryMax": 36400,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 24400,
+          "maxValue": 36400,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Maison médicalisée de Moudon",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-24T21:45:20.773Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "hib-broye-7e8873cae4e7",
+      "slug": "cuoco-a-in-dietetica-all-80-hopital-intercantonal-de-la-broye-hib-payerne",
+      "slugByLocale": {
+        "it": "cuoco-a-in-dietetica-all-80-hopital-intercantonal-de-la-broye-hib-payerne",
+        "en": "dietetic-cook-80-hopital-intercantonal-de-la-broye-hib-payerne",
+        "de": "koch-kochin-fur-diatetik-mit-80-hopital-intercantonal-de-la-broye-hib-payerne",
+        "fr": "cuisinier-ere-en-dietetique-a-80-hib-broye-payerne"
+      },
+      "company": "Hôpital Intercantonal de la Broye (HIB)",
+      "companyKey": "hib-broye",
+      "companyDomain": "hopital-broye.ch",
+      "title": "Cuisinier-ère en diététique à 80%",
+      "titleByLocale": {
+        "it": "Cuoco/a in dietetica all'80%",
+        "en": "Dietetic Cook (80%)",
+        "de": "Koch/Köchin für Diätetik mit 80%",
+        "fr": "Cuisinier-ère en diététique à 80%"
+      },
+      "description": "Grâce à ses 800 collaborateurs.trices, l'Hôpital Intercantonal de la Broye (HIB) assure une mission de soins aigus et de réadaptation. Son ambition est d'être une institution de santé dynamique, novatrice et visant l'excellence au profit de la population broyarde. Pour relever les nombreux défis qui l'attendent, l'HIB met au concours le poste de :\n\nCuisinier-ère en diététique à 80%\n\nVotre mission\n\n• Participer à la production et la distribution des repas.\n\n• Assurer le respect des régimes et directives diététiques.\n\n• Participer à la gestion informatisée des commandes de repas.\n\n• Veiller à l'application des normes d'hygiène, de qualité et de sécurité au travail.\n\n• Respecter les règles d'hygiène et de sécurité.\n\nVos atouts\n\n• Vous êtes au bénéfice d'un CFC de cuisinier.ère complété d'un CFC en diététique.ou d’un Brevet Fédéral en diététique\n\n• Vous avez des bonnes connaissances du système HACCP et des normes en vigueur.\n\n• Une expérience en milieu hospitalier serait un atout pour ce poste.\n\n• Vous maitrisez les outils informatiques usuels (suite Microsoft Office).\n\n• Doté.e d'une personnalité dynamique, proactive et positive, vous savez gérer les priorités et travailler en équipe.\n\nEntrée en fonction : janvier 2027\n\nNous vous remercions de nous transmettre votre dossier de candidature à jour en postulant en ligne.\n\nDes renseignements peuvent être obtenus auprès de M. Vazelle Jérôme Chef de cuisine, au 026 662 86 13.\n\nEn cas de difficultés techniques, nous vous invitons à contacter notre service recrutement au 026 662 81 91.\n\nUn extrait de casier judiciaire ordinaire ainsi qu’un extrait spécial vierges de moins de 3 mois seront exigés avant la signature du contrat.",
+      "descriptionByLocale": {
+        "it": "Descrizione\nGrazie ai suoi 800 dipendenti, l'Ospedale Intercantonale di La Broye (HIB) svolge una missione di cura acuta e riabilitazione. La sua ambizione è essere un'istituzione sanitaria dinamica e innovativa che mira all'eccellenza a beneficio della popolazione di La Broye. Per affrontare le numerose sfide che ci attendono, l'HIB offre le seguenti posizioni:\n\n80% Chef dietetico\n\nMissioni\n- Partecipa alla produzione e distribuzione dei pasti.\n- Assicurati di rispettare regimi alimentari e linee guida.\n- Partecipa alla gestione computerizzata degli ordini dei pasti.\n- Garantire l'applicazione degli standard di igiene, qualità e sicurezza sul lavoro.\n- Rispetta le norme di igiene e sicurezza.\n\nProfilo ricercato\n- Benefici di un CFC da chef integrato da un CFC in dietetica o da un Certificato Federale in dietetica\n- Hai una buona conoscenza del sistema HACCP e degli standard attuali.\n- L'esperienza in un ambiente ospedaliero sarebbe un vantaggio per questa posizione.\n- Sei competente negli strumenti IT comuni (suite Microsoft Office).\n- Con una personalità dinamica, proattiva e positiva, sai come gestire le priorità e lavorare come parte di un team.\n\nInformazioni aggiuntive\nData di entrata in vigore: gennaio 2027\n\nContatto\nVi ringraziamo per averci inviato il vostro fascicolo di candidatura aggiornato facendo domanda online.\n\nInformazioni possono essere ottenute dal signor Vazelle Jérôme, capo chef, al numero 026 662 86 13.\n\nIn caso di difficoltà tecniche, vi invitiamo a contattare il nostro ufficio reclutamento al numero 026 662 81 91.\n\nPrima della firma del contratto sarà richiesto un estratto dal precedente penale ordinario, nonché un estratto speciale in bianco inferiore a 3 mesi.",
+        "en": "Description\nThanks to its 800 employees, the Intercantonal Hospital of La Broye (HIB) provides acute care and rehabilitation services. Its ambition is to be a dynamic, innovative healthcare institution striving for excellence for the benefit of the Broye population. To meet the many challenges that lie ahead, the HIB is advertising the following position:\n\nDietary Cook at 80%\n\nResponsibilities\n- Participate in the preparation and distribution of meals.\n- Ensuring compliance with dietary plans and guidelines.\n- Participate in the computerised management of meal orders.\n- Ensuring compliance with hygiene, quality and occupational safety standards.\n- Comply with health and safety rules.\n\nDesired profile\n- You hold a Federal Certificate of Proficiency (CFC) in cookery, supplemented by a CFC in dietetics, or a Federal Diploma in dietetics\n- You have a good knowledge of the HACCP system and the standards in force.\n- Experience in a hospital setting would be an advantage for this position.\n- You are proficient in common IT tools (Microsoft Office suite).\n- With a dynamic, proactive and positive personality, you know how to manage priorities and work as part of a team.\n\nAdditional information\nStart date: January 2027\n\nContact\nPlease send us your up-to-date application by applying online.\n\nFurther information can be obtained from Mr Vazelle",
+        "de": "Beschreibung\nDank seiner 800 Mitarbeiter erfüllt das Interkantonale Krankenhaus von La Broye (HIB) die Mission der Akutversorgung und Rehabilitation. Sein Ziel ist es, eine dynamische, innovative Gesundheitseinrichtung zu sein, die auf Exzellenz zum Nutzen der Menschen in La Broye setzt. Um den vielen bevorstehenden Herausforderungen zu begegnen, bietet das HIB folgende Positionen an:\n\n80% Diätetik-Koch\n\nMissionen\n- An der Herstellung und Verteilung von Mahlzeiten teilnehmen.\n- Stellen Sie die Einhaltung von Ernährungsplänen und Richtlinien sicher.\n- An der computergestützten Verwaltung von Essensbestellungen teilnehmen.\n- Sicherstellen Sie die Anwendung von Hygiene-, Qualitäts- und Sicherheitsstandards am Arbeitsplatz.\n- Halten Sie sich an Hygiene- und Sicherheitsvorschriften.\n\nProfil gesucht\n- Sie profitieren von einem Chef's CFC, ergänzt durch ein CFC in Diätetik oder ein Bundeszertifikat in Diätetik\n- Sie verfügen über gute Kenntnisse des HACCP-Systems und der aktuellen Standards.\n- Erfahrung im Krankenhaus wäre für diese Position ein Vorteil.\n- Du bist versiert in gängigen IT-Tools (Microsoft Office Suite).\n- Mit einer dynamischen, proaktiven und positiven Persönlichkeit wissen Sie, wie Sie Prioritäten steuern und als Teil eines Teams arbeiten.\n\nZusätzliche Informationen\nWirksamkeitsdatum: Januar 2027\n\nKontakt\nWir danken Ihnen, dass Sie uns Ihre aktualisierte Bewerbungsakte online zugeschickt haben.\n\nInformationen sind von Herrn Vazelle Jérôme, Küchenchef, unter 026 662 86 13 erhältlich.\n\nIm Falle technischer Schwierigkeiten laden wir Sie ein, unsere Personalabteilung unter 026 662 81 91 zu kontaktieren.\n\nVor Vertragsunterzeichnung ist ein Auszug aus dem gewöhnlichen Strafregister sowie ein spezieller Blankoauszug, der weniger als 3 Monate alt ist, erforderlich.",
+        "fr": "Grâce à ses 800 collaborateurs.trices, l'Hôpital Intercantonal de la Broye (HIB) assure une mission de soins aigus et de réadaptation. Son ambition est d'être une institution de santé dynamique, novatrice et visant l'excellence au profit de la population broyarde. Pour relever les nombreux défis qui l'attendent, l'HIB met au concours le poste de :\nCuisinier-ère en diététique à 80%\nVotre mission\n\n• Participer à la production et la distribution des repas.\n\n• Assurer le respect des régimes et directives diététiques.\n\n• Participer à la gestion informatisée des commandes de repas.\n\n• Veiller à l'application des normes d'hygiène, de qualité et de sécurité au travail.\n\n• Respecter les règles d'hygiène et de sécurité.\n\nVos atouts\n\n• Vous êtes au bénéfice d'un CFC de cuisinier.ère complété d'un CFC en diététique.ou d’un Brevet Fédéral en diététique\n\n• Vous avez des bonnes connaissances du système HACCP et des normes en vigueur.\n\n• Une expérience en milieu hospitalier serait un atout pour ce poste.\n\n• Vous maitrisez les outils informatiques usuels (suite Microsoft Office).\n\n• Doté.e d'une personnalité dynamique, proactive et positive, vous savez gérer les priorités et travailler en équipe.\n\nEntrée en fonction : janvier 2027\n\nNous vous remercions de nous transmettre votre dossier de candidature à jour en postulant en ligne.\n\nDes renseignements peuvent être obtenus auprès de M. Vazelle Jérôme Chef de cuisine, au 026 662 86 13.\n\nEn cas de difficultés techniques, nous vous invitons à contacter notre service recrutement au 026 662 81 91.\n\nUn extrait de casier judiciaire ordinaire ainsi qu’un extrait spécial vierges de moins de 3 mois seront exigés avant la signature du contrat."
+      },
+      "location": "Payerne",
+      "canton": "VD",
+      "url": "https://emploi.hopital-broye.ch/fr/nos-offres/medecin-chef.fe-en-neurologie-de-50-a-100-213",
+      "source": "HIB Dedicated Parser (VD emploi platform)",
+      "sourceLang": "fr",
+      "crawledAt": "2027-01-01T21:45:20.772Z",
+      "addressLocality": "Payerne",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1530",
+      "category": "Tecnica",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://emploi.hopital-broye.ch/fr/nos-offres/medecin-chef.fe-en-neurologie-de-50-a-100-213",
+      "requirements": [],
+      "requirementsByLocale": {
+        "it": [
+          "CFC di cuoco/a completata da una CFC in dietetica o da un Brevetto Federale in dietetica",
+          "Buone conoscenze del sistema HACCP e delle norme in vigore",
+          "Esperienza in ambiente ospedaliero: un vantaggio per questo posto",
+          "Padronanza degli strumenti informatici usuali (suite Microsoft Office)",
+          "Personalità dinamica, proattiva e positiva; capacità di gestire le priorità e di lavorare in squadra",
+          "L'esperienza in un ambiente ospedaliero sarebbe un vantaggio per questa posizione."
+        ],
+        "en": [
+          "CFC as a cook complemented by a CFC in dietetics or a Federal Diploma in dietetics",
+          "Good knowledge of the HACCP system and the standards in force",
+          "Experience in a hospital environment would be an asset for this position",
+          "Mastery of the usual IT tools (Microsoft Office suite)",
+          "Dynamic, proactive and positive personality; able to manage priorities and work in a team",
+          "Experience in a hospital setting would be an advantage for this position."
+        ],
+        "de": [
+          "CFC als Koch/Köchin, ergänzt durch einen CFC in Diätetik oder ein Eidgenössisches Diplom in Diätetik",
+          "Gute Kenntnisse des HACCP-Systems und der geltenden Normen",
+          "Erfahrung im Spitalumfeld wäre für diese Stelle ein Vorteil",
+          "Beherrschung der üblichen IT-Tools (Microsoft Office Suite)",
+          "Dynamische, proaktive und positive Persönlichkeit; Fähigkeit, Prioritäten zu managen und im Team zu arbeiten"
+        ]
+      },
+      "previousSlugs": [
+        "cuisinier-ere-en-dietetique-a-80-hib-broye-payerne"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "cuisinier-ere-en-dietetique-a-80-hib-broye-payerne"
+        ],
+        "en": [
+          "cuisinier-ere-en-dietetique-a-80-hib-broye-payerne"
+        ],
+        "de": [
+          "cuisinier-ere-en-dietetique-a-80-hib-broye-payerne"
+        ]
+      },
+      "firstSeenAt": "2026-12-15T05:36:31.560Z",
+      "salaryMin": 55200,
+      "salaryMax": 80800,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 55200,
+          "maxValue": 80800,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Payerne",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-15T21:45:20.772Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -616,7 +723,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/assistant.e-en-ressources-humaines-a-50-60-214",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:21:41.553Z",
+      "crawledAt": "2027-01-01T21:45:20.772Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -693,114 +800,7 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T10:21:41.553Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "hib-broye-7e8873cae4e7",
-      "slug": "cuoco-a-in-dietetica-all-80-hopital-intercantonal-de-la-broye-hib-payerne",
-      "slugByLocale": {
-        "it": "cuoco-a-in-dietetica-all-80-hopital-intercantonal-de-la-broye-hib-payerne",
-        "en": "dietetic-cook-80-hopital-intercantonal-de-la-broye-hib-payerne",
-        "de": "koch-kochin-fur-diatetik-mit-80-hopital-intercantonal-de-la-broye-hib-payerne",
-        "fr": "cuisinier-ere-en-dietetique-a-80-hib-broye-payerne"
-      },
-      "company": "Hôpital Intercantonal de la Broye (HIB)",
-      "companyKey": "hib-broye",
-      "companyDomain": "hopital-broye.ch",
-      "title": "Cuisinier-ère en diététique à 80%",
-      "titleByLocale": {
-        "it": "Cuoco/a in dietetica all'80%",
-        "en": "Dietetic Cook (80%)",
-        "de": "Koch/Köchin für Diätetik mit 80%",
-        "fr": "Cuisinier-ère en diététique à 80%"
-      },
-      "description": "Grâce à ses 800 collaborateurs.trices, l'Hôpital Intercantonal de la Broye (HIB) assure une mission de soins aigus et de réadaptation. Son ambition est d'être une institution de santé dynamique, novatrice et visant l'excellence au profit de la population broyarde. Pour relever les nombreux défis qui l'attendent, l'HIB met au concours le poste de :\n\nCuisinier-ère en diététique à 80%\n\nVotre mission\n\n• Participer à la production et la distribution des repas.\n\n• Assurer le respect des régimes et directives diététiques.\n\n• Participer à la gestion informatisée des commandes de repas.\n\n• Veiller à l'application des normes d'hygiène, de qualité et de sécurité au travail.\n\n• Respecter les règles d'hygiène et de sécurité.\n\nVos atouts\n\n• Vous êtes au bénéfice d'un CFC de cuisinier.ère complété d'un CFC en diététique.ou d’un Brevet Fédéral en diététique\n\n• Vous avez des bonnes connaissances du système HACCP et des normes en vigueur.\n\n• Une expérience en milieu hospitalier serait un atout pour ce poste.\n\n• Vous maitrisez les outils informatiques usuels (suite Microsoft Office).\n\n• Doté.e d'une personnalité dynamique, proactive et positive, vous savez gérer les priorités et travailler en équipe.\n\nEntrée en fonction : janvier 2027\n\nNous vous remercions de nous transmettre votre dossier de candidature à jour en postulant en ligne.\n\nDes renseignements peuvent être obtenus auprès de M. Vazelle Jérôme Chef de cuisine, au 026 662 86 13.\n\nEn cas de difficultés techniques, nous vous invitons à contacter notre service recrutement au 026 662 81 91.\n\nUn extrait de casier judiciaire ordinaire ainsi qu’un extrait spécial vierges de moins de 3 mois seront exigés avant la signature du contrat.",
-      "descriptionByLocale": {
-        "it": "Descrizione\nGrazie ai suoi 800 dipendenti, l'Ospedale Intercantonale di La Broye (HIB) svolge una missione di cura acuta e riabilitazione. La sua ambizione è essere un'istituzione sanitaria dinamica e innovativa che mira all'eccellenza a beneficio della popolazione di La Broye. Per affrontare le numerose sfide che ci attendono, l'HIB offre le seguenti posizioni:\n\n80% Chef dietetico\n\nMissioni\n- Partecipa alla produzione e distribuzione dei pasti.\n- Assicurati di rispettare regimi alimentari e linee guida.\n- Partecipa alla gestione computerizzata degli ordini dei pasti.\n- Garantire l'applicazione degli standard di igiene, qualità e sicurezza sul lavoro.\n- Rispetta le norme di igiene e sicurezza.\n\nProfilo ricercato\n- Benefici di un CFC da chef integrato da un CFC in dietetica o da un Certificato Federale in dietetica\n- Hai una buona conoscenza del sistema HACCP e degli standard attuali.\n- L'esperienza in un ambiente ospedaliero sarebbe un vantaggio per questa posizione.\n- Sei competente negli strumenti IT comuni (suite Microsoft Office).\n- Con una personalità dinamica, proattiva e positiva, sai come gestire le priorità e lavorare come parte di un team.\n\nInformazioni aggiuntive\nData di entrata in vigore: gennaio 2027\n\nContatto\nVi ringraziamo per averci inviato il vostro fascicolo di candidatura aggiornato facendo domanda online.\n\nInformazioni possono essere ottenute dal signor Vazelle Jérôme, capo chef, al numero 026 662 86 13.\n\nIn caso di difficoltà tecniche, vi invitiamo a contattare il nostro ufficio reclutamento al numero 026 662 81 91.\n\nPrima della firma del contratto sarà richiesto un estratto dal precedente penale ordinario, nonché un estratto speciale in bianco inferiore a 3 mesi.",
-        "en": "Description\nThanks to its 800 employees, the Intercantonal Hospital of La Broye (HIB) provides acute care and rehabilitation services. Its ambition is to be a dynamic, innovative healthcare institution striving for excellence for the benefit of the Broye population. To meet the many challenges that lie ahead, the HIB is advertising the following position:\n\nDietary Cook at 80%\n\nResponsibilities\n- Participate in the preparation and distribution of meals.\n- Ensuring compliance with dietary plans and guidelines.\n- Participate in the computerised management of meal orders.\n- Ensuring compliance with hygiene, quality and occupational safety standards.\n- Comply with health and safety rules.\n\nDesired profile\n- You hold a Federal Certificate of Proficiency (CFC) in cookery, supplemented by a CFC in dietetics, or a Federal Diploma in dietetics\n- You have a good knowledge of the HACCP system and the standards in force.\n- Experience in a hospital setting would be an advantage for this position.\n- You are proficient in common IT tools (Microsoft Office suite).\n- With a dynamic, proactive and positive personality, you know how to manage priorities and work as part of a team.\n\nAdditional information\nStart date: January 2027\n\nContact\nPlease send us your up-to-date application by applying online.\n\nFurther information can be obtained from Mr Vazelle",
-        "de": "Beschreibung\nDank seiner 800 Mitarbeiter erfüllt das Interkantonale Krankenhaus von La Broye (HIB) die Mission der Akutversorgung und Rehabilitation. Sein Ziel ist es, eine dynamische, innovative Gesundheitseinrichtung zu sein, die auf Exzellenz zum Nutzen der Menschen in La Broye setzt. Um den vielen bevorstehenden Herausforderungen zu begegnen, bietet das HIB folgende Positionen an:\n\n80% Diätetik-Koch\n\nMissionen\n- An der Herstellung und Verteilung von Mahlzeiten teilnehmen.\n- Stellen Sie die Einhaltung von Ernährungsplänen und Richtlinien sicher.\n- An der computergestützten Verwaltung von Essensbestellungen teilnehmen.\n- Sicherstellen Sie die Anwendung von Hygiene-, Qualitäts- und Sicherheitsstandards am Arbeitsplatz.\n- Halten Sie sich an Hygiene- und Sicherheitsvorschriften.\n\nProfil gesucht\n- Sie profitieren von einem Chef's CFC, ergänzt durch ein CFC in Diätetik oder ein Bundeszertifikat in Diätetik\n- Sie verfügen über gute Kenntnisse des HACCP-Systems und der aktuellen Standards.\n- Erfahrung im Krankenhaus wäre für diese Position ein Vorteil.\n- Du bist versiert in gängigen IT-Tools (Microsoft Office Suite).\n- Mit einer dynamischen, proaktiven und positiven Persönlichkeit wissen Sie, wie Sie Prioritäten steuern und als Teil eines Teams arbeiten.\n\nZusätzliche Informationen\nWirksamkeitsdatum: Januar 2027\n\nKontakt\nWir danken Ihnen, dass Sie uns Ihre aktualisierte Bewerbungsakte online zugeschickt haben.\n\nInformationen sind von Herrn Vazelle Jérôme, Küchenchef, unter 026 662 86 13 erhältlich.\n\nIm Falle technischer Schwierigkeiten laden wir Sie ein, unsere Personalabteilung unter 026 662 81 91 zu kontaktieren.\n\nVor Vertragsunterzeichnung ist ein Auszug aus dem gewöhnlichen Strafregister sowie ein spezieller Blankoauszug, der weniger als 3 Monate alt ist, erforderlich.",
-        "fr": "Grâce à ses 800 collaborateurs.trices, l'Hôpital Intercantonal de la Broye (HIB) assure une mission de soins aigus et de réadaptation. Son ambition est d'être une institution de santé dynamique, novatrice et visant l'excellence au profit de la population broyarde. Pour relever les nombreux défis qui l'attendent, l'HIB met au concours le poste de :\nCuisinier-ère en diététique à 80%\nVotre mission\n\n• Participer à la production et la distribution des repas.\n\n• Assurer le respect des régimes et directives diététiques.\n\n• Participer à la gestion informatisée des commandes de repas.\n\n• Veiller à l'application des normes d'hygiène, de qualité et de sécurité au travail.\n\n• Respecter les règles d'hygiène et de sécurité.\n\nVos atouts\n\n• Vous êtes au bénéfice d'un CFC de cuisinier.ère complété d'un CFC en diététique.ou d’un Brevet Fédéral en diététique\n\n• Vous avez des bonnes connaissances du système HACCP et des normes en vigueur.\n\n• Une expérience en milieu hospitalier serait un atout pour ce poste.\n\n• Vous maitrisez les outils informatiques usuels (suite Microsoft Office).\n\n• Doté.e d'une personnalité dynamique, proactive et positive, vous savez gérer les priorités et travailler en équipe.\n\nEntrée en fonction : janvier 2027\n\nNous vous remercions de nous transmettre votre dossier de candidature à jour en postulant en ligne.\n\nDes renseignements peuvent être obtenus auprès de M. Vazelle Jérôme Chef de cuisine, au 026 662 86 13.\n\nEn cas de difficultés techniques, nous vous invitons à contacter notre service recrutement au 026 662 81 91.\n\nUn extrait de casier judiciaire ordinaire ainsi qu’un extrait spécial vierges de moins de 3 mois seront exigés avant la signature du contrat."
-      },
-      "location": "Payerne",
-      "canton": "VD",
-      "url": "https://emploi.hopital-broye.ch/fr/nos-offres/medecin-chef.fe-en-neurologie-de-50-a-100-213",
-      "source": "HIB Dedicated Parser (VD emploi platform)",
-      "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:21:41.552Z",
-      "addressLocality": "Payerne",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1530",
-      "category": "Tecnica",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://emploi.hopital-broye.ch/fr/nos-offres/medecin-chef.fe-en-neurologie-de-50-a-100-213",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "CFC di cuoco/a completata da una CFC in dietetica o da un Brevetto Federale in dietetica",
-          "Buone conoscenze del sistema HACCP e delle norme in vigore",
-          "Esperienza in ambiente ospedaliero: un vantaggio per questo posto",
-          "Padronanza degli strumenti informatici usuali (suite Microsoft Office)",
-          "Personalità dinamica, proattiva e positiva; capacità di gestire le priorità e di lavorare in squadra",
-          "L'esperienza in un ambiente ospedaliero sarebbe un vantaggio per questa posizione."
-        ],
-        "en": [
-          "CFC as a cook complemented by a CFC in dietetics or a Federal Diploma in dietetics",
-          "Good knowledge of the HACCP system and the standards in force",
-          "Experience in a hospital environment would be an asset for this position",
-          "Mastery of the usual IT tools (Microsoft Office suite)",
-          "Dynamic, proactive and positive personality; able to manage priorities and work in a team",
-          "Experience in a hospital setting would be an advantage for this position."
-        ],
-        "de": [
-          "CFC als Koch/Köchin, ergänzt durch einen CFC in Diätetik oder ein Eidgenössisches Diplom in Diätetik",
-          "Gute Kenntnisse des HACCP-Systems und der geltenden Normen",
-          "Erfahrung im Spitalumfeld wäre für diese Stelle ein Vorteil",
-          "Beherrschung der üblichen IT-Tools (Microsoft Office Suite)",
-          "Dynamische, proaktive und positive Persönlichkeit; Fähigkeit, Prioritäten zu managen und im Team zu arbeiten"
-        ]
-      },
-      "previousSlugs": [
-        "cuisinier-ere-en-dietetique-a-80-hib-broye-payerne"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "cuisinier-ere-en-dietetique-a-80-hib-broye-payerne"
-        ],
-        "en": [
-          "cuisinier-ere-en-dietetique-a-80-hib-broye-payerne"
-        ],
-        "de": [
-          "cuisinier-ere-en-dietetique-a-80-hib-broye-payerne"
-        ]
-      },
-      "firstSeenAt": "2026-12-15T05:36:31.560Z",
-      "salaryMin": 55200,
-      "salaryMax": 80800,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 55200,
-          "maxValue": 80800,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Payerne",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T10:21:41.552Z",
+      "validThrough": "2027-03-15T21:45:20.772Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -835,7 +835,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/aide-de-cuisine-a-80-216",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:21:41.551Z",
+      "crawledAt": "2027-01-01T21:45:20.771Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -884,7 +884,7 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:21:41.551Z",
+      "validThrough": "2027-03-18T21:45:20.771Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -919,7 +919,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/infirmier.ere-pour-le-service-des-chirurgie-de-60-a-100-218",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:21:41.550Z",
+      "crawledAt": "2027-01-01T21:45:20.770Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -968,7 +968,7 @@
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T10:21:41.550Z",
+      "validThrough": "2027-03-22T21:45:20.770Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1003,7 +1003,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/aide-soignant-e-de-80-a-100-220",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:21:41.549Z",
+      "crawledAt": "2027-01-01T21:45:20.769Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1052,7 +1052,7 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T10:21:41.549Z",
+      "validThrough": "2027-03-22T21:45:20.769Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1087,7 +1087,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/coordinateur.trice-systeme-qualite-et-gestion-des-risques-a-50-221",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:21:41.546Z",
+      "crawledAt": "2027-01-01T21:45:20.766Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1136,7 +1136,7 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T10:21:41.546Z",
+      "validThrough": "2027-03-22T21:45:20.766Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4660,92 +4660,6 @@
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
       "crawlerMissAt": "2027-01-01T10:21:41.570Z"
-    },
-    {
-      "id": "hib-broye-0c5e397a619e",
-      "slug": "infermiere-80-m-f-hopital-intercantonal-de-la-broye-hib-payerne",
-      "slugByLocale": {
-        "it": "infermiere-80-m-f-hopital-intercantonal-de-la-broye-hib-payerne",
-        "en": "nurse-80-m-f-hopital-intercantonal-de-la-broye-hib-payerne",
-        "de": "pflegefachperson-80-m-w-hopital-intercantonal-de-la-broye-hib-payerne",
-        "fr": "infirmier-ere-a-80-hib-broye-payerne"
-      },
-      "company": "Hôpital Intercantonal de la Broye (HIB)",
-      "companyKey": "hib-broye",
-      "companyDomain": "hopital-broye.ch",
-      "title": "Infirmier-ère à 80%",
-      "titleByLocale": {
-        "it": "Infermiere 80 % (M/F)",
-        "en": "Nurse 80 % (M/F)",
-        "de": "Pflegefachperson 80 % (m/w)",
-        "fr": "Infirmier-ère à 80%"
-      },
-      "description": "Grâce à ses 800 collaboratrices et collaborateurs, l’Hôpital intercantonal de la Broye (HIB) assure une mission de soins aigus et de réadaptation. Son ambition est d’être une institution de santé dynamique, novatrice et visant l’excellence au profit de la population broyarde. Au sein du service de dialyse et dans le cadre d’un congé maternité, la direction des soins de l’HIB est à la recherche d’un(e) :\n\nInfirmier-ère à 80%\n\nVotre mission\n\n• Garantir des soins infirmiers préventifs, curatifs et éducationnels par la maîtrise de l’évaluation clinique auprès des patients atteints d’insuffisance rénale terminale ou aigüe nécessitant un traitement substitutif par hémodialyse\n\n• Assurer la prise en charge des patients en prodiguant des soins infirmiers autonomes dans une logique de sécurité, d’efficacité et de confort\n\n• Effectuer des actes médicaux-délégués et maîtriser les gestes techniques qui en découlent\n\n• Prise en charge des complications et des effets secondaires rencontrés en hémodialyse\n\n• Garantir l’efficacité des projets thérapeutiques en intégrant dans votre pratique quotidienne les exigences d’un travail interdisciplinaire\n\n• Assurer une bonne information et la qualité de l’accueil des patients et de leurs proches\n\n• Etre force de proposition et assurer des démarches d’amélioration de l’efficience des soins\n\n• Appliquer et faire appliquer les règles d’hygiène hospitalière et de sécurité en vigueur dans l’institution\n\nVos atouts\n\nVous êtes au bénéfice d’un diplôme HES en soins généraux (ou titre jugé équivalent). Expérience réussie en dialyse. De nature proactive, vos compétences techniques, organisationnelles et relationnelles vous permettent d'offrir des soins de qualité. Doté-e d’un bon sens de la communication, vous avez un intérêt marqué pour la collaboration pluridisciplinaire et faites preuve de rapidité et de précision dans l’exécution de vos tâches. Pour ce poste, une excellente maîtrise du français (parlé et écrit) ainsi que des outils informatiques sont indispensables.\n Entrée en fonction : 1er février 2027\n\nCDD de 6 mois possiblement renouvelable\n\nNous vous remercions de nous transmettre votre dossier complet de candidature en postulant en ligne.\n\nAfin de nous permettre d’examiner votre candidature dans les meilleures conditions, nous vous remercions de nous transmettre un dossier complet comprenant une lettre de motivation, un CV, ainsi que les copies de vos diplômes et certificats de travail. Les candidatures incomplètes pourront ne pas être prises en considération dans le processus de sélection.\n\nPour toutes questions complémentaires au sujet de ce poste, veuillez prendre contact avec M. Patrick François, ICUS du service au 026 662 82 83.\n\nEn cas de difficultés techniques, nous vous invitons à contacter notre service de recrutement au 026 662 81 91.\n\nUn extrait de casier judiciaire ordinaire ainsi qu’un extrait spécial vierges de moins de 3 mois seront exigés avant la signature du contrat.",
-      "descriptionByLocale": {
-        "it": "Grazie ai suoi 800 collaboratori, il Broye Intercantonal Hospital (HIB) fornisce cure acute e riabilitazione. La sua ambizione è di essere un'istituzione sanitaria dinamica, innovativa e orientata all'eccellenza a beneficio della popolazione del cortile. All'interno del dipartimento di dialisi e sul congedo di maternità, il reparto di cura dell'HIB sta cercando:\n\nInfermiera all'80%\n\nLa tua missione\n\n• Assicurare l'assistenza preventiva, curativa ed educativa attraverso il controllo della valutazione clinica in pazienti con insufficienza renale end-stage o acuta che richiedono la terapia sostitutiva dell'emodialisi\n\n• Assicurare la cura del paziente fornendo assistenza infermieristica autonoma in modo sicuro, efficiente e confortevole\n\n• Eseguire atti medici-delegati e controllare le azioni tecniche che ne derivano\n\n• Gestione delle complicanze e degli effetti collaterali dell'emodialisi\n\n• Assicurare l'efficacia dei progetti terapeutici integrando i requisiti del lavoro interdisciplinare nella pratica quotidiana\n\n• Garantire buone informazioni e qualità della ricezione per i pazienti e i loro parenti\n\n• Essere un potere di proposta e garantire approcci per migliorare l'efficienza della cura\n\n• Applicare e far rispettare le norme igieniche ospedaliere e di sicurezza in vigore nell'istituzione\n\nI vostri beni\n\nHa un grado di HES in assistenza generale (o equivalente). Esperienza di successo nella dialisi. Le tue competenze tecniche, organizzative e relazionali sono proattive nel fornire assistenza alla qualità. Dotato di un comune senso di comunicazione, si ha un forte interesse per la collaborazione multidisciplinare e dimostrare la velocità e l'accuratezza nelle prestazioni dei vostri compiti. Per questa posizione, il comando eccellente del francese (spoken e scritto) e gli strumenti informatici sono essenziali.\nIngresso in ufficio: 1 febbraio 2027\n\n6 mesi CSD forse rinnovabile\n\nGrazie per averci inviato il tuo modulo di domanda completo applicando online.\n\nAl fine di consentire di rivedere la vostra domanda nelle migliori condizioni possibili, vorremmo ringraziarvi per l'invio di un file completo contenente una lettera di copertura, un CV e copie dei vostri diplomi e certificati di lavoro. Le applicazioni incomplete non possono essere considerate nel processo di selezione.\n\nPer ulteriori domande in merito a questa posizione, si prega di contattare Mr. Patrick François, Service ICUS allo 026 662 82 83.\n\nIn caso di difficoltà tecniche, contattare il nostro reparto di reclutamento allo 026 662 81 91.\n\nUn estratto di record penale ordinario e un estratto speciale vuoto di meno di 3 mesi saranno richiesti prima della firma del contratto.",
-        "en": "Thanks to its 800 collaborators, the Broye Intercantonal Hospital (HIB) provides acute care and rehabilitation. Its ambition is to be a dynamic, innovative and excellence-oriented health institution for the benefit of the broyard population. Within the dialysis department and on maternity leave, the care department of the HIB is looking for:\n\nNurse at 80%\n\nYour Mission\n\n• Ensure preventive, curative and educational nursing care through the control of clinical assessment in patients with end-stage or acute renal impairment requiring haemodialysis replacement therapy\n\n• Ensure patient care by providing autonomous nursing care in a safe, efficient and comfortable manner\n\n• Perform medical-delegated acts and control the technical actions resulting therefrom\n\n• Management of complications and side effects of haemodialysis\n\n• Ensure the effectiveness of therapeutic projects by integrating the requirements of interdisciplinary work into your daily practice\n\n• Ensuring good information and quality of reception for patients and their relatives\n\n• To be a power of proposal and to ensure approaches to improving the efficiency of care\n\n• Apply and enforce hospital and safety hygiene rules in force in the institution\n\nYour assets\n\nYou have a HES degree in general care (or equivalent). Successful experience in dialysis. Your technical, organizational and relational skills are proactive in providing quality care. Equipped with a common sense of communication, you have a strong interest in multidisciplinary collaboration and demonstrate speed and accuracy in the performance of your tasks. For this position, excellent command of French (spoken and written) and computer tools are essential.\nEntry into office: 1 February 2027\n\n6-month CSD possibly renewable\n\nThank you for sending us your complete application form by applying online.\n\nIn order to allow us to review your application in the best possible conditions, we would like to thank you for sending us a complete file containing a cover letter, a CV, and copies of your diplomas and certificates of employment. Incomplete applications may not be considered in the selection process.\n\nFor further questions regarding this position, please contact Mr. Patrick François, Service ICUS at 026 662 82 83.\n\nIn case of technical difficulties, please contact our recruitment department at 026 662 81 91.\n\nAn ordinary criminal record extract and a blank special extract of less than 3 months will be required before the contract is signed.",
-        "de": "Dank seiner 800 Mitarbeiter bietet das Broye Intercantonal Hospital (HIB) akute Pflege und Rehabilitation. Sein Ziel ist es, eine dynamische, innovative und exzellenzorientierte Gesundheitseinrichtung zum Wohle der Bevölkerung zu sein. Innerhalb der Dialyseabteilung und im Mutterschaftsurlaub sucht die Pflegeabteilung des HIB:\n\nKrankenschwester bei 80%\n\nDeine Mission\n\n• Vorbeugende, kurative und pädagogische Pflege durch Kontrolle der klinischen Beurteilung bei Patienten mit end-stage oder akuter Nierenschädigung, die eine hämodialyseersatztherapie erfordern\n\n• Gewährleistung der Patientenversorgung durch autonome Pflege auf sichere, effiziente und komfortable Weise\n\n• Führen Sie medizinisch delegierte Handlungen durch und kontrollieren Sie die daraus resultierenden technischen Handlungen\n\n• Behandlung von Komplikationen und Nebenwirkungen der Hämodialyse\n\n• Sicherstellung der Wirksamkeit therapeutischer Projekte durch Integration der Anforderungen interdisziplinärer Arbeit in Ihre tägliche Praxis\n\n• Gewährleistung guter Informationen und Qualität der Aufnahme für Patienten und ihre Angehörigen\n\n• Eine Vorschlagsmacht zu sein und Ansätze zur Verbesserung der Effizienz der Pflege sicherzustellen\n\n• Anwendung und Durchsetzung der in der Einrichtung geltenden Krankenhaus- und Sicherheitshygienevorschriften\n\nIhre Vermögenswerte\n\nSie haben einen HES-Abschluss in Allgemeinpflege (oder gleichwertig). Erfolgreiche Erfahrung in der Dialyse. Ihre technischen, organisatorischen und relationalen Fähigkeiten sind proaktiv bei der Bereitstellung einer qualitativ hochwertigen Versorgung. Ausgestattet mit einem gesunden Kommunikationssinn haben Sie ein starkes Interesse an multidisziplinärer Zusammenarbeit und zeigen Geschwindigkeit und Genauigkeit bei der Ausführung Ihrer Aufgaben. Für diese Position sind ausgezeichnete Französischkenntnisse (gesprochen und geschrieben) und Computerwerkzeuge unerlässlich.\nAmtsantritt: 1. Februar 2027\n\n6-Monats-CSD möglicherweise erneuerbar\n\nVielen Dank, dass Sie uns Ihr vollständiges Antragsformular per Online-Bewerbung zusenden.\n\nDamit wir Ihre Bewerbung unter den bestmöglichen Bedingungen überprüfen können, möchten wir uns bei Ihnen bedanken, dass Sie uns eine vollständige Datei mit einem Anschreiben, einem Lebenslauf und Kopien Ihrer Diplome und Arbeitsbescheinigungen zugesandt haben. Unvollständige Bewerbungen können im Auswahlverfahren nicht berücksichtigt werden.\n\nFür weitere Fragen zu dieser Position wenden Sie sich bitte an Herrn Patrick François, Service ICUS unter 026 662 82 83.\n\nBei technischen Schwierigkeiten wenden Sie sich bitte an unsere Rekrutierungsabteilung unter 026 662 81 91.\n\nEin gewöhnlicher Strafregisterauszug und ein leerer Spezialauszug von weniger als 3 Monaten sind erforderlich, bevor der Vertrag unterzeichnet wird.",
-        "fr": "Grâce à ses 800 collaboratrices et collaborateurs, l’Hôpital intercantonal de la Broye (HIB) assure une mission de soins aigus et de réadaptation. Son ambition est d’être une institution de santé dynamique, novatrice et visant l’excellence au profit de la population broyarde. Au sein du service de dialyse et dans le cadre d’un congé maternité, la direction des soins de l’HIB est à la recherche d’un(e) :\nInfirmier-ère à 80%\nVotre mission\n\n• Garantir des soins infirmiers préventifs, curatifs et éducationnels par la maîtrise de l’évaluation clinique auprès des patients atteints d’insuffisance rénale terminale ou aigüe nécessitant un traitement substitutif par hémodialyse\n\n• Assurer la prise en charge des patients en prodiguant des soins infirmiers autonomes dans une logique de sécurité, d’efficacité et de confort\n\n• Effectuer des actes médicaux-délégués et maîtriser les gestes techniques qui en découlent\n\n• Prise en charge des complications et des effets secondaires rencontrés en hémodialyse\n\n• Garantir l’efficacité des projets thérapeutiques en intégrant dans votre pratique quotidienne les exigences d’un travail interdisciplinaire\n\n• Assurer une bonne information et la qualité de l’accueil des patients et de leurs proches\n\n• Etre force de proposition et assurer des démarches d’amélioration de l’efficience des soins\n\n• Appliquer et faire appliquer les règles d’hygiène hospitalière et de sécurité en vigueur dans l’institution\n\nVos atouts\nVous êtes au bénéfice d’un diplôme HES en soins généraux (ou titre jugé équivalent). Expérience réussie en dialyse. De nature proactive, vos compétences techniques, organisationnelles et relationnelles vous permettent d'offrir des soins de qualité. Doté-e d’un bon sens de la communication, vous avez un intérêt marqué pour la collaboration pluridisciplinaire et faites preuve de rapidité et de précision dans l’exécution de vos tâches. Pour ce poste, une excellente maîtrise du français (parlé et écrit) ainsi que des outils informatiques sont indispensables.\nEntrée en fonction : 1er février 2027\n\nCDD de 6 mois possiblement renouvelable\n\nNous vous remercions de nous transmettre votre dossier complet de candidature en postulant en ligne.\n\nAfin de nous permettre d’examiner votre candidature dans les meilleures conditions, nous vous remercions de nous transmettre un dossier complet comprenant une lettre de motivation, un CV, ainsi que les copies de vos diplômes et certificats de travail. Les candidatures incomplètes pourront ne pas être prises en considération dans le processus de sélection.\n\nPour toutes questions complémentaires au sujet de ce poste, veuillez prendre contact avec M. Patrick François, ICUS du service au 026 662 82 83.\n\nEn cas de difficultés techniques, nous vous invitons à contacter notre service de recrutement au 026 662 81 91.\n\nUn extrait de casier judiciaire ordinaire ainsi qu’un extrait spécial vierges de moins de 3 mois seront exigés avant la signature du contrat."
-      },
-      "needsRetranslation": false,
-      "location": "Payerne",
-      "canton": "VD",
-      "url": "https://emploi.hopital-broye.ch/fr/nos-offres/assistant.e-administratif.ve-qualite-de-50-a-60-cdd-3-mois-222",
-      "source": "HIB Dedicated Parser (VD emploi platform)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-31T09:44:31.966Z",
-      "addressLocality": "Payerne",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1530",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://emploi.hopital-broye.ch/fr/nos-offres/assistant.e-administratif.ve-qualite-de-50-a-60-cdd-3-mois-222",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "infirmier-ere-a-80-hib-broye-payerne"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "infirmier-ere-a-80-hib-broye-payerne"
-        ],
-        "en": [
-          "infirmier-ere-a-80-hib-broye-payerne"
-        ],
-        "de": [
-          "infirmier-ere-a-80-hib-broye-payerne"
-        ]
-      },
-      "firstSeenAt": "2026-12-30T21:57:03.958Z",
-      "salaryMin": 68000,
-      "salaryMax": 96800,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 68000,
-          "maxValue": 96800,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Payerne",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-31T09:44:31.966Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-31T21:59:50.844Z"
     }
   ]
 }

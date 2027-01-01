@@ -2192,7 +2192,11 @@
       "sante-professionnelle-kantonsspital-aarau-ksa-aarau-010fe0",
       "sante-professionnelle-kantonsspital-aarau-ksa-aarau-fc9c51",
       "assistante-assistant-en-soins-et-sante-communautaire-kantonsspital-aarau-ksa-aarau",
-      "sante-professionnelle-kantonsspital-aarau-ksa-aarau"
+      "sante-professionnelle-kantonsspital-aarau-ksa-aarau",
+      "salute-professionale-kantonsspital-aarau-ksa-aarau-491121",
+      "fachfrau-fachmann-gesundheit-ksa-ch-9zthcx",
+      "professional-health-kantonsspital-aarau-ksa-aarau-491121",
+      "sante-professionnelle-kantonsspital-aarau-ksa-aarau-491121"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -2214,7 +2218,8 @@
         "salute-professionale-kantonsspital-aarau-ksa-aarau-fc9c51",
         "salute-professionale-kantonsspital-aarau-ksa-aarau-99b4914284",
         "operatore-trice-sociosanitario-a-kantonsspital-aarau-ksa-aarau",
-        "salute-professionale-kantonsspital-aarau-ksa-aarau-ab673cea93"
+        "salute-professionale-kantonsspital-aarau-ksa-aarau-ab673cea93",
+        "salute-professionale-kantonsspital-aarau-ksa-aarau-491121"
       ],
       "de": [
         "fachfrau-fachmann-gesundheit-ksa-ch-a08819fa",
@@ -2226,7 +2231,8 @@
         "fachfrau-fachmann-gesundheit-ksa-ch-9zu4gl",
         "professional-health-kantonsspital-aarau-ksa-aarau-e9833d",
         "sante-professionnelle-kantonsspital-aarau-ksa-aarau-e9833d",
-        "fachfrau-mann-gesundheit-ksa-ch"
+        "fachfrau-mann-gesundheit-ksa-ch",
+        "fachfrau-fachmann-gesundheit-ksa-ch-9zthcx"
       ],
       "en": [
         "healthcare-specialist-kantonsspital-aarau-ksa-aarau",
@@ -2242,7 +2248,8 @@
         "healthcare-specialist-kantonsspital-aarau-ksa-aarau-fc9c51",
         "fachfrau-fachmann-gesundheit-ksa-ch-9zti7s",
         "sante-professionnelle-kantonsspital-aarau-ksa-aarau-e9833d",
-        "professional-health-kantonsspital-aarau-ksa-aarau"
+        "professional-health-kantonsspital-aarau-ksa-aarau",
+        "professional-health-kantonsspital-aarau-ksa-aarau-491121"
       ],
       "fr": [
         "fachfrau-mann-gesundheit-ksa-ch",
@@ -2257,7 +2264,8 @@
         "assistante-assistant-en-soins-et-sante-communautaire-kantonsspital-aarau-ksa-aarau",
         "fachfrau-fachmann-gesundheit-ksa-ch-9zti7s",
         "professional-health-kantonsspital-aarau-ksa-aarau-e9833d",
-        "sante-professionnelle-kantonsspital-aarau-ksa-aarau"
+        "sante-professionnelle-kantonsspital-aarau-ksa-aarau",
+        "sante-professionnelle-kantonsspital-aarau-ksa-aarau-491121"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -2281,7 +2289,8 @@
         "fachfrau-fachmann-gesundheit-ksa-ch-9zvgkf": "AG",
         "fachfrau-fachmann-gesundheit-ksa-ch": "AG",
         "professional-health-kantonsspital-aarau-ksa-aarau-e9833d": "AG",
-        "sante-professionnelle-kantonsspital-aarau-ksa-aarau-e9833d": "AG"
+        "sante-professionnelle-kantonsspital-aarau-ksa-aarau-e9833d": "AG",
+        "fachfrau-fachmann-gesundheit-ksa-ch-9zthcx": "AG"
       },
       "en": {
         "fachfrau-mann-gesundheit-ksa-ch-a97b03a2": "AG",
@@ -2294,7 +2303,8 @@
         "fachfrau-fachmann-gesundheit-ksa-ch-9zti7s": "AG",
         "fachfrau-mann-gesundheit-ksa-ch": "AG",
         "sante-professionnelle-kantonsspital-aarau-ksa-aarau-e9833d": "AG",
-        "professional-health-kantonsspital-aarau-ksa-aarau": "AG"
+        "professional-health-kantonsspital-aarau-ksa-aarau": "AG",
+        "professional-health-kantonsspital-aarau-ksa-aarau-491121": "AG"
       },
       "fr": {
         "fachfrau-mann-gesundheit-ksa-ch-a97b03a2": "AG",
@@ -2306,7 +2316,8 @@
         "fachfrau-fachmann-gesundheit-ksa-ch-9zti7s": "AG",
         "fachfrau-mann-gesundheit-ksa-ch": "AG",
         "professional-health-kantonsspital-aarau-ksa-aarau-e9833d": "AG",
-        "sante-professionnelle-kantonsspital-aarau-ksa-aarau": "AG"
+        "sante-professionnelle-kantonsspital-aarau-ksa-aarau": "AG",
+        "sante-professionnelle-kantonsspital-aarau-ksa-aarau-491121": "AG"
       }
     },
     "postalCode": "5000",
@@ -2377,6 +2388,32 @@
         "sourceIdentity": "url:https://recruitingapp-122706.umantis.com/vacancies/5939/application/checklogin/1",
         "firstSeenAt": "2026-11-24T21:16:03.556Z",
         "title": "Fachfrau/-mann Gesundheit"
+      }
+    ],
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "salute-professionale-kantonsspital-aarau-ksa-aarau-491121",
+        "path": "/cerca-lavoro-ticino/salute-professionale-kantonsspital-aarau-ksa-aarau-491121",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "salute-professionale-kantonsspital-aarau-ksa-aarau-491121",
+        "path": "/en/find-jobs-aargau/salute-professionale-kantonsspital-aarau-ksa-aarau-491121",
+        "canton": "AG"
+      },
+      {
+        "locale": "de",
+        "slug": "salute-professionale-kantonsspital-aarau-ksa-aarau-491121",
+        "path": "/de/jobs-im-aargau/salute-professionale-kantonsspital-aarau-ksa-aarau-491121",
+        "canton": "AG"
+      },
+      {
+        "locale": "fr",
+        "slug": "salute-professionale-kantonsspital-aarau-ksa-aarau-491121",
+        "path": "/fr/trouver-emploi-argovie/salute-professionale-kantonsspital-aarau-ksa-aarau-491121",
+        "canton": "AG"
       }
     ]
   },
