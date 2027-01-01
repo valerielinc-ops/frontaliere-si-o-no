@@ -1,454 +1,369 @@
-#!/usr/bin/env -S npx -y tsx
-// audit-article-corpus-drift.mjs — issue #4881 Fase 4: periodic template-drift
-// audit, the DETECTION half of the safety net scripts/rerender-article-corpus.mjs
-// / .github/workflows/rerender-article-corpus.yml replace.
-//
-// WHY: once articles are published/updated via the fast path
-// (scripts/publish-article-fast.mjs, #4837) instead of always riding a full
-// `vite build`, that full build's whole-corpus re-render stops acting as a
-// free, automatic safety net against template regressions — a bug in
-// ogPagesPlugin.ts or any of its post-render plugins could silently drift
-// live article HTML away from what the current source tree would actually
-// render, with nothing noticing until a human happens to look. This script
-// is the periodic, read-only check: sample some already-published articles,
-// re-render each with the CURRENT source tree, diff against what is
-// currently LIVE, report divergence.
-//
-// ONE IMPLEMENTATION, NEVER A FORK: the actual per-article render + diff
-// mechanics (curl-vs-local comparison, trailing-newline tolerance, the
-// ASSET_CDN/TZ preconditions, Cloudflare bot-fight-script tolerance) already
-// exist, unmodified, in scripts/check-article-byte-identity.mjs (#4837
-// stream A deliverable 4) — this script is a thin sampling + aggregation
-// wrapper that shells out to it once per sampled article id. It does NOT
-// re-implement or duplicate that comparison logic.
-//
-// ── Sampling design (explicit — not exhaustive; state size + method) ──────
-// Exhaustive diffing (every article, every locale) would cost roughly what
-// the full `vite build` this whole effort exists to avoid costs — that is
-// exactly the case the corpus re-render workflow handles instead. This audit
-// is a SAMPLE, by design:
-//   - Size: --sample-size per section, default DEFAULT_SAMPLE_SIZE (20).
-//     Reasoned budget, not a hard measurement: each sampled article costs one
-//     scripts/publish-article-fast.mjs render (~1s scale, see
-//     scripts/rerender-article-corpus.mjs's own measured smoke-test batch
-//     timings: 1-2 article batches completed in 0.6-1.0s including `npx tsx`
-//     cold start) plus up to 4 locale `curl`s (network-bound, sub-second
-//     each typically) inside check-article-byte-identity.mjs — ~20 articles
-//     keeps one audit run in the low minutes, not hours.
-//   - Method: uniform random sample WITHOUT replacement, drawn from the
-//     renderable per-section id list
-//     (enumerateRenderableSectionArticleIds — the same SEO entry parser used
-//     by the renderer; the corpus rerender keeps a broader body-file superset
-//     for batching; issue #4881 Fase 4, AGENTS.md #6: one implementation, not
-//     a second copy). No stratification (e.g. "always
-//     include the newest N") is applied — kept deliberately simple to avoid
-//     a second, untested dependency on the article registry's date-field
-//     shape. Coverage over time is PROBABILISTIC: run periodically (e.g.
-//     weekly cron), the expected number of runs before any given article has
-//     been sampled at least once is roughly ids.length / sampleSize — this
-//     script does NOT persist state across runs to guarantee round-robin
-//     coverage; that is a known, accepted limitation of this design, not a
-//     promise it keeps.
-//   - Known tolerable/false-positive sources, NOT mitigated by forking the
-//     underlying script, only by interpreting its stdout more finely (see
-//     parseLocaleVerdicts below):
-//       1. Cloudflare's bot-fight `<script>` tag (`__CF$cv$params={...}`) is
-//          injected at the edge on every live response and never appears in
-//          origin-rendered HTML — check-article-byte-identity.mjs's own
-//          header comment documents this as an EXPECTED live-only diff, yet
-//          its exit code still treats it as a MISMATCH. Confirmed empirically
-//          during this script's own development: sampling a real,
-//          template-unrelated article showed this tag as the ONLY remaining
-//          diff once an unrelated local-fixture gap was fixed (this worktree's
-//          minimal sparse-checkout initially lacked the article's hero image
-//          — see this PR's report). Without accounting for this, the audit
-//          would report "FAIL" on nearly every real run regardless of actual
-//          drift — a useless, always-crying-wolf signal. This script
-//          recognizes that specific, stable marker in the underlying
-//          script's own printed diff block and categorizes it separately
-//          (`ok-cf-bot-script-only`) instead of as real drift.
-//       2. "live fetch returned non-200" (e.g. an article published in the
-//          last few minutes, still propagating) is ALSO reported by
-//          check-article-byte-identity.mjs as an undifferentiated MISMATCH.
-//          Categorized here as `fetch-or-liveness`, also excluded from the
-//          audit's pass/fail signal — it is a timing artifact, not template
-//          drift.
-//     Both categorizations read ONLY the underlying script's own already-
-//     printed, stable log-line format (`[byte-identity] <locale>: ...`) —
-//     never a second curl, never a re-derived diff.
-//
-// Exit code 0 = no sampled article showed a real divergence category.
-// Exit code 1 = at least one sampled article diverged (any category) — see
-// the written --report JSON for the full per-article breakdown; a CI caller
-// (e.g. a scheduled workflow) is expected to file/update a tracking issue on
-// non-zero exit, mirroring every other audit script + workflow pair in this
-// repo (the script itself never calls the GitHub API).
-//
-// CLI:
-//   npx -y tsx scripts/audit-article-corpus-drift.mjs \
-//     [--section frontaliere|svizzera|all] [--sample-size 20] [--report <path>] \
-//     [--only-ids id1,id2,...]   (bypasses random sampling — check exactly
-//                                 these ids; useful to re-check a specific
-//                                 article on demand, or to deterministically
-//                                 exercise this script itself)
-
-import { realpathSync } from 'node:fs';
-import { pathToFileURL } from 'node:url';
-import fs from 'node:fs';
-import path from 'node:path';
-import os from 'node:os';
-import { fileURLToPath } from 'node:url';
-import { spawnSync } from 'node:child_process';
+#!/usr/bin/env node
+// Confronta un campione per sezione con il corpus pubblicato e le pagine vive.
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+import { setTimeout as sleep } from 'node:timers/promises';
+import { ARTICLES_API_BASE } from './lib/articles-api-base.mjs';
 import { assertCorpusObserved } from './lib/assert-corpus-observed.mjs';
+import { decodeHtmlEntities } from './lib/decode-html-entities.mjs';
+import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
+import { repairSerpSnippet } from '../build-plugins/shared/clauseTail.mjs';
+import routes from './lib/section-shard-slugs.json' with { type: 'json' };
 
-const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DEFAULT_SAMPLE_SIZE = 20; // per section — see header comment for the reasoned budget
+const LABEL = '[audit-article-corpus-drift]';
+const SITE = 'https://frontaliereticino.ch';
+const LOCALES = ['it', 'en', 'de', 'fr'];
+const SECTIONS = {
+  frontaliere: { registry: 'articles.json', key: 'blog', route: 'articolifrontaliere', sitemap: 'sitemap-blog.xml' },
+  svizzera: { registry: 'swiss-articles.json', key: 'swiss', route: 'articolisvizzera', sitemap: 'sitemap-blog-ch.xml' },
+};
+const CATEGORIES = ['content-mismatch', 'fetch-or-liveness', 'not-published', 'ok'];
+const MIN_PARAGRAPH_LENGTH = 30;
+const DESCRIPTION_BUDGET = 150;
 
 function parseArgs(argv) {
-  const out = { section: 'all', sampleSize: DEFAULT_SAMPLE_SIZE, report: undefined, onlyIds: undefined };
-  for (let i = 0; i < argv.length; i++) {
-    const a = argv[i];
-    if (a === '--section') out.section = argv[++i];
-    else if (a === '--sample-size') out.sampleSize = Number(argv[++i]);
-    else if (a === '--report') out.report = argv[++i];
-    else if (a === '--only-ids') out.onlyIds = argv[++i].split(',').map((s) => s.trim()).filter(Boolean);
+  const args = { section: 'all', sampleSize: 20, report: join(tmpdir(), 'article-corpus-drift-report.json') };
+  for (let i = 0; i < argv.length; i += 2) {
+    const [flag, value] = argv.slice(i, i + 2);
+    if (!value || value.startsWith('--')) throw new Error(`Valore mancante per ${flag}`);
+    if (flag === '--section') args.section = value;
+    else if (flag === '--sample-size') args.sampleSize = Number(value);
+    else if (flag === '--report') args.report = value;
+    else if (flag === '--only-ids') args.onlyIds = [...new Set(value.split(',').map((id) => id.trim()).filter(Boolean))];
+    else throw new Error(`Argomento sconosciuto: ${flag}`);
   }
-  if (!['frontaliere', 'svizzera', 'all'].includes(out.section)) {
-    console.error(`[audit-article-corpus-drift] --section must be frontaliere|svizzera|all, got "${out.section}"`);
-    process.exit(1);
-  }
-  return out;
+  if (args.section !== 'all' && !Object.hasOwn(SECTIONS, args.section)) throw new Error('Sezione sconosciuta');
+  if (!Number.isSafeInteger(args.sampleSize) || args.sampleSize < 1) throw new Error('Campione non valido');
+  return args;
 }
 
-// Uniform random sample without replacement, size <= arr.length.
-function sampleWithoutReplacement(arr, n) {
-  const pool = [...arr];
-  const out = [];
-  for (let i = 0; i < n && pool.length > 0; i++) {
-    const idx = Math.floor(Math.random() * pool.length);
-    out.push(pool.splice(idx, 1)[0]);
-  }
-  return out;
+function normalize(text) {
+  return decodeHtmlEntities(String(text ?? '').replace(/<!--[^]*?-->|<\/?[a-z][\w:-]*\b(?:[^"'<>]|"[^"]*"|'[^']*')*>/gi, ''))
+    .replace(/&#(x[0-9a-f]+|[0-9]+);/gi, (entity, code) => {
+      const point = Number(code.replace(/^x/i, '0x'));
+      return point <= 0x10ffff ? String.fromCodePoint(point) : entity;
+    })
+    .normalize('NFC').replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim();
 }
 
-// Per-locale verdict parser for a check-article-byte-identity.mjs run.
-//
-// That script prints exactly one status line per locale in a stable,
-// human-authored format: `[byte-identity] <locale>: OK — ...` or
-// `[byte-identity] <locale>: <FAIL-reason> — ...`, optionally followed by a
-// firstDiffLines() context block before the next locale's line. Splitting on
-// that literal prefix (never re-deriving the diff ourselves — only reading
-// what the script already printed) recovers one verdict per locale:
-//   - 'ok'                  — identical per that script's own check, which
-//     since #5444 accepts three shapes and prints which one it saw:
-//     literally byte-identical; identical once the `<meta>` tags inside
-//     `<head>` are put in a canonical ORDER; or identical once the
-//     comma-separated directives inside a robots `content=` value are ALSO
-//     put in a canonical order. The last two are the same finding at two
-//     depths — same tags, same directives, same values, different sequence:
-//     the two render paths disagree about an order no consumer of the page
-//     can observe. All three are `OK —` lines, so this parser needs no new
-//     branch; the distinction lives in the log text, which is where a human
-//     reading a run sees how often the renderers disagreed and at which
-//     level. Worth watching rather than ignoring: each shape added here was
-//     discovered only once the previous one stopped masking it, so a run
-//     whose OK lines have all moved to the deepest shape is evidence the
-//     next layer is now the one being measured.
-//   - 'cf-bot-script-only'  — a MISMATCH whose diff block contains the
-//     literal Cloudflare bot-fight marker `__CF$cv$params` — the exact
-//     divergence source check-article-byte-identity.mjs's own header comment
-//     documents as EXPECTED-live-only (a `<script>` tag Cloudflare's edge
-//     injects at serve time, never present in origin-rendered HTML).
-//     firstDiffLines() reports only the FIRST divergence point per locale, so
-//     the CF tag appearing in that reported block means the whole document
-//     UP TO that point matched — treated as non-divergent for this audit
-//     (confirmed empirically during this script's own smoke test: after
-//     fixing an unrelated local-fixture gap — see this PR's report — the
-//     ONLY remaining diff for a real, unmodified article was this exact tag).
-//     Reusing check-article-byte-identity.mjs unmodified means its own exit
-//     code conflates this known-tolerable case with genuine drift; this
-//     script does NOT alter that shared script, it only interprets its
-//     stdout more finely for periodic-audit purposes.
-//   - 'render-failure'      — "local file missing" (the fast-render side
-//     itself produced no output for this locale).
-//   - 'fetch-or-liveness'   — "curl ... exited" / "live fetch ... -> HTTP"
-//     (live URL unreachable or non-200 — e.g. a very recently published
-//     article still propagating; see header comment).
-//   - 'content-mismatch'    — a real MISMATCH with no CF marker in its
-//     reported diff block: the signal this audit actually exists to catch.
-// Returns { verdicts, diagnostics }: `verdicts` is the same locale->category
-// map this function has always produced (unchanged shape — categorizeLocaleVerdicts
-// and its tests consume only this). `diagnostics` additionally carries the raw
-// block text (the underlying script's MISMATCH/offset/context/line-diff
-// lines, verbatim) for locales that did NOT come back 'ok' — the detail a
-// human needs to see WHERE an article diverges, previously discarded here and
-// visible only in the CI job log for the run that produced it (see issue
-// #5444's first real-run finding: an audit that says only "FAIL
-// (content-mismatch)" gives nobody anywhere to start looking).
-export function parseLocaleVerdicts(combinedOutput) {
-  const verdicts = {};
-  const diagnostics = {};
-  let currentLocale = null;
-  let currentBlockLines = [];
+function plainMarkdown(text) {
+  return text.replace(/\[([^\]]+)\]\([^\n)]*\)/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\*\*(.*?)\*\*/g, '$1')
+    .replace(/\*(.*?)\*/g, '$1')
+    .replace(/(^|[\s([>{"'“‘])(_{1,3})(?=\S)([^\n]*?\S)\2(?=$|[\s)\]}.,!?;:'"”’<])/g, '$1$3');
+}
 
-  const flush = () => {
-    if (!currentLocale) return;
-    const firstLine = currentBlockLines[0] || '';
-    const blockText = currentBlockLines.join('\n');
-    let verdict;
-    if (/:\s*OK\s*—/.test(firstLine)) {
-      verdict = 'ok';
-    } else if (/local file missing/.test(firstLine)) {
-      verdict = 'render-failure';
-    } else if (/curl .* exited/.test(firstLine) || /live fetch .* -> HTTP/.test(firstLine)) {
-      verdict = 'fetch-or-liveness';
-    } else if (/:\s*MISMATCH\s*—/.test(firstLine) && blockText.includes('__CF$cv$params')) {
-      verdict = 'cf-bot-script-only';
-    } else if (/:\s*MISMATCH\s*—/.test(firstLine)) {
-      verdict = 'content-mismatch';
-    } else {
-      verdict = 'unknown';
+function paragraphs(translations) {
+  return Object.entries(translations).filter(([key]) => /^body\d+$/.test(key))
+    .flatMap(([, body]) => body.split(/\r?\n\s*\r?\n/))
+    .flatMap((block) => block.split(/\r?\n(?=\s*(?:#{1,6}\s|[-+*]\s|\d+[.)]\s|[|>]))/))
+    .map((block) => block.trim().replace(/^#{1,6}[^\n]*(?:\n|$)/, '').trim())
+    .filter((block) => !block.startsWith('|'))
+    .map((block) => normalize(plainMarkdown(block.replace(/^>\s?|^(?:[-+*]|\d+[.)])\s+/, ''))))
+    .filter((block) => block.length >= MIN_PARAGRAPH_LENGTH);
+}
+
+function attribute(tag, name) {
+  const match = tag.match(new RegExp(`\\s${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)')`, 'i'));
+  return match?.[1] ?? match?.[2];
+}
+
+function articleSchema(html) {
+  for (const [, tag, data] of html.matchAll(/(<script\b[^>]*>)([^]*?)<\/script\s*>/gi)) {
+    if (attribute(tag, 'type') !== 'application/ld+json') continue;
+    try {
+      const schema = JSON.parse(data);
+      const nodes = schema?.['@graph'] ?? [schema].flat();
+      const article = nodes.find((node) => [node?.['@type']].flat()
+        .some((type) => ['Article', 'NewsArticle', 'BlogPosting', 'Event', 'WebPage'].includes(type)));
+      if (article) return article;
+    } catch {
+      // Uno script estraneo o illeggibile non identifica il pezzo.
     }
-    verdicts[currentLocale] = verdict;
-    if (verdict !== 'ok') diagnostics[currentLocale] = blockText.trim();
+  }
+  return {};
+}
+
+// Marcatori emessi da boostDescriptionForCtr e clampMetaDescription.
+const DESCRIPTION_SUFFIX = {
+  it: /^(?:Aggiornato 20\d{2}\.|Scopri guide pratiche\b)/,
+  en: /^(?:Updated for 20\d{2}\.|Explore practical guides\b)/,
+  de: /^(?:Aktualisiert 20\d{2}\.|Entdecke praktische Ratgeber\b)/,
+  fr: /^(?:Mis à jour 20\d{2}\.|Découvrez des guides pratiques\b)/,
+};
+
+function descriptionMatches(expected, actual, full, locale) {
+  if (actual === expected) return true;
+  // Il JSON-LD conserva l'estratto integrale, anche dopo taglio e completamento.
+  if (!actual || full !== expected || actual.length > DESCRIPTION_BUDGET) return false;
+  if (expected.length < DESCRIPTION_BUDGET && actual.startsWith(expected)) {
+    return /^[\s.!?…(]/.test(actual.slice(expected.length));
+  }
+  if (expected.length <= DESCRIPTION_BUDGET) return false;
+  const prefix = actual.replace(/…$/, '').trimEnd();
+  if (expected.startsWith(prefix) && (/[.!?…]$/.test(actual) || expected[prefix.length] === ' ')) {
+    return true;
+  }
+  // Il taglio per frase può essere seguito dal marcatore annuale o dal
+  // completamento localizzato. Ogni parola precedente deve coincidere.
+  const suffix = DESCRIPTION_SUFFIX[locale];
+  return Boolean(suffix && [...actual.matchAll(/[.!?] +/g)].some(({ index, 0: boundary }) => {
+    const end = index + boundary.length;
+    return expected.startsWith(actual.slice(0, end)) && suffix.test(actual.slice(end));
+  }));
+}
+
+const CLOCK_TOLERANCE_MS = 60_000;
+
+// Di quanto la data della pagina segue quella del corpus. NaN se una delle due manca.
+function dateLead(expected, actual) {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(expected)) return Date.parse(actual.slice(0, 10)) - Date.parse(expected);
+  const zone = /(?:Z|[+-]\d\d:\d\d)$/i;
+  if (zone.test(expected)) return Date.parse(actual) - Date.parse(expected);
+  return Date.parse(`${actual.replace(zone, '')}Z`) - Date.parse(`${expected}Z`);
+}
+
+export function compareArticle(record, html, { date, updatedAt }) {
+  const schema = articleSchema(html);
+  const body = html.match(/<article\b[^>]*>([^]*?)<\/article\s*>/i)?.[1];
+  if (!body) return { category: 'fetch-or-liveness', reason: 'HTML senza corpo articolo' };
+  const content = body
+    .replace(/<(script|style|template)\b[^>]*>[^]*?<\/\1\s*>/gi, '')
+    .replace(/<section\b[^>]*\bdata-article-related\b[^>]*>[^]*?<\/section\s*>/gi, '')
+    .replace(/<\/?(?:p|li|section|div|h[1-6]|br|td|th|tr|blockquote)\b[^>]*>/gi, ' ');
+  const pageText = normalize(content);
+  const title = normalize(body.match(/<h1\b[^>]*>([^]*?)<\/h1\s*>/i)?.[1] ?? schema.headline);
+  const meta = [...html.matchAll(/<meta\b(?:[^"'<>]|"[^"]*"|'[^']*')*>/gi)]
+    .map(([tag]) => tag).find((tag) => attribute(tag, 'name')?.toLowerCase() === 'description');
+  const description = normalize(meta && attribute(meta, 'content'));
+  const expectedTitle = normalize(plainMarkdown(record.meta.title)).replace(/\s*\|\s*Frontaliere Ticino$/i, '');
+  const expectedDescription = repairSerpSnippet(normalize(plainMarkdown(record.meta.excerpt)));
+  const differences = [];
+  const add = (field, corpus, page) => differences.push({ field, corpus: corpus.slice(0, 120), page: page.slice(0, 120) });
+  // In italiano titolo e descrizione della pagina vengono dal record SEO, che l'API
+  // non pubblica: uno scarto lì non dice se la pagina è rimasta indietro.
+  if (record.locale !== 'it') {
+    if (title !== expectedTitle) add('title', expectedTitle, title);
+    if (expectedDescription && !descriptionMatches(expectedDescription, description, normalize(schema.description), record.locale)) {
+      add('description', expectedDescription, description);
+    }
+  }
+  // Lo schema Event descrive le date dell'evento, non quelle editoriali.
+  if (schema['@type'] !== 'Event') {
+    const published = normalize(schema.datePublished);
+    if (date && !(Math.abs(dateLead(date, published)) <= CLOCK_TOLERANCE_MS)) add('datePublished', date, published);
+    // Una pagina rigenerata dichiara una revisione più recente del corpus: è indietro solo se più vecchia.
+    const modified = normalize(schema.dateModified);
+    if (updatedAt && !(dateLead(updatedAt, modified) >= -CLOCK_TOLERANCE_MS)) add('dateModified', updatedAt, modified);
+  }
+  for (const paragraph of paragraphs(record.translations)) {
+    if (!pageText.includes(paragraph)) {
+      const start = pageText.indexOf(paragraph.slice(0, 24));
+      add('paragraph', paragraph, start < 0 ? '' : pageText.slice(start));
+    }
+  }
+  if (differences.length) return { category: 'content-mismatch', differences };
+  return { category: 'ok' };
+}
+
+export function categorizeLocaleVerdicts(verdicts) {
+  if (LOCALES.some((locale) => !CATEGORIES.includes(verdicts[locale]))) return 'fetch-or-liveness';
+  return CATEGORIES.find((category) => Object.values(verdicts).includes(category));
+}
+
+function pacedFetch() {
+  let lastStart = -Infinity;
+  return async (url) => {
+    const wait = 500 - (performance.now() - lastStart);
+    if (wait > 0) await sleep(Math.ceil(wait));
+    lastStart = performance.now();
+    return fetch(url, {
+      redirect: 'manual',
+      headers: { 'User-Agent': 'FrontaliereTicino-ArticleCorpusDriftAudit/1.0', 'Cache-Control': 'no-cache' },
+      signal: AbortSignal.timeout(15_000),
+    });
   };
+}
 
-  for (const line of combinedOutput.split('\n')) {
-    const m = /^\[byte-identity\]\s+(it|en|de|fr):\s/.exec(line);
-    if (m) {
-      flush();
-      currentLocale = m[1];
-      currentBlockLines = [line];
-    } else if (currentLocale) {
-      currentBlockLines.push(line);
+async function api(request, path, format = 'json') {
+  const response = await request(`${ARTICLES_API_BASE}/${path}`);
+  if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
+  return response[format]();
+}
+
+function pageUrl(section, locale, slug) {
+  return `${SITE}/${locale === 'it' ? '' : `${locale}/`}${routes[section.route][locale]}/${encodeURIComponent(slug)}/`;
+}
+
+export async function checkPage(request, url, record, dates) {
+  try {
+    const response = await request(url);
+    if (response.status === 404) return { category: 'not-published', url, reason: 'HTTP 404' };
+    if (!response.ok) return { category: 'fetch-or-liveness', url, reason: `HTTP ${response.status}` };
+    const html = await response.text();
+    const lang = attribute(html.match(/<html\b[^>]*>/i)?.[0] ?? '', 'lang');
+    if (lang && lang.split('-')[0].toLowerCase() !== record.locale) {
+      return { category: 'not-published', url, reason: `Lingua servita: ${lang}` };
     }
+    return { ...compareArticle(record, html, dates), url };
+  } catch (error) {
+    return { category: 'fetch-or-liveness', url, reason: error.message };
   }
-  flush();
-  return { verdicts, diagnostics };
 }
 
-// Categories that count as a genuine finding for this audit's pass/fail exit
-// code: real content drift, or a run this script could not even categorize
-// (fail loud rather than silently treat "could not evaluate" as a pass — see
-// AGENTS.md "never downgrade error to warning"). 'render-failure' and
-// 'fetch-or-liveness' are recorded and printed but do NOT fail the run: they
-// are operational/timing noise (a slow deploy propagation, a transient
-// network blip), not template drift — the thing this audit exists to catch.
-/**
- * Collapses the per-locale verdicts of one article into a single category.
- *
- * Pure and exported so the precedence order is unit-testable: it has been
- * wrong twice. The first version fell through to 'ok' whenever no known
- * verdict matched; the second only caught the all-'unknown' case, so a mix
- * (it=ok, en=unknown) still passed silently with en never actually verified
- * — the same blind spot, just narrowed (reviewer finding on PR #4914).
- *
- * Precedence, and why:
- *   1. no-locale-verdicts — the checker never printed a single line.
- *   2. content-mismatch   — real drift, the thing this audit exists to catch.
- *   3. unrecognized-verdicts — ANY locale unparseable. Outranks the tolerated
- *      noise below: 'it=cf-bot-script-only, en=unknown' must not report as a
- *      pass, because en was never verified at all.
- *   4-5. render-failure / fetch-or-liveness — operational noise, reported but
- *      not failing (see DIVERGENT_CATEGORIES).
- *   6. ok.
- */
-export function categorizeLocaleVerdicts(localeVerdicts) {
-  const values = Object.values(localeVerdicts ?? {});
-  if (values.length === 0) return 'no-locale-verdicts';
-  if (values.includes('content-mismatch')) return 'content-mismatch';
-  if (values.includes('unknown')) return 'unrecognized-verdicts';
-  if (values.includes('cf-bot-script-only')) return 'ok-cf-bot-script-only';
-  if (values.includes('render-failure')) return 'render-failure';
-  if (values.includes('fetch-or-liveness')) return 'fetch-or-liveness';
-  return 'ok';
+function sitemapDates(xml) {
+  return new Map([...xml.matchAll(/<url>([^]*?)<\/url>/g)].map(([, entry]) => [
+    normalize(entry.match(/<loc>([^<]+)<\/loc>/)?.[1]),
+    normalize(entry.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1]),
+  ]));
 }
 
-export const DIVERGENT_CATEGORIES = new Set(['content-mismatch', 'no-locale-verdicts', 'unrecognized-verdicts']);
+export function selectSample(registry, { onlyIds, sampleSize }, now = Date.now()) {
+  const pool = registry.filter(({ date }) => date === '' || Date.parse(date) <= now);
+  if (onlyIds) return pool.filter(({ id }) => onlyIds.includes(id));
+  const sample = [];
+  while (sample.length < sampleSize && pool.length) {
+    sample.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+  }
+  return sample;
+}
 
-/**
- * Rifiuta di misurare quando l'ambiente non puo' produrre un confronto valido.
- *
- * Questo audit confronta il rendering locale con la produzione. Il rendering
- * locale passa per `publish-article-fast.mjs`, che symlinka `public/images` nel
- * `distDir` perche' il renderer verifica con `statSync` che il file hero esista
- * prima di scriverlo in `og:image`, `<link rel=preload>`, `<img src>` e nei due
- * campi immagine del JSON-LD. Se `public/images/blog/` non e' su disco quel
- * symlink riesce comunque — puntare al nulla e' legale — ogni `statSync`
- * fallisce in silenzio e ogni articolo prende il fallback `/og-image.png`.
- *
- * Il risultato non e' un errore ma un VERDETTO SBAGLIATO: la run 34751134339
- * (2026-09-13) ha riportato 40 `content-mismatch` su 40 (10 articoli x 4
- * locale), tutte false, perche' un checkout sparse aveva escluso
- * `public/images/` (iniettato il 2026-08-19, 91983bf5d825; ultima run verde
- * 2026-08-10). Tre run rosse consecutive che nessuna modifica al corpus o al
- * sito poteva far tornare verdi.
- *
- * Per AGENTS.md — «se un gate sbaglia la MISURA, quello e' un difetto della
- * misura» — l'audit deve dire «non posso misurare», non «il corpus e' divergente
- * in 40 punti». Il bucket e' ora dichiarato opaco in
- * `scripts/ci/checkout-profile-analyzer.mjs`, quindi il profilo non puo' piu'
- * escluderlo; questa guardia e' la rete che rende DIAGNOSTICABILE, e non
- * silenziosa, la prossima volta che un need invisibile all'analisi statica
- * sparisce dal checkout.
- */
-export function assertHeroImagesOnDisk(rootDir, deps = {}) {
-  const {
-    // RICORSIVO, per costruzione accoppiato a `countTracked`. Contare i soli
-    // figli diretti qui mentre `git ls-files` cammina l'albero e' confrontare due
-    // popolazioni diverse, cioe' il difetto di misura che questa guardia esiste
-    // per impedire — e in questo repo non era teorico: `public/images/blog`
-    // tiene 9'514 file tracciati di cui 3'697 sotto `thumbnails/`, quindi un
-    // checkout PIENO avrebbe dato 5'817 >= 9'514 = falso e la guardia avrebbe
-    // abortito ogni run sana, fail-closed (rilievo della review su questa PR).
-    countOnDisk = (dir) => {
-      try {
-        return fs
-          .readdirSync(dir, { withFileTypes: true, recursive: true })
-          .filter((e) => e.isFile()).length;
-      } catch {
-        return 0;
+function validateRecord(record, section, locale, id) {
+  if (record?.schemaVersion !== 1 || record.section !== section || record.locale !== locale
+      || record.id !== id || !record.meta?.title?.trim() || typeof record.meta?.excerpt !== 'string'
+      || !record.translations || !Object.entries(record.translations)
+        .some(([key, value]) => /^body\d+$/.test(key) && typeof value === 'string' && value.trim())) {
+    throw new Error('Contenuto API assente o illeggibile');
+  }
+}
+
+async function audit(request, args, manifest, load, previous, samePublication = false) {
+  const slugs = await load('slugs.json');
+  if (slugs.commit !== manifest.commit) throw new Error('Manifest e registro slug di revisioni diverse');
+  const sections = {};
+  for (const [name, section] of Object.entries(SECTIONS)) {
+    if (args.section !== 'all' && args.section !== name) continue;
+    const registry = await load(section.registry);
+    if (!Array.isArray(registry) || registry.some(({ id, date, commit }) =>
+      !id || (date !== '' && !Number.isFinite(Date.parse(date))) || commit !== manifest.commit)) {
+      throw new Error(`Registro API incoerente: ${section.registry}`);
+    }
+    const dates = sitemapDates(await load(section.sitemap, 'text'));
+    if (!dates.size) throw new Error(`Sitemap API illeggibile: ${section.sitemap}`);
+    const sample = selectSample(registry, {
+      ...args, onlyIds: previous?.[name]?.results.map(({ articleId }) => articleId) ?? args.onlyIds,
+    });
+    const bodyApi = manifest.capabilities?.articleBodies;
+    if (bodyApi?.schemaVersion !== 1 || bodyApi.sections?.[name]?.status !== 'public') {
+      throw new Error(`API dei testi non disponibile: ${name}`);
+    }
+    const indexes = new Map();
+    for (const locale of LOCALES) {
+      const indexPath = bodyApi.sections[name].locales?.[locale]?.index;
+      if (!indexPath) throw new Error(`Indice dei testi assente: ${name}/${locale}`);
+      const index = await load(indexPath);
+      if (index.section !== name || index.locale !== locale || !index.entries) {
+        throw new Error(`Indice dei testi illeggibile: ${name}/${locale}`);
       }
-    },
-    countTracked = (dir) => {
-      const out = spawnSync('git', ['ls-files', '-z', '--', dir], {
-        cwd: rootDir,
-        encoding: 'utf-8',
-      });
-      // `git` assente o non-repo: l'indice non e' disponibile come riferimento.
-      // `null` significa «non misurabile», che e' diverso da zero — vedi sotto.
-      if (out.status !== 0 || typeof out.stdout !== 'string') return null;
-      return out.stdout.split('\0').filter(Boolean).length;
-    },
-  } = deps;
+      indexes.set(locale, index.entries);
+    }
+    const results = [];
+    for (const { id, date, updatedAt } of sample) {
+      const verdicts = {};
+      const diagnostics = {};
+      const italianSlug = slugs[section.key]?.[id]?.it;
+      const lastmod = italianSlug && dates.get(pageUrl(section, 'it', italianSlug));
+      // La sitemap può usare la pubblicazione come lastmod in assenza di una revisione.
+      const modified = updatedAt || (lastmod && dateLead(date, lastmod) !== 0 ? lastmod : undefined);
+      const prior = previous?.[name]?.results.find(({ articleId }) => articleId === id);
+      for (const locale of LOCALES) {
+        if (prior?.localeVerdicts[locale] === 'ok' && samePublication) {
+          verdicts[locale] = 'ok';
+          continue;
+        }
+        const slug = slugs[section.key]?.[id]?.[locale];
+        const fallback = slugs.fallbackReasons?.[section.key]?.[id]?.[locale];
+        const url = slug ? pageUrl(section, locale, slug) : undefined;
+        let verdict;
+        if (!slug || fallback) {
+          verdict = { category: 'not-published', url, reason: fallback || 'Slug della traduzione assente' };
+        } else {
+          try {
+            const entry = indexes.get(locale)[id];
+            if (entry?.status !== 'available' || !entry.path || !entry.expectedHash) {
+              throw new Error(`Testo API indisponibile: ${entry?.status ?? 'assente'}`);
+            }
+            const record = await load(entry.path);
+            validateRecord(record, name, locale, id);
+            if (record.revision !== entry.expectedHash) throw new Error('Testo e indice di revisioni diverse');
+            verdict = await checkPage(request, url, record, { date, updatedAt: modified });
+          } catch (error) {
+            verdict = { category: 'fetch-or-liveness', url, reason: error.message };
+          }
+        }
+        verdicts[locale] = verdict.category;
+        if (verdict.category !== 'ok') diagnostics[locale] = JSON.stringify(verdict);
+      }
+      const category = categorizeLocaleVerdicts(verdicts);
+      results.push({ articleId: id, ok: category === 'ok', category, localeVerdicts: verdicts, localeDiagnostics: diagnostics });
+      console.log(`${LABEL} ${name}/${id}: ${category}`);
+    }
+    const okCount = results.filter(({ ok }) => ok).length;
+    sections[name] = { corpusSize: registry.length, sampled: sample.length, okCount, failCount: sample.length - okCount, results };
+  }
+  return sections;
+}
 
-  // Il bucket e' `public/images`, non `public/images/blog`: e' l'unita' che il
-  // profilo sparse esclude (`!/public/images/`) ed e' anche l'insieme giusto
-  // per il renderer, che risolve il candidato hero con una regex su QUALUNQUE
-  // `/images/...` citato nella entry SEO — quindi un articolo puo' puntare a
-  // `public/images/places/...` e non solo a `blog/`. Misurare la sola
-  // sottocartella `blog/` lasciava scoperti quei casi (rilievo della review).
-  const rel = path.join('public', 'images');
-  const imagesDir = path.join(rootDir, rel);
-  const onDisk = countOnDisk(imagesDir);
-  const tracked = countTracked(rel);
-
-  // Il confronto e' contro l'INDICE di git, non contro una soglia inventata:
-  // in un checkout pieno i due numeri coincidono, in un checkout mutilato il
-  // disco e' sotto. Questo copre i tre modi in cui l'ambiente puo' mentire —
-  // directory assente, directory VUOTA, directory materializzata solo in parte
-  // — che un `existsSync` da solo non distingue (rilievo della review su questa
-  // PR: `existsSync` passava su una directory vuota e l'audit tornava a
-  // riportare `content-mismatch` falsi).
-  //
-  // Se l'indice non e' leggibile si degrada al solo controllo di non-vuoto:
-  // meglio una rete piu' larga che nessuna rete, e resta comunque piu' stretta
-  // dell'esistenza della directory.
-  if (tracked === null ? onDisk > 0 : onDisk >= tracked) return;
-
-  const misura = tracked === null
-    ? `${onDisk} file su disco (indice git non leggibile: nessun riferimento con cui confrontare)`
-    : `${onDisk} file su disco contro ${tracked} tracciati in git`;
-
-  throw new Error(
-    `[audit-article-corpus-drift] ABORT: ${rel} non e' materializzato — ${misura}.\n` +
-      "  Senza i file hero il rendering locale cade sul fallback '/og-image.png' per OGNI articolo\n" +
-      '  e questo audit riporterebbe `content-mismatch` su tutto il campione — 100% falsi positivi.\n' +
-      '  Causa tipica: un profilo sparse-checkout che esclude `public/images/`. Il bisogno arriva da\n' +
-      '  publish-article-fast.mjs via spawn, invisibile a checkout-profile-analyzer.mjs, che per questo\n' +
-      "  tratta ora `audit-article-corpus-drift.mjs` come entry point opaco (checkout pieno).\n" +
-      '  Non re-introdurre uno sparse-checkout su questo job.',
-  );
+export function assertReportObserved(sections) {
+  assertCorpusObserved(LABEL, Object.fromEntries(Object.entries(sections).map(([name, section]) => [
+    name, { total: section.corpusSize, observed: section.results?.filter(({ localeVerdicts }) =>
+      Object.values(localeVerdicts).some((category) => category !== 'fetch-or-liveness')).length ?? 0 },
+  ])));
 }
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  assertHeroImagesOnDisk(ROOT_DIR);
-  const { ARTICLE_SECTION_DESCRIPTORS, enumerateRenderableSectionArticleIds } = await import('../build-plugins/shared/articleSectionDescriptors.ts');
-  const sections = ARTICLE_SECTION_DESCRIPTORS.filter((s) => args.section === 'all' || s.name === args.section);
-
-  const report = { generatedAt: new Date().toISOString(), sampleSizeRequested: args.sampleSize, sections: {} };
-  let anyDivergence = false;
-
-  for (const section of sections) {
-    const ids = enumerateRenderableSectionArticleIds(section, ROOT_DIR);
-    const sample = args.onlyIds && args.onlyIds.length
-      ? args.onlyIds.filter((id) => ids.includes(id))
-      : sampleWithoutReplacement(ids, Math.min(args.sampleSize, ids.length));
-    console.log(`[audit-article-corpus-drift] section=${section.name} corpusSize=${ids.length} sampled=${sample.length}`);
-
-    const results = [];
-    for (const id of sample) {
-      const checkScript = path.join(ROOT_DIR, 'scripts', 'check-article-byte-identity.mjs');
-      const result = spawnSync('npx', [
-        '-y', 'tsx', checkScript, '--id', id, '--section', section.name, '--read-only-audit',
-      ], {
-        cwd: ROOT_DIR,
-        encoding: 'utf-8',
-      });
-      const combinedOutput = `${result.stdout || ''}\n${result.stderr || ''}`;
-      const { verdicts: localeVerdicts, diagnostics: localeDiagnostics } = parseLocaleVerdicts(combinedOutput);
-
-      const category = categorizeLocaleVerdicts(localeVerdicts);
-
-      const ok = !DIVERGENT_CATEGORIES.has(category);
-      if (!ok) anyDivergence = true;
-      results.push({ articleId: id, ok, category, localeVerdicts, localeDiagnostics });
-      console.log(`[audit-article-corpus-drift]   ${section.name}/${id}: ${ok ? `OK (${category})` : `FAIL (${category})`}`);
-      if (!ok) {
-        for (const [locale, detail] of Object.entries(localeDiagnostics)) {
-          console.log(`[audit-article-corpus-drift]     ${locale}:\n${detail}`);
-        }
-      }
+  const request = pacedFetch();
+  const manifest = await api(request, 'manifest.json');
+  if (!manifest.commit) throw new Error('Manifest senza revisione');
+  const documents = new Map();
+  async function load(path, format) {
+    if (!documents.has(path)) documents.set(path, await api(request, path, format));
+    return documents.get(path);
+  }
+  let publication = manifest;
+  let sections = await audit(request, args, manifest, load);
+  try {
+    if (Object.values(sections).some(({ failCount }) => failCount > 0)) {
+      // Una ripubblicazione recente può arrivare alla cache prima del manifest.
+      await sleep(3000);
+      const latest = await api(request, 'manifest.json');
+      if (!latest.commit) throw new Error('Manifest senza revisione');
+      const samePublication = latest.commit === manifest.commit && latest.generatedAt === manifest.generatedAt;
+      // Anche una risposta API incoerente può essere stata servita dalla cache.
+      documents.clear();
+      sections = await audit(request, args, latest, load, sections, samePublication);
+      publication = latest;
     }
-
-    report.sections[section.name] = {
-      corpusSize: ids.length,
-      sampled: sample.length,
-      okCount: results.filter((r) => r.ok).length,
-      failCount: results.filter((r) => !r.ok).length,
-      results,
-    };
+  } finally {
+    mkdirSync(dirname(args.report), { recursive: true });
+    writeFileSync(args.report, JSON.stringify({
+      generatedAt: new Date().toISOString(),
+      corpusCommit: publication.commit,
+      corpusGeneratedAt: publication.generatedAt,
+      sampleSizeRequested: args.sampleSize,
+      sections,
+    }, null, 2) + '\n');
   }
-
-  const reportPath = args.report ? path.resolve(args.report) : path.join(os.tmpdir(), 'article-corpus-drift-report.json');
-  fs.mkdirSync(path.dirname(reportPath), { recursive: true });
-  fs.writeFileSync(reportPath, JSON.stringify(report, null, 2) + '\n', 'utf-8');
-  console.log(`[audit-article-corpus-drift] report written to ${reportPath}`);
-
-  // Dopo la scrittura del report, non prima: se il campione e' vuoto il report
-  // coi `corpusSize` per sezione e' esattamente cio' che serve a capire perche',
-  // e lo step `Upload the drift report` del workflow lo pubblica comunque.
-  assertCorpusObserved(
-    '[audit-article-corpus-drift]',
-    Object.fromEntries(
-      Object.entries(report.sections).map(([name, s]) => [name, { total: s.corpusSize, observed: s.sampled }]),
-    ),
-  );
-
-  if (anyDivergence) {
-    console.error('[audit-article-corpus-drift] FAIL — at least one sampled article diverged (see categories above / report for detail)');
-    process.exit(1);
-  }
-  console.log('[audit-article-corpus-drift] PASS — no divergence found in this sample');
+  assertReportObserved(sections);
+  if (Object.values(sections).some(({ failCount }) => failCount > 0)) process.exitCode = 1;
 }
 
-// Run as standalone only if invoked directly. Same idiom as
-// scripts/audit-footer-root-presence.mjs and siblings — without it, merely
-// IMPORTING this module (as tests/audit-article-corpus-drift-categorize.test.ts
-// does to reach the pure categorizer) would execute the whole audit: spawn
-// `npx tsx` per sampled article, hit the live site, and call process.exit.
-const invokedDirectly = (() => {
-  // Entrypoint canonico, non suffisso del path (#7292): `endsWith` diceva true
-  // per QUALUNQUE entrypoint il cui `argv[1]` finisse con questo nome di file;
-  // `realpathSync` copre l'invocazione via symlink, dove `argv[1]` e' il link.
-  try { return import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href; }
-  catch { return false; }
-})();
-
-if (invokedDirectly) {
-  main().catch((err) => {
-    console.error('[audit-article-corpus-drift] fatal error:', err);
-    process.exit(1);
+if (isInvokedDirectly(import.meta.url)) {
+  main().catch((error) => {
+    console.error(LABEL, error);
+    process.exitCode = 1;
   });
 }
