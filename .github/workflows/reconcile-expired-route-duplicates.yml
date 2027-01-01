@@ -27,6 +27,10 @@ jobs:
   reconcile:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    env:
+      # The sweep holds the whole archive (1.6 GB of JSON) and passes Node's
+      # default heap limit of about 4 GB; the runner has 16 GB.
+      NODE_OPTIONS: '--max-old-space-size=8192'
 
     steps:
       - name: Checkout
@@ -131,12 +135,14 @@ jobs:
             capRefused: report.capRefused,
             crossSliceDuplicatesBefore: report.crossSliceDuplicatesBefore,
             crossSliceDuplicatesAfter: report.crossSliceDuplicatesAfter,
+            crossSliceDuplicatesProven: report.crossSliceDuplicatesProven,
           };
           console.log(JSON.stringify(summary, null, 2));
-          if (report.filesChanged !== 0 || report.crossSliceDuplicatesAfter !== 0) {
-            throw new Error(
-              `expired archive not converged: filesChanged=${report.filesChanged}, crossSliceDuplicatesAfter=${report.crossSliceDuplicatesAfter}`,
-            );
+          // Converged = a second sweep has nothing left to repair. The overlaps
+          // still counted above are reported, not refused (#17631): the sweep
+          // itself fails when it introduces one.
+          if (report.filesChanged !== 0) {
+            throw new Error(`expired archive not converged: filesChanged=${report.filesChanged}`);
           }
           NODE
 

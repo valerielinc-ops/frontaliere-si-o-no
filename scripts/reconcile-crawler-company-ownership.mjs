@@ -551,7 +551,7 @@ export function auditExpiredArchiveRouteOverlaps(slices) {
   const ownersByLocaleSlug = new Map();
   const crossSliceDuplicateRoutes = [];
   const overlapKeys = new Set();
-  const addOverlap = (route, previous, current) => {
+  const addOverlap = (route, previous, current, proven = false) => {
     if (!previous || previous.file === current.file) return;
     const files = [previous.file, current.file].sort();
     const key = `${route}\u0000${files.join('\u0000')}`;
@@ -562,6 +562,9 @@ export function auditExpiredArchiveRouteOverlaps(slices) {
       route,
       files,
       slugs: [previous.slug, current.slug],
+      // Both records resolve to this exact path. Otherwise one of them has no
+      // canton, its path is unknown and the overlap is only a suspicion.
+      proven,
     });
   };
   for (const slice of slices || []) {
@@ -578,7 +581,7 @@ export function auditExpiredArchiveRouteOverlaps(slices) {
           const unknown = coarseOwners.find((previous) => !previous.claim.resolved && previous.file !== file);
           if (unknown) addOverlap(unknown.claim.routeKey, unknown, owner);
           const previous = ownersByPath.get(claim.path);
-          if (previous) addOverlap(claim.path, previous, owner);
+          if (previous) addOverlap(claim.path, previous, owner, true);
           else ownersByPath.set(claim.path, owner);
         }
         coarseOwners.push(owner);
@@ -593,6 +596,42 @@ export function auditExpiredArchiveRouteOverlaps(slices) {
       .map((slice) => path.basename(String(slice?.file || slice?.key || '')))
       .filter((file) => retired.has(file)))],
   };
+}
+
+/**
+ * Locale slugs that the sweep leaves with more owning records than it found.
+ *
+ * It counts records, not files: merging two rows moves their history between
+ * files, and a duplicate that was already inside one file must not look new
+ * because it now spans two. Unchanged files weigh the same on both sides, so
+ * only the changed ones are compared; the whole archive is read again just for
+ * the slugs that gained a record, since a lone new owner is not a duplicate.
+ *
+ * @param {Array<{before: object[], after: object[]}>} changes changed files only
+ * @param {Array<{jobs: object[]}>} slices the archive as the sweep leaves it
+ */
+export function introducedDuplicateRoutes(changes, slices) {
+  const claimedSlugs = (job) => new Set(
+    jobDetailOwnershipRouteClaimsFor(job, { expired: true }).map((claim) => `${claim.locale}:${claim.slug}`),
+  );
+  const delta = new Map();
+  const count = (jobs, weight) => {
+    for (const job of jobs) {
+      for (const slug of claimedSlugs(job)) delta.set(slug, (delta.get(slug) || 0) + weight);
+    }
+  };
+  for (const { before, after } of changes) {
+    count(before, -1);
+    count(after, 1);
+  }
+  const owners = new Map([...delta].filter(([, gained]) => gained > 0).map(([slug]) => [slug, 0]));
+  if (owners.size === 0) return [];
+  for (const { jobs } of slices) {
+    for (const job of jobs) {
+      for (const slug of claimedSlugs(job)) if (owners.has(slug)) owners.set(slug, owners.get(slug) + 1);
+    }
+  }
+  return [...owners].filter(([, total]) => total > 1).map(([slug]) => slug).sort();
 }
 
 /**
@@ -716,10 +755,14 @@ export function sweepExpiredArchiveSlices({
   capRefused += crossSliceCapRefused;
 
   const changedFiles = new Set();
+  const changes = [];
   for (const slice of slices) {
     const finalJobs = finalJobsByFile.get(slice.file) || [];
     const changed = entriesSignature(finalJobs) !== slice.originalSignature;
-    if (changed) changedFiles.add(slice.file);
+    if (changed) {
+      changedFiles.add(slice.file);
+      changes.push({ before: slice.jobs, after: finalJobs });
+    }
     // Make the audit below represent exactly what an apply would persist. An
     // unchanged file retains the parsed candidate; no deep-cloned original is
     // kept solely for this comparison.
@@ -729,18 +772,15 @@ export function sweepExpiredArchiveSlices({
   }
 
   const afterAudit = auditExpiredArchiveRouteOverlaps(slices);
-  const overlapKey = (overlap) => `${overlap.companyKey}::${overlap.route}`;
-  const beforeOverlapKeys = new Set(beforeAudit.crossSliceDuplicateRoutes.map(overlapKey));
-  const introducedOverlaps = afterAudit.crossSliceDuplicateRoutes.filter(
-    (overlap) => !beforeOverlapKeys.has(overlapKey(overlap)),
-  );
-  const touchedExistingOverlaps = afterAudit.crossSliceDuplicateRoutes.filter(
-    (overlap) => beforeOverlapKeys.has(overlapKey(overlap))
-      && overlap.files.some((file) => changedFiles.has(file)),
-  );
-  if (apply && (introducedOverlaps.length > 0 || touchedExistingOverlaps.length > 0)) {
+  // Overlaps that the archive already had are tolerated (owner decision of
+  // 2027-01-01, #17631): they belong to distinct postings that no rule can
+  // merge, and assembly gives each route one owner before publishing. Requiring
+  // zero, or refusing every file that still held one, kept the weekly run red
+  // and blocked the repairs of all the other files.
+  const introducedRoutes = introducedDuplicateRoutes(changes, slices);
+  if (apply && introducedRoutes.length > 0) {
     throw new Error(
-      `expired archive sweep left ${afterAudit.crossSliceDuplicateRoutes.length} cross-slice route overlap(s)`,
+      `expired archive sweep introduced ${introducedRoutes.length} duplicate route(s): ${introducedRoutes.slice(0, 5).join(', ')}`,
     );
   }
   if (apply) {
@@ -764,6 +804,8 @@ export function sweepExpiredArchiveSlices({
     capRefused,
     crossSliceDuplicatesBefore: beforeAudit.crossSliceDuplicateRoutes.length,
     crossSliceDuplicatesAfter: afterAudit.crossSliceDuplicateRoutes.length,
+    crossSliceDuplicatesProven: afterAudit.crossSliceDuplicateRoutes.filter((overlap) => overlap.proven).length,
+    duplicatesIntroduced: introducedRoutes.length,
     crossSliceCollapsed,
     retiredArchiveFiles: beforeAudit.retiredArchiveFiles,
     report,

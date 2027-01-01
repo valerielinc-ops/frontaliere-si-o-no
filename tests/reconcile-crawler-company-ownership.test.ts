@@ -15,6 +15,7 @@ import {
   assertNoDuplicateRoutesWithin,
   assertNoOverlappingJobs,
   auditExpiredArchiveRouteOverlaps,
+  introducedDuplicateRoutes,
   ISSUE_6759_COVERAGE,
   ISSUE_6797_SHARED_BOARD_TRANSFERS,
   localeRouteKeys,
@@ -512,6 +513,98 @@ describe('issue #6759 reconciliation', () => {
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
+  });
+
+  it('repairs a file that still holds a historical cross-company overlap (#17631, run 50604869129)', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'expired-historical-overlap-'));
+    const daysAgo = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
+    const entry = (companyKey: string, slug: string, expiredDaysAgo: number, alias: string) => ({
+      slug,
+      companyKey,
+      canton: 'TI',
+      expiredAt: daysAgo(expiredDaysAgo),
+      slugByLocale: { it: slug },
+      previousSlugsByLocale: { de: [alias] },
+    });
+    const agency = [
+      entry('agency', 'agency-old', 20, 'agency-own-route'),
+      entry('agency', 'agency-new', 10, 'agency-own-route'),
+      entry('agency', 'agency-other', 15, 'published-by-both'),
+    ];
+    const sister = [entry('sister', 'sister-only', 5, 'published-by-both')];
+    writeFileSync(join(dir, 'agency.json'), JSON.stringify(agency));
+    writeFileSync(join(dir, 'sister.json'), JSON.stringify(sister));
+    try {
+      const report = sweepExpiredArchiveSlices({ dir, apply: true });
+      expect(report).toMatchObject({
+        filesChanged: 1,
+        collapsed: 1,
+        crossSliceDuplicatesBefore: 1,
+        crossSliceDuplicatesAfter: 1,
+        crossSliceDuplicatesProven: 1,
+        duplicatesIntroduced: 0,
+      });
+      const written = JSON.parse(readFileSync(join(dir, 'agency.json'), 'utf8'));
+      expect(written.map((job: { slug: string }) => job.slug).sort()).toEqual(['agency-new', 'agency-other']);
+      expect(JSON.parse(readFileSync(join(dir, 'sister.json'), 'utf8'))).toEqual(sister);
+
+      // The weekly verification runs the same sweep on what was persisted.
+      expect(sweepExpiredArchiveSlices({ dir, apply: false })).toMatchObject({
+        filesChanged: 0,
+        crossSliceDuplicatesAfter: 1,
+      });
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('separates a proven overlap from a record whose path is unknown', () => {
+    const row = (companyKey: string, extra: object) => ({
+      companyKey,
+      slug: `${companyKey}-it`,
+      expiredAt: '2026-09-01T00:00:00.000Z',
+      slugByLocale: { it: `${companyKey}-it` },
+      previousSlugsByLocale: { de: ['shared-route'] },
+      ...extra,
+    });
+    const proven = (jobs: object[][]) => auditExpiredArchiveRouteOverlaps(
+      jobs.map((rows, index) => ({ file: `slice-${index}.json`, jobs: rows })),
+    ).crossSliceDuplicateRoutes.map((overlap) => overlap.proven);
+    expect(proven([[row('a', { canton: 'TI' })], [row('b', { canton: 'TI' })]])).toEqual([true]);
+    expect(proven([[row('a', {})], [row('b', { canton: 'TI' })]])).toEqual([false]);
+    expect(proven([[row('a', { canton: 'ZH' })], [row('b', { canton: 'TI' })]])).toEqual([]);
+  });
+
+  it('reports only the duplicates that a change creates, wherever the records are stored', () => {
+    const row = (slug: string, aliases: string[] = []) => ({
+      slug,
+      companyKey: 'acme',
+      canton: 'TI',
+      expiredAt: '2026-09-01T00:00:00.000Z',
+      slugByLocale: { it: slug },
+      previousSlugsByLocale: { de: aliases },
+    });
+    const a = row('a', ['shared']);
+    const b = row('b', ['shared']);
+    const other = row('other', ['taken']);
+
+    // Same two owners, now in two files instead of one: nothing new.
+    expect(introducedDuplicateRoutes(
+      [{ before: [a, b], after: [a] }, { before: [], after: [b] }],
+      [{ jobs: [a] }, { jobs: [b] }],
+    )).toEqual([]);
+    // A new address with a single owner is not a duplicate.
+    const renamed = row('a', ['shared', 'fresh']);
+    expect(introducedDuplicateRoutes(
+      [{ before: [a], after: [renamed] }],
+      [{ jobs: [renamed] }, { jobs: [other] }],
+    )).toEqual([]);
+    // An address that an untouched file already owns is.
+    const clashing = row('a', ['shared', 'taken']);
+    expect(introducedDuplicateRoutes(
+      [{ before: [a], after: [clashing] }],
+      [{ jobs: [clashing] }, { jobs: [other] }],
+    )).toEqual(['de:taken']);
   });
 
   it('processes each overlapping company group without cloning unrelated archives', () => {
