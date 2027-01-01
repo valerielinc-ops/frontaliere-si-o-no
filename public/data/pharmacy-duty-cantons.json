@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-31T19:42:52.428Z",
+  "generatedAt": "2027-01-01T01:08:26.161Z",
   "windowDays": 7,
   "dutyHubPath": "/farmacie-di-turno/",
   "cantons": {
@@ -9,7 +9,7 @@
         "TI"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-31T19:42:03.309Z",
+      "fetchedAt": "2027-01-01T01:07:35.751Z",
       "sourceUrl": "https://www.ofct.ch/farmacieturno/",
       "sourceType": "official",
       "duties": [
@@ -91,7 +91,7 @@
           "coverageName": "Bellinzonese",
           "dutyType": "day",
           "startsAt": "2027-01-03T08:00:00.000Z",
-          "endsAt": "2027-01-05T17:30:00.000Z",
+          "endsAt": "2027-01-05T08:00:00.000Z",
           "sourceUrl": "https://www.ofct.ch/bellinzonese/"
         },
         {
@@ -113,6 +113,15 @@
           "sourceUrl": "https://www.ofct.ch/mendrisiotto/"
         },
         {
+          "pharmacy": "Camorino",
+          "city": "Camorino",
+          "coverageName": "Bellinzonese",
+          "dutyType": "day",
+          "startsAt": "2027-01-05T08:00:00.000Z",
+          "endsAt": "2027-01-08T08:00:00.000Z",
+          "sourceUrl": "https://www.ofct.ch/bellinzonese/"
+        },
+        {
           "pharmacy": "Moderna",
           "city": "Bodio",
           "coverageName": "Biasca e Valli",
@@ -120,15 +129,6 @@
           "startsAt": "2027-01-05T17:00:00.000Z",
           "endsAt": "2027-01-08T17:00:00.000Z",
           "sourceUrl": "https://www.ofct.ch/biasca-e-valli/"
-        },
-        {
-          "pharmacy": "Camorino",
-          "city": "Camorino",
-          "coverageName": "Bellinzonese",
-          "dutyType": "day",
-          "startsAt": "2027-01-05T17:30:00.000Z",
-          "endsAt": "2027-01-08T17:30:00.000Z",
-          "sourceUrl": "https://www.ofct.ch/bellinzonese/"
         }
       ],
       "unresolvedDuties": 4
@@ -138,19 +138,10 @@
         "GE"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-31T19:42:51.119Z",
+      "fetchedAt": "2027-01-01T01:08:24.808Z",
       "sourceUrl": "https://pharmageneve.swiss/pharmacie-de-garde/",
       "sourceType": "association",
       "duties": [
-        {
-          "pharmacy": "pharma24",
-          "city": "Genève",
-          "coverageName": "Genève",
-          "dutyType": "24h",
-          "startsAt": "2026-12-30T23:00:00.000Z",
-          "endsAt": "2026-12-31T23:00:00.000Z",
-          "sourceUrl": "https://pharmageneve.swiss/pharmacie-de-garde/"
-        },
         {
           "pharmacy": "pharma24",
           "city": "Genève",
@@ -212,6 +203,15 @@
           "dutyType": "24h",
           "startsAt": "2027-01-06T23:00:00.000Z",
           "endsAt": "2027-01-07T23:00:00.000Z",
+          "sourceUrl": "https://pharmageneve.swiss/pharmacie-de-garde/"
+        },
+        {
+          "pharmacy": "pharma24",
+          "city": "Genève",
+          "coverageName": "Genève",
+          "dutyType": "24h",
+          "startsAt": "2027-01-07T23:00:00.000Z",
+          "endsAt": "2027-01-08T23:00:00.000Z",
           "sourceUrl": "https://pharmageneve.swiss/pharmacie-de-garde/"
         }
       ],
@@ -233,19 +233,10 @@
         "BS"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-31T19:42:52.428Z",
+      "fetchedAt": "2027-01-01T01:08:26.161Z",
       "sourceUrl": "https://www.bs.ch/gd/md/hoheitliche-funktionen/kantonsapothekerin/liste-der-apotheken-basel-stadt",
       "sourceType": "official",
       "duties": [
-        {
-          "pharmacy": "24 Stunden Apotheke Basel AG",
-          "city": "Basel",
-          "coverageName": "Basilea Città",
-          "dutyType": "24h",
-          "startsAt": "2026-12-30T23:00:00.000Z",
-          "endsAt": "2026-12-31T23:00:00.000Z",
-          "sourceUrl": "https://www.bs.ch/gd/md/hoheitliche-funktionen/kantonsapothekerin/liste-der-apotheken-basel-stadt"
-        },
         {
           "pharmacy": "24 Stunden Apotheke Basel AG",
           "city": "Basel",
@@ -307,6 +298,15 @@
           "dutyType": "24h",
           "startsAt": "2027-01-06T23:00:00.000Z",
           "endsAt": "2027-01-07T23:00:00.000Z",
+          "sourceUrl": "https://www.bs.ch/gd/md/hoheitliche-funktionen/kantonsapothekerin/liste-der-apotheken-basel-stadt"
+        },
+        {
+          "pharmacy": "24 Stunden Apotheke Basel AG",
+          "city": "Basel",
+          "coverageName": "Basilea Città",
+          "dutyType": "24h",
+          "startsAt": "2027-01-07T23:00:00.000Z",
+          "endsAt": "2027-01-08T23:00:00.000Z",
           "sourceUrl": "https://www.bs.ch/gd/md/hoheitliche-funktionen/kantonsapothekerin/liste-der-apotheken-basel-stadt"
         }
       ],
@@ -317,19 +317,10 @@
         "ZH"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-31T19:42:52.428Z",
+      "fetchedAt": "2027-01-01T01:08:26.161Z",
       "sourceUrl": "https://www.avkz.ch/notfalldienst",
       "sourceType": "association",
       "duties": [
-        {
-          "pharmacy": "Bellevue Apotheke",
-          "city": "Zürich",
-          "coverageName": "Zurigo",
-          "dutyType": "24h",
-          "startsAt": "2026-12-30T23:00:00.000Z",
-          "endsAt": "2026-12-31T23:00:00.000Z",
-          "sourceUrl": "https://www.avkz.ch/notfalldienst"
-        },
         {
           "pharmacy": "Bellevue Apotheke",
           "city": "Zürich",
@@ -392,6 +383,15 @@
           "startsAt": "2027-01-06T23:00:00.000Z",
           "endsAt": "2027-01-07T23:00:00.000Z",
           "sourceUrl": "https://www.avkz.ch/notfalldienst"
+        },
+        {
+          "pharmacy": "Bellevue Apotheke",
+          "city": "Zürich",
+          "coverageName": "Zurigo",
+          "dutyType": "24h",
+          "startsAt": "2027-01-07T23:00:00.000Z",
+          "endsAt": "2027-01-08T23:00:00.000Z",
+          "sourceUrl": "https://www.avkz.ch/notfalldienst"
         }
       ],
       "unresolvedDuties": 0
@@ -401,7 +401,7 @@
         "SO"
       ],
       "state": "fresh",
-      "fetchedAt": "2026-12-31T19:42:52.428Z",
+      "fetchedAt": "2027-01-01T01:08:26.161Z",
       "sourceUrl": "https://avso.ch/notfalldienst-apotheken/",
       "sourceType": "association",
       "duties": [
