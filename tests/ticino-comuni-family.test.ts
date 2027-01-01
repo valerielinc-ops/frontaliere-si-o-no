@@ -11,7 +11,9 @@ import {
   resolveNoticeIssuer,
   roleTitleFromNotice,
 } from '../scripts/lib/ticino-comuni-notice.mjs';
+import { CRAWLER_BROWSER_USER_AGENT } from '../scripts/lib/crawler-browser-user-agent.mjs';
 import {
+  TICINO_COMUNI_USER_AGENT,
   RobotsDisallowedError,
   createPoliteClient,
 } from '../scripts/lib/ticino-comuni-polite-client.mjs';
@@ -376,6 +378,95 @@ describe('parseDedicatedPage e rendered-cityos', () => {
   it('senza contenitore o marcatore la pagina non e\' riconosciuta', () => {
     expect(parseDedicatedPage('<body><main>altro</main></body>', { baseUrl: 'https://esempio.ch/', containerSelector: 'main', marker: 'Concorsi' }).recognized).toBe(false);
     expect(parseDedicatedPage('<body></body>', { baseUrl: 'https://esempio.ch/', containerSelector: 'main' }).recognized).toBe(false);
+  });
+
+  const voce = (nome: string) => coveredTicinoComuni().find((entry) => entry.municipality === nome)!;
+
+  it.each([
+    ['Lamone', '<table class="posts-data-table"><thead><tr><th>Documento</th></tr></thead><tbody><tr><td><a href="/document/tecnico/">Concorso per un tecnico</a></td><td>02.12.2026</td><td><a class="dlp-download-link" href="/bando.pdf">Scarica</a></td></tr></tbody></table>', '/bando.pdf'],
+    ['Novazzano', '<div id="wpdm-all-packages"><table class="wpdm-all-packages-table"><thead><tr><th id="title">Nome documento</th></tr></thead><tbody><tr class="__dt_row"><td class="__dt_col_title"><strong>Concorso per un tecnico</strong></td><td>02.12.2026</td><td class="__dt_col_download_link"><a href="#" data-downloadurl="/download/tecnico/?wpdmdl=123&amp;refresh=temporaneo">Scarica</a></td></tr></tbody></table></div>', '/download/tecnico/?wpdmdl=123'],
+  ])('legge il titolo e il download ufficiale dalla stessa riga di %s', (nome, html, percorso) => {
+    const { listing } = voce(nome);
+    const parsed = parseDedicatedPage(html, { ...listing, baseUrl: listing.url });
+    expect(parsed).toMatchObject({ recognized: true, empty: false, rows: [{
+      title: 'Concorso per un tecnico', url: new URL(percorso, listing.url).href, date: '2026-12-02',
+    }] });
+    expect(parseDedicatedPage(html.replace('>Concorso per un tecnico<', '><'), {
+      ...listing, baseUrl: listing.url,
+    })).toMatchObject({ recognized: false, empty: false });
+  });
+
+  it('segue il link successivo nella categoria Municipio di Acquarossa', () => {
+    const { listing } = voce('Acquarossa');
+    const html = '<body class="term-1-municipio"><div class="content"><h2 class="category">Municipio</h2>'
+      + '<div class="articles"><a href="/bando.pdf">Concorso per un tecnico</a></div>'
+      + '<ul class="pager"><li class="active">1</li><li><a href="page/2/">2</a></li></ul></div></body>';
+    expect(parseDedicatedPage(html, { ...listing, baseUrl: listing.url })).toMatchObject({
+      recognized: true, empty: false, nextUrl: new URL('page/2/', listing.url).href,
+    });
+  });
+
+  it('distingue la pagina vuota di Quinto dal menu con la stessa voce', () => {
+    const { listing } = voce('Quinto');
+    const html = '<nav>Offerte di lavoro</nav><main id="site-main"><div class="uk-width-3-4@m"><h1>Offerte di lavoro</h1></div></main>';
+    expect(parseDedicatedPage(html, { ...listing, baseUrl: listing.url })).toMatchObject({ recognized: true, empty: true });
+    expect(parseDedicatedPage(html.replace('<h1>Offerte di lavoro</h1>', ''), {
+      ...listing, baseUrl: listing.url,
+    })).toMatchObject({ recognized: false, empty: false });
+  });
+
+  it('segue la scheda WordPress di Paradiso e legge solo il PDF del concorso', async () => {
+    const entry = voce('Paradiso');
+    const archive = '<body class="category-concorsi"><main id="content"><h1>Categoria: <span>Concorsi</span></h1>'
+      + '<div id="grid-wrapper"><article class="category-concorsi"><time>02.01.2027</time>'
+      + '<h2 class="entry-title"><a rel="bookmark" href="/concorso/">Concorso per l’assunzione di un tecnico</a></h2></article></div></main></body>';
+    const detail = '<main id="content"><article class="category-concorsi"><div class="entry themeform">'
+      + '<a href="/bando.pdf">Bando</a></div></article><a href="/calendario.pdf">Calendario</a></main>';
+    const urls: string[] = [];
+    const client = createPoliteClient({
+      respectRobots: false,
+      sleep: async () => {},
+      fetchImpl: (async (url: string) => {
+        urls.push(url);
+        return new Response(url === entry.listing.url ? archive : detail);
+      }) as typeof fetch,
+    });
+    const documents: string[] = [];
+    await fetchTicinoComuneJobs(entry, {
+      client,
+      now: new Date('2027-01-02T12:00:00Z'),
+      extractPdf: (async (url: string) => {
+        documents.push(url);
+        return { rawText: '', httpStatus: 200 };
+      }) as typeof import('../scripts/lib/pdf-job-content.mjs').extractPdfJobContentFromUrl,
+    });
+    expect(urls).toEqual([entry.listing.url, 'https://paradiso.ch/concorso/']);
+    expect(documents).toEqual(['https://paradiso.ch/bando.pdf']);
+  });
+
+  it('usa lo User-Agent dichiarato fin dalla prima richiesta e lo mantiene anche sui PDF', async () => {
+    const optedIn = ['Brusino Arsizio', 'Lamone', 'Novazzano'].map(voce);
+    expect(optedIn.map((entry) => entry.userAgent)).toEqual(['browser', 'browser', 'browser']);
+    expect(voce('Quinto').userAgent).toBeUndefined();
+    const calls: Array<[string, string | null]> = [];
+    const client = createPoliteClient({
+      browserHosts: optedIn.map((entry) => new URL(entry.listing.url).hostname),
+      respectRobots: false,
+      sleep: async () => {},
+      fetchImpl: (async (url: string, init: RequestInit) => {
+        calls.push([url, new Headers(init.headers).get('User-Agent')]);
+        return new Response('', { status: 406 });
+      }) as typeof fetch,
+    });
+    const listing = optedIn[0].listing.url;
+    const pdf = new URL('/bando.pdf', listing).href;
+    const quinto = voce('Quinto').listing.url;
+    expect((await client.fetch(listing)).status).toBe(406);
+    await client.fetch(pdf, { headers: { 'User-Agent': 'DefaultPdfAgent' } });
+    await client.fetch(quinto);
+    expect(calls).toEqual([
+      [listing, CRAWLER_BROWSER_USER_AGENT], [pdf, CRAWLER_BROWSER_USER_AGENT], [quinto, TICINO_COMUNI_USER_AGENT],
+    ]);
   });
 
   it('legge lista e scheda renderizzate da CityOS', () => {

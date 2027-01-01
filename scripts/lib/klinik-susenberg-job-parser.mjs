@@ -25,6 +25,7 @@
  * Domain note: the historic `www.klinik-susenberg.ch` 301-redirects to
  * `https://www.susenbergklinik.ch/`.
  */
+import { CRAWLER_BROWSER_USER_AGENT } from './crawler-browser-user-agent.mjs';
 import { createHash } from 'node:crypto';
 import { sourcePostingDateFields } from './source-posting-date.mjs';
 import { detectLang } from './dedicated-crawler-common.mjs';
@@ -44,8 +45,7 @@ import { buildPdfBackedDescription, extractPdfJobContentFromUrl } from './pdf-jo
  * a handful of other Swiss hospital parsers behind ModSecurity / TYPO3
  * dynamic-cache rules.
  */
-const BROWSER_USER_AGENT = process.env.JOBS_CRAWLER_BROWSER_USER_AGENT
-  || 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36';
+const BROWSER_USER_AGENT = CRAWLER_BROWSER_USER_AGENT;
 
 async function fetchHtml(url) {
   const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20_000;
