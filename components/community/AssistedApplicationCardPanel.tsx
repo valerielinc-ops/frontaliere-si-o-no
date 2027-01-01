@@ -324,7 +324,7 @@ export default function AssistedApplicationCardPanel({
   const reusingConfirmedInvalidMarker = confirmedMarkerContextKeyRef.current === widgetContextKey
     && invalidRetryContextKeyRef.current === widgetContextKey;
   const waiting = submitting || (!reusingConfirmedInvalidMarker && (busy || paymentCheckRequired || paymentCheckStatus !== 'idle'));
-  const heading = t(registering ? 'jobBoard.assisted.card.registerTitle' : 'jobBoard.assisted.card.payTitle');
+  const heading = t(registering ? 'jobBoard.assisted.card.registerTitle' : 'jobBoard.assisted.paymentMethods');
 
   const ctaLabel = registering
     ? t('jobBoard.assisted.card.registerCta')
@@ -397,7 +397,7 @@ export default function AssistedApplicationCardPanel({
     if (formOption !== option || !checkoutId) return null;
     const id = checkoutId;
     const formRegistering = formOption === 'on_submission';
-    const formHeading = t(formRegistering ? 'jobBoard.assisted.card.registerTitle' : 'jobBoard.assisted.card.payTitle');
+    const formHeading = t(formRegistering ? 'jobBoard.assisted.card.registerTitle' : 'jobBoard.assisted.paymentMethods');
     return (
       <div
         key={formOption}
@@ -422,7 +422,7 @@ export default function AssistedApplicationCardPanel({
           onClose={onClose}
           busy={waiting}
           footer={(
-            <div className="mt-3">
+            <div className={'mt-3' + (actionSlot ? ' md:mt-0' : '')}>
               {message && !actionSlot && (
                 <div
                   role="alert"

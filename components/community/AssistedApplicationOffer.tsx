@@ -344,12 +344,14 @@ export default function AssistedApplicationOffer({
   const showPasteLinkLine = !paymentWidget && !paidLoading;
 
   const twoOptionsBody = (
-    <div className="flex min-w-0 flex-col gap-3 pb-2 md:grid md:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)] md:items-stretch md:gap-6" data-testid="assisted-application-two-options">
-      {/* On a phone both columns dissolve into one stack, ordered with `order`; from `md` they are two columns. */}
-      <div className="contents md:flex md:min-w-0 md:flex-col md:gap-3">
+    <div className="flex min-w-0 flex-col gap-3 pb-2 md:grid md:pb-1 md:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)] md:items-stretch md:gap-6" data-testid="assisted-application-two-options">
+      {/* On a phone both columns dissolve into one stack, ordered with `order`; from `md` they are two columns.
+          The left one is as tall as the dialog and stays put while a long payment form scrolls next to it. */}
+      <div className="contents md:block md:min-w-0">
+      <div className="contents md:sticky md:top-0 md:flex md:min-h-[min(100%,calc(100dvh_-_3rem_-_var(--offer-ad-inset,0px)))] md:flex-col md:gap-3" data-testid="assisted-application-offer-aside">
         {jobDetails && (
           <section
-            className={'order-1 min-w-0 rounded-stripe border border-edge bg-surface p-3 sm:p-4'}
+            className="order-1 min-w-0 rounded-stripe border border-edge bg-surface p-3 sm:p-4 md:flex md:grow md:flex-col md:justify-center"
             aria-label={t('jobBoard.assisted.jobDetails')}
             data-testid="assisted-application-job-details"
             data-job-panel-style={layoutVariant}
@@ -359,13 +361,13 @@ export default function AssistedApplicationOffer({
         )}
         <div
           id="assisted-application-offer-description"
-          className="order-4 min-w-0 rounded-stripe border border-accent/20 bg-accent-subtle/35 p-3 sm:p-4"
+          className="order-4 min-w-0 rounded-stripe border border-accent/20 bg-accent-subtle/35 p-3 sm:p-4 md:flex md:grow md:flex-col md:justify-center"
           data-testid="assisted-application-service-steps"
         >
-          <h3 className="font-display text-sm font-semibold text-heading">{t('jobBoard.assisted.service.title')}</h3>
-          <ul className="mt-2 space-y-1.5">
+          <h3 className="font-display text-sm font-semibold text-heading md:text-base">{t('jobBoard.assisted.service.title')}</h3>
+          <ul className="mt-2 space-y-1.5 md:mt-3 md:space-y-2.5">
             {(['prepare', 'approve', 'send'] as const).map((step) => (
-              <li key={step} className="flex items-start gap-2 text-sm leading-snug text-body">
+              <li key={step} className="flex items-start gap-2 text-sm leading-snug text-body md:text-base md:leading-snug">
                 <Check className="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden="true" />
                 {t(`jobBoard.assisted.service.${step}`)}
               </li>
@@ -381,6 +383,14 @@ export default function AssistedApplicationOffer({
           <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
         </a>
         <p className="order-7 text-xs leading-snug text-subtle md:mt-auto">{t('jobBoard.assisted.noResponseGuarantee')}</p>
+        <details className="order-9 border-t border-edge pt-2 text-xs leading-snug text-muted md:border-t-0 md:pt-0">
+          <summary className="cursor-pointer font-medium">{t('common.disclaimer')}</summary>
+          <p className="mt-1" data-testid="assisted-application-charge-failed-rule">{t('jobBoard.assisted.payLater.chargeFailed')}</p>
+          <p className="mt-1">
+            {t('jobBoard.assisted.disclaimer')} <AssistedApplicationLegalLinks />
+          </p>
+        </details>
+      </div>
       </div>
       <div className="contents md:flex md:min-w-0 md:flex-col md:gap-3">
         <header className="relative min-w-0 pr-11">
@@ -422,7 +432,7 @@ export default function AssistedApplicationOffer({
           ))}
         </div>
         <div
-          className="sticky bottom-0 z-10 order-8 -mx-4 border-t border-edge bg-surface px-4 pb-[calc(env(safe-area-inset-bottom,0px)+0.375rem)] pt-2 sm:-mx-5 sm:px-5 md:mx-0 md:mt-auto md:px-0 md:pb-1.5 [@media(max-height:480px)]:static"
+          className="sticky bottom-0 z-10 order-8 -mx-4 border-t border-edge bg-surface px-4 pb-[calc(env(safe-area-inset-bottom,0px)+0.375rem)] pt-2 sm:-mx-5 sm:px-5 md:mx-0 md:mt-auto md:px-0 md:pb-0 [@media(max-height:480px)]:static"
           data-testid="assisted-application-offer-actions"
         >
           <p className="text-center text-[13px] leading-tight text-body sm:text-sm" data-testid="assisted-application-today">
@@ -443,13 +453,6 @@ export default function AssistedApplicationOffer({
           </button>
         </div>
       </div>
-      <details className="order-9 border-t border-edge pt-2 text-xs leading-snug text-muted md:col-span-2">
-        <summary className="cursor-pointer font-medium">{t('common.disclaimer')}</summary>
-        <p className="mt-1" data-testid="assisted-application-charge-failed-rule">{t('jobBoard.assisted.payLater.chargeFailed')}</p>
-        <p className="mt-1">
-          {t('jobBoard.assisted.disclaimer')} <AssistedApplicationLegalLinks />
-        </p>
-      </details>
       {showPasteLinkLine && <PasteLinkOfferLine price={pasteLinkPrice} className="order-10 md:col-span-2" />}
     </div>
   );

@@ -10628,7 +10628,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  const registerCheckoutId = !activeSumUpPayment || sheetCheckoutNeedsRefresh
   ? null : cardSetup?.orderId === activeSumUpPayment.orderId ? cardSetup.checkoutId : null;
  const assistedApplicationCardPanelJsx = (
-  <Suspense fallback={<div className="min-h-[496px] rounded-stripe border border-edge bg-surface-alt" aria-busy="true" />}>
+  <Suspense fallback={<div className="min-h-[272px] rounded-stripe border border-edge bg-surface-alt" aria-busy="true" />}>
    <AssistedApplicationCardPanel
     option={panelPaymentOption}
     checkoutId={panelPaymentOption === 'on_submission' ? registerCheckoutId : payCheckoutId}
@@ -10739,7 +10739,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
   paymentWidget: sumUpPaymentDismissed ? null : assistedSignInJsx ? assistedSignInJsx
    : activeCheckoutRedirect ? assistedCheckoutContinueJsx
    : !activeSumUpPayment && assistedCheckoutError ? null
-   : <div className="min-h-[496px] min-w-0">{assistedApplicationCardPanelJsx}</div>,
+   : <div className="min-w-0">{assistedApplicationCardPanelJsx}</div>,
  };
 
  const assistedApplicationOfferJsx = activeSumUpPayment && !sumUpPaymentDismissed && !unifiedAssistedCheckout && !boardFallbackSingleScreen && !(boardSingleScreen && rewardedApplicationJob) ? (
@@ -10755,7 +10755,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
       prices={sheetPaymentPrices}
      />
     ) : null}
-    <div className="min-h-[496px] min-w-0">{assistedApplicationCardPanelJsx}</div>
+    <div className="min-w-0">{assistedApplicationCardPanelJsx}</div>
    </SumUpPaymentSheet>
   </Suspense>
  ) : assistedApplicationJob && assistedOfferAvailable ? (

@@ -103,7 +103,7 @@ describe('JobBoard, two ways to pay', () => {
 
     const payment = between('const boardCheckoutPaymentProps', 'const assistedApplicationOfferJsx');
     expect(payment).toContain('...unifiedPaymentOptions');
-    expect(payment).toContain('<div className="min-h-[496px] min-w-0">{assistedApplicationCardPanelJsx}</div>');
+    expect(payment).toContain('<div className="min-w-0">{assistedApplicationCardPanelJsx}</div>');
 
     const fallback = between('const assistedApplicationOfferJsx', 'const spontaneousOfferJsx');
     expect(fallback).toMatch(/activeSumUpPayment && !sumUpPaymentDismissed && !unifiedAssistedCheckout && !boardFallbackSingleScreen[^]*?<SumUpPaymentSheet/);
