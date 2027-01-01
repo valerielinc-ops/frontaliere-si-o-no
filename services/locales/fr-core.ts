@@ -1468,7 +1468,7 @@ const frCore: Record<string, string> = {
  'jobBoard.assisted.review.received.later': "Vous pourrez nous dire à quoi ils servent quand la candidature sera prête à être vérifiée.",
  'jobBoard.assisted.review.received.missedTitle': "Ces fichiers envoyés par e-mail ne sont pas arrivés",
  'jobBoard.assisted.review.received.missedAction': "Si la candidature en a besoin, téléversez-les sur cette page.",
- 'jobBoard.assisted.review.received.missed.too_large': "{name} : le fichier est trop volumineux.",
+ 'jobBoard.assisted.review.received.tooLarge': "Nous l’avons conservé, mais il dépasse les {mb} Mo qu’une candidature peut contenir. S’il est nécessaire, téléversez une version plus légère sur cette page.",
  'jobBoard.assisted.review.received.missed.program': "{name} : c’est un programme, pas un document. Envoyez-nous le document en PDF ou en photo.",
  'jobBoard.assisted.review.received.missed.empty': "{name} : le fichier était vide.",
  'jobBoard.assisted.review.received.missed.storage_failed': "{name} : nous n’avons pas pu l’enregistrer.",

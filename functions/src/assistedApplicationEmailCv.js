@@ -20,7 +20,10 @@
  *      PDF) and the order moves to "materials received": the order-trigger then
  *      runs the usual type check, which starts the flow. One that plainly is the
  *      document the order waits for answers that request; the others wait for
- *      the candidate on the review page. A CV already there is never replaced;
+ *      the candidate on the review page. A CV already there is replaced only when
+ *      nothing could be read in it and the candidate was asked for another version
+ *      (order.automationNeedsCv): the same check then starts the flow again, and
+ *      the first file stays;
  *   4. the reply's own text (no quoted history) is kept, private, as the
  *      candidate's notes for the AI draft and as a `candidate_replies` document,
  *      which assistedApplicationCandidateReply.js reads with Codex and applies
@@ -33,7 +36,7 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 import { ASSISTED_APPLICATIONS_COLLECTION, ASSISTED_APPLICATION_ACTIVE_PAYMENT_STATUSES, canStartAssistedApplicationWork } from './assistedApplicationConstants.js';
 import { draftRefFor, flowRefFor } from './assistedApplicationAutomation.js';
 import { CANDIDATE_REPLIES_SUBCOLLECTION } from './assistedApplicationCandidateReply.js';
-import { assignEmailFiles, awaitedDocuments, chooseCv, keepEmailFiles, readEmailFiles } from './assistedApplicationEmailAttachments.js';
+import { assignEmailFiles, awaitedDocuments, chooseCv, keepEmailFiles, readEmailFiles, waitsForCv } from './assistedApplicationEmailAttachments.js';
 import { saveDocumentChange } from './assistedApplicationReview.js';
 import { parseHeaders, parseMimeMessage, senderAuthenticated, singleMailboxAddress } from './lib/mimeMessage.js';
 
@@ -123,7 +126,7 @@ async function replyOrderOf(db, sender, { fullText = '', hasCv = false, hasFiles
   if (quoted.length === 1) return { orderDoc: quoted[0], certain: true };
   if (owned.length < 2) return { orderDoc: owned[0] || null, certain: owned.length === 1 };
   if (hasCv) {
-    const waiting = owned.find((doc) => !doc.data()?.cvStorageKey);
+    const waiting = owned.find((doc) => waitsForCv(doc.data()));
     if (waiting) return { orderDoc: waiting, certain: false };
   }
   if (hasFiles) {

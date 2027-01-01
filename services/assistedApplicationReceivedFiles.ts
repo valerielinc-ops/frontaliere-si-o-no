@@ -1,6 +1,6 @@
 /** The files a candidate sent by e-mail, as the server shows them (functions/src/assistedApplicationReceivedFiles.js). */
 
-export type MissedFileReason = 'too_large' | 'program' | 'empty' | 'storage_failed' | 'message_too_large' | 'too_many';
+export type MissedFileReason = 'program' | 'empty' | 'storage_failed' | 'message_too_large' | 'too_many';
 
 export interface ReceivedFile {
   id: string;
@@ -9,6 +9,8 @@ export interface ReceivedFile {
   detectedType: string;
   receivedAt: number | null;
   looksLikeCv: boolean;
+  /** More than an application can carry: kept, and not offered for a document. */
+  tooLarge: boolean;
   url: string | null;
 }
 
@@ -31,6 +33,6 @@ export interface ReviewReceivedFiles {
 
 /** In the owner's panel: every file with what became of it (`automation.receivedFiles`). */
 export interface OwnerReceivedFiles {
-  files: Array<ReceivedFile & { status: 'waiting' | 'cv' | 'document' | 'removed'; documentLabel?: string }>;
+  files: Array<ReceivedFile & { status: 'waiting' | 'cv' | 'previous_cv' | 'document' | 'removed'; documentLabel?: string }>;
   missed: Array<MissedFile & { dismissed: boolean }>;
 }

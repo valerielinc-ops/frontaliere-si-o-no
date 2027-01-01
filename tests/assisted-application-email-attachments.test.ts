@@ -13,6 +13,8 @@ const { candidateNotesFrom, handleAssistedApplicationEmailCv, MAX_RAW_MESSAGE_BY
 const { chooseCv, kindsNamed, matchFiles, readEmailFiles }: any = await import('../functions/src/assistedApplicationEmailAttachments.js');
 const { parseMimeMessage }: any = await import('../functions/src/lib/mimeMessage.js');
 const { runAutomationEffect }: any = await import('../functions/src/assistedApplicationAutomationEffects.js');
+const { maybeStartAutomation }: any = await import('../functions/src/assistedApplicationAutomation.js');
+const { checkAssistedApplicationCv }: any = await import('../functions/src/assistedApplicationCvCheck.js');
 const { CANDIDATE_REVIEW_MS }: any = await import('../functions/src/assistedApplicationFlow.js');
 const { handleAssistedApplicationReview }: any = await import('../functions/src/assistedApplicationReview.js');
 const { mintReviewToken }: any = await import('../functions/src/assistedApplicationReviewToken.js');
@@ -209,9 +211,9 @@ describe('which parts of a message are files', () => {
   });
 
   it('says when a message has more parts than are read', async () => {
-    const parts = Array.from({ length: 125 }, (_, index) => ({ name: `p${index}.pdf`, content: pdf(String(index)) }));
+    const parts = Array.from({ length: 505 }, (_, index) => ({ name: `p${index}.pdf`, content: pdf(String(index)) }));
     const { files, missed } = await read(parts);
-    expect(files.length).toBeGreaterThan(100);
+    expect(files.length).toBeGreaterThan(450);
     expect(missed).toEqual([':too_many']);
   });
 });
@@ -428,7 +430,133 @@ describe('the CV', () => {
   });
 });
 
+// Owner decision of 2027-01-01: a mailed CV is a new version only for an order stopped on a CV nobody can read
+// (`automationNeedsCv`), and the first one is never deleted.
+describe('another version of the CV', () => {
+  const FIRST = `${FOLDER}cv.pdf`;
+  const waiting = (order: Record<string, unknown> = {}) => {
+    const value = setup({
+      documents: [], flow: { state: 'owner_takeover', draftFailureKind: 'cv_unreadable', heldBy: [] },
+      order: { automationNeedsCv: true, cvFileName: 'CV di prima.pdf', cvFileCheck: { key: FIRST, verdict: 'ok', detectedType: 'pdf', size: 12 }, ...order },
+    });
+    value.files.set(FIRST, { content: pdf('cv di prima'), options: {} });
+    return value;
+  };
+  const panelOf = async (order: ReturnType<typeof setup>) => (await loadAutomationForAdmin(order.store.db, ORDER, {
+    signUrl: async (key: string) => `https://signed.example/${key}`,
+  })).receivedFiles.files;
+
+  it('is taken when the order waits for one, and the first stays', async () => {
+    const order = waiting();
+    const content = pdf('cv nuovo');
+    const raw = mail({ parts: [{ name: 'CV Anna Prova.pdf', content }, { name: 'Diploma.pdf', content: pdf('d') }] });
+    expect(await order.receive(raw)).toEqual({ ok: true, matched: true, cv: 'stored', reply: 'queued', files: { kept: 1, assigned: 0, missed: 0 } });
+    const { cvStorageKey } = order.order();
+    expect(cvStorageKey).not.toBe(FIRST);
+    expect(order.order()).toMatchObject({ cvFileName: 'CV-Anna-Prova.pdf', cvUploadedBy: 'email_reply', submissionStatus: 'in_progress' });
+    expect(order.files.get(cvStorageKey)!.content.equals(content)).toBe(true);
+    expect(order.files.get(FIRST)!.content.equals(pdf('cv di prima'))).toBe(true);
+    expect(await panelOf(order)).toEqual([
+      expect.objectContaining({ name: 'CV di prima.pdf', status: 'previous_cv', url: `https://signed.example/${FIRST}` }),
+      expect.objectContaining({ name: 'CV Anna Prova.pdf', status: 'cv' }),
+      expect.objectContaining({ name: 'Diploma.pdf', status: 'waiting' }),
+    ]);
+    expect(order.events()).toContainEqual(expect.objectContaining({ eventType: 'materials_received_by_email', previousCvKept: true }));
+    // The same message again: nothing new, in the folder or in the record.
+    await order.receive(raw);
+    expect(order.order().cvStorageKey).toBe(cvStorageKey);
+    expect(order.files.size).toBe(3);
+    expect(order.record().files).toHaveLength(3);
+  });
+
+  it('starts the application again by itself, once its type is checked', async () => {
+    const order = waiting();
+    const before = order.order();
+    await order.receive(mail({ parts: [{ name: 'CV.pdf', content: pdf('cv nuovo') }] }));
+    const { cvStorageKey } = order.order();
+    const bucket = { file: (key: string) => ({ async download() { return [order.files.get(key)!.content]; } }) };
+    expect(await checkAssistedApplicationCv({ orderId: ORDER, key: cvStorageKey, db: order.store.db, bucket })).toMatchObject({ verdict: 'ok', detectedType: 'pdf' });
+    expect(await maybeStartAutomation(before, order.order(), ORDER, { db: order.store.db, runEffect: order.runEffect, enabled: async () => true, nowMs: NOW }))
+      .toMatchObject({ started: true });
+    expect(order.flow().state).toBe('drafting');
+    expect(order.order().automationNeedsCv).toBe(false);
+    // From here it has a CV like any other: the next one mailed is kept, and replaces nothing.
+    expect(await order.receive(mail({ id: 'two', parts: [{ name: 'CV.pdf', content: pdf('cv ancora') }] }))).toMatchObject({ cv: 'already_present', files: { kept: 1 } });
+    expect(order.order().cvStorageKey).toBe(cvStorageKey);
+  });
+
+  it.each([[false], [undefined]])('replaces nothing when the order does not wait for one: automationNeedsCv %s', async (automationNeedsCv) => {
+    const order = waiting({ automationNeedsCv });
+    const content = pdf('cv nuovo');
+    expect(await order.receive(mail({ parts: [{ name: 'CV.pdf', content }] }))).toMatchObject({ cv: 'already_present', files: { kept: 1, assigned: 0, missed: 0 } });
+    expect(order.order()).toMatchObject({ cvStorageKey: FIRST, cvFileName: 'CV di prima.pdf' });
+    expect(order.files.size).toBe(2);
+    expect(await panelOf(order)).toEqual([expect.objectContaining({ name: 'CV.pdf', status: 'waiting', looksLikeCv: true, url: expect.stringContaining('mail-') })]);
+  });
+
+  it('a diploma or a letter is not one', async () => {
+    const order = waiting();
+    expect(await order.receive(mail({ parts: [{ name: 'Diploma.pdf', content: pdf('d') }, { name: 'Lettera.pdf', content: pdf('l') }] })))
+      .toMatchObject({ cv: 'none', files: { kept: 2 } });
+    expect(order.order()).toMatchObject({ cvStorageKey: FIRST, automationNeedsCv: true });
+  });
+
+  it('the same unreadable file is not one, a better photo with it is', async () => {
+    const order = waiting();
+    const page = { name: 'IMG_1.jpg', type: 'image/jpeg', content: photo };
+    await order.receive(mail({ parts: [page] }));
+    const second = order.order().cvStorageKey;
+    expect(second).not.toBe(FIRST);
+    // Still waiting: nothing could be read in this one either.
+    expect(await order.receive(mail({ id: 'two', parts: [page] }))).toMatchObject({ cv: 'already_present' });
+    expect(order.order().cvStorageKey).toBe(second);
+    const sharp = (await import('sharp')).default;
+    const sharper = await sharp(photo).modulate({ brightness: 1.1 }).jpeg({ quality: 90 }).toBuffer();
+    expect(await order.receive(mail({ id: 'three', parts: [page, { ...page, name: 'IMG_2.jpg', content: sharper }] }))).toMatchObject({ cv: 'stored' });
+    expect(order.order().cvStorageKey).not.toBe(second);
+    for (const key of [FIRST, second]) expect(order.files.has(key)).toBe(true);
+  });
+
+  it('a file that arrived before the order asked is taken when it is mailed again', async () => {
+    const order = waiting({ automationNeedsCv: false });
+    const part = { name: 'CV.pdf', content: pdf('cv nuovo') };
+    await order.receive(mail({ parts: [part] }));
+    await order.store.db.collection('assisted_applications').doc(ORDER).set({ automationNeedsCv: true }, { merge: true });
+    expect(await order.receive(mail({ id: 'two', parts: [part] }))).toMatchObject({ cv: 'stored' });
+    expect((await panelOf(order)).map(({ name, status }: any) => `${name} ${status}`)).toEqual(['CV di prima.pdf previous_cv', 'CV.pdf cv']);
+  });
+
+  it('of two open orders, the one that waits for it', async () => {
+    const OTHER = 'assisted_applications/order_ATTACH2';
+    const order = waiting();
+    await order.store.db.collection('assisted_applications').doc('order_ATTACH2')
+      .set(orderDoc({ paidAt: new Date(NOW - HOUR).toISOString(), cvStorageKey: 'assisted-application-uploads/order_ATTACH2/cv.pdf' }));
+    expect(await order.receive(mail({ parts: [{ name: 'CV.pdf', content: pdf('cv nuovo') }] }))).toMatchObject({ cv: 'stored' });
+    expect(order.order().cvStorageKey).not.toBe(FIRST);
+    expect(order.store.read(OTHER)!.cvStorageKey).toBe('assisted-application-uploads/order_ATTACH2/cv.pdf');
+  });
+});
+
 describe('what cannot be kept', () => {
+  it('a file over 20 MB is kept as it is, with a notice, and used for nothing by itself', async () => {
+    const content = Buffer.concat([pdf('grande'), Buffer.alloc(20 * 1024 * 1024, 97)]);
+    // Not in base64, where it would pass the 25 MB of a whole message.
+    const [head, tail] = mail({ parts: [{ name: 'Diploma.pdf', content: Buffer.from('QUI') }] }).toString('latin1')
+      .replace('Content-Transfer-Encoding: base64', 'Content-Transfer-Encoding: binary').split(Buffer.from('QUI').toString('base64'));
+    const order = setup();
+    expect(await order.receive(Buffer.concat([Buffer.from(head, 'latin1'), content, Buffer.from(tail, 'latin1')])))
+      .toMatchObject({ files: { kept: 1, assigned: 0, missed: 0 } });
+    const [stored] = [...order.files.values()];
+    expect(stored.content.length).toBeGreaterThanOrEqual(content.length);
+    const { files, missed } = (await order.page()).receivedFiles;
+    expect(files).toEqual([expect.objectContaining({ name: 'Diploma.pdf', tooLarge: true })]);
+    expect(missed).toEqual([]);
+    // The order still waits for the diploma, and the candidate is told.
+    expect(order.flow().heldBy).toEqual(['document:diploma']);
+    expect(order.sent).toHaveLength(1);
+    expect(chooseCv([{ name: 'CV.pdf', type: 'pdf', sure: true, size: content.length, kinds: kindsNamed('CV.pdf') }])).toBeNull();
+  }, 60_000);
+
   it('a message too large leaves its trace, and the candidate is asked for the files on the page', async () => {
     const order = setup();
     const start = mail({ parts: [{ name: 'Diploma.pdf', content: pdf('x'.repeat(4000)) }] }).subarray(0, 1200);

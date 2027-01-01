@@ -5,9 +5,9 @@
  *   readEmailFiles()    which parts of the message are files a person sent. Signature images, tracking pixels
  *                       and mail-client leftovers are not. An image placed inside the text may be either: it
  *                       is kept and shown, never used by itself (`sure: false`).
- *   chooseCv()          which file is the CV, for an order that has none.
+ *   chooseCv()          which file is the CV, for an order that waits for one (waitsForCv).
  *   keepEmailFiles()    stores every file and records it (assistedApplicationReceivedFiles.js). A CV already on
- *                       the order is never replaced.
+ *                       the order is replaced only when nothing could be read in it, and stays in the folder.
  *   assignEmailFiles()  gives a file to the document the order waits for, through the page's own upload, only
  *                       when there is one reading of it. Anything else waits for the candidate on the page.
  */
@@ -19,7 +19,7 @@ import { applyAutomationEvent, draftRefFor, flowRefFor, orderRefFor } from './as
 import { currentDocumentHolds, openRequiredDocuments, requiredDocumentsFor } from './assistedApplicationExtraDocuments.js';
 import {
   assignReceivedFile, entryStillHolds, filesOfRecord, isWaitingFile, MAX_RECEIVED_FILES, missedOfRecord, receivedFileKey,
-  receivedFilesRefFor, recordPatch, storeReceivedObject, takesFiles,
+  receivedFilesRefFor, recordPatch, storeReceivedObject, takesFiles, withPreviousCv,
 } from './assistedApplicationReceivedFiles.js';
 import { convertCvImagesToPdf } from './lib/imageCvToPdf.js';
 import { classifyUploadedFile, detectRasterImage, MAX_UPLOAD_BYTES, refusedUpload } from './lib/uploadedFileType.js';
@@ -143,10 +143,6 @@ export async function readEmailFiles(message) {
     const raster = detectRasterImage(content);
     const role = raster ? await imageRole({ part, name, content, html }) : 'file';
     if (role === 'decoration') continue;
-    if (content.length > MAX_UPLOAD_BYTES) {
-      missed.push({ name, size: content.length, reason: 'too_large' });
-      continue;
-    }
     const id = fileIdOf(content);
     if (files.some((file) => file.id === id)) continue;
     const type = classifyUploadedFile(content, name);
@@ -156,7 +152,17 @@ export async function readEmailFiles(message) {
   return { files, missed };
 }
 
-// --- The CV of an order that has none ------------------------------------------------------------------------
+// --- The CV of an order that waits for one ---------------------------------------------------------------------
+
+/**
+ * Whether the order takes a CV from an e-mail: it has none, or nothing could be read in the one it has and the
+ * candidate was asked for another version (`automationNeedsCv`, assistedApplicationAutomation.js; owner decision of
+ * 2027-01-01). Any other CV that arrives is kept next to it and never takes its place.
+ */
+export const waitsForCv = (order) => !order?.cvStorageKey || order.automationNeedsCv === true;
+
+/** Small enough to leave with an application, as an upload on the page. A larger file is kept, with a notice. */
+const fits = (file) => !(file.size > MAX_UPLOAD_BYTES);
 
 const CV_DOCUMENTS = new Set(['pdf', 'doc', 'docx']);
 const OTHER_CV_TYPES = new Set(['odt', 'rtf', 'pages', 'heic', 'avif']);
@@ -168,7 +174,7 @@ const CV_PAGE_SIDE_PX = 200;
  * @returns {{mode:'document'|'pages', sources:Array<object>}|null}
  */
 export function chooseCv(files) {
-  const own = files.filter((file) => file.sure);
+  const own = files.filter((file) => file.sure && fits(file));
   const named = own.filter((file) => file.kinds.has('cv'));
   const plain = own.filter((file) => !file.kinds.size);
   for (const list of [named, plain]) {
@@ -210,7 +216,8 @@ function fileStem(name) {
 
 /**
  * Stores the message's files in the order's folder and records them, in one transaction with the CV: the
- * order takes one only if it still has none. The same message read again changes nothing.
+ * order takes one only if it still waits for it (waitsForCv), and the CV it had stays in the folder and in the
+ * record. The same message read again changes nothing.
  * @returns {Promise<{cv:'stored'|'already_present'|'none', kept:number, missed:number, waiting:Array<object>}>}
  *   kept, missed: what this reading added besides the CV; waiting: the message's files nobody has used yet
  */
@@ -218,7 +225,7 @@ export async function keepEmailFiles({ db, bucket, orderDoc, files, missed, repl
   const orderId = orderDoc.id;
   const orderRef = orderRefFor(db, orderId);
   const recordRef = receivedFilesRefFor(db, orderId);
-  const choice = orderDoc.data()?.cvStorageKey ? null : chooseCv(files);
+  const choice = waitsForCv(orderDoc.data()) ? chooseCv(files) : null;
   // The reply brought a CV and the order keeps the one it has.
   const notTaken = (order) => (order?.cvStorageKey && (choice || files.some((file) => file.kinds.has('cv'))) ? 'already_present' : 'none');
   const nothing = { cv: notTaken(orderDoc.data()), kept: 0, missed: 0, waiting: [] };
@@ -228,10 +235,12 @@ export async function keepEmailFiles({ db, bucket, orderDoc, files, missed, repl
   const context = { flow: flowSnapshot.data() || null, draft: draftSnapshot.data() || null, orderId, replyId };
   const known = (record, order) => new Map(filesOfRecord(record).filter((entry) => entryStillHolds(entry, { ...context, order })).map((entry) => [entry.id, entry]));
   const before = known(recordSnapshot.data(), orderDoc.data());
+  // The very file nothing could be read in, sent once more, is not another version of it. One new page is.
+  const usedBefore = (sources, entries) => sources.every((file) => ['cv', 'previous_cv'].includes(entries.get(file.id)?.usedAs));
 
   // The CV first: the file it is made of is recorded as used.
   let cv = null;
-  if (choice && !choice.sources.some((file) => before.has(file.id))) {
+  if (choice && !usedBefore(choice.sources, before)) {
     const content = await cvContent(choice);
     if (content) cv = { ...content, name: `${fileStem(choice.sources[0].name)}.${content.type}`,
       key: `assisted-application-uploads/${orderId}/${nowMs}-${randomUUID()}-${fileStem(choice.sources[0].name)}.${content.type}` };
@@ -270,17 +279,20 @@ export async function keepEmailFiles({ db, bucket, orderDoc, files, missed, repl
     const record = snapshot.data();
     const current = known(record, order);
     const fresh = files.filter((file) => stored.has(file.id) && !current.has(file.id));
-    const takesCv = Boolean(cv) && !order.cvStorageKey && !cv.sources.some((file) => current.has(file.id));
-    const entries = filesOfRecord(record).filter((entry) => !fresh.some((file) => file.id === entry.id));
+    const takesCv = Boolean(cv) && waitsForCv(order) && !usedBefore(cv.sources, current);
+    const isSource = (id) => takesCv && cv.sources.some((file) => file.id === id);
+    // A file that waited here and is now asked for as the CV: the same entry, with its purpose.
+    const entries = filesOfRecord(takesCv && order.cvStorageKey ? withPreviousCv(record, order) : record)
+      .filter((entry) => !fresh.some((file) => file.id === entry.id))
+      .map((entry) => (isSource(entry.id) ? { ...entry, usedAs: 'cv', cvKey: cv.key } : entry));
     for (const file of fresh) {
       if (entries.length >= MAX_RECEIVED_FILES) {
         notKept.push({ name: file.name, size: file.size, reason: 'too_many' });
         continue;
       }
-      const usedForCv = takesCv && cv.sources.includes(file);
       entries.push({
         id: file.id, key: stored.get(file.id), name: file.name, size: file.size, detectedType: file.type, receivedAt: nowMs, replyId, sure: file.sure,
-        ...(file.kinds.has('cv') ? { looksLikeCv: true } : {}), ...(usedForCv ? { usedAs: 'cv', cvKey: cv.key } : {}),
+        ...(file.kinds.has('cv') ? { looksLikeCv: true } : {}), ...(isSource(file.id) ? { usedAs: 'cv', cvKey: cv.key } : {}),
       });
     }
     const notes = missedOfRecord(record);
@@ -288,7 +300,7 @@ export async function keepEmailFiles({ db, bucket, orderDoc, files, missed, repl
       .filter((item, index, all) => !notes.some((note) => note.id === item.id) && all.findIndex((other) => other.id === item.id) === index);
     const kept = entries.filter((entry) => fresh.some((file) => file.id === entry.id) && !entry.usedAs).length;
     const timestamp = FieldValue.serverTimestamp();
-    if (fresh.length || freshNotes.length) {
+    if (fresh.length || freshNotes.length || takesCv) {
       transaction.set(recordRef, recordPatch({ files: entries, missed: [...notes, ...freshNotes], nowMs }), { merge: true });
       transaction.set(orderRef, {
         // The purge of an order that never had a CV counts from here (assistedApplicationRetention.js).
@@ -311,6 +323,7 @@ export async function keepEmailFiles({ db, bucket, orderDoc, files, missed, repl
         toStatus: order.submissionStatus === 'awaiting_upload' ? 'in_progress' : order.submissionStatus,
         detectedType: cv.type,
         ...(cv.convertedFrom ? { convertedFrom: cv.convertedFrom, pageCount: cv.pageCount || 1 } : {}),
+        ...(order.cvStorageKey ? { previousCvKept: true } : {}),
       }));
     }
     if (kept || freshNotes.length) {
@@ -380,7 +393,7 @@ function mayBe(file, document) {
  */
 export function matchFiles(files, documents) {
   const sure = files.filter((file) => file.sure);
-  const fit = sure.filter((file) => DOCUMENT_FILES.has(file.type));
+  const fit = sure.filter((file) => DOCUMENT_FILES.has(file.type) && fits(file));
   if (documents.length === 1 && sure.length === 1) {
     return fit.length && mayBe(fit[0], documents[0]) ? [{ file: fit[0], document: documents[0] }] : [];
   }

@@ -1,7 +1,6 @@
 import type { MissedFileReason, OwnerReceivedFiles } from '@/services/assistedApplicationReceivedFiles';
 
 const MISSED: Record<MissedFileReason, string> = {
-  too_large: 'troppo grande',
   program: 'è un programma',
   empty: 'vuoto',
   storage_failed: 'non si è riusciti a salvarlo',
@@ -12,6 +11,7 @@ const MISSED: Record<MissedFileReason, string> = {
 const STATUS = {
   waiting: 'il candidato deve ancora dire a che cosa serve',
   cv: 'usato come CV',
+  previous_cv: 'CV di prima: non si leggeva, il candidato ha mandato un’altra versione',
   document: 'usato per',
   removed: 'il candidato ha detto che non serve (eliminato)',
 } as const;
@@ -35,6 +35,7 @@ export function AssistedApplicationReceivedFilesPanel({ received }: { received: 
             {' · '}{formatSize(file.size)} · {formatDay(file.receivedAt)}{' · '}
             {STATUS[file.status]}{file.status === 'document' ? ` «${file.documentLabel || ''}»` : ''}
             {file.status === 'waiting' && file.looksLikeCv ? '. Sembra un CV: non ha sostituito quello dell’ordine' : ''}
+            {file.tooLarge ? '. Troppo grande per partire con la candidatura' : ''}
           </li>
         ))}
         {received.missed.map((file) => (

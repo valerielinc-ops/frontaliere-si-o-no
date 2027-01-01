@@ -16,7 +16,7 @@ import { decode as decodeNamedEntities } from 'html-entities';
 import { EMAIL_RE } from './emailValidation.js';
 
 // A phone mails every photo as a part of its own: the cap bounds the work, it must not cut a real message.
-const MAX_PARTS = 120;
+const MAX_PARTS = 500;
 const MAX_DEPTH = 4;
 // A message forwarded as an attachment, and one forwarded inside it.
 const MAX_NESTED_MESSAGES = 2;

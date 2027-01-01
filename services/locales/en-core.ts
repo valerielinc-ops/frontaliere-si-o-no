@@ -1491,7 +1491,7 @@ const enCore: Record<string, string> = {
  'jobBoard.assisted.review.received.later': "You can tell us what they are for when the application is ready for you to check.",
  'jobBoard.assisted.review.received.missedTitle': "These files sent by email did not arrive",
  'jobBoard.assisted.review.received.missedAction': "If the application needs them, upload them on this page.",
- 'jobBoard.assisted.review.received.missed.too_large': "{name}: the file is too large.",
+ 'jobBoard.assisted.review.received.tooLarge': "We have kept it, but it is over the {mb} MB an application can carry. If it is needed, upload a lighter version on this page.",
  'jobBoard.assisted.review.received.missed.program': "{name}: it is a program, not a document. Send us the document as a PDF or a photo.",
  'jobBoard.assisted.review.received.missed.empty': "{name}: the file was empty.",
  'jobBoard.assisted.review.received.missed.storage_failed': "{name}: we could not save it.",

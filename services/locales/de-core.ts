@@ -1494,7 +1494,7 @@ const deCore: Record<string, string> = {
  'jobBoard.assisted.review.received.later': "Du kannst uns sagen, wofür sie sind, sobald die Bewerbung zur Prüfung bereit ist.",
  'jobBoard.assisted.review.received.missedTitle': "Diese per E-Mail geschickten Dateien sind nicht angekommen",
  'jobBoard.assisted.review.received.missedAction': "Wenn die Bewerbung sie braucht, lade sie auf dieser Seite hoch.",
- 'jobBoard.assisted.review.received.missed.too_large': "{name}: Die Datei ist zu groß.",
+ 'jobBoard.assisted.review.received.tooLarge': "Wir haben sie gespeichert, aber sie ist größer als die {mb} MB, die eine Bewerbung mitnehmen kann. Wenn sie nötig ist, lade auf dieser Seite eine kleinere Version hoch.",
  'jobBoard.assisted.review.received.missed.program': "{name}: Das ist ein Programm, kein Dokument. Schick uns das Dokument als PDF oder als Foto.",
  'jobBoard.assisted.review.received.missed.empty': "{name}: Die Datei war leer.",
  'jobBoard.assisted.review.received.missed.storage_failed': "{name}: Wir konnten sie nicht speichern.",

@@ -1530,7 +1530,7 @@ const translations: Record<string, string> = {
  'jobBoard.assisted.review.received.later': "Potrai dirci a che cosa servono quando la candidatura sarà pronta da controllare.",
  'jobBoard.assisted.review.received.missedTitle': "Questi file mandati per email non sono arrivati",
  'jobBoard.assisted.review.received.missedAction': "Se servono alla candidatura, caricali da questa pagina.",
- 'jobBoard.assisted.review.received.missed.too_large': "{name}: il file è troppo grande.",
+ 'jobBoard.assisted.review.received.tooLarge': "Lo abbiamo conservato, ma supera i {mb} MB che una candidatura può portare. Se serve, caricane una versione più leggera da questa pagina.",
  'jobBoard.assisted.review.received.missed.program': "{name}: è un programma, non un documento. Mandaci il documento in PDF o una foto.",
  'jobBoard.assisted.review.received.missed.empty': "{name}: il file era vuoto.",
  'jobBoard.assisted.review.received.missed.storage_failed': "{name}: non siamo riusciti a salvarlo.",

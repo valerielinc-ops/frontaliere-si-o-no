@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { AlertTriangle, ExternalLink, FileText, Mail, Trash2 } from 'lucide-react';
 import { useTranslation } from '@/services/i18n';
+import { MAX_UPLOAD_BYTES } from '@/services/uploadedFile';
 import type { MissedFile, ReceivedFile, ReviewReceivedFiles } from '@/services/assistedApplicationReceivedFiles';
 
 /**
@@ -60,7 +61,10 @@ export function AssistedApplicationReceivedFiles({ received, disabled, onUse, on
                     </p>
                   )}
                   {file.looksLikeCv && <p className="text-sm text-body">{t('jobBoard.assisted.review.received.looksLikeCv')}</p>}
-                  {canChoose && (
+                  {file.tooLarge && (
+                    <p className="text-sm text-body">{t('jobBoard.assisted.review.received.tooLarge', { mb: MAX_UPLOAD_BYTES / (1024 * 1024) })}</p>
+                  )}
+                  {canChoose && !file.tooLarge && (
                     <div className="flex flex-col gap-2 sm:flex-row sm:items-end">
                       <label className="block min-w-0 flex-1 text-xs font-medium text-body">
                         {t('jobBoard.assisted.review.received.useFor', { name })}

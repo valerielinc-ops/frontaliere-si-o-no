@@ -5,6 +5,8 @@
  * order already has. A file is then one of:
  *   waiting    nobody said yet what it is for: shown on the review page and in the owner's panel;
  *   used       it became the order's CV (`usedAs`) or answers a requested document (`assignedTo`);
+ *   previous   it was the CV, nothing could be read in it, and a later e-mail brought another version
+ *              (`usedAs: 'previous_cv'`): kept, and the owner can still open it;
  *   removed    the candidate said it is not needed: the file is deleted, its entry stays, so the same
  *              message read twice does not bring it back.
  * What could not be kept is listed too (`missed`), with the reason: the page asks to upload it there.
@@ -12,14 +14,15 @@
  * (assistedApplicationEmailAttachments.js), gives it a purpose.
  */
 
-import { uploadMetadata } from './lib/uploadedFileType.js';
+import { createHash } from 'node:crypto';
+import { cleanExtension, MAX_UPLOAD_BYTES, uploadMetadata } from './lib/uploadedFileType.js';
 import { documentFilesOf, openRequiredDocuments, requiredDocumentById, requiredDocumentsFor } from './assistedApplicationExtraDocuments.js';
 
 export const RECEIVED_FILES_DOC_ID = 'received_files';
-/** More than any person sends: past it a file is listed among the missed ones, never dropped in silence. */
-export const MAX_RECEIVED_FILES = 80;
+/** More than any person sends to one order; the record stays far below the size of a document. */
+export const MAX_RECEIVED_FILES = 500;
 const MAX_MISSED = 40;
-const MISSED_REASONS = new Set(['too_large', 'program', 'empty', 'storage_failed', 'message_too_large', 'too_many']);
+const MISSED_REASONS = new Set(['program', 'empty', 'storage_failed', 'message_too_large', 'too_many']);
 
 /** What the candidate can do with one on the review page. */
 export const RECEIVED_FILE_ACTIONS = new Set(['received_file_use', 'received_file_remove']);
@@ -44,6 +47,22 @@ export function recordPatch({ files, missed, nowMs }) {
   return { files, missed: missed.slice(-MAX_MISSED), updatedAt: nowMs };
 }
 
+/** The record once another CV takes the place of the order's: the one it had is listed, whoever uploaded it. */
+export function withPreviousCv(record, order) {
+  const files = filesOfRecord(record);
+  const isIt = (file) => file.usedAs === 'cv' && file.cvKey === order.cvStorageKey;
+  if (files.some(isIt)) return { ...record, files: files.map((file) => (isIt(file) ? { ...file, usedAs: 'previous_cv' } : file)) };
+  const key = order.cvStorageKey;
+  const check = order.cvFileCheck?.key === key ? order.cvFileCheck : null;
+  return {
+    ...record,
+    files: [{
+      id: createHash('sha256').update(key).digest('hex').slice(0, 40), key, name: String(order.cvFileName || 'CV').slice(0, 160), size: Number(check?.size) || 0,
+      detectedType: check?.detectedType || cleanExtension(key) || 'bin', receivedAt: order.cvUploadedAt?.toMillis?.() || null, replyId: null, usedAs: 'previous_cv',
+    }, ...files],
+  };
+}
+
 /** Whether a file can be stored for a requested document: the same rule as the upload on the page. */
 export function takesFiles(document, flow) {
   return !document.localOnly && document.delivery !== 'service'
@@ -57,6 +76,8 @@ const fileView = (file) => ({
   detectedType: String(file.detectedType || 'bin'),
   receivedAt: Number(file.receivedAt) || null,
   looksLikeCv: file.looksLikeCv === true,
+  // Kept as it is, and more than an application can carry: the page says so instead of offering to use it.
+  tooLarge: Number(file.size) > MAX_UPLOAD_BYTES,
 });
 const missedView = (item) => ({
   id: item.id, name: String(item.name || ''), size: Number(item.size) || 0, reason: item.reason, at: Number(item.at) || null,
@@ -89,9 +110,9 @@ export async function receivedFilesForOwner({ db, orderId, order, draft, flow, s
   const record = (await receivedFilesRefFor(db, orderId).get()).data();
   const files = await Promise.all(filesOfRecord(record).map(async (file) => ({
     ...fileView(file),
-    status: file.removedAt ? 'removed' : file.usedAs === 'cv' ? 'cv' : file.assignedTo ? 'document' : 'waiting',
+    status: file.removedAt ? 'removed' : file.usedAs || (file.assignedTo ? 'document' : 'waiting'),
     ...(file.assignedTo ? { documentLabel: requiredDocumentById(draft, flow, file.assignedTo)?.label || file.assignedTo } : {}),
-    url: isWaitingFile(file) ? (await signUrl?.(file.key)) || null : null,
+    url: isWaitingFile(file) || file.usedAs === 'previous_cv' ? (await signUrl?.(file.key)) || null : null,
   })));
   const missed = missedOfRecord(record).map((item) => ({ ...missedView(item), dismissed: Boolean(item.dismissedAt) }));
   return files.length || missed.length ? { files, missed } : null;
@@ -165,18 +186,25 @@ export async function changeReceivedFile({ db, bucket, orderId, flow, draft, act
 export function entryStillHolds(entry, { order, flow, draft, orderId, replyId }) {
   if (isWaitingFile(entry) || entry.replyId === replyId) return true;
   if (entry.removedAt) return false;
+  if (entry.usedAs === 'previous_cv') return true;
   if (entry.usedAs === 'cv') return order?.cvStorageKey === entry.cvKey;
   const document = requiredDocumentsFor(draft, flow).find((item) => item.id === entry.assignedTo);
   return Boolean(document) && documentFilesOf(flow, orderId, document).length > 0;
 }
 
+// Waits between the attempts to write a file: it exists only in the message being read.
+const STORE_RETRY_MS = [500, 2_000];
+
 /** Writes a received file where its entry will point: with the download-only metadata of a kept upload. */
 export async function storeReceivedObject(bucket, key, content, type) {
-  const save = () => bucket.file(key).save(content, { ...uploadMetadata(type), resumable: false });
-  try {
-    await save();
-  } catch {
-    // Once more: after that the file is listed as missed and the candidate is asked for it.
-    await save();
+  for (let attempt = 0; ; attempt += 1) {
+    try {
+      await bucket.file(key).save(content, { ...uploadMetadata(type), resumable: false });
+      return;
+    } catch (error) {
+      // After the last one the file is listed as missed and the candidate is asked for it.
+      if (attempt >= STORE_RETRY_MS.length) throw error;
+      await new Promise((resolve) => { setTimeout(resolve, STORE_RETRY_MS[attempt]); });
+    }
   }
 }
