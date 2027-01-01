@@ -946,6 +946,60 @@ describe('failure atteso già trattato dal monitor', () => {
   });
 });
 
+describe('failure video già consegnato dal reporter di dominio', () => {
+  const workflowPath = '.github/workflows/social-video-publish.yml';
+  const workflowSource = fs.readFileSync(path.join(process.cwd(), workflowPath), 'utf8');
+  const jobs = (steps: Array<{ name: string; conclusion: string }>) => ({
+    total_count: 1,
+    jobs: [{
+      name: 'publish',
+      conclusion: 'failure',
+      steps,
+    }],
+  });
+  const reportedFailureSteps = [
+    { name: 'Process YouTube Shorts', conclusion: 'success' },
+    { name: 'Report failed video publication', conclusion: 'success' },
+    { name: 'Fail if a video channel could not complete', conclusion: 'failure' },
+  ];
+
+  it('riconosce il solo failgate quando il reporter di dominio è riuscito', () => {
+    expect(isHandledExpectedFailure({
+      workflowPath,
+      source: workflowSource,
+      jobs: jobs(reportedFailureSteps),
+    })).toBe(true);
+  });
+
+  it('resta fail-closed se il reporter fallisce, viene saltato o fallisce un altro step', () => {
+    for (const steps of [
+      reportedFailureSteps.map((step) => step.name === 'Report failed video publication'
+        ? { ...step, conclusion: 'failure' }
+        : step),
+      reportedFailureSteps.map((step) => step.name === 'Report failed video publication'
+        ? { ...step, conclusion: 'skipped' }
+        : step),
+      [...reportedFailureSteps, { name: 'Persist posted ledgers', conclusion: 'failure' }],
+    ]) {
+      expect(isHandledExpectedFailure({ workflowPath, source: workflowSource, jobs: jobs(steps) })).toBe(false);
+    }
+  });
+
+  it('richiede il percorso social esatto, il failgate e il reporter collegato', () => {
+    expect(isHandledExpectedFailure({ source: workflowSource, jobs: jobs(reportedFailureSteps) })).toBe(false);
+    expect(isHandledExpectedFailure({
+      workflowPath: '.github/workflows/other.yml',
+      source: workflowSource,
+      jobs: jobs(reportedFailureSteps),
+    })).toBe(false);
+    expect(isHandledExpectedFailure({
+      workflowPath,
+      source: workflowSource.replace('Report failed video publication', 'Report channel issue'),
+      jobs: jobs(reportedFailureSteps),
+    })).toBe(false);
+  });
+});
+
 describe('la finestra di lookback non è tarata sulla cadenza del cron', () => {
   // Difetto da NON ereditare dal gemello del corpus (#1569): lookback di 40 min
   // contro un cron strozzato da GitHub a 3,4-5,2 h, due fallimenti mancati per

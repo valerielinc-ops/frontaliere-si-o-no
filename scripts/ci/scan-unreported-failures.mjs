@@ -1387,35 +1387,65 @@ function comparableStepName(name) {
  *
  * The global scanner must still report a crash before/outside detection. The
  * safe contract is therefore deliberately narrow: the workflow source must
- * have a `failgate` step and a `Report unexpected failure to GitHub Issues`
- * step whose guard explicitly distinguishes a failgate failure; the Jobs API
- * must show exactly that gate as the only failed step and the reporter must be
- * skipped. If the issue opener fails, another step fails, or the Jobs API is
- * unreadable, this returns false and the global alarm remains fail-closed.
+ * prove an explicit gate/reporter pair and the Jobs API must show the gate as
+ * the only failed step. The generic monitor contract has a skipped reporter;
+ * Social Video Publish has a reporter that runs successfully and files its
+ * domain issue. If the issue opener fails, another step fails, or the Jobs API
+ * is unreadable, this returns false and the global alarm remains fail-closed.
  *
- * @param {{source?: string|null, jobs?: {jobs?: Array<{steps?: Array<{name?: string, conclusion?: string}>}>}|null}}} input
+ * @param {{workflowPath?: string|null, source?: string|null, jobs?: {jobs?: Array<{name?: string, steps?: Array<{name?: string, conclusion?: string}>}>}|null}}} input
  */
-export function isHandledExpectedFailure({ source, jobs } = {}) {
+export function isHandledExpectedFailure({ workflowPath, source, jobs } = {}) {
   const blocks = workflowStepBlocks(source);
   const gate = blocks.find((block) => /(^|\n)\s*id:\s*failgate\s*$/m.test(block.text));
   const reporter = blocks.find((block) => block.name === 'Report unexpected failure to GitHub Issues');
-  if (!gate || !reporter) return false;
+  if (gate && reporter) {
+    const reporterIf = reporter.text.match(/(^|\n)\s*if:\s*(.+)$/m)?.[2] || '';
+    if (!/failure\(\)/.test(reporterIf) || !/steps\.failgate\./.test(reporterIf)) return false;
+    if (!jobs || !Array.isArray(jobs.jobs)) return false;
 
-  const reporterIf = reporter.text.match(/(^|\n)\s*if:\s*(.+)$/m)?.[2] || '';
-  if (!/failure\(\)/.test(reporterIf) || !/steps\.failgate\./.test(reporterIf)) return false;
+    const steps = jobs.jobs.flatMap((job) => (Array.isArray(job?.steps) ? job.steps : []));
+    const failedSteps = steps.filter((step) => step?.conclusion === 'failure');
+    const gateName = comparableStepName(gate.name);
+    const gateFailed = failedSteps.some((step) => comparableStepName(step?.name) === gateName);
+    const anotherStepFailed = failedSteps.some((step) => comparableStepName(step?.name) !== gateName);
+    const reporterSkipped = steps.some(
+      (step) => comparableStepName(step?.name) === comparableStepName(reporter.name)
+        && step?.conclusion === 'skipped',
+    );
+
+    return gateFailed && !anotherStepFailed && reporterSkipped;
+  }
+
+  // This workflow's channel steps use continue-on-error and a final gate. A
+  // successful, exact-title domain reporter owns that gate failure; otherwise
+  // (including any simultaneous infrastructure failure) the global issue is
+  // still required. Keep the domain discriminator exact so this shape cannot
+  // suppress an unrelated workflow that happens to have similarly named steps.
+  if (workflowPath !== '.github/workflows/social-video-publish.yml') return false;
+  const socialGate = blocks.find((block) => block.name === 'Fail if a video channel could not complete');
+  const socialReporter = blocks.find((block) => block.name === 'Report failed video publication');
+  const gateIf = socialGate?.text.match(/(^|\n)\s*if:\s*(.+)$/m)?.[2] || '';
+  const reporterIf = socialReporter?.text.match(/(^|\n)\s*if:\s*(.+)$/m)?.[2] || '';
+  if (!socialGate || !socialReporter || !/steps\.(facebook|linkedin|youtube|threads)\.outcome/u.test(gateIf)
+      || reporterIf !== 'failure()' || !socialReporter.text.includes('scripts/lib/github-issue-creator.mjs')
+      || !socialReporter.text.includes('Robot social: pubblicazione video non completata')
+      || !socialReporter.text.includes('--exact-title')) return false;
   if (!jobs || !Array.isArray(jobs.jobs)) return false;
 
-  const steps = jobs.jobs.flatMap((job) => (Array.isArray(job?.steps) ? job.steps : []));
-  const failedSteps = steps.filter((step) => step?.conclusion === 'failure');
-  const gateName = comparableStepName(gate.name);
+  const publishJobs = jobs.jobs.filter((job) => job?.name === 'publish');
+  if (publishJobs.length !== 1 || !Array.isArray(publishJobs[0].steps)) return false;
+  const publishSteps = publishJobs[0].steps;
+  const failedSteps = jobs.jobs.flatMap((job) => (Array.isArray(job?.steps) ? job.steps : []))
+    .filter((step) => step?.conclusion === 'failure');
+  const gateName = comparableStepName(socialGate.name);
   const gateFailed = failedSteps.some((step) => comparableStepName(step?.name) === gateName);
   const anotherStepFailed = failedSteps.some((step) => comparableStepName(step?.name) !== gateName);
-  const reporterSkipped = steps.some(
-    (step) => comparableStepName(step?.name) === comparableStepName(reporter.name)
-      && step?.conclusion === 'skipped',
+  const reporterSucceeded = publishSteps.some(
+    (step) => comparableStepName(step?.name) === comparableStepName(socialReporter.name)
+      && step?.conclusion === 'success',
   );
-
-  return gateFailed && !anotherStepFailed && reporterSkipped;
+  return gateFailed && !anotherStepFailed && reporterSucceeded;
 }
 
 /**
@@ -1757,7 +1787,9 @@ export async function scanFailures() {
       const stale = isCoveredIssueStale(already.updatedAt);
       const { jobs: coveredJobs } = readRunJobs(run.id);
       if (maySuppressHandledExpectedFailure(run)
-        && isHandledExpectedFailure({ source: run.workflowSource, jobs: coveredJobs })) {
+        && isHandledExpectedFailure({
+          workflowPath: run.workflowPath, source: run.workflowSource, jobs: coveredJobs,
+        })) {
         tally.active += 1;
         console.log(
           `[scan-unreported-failures] ${workflowName}: expected failgate failure already surfaced by its internal reporter → skip.`,
@@ -1901,7 +1933,7 @@ export async function scanFailures() {
 
     const { jobs, readable: jobsReadable } = readRunJobs(run.id);
     if (maySuppressHandledExpectedFailure(run)
-      && isHandledExpectedFailure({ source: run.workflowSource, jobs })) {
+      && isHandledExpectedFailure({ workflowPath: run.workflowPath, source: run.workflowSource, jobs })) {
       tally.active += 1;
       console.log(
         `[scan-unreported-failures] ${workflowName}: expected failgate failure already surfaced by its internal reporter → skip.`,
