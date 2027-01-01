@@ -59,6 +59,11 @@
 #   - --regenerate-after-rebase opts in to rerunning --regenerate-cmd after a
 #     successful conflict-free rebase too. The generated commit is amended only
 #     when regeneration stages a changed result.
+#   - --clean-regen-budget-seconds N (opzionale, senza valore predefinito) mette
+#     un tetto al tempo totale di quelle rigenerazioni: raggiunto il tetto, i
+#     tentativi successivi pubblicano i dati già calcolati. Serve solo a chi
+#     rigenera più lentamente di quanto avanza main (#19849) e accetta dati
+#     calcolati qualche commit prima. Senza opzione si rigenera sempre.
 #
 # Caller contract:
 #   - Caller must have already configured `git config user.email/user.name`,
@@ -158,6 +163,7 @@ BRANCH="main"
 MAX_ATTEMPTS=40
 REGENERATE_CMD=""
 REGENERATE_AFTER_REBASE=""
+CLEAN_REGEN_BUDGET_SECONDS=""
 IN_PLACE_RESOLVER_CMD=""
 STASH_DIRTY=""
 DATA_INTEGRITY_GUARD=""
@@ -170,6 +176,7 @@ while [ $# -gt 0 ]; do
     --max-attempts) MAX_ATTEMPTS="$2"; shift 2 ;;
     --regenerate-cmd) REGENERATE_CMD="$2"; shift 2 ;;
     --regenerate-after-rebase) REGENERATE_AFTER_REBASE="1"; shift 1 ;;
+    --clean-regen-budget-seconds) CLEAN_REGEN_BUDGET_SECONDS="$2"; shift 2 ;;
     --in-place-resolver-cmd) IN_PLACE_RESOLVER_CMD="$2"; shift 2 ;;
     --stash-dirty) STASH_DIRTY="1"; shift 1 ;;
     --data-integrity-guard) DATA_INTEGRITY_GUARD="1"; shift 1 ;;
@@ -177,6 +184,13 @@ while [ $# -gt 0 ]; do
     *) echo "::error::Unknown arg: $1"; exit 2 ;;
   esac
 done
+
+if [ -n "$CLEAN_REGEN_BUDGET_SECONDS" ]; then
+  if ! [[ "$CLEAN_REGEN_BUDGET_SECONDS" =~ ^[1-9][0-9]*$ ]] || [ -z "$REGENERATE_AFTER_REBASE" ]; then
+    echo "::error::--clean-regen-budget-seconds requires a positive integer and --regenerate-after-rebase"
+    exit 2
+  fi
+fi
 
 if [ -n "$REGENERATE_AFTER_REBASE" ]; then
   if [ -z "$REGENERATE_CMD" ]; then
@@ -399,6 +413,8 @@ apply_stashed_wip_for_resolver() {
 # than the interval between concurrent crawler commits to main, so even an
 # exit-0 hook would turn every push into a guaranteed-loss race.
 attempt=1
+clean_regen_seconds=0
+generated_base=""
 # Actions checkouts are shallow. A complete pack with no delta-window search
 # keeps generated-data pushes bounded instead of making Git walk history that
 # is not present locally (issue #10319).
@@ -685,6 +701,7 @@ until push_head; do
         restore_stashed_wip || exit 1
       fi
       run_regenerate_with_retry
+      generated_base="$(git rev-parse "origin/${BRANCH}")"
       # Commit only if the regen command produced staged changes; otherwise
       # there is nothing left to push (a no-op rebase outcome is fine).
       if ! git diff --cached --quiet; then
@@ -706,8 +723,19 @@ until push_head; do
       exit 1
     fi
   elif [ -n "$REGENERATE_AFTER_REBASE" ]; then
+    if [ -n "$CLEAN_REGEN_BUDGET_SECONDS" ] && [ "$clean_regen_seconds" -ge "$CLEAN_REGEN_BUDGET_SECONDS" ]; then
+      commits_behind="$(git rev-list --count "${generated_base}..origin/${BRANCH}")"
+      echo "::warning::Rigenerazione dopo rebase puliti: ${clean_regen_seconds} s cumulati. Riprovo il push con dati calcolati sulla base di ${commits_behind} commit prima."
+      repair_compat_manifest_before_push || exit 1
+      attempt=$((attempt + 1))
+      continue
+    fi
     echo "Rebase succeeded cleanly; regenerating data on top of new base via: $REGENERATE_CMD"
+    regen_started_at="$(date +%s)"
     run_regenerate_with_retry
+    regen_finished_at="$(date +%s)"
+    clean_regen_seconds=$((clean_regen_seconds + regen_finished_at - regen_started_at))
+    generated_base="$(git rev-parse "origin/${BRANCH}")"
     if ! git diff --cached --quiet; then
       git commit --amend --no-edit
     else

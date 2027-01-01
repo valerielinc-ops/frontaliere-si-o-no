@@ -22,9 +22,11 @@ permissions:
 jobs:
   snapshot:
     runs-on: ubuntu-latest
-    # 80 = 10 (snapshot+delta+pairs) + 30 (AI enrichment cap)
-    # + 20 (new address lookups) + 15 (address retries) + 5 buffer
-    timeout-minutes: 80
+    # 125 = 20 checkout + 10 preparazione dataset e snapshot + 30 arricchimento AI
+    # + 20 commit e push snapshot (rigenerazione da ~7 min, fetch e retry)
+    # + 20 ricerca nuovi indirizzi + 15 retry indirizzi
+    # + 10 setup, verifica e commit della cache, e margine.
+    timeout-minutes: 125
     steps:
       - uses: actions/checkout@v7
         with:
@@ -180,7 +182,8 @@ jobs:
           # snapshot + delta + footer pairs + cluster data on top of the new base.
           bash scripts/lib/git-push-with-retry.sh \
             --regenerate-cmd "node scripts/assemble-jobs-dataset.mjs || true; node scripts/snapshot-jobs-weekly.mjs; node scripts/compute-weekly-employer-delta.mjs; node scripts/refresh-weekly-employers-top-pairs.mjs; node scripts/audit-related-search-candidates.mjs || true; node scripts/ingest-gsc-orphans-into-candidates.mjs || true; if [ -s data/jobs.json ]; then npm run data:sector-hub-candidates -- --traffic-input '$RUNNER_TEMP/sector-hub-traffic.json'; fi; bash scripts/lib/stage-weekly-snapshot-files.sh" \
-            --regenerate-after-rebase
+            --regenerate-after-rebase \
+            --clean-regen-budget-seconds 300
 
       - name: Refresh deploy token from Remote Config
         run: node scripts/load-rc-env.mjs

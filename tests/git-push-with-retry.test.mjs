@@ -31,6 +31,7 @@ function configureIdentity(cwd) {
 }
 
 async function setupScenario({
+  cleanRebase = false,
   overlappingWip = false,
   deletedWip = false,
   stagedAndDeletedWip = false,
@@ -96,8 +97,9 @@ async function setupScenario({
     await writeFile(join(local, 'untracked-wip.txt'), 'untracked WIP\n');
   }
 
-  await writeFile(join(updater, 'conflict.txt'), 'remote change\n');
-  git(updater, ['add', 'conflict.txt']);
+  const remoteFile = cleanRebase ? 'remote.txt' : 'conflict.txt';
+  await writeFile(join(updater, remoteFile), 'remote change\n');
+  git(updater, ['add', remoteFile]);
   git(updater, ['commit', '-m', 'remote change']);
   git(updater, ['push', 'origin', 'main']);
 
@@ -109,12 +111,84 @@ async function setupScenario({
     root,
     bare,
     local,
+    updater,
     sleepPath: bin,
     file(name) {
       return join(local, name);
     },
   };
 }
+
+for (const { name, budget, remoteFile, expectedRuns, skipped } of [
+  { name: 'oltre il tetto salta il secondo rebase pulito', budget: 5, remoteFile: 'remote.txt', expectedRuns: 1, skipped: true },
+  { name: 'senza tetto rigenera a ogni rebase pulito', budget: null, remoteFile: 'remote.txt', expectedRuns: 2, skipped: false },
+  { name: 'al tetto esatto non rigenera più', budget: 6, remoteFile: 'remote.txt', expectedRuns: 1, skipped: true },
+  { name: 'sotto il tetto rigenera a ogni rebase pulito', budget: 20, remoteFile: 'remote.txt', expectedRuns: 2, skipped: false },
+  { name: 'oltre il tetto rigenera comunque in caso di conflitto', budget: 5, remoteFile: 'conflict.txt', expectedRuns: 2, skipped: false },
+]) {
+  test(name, async () => {
+    const scenario = await setupScenario({ cleanRebase: true });
+    const clock = join(scenario.root, 'clock');
+    const date = join(scenario.sleepPath, 'date');
+    const regenerate = join(scenario.root, 'regenerate.sh');
+    try {
+      git(scenario.local, ['restore', 'wip.txt']);
+      await writeFile(clock, '100\n');
+      await writeFile(date, '#!/bin/sh\ncat "$REGEN_CLOCK"\n', { mode: 0o755 });
+      await writeFile(regenerate, `#!/bin/sh
+set -eu
+now=$(cat "$REGEN_CLOCK")
+echo "$((now + 6))" > "$REGEN_CLOCK"
+echo "$now" > conflict.txt
+git add conflict.txt
+if [ "$now" -eq 100 ]; then
+  git -C "$UPDATER" commit --allow-empty -m "Avanzamento concorrente"
+  echo concorrente > "$UPDATER/$REMOTE_FILE"
+  git -C "$UPDATER" add "$REMOTE_FILE"
+  git -C "$UPDATER" commit -m "Aggiornamento concorrente"
+  git -C "$UPDATER" push origin main
+fi
+`);
+      const result = command('bash', [
+        scriptPath, '--max-attempts', '3', '--regenerate-after-rebase',
+        '--regenerate-cmd', `bash '${regenerate}'`,
+        ...(budget === null ? [] : ['--clean-regen-budget-seconds', String(budget)]),
+      ], scenario.local, {
+        PATH: `${scenario.sleepPath}:${process.env.PATH}`,
+        REGEN_CLOCK: clock,
+        REMOTE_FILE: remoteFile,
+        UPDATER: scenario.updater,
+        SECONDS: '999',
+      });
+
+      assert.equal(result.status, 0, result.output);
+      assert.match(result.output, /Push successful \(attempt 3\)/);
+      const warning = /::warning::Rigenerazione dopo rebase puliti: 6 s cumulati\..*2 commit prima/;
+      if (skipped) assert.match(result.output, warning);
+      else assert.doesNotMatch(result.output, warning);
+      assert.equal(await readFile(clock, 'utf8'), `${100 + 6 * expectedRuns}\n`);
+      assert.equal(git(scenario.bare, ['show', 'main:conflict.txt']), expectedRuns === 1 ? '100' : '106');
+    } finally {
+      await rm(scenario.root, { recursive: true, force: true });
+    }
+  });
+}
+
+test('rifiuta un tetto che non è un numero o senza rigenerazione dopo il rebase', async () => {
+  const scenario = await setupScenario({ cleanRebase: true });
+  try {
+    for (const args of [
+      ['--regenerate-after-rebase', '--regenerate-cmd', 'true', '--clean-regen-budget-seconds', 'dieci'],
+      ['--clean-regen-budget-seconds', '300'],
+    ]) {
+      const result = command('bash', [scriptPath, ...args], scenario.local, {});
+      assert.equal(result.status, 2, result.output);
+      assert.match(result.output, /--clean-regen-budget-seconds requires/);
+    }
+  } finally {
+    await rm(scenario.root, { recursive: true, force: true });
+  }
+});
 
 function invoke(scenario, args) {
   return command(
