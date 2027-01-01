@@ -1158,7 +1158,6 @@
       "featured": false,
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugs": [
         "project-management-officer-dili-m-w-d-zurich-insurance-sede-ticino-zurich"
       ],
@@ -1172,7 +1171,7 @@
       },
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 3497,
-      "retranslationAttempts": 23,
+      "retranslationAttempts": 24,
       "slugDisambiguator": "1380575457",
       "firstSeenAt": "2026-12-19T01:33:39.605Z",
       "salaryMin": 76000,
@@ -1190,7 +1189,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T22:52:11.930Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "zurich-insurance-sede-ticino-1380272157",
