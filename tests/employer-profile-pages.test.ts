@@ -86,6 +86,8 @@ function eocJob(i: number) {
     companyDomain: 'eoc.ch',
     sector: 'Sanità',
     title: `Infermiere EOC ${i}`,
+    // The EOC source publishes no pay: its cards carry our estimate.
+    salarySource: 'estimated',
   };
 }
 
@@ -619,6 +621,30 @@ describe('employerProfilePagesPlugin', () => {
       expect(organization).toMatchObject({ url: `${BASE_URL}${urlPath}` });
       expect(organization.sameAs).toBe(row.attested ? 'https://eoc.ch' : undefined);
       expect(jsonLd.find((node) => node['@type'] === 'ItemList')).toMatchObject({ numberOfItems: 4 });
+    } finally {
+      fs.rmSync(fixtureRoot, { recursive: true, force: true });
+    }
+  });
+
+  it.each([
+    ['no salary at all', { salaryMin: undefined, salaryMax: undefined, salarySource: undefined }],
+    ['a salary of unknown source', { salarySource: undefined }],
+  ])('does not promise estimated salaries on an EOC page whose cards show %s', async (_label, pay) => {
+    const fixtureRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'emp-eoc-no-pay-'));
+    try {
+      fs.mkdirSync(path.join(fixtureRoot, 'data'), { recursive: true });
+      fs.mkdirSync(path.join(fixtureRoot, 'dist'), { recursive: true });
+      const datePosted = new Date(Date.now() - 86_400_000).toISOString();
+      fs.writeFileSync(path.join(fixtureRoot, 'data/jobs.json'), JSON.stringify([1, 2, 3, 4].map((i) => ({ ...eocJob(i), ...pay, datePosted }))));
+      await (employerProfilePagesPlugin(fixtureRoot) as unknown as { closeBundle: () => Promise<void> }).closeBundle();
+      for (const [prefix, jobsWord] of [['', 'offerte di lavoro'], ['en/', 'openings'], ['de/', 'offene Stellen'], ['fr/', "offres d'emploi"]]) {
+        const html = fs.readFileSync(path.join(fixtureRoot, 'dist', prefix, 'aziende/eoc-ente-ospedaliero-cantonale/index.html'), 'utf8');
+        const title = html.match(/<title>(.*?)<\/title>/)?.[1].replaceAll('&#39;', "'");
+        const description = html.match(/<meta name=description content="([^"]*)">/)?.[1];
+        expect(title).toContain(jobsWord);
+        expect(title!.length).toBeLessThanOrEqual(TITLE_MAX_CHARS);
+        expect(`${title} ${description}`).not.toMatch(/stipendi|salar|Löhne|salaires/i);
+      }
     } finally {
       fs.rmSync(fixtureRoot, { recursive: true, force: true });
     }
