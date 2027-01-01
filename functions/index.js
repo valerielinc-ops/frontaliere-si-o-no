@@ -2878,6 +2878,7 @@ export const notifyContactSubmission = onDocumentCreated(
     }
     const result = await handleContactSubmission(event.params.submissionId, { db: getAdminDb() });
     if (result.skipped === 'daily_cap') console.error('[notifyContactSubmission] daily cap reached, message stored only', event.params.submissionId);
+    if (result.skipped === 'unconfirmed') console.error('[notifyContactSubmission] no provider confirmed the delivery, message stored', event.params.submissionId);
     if (!result.ok) throw new Error(`contact_notice_failed:${result.error}`);
   },
 );

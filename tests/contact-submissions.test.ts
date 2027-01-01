@@ -2,16 +2,16 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createMemoryFirestore } from './helpers/memoryFirestore';
 import { PUBLIC_CONTACT_EMAIL } from '@/services/publicContact';
-import { CLAIM_LEASE_MS, CONTACT_MAILBOX, MAX_NOTICES_PER_DAY, contactSubmissionEmail, handleContactSubmission } from '../functions/src/contactSubmissionsCore.js';
+import { CLAIM_LEASE_MS, CONTACT_MAILBOX, MAX_NOTICES_PER_DAY, MAX_UNCONFIRMED_SENDS, contactSubmissionEmail, handleContactSubmission } from '../functions/src/contactSubmissionsCore.js';
 
 const PATH = 'contact_submissions/messaggio-1';
 const NOW = Date.now();
 const LONG = `Buongiorno,\nnon riesco ad allegare il documento <b>richiesto</b>.\n${'Ho provato da due telefoni diversi. '.repeat(400)}Ultima parola: girasole.`;
 const submission = { name: 'Bruna Esempio', email: 'bruna@example.test', topic: 'contact.topic.bug', message: LONG, locale: 'it' };
 
-const setup = (data: Record<string, unknown> = submission, failed: unknown[] = []) => {
+const setup = (data: Record<string, unknown> = submission, outcome: Record<string, unknown[]> = { accepted: [{}] }) => {
   const store = createMemoryFirestore({ [PATH]: data });
-  const send = vi.fn(async (_emails: any[]) => ({ sent: [], failed }));
+  const send = vi.fn(async (_emails: any[]) => ({ sent: [], accepted: [], ambiguous: [], failed: [], ...outcome }));
   const run = () => handleContactSubmission('messaggio-1', { db: store.db, send: send as any, prepare: async () => {}, nowMs: NOW });
   return { store, send, run };
 };
@@ -37,7 +37,7 @@ describe('contact page messages', () => {
   });
 
   it('can be tried again after the providers fail', async () => {
-    const { store, run } = setup(submission, [{ error: 'timeout' }]);
+    const { store, run } = setup(submission, { failed: [{ error: 'timeout' }] });
     expect(await run()).toEqual({ ok: false, error: 'send_failed:timeout' });
     expect(store.read(PATH)).not.toHaveProperty('notifiedAt');
     expect(store.read(PATH)).not.toHaveProperty('notifyingAt');
@@ -56,6 +56,28 @@ describe('contact page messages', () => {
     const { send, run } = setup({ ...submission, notifyingAt: NOW - 1000 });
     expect(await run()).toEqual({ ok: false, error: 'claimed_by_another_run' });
     expect(send).not.toHaveBeenCalled();
+  });
+
+  it.each([
+    ['accepted without an identifier', { ambiguous: [{ recipient: { email: CONTACT_MAILBOX } }] }],
+    ['cut off after the request left', { failed: [{ error: 'timeout', ambiguousDelivery: true }] }],
+  ])('are never taken as delivered when %s: tried again, three times in all', async (_case, outcome) => {
+    const { store, send, run } = setup(submission, outcome);
+    for (let attempt = 1; attempt <= MAX_UNCONFIRMED_SENDS; attempt += 1) {
+      expect(await run()).toEqual({ ok: false, error: 'send_unconfirmed' });
+      expect(store.read(PATH)).toMatchObject({ unconfirmedSends: attempt });
+      expect(store.read(PATH)).not.toHaveProperty('notifiedAt');
+      expect(store.read(PATH)).not.toHaveProperty('notifyingAt');
+    }
+    expect(await run()).toEqual({ ok: true, skipped: 'unconfirmed' });
+    expect(send).toHaveBeenCalledTimes(MAX_UNCONFIRMED_SENDS);
+    expect(store.read(PATH)?.message).toBe(LONG);
+  });
+
+  it('are tried again when the cascade reports nothing at all', async () => {
+    const { store, run } = setup(submission, {});
+    expect(await run()).toEqual({ ok: false, error: 'send_failed:unknown' });
+    expect(store.read(PATH)).not.toHaveProperty('notifiedAt');
   });
 
   it('stay stored past the daily cap', async () => {

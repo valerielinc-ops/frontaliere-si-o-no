@@ -23,6 +23,8 @@ export const MAX_NOTICES_PER_DAY = 60;
 const DAY_MS = 24 * 60 * 60 * 1000;
 // Longer than one run of the function can last: a claim older than this belongs to a run that died.
 export const CLAIM_LEASE_MS = 2 * 60 * 1000;
+// A delivery nobody confirmed is tried again (two copies in our own mailbox are better than none), but not for a day.
+export const MAX_UNCONFIRMED_SENDS = 3;
 const EMAIL_RE = /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/;
 
 const TOPIC_LABELS = {
@@ -60,8 +62,9 @@ export function contactSubmissionEmail(data) {
 
 /**
  * Sends one submission once: the trigger is at-least-once, so a run claims it (`notifyingAt`) in a transaction and
- * writes `notifiedAt` only after the providers took it. A run that dies in between leaves a claim that expires: the
- * next try sends. The caller throws on `ok: false` to be tried again.
+ * writes `notifiedAt` only after a provider confirmed it. A run that dies in between leaves a claim that expires: the
+ * next try sends. An unconfirmed delivery is tried again too, MAX_UNCONFIRMED_SENDS times in all, and never counts as
+ * notified. The caller throws on `ok: false` to be tried again.
  * @returns {Promise<{ok:boolean, skipped?:string, error?:string}>}
  */
 export async function handleContactSubmission(submissionId, { db = getAdminDb(), send = sendEmailCascade, prepare = bridgeEmailCascadeCredentialsToEnv, nowMs = Date.now() } = {}) {
@@ -71,6 +74,7 @@ export async function handleContactSubmission(submissionId, { db = getAdminDb(),
   const data = await db.runTransaction(async (transaction) => {
     const snapshot = await transaction.get(ref);
     const current = snapshot.exists ? snapshot.data() : null;
+    if (Number(current?.unconfirmedSends) >= MAX_UNCONFIRMED_SENDS) return 'unconfirmed';
     if (!current || current.notifiedAt || typeof current.message !== 'string' || !current.message.trim()) return null;
     if (Number(current.notifyingAt) > nowMs - CLAIM_LEASE_MS) return 'claimed';
     transaction.set(ref, { notifyingAt: nowMs }, { merge: true });
@@ -78,13 +82,18 @@ export async function handleContactSubmission(submissionId, { db = getAdminDb(),
   });
   if (!data) return { ok: true, skipped: 'nothing_to_send' };
   if (data === 'claimed') return { ok: false, error: 'claimed_by_another_run' };
+  if (data === 'unconfirmed') return { ok: true, skipped: 'unconfirmed' };
   const release = () => ref.set({ notifyingAt: FieldValue.delete() }, { merge: true });
   try {
     await prepare();
-    const { failed } = await send([{ payload: contactSubmissionEmail(data), recipient: { email: CONTACT_MAILBOX }, meta: {} }]);
-    if (!failed.length) {
+    const { accepted = [], ambiguous = [], failed = [] } = await send([{ payload: contactSubmissionEmail(data), recipient: { email: CONTACT_MAILBOX }, meta: {} }]);
+    if (accepted.length) {
       await ref.set({ notifiedAt: nowMs, notifyingAt: FieldValue.delete() }, { merge: true });
       return { ok: true };
+    }
+    if (ambiguous.length || failed.some((item) => item?.ambiguousDelivery)) {
+      await ref.set({ unconfirmedSends: (Number(data.unconfirmedSends) || 0) + 1, notifyingAt: FieldValue.delete() }, { merge: true });
+      return { ok: false, error: 'send_unconfirmed' };
     }
     await release();
     return { ok: false, error: `send_failed:${String(failed[0]?.error || 'unknown').slice(0, 120)}` };
