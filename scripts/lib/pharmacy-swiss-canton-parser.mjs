@@ -1,7 +1,9 @@
+import { createHash } from 'node:crypto';
+import { WINDOW_DAYS } from '../publish-pharmacy-duty-cantons.mjs';
 import fs from 'node:fs/promises';
 import sharp from 'sharp';
 
-import { yearRoundDutyWindow } from '../../services/pharmacies/dutyCalendar.mjs';
+import { shiftDateKey, yearRoundDutyWindow } from '../../services/pharmacies/dutyCalendar.mjs';
 
 const MONTHS = new Map([
   ['janvier', 1],
@@ -138,6 +140,7 @@ const DELEMONT_IDENTITY_NAMES = Object.freeze([
   'Voirol',
   'Tilleul',
   'Pharmacie du Centre',
+  'Pharmacie du Canal',
 ]);
 
 function normalizeWhitespace(value) {
@@ -291,6 +294,7 @@ function identityForAjoie(rawName, sourceUrl, fetchedAt) {
 function extractDelemontRows(text, { sourceUrl, fetchedAt, calendarYear = new Date().getUTCFullYear() } = {}) {
   const rows = [];
   const pharmacies = new Map();
+  if (!String(text || '').trim()) throw new Error('Il PDF di Delémont non contiene testo estraibile');
   const lines = String(text || '').split(/\r?\n/);
   let previousMonth = null;
   let currentYear = calendarYear;
@@ -573,18 +577,21 @@ function monthHeaders(bboxHtml) {
   return headers;
 }
 
-function classifyColour(rawPixels) {
+function classifyColour(rawPixels, { scanCell = false } = {}) {
   const counts = { red: 0, green: 0, blue: 0 };
   for (let index = 0; index < rawPixels.length; index += 3) {
     const red = rawPixels[index];
     const green = rawPixels[index + 1];
     const blue = rawPixels[index + 2];
+    // Lo sfondo pastello delle festività non è il colore del glifo.
+    if (scanCell && Math.max(red, green, blue) - Math.min(red, green, blue) < 80) continue;
     if (red > 130 && red > green * 1.18 && red > blue * 1.15) counts.red += 1;
     else if (green > 90 && green > red * 1.12 && green > blue * 1.02) counts.green += 1;
     else if (blue > 90 && blue > red * 1.05 && blue > green * 1.02) counts.blue += 1;
   }
   const ranked = Object.entries(counts).sort((a, b) => b[1] - a[1]);
   const [colour, count] = ranked[0];
+  if (scanCell && ranked[1][1] >= 4) throw new Error('La cella Moutier contiene due colori di farmacia');
   return count >= 4 && count > ranked[1][1] ? colour : null;
 }
 
@@ -602,17 +609,94 @@ async function colourForWord(word, image) {
   return classifyColour(crop);
 }
 
+// La scansione ha due semestri affiancati e un'intestazione con l'anno per ogni mese.
+function moutierScanHeaders(bboxHtml, calendarYear) {
+  const columns = [[], []];
+  const words = bboxHtml.matchAll(/<word xMin="([0-9.]+)" yMin="([0-9.]+)" xMax="[0-9.]+" yMax="[0-9.]+">(\d{4})<\/word>/g);
+  for (const [, x, y, year] of words) {
+    const column = Number(x) >= 55 && Number(x) <= 65 ? 0
+      : Number(x) >= 328 && Number(x) <= 338 ? 1 : null;
+    if (column !== null) columns[column].push({ y: Number(y), year: Number(year) });
+  }
+  for (const column of columns) column.sort((a, b) => a.y - b.y);
+  if (columns[0].length !== 6 || columns[1].length !== 7 ||
+      columns[1][6].year !== calendarYear + 1 ||
+      [...columns[0], ...columns[1].slice(0, 6)].some((header) => header.year !== calendarYear)) return null;
+  return columns;
+}
+
+function moutierScanLines(image, left, right) {
+  const { width, height } = image.info;
+  const lines = [];
+  for (let y = 0; y < height; y++) {
+    let dark = 0;
+    for (let x = left; x < right; x++) {
+      const offset = (y * width + x) * 3;
+      if (Math.max(image.data[offset], image.data[offset + 1], image.data[offset + 2]) < 140) dark++;
+    }
+    if (dark < (right - left) * 0.68) continue;
+    if (lines.length && lines.at(-1).end === y - 1) lines.at(-1).end = y;
+    else lines.push({ start: y, end: y });
+  }
+  return lines.map(({ start, end }) => (start + end) / 2);
+}
+
+async function readMoutierScan(image, columns, calendarYear) {
+  const entries = new Map();
+  for (const [side, headers] of columns.entries()) {
+    const left = image.info.width * (side === 0 ? 0.092 : 0.548);
+    const cellWidth = image.info.width * 0.365 / 8;
+    const lines = moutierScanLines(image, Math.ceil(left + cellWidth), Math.floor(left + 8 * cellWidth));
+    for (const [index, header] of headers.slice(0, 6).entries()) {
+      const month = side * 6 + index + 1;
+      const first = new Date(Date.UTC(calendarYear, month - 1, 1));
+      const offset = (first.getUTCDay() + 6) % 7;
+      const days = new Date(Date.UTC(calendarYear, month, 0)).getUTCDate();
+      const weekCount = Math.ceil((offset + days) / 7);
+      const boundary = ({ y }) => lines.findLastIndex((line) => line < y * image.info.height / 841.68);
+      const start = boundary(header);
+      const end = headers[index + 1] ? boundary(headers[index + 1]) : start + weekCount + 2;
+      const grid = lines.slice(start, end + 1);
+      if (start < 0 || grid.length !== weekCount + 3 ||
+          grid.slice(1).some((line, i) => Math.abs((line - grid[i]) / image.info.height - 0.0177) > 0.002)) {
+        throw new Error(`Griglia Moutier ambigua per il mese ${month}`);
+      }
+      for (let cell = 0; cell < weekCount * 7; cell++) {
+        const week = Math.floor(cell / 7);
+        const x = left + (1 + cell % 7) * cellWidth;
+        const y = grid[week + 2];
+        const height = grid[week + 3] - y;
+        const crop = await sharp(image.data, { raw: image.info }).extract({
+          left: Math.round(x + cellWidth * 0.2),
+          top: Math.round(y + height * 0.18),
+          width: Math.round(cellWidth * 0.6),
+          height: Math.round(height * 0.64),
+        }).raw().toBuffer();
+        const colour = classifyColour(crop, { scanCell: true });
+        const day = cell - offset + 1;
+        if (day < 1 || day > days) {
+          if (colour) throw new Error(`Cella colorata fuori mese nella griglia Moutier: ${month}`);
+          continue;
+        }
+        const date = isoDate(calendarYear, month, day);
+        if (!colour) throw new Error(`Colore mancante o ambiguo nella griglia Moutier: ${date}`);
+        entries.set(date, colour);
+      }
+    }
+  }
+  return entries;
+}
+
 /**
- * Reads the colour-coded Moutier calendar. The PDF is an image scan, but the
- * date glyphs remain in its text layer. We use the text-layer bounding boxes
- * to sample the rendered glyph colour, rather than relying on fixed calendar
- * cell coordinates.
+ * Nella scansione a due semestri le righe e le colonne identificano le date.
+ * Per l'impaginazione precedente si campiona il colore dei glifi dal livello testo.
  */
 export async function parseMoutierCalendar({ bboxHtml, imagePath, sourceUrl, fetchedAt, calendarYear = new Date().getUTCFullYear() } = {}) {
-  const image = await sharp(imagePath).raw().toBuffer({ resolveWithObject: true });
+  const image = await sharp(imagePath).removeAlpha().toColourspace('srgb').raw().toBuffer({ resolveWithObject: true });
   const headers = monthHeaders(bboxHtml);
-  const entries = new Map();
-  for (const word of numericWordMatches(bboxHtml)) {
+  const scanHeaders = moutierScanHeaders(bboxHtml, calendarYear);
+  const entries = scanHeaders ? await readMoutierScan(image, scanHeaders, calendarYear) : new Map();
+  for (const word of (scanHeaders ? [] : numericWordMatches(bboxHtml))) {
     const side = word.xMin > 300 ? 'right' : 'left';
     const header = headers
       .filter((candidate) => (candidate.xMin > 300 ? 'right' : 'left') === side && candidate.yMin < word.yMin)
@@ -678,13 +762,64 @@ export async function parseMoutierCalendar({ bboxHtml, imagePath, sourceUrl, fet
   return { rows, pharmacies: [...pharmacies.values()] };
 }
 
-export function parseJuraCalendars({ delemontText, delemontSourceUrl, ajoieText, ajoieSourceUrl, fetchedAt, moutier, calendarYear = new Date().getUTCFullYear() } = {}) {
-  const delemont = extractDelemontRows(delemontText, { sourceUrl: delemontSourceUrl, fetchedAt, calendarYear });
+function validateWeeklyPlan(label, rows, fetchedAt) {
+  const first = rows[0]?.startsAt;
+  const last = rows.at(-1)?.endsAt;
+  for (const [index, row] of rows.entries()) {
+    const start = row.startsAt.slice(0, 10);
+    if (new Date(start).getUTCDay() !== 6 ||
+        row.endsAt !== localIso(shiftDateKey(start, 7), '08:00') ||
+        (index > 0 && rows[index - 1].endsAt !== row.startsAt)) {
+      throw new Error(`${label}: settimane non contigue o duplicate alla data ${start}`);
+    }
+  }
+  const now = Date.parse(fetchedAt);
+  if (!Number.isFinite(now) || !(Date.parse(first) <= now) ||
+      !(Date.parse(last) >= now + WINDOW_DAYS * 86_400_000)) {
+    throw new Error(`${label}: il piano ${first ?? '?'} → ${last ?? '?'} non copre la raccolta e i prossimi ${WINDOW_DAYS} giorni, serve il nuovo piano`);
+  }
+  return { first, last };
+}
+
+export function parseDelemontPdf({ text, pdf, transcription, sourceUrl, fetchedAt, calendarYear }) {
+  if (text.trim()) return extractDelemontRows(text, { sourceUrl, fetchedAt, calendarYear });
+  const fingerprint = createHash('sha256').update(pdf).digest('hex');
+  if (transcription?.sha256 !== fingerprint) {
+    throw new Error(`Delémont: PDF senza testo con SHA-256 ${fingerprint}, serve una nuova trascrizione verificata`);
+  }
+  const entries = transcription.rows;
+  if (!Array.isArray(entries) || entries[0]?.startsOn !== transcription.startsOn ||
+      entries.at(-1)?.endsOn !== transcription.endsOn) {
+    throw new Error('Delémont: righe mancanti nel periodo della trascrizione');
+  }
+  const pharmacies = new Map();
+  const rows = entries.map(({ startsOn, endsOn, name }) => {
+    for (const date of [startsOn, endsOn]) {
+      if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/u.test(date) || shiftDateKey(date, 0) !== date) {
+        throw new Error('Delémont: data non valida nella trascrizione');
+      }
+    }
+    const pharmacy = delemontIdentity(name, sourceUrl, fetchedAt);
+    pharmacies.set(pharmacy.id, pharmacy);
+    return duty({
+      id: `ju-delemont-${startsOn}`, pharmacy, coverageName: 'Delémont',
+      startsAt: localIso(startsOn, '08:00'), endsAt: localIso(endsOn, '08:00'), sourceUrl, fetchedAt,
+    });
+  });
+  validateWeeklyPlan('Delémont', rows, fetchedAt);
+  return { rows, pharmacies: [...pharmacies.values()] };
+}
+
+export function parseJuraCalendars({ delemontText, delemontPdf, delemontTranscription, delemontSourceUrl, ajoieText, ajoieSourceUrl, fetchedAt, moutier, calendarYear = new Date().getUTCFullYear() } = {}) {
+  const delemont = parseDelemontPdf({ text: delemontText, pdf: delemontPdf, transcription: delemontTranscription, sourceUrl: delemontSourceUrl, fetchedAt, calendarYear });
   const ajoie = extractAjoieRows(ajoieText, { sourceUrl: ajoieSourceUrl, fetchedAt });
+  const ajoiePeriod = validateWeeklyPlan('Ajoie', ajoie.rows, fetchedAt);
+  const validFrom = [delemont.rows[0].startsAt, ajoiePeriod.first, `${calendarYear}-01-01T00:00:00.000Z`].sort().at(-1).slice(0, 10);
+  const validTo = [delemont.rows.at(-1).endsAt, ajoiePeriod.last, `${calendarYear}-12-31T23:59:59.999Z`].sort()[0].slice(0, 10);
   const rows = [...delemont.rows, ...ajoie.rows, ...(moutier?.rows || [])]
     .sort((a, b) => Date.parse(a.startsAt) - Date.parse(b.startsAt) || a.id.localeCompare(b.id));
   const pharmacies = [...new Map([...delemont.pharmacies, ...ajoie.pharmacies, ...(moutier?.pharmacies || [])].map((entry) => [entry.id, entry])).values()];
-  return { rows, pharmacies, coverageName: JURA_COVERAGE_NAME };
+  return { rows, pharmacies, validFrom, validTo, coverageName: JURA_COVERAGE_NAME };
 }
 
 export {

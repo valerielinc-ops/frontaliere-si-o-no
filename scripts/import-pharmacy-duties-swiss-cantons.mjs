@@ -20,11 +20,13 @@ import {
   parseSolothurnDutyPage,
   parseZurichDutyPage,
 } from './lib/pharmacy-swiss-canton-parser.mjs';
+import { fetchSourceViaRelay } from './lib/source-relay-fetch.mjs';
 import { yearRoundDutyWindow } from '../services/pharmacies/dutyCalendar.mjs';
 
 const SCRIPT_PATH = fileURLToPath(import.meta.url);
 const REPO_ROOT = resolve(dirname(SCRIPT_PATH), '..');
 const REGISTRY_PATH = resolve(REPO_ROOT, 'data/pharmacy-sources-registry.json');
+const TRANSCRIPTIONS_PATH = resolve(REPO_ROOT, 'data/pharmacy-duty-transcriptions.json');
 const OUTPUT_PATH = resolve(REPO_ROOT, 'data/pharmacy-duties-swiss-cantons.json');
 const FETCH_TIMEOUT_MS = 30_000;
 const USER_AGENT = 'FrontaliereSwissPharmacyDutyBot/1.0 (+https://frontaliereticino.ch/bot)';
@@ -104,11 +106,11 @@ function discoverJuraPdfUrls(html) {
   return result;
 }
 
-async function fetchResponse(url, { binary = false } = {}) {
+export async function fetchResponse(url, { binary = false, fetchImpl = globalThis.fetch, relayFetch = fetchSourceViaRelay } = {}) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
   try {
-    const response = await fetch(url, {
+    const response = await fetchImpl(url, {
       headers: {
         'User-Agent': USER_AGENT,
         'Accept-Language': 'fr-CH,fr;q=0.9,en;q=0.5',
@@ -116,6 +118,11 @@ async function fetchResponse(url, { binary = false } = {}) {
       redirect: 'follow',
       signal: controller.signal,
     });
+    if (response.status === 403 && new URL(url).origin === new URL(JURA_SOURCE_URL).origin) {
+      const relayed = await relayFetch(url, { binary, fetchImpl });
+      const body = binary ? relayed?.bytes : relayed?.text;
+      if (relayed?.status === 200 && body !== undefined) return body;
+    }
     if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
     return binary ? Buffer.from(await response.arrayBuffer()) : response.text();
   } finally {
@@ -156,8 +163,11 @@ async function parseJuraSource({ source, fetchedAt }) {
       fetchedAt,
       calendarYear,
     });
+    const delemontText = pdfToText(delemontPdf);
     return parseJuraCalendars({
-      delemontText: pdfToText(delemontPdf),
+      delemontText,
+      delemontPdf,
+      delemontTranscription: delemontText.trim() ? undefined : (await readJson(TRANSCRIPTIONS_PATH)).delemont,
       delemontSourceUrl: urls.delemont,
       ajoieText: pdfToText(ajoiePdf),
       ajoieSourceUrl: urls.ajoie,
@@ -217,11 +227,9 @@ function calendarDays(year) {
 function buildSnapshot({ source, fetchedAt, parsed }) {
   const rows = parsed.rows;
   const pharmacies = parsed.pharmacies;
-  const calendarYear = new Date(fetchedAt).getUTCFullYear();
-  const timestamps = rows.flatMap((row) => [Date.parse(row.startsAt), Date.parse(row.endsAt)]).filter(Number.isFinite);
-  const validFrom = calendarDate(new Date(Math.min(...timestamps)).toISOString());
-  const validTo = calendarDate(new Date(Math.max(...timestamps)).toISOString());
-  if (!validFrom || !validTo || !Number.isInteger(calendarYear)) throw new Error('Jura parsed rows have no valid calendar bounds');
+  const { validFrom, validTo } = parsed;
+  const observedCalendarDays = (Date.parse(validTo) - Date.parse(validFrom)) / 86_400_000 + 1;
+  if (!Number.isInteger(observedCalendarDays) || observedCalendarDays < 1) throw new Error('Periodo comune del Giura non valido');
   const payload = {
     _schemaVersion: 1,
     _source: source.officialSourceUrl,
@@ -233,7 +241,7 @@ function buildSnapshot({ source, fetchedAt, parsed }) {
     _coverage: {
       validFrom,
       validTo,
-      observedCalendarDays: calendarDays(calendarYear),
+      observedCalendarDays,
       uncoveredCalendarDays: 0,
       coverage: 'covered',
     },

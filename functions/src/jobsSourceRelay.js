@@ -446,6 +446,14 @@ export function parseAllowedRelayTarget(rawUrl) {
     return { url: target, host, path: target.pathname, methods: ['GET'], upstream: 'axa-jibe' };
   }
 
+  if (host === 'www.jura.ch') {
+    const page = target.pathname === '/fr/Autorites/Administration/CHA/SIC/Urgences/Numeros-d-urgence-Urgence.html';
+    const pdfPath = /^\/Htdocs\/Files\/v\/[a-f0-9]{64}\.pdf\/(?:Departements\/CHA\/SIC\/Urgence\/)?([A-Za-z0-9_-]+)\.pdf$/u.exec(target.pathname);
+    const pdf = /^(?:PLAN-DE-GARDE_district-(?:Delemont|Ajoie|Moutier)[-_]\d{4}|Plan-de-garde-des-pharmacies-de-(?:Delemont|Moutier)-en-\d{4}|Plan-de-garde-des-pharmacies-dAjoie-de-[a-z]+-\d{4}-a-[a-z]+-\d{4}|planning-[a-z]+-\d{4}-[a-z]+-\d{4}(?:_V\d+)?)$/iu.test(pdfPath?.[1] || '');
+    if (target.hash || !(page && !target.search || pdf && (!target.search || target.search === '?download=1'))) return null;
+    return { url: target, host, path: target.pathname, methods: ['GET'], upstream: 'jura', pdf };
+  }
+
   const isChurJob = host === 'jobs.chur.ch' && /^\/[^/]+-de-j\d+\.html$/u.test(target.pathname);
   const isHasJob = host === 'e-lavoro.ch' && /^\/node\/\d+$/u.test(target.pathname);
   const isAltenListing = host === 'www.alten.ch' && target.pathname === '/career/jobs/';
@@ -644,7 +652,7 @@ async function fetchAllowedTarget(initialTarget, {
         redirect: 'manual',
         headers: {
           'User-Agent': RELAY_USER_AGENT,
-          Accept: 'text/html, application/json',
+          Accept: target.pdf ? 'application/pdf, application/octet-stream' : 'text/html, application/json',
           ...(method === 'POST' ? { 'Content-Type': 'application/json' } : {}),
         },
         ...(method === 'POST' ? { body: requestBody } : {}),
@@ -668,12 +676,13 @@ async function fetchAllowedTarget(initialTarget, {
           .split(';', 1)[0]
           .trim()
           .toLowerCase();
-        if (!ALLOWED_CONTENT_TYPES.has(contentType)) {
+        const juraPdf = target.pdf && (contentType === 'application/pdf' || contentType === 'application/octet-stream');
+        if (!juraPdf && !ALLOWED_CONTENT_TYPES.has(contentType)) {
           return { kind: 'unsupported_content_type', target };
         }
         const body = await readResponseBodyLimited(response, MAX_RELAY_RESPONSE_BYTES, controller.signal);
         if (body.tooLarge) return { kind: 'response_too_large', target, bytes: body.bytes };
-        return { kind: 'response', response, target, body, contentType };
+        return { kind: 'response', response, target, body, contentType: juraPdf ? 'application/pdf' : contentType };
       }
 
       // A POST is never replayed against a redirect target.
@@ -839,6 +848,7 @@ export function createJobsSourceRelayHandler({
       method: req.method,
       body: upstreamBody,
       ...(claims.authMethod === 'gcp' ? { allowedRedirectUpstream: 'axa-jibe' } : {}),
+      ...(target.upstream === 'jura' ? { allowedRedirectUpstream: 'jura' } : {}),
     });
     if (result.kind === 'upstream_rate_limited') {
       logRelayRequest({ host: result.target.host, path: result.target.path, status: 429, caller });

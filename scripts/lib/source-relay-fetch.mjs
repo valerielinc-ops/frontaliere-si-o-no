@@ -243,7 +243,8 @@ export async function requestGcpMetadataIdToken({
   }
 }
 
-async function readRelayBody(response, deadline) {
+async function readRelayBody(response, deadline, { binary = false } = {}) {
+  const pdf = binary && response?.status === 200 && responseHeader(response, 'content-type') === 'application/pdf';
   const contentLength = Number.parseInt(responseHeader(response, 'content-length') || '', 10);
   if (Number.isFinite(contentLength) && contentLength > SOURCE_RELAY_MAX_RESPONSE_BYTES) {
     throw new Error('source_relay_response_too_large');
@@ -255,10 +256,10 @@ async function readRelayBody(response, deadline) {
       deadline,
     );
     if (bytes === null) throw new Error('source_relay_response_too_large');
-    return new TextDecoder().decode(bytes);
+    return pdf ? Buffer.from(bytes) : new TextDecoder().decode(bytes);
   }
 
-  if (typeof response?.text === 'function') {
+  if (!pdf && typeof response?.text === 'function') {
     const text = await withinRelayDeadline(
       Promise.resolve().then(() => response.text()),
       deadline,
@@ -324,6 +325,7 @@ async function requestGithubOidcToken({
  * workflows without the second-step wiring retain their existing behavior.
  * A relay response is returned as { status, text } after bounded body
  * consumption, not as a live Response whose body could outlive the deadline.
+ * Con binary: true, un PDF riuscito restituisce { status, bytes }.
  * Upstream-marked responses may also carry their Retry-After hint.
  */
 export async function fetchSourceViaRelay(
@@ -337,6 +339,7 @@ export async function fetchSourceViaRelay(
     retryDelayMs = SOURCE_RELAY_RETRY_DELAY_MS,
     method = 'GET',
     body,
+    binary = false,
     maxAttempts = SOURCE_RELAY_MAX_ATTEMPTS,
   } = {},
 ) {
@@ -395,13 +398,13 @@ export async function fetchSourceViaRelay(
         : '';
       return {
         status: res?.status,
-        text: bodyText,
+        ...(Buffer.isBuffer(bodyText) ? { bytes: bodyText } : { text: bodyText }),
         ...(upstream ? { upstream: true } : {}),
         ...(boundedRetryAfter ? { retryAfter: boundedRetryAfter } : {}),
       };
     };
     let response = await relayRequest();
-    let text = await readRelayBody(response, deadline);
+    let text = await readRelayBody(response, deadline, { binary });
 
     for (let attempt = 1; attempt < maxAttempts && response?.status === 429; attempt += 1) {
       const errorCode = relayErrorCode(text);
@@ -409,7 +412,7 @@ export async function fetchSourceViaRelay(
       if (errorCode !== 'rate_limited') return relayResult(response, text);
       await sleepWithinRelayDeadline(retryAfterMs(response, retryDelayMs), deadline);
       response = await relayRequest();
-      text = await readRelayBody(response, deadline);
+      text = await readRelayBody(response, deadline, { binary });
     }
 
     if (response?.status === 429 && relayErrorCode(text) === 'daily_cap') return null;
