@@ -576,10 +576,10 @@ describe('issue #6759 reconciliation', () => {
   });
 
   it('reports only the duplicates that a change creates, wherever the records are stored', () => {
-    const row = (slug: string, aliases: string[] = []) => ({
+    const row = (slug: string, aliases: string[] = [], canton: string | undefined = 'TI') => ({
       slug,
       companyKey: 'acme',
-      canton: 'TI',
+      ...(canton ? { canton } : {}),
       expiredAt: '2026-09-01T00:00:00.000Z',
       slugByLocale: { it: slug },
       previousSlugsByLocale: { de: aliases },
@@ -604,7 +604,21 @@ describe('issue #6759 reconciliation', () => {
     expect(introducedDuplicateRoutes(
       [{ before: [a], after: [clashing] }],
       [{ jobs: [clashing] }, { jobs: [other] }],
-    )).toEqual(['de:taken']);
+    )).toEqual([routeKey('de', 'taken')]);
+    // The same slug in another canton is another address.
+    const otherCanton = row('other', ['taken'], 'ZH');
+    expect(introducedDuplicateRoutes(
+      [{ before: [a], after: [clashing] }],
+      [{ jobs: [clashing] }, { jobs: [otherCanton] }],
+    )).toEqual([]);
+    // A record of unknown canton merged into one that has it: the address was
+    // already suspect and as many records claim its slug as before.
+    const unknownCanton = row('old', ['taken'], '');
+    const merged = row('a', ['shared', 'taken', 'old']);
+    expect(introducedDuplicateRoutes(
+      [{ before: [a, unknownCanton], after: [merged] }],
+      [{ jobs: [merged] }, { jobs: [other] }],
+    )).toEqual([]);
   });
 
   it('processes each overlapping company group without cloning unrelated archives', () => {

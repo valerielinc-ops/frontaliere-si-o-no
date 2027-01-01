@@ -599,39 +599,57 @@ export function auditExpiredArchiveRouteOverlaps(slices) {
 }
 
 /**
- * Locale slugs that the sweep leaves with more owning records than it found.
+ * Paths that the sweep gives to one more record while another already owns them.
  *
  * It counts records, not files: merging two rows moves their history between
  * files, and a duplicate that was already inside one file must not look new
- * because it now spans two. Unchanged files weigh the same on both sides, so
- * only the changed ones are compared; the whole archive is read again just for
- * the slugs that gained a record, since a lone new owner is not a duplicate.
+ * because it now spans two. The key is the resolved path, since the same slug
+ * in two cantons is two addresses. A path also gains an owner when a record of
+ * unknown canton merges into one that has it: the slug then keeps the same
+ * number of records, and the old suspicion is not a new duplicate.
+ *
+ * Unchanged files weigh the same on both sides, so only the changed ones are
+ * compared; the whole archive is read again just for the candidate paths.
  *
  * @param {Array<{before: object[], after: object[]}>} changes changed files only
  * @param {Array<{jobs: object[]}>} slices the archive as the sweep leaves it
+ * @returns {string[]} sorted resolved paths
  */
 export function introducedDuplicateRoutes(changes, slices) {
-  const claimedSlugs = (job) => new Set(
-    jobDetailOwnershipRouteClaimsFor(job, { expired: true }).map((claim) => `${claim.locale}:${claim.slug}`),
-  );
-  const delta = new Map();
+  const claimsOf = (job) => jobDetailOwnershipRouteClaimsFor(job, { expired: true });
+  const slugKey = (claim) => `${claim.locale}:${claim.slug}`;
+  const slugDelta = new Map();
+  const pathDelta = new Map();
+  const slugOfPath = new Map();
   const count = (jobs, weight) => {
     for (const job of jobs) {
-      for (const slug of claimedSlugs(job)) delta.set(slug, (delta.get(slug) || 0) + weight);
+      const claims = claimsOf(job);
+      for (const slug of new Set(claims.map(slugKey))) {
+        slugDelta.set(slug, (slugDelta.get(slug) || 0) + weight);
+      }
+      const resolved = claims.filter((claim) => claim.resolved);
+      for (const claim of resolved) slugOfPath.set(claim.path, slugKey(claim));
+      for (const routePath of new Set(resolved.map((claim) => claim.path))) {
+        pathDelta.set(routePath, (pathDelta.get(routePath) || 0) + weight);
+      }
     }
   };
   for (const { before, after } of changes) {
     count(before, -1);
     count(after, 1);
   }
-  const owners = new Map([...delta].filter(([, gained]) => gained > 0).map(([slug]) => [slug, 0]));
+  const owners = new Map([...pathDelta]
+    .filter(([routePath, gained]) => gained > 0 && slugDelta.get(slugOfPath.get(routePath)) > 0)
+    .map(([routePath]) => [routePath, 0]));
   if (owners.size === 0) return [];
   for (const { jobs } of slices) {
     for (const job of jobs) {
-      for (const slug of claimedSlugs(job)) if (owners.has(slug)) owners.set(slug, owners.get(slug) + 1);
+      for (const routePath of new Set(claimsOf(job).map((claim) => claim.path))) {
+        if (owners.has(routePath)) owners.set(routePath, owners.get(routePath) + 1);
+      }
     }
   }
-  return [...owners].filter(([, total]) => total > 1).map(([slug]) => slug).sort();
+  return [...owners].filter(([, total]) => total > 1).map(([routePath]) => routePath).sort();
 }
 
 /**
