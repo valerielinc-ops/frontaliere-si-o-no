@@ -1,7 +1,7 @@
 {
   "key": "rieter",
   "label": "Rieter",
-  "generatedAt": "2026-12-31T21:10:11.710Z",
+  "generatedAt": "2027-01-01T09:10:42.571Z",
   "total": 3,
   "discovered": null,
   "parsed": 3,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 13526,
-  "avgDurationMs": 13526,
+  "durationMs": 13107,
+  "avgDurationMs": 13107,
   "durationHistory": [
-    13526
+    13107
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://live.solique.ch/rieter/en/jobs/Senior-Finance-Business-Partner-mfd---4113948",
       "source": "Rieter Dedicated Parser (Solique)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-31T21:09:58.891Z",
+      "crawledAt": "2027-01-01T09:10:30.323Z",
       "addressLocality": "Wädenswil",
       "addressRegion": "Zürich",
       "streetAddress": "Wädenswil",
@@ -63,7 +63,7 @@
       "salaryMax": 375000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T21:09:58.891Z",
+      "validThrough": "2027-03-19T09:10:30.323Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -85,7 +85,7 @@
       "url": "https://live.solique.ch/rieter/en/jobs/SAP-Senior-Consultant-Service-and-Repair-CS-100-wmd---4114892",
       "source": "Rieter Dedicated Parser (Solique)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-31T21:09:58.487Z",
+      "crawledAt": "2027-01-01T09:10:29.891Z",
       "addressLocality": "Winterthur",
       "addressRegion": "Zürich",
       "streetAddress": "Klosterstrasse 20",
@@ -110,7 +110,7 @@
       "salaryMax": 202000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-30T21:09:58.487Z",
+      "validThrough": "2027-01-31T09:10:29.891Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -132,7 +132,7 @@
       "url": "https://live.solique.ch/rieter/en/jobs/Operativer-Mitarbeiter-H%C3%A4rterei-im-3-Schichtberieb--4118978",
       "source": "Rieter Dedicated Parser (Solique)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T21:09:58.074Z",
+      "crawledAt": "2027-01-01T09:10:29.426Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "Zürich",
       "streetAddress": "Obermattstrasse 65",
@@ -157,7 +157,7 @@
       "salaryMax": 113500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-28T21:09:58.074Z",
+      "validThrough": "2027-03-28T09:10:29.426Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -168,5 +168,5 @@
       }
     }
   ],
-  "codeCommit": "c0ae3b4eeb00e8f613302afb9d80430bb4c679af"
+  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
 }
