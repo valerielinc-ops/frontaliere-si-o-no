@@ -55,6 +55,8 @@ const SETTLE_MS = 8000;
 const AFTER_TAP_MS = 4000;
 const AFTER_SCROLL_MS = 12000;
 const BOARD_READY_MS = 30000;
+// Chromium spends the first 15 px of a drag deciding that it is one.
+const TOUCH_SLOP_PX = 15;
 const FIRST_TAP = 'jobboard-first-tap';
 
 const SCENARIOS = [
@@ -182,6 +184,25 @@ function lookAtListing({ followed }) {
  };
 }
 
+/**
+ * A finger that drags the page by `distance` and stops before lifting, so that no
+ * momentum is left. Raw touch events on purpose: on the Linux runner
+ * `Input.synthesizeScrollGesture` with a touch source answers and moves nothing,
+ * not even an empty page (run 53202710938), while these scroll there and on a Mac.
+ */
+async function flick(page, cdp, { x, y }, distance) {
+  const touch = (type, at) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: at === null ? [] : [{ x, y: at }] });
+  const travel = distance + TOUCH_SLOP_PX;
+  const moves = Math.ceil(travel / 25);
+  await touch('touchStart', y);
+  for (let i = 1; i <= moves; i += 1) {
+    await touch('touchMove', y - (travel * i) / moves);
+    await page.waitForTimeout(16);
+  }
+  await page.waitForTimeout(120);
+  await touch('touchEnd', null);
+}
+
 async function measureScroll(page, cdp, transfers, artifactName) {
  const since = await page.evaluate(() => performance.now());
  const at = Date.now();
@@ -194,13 +215,15 @@ async function measureScroll(page, cdp, transfers, artifactName) {
  const waiting = i === 12;
  const before = await page.evaluate(lookAtListing, {});
  if (!before.link) break;
- const distance = waiting ? 0 : Math.min(550, Math.max(0, before.room));
- if (!waiting && distance === 0) continue;
  const { finger } = before;
+ // The finger has to stay on the screen: one that starts higher drags less.
+ const reach = finger ? finger.y - TOUCH_SLOP_PX - 20 : 550;
+ const distance = waiting ? 0 : Math.min(550, reach, Math.max(0, before.room));
+ if (!waiting && distance === 0) continue;
  if (waiting) {
  await page.waitForTimeout(AFTER_SCROLL_MS);
  } else if (finger) {
- await cdp.send('Input.synthesizeScrollGesture', { x: finger.x, y: finger.y, yDistance: -550, speed: 1500, gestureSourceType: 'touch' });
+ await flick(page, cdp, finger, distance);
  await page.waitForTimeout(300);
  }
  const followed = { href: before.link.href, expected: before.link.top - distance };
