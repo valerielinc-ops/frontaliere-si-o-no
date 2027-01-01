@@ -1,7 +1,7 @@
 {
   "key": "pneuhaus-frank",
   "label": "Pneuhaus Frank",
-  "generatedAt": "2026-12-31T22:28:55.121Z",
+  "generatedAt": "2027-01-01T10:27:25.772Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -38,10 +38,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 11041,
-  "avgDurationMs": 11041,
+  "durationMs": 15611,
+  "avgDurationMs": 15611,
   "durationHistory": [
-    11041
+    15611
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -59,7 +59,7 @@
       "url": "https://careers.jobeagle.io/de/companies/pneuhausfrank/62264359-1c14-41d9-bede-43d9c2269868",
       "source": "Pneuhaus Frank Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:28:44.790Z",
+      "crawledAt": "2027-01-01T10:27:11.322Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -82,7 +82,7 @@
       "salaryMax": 109500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-30T22:28:44.790Z",
+      "validThrough": "2027-01-31T10:27:11.322Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -93,5 +93,5 @@
       }
     }
   ],
-  "codeCommit": "c0ae3b4eeb00e8f613302afb9d80430bb4c679af"
+  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
 }

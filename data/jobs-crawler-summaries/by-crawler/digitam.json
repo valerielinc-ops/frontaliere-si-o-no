@@ -1,7 +1,7 @@
 {
   "key": "digitam",
   "label": "Digitam",
-  "generatedAt": "2026-12-31T22:28:32.683Z",
+  "generatedAt": "2027-01-01T10:26:54.036Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 11669,
-  "avgDurationMs": 11669,
+  "durationMs": 14468,
+  "avgDurationMs": 14468,
   "durationHistory": [
-    11669
+    14468
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -42,11 +42,11 @@
       "applyUrl": "https://digitam.ch/posizione-social-media-manager",
       "source": "digitam-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-31T22:28:22.661Z",
+      "crawledAt": "2027-01-01T10:26:41.164Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T22:28:22.661Z",
+      "validThrough": "2027-03-20T10:26:41.164Z",
       "firstSeenAt": "2026-12-20T09:35:55.014Z",
       "category": "sales",
       "experienceLevel": "junior",
@@ -84,11 +84,11 @@
       "applyUrl": "https://digitam.ch/posizione-sales-sviluppo-commerciale",
       "source": "digitam-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-31T22:28:21.688Z",
+      "crawledAt": "2027-01-01T10:26:40.168Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T22:28:21.688Z",
+      "validThrough": "2027-03-20T10:26:40.168Z",
       "firstSeenAt": "2026-12-20T09:35:53.991Z",
       "category": "sales",
       "experienceLevel": "junior",
@@ -111,5 +111,5 @@
       }
     }
   ],
-  "codeCommit": "c0ae3b4eeb00e8f613302afb9d80430bb4c679af"
+  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
 }
