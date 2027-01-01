@@ -4475,6 +4475,9 @@ jobs:
           # Per-tier effort from the tier step; `max` when the tier step did
           # not emit one, so a missing output never lowers the effort.
           reasoning_effort: ${{ steps.tier.outputs.effort || 'max' }}
+          # High tiers use adversarial max-effort review, where long quiet
+          # reasoning windows must fit below the action's 15-minute watchdog.
+          stream_idle_timeout_ms: ${{ (steps.tier.outputs.tier == 'high' || steps.tier.outputs.tier == 'high-mega') && '840000' || '' }}
           # Le PR fix-issue possono essere aperte da `claude[bot]`: senza whitelist
           # il lane Codex abortisce ("non-human actor"). Whitelist esplicita
           # (hardening #898): mai `*`. `claude[bot]` copre le PR fix-issue;

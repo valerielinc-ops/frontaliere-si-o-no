@@ -1,0 +1,23 @@
+{
+  "companyKey": "fixit-ch-fixit-ch",
+  "companyName": "Fixit AG",
+  "companyHost": "fixit.ch",
+  "verifiedEmployerDomain": "fixit.ch",
+  "platform": "",
+  "mode": "jsonld",
+  "seedUrls": [
+    "https://www.fixit.ch/fr/carriere/postes-vacants/position/conseiller-technique-architectes-et-prescripteurs-site-fh-region-geneve-la-cote-vaudois-nord"
+  ],
+  "detailTemplate": "/fr/carriere/postes-vacants/position/conseiller-technique-architectes-et-prescripteurs-site-fh-region-geneve-la-cote-vaudois-nord",
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "Conseiller technique architectes et prescripteurs SITE (f/h) Région Genève – La Côte – Vaudois nord"
+  ],
+  "canton": "VD",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-31T13:57:04.055Z",
+  "candidateKey": "fixit@bex"
+}

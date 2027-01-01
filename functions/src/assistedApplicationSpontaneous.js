@@ -15,6 +15,7 @@ import {
   SPONTANEOUS_APPLICATION_KIND,
   SPONTANEOUS_REAPPLY_DAYS,
   isSpontaneousChannelFresh,
+  isSpontaneousChannelListing,
   isSpontaneousJobId,
   normalizeDesiredArea,
   normalizeDesiredRole,
@@ -100,10 +101,12 @@ export async function spontaneousChannelGone(jobId, fetchImpl) {
 }
 
 /**
- * I campi del checkout di una candidatura spontanea, dal canale e dalla scelta del candidato.
+ * I campi del checkout di una candidatura spontanea, dal canale e dalla scelta del candidato. Un canale che apre un
+ * elenco non ha un modulo da cui partire: nessun ordine.
  * @returns {{ok:true, body:object, fields:object}|{ok:false, status:number, error:string}}
  */
 export function spontaneousCheckoutFields(channel, body, locale) {
+  if (isSpontaneousChannelListing(channel)) return { ok: false, status: 409, error: 'spontaneous_channel_unavailable' };
   const desiredRole = normalizeDesiredRole(body?.desiredRole);
   if (!desiredRole) return { ok: false, status: 400, error: 'spontaneous_role_required' };
   const desiredArea = normalizeDesiredArea(body?.desiredArea);

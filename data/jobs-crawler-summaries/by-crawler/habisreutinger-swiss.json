@@ -1,0 +1,172 @@
+{
+  "key": "habisreutinger-swiss",
+  "label": "Habisreutinger Gebäudehülle GmbH",
+  "generatedAt": "2027-01-01T10:48:17.934Z",
+  "total": 2,
+  "discovered": 4,
+  "parsed": 2,
+  "lastFetchOutcome": null,
+  "fetchReceipt": {
+    "specKey": "habisreutinger-swiss",
+    "seedUrls": [
+      "https://www.habisreutinger.swiss/karriere/arbeitgeber"
+    ],
+    "phase": "detail",
+    "pages": 8,
+    "httpStatuses": [
+      {
+        "status": 200,
+        "url": "https://www.habisreutinger.swiss/karriere/arbeitgeber"
+      },
+      {
+        "status": 200,
+        "url": "https://www.habisreutinger.swiss/"
+      },
+      {
+        "status": 200,
+        "url": "https://www.habisreutinger.swiss/kontakt"
+      },
+      {
+        "status": 200,
+        "url": "https://www.habisreutinger.swiss/impressum"
+      },
+      {
+        "status": 200,
+        "url": "https://www.habisreutinger.swiss/jobs/spengler-efz-m-w-d"
+      },
+      {
+        "status": 200,
+        "url": "https://www.habisreutinger.swiss/jobs/dachdecker-efz-m-w-d"
+      },
+      {
+        "status": 200,
+        "url": "https://www.habisreutinger.swiss/jobs/zimmermann-efz-m-w-d"
+      },
+      {
+        "status": 200,
+        "url": "https://www.habisreutinger.swiss/jobs/bauleiter-baufuehrer-m-w-d"
+      }
+    ],
+    "listingTerminalStatus": 200,
+    "listingCompletion": "complete",
+    "proxiedBy": [],
+    "fetchOutcome": null,
+    "fetchDetail": null
+  },
+  "sourceBodyFailureCount": 0,
+  "sourceBodyFailures": [],
+  "written": 2,
+  "detailCandidates": 4,
+  "detailGone": 0,
+  "detailRejected": 0,
+  "listedUnpublishedCount": 2,
+  "listedRetainedCount": 0,
+  "resurrectedJobs": 0,
+  "resurrectedWindowDays": 7,
+  "authoritativeEmptySnapshot": false,
+  "newCount": 0,
+  "updatedCount": 0,
+  "removedCount": 0,
+  "unchangedCount": 2,
+  "durationMs": 25406,
+  "avgDurationMs": 25406,
+  "durationHistory": [
+    25406
+  ],
+  "newJobs": [],
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
+    {
+      "id": "habisreutinger-swiss-070402b74c3e",
+      "slug": "direttore-di-cantiere-capocantiere-m-f-d-lavoro-a-huttwil-habisreutinger-gebaudehulle-gmbh-huttwil-plz-4950",
+      "company": "Habisreutinger Gebäudehülle GmbH",
+      "companyKey": "habisreutinger-swiss",
+      "companyDomain": "habisreutinger.swiss",
+      "title": "BAULEITER / BAUFÜHRER (M/W/D) JOB IN HUTTWIL",
+      "location": "Huttwil (PLZ 4950)",
+      "canton": "BE",
+      "url": "https://www.habisreutinger.swiss/jobs/bauleiter-baufuehrer-m-w-d",
+      "source": "Habisreutinger Gebäudehülle GmbH Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2027-01-01T10:48:00.897Z",
+      "addressLocality": "Huttwil",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "4950",
+      "streetAddress": "Huttwil",
+      "category": "Risorse Umane",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.habisreutinger.swiss/jobs/bauleiter-baufuehrer-m-w-d",
+      "firstSeenAt": "2026-12-30T22:55:12.375Z",
+      "salaryMin": 94500,
+      "salaryMax": 141000,
+      "salarySource": "estimated",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-31T10:48:00.897Z",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 87,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 14,
+        "translation": 25,
+        "completeness": 23
+      }
+    },
+    {
+      "id": "habisreutinger-swiss-274c2f473f38",
+      "slug": "lavoro-come-copritetto-afc-a-huttwil-e-nella-regione-dell-oberaargau-emmental-habisreutinger-gebaudehulle-gmbh-huttwil",
+      "company": "Habisreutinger Gebäudehülle GmbH",
+      "companyKey": "habisreutinger-swiss",
+      "companyDomain": "habisreutinger.swiss",
+      "title": "Dachdecker/in EFZ Job in Huttwil & Region Oberaargau / Emmental",
+      "location": "Huttwil (PLZ 4950)",
+      "canton": "BE",
+      "url": "https://www.habisreutinger.swiss/jobs/dachdecker-efz-m-w-d",
+      "source": "Habisreutinger Gebäudehülle GmbH Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2027-01-01T10:48:00.894Z",
+      "addressLocality": "Huttwil",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "4950",
+      "streetAddress": "Huttwil",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.habisreutinger.swiss/jobs/dachdecker-efz-m-w-d",
+      "firstSeenAt": "2026-12-30T22:55:12.372Z",
+      "salaryMin": 73500,
+      "salaryMax": 107500,
+      "salarySource": "estimated",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-31T10:48:00.894Z",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 87,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 14,
+        "translation": 25,
+        "completeness": 23
+      }
+    }
+  ],
+  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
+}

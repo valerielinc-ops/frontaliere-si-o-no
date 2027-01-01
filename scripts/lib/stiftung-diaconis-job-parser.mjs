@@ -34,6 +34,7 @@ import {
 } from './source-posting-date.mjs';
 import { extractJobPostingLd } from './jsonld-jobposting.mjs';
 import { detectLang } from './dedicated-crawler-common.mjs';
+import { recordSpontaneousChannel } from './spontaneous-channels.mjs';
 import { slugify, normalizeDescriptionBullets } from './crawler-template.mjs';
 import { fetchWithRetry, RETRYABLE_STATUS } from './transient-fetch.mjs';
 import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
@@ -94,6 +95,8 @@ export function isTrustedDomain(rawUrl = '') {
 /* ── Listing parser ────────────────────────────────────────── */
 
 const SPONTANEOUS_RE = /(spontan|berufswahlpraktikum|freiwillig\s+engagier|schnupper|praktikums-?anfrage)/i;
+/** The standing application only: internship and volunteering forms are not a way in for a job. */
+const SPONTANEOUS_APPLICATION_ENTRY_RE = /spontanbewerb/i;
 
 /**
  * Parse the Abacus City landing page and return one row per real opening.
@@ -102,7 +105,7 @@ const SPONTANEOUS_RE = /(spontan|berufswahlpraktikum|freiwillig\s+engagier|schnu
  * @param {string} html
  * @returns {Array<{ url: string, jobId: string, title: string }>}
  */
-export function parseListing(html = '') {
+export function parseListing(html = '', { onSpontaneous } = {}) {
   const out = [];
   const seen = new Set();
   // The portal currently emits relative links; older snapshots used absolute
@@ -127,7 +130,10 @@ export function parseListing(html = '') {
     const jobId = jobPath[1];
     const titleRaw = normalizeSpace(decodeEntities(m[3].replace(/<[^>]+>/g, ' ')));
     if (!titleRaw || titleRaw.length < 4) continue;
-    if (SPONTANEOUS_RE.test(titleRaw)) continue;
+    if (SPONTANEOUS_RE.test(titleRaw)) {
+      if (SPONTANEOUS_APPLICATION_ENTRY_RE.test(titleRaw)) onSpontaneous?.({ title: titleRaw, url });
+      continue;
+    }
     if (seen.has(jobId)) continue;
     seen.add(jobId);
     out.push({ url, jobId, title: titleRaw });
@@ -146,7 +152,7 @@ export function parseListing(html = '') {
  * @param {unknown} payload
  * @returns {Array<{ url: string, jobId: string, title: string, sourceRecord: object }>}
  */
-export function parseApiListing(payload = []) {
+export function parseApiListing(payload = [], { onSpontaneous } = {}) {
   if (!Array.isArray(payload)) return [];
   const out = [];
   const seen = new Set();
@@ -169,7 +175,11 @@ export function parseApiListing(payload = []) {
     const title = normalizeSpace(decodeEntities(htmlToText(String(
       record.JobTitle || record.PositionTitle || record.Designation01 || '',
     ))));
-    if (!title || title.length < 4 || SPONTANEOUS_RE.test(title)) continue;
+    if (!title || title.length < 4) continue;
+    if (SPONTANEOUS_RE.test(title)) {
+      if (SPONTANEOUS_APPLICATION_ENTRY_RE.test(title)) onSpontaneous?.({ title, url: parsedUrl.toString() });
+      continue;
+    }
 
     seen.add(jobId);
     out.push({
@@ -304,6 +314,11 @@ export async function fetchAllStiftungDiaconisJobs({
   console.log(`   API:     ${LISTING_API_URL}`);
   console.log(`   Public:  ${PUBLIC_CAREER_URL}\n`);
 
+  // Dropped from the vacancies as before; kept apart as the employer's own channel.
+  const onSpontaneous = ({ title, url }) => recordSpontaneousChannel({
+    company: STIFTUNG_DIACONIS_COMPANY_NAME, companyKey: STIFTUNG_DIACONIS_KEY, title, url,
+    canton: 'BE', location: 'Bern', sourceCrawler: STIFTUNG_DIACONIS_KEY,
+  });
   let rows;
   let sourceLabel = 'Abacus JobPortal API';
   try {
@@ -311,7 +326,7 @@ export async function fetchAllStiftungDiaconisJobs({
     if (!Array.isArray(payload)) {
       throw new Error('Abacus JobPortal API returned a non-array payload');
     }
-    rows = parseApiListing(payload);
+    rows = parseApiListing(payload, { onSpontaneous });
     if (rows.length === 0) {
       if (payload.length === 0) {
         console.log('  ✓ API explicitly reports zero publications');
@@ -337,7 +352,7 @@ export async function fetchAllStiftungDiaconisJobs({
     console.warn(`   Trying legacy HTML fallback: ${LEGACY_LISTING_URL}`);
     try {
       const listingHtml = await fetchLegacyHtml(LEGACY_LISTING_URL);
-      rows = parseListing(listingHtml);
+      rows = parseListing(listingHtml, { onSpontaneous });
     } catch (legacyError) {
       legacyError.cause = apiError;
       throw legacyError;

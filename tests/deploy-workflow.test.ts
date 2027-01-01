@@ -367,7 +367,6 @@ describe('publisher integrity gate and asynchronous historical audits', () => {
       '!/data/orphan-enriched-data/',
       '!/docs/',
       '!/public/data/',
-      '!/data/related-search-candidates.json',
       '!/data/cf-hot-404s.json',
       '!/data/jobs-ai-cache.json',
       '!/data/dist-size-history.jsonl',
@@ -381,6 +380,8 @@ describe('publisher integrity gate and asynchronous historical audits', () => {
     ]) {
       expect(sparseCheckout?.with?.['sparse-checkout']).toContain(excludedPath);
     }
+    // gate:dist-quality, one of the audits this checkout serves, reads it.
+    expect(sparseCheckout?.with?.['sparse-checkout']).not.toContain('related-search-candidates.json');
     for (const requiredArticleMeta of [
       '/packages/articles/content/blog-meta-it.ts',
       '/packages/articles/content/blog-meta-en.ts',

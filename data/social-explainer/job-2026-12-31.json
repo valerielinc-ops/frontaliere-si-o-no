@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "kind": "job",
+  "slotDay": "2026-12-31",
+  "builtAt": "2027-01-01T08:33:54.532Z",
+  "script": {
+    "version": 1,
+    "id": "job-2026-12-31",
+    "kind": "job",
+    "day": "2026-12-31",
+    "sourceUrl": "https://frontaliereticino.ch/cerca-lavoro-ticino/assistente-di-studio-medico-80-100-swiss-medical-network/",
+    "sourceLabel": "frontaliereticino.ch · offerte di lavoro",
+    "scenes": [
+      {
+        "type": "hook",
+        "say": "Quali offerte di lavoro sono più viste ieri? Ecco la classifica delle offerte.",
+        "show": {
+          "kicker": "LAVORO IN SVIZZERA",
+          "title": "Quali offerte di lavoro sono più viste ieri?"
+        }
+      },
+      {
+        "type": "ranking",
+        "say": "Si parte dal fondo, il quinto. Quinto: assistente di studio medico, a Lugano. Quarto: Panettiera o Panettiere, a Canobbio. Terzo: Educatore, Laboratorio di falegnameria di Sorengo, a Ticino. Secondo: segretaria medica, a Locarno. Primo: assistente di studio medico, a Chiasso.",
+        "show": {
+          "title": "Le più viste di ieri",
+          "items": [
+            {
+              "rank": 1,
+              "title": "Assistente di studio medico",
+              "subtitle": "Swiss Medical Network · Chiasso"
+            },
+            {
+              "rank": 2,
+              "title": "Segretaria medica",
+              "subtitle": "Dr. med. Amanda Regina Marcollo"
+            },
+            {
+              "rank": 3,
+              "title": "Educatore, Laboratorio",
+              "subtitle": "Opera Ticinese per l'assistenza"
+            },
+            {
+              "rank": 4,
+              "title": "Panettiera o Panettiere",
+              "subtitle": "Coop Genossenschaft · Canobbio"
+            },
+            {
+              "rank": 5,
+              "title": "Assistente di studio medico",
+              "subtitle": "Swiss Medical Network · Lugano"
+            }
+          ]
+        }
+      },
+      {
+        "type": "document",
+        "say": "In cima c'è questo annuncio. Swiss Medical Network, a Chiasso: assistente di studio medico. È il più visto ieri.",
+        "show": {
+          "title": "Assistente di studio medico",
+          "lines": [
+            "Swiss Medical Network",
+            "a Chiasso"
+          ],
+          "stamp": "1° posto"
+        }
+      },
+      {
+        "type": "number",
+        "say": "Il primo posto ha avuto 34 visite ieri.",
+        "show": {
+          "label": "Visite ieri al primo posto",
+          "value": 34,
+          "unit": "visite"
+        }
+      },
+      {
+        "type": "follow",
+        "say": "Salvalo e segui il profilo per le nuove offerte di lavoro.",
+        "show": {
+          "text": "Ogni giorno le offerte più viste"
+        }
+      },
+      {
+        "type": "recap",
+        "say": "In breve, ecco il podio da ricordare.",
+        "show": {
+          "title": "Il podio",
+          "rows": [
+            {
+              "badge": "1",
+              "text": "Assistente di studio medico"
+            },
+            {
+              "badge": "2",
+              "text": "Segretaria medica"
+            },
+            {
+              "badge": "3",
+              "text": "Educatore, Laboratorio di falegnameria"
+            }
+          ]
+        }
+      },
+      {
+        "type": "outro",
+        "say": "Mandalo a chi cerca lavoro. Trovi le offerte sul sito. Il link è in bio.",
+        "show": {
+          "question": "Mandalo a chi cerca lavoro",
+          "cta": "Tutte le offerte: link in bio"
+        }
+      }
+    ],
+    "searchKeyword": "Quali offerte di lavoro sono più viste ieri?",
+    "searchKeywordSource": "domanda",
+    "hookFamily": "classifica",
+    "hashtags": [
+      "#frontalieri",
+      "#ticino",
+      "#offertedilavoro"
+    ],
+    "summary": "Le 5 offerte di lavoro più viste ieri."
+  },
+  "ledgerItems": [
+    {
+      "id": "assistente-di-studio-medico-80-100-swiss-medical-network",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/assistente-di-studio-medico-80-100-swiss-medical-network/",
+      "views": 34
+    },
+    {
+      "id": "segretaria-medica-dr-med-amanda-regina-marcollo-pini-locarno-2edeea43",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/segretaria-medica-dr-med-amanda-regina-marcollo-pini-locarno-2edeea43/",
+      "views": 28
+    },
+    {
+      "id": "educatore-trice-laboratorio-di-falegnameria-di-sorengo-100-opera-ticinese-per-l-assistenza",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/educatore-trice-laboratorio-di-falegnameria-di-sorengo-100-opera-ticinese-per-l-assistenza/",
+      "views": 25
+    },
+    {
+      "id": "panettiera-panettiere-pasticciera-pasticciere-f-m-d-coop-genossenschaft-canobbio",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/panettiera-panettiere-pasticciera-pasticciere-f-m-d-coop-genossenschaft-canobbio/",
+      "views": 24
+    },
+    {
+      "id": "assistente-di-studio-medico-60-80-swiss-medical-network",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/assistente-di-studio-medico-60-80-swiss-medical-network/",
+      "views": 23
+    }
+  ],
+  "lines": [
+    "1. Assistente di studio medico — Swiss Medical Network",
+    "2. Segretaria medica — Dr. med. Amanda Regina Marcollo",
+    "3. Educatore, Laboratorio — Opera Ticinese per l'assistenza",
+    "4. Panettiera o Panettiere — Coop Genossenschaft",
+    "5. Assistente di studio medico — Swiss Medical Network"
+  ],
+  "video": {
+    "bytes": 11718121,
+    "sha256": "c465ddbb853d332eb974ae4cb2a4c51746c84a092250636daf9d6f6df8b4fb00",
+    "durationMs": 47166,
+    "width": 1080,
+    "height": 1920
+  },
+  "trace": {
+    "kitVersion": "2.0.0+e173d959",
+    "voiceId": "cedar",
+    "voiceDirection": "openai-realtime-direction-1/naturale",
+    "hookMotif": "jobs",
+    "hookType": "titolo",
+    "qaOutcome": "ok · 17/17 superati",
+    "aiDisclosureInVideo": false,
+    "searchKeyword": "Quali offerte di lavoro sono più viste ieri?",
+    "searchKeywordSource": "domanda",
+    "hookFamily": "classifica",
+    "theme": "attuale",
+    "voiceProvider": "openai-realtime"
+  },
+  "story": true,
+  "aiDisclosureInVideo": false,
+  "urls": {
+    "instagram": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/instagram/job-2026-12-31.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/instagram/job-2026-12-31-0.jpg"
+    },
+    "tiktok": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/tiktok/job-2026-12-31.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/tiktok/job-2026-12-31-0.jpg"
+    }
+  }
+}

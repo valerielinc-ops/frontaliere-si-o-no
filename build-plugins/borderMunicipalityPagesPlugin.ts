@@ -15,6 +15,7 @@ import { localeHomeUrl } from './shared/breadcrumbHome';
 import fs from 'node:fs';
 import { irpefDisplayText, irpefDisplayTitle, leviesIrpefAddizionale } from '../services/irpefAddizionaleRegime';
 import { rentCaptionSuffix } from '../services/avgRentEstimate';
+import { slugifyCrossingName } from '../services/borderCrossingSlug';
 import { typicalWaitLabel, waitBandMidpoint } from '../services/borderWaitBand';
 import path from 'node:path';
 import type { Plugin } from 'vite';
@@ -731,12 +732,6 @@ function haversineKm(a: { lat: number; lng: number }, b: { lat: number; lng: num
   return sharedHaversineKm(a.lat, a.lng, b.lat, b.lng);
 }
 
-function crossingSlug(crossing: BorderCrossing): string {
-  if (crossing.name.startsWith('Gaggiolo')) return 'gaggiolo';
-  if (crossing.name.startsWith('San Pietro')) return 'san-pietro';
-  return slugify(crossing.name.replace(/\s*\([^)]*\)\s*/g, ' '));
-}
-
 function readWaitSnapshot(rootDir: string): WaitSnapshot {
   try {
     const raw = fs.readFileSync(path.resolve(rootDir, 'data', 'border-wait-current.json'), 'utf-8');
@@ -757,7 +752,7 @@ function nearestCrossings(municipality: Municipality): Array<{ crossing: BorderC
     .filter((crossing) => crossing.trafficLevel !== 'closed' && !isAcrossLakeMaggiore(municipality.province, crossing.province))
     .map((crossing) => ({
       crossing,
-      slug: crossingSlug(crossing),
+      slug: slugifyCrossingName(crossing.name),
       distanceKm: haversineKm(municipality, crossing),
     }))
     .sort((a, b) => a.distanceKm - b.distanceKm);

@@ -88,6 +88,7 @@ import {
   serializeEventsDataset,
 } from './lib/events-utils.mjs';
 import { assertEventDataGitSize } from './lib/event-data-json.mjs';
+import { createPublicEventsDataset, writeEventsDatasetParts } from './lib/events-dataset-split.mjs';
 import { preserveEventHistory, publishedEventRoutes } from './lib/events-retention.mjs';
 import { cantonAtPoint } from './lib/swiss-canton-geo.mjs';
 import { eventDateIssues } from './lib/events-date-quality.mjs';
@@ -110,8 +111,10 @@ export function loadEventImageLibrary(filePath = EVENT_IMAGE_LIBRARY_PATH) {
 import { applyDescriptionRewrite, loadEventDescriptionRewriteCache, sanitizeEventForPublication } from './lib/event-description-policy.mjs';
 import { applyEditorialOverride, loadEditorialOverrides } from './lib/event-editorial-overrides.mjs';
 import { stampContentChanges } from './lib/event-content-changed.mjs';
-import { withoutFalseEventPerformers } from './lib/event-metadata.mjs';
+import { withCleanOrganizer, withoutFalseEventPerformers } from './lib/event-metadata.mjs';
 import { withoutUnsupportedPerformers } from './lib/event-people-evidence.mjs';
+import { withCurrentSchedule, withSharedScheduleFacts } from './lib/event-occurrences.mjs';
+import { townNamedBySource } from './lib/event-place-name.mjs';
 
 /** Keep published past records when a source slice is replaced or removed. */
 export function retainPublishedPastEvents(current, previous, todayIso = new Date().toISOString().slice(0, 10)) {
@@ -360,7 +363,8 @@ function structuredGroupPrice(group) {
  * disagreeing duplicate tariffs are kept in `price.priceConflicts`.
  * Without a structured price, a missing tariff is recovered only when the
  * known prices of its duplicates agree. Neither path changes the winner's
- * identity.
+ * identity. The end hour, the days of a repeated event and the ticket link a
+ * duplicate gives for the same schedule fill the ones the winner lacks.
  */
 export function pickRichestEvent(group) {
   const groupSources = new Set(group.map(eventSourceKey));
@@ -408,7 +412,7 @@ export function pickRichestEvent(group) {
   const historicalOnly = group
     .filter((event) => event !== winner && Array.isArray(event.previousRoutes))
     .map((event) => ({ previousRoutes: event.previousRoutes }));
-  return preserveEventHistory(enrichedWinner, historicalOnly);
+  return preserveEventHistory(withSharedScheduleFacts(enrichedWinner, group), historicalOnly);
 }
 
 // Same-source geo-match tolerance (issue #3744): a single crawler can emit
@@ -493,7 +497,9 @@ function stableJson(value) {
  * A source-provided description hash plus an identical structured payload is
  * strong evidence that two records are the same listing even when the source
  * omitted coordinates. Ignore only fields that vary because the crawler
- * assigned a different identity or retained URL history.
+ * assigned a different identity, retained URL history, or read one of the two
+ * pages before it knew the end hour, the repeated days, the ticket link and
+ * whether a price text was one exact price.
  */
 function sameSourcePayloadKey(event) {
   if (typeof event?.sourceKey !== 'string' || !event.sourceKey.trim()) return null;
@@ -503,6 +509,11 @@ function sameSourcePayloadKey(event) {
   delete payload.url;
   delete payload.previousRoutes;
   delete payload.crawledAt;
+  delete payload.endTime;
+  delete payload.everyDay;
+  delete payload.occurrenceDates;
+  delete payload.ticketUrl;
+  if (payload.price?.priceField === 'price-accordion-exact') payload.price = { ...payload.price, priceField: 'price-accordion' };
   return stableJson(payload);
 }
 
@@ -897,15 +908,17 @@ export function attachCantonFromGeo(events, cantonAt = cantonAtPoint) {
   return attached;
 }
 
+/** Town of an event without a `comune`: from its postal code, else from the place the source names. */
 export function attachPlaceNames(events, postalCodes) {
   for (const event of events) {
     if (event.comune?.trim()) continue;
-    const code = String(event.address?.postalCode ?? '').trim();
-    if (!/^\d{4}$/.test(code)) continue;
-    const match = postalCodes[code];
-    if (!match) continue;
-    const [canton, name] = match;
-    if (!event.canton?.trim() || event.canton.trim().toUpperCase() === canton) event.placeName = name;
+    const [canton, name] = postalCodes[String(event.address?.postalCode ?? '').trim()] || [];
+    if (name) {
+      if (!event.canton?.trim() || event.canton.trim().toUpperCase() === canton) event.placeName = name;
+      continue;
+    }
+    const town = townNamedBySource(event, postalCodes);
+    if (town) event.placeName = town;
   }
 }
 
@@ -919,7 +932,10 @@ export function assemble({
   rewriteCachePath = path.join(path.dirname(datasetPath), 'events-description-rewrites.json'),
   recoveryArchivePath = path.join(path.dirname(datasetPath), 'events-recovery-archive.json'),
 } = {}) {
-  const todayIso = new Date().toISOString().slice(0, 10);
+  // One clock for the whole run: the public window is later checked against the
+  // day of `generatedAt`, so a run that crosses midnight must not split them.
+  const generatedAt = new Date().toISOString();
+  const todayIso = generatedAt.slice(0, 10);
   const editorialOverrides = loadEditorialOverrides(path.join(path.dirname(datasetPath), 'event-editorial-overrides.json'));
   const priorDataset = loadEventsDataset(datasetPath);
   const recovery = existsSync(recoveryArchivePath) ? JSON.parse(readFileSync(recoveryArchivePath, 'utf8')) : { events: [] };
@@ -996,10 +1012,10 @@ export function assemble({
   // authoritative for public copy and must not be replaced by an older AI
   // rewrite whose source hash still matches the crawled record.
   const eventsWithRewrites = withHistory
-    .map((event) => applyDescriptionRewrite(event, rewriteCache))
+    .map((event) => applyDescriptionRewrite(withCurrentSchedule(event, todayIso), rewriteCache))
     .map((event) => {
       const clean = (event.endDate || event.startDate) >= todayIso
-        ? withoutUnsupportedPerformers(withoutFalseEventPerformers(event, EVENT_SOURCES[event.sourceKey]))
+        ? withCleanOrganizer(withoutUnsupportedPerformers(withoutFalseEventPerformers(event, EVENT_SOURCES[event.sourceKey])))
         : event;
       return applyEditorialOverride(clean, editorialOverrides);
     });
@@ -1012,7 +1028,7 @@ export function assemble({
 
   const out = {
     schemaVersion: 1,
-    generatedAt: new Date().toISOString(),
+    generatedAt,
     totalEvents: events.length,
     events,
   };
@@ -1020,24 +1036,18 @@ export function assemble({
   // that leaked into it once must not be carried forward either.
   assertNoPrivateEvents(events, 'data/events.json and public/data/events.json');
   if (privateRecords > 0) console.warn(`[assemble-events] dropped ${privateRecords} private-source record(s) found in public slices`);
-  const json = serializeEventsDataset(out);
-  assertEventDataGitSize(json, 'events.json');
 
-  // Second copy under public/, mirroring what compute-border-wait-averages.mjs
-  // does for its own dataset and for the same reason (issue #4974 item 3).
-  //
-  // `data/` is not part of the deployed surface, so a consumer outside this repo
-  // has no way to read events.json at all. The events digest article moved to the
-  // articles repo with the rest of the generator, and it cannot reach into this
-  // repo's checkout without inverting the one-way architecture the migration
-  // exists to establish. Publishing the file is what makes that fetch possible;
-  // the crawling itself stays here, because it is a site data pipeline (§0.2).
-  // Derived from EVENTS_DATASET_PATH (…/data/events.json) rather than a second
-  // root computation, so the two copies cannot drift apart if the layout moves.
+  // The corpus reads only this public, monolithic projection over HTTP. Keep its
+  // schemaVersion/events contract, while the site keeps the full history in
+  // ordered internal parts. The two files intentionally have different event
+  // populations after the split.
   const publicPath = path.join(path.dirname(datasetPath), '..', 'public', 'data', 'events.json');
+  const publicJson = serializeEventsDataset(createPublicEventsDataset(out, todayIso));
+  // Checked before anything is written: a refused run leaves both copies as they were.
+  assertEventDataGitSize(publicJson, 'public/data/events.json');
+  writeEventsDatasetParts(datasetPath, out, { todayIso });
   mkdirSync(path.dirname(publicPath), { recursive: true });
-  writeFileSync(datasetPath, json, 'utf-8');
-  writeFileSync(publicPath, json, 'utf-8');
+  writeFileSync(publicPath, publicJson, 'utf-8');
 
   return {
     events,
@@ -1073,6 +1083,8 @@ function printStats(events, mergedAway, frontierAttached, cantonless, rewrittenD
   console.log(`cross-source fuzzy dedup: merged away ${mergedAway} duplicate(s)`);
   console.log(`italian frontier comuni attached: ${frontierAttached} event(s)`);
   console.log(`canton from coordinates: ${cantonless.fromGeo} of ${cantonless.before} canton-less event(s) attributed — ${cantonless.before - cantonless.fromGeo} still without canton`);
+  const count = (test) => events.filter(test).length;
+  console.log(`schedule facts: ${count((e) => e.endTime)} with an end hour | ${count((e) => e.everyDay)} on every day | ${count((e) => e.occurrenceDates)} with listed days | ${count((e) => e.ticketUrl)} with a ticket link`);
   const priceFields = new Map();
   let reliablePrices = 0;
   let priceConflicts = 0;

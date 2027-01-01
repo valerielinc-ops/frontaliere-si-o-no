@@ -942,28 +942,49 @@
     "sector": "Altro",
     "expiredAt": "2026-11-26T21:45:57.421Z",
     "previousSlugs": [
-      "sachbearbeiter-immobilienbewirtschaftung-m-w-d-apleona-schweiz-ag-st-gallen-neumarkt-4"
+      "sachbearbeiter-immobilienbewirtschaftung-m-w-d-apleona-schweiz-ag-st-gallen-neumarkt-4",
+      "gestione-della-proprieta-80-100-m-f-d-apleona-schweiz-ag-st-gallen-neumarkt-4",
+      "sachbearbeiter-immobilienbewirtschaftung-80-100-m-w-d-apleona-schweiz-ag-st-gallen",
+      "property-management-80-100-m-f-d-apleona-schweiz-ag-st-gallen-neumarkt-4",
+      "gestion-des-biens-80-100-h-f-d-apleona-schweiz-ag-st-gallen-neumarkt-4"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "sachbearbeiter-immobilienbewirtschaftung-m-w-d-apleona-schweiz-ag-st-gallen-neumarkt-4"
+        "sachbearbeiter-immobilienbewirtschaftung-m-w-d-apleona-schweiz-ag-st-gallen-neumarkt-4",
+        "gestione-della-proprieta-80-100-m-f-d-apleona-schweiz-ag-st-gallen-neumarkt-4",
+        "sachbearbeiter-immobilienbewirtschaftung-80-100-m-w-d-apleona-schweiz-ag-st-gallen"
       ],
       "en": [
-        "sachbearbeiter-immobilienbewirtschaftung-m-w-d-apleona-schweiz-ag-st-gallen-neumarkt-4"
+        "sachbearbeiter-immobilienbewirtschaftung-m-w-d-apleona-schweiz-ag-st-gallen-neumarkt-4",
+        "property-management-80-100-m-f-d-apleona-schweiz-ag-st-gallen-neumarkt-4",
+        "sachbearbeiter-immobilienbewirtschaftung-80-100-m-w-d-apleona-schweiz-ag-st-gallen"
       ],
       "fr": [
-        "sachbearbeiter-immobilienbewirtschaftung-m-w-d-apleona-schweiz-ag-st-gallen-neumarkt-4"
+        "sachbearbeiter-immobilienbewirtschaftung-m-w-d-apleona-schweiz-ag-st-gallen-neumarkt-4",
+        "gestion-des-biens-80-100-h-f-d-apleona-schweiz-ag-st-gallen-neumarkt-4",
+        "sachbearbeiter-immobilienbewirtschaftung-80-100-m-w-d-apleona-schweiz-ag-st-gallen"
+      ],
+      "de": [
+        "sachbearbeiter-immobilienbewirtschaftung-80-100-m-w-d-apleona-schweiz-ag-st-gallen"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "sachbearbeiter-immobilienbewirtschaftung-m-w-d-apleona-schweiz-ag-st-gallen-neumarkt-4": "SG"
+        "sachbearbeiter-immobilienbewirtschaftung-m-w-d-apleona-schweiz-ag-st-gallen-neumarkt-4": "SG",
+        "sachbearbeiter-immobilienbewirtschaftung-80-100-m-w-d-apleona-schweiz-ag-st-gallen": "SG"
       },
       "en": {
-        "sachbearbeiter-immobilienbewirtschaftung-m-w-d-apleona-schweiz-ag-st-gallen-neumarkt-4": "SG"
+        "sachbearbeiter-immobilienbewirtschaftung-m-w-d-apleona-schweiz-ag-st-gallen-neumarkt-4": "SG",
+        "property-management-80-100-m-f-d-apleona-schweiz-ag-st-gallen-neumarkt-4": "SG",
+        "sachbearbeiter-immobilienbewirtschaftung-80-100-m-w-d-apleona-schweiz-ag-st-gallen": "SG"
       },
       "fr": {
-        "sachbearbeiter-immobilienbewirtschaftung-m-w-d-apleona-schweiz-ag-st-gallen-neumarkt-4": "SG"
+        "sachbearbeiter-immobilienbewirtschaftung-m-w-d-apleona-schweiz-ag-st-gallen-neumarkt-4": "SG",
+        "gestion-des-biens-80-100-h-f-d-apleona-schweiz-ag-st-gallen-neumarkt-4": "SG",
+        "sachbearbeiter-immobilienbewirtschaftung-80-100-m-w-d-apleona-schweiz-ag-st-gallen": "SG"
+      },
+      "de": {
+        "sachbearbeiter-immobilienbewirtschaftung-80-100-m-w-d-apleona-schweiz-ag-st-gallen": "SG"
       }
     },
     "postalCode": "9000",
@@ -973,7 +994,33 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://recruitingapp-2765.umantis.com/vacancies/2598/description/1",
-    "firstSeenAt": "2026-11-11T09:38:44.506Z"
+    "firstSeenAt": "2026-11-11T09:38:44.506Z",
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "gestione-della-proprieta-80-100-m-f-d-apleona-schweiz-ag-st-gallen-neumarkt-4",
+        "path": "/cerca-lavoro-ticino/gestione-della-proprieta-80-100-m-f-d-apleona-schweiz-ag-st-gallen-neumarkt-4",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "gestione-della-proprieta-80-100-m-f-d-apleona-schweiz-ag-st-gallen-neumarkt-4",
+        "path": "/en/find-jobs-st-gallen/gestione-della-proprieta-80-100-m-f-d-apleona-schweiz-ag-st-gallen-neumarkt-4",
+        "canton": "SG"
+      },
+      {
+        "locale": "de",
+        "slug": "gestione-della-proprieta-80-100-m-f-d-apleona-schweiz-ag-st-gallen-neumarkt-4",
+        "path": "/de/jobs-in-st-gallen/gestione-della-proprieta-80-100-m-f-d-apleona-schweiz-ag-st-gallen-neumarkt-4",
+        "canton": "SG"
+      },
+      {
+        "locale": "fr",
+        "slug": "gestione-della-proprieta-80-100-m-f-d-apleona-schweiz-ag-st-gallen-neumarkt-4",
+        "path": "/fr/trouver-emploi-saint-gall/gestione-della-proprieta-80-100-m-f-d-apleona-schweiz-ag-st-gallen-neumarkt-4",
+        "canton": "SG"
+      }
+    ]
   },
   {
     "id": "apleona-schweiz-ag-56e325e47013",
@@ -1146,10 +1193,10 @@
       "real-estate-manager-m-f-d-apleona-schweiz-ag-lugano",
       "immobilienbewirtschafter-m-w-d-apleona-schweiz-ag-ch",
       "directeur-immobilier-h-f-d-apleona-schweiz-ag-lugano",
-      "responsabile-della-proprieta-m-f-d-apleona-schweiz-ag-wallisellen",
-      "property-manager-m-f-d-apleona-schweiz-ag-wallisellen",
       "responsabile-della-proprieta-m-f-d-apleona-schweiz-ag-wallisellen-491014c3",
-      "property-manager-m-f-d-apleona-schweiz-ag-wallisellen-8863bbce"
+      "property-manager-m-f-d-apleona-schweiz-ag-wallisellen-8863bbce",
+      "responsabile-della-proprieta-m-f-d-apleona-schweiz-ag-wallisellen",
+      "property-manager-m-f-d-apleona-schweiz-ag-wallisellen"
     ],
     "previousSlugsByLocale": {
       "it": [

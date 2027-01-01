@@ -1,4 +1,72 @@
 {
   "schemaVersion": 1,
-  "pending": []
+  "pending": [
+    {
+      "id": "article-2026-12-31",
+      "channel": "instagram",
+      "kind": "article",
+      "day": "2026-12-31",
+      "caption": "2 ore garantiscono strada libera se nevica ancora?\n\nSulle autostrade svizzere, il primo sgombero è previsto di norma entro due ore dall’attivazione del servizio.\n\n💬 Mandalo a chi percorre le autostrade d’inverno?\n🔎 Per dettagli e fonti: link in bio.\n\n#frontalieri #Svizzera #sgomberoneve",
+      "imageUrls": [
+        "https://cdn.frontaliereticino.ch/images/social/instagram/article-2026-12-31-0.jpg"
+      ],
+      "video": {
+        "url": "https://cdn.frontaliereticino.ch/images/social/instagram/article-2026-12-31.mp4",
+        "bytes": 11688703,
+        "sha256": "7d50492367be9e103e39b2539412519039931e2050681e517886a0859cce6b99",
+        "durationMs": 57966,
+        "width": 1080,
+        "height": 1920,
+        "creativeVariant": "explainer-v1",
+        "explainer": {
+          "kitVersion": "2.0.0+e173d959",
+          "voiceId": "cedar",
+          "voiceDirection": "openai-realtime-direction-1/naturale",
+          "hookMotif": "question",
+          "hookType": "titolo",
+          "qaOutcome": "ok · 17/17 superati",
+          "aiDisclosureInVideo": false,
+          "searchKeyword": "2 ore garantiscono strada libera se nevica ancora?",
+          "searchKeywordSource": "domanda",
+          "hookFamily": "mito",
+          "theme": "collage"
+        }
+      },
+      "ledgerEntries": [
+        {
+          "id": "neve-autostrade-svizzera",
+          "kind": "article",
+          "url": "https://frontaliereticino.ch/articoli-frontaliere/neve-autostrade-svizzera/?utm_source=instagram&utm_medium=social&utm_campaign=instagram_daily_article&utm_content=explainer-v1--neve-autostrade-svizzera",
+          "day": "2026-12-31",
+          "views": 8,
+          "creativeId": "explainer-v1",
+          "creativeBaseId": "explainer",
+          "creativeVariant": "explainer-v1",
+          "creativeLabel": "Video explainer con voce",
+          "kitVersion": "2.0.0+e173d959",
+          "voiceId": "cedar",
+          "voiceDirection": "openai-realtime-direction-1/naturale",
+          "hookMotif": "question",
+          "hookType": "titolo",
+          "qaOutcome": "ok · 17/17 superati",
+          "aiDisclosureInVideo": false,
+          "searchKeyword": "2 ore garantiscono strada libera se nevica ancora?",
+          "searchKeywordSource": "domanda",
+          "hookFamily": "mito",
+          "theme": "collage",
+          "creativeObjective": "follow",
+          "primaryMetric": "follows",
+          "engagementMechanic": "profile-follow",
+          "attentionMechanic": "animated-explainer",
+          "engagementLoop": "follow-then-comment",
+          "followUpFormat": "none",
+          "creativeFormat": "reel"
+        }
+      ],
+      "createdAt": "2027-01-01T09:40:41.723Z",
+      "expiresAt": "2027-01-02T21:40:41.723Z",
+      "story": true,
+      "aiDisclosureInVideo": false
+    }
+  ]
 }

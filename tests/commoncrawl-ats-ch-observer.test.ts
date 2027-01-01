@@ -125,6 +125,24 @@ describe('P11 onboard CH observation', () => {
     ]);
   });
 
+  it('reads no robots.txt with CRAWLER_RESPECT_ROBOTS=0, still one request at a time', async () => {
+    vi.stubEnv('CRAWLER_RESPECT_ROBOTS', '0');
+    try {
+      const host = personioHost('new');
+      const t = transport({
+        [`https://${host}/robots.txt`]: 'User-agent: *\nDisallow: /',
+        [`https://${host}/xml`]: feed(),
+        [`https://${host}/job/0012`]: detail(),
+      });
+      const output = await observeHistoricalAtsKeys({ [personio]: [host], [refline]: [] }, snapshots, t);
+      expect(output.providers[personio].confirmed_ch).toBe(1);
+      expect(t.fetchImpl.mock.calls.map(([url]) => url)).toEqual([`https://${host}/xml`, `https://${host}/job/0012`]);
+      expect(t.starts[1] - t.starts[0]).toBeGreaterThanOrEqual(1000);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+
   it('caps the sample and measured GETs and declines oversized declarations', async () => {
     const hosts = Array.from({ length: 7 }, (_, i) => personioHost(`x${i}`));
     const tenants = Array.from({ length: 7 }, (_, i) => `000${i + 10}`);

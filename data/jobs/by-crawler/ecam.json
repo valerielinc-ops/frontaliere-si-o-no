@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ecam",
-  "assembledAt": "2026-12-30T10:21:27.936Z",
-  "runId": "179862127129977021",
+  "assembledAt": "2027-01-01T10:30:21.178Z",
+  "runId": "179879407229979901",
   "jobs": [
     {
       "id": "ecam-590be7c475e5",
@@ -19,7 +19,7 @@
       "titleByLocale": {
         "it": "Concorso generale permanente 2026",
         "en": "Permanent General Competition 2026",
-        "de": "Ständiger Generalwettbewerb 2026",
+        "de": "Permanenter allgemeiner Wettbewerb 2026",
         "fr": "Concours général permanent 2026"
       },
       "description": "CONCORSO GENERALE PERMANENTE ANNO 2026 L’Ente Case Anziani Mendrisiotto rende noto che è aperto il concorso generale per l'assunzione del seguente personale:\n\n• personale di cura e terapeutico\n\n(infermieri, operatori sociosanitari, assistenti geriatrici, assistenti di cura, addetti alle cure sociosanitarie, ausiliari di cura, animatori, specialisti in attivazione, fisioterapisti, ergoterapisti)\n\n• personale servizio cucina e servizio economia domestica\n\n(addetti di cucina, aiuto cuoco, ausiliari di economia domestica, addetti di economia domestica CFP, impiegati di economia domestica AFC, cuochi, cuochi in dietetica)\n\n• personale servizio tecnico\n\n(addetti al servizio tecnico e manutentivo, artigiano qualificato, operatori di edifici e infrastrutture)\n\n• personale amministrativo\n\n(assistenti/specialisti risorse umane, impiegati di commercio, personale amministrativo, specialisti in finanza e contabilità) Le posizioni sono aperte sia a candidature maschili che femminili. Stage e apprendistati L’Ente Case Anziani Mendrisiotto offre posti di stage nei servizi amministrazione, economia domestica, cure e servizio tecnico.\n\nInoltre, offre posti di apprendistato per le seguenti formazioni:\n\n• Apprendista addetto alle cure sociosanitarie CFP\n\n• Apprendista addetto d’economia domestica CFP\n\n• Apprendista addetto di cucina CFP\n\n• Apprendista addetto operatore di edifici e infrastrutture CFP\n\n• Apprendista cuoco AFC\n\n• Apprendista cuoco in dietetica AFC\n\n• Apprendista impiegato di commercio AFC\n\n• Apprendista impiegato di economia domestica AFC\n\n• Apprendista operatore sociosanitario AFC\n\n• Apprendista operatore di edifici e infrastrutture AFC\n\nLe posizioni sono aperte sia a candidature maschili che femminili.\n\nLe offerte devono essere corredate dai seguenti documenti:\n\n• lettera di presentazione\n\n• curriculum vitae\n\n• certificati di studio e di lavoro\n\nScadenza del concorso: la pubblicazione del concorso vale per tutto l’anno 2026\n\nModalità di candidatura:\n\nle candidature dovranno essere inoltrate unicamente tramite l’apposito modulo online accessibile sul sito internet www.ecam.swiss. Le candidature cartacee o inviate per posta elettronica non verranno prese in considerazione e ritenute valide. I dati verranno tenuti nei nostri archivi per un anno. Garantiamo la confidenzialità nel trattamento dei dati personali, conformemente al rispetto della Legge Federale sulla protezione dei dati. I candidati saranno contattati qualora ci fossero delle posizioni vacanti. Trattandosi di un concorso generale aperto tutto l’anno non è prevista la risposta scritta alle candidature. Valgono le condizioni del Contratto collettivo di lavoro per il personale occupato presso le Case per anziani del Canton Ticino (CCL ROCA). Mendrisio, gennaio 2026 Ente Case Anziani Mendrisiotto",
@@ -34,7 +34,7 @@
       "url": "https://www.ecam.swiss/wp-content/uploads/2026/01/Concorso-generale-sito-ECAM-2026.pdf",
       "source": "ECAM Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-30T10:21:24.980Z",
+      "crawledAt": "2027-01-01T10:30:16.727Z",
       "addressLocality": "Mendrisio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -48,7 +48,7 @@
       "currency": "CHF",
       "featured": false,
       "postedDate": "",
-      "validThrough": "2026-12-31T23:59:59.999Z",
+      "validThrough": "2027-01-31T10:30:16.727Z",
       "applyUrl": "https://www.ecam.swiss/lavora-con-noi/opportunita-dimpiego/",
       "requirements": [],
       "requirementsByLocale": {},
@@ -70,7 +70,7 @@
       },
       "streetAddress": "Mendrisio",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source"
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

@@ -903,12 +903,17 @@ export function matchJobsForSubscriber(subscriber, jobs, limit = 3, locale = 'it
 
   // Company hubs and canton paths must resolve only against emitted dataset
   // state, otherwise a card can link to a route that was never built.
+  // `resolveCantonSection` returns the bare section («find-jobs-geneva»): the
+  // locale prefix belongs to the page path, and without it an en/de/fr card
+  // answers 404 and is not recognised by the autologin allowlist either.
   const fallbackBoardPath = JOB_BOARD_PATH[locale] || JOB_BOARD_PATH.it;
+  const boardLocale = JOB_BOARD_PATH[locale] ? locale : 'it';
+  const localePrefix = boardLocale === 'it' ? '' : `${boardLocale}/`;
   return finalJobs.slice(0, limit).map((job, index) => {
     const slug = activeJobPersistedSlugForLocale(job, locale);
     const resolvedCanton = context.resolvers ? context.resolvers.resolveJobCanton(job) : '';
     const boardPath = context.resolvers
-      ? context.resolvers.resolveCantonSection(locale, resolvedCanton)
+      ? `${localePrefix}${context.resolvers.resolveCantonSection(boardLocale, resolvedCanton)}`
       : fallbackBoardPath;
     return {
       title: jobDisplayTitle(job),

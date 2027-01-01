@@ -271,6 +271,7 @@ import { suggestSimilarTerms } from '@/services/search/fuzzySearchSuggestions';
 import { useJobCopyAttribution } from '@/hooks/useJobCopyAttribution';
 import { useJobReadingIntent } from '@/hooks/useJobReadingIntent';
 import { useSelectedJobChurnProbe } from '@/hooks/useSelectedJobChurnProbe';
+import { stableListUpdate, withJobDetail } from '@/services/jobListUpdates';
 import { canShowJobAlertPrompt, markJobAlertPromptShown, dismissJobAlertPrompt } from '@/services/jobAlertPromptPolicy';
 import { wasNewsletterAutologinAttempted } from '@/services/newsletterAutologinSignal';
 import { buildPath, parsePath, registerJobSlugMap, getJobMetaForSlug, ensureJobSlugEntriesLoaded, isJobSlugReady, preloadBlogData, JOB_BOARD_CANTON_AGGREGATE } from '@/services/router';
@@ -355,6 +356,7 @@ import {
 } from '@/services/assistedApplicationExperiment';
 import {
  clearLocalAssistedApplicationPaymentAttempt,
+ getAssistedApplicationPaymentRecoveryErrorCode,
  markAssistedApplicationPaymentAttempt,
  resumeAssistedApplicationPayment,
 } from '@/services/assistedApplicationPaymentRecovery';
@@ -391,6 +393,7 @@ import {
  type AssistedCheckoutResumeSource,
 } from '@/services/assistedApplicationAuthResume';
 import AssistedApplicationSignInButton from '@/components/community/AssistedApplicationSignInButton';
+import { POSTING_CLOSED_CODE, POSTING_CLOSED_MESSAGE_KEY } from '@/components/community/AssistedPostingClosedLink';
 import {
  checkAssistedApplicationFit,
  createAssistedApplicationCheckout,
@@ -2907,6 +2910,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
    : null,
   salary: formatSalary(job, locale),
   contract: contractTranslationKey(job) ? t(contractTranslationKey(job)!) : null,
+  posted: job.displayPostingDate && isNewJob(job) ? daysSincePosted(job.displayPostingDate) : null,
   description: String(job.descriptionByLocale?.[locale] ?? job.description ?? '').trim(),
  });
  // Paid offer as the fallback of an Offerwall that could not load
@@ -4852,24 +4856,24 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // resolve this (and any other) cross-canton bridge job deterministically,
  // independent of whether the canton-scoped `jobs` array retains the merge.
  if (!cancelled && all.length > 0) {
- setUnscopedJobs((prev) => prev.length > 0
+ setUnscopedJobs(stableListUpdate<JobListing>((prev) => prev.length > 0
  ? prev
- : dedupeJobsForListing(all.map((job: unknown) => normalizeIncomingJob(job))));
+ : dedupeJobsForListing(all.map((job: unknown) => normalizeIncomingJob(job)))));
  }
  } catch {
  // Slim-index fetch failure — leave extra empty, fall through.
  }
  }
  if (cancelled || !Array.isArray(extra) || extra.length === 0) return;
- setJobs((prev) => {
+ setJobs(stableListUpdate<JobListing>((prev) => {
  const seen = new Set(prev.map((j) => j.id));
  const merged = [...prev];
  for (const j of extra) {
  const candidate = j as { id?: string };
  if (candidate.id && !seen.has(candidate.id)) merged.push(j as unknown as JobListing);
  }
- return merged;
- });
+ return merged.length > prev.length ? merged : prev;
+ }));
  } catch {
  // Silently ignore — JobOrphanView is the acceptable fallback.
  } finally {
@@ -4893,9 +4897,8 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // resolution instead of leaving the body empty. See fetchJobDetailResilient.
  fetchJobDetailResilient(selectedJobId, selectedJobSlug).then((detail) => {
  if (Object.keys(detail).length === 0) return;
- const merge = (prev: JobListing[]) => (prev.some((j) => j.id === selectedJobId)
- ? prev.map((j) => (j.id === selectedJobId ? { ...j, ...detail } : j))
- : prev);
+ // Applied again at every render while the catalogue transition is pending.
+ const merge = stableListUpdate<JobListing>((prev) => withJobDetail(prev, selectedJobId, detail));
  setJobs(merge);
  setUnscopedJobs(merge);
  }).catch(() => {
@@ -9069,10 +9072,12 @@ const JobBoard: React.FC<JobBoardProps> = ({
    const spontaneousErrorKey = isSpontaneousJob(job) ? spontaneousCheckoutErrorKey(errorCode) : null;
    setAssistedCheckoutError(missingRequirement
     ? `${t('jobBoard.assisted.fitBlocked')} ${missingRequirement}`
-    : t(spontaneousErrorKey || 'jobBoard.assisted.checkoutError'));
+    : t(errorCode === POSTING_CLOSED_CODE ? POSTING_CLOSED_MESSAGE_KEY : spontaneousErrorKey || 'jobBoard.assisted.checkoutError'));
    const failureReason = errorCode === 'assisted_application_auth_required'
     ? 'auth_required'
-    : 'session_creation_failed';
+    : errorCode === POSTING_CLOSED_CODE
+     ? POSTING_CLOSED_CODE
+     : 'session_creation_failed';
    trackAssistedApplicationEvent(
     'checkout_failed',
     {
@@ -9287,6 +9292,30 @@ const JobBoard: React.FC<JobBoardProps> = ({
   if (invalidateAssistedCheckout() && eligible) setExitQuestionRequested(true);
  }, [hasUnresolvedPayment, invalidateAssistedCheckout, sumUpPaymentBusy, rewardedApplicationFreeChosen]);
 
+ // The server found the ad closed for an order already open, before anything was charged: the payment form
+ // leaves the offer, as it does for a CV that does not fit, and the message with its link takes its place.
+ const showPostingClosed = useCallback((payment: NonNullable<typeof sumUpPayment>, option: AssistedApplicationPaymentOption) => {
+  clearSumUpPaymentResponseTimeout();
+  assistedCheckoutRequestVersionRef.current += 1;
+  sumUpPaymentRecoveryRequestRef.current += 1;
+  assistedCheckoutInFlightRef.current = false;
+  sumUpPaymentSubmissionLockRef.current = false;
+  updateSumUpPaymentRecoveryStatus('idle');
+  setAssistedCheckoutBusy(false);
+  setSumUpPayment(null);
+  setSumUpPaymentBusy(false);
+  setSumUpPaymentDismissed(false);
+  setCardSetup(null);
+  setAssistedCheckoutError(t(POSTING_CLOSED_MESSAGE_KEY));
+  trackAssistedApplicationEvent('checkout_failed', {
+   ...payment.eventContext,
+   payment_provider: 'sumup',
+   payment_option: option,
+   reason: POSTING_CLOSED_CODE,
+   error_code: POSTING_CLOSED_CODE,
+  });
+ }, [clearSumUpPaymentResponseTimeout, t, updateSumUpPaymentRecoveryStatus]);
+
  // The payment of the order is under way or done: back to the order page, which waits for the server to
  // record it (the webhook), not for this callback.
  const completeSumUpOrder = useCallback((payment: NonNullable<typeof sumUpPayment>) => {
@@ -9331,16 +9360,23 @@ const JobBoard: React.FC<JobBoardProps> = ({
   checkoutId: string;
   widgetResetKey: number;
   directPayment?: boolean;
+  noPaymentAttempt?: boolean;
  }) => {
   if (!activeSumUpPayment || !isCurrentAssistedCardWidget(widgetContext)) return;
   if (type === 'invalid' && (sumUpSheetCheckout || boardSingleScreen)) setSumUpPaymentBusy(false);
   if (type === 'invalid') {
-   clearSumUpPaymentResponseTimeout();
-   sumUpPaymentRecoveryRequestRef.current += 1;
-   // Keep the order-level lock pending so a remounted panel, changed option, or re-entry cannot
-   // inherit the acknowledged marker. The current panel alone may reuse it after native invalid.
-   sumUpPaymentSubmissionLockRef.current = true;
-   updateSumUpPaymentRecoveryStatus('pending');
+   // Nothing ever left the form (a wallet sheet closed, no method chosen) and the order is not locked: there
+   // is no outcome to check, the candidate pays again at once.
+   const localValidation = widgetContext?.noPaymentAttempt === true
+    && !sumUpPaymentSubmissionLockRef.current && sumUpPaymentRecoveryStatusRef.current === 'idle';
+   if (!localValidation) {
+    clearSumUpPaymentResponseTimeout();
+    sumUpPaymentRecoveryRequestRef.current += 1;
+    // Keep the order-level lock pending so a remounted panel, changed option, or re-entry cannot
+    // inherit the acknowledged marker. The current panel alone may reuse it after native invalid.
+    sumUpPaymentSubmissionLockRef.current = true;
+    updateSumUpPaymentRecoveryStatus('pending');
+   }
    setSumUpPaymentBusy(false);
 
    const responseReason = getAssistedApplicationSumUpResponseReason(body);
@@ -9529,12 +9565,17 @@ const JobBoard: React.FC<JobBoardProps> = ({
     return;
    }
    updateSumUpPaymentRecoveryStatus('pending');
-  } catch {
+  } catch (error) {
    if (!isCurrent()) return;
+   if (getAssistedApplicationPaymentRecoveryErrorCode(error) === POSTING_CLOSED_CODE) {
+    clearLocalAssistedApplicationPaymentAttempt(payment.orderId, 'now');
+    showPostingClosed(payment, 'now');
+    return;
+   }
    // Legacy backend responses and provider-unknown states cannot unlock submit.
    updateSumUpPaymentRecoveryStatus('pending');
   }
- }, [activeSumUpPayment, assistedPayOption, advanceSumUpPaymentWidgetResetKey, cardSetup, clearLocalAssistedApplicationPaymentAttempt, completeSumUpOrder, locale, openOrderLaterAmountCents, t, updateSumUpPaymentRecoveryStatus]);
+ }, [activeSumUpPayment, assistedPayOption, advanceSumUpPaymentWidgetResetKey, cardSetup, clearLocalAssistedApplicationPaymentAttempt, completeSumUpOrder, locale, openOrderLaterAmountCents, showPostingClosed, t, updateSumUpPaymentRecoveryStatus]);
 
  const retryExpiredPaymentCheckout = useCallback(async () => {
   const payment = activeSumUpPayment;
@@ -9586,13 +9627,17 @@ const JobBoard: React.FC<JobBoardProps> = ({
    }
    updateSumUpPaymentRecoveryStatus('pending');
    setSumUpPaymentBusy(false);
-  } catch {
+  } catch (error) {
    if (!isCurrent()) return;
+   if (getAssistedApplicationPaymentRecoveryErrorCode(error) === POSTING_CLOSED_CODE) {
+    showPostingClosed(payment, 'now');
+    return;
+   }
    // The same explicit retry is safe to repeat: the server reservation and reference are idempotent.
    updateSumUpPaymentRecoveryStatus('pending');
    setSumUpPaymentBusy(false);
   }
- }, [activeSumUpPayment, advanceSumUpPaymentWidgetResetKey, clearLocalAssistedApplicationPaymentAttempt, completeSumUpOrder, openOrderLaterAmountCents, sumUpPaymentExpiredCheckoutId, updateSumUpPaymentRecoveryStatus]);
+ }, [activeSumUpPayment, advanceSumUpPaymentWidgetResetKey, clearLocalAssistedApplicationPaymentAttempt, completeSumUpOrder, openOrderLaterAmountCents, showPostingClosed, sumUpPaymentExpiredCheckoutId, updateSumUpPaymentRecoveryStatus]);
 
 
  const handleSumUpReady = useCallback((readyOption: AssistedApplicationPaymentOption = assistedPayOption) => {
@@ -9677,6 +9722,10 @@ const JobBoard: React.FC<JobBoardProps> = ({
    onFailure: (error) => {
     if (sumUpPaymentSubmissionLockRef.current || sumUpPaymentRecoveryStatusRef.current !== 'idle') return;
     const code = getAssistedApplicationCardSetupErrorCode(error);
+    if (code === POSTING_CLOSED_CODE) {
+     showPostingClosed(payment, 'on_submission');
+     return;
+    }
     trackAssistedApplicationEvent('checkout_failed', {
      ...payment.eventContext,
      payment_provider: 'sumup',
@@ -9694,7 +9743,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
     }
    },
   });
- }, [activeSumUpPayment, authUser, cardSetup, cardSetupFailed, completeSumUpOrder, locale, payLaterBlock, payOnSubmissionFlag.enabled]);
+ }, [activeSumUpPayment, authUser, cardSetup, cardSetupFailed, completeSumUpOrder, locale, payLaterBlock, payOnSubmissionFlag.enabled, showPostingClosed]);
 
  const selectAssistedPayOption = useCallback((option: AssistedApplicationPaymentOption) => {
   if (sumUpPaymentSubmissionLockRef.current || sumUpPaymentRecoveryStatusRef.current !== 'idle') return;
@@ -9765,8 +9814,12 @@ const JobBoard: React.FC<JobBoardProps> = ({
     }
     updateSumUpPaymentRecoveryStatus('pending');
     setSumUpPaymentBusy(false);
-   } catch {
+   } catch (error) {
     if (!isCurrent()) return;
+    if (getAssistedApplicationCardSetupErrorCode(error) === POSTING_CLOSED_CODE) {
+     showPostingClosed(payment, 'on_submission');
+     return;
+    }
     // The backend reuses the same reservation/reference after an uncertain create response.
     updateSumUpPaymentRecoveryStatus('pending');
     setSumUpPaymentBusy(false);
@@ -9776,7 +9829,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
   if (sumUpPaymentSubmissionLockRef.current || sumUpPaymentRecoveryStatusRef.current !== 'idle') return;
   setCardSetupFailed(false);
   void prepareCardSetup(true);
- }, [activeSumUpPayment, advanceSumUpPaymentWidgetResetKey, authUser, cardSetupExpiredCheckoutId, clearLocalAssistedApplicationPaymentAttempt, completeSumUpOrder, locale, openOrderLaterAmountCents, prepareCardSetup, updateSumUpPaymentRecoveryStatus]);
+ }, [activeSumUpPayment, advanceSumUpPaymentWidgetResetKey, authUser, cardSetupExpiredCheckoutId, clearLocalAssistedApplicationPaymentAttempt, completeSumUpOrder, locale, openOrderLaterAmountCents, prepareCardSetup, showPostingClosed, updateSumUpPaymentRecoveryStatus]);
 
  // The offer is counted once it is known which screen it is: the provider and the «paga dopo» switch decide it.
  const priceExperimentReady = assistedApplicationPriceVariantReady && assistedApplicationPaymentProviderReady && payOnSubmissionFlag.ready;
@@ -10179,23 +10232,22 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // services/jobNetEstimate.ts (issue #4307). Never reimplement the
  // tax/contribution math here.
  const [salaryEstimates, setSalaryEstimates] = useState<JobNetEstimate | null>(null);
- useEffect(() => {
- if (!selectedJob) { setSalaryEstimates(null); return; }
  // EUR-denominated postings aren't a CHF net estimate — hide the widget
  // rather than mislabel a currency mismatch.
- if (selectedJob.currency === 'EUR') { setSalaryEstimates(null); return; }
- const minRaw = Number(selectedJob.salaryMin) || Number(selectedJob.baseSalary?.value?.minValue);
- const maxRaw = Number(selectedJob.salaryMax) || Number(selectedJob.baseSalary?.value?.maxValue);
+ const estimableJob = selectedJob?.currency === 'EUR' ? null : selectedJob;
+ const estimateMin = Number(estimableJob?.salaryMin) || Number(estimableJob?.baseSalary?.value?.minValue) || 0;
+ const estimateMax = Number(estimableJob?.salaryMax) || Number(estimableJob?.baseSalary?.value?.maxValue) || 0;
+ // Keyed by the figures, not by the ad: its object is replaced whenever the
+ // list is, and each run saves a new estimate.
+ useEffect(() => {
  // Without a salary there is nothing to estimate: do not fetch the tax tables.
- if (!(minRaw > 0)) { setSalaryEstimates(null); return; }
+ if (!(estimateMin > 0)) { setSalaryEstimates(null); return; }
  let cancelled = false;
  import('@/services/jobNetEstimate').then(({ estimateJobNetSalary }) => {
- if (cancelled) return;
- const estimate = estimateJobNetSalary(minRaw, maxRaw);
- setSalaryEstimates(estimate);
- }).catch(() => setSalaryEstimates(null));
+ if (!cancelled) setSalaryEstimates(estimateJobNetSalary(estimateMin, estimateMax));
+ }).catch(() => { if (!cancelled) setSalaryEstimates(null); });
  return () => { cancelled = true; };
- }, [selectedJob]);
+ }, [estimateMin, estimateMax]);
 
  const fmtNet = (v: number) => `CHF ${v.toLocaleString('de-CH')}`;
 
@@ -10604,7 +10656,12 @@ const JobBoard: React.FC<JobBoardProps> = ({
       );
        updateSumUpPaymentRecoveryStatus('pending');
       return true;
-     } catch {
+     } catch (error) {
+      // The ad closed while the form was open: no attempt is recorded, and returning false submits nothing.
+      if (getAssistedApplicationPaymentRecoveryErrorCode(error) === POSTING_CLOSED_CODE) {
+       showPostingClosed(payment, panelPaymentOption);
+       return false;
+      }
       sumUpPaymentSubmissionLockRef.current = true;
       updateSumUpPaymentRecoveryStatus('pending');
       setSumUpPaymentBusy(false);

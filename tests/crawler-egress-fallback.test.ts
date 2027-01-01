@@ -227,18 +227,30 @@ printf '%s\n' "$EGRESS_FIXTURE_MEMBER_LOG" > "$RUNNER_TEMP/crawler-generation/gr
       sharedLauncher: step('true'), aggregate: step('echo wait_outcome=success >> "$GITHUB_OUTPUT"'),
       commit: step('true'), finalizer: { run: 'true', env: { CRAWLER_GENERATION_EXPECTED_CRAWLERS: '[]' } }, ledger: step('true'), failGate: step('true'),
     };
-    const launch = async (extra: Record<string, string>) => {
+    const launch = async (extra: Record<string, string>, hooks: Record<string, unknown> = {}) => {
       fs.writeFileSync(path.join(dir, summary), '{"generatedAt":"prima","parsed":4}');
       const lines: string[] = [];
       const written: any[] = [];
       await runGroup({
         group: '07', mode: 'commit', waveId: '1', token: '1-1', stateDir: fs.mkdtempSync(path.join(dir, 'state-')), workDir: dir,
         plan: plan as never, env: { ...(process.env as Record<string, string>), ...extra }, log: (line: string) => { lines.push(line); },
-        hooks: { writeEgressState: async (_object: string, body: any) => { written.push(body); } },
+        hooks: { writeEgressState: async (_object: string, body: any) => { written.push(body); }, ...hooks },
       });
+      tail = lines.at(-1);
       return { line: lines.find((l) => l.startsWith('EGRESS_SOSPETTI')), written };
     };
-    expect(await launch({ CRAWLER_EGRESS_FALLBACK: '1' })).toEqual({ line: 'EGRESS_SOSPETTI gruppo=07 membri=uno:1:calo', written: [] });
+    let tail: string | undefined;
+    const suspect = 'EGRESS_SOSPETTI gruppo=07 membri=uno:1:calo';
+    expect(await launch({ CRAWLER_EGRESS_FALLBACK: '1' })).toEqual({ line: suspect, written: [] });
+    // L'ultima riga del launcher: la VM legge solo la coda del log e la consegna di un gruppo grande la riempie.
+    expect(tail).toBe(suspect);
+    const consegna = Array.from({ length: 5_000 }, (_, i) => `riga di consegna ${i}`);
+    expect(parseMeasures([suspect, ...consegna, tail].slice(-4_000).join('\n')).egressSuspects).toEqual([{ slug: 'uno', count: 1, refused: false }]);
+    // In un gruppo piccolo entrambe le righe restano nella coda: ogni membro si conta una volta sola.
+    expect(parseMeasures([suspect, 'consegna', tail].join('\n')).egressSuspects).toEqual([{ slug: 'uno', count: 1, refused: false }]);
+    // Anche quando la consegna si ferma al controllo delle lacune.
+    await launch({ CRAWLER_EGRESS_FALLBACK: '1' }, { gapCheck: async () => 1 });
+    expect(tail).toBe(suspect);
     expect(await launch({ CRAWLER_EGRESS_FALLBACK: '1', EGRESS_FIXTURE_MEMBER_LOG: 'HTTP 429' }))
       .toEqual({ line: undefined, written: [] });
     const swiss = await launch({ CRAWLER_EGRESS_MILAN_COUNTS: 'uno:1' });

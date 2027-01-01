@@ -178,6 +178,39 @@ for (const [alias, role] of [
   FRENCH_GENDER_PAIRS.set(alias, FRENCH_ROLES.get(role));
 }
 
+// Hotel and restaurant ranks keep their French name in every language. The
+// correct translation is therefore a copy of the source, which every lane
+// rejects as untranslated: on 2026-12-30 only the wrong ones had survived
+// («Chef de partie» was «Parteivorsitzender», «Chef de rang» was «Grade Chief»).
+// So each reading says where the person works, and never equals the source.
+const BRIGADE_ROLES = [
+  ['chef de rang', {
+    it: 'Chef de rang di sala', de: 'Chef de Rang im Service', en: 'Station waiter (chef de rang)', fr: 'Chef de rang en salle',
+  }],
+  ['demi[- ]?chef de rang', {
+    it: 'Demi-chef de rang di sala', de: 'Demi-Chef de Rang im Service', en: 'Assistant station waiter (demi chef de rang)', fr: 'Demi-chef de rang en salle',
+  }],
+  ['commis de (?:rang|salle)', {
+    it: 'Commis di sala', de: 'Commis de Rang im Service', en: 'Commis waiter', fr: 'Commis de salle',
+  }],
+  ['chef de partie', {
+    it: 'Capo partita in cucina', de: 'Chef de Partie in der Küche', en: 'Section chef (chef de partie)', fr: 'Chef de partie en cuisine',
+  }],
+  ['demi[- ]?chef de partie', {
+    it: 'Demi-chef de partie in cucina', de: 'Demi-Chef de Partie in der Küche', en: 'Junior section chef (demi chef de partie)', fr: 'Demi-chef de partie en cuisine',
+  }],
+  ['commis de cuisine', {
+    it: 'Commis di cucina', de: 'Commis in der Küche', en: 'Commis chef', fr: 'Commis en cuisine',
+  }],
+  ['sous[- ]?chef(?: de cuisine|(?:[:*/]|/-)in)?', {
+    it: 'Vice chef di cucina', de: 'Sous-Chef Küche', en: 'Deputy head chef (sous chef)', fr: 'Sous-chef de cuisine',
+  }],
+].map(([role, titles]) => [new RegExp(`^(${role})(?![\\p{L}:*/-])(.*)$`, 'iu'), titles]);
+const BRIGADE_ROLE_ANYWHERE = /(?<!\p{L})(?:(?:demi[- ]?)?chef de (?:rang|partie)|commis de (?:rang|salle|cuisine)|sous[- ]?chef|garde[- ]manger)(?!\p{L})/iu;
+// What may follow the rank without changing the job: a workload and a gender code.
+const BRIGADE_WORKLOAD_RE = /\(?\b\d{1,3}\s*%?(?:\s*[-–—]\s*\d{1,3})?\s*%\)?/u;
+const BRIGADE_GENDER_RE = /\((?:all genders|a|[a-z](?:\s*\/\s*[a-z]){1,2})\)|(?<!\p{L})[hfm]\/[hfmw](?:\/[dxi])?(?!\p{L})/iu;
+
 export const SECO_JOBROOM_KEY = 'seco-jobroom';
 
 export function originalSecoRoleTitles(title) {
@@ -304,11 +337,20 @@ function hasFrenchRoleContext(job, role) {
   const diving = /^(?:plongeur|plongeuse)/u.test(role);
   const computing = /^(?:serveur|serveuse)/u.test(role);
   if (!diving && !computing) return true;
-  const description = String(job.description ?? '').replace(/<[^>]+>/g, ' ');
-  const classification = [job.category, job.sector].map(normalizeTitleForMatch);
-  const context = normalizeTitleForMatch([...classification, description].join(' '));
+  const { classification, context } = roleContext(job);
   if (computing && classification.includes('it')) return false;
   if ((diving ? HAS_DIVING_CONTEXT : HAS_COMPUTING_CONTEXT).test(context)) return false;
+  return hasFoodServiceContext(job);
+}
+
+function roleContext(job) {
+  const description = String(job.description ?? '').replace(/<[^>]+>/g, ' ');
+  const classification = [job.category, job.sector].map(normalizeTitleForMatch);
+  return { classification, context: normalizeTitleForMatch([...classification, description].join(' ')) };
+}
+
+function hasFoodServiceContext(job) {
+  const { classification, context } = roleContext(job);
   return classification.some((value) => /^(?:hospitality|restauration|gastronomie)$/u.test(value))
     || HAS_FOOD_SERVICE_CONTEXT.test(context);
 }
@@ -362,6 +404,48 @@ function frenchRoleTranslations(job) {
   }));
 }
 
+/** Whether the title names a rank of the kitchen or dining-room brigade, alone or with other words. */
+export function namesBrigadeRole(title) {
+  return BRIGADE_ROLE_ANYWHERE.test(normalizeTitleForMatch(title));
+}
+
+// One entry per locale other than the source, or null when the title says more
+// than a rank, a workload and a gender code: Codex translates those in context.
+function brigadeRoleTranslations(job) {
+  const original = getOriginalRoleTitle(job);
+  if (typeof original !== 'string') return null;
+  const title = original.normalize('NFKC').replace(/\s+/g, ' ').trim();
+  for (const [pattern, titles] of BRIGADE_ROLES) {
+    const match = title.match(pattern);
+    if (!match) continue;
+    const workload = match[2].match(BRIGADE_WORKLOAD_RE)?.[0].replace(/[()\s]/g, '').replace(/%?[-–—]/, '-') ?? '';
+    const rest = match[2].replace(BRIGADE_WORKLOAD_RE, ' ').replace(BRIGADE_GENDER_RE, ' ');
+    if (/[\p{L}\p{N}]/u.test(rest)) return null;
+    // «Sous-chef» is also the deputy head of an office or of a railway station.
+    if (/^sous/iu.test(match[1]) && !/cuisine$/iu.test(match[1]) && !hasFoodServiceContext(job)) return null;
+    // Without a known source language the original title itself would be overwritten.
+    const sourceLang = String(job.sourceLang || '').trim().toLowerCase().split(/[-_]/)[0];
+    if (!Object.hasOwn(titles, sourceLang)) return null;
+    return Object.entries(titles)
+      .filter(([locale]) => locale !== sourceLang)
+      .map(([locale, translation]) => [locale, workload ? `${translation} ${workload}` : translation]);
+  }
+  return null;
+}
+
+function repairBrigadeRoleTitlesInPlace(job) {
+  const translations = brigadeRoleTranslations(job);
+  const slots = translations && (job.titleByLocale ??= {});
+  if (!slots || typeof slots !== 'object' || Array.isArray(slots)) return 0;
+  let changed = 0;
+  for (const [locale, translation] of translations) {
+    if (slots[locale] === translation || (slots[locale] != null && typeof slots[locale] !== 'string')) continue;
+    slots[locale] = translation;
+    changed++;
+  }
+  return changed;
+}
+
 /**
  * Whether the vocabularies in this file own the title. Their translation is
  * rewritten on every pass, so no other lane may choose a different wording.
@@ -369,7 +453,8 @@ function frenchRoleTranslations(job) {
 export function hasVocabularyJobTitle(job) {
   if (!job || typeof job !== 'object') return false;
   return (job.companyKey === SECO_JOBROOM_KEY && Boolean(originalSecoRoleTitles(getOriginalRoleTitle(job))))
-    || frenchRoleTranslations(job) !== null;
+    || frenchRoleTranslations(job) !== null
+    || brigadeRoleTranslations(job) !== null;
 }
 
 function repairFrenchRoleTitlesInPlace(job) {
@@ -397,7 +482,7 @@ function repairFrenchRoleTitlesInPlace(job) {
 export function repairJobTitleSemanticsInPlace(job) {
   if (!job || typeof job !== 'object') return 0;
   let changed = repairMigrosServiceCounterTitleInPlace(job) + repairSecoRoleTitlesInPlace(job)
-    + repairFrenchRoleTitlesInPlace(job);
+    + repairFrenchRoleTitlesInPlace(job) + repairBrigadeRoleTitlesInPlace(job);
   // sourceLang describes the body; a borrowed source title may have a different
   // effective language. An original Crew must not be hidden by that locale slot.
   const originalTitle = String(job.title || '').trim();

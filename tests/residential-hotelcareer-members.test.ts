@@ -10,6 +10,8 @@ import { recordMember, replayCrawl } from '../scripts/residential/page-store.mjs
 import { clearPoliteFetchStateForTests } from '../scripts/lib/prospector/polite-fetch.mjs';
 import { crawlVereinaklostersForResidentialStore } from '../scripts/lib/vereinaklosters-job-parser.mjs';
 import { crawlBlattersHotelForResidentialStore } from '../scripts/lib/blatters-hotel-job-parser.mjs';
+import { crawlGasthofschuetzenChForResidentialStore, fetchAllGasthofschuetzenChJobs } from '../scripts/lib/gasthofschuetzen-ch-job-parser.mjs';
+import { createResidentialStoreGate, setResidentialStoreGate } from '../scripts/lib/residential-store-gate.mjs';
 import { crawlGraceForResidentialStore, fetchGraceEmployerPageZero } from '../scripts/update-grace-jobs.mjs';
 
 const fixture = (name: string) => fs.readFileSync(new URL(`./fixtures/hotelcareer/${name}`, import.meta.url), 'utf8');
@@ -64,6 +66,8 @@ describe('registry rows for the Hotelcareer members', () => {
   it.each([
     ['vereinaklosters', 'crawlVereinaklostersForResidentialStore', ['hotelcareer.ch', 'local-job.ch']],
     ['blatters-hotel', 'crawlBlattersHotelForResidentialStore', ['hotelcareer.ch']],
+    // the employer's own site proves the address of the workplace
+    ['gasthofschuetzen-ch', 'crawlGasthofschuetzenChForResidentialStore', ['hotelcareer.ch', 'gasthofschuetzen.ch']],
   ])('%s is an http member whose crawl export exists and whose hosts are only its own sources', async (name, exportName, hosts) => {
     const entry = entryOf(name);
     expect(entry.family).toBe('http');
@@ -115,6 +119,73 @@ describe('recording the Hotelcareer employer pages from a residential IP', () =>
     expect(recorded.crawlError).toMatch(/not served cleanly|Prospector fetch failed/);
     expect(requests.some((url) => /jina/i.test(url))).toBe(false);
     expect(Object.keys(recorded.recorder.foreignHosts)).toEqual([]);
+  });
+});
+
+describe('gasthofschuetzen-ch: vacancies recorded on the Mac, read on the VM', () => {
+  const EMPLOYER_PATH = '/jobs/gasthof-zum-sch%C3%BCtzen-ag-75678';
+  const EMPLOYER_URL = `https://www.hotelcareer.ch${EMPLOYER_PATH}`;
+  const VACANCIES = [['chef-de-partie-1000001', 'Chef de Partie'], ['koch-1000002', 'Koch im Restaurant']];
+  // Blatter's live vacancy page re-pointed at this employer, with one list row per vacancy.
+  const ONE_VACANCY = fixture('blatter-s-hotel-arosa-4340-one-vacancy.html').replaceAll('blatter-s-hotel-arosa-4340', 'gasthof-zum-sch%C3%BCtzen-ag-75678');
+  const LIST = /(<ul class="resultlist"[^>]*>)[\s\S]*?(<\/ul>\s*<\/div>\s*<\/div>)/;
+  const EMPLOYER_PAGE = ONE_VACANCY.replace(LIST, (_all, open, close) => open
+    + VACANCIES.map(([slug, title]) => `<li class="clearfix"><a href="${EMPLOYER_PATH}/${slug}?rltr=comp" class="main_link">${title}</a><ul><li class="location">Aarau</li></ul></li>`).join('')
+    + close);
+  const vacancyPage = (title: string) => `<html><head><title>${title}</title><script type="application/ld+json">${JSON.stringify({
+    '@context': 'https://schema.org', '@type': 'JobPosting', title,
+    datePosted: new Date(Date.now() - 10 * 86_400_000).toISOString().slice(0, 10),
+    description: `${title}: ${Array.from({ length: 60 }, (_, index) => `Aufgabe${index}`).join(' ')}`,
+    hiringOrganization: { '@type': 'Organization', name: 'Gasthof zum Schützen' },
+    jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: 'Aarau', postalCode: '5000', addressRegion: 'AG', addressCountry: 'CH' } },
+  })}</script></head><body><h1>${title}</h1></body></html>`;
+  const serveSchuetzen = (url: string) => {
+    if (url === EMPLOYER_URL) return page(EMPLOYER_PAGE);
+    const vacancy = VACANCIES.find(([slug]) => url.startsWith(`${EMPLOYER_URL}/${slug}`));
+    if (vacancy) return page(vacancyPage(vacancy[1]));
+    if (url === 'https://gasthofschuetzen.ch/') return page('<html><body>Gasthof zum Schützen</body></html>');
+    return new Response('not found', { status: 404, headers: { 'content-type': 'text/html' } });
+  };
+  const record = () => recordMember({
+    entry: entryOf('gasthofschuetzen-ch') as never, crawl: crawlGasthofschuetzenChForResidentialStore as never, stageDir: dir, ...noWait,
+  });
+
+  afterEach(() => { setResidentialStoreGate(null); });
+
+  it('records a complete store that the production crawl reads with no network', async () => {
+    serve = serveSchuetzen;
+    const recorded = await record();
+    expect(recorded).toMatchObject({ complete: true, stop: null, crawlError: null, jobs: 2 });
+    expect(Object.keys(recorded.recorder.foreignHosts)).toEqual([]);
+
+    // The VM is another process, runs the normal crawl and gets nothing from the network.
+    requests.length = 0;
+    clearPoliteFetchStateForTests();
+    const gate = createResidentialStoreGate({
+      family: 'http', env: { JOBS_RESIDENTIAL_SNAPSHOT_DIR: dir, JOBS_HOUSEKEEPING_SCOPE: 'gasthofschuetzen-ch' }, registerExit: false, log: () => {},
+    });
+    setResidentialStoreGate(gate);
+    const jobs = await fetchAllGasthofschuetzenChJobs() as Array<{ title: string; location: string; canton: string }>;
+    expect(jobs.map((job) => job.title).sort()).toEqual(['Chef de Partie', 'Koch im Restaurant']);
+    expect(jobs.every((job) => job.canton === 'AG')).toBe(true);
+    expect(gate.counters).toMatchObject({ hits: recorded.requests, misses: 0 });
+    expect(requests).toEqual([]);
+  });
+
+  it('a challenge shell is a recording failure, never sealed and never sent to Jina', async () => {
+    serve = (url) => (url === EMPLOYER_URL ? page(CHALLENGE_SHELL) : serveSchuetzen(url));
+    const recorded = await record();
+    expect(recorded.complete).toBe(false);
+    expect(recorded.crawlError).toMatch(/not served cleanly|Prospector fetch failed/);
+    expect(requests.some((url) => /jina/i.test(url))).toBe(false);
+    expect(Object.keys(recorded.recorder.foreignHosts)).toEqual([]);
+  });
+
+  it('a vacancy page answered with a challenge leaves the store incomplete', async () => {
+    serve = (url) => (url.includes(VACANCIES[1][0]) ? page(CHALLENGE_SHELL) : serveSchuetzen(url));
+    const recorded = await record();
+    expect(recorded.complete).toBe(false);
+    expect(recorded.crawlError).toMatch(/not served cleanly/);
   });
 });
 

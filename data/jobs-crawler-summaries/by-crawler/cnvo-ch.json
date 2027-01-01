@@ -1,7 +1,7 @@
 {
   "key": "cnvo-ch",
   "label": "CNVO SA",
-  "generatedAt": "2026-12-30T09:13:16.969Z",
+  "generatedAt": "2027-01-01T09:10:54.373Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -20,11 +20,11 @@
       },
       {
         "status": 200,
-        "url": "https://cnvo.ch/"
+        "url": "https://www.cnvo.ch/"
       },
       {
         "status": 200,
-        "url": "https://cnvo.ch/contact-centre-dophtalmologie-yverdon/"
+        "url": "https://www.cnvo.ch/contact-centre-dophtalmologie-yverdon/"
       },
       {
         "status": 200,
@@ -54,10 +54,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 17368,
-  "avgDurationMs": 17368,
+  "durationMs": 17409,
+  "avgDurationMs": 17409,
   "durationHistory": [
-    17368
+    17409
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -75,7 +75,7 @@
       "url": "https://www.cnvo.ch/offres-demploi",
       "source": "CNVO SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T09:13:06.037Z",
+      "crawledAt": "2027-01-01T09:10:43.414Z",
       "addressLocality": "Yverdon-les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -112,7 +112,7 @@
         "checkedAt": "2026-11-16T15:23:20.848Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-14T09:13:06.037Z",
+      "validThrough": "2027-02-14T09:10:43.414Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -123,5 +123,5 @@
       }
     }
   ],
-  "codeCommit": "58a0d05a56bdceb1d6d3bcd9f2dbcd46fd7303c6"
+  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
 }

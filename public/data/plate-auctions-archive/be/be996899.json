@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "be-232117",
+      "sourceKey": "BE",
+      "sourceRecordId": "232117",
+      "canton": "Berna",
+      "platePrefix": "BE",
+      "plateNumber": "996899",
+      "normalizedPlate": "BE996899",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 390,
+      "bidCount": 0,
+      "endsAt": "2026-12-30T20:00:00.000Z",
+      "closedAt": "2026-12-30T20:00:00.000Z",
+      "officialAuctionUrl": "https://auktion-be.ch/de/",
+      "officialDetailUrl": "https://auktion-be.ch/de/auction/232117",
+      "sourceFetchedAt": "2026-12-30T14:20:23.834Z",
+      "lastVerifiedAt": "2026-12-30T14:20:23.834Z",
+      "firstSeenAt": "2026-12-24T06:08:15.614Z",
+      "lastSeenAt": "2026-12-30T14:20:23.834Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "f65fc0901625"
+    }
+  ]
+}

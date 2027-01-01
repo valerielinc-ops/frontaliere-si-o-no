@@ -14,7 +14,10 @@ const {
   buildBriefingPrompt,
   loadDashboardMetrics,
   matchJobsForSubscriber,
+  validateJobUrls,
 } = await import('@/services/newsletter-content.mjs');
+
+const { autologinDestination } = await import('@/functions/src/lib/newsletterUrls.js');
 
 const LOCALES = ['it', 'en', 'de', 'fr'] as const;
 
@@ -50,6 +53,40 @@ describe('localizedUrl', () => {
     expect(localizedUrl('/some-unmapped-path', 'en')).toBe(
       'https://frontaliereticino.ch/some-unmapped-path',
     );
+  });
+});
+
+// A bare section («/find-jobs-geneva/…») answers 404 and the reader arrives signed out.
+describe('job card links carry the locale prefix of their page', () => {
+  const vacancy = (location: string, canton: string) => ({
+    id: `prova-${canton}`,
+    title: 'Panettiere',
+    company: 'Prova SA',
+    location,
+    canton,
+    slug: 'panettiere-prova',
+    slugByLocale: { it: 'panettiere-prova', en: 'baker-prova', de: 'baecker-prova', fr: 'boulanger-prova' },
+    titleByLocale: { it: 'Panettiere', en: 'Baker', de: 'Bäcker', fr: 'Boulanger' },
+    postedDate: new Date().toISOString().slice(0, 10),
+    firstSeenAt: new Date().toISOString(),
+    status: 'active',
+  });
+
+  it.each([
+    ['it', 'Lugano', 'TI', '/cerca-lavoro-ticino/panettiere-prova/'],
+    ['en', 'Lugano', 'TI', '/en/find-jobs-ticino/baker-prova/'],
+    ['de', 'Lugano', 'TI', '/de/jobs-im-tessin/baecker-prova/'],
+    ['fr', 'Lugano', 'TI', '/fr/trouver-emploi-tessin/boulanger-prova/'],
+    ['it', 'Genève', 'GE', '/cerca-lavoro-ginevra/panettiere-prova/'],
+    ['en', 'Genève', 'GE', '/en/find-jobs-geneva/baker-prova/'],
+    ['de', 'Genève', 'GE', '/de/jobs-in-genf/baecker-prova/'],
+    ['fr', 'Genève', 'GE', '/fr/trouver-emploi-geneve/boulanger-prova/'],
+  ])('%s, %s', (locale, location, canton, expected) => {
+    const jobs = [vacancy(location, canton)];
+    const matched = matchJobsForSubscriber({}, jobs, 1, locale);
+    expect(matched.map((job: { url: string }) => job.url)).toEqual([expected]);
+    expect(validateJobUrls(matched, jobs)).toHaveLength(1);
+    expect(autologinDestination(`https://frontaliereticino.ch${expected}`)).not.toBeNull();
   });
 });
 

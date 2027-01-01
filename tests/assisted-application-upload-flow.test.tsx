@@ -22,6 +22,8 @@ const mocks = vi.hoisted(() => ({
   openWindow: vi.fn(),
   widgetSubmit: vi.fn(),
   nextWidgetResponse: 'fail' as string,
+  /** One per mounted form: what an answer still addressed to that form would call. */
+  widgetAnswers: [] as Array<(type: string) => void>,
 }));
 
 vi.mock('@/components/community/SumUpPaymentWidget', () => ({
@@ -41,6 +43,7 @@ vi.mock('@/components/community/SumUpPaymentWidget', () => ({
     footer?: React.ReactNode;
   }) => {
     React.useEffect(() => {
+      mocks.widgetAnswers.push((type) => onResponse(type, {}));
       submitRef.current = () => {
         mocks.widgetSubmit();
         const type = mocks.nextWidgetResponse;
@@ -63,6 +66,10 @@ vi.mock('@/components/community/SumUpPaymentWidget', () => ({
         <button data-testid="simulate-sumup-timeout" onClick={() => onResponse('timeout', { reason: 'no_response' })}>
           Simula callback perso
         </button>
+        {/* The wallet buttons live inside SumUp's form: only their answers reach the page. */}
+        {['invalid', 'sent', 'auth-screen', 'success'].map((type) => (
+          <button key={type} data-testid={`wallet-${type}`} onClick={() => onResponse(type, {})}>{type}</button>
+        ))}
         {footer}
       </div>
     );
@@ -162,6 +169,7 @@ describe('assisted application consent and CV upload flow', () => {
     mocks.uploadBytes.mockResolvedValue({ metadata: { fullPath: `assisted-application-uploads/${ORDER_ID}/cv.pdf` } });
     mocks.fetch.mockResolvedValue({ ok: true, status: 200, json: async () => ({}) });
     mocks.nextWidgetResponse = 'fail';
+    mocks.widgetAnswers.length = 0;
   });
 
   afterEach(() => {
@@ -670,6 +678,100 @@ describe('assisted application consent and CV upload flow', () => {
     });
   });
 
+  it('lets the candidate pay by card at once after closing a wallet sheet', async () => {
+    orderData = paidOrder({ paymentStatus: 'pending', submissionStatus: 'awaiting_payment', paymentProvider: 'sumup', sumupCheckoutId: 'sumup-wallet-closed' });
+    mocks.fetch
+      .mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({
+        ok: true, status: 'open', paymentProvider: 'sumup', checkoutId: 'sumup-wallet-closed', orderId: ORDER_ID, recoveryState: 'retryable',
+      }) })
+      .mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({
+        ok: true, orderId: ORDER_ID, checkoutId: 'sumup-wallet-closed', attemptRecorded: true,
+      }) });
+    const user = userEvent.setup();
+    render(<AssistedApplicationUpload orderId={ORDER_ID} />);
+    await screen.findByRole('dialog', { name: 'SumUp' });
+    const submit = await screen.findByTestId('assisted-application-card-submit');
+    await waitFor(() => expect(submit).toBeEnabled());
+
+    await user.click(screen.getByTestId('wallet-invalid'));
+    expect(submit).toBeEnabled();
+    expect(screen.queryByText(itCore['jobBoard.assisted.paymentProcessing'])).toBeNull();
+    expect(screen.queryByTestId('assisted-application-card-check-payment')).toBeNull();
+    expect(mocks.fetch).toHaveBeenCalledTimes(1);
+
+    await user.click(submit);
+    await waitFor(() => expect(mocks.widgetSubmit).toHaveBeenCalledTimes(1));
+    expect(JSON.parse(mocks.fetch.mock.calls[1][1]?.body as string)).toMatchObject({
+      markPaymentAttemptStarted: true, expectedCheckoutId: 'sumup-wallet-closed',
+    });
+  });
+
+  it.each(['sent', 'auth-screen'])('locks the order on a wallet %s until it is confirmed, then shows it paid', async (type) => {
+    orderData = paidOrder({ paymentStatus: 'pending', submissionStatus: 'awaiting_payment', paymentProvider: 'sumup', sumupCheckoutId: 'sumup-wallet' });
+    mocks.fetch.mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({
+      ok: true, status: 'open', paymentProvider: 'sumup', checkoutId: 'sumup-wallet', orderId: ORDER_ID, recoveryState: 'retryable',
+    }) });
+    const user = userEvent.setup();
+    render(<AssistedApplicationUpload orderId={ORDER_ID} />);
+    await screen.findByRole('dialog', { name: 'SumUp' });
+    const submit = await screen.findByTestId('assisted-application-card-submit');
+    await waitFor(() => expect(submit).toBeEnabled());
+
+    await user.click(screen.getByTestId(`wallet-${type}`));
+    expect(submit).toBeDisabled();
+    if (type === 'auth-screen') expect(screen.getByTestId('assisted-application-card-check-payment')).toBeEnabled();
+    await user.click(screen.getByTestId('wallet-invalid'));
+    expect(submit).toBeDisabled();
+    expect(screen.getByTestId('assisted-application-card-check-payment')).toBeEnabled();
+    // Nothing went out through our own button.
+    expect(mocks.widgetSubmit).not.toHaveBeenCalled();
+    expect(mocks.fetch).toHaveBeenCalledTimes(1);
+
+    orderData = paidOrder();
+    await user.click(screen.getByTestId('wallet-success'));
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'SumUp' })).toBeNull());
+    await screen.findByRole('button', { name: itCore['jobBoard.assisted.confirmConsent'] });
+  });
+
+  it('hears the retry allowed by a status check like the first attempt, and no longer the previous one', async () => {
+    orderData = paidOrder({ paymentStatus: 'pending', submissionStatus: 'awaiting_payment', paymentProvider: 'sumup', sumupCheckoutId: 'sumup-retry' });
+    mocks.fetch.mockResolvedValue({ ok: true, status: 200, json: async () => ({
+      ok: true, status: 'open', paymentProvider: 'sumup', checkoutId: 'sumup-retry', orderId: ORDER_ID, recoveryState: 'retryable',
+    }) });
+    const user = userEvent.setup();
+    const payButton = () => screen.getByTestId('assisted-application-card-submit');
+    const checkPayment = async () => {
+      await user.click(await screen.findByTestId('assisted-application-card-check-payment'));
+      // The new form is mounted first, then it reports that it is ready: only that counts as an enabled button.
+      await act(async () => { await new Promise((resolve) => setTimeout(resolve, 20)); });
+      await waitFor(() => expect(payButton()).toBeEnabled());
+    };
+    render(<AssistedApplicationUpload orderId={ORDER_ID} />);
+    await screen.findByRole('dialog', { name: 'SumUp' });
+    await waitFor(() => expect(payButton()).toBeEnabled());
+
+    await user.click(screen.getByTestId('simulate-sumup-timeout'));
+    expect(payButton()).toBeDisabled();
+    await checkPayment();
+    expect(mocks.fetch).toHaveBeenCalledTimes(2);
+    expect(mocks.widgetAnswers).toHaveLength(2);
+
+    act(() => mocks.widgetAnswers[0]('success'));
+    expect(screen.getByRole('dialog', { name: 'SumUp' })).toBeTruthy();
+    expect(payButton()).toBeEnabled();
+
+    // The second attempt is uncertain too: its own check reaches the server.
+    await user.click(screen.getByTestId('simulate-sumup-timeout'));
+    expect(payButton()).toBeDisabled();
+    await checkPayment();
+    expect(mocks.fetch).toHaveBeenCalledTimes(3);
+
+    orderData = paidOrder();
+    await user.click(screen.getByTestId('wallet-success'));
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'SumUp' })).toBeNull());
+    await screen.findByRole('button', { name: itCore['jobBoard.assisted.confirmConsent'] });
+  });
+
   it('does not carry an invalid retry into a new order-page panel instance', async () => {
     orderData = paidOrder({ paymentStatus: 'pending', submissionStatus: 'awaiting_payment', paymentProvider: 'sumup', sumupCheckoutId: 'sumup-invalid-new-instance' });
     mocks.fetch
@@ -722,6 +824,41 @@ describe('assisted application consent and CV upload flow', () => {
     expect(screen.queryByRole('dialog', { name: 'SumUp' })).toBeNull();
     expect(mocks.widgetSubmit).not.toHaveBeenCalled();
     expect(mocks.fetch).toHaveBeenCalledTimes(3);
+  });
+
+  it('submits nothing and says why when the employer closed the ad while the form was open', async () => {
+    orderData = paidOrder({ paymentStatus: 'pending', submissionStatus: 'awaiting_payment', paymentProvider: 'sumup', sumupCheckoutId: 'sumup-closed-ad' });
+    mocks.fetch
+      .mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({
+        ok: true, status: 'open', paymentProvider: 'sumup', checkoutId: 'sumup-closed-ad', orderId: ORDER_ID, recoveryState: 'retryable',
+      }) })
+      .mockResolvedValueOnce({ ok: false, status: 409, json: async () => ({ ok: false, error: 'job_unavailable' }) });
+    render(<AssistedApplicationUpload orderId={ORDER_ID} />);
+    await userEvent.setup().click(await screen.findByTestId('assisted-application-card-submit'));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(itCore['jobBoard.assisted.paymentJobUnavailable']);
+    expect(screen.getByTestId('assisted-posting-closed-link')).toHaveAttribute('href', '/cerca-lavoro-ticino/');
+    expect(screen.queryByRole('dialog', { name: 'SumUp' })).toBeNull();
+    expect(mocks.widgetSubmit).not.toHaveBeenCalled();
+    expect(mocks.trackEvent).toHaveBeenCalledWith('checkout_failed', expect.objectContaining({ reason: 'job_unavailable' }));
+  });
+
+  it('says that the ad closed when the check of an uncertain payment finds none under way', async () => {
+    orderData = paidOrder({ paymentStatus: 'pending', submissionStatus: 'awaiting_payment', paymentProvider: 'sumup', sumupCheckoutId: 'sumup-closed-ad' });
+    mocks.fetch
+      .mockResolvedValueOnce({ ok: true, status: 200, json: async () => ({
+        ok: true, status: 'open', paymentProvider: 'sumup', checkoutId: 'sumup-closed-ad', orderId: ORDER_ID, recoveryState: 'retryable',
+      }) })
+      .mockResolvedValueOnce({ ok: false, status: 409, json: async () => ({ ok: false, error: 'job_unavailable' }) });
+    const user = userEvent.setup();
+    render(<AssistedApplicationUpload orderId={ORDER_ID} />);
+    await user.click(await screen.findByTestId('simulate-sumup-timeout'));
+    await user.click(await screen.findByTestId('assisted-application-card-check-payment'));
+
+    expect(await screen.findByTestId('assisted-posting-closed-link')).toBeTruthy();
+    expect(screen.getByRole('alert')).toHaveTextContent(itCore['jobBoard.assisted.paymentJobUnavailable']);
+    expect(screen.queryByRole('dialog', { name: 'SumUp' })).toBeNull();
+    expect(mocks.widgetSubmit).not.toHaveBeenCalled();
   });
 
   it('allows a manual retry after automatic SumUp recovery fails', async () => {

@@ -19,6 +19,7 @@
  */
 import { createRequestPacer } from './cloudflare-challenge.mjs';
 import { buildPageStoreEntry, pageStoreKey } from './residential-page-store.mjs';
+import { transportErrorKind } from './transient-fetch.mjs';
 
 export const STOP_HTTP_STATUSES = new Set([403, 429]);
 const MAX_CONSECUTIVE_FAILURES = 8;
@@ -67,6 +68,7 @@ export function createRecordingFetch({
   const byStatus = {};
   const state = { stop: null, consecutiveFailures: 0, refused: 0, networkErrors: 0 };
   const foreignHosts = {};
+  const networkErrorKinds = {};
   let sent = 0;
   let resolveStopped;
   const stopped = new Promise((resolve) => { resolveStopped = resolve; });
@@ -126,6 +128,8 @@ export function createRecordingFetch({
       }
     } catch (error) {
       state.networkErrors += 1;
+      const kind = transportErrorKind(error);
+      networkErrorKinds[kind] = (networkErrorKinds[kind] || 0) + 1;
       state.consecutiveFailures += 1;
       if (state.consecutiveFailures >= MAX_CONSECUTIVE_FAILURES) stop('errors', `${state.consecutiveFailures} failed requests in a row (${error?.message || error})`);
       throw error;
@@ -177,6 +181,8 @@ export function createRecordingFetch({
     /** Richieste rifiutate per host fuori dall'insieme ammesso, per host: sulla VM andranno in rete, nello store mancano. */
     get foreignHosts() { return { ...foreignHosts }; },
     get networkErrors() { return state.networkErrors; },
+    /** Le stesse, per causa (`timeout`, `dns`, `reset`, `tls`...): «fetch failed» da solo non dice se la fonte e' sparita o ci respinge. */
+    get networkErrorKinds() { return { ...networkErrorKinds }; },
     /** Ogni richiesta tentata ha una risposta 2xx registrata. */
     get allAttemptedStored() { return [...attempted].every((key) => stored.has(key)); },
   };

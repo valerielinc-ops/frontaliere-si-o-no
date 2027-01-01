@@ -188,6 +188,100 @@ describe('merge-open-data-refresh', () => {
     ]);
   });
 
+  it('unites indexed rewrite-cache references and keeps rejection memory', () => {
+    const base = JSON.stringify({
+      schemaVersion: 2,
+      entries: { 'event:base::hash': { id: 'event:base' } },
+      rejections: { 'event:base::rejected': { id: 'event:base' } },
+      parts: [{ path: 'events-riscritture-archivio/2024.json' }],
+    });
+    const remote = JSON.stringify({
+      schemaVersion: 2,
+      entries: { 'event:base::hash': { id: 'event:base' }, 'event:remote::hash': { id: 'event:remote' } },
+      rejections: { 'event:base::rejected': { id: 'event:base' }, 'event:remote::rejected': { id: 'event:remote' } },
+      parts: [
+        { path: 'events-riscritture-archivio/2024.json' },
+        { path: 'events-riscritture-archivio/2025.json' },
+      ],
+    });
+    const refresh = JSON.stringify({
+      schemaVersion: 2,
+      entries: { 'event:base::hash': { id: 'event:base' }, 'event:refresh::hash': { id: 'event:refresh' } },
+      rejections: { 'event:base::rejected': { id: 'event:base' }, 'event:refresh::rejected': { id: 'event:refresh' } },
+      parts: [
+        { path: 'events-riscritture-archivio/2024.json' },
+        { path: 'events-riscritture-archivio/2026.json' },
+      ],
+    });
+    const merged = JSON.parse(mergeRefreshContent(
+      'data/events-description-rewrites.json',
+      base,
+      remote,
+      refresh,
+    ) as string);
+
+    expect(Object.keys(merged.entries)).toEqual(['event:base::hash', 'event:refresh::hash', 'event:remote::hash']);
+    expect(Object.keys(merged.rejections)).toEqual([
+      'event:base::rejected',
+      'event:refresh::rejected',
+      'event:remote::rejected',
+    ]);
+    expect(merged.parts.map((part: { path: string }) => part.path)).toEqual([
+      'events-riscritture-archivio/2024.json',
+      'events-riscritture-archivio/2025.json',
+      'events-riscritture-archivio/2026.json',
+    ]);
+  });
+
+  it('drops an archive reference removed on one side when the other side kept the base index', () => {
+    const base = JSON.stringify({
+      schemaVersion: 2,
+      entries: {},
+      rejections: {},
+      parts: [
+        { path: 'events-riscritture-archivio/2024.json' },
+        { path: 'events-riscritture-archivio/2025.json' },
+      ],
+    });
+    const remote = JSON.stringify({
+      schemaVersion: 2,
+      entries: {},
+      rejections: {},
+      parts: [{ path: 'events-riscritture-archivio/2024.json' }],
+    });
+    const merged = JSON.parse(mergeRefreshContent(
+      'data/events-description-rewrites.json',
+      base,
+      remote,
+      base,
+    ) as string);
+
+    expect(merged.parts.map((part: { path: string }) => part.path)).toEqual([
+      'events-riscritture-archivio/2024.json',
+    ]);
+  });
+
+  it('unites event rewrite entries inside a yearly archive file', () => {
+    const base = JSON.stringify({ entries: { 'event:base::hash': { id: 'event:base' } }, rejections: {} });
+    const remote = JSON.stringify({
+      entries: { 'event:base::hash': { id: 'event:base' }, 'event:remote::hash': { id: 'event:remote' } },
+      rejections: {},
+    });
+    const refresh = JSON.stringify({
+      entries: { 'event:base::hash': { id: 'event:base' }, 'event:refresh::hash': { id: 'event:refresh' } },
+      rejections: {},
+    });
+    const merged = JSON.parse(mergeRefreshContent(
+      'data/events-riscritture-archivio/2025.json',
+      base,
+      remote,
+      refresh,
+    ) as string);
+
+    expect(Object.keys(merged.entries)).toEqual(['event:base::hash', 'event:refresh::hash', 'event:remote::hash']);
+    expect(merged.rejections).toEqual({});
+  });
+
   it('never lowers the persisted Google Places usage when a refresh PR is pending', () => {
     const base = JSON.stringify({
       schemaVersion: 1,

@@ -35,6 +35,8 @@ import {
 } from './sumupCheckoutReference.js';
 import { isAutomationAgent, isCrawlerVisitorAgent } from './lib/returnVisit.js';
 import * as sumupCore from './sumupAssistedApplicationCore.js';
+import { isSpontaneousJobId } from './lib/spontaneousApplication.js';
+import { postingClosedForSale } from './assistedApplicationSaleCheck.js';
 import { authorizedAmountCents, defaultSumUpClient } from './assistedApplicationSubmissionCharge.js';
 
 const { ON_SUBMISSION } = ASSISTED_APPLICATION_PAYMENT_OPTIONS;
@@ -139,6 +141,7 @@ export async function handleCreateAssistedApplicationCardSetup(req, deps = {}, b
     readFlag = isPayOnSubmissionEnabled,
     getProvider = (...args) => sumupCore.getAssistedApplicationPaymentProvider(...args),
     sumup = defaultSumUpClient,
+    postingClosed = ({ order }) => postingClosedForSale(order, { entry: 'pay_later' }),
   } = deps;
   if (req.method !== 'POST') return reply(405, { ok: false, error: 'method_not_allowed' });
   const userAgent = requestUserAgent(req);
@@ -188,6 +191,13 @@ export async function handleCreateAssistedApplicationCardSetup(req, deps = {}, b
     || (order.paymentStatus === 'failed' && RETRYABLE_FAILURES.has(String(order.paymentFailureReason || '')));
   if (!retryable) return unavailable;
 
+  // A closed ad takes no card either. A pure status check opens nothing, and a card already registered at SumUp
+  // is recognized below whatever the ad says now. The checkout of a spontaneous order already read its channel.
+  const postingLook = (verifyPaymentStatus && !retryTerminalCheckout) || isSpontaneousJobId(order.jobId)
+    ? false
+    : postingClosed({ order });
+  const jobUnavailable = reply(409, { ok: false, error: 'job_unavailable' });
+
   const customerId = sumUpCustomerIdFor(userId);
   let attempt = Number(order.cardSetup?.attempt) || 1;
   const existing = order.cardSetup || null;
@@ -220,6 +230,7 @@ export async function handleCreateAssistedApplicationCardSetup(req, deps = {}, b
         : reply(502, { ok: false, error: 'card_setup_unavailable' });
     }
     if (status === 'PENDING') {
+      if (await postingLook) return jobUnavailable;
       const amountCents = await capOpenAuthorization(firestore, orderRef, existing.checkoutId, quoted, textVersion, locale);
       if (markPaymentAttemptStarted) {
         const marked = await firestore.runTransaction(async (transaction) => {
@@ -327,6 +338,7 @@ export async function handleCreateAssistedApplicationCardSetup(req, deps = {}, b
     attempt = Number(existing.attempt);
   }
 
+  if (await postingLook) return jobUnavailable;
   const standing = await payOnSubmissionStanding(firestore, userId, orderId);
   if (standing.unpaidFailure) return unavailable;
   if (standing.open >= ASSISTED_APPLICATION_ON_SUBMISSION_MAX_OPEN) {

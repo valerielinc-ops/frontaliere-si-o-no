@@ -83,10 +83,11 @@ function writeRewriteCache(cachePath, records) {
 }
 
 /** Run one complete guidle merge against an in-memory backlog. */
-async function runGuidleMerge(files, { baseline, incoming, events, rewritten = [] }) {
+async function runGuidleMerge(files, { baseline, incoming, events, rewritten = [], afterCache = () => {} }) {
   fs.writeFileSync(files.inputPath, incoming.map((record) => JSON.stringify(record)).join('\n'));
   writeSlice(files.sourceDir, 'guidle', events);
   writeRewriteCache(files.cachePath, rewritten);
+  afterCache();
   const operations = [];
   const logs = [];
   let written = null;
@@ -221,6 +222,43 @@ test('merge writes only after backup, removes rows only for complete sources, an
     assert.equal(result.counts.partialSourceCount, 1);
     assert.doesNotMatch(logs.join('\n'), new RegExp(SECRET_SENTINEL, 'u'));
     assert.match(logs.join('\n'), /"received":3/u);
+  } finally {
+    files.cleanup();
+  }
+});
+
+test('a rewrite stored in an archived year still retires its private source row', async () => {
+  const files = tempFiles();
+  try {
+    const rewritten = makeRecord('guidle:rewritten', 'guidle');
+    const keep = makeRecord('guidle:keep', 'guidle');
+    const archiveDir = path.join(files.root, 'events-riscritture-archivio');
+    const splitCache = () => {
+      const cache = JSON.parse(fs.readFileSync(files.cachePath, 'utf8'));
+      fs.mkdirSync(archiveDir, { recursive: true });
+      fs.writeFileSync(path.join(archiveDir, '2026.json'), JSON.stringify({ entries: cache.entries, rejections: {} }));
+      fs.writeFileSync(files.cachePath, JSON.stringify({
+        entries: {}, rejections: {}, parts: [{ path: 'events-riscritture-archivio/2026.json' }],
+      }));
+    };
+    const input = {
+      baseline: [rewritten, keep],
+      incoming: [keep],
+      events: [upcoming(rewritten), upcoming(keep)],
+      rewritten: [rewritten],
+    };
+    const merged = await runGuidleMerge(files, { ...input, afterCache: splitCache });
+    assert.ifError(merged.error);
+    assert.doesNotMatch(merged.written, /guidle:rewritten/u);
+    assert.match(merged.written, /guidle:keep/u);
+
+    // Without its archived part the cache proves nothing: the row stays.
+    const unproven = await runGuidleMerge(files, {
+      ...input,
+      afterCache: () => { splitCache(); fs.rmSync(path.join(archiveDir, '2026.json')); },
+    });
+    assert.ifError(unproven.error);
+    assert.match(unproven.written ?? 'guidle:rewritten', /guidle:rewritten/u);
   } finally {
     files.cleanup();
   }

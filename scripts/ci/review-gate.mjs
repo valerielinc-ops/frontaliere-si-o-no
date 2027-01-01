@@ -97,6 +97,7 @@ const REVIEWER_LOGIN_RE = /^(?:claude(?:\[bot\])?|frontaliere-automation\[bot\])
 const CODEX_REVIEWER_LOGIN_RE = /^(?:github-actions\[bot\]|frontaliere-automation\[bot\])$/iu;
 export const CODEX_REVIEW_MARKER = '<!-- CODEX_FALLBACK_REVIEW -->';
 const FIX_CONFIRMATION_RE = /^\s*(?:[-*]\s*)?Fix di\s+`([^`\n]+)`\s*:\s*ok\b/iu;
+const NEXT_FIX_CONFIRMATION_RE = /^[\s.,;]*Fix di\s+`([^`\n]+)`\s*:\s*ok\b/iu;
 
 function errorChainText(error) {
   const values = [];
@@ -1039,20 +1040,27 @@ export function unanchoredConfirmationTarget(finding) {
   return bodyAnchor !== null ? `PR body:L${bodyAnchor}` : stableFindingId(finding);
 }
 
-function fixConfirmations(body) {
-  const confirmations = [];
-  for (const line of normalizeReviewBody(body).split(/\r?\n/u)) {
-    const match = line.match(FIX_CONFIRMATION_RE);
-    if (!match) continue;
-    const text = match[1].trim();
-    confirmations.push({
-      citations: extractFileCitations(text),
-      bodyAnchor: prBodyAnchor(text),
-      key: findingKey({ citations: [], text }),
-      stableId: STABLE_ID_TARGET_RE.test(text) ? text : null,
-    });
+// Il reviewer scrive l'id e il file anche uno dopo l'altro sulla stessa riga
+// (#24199: `Fix di \`<id>\`: ok. Fix di \`path:L<n>\`: ok.`): letta solo la prima
+// conferma, una review approvante restava BLOCKING. Contano solo le conferme
+// consecutive dall'inizio della riga, mai una citata piu' avanti nella prosa.
+function fixConfirmationTargets(line) {
+  const targets = [];
+  let rest = line;
+  for (let match = rest.match(FIX_CONFIRMATION_RE); match; match = rest.match(NEXT_FIX_CONFIRMATION_RE)) {
+    targets.push(match[1].trim());
+    rest = rest.slice(match[0].length);
   }
-  return confirmations;
+  return targets;
+}
+
+function fixConfirmations(body) {
+  return normalizeReviewBody(body).split(/\r?\n/u).flatMap(fixConfirmationTargets).map((text) => ({
+    citations: extractFileCitations(text),
+    bodyAnchor: prBodyAnchor(text),
+    key: findingKey({ citations: [], text }),
+    stableId: STABLE_ID_TARGET_RE.test(text) ? text : null,
+  }));
 }
 
 // Una conferma aggancia una citazione quando denotano lo stesso file e la riga
@@ -1466,8 +1474,14 @@ function findingConfirmed(
       if (!Array.isArray(changedFiles) || !Array.isArray(repositoryPaths)) return false;
       if (finding.citations.some((citation) => citation.path === path && citation.line !== null)) return false;
       if (!changedContains(changedFiles, path) && isIgnoredPath(path)) return true;
-      const resolved = resolveCitedPath({ path }, repositoryPaths);
-      return resolved.status === 'resolved' && !changedContains(changedFiles, resolved.path);
+      // Un percorso puo' corrispondere a piu' file (`data/events.json` e
+      // `public/data/events.json`, #24231): qui non serve sapere quale, basta
+      // che la PR non ne tocchi nessuno. Un solo candidato nel diff lascia il
+      // finding aperto, e un basename ambiguo resta non risolto.
+      const { candidates } = resolveCitedPath({ path }, repositoryPaths);
+      return candidates.length > 0
+        && (candidates.length === 1 || path.includes('/'))
+        && candidates.every((candidate) => !changedContains(changedFiles, candidate));
     };
     if (citedPaths.every((path) => confirmedPaths.some((candidate) => citationPathMatches(candidate, path))
       || outOfDiffContext(path))) {

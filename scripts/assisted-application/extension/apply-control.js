@@ -23,7 +23,7 @@ const startsApplication = (text) => {
     return required.length ? required : controls;
   };
   const isNonCvDocumentLabel = value => /\b(?:degree|diplom\w*|certificat\w*|(?:arbeits|schul|abschluss)?zeugni\w*|attestat\w*|abschluss\w*|reference\w*|referenz\w*|transcript\w*|bulletin\w*|pagell\w*|passport\w*|passaport\w*|passeport\w*|[a-z]*ausweis\w*|licen[cs]\w*|patent\w*|photo\w*|foto\w*|permits?|permess\w*|permis|(?:arbeits)?bewilligung\w*|other (?:documents|attachments)|additional (?:documents|attachments)|(?:zusatzlich\w*|weiter\w*|sonstig\w*) (?:dokument\w*|unterlagen|anhang\w*|beilage\w*)|altri (?:documenti|allegati)|autres (?:documents|pieces))\b/i
-    .test(String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[_:.-]+/g, ' '));
+    .test(String(value || '').replace(/([a-z])([A-Z])/g, '$1 $2').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[_:.-]+/g, ' '));
   // Serialized from functions/src/lib/addressContextContract.js; parity is tested.
 /** Native control ownership is distinct from flattened sibling labels. Missing is not an owned contract. */
 function addressContextContract(question) {

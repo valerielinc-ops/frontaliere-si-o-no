@@ -122,6 +122,8 @@ for (const a of argv) {
 
 const FEATURE_FILTER = typeof args.get('feature') === 'string' ? args.get('feature') : null;
 const LIMIT = Number(args.get('limit') ?? 20);
+// Pages named per sitemap in the audit report: enough to act on a red gate without rebuilding dist.
+const ORPHANS_LISTED_PER_SITEMAP = 500;
 const FORCE_SOURCE_MODE = args.has('source-mode');
 // Default di --out: la stessa risoluzione del lettore in
 // cathedral-seo-gates-check.mjs (ORPHAN_PAGES_AUDIT_REPORT rispetto alla root
@@ -902,6 +904,19 @@ function compareAgainstBaseline(current, baseline, perSitemapInMemory, tol) {
   };
 }
 
+/**
+ * The orphans of every sitemap, for the audit report. Its `topOffenders` keeps
+ * the first 100 rows, i.e. the first sitemaps in alphabetical order.
+ */
+function listOrphansBySitemap(perSitemap, canonicalToOriginal, limit = ORPHANS_LISTED_PER_SITEMAP) {
+  const bySitemap = {};
+  for (const [name, row] of Object.entries(perSitemap)) {
+    const list = row.orphansList || row.examples || [];
+    if (list.length > 0) bySitemap[name] = list.slice(0, limit).map((url) => canonicalToOriginal.get(url) || url);
+  }
+  return bySitemap;
+}
+
 // ---------------------------------------------------------------------------
 // Main.
 // ---------------------------------------------------------------------------
@@ -993,7 +1008,11 @@ async function main() {
     baselineDelta,
     offenders: _flatOrphans,
     byFeature: _byFeatureForReport,
-    extra: { mode, totalSitemapUrls: report.totalSitemapUrls },
+    extra: {
+      mode,
+      totalSitemapUrls: report.totalSitemapUrls,
+      orphansBySitemap: listOrphansBySitemap(report.perSitemap, canonicalToOriginal),
+    },
   });
 
   // Baseline read + gate-check / rebaseline handling.
@@ -1115,5 +1134,6 @@ export const __test = {
   resolvePathToDistFile,
   compareAgainstBaseline,
   distHasEnoughHtml,
+  listOrphansBySitemap,
   DEFAULT_ORPHAN_TOL,
 };

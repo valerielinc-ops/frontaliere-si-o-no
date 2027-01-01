@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { assertEventDataGitSize, serializeEventRewriteArchive } from './lib/event-data-json.mjs';
+import { writeEventDescriptionRewriteCache } from './lib/event-description-cache-parts.mjs';
 
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync, renameSync, mkdirSync } from 'node:fs';
 import os from 'node:os';
@@ -350,7 +351,8 @@ function normalizeModelResult(result) {
   return byId;
 }
 
-function writeCache(cachePath, cache) {
+function writeCache(cachePath, cache, datasetEvents = null) {
+  if (datasetEvents) return writeEventDescriptionRewriteCache(cachePath, cache, datasetEvents).index;
   const tempPath = `${cachePath}.tmp-${process.pid}`;
   const orderedEntries = Object.fromEntries(Object.entries(cache.entries || {}).sort(([left], [right]) => left.localeCompare(right)));
   const orderedRejections = Object.fromEntries(Object.entries(cache.rejections || {}).sort(([left], [right]) => left.localeCompare(right)));
@@ -496,7 +498,7 @@ function acceptRecord(record, descriptions, cache, acceptedEntries, stats, { fal
   if (record.selectionClass === 'retryable') stats.acceptedRetries += 1;
 }
 
-async function processBatch(batch, cache, options, stats, acceptedEntries, rejectionEntries, breaker) {
+async function processBatch(batch, cache, options, stats, acceptedEntries, rejectionEntries, breaker, datasetEvents) {
   // The first call keeps the throughput benefit of a batch. Every retry is a
   // singleton, so one invalid event can never make accepted neighbours repeat
   // or disappear. A timed-out batch is also split before its first retry.
@@ -625,7 +627,7 @@ async function processBatch(batch, cache, options, stats, acceptedEntries, rejec
       stats.backoffMs += backoffMs;
       await sleep(backoffMs);
     }
-    if (!options.dryRun && stats.accepted) writeCache(options.cache, cache);
+    if (!options.dryRun && stats.accepted) writeCache(options.cache, cache, datasetEvents);
   }
   if (breaker.open && work.length) {
     rejectRecords(stats, work.map((item) => item.record), `${breaker.reason}-circuit-open`);
@@ -808,7 +810,7 @@ async function main() {
   } else {
     modelQueue.push(...selectedQueue);
   }
-  if (!options.dryRun && (stats.acceptedByFallback > 0 || stats.parkedUnchanged > 0)) writeCache(options.cache, cache);
+  if (!options.dryRun && (stats.acceptedByFallback > 0 || stats.parkedUnchanged > 0)) writeCache(options.cache, cache, dataset.events);
   const { batches, inputBudgetSkipped } = buildBatches(modelQueue, options);
   stats.inputBudgetSkipped += inputBudgetSkipped.length;
   if (inputBudgetSkipped.length) rejectRecords(stats, inputBudgetSkipped, 'input-budget', {
@@ -825,7 +827,7 @@ async function main() {
       while (nextBatch < batches.length && !breaker.open) {
         const batch = batches[nextBatch];
         nextBatch += 1;
-        await processBatch(batch, cache, options, stats, acceptedEntries, rejectionEntries, breaker);
+        await processBatch(batch, cache, options, stats, acceptedEntries, rejectionEntries, breaker, dataset.events);
       }
     };
     await Promise.all(Array.from({ length: Math.min(options.parallelBatches, batches.length) }, lane));

@@ -63,6 +63,14 @@ describe('Codex stays the first model, with a deadline the router honours', () =
     expect(calls[0]).toMatchObject({ temperature: 0, maxTokens: 6000 });
   });
 
+  it('the question on the currency of an article is asked as a review, not as writing', async () => {
+    const clk = clock();
+    const { ask, calls } = caller(clk, [{ ms: MIN }]);
+    await ask([], { slug: 'a', purpose: 'freshness' });
+    expect(calls[0]).toMatchObject({ temperature: 0, maxTokens: 6000 });
+    expect(ask.state.calls[0]).toMatchObject({ slug: 'a', purpose: 'freshness' });
+  });
+
   it('a Codex call stuck past its 10 minutes is cut there, and the same call is answered by a reserve inside 5 minutes', async () => {
     const clk = clock();
     const { ask, calls } = caller(clk, [{ ms: 10 * MIN + 1 }, { ms: 40_000, model: 'nvidia/qwen/qwen4-35b-a3b' }]);

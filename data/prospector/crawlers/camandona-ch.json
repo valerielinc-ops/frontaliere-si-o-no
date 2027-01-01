@@ -1,0 +1,27 @@
+{
+  "companyKey": "camandona-ch",
+  "companyName": "Camandona SA",
+  "companyHost": "camandona.ch",
+  "verifiedEmployerDomain": "camandona.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://camandona.ch/entreprise/emplois"
+  ],
+  "detailTemplate": "/recherche-emploi/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 5,
+  "sampleTitles": [
+    "CONDUCTEUR DE TRAVAUX DANS LE DOMAINE DU GÉNIE CIVIL (H/F) 100% Début : de suite ou à convenir Lieu de travail : Crissier",
+    "CONDUCTEUR DE TRAVAUX DANS LE DOMAINE DU GÉNIE CIVIL (H/F) 100% Début : De suite ou à convenir Lieu de travail : Moudon",
+    "MACHINISTE ROULISTE REVÊTEMENT BITUMINEUX Début : de suite ou à convenir Lieu de travail : Crissier & Moudon",
+    "STAGIAIRE CONDUCTEUR DE TRAVAUX DANS LE DOMAINE DU GÉNIE CIVIL (H/F) 100% Début : de suite ou à convenir Lieu de travail : Crissier",
+    "MÉCANICIEN SUR MACHINES DE CHANTIER (H/F) 100 % Début : de suite ou à convenir Lieu de travail : Crissier"
+  ],
+  "canton": "VD",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-31T13:59:30.835Z",
+  "candidateKey": "camandona@crissier"
+}

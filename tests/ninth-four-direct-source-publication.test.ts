@@ -1,5 +1,4 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { fetchAllRiriJobs } from '../scripts/lib/riri-job-parser.mjs';
 import { fetchAllRolexJobs } from '../scripts/lib/rolex-job-parser.mjs';
 import { fetchAllSfsGroupJobs } from '../scripts/lib/sfs-group-job-parser.mjs';
 import { fetchAllSonovaJobs } from '../scripts/lib/sonova-job-parser.mjs';
@@ -32,18 +31,6 @@ for (const provider of providers) {
     });
   });
 }
-it('Riri does not claim source publication from an RSS fixture while the path is robots-disallowed', async () => {
-  const networkFetch = vi.fn(async () => new Response(
-    `<rss><channel><item><title>${title} (Mendrisio, TI, CH, 6850)</title></item></channel></rss>`,
-    { status: 200 },
-  ));
-  vi.stubGlobal('fetch', networkFetch);
-  await expect(fetchAllRiriJobs()).rejects.toMatchObject({
-    fetchOutcome: 'robots_disallowed',
-    specFetchReceipt: expect.objectContaining({ pages: 0, httpStatuses: [] }),
-  });
-  expect(networkFetch).not.toHaveBeenCalled();
-});
 it('SFS rejects same-title foreign URL publication', async () => {
   const provider = providers.find(({ name }) => name === 'SFS');
   if (!provider) throw new Error('SFS direct-source fixture is missing');

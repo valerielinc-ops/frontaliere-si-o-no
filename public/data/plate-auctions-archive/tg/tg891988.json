@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "tg-110111",
+      "sourceKey": "TG",
+      "sourceRecordId": "110111",
+      "canton": "Turgovia",
+      "platePrefix": "TG",
+      "plateNumber": "891988",
+      "normalizedPlate": "TG891988",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 610,
+      "bidCount": 2,
+      "endsAt": "2026-12-30T18:00:00.000Z",
+      "closedAt": "2026-12-30T18:00:00.000Z",
+      "officialAuctionUrl": "https://auktion.tg.ch/de/",
+      "officialDetailUrl": "https://auktion.tg.ch/de/auction/110111",
+      "sourceFetchedAt": "2026-12-29T23:39:27.443Z",
+      "lastVerifiedAt": "2026-12-29T23:39:27.443Z",
+      "firstSeenAt": "2026-12-22T00:41:33.451Z",
+      "lastSeenAt": "2026-12-29T23:39:27.443Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "a47500515df2"
+    }
+  ]
+}

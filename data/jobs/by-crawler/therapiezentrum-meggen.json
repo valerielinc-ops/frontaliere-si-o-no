@@ -1,7 +1,7 @@
 {
   "crawlerKey": "therapiezentrum-meggen",
-  "assembledAt": "2026-12-30T10:49:04.827Z",
-  "runId": "179862127129977021",
+  "assembledAt": "2026-12-31T22:41:07.721Z",
+  "runId": "179875087229979181",
   "jobs": [
     {
       "id": "therapiezentrum-meggen-psychotherapie-stellenausschreibung-erfahren-mit-z-7c520020f93c",
@@ -36,7 +36,7 @@
       "applyUrl": "https://www.tzm.ch/offene-stellen/",
       "source": "Therapiezentrum Meggen Dedicated Parser (Jimdo HTML + PDF)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T10:48:51.224Z",
+      "crawledAt": "2026-12-31T22:40:54.300Z",
       "addressLocality": "Meggen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -119,14 +119,14 @@
       },
       "streetAddress": "Meggen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T10:48:51.224Z",
+      "validThrough": "2027-01-30T22:40:54.300Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "therapiezentrum-meggen-stellenausschreibung-sozialarbeit-ab-februar-2027-3d77e822fb23",
-      "slug": "assistente-sociale-60-80-therapiezentrum-meggen-meggen",
+      "id": "therapiezentrum-meggen-stellenausschreibung-sozialarbeit-ab-februar-2027-280b5e5f924a",
+      "slug": "assistente-sociale-60-80-therapiezentrum-meggen-meggen-61ab7a8cdf",
       "slugByLocale": {
-        "it": "assistente-sociale-60-80-therapiezentrum-meggen-meggen",
+        "it": "assistente-sociale-60-80-therapiezentrum-meggen-meggen-61ab7a8cdf",
         "en": "social-worker-60-80-therapiezentrum-meggen-meggen",
         "de": "sozialarbeiter-in-60-80-therapiezentrum-meggen-meggen",
         "fr": "assistant-e-social-e-60-80-therapiezentrum-meggen-meggen"
@@ -151,11 +151,11 @@
       "needsRetranslation": false,
       "location": "Meggen",
       "canton": "LU",
-      "url": "https://www.tzm.ch/app/download/14818936033/Stellenausschreibung%20Sozialarbeit%20ab%20Februar%202027.pdf?t=1797346315",
+      "url": "https://www.tzm.ch/app/download/14818936033/Stellenausschreibung%20Sozialarbeit%20ab%20Februar%202027.pdf?t=1798643288",
       "applyUrl": "https://www.tzm.ch/offene-stellen/",
       "source": "Therapiezentrum Meggen Dedicated Parser (Jimdo HTML + PDF)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T10:48:51.082Z",
+      "crawledAt": "2026-12-31T22:40:54.158Z",
       "addressLocality": "Meggen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -174,16 +174,23 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "sozialarbeiter-in-60-80-therapiezentrum-meggen-meggen"
+        "sozialarbeiter-in-60-80-therapiezentrum-meggen-meggen",
+        "assistente-sociale-60-80-therapiezentrum-meggen-meggen"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "sozialarbeiter-in-60-80-therapiezentrum-meggen-meggen"
+          "sozialarbeiter-in-60-80-therapiezentrum-meggen-meggen",
+          "assistente-sociale-60-80-therapiezentrum-meggen-meggen"
         ],
         "en": [
+          "assistente-sociale-60-80-therapiezentrum-meggen-meggen",
           "sozialarbeiter-in-60-80-therapiezentrum-meggen-meggen"
         ],
+        "de": [
+          "assistente-sociale-60-80-therapiezentrum-meggen-meggen"
+        ],
         "fr": [
+          "assistente-sociale-60-80-therapiezentrum-meggen-meggen",
           "sozialarbeiter-in-60-80-therapiezentrum-meggen-meggen"
         ]
       },
@@ -203,7 +210,7 @@
       },
       "streetAddress": "Meggen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T10:48:51.082Z",
+      "validThrough": "2027-03-19T22:40:54.158Z",
       "validThroughSource": "last-observed-window"
     }
   ]

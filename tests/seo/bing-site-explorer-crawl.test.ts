@@ -10,6 +10,8 @@ import {
   collectSitemapInventory,
   crawlPartition,
   extractInternalLinks,
+  isArticleDetailPath,
+  isDeclaredArticleTarget,
   isDeclaredCurrencyWidgetTarget,
   isDeclaredEventMigrationBridge,
   folderFor,
@@ -21,6 +23,7 @@ import {
   isDeclaredPlateAuctionTarget,
   isDeclaredPharmacyTarget,
   isDeclaredJobBoardTarget,
+  isDeclaredSearchClusterTarget,
   isDeclaredStandaloneRedirectStub,
   isNewsletterPreferencesPath,
   isEventDetailPath,
@@ -53,6 +56,11 @@ import { PHARMACY_NOINDEX_TARGET_MARKER } from '../../build-plugins/shared/pharm
 import { EVENT_ARCHIVE_NOINDEX_TARGET_MARKER } from '../../build-plugins/shared/eventArchiveNoindexTargetMarker.mjs';
 import { EVENT_DETAIL_NOINDEX_TARGET_MARKER } from '../../build-plugins/shared/eventDetailNoindexTargetMarker.mjs';
 import { PAGINATION_NOINDEX_TARGET_MARKER } from '../../packages/articles/engine/shared/paginationNoindexMarker.mjs';
+import { ARTICLE_NOINDEX_TARGET_MARKER } from '../../packages/articles/engine/shared/articleNoindexTargetMarker.mjs';
+import { SEARCH_CLUSTER_NOINDEX_TARGET_MARKER } from '../../build-plugins/shared/searchClusterNoindexTargetMarker.mjs';
+import { SITE_RENDERED_ARTICLE_SECTIONS } from '../../packages/articles/engine/shared/articleSectionCore.mjs';
+import { HUB_SLUGS, svizzeraArticlesArchiveBasePaths } from '../../build-plugins/seoHubsData';
+import { TOPIC_INDEX_CANONICAL_PATHS } from '../../build-plugins/topicClusterHubsData';
 import { PLATE_AUCTION_NOINDEX_TARGET_MARKER } from '../../build-plugins/shared/plateAuctionNoindexTargetMarker.mjs';
 import { REDIRECT_STUB_MARKER } from '../../build-plugins/shared/redirectStubMarker.mjs';
 import { STANDALONE_REDIRECT_STUB_MARKER } from '../../build-plugins/shared/standaloneRedirectStubMarker.mjs';
@@ -923,6 +931,117 @@ describe('Bing-compatible full-tree crawler', () => {
     });
     expect(nearby.findings.map((item) => item.code)).toContain(BING_FRONTIER_NOINDEX);
     expect(nearby.findings.map((item) => item.code)).not.toContain(BING_FRONTIER_NOINDEX_BRIDGE);
+  });
+
+  describe('declared article and national-search noindex targets', () => {
+    const LOCALE_PREFIX = { it: '', en: '/en', de: '/de', fr: '/fr' } as const;
+    const LOCALES = ['it', 'en', 'de', 'fr'] as const;
+    const page = (marker: string, canonical: string, robots = 'noindex,follow') =>
+      `<title>Pagina</title><meta name="robots" content="${robots}">${marker}<link rel="canonical" href="${canonical}">`;
+    const frontierCodes = (url: string, html: string, scope = 'discovered-frontier') =>
+      classifyDocument({ url, status: 200, scope, html }).findings.map((item) => item.code);
+
+    const articleUrls = SITE_RENDERED_ARTICLE_SECTIONS.flatMap((section) =>
+      LOCALES.map((locale) => `${BASE}${LOCALE_PREFIX[locale]}/${section.indexSlug[locale]}/adv-varese-trieste-basket/`));
+    const searchUrls = [
+      `${BASE}/cerca-lavoro-svizzera/ricerca-bambini-zurich/`,
+      `${BASE}/en/find-jobs-switzerland/search-nurse-basel/`,
+      `${BASE}/de/jobs-in-schweiz/suche-auch-sion/`,
+      `${BASE}/fr/trouver-emploi-suisse/recherche-etes-basel/`,
+    ];
+
+    it('accepts a marked article detail in both sections and every locale', () => {
+      expect(articleUrls).toHaveLength(8);
+      for (const url of articleUrls) {
+        expect(isDeclaredArticleTarget({ url, html: ARTICLE_NOINDEX_TARGET_MARKER }), url).toBe(true);
+        const codes = frontierCodes(url, page(ARTICLE_NOINDEX_TARGET_MARKER, url));
+        expect(codes, url).toContain(BING_FRONTIER_NOINDEX_BRIDGE);
+        expect(codes, url).not.toContain(BING_FRONTIER_NOINDEX);
+      }
+    });
+
+    it('accepts a marked national search page in every locale', () => {
+      for (const url of searchUrls) {
+        expect(isDeclaredSearchClusterTarget({ url, html: SEARCH_CLUSTER_NOINDEX_TARGET_MARKER }), url).toBe(true);
+        const codes = frontierCodes(url, page(SEARCH_CLUSTER_NOINDEX_TARGET_MARKER, url));
+        expect(codes, url).toContain(BING_FRONTIER_NOINDEX_BRIDGE);
+        expect(codes, url).not.toContain(BING_FRONTIER_NOINDEX);
+      }
+    });
+
+    it('keeps the same routes actionable without their own marker', () => {
+      for (const [urls, foreignMarker] of [
+        [articleUrls, SEARCH_CLUSTER_NOINDEX_TARGET_MARKER],
+        [searchUrls, ARTICLE_NOINDEX_TARGET_MARKER],
+      ] as const) {
+        for (const url of urls) {
+          for (const marker of ['', foreignMarker]) {
+            const codes = frontierCodes(url, page(marker, url));
+            expect(codes, url).toContain(BING_FRONTIER_NOINDEX);
+            expect(codes, url).not.toContain(BING_FRONTIER_NOINDEX_BRIDGE);
+          }
+        }
+      }
+    });
+
+    it('keeps a marked article hub, archive, topic index or nested route actionable', () => {
+      const archives = [
+        ...LOCALES.map((locale) => HUB_SLUGS[locale].articlesAll),
+        ...Object.values(svizzeraArticlesArchiveBasePaths()),
+      ];
+      const nearby = [
+        ...archives,
+        ...TOPIC_INDEX_CANONICAL_PATHS,
+        ...SITE_RENDERED_ARTICLE_SECTIONS.flatMap((section) => LOCALES.map((locale) =>
+          `${LOCALE_PREFIX[locale]}/${section.indexSlug[locale]}/`)),
+        '/articoli-frontaliere/adv-varese-trieste-basket/dettagli/',
+        // The section slug belongs to another locale prefix.
+        '/en/articoli-frontaliere/adv-varese-trieste-basket/',
+        '/cross-border-articles/adv-varese-trieste-basket/',
+        '/cerca-lavoro-svizzera/adv-varese-trieste-basket/',
+        '/guida-frontaliere/adv-varese-trieste-basket/',
+      ].map((pathname) => `${BASE}${pathname}`);
+      expect(archives).toHaveLength(8);
+      for (const url of [...nearby, 'https://example.com/articoli-frontaliere/adv-varese-trieste-basket/']) {
+        expect(isArticleDetailPath(url), url).toBe(false);
+        expect(isDeclaredArticleTarget({ url, html: ARTICLE_NOINDEX_TARGET_MARKER }), url).toBe(false);
+      }
+      for (const url of nearby) {
+        expect(frontierCodes(url, page(ARTICLE_NOINDEX_TARGET_MARKER, url)), url).toContain(BING_FRONTIER_NOINDEX);
+      }
+    });
+
+    it('keeps a marked search page outside the national one-segment route actionable', () => {
+      const nearby = [
+        '/cerca-lavoro-svizzera/',
+        '/cerca-lavoro-svizzera/ricerca/',
+        '/cerca-lavoro-svizzera/ricerca-/',
+        '/cerca-lavoro-svizzera/infermiere-ospedale-lugano/',
+        '/cerca-lavoro-svizzera/ricerca-bambini-zurich/dettagli/',
+        // Per-canton copies have their own mirror contract.
+        '/cerca-lavoro-ticino/ricerca-bambini-zurich/',
+        // Search prefix of another locale.
+        '/en/find-jobs-switzerland/ricerca-bambini-zurich/',
+        '/articoli-frontaliere/ricerca-bambini-zurich/',
+      ].map((pathname) => `${BASE}${pathname}`);
+      for (const url of [...nearby, 'https://example.com/cerca-lavoro-svizzera/ricerca-bambini-zurich/']) {
+        expect(isDeclaredSearchClusterTarget({ url, html: SEARCH_CLUSTER_NOINDEX_TARGET_MARKER }), url).toBe(false);
+      }
+      for (const url of nearby) {
+        expect(frontierCodes(url, page(SEARCH_CLUSTER_NOINDEX_TARGET_MARKER, url)), url).toContain(BING_FRONTIER_NOINDEX);
+      }
+    });
+
+    it('never hides nofollow, canonical drift or a sitemap copy', () => {
+      for (const [url, marker] of [
+        [articleUrls[0], ARTICLE_NOINDEX_TARGET_MARKER],
+        [searchUrls[0], SEARCH_CLUSTER_NOINDEX_TARGET_MARKER],
+      ] as const) {
+        expect(frontierCodes(url, page(marker, url, 'noindex,nofollow'))).toContain(BING_FRONTIER_NOINDEX);
+        expect(frontierCodes(url, page(marker, `${BASE}/altra-pagina/`))).toContain(BING_FRONTIER_CANONICAL_DRIFT);
+        expect(frontierCodes(url, page(marker, url), 'sitemap')).toContain('noindex-in-sitemap');
+      }
+    });
   });
 
   it('keeps an undeclared job-detail noindex target actionable', () => {

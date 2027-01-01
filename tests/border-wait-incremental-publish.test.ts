@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { BORDER_WAIT_LOCALES, BORDER_WAIT_ROUTES, buildArchivePath, buildOggiPath, buildRootHubPath } from '../build-plugins/borderWaitData';
 import { generateBorderWaitPages, type BorderWaitCurrent } from '../build-plugins/borderWaitPagesPlugin';
 import { BORDER_READING_MAX_AGE_MS } from '../functions/src/borderWaitQuality.js';
-import { planTrafficPublication, readTrafficManifest, renderTrafficPages, verifyCanonicals } from '../scripts/publish-border-wait-html';
+import { planTrafficPublication, pruneObjectsArgs, readTrafficManifest, renderTrafficPages, verifyCanonicals } from '../scripts/publish-border-wait-html';
 import {
   BORDER_WAIT_EDGE_MANIFEST, borderWaitEdgeObjectPath, createAgentSearchHeadHandler, createArticlesApiBaseHeadHandler,
   serveBorderWaitEdge,
@@ -83,6 +83,14 @@ describe('incremental border-wait HTML', () => {
     expect(() => read('current.json\n', '')).toThrow(SyntaxError);
     expect(() => read('current.json\n', '{"schemaVersion":1')).toThrow(SyntaxError);
     expect(() => read('current.json\n', '{"schemaVersion":2}')).toThrow('Invalid current traffic manifest');
+  });
+
+  it('removes old objects without asking the store for the time of each one, and never an active page', () => {
+    const args = pruneObjectsArgs(':s3:bucket/edge/objects', '/tmp/active.txt');
+    expect(args.slice(0, 2)).toEqual(['delete', ':s3:bucket/edge/objects']);
+    expect(args).toContain('--use-server-modtime');
+    expect(args[args.indexOf('--min-age') + 1]).toBe('48h');
+    expect(args[args.indexOf('--exclude-from') + 1]).toBe('/tmp/active.txt');
   });
 
   it('recognizes the published pages behind the head tags of the Worker and the refused User-Agent', async () => {

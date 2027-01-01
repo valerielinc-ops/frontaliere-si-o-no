@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readFileSync, realpathSync } from 'node:fs';
+import { existsSync, readFileSync, realpathSync } from 'node:fs';
 /**
  * Crawler — Guidle (nationwide Switzerland events aggregator, issue #3125).
  *
@@ -76,11 +76,15 @@ import { readFileSync, realpathSync } from 'node:fs';
  * (`unreachable`: network error, WAF, 5xx, rate limit) stay failures.
  *
  * Automated refreshes prioritize known future events that lack a usable
- * published description or whose sitemap `lastmod` changed, then reserve a
- * bounded legacy discovery slot for catalog codes absent from the source
- * slice. Known-event visits live at data/events/checkpoints/guidle-visti.json;
- * discovery resumes from the legacy data/events/checkpoints/guidle.json
- * cursor. The source slice remains available for explicit `--ids` refreshes.
+ * published description or whose sitemap `lastmod` changed, then the unchanged
+ * ones whose page may hold schedule facts we lack (`needsScheduleRead`). One
+ * visit in five, and every visit once that queue is empty, goes to an event of
+ * the catalog we do not have (`planGuidleDiscoveries`): one page each (four only
+ * to confirm a 404/410), newest `lastmod` first,
+ * published only when the page places it in a Swiss canton. Every visit, an
+ * event that turned out to be abroad included, is remembered with its `lastmod`
+ * in data/events/checkpoints/guidle-visti.json.
+ * The source slice remains available for explicit `--ids` refreshes.
  * A run is bounded by GUIDLE_CRAWL_BUDGET_MS and writes only after sitemap and
  * detail-failure checks pass.
  *
@@ -109,9 +113,12 @@ import { gunzipSync } from 'node:zlib';
 import { JSDOM } from 'jsdom';
 import {
   EVENT_SOURCES,
+  EVENTS_DATASET_PATH,
   EVENTS_SLICE_DIR,
   EVENT_DESCRIPTION_REWRITE_CACHE_PATH,
+  loadEventsDataset,
   eventStableId,
+  loadCantonComuni,
   resolveComuneNationwide,
   mirrorEventImage,
   isEventImageSourceAllowed,
@@ -120,11 +127,15 @@ import {
   hasParsedPrice,
   withEventPriceSource,
 } from './lib/events-utils.mjs';
-import { loadCursor, saveCursor, loadGenericCursor, saveGenericCursor, mergeEventsIntoSlice } from './lib/crawl-checkpoint.mjs';
+import { loadGenericCursor, saveGenericCursor, mergeEventsIntoSlice } from './lib/crawl-checkpoint.mjs';
+import { cantonAtPoint } from './lib/swiss-canton-geo.mjs';
+import { growingEventsBlobBytes, newRowsFittingEventsJson } from './lib/event-data-json.mjs';
 import {
   loadEventDescriptionRewriteCache,
 } from './lib/event-description-policy.mjs';
 import { pickSourceText } from './lib/event-source-text.mjs';
+import { placeSlug } from './lib/event-place-name.mjs';
+import { eventTicketUrl, scheduleDaysOf, sharedEndTime, sourceDayTime } from './lib/event-occurrences.mjs';
 import { isMinimalRewriteDescription } from './lib/event-description-fallback.mjs';
 import { supportedEventBookingUrl } from './lib/event-booking-price.mjs';
 import { DETAIL_FAILURE_RATIO_THRESHOLD, isDetailFailureWithinGrace } from './lib/detail-failure-reuse-policy.mjs';
@@ -190,6 +201,15 @@ const SITEMAP_DELAY_MS = 300; // between sitemap shard fetches
 const DETAIL_DELAY_MS = 400; // between guidle.com origin detail-page fetches
 const RUN_BUDGET_MS = Number(process.env.GUIDLE_CRAWL_BUDGET_MS) || 8 * 60_000; // per-run wall-clock cap
 const KNOWN_REFRESHES_PER_DISCOVERY = 4;
+/**
+ * Rows read before this day came from a parser that ignored the end hour, the
+ * days of a repeated event and the ticket link the page already gave: each is
+ * read once more. A few days after the parser learned them, because a row that
+ * already carries one of the three is not asked again.
+ */
+const SCHEDULE_FACTS_SINCE = '2027-01-05';
+/** A repeated event keeps its next ten days only: past them, its page is read again. */
+const REPEATED_EVENT_REREAD_DAYS = 7;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export function isGuidleStopStatus(status) {
@@ -384,6 +404,16 @@ export function summarizeOccurrences(occurrences) {
   return { startDate, startTime, endDate, recurring: occurrences.length > 1 };
 }
 
+/** The end hour and the days the page lists, for the occurrences of one event between its first and last day. */
+function scheduleFacts(occurrences, range) {
+  const dated = occurrences.map((occurrence) => ({
+    start: sourceDayTime(occurrence.startDate),
+    end: sourceDayTime(occurrence.endDate),
+  }));
+  const endTime = sharedEndTime(dated);
+  return { ...(endTime ? { endTime } : {}), ...scheduleDaysOf(dated, range) };
+}
+
 function cleanText(value) {
   return cleanEventText(value);
 }
@@ -424,14 +454,35 @@ export function extractCategory(doc, locale) {
   return value || undefined;
 }
 
+const CHF_AMOUNT = String.raw`((?:[1-9]\d{0,2}(?:['’]\d{3})+|[1-9]\d{0,3})(?:[.,]\d{2})?)(?:[.,][–—-]{1,2})?`;
+const EXACT_PRICE_RE = new RegExp(
+  String.raw`^(?:(?:Eintritt|Eintrittspreis|Entrata|Ingresso|Entrée|Entry|Admission|Preis|Prezzo|Prix|Price)\s*:?\s*)?`
+    + String.raw`(?:CHF\s*${CHF_AMOUNT}|${CHF_AMOUNT}\s*CHF)$`,
+  'iu',
+);
+
+/**
+ * The amount of a text that is one price and nothing else: one number, CHF
+ * written out, at most a neutral label before it. A second number, "from", an
+ * age group, a discount or any other word leaves the text to the parser.
+ */
+export function exactChfPrice(value) {
+  const match = EXACT_PRICE_RE.exec(cleanText(value));
+  return match ? Number((match[1] || match[2]).replace(/['’]/gu, '').replace(',', '.')) : undefined;
+}
+
 /**
  * Price from the "Preis"/"Prezzo"/… accordion, or undefined when absent. The
  * accordion is organizer-written tariff text, so a parsed value is stamped
- * `priceField: 'price-accordion'`: recorded, never reliable on its own.
+ * `priceField: 'price-accordion'`: recorded, never reliable on its own. A text
+ * that is a single CHF price (`exactChfPrice`) is stamped `price-accordion-exact`.
  */
 export function extractPrice(doc, locale) {
   const acc = findAccordion(doc, PRICE_LABELS[locale]);
   if (!acc) return undefined;
+  // From the markup, where two lines do not run into one number.
+  const amount = exactChfPrice(acc.innerHTML);
+  if (amount) return withEventPriceSource({ amount, currency: 'CHF', isFree: false }, SOURCE.key, 'price-accordion-exact');
   const price = parseEventPriceText(text(acc));
   return hasParsedPrice(price) ? withEventPriceSource(price, SOURCE.key, 'price-accordion') : price;
 }
@@ -515,14 +566,18 @@ function extractGuidleDomEventOccurrence(doc) {
   const nativeDate = guidleNativeDateDeclaration(root);
   const textDateRange = nativeDate ? extractGuidleTextDateRange(text(nativeDate.wrap)) : null;
   if (!semanticDate && !textDateRange) return null;
-  const timeMatch = /(?:^|\D)((?:[01]\d|2[0-3]):[0-5]\d)(?!\d)/.exec(text(root.querySelector('.time-label')));
+  // "08:00 - 12:00", or the start alone.
+  const timeMatch = /(?:^|\D)((?:[01]\d|2[0-3]):[0-5]\d)(?!\d)(?:\s*[-–]\s*((?:[01]\d|2[0-3]):[0-5]\d)(?!\d))?/
+    .exec(text(root.querySelector('.time-label')));
   const addressLocality = text(root.querySelector('header > h3')) || undefined;
   return {
     '@type': 'Event',
     name: text(root.querySelector('[itemprop="summary"]')),
     description: text(root.querySelector('[itemprop="description"]')) || undefined,
     startDate: semanticDate ? `${semanticDate}${timeMatch ? `T${timeMatch[1]}` : ''}` : textDateRange.startDate,
-    endDate: semanticDate ? undefined : textDateRange.endDate,
+    endDate: semanticDate
+      ? (timeMatch?.[2] > timeMatch?.[1] ? `${semanticDate}T${timeMatch[2]}` : undefined)
+      : textDateRange.endDate,
     location: addressLocality ? { address: { addressLocality } } : undefined,
     image: doc.querySelector('meta[property="og:image"]')?.getAttribute('content') || undefined,
   };
@@ -594,18 +649,25 @@ export function mapDetailPageToLocaleData(html, locale, baseUrl) {
   if (!title) return null;
   const description = cleanText(first.description) || undefined;
   const category = extractCategory(doc, locale);
-  const sourceDescription = cleanText(doc.querySelector('[itemprop="description"]')?.textContent) || undefined;
+  const descriptionElement = doc.querySelector('[itemprop="description"]');
+  const sourceDescription = cleanText(descriptionElement?.textContent) || undefined;
   const textPeople = extractEventPeopleFromText(
     [sourceDescription, description].filter(Boolean).join('. '),
     { includePerformer: 'explicit' },
   );
+  // The organizer stands on a line of its own ("Presented by …"): read it from
+  // the text that still has its line breaks.
+  const textOrganizer = extractEventPeopleFromText(
+    [descriptionElement?.innerHTML, String(first.description || '').replace(/\n/gu, '<br>')].filter(Boolean).join('<br>'),
+    { includePerformer: false },
+  ).organizer;
   const titlePeople = extractEventPeopleFromTitle(title, { category });
   const venue = cleanText(first.location?.name) || undefined;
   const address = extractAddress(first.location?.address);
   const addressLocality = cleanText(first.location?.address?.addressLocality) || undefined;
   const imageSourceUrl = occurrences.map((occurrence) => firstEventImageUrl(occurrence.image, SITE_ORIGIN)).find(Boolean);
   const organizer = occurrences.map((occurrence) => normalizeEventPeople(occurrence.organizer, baseUrl || SITE_ORIGIN)).find(Boolean)
-    || normalizeEventPeople(textPeople.organizer, baseUrl || SITE_ORIGIN);
+    || normalizeEventPeople(textOrganizer, baseUrl || SITE_ORIGIN);
   const sourcePerformer = occurrences.map((occurrence) => normalizeEventPeople(occurrence.performer, SITE_ORIGIN)).find(Boolean)
     || normalizeEventPeople(textPeople.performer, SITE_ORIGIN)
     || normalizeEventPeople(titlePeople.performer, SITE_ORIGIN);
@@ -621,6 +683,8 @@ export function mapDetailPageToLocaleData(html, locale, baseUrl) {
     .find(Boolean);
   // A structured price already carries the metadata of the Offer it came from.
   const enrichedPrice = !structuredPrice && price && offerMetadata ? { ...price, ...offerMetadata } : price;
+  const ticketHref = doc.querySelector('#ticketingUrl')?.getAttribute('href');
+  const ticketUrl = eventTicketUrl(ticketHref, baseUrl);
   const { geo, canton } = extractGeoAndCanton(doc);
   const { performer } = withoutFalseEventPerformers(
     { performer: sourcePerformer, venue, address, placeName: addressLocality, canton },
@@ -632,18 +696,33 @@ export function mapDetailPageToLocaleData(html, locale, baseUrl) {
     description,
     longDescription: sourceDescription,
     ...summary,
+    ...scheduleFacts(occurrences, summary),
     venue,
     address,
     addressLocality,
     imageSourceUrl,
     category,
     price: enrichedPrice,
-    bookingUrl: supportedEventBookingUrl(doc.querySelector('#ticketingUrl')?.getAttribute('href')),
+    ...(ticketUrl ? { ticketUrl } : {}),
+    bookingUrl: supportedEventBookingUrl(ticketHref),
     geo,
     canton,
     ...(organizer ? { organizer } : {}),
     ...(performer ? { performer } : {}),
   };
+}
+
+/**
+ * The reliable price among the language versions of a page, else the one of the
+ * primary version. A text that is one price in a language and says something
+ * else in another is not exact any more.
+ */
+function priceAcrossLocales(prices, primaryPrice) {
+  const isExact = (price) => price.priceField === 'price-accordion-exact';
+  const price = prices.find((entry) => hasConfidentPrice(entry) && !isExact(entry)) || prices.find(hasConfidentPrice) || primaryPrice;
+  return price && isExact(price) && prices.some((entry) => !isExact(entry) || entry.amount !== price.amount)
+    ? { ...price, priceField: 'price-accordion' }
+    : price;
 }
 
 /**
@@ -670,6 +749,7 @@ export function mapGuidleEvent(code, localeResults) {
     ? normalizeEventPeople(organizerSource, primary.url || SITE_ORIGIN)
     : undefined;
   const performer = LOCALES.map((locale) => localeResults[locale]?.performer).find(Boolean);
+  const ticketUrl = LOCALES.map((locale) => localeResults[locale]?.ticketUrl).find(Boolean);
 
   const titleByLocale = {};
   const descriptionByLocale = {};
@@ -696,6 +776,10 @@ export function mapGuidleEvent(code, localeResults) {
       startDate: primary.startDate,
       endDate: primary.endDate,
       startTime: primary.startTime,
+      ...(primary.endTime ? { endTime: primary.endTime } : {}),
+      ...(primary.everyDay ? { everyDay: true } : {}),
+      ...(primary.occurrenceDates ? { occurrenceDates: primary.occurrenceDates } : {}),
+      ...(ticketUrl ? { ticketUrl } : {}),
       category: primary.category || 'Event',
       venue: primary.venue,
       comune: undefined,
@@ -703,7 +787,7 @@ export function mapGuidleEvent(code, localeResults) {
       url: primary.url,
       sourceKey: SOURCE.key,
       sourceName: SOURCE.label,
-      price: LOCALES.map((locale) => localeResults[locale]?.price).find(hasConfidentPrice) || primary.price,
+      price: priceAcrossLocales(LOCALES.map((locale) => localeResults[locale]?.price).filter(Boolean), primary.price),
       address: primary.address,
       geo: primary.geo,
       recurring: primary.recurring,
@@ -912,9 +996,21 @@ function localeFromKnownEventUrl(event) {
   return LOCALES.includes(locale) ? locale : null;
 }
 
+/** A row whose page may hold schedule facts we do not have, although the source did not change it. */
+function needsScheduleRead(event, today) {
+  const readOn = String(event.crawledAt || '').slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(readOn)) return false;
+  if (event.everyDay) return false;
+  if (readOn < SCHEDULE_FACTS_SINCE && !event.endTime && !event.occurrenceDates && !event.ticketUrl) return true;
+  const staleOn = new Date(Date.parse(today) - REPEATED_EVENT_REREAD_DAYS * 86_400_000).toISOString().slice(0, 10);
+  return event.recurring === true && readOn <= staleOn && event.occurrenceDates?.at(-1) !== event.endDate;
+}
+
 /**
  * Plan a deterministic, known-event-only refresh. The full archive envelope
  * supplies `generatedAt`, so the future-event test does not read the clock.
+ * Events the source did not change come last, repeated ones first, and only
+ * when their page may hold schedule facts the row lacks.
  */
 export function planGuidleVisits(catalogo, nostri, archivio, visti) {
   const archiveDate = typeof archivio?.generatedAt === 'string'
@@ -931,6 +1027,7 @@ export function planGuidleVisits(catalogo, nostri, archivio, visti) {
   const seen = visti && typeof visti === 'object' && !Array.isArray(visti) ? visti : {};
   const noDescription = [];
   const changed = [];
+  const schedule = [];
   const uniqueCatalog = new Map();
 
   for (const rawEntry of Array.isArray(catalogo) ? catalogo : []) {
@@ -951,7 +1048,12 @@ export function planGuidleVisits(catalogo, nostri, archivio, visti) {
     const locale = LOCALES.includes(entry.locale) ? entry.locale : localeFromKnownEventUrl(existing);
     if (!locale) continue;
     const lastmod = normalizedLastmod(entry.lastmod);
-    if (lastmod && Object.prototype.hasOwnProperty.call(seen, entry.code) && seen[entry.code] === lastmod) continue;
+    if (lastmod && Object.prototype.hasOwnProperty.call(seen, entry.code) && seen[entry.code] === lastmod) {
+      if (needsScheduleRead(existing, archiveDate)) {
+        schedule.push({ ...entry, locale, existing, needsDescription: false, scheduleOnly: true });
+      }
+      continue;
+    }
 
     const archived = archiveById.get(existing.id);
     const needsDescription = !hasTruePublishedDescription(archived);
@@ -963,22 +1065,84 @@ export function planGuidleVisits(catalogo, nostri, archivio, visti) {
     || left.code.localeCompare(right.code);
   noDescription.sort(bySoonestDate);
   changed.sort(bySoonestDate);
-  return [...noDescription, ...changed];
+  schedule.sort((left, right) => Number(right.existing.recurring === true) - Number(left.existing.recurring === true)
+    || bySoonestDate(left, right));
+  return [...noDescription, ...changed, ...schedule];
 }
 
-function findNextGuidleDiscoveryEntry(catalogo, startIndex, knownCodes, attemptedCodes) {
-  const entries = Array.isArray(catalogo) ? catalogo : [];
-  if (entries.length === 0) return null;
-  const normalizedStart = Number.isInteger(startIndex) && startIndex >= 0
-    ? startIndex % entries.length
-    : 0;
-  for (let offset = 0; offset < entries.length; offset += 1) {
-    const index = (normalizedStart + offset) % entries.length;
-    const entry = normalizeGuidleCatalogEntry(entries[index]);
-    if (!entry?.code || !entry.pathSuffix || knownCodes.has(entry.code) || attemptedCodes.has(entry.code)) continue;
-    return { entry, index };
+/** First path segment of the event sections, with the language it is written in. */
+const GUIDLE_EVENT_SECTIONS = Object.freeze({ veranstaltungen: 'de', events: 'en', evenements: 'fr', eventi: 'it' });
+/** Words that place a listing abroad when they stand in its path, before the title. */
+const FOREIGN_PATH_WORDS = new Set([
+  'deutschland', 'germany', 'allemagne', 'germania', 'bayern', 'berlin', 'hamburg', 'muenchen',
+  'oesterreich', 'austria', 'autriche', 'wien', 'salzburg', 'tirol', 'vorarlberg',
+  'italien', 'italia', 'france', 'frankreich', 'liechtenstein', 'ceska',
+]);
+
+/** Path of a listing without its title, which may name any place. */
+function guidlePlaceSegments(pathSuffix) {
+  return String(pathSuffix || '').toLowerCase().split('/').filter(Boolean).slice(0, -1);
+}
+
+/**
+ * Events of the catalog we have never read, or whose `lastmod` changed since we
+ * read them and left them out: newest change first. The catalog also lists more
+ * than 100,000 films, museums, restaurants and youth sports fixtures: only the
+ * event sections enter, and only when their path does not name another country.
+ *
+ * @param {unknown[]} catalogo
+ * @param {Set<string>} knownCodes codes already in the slice or in the archive
+ * @param {Record<string, string|null>} visti
+ */
+export function planGuidleDiscoveries(catalogo, knownCodes, visti) {
+  const seen = visti && typeof visti === 'object' && !Array.isArray(visti) ? visti : {};
+  const queue = new Map();
+  for (const rawEntry of Array.isArray(catalogo) ? catalogo : []) {
+    const entry = normalizeGuidleCatalogEntry(rawEntry);
+    if (!entry?.code || !entry.pathSuffix || knownCodes.has(entry.code) || queue.has(entry.code)) continue;
+    const segments = guidlePlaceSegments(entry.pathSuffix);
+    const sectionLocale = Object.hasOwn(GUIDLE_EVENT_SECTIONS, segments[0] ?? '') ? GUIDLE_EVENT_SECTIONS[segments[0]] : null;
+    if (!sectionLocale) continue;
+    if (segments.some((segment) => segment.split('-').some((word) => FOREIGN_PATH_WORDS.has(word)))) continue;
+    if (Object.hasOwn(seen, entry.code) && seen[entry.code] === entry.lastmod) continue;
+    queue.set(entry.code, { ...entry, locale: LOCALES.includes(entry.locale) ? entry.locale : sectionLocale });
+  }
+  return [...queue.values()].sort((left, right) => sitemapEntryTimestamp(right) - sitemapEntryTimestamp(left)
+    || left.code.localeCompare(right.code));
+}
+
+/** Municipality of `canton` named by the path (`…/musik/wil-sg/<title>`), or null. */
+function comuneFromGuidlePath(pathSuffix, canton) {
+  const bySlug = new Map(loadCantonComuni(canton).map((name) => [placeSlug(name), name]));
+  const cantonSuffix = `-${canton.toLowerCase()}`;
+  for (const segment of guidlePlaceSegments(pathSuffix).slice(1).reverse()) {
+    const hit = bySlug.get(segment)
+      ?? (segment.endsWith(cantonSuffix) ? bySlug.get(segment.slice(0, -cantonSuffix.length)) : undefined);
+    if (hit) return hit;
   }
   return null;
+}
+
+/**
+ * Where a new event takes place, or null when nothing places it in Switzerland.
+ * The canton is the one the page declares, else the one its coordinates fall in:
+ * a municipality name in the text proves nothing (Lindau is a town in Bavaria
+ * and a municipality near Zurich). The municipality must belong to that canton.
+ *
+ * @param {{ event: object, addressLocality?: string, cantonHint?: string }} mapped
+ * @param {string} pathSuffix
+ * @returns {{ canton: string, comune: string|undefined }|null}
+ */
+export function swissPlaceOfNewGuidleEvent(mapped, pathSuffix) {
+  const declared = String(mapped?.cantonHint || '').toUpperCase();
+  const canton = declared && loadCantonComuni(declared).length > 0 ? declared : cantonAtPoint(mapped?.event?.geo);
+  if (!canton) return null;
+  const inText = resolveComuneNationwide(
+    { venue: [mapped.event.venue, mapped.addressLocality].filter(Boolean).join(' '), title: mapped.event.title, region: undefined },
+    canton,
+  );
+  const comune = comuneFromGuidlePath(pathSuffix, canton) || (inText.canton === canton ? inText.comune : null);
+  return { canton, comune: comune || undefined };
 }
 
 function normalizedComparisonValue(value) {
@@ -997,11 +1161,17 @@ function differsWhenPreviouslyKnown(previous, current) {
   return Boolean(before) && before !== after;
 }
 
+/** The page lists the days to come only: its start advances while the event is the same. */
+function onlyElapsedDays(previous, event) {
+  return previous?.recurring === true && previous.endDate === event.endDate
+    && previous.startDate < event.startDate && event.startDate <= event.endDate;
+}
+
 /** A changed date or place needs a four-locale refresh for consistent facts. */
 export function guidleNeedsFullLocaleRead(previous, mapped) {
   const event = mapped?.event || {};
   return [
-    [previous?.startDate, event.startDate],
+    [onlyElapsedDays(previous, event) ? event.startDate : previous?.startDate, event.startDate],
     [previous?.endDate, event.endDate],
     [previous?.startTime, event.startTime],
     [previous?.venue, event.venue],
@@ -1011,7 +1181,7 @@ export function guidleNeedsFullLocaleRead(previous, mapped) {
   ].some(([before, after]) => differsWhenPreviouslyKnown(before, after));
 }
 
-/** Fetch one sitemap locale, escalating to all four only for a changed event. */
+/** Fetch one sitemap locale, escalating to all four only for a changed event or a 404/410. */
 export async function readGuidleKnownEvent(entry, existing, fetchLocale, { deadline = Number.POSITIVE_INFINITY } = {}) {
   const localeResults = {};
   const pageResults = [];
@@ -1066,49 +1236,6 @@ export async function readGuidleKnownEvent(entry, existing, fetchLocale, { deadl
   };
 }
 
-/**
- * Keep the legacy discovery read: new catalog codes are read in all four main
- * locales before they can enter the source slice.
- */
-async function readGuidleDiscoveryEvent(entry, fetchLocale, { deadline = Number.POSITIVE_INFINITY } = {}) {
-  const localeResults = {};
-  const pageResults = [];
-  for (const locale of LOCALES) {
-    if (Date.now() >= deadline) {
-      return {
-        mapped: null,
-        budgetInterrupted: true,
-        localeFetches: pageResults.length,
-        successfulDetailFetches: 0,
-        detailAttempts: 0,
-        detailFailures: 0,
-        pageResults,
-      };
-    }
-    const result = await fetchLocale(entry.pathSuffix, locale);
-    localeResults[locale] = result.data;
-    pageResults.push(result);
-  }
-
-  const mapped = mapGuidleEvent(entry.code, localeResults);
-  const outcome = mapped
-    ? 'mapped'
-    : classifyUnmappedGuidleDetail(
-      pageResults.map((result) => result?.status),
-      pageResults.map((result) => result?.undated === true),
-    );
-  const accounting = guidleDetailFailureAccounting([{ id: eventStableId(SOURCE.key, entry.code), kind: outcome }]);
-  return {
-    mapped,
-    outcome,
-    localeFetches: pageResults.length,
-    successfulDetailFetches: pageResults.filter((result) => result?.status >= 200 && result.status < 300).length,
-    detailAttempts: accounting.detailAttemptCount,
-    detailFailures: accounting.detailFailureIds.length,
-    pageResults,
-  };
-}
-
 /** Preserve stable editorial fields while refreshing source facts and prose. */
 export function mergeKnownGuidleEvent(existing, mapped, crawledAt) {
   const fresh = mapped.event;
@@ -1127,6 +1254,10 @@ export function mergeKnownGuidleEvent(existing, mapped, crawledAt) {
     startDate: fresh.startDate || existing.startDate,
     endDate: fresh.endDate || existing.endDate,
     startTime: fresh.startTime || existing.startTime,
+    endTime: fresh.endTime,
+    everyDay: fresh.everyDay,
+    occurrenceDates: fresh.occurrenceDates,
+    ticketUrl: fresh.ticketUrl,
     category: existing.category || fresh.category,
     venue: fresh.venue || existing.venue,
     canton: resolved.canton || existing.canton || '',
@@ -1152,7 +1283,7 @@ export function guidleRefreshCanPersist(batch) {
     || !Number.isFinite(batch.detailAttempts) || batch.detailAttempts < 0
     || !Number.isFinite(batch.detailFailures) || batch.detailFailures < 0) return false;
   if (batch.detailFailures > 0 && !isDetailFailureWithinGrace(batch.detailFailures, batch.detailAttempts)) return false;
-  return batch.updatedEvents.length > 0 || batch.visitedChanged || batch.discoveryCursorChanged === true;
+  return batch.updatedEvents.length > 0 || batch.visitedChanged;
 }
 
 /** Avoid every disk/private-cache write until sitemap and failure checks pass. */
@@ -1173,7 +1304,7 @@ export async function collectGuidleRefreshBatch({
   crawledAt,
   maxVisits,
   discoverNew = false,
-  discoveryCursor = 0,
+  maxNewEvents = Number.POSITIVE_INFINITY,
   deadline = Number.POSITIVE_INFINITY,
 }) {
   const initialSeen = visti && typeof visti === 'object' && !Array.isArray(visti) ? visti : {};
@@ -1189,10 +1320,11 @@ export async function collectGuidleRefreshBatch({
     noDescriptionRemaining: null,
     knownVisitedCount: 0,
     discoveryVisitedCount: 0,
+    discoveryPlanned: 0,
     discoveredCount: 0,
-    discoveryCursorStartIndex: 0,
-    discoveryCursorNextIndex: 0,
-    discoveryCursorChanged: false,
+    abroadCount: 0,
+    endedCount: 0,
+    unreadableCount: 0,
     visitedCount: 0,
     detailAttempts: 0,
     detailFailures: 0,
@@ -1208,84 +1340,82 @@ export async function collectGuidleRefreshBatch({
   const plan = planGuidleVisits(catalogo, nostri, archivio, initialSeen);
   batch.plannedCount = plan.length;
   batch.noDescriptionPlanned = plan.filter((visit) => visit.needsDescription).length;
-  const catalog = Array.isArray(catalogo) ? catalogo : [];
-  const startCursor = catalog.length > 0 && Number.isInteger(discoveryCursor) && discoveryCursor >= 0
-    ? discoveryCursor % catalog.length
-    : 0;
-  let nextCursor = startCursor;
-  batch.discoveryCursorStartIndex = startCursor;
-  batch.discoveryCursorNextIndex = startCursor;
-  const knownCodes = new Set(eventList(nostri)
+  // Archive ids too: an event already published keeps its title and address.
+  const knownCodes = new Set([...eventList(nostri), ...eventList(archivio)]
     .map((event) => sourceCodeFromEventId(event?.id))
     .filter(Boolean));
-  const attemptedDiscoveryCodes = new Set();
+  const discoveries = discoverNew === true ? planGuidleDiscoveries(catalogo, knownCodes, initialSeen) : [];
+  batch.discoveryPlanned = discoveries.length;
+  const today = String(crawledAt || '').slice(0, 10);
+  let discoveryIndex = 0;
   let knownIndex = 0;
   let knownSinceDiscovery = 0;
-  let discoveryExhausted = discoverNew !== true || catalog.length === 0;
+  const discoveryOpen = () => discoveryIndex < discoveries.length && batch.discoveredCount < maxNewEvents;
   const maxCompleted = Number.isFinite(maxVisits) && maxVisits > 0 ? Math.floor(maxVisits) : Number.POSITIVE_INFINITY;
 
-  while (batch.visitedCount < maxCompleted && (knownIndex < plan.length || !discoveryExhausted)) {
+  while (batch.visitedCount < maxCompleted && (knownIndex < plan.length || discoveryOpen())) {
     if (Date.now() >= deadline) {
       batch.timeBudgetReached = true;
       break;
     }
 
-    if (!discoveryExhausted
-      && (knownIndex >= plan.length || knownSinceDiscovery >= KNOWN_REFRESHES_PER_DISCOVERY)) {
-      const candidate = findNextGuidleDiscoveryEntry(catalog, nextCursor, knownCodes, attemptedDiscoveryCodes);
-      if (!candidate) {
-        discoveryExhausted = true;
-        continue;
-      }
-      const result = await readGuidleDiscoveryEvent(candidate.entry, fetchLocale, { deadline });
+    if (discoveryOpen() && (knownIndex >= plan.length || knownSinceDiscovery >= KNOWN_REFRESHES_PER_DISCOVERY)) {
+      const entry = discoveries[discoveryIndex];
+      discoveryIndex += 1;
+      // One page, or all four languages when the listed one is a 404/410.
+      const result = await readGuidleKnownEvent(entry, null, fetchLocale, { deadline });
       if (result.budgetInterrupted) {
         batch.timeBudgetReached = true;
         break;
       }
-      attemptedDiscoveryCodes.add(candidate.entry.code);
-      nextCursor = (candidate.index + 1) % catalog.length;
-      batch.discoveryCursorNextIndex = nextCursor;
-      batch.discoveryCursorChanged = nextCursor !== startCursor;
       batch.detailAttempts += result.detailAttempts;
       batch.detailFailures += result.detailFailures;
-      if (result.detailFailures > 0) batch.detailFailureIds.push(eventStableId(SOURCE.key, candidate.entry.code));
+      if (result.detailFailures > 0) batch.detailFailureIds.push(eventStableId(SOURCE.key, entry.code));
       batch.successfulDetailFetches += result.successfulDetailFetches;
       if (result.outcome === 'gone') batch.goneCount += 1;
       if (result.outcome === 'undated') batch.undatedCount += 1;
       batch.visitedCount += 1;
       batch.discoveryVisitedCount += 1;
       knownSinceDiscovery = 0;
+      // A page that never answered is asked again on the next run. Every other
+      // answer is final until the source changes the event, a page we could not
+      // read included: it counts as a failure here, but asked again every day
+      // such pages would pile up until they alone passed the failure threshold.
+      if (result.outcome === 'unreachable') continue;
+      // Without a `lastmod` no later change could reopen an unread page.
+      const lastmod = normalizedLastmod(entry.lastmod);
+      if (result.mapped || lastmod) nextSeen[entry.code] = lastmod;
+      if (result.outcome === 'drift') batch.unreadableCount += 1;
+      if (!result.mapped) continue;
 
-      if (result.mapped && result.detailFailures === 0) {
-        const selectedSourceText = pickSourceText({
-          id: result.mapped.event.id,
-          short: {
-            description: result.mapped.event.description,
-            descriptionByLocale: result.mapped.event.descriptionByLocale,
-          },
-          long: result.mapped.longDescription,
-          cache: descriptionRewriteCache,
-          event: result.mapped.event,
-        });
-        const resolved = resolveComuneNationwide(
-          {
-            venue: [result.mapped.event.venue, result.mapped.addressLocality].filter(Boolean).join(' '),
-            title: result.mapped.event.title,
-            region: undefined,
-          },
-          result.mapped.cantonHint,
-        );
-        const discovered = {
-          ...result.mapped.event,
-          description: selectedSourceText.description,
-          descriptionByLocale: selectedSourceText.descriptionByLocale,
-          comune: resolved.comune || undefined,
-          canton: resolved.canton || '',
-          crawledAt,
-        };
-        batch.updatedEvents.push(discovered);
-        batch.discoveredCount += 1;
+      if ((result.mapped.event.endDate || result.mapped.event.startDate) < today) {
+        batch.endedCount += 1;
+        continue;
       }
+      const place = swissPlaceOfNewGuidleEvent(result.mapped, entry.pathSuffix);
+      if (!place) {
+        batch.abroadCount += 1;
+        continue;
+      }
+      const selectedSourceText = pickSourceText({
+        id: result.mapped.event.id,
+        short: {
+          description: result.mapped.event.description,
+          descriptionByLocale: result.mapped.event.descriptionByLocale,
+        },
+        long: result.mapped.longDescription,
+        cache: descriptionRewriteCache,
+        event: result.mapped.event,
+      });
+      batch.updatedEvents.push({
+        ...result.mapped.event,
+        description: selectedSourceText.description,
+        descriptionByLocale: selectedSourceText.descriptionByLocale,
+        comune: place.comune,
+        canton: place.canton,
+        crawledAt,
+      });
+      batch.discoveredCount += 1;
       continue;
     }
 
@@ -1320,8 +1450,19 @@ export async function collectGuidleRefreshBatch({
         event: result.mapped.event,
       });
       const updated = mergeKnownGuidleEvent(visit.existing, result.mapped, crawledAt);
-      updated.description = selectedSourceText.description;
-      updated.descriptionByLocale = selectedSourceText.descriptionByLocale;
+      if (visit.scheduleOnly) {
+        // The source did not change its text. One language read now instead of
+        // the four of the first reading would give it another hash, and the
+        // description already written for the event would be lost: the row keeps
+        // its text fields as they are, with or without a hash.
+        for (const field of ['description', 'descriptionByLocale', 'sourceDescriptionHash']) {
+          if (visit.existing[field] === undefined) delete updated[field];
+          else updated[field] = visit.existing[field];
+        }
+      } else {
+        updated.description = selectedSourceText.description;
+        updated.descriptionByLocale = selectedSourceText.descriptionByLocale;
+      }
       batch.updatedEvents.push(updated);
       if (result.mapped.imageSourceUrl) {
         batch.imageJobs.push({ eventIndex: batch.updatedEvents.length - 1, sourceUrl: result.mapped.imageSourceUrl });
@@ -1332,11 +1473,12 @@ export async function collectGuidleRefreshBatch({
       // a parser failure; keep the historic event and avoid rereading it until
       // its sitemap lastmod changes.
       nextSeen[visit.code] = normalizedLastmod(visit.lastmod);
+      // Read for its schedule alone: the day of this reading is what keeps the
+      // same missing page from being asked again on every run.
+      if (visit.scheduleOnly) batch.updatedEvents.push({ ...visit.existing, crawledAt });
     }
   }
   batch.visitedChanged = JSON.stringify(nextSeen) !== JSON.stringify(initialSeen);
-  batch.discoveryCursorNextIndex = nextCursor;
-  batch.discoveryCursorChanged = nextCursor !== startCursor;
   batch.noDescriptionRemaining = planGuidleVisits(catalogo, nostri, archivio, nextSeen)
     .filter((visit) => visit.needsDescription).length;
   return batch;
@@ -1377,16 +1519,20 @@ async function main() {
   }
 
   const slicePath = path.join(EVENTS_SLICE_DIR, `${SOURCE.key}.json`);
-  const archivePath = path.resolve(EVENTS_SLICE_DIR, '..', '..', 'events.json');
+  const archivePath = EVENTS_DATASET_PATH;
   const checkpointPath = path.join(EVENTS_SLICE_DIR, '..', 'checkpoints', 'guidle-visti.json');
   const currentSlice = readGuidleEventDocument(slicePath, 'source slice');
-  const archive = readGuidleEventDocument(archivePath, 'published archive');
+  // An index with parts or the single file: a missing archive stays fatal here,
+  // because an empty one would send every published event back to the source.
+  if (!existsSync(archivePath)) throw new Error('[guidle] missing published archive');
+  const archive = loadEventsDataset(archivePath, { normalizeStartTimes: false });
   const visited = loadGenericCursor(checkpointPath, {});
   const initialVisited = visited && typeof visited === 'object' && !Array.isArray(visited) ? { ...visited } : {};
   if (ids) {
     for (const code of ids) delete initialVisited[code];
   }
-  const discoveryCursor = !ids && !limit ? loadCursor(SOURCE.key) : 0;
+  const publishedBytes = growingEventsBlobBytes({ datasetPath: archivePath, slicePath });
+  const maxNewEvents = newRowsFittingEventsJson(publishedBytes);
   const descriptionRewriteCache = loadEventDescriptionRewriteCache(EVENT_DESCRIPTION_REWRITE_CACHE_PATH);
   const cachedRewrites = Object.keys(descriptionRewriteCache.entries || {}).length;
   console.log(`[guidle] ${cachedRewrites} rewritten description(s) available to keep`);
@@ -1402,7 +1548,7 @@ async function main() {
     crawledAt,
     maxVisits: limit,
     discoverNew: !ids,
-    discoveryCursor,
+    maxNewEvents,
     deadline,
   });
   console.log(
@@ -1412,6 +1558,14 @@ async function main() {
       `no-description queue: before ${batch.noDescriptionPlanned}, visited ${batch.noDescriptionVisited}, ` +
       `projected residual ${batch.noDescriptionRemaining}`,
   );
+  console.log(
+    `[guidle] new events: ${batch.discoveryPlanned} in queue, read ${batch.discoveryVisitedCount}, added ${batch.discoveredCount} ` +
+      `(${batch.abroadCount} outside Switzerland, ${batch.endedCount} already over, ${batch.goneCount} gone, ` +
+      `${batch.undatedCount} undated, ${batch.unreadableCount} unreadable)`,
+  );
+  if (batch.discoveredCount >= maxNewEvents) {
+    console.warn(`[guidle] the largest events file is ${publishedBytes ?? 'unknown'} bytes: at most ${maxNewEvents} new event(s) this run`);
+  }
   if (batch.timeBudgetReached) {
     console.log(`[guidle] time budget (${RUN_BUDGET_MS}ms) reached; unvisited codes remain queued`);
   }
@@ -1481,9 +1635,6 @@ async function main() {
       );
     }
     if (accepted.visitedChanged) saveGenericCursor(checkpointPath, accepted.visited);
-    if (accepted.discoveryCursorChanged && !ids && !limit) {
-      saveCursor(SOURCE.key, accepted.discoveryCursorNextIndex, crawledAt);
-    }
   });
   if (!persisted) console.error('[guidle] accepted batch changed before persistence; no writes performed');
   else console.log(`[guidle] nostri senza testo: ${batch.noDescriptionRemaining} in coda dopo il checkpoint`);

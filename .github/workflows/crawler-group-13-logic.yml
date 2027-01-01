@@ -1879,111 +1879,6 @@ jobs:
           fi
           launcher_pid=$!
           printf '%s\n' "$launcher_pid" > "$pid_path"
-      - name: Launch riri
-        id: crawler-launch-riri
-        if: always() && steps.crawler_group_setup.outcome == 'success'
-        continue-on-error: true
-        env:
-          SLUG_HISTORY_SUMMARY_FILE: /tmp/slug-history-summary-riri.txt
-          JOBS_CRAWLER_TIMEOUT_MS: ${{ inputs.timeout_ms || '' }}
-          JOBS_CRAWLER_USE_FIRESTORE_CONFIG: "1"
-          JOBS_RIRI_STRICT: ${{ inputs.strict_localization || '1' }}
-          CRAWLER_SLICE_ONLY: "1"
-          SKIP_AI_TRANSLATION: ${{ inputs.skip_ai_translation || '0' }}
-          JOBS_HOUSEKEEPING_SCOPE: riri
-          JOBS_SLICE_FILE: data/jobs/by-crawler/riri.json
-          CODEX_AUTH_BROKER_SOCKET: ${{ steps.setup_claude_haiku_fallback.outputs.codex_auth_broker_socket }}
-        run: |-
-          # shellcheck disable=SC2016,SC1003
-          set -euo pipefail
-          state_dir="$RUNNER_TEMP/crawler-generation/group-13"
-          mkdir -p "$state_dir/slots"
-          script_path="$state_dir/riri.sh"
-          launcher_path="$state_dir/launcher.sh"
-          log_path="$state_dir/riri.log"
-          pid_path="$state_dir/riri.pid"
-          status_path="$state_dir/riri.status"
-          started_path="$state_dir/riri.started"
-          watchdog_path="$state_dir/riri.watchdog"
-          rm -f "$script_path" "$log_path" "$pid_path" "$status_path" "$started_path" "$watchdog_path"
-          rm -f "$state_dir/riri.crawl-exit"
-          printf '%s\n' 'set -uo pipefail
-          set +e
-
-          # ---- riri: run crawler (verbatim from original workflow) ----
-          node scripts/update-riri-jobs.mjs
-          crawler_exit=$?
-          if [ -n "${CRAWLER_MEMBER_CRAWL_EXIT_FILE:-}" ]; then
-            crawl_exit_tmp="${CRAWLER_MEMBER_CRAWL_EXIT_FILE}.tmp.$$"
-            if ! { printf '\''%s\n'\'' "$crawler_exit" > "$crawl_exit_tmp" && mv -f "$crawl_exit_tmp" "${CRAWLER_MEMBER_CRAWL_EXIT_FILE}"; } 2>/dev/null; then
-              rm -f "$crawl_exit_tmp" 2>/dev/null
-              echo "::warning::riri: could not record the crawl exit for the delivery gate; the finalizer will treat this member as unknown"
-            fi
-          fi
-          git_commit_exit=0
-          housekeeping_exit=0
-          report_exit=0
-
-          # ---- riri: Housekeeping — remove expired job listings (scoped) (verbatim, only if crawler succeeded) ----
-          if [ "$crawler_exit" -eq 0 ] && [ "$housekeeping_exit" -eq 0 ]; then
-            (node scripts/cleanup-jobs.mjs)
-            housekeeping_exit=$?
-          fi
-
-          # ---- riri: Commit and push (verbatim, only if crawler succeeded) ----
-          if [ "$crawler_exit" -eq 0 ] && [ "$housekeeping_exit" -eq 0 ]; then
-            CRAWLER_GROUP_DEFER_COMMIT=1 flock /tmp/crawler-group-git.lock -c '\''bash scripts/lib/git-commit-data.sh --slice-only "💼 Auto-update Riri Group jobs (dedicated crawler)" data/jobs-crawler-adapters/'\''
-            git_commit_exit=$?
-          fi
-
-          # ---- riri: Report failure to GitHub Issues (verbatim except github.workflow -> literal per-crawler id, only on crawler OR commit failure) ----
-          if (( (crawler_exit != 0 && crawler_exit != 143) || housekeeping_exit != 0 || (git_commit_exit != 0 && git_commit_exit != 42 && git_commit_exit != 43 && git_commit_exit != 44 && git_commit_exit != 45 && git_commit_exit != 143) )); then
-            node scripts/lib/github-issue-creator.mjs --log-excerpt-file "${CRAWLER_MEMBER_LOG_FILE:-}" --require-persisted \
-              --title "Crawler Failure: Run riri" \
-              --description "## Crawler fallito
-            **Run:** https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
-            **Branch:** ${{ github.ref_name }}
-            **Trigger:** ${{ github.event_name }}" \
-              --priority 2 \
-              --label Bug \
-              --workflow "Run riri"
-            report_exit=$?; [ "$report_exit" -eq 0 ] || echo "::error::alert reporter failed riri"
-          fi
-          if [ "$crawler_exit" -eq 0 ] && [ "$git_commit_exit" -eq 42 ]; then
-            echo "::warning::riri: crawl OK but push lost the ref race after all retries (contention). Cycle lost, self-heals next scheduled run — no issue filed (systemic class)."
-            echo "⚠️ riri: push contention loss (exit 42) — crawl was fine, no issue filed" >> "$GITHUB_STEP_SUMMARY"
-          fi
-          if [ "$crawler_exit" -eq 0 ] && [ "$git_commit_exit" -eq 44 ]; then
-            echo "::warning::riri: global data-pipeline lease is busy (exit 44); this writer staged nothing and will be retried by the next scheduled cycle — no per-crawler issue filed (systemic class)."
-            echo "⚠️ riri: global data-pipeline lease busy (exit 44) — no data staged, no per-crawler issue filed" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
-          fi
-          if [ "$crawler_exit" -eq 0 ] && [ "$git_commit_exit" -eq 43 ]; then
-            echo "::error::riri: crawl OK but the crawler group'\''s shared deferred-commit precondition failed (exit 43). Group-wide fault, identical for every sibling — step stays red, no per-crawler issue filed (systemic class)."
-            echo "❌ riri: shared group precondition failure (exit 43) — crawl was fine, no per-crawler issue filed" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
-            exit 43
-          fi
-          if [ "$crawler_exit" -eq 143 ] || [ "$git_commit_exit" -eq 143 ]; then
-            echo "::warning::riri: runner shutdown interrupted the crawler (exit 143); no per-crawler issue filed (systemic class)."
-            echo "⚠️ riri: runner shutdown (exit 143) — no per-crawler issue filed" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
-            exit 143
-          fi
-
-          (( git_commit_exit == 45 )) && exit 45
-          if (( (crawler_exit != 0 && crawler_exit != 143) || housekeeping_exit != 0 || (git_commit_exit != 0 && git_commit_exit != 42 && git_commit_exit != 44 && git_commit_exit != 143) )) || (( report_exit != 0 )); then
-            exit 1
-          fi
-          exit 0' > "$script_path"
-          export CRAWLER_LAUNCH_DIR="$state_dir" CRAWLER_LAUNCH_SLUG='riri'
-          export CRAWLER_LAUNCH_MINUTES=60 CRAWLER_LAUNCH_PARALLEL=4
-          export CRAWLER_LAUNCH_WATCHDOG_FILE='riri.watchdog'
-          export CRAWLER_LAUNCH_CRAWL_EXIT='riri.crawl-exit'
-          if command -v setsid >/dev/null 2>&1; then
-            env -u RUNNER_TRACKING_ID nohup setsid bash "$launcher_path" > "$log_path" 2>&1 < /dev/null &
-          else
-            env -u RUNNER_TRACKING_ID nohup bash "$launcher_path" > "$log_path" 2>&1 < /dev/null &
-          fi
-          launcher_pid=$!
-          printf '%s\n' "$launcher_pid" > "$pid_path"
       - name: Launch helsana
         id: crawler-launch-helsana
         if: always() && steps.crawler_group_setup.outcome == 'success'
@@ -4080,6 +3975,111 @@ jobs:
           fi
           launcher_pid=$!
           printf '%s\n' "$launcher_pid" > "$pid_path"
+      - name: Launch arizonapool-ch
+        id: crawler-launch-arizonapool-ch
+        if: always() && steps.crawler_group_setup.outcome == 'success'
+        continue-on-error: true
+        env:
+          SLUG_HISTORY_SUMMARY_FILE: /tmp/slug-history-summary-arizonapool-ch.txt
+          JOBS_CRAWLER_TIMEOUT_MS: ${{ inputs.timeout_ms || '' }}
+          JOBS_CRAWLER_USE_FIRESTORE_CONFIG: "1"
+          JOBS_ARIZONAPOOL_CH_STRICT: ${{ inputs.strict_localization || '1' }}
+          CRAWLER_SLICE_ONLY: "1"
+          SKIP_AI_TRANSLATION: ${{ inputs.skip_ai_translation || '0' }}
+          JOBS_HOUSEKEEPING_SCOPE: arizonapool-ch
+          JOBS_SLICE_FILE: data/jobs/by-crawler/arizonapool-ch.json
+          CODEX_AUTH_BROKER_SOCKET: ${{ steps.setup_claude_haiku_fallback.outputs.codex_auth_broker_socket }}
+        run: |-
+          # shellcheck disable=SC2016,SC1003
+          set -euo pipefail
+          state_dir="$RUNNER_TEMP/crawler-generation/group-13"
+          mkdir -p "$state_dir/slots"
+          script_path="$state_dir/arizonapool-ch.sh"
+          launcher_path="$state_dir/launcher.sh"
+          log_path="$state_dir/arizonapool-ch.log"
+          pid_path="$state_dir/arizonapool-ch.pid"
+          status_path="$state_dir/arizonapool-ch.status"
+          started_path="$state_dir/arizonapool-ch.started"
+          watchdog_path="$state_dir/arizonapool-ch.watchdog"
+          rm -f "$script_path" "$log_path" "$pid_path" "$status_path" "$started_path" "$watchdog_path"
+          rm -f "$state_dir/arizonapool-ch.crawl-exit"
+          printf '%s\n' 'set -uo pipefail
+          set +e
+
+          # ---- arizonapool-ch: run crawler (verbatim from original workflow) ----
+          node scripts/update-arizonapool-ch-jobs.mjs
+          crawler_exit=$?
+          if [ -n "${CRAWLER_MEMBER_CRAWL_EXIT_FILE:-}" ]; then
+            crawl_exit_tmp="${CRAWLER_MEMBER_CRAWL_EXIT_FILE}.tmp.$$"
+            if ! { printf '\''%s\n'\'' "$crawler_exit" > "$crawl_exit_tmp" && mv -f "$crawl_exit_tmp" "${CRAWLER_MEMBER_CRAWL_EXIT_FILE}"; } 2>/dev/null; then
+              rm -f "$crawl_exit_tmp" 2>/dev/null
+              echo "::warning::arizonapool-ch: could not record the crawl exit for the delivery gate; the finalizer will treat this member as unknown"
+            fi
+          fi
+          git_commit_exit=0
+          housekeeping_exit=0
+          report_exit=0
+
+          # ---- arizonapool-ch: Housekeeping — remove expired job listings (scoped) (verbatim, only if crawler succeeded) ----
+          if [ "$crawler_exit" -eq 0 ] && [ "$housekeeping_exit" -eq 0 ]; then
+            (node scripts/cleanup-jobs.mjs)
+            housekeeping_exit=$?
+          fi
+
+          # ---- arizonapool-ch: Commit and push (verbatim, only if crawler succeeded) ----
+          if [ "$crawler_exit" -eq 0 ] && [ "$housekeeping_exit" -eq 0 ]; then
+            CRAWLER_GROUP_DEFER_COMMIT=1 flock /tmp/crawler-group-git.lock -c '\''bash scripts/lib/git-commit-data.sh --slice-only "💼 Auto-update Arizona Pool AG jobs (dedicated crawler)" data/jobs-crawler-adapters/'\''
+            git_commit_exit=$?
+          fi
+
+          # ---- arizonapool-ch: Report failure to GitHub Issue (verbatim except github.workflow -> literal per-crawler id, only on crawler OR commit failure) ----
+          if (( (crawler_exit != 0 && crawler_exit != 143) || housekeeping_exit != 0 || (git_commit_exit != 0 && git_commit_exit != 42 && git_commit_exit != 43 && git_commit_exit != 44 && git_commit_exit != 45 && git_commit_exit != 143) )); then
+            node scripts/lib/github-issue-creator.mjs --log-excerpt-file "${CRAWLER_MEMBER_LOG_FILE:-}" --require-persisted \
+              --title "Crawler Failure: Run arizonapool-ch" \
+              --description "## Crawler fallito
+            **Run:** https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+            **Branch:** ${{ github.ref_name }}
+            **Trigger:** ${{ github.event_name }}" \
+              --priority 2 \
+              --label Bug \
+              --workflow "Run arizonapool-ch"
+            report_exit=$?; [ "$report_exit" -eq 0 ] || echo "::error::alert reporter failed arizonapool-ch"
+          fi
+          if [ "$crawler_exit" -eq 0 ] && [ "$git_commit_exit" -eq 42 ]; then
+            echo "::warning::arizonapool-ch: crawl OK but push lost the ref race after all retries (contention). Cycle lost, self-heals next scheduled run — no issue filed (systemic class)."
+            echo "⚠️ arizonapool-ch: push contention loss (exit 42) — crawl was fine, no issue filed" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ "$crawler_exit" -eq 0 ] && [ "$git_commit_exit" -eq 44 ]; then
+            echo "::warning::arizonapool-ch: global data-pipeline lease is busy (exit 44); this writer staged nothing and will be retried by the next scheduled cycle — no per-crawler issue filed (systemic class)."
+            echo "⚠️ arizonapool-ch: global data-pipeline lease busy (exit 44) — no data staged, no per-crawler issue filed" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+          fi
+          if [ "$crawler_exit" -eq 0 ] && [ "$git_commit_exit" -eq 43 ]; then
+            echo "::error::arizonapool-ch: crawl OK but the crawler group'\''s shared deferred-commit precondition failed (exit 43). Group-wide fault, identical for every sibling — step stays red, no per-crawler issue filed (systemic class)."
+            echo "❌ arizonapool-ch: shared group precondition failure (exit 43) — crawl was fine, no per-crawler issue filed" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+            exit 43
+          fi
+          if [ "$crawler_exit" -eq 143 ] || [ "$git_commit_exit" -eq 143 ]; then
+            echo "::warning::arizonapool-ch: runner shutdown interrupted the crawler (exit 143); no per-crawler issue filed (systemic class)."
+            echo "⚠️ arizonapool-ch: runner shutdown (exit 143) — no per-crawler issue filed" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+            exit 143
+          fi
+
+          (( git_commit_exit == 45 )) && exit 45
+          if (( (crawler_exit != 0 && crawler_exit != 143) || housekeeping_exit != 0 || (git_commit_exit != 0 && git_commit_exit != 42 && git_commit_exit != 44 && git_commit_exit != 143) )) || (( report_exit != 0 )); then
+            exit 1
+          fi
+          exit 0' > "$script_path"
+          export CRAWLER_LAUNCH_DIR="$state_dir" CRAWLER_LAUNCH_SLUG='arizonapool-ch'
+          export CRAWLER_LAUNCH_MINUTES=74 CRAWLER_LAUNCH_PARALLEL=4
+          export CRAWLER_LAUNCH_WATCHDOG_FILE='arizonapool-ch.watchdog'
+          export CRAWLER_LAUNCH_CRAWL_EXIT='arizonapool-ch.crawl-exit'
+          if command -v setsid >/dev/null 2>&1; then
+            env -u RUNNER_TRACKING_ID nohup setsid bash "$launcher_path" > "$log_path" 2>&1 < /dev/null &
+          else
+            env -u RUNNER_TRACKING_ID nohup bash "$launcher_path" > "$log_path" 2>&1 < /dev/null &
+          fi
+          launcher_pid=$!
+          printf '%s\n' "$launcher_pid" > "$pid_path"
       - name: Run pwc
         id: crawler-pwc
         if: always()
@@ -4902,61 +4902,6 @@ jobs:
           status="$(cat "$status_file" 2>/dev/null || true)"
           if ! [[ "$status" =~ ^[0-9]+$ ]]; then
             echo "::error::pbl: invalid crawler status: $status"
-            exit 1
-          fi
-          exit "$status"
-      - name: Run riri
-        id: crawler-riri
-        if: always()
-        continue-on-error: true
-        env:
-          CRAWLER_LAUNCH_OUTCOME: ${{ steps['crawler-launch-riri'].outcome }}
-        run: |-
-          set -uo pipefail
-          state_dir="$RUNNER_TEMP/crawler-generation/group-13"
-          status_file="$state_dir/riri.status"
-          pid_file="$state_dir/riri.pid"
-          log_file="$state_dir/riri.log"
-          launch_outcome="${CRAWLER_LAUNCH_OUTCOME:-unknown}"
-          if [ "$launch_outcome" != "success" ]; then
-            echo "::error::riri: launch step outcome is $launch_outcome; detached crawler was not started"
-            exit 1
-          fi
-          if [ ! -s "$status_file" ] && [ ! -s "$pid_file" ]; then
-            echo "::error::riri: launch step succeeded but published neither status nor PID; refusing to wait for the group budget"
-            exit 1
-          fi
-          deadline=$((SECONDS + 340 * 60))
-          while [ ! -s "$status_file" ]; do
-            if [ "$SECONDS" -ge "$deadline" ]; then
-              echo "::error::riri: detached crawler did not publish a status before the 340 minute group budget"
-              exit 1
-            fi
-            if [ -s "$pid_file" ]; then
-              pid="$(cat "$pid_file" 2>/dev/null || true)"
-              if ! [[ "$pid" =~ ^[1-9][0-9]*$ ]]; then
-                echo "::error::riri: invalid detached crawler PID: $pid"
-                exit 1
-              fi
-              if [ -n "$pid" ] && ! kill -0 "$pid" 2>/dev/null; then
-                sleep 1
-                if [ ! -s "$status_file" ]; then
-                  echo "::error::riri: detached crawler exited without publishing its status"
-                  exit 1
-                fi
-              fi
-            fi
-            sleep 2
-          done
-          if [ -f "$log_file" ]; then
-            cat "$log_file"
-          else
-            echo "::error::riri: crawler log is missing"
-            exit 1
-          fi
-          status="$(cat "$status_file" 2>/dev/null || true)"
-          if ! [[ "$status" =~ ^[0-9]+$ ]]; then
-            echo "::error::riri: invalid crawler status: $status"
             exit 1
           fi
           exit "$status"
@@ -6060,6 +6005,61 @@ jobs:
             exit 1
           fi
           exit "$status"
+      - name: Run arizonapool-ch
+        id: crawler-arizonapool-ch
+        if: always()
+        continue-on-error: true
+        env:
+          CRAWLER_LAUNCH_OUTCOME: ${{ steps['crawler-launch-arizonapool-ch'].outcome }}
+        run: |-
+          set -uo pipefail
+          state_dir="$RUNNER_TEMP/crawler-generation/group-13"
+          status_file="$state_dir/arizonapool-ch.status"
+          pid_file="$state_dir/arizonapool-ch.pid"
+          log_file="$state_dir/arizonapool-ch.log"
+          launch_outcome="${CRAWLER_LAUNCH_OUTCOME:-unknown}"
+          if [ "$launch_outcome" != "success" ]; then
+            echo "::error::arizonapool-ch: launch step outcome is $launch_outcome; detached crawler was not started"
+            exit 1
+          fi
+          if [ ! -s "$status_file" ] && [ ! -s "$pid_file" ]; then
+            echo "::error::arizonapool-ch: launch step succeeded but published neither status nor PID; refusing to wait for the group budget"
+            exit 1
+          fi
+          deadline=$((SECONDS + 340 * 60))
+          while [ ! -s "$status_file" ]; do
+            if [ "$SECONDS" -ge "$deadline" ]; then
+              echo "::error::arizonapool-ch: detached crawler did not publish a status before the 340 minute group budget"
+              exit 1
+            fi
+            if [ -s "$pid_file" ]; then
+              pid="$(cat "$pid_file" 2>/dev/null || true)"
+              if ! [[ "$pid" =~ ^[1-9][0-9]*$ ]]; then
+                echo "::error::arizonapool-ch: invalid detached crawler PID: $pid"
+                exit 1
+              fi
+              if [ -n "$pid" ] && ! kill -0 "$pid" 2>/dev/null; then
+                sleep 1
+                if [ ! -s "$status_file" ]; then
+                  echo "::error::arizonapool-ch: detached crawler exited without publishing its status"
+                  exit 1
+                fi
+              fi
+            fi
+            sleep 2
+          done
+          if [ -f "$log_file" ]; then
+            cat "$log_file"
+          else
+            echo "::error::arizonapool-ch: crawler log is missing"
+            exit 1
+          fi
+          status="$(cat "$status_file" 2>/dev/null || true)"
+          if ! [[ "$status" =~ ^[0-9]+$ ]]; then
+            echo "::error::arizonapool-ch: invalid crawler status: $status"
+            exit 1
+          fi
+          exit "$status"
       - name: Aggregate crawler outcomes
         id: crawler_aggregate
         if: always()
@@ -6137,7 +6137,6 @@ jobs:
           aggregate_crawler_member 'careers'
           aggregate_crawler_member 'recruitingapp-2677'
           aggregate_crawler_member 'pbl'
-          aggregate_crawler_member 'riri'
           aggregate_crawler_member 'helsana'
           aggregate_crawler_member 'lombardi' 'lombardi-group'
           aggregate_crawler_member 'kuhn-rikon'
@@ -6158,6 +6157,7 @@ jobs:
           aggregate_crawler_member 'zuercherconsulting-ch'
           aggregate_crawler_member 'pneuhaus-frank'
           aggregate_crawler_member 'vistoria-ch-2'
+          aggregate_crawler_member 'arizonapool-ch'
           printf '%s\n' "**Summary:** $success_count succeeded, $failure_count failed, $missing_count missing, $systemic_count systemic." >> "$summary_file"
           if [ "$failure_count" -gt 0 ] || [ "$missing_count" -gt 0 ] || [ "$systemic_count" -gt 0 ]; then
             wait_outcome=failure
@@ -6228,7 +6228,7 @@ jobs:
           CRAWLER_GENERATION_CALLER_RUN_ID: ${{ github.run_id }}
           CRAWLER_GENERATION_CALLER_RUN_ATTEMPT: ${{ github.run_attempt }}
           CRAWLER_GENERATION_WAIT_OUTCOME: ${{ steps.crawler_aggregate.outputs.wait_outcome || 'failure' }}
-          CRAWLER_GENERATION_EXPECTED_CRAWLERS: '[{"crawlerId":"1a-hunkeler","primarySlice":"data/jobs/by-crawler/1a-hunkeler.json"},{"crawlerId":"abraxas","primarySlice":"data/jobs/by-crawler/abraxas.json"},{"crawlerId":"afry","primarySlice":"data/jobs/by-crawler/afry.json"},{"crawlerId":"alfa-personal-ch","primarySlice":"data/jobs/by-crawler/alfa-personal-ch.json"},{"crawlerId":"answerconsulting","primarySlice":"data/jobs/by-crawler/answerconsulting.json"},{"crawlerId":"banca-sempione","primarySlice":"data/jobs/by-crawler/banca-sempione.json"},{"crawlerId":"bithawk-ch","primarySlice":"data/jobs/by-crawler/bithawk-ch.json"},{"crawlerId":"buehler","primarySlice":"data/jobs/by-crawler/buehler.json"},{"crawlerId":"careers","primarySlice":"data/jobs/by-crawler/careers.json"},{"crawlerId":"cern","primarySlice":"data/jobs/by-crawler/cern.json"},{"crawlerId":"csvp-poschiavo","primarySlice":"data/jobs/by-crawler/csvp-poschiavo.json"},{"crawlerId":"digitam","primarySlice":"data/jobs/by-crawler/digitam.json"},{"crawlerId":"edmond-de-rothschild","primarySlice":"data/jobs/by-crawler/edmond-de-rothschild.json"},{"crawlerId":"fixit-ch","primarySlice":"data/jobs/by-crawler/fixit-ch.json"},{"crawlerId":"groupe-e","primarySlice":"data/jobs/by-crawler/groupe-e.json"},{"crawlerId":"helsana","primarySlice":"data/jobs/by-crawler/helsana.json"},{"crawlerId":"idorsia","primarySlice":"data/jobs/by-crawler/idorsia.json"},{"crawlerId":"kuhn-rikon","primarySlice":"data/jobs/by-crawler/kuhn-rikon.json"},{"crawlerId":"lombardi-group","primarySlice":"data/jobs/by-crawler/lombardi-group.json"},{"crawlerId":"novartis","primarySlice":"data/jobs/by-crawler/novartis.json"},{"crawlerId":"nsn-medical","primarySlice":"data/jobs/by-crawler/nsn-medical.json"},{"crawlerId":"on-running","primarySlice":"data/jobs/by-crawler/on-running.json"},{"crawlerId":"pbl","primarySlice":"data/jobs/by-crawler/pbl.json"},{"crawlerId":"pneuhaus-frank","primarySlice":"data/jobs/by-crawler/pneuhaus-frank.json"},{"crawlerId":"prada","primarySlice":"data/jobs/by-crawler/prada.json"},{"crawlerId":"pwc","primarySlice":"data/jobs/by-crawler/pwc.json"},{"crawlerId":"reboot-monkey","primarySlice":"data/jobs/by-crawler/reboot-monkey.json"},{"crawlerId":"recruitingapp-2677","primarySlice":"data/jobs/by-crawler/recruitingapp-2677.json"},{"crawlerId":"riri","primarySlice":"data/jobs/by-crawler/riri.json"},{"crawlerId":"sophia-genetics","primarySlice":"data/jobs/by-crawler/sophia-genetics.json"},{"crawlerId":"staubli","primarySlice":"data/jobs/by-crawler/staubli.json"},{"crawlerId":"ubp","primarySlice":"data/jobs/by-crawler/ubp.json"},{"crawlerId":"uroviva","primarySlice":"data/jobs/by-crawler/uroviva.json"},{"crawlerId":"vistoria-ch-2","primarySlice":"data/jobs/by-crawler/vistoria-ch-2.json"},{"crawlerId":"zfv-unternehmungen","primarySlice":"data/jobs/by-crawler/zfv-unternehmungen.json"},{"crawlerId":"zuercherconsulting-ch","primarySlice":"data/jobs/by-crawler/zuercherconsulting-ch.json"}]'
+          CRAWLER_GENERATION_EXPECTED_CRAWLERS: '[{"crawlerId":"1a-hunkeler","primarySlice":"data/jobs/by-crawler/1a-hunkeler.json"},{"crawlerId":"abraxas","primarySlice":"data/jobs/by-crawler/abraxas.json"},{"crawlerId":"afry","primarySlice":"data/jobs/by-crawler/afry.json"},{"crawlerId":"alfa-personal-ch","primarySlice":"data/jobs/by-crawler/alfa-personal-ch.json"},{"crawlerId":"answerconsulting","primarySlice":"data/jobs/by-crawler/answerconsulting.json"},{"crawlerId":"arizonapool-ch","primarySlice":"data/jobs/by-crawler/arizonapool-ch.json"},{"crawlerId":"banca-sempione","primarySlice":"data/jobs/by-crawler/banca-sempione.json"},{"crawlerId":"bithawk-ch","primarySlice":"data/jobs/by-crawler/bithawk-ch.json"},{"crawlerId":"buehler","primarySlice":"data/jobs/by-crawler/buehler.json"},{"crawlerId":"careers","primarySlice":"data/jobs/by-crawler/careers.json"},{"crawlerId":"cern","primarySlice":"data/jobs/by-crawler/cern.json"},{"crawlerId":"csvp-poschiavo","primarySlice":"data/jobs/by-crawler/csvp-poschiavo.json"},{"crawlerId":"digitam","primarySlice":"data/jobs/by-crawler/digitam.json"},{"crawlerId":"edmond-de-rothschild","primarySlice":"data/jobs/by-crawler/edmond-de-rothschild.json"},{"crawlerId":"fixit-ch","primarySlice":"data/jobs/by-crawler/fixit-ch.json"},{"crawlerId":"groupe-e","primarySlice":"data/jobs/by-crawler/groupe-e.json"},{"crawlerId":"helsana","primarySlice":"data/jobs/by-crawler/helsana.json"},{"crawlerId":"idorsia","primarySlice":"data/jobs/by-crawler/idorsia.json"},{"crawlerId":"kuhn-rikon","primarySlice":"data/jobs/by-crawler/kuhn-rikon.json"},{"crawlerId":"lombardi-group","primarySlice":"data/jobs/by-crawler/lombardi-group.json"},{"crawlerId":"novartis","primarySlice":"data/jobs/by-crawler/novartis.json"},{"crawlerId":"nsn-medical","primarySlice":"data/jobs/by-crawler/nsn-medical.json"},{"crawlerId":"on-running","primarySlice":"data/jobs/by-crawler/on-running.json"},{"crawlerId":"pbl","primarySlice":"data/jobs/by-crawler/pbl.json"},{"crawlerId":"pneuhaus-frank","primarySlice":"data/jobs/by-crawler/pneuhaus-frank.json"},{"crawlerId":"prada","primarySlice":"data/jobs/by-crawler/prada.json"},{"crawlerId":"pwc","primarySlice":"data/jobs/by-crawler/pwc.json"},{"crawlerId":"reboot-monkey","primarySlice":"data/jobs/by-crawler/reboot-monkey.json"},{"crawlerId":"recruitingapp-2677","primarySlice":"data/jobs/by-crawler/recruitingapp-2677.json"},{"crawlerId":"sophia-genetics","primarySlice":"data/jobs/by-crawler/sophia-genetics.json"},{"crawlerId":"staubli","primarySlice":"data/jobs/by-crawler/staubli.json"},{"crawlerId":"ubp","primarySlice":"data/jobs/by-crawler/ubp.json"},{"crawlerId":"uroviva","primarySlice":"data/jobs/by-crawler/uroviva.json"},{"crawlerId":"vistoria-ch-2","primarySlice":"data/jobs/by-crawler/vistoria-ch-2.json"},{"crawlerId":"zfv-unternehmungen","primarySlice":"data/jobs/by-crawler/zfv-unternehmungen.json"},{"crawlerId":"zuercherconsulting-ch","primarySlice":"data/jobs/by-crawler/zuercherconsulting-ch.json"}]'
           CRAWLER_GENERATION_OUTPUT: ${{ runner.temp }}/crawler-generation/crawler-group-13-terminal.json
           CRAWLER_GENERATION_LEDGER_PATH: data/crawler-generation-ledger.jsonl
         run: node scripts/crawler-group-generation-finalizer.mjs

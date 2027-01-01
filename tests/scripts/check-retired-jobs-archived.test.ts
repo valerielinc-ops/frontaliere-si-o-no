@@ -127,6 +127,61 @@ describe('measureRetiredArchiveCoverage()', () => {
     expect(measure([{ ...unplaced, url: 'https://ats.example/moved' }])).toEqual([]);
   });
 
+  describe('an active row without a canton', () => {
+    const unplaced = job('addetto-magazzino', {
+      id: 'mag-1', url: 'https://ats.example/mag-1', canton: undefined,
+      slugByLocale: { it: 'addetto-magazzino', de: 'lagermitarbeiter' },
+    });
+    const measure = (base: Row[], headActive: Row[], headExpired: Row[] = []) => {
+      const { retiredUnarchived, activeLocaleSlugLost } = measureRetiredArchiveCoverage({
+        baseActive: map({ a: base }), baseExpired: map({}),
+        headActive: map({ a: headActive }), headExpired: map({ a: headExpired }),
+      });
+      return { retired: retiredUnarchived.map(({ slug }) => slug), locales: activeLocaleSlugLost.map(({ locale }) => locale) };
+    };
+
+    it('is not lost when the same row is there at head, active or archived', () => {
+      expect(measure([unplaced], [unplaced])).toEqual({ retired: [], locales: [] });
+      const oneSlug = { ...unplaced, slugByLocale: { it: 'addetto-magazzino' } };
+      expect(measure([oneSlug], [], [oneSlug])).toEqual({ retired: [], locales: [] });
+    });
+
+    it('is lost when it disappears, or when only another posting has its slugs', () => {
+      const lost = { retired: ['addetto-magazzino'], locales: ['de', 'en', 'fr', 'it'] };
+      const sorted = (result: ReturnType<typeof measure>) => ({ ...result, locales: [...new Set(result.locales)].sort() });
+      expect(sorted(measure([unplaced], []))).toEqual(lost);
+      expect(sorted(measure([unplaced], [{ ...unplaced, id: 'mag-2', url: 'https://ats.example/mag-2' }]))).toEqual(lost);
+    });
+
+    it('loses only the language whose slug changed', () => {
+      const renamed = { ...unplaced, slugByLocale: { it: 'addetto-magazzino', de: 'lagerist' } };
+      expect(measure([unplaced], [renamed]).locales).toEqual(['de']);
+    });
+
+    it('reports the lost posting even when another one with the same slugs is still there', () => {
+      const twin = { ...unplaced, id: 'mag-2', url: 'https://ats.example/mag-2' };
+      expect(measure([unplaced, twin], [unplaced])).toMatchObject({ retired: ['addetto-magazzino'] });
+      expect(measure([unplaced, twin], [unplaced]).locales).not.toEqual([]);
+      expect(measure([twin, unplaced], [unplaced]).locales).not.toEqual([]);
+    });
+  });
+
+  it('counts the Ticino-section page the build writes for the previous slugs of a row in another canton', () => {
+    const measure = (head: Row) => measureRetiredArchiveCoverage({
+      baseActive: map({ a: [job('cuoco', { slugByLocale: { it: 'cuoco', de: 'koch' } })] }),
+      baseExpired: map({}), headActive: map({ a: [head] }), headExpired: map({}),
+    }).activeLocaleSlugLost.map(({ locale, slug }) => `${locale}:${slug}`).sort();
+    const moved = { slugByLocale: { it: 'cuoco-chur', de: 'koch-chur' }, canton: 'GR' };
+    expect(measure(job('cuoco-chur', {
+      ...moved, previousSlugs: ['cuoco'], previousSlugsByLocale: { de: ['koch'] },
+    }))).toEqual([]);
+    // The page exists for previous slugs only, and only in their own language.
+    expect(measure(job('cuoco-chur', { ...moved, previousSlugsByLocale: { it: ['cuoco'], de: ['koch'] } })))
+      .toEqual(['de:cuoco', 'en:cuoco', 'fr:cuoco']);
+    expect(measure(job('cuoco', { slugByLocale: { it: 'cuoco', de: 'koch' }, canton: 'GR' })))
+      .toEqual(['de:cuoco', 'de:koch', 'en:cuoco', 'fr:cuoco']);
+  });
+
   it('recognises an archive row by its source identity, or by its content when it declares none', () => {
     const lost = (base: Row, active: Row[], expired: Row[]) => measureRetiredArchiveCoverage({
       baseActive: map({}),

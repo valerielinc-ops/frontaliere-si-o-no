@@ -231,6 +231,13 @@ export function loadNoStructureBaseline(p = BASELINE_PATH) {
  *
  * Both signals require ≥5 jobs to skip naturally-templated tiny crawlers.
  *
+ * Signal 2 has one exemption: the employer lists all those roles on ONE page
+ * with one text (grotto-ca-nostra: six roles, one body), so the identical body
+ * is the source's. Only the source-detail pass can grant it, from the fetched
+ * page (see `confirmsSharedSourcePage`); without that evidence — no
+ * `--check-source-details`, a failed fetch, one sample that disagrees — the
+ * signal fires as before. Signal 1 has no exemption.
+ *
  * @param {Record<string, { total: number, issues: Array<any>, severity?: string, action?: string }>} report
  * @returns {Array<{ key: string, count: number, total: number, ratio: number, kind: string }>} regressions
  */
@@ -254,7 +261,7 @@ export function applyDuplicateDescriptionRatchet(report) {
     }
 
     // Signal 2: chrome scraping (desc-only ≥95%, only when title-aware didn't fire)
-    if (chromeIssue && chromeIssue.total >= 5) {
+    if (chromeIssue && chromeIssue.total >= 5 && !chromeIssue.sharedSourcePage) {
       const chromeRatio = chromeIssue.count / chromeIssue.total;
       if (chromeRatio >= 0.95) {
         entry.severity = 'CRITICAL';
@@ -2194,6 +2201,13 @@ export async function checkSourceDetailsBatch(items, concurrency = 3, {
         ...item,
         ...comparison,
         ...(vacancyPdf ? { vacancyPdf } : {}),
+        ...(item.identicalBodyPage ? {
+          sharedSourcePageConfirmed: confirmsSharedSourcePage(item.identicalBodyPage, {
+            fetchedUrl: fetched.url || item.url,
+            sourceText: detail.description,
+            comparison,
+          }),
+        } : {}),
         ...(sourceScope ? { sourceScope } : {}),
         ...(sharedBy ? { sharedBy } : {}),
         ...(urlAddressesPosting ? {} : { urlAddressesPosting: false }),
@@ -2461,10 +2475,15 @@ export function applySourceDetailResults(report, sourceResults, requested = sour
       unobservedDetails: [], details: [], failureFamilies: {},
       bucketVerification: null,
       unattributable: 0, anchorMissing: 0, anchorMissingDetails: [],
+      identicalBodySamples: 0, sharedSourcePageConfirmed: 0,
     };
     const info = byKey[key];
     const sourceReference = sourceDetailReportReference(result.url);
     info.checked++;
+    if (result.identicalBodyPage) {
+      info.identicalBodySamples++;
+      if (result.sharedSourcePageConfirmed === true) info.sharedSourcePageConfirmed++;
+    }
     if (result.vacancyPdf) {
       const pdfOutcome = result.vacancyPdf.outcome === 'shorter-than-page' ? 'shorterThanPage' : result.vacancyPdf.outcome;
       if (pdfOutcome in sourceDetailSummary.vacancyPdfPages) sourceDetailSummary.vacancyPdfPages[pdfOutcome]++;
@@ -2593,6 +2612,12 @@ export function applySourceDetailResults(report, sourceResults, requested = sour
     if (info.bucketVerification) {
       const bucketIssue = entry.issues.find((issue) => issue.type === 'duplicate-descriptions-desc-only');
       if (bucketIssue) bucketIssue.sourceVerification = info.bucketVerification;
+    }
+    // Two different URLs of the bucket, and every one that was sampled, have to
+    // return that page: one alone could be a page about that posting only.
+    if (info.sharedSourcePageConfirmed >= 2 && info.sharedSourcePageConfirmed === info.identicalBodySamples) {
+      const bucketIssue = entry.issues.find((issue) => issue.type === 'duplicate-descriptions-desc-only');
+      if (bucketIssue) bucketIssue.sharedSourcePage = { samples: info.sharedSourcePageConfirmed };
     }
     // Informational, never an issue: the source is an app with no static
     // page per posting, so these samples could not be checked at all.
@@ -3347,6 +3372,44 @@ export function regularSourceSampleIndices(jobs = [], size = SOURCE_DETAIL_SAMPL
 }
 
 /**
+ * The one document every job of the largest identical-body bucket points into,
+ * with the titles of those jobs, or null when their URLs name different
+ * documents (or a single title). Query and fragment are left out of the
+ * comparison; whether they select a posting is for the fetched page to say.
+ */
+export function identicalBodySourcePage(jobs, fps) {
+  const members = largestDuplicateBucketMembers(fps);
+  if (members.length < 2) return null;
+  const documents = new Set(members.map((index) => bareDocumentUrl(jobs[index]?.url)));
+  const [document] = documents;
+  if (documents.size !== 1 || !document) return null;
+  const titles = [...new Set(members.map((index) => String(jobs[index]?.title || '').trim()))];
+  return titles.length > 1 && titles.every(Boolean) ? { document, titles, members } : null;
+}
+
+/** Share of the words of each text that the other one must also have. */
+const SHARED_SOURCE_PAGE_MIN_WORD_SHARE = 0.9;
+
+/**
+ * Whether a fetched page proves that an identical body under several titles is
+ * the source's own: the page is the document those postings point into, its
+ * vacancy text names every one of their titles, and the published body is that
+ * same text — in both directions, so neither an excerpt of it nor the text
+ * plus the page's navigation passes. A detail page that selects one posting by
+ * its query, an app shell or a menu names no such list of titles.
+ */
+export function confirmsSharedSourcePage(sourcePage, { fetchedUrl = '', sourceText = '', comparison } = {}) {
+  if (!sourcePage || !comparison || comparison.descriptionMismatch) return false;
+  if (comparableDocumentUrl(bareDocumentUrl(fetchedUrl)) !== comparableDocumentUrl(sourcePage.document)) return false;
+  if (Number(comparison.sourceDescriptionLength || 0) < COMPARABLE_SOURCE_DESCRIPTION_MIN_CHARS) return false;
+  const text = plainText(sourceText).toLowerCase();
+  if (!sourcePage.titles.every((title) => text.includes(plainText(title).toLowerCase()))) return false;
+  const { publishedWordCount = 0, sourceWordCount = 0, overlapWordCount = 0 } = comparison.replayObservation?.description || {};
+  return Math.min(publishedWordCount, sourceWordCount) > 0
+    && overlapWordCount / Math.max(publishedWordCount, sourceWordCount) >= SHARED_SOURCE_PAGE_MIN_WORD_SHARE;
+}
+
+/**
  * Every source-detail request of one crawler: the regular sample plus, when
  * a body repeats, one member of the largest identical-body bucket. Each URL
  * is requested at most once (see regularSourceSampleIndices), and a posting
@@ -3370,11 +3433,21 @@ export function sourceDetailSamplesForCrawler(crawlerKey, jobs = []) {
     return { sharedDocumentCandidate: 'query', siblingTitles };
   };
   const regularIndices = regularSourceSampleIndices(jobs);
+  const fingerprints = fingerprintsForCrawler(jobs, 'desc-only');
+  const sourcePage = identicalBodySourcePage(jobs, fingerprints);
   const samples = regularIndices.map((index) => {
     const job = jobs[index];
-    return { crawlerKey, job, url: job.url, ...sharedDocumentMark(job) };
+    return {
+      crawlerKey,
+      job,
+      url: job.url,
+      ...sharedDocumentMark(job),
+      ...(sourcePage?.members.includes(index)
+        ? { identicalBodyPage: { document: sourcePage.document, titles: sourcePage.titles } }
+        : {}),
+    };
   });
-  const bucketSample = duplicateBucketSourceSample(jobs, fingerprintsForCrawler(jobs, 'desc-only'), regularIndices);
+  const bucketSample = duplicateBucketSourceSample(jobs, fingerprints, regularIndices);
   if (bucketSample) {
     const job = jobs[bucketSample.index];
     samples.push({
@@ -3675,6 +3748,11 @@ async function main() {
       const label = r.kind === 'duplicate-listings' ? 'duplicate-listings' : 'chrome-scraping';
       console.log(`   ${r.key}: ${r.count}/${r.total} (${(r.ratio * 100).toFixed(0)}%) — ${label}`);
     }
+  }
+
+  for (const [key, entry] of Object.entries(report)) {
+    const issue = entry.issues.find((i) => i.type === 'duplicate-descriptions-desc-only' && i.sharedSourcePage);
+    if (issue) console.log(`\nℹ️  ${key}: ${issue.count}/${issue.total} jobs share one body because the source lists those roles on one page with one text (${issue.sharedSourcePage.samples} samples confirmed)`);
   }
 
   // ── Rebaseline mode: write baseline and exit ──

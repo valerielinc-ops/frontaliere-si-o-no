@@ -2,9 +2,9 @@
   "schema": 1,
   "rows": [
     {
-      "id": "be-231211",
+      "id": "be-232113",
       "sourceKey": "BE",
-      "sourceRecordId": "231211",
+      "sourceRecordId": "232113",
       "canton": "Berna",
       "platePrefix": "BE",
       "plateNumber": "301111",
@@ -13,17 +13,17 @@
       "vehicleType": "car",
       "auctionStatus": "closed",
       "currentBidChf": 490,
-      "bidCount": 0,
-      "endsAt": "2026-10-21T19:00:00.000Z",
-      "closedAt": "2026-10-21T19:00:00.000Z",
-      "officialAuctionUrl": "https://www.auktion-be.ch/de/",
-      "officialDetailUrl": "https://www.auktion-be.ch/de/auction/231211",
-      "sourceFetchedAt": "2026-10-21T11:47:49.154Z",
-      "lastVerifiedAt": "2026-10-21T11:47:49.154Z",
-      "firstSeenAt": "2026-10-15T11:34:07.635Z",
-      "lastSeenAt": "2026-10-21T11:47:49.154Z",
+      "bidCount": 1,
+      "endsAt": "2026-12-30T20:00:00.000Z",
+      "closedAt": "2026-12-30T20:00:00.000Z",
+      "officialAuctionUrl": "https://auktion-be.ch/de/",
+      "officialDetailUrl": "https://auktion-be.ch/de/auction/232113",
+      "sourceFetchedAt": "2026-12-30T14:20:23.834Z",
+      "lastVerifiedAt": "2026-12-30T14:20:23.834Z",
+      "firstSeenAt": "2026-12-24T06:08:15.614Z",
+      "lastSeenAt": "2026-12-30T14:20:23.834Z",
       "dataConfidence": "partial",
-      "rawSnapshotHash": "63517d823a6b"
+      "rawSnapshotHash": "c651fd2600cb"
     }
   ]
 }

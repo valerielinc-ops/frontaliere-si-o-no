@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "tg-110128",
+      "sourceKey": "TG",
+      "sourceRecordId": "110128",
+      "canton": "Turgovia",
+      "platePrefix": "TG",
+      "plateNumber": "280693",
+      "normalizedPlate": "TG280693",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 600,
+      "bidCount": 1,
+      "endsAt": "2026-12-30T18:00:00.000Z",
+      "closedAt": "2026-12-30T18:00:00.000Z",
+      "officialAuctionUrl": "https://auktion.tg.ch/de/",
+      "officialDetailUrl": "https://auktion.tg.ch/de/auction/110128",
+      "sourceFetchedAt": "2026-12-30T14:23:17.488Z",
+      "lastVerifiedAt": "2026-12-30T14:23:17.488Z",
+      "firstSeenAt": "2026-12-23T19:18:47.512Z",
+      "lastSeenAt": "2026-12-30T14:23:17.488Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "20228fe795b5"
+    }
+  ]
+}

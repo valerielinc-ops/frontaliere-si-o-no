@@ -1,7 +1,5 @@
 #!/usr/bin/env node
-import { assertEventDataGitSize, serializeEventRewriteArchive } from './lib/event-data-json.mjs';
-
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import {
   EVENT_DESCRIPTION_CACHE_SCHEMA_VERSION,
@@ -16,6 +14,7 @@ import {
   summarizeRewriteQueue,
 } from './lib/event-description-throughput.mjs';
 import { loadEventsDataset } from './lib/events-utils.mjs';
+import { writeEventDescriptionRewriteCache } from './lib/event-description-cache-parts.mjs';
 
 function argument(name, fallback = '') {
   const index = process.argv.indexOf(name);
@@ -201,17 +200,15 @@ const output = {
   entries: merged.entries,
   rejections: merged.rejections,
 };
-const json = serializeEventRewriteArchive(output);
-assertEventDataGitSize(json, 'events-description-rewrites.json');
-mkdirSync(path.dirname(outputPath), { recursive: true });
-writeFileSync(outputPath, json, { mode: 0o600 });
+const dataset = loadEventsDataset(datasetPath);
+const cacheWrite = writeEventDescriptionRewriteCache(outputPath, output, dataset.events);
 
 const plan = planPath ? readJson(planPath, {}) : {};
 const recentStatsFiles = recentStatsDir ? findFiles(recentStatsDir, 'event-description-rewrite-stats.json') : [];
 const stats = mergeStats(shardStatsFiles, plan, output, datasetPath, recentStatsFiles);
 stats.cacheMerge = merged.mergeStats;
 stats.shardArtifacts = shardCacheFiles.length;
-stats.cacheChanged = JSON.stringify(stableValue({
+stats.cacheChanged = cacheWrite.changed || JSON.stringify(stableValue({
   entries: baseCache.entries || {},
   rejections: baseCache.rejections || {},
 })) !== JSON.stringify(stableValue({

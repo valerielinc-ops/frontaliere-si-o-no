@@ -936,19 +936,17 @@ function careClusterLabel(key: JobCareClusterKey, cantonCode: string, locale: Jo
  clinics: { it: `Cliniche ${italianCantonPrep(cd)}`, en: `Clinics in ${cd}`, de: `Kliniken ${germanCantonPrep(cd)}`, fr: `Cliniques ${frenchCantonPrep(cd)}` },
  careHomes: { it: `Case anziani ${italianCantonPrep(cd)}`, en: `Care homes in ${cd}`, de: `Altersheime ${germanCantonPrep(cd)}`, fr: `Maisons de retraite ${frenchCantonPrep(cd)}` },
  oss: { it: `OSS ${italianCantonPrep(cd)}`, en: `Healthcare assistants in ${cd}`, de: `Pflegeassistenz ${germanCantonPrep(cd)}`, fr: `OSS ${frenchCantonPrep(cd)}` },
- educators: { it: `Educatori ${italianCantonPrep(cd)}`, en: `Educators in ${cd}`, de: `Padagogen ${germanCantonPrep(cd)}`, fr: `Éducateurs ${frenchCantonPrep(cd)}` },
+ educators: { it: `Educatori ${italianCantonPrep(cd)}`, en: `Educators in ${cd}`, de: `Pädagogen ${germanCantonPrep(cd)}`, fr: `Éducateurs ${frenchCantonPrep(cd)}` },
  };
  return base[key][locale];
 }
 
 const CARE_CLUSTER_DEFS: Record<JobCareClusterKey, {
  slug: Record<JobLandingLocale, string>;
- label: Record<JobLandingLocale, string>;
  matcher: (job: JobLike) => boolean;
 }> = {
  clinics: {
  slug: { it: careClusterSlug('clinics', 'TI', 'it'), en: careClusterSlug('clinics', 'TI', 'en'), de: careClusterSlug('clinics', 'TI', 'de'), fr: careClusterSlug('clinics', 'TI', 'fr') },
- label: { it: careClusterLabel('clinics', 'TI', 'it'), en: careClusterLabel('clinics', 'TI', 'en'), de: careClusterLabel('clinics', 'TI', 'de'), fr: careClusterLabel('clinics', 'TI', 'fr') },
  matcher: (job) => {
  const titleText = normalizeSpace(`${job.title || ''}`);
  const contextText = normalizeSpace(`${job.title || ''} ${job.description || ''}`);
@@ -957,7 +955,6 @@ const CARE_CLUSTER_DEFS: Record<JobCareClusterKey, {
  },
  careHomes: {
  slug: { it: careClusterSlug('careHomes', 'TI', 'it'), en: careClusterSlug('careHomes', 'TI', 'en'), de: careClusterSlug('careHomes', 'TI', 'de'), fr: careClusterSlug('careHomes', 'TI', 'fr') },
- label: { it: careClusterLabel('careHomes', 'TI', 'it'), en: careClusterLabel('careHomes', 'TI', 'en'), de: careClusterLabel('careHomes', 'TI', 'de'), fr: careClusterLabel('careHomes', 'TI', 'fr') },
  matcher: (job) => {
  const titleText = normalizeSpace(`${job.title || ''}`);
  const contextText = normalizeSpace(`${job.title || ''} ${job.description || ''}`);
@@ -966,7 +963,6 @@ const CARE_CLUSTER_DEFS: Record<JobCareClusterKey, {
  },
  oss: {
  slug: { it: careClusterSlug('oss', 'TI', 'it'), en: careClusterSlug('oss', 'TI', 'en'), de: careClusterSlug('oss', 'TI', 'de'), fr: careClusterSlug('oss', 'TI', 'fr') },
- label: { it: careClusterLabel('oss', 'TI', 'it'), en: careClusterLabel('oss', 'TI', 'en'), de: careClusterLabel('oss', 'TI', 'de'), fr: careClusterLabel('oss', 'TI', 'fr') },
  matcher: (job) => {
  const titleText = normalizeSpace(`${job.title || ''}`);
  // Role evidence belongs in the title. Keep the short "OSS" token out of
@@ -979,7 +975,6 @@ const CARE_CLUSTER_DEFS: Record<JobCareClusterKey, {
  },
  educators: {
  slug: { it: careClusterSlug('educators', 'TI', 'it'), en: careClusterSlug('educators', 'TI', 'en'), de: careClusterSlug('educators', 'TI', 'de'), fr: careClusterSlug('educators', 'TI', 'fr') },
- label: { it: careClusterLabel('educators', 'TI', 'it'), en: careClusterLabel('educators', 'TI', 'en'), de: careClusterLabel('educators', 'TI', 'de'), fr: careClusterLabel('educators', 'TI', 'fr') },
  matcher: (job) => /\b(educator|educatrice|educatore|educatori|pedagog|socioeduc|social care worker|leisure management)\b/i.test(normalizeSpace(`${job.title || ''}`)),
  },
 };
@@ -1416,11 +1411,6 @@ function openGazetteCompetitions(jobs: readonly JobLike[], now: Date): JobLike[]
   const sourceRead = sourcesRead.has(officialGazetteSourceKey(job));
   return !sourceRead || !job.crawledAt || seenRecently(job);
  });
-}
-
-function buildSearchHref(baseUrl: string, localePrefix: string, sectionSlug: string, locale: JobLandingLocale, term: string): string {
- const searchSlug = `${SEARCH_ROUTE_PREFIX[locale]}-${slugifyTerm(term) || 'ticino'}`;
- return ensureTrailingSlash(`${baseUrl}${`${localePrefix}/${sectionSlug}/${searchSlug}`.replace(/\/+/g, '/')}`);
 }
 
 function buildJobHref(
@@ -1978,33 +1968,20 @@ function buildCareVariantLinks(options: {
  localePrefix: string;
  sectionSlug: string;
  partition?: CareClusterPartition;
- // Optional canton scope. When provided, sibling-variant counts are
- // restricted to jobs in that canton so badges on /cerca-lavoro-{canton}/
- // pages reflect that canton's supply, not Switzerland-wide totals.
- canton?: string;
+ // Canton of the page: it scopes the slug, the label and the count, so
+ // /cerca-lavoro-{canton}/ pages link and count their own supply.
+ canton: string;
 }): CareVariantLink[] {
- const partition = options.partition;
- const nursingRaw: readonly JobLike[] = partition
- ? partition.nursing
- : options.jobs.filter((job) => isNursingHubJob(job));
- const nursing = options.canton
- ? nursingRaw.filter((job) => isCantonScoped(job, options.canton as string))
- : nursingRaw;
+ const { canton, locale } = options;
  return (Object.keys(CARE_CLUSTER_DEFS) as JobCareClusterKey[])
- .map((key) => {
- const def = getCareClusterDef(key);
- const count = options.canton
- ? nursing.filter((job) => def.matcher(job)).length
- : partition
-   ? partition.byCluster[key].length
-   : nursing.filter((job) => def.matcher(job)).length;
- return {
+ .map((key) => ({
  key,
- label: def.label[options.locale],
- href: ensureTrailingSlash(`${options.baseUrl}${`${options.localePrefix}/${options.sectionSlug}/${def.slug[options.locale]}`.replace(/\/+/g, '/')}`),
- count,
- };
- })
+ label: careClusterLabel(key, canton, locale),
+ href: ensureTrailingSlash(`${options.baseUrl}${`${options.localePrefix}/${options.sectionSlug}/${careClusterSlug(key, canton, locale)}`.replace(/\/+/g, '/')}`),
+ // Same count the build uses to decide between the page and its noindex
+ // bridge, so the filter below never leaves a link to a bridge.
+ count: countJobCareVariantMatches(options.jobs, key, canton, options.partition),
+ }))
  .filter((item) => item.count > 0)
  .sort((a, b) => b.count - a.count);
 }
@@ -2216,13 +2193,10 @@ export function buildJobTodayLandingModel(options: {
  const recent3d = cantonJobs.filter((job) => isInLast3Days(getJobFreshnessDate(job, now), now));
  const partTime = cantonJobs.filter((job) => isPartTime(job));
  const citySourceJobs = cantonJobs;
- // Two URL schemes coexist:
- //  - TI legacy: `/cerca-lavoro-ticino/ricerca-{city}/` (5 hub cities, indexed)
- //  - Cathedral: `/cerca-lavoro-{canton}/{city}/` (every canton-known municipality)
- // For TI hubs we keep the legacy `ricerca-*` URL to preserve link equity.
- // For everything else we emit the cathedral path, gated on `getCantonCities`
- // so we never link to a city the cathedral plugin did not actually generate.
- const TICINO_RICERCA_HUBS = new Set(['lugano', 'bellinzona', 'mendrisio', 'locarno', 'chiasso']);
+ // Link the canonical `/cerca-lavoro-{canton}/{city}/` page, gated on
+ // `getCantonCities` so we never link to a city the build did not generate.
+ // The older `/cerca-lavoro-ticino/ricerca-{city}/` pages stay live, but their
+ // canonical is this URL.
  const cantonKnownCitySlugs = new Set(getCantonCities(cantonCode).map(normalizeCitySlug));
  const cityLeaders = Array.from(
  citySourceJobs.reduce<Map<string, number>>((map, job) => {
@@ -2232,16 +2206,10 @@ export function buildJobTodayLandingModel(options: {
  return map;
  }, new Map<string, number>()),
  ) .map(([name, count]) => {
- const slug = slugifyTerm(name) || '';
- let href = '';
- if (cantonCode === 'TI' && TICINO_RICERCA_HUBS.has(slug)) {
- href = buildSearchHref(baseUrl, options.localePrefix, options.sectionSlug, locale, name);
- } else {
  const citySlug = normalizeCitySlug(name);
- if (citySlug && cantonKnownCitySlugs.has(citySlug)) {
- href = ensureTrailingSlash(`${baseUrl}${`${options.localePrefix}/${options.sectionSlug}/${citySlug}`.replace(/\/+/g, '/')}`);
- }
- }
+ const href = citySlug && cantonKnownCitySlugs.has(citySlug)
+ ? ensureTrailingSlash(`${baseUrl}${`${options.localePrefix}/${options.sectionSlug}/${citySlug}`.replace(/\/+/g, '/')}`)
+ : '';
  return { name, count, href };
  })
  .sort((a, b) => (b.count - a.count) || a.name.localeCompare(b.name, 'it', { sensitivity: 'base' }))

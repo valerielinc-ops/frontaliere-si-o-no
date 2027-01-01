@@ -8,6 +8,7 @@ import {
   applyDescriptionRewrite,
   isValidSourceDescriptionHash,
   sourceDescriptionHash,
+  loadEventDescriptionRewriteCache,
 } from './lib/event-description-policy.mjs';
 import {
   EVENT_DESCRIPTION_BACKLOG_OBJECT,
@@ -143,8 +144,9 @@ function readBacklogRecords(content) {
 
 function readRewriteCache(cachePath) {
   try {
-    const parsed = JSON.parse(fs.readFileSync(cachePath, 'utf8'));
-    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : null;
+    // Expands the archived years too. An unreadable part means the cache cannot
+    // prove anything was rewritten, so every baseline record stays.
+    return fs.existsSync(cachePath) ? loadEventDescriptionRewriteCache(cachePath) : null;
   } catch {
     return null;
   }

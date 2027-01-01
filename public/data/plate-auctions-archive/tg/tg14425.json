@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "tg-110109",
+      "sourceKey": "TG",
+      "sourceRecordId": "110109",
+      "canton": "Turgovia",
+      "platePrefix": "TG",
+      "plateNumber": "14425",
+      "normalizedPlate": "TG14425",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 700,
+      "bidCount": 11,
+      "endsAt": "2026-12-30T18:00:00.000Z",
+      "closedAt": "2026-12-30T18:00:00.000Z",
+      "officialAuctionUrl": "https://auktion.tg.ch/de/",
+      "officialDetailUrl": "https://auktion.tg.ch/de/auction/110109",
+      "sourceFetchedAt": "2026-12-30T14:23:17.488Z",
+      "lastVerifiedAt": "2026-12-30T14:23:17.488Z",
+      "firstSeenAt": "2026-12-18T12:49:00.741Z",
+      "lastSeenAt": "2026-12-30T14:23:17.488Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "beb2ca368cd7"
+    }
+  ]
+}

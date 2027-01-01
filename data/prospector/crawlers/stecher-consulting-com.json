@@ -1,0 +1,27 @@
+{
+  "companyKey": "stecher-consulting-com",
+  "companyName": "Stecher Consulting",
+  "companyHost": "stecher-consulting.com",
+  "verifiedEmployerDomain": "stecher-consulting.com",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.stecher-consulting.com/jobs"
+  ],
+  "detailTemplate": "/jobs/*/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 9,
+  "sampleTitles": [
+    "Operationstechnische*r Assistent*in - Fachperson OT HF - OTA -TOA / Jobs Weitere Informationen",
+    "Operationstechnische*r Assistent*in - Fachperson OT HF - OTA -TOA / Jobs Weitere Informationen",
+    "Geriatrie / Palliativpflege, Hospizpflege / Pflegeheim Jobs Weitere Informationen",
+    "Geriatrie / Palliativpflege, Hospizpflege / Pflegeheim Jobs Weitere Informationen",
+    "Geriatrie / Palliativpflege, Hospizpflege / Pflegeheim Jobs Weitere Informationen"
+  ],
+  "canton": "SZ",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-31T14:01:04.645Z",
+  "candidateKey": "stecher-consulting"
+}

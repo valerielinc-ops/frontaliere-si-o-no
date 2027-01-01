@@ -136,6 +136,7 @@ import { faqHubPlugin } from './build-plugins/faqHubPlugin';
 import { socialHubPlugin } from './build-plugins/socialHubPlugin';
 import { publisherAdPagesPlugin } from './build-plugins/publisherAdPagesPlugin';
 import { publisherAdLinksPlugin } from './build-plugins/publisherAdLinksPlugin';
+import { standalonePageLinksPlugin } from './build-plugins/standalonePageLinksPlugin';
 import { employerProfilePagesPlugin } from './build-plugins/employerProfilePagesPlugin';
 import { employerProfileJobLinksPlugin } from './build-plugins/employerProfileJobLinksPlugin';
 import { employerProfilePagesLinksPlugin } from './build-plugins/employerProfilePagesLinksPlugin';
@@ -578,6 +579,10 @@ export default defineConfig(({ mode, command }) => {
  // signals from publisherAdPagesPlugin (emitted ads) + staticPagesPlugin
  // (sitemap-page HTML). Idempotent via `data-publisher-ads-links`.
  publisherAdLinksPlugin(__dirname),
+ // Pages alone in their path segment (topic pages, quizzes, employer pages) —
+ // link them from each locale HTML site map, the only page that lists them.
+ // Runs in the sequential post bucket, after every emitter of a linked page.
+ standalonePageLinksPlugin(__dirname),
  // Salary-intent profession×canton orphan fix — inject a "salary by profession
  // and canton" block into each locale HTML sitemap page (main-nav reachable) so
  // the /stipendio-{prof}-{canton}/ pages reach BFS depth ≤ 2 instead of shipping

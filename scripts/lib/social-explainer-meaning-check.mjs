@@ -38,8 +38,12 @@ export const VERDICTS = Object.freeze([VERDICT_OK, 'non sostenuta', 'condizione 
 export const MIN_QUOTE_CHARS = 14;
 const MAX_QUOTE_CHARS = 400;
 
+/** What makes an article still worth telling today: one text for the reviewer and for the question asked before writing. */
+export const FRESHNESS_RULES_PATH = path.join(__dirname, 'social-explainer-freshness-rules.md');
+const loadFreshnessRules = () => readFileSync(FRESHNESS_RULES_PATH, 'utf8').trim();
+
 export function loadMeaningPrompt(file = MEANING_PROMPT_PATH) {
-  return readFileSync(file, 'utf8').trim();
+  return readFileSync(file, 'utf8').trim().replace('{{ATTUALITA}}', loadFreshnessRules);
 }
 
 // ───────────────────────── the claims ─────────────────────────
@@ -141,6 +145,22 @@ export function buildMeaningMessages({ prompt, source, claims, hooks, script = n
   ];
 }
 
+/** The one question asked before a script is written: is the central fact of this article still current? */
+export function buildFreshnessMessages({ source, when }) {
+  const system = `Decidi se un articolo sul lavoro frontaliero tra Italia e Svizzera si può ancora raccontare oggi in un video. Non scrivere il video.
+
+${loadFreshnessRules()}
+
+Rispondi SOLO con un oggetto JSON valido, senza testo prima o dopo:
+{"attualita": {"verdetto": "attuale", "motivo": "una frase", "citazione": "passaggio LETTERALE della FONTE con la data o il fatto che decide"}}
+Per "superata" la citazione è obbligatoria: se non riesci a copiare dalla FONTE il passaggio che lo dimostra, il verdetto è "attuale".
+Nei valori stringa non usare il carattere " : per le citazioni interne usa «guillemet».`;
+  return [
+    { role: 'system', content: system },
+    { role: 'user', content: `${whenBlock(when)}FONTE:\n${source.text}\n\nRispondi con il JSON richiesto.` },
+  ];
+}
+
 /** Lowercase, no accents, no punctuation, single spaces: what a quotation is compared on. */
 export function normalizeForQuote(text) {
   return foldText(String(text ?? '')).replace(/[^a-z0-9%]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -153,19 +173,45 @@ export function quoteInSource(quote, sourceText) {
   return normalizeForQuote(sourceText).includes(needle);
 }
 
-/**
- * @returns {{ value: { claims: object[], hooks: object[] } }|{ error: string }}
- */
-export function parseMeaningResponse(raw, { claims, hooks, requireFreshness = false }) {
-  let data;
+const INVALID_JSON = 'la risposta del revisore non è un JSON valido';
+
+/** The JSON object of a reply, or null. */
+function parseReply(raw) {
   try {
     const text = stripCodeFences(String(raw ?? '')).trim();
     const start = text.indexOf('{');
     const end = text.lastIndexOf('}');
-    data = JSON.parse(start >= 0 && end > start ? text.slice(start, end + 1) : text);
+    return JSON.parse(start >= 0 && end > start ? text.slice(start, end + 1) : text);
   } catch {
-    return { error: 'la risposta del revisore non è un JSON valido' };
+    return null;
   }
+}
+
+/** The «attualita» field: its value, null when absent, or an error when its verdict is not one of the two. */
+function readFreshness(data) {
+  const fresh = data?.attualita;
+  if (!fresh || typeof fresh !== 'object') return { value: null };
+  const verdict = String(fresh.verdetto ?? '').trim().toLowerCase();
+  if (!FRESHNESS_VERDICTS.includes(verdict)) return { error: 'verdetto non valido per l\'attualità dell\'articolo' };
+  return { value: { verdetto: verdict, motivo: String(fresh.motivo ?? '').slice(0, 300), citazione: String(fresh.citazione ?? '').slice(0, MAX_QUOTE_CHARS) } };
+}
+
+const NO_FRESHNESS = 'la risposta del revisore non ha il campo «attualita»';
+
+/** @returns {{ value: { verdetto: string, motivo: string, citazione: string } }|{ error: string }} */
+export function parseFreshnessResponse(raw) {
+  const data = parseReply(raw);
+  if (!data) return { error: INVALID_JSON };
+  const fresh = readFreshness(data);
+  return fresh.error || fresh.value ? fresh : { error: NO_FRESHNESS };
+}
+
+/**
+ * @returns {{ value: { claims: object[], hooks: object[] } }|{ error: string }}
+ */
+export function parseMeaningResponse(raw, { claims, hooks, requireFreshness = false }) {
+  const data = parseReply(raw);
+  if (!data) return { error: INVALID_JSON };
   const verdictOf = (v) => (VERDICTS.includes(String(v ?? '').trim().toLowerCase()) ? String(v).trim().toLowerCase() : null);
   const answers = Array.isArray(data?.affermazioni) ? data.affermazioni : null;
   if (!answers) return { error: 'la risposta del revisore non ha il campo «affermazioni»' };
@@ -190,15 +236,10 @@ export function parseMeaningResponse(raw, { claims, hooks, requireFreshness = fa
   const missingHooks = hooks.map((_, i) => i).filter((i) => !byG.has(i));
   if (missingHooks.length) return { error: `il revisore non ha valutato i ganci ${missingHooks.join(', ')}` };
   // how current the article is, when the reviewer was told today's date: the answer is then mandatory
-  let freshness = null;
-  const fresh = data?.attualita;
-  if (fresh && typeof fresh === 'object') {
-    const verdict = String(fresh.verdetto ?? '').trim().toLowerCase();
-    if (!FRESHNESS_VERDICTS.includes(verdict)) return { error: 'verdetto non valido per l\'attualità dell\'articolo' };
-    freshness = { verdetto: verdict, motivo: String(fresh.motivo ?? '').slice(0, 300), citazione: String(fresh.citazione ?? '').slice(0, MAX_QUOTE_CHARS) };
-  } else if (requireFreshness) {
-    return { error: 'la risposta del revisore non ha il campo «attualita»' };
-  }
+  const fresh = readFreshness(data);
+  if (fresh.error) return { error: fresh.error };
+  const freshness = fresh.value;
+  if (!freshness && requireFreshness) return { error: NO_FRESHNESS };
   return { value: { claims: claims.map((c) => byN.get(c.n)), hooks: hooks.map((_, i) => byG.get(i)), freshness } };
 }
 

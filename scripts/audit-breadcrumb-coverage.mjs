@@ -22,6 +22,7 @@ import { readFile, stat } from 'node:fs/promises';
 import { relative } from 'node:path';
 import { REDIRECT_STUB_MARKER } from '../build-plugins/shared/redirectStubMarker.mjs';
 import { walkHtmlFiles, ROOT, DEFAULT_DIST } from './lib/audit-runner.mjs';
+import { extractCanonical, normalizeUrl } from './audit-keyword-landing-coverage.mjs';
 import { writeAuditReport } from './lib/auditReport.mjs';
 
 const ALLOWED_MISSING = new Set(['/404.html', '/index.html', '/']);
@@ -38,6 +39,16 @@ const NOINDEX_RE =
 // structural marker; keep the phrase matcher for old artifacts emitted before
 // every redirect-stub producer adopted the marker.
 const BRIDGE_PAGE_RE = /Questa URL\s+(?:legacy|azienda|alias|di ricerca|dell[’'\\s]annuncio)/i;
+
+/**
+ * A page whose canonical names another URL is a bridge, whatever its text says:
+ * the board's city filters (`localita-lugano` → `lugano`) are real pages with a
+ * job list, so neither the marker nor the phrase matcher recognised them.
+ */
+function pointsElsewhere(html, url) {
+  const canonical = extractCanonical(html);
+  return canonical !== null && normalizeUrl(canonical) !== normalizeUrl(url);
+}
 
 function fileToUrlPath(relPath) {
   if (relPath === '/index.html') return '/index.html';
@@ -67,7 +78,7 @@ export function createAuditor(opts = {}) {
       if (ALLOWED_MISSING.has(url)) return;
       if (NOINDEX_RE.test(html)) return;
       if (html.includes(REDIRECT_STUB_MARKER) || BRIDGE_PAGE_RE.test(html)) return;
-      if (!BREADCRUMB_JSONLD_RE.test(html)) {
+      if (!BREADCRUMB_JSONLD_RE.test(html) && !pointsElsewhere(html, url)) {
         offenders.push({ path: relative(ROOT, file), url, metric: 1 });
       }
     },

@@ -813,9 +813,12 @@ function reconcile({
         item.canonical,
       );
       canonicalExpired.jobs = result.jobs;
-      assertNoDuplicateRoutesWithin(canonicalExpired.jobs, `${item.retired}->${item.canonical} archive merge`);
       const needsWrite = result.needsWrite;
       if (needsWrite) {
+        // The check protects a write. Rows that already share an unresolved
+        // route and are left exactly as they are do not stop the other
+        // retirements and the sweep: the sweep audits them on its own.
+        assertNoDuplicateRoutesWithin(canonicalExpired.jobs, `${item.retired}->${item.canonical} archive merge`);
         archiveResult = {
           ...result,
           jobs: undefined,

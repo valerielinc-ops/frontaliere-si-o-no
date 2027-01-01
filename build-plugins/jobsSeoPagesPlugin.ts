@@ -5,6 +5,8 @@ import { renderExpiredJobFaq, renderExpiredJobFrontalierInfo } from './shared/ex
 import { JOB_CATEGORY_LABELS, JOB_META_LABELS, jobMetaLocale } from '../services/jobMetaLabels';
 import { readJsonFile } from '../scripts/lib/read-large-json.mjs';
 import { readMedimeoWorkplaceContinuity } from '../scripts/lib/medimeo-workplace-hold.mjs';
+import { JOB_BOARD_NOINDEX_TARGET_MARKER } from './shared/jobBoardNoindexTargetMarker.mjs';
+import { WORKPLACE_HOLD_OWNER_ATTR } from './shared/workplaceHoldOwnerAttr.mjs';
 import { iterateJsonArrayFile } from '../scripts/lib/read-large-json.mjs';
 import { JOBS_ROOT_SITEMAP_DEPLOY_CAP, SITEMAP_SHARD_CAP, padShardIndex } from '../scripts/lib/sitemap-limits.mjs';
 import { createStreamingSitemapWriter } from '../scripts/lib/streaming-sitemap-writer.mjs';
@@ -599,6 +601,7 @@ import { buildCanonicalJobDetailPath } from './shared/jobDetailPath';
 import { getCantonCities, normalizeCitySlug, resolveCantonCityHub } from './shared/cantonCities';
 import { historicalArchiveHeading } from './shared/historicalArchiveHeading';
 import {
+ MIN_JOBS_PER_CANTON_COMPANY,
  MIN_JOBS_PER_CANTON_COMPANY_CITY,
  buildCompanyCityPlan,
  companyCityCityHubHeading,
@@ -608,6 +611,7 @@ import {
  companyCityLinkLabel,
  companyCityLinksForCompany,
  companyCityLinksForJobs,
+ employerCitySlugForJob,
  releaseCompanyCityPlan,
  renderCompanyCityLinks,
  type CompanyCityKeyDeps,
@@ -4565,6 +4569,25 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   maybeForceJobsSeoHtmlGc();
  };
 
+ // Company × city hub plan (build-plugins/shared/companyCityHubPlan.ts),
+ // built BEFORE the active job pages, so they, the city hubs (3.1) and the
+ // per-canton company hubs (3.3) link exactly the hubs Phase 3.4 emits. Until 2026-10-02 the
+ // set lived inside the 3.4 loop and nothing linked those pages: 3 112
+ // sitemap-jobs.xml URLs with no inbound link (587 of the 718 buried Zurich
+ // URLs in audit:max-bfs-depth, build f3659686).
+ type CompanyCityJob = (typeof validJobs)[number];
+ const companyCityDeps: CompanyCityKeyDeps<CompanyCityJob> = {
+ resolveCanton: (job) => sharedResolveJobCanton(job as { canton?: string; location?: string }),
+ companySlug: (job) => companyHubSlugBuild(job.company, job.companyKey),
+ location: (job) => String((job as any).location || ''),
+ company: (job) => job.company,
+ citySlug: (rawLocation) => normalizeCitySlug(rawLocation),
+ };
+ const companyCityPlan = buildCompanyCityPlan(validJobs, companyCityDeps);
+ /** Path of a company × city hub — the ONE builder used by Phase 3.4's emit and by every link to it. */
+ const companyCityHubPath = (locale: (typeof localeList)[number], canton: string, companySlug: string, citySlug: string): string =>
+ withSlash(`${localePrefix[locale]}/${sharedResolveCantonSection(locale, canton)}/${companyRoutePrefix[locale]}-${companySlug}-${citySlug}`.replace(/\/+/g, '/'));
+
  const fastLaneRenderedPages: Array<{ id: string; locale: string; path: string; relatedHrefs: string[] }> = [];
  for (let activeJobIndex = 0; activeJobIndex < activeJobsToRender.length; activeJobIndex++) {
   if (activeJobIndex % CANONICAL_FALLBACK_JOB_BATCH_SIZE === 0) await loadCanonicalFallbackBatch(activeJobIndex);
@@ -4747,6 +4770,12 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const employerHub = emittedEmployerHubs.get(`${locale}|${employerHubSlug}`);
  const employerHubPath = employerHub?.path ?? '';
  const employerHubAnchor = employerHub?.title ?? employerHub?.label ?? '';
+ // With two jobs in one town the canton employer page is a noindex bridge, while
+ // the employer × town page is indexable: link that one from the job.
+ const employerCitySlug = employerCitySlugForJob(companyCityPlan, job, companyCityDeps);
+ const employerCityHubPath = employerCitySlug
+  ? companyCityHubPath(locale, jobCanton, employerHubSlug, employerCitySlug)
+  : '';
  // Composed for EVERY emitted page, reused ones included. The title depends on
  // the other jobs of the locale (collision maps) and claims a slot in the
  // registry the expired pages read next: skipping it on a cache hit would
@@ -4837,6 +4866,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
    }),
    // The profile can gain or lose reported pay without this job changing.
    ...(employerHub ? { employerHubAnchor, employerHubActiveJobs: employerHub.activeJobs } : {}),
+   ...(employerCityHubPath ? { employerCityHubPath } : {}),
    socialImage,
    ...(perJob_similarTop ? { similarTop: perJob_similarTop } : {}),
   }
@@ -5708,7 +5738,7 @@ ${staticAnalyticsHtml}
  if (!cSlug) return '';
  const cPrefix = companyRoutePrefix[locale];
  const cFullSlug = `${cPrefix}-${cSlug}`;
- const cPath = withSlash(`${localePrefix[locale]}/${buildCantonAwareSection(locale, jobCanton)}/${cFullSlug}`.replace(/\/+/g, '/'));
+ const cPath = employerCityHubPath || withSlash(`${localePrefix[locale]}/${buildCantonAwareSection(locale, jobCanton)}/${cFullSlug}`.replace(/\/+/g, '/'));
  return ` · <a href="${cPath}" class="lnk-acc">${esc(job.company)} &rarr;</a>`;
  })()}
  </nav>
@@ -8834,25 +8864,6 @@ ${staticAnalyticsHtml}
  releaseLocationPartition();
  }
 
- // Company × city hub plan (build-plugins/shared/companyCityHubPlan.ts),
- // built BEFORE Phase 3.1 so the city hubs (3.1) and the per-canton company
- // hubs (3.3) link exactly the hubs Phase 3.4 emits. Until 2026-10-02 the
- // set lived inside the 3.4 loop and nothing linked those pages: 3 112
- // sitemap-jobs.xml URLs with no inbound link (587 of the 718 buried Zurich
- // URLs in audit:max-bfs-depth, build f3659686).
- type CompanyCityJob = (typeof validJobs)[number];
- const companyCityDeps: CompanyCityKeyDeps<CompanyCityJob> = {
- resolveCanton: (job) => sharedResolveJobCanton(job as { canton?: string; location?: string }),
- companySlug: (job) => companyHubSlugBuild(job.company, job.companyKey),
- location: (job) => String((job as any).location || ''),
- company: (job) => job.company,
- citySlug: (rawLocation) => normalizeCitySlug(rawLocation),
- };
- const companyCityPlan = buildCompanyCityPlan(validJobs, companyCityDeps);
- /** Path of a company × city hub — the ONE builder used by Phase 3.4's emit and by every link to it. */
- const companyCityHubPath = (locale: (typeof localeList)[number], canton: string, companySlug: string, citySlug: string): string =>
- withSlash(`${localePrefix[locale]}/${sharedResolveCantonSection(locale, canton)}/${companyRoutePrefix[locale]}-${companySlug}-${citySlug}`.replace(/\/+/g, '/'));
-
  /* ── Per-canton city hubs (Phase 3.1) ────────────────────────
   * Emit /cerca-lavoro-{cantonSlug}/{citySlug}/ for EVERY canonical city in
   * each canton (data/canton-municipalities.json), regardless of the current
@@ -10263,7 +10274,6 @@ ${staticAnalyticsHtml}
   * and filtered list keep the two surfaces materially different for search.
   */
  {
- const MIN_JOBS_PER_CANTON_COMPANY = 3;
  // Bucket (canton, companyCanonicalSlug) → jobs[], with display-name.
  type CompCanton = { name: string; jobs: typeof validJobs };
  const cantonCompanyBuckets: Map<string, Map<string, CompCanton>> = new Map();
@@ -15223,7 +15233,7 @@ ${staticAnalyticsHtml}
    throw new Error(`[jobs-seo-pages] Cannot prove workplace hold route: ${route}`);
   }
   const [title, link] = workplaceContinuityCopy[locale];
-  const html = `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex,follow"><link rel="canonical" href="${BASE_URL}${esc(route)}"><title>${esc(title)}</title></head><body><main data-workplace-hold-owner="${esc(ownerId)}"><h1>${esc(title)}</h1><p><a href="${esc(sourceUrl)}">${esc(link)}</a></p></main></body></html>`;
+  const html = `<!doctype html><html lang="${locale}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex,follow"><link rel="canonical" href="${BASE_URL}${esc(route)}"><title>${esc(title)}</title><meta name="description" content="${esc(`${title}. ${link}.`)}">${JOB_BOARD_NOINDEX_TARGET_MARKER}</head><body><main ${WORKPLACE_HOLD_OWNER_ATTR}="${esc(ownerId)}"><h1>${esc(title)}</h1><p><a href="${esc(sourceUrl)}">${esc(link)}</a></p></main></body></html>`;
   if (!writeSoftLandingPage(route.slice(1), html, false, locale)) {
    throw new Error(`[jobs-seo-pages] Cannot emit workplace hold route: ${route}`);
   }

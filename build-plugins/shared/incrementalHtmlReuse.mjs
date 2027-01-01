@@ -566,6 +566,7 @@ const PROBE_IDENTITY_KEYS = new Set([
   'location',
   'employerHubPath',
   'employerHubAnchor',
+  'employerCityHubPath',
   'socialImage',
 ]);
 // Opaque fingerprints of page data (`hreflangDigest`, `sourceInputHash`, …).

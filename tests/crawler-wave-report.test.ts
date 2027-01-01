@@ -123,6 +123,80 @@ describe('ledger valid:false', () => {
   });
 });
 
+describe('rilancio mirato (CRAWLER_RUNNER_ONLY_MEMBERS)', () => {
+  const TARGETED = { ...ENV, CRAWLER_RUNNER_ONLY_MEMBERS: 'bcge,citta-di-locarno' };
+  const agg = (success: number, failed: number, missing = 0, systemic = 0) => ({
+    success_count: String(success), failure_count: String(failed), missing_count: String(missing), systemic_count: String(systemic),
+  });
+  // `exits`: uscita del crawl per membro (`<id>.crawl-exit`); `receipts`: membri con ricevuta nel manifest terminale.
+  const stateWith = (exits: Record<string, number | null>, receipts: string[], reasons = ['receipt_missing', 'wait_failed']) => {
+    const d = fs.mkdtempSync(path.join(os.tmpdir(), 'cwr-'));
+    const group = path.join(d, 'crawler-generation', 'group-03');
+    fs.mkdirSync(group, { recursive: true });
+    for (const [id, exit] of Object.entries(exits)) if (exit !== null) fs.writeFileSync(path.join(group, `${id}.crawl-exit`), `${exit}\n`);
+    fs.writeFileSync(path.join(d, 'crawler-generation', 'crawler-group-03-terminal.json'), JSON.stringify({
+      valid: false, reasons, expectedCrawlerIds: Object.keys(exits), receiptEvidence: receipts.map((crawlerId) => ({ crawlerId })),
+    }));
+    return d;
+  };
+
+  it.each([
+    ['1 su 1 (crawler-wave-fhtw8)', { bcge: 1 }, [], agg(0, 1)],
+    ['1 su 2 (crawler-wave-mfc4j)', { bcge: 1, 'citta-di-locarno': 0 }, ['citta-di-locarno'], agg(1, 1)],
+  ])('un solo membro fallito, %s: nessun guasto di gruppo', async (_name, exits, receipts, aggregate) => {
+    const { out, created } = await run({ ok: true, aggregate }, { env: TARGETED, stateDir: stateWith(exits, receipts) });
+    expect(out).toMatchObject({ reported: false, reason: 'no-group-fault' });
+    expect(created).toHaveLength(0);
+  });
+
+  it.each([
+    ['di un membro riuscito', { bcge: 1, 'citta-di-locarno': 0 }],
+    ['di un membro senza esito del crawl', { bcge: 1, 'citta-di-locarno': null }],
+    ['di un membro interrotto da SIGTERM', { bcge: 1, 'citta-di-locarno': 143 }],
+  ])('la ricevuta mancante %s resta un guasto', async (_name, exits) => {
+    const { out, created } = await run({ ok: true, aggregate: agg(1, 1) }, { env: TARGETED, stateDir: stateWith(exits, []) });
+    expect(out.reported).toBe(true);
+    expect(created[0].consecutiveGate).toBe(-1);
+    expect(created[0].description).toContain('motivi non accettati: receipt_missing');
+    expect(created[0].description).not.toContain('majority-failed');
+  });
+
+  it('gli altri motivi del ledger restano un guasto e receipt_missing spiegato non li accompagna', async () => {
+    const stateDir = stateWith({ bcge: 1 }, [], ['receipt_missing', 'remote_fetch_failed', 'wait_failed']);
+    const { created } = await run({ ok: true, aggregate: agg(0, 1) }, { env: TARGETED, stateDir });
+    expect(created[0].description).toContain('motivi non accettati: remote_fetch_failed');
+  });
+
+  it('un manifest senza elenco dei membri non spiega niente: receipt_missing resta un guasto', async () => {
+    const d = fs.mkdtempSync(path.join(os.tmpdir(), 'cwr-'));
+    fs.mkdirSync(path.join(d, 'crawler-generation'));
+    fs.writeFileSync(path.join(d, 'crawler-generation', 'crawler-group-03-terminal.json'), JSON.stringify({ valid: false, reasons: ['receipt_missing', 'wait_failed'] }));
+    expect((await run({ ok: true }, { env: TARGETED, stateDir: d })).out.reported).toBe(true);
+  });
+
+  it.each([['stati mancanti', agg(0, 2, 1), 'missing-status'], ['esiti sistemici', agg(0, 2, 0, 1), 'systemic-143']])(
+    'con %s la maggioranza fallita resta segnalata', async (_name, aggregate, code) => {
+      const { created } = await run({ ok: true, aggregate }, { env: TARGETED });
+      expect(created[0].description).toContain(`\`${code}\``);
+      expect(created[0].description).toContain('`majority-failed`');
+    });
+
+  it('un guasto di consegna resta segnalato', async () => {
+    const { created } = await run({ ok: false, phase: 'commit', exitCode: 43, aggregate: agg(0, 1) }, { env: TARGETED });
+    expect(created[0].description).toContain('`commit-failed`');
+    expect(created[0].description).not.toContain('`majority-failed`');
+  });
+
+  it.each([['assente', ENV], ['vuota', { ...ENV, CRAWLER_RUNNER_ONLY_MEMBERS: ' ' }]])(
+    'ondata completa (variabile %s): stessi dati, guasto di gruppo come prima', async (_name, env) => {
+      const stateDir = stateWith({ bcge: 1, 'citta-di-locarno': 0 }, ['citta-di-locarno']);
+      const { created } = await run({ ok: true, aggregate: agg(1, 1) }, { env, stateDir });
+      expect(created[0].consecutiveGate).toBe(-1);
+      expect(created[0].description).toContain('motivi non accettati: receipt_missing');
+      expect(created[0].description).toContain('`majority-failed`');
+    });
+});
+
 describe('lacune dello sparse', () => {
   it('il corpo elenca i path di gaps-NN.json', async () => {
     const d = fs.mkdtempSync(path.join(os.tmpdir(), 'cwr-'));

@@ -1,7 +1,17 @@
 {
   "schemaVersion": 1,
-  "fetchedAt": "2026-12-30T07:24:13.796Z",
+  "fetchedAt": "2027-01-01T07:44:54.448Z",
   "closures": [
+    {
+      "kind": "junction",
+      "direction": "lainate",
+      "from": "Bivio A9/A8 Milano-Varese",
+      "to": null,
+      "startsAt": "2027-01-11T21:00:00.000Z",
+      "endsAt": "2027-01-12T04:00:00.000Z",
+      "window": "continuous",
+      "cause": "works"
+    },
     {
       "kind": "entry",
       "direction": "both",

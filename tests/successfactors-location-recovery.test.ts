@@ -70,4 +70,38 @@ describe('SuccessFactors location recovery', () => {
     expect(jobs[0]).toMatchObject({ location: 'Männedorf', canton: 'ZH' });
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
+
+  // jobs.sicpa.com nests the workplace in an inner span of the location block.
+  const nestedLocationHtml = (workplace: string, body: string) => `<!doctype html>
+    <html lang="en">
+      <body>
+        <span data-careersite-propertyid="title">Physical Security Officer</span>
+        <span lang="en-GB" data-careersite-propertyid="location" class="rtltextaligneligible">
+          <p id="job-location" class="jobLocation job-location-inline">
+            <span class="jobGeoLocation">${workplace}
+            </span>
+          </p>
+          <style type="text/css">#job-location.job-location-inline { display: inline; }</style>
+        </span>
+        <span data-careersite-propertyid="department">Switzerland</span>
+        <span data-careersite-propertyid="description">${body}${DETAIL_DESCRIPTION}</span>
+      </body>
+    </html>`;
+
+  it('reads the workplace nested in the location block instead of a town named in the body', () => {
+    const detail = parseCsbDetailPage(nestedLocationHtml(
+      'Prilly, CH',
+      '<ul><li>Coordinate security measures across multiple sites in Lausanne</li></ul>',
+    ));
+
+    expect(detail).toMatchObject({ title: 'Physical Security Officer', city: 'Prilly', location: 'Prilly, CH' });
+    // The country code after the town is not a region.
+    expect(detail?.region).toBe('');
+  });
+
+  it('still recovers the town from the body when the nested workplace is only the country', () => {
+    const detail = parseCsbDetailPage(nestedLocationHtml('Switzerland', ''));
+
+    expect(detail?.city).toBe('Männedorf');
+  });
 });

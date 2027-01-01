@@ -138,6 +138,9 @@ beforeAll(() => {
   page('bridge/meta', '<meta http-equiv="refresh" content="0;url=/x/">');
   page('bridge/js', '<script>location.replace("/y/")</script>');
 
+  // A held vacancy, declared by its producer: own bucket, not an offender.
+  page('hold/declared', '<meta name=robots content=noindex,follow><main data-workplace-hold-owner=fixture-1><h1>hold</h1></main>');
+
   // SKIP_PATHS — own bucket, not offenders, not counted as scanned.
   page('contact', '<h1>contact</h1>');
   page('about', '<h1>about</h1>');
@@ -165,12 +168,13 @@ describe('audit-spa-bundle-injection — which files the walk visits', () => {
     const { stdout, status } = run();
     const c = counters(stdout);
 
-    // 12 with bundle + 5 offenders + 1 dot-dir + 1 symlink + 2 redirect-shape = 21.
+    // 12 with bundle + 5 offenders + 1 dot-dir + 1 symlink + 2 redirect-shape + 1 hold = 22.
     // The four pages under assets/ data/ images/ are NOT in this number, and
     // neither are the two SKIP_PATHS pages (skipped before `scanned++`).
-    expect(c.scanned).toBe(21);
+    expect(c.scanned).toBe(22);
     expect(c.skipped).toBe(2);
     expect(c.redirect).toBe(2);
+    expect(stdout).toContain('; 1 declared workplace-hold page(s)');
     // status is 0 or 1 depending on the ratchet branch; the counters are the
     // assertion here. `-1` would mean the process died.
     expect([0, 1]).toContain(status);

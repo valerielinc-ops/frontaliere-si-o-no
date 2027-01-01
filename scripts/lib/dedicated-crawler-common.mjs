@@ -2,6 +2,7 @@ import { mergeSourcePostingDates } from './source-posting-date.mjs';
 import { PART_TIME_MAX_WORKLOAD, workloadPercent } from './employment-workload.mjs';
 import { repairJobTranslationSemanticsInPlace } from './job-title-semantic-repair.mjs';
 import { losslessSlugTitle, slugDropsSourceWords } from './job-title-identity.mjs';
+import { stripTitleMarkup } from './job-title-normalization.mjs';
 import { jobSlugsUnpublished, mayReplacePublishedSlug, slugWasServed } from './published-slug-stability.mjs';
 import { activeJobEmittedRouteSlugsForLocale } from './active-job-route-slug.mjs';
 import { stripEntityArtifactTokens } from './entity-artifact-slug.mjs';
@@ -8764,6 +8765,15 @@ export function mergePreserveLocaleData(existingJobs, freshJobs, opts = {}) {
       (base) => base.startsWith('req:eta.ch:'),
     );
   const nowMs = Number.isFinite(opts.nowMs) ? opts.nowMs : Date.now();
+
+  // The assembler stores titles without HTML tags: a fresh «Pflegefachfrau<br/>Medizin» compared with the stored
+  // title would look like a new title on every crawl.
+  for (const job of freshJobs) {
+    if (typeof job?.title === 'string') job.title = stripTitleMarkup(job.title);
+    for (const [locale, title] of Object.entries(job?.titleByLocale || {})) {
+      if (typeof title === 'string') job.titleByLocale[locale] = stripTitleMarkup(title);
+    }
+  }
 
   // Guard against a non-injective matchKey (collisions). A bridge key that is
   // not unique — e.g. a slug bridge where two distinct postings share

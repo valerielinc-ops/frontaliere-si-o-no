@@ -16,7 +16,9 @@ import {
   URL_FIRST_SEEN_SHARD_IDS,
   urlFirstSeenShardFileName,
 } from '../scripts/lib/url-first-seen-store.mjs';
+import { COMPANY_ROUTE_PREFIX, isCompanyHubNamespaceSlug } from '../build-plugins/shared/cantonSection.ts';
 import {
+  activeLegacyTicinoAliasPathsFor,
   jobSlugsUnpublished,
   jobDetailPathsFor,
   jobDetailOwnershipPathsFor,
@@ -325,6 +327,39 @@ describe('served-path ledger matching', () => {
       buildCanonicalJobDetailPath('it', localizedAlias, masterSlug).replace(/\/$/, ''),
       buildCanonicalJobDetailPath('it', 'TI', masterSlug).replace(/\/$/, ''),
     ]);
+  });
+
+  it('lists the legacy-TI pages of the previous slugs without claiming them as owned routes', () => {
+    const legacy = (locale: 'it' | 'en' | 'de' | 'fr', slug: string) => (
+      buildCanonicalJobDetailPath(locale, 'TI', slug).replace(/\/$/, ''));
+    const moved = {
+      ...syntheticJob(),
+      slug: 'current-role-aarau',
+      slugByLocale: { it: 'current-role-aarau', de: 'aktuelle-rolle-aarau' },
+      canton: 'AG',
+      previousSlugs: ['flat-role', 'alte-rolle'],
+      previousSlugsByLocale: { de: ['alte-rolle', 'aktuelle-rolle-aarau'] },
+    };
+    const paths = activeLegacyTicinoAliasPathsFor(moved);
+    expect([...paths].sort()).toEqual([
+      legacy('de', 'alte-rolle'),
+      ...(['it', 'en', 'de', 'fr'] as const).map((locale) => legacy(locale, 'flat-role')),
+    ].sort());
+    const owned = new Set(jobDetailOwnershipRouteClaimsFor(moved, { expired: false }).map((claim) => claim.path));
+    expect(paths.filter((path) => owned.has(path))).toEqual([]);
+
+    expect(activeLegacyTicinoAliasPathsFor({ ...moved, canton: 'TI' })).toEqual([]);
+    expect(activeLegacyTicinoAliasPathsFor({ ...moved, canton: undefined })).toEqual([]);
+  });
+
+  it('leaves out the previous slugs in the company-hub namespace, like the build', () => {
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+      const hubSlug = `${COMPANY_ROUTE_PREFIX[locale]}-acme`;
+      expect(isCompanyHubNamespaceSlug(hubSlug, locale)).toBe(true);
+      expect(activeLegacyTicinoAliasPathsFor({
+        ...syntheticJob(), canton: 'AG', previousSlugs: [], previousSlugsByLocale: { [locale]: [hubSlug] },
+      })).toEqual([]);
+    }
   });
 
   it('claims the localized canonical route and the master bridge in each non-Italian locale', () => {

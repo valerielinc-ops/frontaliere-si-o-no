@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hfr-hopital-fribourgeois",
-  "assembledAt": "2026-12-29T21:55:12.603Z",
-  "runId": "179857807029976301",
+  "assembledAt": "2027-01-01T09:51:45.402Z",
+  "runId": "179879407229979901",
   "jobs": [
     {
       "id": "hfr-hopital-fribourgeois-533bf9597390",
@@ -34,7 +34,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1538",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:54:59.482Z",
+      "crawledAt": "2027-01-01T09:51:32.446Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -82,7 +82,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T21:54:59.482Z",
+      "validThrough": "2027-01-31T09:51:32.446Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1508",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:54:59.081Z",
+      "crawledAt": "2027-01-01T09:51:32.039Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -168,7 +168,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T21:54:59.081Z",
+      "validThrough": "2027-01-31T09:51:32.039Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -203,7 +203,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1511",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:54:58.665Z",
+      "crawledAt": "2027-01-01T09:51:31.646Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -276,7 +276,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T21:54:58.665Z",
+      "validThrough": "2027-01-31T09:51:31.646Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -311,7 +311,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1421",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:54:58.245Z",
+      "crawledAt": "2027-01-01T09:51:31.252Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -371,7 +371,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T21:54:58.245Z",
+      "validThrough": "2027-01-31T09:51:31.252Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -406,7 +406,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1397",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:54:57.831Z",
+      "crawledAt": "2027-01-01T09:51:30.848Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -495,7 +495,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T21:54:57.831Z",
+      "validThrough": "2027-01-31T09:51:30.848Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -529,7 +529,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1605",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:54:57.428Z",
+      "crawledAt": "2027-01-01T09:51:30.431Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -577,7 +577,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:54:57.428Z",
+      "validThrough": "2027-02-03T09:51:30.431Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -612,7 +612,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1604",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:54:57.005Z",
+      "crawledAt": "2027-01-01T09:51:30.027Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -663,7 +663,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:54:57.005Z",
+      "validThrough": "2027-02-03T09:51:30.027Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -698,7 +698,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1601",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:54:56.577Z",
+      "crawledAt": "2027-01-01T09:51:29.621Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -749,7 +749,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:54:56.577Z",
+      "validThrough": "2027-02-03T09:51:29.621Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -783,7 +783,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1599",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:54:56.162Z",
+      "crawledAt": "2027-01-01T09:51:29.219Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -831,7 +831,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T21:54:56.162Z",
+      "validThrough": "2027-02-03T09:51:29.219Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -866,7 +866,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1537",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:54:55.758Z",
+      "crawledAt": "2027-01-01T09:51:28.812Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -917,178 +917,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T21:54:55.758Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "hfr-hopital-fribourgeois-1f0fa0d125a7",
-      "slug": "infermiera-head-care-unit-icus-hopital-fribourgeois-hfr-fribourg-switzerland",
-      "slugByLocale": {
-        "it": "infermiera-head-care-unit-icus-hopital-fribourgeois-hfr-fribourg-switzerland",
-        "en": "nurse-head-care-unit-icus-hopital-fribourgeois-hfr-fribourg-switzerland",
-        "de": "krankenschwester-head-care-unit-icus-hopital-fribourgeois-hfr-fribourg-switzerland",
-        "fr": "infirmier-ere-chef-fe-d-unite-de-soins-icus-hfr-hopital-fribourgeois-fribourg"
-      },
-      "company": "Hôpital fribourgeois (HFR)",
-      "companyKey": "hfr-hopital-fribourgeois",
-      "companyDomain": "h-fr.ch",
-      "title": "Infirmier-ère-chef-fe d'unité de soins ICUS",
-      "titleByLocale": {
-        "it": "Infermiera Head Care Unit ICUS",
-        "en": "Nurse Head Care Unit ICUS",
-        "de": "Krankenschwester Head Care Unit ICUS",
-        "fr": "Infirmier-ère-chef-fe d'unité de soins ICUS"
-      },
-      "description": "Le service de pédiatrie de l’HFR recherche un-e infirmier-ère-chef-fe d’unité de soins (ICUS) pour rejoindre une équipe dynamique et engagée. Dans cette fonction clé, vous assurez le leadership et la gestion de l’équipe soignante, garantissez la qualité et la sécurité des soins et contribuez activement au développement du service. Vous évoluerez dans un environnement interprofessionnel stimulant, où l’accompagnement des équipes, l’innovation et l’amélioration continue occupent une place centrale.\n\n• Anticiper, organiser et gérer l'ensemble du personnel soignant de l'unité, en adaptant les ressources aux besoins et à l'activité du service.\n\n• Diriger, fédérer et accompagner les collaborateurs en favorisant un environnement de travail bienveillant, motivant et propice au développement professionnel.\n\n• Garantir la qualité, la sécurité et la continuité des soins pédiatriques, en plaçant l'enfant et sa famille au centre des préoccupations.\n\n• Collaborer étroitement avec le corps médical et les différents partenaires interdisciplinaires, notamment les urgences pédiatriques et la néonatologie.\n\n• Piloter des projets d'amélioration et de développement, accompagner les changements et contribuer à l'atteinte des objectifs du service et du département.\n\n• Favoriser la collaboration interprofessionnelle et assurer une communication transparente et constructive avec les équipes, le corps médical et la hiérarchie.\n\n• Participer à la politique générale et à l'organisation de l'HFR, en incarnant les valeurs institutionnelles.\n\n• Contribuer, en collaboration avec le chef de service, au processus budgétaire annuel et à une gestion efficiente des ressources.\n\n• Promouvoir le développement des compétences et organiser la formation continue du personnel en collaboration avec le ou la clinicien-ne du service.\n\n• Diplôme d'infirmier-ère reconnu par la Croix-Rouge suisse.\n\n• Diplôme de management de proximité, formation jugée équivalente ou volonté de l'entreprendre.\n\n• Expérience professionnelle confirmée en pédiatrie (minimum 3 ans).\n\n• Expérience en gestion d'équipe constituant un atout.\n\n• Maîtrise de la langue française et bonnes connaissances de la langue allemande.\n\n• Leadership fédérateur, capacité à mobiliser les équipes et à accompagner le changement.\n\n• Excellentes qualités relationnelles, sens de la communication, de l'écoute et de la négociation.\n\n• Sens développé de l'organisation, des priorités et des responsabilités.\n\n• Capacité à travailler en réseau et à favoriser la collaboration interprofessionnelle.\n\n• Personnalité proactive, dynamique, créative et flexible, faisant preuve de rigueur et d'autonomie.",
-      "descriptionByLocale": {
-        "it": "L'HFR Paediatric Service sta cercando un Head Nurse for Care Unit (ICUS) per unire un team dinamico e impegnato. In questa funzione chiave, si garantisce la leadership e la gestione del team di assistenza, garantire la qualità e la sicurezza della cura e contribuire attivamente allo sviluppo del servizio. Si evolverà in un ambiente stimolante interprofessionale, dove il supporto del team, l'innovazione e il miglioramento continuo sono centrali.\n\n• Anticipare, organizzare e gestire il personale sanitario dell'intera unità, adattando le risorse alle esigenze e all'attività del servizio.\n\n• Leader, federazione e supporto ai dipendenti, promuovendo un ambiente di lavoro attento, motivante e solidale per lo sviluppo professionale.\n\n• Assicurare la qualità, la sicurezza e la continuità della cura pediatrica, ponendo il bambino e la sua famiglia al centro della preoccupazione.\n\n• Lavorare a stretto contatto con la professione medica e i vari partner interdisciplinari, tra cui emergenze pedonali e neonatologia.\n\n• Piombo di progetti di miglioramento e sviluppo, cambiamenti di sostegno e contribuire a obiettivi di servizio e di reparto.\n\n• Promuovere la collaborazione interprofessionale e garantire una comunicazione trasparente e costruttiva con i team, la professione medica e la gerarchia.\n\n• Partecipazione alla politica generale e all'organizzazione dell'HFR, che comprende valori istituzionali.\n\n• Contribuisci, in collaborazione con il Responsabile del Servizio, al processo di bilancio annuale e alla gestione efficiente delle risorse.\n\n• Promuovere lo sviluppo delle competenze e organizzare la formazione continua del personale in collaborazione con il medico.\n\n• Diploma in allattamento riconosciuto dalla Croce Rossa svizzera.\n\n• Diploma di gestione comunitaria, formazione considerata equivalente o volontà di intraprenderla.\n\n• Confermata esperienza professionale in pediatria (minimo 3 anni).\n\n• Esperienza di gestione del team come risorsa.\n\n• Masterizzazione della lingua francese e buona conoscenza della lingua tedesca.\n\n• Leadership federata, capacità di mobilitare le squadre e il cambiamento di supporto.\n\n• Qualità relazionali eccellenti, senso di comunicazione, ascolto e negoziazione.\n\n• Un senso sviluppato di organizzazione, priorità e responsabilità.\n\n• Capacità di rete e favorire la collaborazione interprofessionale.\n\n• Personalità attiva, dinamica, creativa e flessibile, dimostrando rigore e autonomia.",
-        "en": "The HFR Paediatric Service is looking for a Head Nurse for Care Unit (ICUS) to join a dynamic and committed team. In this key function, you ensure the leadership and management of the care team, ensure the quality and safety of care and actively contribute to the development of the service. You will evolve in a stimulating interprofessional environment, where team support, innovation and continuous improvement are central.\n\n• Anticipate, organize and manage the entire unit's health care staff, adapting resources to the needs and activity of the service.\n\n• Lead, federate and support employees by fostering a caring, motivating and supportive work environment for professional development.\n\n• Ensure the quality, safety and continuity of paediatric care, placing the child and his/her family at the centre of concern.\n\n• Work closely with the medical profession and the various interdisciplinary partners, including paediatric emergencies and neonatology.\n\n• Lead improvement and development projects, support changes, and contribute to service and department objectives.\n\n• Promote interprofessional collaboration and ensure transparent and constructive communication with teams, the medical profession and the hierarchy.\n\n• Participate in the general policy and organization of the HFR, embodying institutional values.\n\n• Contribute, in collaboration with the Head of Service, to the annual budget process and to efficient resource management.\n\n• Promote skills development and organize continuous training of staff in collaboration with the clinician.\n\n• Diploma in nursing recognized by the Swiss Red Cross.\n\n• Community management diploma, training deemed equivalent or willingness to undertake it.\n\n• Confirmed professional experience in paediatrics (minimum 3 years).\n\n• Team management experience as an asset.\n\n• Mastery of the French language and good knowledge of the German language.\n\n• Federated leadership, ability to mobilize teams and support change.\n\n• Excellent relational qualities, sense of communication, listening and negotiation.\n\n• A developed sense of organization, priorities and responsibilities.\n\n• Ability to network and foster interprofessional collaboration.\n\n• Proactive, dynamic, creative and flexible personality, demonstrating rigour and autonomy.",
-        "de": "Der HFR Paediatric Service sucht eine Head Nurse for Care Unit (ICUS), die sich einem dynamischen und engagierten Team anschließt. In dieser Schlüsselfunktion stellen Sie die Führung und das Management des Pflegeteams sicher, gewährleisten die Qualität und Sicherheit der Pflege und tragen aktiv zur Entwicklung des Dienstes bei. Sie entwickeln sich in einem anregenden interprofessionellen Umfeld, in dem Teamunterstützung, Innovation und kontinuierliche Verbesserung von zentraler Bedeutung sind.\n\n• Antizipieren, organisieren und verwalten Sie das Gesundheitspersonal der gesamten Einheit und passen Sie die Ressourcen an die Bedürfnisse und Aktivitäten des Dienstes an.\n\n• Führen, föderieren und unterstützen Sie Mitarbeiter, indem Sie ein fürsorgliches, motivierendes und unterstützendes Arbeitsumfeld für die berufliche Entwicklung fördern.\n\n• Gewährleistung der Qualität, Sicherheit und Kontinuität der pädiatrischen Versorgung, wobei das Kind und seine Familie im Mittelpunkt stehen.\n\n• Arbeiten Sie eng mit der Ärzteschaft und den verschiedenen interdisziplinären Partnern zusammen, einschließlich pädiatrischer Notfälle und Neonatologie.\n\n• Führen Sie Verbesserungs- und Entwicklungsprojekte, unterstützen Sie Änderungen und tragen Sie zu Service- und Abteilungszielen bei.\n\n• Förderung der interprofessionellen Zusammenarbeit und Gewährleistung einer transparenten und konstruktiven Kommunikation mit Teams, Ärzteschaft und Hierarchie.\n\n• Beteiligen Sie sich an der allgemeinen Politik und Organisation des HFR und verkörpern Sie institutionelle Werte.\n\n• Tragen Sie in Zusammenarbeit mit dem Serviceleiter zum jährlichen Budgetprozess und zum effizienten Ressourcenmanagement bei.\n\n• Förderung der Kompetenzentwicklung und Organisation einer kontinuierlichen Schulung des Personals in Zusammenarbeit mit dem Kliniker.\n\n• Diplom in Krankenpflege vom Schweizerischen Roten Kreuz anerkannt.\n\n• Gemeinschaftliches Managementdiplom, als gleichwertig erachtete Ausbildung oder Bereitschaft, es durchzuführen.\n\n• Bestätigte Berufserfahrung in der Pädiatrie (mindestens 3 Jahre).\n\n• Teammanagement-Erfahrung als Asset.\n\n• Beherrschung der französischen Sprache und gute Kenntnisse der deutschen Sprache.\n\n• Föderierte Führung, Fähigkeit, Teams zu mobilisieren und Veränderungen zu unterstützen.\n\n• Hervorragende relationale Qualitäten, Kommunikationssinn, Zuhören und Verhandeln.\n\n• Ein entwickelter Sinn für Organisation, Prioritäten und Verantwortlichkeiten.\n\n• Fähigkeit, sich zu vernetzen und interprofessionelle Zusammenarbeit zu fördern.\n\n• Proaktive, dynamische, kreative und flexible Persönlichkeit, die Strenge und Autonomie demonstriert.",
-        "fr": "Le service de pédiatrie de l’HFR recherche un-e infirmier-ère-chef-fe d’unité de soins (ICUS) pour rejoindre une équipe dynamique et engagée. Dans cette fonction clé, vous assurez le leadership et la gestion de l’équipe soignante, garantissez la qualité et la sécurité des soins et contribuez activement au développement du service. Vous évoluerez dans un environnement interprofessionnel stimulant, où l’accompagnement des équipes, l’innovation et l’amélioration continue occupent une place centrale.\n\n• Anticiper, organiser et gérer l'ensemble du personnel soignant de l'unité, en adaptant les ressources aux besoins et à l'activité du service.\n\n• Diriger, fédérer et accompagner les collaborateurs en favorisant un environnement de travail bienveillant, motivant et propice au développement professionnel.\n\n• Garantir la qualité, la sécurité et la continuité des soins pédiatriques, en plaçant l'enfant et sa famille au centre des préoccupations.\n\n• Collaborer étroitement avec le corps médical et les différents partenaires interdisciplinaires, notamment les urgences pédiatriques et la néonatologie.\n\n• Piloter des projets d'amélioration et de développement, accompagner les changements et contribuer à l'atteinte des objectifs du service et du département.\n\n• Favoriser la collaboration interprofessionnelle et assurer une communication transparente et constructive avec les équipes, le corps médical et la hiérarchie.\n\n• Participer à la politique générale et à l'organisation de l'HFR, en incarnant les valeurs institutionnelles.\n\n• Contribuer, en collaboration avec le chef de service, au processus budgétaire annuel et à une gestion efficiente des ressources.\n\n• Promouvoir le développement des compétences et organiser la formation continue du personnel en collaboration avec le ou la clinicien-ne du service.\n\n• Diplôme d'infirmier-ère reconnu par la Croix-Rouge suisse.\n\n• Diplôme de management de proximité, formation jugée équivalente ou volonté de l'entreprendre.\n\n• Expérience professionnelle confirmée en pédiatrie (minimum 3 ans).\n\n• Expérience en gestion d'équipe constituant un atout.\n\n• Maîtrise de la langue française et bonnes connaissances de la langue allemande.\n\n• Leadership fédérateur, capacité à mobiliser les équipes et à accompagner le changement.\n\n• Excellentes qualités relationnelles, sens de la communication, de l'écoute et de la négociation.\n\n• Sens développé de l'organisation, des priorités et des responsabilités.\n\n• Capacité à travailler en réseau et à favoriser la collaboration interprofessionnelle.\n\n• Personnalité proactive, dynamique, créative et flexible, faisant preuve de rigueur et d'autonomie."
-      },
-      "location": "Fribourg, Switzerland",
-      "canton": "FR",
-      "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1493",
-      "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:54:55.173Z",
-      "addressLocality": "Fribourg",
-      "addressRegion": "FR",
-      "streetAddress": "Fribourg",
-      "postalCode": "1700",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "senior",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-05T14:55:56+00:00",
-      "postedDate": "2026-11-05T14:55:56+00:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1493",
-      "jobReqId": "1493",
-      "externalId": "1493",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "infirmier-ere-chef-fe-d-unite-de-soins-icus-hfr-hopital-fribourgeois-fribourg"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "infirmier-ere-chef-fe-d-unite-de-soins-icus-hfr-hopital-fribourgeois-fribourg"
-        ],
-        "en": [
-          "infirmier-ere-chef-fe-d-unite-de-soins-icus-hfr-hopital-fribourgeois-fribourg"
-        ],
-        "de": [
-          "infirmier-ere-chef-fe-d-unite-de-soins-icus-hfr-hopital-fribourgeois-fribourg"
-        ]
-      },
-      "firstSeenAt": "2026-11-05T22:01:50.125Z",
-      "salaryMin": 114000,
-      "salaryMax": 161500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 114000,
-          "maxValue": 161500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T21:54:55.173Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "hfr-hopital-fribourgeois-2251c74ebe6c",
-      "slug": "neuropsicologo-riconosciuto-a-livello-federale-ean-hopital-fribourgeois-hfr-meyriez-switzerland",
-      "slugByLocale": {
-        "it": "neuropsicologo-riconosciuto-a-livello-federale-ean-hopital-fribourgeois-hfr-meyriez-switzerland",
-        "en": "neuropsychologist-recognized-at-the-federal-level-ean-hopital-fribourgeois-hfr-meyriez-switzerland",
-        "de": "neuropsychologe-anerkannt-auf-bundesebene-ean-hopital-fribourgeois-hfr-meyriez-switzerland",
-        "fr": "neuropsychologue-reconnu-e-au-niveau-federal-ean-hfr-hopital-fribourgeois-meyriez"
-      },
-      "company": "Hôpital fribourgeois (HFR)",
-      "companyKey": "hfr-hopital-fribourgeois",
-      "companyDomain": "h-fr.ch",
-      "title": "Neuropsychologue reconnu-e au niveau fédéral EAN",
-      "titleByLocale": {
-        "it": "Neuropsicologo riconosciuto a livello federale EAN",
-        "en": "Neuropsychologist recognized at the federal level EAN",
-        "de": "Neuropsychologe anerkannt auf Bundesebene EAN",
-        "fr": "Neuropsychologue reconnu-e au niveau fédéral EAN"
-      },
-      "description": "Afin de compléter son équipe et d’étoffer son offre de prise en charge, la direction médicale de l'hôpital fribourgeois recherche pour le site de l' HFR Meyriez-Murten  (unité de neuroréadaptation), un/e\n\n• évaluer les patients adultes hospitalisés et ambulatoires (phases post-aiguë et chronique) présentant diverses pathologies neurologiques et neurochirurgicales (AVC, TCC, maladies auto-immunes, inflammatoires, neurodégénératives, etc.)\n\n• prendre en charge des situations hospitalières et ambulatoires de divers troubles neuropsychologiques (mnésiques, exécutifs, négligence spatiale, etc.) auprès de patients adultes présentant diverses pathologies neurologiques\n\n• échanger de manière interdisciplinaire avec les autres thérapeutes, le personnel soignant et médical\n\n• conseiller les proches et participer aux entretiens avec les familles\n\n• participer et présenter de cas cliniques à divers colloques hebdomadaires et mensuels (colloque multidisciplinaire, colloque inter-sites)\n\n• titulaire d'un Master en Psychologie ou titre jugé équivalent\n\n• au bénéfice d'un titre fédéral EAN ou FSP de spécialiste en neuropsychologie\n\n• expérience professionnelle d’au moins 3 ans en neuropsychologie clinique de l’adulte\n\n• maîtrise de la langue française avec de bonnes connaissances de la langue allemande\n\n• personnalité sociable, empathique, capacité à travailler de façon autonome et en équipe",
-      "descriptionByLocale": {
-        "it": "Al fine di integrare il suo team e di ampliare la sua offerta di assistenza, il dipartimento medico dell'ospedale di Frebourgeois sta cercando il sito dell'HFR Meyriez-Murten (unità di riabilitazione), un\n\n• valutare i pazienti adulti in-patient e pazienti esterni ( fasi post-acute e croniche) con varie condizioni neurologiche e neurochirurgiche (AVC, TCC, autoimmune, infiammatorio, neurodegenerativo, ecc.)\n\n• cura per le situazioni ospedaliere e ambulatoriali di vari disturbi neuropsicologici (mnesico, esecutivo, abbandono spaziale, ecc.) in pazienti adulti con varie condizioni neurologiche\n\n• interagire in modo interdisciplinare con altri terapeuti, assistenza sanitaria e personale medico\n\n• consigliare i parenti e partecipare a interviste familiari\n\n• partecipare a e presenti casi clinici a vari simposi settimanali e mensili ( colloquio multidisciplinare, colloquio intersito)\n\n• titolare di un Master in Psicologia o equivalente\n\n• a un titolo federale EAN o FSP di specialista in neuropsicologia\n\n• esperienza professionale di almeno 3 anni in neuropsicologia clinica per adulti\n\n• padronanza della lingua francese con buona conoscenza della lingua tedesca\n\n• Personalità sensibile, empatica, capacità di lavorare in modo indipendente e come squadra",
-        "en": "In order to complement its team and to expand its care offer, the medical department of the Frebourgeois hospital is looking for the site of the HFR Meyriez-Murten (neur rehabilitation unit), a\n\n• evaluate adult in-patient and out-patient patients (post-acute and chronic phases) with various neurological and neurosurgical conditions (AVC, TCC, autoimmune, inflammatory, neurodegenerative, etc.)\n\n• care for hospital and outpatient situations of various neuropsychological disorders (mnesic, executive, spatial neglect, etc.) in adult patients with various neurological conditions\n\n• interact in an interdisciplinary manner with other therapists, health care and medical staff\n\n• advise relatives and participate in family interviews\n\n• participate in and present clinical cases at various weekly and monthly symposia (multidisciplinary colloquium, intersite colloquium)\n\n• holder of a Master's degree in Psychology or equivalent\n\n• to a federal EAN or FSP title of specialist in neuropsychology\n\n• professional experience of at least 3 years in adult clinical neuropsychology\n\n• mastery of the French language with good knowledge of the German language\n\n• Sociable personality, empathic, ability to work independently and as a team",
-        "de": "Um sein Team zu ergänzen und sein Pflegeangebot zu erweitern, sucht die medizinische Abteilung des Krankenhauses Frebourgeois den Standort der HFR Meyriez-Murten (neue Rehabilitationseinheit), eine\n\n• Bewerten Sie erwachsene stationäre und ambulante Patienten (postakute und chronische Phasen) mit verschiedenen neurologischen und neurochirurgischen Erkrankungen (AVC, TCC, Autoimmun, entzündlich, neurodegenerativ usw.)\n\n• Betreuung von Krankenhaus- und Ambulanzsituationen verschiedener neuropsychologischer Störungen (Mnesik, Exekutive, räumliche Vernachlässigung usw.) bei erwachsenen Patienten mit verschiedenen neurologischen Erkrankungen\n\n• interdisziplinär mit anderen Therapeuten, Gesundheitsfürsorge und medizinischem Personal interagieren\n\n• Verwandte beraten und an Familieninterviews teilnehmen\n\n• Teilnahme an und Präsentation klinischer Fälle bei verschiedenen wöchentlichen und monatlichen Symposien (multidisziplinäres Kolloquium, Intersite-Kolloquium)\n\n• Inhaber eines Master-Abschlusses in Psychologie oder gleichwertig\n\n• zu einem Bundes EAN oder FSP Titel des Spezialisten für Neuropsychologie\n\n• Berufserfahrung von mindestens 3 Jahren in der klinischen Neuropsychologie von Erwachsenen\n\n• Beherrschung der französischen Sprache mit guten Kenntnissen der deutschen Sprache\n\n• Gesellige Persönlichkeit, Empathie, Fähigkeit, selbstständig und als Team zu arbeiten",
-        "fr": "Afin de compléter son équipe et d’étoffer son offre de prise en charge, la direction médicale de l'hôpital fribourgeois recherche pour le site de l' HFR Meyriez-Murten (unité de neuroréadaptation), un/e\n\n• évaluer les patients adultes hospitalisés et ambulatoires (phases post-aiguë et chronique) présentant diverses pathologies neurologiques et neurochirurgicales (AVC, TCC, maladies auto-immunes, inflammatoires, neurodégénératives, etc.)\n\n• prendre en charge des situations hospitalières et ambulatoires de divers troubles neuropsychologiques (mnésiques, exécutifs, négligence spatiale, etc.) auprès de patients adultes présentant diverses pathologies neurologiques\n\n• échanger de manière interdisciplinaire avec les autres thérapeutes, le personnel soignant et médical\n\n• conseiller les proches et participer aux entretiens avec les familles\n\n• participer et présenter de cas cliniques à divers colloques hebdomadaires et mensuels (colloque multidisciplinaire, colloque inter-sites)\n\n• titulaire d'un Master en Psychologie ou titre jugé équivalent\n\n• au bénéfice d'un titre fédéral EAN ou FSP de spécialiste en neuropsychologie\n\n• expérience professionnelle d’au moins 3 ans en neuropsychologie clinique de l’adulte\n\n• maîtrise de la langue française avec de bonnes connaissances de la langue allemande\n\n• personnalité sociable, empathique, capacité à travailler de façon autonome et en équipe"
-      },
-      "needsRetranslation": false,
-      "location": "Meyriez, Switzerland",
-      "canton": "FR",
-      "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1476",
-      "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:54:54.768Z",
-      "addressLocality": "Meyriez",
-      "addressRegion": "FR",
-      "streetAddress": "Meyriez",
-      "postalCode": "3280",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-10T12:58:57+00:00",
-      "postedDate": "2026-11-10T12:58:57+00:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1476",
-      "jobReqId": "1476",
-      "externalId": "1476",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "neuropsychologue-reconnu-e-au-niveau-federal-ean-hfr-hopital-fribourgeois-meyriez"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "neuropsychologue-reconnu-e-au-niveau-federal-ean-hfr-hopital-fribourgeois-meyriez"
-        ],
-        "en": [
-          "neuropsychologue-reconnu-e-au-niveau-federal-ean-hfr-hopital-fribourgeois-meyriez"
-        ],
-        "de": [
-          "neuropsychologue-reconnu-e-au-niveau-federal-ean-hfr-hopital-fribourgeois-meyriez"
-        ]
-      },
-      "firstSeenAt": "2026-11-10T21:41:10.071Z",
-      "salaryMin": 84000,
-      "salaryMax": 119000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 84000,
-          "maxValue": 119000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T21:54:54.768Z",
+      "validThrough": "2027-02-04T09:51:28.812Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1122,7 +951,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1627",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:54:54.349Z",
+      "crawledAt": "2027-01-01T09:51:28.395Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -1181,7 +1010,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:54:54.349Z",
+      "validThrough": "2027-02-12T09:51:28.395Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1216,7 +1045,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1480",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:54:53.955Z",
+      "crawledAt": "2027-01-01T09:51:27.987Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -1281,7 +1110,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:54:53.955Z",
+      "validThrough": "2027-02-12T09:51:27.987Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1316,7 +1145,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1646",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:54:53.545Z",
+      "crawledAt": "2027-01-01T09:51:27.563Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -1372,101 +1201,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:54:53.545Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "hfr-hopital-fribourgeois-1e6bbcb48efb",
-      "slug": "terapeuta-del-lavoro-hopital-fribourgeois-hfr-tafers",
-      "slugByLocale": {
-        "it": "terapeuta-del-lavoro-hopital-fribourgeois-hfr-tafers",
-        "en": "occupational-therapist-hopital-fribourgeois-hfr-fribourg",
-        "de": "ergotherapeut-hopital-fribourgeois-hfr-fribourg",
-        "fr": "ergotherapeute-hfr-hopital-fribourgeois-tafers"
-      },
-      "company": "Hôpital fribourgeois (HFR)",
-      "companyKey": "hfr-hopital-fribourgeois",
-      "companyDomain": "h-fr.ch",
-      "title": "Ergothérapeute",
-      "titleByLocale": {
-        "it": "terapeuta del lavoro",
-        "en": "Occupational therapist",
-        "de": "Ergotherapeut",
-        "fr": "Ergothérapeute"
-      },
-      "description": "• garantir des prestations thérapeutiques de grande qualité, dans le cadre de l’activité hospitalière en gériatrie et réadaptation en particulier ainsi que dans le cadre de l’activité ambulatoire\n\n• développer et pérenniser le travail interdisciplinaire\n\n• participer aux projets du service d'ergothérapie / physiothérapie HFR\n\n• rechercher et appliquer les guides de bonnes pratiques\n\n• favoriser la qualité des prestations à travers le duo ergothérapeute-physiothérapeute\n\n• contribuer aux changements en proposant des améliorations\n\n• contribuer à la promotion de la profession\n\n• diplôme d'ergothérapeute reconnu au niveau suisse\n\n• expérience en milieu hospitalier et en réadaptation un atout\n\n• maîtrise de la langue française ou allemande, avec de bonnes connaissances de l’autre langue\n\n• connaissances des outils informatiques usuels\n\n• qualités relationnelles et sens de la communication\n\n• autonomie et capacité d'organisation\n\n• sens des responsabilités\n\n• flexibilité et dynamisme",
-      "descriptionByLocale": {
-        "it": "• garantire servizi terapeutici di alta qualità, in particolare nel contesto dell'attività ospedaliera in geriatria e riabilitazione e nel contesto dell'attività ambulatoriale\n\n• sviluppare e sostenere il lavoro interdisciplinare\n\n• partecipare alla terapia professionale / fisioterapia progetti HFR\n\n• cercare e applicare buone guide pratiche\n\n• promuovere la qualità dei servizi attraverso il duo terapista-fisioterapista professionale\n\n• contribuire al cambiamento proponendo miglioramenti\n\n• contribuire alla promozione della professione\n\n• diploma in terapista professionale riconosciuto a livello svizzero\n\n• esperienza in ospedale e riabilitazione\n\n• padronanza della lingua francese o tedesca, con buona conoscenza dell'altra lingua\n\n• conoscenza di strumenti informatici comuni\n\n• qualità relazionali e senso della comunicazione\n\n• autonomia e capacità organizzativa\n\n• responsabilità\n\n• flessibilità e dinamismo",
-        "en": "• ensuring high-quality therapeutic services, in particular in the context of hospital activity in geriatrics and rehabilitation and in the context of outpatient activity\n\n• developing and sustaining interdisciplinary work\n\n• participate in occupational therapy / physiotherapy HFR projects\n\n• seek and apply good practice guides\n\n• promote the quality of services through the occupational therapist-physiotherapist duo\n\n• contribute to change by proposing improvements\n\n• contribute to the promotion of the profession\n\n• diploma in occupational therapist recognized at Swiss level\n\n• experience in hospital and rehabilitation an asset\n\n• mastery of the French or German language, with good knowledge of the other language\n\n• knowledge of common computer tools\n\n• relational qualities and sense of communication\n\n• autonomy and organizational capacity\n\n• responsibility\n\n• flexibility and dynamism",
-        "de": "• Gewährleistung qualitativ hochwertiger therapeutischer Leistungen, insbesondere im Rahmen der Krankenhaustätigkeit in der Geriatrie und Rehabilitation sowie im Rahmen der ambulanten Tätigkeit\n\n• Entwicklung und Unterstützung interdisziplinärer Arbeit\n\n• Teilnahme an Ergotherapie / Physiotherapie HFR-Projekten\n\n• Suche und Anwendung von Good Practice Guides\n\n• Förderung der Qualität der Dienstleistungen durch das Duo Ergotherapeut-Physiotherapeut\n\n• Beitrag zum Wandel durch Verbesserungsvorschläge\n\n• Beitrag zur Förderung des Berufs\n\n• Diplom in Ergotherapeut auf Schweizer Ebene anerkannt\n\n• Erfahrung in Krankenhaus und Rehabilitation ein Asset\n\n• Beherrschung der französischen oder deutschen Sprache, mit guten Kenntnissen der anderen Sprache\n\n• Kenntnisse über gängige Computerwerkzeuge\n\n• Beziehungsqualitäten und Kommunikationssinn\n\n• Autonomie und Organisationsfähigkeit\n\n• Verantwortung\n\n• Flexibilität und Dynamik",
-        "fr": "• garantir des prestations thérapeutiques de grande qualité, dans le cadre de l’activité hospitalière en gériatrie et réadaptation en particulier ainsi que dans le cadre de l’activité ambulatoire\n\n• développer et pérenniser le travail interdisciplinaire\n\n• participer aux projets du service d'ergothérapie / physiothérapie HFR\n\n• rechercher et appliquer les guides de bonnes pratiques\n\n• favoriser la qualité des prestations à travers le duo ergothérapeute-physiothérapeute\n\n• contribuer aux changements en proposant des améliorations\n\n• contribuer à la promotion de la profession\n\n• diplôme d'ergothérapeute reconnu au niveau suisse\n\n• expérience en milieu hospitalier et en réadaptation un atout\n\n• maîtrise de la langue française ou allemande, avec de bonnes connaissances de l’autre langue\n\n• connaissances des outils informatiques usuels\n\n• qualités relationnelles et sens de la communication\n\n• autonomie et capacité d'organisation\n\n• sens des responsabilités\n\n• flexibilité et dynamisme"
-      },
-      "location": "Tafers, Switzerland",
-      "canton": "FR",
-      "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1086",
-      "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:54:53.144Z",
-      "addressLocality": "Tafers",
-      "addressRegion": "FR",
-      "streetAddress": "Tafers",
-      "postalCode": "1712",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-23T14:46:17+00:00",
-      "postedDate": "2026-11-23T14:46:17+00:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1086",
-      "jobReqId": "1086",
-      "externalId": "1086",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "ergotherapeute-hfr-hopital-fribourgeois-fribourg",
-        "ergotherapeute-hfr-hopital-fribourgeois-tafers",
-        "terapeuta-del-lavoro-hopital-fribourgeois-hfr-fribourg"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "ergotherapeute-hfr-hopital-fribourgeois-fribourg",
-          "ergotherapeute-hfr-hopital-fribourgeois-tafers",
-          "terapeuta-del-lavoro-hopital-fribourgeois-hfr-fribourg"
-        ],
-        "en": [
-          "ergotherapeute-hfr-hopital-fribourgeois-fribourg",
-          "ergotherapeute-hfr-hopital-fribourgeois-tafers"
-        ],
-        "de": [
-          "ergotherapeute-hfr-hopital-fribourgeois-fribourg",
-          "ergotherapeute-hfr-hopital-fribourgeois-tafers"
-        ],
-        "fr": [
-          "ergotherapeute-hfr-hopital-fribourgeois-fribourg"
-        ]
-      },
-      "firstSeenAt": "2026-11-23T21:45:41.889Z",
-      "salaryMin": 84000,
-      "salaryMax": 119000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 84000,
-          "maxValue": 119000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T21:54:53.144Z",
+      "validThrough": "2027-02-16T09:51:27.563Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1501,7 +1236,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1676",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:54:52.736Z",
+      "crawledAt": "2027-01-01T09:51:27.164Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1552,7 +1287,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:54:52.736Z",
+      "validThrough": "2027-02-28T09:51:27.164Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1586,7 +1321,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1606",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:54:52.333Z",
+      "crawledAt": "2027-01-01T09:51:26.603Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -1637,7 +1372,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T21:54:52.333Z",
+      "validThrough": "2027-02-28T09:51:26.603Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1672,7 +1407,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1494",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:54:51.936Z",
+      "crawledAt": "2027-01-01T09:51:26.061Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1723,7 +1458,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:54:51.936Z",
+      "validThrough": "2027-03-02T09:51:26.061Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1758,7 +1493,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1678",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:54:51.532Z",
+      "crawledAt": "2027-01-01T09:51:25.631Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1795,7 +1530,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:54:51.532Z",
+      "validThrough": "2027-03-03T09:51:25.631Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1830,7 +1565,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1624",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:54:51.133Z",
+      "crawledAt": "2027-01-01T09:51:25.185Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1881,7 +1616,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:54:51.133Z",
+      "validThrough": "2027-03-04T09:51:25.185Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1915,7 +1650,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1688",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:54:50.734Z",
+      "crawledAt": "2027-01-01T09:51:24.784Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1968,7 +1703,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:54:50.734Z",
+      "validThrough": "2027-03-08T09:51:24.784Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2002,7 +1737,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1668",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:54:50.316Z",
+      "crawledAt": "2027-01-01T09:51:24.370Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -2090,7 +1825,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T21:54:50.316Z",
+      "validThrough": "2027-03-10T09:51:24.370Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2125,7 +1860,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1657",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:54:49.900Z",
+      "crawledAt": "2027-01-01T09:51:23.983Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -2181,7 +1916,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T21:54:49.900Z",
+      "validThrough": "2027-03-10T09:51:23.983Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2215,7 +1950,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1714",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:54:49.480Z",
+      "crawledAt": "2027-01-01T09:51:23.483Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -2271,7 +2006,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T21:54:49.480Z",
+      "validThrough": "2027-03-11T09:51:23.483Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2305,7 +2040,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1694",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:54:49.049Z",
+      "crawledAt": "2027-01-01T09:51:23.024Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2387,7 +2122,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T21:54:49.049Z",
+      "validThrough": "2027-03-12T09:51:23.024Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2421,7 +2156,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1679",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:54:48.650Z",
+      "crawledAt": "2027-01-01T09:51:22.617Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2505,245 +2240,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T21:54:48.650Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "hfr-hopital-fribourgeois-bffaf07084ab",
-      "slug": "assistente-medica-hopital-fribourgeois-hfr-fribourg",
-      "slugByLocale": {
-        "it": "assistente-medica-hopital-fribourgeois-hfr-fribourg",
-        "en": "medical-assistant-hopital-fribourgeois-hfr-fribourg",
-        "de": "medizinische-praxisassistentin-hopital-fribourgeois-hfr-fribourg-switzerland",
-        "fr": "assistante-medicale-hfr-hopital-fribourgeois-fribourg"
-      },
-      "company": "Hôpital fribourgeois (HFR)",
-      "companyKey": "hfr-hopital-fribourgeois",
-      "companyDomain": "h-fr.ch",
-      "title": "Assistante médicale",
-      "titleByLocale": {
-        "it": "Assistente medica",
-        "en": "Medical Assistant",
-        "de": "Medizinische Praxisassistentin",
-        "fr": "Assistante médicale"
-      },
-      "description": "Nous recherchons un-e collaborateur-trice en policlinique sur le site de Fribourg\n\n• accueillir les patient-e-s à la consultation ambulatoire du service\n\n• assister le personnel médical lors d’examens et de procédures\n\n• gérer les tâches administratives liées aux dossiers médicaux, à la facturation et aux rendez-vous\n\n• corriger et transmettre les rapports de consultation\n\n• coordonner l’occupation des locaux selon les besoins des utilisateur-trice-s\n\n• assurer la gestion du stock et le maintien de la propreté des locaux et des salles de consultation\n\n• CFC d’assistant-e médical-e ou formation équivalente\n\n• expérience confirmée dans le domaine médical\n\n• maîtrise du français et de très bonnes connaissances de l’allemand\n\n• excellente maîtrise des outils informatiques (MS Office)\n\n• connaissance des applications institutionnelles (Polypoint, MedFolio), un atout\n\n• capacité à travailler dans un environnement dynamique impliquant de multiples parties prenantes\n\n• sens de la collaboration, esprit d’équipe et respect\n\n• polyvalence et flexibilité",
-      "descriptionByLocale": {
-        "it": "Cerchiamo una collaboratrice o un collaboratore in policlinica presso il sito di Friburgo\n\nCompiti\n\n- accogliere i/le pazienti alla consulta ambulatoriale del servizio\n- assistere il personale medico durante esami e procedure\n- gestire le attività amministrative legate alle cartelle cliniche, alla fatturazione e agli appuntamenti\n- correggere e trasmettere i referti di consulta\n- coordinare l'occupazione dei locali in base alle esigenze delle persone utilizzatrici\n- garantire la gestione delle scorte e il mantenimento della pulizia dei locali e delle sale di visita\n\nProfilo ricercato\n\n- CFC di assistente medica o formazione equivalente\n- esperienza confermata nel settore medico\n- padronanza del francese e ottime conoscenze del tedesco\n- eccellente padronanza degli strumenti informatici (MS Office)\n- conoscenza delle applicazioni istituzionali (Polypoint, MedFolio): un vantaggio\n- capacità di lavorare in un ambiente dinamico che implica molteplici parti interessate\n- senso di collaborazione, spirito di squadra e rispetto\n- polivalenza e flessibilità",
-        "en": "We are looking for a collaborator (m/f) in the polyclinic at the Fribourg site\n\nTasks\n\n- welcome patients at the outpatient consultation of the department\n- assist the medical staff during examinations and procedures\n- manage administrative tasks related to medical records, invoicing and appointments\n- correct and forward consultation reports\n- coordinate the occupancy of the premises according to the needs of users\n- ensure stock management and the maintenance of cleanliness of the premises and consultation rooms\n\nDesired profile\n\n- Federal Vocational Qualification (CFC) as a medical assistant or equivalent training\n- confirmed experience in the medical field\n- mastery of French and very good knowledge of German\n- excellent command of IT tools (MS Office)\n- knowledge of institutional applications (Polypoint, MedFolio) is an asset\n- ability to work in a dynamic environment involving multiple stakeholders\n- sense of collaboration, team spirit and respect\n- versatility and flexibility",
-        "de": "Wir suchen eine Mitarbeiterin oder einen Mitarbeiter in der Poliklinik am Standort Freiburg\n\nAufgaben\n\n- die Patientinnen und Patienten in der ambulanten Konsultation des Dienstes empfangen\n- das medizinische Personal bei Untersuchungen und Prozeduren assistieren\n- administrative Aufgaben im Zusammenhang mit Patientenakten, Fakturierung und Terminen bearbeiten\n- Konsultationsberichte korrigieren und weiterleiten\n- die Belegung der Räume gemäss den Bedürfnissen der Benutzerinnen und Benutzer koordinieren\n- die Bestandswirtschaftung sowie die Sauberkeit der Räume und Konsultationszimmer sicherstellen\n\nGesuchtes Profil\n\n- Eidgenössisches Fähigkeitszeugnis (EFZ) als medizinische Praxisassistentin oder equivalente Ausbildung\n- bestätigte Erfahrung im medizinischen Bereich\n- Beherrschung des Französischen und sehr gute Kenntnisse in Deutsch\n- sehr gute Beherrschung der IT-Tools (MS Office)\n- Kenntnis der institutionellen Anwendungen (Polypoint, MedFolio) von Vorteil\n- Fähigkeit, in einem dynamischen Umfeld mit vielen Interessensgruppen zu arbeiten\n- Sinn für Zusammenarbeit, Teamgeist und Respekt\n- Vielseitigkeit und Flexibilität",
-        "fr": "Nous recherchons un-e collaborateur-trice en policlinique sur le site de Fribourg\n\n• accueillir les patient-e-s à la consultation ambulatoire du service\n\n• assister le personnel médical lors d’examens et de procédures\n\n• gérer les tâches administratives liées aux dossiers médicaux, à la facturation et aux rendez-vous\n\n• corriger et transmettre les rapports de consultation\n\n• coordonner l’occupation des locaux selon les besoins des utilisateur-trice-s\n\n• assurer la gestion du stock et le maintien de la propreté des locaux et des salles de consultation\n\n• CFC d’assistant-e médical-e ou formation équivalente\n\n• expérience confirmée dans le domaine médical\n\n• maîtrise du français et de très bonnes connaissances de l’allemand\n\n• excellente maîtrise des outils informatiques (MS Office)\n\n• connaissance des applications institutionnelles (Polypoint, MedFolio), un atout\n\n• capacité à travailler dans un environnement dynamique impliquant de multiples parties prenantes\n\n• sens de la collaboration, esprit d’équipe et respect\n\n• polyvalence et flexibilité"
-      },
-      "location": "Fribourg, Switzerland",
-      "canton": "FR",
-      "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1693",
-      "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:54:48.227Z",
-      "addressLocality": "Fribourg",
-      "addressRegion": "FR",
-      "streetAddress": "Fribourg",
-      "postalCode": "1700",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "junior",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-14T15:19:46+00:00",
-      "postedDate": "2026-12-14T15:19:46+00:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1693",
-      "jobReqId": "1693",
-      "externalId": "1693",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "CFC di assistente medica o formazione equivalente",
-          "esperienza confermata nel settore medico",
-          "padronanza del francese e ottime conoscenze del tedesco",
-          "eccellente padronanza degli strumenti informatici (MS Office)",
-          "conoscenza delle applicazioni istituzionali (Polypoint, MedFolio): un vantaggio",
-          "capacità di lavorare in un ambiente dinamico con molteplici parti interessate",
-          "senso di collaborazione, spirito di squadra e rispetto",
-          "polivalenza e flessibilità"
-        ],
-        "en": [
-          "CFC as a medical assistant or equivalent training",
-          "confirmed experience in the medical field",
-          "command of French and very good knowledge of German",
-          "excellent command of IT tools (MS Office)",
-          "knowledge of institutional applications (Polypoint, MedFolio) is an asset",
-          "ability to work in a dynamic environment involving multiple stakeholders",
-          "sense of collaboration, team spirit and respect",
-          "versatility and flexibility"
-        ],
-        "de": [
-          "CFC als medizinische Assistenz oder gleichwertige Ausbildung",
-          "bestätigte Erfahrung im medizinischen Bereich",
-          "Beherrschung des Französischen und sehr gute Kenntnisse des Deutschen",
-          "sehr gute Beherrschung der IT-Tools (MS Office)",
-          "Kenntnis der institutionellen Anwendungen (Polypoint, MedFolio) von Vorteil",
-          "Fähigkeit, in einem dynamischen Umfeld mit vielen Beteiligten zu arbeiten",
-          "Zusammenarbeitssinn, Teamgeist und Respekt",
-          "Vielseitigkeit und Flexibilität"
-        ]
-      },
-      "previousSlugs": [
-        "assistante-medicale-hfr-hopital-fribourgeois-fribourg",
-        "mitarbeiter-in-poliklinik-hopital-fribourgeois-hfr-fribourg"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "assistante-medicale-hfr-hopital-fribourgeois-fribourg"
-        ],
-        "en": [
-          "assistante-medicale-hfr-hopital-fribourgeois-fribourg"
-        ],
-        "de": [
-          "mitarbeiter-in-poliklinik-hopital-fribourgeois-hfr-fribourg",
-          "assistante-medicale-hfr-hopital-fribourgeois-fribourg"
-        ]
-      },
-      "firstSeenAt": "2026-12-15T13:44:32.729Z",
-      "salaryMin": 84000,
-      "salaryMax": 119000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 84000,
-          "maxValue": 119000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T21:54:48.227Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "hfr-hopital-fribourgeois-7fa300ec2af9",
-      "slug": "segretario-a-medico-a-hopital-fribourgeois-hfr-fribourg",
-      "slugByLocale": {
-        "it": "segretario-a-medico-a-hopital-fribourgeois-hfr-fribourg",
-        "en": "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg",
-        "de": "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg",
-        "fr": "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg"
-      },
-      "company": "Hôpital fribourgeois (HFR)",
-      "companyKey": "hfr-hopital-fribourgeois",
-      "companyDomain": "h-fr.ch",
-      "title": "Secrétaire médical-e",
-      "titleByLocale": {
-        "it": "Segretario/a medico",
-        "en": "Medical Secretary",
-        "de": "Arztsekretär/in",
-        "fr": "Secrétaire médical-e"
-      },
-      "description": "• accueillir les patient-e-s\n\n• gestion de la prise de rendez-vous (agenda électronique, demandes d’examens)\n\n• suivi du dossier des patients, convocation des patients\n\n• assistance à la consultation ambulatoire (planification des opérations)\n\n• corriger les rapports médicaux\n\n• contrôler la saisie des prestations du service\n\n• effectuer divers travaux administratifs inhérents au service\n\n• CFC d’employé-e de commerce ou diplôme équivalent avec de préférence diplôme complémentaire de secrétaire médicale\n\n• connaissances du milieu médical avec bonnes connaissances de la terminologie médicale\n\n• maîtrise de la langue française avec un très bon niveau d'allemand\n\n• excellente maîtrise des outils informatiques (MS Office)\n\n• excellente gestion du stress, sens de l’organisation, flexibilité, facilité de communication et fiabilité",
-      "descriptionByLocale": {
-        "it": "Compiti\n\n- accogliere i pazienti\n- gestione della presa di appuntamenti (agenda elettronica, richieste di esami)\n- monitoraggio del dossier dei pazienti, convocazione dei pazienti\n- assistenza alla consulenza ambulatoriale (pianificazione degli interventi)\n- correzione dei referti medici\n- controllo dell'inserimento delle prestazioni del servizio\n- esecuzione di vari lavori amministrativi inerenti al servizio\n\nProfilo ricercato\n\n- CFC di impiegato/a di commercio o diploma equivalente, preferibilmente con diploma complementare di segretaria/o medica/o\n- conoscenza dell'ambiente medico con buone conoscenze della terminologia medica\n- padronanza della lingua francese con buone conoscenze di tedesco\n- eccellente padronanza degli strumenti informatici (MS Office)\n- eccellente gestione dello stress, senso dell'organizzazione, flessibilità, facilità di comunicazione e affidabilità",
-        "en": "Responsibilities\n\n- welcome patients\n- managing appointment scheduling (electronic diary, examination requests)\n- follow-up of patient files, summoning patients\n- assistance with outpatient consultations (scheduling of operations)\n- correcting medical reports\n- checking the entry of the department's billable services\n- carrying out various administrative tasks related to the department\n\nDesired profile\n\n- Federal Vocational Qualification (CFC) as a commercial employee or equivalent diploma, preferably with a complementary diploma as a medical secretary\n- knowledge of the medical environment with good knowledge of medical terminology\n- mastery of French with good knowledge of German\n- excellent mastery of IT tools (MS Office)\n- excellent stress management, sense of organisation, flexibility, ease of communication and reliability",
-        "de": "Aufgaben\n\n- Empfang der Patientinnen und Patienten\n- Verwaltung der Terminvergabe (elektronischer Agenda, Untersuchungsanfragen)\n- Betreuung der Patientendossiers, Einladen der Patientinnen und Patienten\n- Assistenz bei der ambulanten Konsultation (Planung der Operationen)\n- Korrektur von medizinischen Berichten\n- Kontrolle der Eingabe der Leistungen des Dienstes\n- Ausführung verschiedener administrativer Arbeiten des Dienstes\n\nGesuchtes Profil\n\n- EFZ als Kaufmann/Kauffrau oder equivalenter Abschluss, vorzugsweise mit zusätzlichem Abschluss als medizinische Sekretärin/medizinischer Sekretär\n- Kenntnis des medizinischen Umfelds mit guten Kenntnissen der medizinischen Terminologie\n- Beherrschung der französischen Sprache mit guten Kenntnissen in Deutsch\n- excelente Beherrschung der IT-Tools (MS Office)\n- excelente Stressbewältigung, Organisationssinn, Flexibilität, Kommunikationsfreude und Zuverlässigkeit",
-        "fr": "• accueillir les patient-e-s\n\n• gestion de la prise de rendez-vous (agenda électronique, demandes d’examens)\n\n• suivi du dossier des patients, convocation des patients\n\n• assistance à la consultation ambulatoire (planification des opérations)\n\n• corriger les rapports médicaux\n\n• contrôler la saisie des prestations du service\n\n• effectuer divers travaux administratifs inhérents au service\n\n• CFC d’employé-e de commerce ou diplôme équivalent avec de préférence diplôme complémentaire de secrétaire médicale\n\n• connaissances du milieu médical avec bonnes connaissances de la terminologie médicale\n\n• maîtrise de la langue française avec un très bon niveau d'allemand\n\n• excellente maîtrise des outils informatiques (MS Office)\n\n• excellente gestion du stress, sens de l’organisation, flexibilité, facilité de communication et fiabilité"
-      },
-      "location": "Fribourg, Switzerland",
-      "canton": "FR",
-      "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1672",
-      "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:54:47.819Z",
-      "addressLocality": "Fribourg",
-      "addressRegion": "FR",
-      "streetAddress": "Fribourg",
-      "postalCode": "1700",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-15T09:40:45+00:00",
-      "postedDate": "2026-12-15T09:40:45+00:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1672",
-      "jobReqId": "1672",
-      "externalId": "1672",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Conoscenze dell'ambiente medico con buone conoscenze della terminologia medica",
-          "Padronanza della lingua francese con buone conoscenze in tedesco",
-          "Ottima padronanza degli strumenti informatici (MS Office)",
-          "Ottima gestione dello stress, senso dell'organizzazione, flessibilità, facilità di comunicazione e affidabilità",
-          "Conoscenza dell'ambiente medico e buona conoscenza della terminologia medica",
-          "Padronanza della lingua francese con buone conoscenze di tedesco",
-          "Eccellente padronanza degli strumenti informatici (MS Office)",
-          "Eccellente gestione dello stress e senso dell'organizzazione"
-        ],
-        "en": [
-          "Knowledge of the medical environment with good knowledge of medical terminology",
-          "Mastery of French with good knowledge of German",
-          "Excellent command of IT tools (MS Office)",
-          "Excellent stress management, organisational skills, flexibility, ease of communication and reliability",
-          "Knowledge of the medical environment and good knowledge of medical terminology",
-          "Excellent mastery of IT tools (MS Office)",
-          "Excellent stress management and sense of organisation",
-          "Flexibility, ease of communication and reliability"
-        ],
-        "de": [
-          "Kenntnisse im medizinischen Umfeld mit guten Kenntnissen der medizinischen Terminologie",
-          "Beherrschung der französischen Sprache mit guten Kenntnissen in Deutsch",
-          "Sehr gute Beherrschung der IT-Tools (MS Office)",
-          "Sehr gute Stressbewältigung, Organisationssinn, Flexibilität, Kommunikationsfähigkeit und Zuverlässigkeit",
-          "Kenntnis des medizinischen Umfelds und gute Kenntnisse der medizinischen Terminologie",
-          "Beherrschung des Französischen mit guten Kenntnissen in Deutsch",
-          "Excellente Beherrschung der IT-Tools (MS Office)",
-          "Excellente Stressbewältigung und Organisationssinn"
-        ]
-      },
-      "previousSlugs": [
-        "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg",
-        "segretario-a-medico-a-hopital-fribourgeois-hfr-fribourg-switzerland",
-        "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg",
-          "segretario-a-medico-a-hopital-fribourgeois-hfr-fribourg-switzerland",
-          "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2"
-        ],
-        "en": [
-          "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2"
-        ],
-        "de": [
-          "secretaire-medical-e-hfr-hopital-fribourgeois-fribourg-2"
-        ]
-      },
-      "firstSeenAt": "2026-11-12T09:58:00.862Z",
-      "salaryMin": 84000,
-      "salaryMax": 119000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 84000,
-          "maxValue": 119000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:54:47.819Z",
+      "validThrough": "2027-03-12T09:51:22.617Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2777,7 +2274,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1685",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:54:47.428Z",
+      "crawledAt": "2027-01-01T09:51:22.151Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2828,7 +2325,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T21:54:47.428Z",
+      "validThrough": "2027-03-16T09:51:22.151Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2862,7 +2359,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1677",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:54:47.026Z",
+      "crawledAt": "2027-01-01T09:51:21.748Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2913,7 +2410,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T21:54:47.026Z",
+      "validThrough": "2027-03-16T09:51:21.748Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2948,7 +2445,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1722",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:54:46.561Z",
+      "crawledAt": "2027-01-01T09:51:21.293Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2999,7 +2496,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T21:54:46.561Z",
+      "validThrough": "2027-03-17T09:51:21.293Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3034,7 +2531,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1725",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:54:46.138Z",
+      "crawledAt": "2027-01-01T09:51:20.885Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -3085,7 +2582,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T21:54:46.138Z",
+      "validThrough": "2027-03-22T09:51:20.885Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3119,7 +2616,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1675",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:54:45.734Z",
+      "crawledAt": "2027-01-01T09:51:20.451Z",
       "addressLocality": "Meyriez",
       "addressRegion": "FR",
       "streetAddress": "Meyriez",
@@ -3170,7 +2667,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-28T21:54:45.734Z",
+      "validThrough": "2027-03-29T09:51:20.451Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3205,7 +2702,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1621",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-29T21:54:45.307Z",
+      "crawledAt": "2027-01-01T09:51:20.024Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -3227,6 +2724,9 @@
       "externalId": "1621",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "medecin-associe-e-hfr-hopital-fribourgeois-fribourg"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "medecin-associe-e-hfr-hopital-fribourgeois-fribourg"
@@ -3238,9 +2738,6 @@
           "medecin-associe-e-hfr-hopital-fribourgeois-fribourg"
         ]
       },
-      "previousSlugs": [
-        "medecin-associe-e-hfr-hopital-fribourgeois-fribourg"
-      ],
       "firstSeenAt": "2026-12-29T09:50:30.332Z",
       "salaryMin": 84000,
       "salaryMax": 119000,
@@ -3256,8 +2753,95 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T21:54:45.307Z",
+      "validThrough": "2027-03-29T09:51:20.024Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "hfr-hopital-fribourgeois-1f0fa0d125a7",
+      "slug": "infermiera-head-care-unit-icus-hopital-fribourgeois-hfr-fribourg-switzerland",
+      "slugByLocale": {
+        "it": "infermiera-head-care-unit-icus-hopital-fribourgeois-hfr-fribourg-switzerland",
+        "en": "nurse-head-care-unit-icus-hopital-fribourgeois-hfr-fribourg-switzerland",
+        "de": "krankenschwester-head-care-unit-icus-hopital-fribourgeois-hfr-fribourg-switzerland",
+        "fr": "infirmier-ere-chef-fe-d-unite-de-soins-icus-hfr-hopital-fribourgeois-fribourg"
+      },
+      "company": "Hôpital fribourgeois (HFR)",
+      "companyKey": "hfr-hopital-fribourgeois",
+      "companyDomain": "h-fr.ch",
+      "title": "Infirmier-ère-chef-fe d'unité de soins ICUS",
+      "titleByLocale": {
+        "it": "Infermiera Head Care Unit ICUS",
+        "en": "Nurse Head Care Unit ICUS",
+        "de": "Krankenschwester Head Care Unit ICUS",
+        "fr": "Infirmier-ère-chef-fe d'unité de soins ICUS"
+      },
+      "description": "Le service de pédiatrie de l’HFR recherche un-e infirmier-ère-chef-fe d’unité de soins (ICUS) pour rejoindre une équipe dynamique et engagée. Dans cette fonction clé, vous assurez le leadership et la gestion de l’équipe soignante, garantissez la qualité et la sécurité des soins et contribuez activement au développement du service. Vous évoluerez dans un environnement interprofessionnel stimulant, où l’accompagnement des équipes, l’innovation et l’amélioration continue occupent une place centrale.\n\n• Anticiper, organiser et gérer l'ensemble du personnel soignant de l'unité, en adaptant les ressources aux besoins et à l'activité du service.\n\n• Diriger, fédérer et accompagner les collaborateurs en favorisant un environnement de travail bienveillant, motivant et propice au développement professionnel.\n\n• Garantir la qualité, la sécurité et la continuité des soins pédiatriques, en plaçant l'enfant et sa famille au centre des préoccupations.\n\n• Collaborer étroitement avec le corps médical et les différents partenaires interdisciplinaires, notamment les urgences pédiatriques et la néonatologie.\n\n• Piloter des projets d'amélioration et de développement, accompagner les changements et contribuer à l'atteinte des objectifs du service et du département.\n\n• Favoriser la collaboration interprofessionnelle et assurer une communication transparente et constructive avec les équipes, le corps médical et la hiérarchie.\n\n• Participer à la politique générale et à l'organisation de l'HFR, en incarnant les valeurs institutionnelles.\n\n• Contribuer, en collaboration avec le chef de service, au processus budgétaire annuel et à une gestion efficiente des ressources.\n\n• Promouvoir le développement des compétences et organiser la formation continue du personnel en collaboration avec le ou la clinicien-ne du service.\n\n• Diplôme d'infirmier-ère reconnu par la Croix-Rouge suisse.\n\n• Diplôme de management de proximité, formation jugée équivalente ou volonté de l'entreprendre.\n\n• Expérience professionnelle confirmée en pédiatrie (minimum 3 ans).\n\n• Expérience en gestion d'équipe constituant un atout.\n\n• Maîtrise de la langue française et bonnes connaissances de la langue allemande.\n\n• Leadership fédérateur, capacité à mobiliser les équipes et à accompagner le changement.\n\n• Excellentes qualités relationnelles, sens de la communication, de l'écoute et de la négociation.\n\n• Sens développé de l'organisation, des priorités et des responsabilités.\n\n• Capacité à travailler en réseau et à favoriser la collaboration interprofessionnelle.\n\n• Personnalité proactive, dynamique, créative et flexible, faisant preuve de rigueur et d'autonomie.",
+      "descriptionByLocale": {
+        "it": "L'HFR Paediatric Service sta cercando un Head Nurse for Care Unit (ICUS) per unire un team dinamico e impegnato. In questa funzione chiave, si garantisce la leadership e la gestione del team di assistenza, garantire la qualità e la sicurezza della cura e contribuire attivamente allo sviluppo del servizio. Si evolverà in un ambiente stimolante interprofessionale, dove il supporto del team, l'innovazione e il miglioramento continuo sono centrali.\n\n• Anticipare, organizzare e gestire il personale sanitario dell'intera unità, adattando le risorse alle esigenze e all'attività del servizio.\n\n• Leader, federazione e supporto ai dipendenti, promuovendo un ambiente di lavoro attento, motivante e solidale per lo sviluppo professionale.\n\n• Assicurare la qualità, la sicurezza e la continuità della cura pediatrica, ponendo il bambino e la sua famiglia al centro della preoccupazione.\n\n• Lavorare a stretto contatto con la professione medica e i vari partner interdisciplinari, tra cui emergenze pedonali e neonatologia.\n\n• Piombo di progetti di miglioramento e sviluppo, cambiamenti di sostegno e contribuire a obiettivi di servizio e di reparto.\n\n• Promuovere la collaborazione interprofessionale e garantire una comunicazione trasparente e costruttiva con i team, la professione medica e la gerarchia.\n\n• Partecipazione alla politica generale e all'organizzazione dell'HFR, che comprende valori istituzionali.\n\n• Contribuisci, in collaborazione con il Responsabile del Servizio, al processo di bilancio annuale e alla gestione efficiente delle risorse.\n\n• Promuovere lo sviluppo delle competenze e organizzare la formazione continua del personale in collaborazione con il medico.\n\n• Diploma in allattamento riconosciuto dalla Croce Rossa svizzera.\n\n• Diploma di gestione comunitaria, formazione considerata equivalente o volontà di intraprenderla.\n\n• Confermata esperienza professionale in pediatria (minimo 3 anni).\n\n• Esperienza di gestione del team come risorsa.\n\n• Masterizzazione della lingua francese e buona conoscenza della lingua tedesca.\n\n• Leadership federata, capacità di mobilitare le squadre e il cambiamento di supporto.\n\n• Qualità relazionali eccellenti, senso di comunicazione, ascolto e negoziazione.\n\n• Un senso sviluppato di organizzazione, priorità e responsabilità.\n\n• Capacità di rete e favorire la collaborazione interprofessionale.\n\n• Personalità attiva, dinamica, creativa e flessibile, dimostrando rigore e autonomia.",
+        "en": "The HFR Paediatric Service is looking for a Head Nurse for Care Unit (ICUS) to join a dynamic and committed team. In this key function, you ensure the leadership and management of the care team, ensure the quality and safety of care and actively contribute to the development of the service. You will evolve in a stimulating interprofessional environment, where team support, innovation and continuous improvement are central.\n\n• Anticipate, organize and manage the entire unit's health care staff, adapting resources to the needs and activity of the service.\n\n• Lead, federate and support employees by fostering a caring, motivating and supportive work environment for professional development.\n\n• Ensure the quality, safety and continuity of paediatric care, placing the child and his/her family at the centre of concern.\n\n• Work closely with the medical profession and the various interdisciplinary partners, including paediatric emergencies and neonatology.\n\n• Lead improvement and development projects, support changes, and contribute to service and department objectives.\n\n• Promote interprofessional collaboration and ensure transparent and constructive communication with teams, the medical profession and the hierarchy.\n\n• Participate in the general policy and organization of the HFR, embodying institutional values.\n\n• Contribute, in collaboration with the Head of Service, to the annual budget process and to efficient resource management.\n\n• Promote skills development and organize continuous training of staff in collaboration with the clinician.\n\n• Diploma in nursing recognized by the Swiss Red Cross.\n\n• Community management diploma, training deemed equivalent or willingness to undertake it.\n\n• Confirmed professional experience in paediatrics (minimum 3 years).\n\n• Team management experience as an asset.\n\n• Mastery of the French language and good knowledge of the German language.\n\n• Federated leadership, ability to mobilize teams and support change.\n\n• Excellent relational qualities, sense of communication, listening and negotiation.\n\n• A developed sense of organization, priorities and responsibilities.\n\n• Ability to network and foster interprofessional collaboration.\n\n• Proactive, dynamic, creative and flexible personality, demonstrating rigour and autonomy.",
+        "de": "Der HFR Paediatric Service sucht eine Head Nurse for Care Unit (ICUS), die sich einem dynamischen und engagierten Team anschließt. In dieser Schlüsselfunktion stellen Sie die Führung und das Management des Pflegeteams sicher, gewährleisten die Qualität und Sicherheit der Pflege und tragen aktiv zur Entwicklung des Dienstes bei. Sie entwickeln sich in einem anregenden interprofessionellen Umfeld, in dem Teamunterstützung, Innovation und kontinuierliche Verbesserung von zentraler Bedeutung sind.\n\n• Antizipieren, organisieren und verwalten Sie das Gesundheitspersonal der gesamten Einheit und passen Sie die Ressourcen an die Bedürfnisse und Aktivitäten des Dienstes an.\n\n• Führen, föderieren und unterstützen Sie Mitarbeiter, indem Sie ein fürsorgliches, motivierendes und unterstützendes Arbeitsumfeld für die berufliche Entwicklung fördern.\n\n• Gewährleistung der Qualität, Sicherheit und Kontinuität der pädiatrischen Versorgung, wobei das Kind und seine Familie im Mittelpunkt stehen.\n\n• Arbeiten Sie eng mit der Ärzteschaft und den verschiedenen interdisziplinären Partnern zusammen, einschließlich pädiatrischer Notfälle und Neonatologie.\n\n• Führen Sie Verbesserungs- und Entwicklungsprojekte, unterstützen Sie Änderungen und tragen Sie zu Service- und Abteilungszielen bei.\n\n• Förderung der interprofessionellen Zusammenarbeit und Gewährleistung einer transparenten und konstruktiven Kommunikation mit Teams, Ärzteschaft und Hierarchie.\n\n• Beteiligen Sie sich an der allgemeinen Politik und Organisation des HFR und verkörpern Sie institutionelle Werte.\n\n• Tragen Sie in Zusammenarbeit mit dem Serviceleiter zum jährlichen Budgetprozess und zum effizienten Ressourcenmanagement bei.\n\n• Förderung der Kompetenzentwicklung und Organisation einer kontinuierlichen Schulung des Personals in Zusammenarbeit mit dem Kliniker.\n\n• Diplom in Krankenpflege vom Schweizerischen Roten Kreuz anerkannt.\n\n• Gemeinschaftliches Managementdiplom, als gleichwertig erachtete Ausbildung oder Bereitschaft, es durchzuführen.\n\n• Bestätigte Berufserfahrung in der Pädiatrie (mindestens 3 Jahre).\n\n• Teammanagement-Erfahrung als Asset.\n\n• Beherrschung der französischen Sprache und gute Kenntnisse der deutschen Sprache.\n\n• Föderierte Führung, Fähigkeit, Teams zu mobilisieren und Veränderungen zu unterstützen.\n\n• Hervorragende relationale Qualitäten, Kommunikationssinn, Zuhören und Verhandeln.\n\n• Ein entwickelter Sinn für Organisation, Prioritäten und Verantwortlichkeiten.\n\n• Fähigkeit, sich zu vernetzen und interprofessionelle Zusammenarbeit zu fördern.\n\n• Proaktive, dynamische, kreative und flexible Persönlichkeit, die Strenge und Autonomie demonstriert.",
+        "fr": "Le service de pédiatrie de l’HFR recherche un-e infirmier-ère-chef-fe d’unité de soins (ICUS) pour rejoindre une équipe dynamique et engagée. Dans cette fonction clé, vous assurez le leadership et la gestion de l’équipe soignante, garantissez la qualité et la sécurité des soins et contribuez activement au développement du service. Vous évoluerez dans un environnement interprofessionnel stimulant, où l’accompagnement des équipes, l’innovation et l’amélioration continue occupent une place centrale.\n\n• Anticiper, organiser et gérer l'ensemble du personnel soignant de l'unité, en adaptant les ressources aux besoins et à l'activité du service.\n\n• Diriger, fédérer et accompagner les collaborateurs en favorisant un environnement de travail bienveillant, motivant et propice au développement professionnel.\n\n• Garantir la qualité, la sécurité et la continuité des soins pédiatriques, en plaçant l'enfant et sa famille au centre des préoccupations.\n\n• Collaborer étroitement avec le corps médical et les différents partenaires interdisciplinaires, notamment les urgences pédiatriques et la néonatologie.\n\n• Piloter des projets d'amélioration et de développement, accompagner les changements et contribuer à l'atteinte des objectifs du service et du département.\n\n• Favoriser la collaboration interprofessionnelle et assurer une communication transparente et constructive avec les équipes, le corps médical et la hiérarchie.\n\n• Participer à la politique générale et à l'organisation de l'HFR, en incarnant les valeurs institutionnelles.\n\n• Contribuer, en collaboration avec le chef de service, au processus budgétaire annuel et à une gestion efficiente des ressources.\n\n• Promouvoir le développement des compétences et organiser la formation continue du personnel en collaboration avec le ou la clinicien-ne du service.\n\n• Diplôme d'infirmier-ère reconnu par la Croix-Rouge suisse.\n\n• Diplôme de management de proximité, formation jugée équivalente ou volonté de l'entreprendre.\n\n• Expérience professionnelle confirmée en pédiatrie (minimum 3 ans).\n\n• Expérience en gestion d'équipe constituant un atout.\n\n• Maîtrise de la langue française et bonnes connaissances de la langue allemande.\n\n• Leadership fédérateur, capacité à mobiliser les équipes et à accompagner le changement.\n\n• Excellentes qualités relationnelles, sens de la communication, de l'écoute et de la négociation.\n\n• Sens développé de l'organisation, des priorités et des responsabilités.\n\n• Capacité à travailler en réseau et à favoriser la collaboration interprofessionnelle.\n\n• Personnalité proactive, dynamique, créative et flexible, faisant preuve de rigueur et d'autonomie."
+      },
+      "location": "Fribourg, Switzerland",
+      "canton": "FR",
+      "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1493",
+      "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-31T10:00:08.322Z",
+      "addressLocality": "Fribourg",
+      "addressRegion": "FR",
+      "streetAddress": "Fribourg",
+      "postalCode": "1700",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "senior",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-05T14:55:56+00:00",
+      "postedDate": "2026-11-05T14:55:56+00:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1493",
+      "jobReqId": "1493",
+      "externalId": "1493",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "infirmier-ere-chef-fe-d-unite-de-soins-icus-hfr-hopital-fribourgeois-fribourg"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ere-chef-fe-d-unite-de-soins-icus-hfr-hopital-fribourgeois-fribourg"
+        ],
+        "en": [
+          "infirmier-ere-chef-fe-d-unite-de-soins-icus-hfr-hopital-fribourgeois-fribourg"
+        ],
+        "de": [
+          "infirmier-ere-chef-fe-d-unite-de-soins-icus-hfr-hopital-fribourgeois-fribourg"
+        ]
+      },
+      "firstSeenAt": "2026-11-05T22:01:50.125Z",
+      "salaryMin": 114000,
+      "salaryMax": 161500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 114000,
+          "maxValue": 161500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-04T10:00:08.322Z",
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2027-01-01T09:51:32.710Z"
     }
   ]
 }

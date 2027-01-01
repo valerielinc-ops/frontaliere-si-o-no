@@ -1,7 +1,7 @@
 {
   "crawlerKey": "fnz",
-  "assembledAt": "2026-12-30T10:49:45.170Z",
-  "runId": "179862127129977021",
+  "assembledAt": "2026-12-31T11:00:19.612Z",
+  "runId": "179870767229978461",
   "jobs": [
     {
       "url": "https://fnz.wd3.myworkdayjobs.com/en/fnz_careers/job/Chiasso---Switzerland/Senior-Business-Analyst_REQ-17841",
@@ -26,7 +26,7 @@
         "it": "Analista aziendale senior",
         "en": "Senior Business Analyst",
         "de": "Leitender Business Analyst",
-        "fr": "Senior Business Analyste"
+        "fr": "Analyste d’affaires senior"
       },
       "slugByLocale": {
         "it": "senior-business-analista-fnz-switzerland-ag-chiasso",
@@ -65,7 +65,7 @@
         ]
       },
       "firstSeenAt": "2026-12-19T00:05:39.531Z",
-      "crawledAt": "2026-12-30T10:49:44.929Z",
+      "crawledAt": "2026-12-31T11:00:19.391Z",
       "salaryMin": 75000,
       "salaryMax": 120500,
       "currency": "CHF",
@@ -83,7 +83,7 @@
       "postalCode": "6830",
       "streetAddress": "Chiasso",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T10:49:44.929Z",
+      "validThrough": "2027-03-02T11:00:19.391Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -108,8 +108,8 @@
       "titleByLocale": {
         "it": "Consulente di soluzioni CRM",
         "en": "Solution Consultant CRM",
-        "de": "Solution Berater CRM",
-        "fr": "Conseiller en solutions CRM"
+        "de": "CRM-Lösungsberater",
+        "fr": "Consultant en solutions CRM"
       },
       "slugByLocale": {
         "it": "solution-consulente-crm-fnz-switzerland-ag-chiasso",
@@ -162,7 +162,7 @@
         ]
       },
       "firstSeenAt": "2026-09-04T13:28:24.249Z",
-      "crawledAt": "2026-12-30T10:49:44.929Z",
+      "crawledAt": "2026-12-31T11:00:19.391Z",
       "salaryMin": 63000,
       "salaryMax": 100000,
       "currency": "CHF",
@@ -180,7 +180,7 @@
       "postalCode": "6830",
       "streetAddress": "Chiasso",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T10:49:44.929Z",
+      "validThrough": "2027-01-30T11:00:19.391Z",
       "validThroughSource": "last-observed-window"
     }
   ]

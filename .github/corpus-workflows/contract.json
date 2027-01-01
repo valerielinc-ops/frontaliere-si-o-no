@@ -4,27 +4,27 @@
   "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
   "sourceRepository": "valerielinc-ops/frontaliere-si-o-no",
   "sourceRef": "main",
-  "sourceCommit": "f30f80619e01edc7db0f749ed712a1bf1a945962",
+  "sourceCommit": "fa8f456a73e872d2cccd8d5f117883bb07c3c69b",
   "sourceCommitVerified": true,
   "artifactObservation": {
     "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
     "sourceRef": "main",
-    "sourceCommit": "f30f80619e01edc7db0f749ed712a1bf1a945962"
+    "sourceCommit": "fa8f456a73e872d2cccd8d5f117883bb07c3c69b"
   },
   "groupCount": 25,
   "artifactCount": 26,
   "observerCount": 8,
-  "crawlerCount": 812,
+  "crawlerCount": 819,
   "crawlerRosterCardinality": {
-    "sourceCommit": "f30f80619e01edc7db0f749ed712a1bf1a945962",
+    "sourceCommit": "fa8f456a73e872d2cccd8d5f117883bb07c3c69b",
     "groupCount": 25,
     "artifactCount": 26,
-    "crawlerCount": 812
+    "crawlerCount": 819
   },
   "crawlerGeneration": {
     "mode": "shadow",
     "rosterPath": "scripts/ci/crawler-generation-roster.json",
-    "rosterDigest": "sha256:fdf45983ebd25aa478e0fbdefc44bf50dd23cef01ac4ab39f32f30f9d634d673",
+    "rosterDigest": "sha256:a1052d5c1f59d0583e5f892c85dde070133afb054b57ad80dbc91ae92724abbd",
     "artifactRetentionDays": 14,
     "dispatchesTranslation": false
   },
@@ -147,6 +147,7 @@
     "scripts/update-apply-jobs.mjs",
     "scripts/update-ardentis-jobs.mjs",
     "scripts/update-ardian-jobs.mjs",
+    "scripts/update-arizonapool-ch-jobs.mjs",
     "scripts/update-arlewo-ag-jobs.mjs",
     "scripts/update-arosa-lenzerheide-jobs.mjs",
     "scripts/update-arsante-clinique-de-carouge-jobs.mjs",
@@ -325,6 +326,8 @@
     "scripts/update-filippini-partner-jobs.mjs",
     "scripts/update-fisba-jobs.mjs",
     "scripts/update-fixit-ch-jobs.mjs",
+    "scripts/update-flexsis-ch-6-jobs.mjs",
+    "scripts/update-flexsis-ch-7-jobs.mjs",
     "scripts/update-flexsis-ch-jobs.mjs",
     "scripts/update-flury-stiftung-jobs.mjs",
     "scripts/update-fmi-jobs.mjs",
@@ -370,6 +373,7 @@
     "scripts/update-gzo-wetzikon-jobs.mjs",
     "scripts/update-h-ju-hopital-du-jura-jobs.mjs",
     "scripts/update-h2r-ch-jobs.mjs",
+    "scripts/update-habisreutinger-swiss-jobs.mjs",
     "scripts/update-haeny-com-jobs.mjs",
     "scripts/update-hanseisenring-jobs.mjs",
     "scripts/update-hausmanager-ch-jobs.mjs",
@@ -414,6 +418,7 @@
     "scripts/update-implenia-jobs.mjs",
     "scripts/update-imt-ch-jobs.mjs",
     "scripts/update-info-centro-jobs.mjs",
+    "scripts/update-infrahaustechnik-ch-jobs.mjs",
     "scripts/update-ingene-jobs.mjs",
     "scripts/update-institution-lavigny-jobs.mjs",
     "scripts/update-integra-biosciences-jobs.mjs",
@@ -479,6 +484,7 @@
     "scripts/update-kuhn-rikon-jobs.mjs",
     "scripts/update-kulm-hotel-jobs.mjs",
     "scripts/update-kzu-jobs.mjs",
+    "scripts/update-l-agence-ch-jobs.mjs",
     "scripts/update-lalive-jobs.mjs",
     "scripts/update-le-team-jobs.mjs",
     "scripts/update-lemco-precision-com-jobs.mjs",
@@ -524,6 +530,7 @@
     "scripts/update-moncucco-jobs.mjs",
     "scripts/update-monnin-ch-jobs.mjs",
     "scripts/update-monte-tamaro-jobs.mjs",
+    "scripts/update-moreno-placements-ch-jobs.mjs",
     "scripts/update-mountains-ch-jobs.mjs",
     "scripts/update-mpa-praxisstellen-ch-jobs.mjs",
     "scripts/update-msc-cargo-jobs.mjs",
@@ -623,7 +630,6 @@
     "scripts/update-richnerstutz-ch-jobs.mjs",
     "scripts/update-ricola-jobs.mjs",
     "scripts/update-rieter-jobs.mjs",
-    "scripts/update-riri-jobs.mjs",
     "scripts/update-ritterschumacher-com-jobs.mjs",
     "scripts/update-rituals-cosmetics-jobs.mjs",
     "scripts/update-riveneuve-jobs.mjs",
@@ -661,6 +667,7 @@
     "scripts/update-sintio-ch-jobs.mjs",
     "scripts/update-six-group-jobs.mjs",
     "scripts/update-skan-com-jobs.mjs",
+    "scripts/update-skybris-ch-jobs.mjs",
     "scripts/update-smg-swiss-marketplace-group-jobs.mjs",
     "scripts/update-sobi-jobs.mjs",
     "scripts/update-sodexo-jobs.mjs",
@@ -884,8 +891,8 @@
     {
       "file": "crawler-group-02.yml",
       "sourceLogic": "crawler-group-02-logic.yml",
-      "sourceSha256": "8946170bf4b239de75fcedf92debf40f984b19d1cc7621112c9dcaaa154f772d",
-      "artifactSha256": "1bb3a798eae24b6d6146efa685e5b81a982109c4dcde9c3d67e439d291aed2fa",
+      "sourceSha256": "81a67e8cd883579ccad3077dc77f26f1dec1b933fbc69010b6b7195ba24637d9",
+      "artifactSha256": "784b6e3793f6a54e45b9c0e79fa8221440641a9a7abcb665df6ebd47ae67b216",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "roche",
@@ -922,14 +929,15 @@
         "filippini-partner",
         "regazzi",
         "stadt-thun",
-        "storzmedical-com"
+        "storzmedical-com",
+        "habisreutinger-swiss"
       ]
     },
     {
       "file": "crawler-group-03.yml",
       "sourceLogic": "crawler-group-03-logic.yml",
-      "sourceSha256": "960ea7e0a3a7bf8d9339b2cb9b4533a172f6e733abea4f250457fc6728f7af56",
-      "artifactSha256": "3b653776fb698d485af9f476c0e76becc60bbfc12095cc88cbc25976627eab3a",
+      "sourceSha256": "d8c6ec842c4c8a5dccc596d0010310b719a8032c127e1e7a6312d46d4ed1dcc9",
+      "artifactSha256": "196674aaf188761b8c4bc4592ed60c33d6ee76eb58bc6bd786f00dbcfb006c6b",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "felfel",
@@ -966,14 +974,15 @@
         "energy-vault",
         "ofima",
         "kanton-uri",
-        "sigma-tech"
+        "sigma-tech",
+        "flexsis-ch-6"
       ]
     },
     {
       "file": "crawler-group-04.yml",
       "sourceLogic": "crawler-group-04-logic.yml",
-      "sourceSha256": "66e6799570c5e35bda715360f4e16da3d347757bd1743c870592e9d60e82023b",
-      "artifactSha256": "f4af05e3e8b9ee255895808607c1ca53667b82b7f5ae5842398cef24ef2f869e",
+      "sourceSha256": "017c317cad60d6d6cfbd381af7cc9425c1cbcb9ab4f92e9f4dfe3d404b09d4b0",
+      "artifactSha256": "6e688b88d8928f9d3f7c635fa161551ae0dbcf801a7ea1f7fbc90f51d84d115d",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "spital-limmattal",
@@ -1011,7 +1020,8 @@
         "fondazione-otaf",
         "sensibile",
         "stadt-zug",
-        "talmatch-com"
+        "talmatch-com",
+        "moreno-placements-ch"
       ]
     },
     {
@@ -1377,8 +1387,8 @@
     {
       "file": "crawler-group-13.yml",
       "sourceLogic": "crawler-group-13-logic.yml",
-      "sourceSha256": "8a4d2e20a05eed72dbb15a81cf50bda7f92390f4c390c4477d176c65418d0632",
-      "artifactSha256": "defa3d96c579af1251286bfb958915ef07ff9e1111e90d958dc347ee868b3dca",
+      "sourceSha256": "4a9702baac1ea0e5d77a25d0e3e383270f2c61656c935e3777253c8abaf2460d",
+      "artifactSha256": "d73e31b3f705cf9c39446dec91187e54aa1b96a08ebba9bc9f615daf38039ad8",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "pwc",
@@ -1396,7 +1406,6 @@
         "careers",
         "recruitingapp-2677",
         "pbl",
-        "riri",
         "helsana",
         "lombardi",
         "kuhn-rikon",
@@ -1416,7 +1425,8 @@
         "digitam",
         "zuercherconsulting-ch",
         "pneuhaus-frank",
-        "vistoria-ch-2"
+        "vistoria-ch-2",
+        "arizonapool-ch"
       ]
     },
     {
@@ -1635,8 +1645,8 @@
     {
       "file": "crawler-group-19.yml",
       "sourceLogic": "crawler-group-19-logic.yml",
-      "sourceSha256": "3b812a54a4c6f7ed70cc5a6f90021a818a2f60568444669587f47d1ccd6968c6",
-      "artifactSha256": "c8581455117501a23dfb625e6c0d7cd88417926157989ddf2d9128e108e29aae",
+      "sourceSha256": "370fcd62cf4f68d44425f84b9cf05c7c501dc50ed028e188bba0d51e115cf90f",
+      "artifactSha256": "3b91d6a9ca3e2d815a42510bb5999a6a92b05e60a48cdb83be3338969007d34e",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "migros",
@@ -1674,14 +1684,15 @@
         "lifetech",
         "prospective-kanton-zug",
         "averecura",
-        "foglio-ufficiale-ti"
+        "foglio-ufficiale-ti",
+        "l-agence-ch"
       ]
     },
     {
       "file": "crawler-group-20.yml",
       "sourceLogic": "crawler-group-20-logic.yml",
-      "sourceSha256": "c6f55545a9f2ea5794bbe19102de6b7d40c20cdcb24ded8543cf92a758d755a2",
-      "artifactSha256": "35289872e08a48bd4aaab729df6dee78dc925803cc01ecb47f83e0367b384c71",
+      "sourceSha256": "ccd4424bd69c2a9faabd620b7ec7c5d6f03319b17b5e869c72d42225c3516bb3",
+      "artifactSha256": "06a26f3153e2f4ae5f3fd5726bab92bc9788a37739ad2c74bfddd85e82eaae64",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "ottos",
@@ -1719,14 +1730,15 @@
         "isotech-ticino",
         "prospective-kanton-schwyz",
         "ville-de-geneve",
-        "wattwil-ch"
+        "wattwil-ch",
+        "infrahaustechnik-ch"
       ]
     },
     {
       "file": "crawler-group-21.yml",
       "sourceLogic": "crawler-group-21-logic.yml",
-      "sourceSha256": "04b704d8ffefc37c0cc9d419c7d8939c4714d4f339dd1fb3a42215889e6fc222",
-      "artifactSha256": "03d21819665ffee0cf943ed61b03ff5bb928e0cefc924229225efd7fd72e880e",
+      "sourceSha256": "d4a0b340b5adb83f2503a8acca277f7d22607c5b056cde063b76aa329e42b7da",
+      "artifactSha256": "c6f1c09f92137d2f4684fcb27507900ee423276f14115d98256c42b3d0bf877d",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "orell-fuessli-thalia",
@@ -1764,14 +1776,15 @@
         "umantis-schaffhausen-schulen",
         "coople-com",
         "convalere",
-        "vistoria-ch-vistoria-ch"
+        "vistoria-ch-vistoria-ch",
+        "flexsis-ch-7"
       ]
     },
     {
       "file": "crawler-group-22.yml",
       "sourceLogic": "crawler-group-22-logic.yml",
-      "sourceSha256": "d38caea9d8d7fa53c7c8177dbda7bfc33bd7bc9b37ce2a71054852b2960c454c",
-      "artifactSha256": "4938712f94972bb3e1e8f97ae0ae25a4c730a41a98376741c001e0430ae69951",
+      "sourceSha256": "0f3f66baca42f9bd6b6bc6d453136f8c42fe8a6fa88439e94e52e94bd1e87dcc",
+      "artifactSha256": "ee070ea8cc14b3297a4b49b1e7c20d9564af8f4b8cf21172a26e8697c53763da",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "rittmeyer",
@@ -1809,7 +1822,8 @@
         "grotto-ca-nostra",
         "dekra-arbeit-ch",
         "chrampfcheibe-ch-2",
-        "vistoria-ch-3"
+        "vistoria-ch-3",
+        "skybris-ch"
       ]
     },
     {

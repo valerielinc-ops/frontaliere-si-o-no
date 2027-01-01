@@ -2,7 +2,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { retainPublishedPastEvents } from '../scripts/assemble-events-dataset.mjs';
-import { normalizeEventPeople, withoutAddressPeople } from '../scripts/lib/event-metadata.mjs';
 import { publishedEventRoutes } from '../scripts/lib/events-retention.mjs';
 import {
   eventLd,
@@ -13,7 +12,7 @@ import {
 } from '../build-plugins/eventsSeoPagesPlugin';
 import { MIN_INDEXABLE_WORDS } from '../build-plugins/constants';
 import { readAttr, readTagByAttr } from '../scripts/lib/html-attr.mjs';
-import { hasCompleteGoogleEventData } from '../packages/articles/engine/shared/googleEventDataQuality.mjs';
+import { validateEventStructuredData } from '../scripts/lib/event-structured-data-validation.mjs';
 
 type Event = Parameters<typeof renderEventDetailPage>[0]['event'];
 const seed = JSON.parse(readFileSync(new URL('../data/events-recovery-archive.json', import.meta.url), 'utf8')) as { events: Event[] };
@@ -170,19 +169,13 @@ describe('reported GSC event archive coverage', () => {
         const hasSupportedLocation = Boolean(
           event.comune || event.address?.locality || event.address?.street || event.address?.postalCode,
         );
-        const locality = event.address?.locality?.trim() || event.comune?.trim() || '';
-        const cleanedPeople = withoutAddressPeople({
-          ...event,
-          venue: event.venue?.trim() || locality,
-        }, { label: event.sourceName });
-        const hasSourceBackedPerformer = Boolean(
-          normalizeEventPeople(cleanedPeople.performer, event.url, event.url),
-        );
-        expect(event.recurring === true || !hasSupportedLocation || !hasSourceBackedPerformer, reportedPath).toBe(true);
+        expect(event.recurring === true || !hasSupportedLocation, reportedPath).toBe(true);
         expect(page.html, reportedPath).not.toMatch(/"@type"\s*:\s*"Event"/);
         continue;
       }
-      if (!hasCompleteGoogleEventData(structuredEvent)) {
+      // Google's required facts decide, as on the details still to come: a missing
+      // performer, organizer or offer does not take the markup away.
+      if (validateEventStructuredData(structuredEvent, reportedPath, { allowUnknownAddressCountry: true }).length > 0) {
         expect(page.html, reportedPath).not.toMatch(/"@type"\s*:\s*"Event"/);
         continue;
       }

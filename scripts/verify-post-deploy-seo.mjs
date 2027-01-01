@@ -28,8 +28,10 @@ import { createSign } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { XMLParser, XMLValidator } from 'fast-xml-parser';
 import { utcDaysBefore } from './lib/analytics-settled-window.mjs';
+import { iterateJsonArrayFile } from './lib/read-large-json.mjs';
 import { validateMandatoryJobPostingFields } from './lib/jobposting-mandatory-fields.mjs';
 import { extractRobots, isJobDetailPath } from './lib/seo-health-contract.mjs';
+import { authoritativeJobSitemapFiles, isJobDetailSitemapEntry } from './ci/live-job-sitemap.mjs';
 import { hasJobOrphanNoindexBridgeMarker } from '../build-plugins/shared/jobOrphanNoindexBridgeMarker.mjs';
 import { readAttr, scanMarkupStartTags } from './lib/html-attr.mjs';
 
@@ -40,7 +42,11 @@ const MAX_INSPECT = 10; // API quota friendly
 const MAX_ANALYTICS_CANDIDATES = 20;
 const FETCH_TIMEOUT_MS = 20_000;
 const LIVE_FETCH_TIMEOUT_MS = 10_000;
-const SITEMAP_FETCH_TIMEOUT_MS = 10_000;
+// A continuation of the job sitemap weighs tens of MB.
+const SITEMAP_FETCH_TIMEOUT_MS = 30_000;
+// Active jobs of the deployed build: post-deploy-publish.yml stages it before
+// this check and refuses to continue when it is missing or empty.
+const ACTIVE_JOBS_DATASET = 'data/jobs.json';
 const GOOGLEBOT_USER_AGENT = 'Googlebot/2.1 (+http://www.google.com/bot.html)';
 
 // ── Helpers ─────────────────────────────────────────────────
@@ -289,27 +295,33 @@ export function parseLiveJobSitemapSignals(xml) {
   for (const entry of Array.isArray(entries) ? entries : entries ? [entries] : []) {
     const normalized = typeof entry.loc === 'string' && normalizedPublicUrl(entry.loc);
     if (!normalized) continue;
-    // Active detail URLs have the listing date and priority 0.6. The URL set
-    // can also carry listing/search/company entries with different priority.
-    const isDetail = typeof entry.lastmod === 'string' && entry.lastmod.trim() !== ''
-      && entry.priority === '0.6';
-    signals.set(normalized, isDetail || signals.get(normalized) === true);
+    signals.set(normalized, isJobDetailSitemapEntry(entry) || signals.get(normalized) === true);
   }
   return signals;
 }
 
-async function getLiveJobSitemapSignals() {
+async function fetchLiveSitemap(file) {
   try {
     const response = await fetchWithTimeout(
-      `${SITE_URL}/sitemap-jobs.xml`,
+      `${SITE_URL}/${file}`,
       { headers: { 'user-agent': GOOGLEBOT_USER_AGENT, accept: 'application/xml,text/xml' } },
       SITEMAP_FETCH_TIMEOUT_MS,
     );
-    if (!response.ok) return new Map();
-    return parseLiveJobSitemapSignals(await response.text());
+    return response.ok ? await response.text() : '';
   } catch {
-    return new Map();
+    return '';
   }
+}
+
+/** Signals of the whole active job family: most jobs are in the continuations. */
+async function getLiveJobSitemapSignals() {
+  const signals = new Map();
+  for (const file of authoritativeJobSitemapFiles(await fetchLiveSitemap('sitemap.xml'), SITE_URL)) {
+    for (const [url, isDetail] of parseLiveJobSitemapSignals(await fetchLiveSitemap(file))) {
+      signals.set(url, isDetail || signals.get(url) === true);
+    }
+  }
+  return signals;
 }
 
 async function inspectLivePage(pageUrl) {
@@ -327,25 +339,67 @@ async function inspectLivePage(pageUrl) {
 }
 
 /**
- * Confirm archive provenance independently of sitemap omissions. The crawler
- * must have successfully read the exact canonical page on the live build and
- * observed its noindex tag. Sitemap data plays no role in this proof.
+ * Every address an active job owns: the current slug of each locale and the
+ * previous ones, which must lead to the job and never to an archive.
+ * Returns null when the dataset cannot be read whole: no answer is not "closed".
  */
-export function hasConfirmedExpiredJobArchive(pageUrl, live, inspection, buildTimestamp) {
+export function loadActiveJobSlugs(datasetPath = ACTIVE_JOBS_DATASET) {
+  if (!existsSync(datasetPath)) return null;
+  const slugs = new Set();
+  const add = (value) => {
+    if (typeof value === 'string' && value) slugs.add(value);
+    else if (Array.isArray(value)) value.forEach(add);
+    else if (value && typeof value === 'object') Object.values(value).forEach(add);
+  };
+  try {
+    for (const job of iterateJsonArrayFile(datasetPath)) {
+      add([job?.slug, job?.slugByLocale, job?.previousSlugs, job?.previousSlugsByLocale]);
+    }
+  } catch (error) {
+    log('⚠️', `Active jobs dataset unreadable: ${error.message}`);
+    return null;
+  }
+  return slugs.size > 0 ? slugs : null;
+}
+
+/**
+ * Confirm archive provenance independently of sitemap omissions: the live page
+ * must be the exact archive, and Google must have successfully read the same
+ * canonical page and observed its noindex tag. Sitemap data plays no role.
+ *
+ * `activeJobSlugs` says whether the job is still open. An address owned by an
+ * active job is never a confirmed archive. When the data says the job is closed,
+ * a crawl older than the live build is enough: builds ship several times a day
+ * while Google reads a noindex page every few days, so asking for a newer crawl
+ * reported the same correct archive after every deploy (#15672). Without that
+ * answer (null) only a crawl of the live build counts.
+ */
+export function hasConfirmedExpiredJobArchive(
+  pageUrl,
+  live,
+  inspection,
+  buildTimestamp,
+  activeJobSlugs = null,
+) {
   const normalizedUrl = normalizedPublicUrl(pageUrl);
   if (!normalizedUrl
     || normalizedPublicUrl(inspection?.canonical) !== normalizedUrl
     || inspection?.pageFetchState !== 'SUCCESSFUL'
     || inspection.indexingState !== 'BLOCKED_BY_META_TAG'
+    || !Number.isFinite(Date.parse(inspection.crawlTime || ''))
     || !Number.isFinite(buildTimestamp)
-    || buildTimestamp <= 0
-    || !crawlIsAfterBuild(inspection.crawlTime, buildTimestamp)) {
+    || buildTimestamp <= 0) {
     return false;
   }
 
+  const { pathname } = new URL(normalizedUrl);
+  const activeJobsKnown = activeJobSlugs instanceof Set && activeJobSlugs.size > 0;
+  if (activeJobsKnown && activeJobSlugs.has(pathname.split('/').filter(Boolean).at(-1))) return false;
+  if (!activeJobsKnown && !crawlIsAfterBuild(inspection.crawlTime, buildTimestamp)) return false;
+
   return live?.noindex === true
     && live.liveCanonical === normalizedUrl
-    && live.expiredStaticPath === new URL(normalizedUrl).pathname
+    && live.expiredStaticPath === pathname
     && live.isArchiveTemplate === true;
 }
 
@@ -652,6 +706,12 @@ async function main() {
       + `non-job pages skipped: ${nonJobPageCount}; inspecting ${inspectCandidates.length}...\n`,
   );
 
+  // Read the dataset only when an archive actually needs the answer.
+  const activeJobSlugs = pendingArchiveAlerts.size > 0 ? loadActiveJobSlugs() : null;
+  if (pendingArchiveAlerts.size > 0 && !activeJobSlugs) {
+    log('⚠️', 'Active jobs dataset unavailable — an archive needs a GSC crawl of the live build');
+  }
+
   let passCount = 0;
   let staleCount = 0;
 
@@ -672,9 +732,9 @@ async function main() {
     const shortPath = path.slice(0, 60);
 
     if (pendingArchiveAlerts.has(pageUrl)
-      && hasConfirmedExpiredJobArchive(pageUrl, live, result, liveBuild?.timestamp)) {
+      && hasConfirmedExpiredJobArchive(pageUrl, live, result, liveBuild?.timestamp, activeJobSlugs)) {
       pendingArchiveAlerts.delete(pageUrl);
-      log('  ↪️', `${shortPath} — current GSC crawl confirms the noindex archive`);
+      log('  ↪️', `${shortPath} — closed job, noindex archive confirmed by GSC (crawled: ${result.crawlTime})`);
       await sleep(150);
       continue;
     }

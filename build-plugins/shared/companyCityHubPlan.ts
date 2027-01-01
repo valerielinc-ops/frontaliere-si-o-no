@@ -19,13 +19,18 @@
  *     emitted company × city hub of that city (city hubs sit one click below
  *     the canton hub's navigator);
  *   - Phase 3.3 per-canton company hubs → "{company} locations" links;
- *   - Phase 3.4 itself → the set of pages to emit.
+ *   - Phase 3.4 itself → the set of pages to emit;
+ *   - the job pages → the employer link, when the canton company page is a
+ *     bridge (see `employerCitySlugForJob`).
  * A link can therefore never point at a page that is not emitted, and an
  * emitted page can never lack its parents' links.
  *
  * Pure: every project-specific rule (canton resolution, company slug, city
  * slug) is injected, so the module has no build-time imports.
  */
+
+/** Floor below which a per-canton company page is a noindex bridge, not a hub. */
+export const MIN_JOBS_PER_CANTON_COMPANY = 3;
 
 /** Floor below which a (company, city) pair gets a noindex bridge, not a hub. */
 export const MIN_JOBS_PER_CANTON_COMPANY_CITY = 2;
@@ -201,6 +206,24 @@ export function companyCityLinksForCompany<J>(
     out.push({ companySlug, citySlug, companyName: bucket.name, cityDisplay: bucket.cityDisplay, count: bucket.jobs.length });
   }
   return out.sort((a, b) => (b.count - a.count) || a.cityDisplay.localeCompare(b.cityDisplay) || a.citySlug.localeCompare(b.citySlug));
+}
+
+/**
+ * City slug of the hub a job page should link as «its employer», or '' to keep
+ * the canton company page.
+ *
+ * The two floors differ: with two jobs in one town the canton page is a noindex
+ * bridge that lists no location, while the company × city page is indexable. If
+ * the town is not an official municipality there is no city hub either, and the
+ * page stays without a link (about 40 per locale on 2026-12-30, issue #24213).
+ */
+export function employerCitySlugForJob<J>(plan: CompanyCityPlan<J>, job: J, deps: CompanyCityKeyDeps<J>): string {
+  const key = companyCityKeyOf(job, deps);
+  const byCity = key && plan.get(key.canton)?.get(key.companySlug);
+  if (!key || !byCity || !isEmittedCompanyCityHub(byCity.get(key.citySlug))) return '';
+  let cantonJobs = 0;
+  for (const bucket of byCity.values()) cantonJobs += bucket.jobs.length;
+  return cantonJobs < MIN_JOBS_PER_CANTON_COMPANY ? key.citySlug : '';
 }
 
 type HubLocale = 'it' | 'en' | 'de' | 'fr';

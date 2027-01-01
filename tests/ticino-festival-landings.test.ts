@@ -33,6 +33,8 @@ describe('permanent Ticino festival guides', () => {
         expect(html).toMatch(/<link rel="?canonical"?[^>]*>/);
         expect(html.match(/<link rel="?canonical"?[^>]*>/)?.[0]).toContain(ORIGIN + urlPath);
         expect(html).toContain(festival.source);
+        expect(html).toContain('"@type":"BreadcrumbList"');
+        expect(html).toContain(`"position":4,"name":${JSON.stringify(festival.copy[locale].title)},"item":"${ORIGIN}${urlPath}"`);
         for (const alternate of LOCALES) {
           expect(html).toMatch(new RegExp(`hreflang="?${alternate}"? href="${ORIGIN}${ticinoFestivalPath(alternate, festival)}"`));
         }
