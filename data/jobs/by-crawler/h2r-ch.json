@@ -1,8 +1,187 @@
 {
   "crawlerKey": "h2r-ch",
-  "assembledAt": "2027-01-01T10:28:30.819Z",
-  "runId": "179879407229979901",
+  "assembledAt": "2027-01-01T23:14:08.219Z",
+  "runId": "179883726829980621",
   "jobs": [
+    {
+      "id": "h2r-ch-f5bb2541c7e6",
+      "slug": "bancomat-cfc-m-f-h2r-sa-neuchatel",
+      "slugByLocale": {
+        "it": "bancomat-cfc-m-f-h2r-sa-neuchatel",
+        "en": "workshop-carpenter-cfc-m-f-h2r-sa-neuchatel",
+        "de": "werkstatt-schreiner-cfc-m-w-h2r-sa-neuchatel",
+        "fr": "menuisier-d-39-atelier-cfc-h-f-2000-neuchatel-h2r-ch-ch"
+      },
+      "company": "H2R SA",
+      "companyKey": "h2r-ch",
+      "companyDomain": "h2r.ch",
+      "title": "Menuisier d'atelier CFC (H/F)",
+      "titleByLocale": {
+        "it": "Bancomat CFC (M/F)",
+        "en": "Workshop carpenter CFC (M/F)",
+        "de": "Werkstatt Schreiner CFC (M/W)",
+        "fr": "Menuisier d'atelier CFC (H/F)"
+      },
+      "description": "Menuisier d'atelier CFC (H/F)\nPublication\n18.12.2026\nEmplacement\nRégion Gruyère\nType de poste\nFixe\nTaux d'activité\n100% - 100%\nVotre profil\n- Etre au bénéfice d'un CFC de menuisier, ou titre jugé équivalent\n- Plusieurs année d'expérience dans un poste similaire\n- Permis de conduire, un plus\nVos tâches\n- Fabrication en atelier\n- Lecture de plan\n- Utilisation des machines conventionnelles et CNC\n- Travaux neufs et rénovations\n- Menuiserie général, agencement\n- Possibilité de faire de la pose\nDate d'entrée\nDe suite\nPostuler\nRetour aux offres",
+      "descriptionByLocale": {
+        "it": "Bancomat CFC (M/F)\nPubblicazione\n18.12.2026\nLocation\nRegione di Gruyère\nTipo di post\nFisso\nTasso di partecipazione\n100% - 100%\nIl tuo profilo\n- Essere a beneficio di un carpenter CFC, o titolo ritenuto equivalente\n- Diversi anni di esperienza in una posizione simile\n- Patente di guida, un plus\nI tuoi compiti\n- Fabbricazione in officina\n- Lettura del piano\n- Utilizzo di macchine convenzionali e CNC\n- Nuovi lavori e ristrutturazioni\n- Carpenteria generale, layout\n- Possibilità di posa\nData di entrata\nImmediatamente\nApplicare\nRitorno alle offerte",
+        "en": "Workshop carpenter CFC (M/F)\nPublication\n18.12.2026\nLocation\nGruyère region\nType of post\nFixed\nParticipation rate\n100% - 100%\nYour profile\n- To be for the benefit of a carpenter CFC, or title deemed equivalent\n- Several years of experience in a similar position\n- Driving licence, a plus\nYour tasks\n- Manufacture in workshop\n- Plan reading\n- Use of conventional and CNC machines\n- New work and renovations\n- General carpentry, layout\n- Possibility of laying\nDate of entry\nImmediately\nApply\nReturn to offers",
+        "de": "Werkstatt Schreiner CFC (M/W)\nVeröffentlichung\n18.12.2026\nStandort\nRegion Gruyère\nArt der Post\nFestnetz\nBeteiligungssatz\n100% - 100%\nDein Profil\n- Zu Gunsten eines Schreiners CFC oder Titel als gleichwertig angesehen werden\n- Mehrjährige Erfahrung in einer ähnlichen Position\n- Führerschein, ein Plus\nIhre Aufgaben\n- Herstellung in der Werkstatt\n- Planlesen\n- Verwendung von konventionellen und CNC-Maschinen\n- Neue Arbeiten und Renovierungen\n- Allgemeine Schreinerei, Layout\n- Möglichkeit der Verlegung\nDatum der Einreise\nSofort\nBeantragen\nZurück zu den Angeboten",
+        "fr": "Menuisier d'atelier CFC (H/F)\nPublication\n18.12.2026\nEmplacement\nRégion Gruyère\nType de poste\nFixe\nTaux d'activité\n100% - 100%\nVotre profil\n- Etre au bénéfice d'un CFC de menuisier, ou titre jugé équivalent\n- Plusieurs année d'expérience dans un poste similaire\n- Permis de conduire, un plus\nVos tâches\n- Fabrication en atelier\n- Lecture de plan\n- Utilisation des machines conventionnelles et CNC\n- Travaux neufs et rénovations\n- Menuiserie général, agencement\n- Possibilité de faire de la pose\nDate d'entrée\nDe suite\nPostuler\nRetour aux offres"
+      },
+      "location": "2000 Neuchâtel",
+      "canton": "NE",
+      "url": "https://www.h2r.ch/job/1565/menuisier-datelier-cfc-hf",
+      "source": "H2R SA Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2027-01-01T23:13:57.688Z",
+      "addressLocality": "Neuchâtel",
+      "addressRegion": "NE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "2000",
+      "streetAddress": "Neuchâtel",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.h2r.ch/job/1565/menuisier-datelier-cfc-hf",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "menuisier-d-39-atelier-cfc-h-f-2000-neuchatel-h2r-ch-ch",
+        "bancomat-cfc-m-f-h2r-sa-2000-neuchatel",
+        "workshop-carpenter-cfc-m-f-h2r-sa-2000-neuchatel",
+        "werkstatt-schreiner-cfc-m-w-h2r-sa-2000-neuchatel"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "menuisier-d-39-atelier-cfc-h-f-2000-neuchatel-h2r-ch-ch",
+          "bancomat-cfc-m-f-h2r-sa-2000-neuchatel"
+        ],
+        "en": [
+          "menuisier-d-39-atelier-cfc-h-f-2000-neuchatel-h2r-ch-ch",
+          "workshop-carpenter-cfc-m-f-h2r-sa-2000-neuchatel"
+        ],
+        "de": [
+          "menuisier-d-39-atelier-cfc-h-f-2000-neuchatel-h2r-ch-ch",
+          "werkstatt-schreiner-cfc-m-w-h2r-sa-2000-neuchatel"
+        ]
+      },
+      "firstSeenAt": "2026-12-20T22:37:47.770Z",
+      "salaryMin": 68500,
+      "salaryMax": 100000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 68500,
+          "maxValue": 100000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-20T23:13:57.688Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "h2r-ch-cbc119710b57",
+      "slug": "plasterer-m-f-h2r-sa-neuchatel",
+      "slugByLocale": {
+        "it": "plasterer-m-f-h2r-sa-neuchatel",
+        "en": "plasterer-m-f-h2r-sa-neuchatel",
+        "de": "gipser-m-w-h2r-sa-neuchatel",
+        "fr": "platrier-h-f-h2r-sa-neuchatel"
+      },
+      "company": "H2R SA",
+      "companyKey": "h2r-ch",
+      "companyDomain": "h2r.ch",
+      "title": "Plâtrier (H/F)",
+      "titleByLocale": {
+        "it": "Gessatore (M/F)",
+        "en": "Plasterer (M/F)",
+        "de": "Gipser (M/W)",
+        "fr": "Plâtrier (H/F)"
+      },
+      "description": "Plâtrier (H/F)\nPublication\n18.12.2026\nEmplacement\nRégion montagnes neuchâteloises\nType de poste\nTemporaire\nTaux d'activité\n100% - 100%\nVotre profil\n- Quelques années d'expérience dans le domaine\n- CFC de plâtrier, un atout\n- Permis de conduire, un plus\n- Personne soigneuse\nVos tâches\n- Faux plafond\n- Pose de cloison\n- Enduit sur crépis\nDate d'entrée\nDe suite\nPostuler\nRetour aux offres",
+      "descriptionByLocale": {
+        "it": "Plasterer (M/F)\nPubblicazione\n18.12.2026\nLocation\nRegione di montagna Neuchâtel\nTipo di post\nTemporaneo\nTasso di partecipazione\n100% - 100%\nIl tuo profilo\n- Alcuni anni di esperienza nel campo\n- CFC Pianificare, una risorsa\n- Patente di guida, un plus\n- Carriera\nI tuoi compiti\n- Falso soffitto\n- Partizione\n- Coperto su crepe\nData di entrata\nImmediatamente\nApplicare\nRitorno alle offerte",
+        "en": "Plasterer (M/F)\nPublication\n18.12.2026\nLocation\nNeuchâtel mountain region\nType of post\nTemporary\nParticipation rate\n100% - 100%\nYour profile\n- Some years of experience in the field\n- CFC Plastering, an asset\n- Driving licence, a plus\n- Caregiver\nYour tasks\n- False ceiling\n- Partitioning\n- Coated on crepe\nDate of entry\nImmediately\nApply\nReturn to offers",
+        "de": "Gipser (M/W)\nVeröffentlichung\n18.12.2026\nStandort\nBerggebiet Neuenburg\nArt der Post\nVorübergehend\nBeteiligungssatz\n100% - 100%\nDein Profil\n- Einige Jahre Erfahrung auf dem Gebiet\n- CFC Gips, ein Vermögenswert\n- Führerschein, ein Plus\n- Pflegeperson\nIhre Aufgaben\n- Falsche Obergrenze\n- Trennwand\n- Auf Krepp überzogen\nDatum der Einreise\nSofort\nBeantragen\nZurück zu den Angeboten",
+        "fr": "Plâtrier (H/F)\nPublication\n18.12.2026\nEmplacement\nRégion montagnes neuchâteloises\nType de poste\nTemporaire\nTaux d'activité\n100% - 100%\nVotre profil\n- Quelques années d'expérience dans le domaine\n- CFC de plâtrier, un atout\n- Permis de conduire, un plus\n- Personne soigneuse\nVos tâches\n- Faux plafond\n- Pose de cloison\n- Enduit sur crépis\nDate d'entrée\nDe suite\nPostuler\nRetour aux offres"
+      },
+      "location": "2000 Neuchâtel",
+      "canton": "NE",
+      "url": "https://www.h2r.ch/job/1566/platrier-hf",
+      "source": "H2R SA Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2027-01-01T23:13:57.688Z",
+      "addressLocality": "Neuchâtel",
+      "addressRegion": "NE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "2000",
+      "streetAddress": "Neuchâtel",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.h2r.ch/job/1566/platrier-hf",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "pl-226-trier-h-f-2000-neuchatel-h2r-ch-ch",
+        "plasterer-m-f-h2r-sa-2000-neuchatel",
+        "gipser-m-w-h2r-sa-2000-neuchatel"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "pl-226-trier-h-f-2000-neuchatel-h2r-ch-ch",
+          "plasterer-m-f-h2r-sa-2000-neuchatel"
+        ],
+        "en": [
+          "pl-226-trier-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "de": [
+          "pl-226-trier-h-f-2000-neuchatel-h2r-ch-ch",
+          "gipser-m-w-h2r-sa-2000-neuchatel"
+        ],
+        "fr": [
+          "pl-226-trier-h-f-2000-neuchatel-h2r-ch-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-20T22:37:47.771Z",
+      "salaryMin": 68500,
+      "salaryMax": 100000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 68500,
+          "maxValue": 100000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-20T23:13:57.688Z",
+      "validThroughSource": "last-observed-window"
+    },
     {
       "id": "h2r-ch-9c8eef3904dd",
       "slug": "carpenter-m-f-h2r-sa-neuchatel-7c3016de66",
@@ -34,7 +213,7 @@
       "url": "https://www.h2r.ch/job/1567/charpentier-hf",
       "source": "H2R SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:28:18.044Z",
+      "crawledAt": "2027-01-01T23:13:57.688Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -90,7 +269,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T10:28:18.044Z",
+      "validThrough": "2027-03-22T23:13:57.688Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -124,7 +303,7 @@
       "url": "https://www.h2r.ch/job/1562/bucheron-paysagiste-hf",
       "source": "H2R SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:28:18.043Z",
+      "crawledAt": "2027-01-01T23:13:57.687Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -180,7 +359,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:28:18.043Z",
+      "validThrough": "2027-03-20T23:13:57.687Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -214,7 +393,7 @@
       "url": "https://www.h2r.ch/job/1563/aide-installateur-sanitaire-hf",
       "source": "H2R SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:28:18.043Z",
+      "crawledAt": "2027-01-01T23:13:57.687Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -269,7 +448,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:28:18.043Z",
+      "validThrough": "2027-03-20T23:13:57.687Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -303,7 +482,7 @@
       "url": "https://www.h2r.ch/job/1564/operateur-en-horlogerie-departement-decoration-hf",
       "source": "H2R SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:28:18.043Z",
+      "crawledAt": "2027-01-01T23:13:57.687Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -361,41 +540,41 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:28:18.043Z",
+      "validThrough": "2027-03-20T23:13:57.687Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "h2r-ch-f5bb2541c7e6",
-      "slug": "bancomat-cfc-m-f-h2r-sa-neuchatel",
+      "id": "h2r-ch-076f4f60b929",
+      "slug": "ferrantier-cfc-m-f-h2r-sa-neuchatel",
       "slugByLocale": {
-        "it": "bancomat-cfc-m-f-h2r-sa-neuchatel",
-        "en": "workshop-carpenter-cfc-m-f-h2r-sa-neuchatel",
-        "de": "werkstatt-schreiner-cfc-m-w-h2r-sa-neuchatel",
-        "fr": "menuisier-d-39-atelier-cfc-h-f-2000-neuchatel-h2r-ch-ch"
+        "it": "ferrantier-cfc-m-f-h2r-sa-neuchatel",
+        "en": "ferrantier-cfc-m-f-h2r-sa-neuchatel",
+        "de": "ferrantier-cfc-m-w-h2r-sa-neuchatel",
+        "fr": "ferblantier-cfc-h-f-2000-neuchatel-h2r-ch-ch"
       },
       "company": "H2R SA",
       "companyKey": "h2r-ch",
       "companyDomain": "h2r.ch",
-      "title": "Menuisier d'atelier CFC (H/F)",
+      "title": "Ferblantier CFC (H/F)",
       "titleByLocale": {
-        "it": "Bancomat CFC (M/F)",
-        "en": "Workshop carpenter CFC (M/F)",
-        "de": "Werkstatt Schreiner CFC (M/W)",
-        "fr": "Menuisier d'atelier CFC (H/F)"
+        "it": "Lattoniere AFC (M/F)",
+        "en": "Sheet metal roofer CFC (M/F)",
+        "de": "Spengler EFZ (m/w)",
+        "fr": "Ferblantier CFC (H/F)"
       },
-      "description": "Menuisier d'atelier CFC (H/F)\nPublication\n18.12.2026\nEmplacement\nRégion Gruyère\nType de poste\nFixe\nTaux d'activité\n100% - 100%\nVotre profil\n- Etre au bénéfice d'un CFC de menuisier, ou titre jugé équivalent\n- Plusieurs année d'expérience dans un poste similaire\n- Permis de conduire, un plus\nVos tâches\n- Fabrication en atelier\n- Lecture de plan\n- Utilisation des machines conventionnelles et CNC\n- Travaux neufs et rénovations\n- Menuiserie général, agencement\n- Possibilité de faire de la pose\nDate d'entrée\nDe suite\nPostuler\nRetour aux offres",
+      "description": "Ferblantier CFC (H/F)\nPublication\n11.12.2026\nEmplacement\nRégion littoral neuchâtelois\nType de poste\nFixe\nTaux d'activité\n100% - 100%\nVotre profil\n- Etre au bénéfice d'un CFC de ferblantier\n- Plusieurs années d'expérience dans un poste similaire\n- Permis de conduire obligatoire\n- Personne autonome\nVos tâches\n- Pliage de tôle\n- Découpe\n- travaux de fabrication\n- Pose de cheneau et descente de cheneau\n- Travaux d'entretien de toiture\nDate d'entrée\nA convenir\nPostuler\nRetour aux offres",
       "descriptionByLocale": {
-        "it": "Bancomat CFC (M/F)\nPubblicazione\n18.12.2026\nLocation\nRegione di Gruyère\nTipo di post\nFisso\nTasso di partecipazione\n100% - 100%\nIl tuo profilo\n- Essere a beneficio di un carpenter CFC, o titolo ritenuto equivalente\n- Diversi anni di esperienza in una posizione simile\n- Patente di guida, un plus\nI tuoi compiti\n- Fabbricazione in officina\n- Lettura del piano\n- Utilizzo di macchine convenzionali e CNC\n- Nuovi lavori e ristrutturazioni\n- Carpenteria generale, layout\n- Possibilità di posa\nData di entrata\nImmediatamente\nApplicare\nRitorno alle offerte",
-        "en": "Workshop carpenter CFC (M/F)\nPublication\n18.12.2026\nLocation\nGruyère region\nType of post\nFixed\nParticipation rate\n100% - 100%\nYour profile\n- To be for the benefit of a carpenter CFC, or title deemed equivalent\n- Several years of experience in a similar position\n- Driving licence, a plus\nYour tasks\n- Manufacture in workshop\n- Plan reading\n- Use of conventional and CNC machines\n- New work and renovations\n- General carpentry, layout\n- Possibility of laying\nDate of entry\nImmediately\nApply\nReturn to offers",
-        "de": "Werkstatt Schreiner CFC (M/W)\nVeröffentlichung\n18.12.2026\nStandort\nRegion Gruyère\nArt der Post\nFestnetz\nBeteiligungssatz\n100% - 100%\nDein Profil\n- Zu Gunsten eines Schreiners CFC oder Titel als gleichwertig angesehen werden\n- Mehrjährige Erfahrung in einer ähnlichen Position\n- Führerschein, ein Plus\nIhre Aufgaben\n- Herstellung in der Werkstatt\n- Planlesen\n- Verwendung von konventionellen und CNC-Maschinen\n- Neue Arbeiten und Renovierungen\n- Allgemeine Schreinerei, Layout\n- Möglichkeit der Verlegung\nDatum der Einreise\nSofort\nBeantragen\nZurück zu den Angeboten",
-        "fr": "Menuisier d'atelier CFC (H/F)\nPublication\n18.12.2026\nEmplacement\nRégion Gruyère\nType de poste\nFixe\nTaux d'activité\n100% - 100%\nVotre profil\n- Etre au bénéfice d'un CFC de menuisier, ou titre jugé équivalent\n- Plusieurs année d'expérience dans un poste similaire\n- Permis de conduire, un plus\nVos tâches\n- Fabrication en atelier\n- Lecture de plan\n- Utilisation des machines conventionnelles et CNC\n- Travaux neufs et rénovations\n- Menuiserie général, agencement\n- Possibilité de faire de la pose\nDate d'entrée\nDe suite\nPostuler\nRetour aux offres"
+        "it": "Ferrantier CFC (M/F)\nPubblicazione\n11.12.2026\nLocation\nRegione costiera di Neuchâtel\nTipo di post\nFisso\nTasso di partecipazione\n100% - 100%\nIl tuo profilo\n- Per beneficiare di un CFC di ferro\n- Diversi anni di esperienza in una posizione simile\n- Patente di guida obbligatoria\n- Lavoratori autonomi\nI tuoi compiti\n- Placcatura in lamiera\n- Taglio\n- Produzione\n- Posa di kennel e discesa di kennel\n- Lavori di manutenzione del tetto\nData di entrata\nEssere d'accordo\nApplicare\nRitorno alle offerte",
+        "en": "Ferrantier CFC (M/F)\nPublication\n11.12.2026\nLocation\nNeuchâtel coastal region\nType of post\nFixed\nParticipation rate\n100% - 100%\nYour profile\n- To benefit from a CFC of iron\n- Several years of experience in a similar position\n- Compulsory driving licence\n- Self-employed\nYour tasks\n- Sheet metal plating\n- Cut\n- Manufacturing\n- Laying of kennel and descent of kennel\n- Roof maintenance work\nDate of entry\nTo be agreed\nApply\nReturn to offers",
+        "de": "Ferrantier CFC (M/W)\nVeröffentlichung\n11.12.2026\nStandort\nKüstenregion Neuenburg\nArt der Post\nFestnetz\nBeteiligungssatz\n100% - 100%\nDein Profil\n- Profitieren Sie von einem CFC aus Eisen\n- Mehrjährige Erfahrung in einer ähnlichen Position\n- Pflichtführerschein\n- Selbständig\nIhre Aufgaben\n- Blechplattierungen\n- Schnitt\n- Herstellung von Waren\n- Verlegung von Zwingern und Abstieg von Zwingern\n- Dachwartungsarbeiten\nDatum der Einreise\nZu vereinbaren\nBeantragen\nZurück zu den Angeboten",
+        "fr": "Ferblantier CFC (H/F)\nPublication\n11.12.2026\nEmplacement\nRégion littoral neuchâtelois\nType de poste\nFixe\nTaux d'activité\n100% - 100%\nVotre profil\n- Etre au bénéfice d'un CFC de ferblantier\n- Plusieurs années d'expérience dans un poste similaire\n- Permis de conduire obligatoire\n- Personne autonome\nVos tâches\n- Pliage de tôle\n- Découpe\n- travaux de fabrication\n- Pose de cheneau et descente de cheneau\n- Travaux d'entretien de toiture\nDate d'entrée\nA convenir\nPostuler\nRetour aux offres"
       },
       "location": "2000 Neuchâtel",
       "canton": "NE",
-      "url": "https://www.h2r.ch/job/1565/menuisier-datelier-cfc-hf",
+      "url": "https://www.h2r.ch/job/1557/ferblantier-cfc-hf",
       "source": "H2R SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:28:18.043Z",
+      "crawledAt": "2027-01-01T23:13:57.686Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -412,30 +591,28 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "applyUrl": "https://www.h2r.ch/job/1565/menuisier-datelier-cfc-hf",
+      "applyUrl": "https://www.h2r.ch/job/1557/ferblantier-cfc-hf",
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "menuisier-d-39-atelier-cfc-h-f-2000-neuchatel-h2r-ch-ch",
-        "bancomat-cfc-m-f-h2r-sa-2000-neuchatel",
-        "workshop-carpenter-cfc-m-f-h2r-sa-2000-neuchatel",
-        "werkstatt-schreiner-cfc-m-w-h2r-sa-2000-neuchatel"
+        "ferblantier-cfc-h-f-2000-neuchatel-h2r-ch-ch",
+        "ferrantier-cfc-m-f-h2r-sa-2000-neuchatel",
+        "ferrantier-cfc-m-w-h2r-sa-2000-neuchatel"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "menuisier-d-39-atelier-cfc-h-f-2000-neuchatel-h2r-ch-ch",
-          "bancomat-cfc-m-f-h2r-sa-2000-neuchatel"
+          "ferblantier-cfc-h-f-2000-neuchatel-h2r-ch-ch",
+          "ferrantier-cfc-m-f-h2r-sa-2000-neuchatel"
         ],
         "en": [
-          "menuisier-d-39-atelier-cfc-h-f-2000-neuchatel-h2r-ch-ch",
-          "workshop-carpenter-cfc-m-f-h2r-sa-2000-neuchatel"
+          "ferblantier-cfc-h-f-2000-neuchatel-h2r-ch-ch"
         ],
         "de": [
-          "menuisier-d-39-atelier-cfc-h-f-2000-neuchatel-h2r-ch-ch",
-          "werkstatt-schreiner-cfc-m-w-h2r-sa-2000-neuchatel"
+          "ferblantier-cfc-h-f-2000-neuchatel-h2r-ch-ch",
+          "ferrantier-cfc-m-w-h2r-sa-2000-neuchatel"
         ]
       },
-      "firstSeenAt": "2026-12-20T22:37:47.770Z",
+      "firstSeenAt": "2026-12-20T22:37:47.764Z",
       "salaryMin": 68500,
       "salaryMax": 100000,
       "salarySource": "estimated",
@@ -450,97 +627,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:28:18.043Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "h2r-ch-cbc119710b57",
-      "slug": "plasterer-m-f-h2r-sa-neuchatel",
-      "slugByLocale": {
-        "it": "plasterer-m-f-h2r-sa-neuchatel",
-        "en": "plasterer-m-f-h2r-sa-neuchatel",
-        "de": "gipser-m-w-h2r-sa-neuchatel",
-        "fr": "platrier-h-f-h2r-sa-neuchatel"
-      },
-      "company": "H2R SA",
-      "companyKey": "h2r-ch",
-      "companyDomain": "h2r.ch",
-      "title": "Plâtrier (H/F)",
-      "titleByLocale": {
-        "it": "Gessatore (M/F)",
-        "en": "Plasterer (M/F)",
-        "de": "Gipser (M/W)",
-        "fr": "Plâtrier (H/F)"
-      },
-      "description": "Plâtrier (H/F)\nPublication\n18.12.2026\nEmplacement\nRégion montagnes neuchâteloises\nType de poste\nTemporaire\nTaux d'activité\n100% - 100%\nVotre profil\n- Quelques années d'expérience dans le domaine\n- CFC de plâtrier, un atout\n- Permis de conduire, un plus\n- Personne soigneuse\nVos tâches\n- Faux plafond\n- Pose de cloison\n- Enduit sur crépis\nDate d'entrée\nDe suite\nPostuler\nRetour aux offres",
-      "descriptionByLocale": {
-        "it": "Plasterer (M/F)\nPubblicazione\n18.12.2026\nLocation\nRegione di montagna Neuchâtel\nTipo di post\nTemporaneo\nTasso di partecipazione\n100% - 100%\nIl tuo profilo\n- Alcuni anni di esperienza nel campo\n- CFC Pianificare, una risorsa\n- Patente di guida, un plus\n- Carriera\nI tuoi compiti\n- Falso soffitto\n- Partizione\n- Coperto su crepe\nData di entrata\nImmediatamente\nApplicare\nRitorno alle offerte",
-        "en": "Plasterer (M/F)\nPublication\n18.12.2026\nLocation\nNeuchâtel mountain region\nType of post\nTemporary\nParticipation rate\n100% - 100%\nYour profile\n- Some years of experience in the field\n- CFC Plastering, an asset\n- Driving licence, a plus\n- Caregiver\nYour tasks\n- False ceiling\n- Partitioning\n- Coated on crepe\nDate of entry\nImmediately\nApply\nReturn to offers",
-        "de": "Gipser (M/W)\nVeröffentlichung\n18.12.2026\nStandort\nBerggebiet Neuenburg\nArt der Post\nVorübergehend\nBeteiligungssatz\n100% - 100%\nDein Profil\n- Einige Jahre Erfahrung auf dem Gebiet\n- CFC Gips, ein Vermögenswert\n- Führerschein, ein Plus\n- Pflegeperson\nIhre Aufgaben\n- Falsche Obergrenze\n- Trennwand\n- Auf Krepp überzogen\nDatum der Einreise\nSofort\nBeantragen\nZurück zu den Angeboten",
-        "fr": "Plâtrier (H/F)\nPublication\n18.12.2026\nEmplacement\nRégion montagnes neuchâteloises\nType de poste\nTemporaire\nTaux d'activité\n100% - 100%\nVotre profil\n- Quelques années d'expérience dans le domaine\n- CFC de plâtrier, un atout\n- Permis de conduire, un plus\n- Personne soigneuse\nVos tâches\n- Faux plafond\n- Pose de cloison\n- Enduit sur crépis\nDate d'entrée\nDe suite\nPostuler\nRetour aux offres"
-      },
-      "location": "2000 Neuchâtel",
-      "canton": "NE",
-      "url": "https://www.h2r.ch/job/1566/platrier-hf",
-      "source": "H2R SA Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:28:18.043Z",
-      "addressLocality": "Neuchâtel",
-      "addressRegion": "NE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "2000",
-      "streetAddress": "Neuchâtel",
-      "category": "engineering",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.h2r.ch/job/1566/platrier-hf",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "pl-226-trier-h-f-2000-neuchatel-h2r-ch-ch",
-        "plasterer-m-f-h2r-sa-2000-neuchatel",
-        "gipser-m-w-h2r-sa-2000-neuchatel"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "pl-226-trier-h-f-2000-neuchatel-h2r-ch-ch",
-          "plasterer-m-f-h2r-sa-2000-neuchatel"
-        ],
-        "en": [
-          "pl-226-trier-h-f-2000-neuchatel-h2r-ch-ch"
-        ],
-        "de": [
-          "pl-226-trier-h-f-2000-neuchatel-h2r-ch-ch",
-          "gipser-m-w-h2r-sa-2000-neuchatel"
-        ],
-        "fr": [
-          "pl-226-trier-h-f-2000-neuchatel-h2r-ch-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-20T22:37:47.771Z",
-      "salaryMin": 68500,
-      "salaryMax": 100000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 100000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:28:18.043Z",
+      "validThrough": "2027-03-20T23:13:57.686Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -574,7 +661,7 @@
       "url": "https://www.h2r.ch/job/1558/menuisier-poseur-hf",
       "source": "H2R SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:28:18.042Z",
+      "crawledAt": "2027-01-01T23:13:57.686Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -629,7 +716,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:28:18.042Z",
+      "validThrough": "2027-03-20T23:13:57.686Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -663,7 +750,7 @@
       "url": "https://www.h2r.ch/job/1559/installateur-sanitaire-hf",
       "source": "H2R SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:28:18.042Z",
+      "crawledAt": "2027-01-01T23:13:57.686Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -718,7 +805,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:28:18.042Z",
+      "validThrough": "2027-03-20T23:13:57.686Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -752,7 +839,7 @@
       "url": "https://www.h2r.ch/job/1560/menuisier-specialiste-cuisine-hf",
       "source": "H2R SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:28:18.042Z",
+      "crawledAt": "2027-01-01T23:13:57.686Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -810,7 +897,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:28:18.042Z",
+      "validThrough": "2027-03-20T23:13:57.686Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -844,7 +931,7 @@
       "url": "https://www.h2r.ch/job/1561/carrossier-peintre-hf",
       "source": "H2R SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:28:18.042Z",
+      "crawledAt": "2027-01-01T23:13:57.686Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -906,368 +993,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:28:18.042Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "h2r-ch-90e1fcc123f0",
-      "slug": "ingegnere-resistente-m-f-h2r-sa-neuchatel",
-      "slugByLocale": {
-        "it": "ingegnere-resistente-m-f-h2r-sa-neuchatel",
-        "en": "heavy-duty-engineer-m-f-h2r-sa-neuchatel",
-        "de": "hochleistungsingenieur-m-w-h2r-sa-neuchatel",
-        "fr": "mecanicien-pour-poids-lourds-h-f-h2r-sa-neuchatel"
-      },
-      "company": "H2R SA",
-      "companyKey": "h2r-ch",
-      "companyDomain": "h2r.ch",
-      "title": "Mécanicien pour poids lourds (H/F)",
-      "titleByLocale": {
-        "it": "Ingegnere resistente (M/F)",
-        "en": "Heavy-duty engineer (M/F)",
-        "de": "Hochleistungsingenieur (M/W)",
-        "fr": "Mécanicien pour poids lourds (H/F)"
-      },
-      "description": "Mécanicien pour poids lourds (H/F)\nPublication\n10.12.2026\nEmplacement\nRégion littoral neuchâtelois\nType de poste\nFixe\nTaux d'activité\n100% - 100%\nVotre profil\n- Etre au bénéfice de plusieurs année d'expérience dans le domaine\n- Permis de conduire obligatoire\n- Personne autonome avec un bon esprit d'équipe\nVos tâches\n- Réparation\n- Entretien\n- Montage de pneus\n- Préparation de véhicules neufs\nDate d'entrée\nA convenir\nPostuler\nRetour aux offres",
-      "descriptionByLocale": {
-        "it": "Ingegnere resistente (M/F)\nPubblicazione\n10.12.2026\nLocation\nRegione costiera di Neuchâtel\nTipo di post\nFisso\nTasso di partecipazione\n100% - 100%\nIl tuo profilo\n- Per beneficiare di diversi anni di esperienza nel campo\n- Patente di guida obbligatoria\n- Persona indipendente con un buon spirito di squadra\nI tuoi compiti\n- Riparazione\n- Manutenzione\n- Assemblaggio pneumatici\n- Preparazione di nuovi veicoli\nData di entrata\nEssere d'accordo\nApplicare\nRitorno alle offerte",
-        "en": "Heavy-duty engineer (M/F)\nPublication\n10.12.2026\nLocation\nNeuchâtel coastal region\nType of post\nFixed\nParticipation rate\n100% - 100%\nYour profile\n- To benefit from several years of experience in the field\n- Compulsory driving licence\n- Independent person with a good team spirit\nYour tasks\n- Repair\n- Maintenance\n- Tyre assembly\n- Preparation of new vehicles\nDate of entry\nTo be agreed\nApply\nReturn to offers",
-        "de": "Hochleistungsingenieur (M/W)\nVeröffentlichung\n10.12.2026\nStandort\nKüstenregion Neuenburg\nArt der Post\nFestnetz\nBeteiligungssatz\n100% - 100%\nDein Profil\n- Um von mehreren Jahren Erfahrung auf dem Gebiet zu profitieren\n- Pflichtführerschein\n- Unabhängige Person mit gutem Teamgeist\nIhre Aufgaben\n- Reparatur\n- Instandhaltung\n- Reifenbaugruppe\n- Vorbereitung neuer Fahrzeuge\nDatum der Einreise\nZu vereinbaren\nBeantragen\nZurück zu den Angeboten",
-        "fr": "Mécanicien pour poids lourds (H/F)\nPublication\n10.12.2026\nEmplacement\nRégion littoral neuchâtelois\nType de poste\nFixe\nTaux d'activité\n100% - 100%\nVotre profil\n- Etre au bénéfice de plusieurs année d'expérience dans le domaine\n- Permis de conduire obligatoire\n- Personne autonome avec un bon esprit d'équipe\nVos tâches\n- Réparation\n- Entretien\n- Montage de pneus\n- Préparation de véhicules neufs\nDate d'entrée\nA convenir\nPostuler\nRetour aux offres"
-      },
-      "location": "2000 Neuchâtel",
-      "canton": "NE",
-      "url": "https://www.h2r.ch/job/1555/mecanicien-pour-poids-lourds-hf",
-      "source": "H2R SA Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:28:18.041Z",
-      "addressLocality": "Neuchâtel",
-      "addressRegion": "NE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "2000",
-      "streetAddress": "Neuchâtel",
-      "category": "engineering",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.h2r.ch/job/1555/mecanicien-pour-poids-lourds-hf",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "m-233-canicien-pour-poids-lourds-h-f-2000-neuchatel-h2r-ch-ch",
-        "ingegnere-resistente-m-f-h2r-sa-2000-neuchatel",
-        "heavy-duty-engineer-m-f-h2r-sa-2000-neuchatel",
-        "hochleistungsingenieur-m-w-h2r-sa-2000-neuchatel"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "m-233-canicien-pour-poids-lourds-h-f-2000-neuchatel-h2r-ch-ch",
-          "ingegnere-resistente-m-f-h2r-sa-2000-neuchatel"
-        ],
-        "en": [
-          "m-233-canicien-pour-poids-lourds-h-f-2000-neuchatel-h2r-ch-ch",
-          "heavy-duty-engineer-m-f-h2r-sa-2000-neuchatel"
-        ],
-        "de": [
-          "m-233-canicien-pour-poids-lourds-h-f-2000-neuchatel-h2r-ch-ch",
-          "hochleistungsingenieur-m-w-h2r-sa-2000-neuchatel"
-        ],
-        "fr": [
-          "m-233-canicien-pour-poids-lourds-h-f-2000-neuchatel-h2r-ch-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-20T22:37:47.763Z",
-      "salaryMin": 68500,
-      "salaryMax": 100000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 100000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:28:18.041Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "h2r-ch-5a1881fa204f",
-      "slug": "mason-m-f-h2r-sa-neuchatel",
-      "slugByLocale": {
-        "it": "mason-m-f-h2r-sa-neuchatel",
-        "en": "mason-m-f-h2r-sa-neuchatel",
-        "de": "maurer-m-w-h2r-sa-neuchatel",
-        "fr": "macon-h-f-h2r-sa-neuchatel"
-      },
-      "company": "H2R SA",
-      "companyKey": "h2r-ch",
-      "companyDomain": "h2r.ch",
-      "title": "Maçon (H/F)",
-      "titleByLocale": {
-        "it": "Muratore (M/F)",
-        "en": "Mason (M/F)",
-        "de": "Maurer (M/W)",
-        "fr": "Maçon (H/F)"
-      },
-      "description": "Maçon (H/F)\nPublication\n10.12.2026\nEmplacement\nCanton de Neuchâtel\nType de poste\nTemporaire\nTaux d'activité\n100% - 100%\nVotre profil\n- Quelques années d'expérience dans un poste similaire\n- Permis de conduire, un atout\nVos tâches\n- Pose de dalles\n- Pose de bordures\n- Création de muret\n- Coffrage\n- Coulage de béton\nDate d'entrée\nA convenir\nPostuler\nRetour aux offres",
-      "descriptionByLocale": {
-        "it": "Mason (M/F)\nPubblicazione\n10.12.2026\nLocation\nCantone di Neuchâtel\nTipo di post\nTemporaneo\nTasso di partecipazione\n100% - 100%\nIl tuo profilo\n- Pochi anni di esperienza in una posizione simile\n- Patente di guida, una risorsa\nI tuoi compiti\n- Installazione di lastre\n- Set confini\n- Creazione di muro\n- Formazione\n- Fusione concreta\nData di entrata\nEssere d'accordo\nApplicare\nRitorno alle offerte",
-        "en": "Mason (M/F)\nPublication\n10.12.2026\nLocation\nCanton of Neuchâtel\nType of post\nTemporary\nParticipation rate\n100% - 100%\nYour profile\n- A few years of experience in a similar position\n- Driver's license, an asset\nYour tasks\n- Installation of slabs\n- Set borders\n- Creation of wall\n- Formwork\n- Concrete casting\nDate of entry\nTo be agreed\nApply\nReturn to offers",
-        "de": "Maurer (M/W)\nVeröffentlichung\n10.12.2026\nStandort\nKanton Neuenburg\nArt der Post\nVorübergehend\nBeteiligungssatz\n100% - 100%\nDein Profil\n- Ein paar Jahre Erfahrung in einer ähnlichen Position\n- Führerschein, ein Asset\nIhre Aufgaben\n- Einbau von Brammen\n- Grenzen setzen\n- Errichtung einer Mauer\n- Schalung\n- Betonguss\nDatum der Einreise\nZu vereinbaren\nBeantragen\nZurück zu den Angeboten",
-        "fr": "Maçon (H/F)\nPublication\n10.12.2026\nEmplacement\nCanton de Neuchâtel\nType de poste\nTemporaire\nTaux d'activité\n100% - 100%\nVotre profil\n- Quelques années d'expérience dans un poste similaire\n- Permis de conduire, un atout\nVos tâches\n- Pose de dalles\n- Pose de bordures\n- Création de muret\n- Coffrage\n- Coulage de béton\nDate d'entrée\nA convenir\nPostuler\nRetour aux offres"
-      },
-      "location": "2000 Neuchâtel",
-      "canton": "NE",
-      "url": "https://www.h2r.ch/job/1556/macon-hf",
-      "source": "H2R SA Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:28:18.041Z",
-      "addressLocality": "Neuchâtel",
-      "addressRegion": "NE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "2000",
-      "streetAddress": "Neuchâtel",
-      "category": "engineering",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.h2r.ch/job/1556/macon-hf",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "ma-231-on-h-f-2000-neuchatel-h2r-ch-ch",
-        "mason-m-f-h2r-sa-2000-neuchatel",
-        "maurer-m-w-h2r-sa-2000-neuchatel"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "ma-231-on-h-f-2000-neuchatel-h2r-ch-ch",
-          "mason-m-f-h2r-sa-2000-neuchatel"
-        ],
-        "en": [
-          "ma-231-on-h-f-2000-neuchatel-h2r-ch-ch"
-        ],
-        "de": [
-          "ma-231-on-h-f-2000-neuchatel-h2r-ch-ch",
-          "maurer-m-w-h2r-sa-2000-neuchatel"
-        ],
-        "fr": [
-          "ma-231-on-h-f-2000-neuchatel-h2r-ch-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-20T22:37:47.764Z",
-      "salaryMin": 68500,
-      "salaryMax": 100000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 100000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:28:18.041Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "h2r-ch-076f4f60b929",
-      "slug": "ferrantier-cfc-m-f-h2r-sa-neuchatel",
-      "slugByLocale": {
-        "it": "ferrantier-cfc-m-f-h2r-sa-neuchatel",
-        "en": "ferrantier-cfc-m-f-h2r-sa-neuchatel",
-        "de": "ferrantier-cfc-m-w-h2r-sa-neuchatel",
-        "fr": "ferblantier-cfc-h-f-2000-neuchatel-h2r-ch-ch"
-      },
-      "company": "H2R SA",
-      "companyKey": "h2r-ch",
-      "companyDomain": "h2r.ch",
-      "title": "Ferblantier CFC (H/F)",
-      "titleByLocale": {
-        "it": "Lattoniere AFC (M/F)",
-        "en": "Sheet metal roofer CFC (M/F)",
-        "de": "Spengler EFZ (m/w)",
-        "fr": "Ferblantier CFC (H/F)"
-      },
-      "description": "Ferblantier CFC (H/F)\nPublication\n11.12.2026\nEmplacement\nRégion littoral neuchâtelois\nType de poste\nFixe\nTaux d'activité\n100% - 100%\nVotre profil\n- Etre au bénéfice d'un CFC de ferblantier\n- Plusieurs années d'expérience dans un poste similaire\n- Permis de conduire obligatoire\n- Personne autonome\nVos tâches\n- Pliage de tôle\n- Découpe\n- travaux de fabrication\n- Pose de cheneau et descente de cheneau\n- Travaux d'entretien de toiture\nDate d'entrée\nA convenir\nPostuler\nRetour aux offres",
-      "descriptionByLocale": {
-        "it": "Ferrantier CFC (M/F)\nPubblicazione\n11.12.2026\nLocation\nRegione costiera di Neuchâtel\nTipo di post\nFisso\nTasso di partecipazione\n100% - 100%\nIl tuo profilo\n- Per beneficiare di un CFC di ferro\n- Diversi anni di esperienza in una posizione simile\n- Patente di guida obbligatoria\n- Lavoratori autonomi\nI tuoi compiti\n- Placcatura in lamiera\n- Taglio\n- Produzione\n- Posa di kennel e discesa di kennel\n- Lavori di manutenzione del tetto\nData di entrata\nEssere d'accordo\nApplicare\nRitorno alle offerte",
-        "en": "Ferrantier CFC (M/F)\nPublication\n11.12.2026\nLocation\nNeuchâtel coastal region\nType of post\nFixed\nParticipation rate\n100% - 100%\nYour profile\n- To benefit from a CFC of iron\n- Several years of experience in a similar position\n- Compulsory driving licence\n- Self-employed\nYour tasks\n- Sheet metal plating\n- Cut\n- Manufacturing\n- Laying of kennel and descent of kennel\n- Roof maintenance work\nDate of entry\nTo be agreed\nApply\nReturn to offers",
-        "de": "Ferrantier CFC (M/W)\nVeröffentlichung\n11.12.2026\nStandort\nKüstenregion Neuenburg\nArt der Post\nFestnetz\nBeteiligungssatz\n100% - 100%\nDein Profil\n- Profitieren Sie von einem CFC aus Eisen\n- Mehrjährige Erfahrung in einer ähnlichen Position\n- Pflichtführerschein\n- Selbständig\nIhre Aufgaben\n- Blechplattierungen\n- Schnitt\n- Herstellung von Waren\n- Verlegung von Zwingern und Abstieg von Zwingern\n- Dachwartungsarbeiten\nDatum der Einreise\nZu vereinbaren\nBeantragen\nZurück zu den Angeboten",
-        "fr": "Ferblantier CFC (H/F)\nPublication\n11.12.2026\nEmplacement\nRégion littoral neuchâtelois\nType de poste\nFixe\nTaux d'activité\n100% - 100%\nVotre profil\n- Etre au bénéfice d'un CFC de ferblantier\n- Plusieurs années d'expérience dans un poste similaire\n- Permis de conduire obligatoire\n- Personne autonome\nVos tâches\n- Pliage de tôle\n- Découpe\n- travaux de fabrication\n- Pose de cheneau et descente de cheneau\n- Travaux d'entretien de toiture\nDate d'entrée\nA convenir\nPostuler\nRetour aux offres"
-      },
-      "location": "2000 Neuchâtel",
-      "canton": "NE",
-      "url": "https://www.h2r.ch/job/1557/ferblantier-cfc-hf",
-      "source": "H2R SA Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:28:18.041Z",
-      "addressLocality": "Neuchâtel",
-      "addressRegion": "NE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "2000",
-      "streetAddress": "Neuchâtel",
-      "category": "engineering",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.h2r.ch/job/1557/ferblantier-cfc-hf",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "ferblantier-cfc-h-f-2000-neuchatel-h2r-ch-ch",
-        "ferrantier-cfc-m-f-h2r-sa-2000-neuchatel",
-        "ferrantier-cfc-m-w-h2r-sa-2000-neuchatel"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "ferblantier-cfc-h-f-2000-neuchatel-h2r-ch-ch",
-          "ferrantier-cfc-m-f-h2r-sa-2000-neuchatel"
-        ],
-        "en": [
-          "ferblantier-cfc-h-f-2000-neuchatel-h2r-ch-ch"
-        ],
-        "de": [
-          "ferblantier-cfc-h-f-2000-neuchatel-h2r-ch-ch",
-          "ferrantier-cfc-m-w-h2r-sa-2000-neuchatel"
-        ]
-      },
-      "firstSeenAt": "2026-12-20T22:37:47.764Z",
-      "salaryMin": 68500,
-      "salaryMax": 100000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 100000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:28:18.041Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "h2r-ch-ca31a6d962f6",
-      "slug": "cfc-elettricista-h2r-sa-neuchatel",
-      "slugByLocale": {
-        "it": "cfc-elettricista-h2r-sa-neuchatel",
-        "en": "cfc-electrician-h2r-sa-neuchatel",
-        "de": "cfc-elektriker-h2r-sa-neuchatel",
-        "fr": "monteur-electricien-cfc-h2r-sa-neuchatel"
-      },
-      "company": "H2R SA",
-      "companyKey": "h2r-ch",
-      "companyDomain": "h2r.ch",
-      "title": "Monteur-électricien CFC",
-      "titleByLocale": {
-        "it": "CFC elettricista",
-        "en": "CFC electrician",
-        "de": "CFC-Elektriker",
-        "fr": "Monteur-électricien CFC"
-      },
-      "description": "Monteur-électricien CFC\nPublication\n03.12.2026\nEmplacement\nRégion Val-de-Ruz\nType de poste\nFixe\nTaux d'activité\n100% - 100%\nVotre profil\n- Plusieurs années d'expérience dans un poste similaire\n- CFC de monteur électricien, un atout\n- Permis de conduire obligatoire\n- Personne autonome et soigneuse\nVos tâches\n- Dépannage\n- Bricole\n- Intervention chez de la clientèle privée\nDate d'entrée\nA convenir\nPostuler\nRetour aux offres",
-      "descriptionByLocale": {
-        "it": "CFC elettricista\nPubblicazione\n03.12.2026\nLocation\nRegione Val-de-Ruz\nTipo di post\nFisso\nTasso di partecipazione\n100% - 100%\nIl tuo profilo\n- Diversi anni di esperienza in una posizione simile\n- Elettricista CFC, un bene\n- Patente di guida obbligatoria\n- Occupazione e cura\nI tuoi compiti\n- Risoluzione dei problemi\n- Bricchetti\n- Intervento con clienti privati\nData di entrata\nEssere d'accordo\nApplicare\nRitorno alle offerte",
-        "en": "CFC electrician\nPublication\n03.12.2026\nLocation\nRegion Val-de-Ruz\nType of post\nFixed\nParticipation rate\n100% - 100%\nYour profile\n- Several years of experience in a similar position\n- Electrician CFC, an asset\n- Compulsory driving licence\n- Self-employed and caring\nYour tasks\n- Troubleshoot\n- Briquette\n- Intervention with private clients\nDate of entry\nTo be agreed\nApply\nReturn to offers",
-        "de": "CFC-Elektriker\nVeröffentlichung\n03.12.2026\nStandort\nRegion Val-de-Ruz\nArt der Post\nFestnetz\nBeteiligungssatz\n100% - 100%\nDein Profil\n- Mehrjährige Erfahrung in einer ähnlichen Position\n- Elektriker CFC, ein Asset\n- Pflichtführerschein\n- Selbständige und Pflegekräfte\nIhre Aufgaben\n- Fehlerbehebung\n- Briquette\n- Intervention bei Privatkunden\nDatum der Einreise\nZu vereinbaren\nBeantragen\nZurück zu den Angeboten",
-        "fr": "Monteur-électricien CFC\nPublication\n03.12.2026\nEmplacement\nRégion Val-de-Ruz\nType de poste\nFixe\nTaux d'activité\n100% - 100%\nVotre profil\n- Plusieurs années d'expérience dans un poste similaire\n- CFC de monteur électricien, un atout\n- Permis de conduire obligatoire\n- Personne autonome et soigneuse\nVos tâches\n- Dépannage\n- Bricole\n- Intervention chez de la clientèle privée\nDate d'entrée\nA convenir\nPostuler\nRetour aux offres"
-      },
-      "location": "2000 Neuchâtel",
-      "canton": "NE",
-      "url": "https://www.h2r.ch/job/1553/monteur-electricien-cfc",
-      "source": "H2R SA Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:28:18.040Z",
-      "addressLocality": "Neuchâtel",
-      "addressRegion": "NE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "2000",
-      "streetAddress": "Neuchâtel",
-      "category": "engineering",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.h2r.ch/job/1553/monteur-electricien-cfc",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "monteur-233-lectricien-cfc-2000-neuchatel-h2r-ch-ch",
-        "cfc-elettricista-h2r-sa-2000-neuchatel",
-        "cfc-electrician-h2r-sa-2000-neuchatel",
-        "cfc-elektriker-h2r-sa-2000-neuchatel"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "monteur-233-lectricien-cfc-2000-neuchatel-h2r-ch-ch",
-          "cfc-elettricista-h2r-sa-2000-neuchatel"
-        ],
-        "en": [
-          "monteur-233-lectricien-cfc-2000-neuchatel-h2r-ch-ch",
-          "cfc-electrician-h2r-sa-2000-neuchatel"
-        ],
-        "de": [
-          "monteur-233-lectricien-cfc-2000-neuchatel-h2r-ch-ch",
-          "cfc-elektriker-h2r-sa-2000-neuchatel"
-        ],
-        "fr": [
-          "monteur-233-lectricien-cfc-2000-neuchatel-h2r-ch-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-20T22:37:47.758Z",
-      "salaryMin": 68500,
-      "salaryMax": 100000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 100000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:28:18.040Z",
+      "validThrough": "2027-03-20T23:13:57.686Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1301,7 +1027,7 @@
       "url": "https://www.h2r.ch/job/1554/operateur-regleur",
       "source": "H2R SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:28:18.040Z",
+      "crawledAt": "2027-01-01T23:13:57.685Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1359,41 +1085,41 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:28:18.040Z",
+      "validThrough": "2027-03-20T23:13:57.685Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "h2r-ch-e54c97c39618",
-      "slug": "driver-m-f-h2r-sa-neuchatel",
+      "id": "h2r-ch-90e1fcc123f0",
+      "slug": "ingegnere-resistente-m-f-h2r-sa-neuchatel",
       "slugByLocale": {
-        "it": "driver-m-f-h2r-sa-neuchatel",
-        "en": "driver-m-f-h2r-sa-neuchatel",
-        "de": "fahrer-m-w-h2r-sa-neuchatel",
-        "fr": "chauffagiste-h-f-h2r-sa-neuchatel"
+        "it": "ingegnere-resistente-m-f-h2r-sa-neuchatel",
+        "en": "heavy-duty-engineer-m-f-h2r-sa-neuchatel",
+        "de": "hochleistungsingenieur-m-w-h2r-sa-neuchatel",
+        "fr": "mecanicien-pour-poids-lourds-h-f-h2r-sa-neuchatel"
       },
       "company": "H2R SA",
       "companyKey": "h2r-ch",
       "companyDomain": "h2r.ch",
-      "title": "Chauffagiste (H/F)",
+      "title": "Mécanicien pour poids lourds (H/F)",
       "titleByLocale": {
-        "it": "Driver (M/F)",
-        "en": "Driver (M/F)",
-        "de": "Fahrer (M/W)",
-        "fr": "Chauffagiste (H/F)"
+        "it": "Ingegnere resistente (M/F)",
+        "en": "Heavy-duty engineer (M/F)",
+        "de": "Hochleistungsingenieur (M/W)",
+        "fr": "Mécanicien pour poids lourds (H/F)"
       },
-      "description": "Chauffagiste (H/F)\nPublication\n02.12.2026\nEmplacement\nRégion montagnes neuchâteloises\nType de poste\nTemporaire\nTaux d'activité\n100% - 100%\nVotre profil\n- Quelques années d'expérience dans un poste similaire\n- Connaissance en sanitaire, un atout\n- Permis de conduire obligatoire\nVos tâches\n- Lecture de plans\n- Contrôle et entretien des installations\n- Dépannage\nDate d'entrée\nDe suite\nPostuler\nRetour aux offres",
+      "description": "Mécanicien pour poids lourds (H/F)\nPublication\n10.12.2026\nEmplacement\nRégion littoral neuchâtelois\nType de poste\nFixe\nTaux d'activité\n100% - 100%\nVotre profil\n- Etre au bénéfice de plusieurs année d'expérience dans le domaine\n- Permis de conduire obligatoire\n- Personne autonome avec un bon esprit d'équipe\nVos tâches\n- Réparation\n- Entretien\n- Montage de pneus\n- Préparation de véhicules neufs\nDate d'entrée\nA convenir\nPostuler\nRetour aux offres",
       "descriptionByLocale": {
-        "it": "Driver (M/F)\nPubblicazione\n02.12.2026\nLocation\nRegione di montagna Neuchâtel\nTipo di post\nTemporaneo\nTasso di partecipazione\n100% - 100%\nIl tuo profilo\n- Pochi anni di esperienza in una posizione simile\n- Conoscenza della salute, un bene\n- Patente di guida obbligatoria\nI tuoi compiti\n- Piani di lettura\n- Controllo e manutenzione degli impianti\n- Risoluzione dei problemi\nData di entrata\nImmediatamente\nApplicare\nRitorno alle offerte",
-        "en": "Driver (M/F)\nPublication\n02.12.2026\nLocation\nNeuchâtel mountain region\nType of post\nTemporary\nParticipation rate\n100% - 100%\nYour profile\n- A few years of experience in a similar position\n- Knowledge of health, an asset\n- Compulsory driving licence\nYour tasks\n- Reading plans\n- Control and maintenance of facilities\n- Troubleshoot\nDate of entry\nImmediately\nApply\nReturn to offers",
-        "de": "Fahrer (M/W)\nVeröffentlichung\n02.12.2026\nStandort\nBerggebiet Neuenburg\nArt der Post\nVorübergehend\nBeteiligungssatz\n100% - 100%\nDein Profil\n- Ein paar Jahre Erfahrung in einer ähnlichen Position\n- Wissen über Gesundheit, ein Asset\n- Pflichtführerschein\nIhre Aufgaben\n- Lesepläne\n- Kontrolle und Instandhaltung von Anlagen\n- Fehlerbehebung\nDatum der Einreise\nSofort\nBeantragen\nZurück zu den Angeboten",
-        "fr": "Chauffagiste (H/F)\nPublication\n02.12.2026\nEmplacement\nRégion montagnes neuchâteloises\nType de poste\nTemporaire\nTaux d'activité\n100% - 100%\nVotre profil\n- Quelques années d'expérience dans un poste similaire\n- Connaissance en sanitaire, un atout\n- Permis de conduire obligatoire\nVos tâches\n- Lecture de plans\n- Contrôle et entretien des installations\n- Dépannage\nDate d'entrée\nDe suite\nPostuler\nRetour aux offres"
+        "it": "Ingegnere resistente (M/F)\nPubblicazione\n10.12.2026\nLocation\nRegione costiera di Neuchâtel\nTipo di post\nFisso\nTasso di partecipazione\n100% - 100%\nIl tuo profilo\n- Per beneficiare di diversi anni di esperienza nel campo\n- Patente di guida obbligatoria\n- Persona indipendente con un buon spirito di squadra\nI tuoi compiti\n- Riparazione\n- Manutenzione\n- Assemblaggio pneumatici\n- Preparazione di nuovi veicoli\nData di entrata\nEssere d'accordo\nApplicare\nRitorno alle offerte",
+        "en": "Heavy-duty engineer (M/F)\nPublication\n10.12.2026\nLocation\nNeuchâtel coastal region\nType of post\nFixed\nParticipation rate\n100% - 100%\nYour profile\n- To benefit from several years of experience in the field\n- Compulsory driving licence\n- Independent person with a good team spirit\nYour tasks\n- Repair\n- Maintenance\n- Tyre assembly\n- Preparation of new vehicles\nDate of entry\nTo be agreed\nApply\nReturn to offers",
+        "de": "Hochleistungsingenieur (M/W)\nVeröffentlichung\n10.12.2026\nStandort\nKüstenregion Neuenburg\nArt der Post\nFestnetz\nBeteiligungssatz\n100% - 100%\nDein Profil\n- Um von mehreren Jahren Erfahrung auf dem Gebiet zu profitieren\n- Pflichtführerschein\n- Unabhängige Person mit gutem Teamgeist\nIhre Aufgaben\n- Reparatur\n- Instandhaltung\n- Reifenbaugruppe\n- Vorbereitung neuer Fahrzeuge\nDatum der Einreise\nZu vereinbaren\nBeantragen\nZurück zu den Angeboten",
+        "fr": "Mécanicien pour poids lourds (H/F)\nPublication\n10.12.2026\nEmplacement\nRégion littoral neuchâtelois\nType de poste\nFixe\nTaux d'activité\n100% - 100%\nVotre profil\n- Etre au bénéfice de plusieurs année d'expérience dans le domaine\n- Permis de conduire obligatoire\n- Personne autonome avec un bon esprit d'équipe\nVos tâches\n- Réparation\n- Entretien\n- Montage de pneus\n- Préparation de véhicules neufs\nDate d'entrée\nA convenir\nPostuler\nRetour aux offres"
       },
       "location": "2000 Neuchâtel",
       "canton": "NE",
-      "url": "https://www.h2r.ch/job/1551/chauffagiste-hf",
+      "url": "https://www.h2r.ch/job/1555/mecanicien-pour-poids-lourds-hf",
       "source": "H2R SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:28:18.039Z",
+      "crawledAt": "2027-01-01T23:13:57.685Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1410,31 +1136,33 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "applyUrl": "https://www.h2r.ch/job/1551/chauffagiste-hf",
+      "applyUrl": "https://www.h2r.ch/job/1555/mecanicien-pour-poids-lourds-hf",
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "chauffagiste-h-f-2000-neuchatel-h2r-ch-ch",
-        "driver-m-f-h2r-sa-2000-neuchatel",
-        "fahrer-m-w-h2r-sa-2000-neuchatel"
+        "m-233-canicien-pour-poids-lourds-h-f-2000-neuchatel-h2r-ch-ch",
+        "ingegnere-resistente-m-f-h2r-sa-2000-neuchatel",
+        "heavy-duty-engineer-m-f-h2r-sa-2000-neuchatel",
+        "hochleistungsingenieur-m-w-h2r-sa-2000-neuchatel"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "chauffagiste-h-f-2000-neuchatel-h2r-ch-ch",
-          "driver-m-f-h2r-sa-2000-neuchatel"
+          "m-233-canicien-pour-poids-lourds-h-f-2000-neuchatel-h2r-ch-ch",
+          "ingegnere-resistente-m-f-h2r-sa-2000-neuchatel"
         ],
         "en": [
-          "chauffagiste-h-f-2000-neuchatel-h2r-ch-ch"
+          "m-233-canicien-pour-poids-lourds-h-f-2000-neuchatel-h2r-ch-ch",
+          "heavy-duty-engineer-m-f-h2r-sa-2000-neuchatel"
         ],
         "de": [
-          "chauffagiste-h-f-2000-neuchatel-h2r-ch-ch",
-          "fahrer-m-w-h2r-sa-2000-neuchatel"
+          "m-233-canicien-pour-poids-lourds-h-f-2000-neuchatel-h2r-ch-ch",
+          "hochleistungsingenieur-m-w-h2r-sa-2000-neuchatel"
         ],
         "fr": [
-          "chauffagiste-h-f-2000-neuchatel-h2r-ch-ch"
+          "m-233-canicien-pour-poids-lourds-h-f-2000-neuchatel-h2r-ch-ch"
         ]
       },
-      "firstSeenAt": "2026-12-20T22:37:47.756Z",
+      "firstSeenAt": "2026-12-20T22:37:47.763Z",
       "salaryMin": 68500,
       "salaryMax": 100000,
       "salarySource": "estimated",
@@ -1449,7 +1177,97 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:28:18.039Z",
+      "validThrough": "2027-03-20T23:13:57.685Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "h2r-ch-5a1881fa204f",
+      "slug": "mason-m-f-h2r-sa-neuchatel",
+      "slugByLocale": {
+        "it": "mason-m-f-h2r-sa-neuchatel",
+        "en": "mason-m-f-h2r-sa-neuchatel",
+        "de": "maurer-m-w-h2r-sa-neuchatel",
+        "fr": "macon-h-f-h2r-sa-neuchatel"
+      },
+      "company": "H2R SA",
+      "companyKey": "h2r-ch",
+      "companyDomain": "h2r.ch",
+      "title": "Maçon (H/F)",
+      "titleByLocale": {
+        "it": "Muratore (M/F)",
+        "en": "Mason (M/F)",
+        "de": "Maurer (M/W)",
+        "fr": "Maçon (H/F)"
+      },
+      "description": "Maçon (H/F)\nPublication\n10.12.2026\nEmplacement\nCanton de Neuchâtel\nType de poste\nTemporaire\nTaux d'activité\n100% - 100%\nVotre profil\n- Quelques années d'expérience dans un poste similaire\n- Permis de conduire, un atout\nVos tâches\n- Pose de dalles\n- Pose de bordures\n- Création de muret\n- Coffrage\n- Coulage de béton\nDate d'entrée\nA convenir\nPostuler\nRetour aux offres",
+      "descriptionByLocale": {
+        "it": "Mason (M/F)\nPubblicazione\n10.12.2026\nLocation\nCantone di Neuchâtel\nTipo di post\nTemporaneo\nTasso di partecipazione\n100% - 100%\nIl tuo profilo\n- Pochi anni di esperienza in una posizione simile\n- Patente di guida, una risorsa\nI tuoi compiti\n- Installazione di lastre\n- Set confini\n- Creazione di muro\n- Formazione\n- Fusione concreta\nData di entrata\nEssere d'accordo\nApplicare\nRitorno alle offerte",
+        "en": "Mason (M/F)\nPublication\n10.12.2026\nLocation\nCanton of Neuchâtel\nType of post\nTemporary\nParticipation rate\n100% - 100%\nYour profile\n- A few years of experience in a similar position\n- Driver's license, an asset\nYour tasks\n- Installation of slabs\n- Set borders\n- Creation of wall\n- Formwork\n- Concrete casting\nDate of entry\nTo be agreed\nApply\nReturn to offers",
+        "de": "Maurer (M/W)\nVeröffentlichung\n10.12.2026\nStandort\nKanton Neuenburg\nArt der Post\nVorübergehend\nBeteiligungssatz\n100% - 100%\nDein Profil\n- Ein paar Jahre Erfahrung in einer ähnlichen Position\n- Führerschein, ein Asset\nIhre Aufgaben\n- Einbau von Brammen\n- Grenzen setzen\n- Errichtung einer Mauer\n- Schalung\n- Betonguss\nDatum der Einreise\nZu vereinbaren\nBeantragen\nZurück zu den Angeboten",
+        "fr": "Maçon (H/F)\nPublication\n10.12.2026\nEmplacement\nCanton de Neuchâtel\nType de poste\nTemporaire\nTaux d'activité\n100% - 100%\nVotre profil\n- Quelques années d'expérience dans un poste similaire\n- Permis de conduire, un atout\nVos tâches\n- Pose de dalles\n- Pose de bordures\n- Création de muret\n- Coffrage\n- Coulage de béton\nDate d'entrée\nA convenir\nPostuler\nRetour aux offres"
+      },
+      "location": "2000 Neuchâtel",
+      "canton": "NE",
+      "url": "https://www.h2r.ch/job/1556/macon-hf",
+      "source": "H2R SA Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2027-01-01T23:13:57.685Z",
+      "addressLocality": "Neuchâtel",
+      "addressRegion": "NE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "2000",
+      "streetAddress": "Neuchâtel",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.h2r.ch/job/1556/macon-hf",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "ma-231-on-h-f-2000-neuchatel-h2r-ch-ch",
+        "mason-m-f-h2r-sa-2000-neuchatel",
+        "maurer-m-w-h2r-sa-2000-neuchatel"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "ma-231-on-h-f-2000-neuchatel-h2r-ch-ch",
+          "mason-m-f-h2r-sa-2000-neuchatel"
+        ],
+        "en": [
+          "ma-231-on-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "de": [
+          "ma-231-on-h-f-2000-neuchatel-h2r-ch-ch",
+          "maurer-m-w-h2r-sa-2000-neuchatel"
+        ],
+        "fr": [
+          "ma-231-on-h-f-2000-neuchatel-h2r-ch-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-20T22:37:47.764Z",
+      "salaryMin": 68500,
+      "salaryMax": 100000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 68500,
+          "maxValue": 100000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-20T23:13:57.685Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1483,7 +1301,7 @@
       "url": "https://www.h2r.ch/job/1552/carrossier-tolier-hf",
       "source": "H2R SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:28:18.039Z",
+      "crawledAt": "2027-01-01T23:13:57.684Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1539,7 +1357,368 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:28:18.039Z",
+      "validThrough": "2027-03-20T23:13:57.684Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "h2r-ch-ca31a6d962f6",
+      "slug": "cfc-elettricista-h2r-sa-neuchatel",
+      "slugByLocale": {
+        "it": "cfc-elettricista-h2r-sa-neuchatel",
+        "en": "cfc-electrician-h2r-sa-neuchatel",
+        "de": "cfc-elektriker-h2r-sa-neuchatel",
+        "fr": "monteur-electricien-cfc-h2r-sa-neuchatel"
+      },
+      "company": "H2R SA",
+      "companyKey": "h2r-ch",
+      "companyDomain": "h2r.ch",
+      "title": "Monteur-électricien CFC",
+      "titleByLocale": {
+        "it": "CFC elettricista",
+        "en": "CFC electrician",
+        "de": "CFC-Elektriker",
+        "fr": "Monteur-électricien CFC"
+      },
+      "description": "Monteur-électricien CFC\nPublication\n03.12.2026\nEmplacement\nRégion Val-de-Ruz\nType de poste\nFixe\nTaux d'activité\n100% - 100%\nVotre profil\n- Plusieurs années d'expérience dans un poste similaire\n- CFC de monteur électricien, un atout\n- Permis de conduire obligatoire\n- Personne autonome et soigneuse\nVos tâches\n- Dépannage\n- Bricole\n- Intervention chez de la clientèle privée\nDate d'entrée\nA convenir\nPostuler\nRetour aux offres",
+      "descriptionByLocale": {
+        "it": "CFC elettricista\nPubblicazione\n03.12.2026\nLocation\nRegione Val-de-Ruz\nTipo di post\nFisso\nTasso di partecipazione\n100% - 100%\nIl tuo profilo\n- Diversi anni di esperienza in una posizione simile\n- Elettricista CFC, un bene\n- Patente di guida obbligatoria\n- Occupazione e cura\nI tuoi compiti\n- Risoluzione dei problemi\n- Bricchetti\n- Intervento con clienti privati\nData di entrata\nEssere d'accordo\nApplicare\nRitorno alle offerte",
+        "en": "CFC electrician\nPublication\n03.12.2026\nLocation\nRegion Val-de-Ruz\nType of post\nFixed\nParticipation rate\n100% - 100%\nYour profile\n- Several years of experience in a similar position\n- Electrician CFC, an asset\n- Compulsory driving licence\n- Self-employed and caring\nYour tasks\n- Troubleshoot\n- Briquette\n- Intervention with private clients\nDate of entry\nTo be agreed\nApply\nReturn to offers",
+        "de": "CFC-Elektriker\nVeröffentlichung\n03.12.2026\nStandort\nRegion Val-de-Ruz\nArt der Post\nFestnetz\nBeteiligungssatz\n100% - 100%\nDein Profil\n- Mehrjährige Erfahrung in einer ähnlichen Position\n- Elektriker CFC, ein Asset\n- Pflichtführerschein\n- Selbständige und Pflegekräfte\nIhre Aufgaben\n- Fehlerbehebung\n- Briquette\n- Intervention bei Privatkunden\nDatum der Einreise\nZu vereinbaren\nBeantragen\nZurück zu den Angeboten",
+        "fr": "Monteur-électricien CFC\nPublication\n03.12.2026\nEmplacement\nRégion Val-de-Ruz\nType de poste\nFixe\nTaux d'activité\n100% - 100%\nVotre profil\n- Plusieurs années d'expérience dans un poste similaire\n- CFC de monteur électricien, un atout\n- Permis de conduire obligatoire\n- Personne autonome et soigneuse\nVos tâches\n- Dépannage\n- Bricole\n- Intervention chez de la clientèle privée\nDate d'entrée\nA convenir\nPostuler\nRetour aux offres"
+      },
+      "location": "2000 Neuchâtel",
+      "canton": "NE",
+      "url": "https://www.h2r.ch/job/1553/monteur-electricien-cfc",
+      "source": "H2R SA Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2027-01-01T23:13:57.684Z",
+      "addressLocality": "Neuchâtel",
+      "addressRegion": "NE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "2000",
+      "streetAddress": "Neuchâtel",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.h2r.ch/job/1553/monteur-electricien-cfc",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "monteur-233-lectricien-cfc-2000-neuchatel-h2r-ch-ch",
+        "cfc-elettricista-h2r-sa-2000-neuchatel",
+        "cfc-electrician-h2r-sa-2000-neuchatel",
+        "cfc-elektriker-h2r-sa-2000-neuchatel"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "monteur-233-lectricien-cfc-2000-neuchatel-h2r-ch-ch",
+          "cfc-elettricista-h2r-sa-2000-neuchatel"
+        ],
+        "en": [
+          "monteur-233-lectricien-cfc-2000-neuchatel-h2r-ch-ch",
+          "cfc-electrician-h2r-sa-2000-neuchatel"
+        ],
+        "de": [
+          "monteur-233-lectricien-cfc-2000-neuchatel-h2r-ch-ch",
+          "cfc-elektriker-h2r-sa-2000-neuchatel"
+        ],
+        "fr": [
+          "monteur-233-lectricien-cfc-2000-neuchatel-h2r-ch-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-20T22:37:47.758Z",
+      "salaryMin": 68500,
+      "salaryMax": 100000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 68500,
+          "maxValue": 100000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-20T23:13:57.684Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "h2r-ch-cbe25222c465",
+      "slug": "electroplast-m-f-h2r-sa-neuchatel",
+      "slugByLocale": {
+        "it": "electroplast-m-f-h2r-sa-neuchatel",
+        "en": "electroplast-m-f-h2r-sa-neuchatel",
+        "de": "elektroplastik-m-w-h2r-sa-neuchatel",
+        "fr": "electroplaste-h-f-h2r-sa-neuchatel"
+      },
+      "company": "H2R SA",
+      "companyKey": "h2r-ch",
+      "companyDomain": "h2r.ch",
+      "title": "Electroplaste (H/F)",
+      "titleByLocale": {
+        "it": "Electroplast (M/F)",
+        "en": "Electroplast (M/F)",
+        "de": "Elektroplastik (M/W)",
+        "fr": "Electroplaste (H/F)"
+      },
+      "description": "Electroplaste (H/F)\nPublication\n02.12.2026\nEmplacement\nRégion montagnes neuchâteloises\nType de poste\nFixe\nTaux d'activité\n100% - 100%\nVotre profil\n- Plusieurs années d'expérience dans le domaine de l'horlogerie\n- Etre au bénéfice d'un CFC d'électroplaste, un atout\n- Bonne connaissance en chimie\n- Personne minutieuse, rigoureuse, avec un bon esprit d'équipe\nVos tâches\n- Passage aux bains des pièces\n- Préparation et maintenance des bains\n- Entretien des outillages\n- Analyse des bains\n- Contrôle esthétique des pièces\nDate d'entrée\nA convenir\nPostuler\nRetour aux offres",
+      "descriptionByLocale": {
+        "it": "Electroplast (M/F)\nPubblicazione\n02.12.2026\nLocation\nRegione di montagna Neuchâtel\nTipo di post\nFisso\nTasso di partecipazione\n100% - 100%\nIl tuo profilo\n- Diversi anni di esperienza nell'orologeria\n- Per beneficiare di un CFC elettroplast, un bene\n- Buona conoscenza della chimica\n- persona attenta e rigorosa con un buon spirito di squadra\nI tuoi compiti\n- Trasmissione a bagni di camera\n- Preparazione e manutenzione di bagni\n- Manutenzione degli strumenti\n- Analisi del bagno\n- Ispezione estetica delle parti\nData di entrata\nEssere d'accordo\nApplicare\nRitorno alle offerte",
+        "en": "Electroplast (M/F)\nPublication\n02.12.2026\nLocation\nNeuchâtel mountain region\nType of post\nFixed\nParticipation rate\n100% - 100%\nYour profile\n- Several years of experience in watchmaking\n- To benefit from an electroplast CFC, an asset\n- Good knowledge of chemistry\n- Careful, rigorous person with a good team spirit\nYour tasks\n- Transition to room baths\n- Preparation and maintenance of baths\n- Maintenance of tools\n- Bath analysis\n- Aesthetic inspection of parts\nDate of entry\nTo be agreed\nApply\nReturn to offers",
+        "de": "Elektroplastik (M/W)\nVeröffentlichung\n02.12.2026\nStandort\nBerggebiet Neuenburg\nArt der Post\nFestnetz\nBeteiligungssatz\n100% - 100%\nDein Profil\n- Mehrjährige Erfahrung in der Uhrmacherei\n- Um von einem Elektroplast CFC zu profitieren, ein Asset\n- Gute Kenntnisse der Chemie\n- Vorsichtige, strenge Person mit einem guten Teamgeist\nIhre Aufgaben\n- Übergang zu Zimmerbädern\n- Vorbereitung und Pflege von Bädern\n- Wartung von Werkzeugen\n- Badanalyse\n- Ästhetische Kontrolle von Teilen\nDatum der Einreise\nZu vereinbaren\nBeantragen\nZurück zu den Angeboten",
+        "fr": "Electroplaste (H/F)\nPublication\n02.12.2026\nEmplacement\nRégion montagnes neuchâteloises\nType de poste\nFixe\nTaux d'activité\n100% - 100%\nVotre profil\n- Plusieurs années d'expérience dans le domaine de l'horlogerie\n- Etre au bénéfice d'un CFC d'électroplaste, un atout\n- Bonne connaissance en chimie\n- Personne minutieuse, rigoureuse, avec un bon esprit d'équipe\nVos tâches\n- Passage aux bains des pièces\n- Préparation et maintenance des bains\n- Entretien des outillages\n- Analyse des bains\n- Contrôle esthétique des pièces\nDate d'entrée\nA convenir\nPostuler\nRetour aux offres"
+      },
+      "location": "2000 Neuchâtel",
+      "canton": "NE",
+      "url": "https://www.h2r.ch/job/1550/electroplaste-hf",
+      "source": "H2R SA Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2027-01-01T23:13:57.683Z",
+      "addressLocality": "Neuchâtel",
+      "addressRegion": "NE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "2000",
+      "streetAddress": "Neuchâtel",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.h2r.ch/job/1550/electroplaste-hf",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "electroplaste-h-f-2000-neuchatel-h2r-ch-ch",
+        "electroplast-m-f-h2r-sa-2000-neuchatel",
+        "elektroplastik-m-w-h2r-sa-2000-neuchatel"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "electroplaste-h-f-2000-neuchatel-h2r-ch-ch",
+          "electroplast-m-f-h2r-sa-2000-neuchatel"
+        ],
+        "en": [
+          "electroplaste-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "de": [
+          "electroplaste-h-f-2000-neuchatel-h2r-ch-ch",
+          "elektroplastik-m-w-h2r-sa-2000-neuchatel"
+        ],
+        "fr": [
+          "electroplaste-h-f-2000-neuchatel-h2r-ch-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-20T22:37:47.756Z",
+      "salaryMin": 68500,
+      "salaryMax": 100000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 68500,
+          "maxValue": 100000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-20T23:13:57.683Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "h2r-ch-e54c97c39618",
+      "slug": "driver-m-f-h2r-sa-neuchatel",
+      "slugByLocale": {
+        "it": "driver-m-f-h2r-sa-neuchatel",
+        "en": "driver-m-f-h2r-sa-neuchatel",
+        "de": "fahrer-m-w-h2r-sa-neuchatel",
+        "fr": "chauffagiste-h-f-h2r-sa-neuchatel"
+      },
+      "company": "H2R SA",
+      "companyKey": "h2r-ch",
+      "companyDomain": "h2r.ch",
+      "title": "Chauffagiste (H/F)",
+      "titleByLocale": {
+        "it": "Driver (M/F)",
+        "en": "Driver (M/F)",
+        "de": "Fahrer (M/W)",
+        "fr": "Chauffagiste (H/F)"
+      },
+      "description": "Chauffagiste (H/F)\nPublication\n02.12.2026\nEmplacement\nRégion montagnes neuchâteloises\nType de poste\nTemporaire\nTaux d'activité\n100% - 100%\nVotre profil\n- Quelques années d'expérience dans un poste similaire\n- Connaissance en sanitaire, un atout\n- Permis de conduire obligatoire\nVos tâches\n- Lecture de plans\n- Contrôle et entretien des installations\n- Dépannage\nDate d'entrée\nDe suite\nPostuler\nRetour aux offres",
+      "descriptionByLocale": {
+        "it": "Driver (M/F)\nPubblicazione\n02.12.2026\nLocation\nRegione di montagna Neuchâtel\nTipo di post\nTemporaneo\nTasso di partecipazione\n100% - 100%\nIl tuo profilo\n- Pochi anni di esperienza in una posizione simile\n- Conoscenza della salute, un bene\n- Patente di guida obbligatoria\nI tuoi compiti\n- Piani di lettura\n- Controllo e manutenzione degli impianti\n- Risoluzione dei problemi\nData di entrata\nImmediatamente\nApplicare\nRitorno alle offerte",
+        "en": "Driver (M/F)\nPublication\n02.12.2026\nLocation\nNeuchâtel mountain region\nType of post\nTemporary\nParticipation rate\n100% - 100%\nYour profile\n- A few years of experience in a similar position\n- Knowledge of health, an asset\n- Compulsory driving licence\nYour tasks\n- Reading plans\n- Control and maintenance of facilities\n- Troubleshoot\nDate of entry\nImmediately\nApply\nReturn to offers",
+        "de": "Fahrer (M/W)\nVeröffentlichung\n02.12.2026\nStandort\nBerggebiet Neuenburg\nArt der Post\nVorübergehend\nBeteiligungssatz\n100% - 100%\nDein Profil\n- Ein paar Jahre Erfahrung in einer ähnlichen Position\n- Wissen über Gesundheit, ein Asset\n- Pflichtführerschein\nIhre Aufgaben\n- Lesepläne\n- Kontrolle und Instandhaltung von Anlagen\n- Fehlerbehebung\nDatum der Einreise\nSofort\nBeantragen\nZurück zu den Angeboten",
+        "fr": "Chauffagiste (H/F)\nPublication\n02.12.2026\nEmplacement\nRégion montagnes neuchâteloises\nType de poste\nTemporaire\nTaux d'activité\n100% - 100%\nVotre profil\n- Quelques années d'expérience dans un poste similaire\n- Connaissance en sanitaire, un atout\n- Permis de conduire obligatoire\nVos tâches\n- Lecture de plans\n- Contrôle et entretien des installations\n- Dépannage\nDate d'entrée\nDe suite\nPostuler\nRetour aux offres"
+      },
+      "location": "2000 Neuchâtel",
+      "canton": "NE",
+      "url": "https://www.h2r.ch/job/1551/chauffagiste-hf",
+      "source": "H2R SA Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2027-01-01T23:13:57.683Z",
+      "addressLocality": "Neuchâtel",
+      "addressRegion": "NE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "2000",
+      "streetAddress": "Neuchâtel",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.h2r.ch/job/1551/chauffagiste-hf",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "chauffagiste-h-f-2000-neuchatel-h2r-ch-ch",
+        "driver-m-f-h2r-sa-2000-neuchatel",
+        "fahrer-m-w-h2r-sa-2000-neuchatel"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "chauffagiste-h-f-2000-neuchatel-h2r-ch-ch",
+          "driver-m-f-h2r-sa-2000-neuchatel"
+        ],
+        "en": [
+          "chauffagiste-h-f-2000-neuchatel-h2r-ch-ch"
+        ],
+        "de": [
+          "chauffagiste-h-f-2000-neuchatel-h2r-ch-ch",
+          "fahrer-m-w-h2r-sa-2000-neuchatel"
+        ],
+        "fr": [
+          "chauffagiste-h-f-2000-neuchatel-h2r-ch-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-20T22:37:47.756Z",
+      "salaryMin": 68500,
+      "salaryMax": 100000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 68500,
+          "maxValue": 100000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-20T23:13:57.683Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "h2r-ch-74effb2aab4d",
+      "slug": "direttore-di-produzione-m-f-h2r-sa-neuchatel",
+      "slugByLocale": {
+        "it": "direttore-di-produzione-m-f-h2r-sa-neuchatel",
+        "en": "production-manager-m-f-h2r-sa-neuchatel",
+        "de": "produktionsleiter-m-w-h2r-sa-neuchatel",
+        "fr": "responsable-production-en-menuiserie-h-f-2000-neuchatel-h2r-ch-ch"
+      },
+      "company": "H2R SA",
+      "companyKey": "h2r-ch",
+      "companyDomain": "h2r.ch",
+      "title": "Responsable production en menuiserie (H/F)",
+      "titleByLocale": {
+        "it": "Direttore di produzione (M/F)",
+        "en": "Production manager (M/F)",
+        "de": "Produktionsleiter (M/W)",
+        "fr": "Responsable production en menuiserie (H/F)"
+      },
+      "description": "Responsable production en menuiserie (H/F)\nPublication\n23.11.2026\nEmplacement\nRégion montagnes neuchâteloises\nType de poste\nFixe\nTaux d'activité\n100% - 100%\nVotre profil\n- Etre au bénéfice d'un CFC de menuisier ou ébéniste\n- Plusieurs années d'expérience dans le domaine\n- Etre au bénéfice d'une formation responsable PERCO et formateur d'entreprise\n- Personne soigneuse avec un esprit créatif et un esprit d'équipe\n- Permis de conduire obligatoire\nVos tâches\n- Fabrication en atelier\n- Planification et suivi de la production\n- Gestion d'équipe et formation d'apprentis\n- Préparation\nDate d'entrée\nA convenir\nPostuler\nRetour aux offres",
+      "descriptionByLocale": {
+        "it": "Direttore di produzione (M/F)\nPubblicazione\n23.11.2026\nLocation\nRegione di montagna Neuchâtel\nTipo di post\nFisso\nTasso di partecipazione\n100% - 100%\nIl tuo profilo\n- Per beneficiare di CFC o di un falegnameria\n- Diversi anni di esperienza nel campo\n- A beneficio della formazione responsabile PERCO e allenatore d'impresa\n- Persona attenta con spirito creativo e spirito di squadra\n- Patente di guida obbligatoria\nI tuoi compiti\n- Fabbricazione in officina\n- Pianificazione e monitoraggio della produzione\n- Gestione del team e formazione di apprendistato\n- Preparazione\nData di entrata\nEssere d'accordo\nApplicare\nRitorno alle offerte",
+        "en": "Production manager (M/F)\nPublication\n23.11.2026\nLocation\nNeuchâtel mountain region\nType of post\nFixed\nParticipation rate\n100% - 100%\nYour profile\n- To benefit a carpenter's CFC or cabinetmaker\n- Several years of experience in the field\n- To benefit from responsible training PERCO and business trainer\n- Careful person with creative spirit and team spirit\n- Compulsory driving licence\nYour tasks\n- Manufacture in workshop\n- Production planning and monitoring\n- Team management and apprenticeship training\n- Preparation\nDate of entry\nTo be agreed\nApply\nReturn to offers",
+        "de": "Produktionsleiter (M/W)\nVeröffentlichung\n23.11.2026\nStandort\nBerggebiet Neuenburg\nArt der Post\nFestnetz\nBeteiligungssatz\n100% - 100%\nDein Profil\n- Um einem Zimmermann CFC oder Schrankmacher zu profitieren\n- Mehrjährige Erfahrung im Bereich\n- Profitieren Sie von verantwortungsvollem Training PERCO und Business Trainer\n- Sorgfältige Person mit kreativem Geist und Teamgeist\n- Pflichtführerschein\nIhre Aufgaben\n- Herstellung in der Werkstatt\n- Produktionsplanung und -überwachung\n- Teammanagement und Ausbildung\n- Zubereitung\nDatum der Einreise\nZu vereinbaren\nBeantragen\nZurück zu den Angeboten",
+        "fr": "Responsable production en menuiserie (H/F)\nPublication\n23.11.2026\nEmplacement\nRégion montagnes neuchâteloises\nType de poste\nFixe\nTaux d'activité\n100% - 100%\nVotre profil\n- Etre au bénéfice d'un CFC de menuisier ou ébéniste\n- Plusieurs années d'expérience dans le domaine\n- Etre au bénéfice d'une formation responsable PERCO et formateur d'entreprise\n- Personne soigneuse avec un esprit créatif et un esprit d'équipe\n- Permis de conduire obligatoire\nVos tâches\n- Fabrication en atelier\n- Planification et suivi de la production\n- Gestion d'équipe et formation d'apprentis\n- Préparation\nDate d'entrée\nA convenir\nPostuler\nRetour aux offres"
+      },
+      "location": "2000 Neuchâtel",
+      "canton": "NE",
+      "url": "https://www.h2r.ch/job/1547/responsable-production-en-menuiserie-hf",
+      "source": "H2R SA Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2027-01-01T23:13:57.682Z",
+      "addressLocality": "Neuchâtel",
+      "addressRegion": "NE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "2000",
+      "streetAddress": "Neuchâtel",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "senior",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.h2r.ch/job/1547/responsable-production-en-menuiserie-hf",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "responsable-production-en-menuiserie-h-f-2000-neuchatel-h2r-ch-ch",
+        "direttore-di-produzione-m-f-h2r-sa-2000-neuchatel",
+        "production-manager-m-f-h2r-sa-2000-neuchatel",
+        "produktionsleiter-m-w-h2r-sa-2000-neuchatel"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-production-en-menuiserie-h-f-2000-neuchatel-h2r-ch-ch",
+          "direttore-di-produzione-m-f-h2r-sa-2000-neuchatel"
+        ],
+        "en": [
+          "responsable-production-en-menuiserie-h-f-2000-neuchatel-h2r-ch-ch",
+          "production-manager-m-f-h2r-sa-2000-neuchatel"
+        ],
+        "de": [
+          "responsable-production-en-menuiserie-h-f-2000-neuchatel-h2r-ch-ch",
+          "produktionsleiter-m-w-h2r-sa-2000-neuchatel"
+        ]
+      },
+      "firstSeenAt": "2026-12-20T22:37:47.754Z",
+      "salaryMin": 119000,
+      "salaryMax": 174500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 119000,
+          "maxValue": 174500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-20T23:13:57.682Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1573,7 +1752,7 @@
       "url": "https://www.h2r.ch/job/1548/controleur-qualite-hf",
       "source": "H2R SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:28:18.038Z",
+      "crawledAt": "2027-01-01T23:13:57.682Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1631,7 +1810,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:28:18.038Z",
+      "validThrough": "2027-03-20T23:13:57.682Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1665,7 +1844,7 @@
       "url": "https://www.h2r.ch/job/1549/installateur-sanitaire-cfc-hf",
       "source": "H2R SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:28:18.038Z",
+      "crawledAt": "2027-01-01T23:13:57.682Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1720,275 +1899,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:28:18.038Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "h2r-ch-cbe25222c465",
-      "slug": "electroplast-m-f-h2r-sa-neuchatel",
-      "slugByLocale": {
-        "it": "electroplast-m-f-h2r-sa-neuchatel",
-        "en": "electroplast-m-f-h2r-sa-neuchatel",
-        "de": "elektroplastik-m-w-h2r-sa-neuchatel",
-        "fr": "electroplaste-h-f-h2r-sa-neuchatel"
-      },
-      "company": "H2R SA",
-      "companyKey": "h2r-ch",
-      "companyDomain": "h2r.ch",
-      "title": "Electroplaste (H/F)",
-      "titleByLocale": {
-        "it": "Electroplast (M/F)",
-        "en": "Electroplast (M/F)",
-        "de": "Elektroplastik (M/W)",
-        "fr": "Electroplaste (H/F)"
-      },
-      "description": "Electroplaste (H/F)\nPublication\n02.12.2026\nEmplacement\nRégion montagnes neuchâteloises\nType de poste\nFixe\nTaux d'activité\n100% - 100%\nVotre profil\n- Plusieurs années d'expérience dans le domaine de l'horlogerie\n- Etre au bénéfice d'un CFC d'électroplaste, un atout\n- Bonne connaissance en chimie\n- Personne minutieuse, rigoureuse, avec un bon esprit d'équipe\nVos tâches\n- Passage aux bains des pièces\n- Préparation et maintenance des bains\n- Entretien des outillages\n- Analyse des bains\n- Contrôle esthétique des pièces\nDate d'entrée\nA convenir\nPostuler\nRetour aux offres",
-      "descriptionByLocale": {
-        "it": "Electroplast (M/F)\nPubblicazione\n02.12.2026\nLocation\nRegione di montagna Neuchâtel\nTipo di post\nFisso\nTasso di partecipazione\n100% - 100%\nIl tuo profilo\n- Diversi anni di esperienza nell'orologeria\n- Per beneficiare di un CFC elettroplast, un bene\n- Buona conoscenza della chimica\n- persona attenta e rigorosa con un buon spirito di squadra\nI tuoi compiti\n- Trasmissione a bagni di camera\n- Preparazione e manutenzione di bagni\n- Manutenzione degli strumenti\n- Analisi del bagno\n- Ispezione estetica delle parti\nData di entrata\nEssere d'accordo\nApplicare\nRitorno alle offerte",
-        "en": "Electroplast (M/F)\nPublication\n02.12.2026\nLocation\nNeuchâtel mountain region\nType of post\nFixed\nParticipation rate\n100% - 100%\nYour profile\n- Several years of experience in watchmaking\n- To benefit from an electroplast CFC, an asset\n- Good knowledge of chemistry\n- Careful, rigorous person with a good team spirit\nYour tasks\n- Transition to room baths\n- Preparation and maintenance of baths\n- Maintenance of tools\n- Bath analysis\n- Aesthetic inspection of parts\nDate of entry\nTo be agreed\nApply\nReturn to offers",
-        "de": "Elektroplastik (M/W)\nVeröffentlichung\n02.12.2026\nStandort\nBerggebiet Neuenburg\nArt der Post\nFestnetz\nBeteiligungssatz\n100% - 100%\nDein Profil\n- Mehrjährige Erfahrung in der Uhrmacherei\n- Um von einem Elektroplast CFC zu profitieren, ein Asset\n- Gute Kenntnisse der Chemie\n- Vorsichtige, strenge Person mit einem guten Teamgeist\nIhre Aufgaben\n- Übergang zu Zimmerbädern\n- Vorbereitung und Pflege von Bädern\n- Wartung von Werkzeugen\n- Badanalyse\n- Ästhetische Kontrolle von Teilen\nDatum der Einreise\nZu vereinbaren\nBeantragen\nZurück zu den Angeboten",
-        "fr": "Electroplaste (H/F)\nPublication\n02.12.2026\nEmplacement\nRégion montagnes neuchâteloises\nType de poste\nFixe\nTaux d'activité\n100% - 100%\nVotre profil\n- Plusieurs années d'expérience dans le domaine de l'horlogerie\n- Etre au bénéfice d'un CFC d'électroplaste, un atout\n- Bonne connaissance en chimie\n- Personne minutieuse, rigoureuse, avec un bon esprit d'équipe\nVos tâches\n- Passage aux bains des pièces\n- Préparation et maintenance des bains\n- Entretien des outillages\n- Analyse des bains\n- Contrôle esthétique des pièces\nDate d'entrée\nA convenir\nPostuler\nRetour aux offres"
-      },
-      "location": "2000 Neuchâtel",
-      "canton": "NE",
-      "url": "https://www.h2r.ch/job/1550/electroplaste-hf",
-      "source": "H2R SA Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:28:18.038Z",
-      "addressLocality": "Neuchâtel",
-      "addressRegion": "NE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "2000",
-      "streetAddress": "Neuchâtel",
-      "category": "engineering",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.h2r.ch/job/1550/electroplaste-hf",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "electroplaste-h-f-2000-neuchatel-h2r-ch-ch",
-        "electroplast-m-f-h2r-sa-2000-neuchatel",
-        "elektroplastik-m-w-h2r-sa-2000-neuchatel"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "electroplaste-h-f-2000-neuchatel-h2r-ch-ch",
-          "electroplast-m-f-h2r-sa-2000-neuchatel"
-        ],
-        "en": [
-          "electroplaste-h-f-2000-neuchatel-h2r-ch-ch"
-        ],
-        "de": [
-          "electroplaste-h-f-2000-neuchatel-h2r-ch-ch",
-          "elektroplastik-m-w-h2r-sa-2000-neuchatel"
-        ],
-        "fr": [
-          "electroplaste-h-f-2000-neuchatel-h2r-ch-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-20T22:37:47.756Z",
-      "salaryMin": 68500,
-      "salaryMax": 100000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 100000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:28:18.038Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "h2r-ch-c3db31638344",
-      "slug": "driver-di-lavoro-m-f-h2r-sa-neuchatel",
-      "slugByLocale": {
-        "it": "driver-di-lavoro-m-f-h2r-sa-neuchatel",
-        "en": "work-driver-m-f-h2r-sa-neuchatel",
-        "de": "fahrer-m-w-h2r-sa-neuchatel",
-        "fr": "conducteur-de-travaux-h-f-2000-neuchatel-h2r-ch-ch"
-      },
-      "company": "H2R SA",
-      "companyKey": "h2r-ch",
-      "companyDomain": "h2r.ch",
-      "title": "Conducteur de travaux (H/F)",
-      "titleByLocale": {
-        "it": "Conduttore di lavori edili (M/F)",
-        "en": "Construction site manager (M/F)",
-        "de": "Bauführer (m/w)",
-        "fr": "Conducteur de travaux (H/F)"
-      },
-      "description": "Conducteur de travaux (H/F)\nPublication\n19.11.2026\nEmplacement\nVallée de Delémont\nType de poste\nFixe\nTaux d'activité\n100% - 100%\nVotre profil\n- Etre au bénéfice de plusieurs années d'expérience dans le domaine\n- Personne méthodique, autonome avec un bon esprit d'équipe\n- Permis de conduire obligatoire\nVos tâches\n- Organiser les chantiers\n- Gérer une équipe\n- Collaborer avec les maîtres d'ouvrage et ingénieurs\n- Gérer les délais\n- Coordonner les points techniques\n- Gérer la sécurité\n- Optimiser le coût des projets\nDate d'entrée\nA convenir\nPostuler\nRetour aux offres",
-      "descriptionByLocale": {
-        "it": "driver di lavoro (M/F)\nPubblicazione\n19.11.2026\nLocation\nVallée de Delémont\nTipo di post\nFisso\nTasso di partecipazione\n100% - 100%\nIl tuo profilo\n- Per beneficiare di diversi anni di esperienza nel campo\n- Persona metodica, autonoma con un buon spirito di squadra\n- Patente di guida obbligatoria\nI tuoi compiti\n- Organizzare siti di costruzione\n- Gestione di un team\n- Collabora con imprenditori e ingegneri\n- Gestione dei tempi\n- Coordinare i punti tecnici\n- Gestione della sicurezza\n- Ottimizzare i costi del progetto\nData di entrata\nEssere d'accordo\nApplicare\nRitorno alle offerte",
-        "en": "Work driver (M/F)\nPublication\n19.11.2026\nLocation\nVallée de Delémont\nType of post\nFixed\nParticipation rate\n100% - 100%\nYour profile\n- To benefit from several years of experience in the field\n- Methodical person, autonomous with a good team spirit\n- Compulsory driving licence\nYour tasks\n- Organize construction sites\n- Managing a team\n- Collaborate with contractors and engineers\n- Managing Timelines\n- Coordinate technical points\n- Managing Security\n- Optimize project costs\nDate of entry\nTo be agreed\nApply\nReturn to offers",
-        "de": "Fahrer (M/W)\nVeröffentlichung\n19.11.2026\nStandort\nVallée de Delémont\nArt der Post\nFestnetz\nBeteiligungssatz\n100% - 100%\nDein Profil\n- Um von mehreren Jahren Erfahrung auf dem Gebiet zu profitieren\n- Methodische Person, autonom mit gutem Teamgeist\n- Pflichtführerschein\nIhre Aufgaben\n- Baustellen organisieren\n- Management eines Teams\n- Zusammenarbeit mit Auftragnehmern und Ingenieuren\n- Verwaltung von Timelines\n- Koordinierung der technischen Punkte\n- Sicherheitsmanagement\n- Projektkosten optimieren\nDatum der Einreise\nZu vereinbaren\nBeantragen\nZurück zu den Angeboten",
-        "fr": "Conducteur de travaux (H/F)\nPublication\n19.11.2026\nEmplacement\nVallée de Delémont\nType de poste\nFixe\nTaux d'activité\n100% - 100%\nVotre profil\n- Etre au bénéfice de plusieurs années d'expérience dans le domaine\n- Personne méthodique, autonome avec un bon esprit d'équipe\n- Permis de conduire obligatoire\nVos tâches\n- Organiser les chantiers\n- Gérer une équipe\n- Collaborer avec les maîtres d'ouvrage et ingénieurs\n- Gérer les délais\n- Coordonner les points techniques\n- Gérer la sécurité\n- Optimiser le coût des projets\nDate d'entrée\nA convenir\nPostuler\nRetour aux offres"
-      },
-      "location": "2000 Neuchâtel",
-      "canton": "NE",
-      "url": "https://www.h2r.ch/job/1546/conducteur-de-travaux-hf",
-      "source": "H2R SA Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:28:18.037Z",
-      "addressLocality": "Neuchâtel",
-      "addressRegion": "NE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "2000",
-      "streetAddress": "Neuchâtel",
-      "category": "engineering",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.h2r.ch/job/1546/conducteur-de-travaux-hf",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "conducteur-de-travaux-h-f-2000-neuchatel-h2r-ch-ch",
-        "driver-di-lavoro-m-f-h2r-sa-2000-neuchatel",
-        "work-driver-m-f-h2r-sa-2000-neuchatel",
-        "fahrer-m-w-h2r-sa-2000-neuchatel-42be12"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "conducteur-de-travaux-h-f-2000-neuchatel-h2r-ch-ch",
-          "driver-di-lavoro-m-f-h2r-sa-2000-neuchatel"
-        ],
-        "en": [
-          "conducteur-de-travaux-h-f-2000-neuchatel-h2r-ch-ch",
-          "work-driver-m-f-h2r-sa-2000-neuchatel"
-        ],
-        "de": [
-          "conducteur-de-travaux-h-f-2000-neuchatel-h2r-ch-ch",
-          "fahrer-m-w-h2r-sa-2000-neuchatel-42be12"
-        ]
-      },
-      "firstSeenAt": "2026-12-20T22:37:47.753Z",
-      "salaryMin": 68500,
-      "salaryMax": 100000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 100000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:28:18.037Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "h2r-ch-74effb2aab4d",
-      "slug": "direttore-di-produzione-m-f-h2r-sa-neuchatel",
-      "slugByLocale": {
-        "it": "direttore-di-produzione-m-f-h2r-sa-neuchatel",
-        "en": "production-manager-m-f-h2r-sa-neuchatel",
-        "de": "produktionsleiter-m-w-h2r-sa-neuchatel",
-        "fr": "responsable-production-en-menuiserie-h-f-2000-neuchatel-h2r-ch-ch"
-      },
-      "company": "H2R SA",
-      "companyKey": "h2r-ch",
-      "companyDomain": "h2r.ch",
-      "title": "Responsable production en menuiserie (H/F)",
-      "titleByLocale": {
-        "it": "Direttore di produzione (M/F)",
-        "en": "Production manager (M/F)",
-        "de": "Produktionsleiter (M/W)",
-        "fr": "Responsable production en menuiserie (H/F)"
-      },
-      "description": "Responsable production en menuiserie (H/F)\nPublication\n23.11.2026\nEmplacement\nRégion montagnes neuchâteloises\nType de poste\nFixe\nTaux d'activité\n100% - 100%\nVotre profil\n- Etre au bénéfice d'un CFC de menuisier ou ébéniste\n- Plusieurs années d'expérience dans le domaine\n- Etre au bénéfice d'une formation responsable PERCO et formateur d'entreprise\n- Personne soigneuse avec un esprit créatif et un esprit d'équipe\n- Permis de conduire obligatoire\nVos tâches\n- Fabrication en atelier\n- Planification et suivi de la production\n- Gestion d'équipe et formation d'apprentis\n- Préparation\nDate d'entrée\nA convenir\nPostuler\nRetour aux offres",
-      "descriptionByLocale": {
-        "it": "Direttore di produzione (M/F)\nPubblicazione\n23.11.2026\nLocation\nRegione di montagna Neuchâtel\nTipo di post\nFisso\nTasso di partecipazione\n100% - 100%\nIl tuo profilo\n- Per beneficiare di CFC o di un falegnameria\n- Diversi anni di esperienza nel campo\n- A beneficio della formazione responsabile PERCO e allenatore d'impresa\n- Persona attenta con spirito creativo e spirito di squadra\n- Patente di guida obbligatoria\nI tuoi compiti\n- Fabbricazione in officina\n- Pianificazione e monitoraggio della produzione\n- Gestione del team e formazione di apprendistato\n- Preparazione\nData di entrata\nEssere d'accordo\nApplicare\nRitorno alle offerte",
-        "en": "Production manager (M/F)\nPublication\n23.11.2026\nLocation\nNeuchâtel mountain region\nType of post\nFixed\nParticipation rate\n100% - 100%\nYour profile\n- To benefit a carpenter's CFC or cabinetmaker\n- Several years of experience in the field\n- To benefit from responsible training PERCO and business trainer\n- Careful person with creative spirit and team spirit\n- Compulsory driving licence\nYour tasks\n- Manufacture in workshop\n- Production planning and monitoring\n- Team management and apprenticeship training\n- Preparation\nDate of entry\nTo be agreed\nApply\nReturn to offers",
-        "de": "Produktionsleiter (M/W)\nVeröffentlichung\n23.11.2026\nStandort\nBerggebiet Neuenburg\nArt der Post\nFestnetz\nBeteiligungssatz\n100% - 100%\nDein Profil\n- Um einem Zimmermann CFC oder Schrankmacher zu profitieren\n- Mehrjährige Erfahrung im Bereich\n- Profitieren Sie von verantwortungsvollem Training PERCO und Business Trainer\n- Sorgfältige Person mit kreativem Geist und Teamgeist\n- Pflichtführerschein\nIhre Aufgaben\n- Herstellung in der Werkstatt\n- Produktionsplanung und -überwachung\n- Teammanagement und Ausbildung\n- Zubereitung\nDatum der Einreise\nZu vereinbaren\nBeantragen\nZurück zu den Angeboten",
-        "fr": "Responsable production en menuiserie (H/F)\nPublication\n23.11.2026\nEmplacement\nRégion montagnes neuchâteloises\nType de poste\nFixe\nTaux d'activité\n100% - 100%\nVotre profil\n- Etre au bénéfice d'un CFC de menuisier ou ébéniste\n- Plusieurs années d'expérience dans le domaine\n- Etre au bénéfice d'une formation responsable PERCO et formateur d'entreprise\n- Personne soigneuse avec un esprit créatif et un esprit d'équipe\n- Permis de conduire obligatoire\nVos tâches\n- Fabrication en atelier\n- Planification et suivi de la production\n- Gestion d'équipe et formation d'apprentis\n- Préparation\nDate d'entrée\nA convenir\nPostuler\nRetour aux offres"
-      },
-      "location": "2000 Neuchâtel",
-      "canton": "NE",
-      "url": "https://www.h2r.ch/job/1547/responsable-production-en-menuiserie-hf",
-      "source": "H2R SA Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:28:18.037Z",
-      "addressLocality": "Neuchâtel",
-      "addressRegion": "NE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "2000",
-      "streetAddress": "Neuchâtel",
-      "category": "engineering",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "senior",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.h2r.ch/job/1547/responsable-production-en-menuiserie-hf",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "responsable-production-en-menuiserie-h-f-2000-neuchatel-h2r-ch-ch",
-        "direttore-di-produzione-m-f-h2r-sa-2000-neuchatel",
-        "production-manager-m-f-h2r-sa-2000-neuchatel",
-        "produktionsleiter-m-w-h2r-sa-2000-neuchatel"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "responsable-production-en-menuiserie-h-f-2000-neuchatel-h2r-ch-ch",
-          "direttore-di-produzione-m-f-h2r-sa-2000-neuchatel"
-        ],
-        "en": [
-          "responsable-production-en-menuiserie-h-f-2000-neuchatel-h2r-ch-ch",
-          "production-manager-m-f-h2r-sa-2000-neuchatel"
-        ],
-        "de": [
-          "responsable-production-en-menuiserie-h-f-2000-neuchatel-h2r-ch-ch",
-          "produktionsleiter-m-w-h2r-sa-2000-neuchatel"
-        ]
-      },
-      "firstSeenAt": "2026-12-20T22:37:47.754Z",
-      "salaryMin": 119000,
-      "salaryMax": 174500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 174500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:28:18.037Z",
+      "validThrough": "2027-03-20T23:13:57.682Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2022,7 +1933,7 @@
       "url": "https://www.h2r.ch/job/1545/manoeurvre-hf",
       "source": "H2R SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:28:18.036Z",
+      "crawledAt": "2027-01-01T23:13:57.681Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -2078,7 +1989,96 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:28:18.036Z",
+      "validThrough": "2027-03-20T23:13:57.681Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "h2r-ch-c3db31638344",
+      "slug": "driver-di-lavoro-m-f-h2r-sa-neuchatel",
+      "slugByLocale": {
+        "it": "driver-di-lavoro-m-f-h2r-sa-neuchatel",
+        "en": "work-driver-m-f-h2r-sa-neuchatel",
+        "de": "fahrer-m-w-h2r-sa-neuchatel",
+        "fr": "conducteur-de-travaux-h-f-2000-neuchatel-h2r-ch-ch"
+      },
+      "company": "H2R SA",
+      "companyKey": "h2r-ch",
+      "companyDomain": "h2r.ch",
+      "title": "Conducteur de travaux (H/F)",
+      "titleByLocale": {
+        "it": "Conduttore di lavori edili (M/F)",
+        "en": "Construction site manager (M/F)",
+        "de": "Bauführer (m/w)",
+        "fr": "Conducteur de travaux (H/F)"
+      },
+      "description": "Conducteur de travaux (H/F)\nPublication\n19.11.2026\nEmplacement\nVallée de Delémont\nType de poste\nFixe\nTaux d'activité\n100% - 100%\nVotre profil\n- Etre au bénéfice de plusieurs années d'expérience dans le domaine\n- Personne méthodique, autonome avec un bon esprit d'équipe\n- Permis de conduire obligatoire\nVos tâches\n- Organiser les chantiers\n- Gérer une équipe\n- Collaborer avec les maîtres d'ouvrage et ingénieurs\n- Gérer les délais\n- Coordonner les points techniques\n- Gérer la sécurité\n- Optimiser le coût des projets\nDate d'entrée\nA convenir\nPostuler\nRetour aux offres",
+      "descriptionByLocale": {
+        "it": "driver di lavoro (M/F)\nPubblicazione\n19.11.2026\nLocation\nVallée de Delémont\nTipo di post\nFisso\nTasso di partecipazione\n100% - 100%\nIl tuo profilo\n- Per beneficiare di diversi anni di esperienza nel campo\n- Persona metodica, autonoma con un buon spirito di squadra\n- Patente di guida obbligatoria\nI tuoi compiti\n- Organizzare siti di costruzione\n- Gestione di un team\n- Collabora con imprenditori e ingegneri\n- Gestione dei tempi\n- Coordinare i punti tecnici\n- Gestione della sicurezza\n- Ottimizzare i costi del progetto\nData di entrata\nEssere d'accordo\nApplicare\nRitorno alle offerte",
+        "en": "Work driver (M/F)\nPublication\n19.11.2026\nLocation\nVallée de Delémont\nType of post\nFixed\nParticipation rate\n100% - 100%\nYour profile\n- To benefit from several years of experience in the field\n- Methodical person, autonomous with a good team spirit\n- Compulsory driving licence\nYour tasks\n- Organize construction sites\n- Managing a team\n- Collaborate with contractors and engineers\n- Managing Timelines\n- Coordinate technical points\n- Managing Security\n- Optimize project costs\nDate of entry\nTo be agreed\nApply\nReturn to offers",
+        "de": "Fahrer (M/W)\nVeröffentlichung\n19.11.2026\nStandort\nVallée de Delémont\nArt der Post\nFestnetz\nBeteiligungssatz\n100% - 100%\nDein Profil\n- Um von mehreren Jahren Erfahrung auf dem Gebiet zu profitieren\n- Methodische Person, autonom mit gutem Teamgeist\n- Pflichtführerschein\nIhre Aufgaben\n- Baustellen organisieren\n- Management eines Teams\n- Zusammenarbeit mit Auftragnehmern und Ingenieuren\n- Verwaltung von Timelines\n- Koordinierung der technischen Punkte\n- Sicherheitsmanagement\n- Projektkosten optimieren\nDatum der Einreise\nZu vereinbaren\nBeantragen\nZurück zu den Angeboten",
+        "fr": "Conducteur de travaux (H/F)\nPublication\n19.11.2026\nEmplacement\nVallée de Delémont\nType de poste\nFixe\nTaux d'activité\n100% - 100%\nVotre profil\n- Etre au bénéfice de plusieurs années d'expérience dans le domaine\n- Personne méthodique, autonome avec un bon esprit d'équipe\n- Permis de conduire obligatoire\nVos tâches\n- Organiser les chantiers\n- Gérer une équipe\n- Collaborer avec les maîtres d'ouvrage et ingénieurs\n- Gérer les délais\n- Coordonner les points techniques\n- Gérer la sécurité\n- Optimiser le coût des projets\nDate d'entrée\nA convenir\nPostuler\nRetour aux offres"
+      },
+      "location": "2000 Neuchâtel",
+      "canton": "NE",
+      "url": "https://www.h2r.ch/job/1546/conducteur-de-travaux-hf",
+      "source": "H2R SA Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2027-01-01T23:13:57.681Z",
+      "addressLocality": "Neuchâtel",
+      "addressRegion": "NE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "2000",
+      "streetAddress": "Neuchâtel",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.h2r.ch/job/1546/conducteur-de-travaux-hf",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "conducteur-de-travaux-h-f-2000-neuchatel-h2r-ch-ch",
+        "driver-di-lavoro-m-f-h2r-sa-2000-neuchatel",
+        "work-driver-m-f-h2r-sa-2000-neuchatel",
+        "fahrer-m-w-h2r-sa-2000-neuchatel-42be12"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "conducteur-de-travaux-h-f-2000-neuchatel-h2r-ch-ch",
+          "driver-di-lavoro-m-f-h2r-sa-2000-neuchatel"
+        ],
+        "en": [
+          "conducteur-de-travaux-h-f-2000-neuchatel-h2r-ch-ch",
+          "work-driver-m-f-h2r-sa-2000-neuchatel"
+        ],
+        "de": [
+          "conducteur-de-travaux-h-f-2000-neuchatel-h2r-ch-ch",
+          "fahrer-m-w-h2r-sa-2000-neuchatel-42be12"
+        ]
+      },
+      "firstSeenAt": "2026-12-20T22:37:47.753Z",
+      "salaryMin": 68500,
+      "salaryMax": 100000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 68500,
+          "maxValue": 100000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-20T23:13:57.681Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2112,7 +2112,7 @@
       "url": "https://www.h2r.ch/job/1544/machiniste-hf",
       "source": "H2R SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:28:18.035Z",
+      "crawledAt": "2027-01-01T23:13:57.680Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -2170,7 +2170,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:28:18.035Z",
+      "validThrough": "2027-03-20T23:13:57.680Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2204,7 +2204,7 @@
       "url": "https://www.h2r.ch/job/1543/contremaitre-hf",
       "source": "H2R SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:28:18.032Z",
+      "crawledAt": "2027-01-01T23:13:57.677Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -2260,7 +2260,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:28:18.032Z",
+      "validThrough": "2027-03-20T23:13:57.677Z",
       "validThroughSource": "last-observed-window"
     },
     {
