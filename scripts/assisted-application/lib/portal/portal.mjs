@@ -3789,10 +3789,11 @@ export function mergePortalChoiceOptions(current, refreshed) {
  * SuccessFactors can expose a required native picklist before its catalogue
  * arrives. Wait for that exact field's options to appear and stay the same in
  * two reads, so the question is built from the portal's choices. Options are
- * merged only onto the matching field, frame, and URL. A catalogue that never
- * arrives changes nothing: the run goes on with the snapshot it had.
+ * merged only onto the matching field, frame, and URL. Each field is judged on
+ * its own: a catalogue that never arrives leaves that field as it was, and the
+ * run keeps the choices the other fields did load.
  */
-async function waitForStableSuccessFactorsPicklist(page, snapshot) {
+export async function waitForStableSuccessFactorsPicklist(page, snapshot, { readFields = extractFields } = {}) {
   const expectedUrl = String(page?.url?.() || '').trim();
   if (!isSuccessFactorsUrl(expectedUrl)) return { status: 'ready', snapshot };
   const pendingKeys = (Array.isArray(snapshot?.fields) ? snapshot.fields : [])
@@ -3803,25 +3804,39 @@ async function waitForStableSuccessFactorsPicklist(page, snapshot) {
   if (!pendingKeys.length || pendingKeys.some((key) => !key)) return { status: 'ready', snapshot };
   if (String(snapshot?.url || '').trim() !== expectedUrl) return { status: 'moved', snapshot };
 
-  let previousSignature = '';
+  const lastSeen = new Map();
+  const stableOptions = new Map();
   // A full read opens the lazy list boxes: one a second, not one per surface poll.
   for (let observedMs = 0; observedMs < QUESTION_SURFACE_WAIT_MS; observedMs += SUCCESSFACTORS_PICKLIST_POLL_MS) {
     await page.waitForTimeout(SUCCESSFACTORS_PICKLIST_POLL_MS);
     if (String(page.url() || '').trim() !== expectedUrl) return { status: 'moved', snapshot };
-    const live = await extractFields(page).catch(() => null);
-    const sameSurface = live && String(live.url || '').trim() === expectedUrl;
-    const merged = sameSurface ? mergePortalChoiceOptions(snapshot, live) : null;
-    const byIdentity = merged ? fieldsByIdentity(merged) : null;
-    const fields = pendingKeys.map((key) => byIdentity?.get(key));
-    if (!fields.every((field) => field && portalHasChoiceCatalogue(field))) {
-      previousSignature = '';
+    const live = await readFields(page).catch(() => null);
+    if (!live || String(live.url || '').trim() !== expectedUrl) {
+      lastSeen.clear();
       continue;
     }
-    const signature = JSON.stringify(fields.map((field) => field.options));
-    if (signature === previousSignature) return { status: 'ready', snapshot: merged };
-    previousSignature = signature;
+    const merged = mergePortalChoiceOptions(snapshot, live);
+    const byIdentity = fieldsByIdentity(merged);
+    for (const key of pendingKeys) {
+      const field = byIdentity.get(key);
+      const signature = field && portalHasChoiceCatalogue(field) ? JSON.stringify(field.options) : '';
+      if (signature && signature === lastSeen.get(key)) stableOptions.set(key, field.options);
+      else stableOptions.delete(key);
+      lastSeen.set(key, signature);
+    }
+    if (pendingKeys.every((key) => stableOptions.has(key))) return { status: 'ready', snapshot: merged };
   }
-  return { status: 'timeout', snapshot };
+  if (!stableOptions.size) return { status: 'timeout', snapshot };
+  return {
+    status: 'timeout',
+    snapshot: {
+      ...snapshot,
+      fields: snapshot.fields.map((field) => {
+        const options = stableOptions.get(fieldKey(snapshot, field));
+        return options ? { ...field, options } : field;
+      }),
+    },
+  };
 }
 
 /**

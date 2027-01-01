@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { JSDOM } from 'jsdom';
-import { handleAuth, mergePortalChoiceOptions, portalRequirementsFromMissingRequired, registrationQuestionSurfaceSignature, signInEmailValue, submitViaPortal } from '../scripts/assisted-application/lib/portal/portal.mjs';
+import { handleAuth, mergePortalChoiceOptions, portalRequirementsFromMissingRequired, registrationQuestionSurfaceSignature, signInEmailValue, submitViaPortal, waitForStableSuccessFactorsPicklist } from '../scripts/assisted-application/lib/portal/portal.mjs';
 import { extractFields } from '../scripts/assisted-application/lib/portal/fields.mjs';
 import { guardPlan, planPage } from '../scripts/assisted-application/lib/portal/plan.mjs';
 
@@ -457,6 +457,40 @@ describe('assisted portal question batching', () => {
       ...current,
       fields: [{ id: 'country', frame: 0, kind: 'select', options }],
     }).fields[0].options).toEqual(options);
+  });
+
+  it('keeps the SuccessFactors choices that did load when another required picklist never does', async () => {
+    const url = 'https://career5.successfactors.eu/portalcareer';
+    const session = { id: 'session', frame: 0, kind: 'select', inputType: 'select', required: true, label: 'Session *', context: 'Job application', options: [] };
+    const shift = { ...session, id: 'shift', label: 'Shift *' };
+    const loaded = [{ label: 'Morning', value: 'AM' }, { label: 'Afternoon', value: 'PM' }];
+    const snapshot = { url, frames: [{ index: 0, url }], fields: [session, shift] };
+    const page = { url: () => url, waitForTimeout: async () => {} };
+    const wait = (answers: any[][]) => {
+      let read = 0;
+      return waitForStableSuccessFactorsPicklist(page, snapshot, {
+        readFields: async () => {
+          const [sessionOptions, shiftOptions] = answers[Math.min(read++, answers.length - 1)];
+          return { ...snapshot, fields: [{ ...session, options: sessionOptions }, { ...shift, options: shiftOptions }] };
+        },
+      });
+    };
+
+    const partial = await wait([[[], []], [loaded, []]]);
+    expect(partial.status).toBe('timeout');
+    expect(partial.snapshot.fields.map((field: any) => field.options)).toEqual([loaded, []]);
+
+    // A catalogue that keeps changing was never stable: nothing is carried over.
+    const halves = loaded.map((option) => [option]);
+    let turn = 0;
+    const changing = await waitForStableSuccessFactorsPicklist(page, snapshot, {
+      readFields: async () => ({ ...snapshot, fields: [{ ...session, options: halves[turn++ % 2] }, shift] }),
+    });
+    expect(changing).toEqual({ status: 'timeout', snapshot });
+
+    const ready = await wait([[loaded, []], [loaded, loaded]]);
+    expect(ready.status).toBe('ready');
+    expect(ready.snapshot.fields.map((field: any) => field.options)).toEqual([loaded, loaded]);
   });
 
   it('asks for a current permit in a text field while keeping native picklists fail-closed', () => {
