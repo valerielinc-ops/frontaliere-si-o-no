@@ -214,10 +214,13 @@ function checkScript(kind, built) {
 // runExplainer overlaps them: the article's script is written while the video of another content is built, one kit
 // build at a time, and the contents are delivered in the planned order. runKind chains the three for one content.
 
-/** The measured seconds, when the length is the ONLY blocking check that failed. */
-function onlyDurationFailed(error) {
+/** The measured seconds when only duration and its related card-motion check failed. */
+function retryableDurationFailure(error) {
   const blocking = error?.qa?.checks?.filter((check) => !check.ok && !check.advisory) ?? [];
-  return blocking.length === 1 && blocking[0].name === 'durata' ? blocking[0].value : null;
+  const duration = blocking.filter((check) => check.name === 'durata');
+  const retryable = new Set(['durata', 'card: movimento e riempimento']);
+  if (duration.length !== 1 || blocking.some((check) => !retryable.has(check.name))) return null;
+  return Number.isFinite(duration[0].value) ? duration[0].value : null;
 }
 
 /**
@@ -375,7 +378,7 @@ async function buildKindVideo({ ctx, outRoot }) {
         Object.assign(built, rewritten);
         video = await build(range);
       } else {
-        shorter = await tooLong(onlyDurationFailed(error));
+        shorter = await tooLong(retryableDurationFailure(error));
         if (!shorter) throw error;
       }
     }

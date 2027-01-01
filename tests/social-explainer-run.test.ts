@@ -393,6 +393,21 @@ describe('taglio lungo domenicale', () => {
       expect(world.manifests.get('article-2026-12-16')).toMatchObject({ script: second, meaning: { modelCalls: 4 }, story: true });
     });
 
+    it('rewrites when duration and card motion fail together', async () => {
+      const world = standardWorld();
+      world.generate.mockResolvedValueOnce(JSON.stringify(world.draft)).mockResolvedValueOnce(JSON.stringify(world.condensed));
+      const failed = tooLong(63.1);
+      failed.qa.checks.push({ name: 'card: movimento e riempimento', ok: false, advisory: false });
+      world.buildExplainer.mockRejectedValueOnce(failed);
+
+      const result = await run(world, standard);
+
+      expect(result.results[0]).toMatchObject({ status: 'queued' });
+      expect(world.buildExplainer).toHaveBeenCalledTimes(2);
+      const [first, second] = world.buildExplainer.mock.calls.map(([script]) => script);
+      expect(scriptWordCount(second)).toBeLessThan(scriptWordCount(first));
+    });
+
     it('stops without a video when the second take is still too long, or the rewrite does not pass', async () => {
       const still = standardWorld();
       still.generate.mockResolvedValueOnce(JSON.stringify(still.draft)).mockResolvedValueOnce(JSON.stringify(still.condensed));
