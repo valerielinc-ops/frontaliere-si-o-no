@@ -1,11 +1,11 @@
 {
   "key": "averecura",
   "label": "averecura",
-  "generatedAt": "2026-12-31T22:02:39.205Z",
-  "total": 1,
-  "discovered": 1,
-  "parsed": 1,
-  "lastFetchOutcome": null,
+  "generatedAt": "2027-01-01T10:05:32.571Z",
+  "total": 0,
+  "discovered": null,
+  "parsed": 0,
+  "lastFetchOutcome": "source_extraction_failed",
   "fetchReceipt": {
     "specKey": "averecura",
     "seedUrls": [
@@ -15,83 +15,31 @@
     "pages": 1,
     "httpStatuses": [
       {
-        "status": 200,
+        "status": 404,
         "url": "https://app.reflinejobs.io/3034/0072/index.html"
       }
     ],
-    "listingTerminalStatus": 200,
-    "listingCompletion": "complete",
+    "listingTerminalStatus": 404,
+    "listingCompletion": null,
     "proxiedBy": [],
     "fetchOutcome": null,
-    "fetchDetail": null
+    "fetchDetail": "Prospector fetch failed for https://app.reflinejobs.io/3034/0072/index.html: HTTP 404"
   },
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "written": 1,
-  "detailCandidates": 1,
-  "detailGone": 0,
-  "detailRejected": 0,
-  "resurrectedJobs": 0,
-  "resurrectedWindowDays": 7,
-  "authoritativeEmptySnapshot": false,
+  "abortKind": "source-extraction-failed",
+  "written": 0,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 10641,
-  "avgDurationMs": 10641,
-  "durationHistory": [
-    10641
-  ],
+  "unchangedCount": 0,
   "newJobs": [],
   "updatedJobs": [],
   "removedJobs": [],
-  "unchangedJobs": [
-    {
-      "id": "averecura-f93327af8563",
-      "slug": "gestione-stazione-geriatrics-100-averecura-gossau",
-      "company": "averecura",
-      "companyKey": "averecura",
-      "companyDomain": "app.reflinejobs.io",
-      "title": "Stationsleitung Geriatrie 100%",
-      "location": "Gossau, ZH",
-      "canton": "ZH",
-      "url": "https://app.reflinejobs.io/3034/0072/index.html",
-      "source": "averecura Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:02:28.166Z",
-      "addressLocality": "Gossau",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8625",
-      "streetAddress": "Laufenbachstrasse 21",
-      "category": "health",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-07-28T06:58:34.728000+00:00",
-      "postedDate": "2026-07-28T06:58:34.728000+00:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://app.reflinejobs.io/3034/0072/index.html",
-      "firstSeenAt": "2026-12-26T21:20:25.387Z",
-      "salaryMin": 90500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-30T22:02:28.166Z",
-      "validThroughSource": "last-observed-window",
-      "_qualityScore": 97,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 25
-      }
-    }
-  ],
-  "codeCommit": "c0ae3b4eeb00e8f613302afb9d80430bb4c679af"
+  "unchangedJobs": [],
+  "earlyExit": true,
+  "exitCode": 0,
+  "failureStage": "unknown",
+  "failureKind": "unknown",
+  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
 }
