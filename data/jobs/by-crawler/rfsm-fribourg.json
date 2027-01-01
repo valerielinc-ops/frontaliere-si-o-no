@@ -1,7 +1,7 @@
 {
   "crawlerKey": "rfsm-fribourg",
-  "assembledAt": "2027-01-01T10:50:36.253Z",
-  "runId": "179879407229979901",
+  "assembledAt": "2027-01-01T11:07:15.653Z",
+  "runId": "179880148242749559",
   "jobs": [
     {
       "id": "rfsm-fribourg-273ae0a96289",
@@ -35,7 +35,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-Psychologue-psychoth%C3%A9rapeute-en-formation-ou-rec_-niv_-f%C3%A9d_-%2C-RFSM-Marsens-et-VsG-Gruy/1381123457/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:50:21.559Z",
+      "crawledAt": "2027-01-01T11:06:59.561Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -91,7 +91,7 @@
       },
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-31T10:50:21.559Z",
+      "validThrough": "2027-03-31T11:06:59.561Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -184,7 +184,7 @@
       "validThrough": "2027-02-18T11:02:35.901Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T10:50:21.565Z"
+      "crawlerMissAt": "2027-01-01T11:06:59.569Z"
     },
     {
       "id": "etat-de-fribourg-8c1e969ec8f3",
@@ -277,7 +277,7 @@
       "validThrough": "2027-01-30T11:02:35.233Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T10:50:21.565Z"
+      "crawlerMissAt": "2027-01-01T11:06:59.569Z"
     },
     {
       "id": "etat-de-fribourg-584218c9f4e1",
@@ -380,7 +380,7 @@
       "validThrough": "2027-01-30T11:02:34.557Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T10:50:21.565Z"
+      "crawlerMissAt": "2027-01-01T11:06:59.569Z"
     },
     {
       "id": "rfsm-fribourg-c067bd5f3bb3",
@@ -478,7 +478,7 @@
       "validThrough": "2027-01-30T11:02:33.225Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T10:50:21.565Z"
+      "crawlerMissAt": "2027-01-01T11:06:59.569Z"
     },
     {
       "id": "rfsm-fribourg-10acb12683f0",
@@ -593,7 +593,7 @@
       "validThrough": "2027-01-30T11:02:32.496Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T10:50:21.565Z"
+      "crawlerMissAt": "2027-01-01T11:06:59.569Z"
     },
     {
       "id": "rfsm-fribourg-8479d0cc32d9",
@@ -690,7 +690,7 @@
       "validThrough": "2027-01-30T11:02:31.030Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T10:50:21.565Z"
+      "crawlerMissAt": "2027-01-01T11:06:59.569Z"
     },
     {
       "id": "rfsm-fribourg-854df25c0247",
@@ -776,7 +776,7 @@
       "validThrough": "2027-02-18T11:02:30.341Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T10:50:21.565Z"
+      "crawlerMissAt": "2027-01-01T11:06:59.569Z"
     }
   ]
 }

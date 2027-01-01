@@ -1,7 +1,7 @@
 {
   "key": "rfsm-fribourg",
   "label": "RFSM - Réseau fribourgeois santé mentale",
-  "generatedAt": "2027-01-01T10:50:36.399Z",
+  "generatedAt": "2027-01-01T11:07:15.782Z",
   "total": 8,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 8,
-  "durationMs": 14871,
-  "avgDurationMs": 14871,
+  "durationMs": 16395,
+  "avgDurationMs": 16395,
   "durationHistory": [
-    14871
+    16395
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
       "url": "https://jobs.fr.ch/job/Marsens%2C-CH-Psychologue-psychoth%C3%A9rapeute-en-formation-ou-rec_-niv_-f%C3%A9d_-%2C-RFSM-Marsens-et-VsG-Gruy/1381123457/",
       "source": "RFSM - Réseau fribourgeois santé mentale Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:50:21.559Z",
+      "crawledAt": "2027-01-01T11:06:59.561Z",
       "addressLocality": "Marsens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -62,7 +62,7 @@
       "salarySource": "estimated",
       "streetAddress": "Marsens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-31T10:50:21.559Z",
+      "validThrough": "2027-03-31T11:06:59.561Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -111,7 +111,7 @@
       "validThrough": "2027-02-18T11:02:35.901Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T10:50:21.565Z",
+      "crawlerMissAt": "2027-01-01T11:06:59.569Z",
       "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -159,7 +159,7 @@
       "validThrough": "2027-01-30T11:02:35.233Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T10:50:21.565Z",
+      "crawlerMissAt": "2027-01-01T11:06:59.569Z",
       "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -206,7 +206,7 @@
       "validThrough": "2027-01-30T11:02:34.557Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T10:50:21.565Z",
+      "crawlerMissAt": "2027-01-01T11:06:59.569Z",
       "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -254,7 +254,7 @@
       "validThrough": "2027-01-30T11:02:33.225Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T10:50:21.565Z",
+      "crawlerMissAt": "2027-01-01T11:06:59.569Z",
       "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -301,7 +301,7 @@
       "validThrough": "2027-01-30T11:02:32.496Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T10:50:21.565Z",
+      "crawlerMissAt": "2027-01-01T11:06:59.569Z",
       "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -352,7 +352,7 @@
       "validThrough": "2027-01-30T11:02:31.030Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T10:50:21.565Z",
+      "crawlerMissAt": "2027-01-01T11:06:59.569Z",
       "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -400,7 +400,7 @@
       "validThrough": "2027-02-18T11:02:30.341Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T10:50:21.565Z",
+      "crawlerMissAt": "2027-01-01T11:06:59.569Z",
       "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
