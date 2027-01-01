@@ -343,6 +343,7 @@ const QUESTION_SURFACE_WAIT_MS = 10_000;
 const QUESTION_SURFACE_MIN_OBSERVATION_MS = 6000;
 const QUESTION_SURFACE_STABLE_MS = 1500;
 const QUESTION_SURFACE_POLL_MS = 250;
+const SUCCESSFACTORS_PICKLIST_POLL_MS = 1000;
 // A page with nothing to fill on which the portal itself asks to be loaded again («Something went wrong.
 // Please refresh the page and then try again»: Workday, when the account already holds an application in
 // progress for the posting; its first request for a new one is refused, and the page loaded next is the
@@ -3782,6 +3783,62 @@ export function mergePortalChoiceOptions(current, refreshed) {
     return field;
   });
   return changed ? { ...current, fields } : current;
+}
+
+/**
+ * SuccessFactors can expose a required native picklist before its catalogue
+ * arrives. Wait for that exact field's options to appear and stay the same in
+ * two reads, so the question is built from the portal's choices. Options are
+ * merged only onto the matching field, frame, and URL. Each field is judged on
+ * its own: a catalogue that never arrives leaves that field as it was, and the
+ * run keeps the choices the other fields did load.
+ */
+export async function waitForStableSuccessFactorsPicklist(page, snapshot, { readFields = extractFields } = {}) {
+  const expectedUrl = String(page?.url?.() || '').trim();
+  if (!isSuccessFactorsUrl(expectedUrl)) return { status: 'ready', snapshot };
+  const pendingKeys = (Array.isArray(snapshot?.fields) ? snapshot.fields : [])
+    .filter((field) => isApplicationOwnedPortalField(field)
+      && fieldRequiresNativeOptions(field)
+      && !portalHasChoiceCatalogue(field))
+    .map((field) => fieldKey(snapshot, field));
+  if (!pendingKeys.length || pendingKeys.some((key) => !key)) return { status: 'ready', snapshot };
+  if (String(snapshot?.url || '').trim() !== expectedUrl) return { status: 'moved', snapshot };
+
+  const lastSeen = new Map();
+  // The last catalogue each field showed in two reads in a row. A later empty or
+  // different read does not erase it: the field keeps it until another one is confirmed.
+  const stableOptions = new Map();
+  const withStableOptions = (base) => ({
+    ...base,
+    fields: base.fields.map((field) => {
+      const options = stableOptions.get(fieldKey(base, field));
+      return options ? { ...field, options } : field;
+    }),
+  });
+  // A full read opens the lazy list boxes: one a second, not one per surface poll.
+  for (let observedMs = 0; observedMs < QUESTION_SURFACE_WAIT_MS; observedMs += SUCCESSFACTORS_PICKLIST_POLL_MS) {
+    await page.waitForTimeout(SUCCESSFACTORS_PICKLIST_POLL_MS);
+    if (String(page.url() || '').trim() !== expectedUrl) return { status: 'moved', snapshot };
+    const live = await readFields(page).catch(() => null);
+    if (!live || String(live.url || '').trim() !== expectedUrl) {
+      lastSeen.clear();
+      continue;
+    }
+    const merged = mergePortalChoiceOptions(snapshot, live);
+    const byIdentity = fieldsByIdentity(merged);
+    let changing = false;
+    for (const key of pendingKeys) {
+      const field = byIdentity.get(key);
+      const signature = field && portalHasChoiceCatalogue(field) ? JSON.stringify(field.options) : '';
+      if (signature && signature === lastSeen.get(key)) stableOptions.set(key, field.options);
+      else if (signature && signature !== JSON.stringify(stableOptions.get(key))) changing = true;
+      lastSeen.set(key, signature);
+    }
+    if (!changing && pendingKeys.every((key) => stableOptions.has(key))) {
+      return { status: 'ready', snapshot: withStableOptions(merged) };
+    }
+  }
+  return { status: 'timeout', snapshot: stableOptions.size ? withStableOptions(snapshot) : snapshot };
 }
 
 /**
@@ -18520,6 +18577,15 @@ export async function submitViaPortal(ctx) {
           if (foreign.some((document) => !sentAfterHeld.has(document))) return await handoff('previous_file_replacement_unavailable');
         }
       }
+
+      const picklist = await waitForStableSuccessFactorsPicklist(page, snapshot);
+      if (picklist.status === 'moved') {
+        // The page changed while its catalogue was loading: read it again. This uses up one page of the run's limit.
+        pageEpoch += 1;
+        snapshot = await awaitFields(page, await extractFields(page, NAVIGATION));
+        continue;
+      }
+      snapshot = picklist.snapshot;
 
       let after = snapshot;
       let unclearQuestions = [];
