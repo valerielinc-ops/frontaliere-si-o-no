@@ -127,13 +127,18 @@ const TOPIC_INDEX = {
 /**
  * Articles published inside the window. An empty date is a real state: the
  * corpus leaves it blank when a historical date cannot be verified. Any other
- * value that does not parse is a broken API and throws.
+ * value that does not parse, or names a day that does not exist, is a broken
+ * API and throws.
  */
 export function recentArticleCount(articles, cutoff, now) {
   return articles.filter(({ id, date }) => {
     if (!date) return false;
     const published = Date.parse(date);
-    if (!Number.isFinite(published)) throw new Error(`data illeggibile per l'articolo ${id}: ${date}`);
+    // `Date.parse` turns 31 November into 1 December: the calendar day must survive a round trip.
+    const day = /^\d{4}-\d{2}-\d{2}/.exec(date)?.[0];
+    if (!Number.isFinite(published) || !day || new Date(Date.parse(day)).toISOString().slice(0, 10) !== day) {
+      throw new Error(`data illeggibile per l'articolo ${id}: ${date}`);
+    }
     return published >= cutoff && published <= now;
   }).length;
 }

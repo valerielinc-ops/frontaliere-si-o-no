@@ -29,5 +29,9 @@ describe('Freschezza degli indici degli argomenti', () => {
     // Il corpus lascia vuota una data storica che non si può verificare.
     expect(count('')).toBe(0);
     expect(() => count('ieri')).toThrow(/esempio/);
+    expect(() => count('2026-11-31')).toThrow(/2026-11-31/);
+    expect(() => count('2026-13-45')).toThrow(/2026-13-45/);
+    expect(() => count('2026-02-30T08:00:00Z')).toThrow(/2026-02-30/);
+    expect(recentArticleCount([{ id: 'esempio', date: '2026-11-30T23:30:00-05:00' }], Date.parse('2026-12-01T00:00:00Z'), Date.parse('2026-12-02T00:00:00Z'))).toBe(1);
   });
 });
