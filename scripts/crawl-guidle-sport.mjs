@@ -37,18 +37,21 @@ const RUN_BUDGET_MS = Number(process.env.GUIDLE_SPORT_CRAWL_BUDGET_MS) || 8 * 60
 /**
  * Read the planned pages until the plan, the budget, the limit or the patience
  * of the source ends. Pure orchestration: pages come from `fetchLocale`.
+ * `newLimit` holds back new matches only: those already published are the first
+ * of the plan and are refreshed whatever the size of the slice.
  */
 export async function collectSportFixtures({
   plan, rows, seen, fetchLocale, postalCodes, today,
-  limit = Number.POSITIVE_INFINITY, deadline = Number.POSITIVE_INFINITY,
+  limit = Number.POSITIVE_INFINITY, newLimit = Number.POSITIVE_INFINITY, deadline = Number.POSITIVE_INFINITY,
 }) {
   const published = new Set(rows.flatMap((row) => (row.fixtures || []).map((match) => match.code)));
   const batch = {
     fixtures: [], goneCodes: [], seen: { ...seen },
     visited: 0, ended: 0, unplaced: 0, attempts: 0, failures: 0, blocked: false, timeBudgetReached: false,
   };
+  let added = 0;
   for (const entry of plan) {
-    if (batch.visited >= limit) break;
+    if (batch.visited >= limit || (added >= newLimit && !published.has(entry.code))) break;
     if (Date.now() >= deadline) {
       batch.timeBudgetReached = true;
       break;
@@ -80,8 +83,12 @@ export async function collectSportFixtures({
     const fixture = fixtureFromPage({
       code: entry.code, url: result.mapped.event.url, mapped: result.mapped, pathSuffix: entry.pathSuffix, postalCodes,
     });
-    if (fixture) batch.fixtures.push(fixture);
-    else batch.unplaced += 1;
+    if (!fixture) {
+      batch.unplaced += 1;
+      continue;
+    }
+    batch.fixtures.push(fixture);
+    if (!published.has(entry.code)) added += 1;
   }
   return batch;
 }
@@ -104,7 +111,6 @@ async function main() {
   const rows = sliceBytes > 0 ? JSON.parse(readFileSync(slicePath, 'utf-8')).events : [];
   const seen = loadGenericCursor(checkpointPath, {});
   const postalCodes = JSON.parse(readFileSync(path.join(EVENTS_SLICE_DIR, '..', '..', 'swiss-postal-code-index.json'), 'utf-8')).postalCodes;
-  const room = newRowsFittingEventsJson(sliceBytes);
 
   const { entries: catalog, sitemapComplete } = await collectEventUrls();
   if (!sitemapComplete) {
@@ -114,7 +120,7 @@ async function main() {
   }
   const plan = planSportVisits(catalog, rows, seen, today);
   const batch = await collectSportFixtures({
-    plan, rows, seen, fetchLocale: fetchLocaleData, postalCodes, today, limit: Math.min(limit ?? Number.POSITIVE_INFINITY, room), deadline,
+    plan, rows, seen, fetchLocale: fetchLocaleData, postalCodes, today, limit, newLimit: newRowsFittingEventsJson(sliceBytes), deadline,
   });
   const days = mergeSportDays(rows, batch, { sourceName: SOURCE.label, crawledAt });
   console.log(

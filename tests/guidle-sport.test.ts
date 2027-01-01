@@ -239,6 +239,19 @@ describe('a run over the match pages', () => {
     expect(await run([entry('a')], reader(pages), { deadline: Date.now() - 1 })).toMatchObject({ visited: 0, timeBudgetReached: true });
   });
 
+  it('refreshes the published matches of a slice at its ceiling and leaves the new ones in the queue', async () => {
+    const rows = mergeSportDays([], { fixtures: [match('a', '14:35', 'UHC Ascona', 'Regazzi Verbano')] }, RUN);
+    const plan = planSportVisits([entry('b'), entry('a')], rows, { a: '2026-11-01' }, TODAY);
+    const fetchLocale = reader({
+      a: page('Unihockey Junioren D Regional: UHC Ascona — Regazzi Verbano', { startTime: '17:00' }),
+      b: page('Unihockey Junioren D Regional: UHC Lugano — UHC Ascona'),
+    });
+    const batch = await run(plan, fetchLocale, { rows, newLimit: 0 });
+    expect(batch).toMatchObject({ visited: 1, seen: { a: '2026-12-30' } });
+    expect(mergeSportDays(rows, batch, RUN)[0].fixtures).toMatchObject([{ code: 'a', time: '17:00' }]);
+    expect(await run(plan, fetchLocale, { rows, newLimit: 1 })).toMatchObject({ visited: 2 });
+  });
+
   it('forgets the pages the source no longer lists', () => {
     expect(seenInCatalog({ a: '1', b: '2' }, [{ code: 'b' }])).toEqual({ b: '2' });
   });
