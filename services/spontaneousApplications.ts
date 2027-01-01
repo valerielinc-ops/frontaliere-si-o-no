@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { getPublicConfigValue } from './firebase';
 import { cdnDataUrl, cdnFreshUrl } from './cdnDataBase';
-import { baseCompanySlug, rawCompanySlug } from '@/build-plugins/shared/companyProfileSlug.mjs';
+import { canonicalCompanyProfileSlug, rawCompanySlug } from '@/build-plugins/shared/companyProfileSlug.mjs';
 import type { Locale } from './i18n';
 import {
   SPONTANEOUS_APPLICATIONS_RC_KEY,
@@ -111,7 +111,7 @@ export function channelsOfCompany(channels: SpontaneousChannel[], names: { compa
     // Require the channel's own company route as well as a compatible identity.
     if (names.companySlug && names.companySlug !== rawCompanySlug(channel.company)) {
       const isCanonicalNameRoute = name === normalizeName(channel.company)
-        && names.companySlug === baseCompanySlug(channel.company, channel.companyKey);
+        && names.companySlug === canonicalCompanyProfileSlug(channel.company, channel.companyKey);
       if (!isCanonicalNameRoute) return false;
     }
 

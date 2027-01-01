@@ -334,6 +334,11 @@ describe('the channels of an employer\'s page', () => {
     expect(channelsOfCompany(list, { company: 'Parent Group', companyKey: 'parent-group', companySlug: 'parent-group' })).toEqual([]);
     expect(channelsOfCompany(list, { company: 'Demo AG', companyKey: 'parent-group', companySlug: 'demo-ag' })).toEqual(list);
   });
+  it('a channel under a declared alias is found on the page of its employer', () => {
+    const list = [entry('Coop Genossenschaft', 'coop-test')];
+    expect(channelsOfCompany(list, { company: 'Coop Genossenschaft', companyKey: 'coop-test', companySlug: 'coop' })).toEqual(list);
+    expect(channelsOfCompany(list, { company: 'Coop City', companyKey: 'coop-test', companySlug: 'coop' })).toEqual([]);
+  });
   it('an empty name and no key give nothing', () => {
     expect(found([entry('Demo AG', 'demo-ag')], {})).toEqual([]);
   });
