@@ -55,7 +55,7 @@ import { join, relative, isAbsolute, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import https from 'node:https';
 import { writeAuditReport, relBaseline } from './lib/auditReport.mjs';
-import { extrapolateSampledCount, formatRegressedFeature } from './lib/mixAdjustedRateGate.mjs';
+import { evaluateSampledRate, extrapolateSampledCount, formatRegressedFeature } from './lib/mixAdjustedRateGate.mjs';
 import { flatString } from './lib/flat-string.mjs';
 import { isExternallyServedSitemapFile, isExternallyServedUrl } from './lib/externally-served-paths.mjs';
 import {
@@ -633,7 +633,9 @@ export function evaluateBfsGate({ perSitemap, baseline, tol, sampleRate = 1 }) {
       // in AND, quindi la crescita organica sotto il rumore continua a passare.
       const capSaturated = rateCap >= 100;
       const countGrew = extrapolateSampledCount(row.atDepthGtMax, sampleRate) > prevOff + resolvedTol.minAbsDelta;
-      if (countGrew && (capSaturated || curRate > rateCap)) {
+      if (countGrew && (capSaturated || evaluateSampledRate({
+        offenders: row.atDepthGtMax, scanned: row.total, sampleRate, rateCap, label: name,
+      }).exceeds)) {
         regressions.push({ name, prev: prevOff, current: row.atDepthGtMax, deepest: row.deepest, prevRate: Number(prevRate.toFixed(3)), curRate: Number(curRate.toFixed(3)), rateCap: Number(rateCap.toFixed(3)) });
       }
     } else if (row.atDepthGtMax > prevOff) {

@@ -10,6 +10,7 @@ import { PHARMACY_NOINDEX_TARGET_MARKER } from '../build-plugins/shared/pharmacy
 import { EVENT_ARCHIVE_NOINDEX_TARGET_MARKER } from '../build-plugins/shared/eventArchiveNoindexTargetMarker.mjs';
 import { EVENT_DETAIL_NOINDEX_TARGET_MARKER } from '../build-plugins/shared/eventDetailNoindexTargetMarker.mjs';
 import { AUTO_SECTOR_HUB_NOINDEX_TARGET_MARKER } from '../build-plugins/shared/autoSectorHubNoindexTargetMarker.mjs';
+import { EMPLOYER_PROFILE_NOINDEX_MARKER } from '../build-plugins/shared/employerProfileNoindexMarker.mjs';
 import { COMPANY_CANTON_NOINDEX_BRIDGE_MARKER } from '../build-plugins/shared/companyCantonBridgeMarker.mjs';
 import { PAGINATION_NOINDEX_TARGET_MARKER } from '../packages/articles/engine/shared/paginationNoindexMarker.mjs';
 import { ARTICLE_NOINDEX_TARGET_MARKER } from '../packages/articles/engine/shared/articleNoindexTargetMarker.mjs';
@@ -456,6 +457,14 @@ function isIntentionalAutoSectorHubNoindexPage(pagePath, html) {
     && hasNoindex(html);
 }
 
+const EMPLOYER_PROFILE_PATH_RE = /^(?:\/(?:en|de|fr))?\/aziende\/[^/]+\/?$/;
+
+function isIntentionalEmployerProfileNoindexPage(pagePath, html) {
+  return EMPLOYER_PROFILE_PATH_RE.test('/' + String(pagePath || '').replace(/^\/+/, ''))
+    && String(html || '').includes(EMPLOYER_PROFILE_NOINDEX_MARKER)
+    && hasNoindex(html);
+}
+
 const COMPANY_CANTON_BRIDGE_PATH_RE = /^(?:cerca-lavoro-[^/]+\/azienda-[^/]+|en\/find-jobs-[^/]+\/company-[^/]+|de\/jobs-im-[^/]+\/unternehmen-[^/]+|fr\/trouver-emploi-[^/]+\/entreprise-[^/]+)\/?$/;
 
 function isIntentionalCompanyCantonBridgeNoindexPage(pagePath, html) {
@@ -751,6 +760,7 @@ function validateIndexedSeoPage(page, html) {
     ['pharmacy', isIntentionalPharmacyNoindexPage(pagePath, html)],
     ['eventArchive', isIntentionalEventArchiveNoindexPage(html)],
     ['eventDetail', isIntentionalEventDetailNoindexPage(pagePath, html)],
+    ['employerProfile', isIntentionalEmployerProfileNoindexPage(pagePath, html)],
     ['companyCantonBridge', isIntentionalCompanyCantonBridgeNoindexPage(pagePath, html)],
     ['autoSectorHub', isIntentionalAutoSectorHubNoindexPage(pagePath, html)],
     ['pagination', isIntentionalPaginationNoindexPage(html)],
@@ -853,7 +863,7 @@ function main() {
     const sampleRate = Number.isFinite(requestedRate) && requestedRate > 0 && requestedRate <= 1 ? requestedRate : 1;
     const plan = executeIncrementalPageAudit({
       name: 'validate-page-seo',
-      validatorVersion: 'validate-page-seo-indexed-v2',
+      validatorVersion: 'validate-page-seo-indexed-v3',
       entries,
       receiptFile: process.env.PUBLISHER_AUDIT_RECEIPT_DIR
         ? join(process.env.PUBLISHER_AUDIT_RECEIPT_DIR, 'validate-page-seo.json')
@@ -941,7 +951,7 @@ function main() {
   let warningCount = 0;
   let errorCount = 0;
   // Noindex pages whose producer declared the noindex (printed, never silent).
-  const declaredNoindex = { jobBoard: 0, jobOrphanBridge: 0, pharmacy: 0, eventArchive: 0, eventDetail: 0, companyCantonBridge: 0, autoSectorHub: 0, pagination: 0, article: 0, plateAuction: 0 };
+  const declaredNoindex = { jobBoard: 0, jobOrphanBridge: 0, pharmacy: 0, eventArchive: 0, eventDetail: 0, companyCantonBridge: 0, employerProfile: 0, autoSectorHub: 0, pagination: 0, article: 0, plateAuction: 0 };
   const declaredCanonical = {};
   // Pages the edge answers 301/410 (EDGE_RETIRED_PATHS): the reassembled dist
   // still holds their bytes because article shards are append-only
@@ -1017,6 +1027,7 @@ function main() {
     const isIntentionalPharmacyNoindex = isIntentionalPharmacyNoindexPage(page.pagePath, html);
     const isIntentionalEventArchiveNoindex = isIntentionalEventArchiveNoindexPage(html);
     const isIntentionalEventDetailNoindex = isIntentionalEventDetailNoindexPage(page.pagePath, html);
+    const isIntentionalEmployerProfileNoindex = isIntentionalEmployerProfileNoindexPage(page.pagePath, html);
     const isIntentionalCompanyCantonBridgeNoindex = isIntentionalCompanyCantonBridgeNoindexPage(page.pagePath, html);
     const isIntentionalAutoSectorHubNoindex = isIntentionalAutoSectorHubNoindexPage(page.pagePath, html);
     const isIntentionalPaginationNoindex = isIntentionalPaginationNoindexPage(html);
@@ -1027,6 +1038,7 @@ function main() {
       : isIntentionalPharmacyNoindex ? 'pharmacy'
         : isIntentionalEventArchiveNoindex ? 'eventArchive'
           : isIntentionalEventDetailNoindex ? 'eventDetail'
+            : isIntentionalEmployerProfileNoindex ? 'employerProfile'
             : isIntentionalCompanyCantonBridgeNoindex ? 'companyCantonBridge'
               : isIntentionalAutoSectorHubNoindex ? 'autoSectorHub'
                 : isIntentionalPaginationNoindex ? 'pagination'
@@ -1080,7 +1092,7 @@ function main() {
   console.log(`  WITH ERRORS: ${pagesToCheck.length - passedCount}`);
   console.log(`  TOTAL ISSUES: ${errorCount}`);
   console.log(`  ADVISORY WARNINGS: ${warningCount}`);
-  console.log(`  DECLARED NOINDEX (producer marker, not errors): job-board ${declaredNoindex.jobBoard}, job-orphan bridge ${declaredNoindex.jobOrphanBridge}, pharmacy ${declaredNoindex.pharmacy}, event archive ${declaredNoindex.eventArchive}, event detail ${declaredNoindex.eventDetail}, company-canton bridge ${declaredNoindex.companyCantonBridge}, auto sector hub ${declaredNoindex.autoSectorHub}, pagination ${declaredNoindex.pagination}, article ${declaredNoindex.article}, plate-auction ${declaredNoindex.plateAuction}`);
+  console.log(`  DECLARED NOINDEX (producer marker, not errors): job-board ${declaredNoindex.jobBoard}, job-orphan bridge ${declaredNoindex.jobOrphanBridge}, pharmacy ${declaredNoindex.pharmacy}, event archive ${declaredNoindex.eventArchive}, event detail ${declaredNoindex.eventDetail}, company-canton bridge ${declaredNoindex.companyCantonBridge}, employer profile ${declaredNoindex.employerProfile}, auto sector hub ${declaredNoindex.autoSectorHub}, pagination ${declaredNoindex.pagination}, article ${declaredNoindex.article}, plate-auction ${declaredNoindex.plateAuction}`);
   console.log(`  DECLARED CROSS-URL CANONICAL (classified, not warnings): ${Object.entries(declaredCanonical).map(([k, v]) => `${k} ${v}`).join(', ') || 'none'}`);
   console.log(`  EDGE-RETIRED (301/410 at the Worker, not served): ${edgeRetired}`);
   console.log('='.repeat(60));
@@ -1267,6 +1279,7 @@ export {
   isIntentionalEventDetailNoindexPage,
   isIntentionalAutoSectorHubNoindexPage,
   isIntentionalCompanyCantonBridgeNoindexPage,
+  isIntentionalEmployerProfileNoindexPage,
   isIntentionalPaginationNoindexPage,
   isArticleRoutePage,
   isIntentionalArticleNoindexPage,

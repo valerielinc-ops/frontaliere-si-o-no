@@ -112,6 +112,11 @@ on:
 
   workflow_call:
     inputs:
+      audit_group:
+        description: 'Identificatore del gruppo per separare artifact e cache.'
+        required: false
+        default: ''
+        type: string
       deploy_run_id:
         description: 'Deploy/build run ID whose github-pages and jobs-master artifacts are audited.'
         required: true
@@ -774,9 +779,9 @@ jobs:
         uses: actions/cache/restore@v6
         with:
           path: .cache/publisher-audit-receipts
-          key: publisher-audit-receipts-v1-${{ github.repository_id }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: publisher-audit-receipts-v1-${{ github.repository_id }}-${{ inputs.audit_group != '' && format('group-{0}-', inputs.audit_group) || '' }}${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            publisher-audit-receipts-v1-${{ github.repository_id }}-
+            publisher-audit-receipts-v1-${{ github.repository_id }}-${{ inputs.audit_group != '' && format('group-{0}-', inputs.audit_group) || '' }}
 
       # The source SEO and OG checks used to prepare these snapshots inside
       # validate-dist. They are report-only now; keep their inputs pinned to
@@ -1026,13 +1031,13 @@ jobs:
         uses: actions/cache/save@v6
         with:
           path: .cache/publisher-audit-receipts
-          key: publisher-audit-receipts-v1-${{ github.repository_id }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: publisher-audit-receipts-v1-${{ github.repository_id }}-${{ inputs.audit_group != '' && format('group-{0}-', inputs.audit_group) || '' }}${{ github.run_id }}-${{ github.run_attempt }}
 
       - name: Upload audit logs + reports
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: audit-replay-${{ inputs.deploy_run_id }}
+          name: audit-replay-${{ inputs.deploy_run_id }}${{ inputs.audit_group != '' && format('-{0}', inputs.audit_group) || '' }}
           path: |
             /tmp/audit-logs/
             /tmp/summary.txt

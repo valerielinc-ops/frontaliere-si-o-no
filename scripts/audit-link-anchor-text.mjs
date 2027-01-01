@@ -63,6 +63,7 @@ import { realpathSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { readFile, stat } from 'node:fs/promises';
 import { relative } from 'node:path';
+import { distFileToUrlPath, isExternallyServedPath } from './lib/externally-served-paths.mjs';
 import { walkHtmlFiles, ROOT, DEFAULT_DIST } from './lib/audit-runner.mjs';
 import { writeAuditReport } from './lib/auditReport.mjs';
 import { extrapolateSampledCount, formatRegressedFeature } from './lib/mixAdjustedRateGate.mjs';
@@ -170,6 +171,7 @@ export function* extractAnchors(html) {
 }
 
 export function createAuditor(opts = {}) {
+  const distDir = opts.distDir ?? DEFAULT_DIST;
   const limit = opts.limit ?? 20;
   const maxRate = opts.maxRate ?? MAX_ANCHORS_WITHOUT_NAME_RATE;
   const sampleRate = opts.sampleRate ?? (() => {
@@ -209,6 +211,7 @@ export function createAuditor(opts = {}) {
   return {
     name: 'link-anchor-text',
     collect(file, html) {
+      if (isExternallyServedPath(distFileToUrlPath(file, distDir))) return;
       if (html.length === 0) return;
       filesScanned += 1;
       const path = relative(ROOT, file).replace(/^dist\//, '');

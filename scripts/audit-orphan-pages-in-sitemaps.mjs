@@ -84,7 +84,7 @@ import { fileURLToPath } from 'node:url';
 import https from 'node:https';
 import { writeAuditReport, relBaseline } from './lib/auditReport.mjs';
 import { orphanPagesAuditReportPath } from './lib/orphan-pages-report-path.mjs';
-import { extrapolateSampledCount, formatRegressedFeature } from './lib/mixAdjustedRateGate.mjs';
+import { evaluateSampledRate, extrapolateSampledCount, formatRegressedFeature } from './lib/mixAdjustedRateGate.mjs';
 import { flatString } from './lib/flat-string.mjs';
 import { isExternallyServedSitemapFile, isExternallyServedUrl } from './lib/externally-served-paths.mjs';
 
@@ -841,7 +841,7 @@ const orphanRatePct = (orphans, total) => (total ? (orphans / total) * 100 : 0);
  * orphans regresses (`regressions[].unbaselined === true`) instead of being
  * skipped; a fresh rebaseline folds it in so the rate ratchet then guards it.
  */
-function compareAgainstBaseline(current, baseline, perSitemapInMemory, tol) {
+function compareAgainstBaseline(current, baseline, perSitemapInMemory, tol, sampleRate = SAMPLE_RATE) {
   if (!baseline) return { regressed: false, regressions: [], unbaselined: [] };
   const resolvedTol = { ...DEFAULT_ORPHAN_TOL, ...(tol ?? baseline.tolerance ?? {}) };
   const regressions = [];
@@ -880,7 +880,8 @@ function compareAgainstBaseline(current, baseline, perSitemapInMemory, tol) {
     // organic false-fail, the same class #1604 removed. The only uncaught case
     // is an orphan-count growth of ≤ minAbsDelta, the intended noise floor,
     // identical with or without contraction. (Verified deferred-item #3, #1605.)
-    if (curRate > rateCap && extrapolateSampledCount(row.orphans, SAMPLE_RATE) > prev.orphans + resolvedTol.minAbsDelta) {
+    const { exceeds } = evaluateSampledRate({ offenders: row.orphans, scanned: row.total, sampleRate, rateCap, label: name });
+    if (exceeds && extrapolateSampledCount(row.orphans, sampleRate) > prev.orphans + resolvedTol.minAbsDelta) {
       const baselineExamplesSet = new Set(prev.examples || []);
       const fullList = perSitemapInMemory?.[name]?.orphansList || row.examples || [];
       const newOrphans = fullList.filter((u) => !baselineExamplesSet.has(u));

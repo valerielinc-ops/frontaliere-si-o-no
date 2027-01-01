@@ -73,6 +73,29 @@ export function extrapolateSampledCount(count, sampleRate) {
   return sampleRate > 0 && sampleRate < 1 ? count / sampleRate : count;
 }
 
+// Il limite è unilaterale al 95%. Stimiamo la popolazione dal tasso di campionamento.
+function wilsonLowerRate(offenders, scanned, sampleRate) {
+  const rate = offenders / scanned;
+  const population = scanned / sampleRate;
+  const correctedZSquared = 1.6448536269514722 ** 2 * (population - scanned) / (population - 1);
+  const adjustment = correctedZSquared / scanned;
+  const margin = Math.sqrt(adjustment * (rate * (1 - rate) + adjustment / 4));
+  return 100 * (rate + adjustment / 2 - margin) / (1 + adjustment);
+}
+
+export function evaluateSampledRate({ offenders, scanned, sampleRate = 1, rateCap, label }) {
+  const rate = scanned ? offenders / scanned * 100 : 0;
+  const lowerRate = scanned && sampleRate > 0 && sampleRate < 1
+    ? wilsonLowerRate(offenders, scanned, sampleRate)
+    : rate;
+  const exceeds = lowerRate > rateCap;
+  const inconclusive = rate > rateCap && !exceeds;
+  if (inconclusive) {
+    console.error(`  ${label}: superamento non conclusivo nel campione: decide la scansione completa (${offenders}/${scanned}, tasso ${rate.toFixed(3)}%, limite inferiore Wilson ${lowerRate.toFixed(3)}%, tetto ${rateCap.toFixed(3)}%)`);
+  }
+  return { exceeds, inconclusive, lowerRate };
+}
+
 /**
  * Render one regressed feature so the two counts cannot be misread.
  *

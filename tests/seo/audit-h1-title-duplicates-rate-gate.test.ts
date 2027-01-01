@@ -69,14 +69,19 @@ describe('audit-h1-title-duplicates — rate-mode ratchet', () => {
   });
   afterAll(() => { rmSync(dir, { recursive: true, force: true }); });
 
-  function run(scanned: number, offenders: number): Promise<AuditReport> {
-    const auditor = createAuditor({ baselinePath }) as unknown as Auditor;
+  function run(scanned: number, offenders: number, sampleRate = 1): Promise<AuditReport> {
+    const auditor = createAuditor({ baselinePath, sampleRate }) as unknown as Auditor;
     for (let i = 0; i < scanned; i++) {
       const html = i < offenders ? DUP : OK;
       auditor.collect(spaPath(i), html);
     }
     return auditor.report();
   }
+
+  it('distingue un superamento campionario incerto da una regressione', async () => {
+    expect((await run(100, 8, 0.25)).extra.regressedFeatures).toHaveLength(0);
+    expect((await run(100, 20, 0.25)).extra.regressedFeatures).toHaveLength(1);
+  });
 
   it('(a) flat rate under proportional organic growth → PASS', async () => {
     const r = await run(400, 20);

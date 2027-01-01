@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { distFileToUrlPath, isExternallyServedPath } from './lib/externally-served-paths.mjs';
 import { pathToFileURL } from 'node:url';
 import { realpathSync } from 'node:fs';
 /**
@@ -91,6 +92,7 @@ export function sha256(content) {
 export { inferLocale };
 
 export function createAuditor(opts = {}) {
+  const distDir = opts.distDir ?? DEFAULT_DIST;
   const clusterThreshold = opts.clusterThreshold ?? CLUSTER_THRESHOLD;
   // Grouped AS WE GO: locale → hash → { n, paths }.
   //
@@ -115,7 +117,8 @@ export function createAuditor(opts = {}) {
   return {
     name: 'content-duplicates',
     collect(file, html) {
-      const relPath = relative(DEFAULT_DIST, file);
+      if (isExternallyServedPath(distFileToUrlPath(file, distDir))) return;
+      const relPath = relative(distDir, file);
       const urlKey = canonicalizeDistPath(relPath);
       if (seenUrlKeys.has(urlKey)) return;
       seenUrlKeys.add(urlKey);
@@ -206,7 +209,7 @@ async function standalone() {
     process.exit(1);
   }
 
-  const a = createAuditor();
+  const a = createAuditor({ distDir });
   const files = await walkHtmlFiles(distDir);
   for (const file of files) {
     let html;

@@ -8,6 +8,7 @@ import {
   employerProfilePagesPlugin,
   type EmployerProfile,
 } from '../build-plugins/employerProfilePagesPlugin';
+import { EMPLOYER_PROFILE_NOINDEX_MARKER } from '../build-plugins/shared/employerProfileNoindexMarker.mjs';
 import { filterEmployerProfileJobLinks } from '../build-plugins/shared/employerProfileJobLinks';
 import { resolveSearchConsoleCompatTarget } from '../build-plugins/searchConsoleCompat';
 import { canonicalCompanyProfileSlug } from '../build-plugins/shared/companyProfileSlug.mjs';
@@ -380,6 +381,8 @@ describe('employerProfilePagesPlugin', () => {
     const english = read('en/aziende/english-only-co/index.html');
 
     expect(italian).toContain('noindex,follow');
+    expect(italian).toContain(EMPLOYER_PROFILE_NOINDEX_MARKER);
+    expect(english).not.toContain(EMPLOYER_PROFILE_NOINDEX_MARKER);
     expect(italian).toContain('English Only Co ha attualmente 0 posizioni aperte');
     expect(italian).not.toContain('English role 1');
     const italianItemList = [...italian.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
@@ -927,6 +930,7 @@ describe('employerProfilePagesPlugin', () => {
   it('emits a noindex,follow bridge (not a 404) for the below-floor company', () => {
     const html = read('aziende/tiny-co/index.html');
     expect(html).toContain('name=robots content=noindex,follow');
+    expect(html).toContain(EMPLOYER_PROFILE_NOINDEX_MARKER);
     expect(html).toContain('Tiny Co');
     // The bridge shares the full page's brand-first title shape, and its <h1>
     // is the bare company name, so the two can never collide.
