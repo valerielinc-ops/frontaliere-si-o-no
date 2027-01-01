@@ -20,6 +20,7 @@ import { randomUUID } from 'node:crypto';
 import { getAdminDb } from './newsletterResendWebhookCore.js';
 import { bridgeEmailCascadeCredentialsToEnv } from './remoteConfigSecrets.js';
 import { sendEmailCascade, PROVIDERS, isProviderConfigured } from './emailCascade.js';
+import { cleanExtension, opensInBrowser } from './lib/uploadedFileType.js';
 
 const FROM_EMAIL = 'Frontaliere Ticino <confirmation@frontaliereticino.ch>';
 const RETENTION_DAYS = 90;
@@ -63,6 +64,8 @@ export async function resolveCvLink(cvRef) {
     const [url] = await file.getSignedUrl({
       action: 'read',
       expires: Date.now() + CV_SIGNED_URL_TTL_MS,
+      // What is neither a PDF nor a picture is downloaded, whatever content type it was uploaded with.
+      ...(opensInBrowser(cleanExtension(v)) ? {} : { responseDisposition: 'attachment', responseType: 'application/octet-stream' }),
     });
     return url;
   } catch (e) {

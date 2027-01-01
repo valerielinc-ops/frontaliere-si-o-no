@@ -168,6 +168,7 @@ async function sendAutomationEmail({ db, orderId, effect, flow, nowMs, deps }) {
         candidateEmail: customerEmailFor(order),
         days: effect.days,
         nudges: effect.nudges,
+        count: effect.count,
         // The owner copy follows the accepted terms; concierge child refunds still go through the parent service.
         noRefundAfterStartConsent: hasNoRefundAfterStartConsent(order),
         conciergeChild: order?.billingMode === 'application_concierge',

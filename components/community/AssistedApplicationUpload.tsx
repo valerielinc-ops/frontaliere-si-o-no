@@ -38,8 +38,9 @@ import {
   type AssistedApplicationVariant,
 } from '@/services/assistedApplicationExperiment';
 import { ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS } from '@/services/assistedApplicationPaymentOptions';
+import UploadProblemNotice, { type FailedUpload } from '@/components/shared/UploadProblemNotice';
+import { MAX_UPLOAD_BYTES, prepareUpload, problemOfError, safeUploadName, sendToStorage } from '@/services/uploadedFile';
 
-const MAX_FILE_SIZE = 5 * 1024 * 1024;
 const POLL_INTERVAL_MS = 2000;
 const MAX_PAYMENT_POLL_INTERVAL_MS = 15000;
 
@@ -77,6 +78,8 @@ interface AssistedApplicationOrder {
   cvStorageKey?: string | null;
   cvFileName?: string | null;
   cvUploadedAt?: unknown;
+  /** The automation could read nothing in the CV: the file stays, another version may be given. */
+  automationNeedsCv?: boolean | null;
   applicantName?: string | null;
   applicantEmail?: string | null;
   amountTotal?: number | string | null;
@@ -93,20 +96,6 @@ export interface AssistedApplicationUploadProps {
   orderId: string;
   authUser?: any | null;
   onRequireAuth?: () => void;
-}
-
-function fileTypeFor(file: File): string | null {
-  const extension = file.name.toLowerCase().split('.').pop() || '';
-  const byExtension: Record<string, string> = {
-    pdf: 'application/pdf',
-    doc: 'application/msword',
-    docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-  };
-  return byExtension[extension] || null;
-}
-
-function safeFileName(name: string): string {
-  return name.replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 100) || 'cv';
 }
 
 function fileNameFromStorageKey(storageKey: string | null, orderId: string): string | null {
@@ -236,6 +225,8 @@ export default function AssistedApplicationUpload({
   const [reusingProfileCv, setReusingProfileCv] = useState(false);
   const [openingCv, setOpeningCv] = useState(false);
   const [cvStorageKey, setCvStorageKey] = useState<string | null>(null);
+  const [cvProblem, setCvProblem] = useState<FailedUpload | null>(null);
+  const [cvReplaced, setCvReplaced] = useState(false);
   const [cvFileName, setCvFileName] = useState<string | null>(null);
   const [submitBusy, setSubmitBusy] = useState(false);
   const [paymentResumeBusy, setPaymentResumeBusy] = useState(false);
@@ -858,52 +849,60 @@ export default function AssistedApplicationUpload({
     }
   };
 
-  const handleFileChange = async (file: File | undefined) => {
-    if (!file || !consentPersisted || !isAssistedApplicationOrderActive(order) || cvStorageKey || reusingProfileCv) return;
+  // Nothing could be read in the CV: the file is saved, and the candidate may give another version of it.
+  const needsAnotherCv = order?.automationNeedsCv === true;
 
-    if (!candidateFactsComplete) {
+  const handleFileChange = async (chosen: File | undefined) => {
+    if (!chosen || !consentPersisted || !isAssistedApplicationOrderActive(order)
+      || (cvStorageKey && !needsAnotherCv) || uploading || reusingProfileCv) return;
+
+    if (!needsAnotherCv && !candidateFactsComplete) {
 
       setError(t('jobBoard.assisted.candidateFactsRequired'));
+      // The file is kept here while the candidate fills them in.
+      setCvProblem({ file: chosen, problem: 'notReady' });
 
       return;
 
-    }
-    const contentType = fileTypeFor(file);
-    if (!contentType || file.size >= MAX_FILE_SIZE) {
-      setError(t('jobBoard.assisted.fileError'));
-      return;
     }
 
     setUploading(true);
     setError(null);
+    setCvProblem(null);
     trackAssistedApplicationEvent('cv_upload_started', orderEventContext(order));
     try {
-      const [{ getApp }, storageModule, firestoreModule] = await Promise.all([
-        import('@/services/firebase'),
-        import('firebase/storage'),
-        import('firebase/firestore'),
-      ]);
-      const storage = storageModule.getStorage(await getApp());
-      const path = `assisted-application-uploads/${orderId}/${Date.now()}-${randomFileToken()}-${safeFileName(file.name)}`;
-      const snapshot = await storageModule.uploadBytes(
-        storageModule.ref(storage, path),
+      // Any format is taken: what we cannot read is kept, and asked again in words if it is really needed.
+      const { file, problem } = await prepareUpload(chosen);
+      if (problem) {
+        setCvProblem({ file: chosen, problem });
+        trackAssistedApplicationEvent('cv_upload_failed', orderEventContext(order));
+        return;
+      }
+      const firestoreModule = await import('firebase/firestore');
+      const fileName = safeUploadName(file.name, 'cv');
+      const fullPath = await sendToStorage(
+        `assisted-application-uploads/${orderId}/${Date.now()}-${randomFileToken()}-${fileName}`,
         file,
-        { contentType },
       );
-      const fullPath = snapshot.metadata.fullPath || path;
       await updateOrder({
         cvStorageKey: fullPath,
-        cvFileName: safeFileName(file.name),
+        cvFileName: fileName,
         cvUploadedAt: firestoreModule.serverTimestamp(),
-        ...(candidateFactsComplete ? { candidateFacts: candidateFacts() } : {}),
-        ...candidateLinksPatch(),
+        ...(needsAnotherCv ? {} : {
+          ...(candidateFactsComplete ? { candidateFacts: candidateFacts() } : {}),
+          ...candidateLinksPatch(),
+        }),
         updatedAt: firestoreModule.serverTimestamp(),
       });
       setCvStorageKey(fullPath);
-      setCvFileName(safeFileName(file.name));
+      setCvFileName(fileName);
+      if (needsAnotherCv) {
+        setOrder((current) => current ? { ...current, cvStorageKey: fullPath, cvFileName: fileName, automationNeedsCv: false } : current);
+        setCvReplaced(true);
+      }
       trackAssistedApplicationEvent('cv_upload_completed', orderEventContext(order));
-    } catch {
-      setError(t('jobBoard.assisted.uploadError'));
+    } catch (uploadError) {
+      setCvProblem({ file: chosen, problem: problemOfError(uploadError) });
       trackAssistedApplicationEvent('cv_upload_failed', orderEventContext(order));
     } finally {
       setUploading(false);
@@ -1055,6 +1054,46 @@ export default function AssistedApplicationUpload({
     </div>
   ) : null;
 
+  const cvPickerDisabled = !consentPersisted || (Boolean(cvStorageKey) && !needsAnotherCv) || consentSaving || uploading || reusingProfileCv || submitBusy;
+  const cvPicker = (
+    <>
+      <button
+        type="button"
+        onClick={() => cvInputRef.current?.click()}
+        disabled={cvPickerDisabled}
+        aria-controls="assisted-application-cv-input"
+        aria-describedby="assisted-application-cv-hint"
+        className="flex min-h-[44px] w-full items-center gap-3 text-left text-sm font-semibold text-accent disabled:cursor-not-allowed disabled:text-muted"
+      >
+        <UploadCloud className="h-5 w-5 shrink-0" aria-hidden="true" />
+        <span>{t(needsAnotherCv ? 'jobBoard.assisted.cvUnreadable.cta' : 'jobBoard.assisted.fileCta')}</span>
+      </button>
+      <input
+        ref={cvInputRef}
+        id="assisted-application-cv-input"
+        type="file"
+        disabled={cvPickerDisabled}
+        aria-hidden="true"
+        tabIndex={-1}
+        onChange={(event) => {
+          const file = event.target.files?.[0];
+          event.target.value = '';
+          void handleFileChange(file);
+        }}
+        className="sr-only"
+      />
+      <div id="assisted-application-cv-hint" className="mt-2 space-y-1 text-xs text-muted">
+        <p>{t('upload.anyFormat', { mb: MAX_UPLOAD_BYTES / (1024 * 1024) })}</p>
+        <p className="flex items-center gap-1.5">
+          <LockKeyhole className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+          {t('jobBoard.assisted.fileHint')}
+        </p>
+      </div>
+      {uploading && <p role="status" className="mt-2 text-xs text-accent">{t('jobBoard.assisted.uploading')}</p>}
+      <UploadProblemNotice failed={cvProblem} onRetry={(file) => { void handleFileChange(file); }} disabled={cvPickerDisabled} />
+    </>
+  );
+
   // The order and the candidate's CV: never in a session replay.
   return (
     <main className={`${REPLAY_PRIVATE_CLASS} mx-auto max-w-2xl px-4 py-8 sm:py-12`} {...REPLAY_PRIVATE_ATTRS}>
@@ -1135,6 +1174,18 @@ export default function AssistedApplicationUpload({
               response={parseEmployerResponse(order.employerResponse)}
               timeline={parseEmployerResponseTimeline(order.employerResponseTimeline) || []}
             />
+            {needsAnotherCv && (
+              <div className="space-y-3 rounded-xl border border-warning-border bg-warning-subtle/60 p-4" data-testid="assisted-application-cv-unreadable">
+                <div role="status" className="space-y-1 text-sm leading-relaxed text-body">
+                  <p className="font-semibold text-heading">{t('jobBoard.assisted.cvUnreadable.title')}</p>
+                  <p>{t('jobBoard.assisted.cvUnreadable.body')}</p>
+                </div>
+                {cvPicker}
+              </div>
+            )}
+            {cvReplaced && !needsAnotherCv && (
+              <p role="status" className="rounded-xl border border-success-border bg-success-subtle p-4 text-sm leading-relaxed text-body">{t('jobBoard.assisted.cvUnreadable.replaced')}</p>
+            )}
             {uploadedCvCard}
             <a
               href={`${buildPath({ activeTab: 'profile' }, locale)}?profile_view=applications`}
@@ -1253,37 +1304,7 @@ export default function AssistedApplicationUpload({
                                 {t('jobBoard.assisted.profileCvLoading')}
                               </p>
                             )}
-                            <button
-                              type="button"
-                              onClick={() => cvInputRef.current?.click()}
-                              disabled={!consentPersisted || Boolean(cvStorageKey) || consentSaving || uploading || reusingProfileCv || submitBusy}
-                              aria-controls="assisted-application-cv-input"
-                              aria-describedby="assisted-application-cv-hint"
-                              className="flex min-h-[44px] w-full items-center gap-3 text-left text-sm font-semibold text-accent disabled:cursor-not-allowed disabled:text-muted"
-                            >
-                              <UploadCloud className="h-5 w-5 shrink-0" aria-hidden="true" />
-                              <span>{t('jobBoard.assisted.fileCta')}</span>
-                            </button>
-                            <input
-                              ref={cvInputRef}
-                              id="assisted-application-cv-input"
-                              type="file"
-                              accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-                              disabled={!consentPersisted || Boolean(cvStorageKey) || consentSaving || uploading || reusingProfileCv || submitBusy}
-                              aria-hidden="true"
-                              tabIndex={-1}
-                              onChange={(event) => {
-                                const file = event.target.files?.[0];
-                                event.target.value = '';
-                                void handleFileChange(file);
-                              }}
-                              className="sr-only"
-                            />
-                            <p id="assisted-application-cv-hint" className="mt-2 flex items-center gap-1.5 text-xs text-muted">
-                              <LockKeyhole className="h-3.5 w-3.5" aria-hidden="true" />
-                              {t('jobBoard.assisted.fileHint')}
-                            </p>
-                            {uploading && <p className="mt-2 text-xs text-accent">{t('jobBoard.assisted.uploading')}</p>}
+                            {cvPicker}
                           </>
                         </div>
                       )}

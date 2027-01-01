@@ -68,6 +68,7 @@ import {
 } from './applicationConciergeConstants.js';
 import { CANDIDATE_LANGUAGE_LEVELS, CANDIDATE_LANGUAGE_OPTIONS } from './lib/languageFacts.js';
 import { conciergeMaterialCopy, CONCIERGE_MAX_CV_BYTES } from './applicationConciergeMaterialCopy.js';
+import { refusedUpload } from './lib/uploadedFileType.js';
 import {
   conciergeMatchingRuntimeRef,
   mergeConciergeMatchingRuntime,
@@ -77,11 +78,6 @@ import {
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const APPLICATION_CONCIERGE_CANDIDATE_LOCALES = new Set(['it', 'en', 'de', 'fr']);
 const MAX_CV_BYTES = CONCIERGE_MAX_CV_BYTES;
-const CV_CONTENT_TYPES = new Set([
-  'application/pdf',
-  'application/msword',
-  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-]);
 const CANDIDATE_LANGUAGE_CODES = new Set(CANDIDATE_LANGUAGE_OPTIONS.map(item => item.code));
 const CANDIDATE_LANGUAGE_LEVEL_SET = new Set(CANDIDATE_LANGUAGE_LEVELS);
 const CANDIDATE_DECLINE_REASONS = new Set(['role', 'location', 'contract', 'schedule', 'sector', 'seniority']);
@@ -693,9 +689,10 @@ async function saveCandidateProfile(db, serviceId, uid, body) {
     const [exists] = await bucket.file(requestedKey).exists();
     if (!exists) throw new ApplicationConciergeError('cv_not_found', 400);
     const [metadata] = await bucket.file(requestedKey).getMetadata();
-    if (Number(metadata?.size) > MAX_CV_BYTES || !CV_CONTENT_TYPES.has(String(metadata?.contentType || '').toLowerCase())) {
-      throw new ApplicationConciergeError('invalid_cv_file', 400);
-    }
+    // Any format is kept (owner rule of 2027-01-01): only an empty file and a program are refused.
+    const size = Number(metadata?.size);
+    const refused = size > 0 ? refusedUpload((await bucket.file(requestedKey).download({ start: 0, end: 7 }))[0]) : 'empty';
+    if (refused || size > MAX_CV_BYTES) throw new ApplicationConciergeError('invalid_cv_file', 400);
   }
   const now = Timestamp.now();
   const consentPatch = body.consent === true && !hasConsent

@@ -32,6 +32,22 @@ const cleanDraft = {
   questions: [],
 };
 
+describe('files of the candidate the form had no field for', () => {
+  it('tells the owner once the application has left, and only then', () => {
+    const flow = { state: 'submitting', round: 1, dispatch: { mode: 'submit', round: 1, requestedAt: T0, attempts: 1 } };
+    const sent = (extra = {}) => transition(flow, { type: 'submit_succeeded', receiptId: 'a'.repeat(40), ...extra }, { draft: cleanDraft, nowMs: T0 });
+    expect(sent({ documentsLeft: 2 })).toMatchObject({ flow: { state: 'submitted' }, effects: [{ type: 'mark_submitted' }, { type: 'email', kind: 'owner_documents_left', count: 2 }] });
+    expect(sent().effects).toEqual([{ type: 'mark_submitted' }]);
+  });
+
+  it('marks a draft stopped by an unreadable CV, and clears the mark with any other failure', () => {
+    const drafting = { state: 'drafting', round: 1, dispatch: { mode: 'draft', round: 1, requestedAt: T0, attempts: 1 } };
+    const failed = (error: string, flow: any = drafting) => transition(flow, { type: 'draft_failed', error }, { draft: null, nowMs: T0 }).flow;
+    expect(failed('cv_unreadable:xlsx')).toMatchObject({ state: 'owner_takeover', draftFailureKind: 'cv_unreadable' });
+    expect(failed('cv_unavailable:not_found', { ...drafting, draftFailureKind: 'cv_unreadable' }).draftFailureKind).toBeNull();
+  });
+});
+
 describe('paper-only applications and unread postings', () => {
   const draft = { ...cleanDraft, round: 1, submissionMethod: { method: 'postal' } };
   const flow = { state: 'candidate_review', round: 1, deadlineAt: T0 };

@@ -1,11 +1,6 @@
 import type { UserCvProfileRecord } from '@/services/profileFirestore';
+import { prepareUpload, sendToStorage, UploadProblemError } from '@/services/uploadedFile';
 
-const MAX_PROFILE_CV_BYTES = 5 * 1024 * 1024;
-const CV_CONTENT_TYPES: Record<string, string> = {
-  pdf: 'application/pdf',
-  doc: 'application/msword',
-  docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-};
 const skillSaveQueues = new Map<string, Promise<void>>();
 
 async function appForOwner(uid: string) {
@@ -58,20 +53,20 @@ export async function saveCandidateJobSkills(uid: string, skills: string[]): Pro
   await next;
 }
 
-export async function uploadCandidateProfileCv(uid: string, file: File, fileOnly = false): Promise<{ status: string }> {
-  const extension = file.name.split('.').pop()?.trim().toLowerCase() || '';
-  const contentType = CV_CONTENT_TYPES[extension];
-  if (!contentType) throw new Error('candidate_cv_unsupported_type');
-  if (file.size <= 0 || file.size > MAX_PROFILE_CV_BYTES) throw new Error('candidate_cv_file_too_large');
+/**
+ * Keep a CV in the candidate's own profile, whatever its format: one whose text cannot be read comes back as
+ * `needs_review`. `fileName` is the name it was saved with (a large or iPhone picture becomes a JPG).
+ * Throws an UploadProblemError for an empty file, a program or one too large.
+ */
+export async function uploadCandidateProfileCv(uid: string, chosen: File, fileOnly = false): Promise<{ status: string; fileName?: string }> {
+  const { file, problem } = await prepareUpload(chosen);
+  if (problem) throw new UploadProblemError(problem);
   const app = await appForOwner(uid);
-  const [{ getStorage, ref, uploadBytes }, { getFunctions, httpsCallable }] = await Promise.all([
-    import('firebase/storage'),
-    import('firebase/functions'),
-  ]);
+  const { getFunctions, httpsCallable } = await import('firebase/functions');
   const sourceId = globalThis.crypto?.randomUUID?.();
   if (!sourceId) throw new Error('candidate_cv_upload_unavailable');
   const storageKey = `candidate-cv-profiles/${uid}/${sourceId}`;
-  await uploadBytes(ref(getStorage(app), storageKey), file, { contentType });
+  await sendToStorage(storageKey, file);
   const callable = httpsCallable<
     { storageKey: string; sourceId: string; fileName: string },
     { status: string }
@@ -80,10 +75,10 @@ export async function uploadCandidateProfileCv(uid: string, file: File, fileOnly
     if (fileOnly) {
       const result = await callProfileFunction<{ status: string }>(uid, 'saveCandidateCvFile', { fileId: sourceId, fileName: file.name });
       if (result.status !== 'saved') throw new Error('candidate_cv_upload_unavailable');
-      return result;
+      return { ...result, fileName: file.name };
     }
     const response = await callable({ storageKey, sourceId, fileName: file.name });
-    return response.data;
+    return { ...response.data, fileName: file.name };
   } catch (error) {
     try {
       const discard = httpsCallable<{ sourceId: string }, { deleted: boolean }>(

@@ -36,10 +36,11 @@ import {
   type ApplicationConciergeService,
   getCandidateVisibleConciergeClarificationTasks,
 } from '@/services/applicationConciergeService';
+import UploadProblemNotice, { type FailedUpload } from '@/components/shared/UploadProblemNotice';
+import { MAX_UPLOAD_BYTES, prepareUpload, safeUploadName, sendToStorage } from '@/services/uploadedFile';
 
 const ChildApplicationReview = lazy(() => import('@/components/community/AssistedApplicationReview'));
 
-const MAX_CV_BYTES = 5 * 1024 * 1024;
 const APPLICATION_CONCIERGE_PRICE_EUR_CENTS = 3999;
 const POLL_MS = 3500;
 // Completed services can receive new proposals or employer updates later.
@@ -78,19 +79,6 @@ export interface ApplicationConciergePortalProps {
   authUser?: any | null;
   authLoading?: boolean;
   onRequireAuth?: () => void;
-}
-
-function fileTypeFor(file: File): string | null {
-  const extension = file.name.toLowerCase().split('.').pop() || '';
-  return {
-    pdf: 'application/pdf',
-    doc: 'application/msword',
-    docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-  }[extension] || null;
-}
-
-function safeFileName(name: string): string {
-  return name.replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 100) || 'cv.pdf';
 }
 
 function randomToken(): string {
@@ -204,6 +192,7 @@ export default function ApplicationConciergePortal({
   const [sumUpPaymentError, setSumUpPaymentError] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+  const [cvProblem, setCvProblem] = useState<FailedUpload | null>(null);
   const [candidateLanguageRows, setCandidateLanguageRows] = useState<Array<{ languageCode: string; level: CandidateLanguageLevel }>>(
     () => (previewService?.candidateLanguageFacts?.languages || []).map(item => ({ languageCode: item.languageCode, level: item.level })),
   );
@@ -788,32 +777,39 @@ export default function ApplicationConciergePortal({
     }
   };
 
-  const handleCvChange = async (file: File | undefined) => {
-    if (!file || !serviceId) return;
+  const handleCvChange = async (chosen: File | undefined) => {
+    if (!chosen || !serviceId || busy) return;
     if (!candidateFactsComplete(facts)) {
       setError('candidate_facts_required');
-      return;
-    }
-    const contentType = fileTypeFor(file);
-    if (!contentType || file.size >= MAX_CV_BYTES) {
-      setError('invalid_cv_file');
+      // The file is kept here while the candidate fills them in.
+      setCvProblem({ file: chosen, problem: 'notReady' });
       return;
     }
     setBusy('cv');
     setError(null);
     setMessage(null);
+    setCvProblem(null);
     try {
+      const { file, problem } = await prepareUpload(chosen);
+      if (problem) {
+        setCvProblem({ file: chosen, problem });
+        return;
+      }
       const user = await ensureUser();
       if (!user) throw new Error('auth_required');
       await saveProfile();
-      const [{ getApp }, storageModule] = await Promise.all([import('@/services/firebase'), import('firebase/storage')]);
-      const storage = storageModule.getStorage(await getApp());
-      const path = `application-concierge-uploads/${serviceId}/${Date.now()}-${randomToken()}-${safeFileName(file.name)}`;
-      const uploaded = await storageModule.uploadBytes(storageModule.ref(storage, path), file, { contentType });
-      const fullPath = uploaded.metadata.fullPath || path;
-      await saveProfile({ cvStorageKey: fullPath, cvFileName: safeFileName(file.name) });
+      const fileName = safeUploadName(file.name, 'cv');
+      const fullPath = await sendToStorage(`application-concierge-uploads/${serviceId}/${Date.now()}-${randomToken()}-${fileName}`, file)
+        .catch(() => null);
+      if (!fullPath) {
+        setCvProblem({ file: chosen, problem: 'failed' });
+        return;
+      }
+      await saveProfile({ cvStorageKey: fullPath, cvFileName: fileName });
       setMessage(t('jobBoard.concierge.cvUploaded'));
     } catch (uploadError) {
+      // The file is still here: once the reason below is solved, one tap sends it again.
+      setCvProblem({ file: chosen, problem: 'failed' });
       setError(errorKey(uploadError));
     } finally {
       setBusy(null);
@@ -1251,9 +1247,10 @@ export default function ApplicationConciergePortal({
                 <div className="mt-5 rounded-xl border border-dashed border-edge p-4">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div><p className="text-sm font-semibold text-body">{service.hasCv ? <span className="inline-flex items-center gap-2 text-success"><CheckCircle2 size={16} aria-hidden="true" />{t('jobBoard.concierge.cvReady')}</span> : t('jobBoard.concierge.cvTitle')}</p>{service.cvFileName && <p className="mt-1 text-xs text-muted">{service.cvFileName}</p>}</div>
-                    <label className={`inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold ${service.hasConsent ? 'bg-accent text-on-accent hover:bg-accent-strong' : 'bg-surface-raised text-muted'}`}><UploadCloud size={16} aria-hidden="true" />{busy === 'cv' ? t('jobBoard.concierge.uploading') : t('jobBoard.concierge.upload')}<input type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" className="sr-only" disabled={!service.hasConsent || busy !== null || expired} onChange={(event) => { void handleCvChange(event.target.files?.[0]); event.currentTarget.value = ''; }} /></label>
+                    <label className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold ${service.hasConsent ? 'bg-accent text-on-accent hover:bg-accent-strong' : 'bg-surface-raised text-muted'}`}><UploadCloud size={16} aria-hidden="true" />{busy === 'cv' ? t('jobBoard.concierge.uploading') : t('jobBoard.concierge.upload')}<input type="file" className="sr-only" disabled={!service.hasConsent || busy !== null || expired} onChange={(event) => { void handleCvChange(event.target.files?.[0]); event.currentTarget.value = ''; }} /></label>
                   </div>
-                  {!service.hasConsent && <p className="mt-2 text-xs leading-5 text-subtle">{t('jobBoard.concierge.consentUploadHint')}</p>}
+                  <p className="mt-2 text-xs leading-5 text-subtle">{t(service.hasConsent ? 'upload.anyFormat' : 'jobBoard.concierge.consentUploadHint', { mb: MAX_UPLOAD_BYTES / (1024 * 1024) })}</p>
+                  <UploadProblemNotice failed={cvProblem} onRetry={(file) => { void handleCvChange(file); }} disabled={busy !== null || expired} />
                   {service.cvProfileStatus === 'needs_review' && <p className="mt-2 text-xs leading-5 text-warning">{t('jobBoard.concierge.cvNeedsReview')}</p>}
                 </div>
 
