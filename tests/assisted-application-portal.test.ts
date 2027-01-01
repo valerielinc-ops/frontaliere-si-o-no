@@ -1,3 +1,7 @@
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
+import { PDFDocument } from 'pdf-lib';
 import { describe, expect, it, vi } from 'vitest';
 import { addressQuestionTopic, ageAt, SENSITIVE, answeredByCandidate, candidateAnswerForField, candidateAnswerForQuestion, currentEmploymentOption, guardPlan, holdsValue, inferredNativeLanguageCodes, isDateField, knownValuesOf, nativeLanguageOption, normalizeDateAnswer, ownConsent, planSystemPrompt, PLAN_SCHEMA, questionFromLabel, questionTopic, targetEmployerNoOption } from '../scripts/assisted-application/lib/portal/plan.mjs';
 import { permitStatement } from '../functions/src/lib/permitStatus.js';
@@ -3162,7 +3166,7 @@ describe('portal plan guard (career-ops apply rules in code)', () => {
   });
 
   // The record of what left (submit.mjs `sent`) names the files a form's field received.
-  it('says how many files of a requested document an upload set: all of them in a multiple input, else the first', async () => {
+  it('says how many files of a requested document an upload set: all of them, as one PDF in an input for a single file', async () => {
     const chosen: unknown[] = [];
     const selectedByField = new Map<string, string[]>();
     const page = (multiple: boolean) => {
@@ -3175,16 +3179,32 @@ describe('portal plan guard (career-ops apply rules in code)', () => {
       return { frames: () => [frame], mainFrame: () => frame, on: () => {}, off: () => {}, waitForTimeout: (ms: number) => new Promise((resolve) => setTimeout(resolve, ms)) };
     };
     const fields = [{ id: 'f9', kind: 'file', label: 'Zeugnisse', required: false }];
-    const files = { cv: '/tmp/cv.pdf', cover_letter: '/tmp/letter.pdf', extra_1: ['/tmp/zeugnis-1.pdf', '/tmp/zeugnis-2.jpg'] };
+    const dir = mkdtempSync(path.join(tmpdir(), 'aa-portal-files-'));
+    const [first, second] = ['Zeugnis_1_Anna_Muster.pdf', 'Zeugnis_2_Anna_Muster.pdf'].map((name) => path.join(dir, name));
+    for (const file of [first, second]) {
+      const pdf = await PDFDocument.create();
+      pdf.addPage();
+      writeFileSync(file, await pdf.save());
+    }
+    const merged = path.join(dir, 'Zeugnis_Anna_Muster.pdf');
+    const files = { cv: '/tmp/cv.pdf', cover_letter: '/tmp/letter.pdf', extra_1: [first, second] };
     const upload = (document: string) => [{ fieldId: 'f9', action: 'upload', value: '', document }];
     const pause = async () => {};
     expect(await applyActions(page(true) as any, fields, upload('extra_1'), files, { pause, onUploadSelection: (fieldId, paths) => selectedByField.set(fieldId, paths) })).toEqual([{ fieldId: 'f9', ok: true, files: 2 }]);
-    expect(chosen.at(-1)).toEqual(['/tmp/zeugnis-1.pdf', '/tmp/zeugnis-2.jpg']);
-    expect(selectedByField.get('f9')).toEqual(['/tmp/zeugnis-1.pdf', '/tmp/zeugnis-2.jpg']);
-    expect(await applyActions(page(false) as any, fields, upload('extra_1'), files, { pause, onUploadSelection: (fieldId, paths) => selectedByField.set(fieldId, paths) })).toEqual([{ fieldId: 'f9', ok: true, files: 1 }]);
-    expect(chosen.at(-1)).toBe('/tmp/zeugnis-1.pdf');
-    expect(selectedByField.get('f9')).toEqual(['/tmp/zeugnis-1.pdf']);
-    const inputWithOneAcceptedFile = { evaluate: fileControlRead(() => ['zeugnis-1.pdf']) };
+    expect(chosen.at(-1)).toEqual([first, second]);
+    expect(selectedByField.get('f9')).toEqual([first, second]);
+    expect(await applyActions(page(false) as any, fields, upload('extra_1'), files, { pause, onUploadSelection: (fieldId, paths) => selectedByField.set(fieldId, paths) })).toEqual([{ fieldId: 'f9', ok: true, files: 2 }]);
+    expect(chosen.at(-1)).toBe(merged);
+    expect(selectedByField.get('f9')).toEqual([merged]);
+    expect((await PDFDocument.load(readFileSync(merged))).getPageCount()).toBe(2);
+    // Files that cannot become one are never cut down to the first: the field stays empty and the run stops.
+    writeFileSync(path.join(dir, 'Foglio_Anna_Muster.xlsx'), 'PK');
+    const mixed = { ...files, extra_1: [first, path.join(dir, 'Foglio_Anna_Muster.xlsx')] };
+    const before = chosen.length;
+    expect(await applyActions(page(false) as any, fields, upload('extra_1'), mixed, { pause })).toEqual([{ fieldId: 'f9', ok: false, error: 'document_not_accepted' }]);
+    expect(chosen).toHaveLength(before);
+    rmSync(dir, { recursive: true, force: true });
+    const inputWithOneAcceptedFile = { evaluate: fileControlRead(() => ['Zeugnis_Anna_Muster.pdf']) };
     const workday = {
       url: () => 'https://acme.wd1.myworkdayjobs.com/apply',
       locator: () => ({ allInnerTexts: async () => [] }),

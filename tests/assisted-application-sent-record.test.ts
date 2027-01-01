@@ -434,6 +434,9 @@ describe('what a portal and WhatsApp received', () => {
       { kind: 'letter', name: 'Motivationsschreiben_Maria_Rossi.pdf', key: SENT_KEY('letter') },
       { kind: 'document', name: 'Arbeitszeugnisse_1_Maria_Rossi.pdf', key: DOCUMENT_KEYS.pdf },
     ]);
+    // The other is on record as left out, and the owner hears of it.
+    expect(event.sent.notSent).toEqual([{ kind: 'document', name: 'Arbeitszeugnisse_2_Maria_Rossi.jpg', key: DOCUMENT_KEYS.jpg }]);
+    expect(event.documentsLeft).toBe(1);
     expect(bucket.files.has(SENT_KEY('letter'))).toBe(true);
     expect(store.read(`${BASE}/automation/submission`)!.r1.sent).toEqual(event.sent);
     expect(evidence(bucket, 'submit-portal-submit_succeeded').sent).toEqual(event.sent);
@@ -462,7 +465,7 @@ describe('what a portal and WhatsApp received', () => {
       draft: draftFor({ channel: { type: 'pastahr', applyUrl: PASTA, postingUrl: 'https://jobs.example.ch/lehrstelle/1', via: 'prospective', host: 'prod.pastahr.com', requiresAccount: false } }),
       bucket, codex: vi.fn(), portalRunner: vi.fn(),
     });
-    const sent = { at: NOW, channel: 'whatsapp', packaging: 'whatsapp', reason: 'default', ad: '', adCue: '', documentsGrouped: false, documentsReason: null, pages: null, bytes: null, letterRenderer: null, letterKey: null, files: [] };
+    const sent = { at: NOW, channel: 'whatsapp', packaging: 'whatsapp', reason: 'default', ad: '', adCue: '', documentsGrouped: false, documentsReason: null, pages: null, bytes: null, letterRenderer: null, letterKey: null, files: [], notSent: [] };
     expect(event).toEqual({
       type: 'submit_succeeded', channel: 'whatsapp', whatsappUrl: PASTA,
       receiptId: expect.stringMatching(/^[a-f0-9]{40}$/), sent,
@@ -716,6 +719,7 @@ describe('the owner’s view of what left', () => {
           { kind: 'documents', name: 'Beilagen_Maria_Rossi.pdf', key: SENT_KEY('documents') },
           { kind: 'document', name: 'Fremd.pdf', key: OTHER_ORDER_KEY },
         ],
+        notSent: [{ kind: 'document', name: 'Diplom_Maria_Rossi.pdf', key: DOCUMENT_KEYS.pdf }],
       }),
     };
     sent.files.push({ kind: 'unknown', name: 'x.pdf', key: TAILORED_KEY });
@@ -731,6 +735,7 @@ describe('the owner’s view of what left', () => {
         { kind: 'documents', name: 'Beilagen_Maria_Rossi.pdf', url: `https://signed.example/sent-r1-${NOW}-documents.pdf` },
         { kind: 'document', name: 'Fremd.pdf', url: null },
       ],
+      notSent: [{ name: 'Diplom_Maria_Rossi.pdf', url: 'https://signed.example/doc-arbeitszeugnisse-1.pdf' }],
     });
     const signedKeys = signUrl.mock.calls.map(([key]) => key);
     expect(signedKeys).not.toContain(OTHER_ORDER_KEY);

@@ -107,7 +107,8 @@ const MAX_SENT_FILES = 2 + MAX_REQUIRED_DOCUMENTS * MAX_FILES_PER_DOCUMENT;
 async function sentView(sent, sign) {
   if (!sent || typeof sent !== 'object') return null;
   const files = (Array.isArray(sent.files) ? sent.files : []).filter((file) => SENT_KINDS.has(file?.kind)).slice(0, MAX_SENT_FILES);
-  const [letterUrl, ...urls] = await Promise.all([sign(sent.letterKey), ...files.map((file) => sign(file.key))]);
+  const notSent = (Array.isArray(sent.notSent) ? sent.notSent : []).filter((file) => file?.kind === 'document').slice(0, MAX_SENT_FILES);
+  const [letterUrl, ...urls] = await Promise.all([sign(sent.letterKey), ...[...files, ...notSent].map((file) => sign(file.key))]);
   return {
     at: Number(sent.at) || null,
     channel: String(sent.channel || ''),
@@ -124,6 +125,8 @@ async function sentView(sent, sign) {
     confirmedBy: sent.confirmedBy === 'owner' || sent.confirmedBy === 'acknowledgement' ? sent.confirmedBy : null,
     letterUrl: letterUrl || null,
     files: files.map((file, index) => ({ kind: file.kind, name: String(file.name || ''), url: urls[index] || null })),
+    // Given by the candidate, and the portal had no field for them.
+    notSent: notSent.map((file, index) => ({ name: String(file.name || ''), url: urls[files.length + index] || null })),
   };
 }
 
@@ -961,7 +964,7 @@ async function fillKitFor(db, orderId, deps, { confirmNotReceived = false, nowMs
   // The requested documents the candidate gave, each file a signed link too.
   const extra = await Promise.all(extraDocumentsToSend(draft, flow, orderId).map(async (document) => ({
     ...document,
-    files: (await Promise.all(document.files.map(async (file) => ({ url: await sign(file.key), detectedType: file.detectedType })))).filter((file) => file.url),
+    files: (await Promise.all(document.files.map(async (file) => ({ url: await sign(file.key), detectedType: file.detectedType, name: file.name })))).filter((file) => file.url),
   })));
   return buildFillKit({
     orderId,
