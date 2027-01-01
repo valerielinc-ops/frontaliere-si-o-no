@@ -2,10 +2,12 @@ import { describe, it, expect } from 'vitest';
 import {
   AVERECURA_HOLDING_AG_KEY,
   AVERECURA_HOLDING_AG_COMPANY_NAME,
+  extractAverecuraHoldingAgListingCandidates,
   isAverecuraHoldingAgJob,
   isTrustedDomain,
 } from '../scripts/lib/averecura-holding-ag-job-parser.mjs';
 import { slugify } from '../scripts/lib/crawler-template.mjs';
+import { loadSpec } from '../scripts/lib/prospector/spec-crawler.mjs';
 
 describe('averecura holding ag crawler parser', () => {
   // ── Constants ──
@@ -26,6 +28,10 @@ describe('averecura holding ag crawler parser', () => {
 
     it('matches by the averecura Refline tenant path', () => {
       expect(isAverecuraHoldingAgJob({ url: 'https://app.reflinejobs.io/3034/0108/jobs/123' })).toBe(true);
+    });
+
+    it('matches the same Refline tenant when its posting ID changes', () => {
+      expect(isAverecuraHoldingAgJob({ url: 'https://app.reflinejobs.io/3034/0147/index.html' })).toBe(true);
     });
 
     it('rejects another employer on the shared Refline host', () => {
@@ -49,6 +55,8 @@ describe('averecura holding ag crawler parser', () => {
   describe('isTrustedDomain', () => {
     it('trusts only the averecura tenant path on the primary host', () => {
       expect(isTrustedDomain('https://app.reflinejobs.io/3034/0108/careers/job-123')).toBe(true);
+      expect(isTrustedDomain('https://app.reflinejobs.io/3034/0147/index.html')).toBe(true);
+      expect(isTrustedDomain('https://app.reflinejobs.io/3035/0147/index.html')).toBe(false);
     });
 
     it('allows the tenant path on an app subdomain', () => {
@@ -69,6 +77,55 @@ describe('averecura holding ag crawler parser', () => {
     it('handles invalid URLs', () => {
       expect(isTrustedDomain('')).toBe(false);
       expect(isTrustedDomain('not-a-url')).toBe(false);
+    });
+  });
+
+  describe('official openings page extraction', () => {
+    it('uses the official openings page and the whole Refline posting-ID shape', () => {
+      expect(loadSpec(AVERECURA_HOLDING_AG_KEY)).toMatchObject({
+        mode: 'template',
+        seedUrls: ['https://www.averecura.ch/de/offene-stellen'],
+        detailTemplate: '/3034/*/index.html',
+        allowedDetailOrigins: ['https://app.reflinejobs.io'],
+        detailEnrichment: true,
+      });
+    });
+
+    it('follows only explicit postings for the averecura Refline tenant', () => {
+      const html = [
+        '<a href="https://app.reflinejobs.io/3034/0147/index.html">HR Administration &amp; Payroll Spezialist/-in</a>',
+        '<a href="https://app.reflinejobs.io/3034/0129/index.html">Fachfrau/Fachmann Hauswirtschaft EFZ</a>',
+        '<a href="https://app.reflinejobs.io/9999/0147/index.html">Other employer</a>',
+        '<a href="https://app.reflinejobs.io.evil.example/3034/0147/index.html">Lookalike host</a>',
+        '<a href="https://app.reflinejobs.io/3034/0147/apply.html">Application form</a>',
+      ].join('');
+
+      expect(extractAverecuraHoldingAgListingCandidates(
+        html,
+        'https://www.averecura.ch/de/offene-stellen',
+      )).toEqual([
+        {
+          title: 'HR Administration & Payroll Spezialist/-in',
+          url: 'https://app.reflinejobs.io/3034/0147/index.html',
+          sourceUrl: 'https://app.reflinejobs.io/3034/0147/index.html',
+          urlExplicit: true,
+          via: 'known-template',
+        },
+        {
+          title: 'Fachfrau/Fachmann Hauswirtschaft EFZ',
+          url: 'https://app.reflinejobs.io/3034/0129/index.html',
+          sourceUrl: 'https://app.reflinejobs.io/3034/0129/index.html',
+          urlExplicit: true,
+          via: 'known-template',
+        },
+      ]);
+    });
+
+    it('rejects lookalike pages as listing evidence', () => {
+      expect(extractAverecuraHoldingAgListingCandidates(
+        '<a href="https://app.reflinejobs.io/3034/0147/index.html">Job</a>',
+        'https://example.com/de/offene-stellen',
+      )).toEqual([]);
     });
   });
 

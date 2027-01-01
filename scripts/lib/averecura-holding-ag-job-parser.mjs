@@ -2,7 +2,8 @@
 /**
  * averecura holding ag job parser — Fetcher and job builder.
  *
- * Source: https://app.reflinejobs.io/3034/0108/index.html
+ * Listing source: https://www.averecura.ch/de/offene-stellen
+ * Vacancy details: the averecura tenant on app.reflinejobs.io.
  *
  * Exports the 4 required functions for the crawler template:
  *   - fetchAllAverecuraHoldingAgJobs()  — Fetch and parse all jobs
@@ -13,6 +14,7 @@
 import { createHash } from 'node:crypto';
 import { canonicalizeJobUrl, detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml } from './crawler-template.mjs';
+import { extractLinks } from './prospector/careers-trail.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { mergeSourcePostingDates } from './source-posting-date.mjs';
 import {
@@ -31,8 +33,9 @@ export const AVERECURA_HOLDING_AG_KEY = 'averecura-holding-ag';
 export const AVERECURA_HOLDING_AG_COMPANY_NAME = 'averecura holding ag';
 export const AVERECURA_HOLDING_AG_COMPANY_DOMAIN = 'app.reflinejobs.io';
 
-const CAREER_URL = 'https://app.reflinejobs.io/3034/0108/index.html';
-const AVERECURA_TENANT_PATH = '/3034/0108';
+const CAREER_URL = 'https://www.averecura.ch/de/offene-stellen';
+const AVERECURA_REFLINE_JOB_PATH = /^\/3034\/\d{4}(?:\/|$)/u;
+const AVERECURA_REFLINE_DETAIL_PATH = /^\/3034\/\d{4}\/index\.html$/u;
 
 /* ── Helpers ───────────────────────────────────────────────── */
 
@@ -50,12 +53,57 @@ function isAverecuraTenantUrl(rawUrl = '') {
     const host = url.hostname.toLowerCase();
     const trustedHost = host === AVERECURA_HOLDING_AG_COMPANY_DOMAIN
       || host.endsWith('.' + AVERECURA_HOLDING_AG_COMPANY_DOMAIN);
-    const isTenantPath = url.pathname === AVERECURA_TENANT_PATH
-      || url.pathname.startsWith(AVERECURA_TENANT_PATH + '/');
-    return trustedHost && isTenantPath;
+    const isTenantPath = AVERECURA_REFLINE_JOB_PATH.test(url.pathname);
+    return url.protocol === 'https:' && trustedHost && isTenantPath;
   } catch {
     return false;
   }
+}
+
+/**
+ * The employer's stable openings page links to changing Refline posting IDs.
+ * Accept only links from that page to the observed Refline tenant and job URL
+ * shape; a shared Refline host or an unrelated employer link is not evidence.
+ * @param {string} html
+ * @param {string} effectiveUrl
+ * @returns {Array<{ title: string, url: string, sourceUrl: string, urlExplicit: true, via: 'known-template' }>}
+ */
+export function extractAverecuraHoldingAgListingCandidates(html, effectiveUrl) {
+  let page;
+  try {
+    page = new URL(effectiveUrl);
+  } catch {
+    return [];
+  }
+  if (page.origin !== 'https://www.averecura.ch' || !/^\/de\/offene-stellen\/?$/u.test(page.pathname)) {
+    return [];
+  }
+
+  const seen = new Set();
+  const candidates = [];
+  for (const link of extractLinks(html, page.href, { sameOriginOnly: false })) {
+    let url;
+    try {
+      url = new URL(link.url);
+    } catch {
+      continue;
+    }
+    if (!isAverecuraTenantUrl(url.href) || !AVERECURA_REFLINE_DETAIL_PATH.test(url.pathname)) continue;
+    const title = normalizeSpace(link.text || '');
+    if (!title || title.length <= 3) continue;
+    url.hash = '';
+    const canonicalUrl = url.href;
+    if (seen.has(canonicalUrl)) continue;
+    seen.add(canonicalUrl);
+    candidates.push({
+      title,
+      url: canonicalUrl,
+      sourceUrl: canonicalUrl,
+      urlExplicit: true,
+      via: 'known-template',
+    });
+  }
+  return candidates;
 }
 
 /* ── Company Matchers ──────────────────────────────────────── */
@@ -128,7 +176,9 @@ function detectEmploymentType(text = '') {
  */
 async function fetchJobListings() {
   const spec = loadSpec(AVERECURA_HOLDING_AG_KEY);
-  return runSpecInProduction(spec);
+  return runSpecInProduction(spec, {
+    listingExtractor: extractAverecuraHoldingAgListingCandidates,
+  });
 }
 
 /**
