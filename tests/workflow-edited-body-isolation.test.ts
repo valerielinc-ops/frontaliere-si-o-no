@@ -15,7 +15,7 @@ const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
 const require = createRequire(import.meta.url);
 const HEAD_SHA = 'a'.repeat(40);
 
-async function runRecovery({ body = 'failure', status = 'completed', conclusion = 'failure', changedHead = false, changedAttempt = false, finishing = false, olderFailed = false, workflowRuns = 'existing', eventName = 'pull_request_target', runEvent = 'pull_request', runBranch = 'fork-branch', runPath = '.github/workflows/tests.yml', runRepository = 'owner/repo', runCreatedAt = '2026-09-19T09:00:00Z', runStartedAt = '2026-09-19T09:00:00Z', pendingStatus = null, newerPendingMarker = null as 'malformed' | 'invalid' | null, rerunFails = false, dispatchFails = false, eventRunId = 42, eventRunAttempt = 1, failedSteps = [], codexAuthBlocked = false, nativeAutoMerge = false, trustedToken = 'test-app-token', returnComments = false, returnCancellations = false, markerExtra = {} as Record<string, unknown>, bodyEditedAt = null as string | null, attemptJobs = null as Array<{ conclusion: string; started_at?: string }> | null, concurrentEdit = null as { body?: string; editedAt?: string } | null } = {}) {
+async function runRecovery({ body = 'failure', status = 'completed', conclusion = 'failure', changedHead = false, changedAttempt = false, finishing = false, olderFailed = false, workflowRuns = 'existing', eventName = 'pull_request_target', runEvent = 'pull_request', runBranch = 'fork-branch', runPath = '.github/workflows/tests.yml', runRepository = 'owner/repo', runCreatedAt = '2026-09-19T09:00:00Z', runStartedAt = '2026-09-19T09:00:00Z', pendingStatus = null, newerPendingMarker = null as 'malformed' | 'invalid' | null, rerunFails = false, dispatchFails = false, eventRunId = 42, eventRunAttempt = 1, failedSteps = [], codexAuthBlocked = false, nativeAutoMerge = false, trustedToken = 'test-app-token', returnComments = false, returnCancellations = false, markerExtra = {} as Record<string, unknown>, markerConflictState = null as Record<string, unknown> | null, captureErrors = false, bodyEditedAt = null as string | null, attemptJobs = null as Array<{ conclusion: string; started_at?: string }> | null, concurrentEdit = null as { body?: string; editedAt?: string } | null } = {}) {
     const reruns: number[] = [];
   const cancellations: number[] = [];
   const dispatches: unknown[] = [];
@@ -66,6 +66,15 @@ async function runRecovery({ body = 'failure', status = 'completed', conclusion 
       if (route.startsWith('PATCH ')) {
         if (input.headers?.['If-Match']) throw new Error('conditional headers are not supported by this endpoint');
         target.body = input.body || '';
+        if (markerConflictState) {
+          const concurrentState = {
+            version: 1, status: 'completed', prNumber: 1, runId: 42, runAttempt: 1,
+            headSha: HEAD_SHA, headRef: 'fork-branch',
+            bodyRevision: reviewInputRevisionFromBody(prBody), nativeMergeStatus: 'dispatched',
+            ...markerConflictState,
+          };
+          target.body = `<!-- BODY_REVIEW_RECOVERY_PENDING: ${JSON.stringify(concurrentState)} -->\n_concurrent recovery writer._`;
+        }
         return { data: target };
       }
       throw new Error(`unexpected request ${route}`);
@@ -169,7 +178,7 @@ async function runRecovery({ body = 'failure', status = 'completed', conclusion 
         : { pull_request: { number: 1, head: { sha: HEAD_SHA, ref: 'fork-branch' } } },
     }, { info: () => undefined, warning: () => undefined }, require);
   } catch (caught) {
-    if (!rerunFails && !dispatchFails) throw caught;
+    if (!rerunFails && !dispatchFails && !captureErrors) throw caught;
     error = String((caught as Error)?.message || caught);
   } finally {
     if (previousAppToken === undefined) delete process.env.APP_TOKEN;
@@ -177,7 +186,7 @@ async function runRecovery({ body = 'failure', status = 'completed', conclusion 
     if (previousGithubPat === undefined) delete process.env.GITHUB_PAT;
     else process.env.GITHUB_PAT = previousGithubPat;
   }
-  if (rerunFails || dispatchFails) return { reruns, dispatches, comments, error };
+  if (rerunFails || dispatchFails || captureErrors) return { reruns, dispatches, comments, error };
   if (nativeAutoMerge) return { reruns, dispatches, callOrder, ...(returnComments ? { comments } : {}) };
   if (attemptJobs) return { reruns, dispatches, attemptRequests, ...(returnComments ? { comments } : {}) };
   return { reruns, dispatches, ...(returnComments ? { comments } : {}), ...(returnCancellations ? { cancellations } : {}) };
@@ -805,6 +814,39 @@ describe('one code verdict and metadata-triggered review recovery', () => {
     const result = await runRecovery({ eventName: 'schedule', pendingStatus: 'pending', body: 'success', conclusion: 'cancelled' });
     expect(result.reruns).toEqual([42]);
     expect(result.dispatches).toEqual([]);
+  });
+
+  it('hands off a marker write race when a trusted writer persisted the current recovery state', async () => {
+    const result = await runRecovery({
+      eventName: 'workflow_run',
+      pendingStatus: 'pending',
+      body: 'success',
+      conclusion: 'success',
+      bodyEditedAt: '2026-09-19T08:59:00Z',
+      attemptJobs: [{ conclusion: 'success', started_at: '2026-09-19T09:00:00Z' }],
+      markerConflictState: { status: 'completed', nativeMergeStatus: 'dispatched' },
+      returnComments: true,
+    });
+    expect(result.reruns).toEqual([]);
+    expect(result.dispatches).toEqual([]);
+    expect(result.comments.at(-1)?.body).toContain('"status":"completed"');
+    expect(result.comments.at(-1)?.body).toContain('"nativeMergeStatus":"dispatched"');
+  });
+
+  it('keeps a marker write conflict failing when the concurrent marker is stale for the current PR body', async () => {
+    const result = await runRecovery({
+      eventName: 'workflow_run',
+      pendingStatus: 'pending',
+      body: 'success',
+      conclusion: 'success',
+      bodyEditedAt: '2026-09-19T08:59:00Z',
+      attemptJobs: [{ conclusion: 'success', started_at: '2026-09-19T09:00:00Z' }],
+      markerConflictState: { status: 'completed', nativeMergeStatus: 'dispatched', bodyRevision: `body:${'b'.repeat(64)}` },
+      captureErrors: true,
+      returnComments: true,
+    });
+    expect(result.error).toMatch(/sovrascritto da un writer concorrente/u);
+    expect(result.comments.at(-1)?.body).toContain('"bodyRevision":"body:bbbb');
   });
 
   it('dispatches native auto-merge when a scheduled reconciliation observes the accepted rerun completed', async () => {

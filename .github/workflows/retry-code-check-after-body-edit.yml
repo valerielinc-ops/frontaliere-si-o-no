@@ -214,9 +214,10 @@ jobs:
               });
             }
             class MarkerWriteConflict extends Error {
-              constructor(message) {
+              constructor(message, prNumber) {
                 super(message);
                 this.name = 'MarkerWriteConflict';
+                this.prNumber = Number(prNumber);
               }
             }
             async function readMarkerComment(commentId) {
@@ -268,13 +269,13 @@ jobs:
             }
             async function persistMarker(number, state, existing = null) {
               if (existing?.invalid) {
-                throw new MarkerWriteConflict(`marker recovery trusted non verificabile per PR #${number}`);
+                throw new MarkerWriteConflict(`marker recovery trusted non verificabile per PR #${number}`, number);
               }
               const body = markerBody(state);
               if (existing?.comment?.id) {
                 const current = await readMarkerComment(existing.comment.id);
                 if (current.body !== existing.comment.body) {
-                  throw new MarkerWriteConflict(`marker ${existing.comment.id} cambiato da un writer concorrente`);
+                  throw new MarkerWriteConflict(`marker ${existing.comment.id} cambiato da un writer concorrente`, number);
                 }
                 // GitHub rejects If-Match on this unsafe PATCH endpoint with
                 // HTTP 400. Keep the compare-before/verify-after checks, which
@@ -286,7 +287,7 @@ jobs:
                 });
                 const observed = await readMarkerComment(existing.comment.id);
                 if (observed.body !== body) {
-                  throw new MarkerWriteConflict(`marker ${existing.comment.id} sovrascritto da un writer concorrente`);
+                  throw new MarkerWriteConflict(`marker ${existing.comment.id} sovrascritto da un writer concorrente`, number);
                 }
                 return { comment: response?.data || observed, state };
               }
@@ -296,10 +297,10 @@ jobs:
               // later update.
               const concurrent = await pendingComment(number);
               if (concurrent?.invalid) {
-                throw new MarkerWriteConflict(`marker recovery trusted non verificabile per PR #${number}`);
+                throw new MarkerWriteConflict(`marker recovery trusted non verificabile per PR #${number}`, number);
               }
               if (concurrent) {
-                throw new MarkerWriteConflict(`marker ${concurrent.comment.id} comparso prima della creazione`);
+                throw new MarkerWriteConflict(`marker ${concurrent.comment.id} comparso prima della creazione`, number);
               }
               const response = await github.rest.issues.createComment({
                 ...repo, issue_number: number, body,
@@ -457,6 +458,14 @@ jobs:
                   || (state.headRef !== undefined && current?.head?.ref !== state.headRef)
                   || BODY_REVISION(current.body) !== state.bodyRevision) return null;
               return current;
+            }
+            async function finishAfterConcurrentMarkerWrite(error) {
+              if (!(error instanceof MarkerWriteConflict)) throw error;
+              const number = error.prNumber;
+              if (!Number.isSafeInteger(number) || number <= 0) throw error;
+              const latest = await pendingComment(number);
+              if (!latest?.state || !await currentRecoveryPr(number, latest.state)) throw error;
+              core.info(`Marker recovery aggiornato da un writer concorrente per PR #${number}; conservato lo stato valido per la HEAD e il body correnti.`);
             }
             const INTERRUPTED_CONCLUSIONS = ['cancelled', 'timed_out'];
             // tests.yml reads the PR body only through the API, from inside its
@@ -1015,9 +1024,13 @@ jobs:
                 }
               }
             }
-            if (context.eventName === 'workflow_run') await handleWorkflowRun();
-            else if (context.eventName === 'schedule') await handleScheduledRecovery();
-            else await handleBodyEdit();
+            try {
+              if (context.eventName === 'workflow_run') await handleWorkflowRun();
+              else if (context.eventName === 'schedule') await handleScheduledRecovery();
+              else await handleBodyEdit();
+            } catch (error) {
+              await finishAfterConcurrentMarkerWrite(error);
+            }
 
       - name: Report recovery failure to GitHub Issues
         if: failure()
