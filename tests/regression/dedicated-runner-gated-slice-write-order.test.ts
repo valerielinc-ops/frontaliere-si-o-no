@@ -74,8 +74,9 @@ function findDirectDedicatedRunners(): string[] {
 // The production path still runs the gated write, so the invariant holds when
 // the injected alias itself is called after runDedicatedBaseCrawler. Only an
 // alias bound DIRECTLY to a gated writer counts — any other injected writer
-// stays invisible and keeps the test red.
-const GATED_ALIAS_RE = /\b([A-Za-z_$][\w$]*)\s*=\s*writeJobsCrawlerSlice(?:Verified)?\s*[,;)\n]/g;
+// stays invisible and keeps the test red. The template picks one of the two
+// gated writers with a ternary: it counts only when BOTH branches are gated.
+const GATED_ALIAS_RE = /\b([A-Za-z_$][\w$]*)\s*=\s*(?:[\w$.]+\s*\?\s*writeJobsCrawlerSlice(?:Verified)?\s*:\s*)?writeJobsCrawlerSlice(?:Verified)?\s*[,;)\n]/g;
 
 function lastGatedWriteLine(source: string): number {
   let last = lastMatchLine(source, GATED_WRITE_RE);
@@ -133,7 +134,7 @@ describe('dedicated-runner gated-slice write order (#3089 item 1)', () => {
   it('crawler-template.mjs (runStandardCrawlerPipeline): the gated slice write is called after runDedicatedBaseCrawler', () => {
     const source = fs.readFileSync(path.join(SCRIPTS_DIR, 'lib', 'crawler-template.mjs'), 'utf-8');
     const runLine = firstCallLine(source, 'runDedicatedBaseCrawler');
-    const writeLine = lastMatchLine(source, GATED_WRITE_RE);
+    const writeLine = lastGatedWriteLine(source);
     expect(runLine).toBeGreaterThanOrEqual(0);
     expect(writeLine).toBeGreaterThanOrEqual(0);
     expect(writeLine).toBeGreaterThan(runLine);
