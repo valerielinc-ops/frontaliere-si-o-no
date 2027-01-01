@@ -2,30 +2,6 @@
   "schemaVersion": 1,
   "posted": [
     {
-      "id": "pensioni-svantaggio-tasse-frontalieri",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/pensioni-svantaggio-tasse-frontalieri/",
-      "ts": "2026-05-09T18:18:51.681Z",
-      "seed": true
-    },
-    {
-      "id": "takahashia-japonica-ticino-2026",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/takahashia-japonica-ticino-2026/",
-      "ts": "2026-05-09T18:26:11.384Z",
-      "seed": true
-    },
-    {
-      "id": "onorificenze-austriache-lugano-2024",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/onorificenze-austriache-lugano-2024/",
-      "ts": "2026-05-09T18:34:37.993Z",
-      "seed": true
-    },
-    {
-      "id": "votazioni-svizzera-10-milioni-frontalieri",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/votazioni-svizzera-10-milioni-frontalieri/",
-      "ts": "2026-05-09T18:46:12.053Z",
-      "seed": true
-    },
-    {
       "id": "modifiche-regolamento-antincendio-ticino-2026",
       "url": "https://frontaliereticino.ch/articoli-frontaliere/modifiche-regolamento-antincendio-ticino-2026/",
       "ts": "2026-05-09T19:13:35.190Z",
@@ -7969,6 +7945,74 @@
       "copyAngleIntent": "both",
       "copyHook": "Redditi esteri: il riferimento citato aiuta a circoscrivere il dubbio.",
       "copyCta": "Consulta la fonte riportata nella guida."
+    },
+    {
+      "id": "compresse-iodio-svizzera",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/compresse-iodio-svizzera/",
+      "ts": "2027-01-01T20:03:42.717Z",
+      "fbPostId": "951226518080080_122135599275272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-domanda",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Sulla mobilità, quale passaggio della guida vuoi verificare?",
+      "copyCta": "Approfondisci la guida alla mobilità."
+    },
+    {
+      "id": "clivio-incendio-finestre",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/clivio-incendio-finestre/",
+      "ts": "2027-01-01T20:03:50.432Z",
+      "fbPostId": "951226518080080_122135599305272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-passo",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Redditi esteri: il riferimento citato aiuta a circoscrivere il dubbio.",
+      "copyCta": "Consulta la fonte riportata nella guida."
+    },
+    {
+      "id": "donazione-organi-volonta-scritta",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/donazione-organi-volonta-scritta/",
+      "ts": "2027-01-01T20:03:59.828Z",
+      "fbPostId": "951226518080080_122135599335272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-domanda",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Sulla mobilità, quale passaggio della guida vuoi verificare?",
+      "copyCta": "Approfondisci la guida alla mobilità."
+    },
+    {
+      "id": "cartella-paziente-accesso-dati",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/cartella-paziente-accesso-dati/",
+      "ts": "2027-01-01T20:04:08.545Z",
+      "fbPostId": "951226518080080_122135599401272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-contesto",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "Per il lavoro oltreconfine, separa la regola citata dal caso descritto.",
+      "copyCta": "Leggi il contesto sul lavoro oltreconfine."
     }
   ]
 }
