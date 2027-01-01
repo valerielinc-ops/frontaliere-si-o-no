@@ -364,10 +364,10 @@ export default function AssistedApplicationOffer({
           className="order-4 min-w-0 rounded-stripe border border-accent/20 bg-accent-subtle/35 p-3 sm:p-4 md:flex md:grow md:flex-col md:justify-center"
           data-testid="assisted-application-service-steps"
         >
-          <h3 className="font-display text-sm font-semibold text-heading md:text-base">{t('jobBoard.assisted.service.title')}</h3>
-          <ul className="mt-2 space-y-1.5 md:mt-3 md:space-y-2.5">
+          <h3 className="font-display text-sm font-semibold text-heading lg:text-base">{t('jobBoard.assisted.service.title')}</h3>
+          <ul className="mt-2 space-y-1.5 lg:mt-3 lg:space-y-2.5">
             {(['prepare', 'approve', 'send'] as const).map((step) => (
-              <li key={step} className="flex items-start gap-2 text-sm leading-snug text-body md:text-base md:leading-snug">
+              <li key={step} className="flex items-start gap-2 text-sm leading-snug text-body lg:text-base lg:leading-snug">
                 <Check className="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden="true" />
                 {t(`jobBoard.assisted.service.${step}`)}
               </li>
