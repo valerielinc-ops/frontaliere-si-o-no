@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hib-broye",
-  "assembledAt": "2027-01-01T09:47:04.968Z",
-  "runId": "179879407229979901",
+  "assembledAt": "2027-01-01T10:22:14.619Z",
+  "runId": "179879876838418448",
   "jobs": [
     {
       "id": "hib-broye-1195aee5f229",
@@ -34,7 +34,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/medecin-chef.fe-en-cardiologie-de-50-a-100-212",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:46:52.169Z",
+      "crawledAt": "2027-01-01T10:21:41.557Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T09:46:52.169Z",
+      "validThrough": "2027-03-09T10:21:41.557Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/responsable-secretariats-medicaux-a-80-215",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:46:52.169Z",
+      "crawledAt": "2027-01-01T10:21:41.558Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -166,7 +166,7 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T09:46:52.169Z",
+      "validThrough": "2027-03-18T10:21:41.558Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -201,7 +201,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/assistant.e-en-pharmacie-cdd-a-lheure-208",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:46:52.168Z",
+      "crawledAt": "2027-01-01T10:21:41.557Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -250,7 +250,7 @@
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T09:46:52.168Z",
+      "validThrough": "2027-02-23T10:21:41.557Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -285,7 +285,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/cuisinier.ere-en-dietetique-a-80-204",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:46:52.167Z",
+      "crawledAt": "2027-01-01T10:21:41.556Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -334,7 +334,7 @@
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T09:46:52.167Z",
+      "validThrough": "2027-02-12T10:21:41.556Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -369,7 +369,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/employe-e-dadministration-a-40-211",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:46:52.166Z",
+      "crawledAt": "2027-01-01T10:21:41.554Z",
       "addressLocality": "Maison médicalisée de Moudon",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -418,7 +418,7 @@
       },
       "streetAddress": "Maison médicalisée de Moudon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T09:46:52.166Z",
+      "validThrough": "2027-02-25T10:21:41.554Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -452,7 +452,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/employe.e-de-nettoyage-a-100-209",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:46:52.166Z",
+      "crawledAt": "2027-01-01T10:21:41.555Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -501,7 +501,7 @@
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T09:46:52.166Z",
+      "validThrough": "2027-02-24T10:21:41.555Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -536,7 +536,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/aide-de-cuisine-a-80-217",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:46:52.165Z",
+      "crawledAt": "2027-01-01T10:21:41.554Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -582,7 +582,7 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T09:46:52.165Z",
+      "validThrough": "2027-03-18T10:21:41.554Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -616,7 +616,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/assistant.e-en-ressources-humaines-a-50-60-214",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:46:52.164Z",
+      "crawledAt": "2027-01-01T10:21:41.553Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -693,7 +693,7 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T09:46:52.164Z",
+      "validThrough": "2027-03-15T10:21:41.553Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -727,7 +727,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/medecin-chef.fe-en-neurologie-de-50-a-100-213",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:46:52.163Z",
+      "crawledAt": "2027-01-01T10:21:41.552Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -800,7 +800,7 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T09:46:52.163Z",
+      "validThrough": "2027-03-15T10:21:41.552Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -835,7 +835,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/aide-de-cuisine-a-80-216",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:46:52.162Z",
+      "crawledAt": "2027-01-01T10:21:41.551Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -884,7 +884,7 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T09:46:52.162Z",
+      "validThrough": "2027-03-18T10:21:41.551Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -919,7 +919,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/infirmier.ere-pour-le-service-des-chirurgie-de-60-a-100-218",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:46:52.161Z",
+      "crawledAt": "2027-01-01T10:21:41.550Z",
       "addressLocality": "Estavayer-le-Lac",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -968,7 +968,7 @@
       },
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T09:46:52.161Z",
+      "validThrough": "2027-03-23T10:21:41.550Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1003,7 +1003,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/aide-soignant-e-de-80-a-100-220",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:46:52.160Z",
+      "crawledAt": "2027-01-01T10:21:41.549Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1052,7 +1052,7 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T09:46:52.160Z",
+      "validThrough": "2027-03-23T10:21:41.549Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1087,7 +1087,7 @@
       "url": "https://emploi.hopital-broye.ch/fr/nos-offres/coordinateur.trice-systeme-qualite-et-gestion-des-risques-a-50-221",
       "source": "HIB Dedicated Parser (VD emploi platform)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:46:52.157Z",
+      "crawledAt": "2027-01-01T10:21:41.546Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1136,7 +1136,7 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T09:46:52.157Z",
+      "validThrough": "2027-03-23T10:21:41.546Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1265,7 +1265,7 @@
       "validThrough": "2027-01-30T21:59:50.832Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:46:52.178Z"
+      "crawlerMissAt": "2027-01-01T10:21:41.570Z"
     },
     {
       "id": "hib-broye-df08b1d82a20",
@@ -1357,7 +1357,7 @@
       "validThrough": "2027-01-30T21:59:50.832Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:46:52.178Z"
+      "crawlerMissAt": "2027-01-01T10:21:41.570Z"
     },
     {
       "id": "hib-broye-4be68a574f23",
@@ -1449,7 +1449,7 @@
       "validThrough": "2027-01-30T21:59:50.832Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:46:52.178Z"
+      "crawlerMissAt": "2027-01-01T10:21:41.570Z"
     },
     {
       "id": "hib-broye-f2839155105a",
@@ -1570,7 +1570,7 @@
       "validThrough": "2027-01-30T21:59:50.831Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:46:52.178Z"
+      "crawlerMissAt": "2027-01-01T10:21:41.570Z"
     },
     {
       "id": "hib-broye-7d7a1f957cfb",
@@ -1656,7 +1656,7 @@
       "validThrough": "2027-01-30T21:59:50.831Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:46:52.178Z"
+      "crawlerMissAt": "2027-01-01T10:21:41.570Z"
     },
     {
       "id": "hib-broye-8d0f317cd4f0",
@@ -1749,7 +1749,7 @@
       "validThrough": "2027-01-30T21:59:50.831Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:46:52.178Z"
+      "crawlerMissAt": "2027-01-01T10:21:41.570Z"
     },
     {
       "id": "hib-broye-0ba521d72938",
@@ -1870,7 +1870,7 @@
       "validThrough": "2027-01-30T21:59:50.830Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:46:52.178Z"
+      "crawlerMissAt": "2027-01-01T10:21:41.570Z"
     },
     {
       "id": "hib-broye-5aae6d722e40",
@@ -1992,7 +1992,7 @@
       "validThrough": "2027-01-30T21:59:50.830Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:46:52.178Z"
+      "crawlerMissAt": "2027-01-01T10:21:41.570Z"
     },
     {
       "id": "hib-broye-1be49932b903",
@@ -2122,7 +2122,7 @@
       "validThrough": "2027-01-30T21:59:50.829Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:46:52.178Z"
+      "crawlerMissAt": "2027-01-01T10:21:41.570Z"
     },
     {
       "id": "hib-broye-31010e4bcc60",
@@ -2248,7 +2248,7 @@
       "validThrough": "2027-01-30T21:59:50.829Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:46:52.178Z"
+      "crawlerMissAt": "2027-01-01T10:21:41.570Z"
     },
     {
       "id": "hib-broye-18e1c2514f75",
@@ -2335,7 +2335,7 @@
       "validThrough": "2027-01-30T21:59:50.828Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:46:52.178Z"
+      "crawlerMissAt": "2027-01-01T10:21:41.570Z"
     },
     {
       "id": "hib-broye-58e399556269",
@@ -2455,7 +2455,7 @@
       "validThrough": "2027-01-30T21:59:50.828Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:46:52.178Z"
+      "crawlerMissAt": "2027-01-01T10:21:41.570Z"
     },
     {
       "id": "hib-broye-360d96a89a43",
@@ -2555,7 +2555,7 @@
       "validThrough": "2027-01-30T21:59:50.827Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:46:52.178Z"
+      "crawlerMissAt": "2027-01-01T10:21:41.570Z"
     },
     {
       "id": "hib-broye-ad6702fda95f",
@@ -2704,7 +2704,7 @@
       "validThrough": "2027-01-30T21:59:50.827Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:46:52.178Z"
+      "crawlerMissAt": "2027-01-01T10:21:41.570Z"
     },
     {
       "id": "hib-broye-aca7e09505c8",
@@ -2801,7 +2801,7 @@
       "validThrough": "2027-01-30T21:59:50.826Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:46:52.178Z"
+      "crawlerMissAt": "2027-01-01T10:21:41.570Z"
     },
     {
       "id": "hib-broye-fa703cdb6fb4",
@@ -2919,7 +2919,7 @@
       "validThrough": "2027-01-30T21:59:50.826Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:46:52.178Z"
+      "crawlerMissAt": "2027-01-01T10:21:41.570Z"
     },
     {
       "id": "hib-broye-d3318cc70bdc",
@@ -3029,7 +3029,7 @@
       "validThrough": "2027-01-30T21:59:50.826Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:46:52.178Z"
+      "crawlerMissAt": "2027-01-01T10:21:41.570Z"
     },
     {
       "id": "hib-broye-4968e546ae19",
@@ -3129,7 +3129,7 @@
       "validThrough": "2027-01-30T21:59:50.825Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:46:52.178Z"
+      "crawlerMissAt": "2027-01-01T10:21:41.570Z"
     },
     {
       "id": "hib-broye-5cbd9a66c489",
@@ -3221,7 +3221,7 @@
       "validThrough": "2027-01-30T21:59:50.825Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:46:52.178Z"
+      "crawlerMissAt": "2027-01-01T10:21:41.570Z"
     },
     {
       "id": "hib-broye-3c82eed86fd0",
@@ -3308,7 +3308,7 @@
       "validThrough": "2027-01-30T21:59:50.825Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:46:52.178Z"
+      "crawlerMissAt": "2027-01-01T10:21:41.570Z"
     },
     {
       "id": "hib-broye-575fd4fa85fe",
@@ -3401,7 +3401,7 @@
       "validThrough": "2027-01-30T21:59:50.824Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:46:52.178Z"
+      "crawlerMissAt": "2027-01-01T10:21:41.570Z"
     },
     {
       "id": "hib-broye-7560e5b3a31f",
@@ -3497,7 +3497,7 @@
       "validThrough": "2027-01-30T21:59:50.824Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:46:52.178Z"
+      "crawlerMissAt": "2027-01-01T10:21:41.570Z"
     },
     {
       "id": "hib-broye-7115ed20c773",
@@ -3583,7 +3583,7 @@
       "validThrough": "2027-01-30T21:59:50.824Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:46:52.178Z"
+      "crawlerMissAt": "2027-01-01T10:21:41.570Z"
     },
     {
       "id": "hib-broye-c5ee89a7eef1",
@@ -3670,7 +3670,7 @@
       "validThrough": "2027-01-30T21:59:50.823Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:46:52.178Z"
+      "crawlerMissAt": "2027-01-01T10:21:41.570Z"
     },
     {
       "id": "hib-broye-bbb484b078c9",
@@ -3756,7 +3756,7 @@
       "validThrough": "2027-01-30T21:59:50.823Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:46:52.178Z"
+      "crawlerMissAt": "2027-01-01T10:21:41.570Z"
     },
     {
       "id": "hib-broye-3d7d7f126957",
@@ -3849,7 +3849,7 @@
       "validThrough": "2027-01-30T21:59:50.823Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:46:52.178Z"
+      "crawlerMissAt": "2027-01-01T10:21:41.570Z"
     },
     {
       "id": "hib-broye-df67da55753d",
@@ -3959,7 +3959,7 @@
       "validThrough": "2027-01-30T21:59:50.822Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:46:52.178Z"
+      "crawlerMissAt": "2027-01-01T10:21:41.570Z"
     },
     {
       "id": "hib-broye-fa5ce0864616",
@@ -4044,7 +4044,7 @@
       "validThrough": "2027-01-30T21:59:50.822Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:46:52.178Z"
+      "crawlerMissAt": "2027-01-01T10:21:41.570Z"
     },
     {
       "id": "hib-broye-21a640d65650",
@@ -4129,7 +4129,7 @@
       "validThrough": "2027-01-30T21:59:50.821Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:46:52.178Z"
+      "crawlerMissAt": "2027-01-01T10:21:41.570Z"
     },
     {
       "id": "hib-broye-59a574c6c09d",
@@ -4215,7 +4215,7 @@
       "validThrough": "2027-01-30T21:59:50.821Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:46:52.178Z"
+      "crawlerMissAt": "2027-01-01T10:21:41.570Z"
     },
     {
       "id": "hib-broye-e858b249a7de",
@@ -4302,7 +4302,7 @@
       "validThrough": "2027-01-30T21:59:50.820Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:46:52.178Z"
+      "crawlerMissAt": "2027-01-01T10:21:41.570Z"
     },
     {
       "id": "hib-broye-d8a55be0dc87",
@@ -4399,7 +4399,7 @@
       "validThrough": "2027-01-30T21:59:50.819Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:46:52.178Z"
+      "crawlerMissAt": "2027-01-01T10:21:41.570Z"
     },
     {
       "id": "hib-broye-79d4a0c00864",
@@ -4481,7 +4481,7 @@
       "validThrough": "2027-01-30T21:59:50.819Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:46:52.178Z"
+      "crawlerMissAt": "2027-01-01T10:21:41.570Z"
     },
     {
       "id": "hib-broye-08906ba0715e",
@@ -4573,7 +4573,7 @@
       "validThrough": "2027-02-19T21:59:50.816Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:46:52.178Z"
+      "crawlerMissAt": "2027-01-01T10:21:41.570Z"
     },
     {
       "id": "hib-broye-e22f15b2e2de",
@@ -4659,7 +4659,7 @@
       "validThrough": "2027-02-17T21:59:50.816Z",
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:46:52.178Z"
+      "crawlerMissAt": "2027-01-01T10:21:41.570Z"
     },
     {
       "id": "hib-broye-0c5e397a619e",
