@@ -29,7 +29,7 @@ const OPTS = {
     'acme-corp',
     'axa-svizzera',
     'bkw',
-    'coop-genossenschaft',
+    'coop',
   ]),
 };
 
@@ -165,10 +165,11 @@ describe('buildJobPostingSchema — complete input', () => {
   });
 
   it.each([
-    { company: 'AXA Svizzera', companyKey: 'axa-svizzera', domain: 'www.axa.ch' },
-    { company: 'BKW', companyKey: 'bkw', domain: 'www.bkw.ch' },
-    { company: 'Coop Genossenschaft', companyKey: 'coop-ticino', domain: 'www.coop.ch' },
-  ])('keeps a corpus employer identity stable for $company', ({ company, companyKey, domain }) => {
+    { company: 'AXA Svizzera', companyKey: 'axa-svizzera', domain: 'www.axa.ch', profile: 'axa-svizzera' },
+    { company: 'BKW', companyKey: 'bkw', domain: 'www.bkw.ch', profile: 'bkw' },
+    // Two names of one employer (owner decision 2027-01-01): the identity is the profile page they share.
+    { company: 'Coop Genossenschaft', companyKey: 'coop-ticino', domain: 'www.coop.ch', profile: 'coop' },
+  ])('keeps a corpus employer identity stable for $company', ({ company, companyKey, domain, profile }) => {
     const organizations = (['it', 'en', 'de', 'fr'] as const).map((locale) => buildJobPostingSchema({
       title: 'Specialista',
       description: `Posizione aperta presso ${company} con attività operative, collaborazione e responsabilità definite dal team aziendale.`,
@@ -186,9 +187,7 @@ describe('buildJobPostingSchema — complete input', () => {
 
     expect(new Set(organizations.map((organization) => organization['@id']))).toHaveLength(1);
     expect(new Set(organizations.map((organization) => organization.url))).toHaveLength(1);
-    expect(organizations[0]['@id']).toBe(
-      `https://frontaliereticino.ch/aziende/${company.toLowerCase().replace(/[^a-z0-9]+/g, '-')}/#organization`,
-    );
+    expect(organizations[0]['@id']).toBe(`https://frontaliereticino.ch/aziende/${profile}/#organization`);
     expect(organizations[0].url).toBe(organizations[0]['@id'].replace(/#organization$/, ''));
     expect(organizations.every((organization) => organization.sameAs === `https://${domain}`)).toBe(true);
   });
