@@ -459,7 +459,7 @@
       "slugByLocale": {
         "it": "rayon-direttore-d-orchestra-coop-genossenschaft-winterthur",
         "en": "rayon-conductor-to-go-coop-genossenschaft-winterthur",
-        "de": "rayonleiter-in-to-go-coop-city-winterthur-wxo5qk",
+        "de": "rayonleiter-in-to-go-coop-genossenschaft-winterthur",
         "fr": "rayon-chef-d-orchestre-a-partir-coop-genossenschaft-winterthur"
       },
       "requirementsByLocale": {
@@ -485,6 +485,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-04-01T22:49:33.642Z",
       "validThroughSource": "last-observed-window",
+      "salaryMin": 101500,
+      "salaryMax": 152000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -506,23 +508,22 @@
           "rayonleiter-in-to-go-coop-city-winterthur-wxo5qk",
           "rayon-direttore-d-orchestra-coop-genossenschaft-winterthur"
         ],
-        "de": [
-          "rayonleiter-in-to-go-coop-city-winterthur",
-          "rayon-direttore-d-orchestra-coop-genossenschaft-winterthur"
-        ],
         "fr": [
           "rayonleiter-in-to-go-coop-city-winterthur",
           "rayonleiter-in-to-go-coop-city-winterthur-wxo5qk",
           "rayon-direttore-d-orchestra-coop-genossenschaft-winterthur"
+        ],
+        "de": [
+          "rayonleiter-in-to-go-coop-city-winterthur",
+          "rayon-direttore-d-orchestra-coop-genossenschaft-winterthur",
+          "rayonleiter-in-to-go-coop-city-winterthur-wxo5qk"
         ]
       },
       "previousSlugs": [
         "rayonleiter-in-to-go-coop-city-winterthur",
         "rayonleiter-in-to-go-coop-city-winterthur-wxo5qk",
         "rayon-direttore-d-orchestra-coop-genossenschaft-winterthur"
-      ],
-      "salaryMin": 101500,
-      "salaryMax": 152000
+      ]
     },
     {
       "id": "company-pi6knv",

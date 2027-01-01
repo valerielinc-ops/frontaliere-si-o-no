@@ -1015,9 +1015,9 @@
       "id": "ksow-b931b3f18fc4",
       "slug": "posto-di-formazione-per-soccorritore-trice-diplomato-a-sss-2028-a-100-kantonsspital-obwalden-sarnen",
       "slugByLocale": {
+        "de": "ausbildungsplatz-dipl-rettungssanitater-in-hf-2028-a-100-kantonsspital-obwalden-sarnen",
         "it": "posto-di-formazione-per-soccorritore-trice-diplomato-a-sss-2028-a-100-kantonsspital-obwalden-sarnen",
         "en": "training-position-certified-paramedic-hf-2028-a-100-kantonsspital-obwalden-sarnen",
-        "de": "ausbildungsplatz-dipl-rettungssanitater-in-hf-2028-a-100-ksow-sarnen",
         "fr": "place-de-formation-d-ambulancier-ambulanciere-diplome-e-es-2028-a-100-kantonsspital-obwalden-sarnen"
       },
       "company": "Kantonsspital Obwalden",
@@ -1061,11 +1061,6 @@
       "applyUrl": "https://link.ostendis.com/publication/ausbildungsplatz-dipl-rettungssanitaeter-in-hf/icjwr01tlz30so2a0kz3p0k4t4lto6mnqu3h6ps4fqwk3r2nc70lrqosw8ffz735",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": false,
-      "previousSlugs": [
-        "ausbildungsplatz-dipl-rettungssanitater-in-hf-2028-a-100-kantonsspital-obwalden-sarnen",
-        "ausbildungsplatz-dipl-rettungssanitater-in-hf-2028-a-100-ksow-sarnen"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "ausbildungsplatz-dipl-rettungssanitater-in-hf-2028-a-100-ksow-sarnen",
@@ -1075,15 +1070,18 @@
           "ausbildungsplatz-dipl-rettungssanitater-in-hf-2028-a-100-ksow-sarnen",
           "ausbildungsplatz-dipl-rettungssanitater-in-hf-2028-a-100-kantonsspital-obwalden-sarnen"
         ],
-        "de": [
-          "ausbildungsplatz-dipl-rettungssanitater-in-hf-2028-a-100-kantonsspital-obwalden-sarnen"
-        ],
         "fr": [
           "ausbildungsplatz-dipl-rettungssanitater-in-hf-2028-a-100-ksow-sarnen",
           "ausbildungsplatz-dipl-rettungssanitater-in-hf-2028-a-100-kantonsspital-obwalden-sarnen"
+        ],
+        "de": [
+          "ausbildungsplatz-dipl-rettungssanitater-in-hf-2028-a-100-ksow-sarnen"
         ]
       },
-      "firstSeenAt": "2027-01-01T11:03:31.410Z",
+      "previousSlugs": [
+        "ausbildungsplatz-dipl-rettungssanitater-in-hf-2028-a-100-kantonsspital-obwalden-sarnen",
+        "ausbildungsplatz-dipl-rettungssanitater-in-hf-2028-a-100-ksow-sarnen"
+      ],
       "salaryMin": 89000,
       "salaryMax": 153500,
       "salarySource": "estimated",
@@ -1100,7 +1098,9 @@
       "streetAddress": "Sarnen",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-04-01T23:10:14.153Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2027-01-01T11:03:31.410Z",
+      "needsRetranslation": false
     }
   ]
 }
