@@ -1524,6 +1524,7 @@ const enCore: Record<string, string> = {
  'jobBoard.assisted.review.postal.packetSizeUnavailable': "We cannot verify the size of one of the application files. Ask for assistance before confirming the postal submission.",
  'jobBoard.assisted.review.postal.packetDownloadError': "We could not create the single PDF. Check that the files are readable and try again; contact support if the problem continues.",
  'jobBoard.assisted.review.postal.packetMissing': "Complete these required requests before continuing: {documents}.",
+ 'jobBoard.assisted.review.postal.packetSeparate': "These files do not fit into the single PDF. Open the originals, print them and add them to the envelope: {files}. The index in the PDF lists every file to print separately.",
  'jobBoard.assisted.review.postal.postal_packet_too_many_pages': "The packet exceeds the maximum page count. Reduce the scans and try again.",
  'jobBoard.assisted.review.postal.recipient': "Recipient",
  'jobBoard.assisted.review.postal.deadline': "Deadline",

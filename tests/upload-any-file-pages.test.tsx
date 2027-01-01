@@ -127,10 +127,10 @@ describe('every place a file is given', () => {
   });
 
   it('sends the file through the shared module, never with a limit of its own', () => {
-    for (const { name } of inputs.filter((input) => !input.name.endsWith('AssistedApplicationReview.tsx'))) {
+    for (const { name } of inputs) {
       const { text } = sources.find((source) => source.name === name)!;
       expect(text, name).toMatch(/@\/services\/(?:uploadedFile|assistedApplicationAdminService|assistedApplicationReviewService)'/);
-      expect(text, name).not.toMatch(/\b5 \* 1024 \* 1024\b/);
+      expect(text, name).not.toMatch(/\b(?:5|10) \* 1024 \* 1024\b/);
     }
   });
 

@@ -1527,6 +1527,7 @@ const deCore: Record<string, string> = {
  'jobBoard.assisted.review.postal.packetSizeUnavailable': "Die Grösse einer Bewerbungsdatei kann nicht überprüft werden. Bitte vor der postalischen Bestätigung um Hilfe.",
  'jobBoard.assisted.review.postal.packetDownloadError': "Das PDF konnte nicht erstellt werden. Prüfe, ob die Dateien lesbar sind, und versuche es erneut. Wenn das Problem bleibt, wende dich an den Support.",
  'jobBoard.assisted.review.postal.packetMissing': "Erledige zuerst diese erforderlichen Anfragen: {documents}.",
+ 'jobBoard.assisted.review.postal.packetSeparate': "Diese Dateien passen nicht in das Gesamt-PDF. Öffne die Originale, drucke sie aus und lege sie in den Umschlag: {files}. Das Verzeichnis im PDF nennt alle Dateien, die du separat ausdrucken musst.",
  'jobBoard.assisted.review.postal.postal_packet_too_many_pages': "Das Dossier überschreitet die maximale Seitenzahl. Verkleinere die Scans und versuche es erneut.",
  'jobBoard.assisted.review.postal.recipient': "Empfänger",
  'jobBoard.assisted.review.postal.deadline': "Frist",
