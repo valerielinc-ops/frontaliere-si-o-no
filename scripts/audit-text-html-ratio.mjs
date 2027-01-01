@@ -119,7 +119,18 @@ export function classifyFeature(relPath) {
   return 'spa-other';
 }
 
+// Il limite è unilaterale al 95%. Stimiamo la popolazione dal tasso di campionamento.
+function wilsonLowerRate(offenders, scanned, sampleRate) {
+  const rate = offenders / scanned;
+  const population = scanned / sampleRate;
+  const correctedZSquared = 1.6448536269514722 ** 2 * (population - scanned) / (population - 1);
+  const adjustment = correctedZSquared / scanned;
+  const margin = Math.sqrt(adjustment * (rate * (1 - rate) + adjustment / 4));
+  return 100 * (rate + adjustment / 2 - margin) / (1 + adjustment);
+}
+
 export function createAuditor(opts = {}) {
+  const sampleRate = opts.sampleRate ?? SAMPLE_RATE;
   const threshold = opts.threshold ?? 10; // percent — hard fail floor (Semrush gate)
   // Soft warn band (threshold, warnThreshold]. Pages here pass today but are
   // within 2 pp of the floor; one cron content refresh can push them under.
@@ -300,8 +311,13 @@ export function createAuditor(opts = {}) {
             // curOff is extrapolated to full-corpus scale before the floor
             // compares it to baseOff (always unsampled) — see
             // scripts/lib/mixAdjustedRateGate.mjs's module header.
-            if (curRate > rateCap && extrapolateSampledCount(curOff, SAMPLE_RATE) > baseOff + tol.minAbsDelta) {
-              regressedFeatures.push({ feature: f, count: curOff, countFull: extrapolateSampledCount(curOff, SAMPLE_RATE), max: baseOff, rate: Number(curRate.toFixed(3)), maxRate: Number(rateCap.toFixed(3)), scanned: scannedByFeature[f] });
+            const scanned = scannedByFeature[f];
+            const lowerRate = sampleRate < 1 ? wilsonLowerRate(curOff, scanned, sampleRate) : curRate;
+            if (curRate > rateCap && lowerRate <= rateCap) {
+              console.error(`  ${f}: superamento non conclusivo nel campione: decide la scansione completa (${curOff}/${scanned}, tasso ${curRate.toFixed(3)}%, limite inferiore Wilson ${lowerRate.toFixed(3)}%, tetto ${rateCap.toFixed(3)}%)`);
+            }
+            if (lowerRate > rateCap && extrapolateSampledCount(curOff, sampleRate) > baseOff + tol.minAbsDelta) {
+              regressedFeatures.push({ feature: f, count: curOff, countFull: extrapolateSampledCount(curOff, sampleRate), max: baseOff, rate: Number(curRate.toFixed(3)), maxRate: Number(rateCap.toFixed(3)), scanned: scannedByFeature[f] });
             }
           }
           const baseTotalRate = Number(baseline.totalRatePct ?? 0);
@@ -318,7 +334,7 @@ export function createAuditor(opts = {}) {
           } = evaluateMixAdjustedTotalRegression({
             scannedByFeature, baseByFeature, tol,
             actualOffenders: offenders.length, actualScanned: scannedCount,
-            sampleRate: SAMPLE_RATE,
+            sampleRate,
           });
           baselineDelta = {
             before: baseTotalOff, after: offenders.length,
@@ -396,7 +412,7 @@ export function createAuditor(opts = {}) {
         : '';
       const humanSummary = passed
         ? `${offenders.length} offender(s) within baseline (threshold ${threshold} %), ${nearFloor.total} page(s) in near-floor band (${threshold}-${warnThreshold} %), ${ejpDrift.total} EJP-marked index,follow shell(s) tracked for drift`
-        : `${offenders.length} offender(s) ≤ ${threshold} %${missingFeatureNote} — regressed features: ${regressedFeatures.map((r) => formatRegressedFeature(r, SAMPLE_RATE)).join(', ') || (totalCapInfo ? `total rate cap exceeded (actual ${totalCapInfo.actual}% > mix-adjusted expected ${totalCapInfo.expected}% + tolerance = ${totalCapInfo.cap}%)` : 'total rate cap exceeded')}`;
+        : `${offenders.length} offender(s) ≤ ${threshold} %${missingFeatureNote} — regressed features: ${regressedFeatures.map((r) => formatRegressedFeature(r, sampleRate)).join(', ') || (totalCapInfo ? `total rate cap exceeded (actual ${totalCapInfo.actual}% > mix-adjusted expected ${totalCapInfo.expected}% + tolerance = ${totalCapInfo.cap}%)` : 'total rate cap exceeded')}`;
 
       return {
         passed,

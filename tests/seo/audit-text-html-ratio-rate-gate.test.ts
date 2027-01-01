@@ -21,7 +21,7 @@
  * fixtures use `cerca-lavoro-ticino/...` (→ feature "job-board") paths and
  * craft HTML with a known visible-text-to-HTML ratio.
  */
-import { describe, expect, it, beforeAll, afterAll } from 'vitest';
+import { describe, expect, it, beforeAll, afterAll, vi } from 'vitest';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -223,4 +223,42 @@ describe('audit-text-html-ratio — rate-mode ratchet (#1085)', () => {
     expect(r.extra.rateByFeature.blog).toBeCloseTo(0, 5);
     expect(r.passed).toBe(true);
   });
+});
+
+
+it.each([
+  [0.25, 2669, 38, true],
+  [0.25, 2669, 80, false],
+  [1, 10834, 150, false],
+])('valuta spa-locale al tasso %s con %s pagine e %s difetti', async (sampleRate, scanned, offenders, passed) => {
+  const dir = mkdtempSync(join(tmpdir(), 'audit-text-ratio-sample-'));
+  const baselinePath = join(dir, 'baseline.json');
+  const log = vi.spyOn(console, 'error');
+  try {
+    writeFileSync(baselinePath, JSON.stringify({
+      mode: 'rate',
+      tolerance: { relPct: 20, absPp: 1, minAbsDelta: 5, maxDeltaPp: 3 },
+      byFeature: {
+        'spa-locale': { scanned: 3731, offenders: 10, ratePct: 0.268 },
+        'job-board': { scanned: 10000, offenders: 0, ratePct: 0 },
+      },
+    }));
+    const auditor = createAuditor({ threshold: 10, baselinePath, sampleRate });
+    for (let i = 0; i < scanned; i++) {
+      auditor.collect(join(process.cwd(), 'dist', 'en', `p${i}`, 'index.html'), i < offenders ? THIN : FAT);
+    }
+    // Una seconda famiglia sana mantiene il tasso aggregato sotto il suo tetto.
+    for (let i = 0; i < 2500; i++) auditor.collect(jobPath('/dist', i), FAT);
+    const report = await auditor.report();
+    expect(report.passed).toBe(passed);
+    expect(report.extra.regressedFeatures?.map(({ feature }) => feature)).toEqual(passed ? [] : ['spa-locale']);
+    if (passed) {
+      expect(log).toHaveBeenCalledWith(expect.stringContaining(
+        'superamento non conclusivo nel campione: decide la scansione completa (38/2669',
+      ));
+    }
+  } finally {
+    log.mockRestore();
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

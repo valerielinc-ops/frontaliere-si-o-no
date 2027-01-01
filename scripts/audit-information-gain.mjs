@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { distFileToUrlPath, isExternallyServedPath } from './lib/externally-served-paths.mjs';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 /**
  * audit-information-gain.mjs — issue #5002.
@@ -285,13 +286,14 @@ const KNOWN_LOW_GAIN_COHORTS = new Map([
 ]);
 
 /** @returns {import('./lib/audit-runner.mjs').Auditor} */
-function createAuditor({ dist = DEFAULT_DIST, sampleRate = 1 } = {}) {
+function createAuditor({ dist = DEFAULT_DIST, distDir = dist, sampleRate = 1 } = {}) {
   /** @type {Array<ReturnType<typeof fingerprintPage>>} */
   const fingerprints = [];
 
   return {
     name: 'information-gain',
     collect(file, html) {
+      if (isExternallyServedPath(distFileToUrlPath(file, distDir))) return;
       // Noindex pages are not in the index, so they cannot dilute or inflate
       // what the index contains. Cheap substring test before the regex: the
       // attribute is absent on the large majority of pages.
@@ -306,7 +308,7 @@ function createAuditor({ dist = DEFAULT_DIST, sampleRate = 1 } = {}) {
       // (issue #6558: confirmed live prod scores 8-13% on the same families
       // this regex was hiding bridge pages inside of).
       if (html.includes('noindex') && /<meta[^>]+name=["']?robots["']?[^>]+content=["']?[^"'>]*noindex/i.test(html)) return;
-      const relPath = relative(dist, file);
+      const relPath = relative(distDir, file);
       // Job-board sections (listing hubs + individual job-detail pages, every
       // canton) and profession×city landings are out of scope: they are
       // hydration/JobPosting-JSON-LD or live-jobs-payload pages, not the

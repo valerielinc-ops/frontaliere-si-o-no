@@ -12,6 +12,7 @@ import {
   isIntentionalEventDetailNoindexPage,
   isIntentionalAutoSectorHubNoindexPage,
   isIntentionalCompanyCantonBridgeNoindexPage,
+  isIntentionalEmployerProfileNoindexPage,
   isIntentionalPaginationNoindexPage,
   isArticleRoutePage,
   isIntentionalArticleNoindexPage,
@@ -21,6 +22,7 @@ import {
   validateBestPracticeSeo,
   validateSchemas,
 } from '../../scripts/validate-page-seo-quality.mjs';
+import { EMPLOYER_PROFILE_NOINDEX_MARKER } from '../../build-plugins/shared/employerProfileNoindexMarker.mjs';
 import { minifyHtml } from '../../build-plugins/shared/htmlMinify';
 import { JOB_BOARD_NOINDEX_TARGET_MARKER } from '../../build-plugins/shared/jobBoardNoindexTargetMarker.mjs';
 import { JOB_ORPHAN_NOINDEX_BRIDGE_MARKER } from '../../build-plugins/shared/jobOrphanNoindexBridgeMarker.mjs';
@@ -233,6 +235,12 @@ describe('blocking page checks', () => {
       'cerca-lavoro-ticino/settore/tecnica',
       AUTO_SECTOR_HUB_NOINDEX_TARGET_MARKER,
       isIntentionalAutoSectorHubNoindexPage,
+    ],
+    [
+      'profilo azienda localizzato',
+      '/fr/aziende/esempio/',
+      EMPLOYER_PROFILE_NOINDEX_MARKER,
+      isIntentionalEmployerProfileNoindexPage,
     ],
     [
       'company canton bridge',

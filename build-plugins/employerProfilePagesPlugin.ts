@@ -47,6 +47,7 @@ import fs from 'node:fs';
 import np from 'node:path';
 import type { Plugin } from 'vite';
 import { BASE_URL, MIN_INDEXABLE_WORDS, countHtmlBodyWords } from './constants';
+import { EMPLOYER_PROFILE_NOINDEX_MARKER } from './shared/employerProfileNoindexMarker.mjs';
 import { buildSeoPageHtml } from './shared/seoPageShell';
 import { adSlotHtml, endOfContentMultiplexHtml } from './lib/adSlotHtml';
 import { renderJobCardListHtml, localizedContract, type JobCardJob } from './shared/jobCardHtml';
@@ -1325,6 +1326,7 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
               description: eocCopy?.description ?? employerProfileMetaDescription(liveProfile, locale, hasReportedPay),
               canonicalUrl,
               robots: indexable ? 'index,follow' : 'noindex,follow',
+              extraHeadHtml: indexable ? undefined : EMPLOYER_PROFILE_NOINDEX_MARKER,
               ogType: 'website',
               ogLocale: OG_LOCALE[locale],
               hreflangHtml,
@@ -1468,6 +1470,7 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
             description: `${localeRecord.name} — ${localeRecord.activeJobs} ${OPEN_ROLES_LABEL[locale].toLowerCase()}.`,
             canonicalUrl,
             robots: 'noindex,follow',
+            extraHeadHtml: EMPLOYER_PROFILE_NOINDEX_MARKER,
             ogType: 'website',
             ogLocale: OG_LOCALE[locale],
             hreflangHtml,

@@ -34,16 +34,15 @@ const EXPIRED_ROUTE_AUDIT_YML = readFileSync(resolve(ROOT, '.github/workflows/ba
 const AUDIT_SURFACE_YML = `${DEPLOY_YML}\n${VALIDATION_YML}\n${AUDIT_REPORT_YML}\n${AUDIT_PUBLISHED_YML}\n${AUDIT_FULL_YML}`;
 const DEPLOY_PUBLISH_WORKFLOW = YAML.parse(DEPLOY_PUBLISH_YML) as any;
 const POST_BUILD_MATRIX_WORKFLOW = YAML.parse(POST_BUILD_MATRIX_YML) as any;
-const REPORT_AUDIT_NAMES = new Set<string>([
-  ...String((YAML.parse(AUDIT_PUBLISHED_YML) as any).jobs?.report?.with?.audits ?? '')
-    .split(/[\s,]+/).filter(Boolean),
-  ...String((YAML.parse(AUDIT_PUBLISHED_YML) as any).jobs?.report?.with?.audit_all_audits ?? '')
-    .split(/[\s,]+/).filter(Boolean).map((name) => `audit:${name}`),
-  ...String((YAML.parse(AUDIT_FULL_YML) as any).jobs?.['full-audit']?.with?.audits ?? '')
-    .split(/[\s,]+/).filter(Boolean),
-  ...String((YAML.parse(AUDIT_FULL_YML) as any).jobs?.['full-audit']?.with?.audit_all_audits ?? '')
-    .split(/[\s,]+/).filter(Boolean).map((name) => `audit:${name}`),
-]);
+const auditNames = (names: string) => names.split(/[\s,]+/).filter(Boolean);
+const reportJobs = [
+  YAML.parse(AUDIT_PUBLISHED_YML).jobs.report,
+  YAML.parse(AUDIT_FULL_YML).jobs['full-audit'],
+];
+const REPORT_AUDIT_NAMES = new Set<string>(reportJobs.flatMap((job) => [
+  ...job.strategy.matrix.include.flatMap(({ audits }: { audits: string }) => auditNames(audits)),
+  ...auditNames(job.with.audit_all_audits).map((name) => `audit:${name}`),
+]));
 // Every workflow that uploads dist/audit-reports/** as an artifact — the
 // directory scripts/lib/auditReport.mjs writes to (discover-eligibility.json
 // included). Since #6202 that report is written only 1-in-7 post-deploy
@@ -189,8 +188,6 @@ describe('publisher integrity gate and asynchronous historical audits', () => {
     });
     expect(published.on.workflow_run).toBeUndefined();
     expect(published.jobs.report.uses).toBe('./.github/workflows/audit-dist-from-run.yml');
-    expect(String(published.jobs.report.with.audits)).toContain('validate:page-seo');
-    expect(String(published.jobs.report.with.audits)).toContain('validate:og-images');
     const runtimeWatchdog = publisher.jobs['runtime-watchdog'];
     expect(runtimeWatchdog.needs).toContain('publish');
     const dispatchStep = runtimeWatchdog.steps.find(
@@ -1557,4 +1554,22 @@ describe('deploy-publish.yml — Pages action failure cannot certify publication
     expect(steps.indexOf(terminal)).toBeLessThan(steps.indexOf(receipt));
     expect(steps.some((step) => step.run?.includes('/deployments?environment=github-pages'))).toBe(false);
   });
+});
+
+it('mantiene tutti i controlli in entrambi i replay pubblicati', () => {
+  const expected = [
+    'audit:all', 'audit:hreflang', 'audit:max-bfs-depth', 'audit:orphan-sitemap-pages',
+    'validate:jobs-quality', 'audit:discover-eligibility', 'report:job-title-locale',
+    'report:meta-description', 'validate:page-seo', 'validate:og-images',
+    'audit:canonical-trailing-slash', 'audit:news-sitemap', 'audit:spa-bundle-injection',
+    'gate:dist-quality',
+  ].sort();
+  for (const job of reportJobs) {
+    expect(job.strategy['fail-fast']).toBe(false);
+    expect(job.with.audit_group).toBe('${{ matrix.audit_group }}');
+    expect(job.with.audits).toBe('${{ matrix.audits }}');
+    const groups = job.strategy.matrix.include;
+    expect(groups.map((group: { audit_group: string }) => group.audit_group)).toEqual(['a', 'b']);
+    expect(groups.flatMap(({ audits }: { audits: string }) => auditNames(audits)).sort()).toEqual(expected);
+  }
 });
