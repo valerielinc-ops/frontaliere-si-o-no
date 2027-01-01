@@ -306,3 +306,13 @@ describe('evaluateBfsGate — registered warning shards (#5414, run 31259344953)
     expect(buriedNewShards[0].ratePct).toBe(100);
   });
 });
+
+it.each([[8, false], [20, true]])('valuta %s URL profonde dopo il calcolo sul grafo', (atDepthGtMax, regressed) => {
+  const result = evaluateBfsGate({
+    perSitemap: { example: { total: 100, atDepthGtMax, deepest: 5 } },
+    baseline: { mode: 'rate', perSitemap: { example: { total: 100, atDepthGtMax: 5, ratePct: 5 } } },
+    tol: { relPct: 20, absPp: 1, minAbsDelta: 5, maxDeltaPp: 3 },
+    sampleRate: 0.25,
+  });
+  expect(result.regressions).toHaveLength(regressed ? 1 : 0);
+});

@@ -25,7 +25,7 @@ import { writeAuditReport, relBaseline } from './lib/auditReport.mjs';
 import { flatString } from './lib/flat-string.mjs';
 import { walkHtmlFiles, ROOT, DEFAULT_DIST } from './lib/audit-runner.mjs';
 import { classifyFeature, inferLocale } from './audit-title-length.mjs';
-import { evaluateMixAdjustedTotalRegression, extrapolateSampledCount, formatRegressedFeature } from './lib/mixAdjustedRateGate.mjs';
+import { evaluateMixAdjustedTotalRegression, evaluateSampledRate, extrapolateSampledCount, formatRegressedFeature } from './lib/mixAdjustedRateGate.mjs';
 import { stripReferenceCodes } from './lib/job-title-identity.mjs';
 
 // See audit-text-html-ratio.mjs's identical constant for the rationale.
@@ -74,6 +74,7 @@ function normalizeText(raw) {
 }
 
 export function createAuditor(opts = {}) {
+  const sampleRate = opts.sampleRate ?? SAMPLE_RATE;
   const limit = opts.limit ?? 30;
   const featureFilter = opts.featureFilter ?? null;
   const includeNoindex = !!opts.includeNoindex;
@@ -182,8 +183,9 @@ export function createAuditor(opts = {}) {
             const rateCap = baseRate + Math.min(baseRate * tol.relPct / 100, tol.maxDeltaPp) + tol.absPp;
             // curOff extrapolated to full-corpus scale — see
             // scripts/lib/mixAdjustedRateGate.mjs's module header.
-            if (curRate > rateCap && extrapolateSampledCount(curOff, SAMPLE_RATE) > baseOff + tol.minAbsDelta) {
-              regressedFeatures.push({ feature: f, feat: f, count: curOff, countFull: extrapolateSampledCount(curOff, SAMPLE_RATE), max: baseOff, cap: baseOff, rate: Number(curRate.toFixed(3)), maxRate: Number(rateCap.toFixed(3)), scanned: scannedByFeature[f] });
+            const { exceeds } = evaluateSampledRate({ offenders: curOff, scanned: scannedByFeature[f], sampleRate, rateCap, label: f });
+            if (exceeds && extrapolateSampledCount(curOff, sampleRate) > baseOff + tol.minAbsDelta) {
+              regressedFeatures.push({ feature: f, feat: f, count: curOff, countFull: extrapolateSampledCount(curOff, sampleRate), max: baseOff, cap: baseOff, rate: Number(curRate.toFixed(3)), maxRate: Number(rateCap.toFixed(3)), scanned: scannedByFeature[f] });
             }
           }
           const baseTotalRate = Number(baseline.totalRatePct ?? 0);
@@ -193,7 +195,7 @@ export function createAuditor(opts = {}) {
           } = evaluateMixAdjustedTotalRegression({
             scannedByFeature, baseByFeature, tol,
             actualOffenders: offenders.length, actualScanned: scanned,
-            sampleRate: SAMPLE_RATE,
+            sampleRate,
           });
           baselineDelta = {
             before: baseTotalOff, after: offenders.length,
@@ -235,7 +237,7 @@ export function createAuditor(opts = {}) {
         : '';
       const humanSummary = passed
         ? `${offenders.length} offender(s) within baseline`
-        : `${offenders.length} offender(s)${missingFeatureNote}${regressedFeatures.length > 0 ? ` — regressed features: ${regressedFeatures.map((r) => formatRegressedFeature(r, SAMPLE_RATE)).join(', ')}` : (totalCapInfo ? ` — total rate cap exceeded (actual ${totalCapInfo.actual}% > mix-adjusted expected ${totalCapInfo.expected}% + tolerance = ${totalCapInfo.cap}%)` : '')}`;
+        : `${offenders.length} offender(s)${missingFeatureNote}${regressedFeatures.length > 0 ? ` — regressed features: ${regressedFeatures.map((r) => formatRegressedFeature(r, sampleRate)).join(', ')}` : (totalCapInfo ? ` — total rate cap exceeded (actual ${totalCapInfo.actual}% > mix-adjusted expected ${totalCapInfo.expected}% + tolerance = ${totalCapInfo.cap}%)` : '')}`;
 
       return {
         passed,

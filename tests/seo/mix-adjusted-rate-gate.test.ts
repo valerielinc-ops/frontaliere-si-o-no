@@ -11,6 +11,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   computeMixAdjustedTotalCap,
+  evaluateSampledRate,
   evaluateMixAdjustedTotalRegression,
   extrapolateSampledCount,
   isPlausibleSamplingMiss,
@@ -276,4 +277,14 @@ describe('evaluateMixAdjustedTotalRegression — sampled actualOffenders extrapo
     });
     expect(r.regression).toBe(true);
   });
+});
+
+it.each([
+  [38, 2669, 0.25, false, true],
+  [80, 2669, 0.25, true, false],
+  [150, 10834, 1, true, false],
+])('decide con %s difetti su %s pagine al tasso %s', (offenders, scanned, sampleRate, exceeds, inconclusive) => {
+  const result = evaluateSampledRate({ offenders, scanned, sampleRate, rateCap: 1.322, label: 'spa-locale' });
+  expect(result).toMatchObject({ exceeds, inconclusive });
+  if (sampleRate === 1) expect(result.lowerRate).toBe(offenders / scanned * 100);
 });

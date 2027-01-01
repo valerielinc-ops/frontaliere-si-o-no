@@ -77,15 +77,20 @@ describe('audit-dist-multi runRatio() — rate-mode ratchet (#3596)', () => {
     rmSync(dir, { recursive: true, force: true });
   });
 
-  function run(scanned: number, offenders: number) {
+  function run(scanned: number, offenders: number, sampleRate = 1) {
     const audit = new RatioAudit();
     for (let i = 0; i < scanned; i++) {
       const html = i < offenders ? THIN : FAT;
       const bytes = Buffer.byteLength(html, 'utf8');
       audit.ingest(jobPath(i), html, bytes, jobPath(i));
     }
-    return runRatio(audit, baselinePath);
+    return runRatio(audit, baselinePath, sampleRate);
   }
+
+  it('distingue un campione inconcludente da una regressione', async () => {
+    expect((await run(100, 8, 0.25)).passed).toBe(true);
+    expect((await run(100, 20, 0.25)).passed).toBe(false);
+  });
 
   it('reproduces the pre-fix bug: rate-mode baseline must NOT be read as baseTotal=0', async () => {
     // Before the fix, `Number(baseline.total ?? 0)` was 0 for this
@@ -156,14 +161,19 @@ describe('audit-dist-multi runTitle() — rate-mode ratchet (#3596)', () => {
     rmSync(dir, { recursive: true, force: true });
   });
 
-  function run(scanned: number, offenders: number) {
+  function run(scanned: number, offenders: number, sampleRate = 1) {
     const audit = new TitleAudit();
     for (let i = 0; i < scanned; i++) {
       const html = i < offenders ? LONG_TITLE : SHORT_TITLE;
       audit.ingest(jobPath(i), html, jobPath(i));
     }
-    return runTitle(audit, baselinePath);
+    return runTitle(audit, baselinePath, sampleRate);
   }
+
+  it('distingue un campione inconcludente da una regressione', async () => {
+    expect((await run(100, 8, 0.25)).passed).toBe(true);
+    expect((await run(100, 20, 0.25)).passed).toBe(false);
+  });
 
   it('reproduces the pre-fix bug: a genuine per-feature regression must still FAIL', async () => {
     // Before the fix, `cap = baseline.byFeature[feat] ?? 0` was an object
@@ -237,14 +247,19 @@ describe('audit-dist-multi runH1() — rate-mode ratchet (#3596)', () => {
     rmSync(dir, { recursive: true, force: true });
   });
 
-  function run(scanned: number, offenders: number) {
+  function run(scanned: number, offenders: number, sampleRate = 1) {
     const audit = new H1Audit();
     for (let i = 0; i < scanned; i++) {
       const html = i < offenders ? DUP_TITLE_H1 : DISTINCT_TITLE_H1;
       audit.ingest(jobPath(i), html, jobPath(i));
     }
-    return runH1(audit, baselinePath);
+    return runH1(audit, baselinePath, sampleRate);
   }
+
+  it('distingue un campione inconcludente da una regressione', async () => {
+    expect((await run(100, 8, 0.25)).passed).toBe(true);
+    expect((await run(100, 20, 0.25)).passed).toBe(false);
+  });
 
   it('reproduces the pre-fix bug: rate-mode baseline must NOT be read as byFeature[feat]=NaN', async () => {
     // Pre-fix, `count > (baseline.byFeature[feat] ?? 0)` compared against an

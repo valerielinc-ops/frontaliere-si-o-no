@@ -47,7 +47,7 @@ import { isHistoricalMissingTarget, isNoindexPage } from './audit-hreflang.mjs';
 import { classifyFeature as classifyFeatureRatioOriginal } from './audit-text-html-ratio.mjs';
 import { classifyFeature as classifyFeatureTitleOriginal } from './audit-title-length.mjs';
 import { findImgIssues } from './audit-img-attributes.mjs';
-import { evaluateMixAdjustedTotalRegression, extrapolateSampledCount, formatRegressedFeature } from './lib/mixAdjustedRateGate.mjs';
+import { evaluateMixAdjustedTotalRegression, evaluateSampledRate, extrapolateSampledCount, formatRegressedFeature } from './lib/mixAdjustedRateGate.mjs';
 import {
   isNonEmptyString,
   toStructuredDataJobPostingError,
@@ -1153,7 +1153,7 @@ class DupAudit {
 
 // ───── reporters (preserve original output formats) ──────────────────────────
 
-export async function runRatio(audit, baselinePath = RATIO_BASELINE_PATH) {
+export async function runRatio(audit, baselinePath = RATIO_BASELINE_PATH, sampleRate = SAMPLE_RATE) {
   const offenders = audit.report.filter(r => r.ratio <= RATIO_THRESHOLD).sort((a, b) => a.ratio - b.ratio);
 
   console.log(`\n──── audit:text-html-ratio ────`);
@@ -1224,14 +1224,15 @@ export async function runRatio(audit, baselinePath = RATIO_BASELINE_PATH) {
       const baseRate = base ? Number(base.ratePct ?? 0) : 0;
       const baseOff = base ? Number(base.offenders ?? 0) : 0;
       const rateCap = baseRate + Math.min((baseRate * tol.relPct) / 100, tol.maxDeltaPp) + tol.absPp;
-      if (curRate > rateCap && extrapolateSampledCount(curOff, SAMPLE_RATE) > baseOff + tol.minAbsDelta) {
+      const { exceeds } = evaluateSampledRate({ offenders: curOff, scanned: scannedByFeature[f], sampleRate, rateCap, label: f });
+      if (exceeds && extrapolateSampledCount(curOff, sampleRate) > baseOff + tol.minAbsDelta) {
         featureRegressions.push({ feature: f, count: curOff, max: baseOff, rate: Number(curRate.toFixed(3)), maxRate: Number(rateCap.toFixed(3)) });
       }
     }
     const { expectedOffenders, regression } = evaluateMixAdjustedTotalRegression({
       scannedByFeature, baseByFeature, tol,
       actualOffenders: offenders.length, actualScanned: audit.report.length,
-      sampleRate: SAMPLE_RATE,
+      sampleRate,
     });
     baseTotal = Math.round(expectedOffenders);
     totalRegression = regression;
@@ -1264,7 +1265,7 @@ export async function runRatio(audit, baselinePath = RATIO_BASELINE_PATH) {
       console.error(`  Total offenders: ${offenders.length} (baseline allows ${baseTotal})`);
     }
     for (const f of featureRegressions) {
-      console.error(`  ${formatRegressedFeature(f, SAMPLE_RATE)}`);
+      console.error(`  ${formatRegressedFeature(f, sampleRate)}`);
     }
     console.error('');
     console.error('How to fix');
@@ -1304,7 +1305,7 @@ export async function runRatio(audit, baselinePath = RATIO_BASELINE_PATH) {
   return { passed: true };
 }
 
-export async function runTitle(audit, baselinePath = TITLE_BASELINE_PATH) {
+export async function runTitle(audit, baselinePath = TITLE_BASELINE_PATH, sampleRate = SAMPLE_RATE) {
   const offenders = audit.offenders.slice().sort((a, b) => b.length - a.length);
   /** @type {Record<string, number>} */
   const byFeatureCount = {};
@@ -1366,20 +1367,21 @@ export async function runTitle(audit, baselinePath = TITLE_BASELINE_PATH) {
       const baseRate = base ? Number(base.ratePct ?? 0) : 0;
       const baseOff = base ? Number(base.offenders ?? 0) : 0;
       const rateCap = baseRate + Math.min((baseRate * tol.relPct) / 100, tol.maxDeltaPp) + tol.absPp;
-      if (curRate > rateCap && extrapolateSampledCount(curOff, SAMPLE_RATE) > baseOff + tol.minAbsDelta) {
-        regressedFeatures.push({ feature: f, count: curOff, countFull: extrapolateSampledCount(curOff, SAMPLE_RATE), max: baseOff, rate: curRate, maxRate: rateCap });
+      const { exceeds } = evaluateSampledRate({ offenders: curOff, scanned: audit.scannedByFeature[f], sampleRate, rateCap, label: f });
+      if (exceeds && extrapolateSampledCount(curOff, sampleRate) > baseOff + tol.minAbsDelta) {
+        regressedFeatures.push({ feature: f, count: curOff, countFull: extrapolateSampledCount(curOff, sampleRate), max: baseOff, rate: curRate, maxRate: rateCap });
       }
     }
     const { regression: totalRegression } = evaluateMixAdjustedTotalRegression({
       scannedByFeature: audit.scannedByFeature, baseByFeature, tol,
       actualOffenders: offenders.length, actualScanned: audit.scanned,
-      sampleRate: SAMPLE_RATE,
+      sampleRate,
     });
     if (totalRegression) {
       console.error(`\nREGRESSION: total offenders ${offenders.length} exceeds mix-adjusted expected rate`);
     }
     for (const f of regressedFeatures) {
-      console.error(`REGRESSION: ${formatRegressedFeature({ ...f, rate: Number(f.rate.toFixed(3)), maxRate: Number(f.maxRate.toFixed(3)) }, SAMPLE_RATE)}`);
+      console.error(`REGRESSION: ${formatRegressedFeature({ ...f, rate: Number(f.rate.toFixed(3)), maxRate: Number(f.maxRate.toFixed(3)) }, sampleRate)}`);
     }
     regression = totalRegression || regressedFeatures.length > 0;
   } else {
@@ -1407,7 +1409,7 @@ export async function runTitle(audit, baselinePath = TITLE_BASELINE_PATH) {
   return { passed: true };
 }
 
-export async function runH1(audit, baselinePath = H1_BASELINE_PATH) {
+export async function runH1(audit, baselinePath = H1_BASELINE_PATH, sampleRate = SAMPLE_RATE) {
   const offenders = audit.offenders;
   /** @type {Record<string, number>} */
   const byFeatureCount = {};
@@ -1467,20 +1469,21 @@ export async function runH1(audit, baselinePath = H1_BASELINE_PATH) {
       const baseRate = base ? Number(base.ratePct ?? 0) : 0;
       const baseOff = base ? Number(base.offenders ?? 0) : 0;
       const rateCap = baseRate + Math.min((baseRate * tol.relPct) / 100, tol.maxDeltaPp) + tol.absPp;
-      if (curRate > rateCap && extrapolateSampledCount(curOff, SAMPLE_RATE) > baseOff + tol.minAbsDelta) {
-        regressedFeatures.push({ feature: f, count: curOff, countFull: extrapolateSampledCount(curOff, SAMPLE_RATE), max: baseOff, rate: curRate, maxRate: rateCap });
+      const { exceeds } = evaluateSampledRate({ offenders: curOff, scanned: audit.scannedByFeature[f], sampleRate, rateCap, label: f });
+      if (exceeds && extrapolateSampledCount(curOff, sampleRate) > baseOff + tol.minAbsDelta) {
+        regressedFeatures.push({ feature: f, count: curOff, countFull: extrapolateSampledCount(curOff, sampleRate), max: baseOff, rate: curRate, maxRate: rateCap });
       }
     }
     const { regression: totalRegression } = evaluateMixAdjustedTotalRegression({
       scannedByFeature: audit.scannedByFeature, baseByFeature, tol,
       actualOffenders: offenders.length, actualScanned: audit.scanned,
-      sampleRate: SAMPLE_RATE,
+      sampleRate,
     });
     if (totalRegression) {
       console.error(`\nREGRESSION: total offenders ${offenders.length} exceeds mix-adjusted expected rate`);
     }
     for (const f of regressedFeatures) {
-      console.error(`REGRESSION: ${formatRegressedFeature({ ...f, rate: Number(f.rate.toFixed(3)), maxRate: Number(f.maxRate.toFixed(3)) }, SAMPLE_RATE)}`);
+      console.error(`REGRESSION: ${formatRegressedFeature({ ...f, rate: Number(f.rate.toFixed(3)), maxRate: Number(f.maxRate.toFixed(3)) }, sampleRate)}`);
     }
     regression = totalRegression || regressedFeatures.length > 0;
   } else {

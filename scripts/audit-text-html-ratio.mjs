@@ -31,7 +31,7 @@ import { BLOG_SECTION_RX } from './lib/articleSections.mjs';
 import { insertBounded } from './lib/boundedTopN.mjs';
 import { classifyEmployerLandingFeature } from './lib/employerLandingSections.mjs';
 import { classifyProfessionLandingFeature } from './lib/professionLandingsSections.mjs';
-import { evaluateMixAdjustedTotalRegression, extrapolateSampledCount, formatRegressedFeature } from './lib/mixAdjustedRateGate.mjs';
+import { evaluateMixAdjustedTotalRegression, evaluateSampledRate, extrapolateSampledCount, formatRegressedFeature } from './lib/mixAdjustedRateGate.mjs';
 
 // Same process as audit-all.mjs (which sets this from AUDIT_SAMPLE_RATE
 // before calling runAudits()) when running as a registered auditor there;
@@ -117,16 +117,6 @@ export function classifyFeature(relPath) {
   if (HEALTH_FACILITIES_SECTION_RX.test(p)) return 'health-facilities';
   if (/^\/(en|de|fr)\//.test(p)) return 'spa-locale';
   return 'spa-other';
-}
-
-// Il limite è unilaterale al 95%. Stimiamo la popolazione dal tasso di campionamento.
-function wilsonLowerRate(offenders, scanned, sampleRate) {
-  const rate = offenders / scanned;
-  const population = scanned / sampleRate;
-  const correctedZSquared = 1.6448536269514722 ** 2 * (population - scanned) / (population - 1);
-  const adjustment = correctedZSquared / scanned;
-  const margin = Math.sqrt(adjustment * (rate * (1 - rate) + adjustment / 4));
-  return 100 * (rate + adjustment / 2 - margin) / (1 + adjustment);
 }
 
 export function createAuditor(opts = {}) {
@@ -311,12 +301,8 @@ export function createAuditor(opts = {}) {
             // curOff is extrapolated to full-corpus scale before the floor
             // compares it to baseOff (always unsampled) — see
             // scripts/lib/mixAdjustedRateGate.mjs's module header.
-            const scanned = scannedByFeature[f];
-            const lowerRate = sampleRate < 1 ? wilsonLowerRate(curOff, scanned, sampleRate) : curRate;
-            if (curRate > rateCap && lowerRate <= rateCap) {
-              console.error(`  ${f}: superamento non conclusivo nel campione: decide la scansione completa (${curOff}/${scanned}, tasso ${curRate.toFixed(3)}%, limite inferiore Wilson ${lowerRate.toFixed(3)}%, tetto ${rateCap.toFixed(3)}%)`);
-            }
-            if (lowerRate > rateCap && extrapolateSampledCount(curOff, sampleRate) > baseOff + tol.minAbsDelta) {
+            const { exceeds } = evaluateSampledRate({ offenders: curOff, scanned: scannedByFeature[f], sampleRate, rateCap, label: f });
+            if (exceeds && extrapolateSampledCount(curOff, sampleRate) > baseOff + tol.minAbsDelta) {
               regressedFeatures.push({ feature: f, count: curOff, countFull: extrapolateSampledCount(curOff, sampleRate), max: baseOff, rate: Number(curRate.toFixed(3)), maxRate: Number(rateCap.toFixed(3)), scanned: scannedByFeature[f] });
             }
           }
