@@ -2,6 +2,7 @@ import { mkdirSync, readdirSync, renameSync, rmSync, writeFileSync } from 'node:
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { serializeEventsDataset } from './event-data-json.mjs';
+import { withoutSportsDays } from './sports-days.mjs';
 
 /** Repository paths of the index (or the old single file) and of its parts. */
 export const EVENTS_DATASET_FILE = 'data/events.json';
@@ -202,7 +203,7 @@ export function createPublicEventsDataset(dataset, todayIso = new Date().toISOSt
   }
   const from = offsetIsoDay(todayIso, -EVENTS_PUBLIC_PAST_DAYS);
   const through = offsetIsoDay(todayIso, EVENTS_PUBLIC_FUTURE_DAYS);
-  const events = dataset.events.filter((event) => {
+  const events = withoutSportsDays(dataset.events).filter((event) => {
     const { startDate, endDate } = eventDates(event);
     return endDate >= from && startDate <= through;
   });

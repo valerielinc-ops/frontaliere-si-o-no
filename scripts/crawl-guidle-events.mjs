@@ -224,7 +224,7 @@ function throwIfGuidleBlocked(status) {
   throw error;
 }
 
-function isGuidleBlockedError(error) {
+export function isGuidleBlockedError(error) {
   return error?.name === 'GuidleBlockedResponseError';
 }
 
@@ -795,7 +795,7 @@ export function mapGuidleEvent(code, localeResults) {
  * Walk the sitemap index + shards, keeping one locale and lastmod for each
  * event code. A partial or missing sitemap is never a publishable snapshot.
  */
-async function collectEventUrls(limit) {
+export async function collectEventUrls(limit) {
   const indexXml = await fetchText(SITEMAP_INDEX_URL);
   if (!indexXml) return { entries: [], shardsOk: 0, shardsFailed: 0, sitemapComplete: false };
   const shardUrls = parseSitemapIndexXml(indexXml);
@@ -836,7 +836,7 @@ async function collectEventUrls(limit) {
  * (htmlOk=true, data=null — a structural-drift signal, NOT evidence the
  * event is gone; must never feed into `goneIds`).
  */
-async function fetchLocaleData(pathSuffix, locale) {
+export async function fetchLocaleData(pathSuffix, locale) {
   const url = `${SITE_ORIGIN}/${locale}${pathSuffix}`;
   const { status, text: html } = await fetchTextWithStatus(url);
   await sleep(DETAIL_DELAY_MS);

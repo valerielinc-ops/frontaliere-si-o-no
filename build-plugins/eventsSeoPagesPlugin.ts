@@ -159,6 +159,7 @@ import {
   type EventFactEvent,
   type EventFactIndex,
 } from './shared/eventFacts';
+import { eventFixturesSummary, renderEventFixtures, type EventFixture } from './shared/eventFixtures';
 import { buildSwissStopIndex, eventArrival, renderEventArrival, type SwissStopIndex } from './shared/eventArrival';
 
 type Locale = 'it' | 'en' | 'de' | 'fr';
@@ -257,6 +258,9 @@ interface SiteEvent {
   imageCredit?: string;
   /** Source-stated status other than scheduled. */
   eventStatus?: 'cancelled' | 'postponed';
+  /** Sports day (scripts/lib/guidle-sport.mjs): one event with the matches of a sport in a hall. */
+  sport?: string;
+  fixtures?: EventFixture[];
   /** Eventfrog snapshot records are live-only and never enter the archive. */
   ephemeral?: boolean;
 }
@@ -2363,7 +2367,7 @@ const OVERFLOW_ROWS_PER_PAGE = 300;
  * to exactly its factual-only shape.
  */
 function cardExcerpt(event: SiteEvent, locale: Locale): string {
-  const raw = localizedDescription(event, locale);
+  const raw = localizedDescription(event, locale) || eventFixturesSummary(event, locale);
   if (!raw) return '';
   // Cached rewrites may still contain line breaks; collapse before measuring so
   // the cap counts real characters, not layout whitespace.
@@ -2928,13 +2932,18 @@ function markupEligibilityCutoff(dateStamp: string): string {
  * cards move current events ahead of stale rows, the overflow tail must move
  * those same rows too or a stale event can disappear from both surfaces.
  * Events without a usable start date remain in the second partition instead
- * of being dropped when at least one current event exists.
+ * of being dropped when at least one current event exists. Sports days come
+ * after the other current events: on a Saturday they alone would fill the cards.
  */
 function eventsWithMarkupPriority(events: SiteEvent[], dateStamp: string): SiteEvent[] {
   const cutoffIso = markupEligibilityCutoff(dateStamp);
   const eligible = events.filter((event) => event.startDate >= cutoffIso);
   if (eligible.length === 0) return events;
-  return [...eligible, ...events.filter((event) => !(event.startDate >= cutoffIso))];
+  return [
+    ...eligible.filter((event) => !event.fixtures),
+    ...eligible.filter((event) => event.fixtures),
+    ...events.filter((event) => !(event.startDate >= cutoffIso)),
+  ];
 }
 
 function visibleEventsWithMarkupPriority(events: SiteEvent[], dateStamp: string, cap: number): SiteEvent[] {
@@ -5013,6 +5022,7 @@ export function renderEventDetailPage(params: {
   // Non-allowlisted sources use the existing site-owned category placeholder.
   const heroImage = renderEventHero(event, locale, title, visibleCategory, when, displayComune, copy.generatedImageLabel);
   const inlineAdMarker = '<!-- EVENT_INLINE_AD -->';
+  const fixturesSummary = eventFixturesSummary(event, locale);
   const eventSchema = eventDetailLd(event, locale, canonicalUrl, dateStamp);
   const statedDates = eventMarkupDates(event, dateStamp);
   const upcomingDates = statedDates.length > 1
@@ -5059,6 +5069,8 @@ export function renderEventDetailPage(params: {
       ${priceLine(event, dc)}
       ${addressLine(event, dc)}
     </dl>
+
+    ${renderEventFixtures(event, locale, (url) => eventReferralUrl(url, event))}
 
     ${renderLocationCard(event, displayComune, dc, map, canton === 'TI' ? undefined : place)}
 
@@ -5153,7 +5165,9 @@ export function renderEventDetailPage(params: {
     includeTwitterCard: true,
     locale,
     title: dc.metaTitle(title, routeLabel, dateToken, metaTitleDisambiguator),
-    description: eventFactIndex
+    description: fixturesSummary
+      ? truncateHeadline(`${when}, ${place || displayComune}. ${fixturesSummary}`, 160)
+      : eventFactIndex
       ? buildEventFactMetaDescription({
         locale,
         title,
