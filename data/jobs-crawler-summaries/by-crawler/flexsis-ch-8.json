@@ -1,0 +1,98 @@
+{
+  "key": "flexsis-ch-8",
+  "label": "Flexsis SA",
+  "generatedAt": "2027-01-01T23:13:40.966Z",
+  "total": 1,
+  "discovered": 1,
+  "parsed": 1,
+  "lastFetchOutcome": null,
+  "fetchReceipt": {
+    "specKey": "flexsis-ch-8",
+    "seedUrls": [
+      "https://www.flexsis.ch/emploi/846887912-gestionnaire-dordonnancement-h-f-fr/"
+    ],
+    "phase": "listing",
+    "pages": 1,
+    "httpStatuses": [
+      {
+        "status": 200,
+        "url": "https://www.flexsis.ch/emploi/846887912-gestionnaire-dordonnancement-h-f-fr/"
+      }
+    ],
+    "listingTerminalStatus": 200,
+    "listingCompletion": "complete",
+    "proxiedBy": [],
+    "fetchOutcome": null,
+    "fetchDetail": null
+  },
+  "sourceBodyFailureCount": 0,
+  "sourceBodyFailures": [],
+  "written": 1,
+  "detailCandidates": 1,
+  "detailGone": 0,
+  "detailRejected": 0,
+  "resurrectedJobs": 0,
+  "resurrectedWindowDays": 7,
+  "authoritativeEmptySnapshot": false,
+  "newCount": 1,
+  "updatedCount": 0,
+  "removedCount": 0,
+  "unchangedCount": 0,
+  "durationMs": 4099,
+  "avgDurationMs": 4099,
+  "durationHistory": [
+    4099
+  ],
+  "newJobs": [
+    {
+      "id": "flexsis-ch-8-fd58fb7f60b7",
+      "slug": "gestionnaire-d-ordonnancement-flexsis-sa-geneve",
+      "company": "Flexsis SA",
+      "companyKey": "flexsis-ch-8",
+      "companyDomain": "flexsis.ch",
+      "title": "Gestionnaire d'ordonnancement",
+      "location": "Genève",
+      "canton": "GE",
+      "url": "https://www.flexsis.ch/emploi/846887912-gestionnaire-dordonnancement-h-f-fr",
+      "source": "Flexsis SA Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2027-01-01T23:13:37.043Z",
+      "addressLocality": "Genève",
+      "addressRegion": "GE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1201",
+      "streetAddress": "Genève",
+      "category": "Altro",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-23T12:56:56+02:00",
+      "postedDate": "2026-12-23T12:56:56+02:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.flexsis.ch/emploi/846887912-gestionnaire-dordonnancement-h-f-fr",
+      "needsRetranslation": true,
+      "salaryMin": 61000,
+      "salaryMax": 91000,
+      "salarySource": "estimated",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-23T23:13:37.043Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2027-01-01T23:13:37.043Z",
+      "_qualityScore": 88,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 16,
+        "completeness": 25
+      }
+    }
+  ],
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "9e63e8cd6e8d12673a4acef020eb7768ec3e5628"
+}

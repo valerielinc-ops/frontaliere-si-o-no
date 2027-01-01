@@ -1,7 +1,7 @@
 {
   "crawlerKey": "protectas",
-  "assembledAt": "2026-12-31T22:53:46.064Z",
-  "runId": "179875087229979181",
+  "assembledAt": "2027-01-01T23:13:11.106Z",
+  "runId": "179883726829980621",
   "jobs": [
     {
       "id": "protectas-9be7020d6b3f",
@@ -34,7 +34,7 @@
       "url": "https://www.protectas.com/it-ch/carriere/offerte-di-lavoro/744000168508769/",
       "source": "Protectas SA Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-31T22:53:34.311Z",
+      "crawledAt": "2027-01-01T23:12:58.177Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -117,7 +117,7 @@
       "postalCode": "6900",
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T22:53:34.311Z",
+      "validThrough": "2027-03-23T23:12:58.177Z",
       "validThroughSource": "last-observed-window"
     }
   ]

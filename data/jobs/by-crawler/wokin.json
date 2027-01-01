@@ -1,7 +1,7 @@
 {
   "crawlerKey": "wokin",
-  "assembledAt": "2026-12-31T22:53:35.333Z",
-  "runId": "179875087229979181",
+  "assembledAt": "2027-01-01T23:13:08.961Z",
+  "runId": "179883726829980621",
   "jobs": [
     {
       "id": "wokin-service-frauenfeld",
@@ -41,7 +41,7 @@
       "applyUrl": "https://wokin.ch/stellen/",
       "source": "WOKIN Dedicated Parser (official Stellen and employer context)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:53:23.187Z",
+      "crawledAt": "2027-01-01T23:12:56.282Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
@@ -98,7 +98,7 @@
         "checkedAt": "2026-11-09T15:43:22.005Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-30T22:53:23.187Z",
+      "validThrough": "2027-01-31T23:12:56.282Z",
       "validThroughSource": "last-observed-window"
     }
   ]
