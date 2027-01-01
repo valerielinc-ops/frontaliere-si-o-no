@@ -701,9 +701,11 @@ export function extractIndexedEventPrice(content) {
     || /(?:^|[.!?\n,])\s*(?:(?:prices?|preis|prix|prezzo)\s*:\s*)?(?:free\s+(?:admission|entry|entrance)|(?:admission|entry|entrance)(?:\s*:\s*|\s+(?:is\s+)?)free|(?:eintritt|entrée|ingresso|entrata)\s*:?[ \t]*(?:frei|liber[oa]|libre|gratuit[oea]?|kostenlos|gratis))\s*[.!]?\s*$/iu.test(content);
   if (freeTariff) return withEventPriceSource({ amount: 0, currency: 'CHF', isFree: true }, SOURCE.key, 'index-content');
 
-  // Index content can concatenate adjacent HTML blocks ("buffetPrice:").
-  // Require a field boundary or that exact concatenation, not "parking price".
-  const tariffs = [...content.matchAll(/(?:^\s*|[.!?\n•"“]\s*|(?<=\bbuffet)(?=Price\s*:))(?:(?:prices?|preis|prix|prezzo)\s*:|(?:single\s+admission\s+price|admission|entry|entrance|eintritt|entrée|ingresso)\s*:?)\s*((?:CHF|EUR|€)\s*\d+(?:[.,]\d{1,2})?(?:[.,][-–—]{1,2})?(?!\d|[.,'’]\d)|\d+(?:[.,]\d{1,2})?(?:[.,][-–—]{1,2})?\s*(?:(?:CHF|EUR)\b|€))/giu)];
+  // Index content can concatenate adjacent HTML blocks: the prose of the event
+  // ends in "… side dish buffet" and its "Price:" field follows without a space.
+  // Require a field boundary or that exact concatenation, not "parking price"; a
+  // bare "buffetPrice:" has no prose before it and may be the tariff of the buffet.
+  const tariffs = [...content.matchAll(/(?:^\s*|[.!?\n•"“]\s*|(?<=\p{L}\s+buffet)(?=Price\s*:))(?:(?:prices?|preis|prix|prezzo)\s*:|(?:single\s+admission\s+price|admission|entry|entrance|eintritt|entrée|ingresso)\s*:?)\s*((?:CHF|EUR|€)\s*\d+(?:[.,]\d{1,2})?(?:[.,][-–—]{1,2})?(?!\d|[.,'’]\d)|\d+(?:[.,]\d{1,2})?(?:[.,][-–—]{1,2})?\s*(?:(?:CHF|EUR)\b|€))/giu)];
   if (tariffs.length !== 1) return undefined;
   const tariff = tariffs[0];
   const qualifier = content.slice(tariff.index + tariff[0].length)

@@ -339,6 +339,9 @@ describe('extractIndexedEventPrice', () => {
   });
 
   it.each([
+    'buffetPrice: CHF 40',
+    'Una festa in piazza. buffetPrice: CHF 40',
+    'Una festa in piazza con buffet. Buffet price: CHF 40',
     'Il parcheggio è gratuito.',
     'Parking, free',
     'Drinks, gratis',
