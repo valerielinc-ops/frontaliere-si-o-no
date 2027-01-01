@@ -608,83 +608,6 @@ function sameProvenRouteOwner(left, right, isAmbiguousIdentity) {
     && (identity.startsWith('id:') || !isAmbiguousIdentity(identity)));
 }
 
-function legacyArchiveSignature(record) {
-  const normalize = (value) => typeof value === 'string'
-    ? value.normalize('NFKC').trim().replace(/\s+/gu, ' ').toLowerCase()
-    : '';
-  const posting = [record.companyKey, record.title, record.location].map(normalize);
-  if (posting.some((value) => !value)) return null;
-  const claims = jobDetailOwnershipRouteClaimsFor(record, { expired: true });
-  if (claims.length === 0 || claims.some((claim) => !claim.resolved || !claim.path)) return null;
-  const paths = [...new Set(claims.map((claim) => claim.path))].sort();
-  return JSON.stringify([...posting, paths]);
-}
-
-function mergeLegacyArchiveRows(candidates, existing, source) {
-  const groups = new Map();
-  const stableIds = (record) => [...routeOwnerIdentities(record)].filter((id) => id.startsWith('id:'));
-  for (const record of candidates) {
-    const signature = legacyArchiveSignature(record);
-    if (!signature) continue;
-    const group = groups.get(signature) || [];
-    group.push(record);
-    groups.set(signature, group);
-  }
-
-  const removed = new Set();
-  const mergedByWinner = new Map();
-  const winnersBySignature = new Map();
-  const conflictingPaths = new Set();
-  for (const [signature, group] of groups) {
-    const identified = group.map(stableIds).filter((ids) => ids.length > 0);
-    if (identified.length > 1 && !identified[0].some((id) => identified.every((ids) => ids.includes(id)))) {
-      for (const claim of jobDetailOwnershipRouteClaimsFor(group[0], { expired: true })) {
-        conflictingPaths.add(claim.routeKey);
-      }
-      continue;
-    }
-    if (group.length !== 2) continue;
-    const [first, second] = group;
-    const [winner, legacy] = stableIds(first).length > 0 ? [first, second] : [second, first];
-    const ids = stableIds(winner);
-    if (ids.length !== 1 || stableIds(legacy).length > 0) continue;
-
-    const merged = { ...winner };
-    mergeSourceIdentityHistory(merged, legacy);
-    let refused = false;
-    // La firma coincide già: usa l’ID provato anche nel trasferimento delle rotte esplicite.
-    mergeExpiredRouteEvidence(merged, { ...legacy, id: ids[0].slice('id:'.length) }, source, {
-      onLegacyRouteCapRefusal: () => { refused = true; },
-      onUnresolvedRouteOwnershipRefusal: () => { refused = true; },
-    });
-    if (refused || legacyArchiveSignature(merged) !== signature) continue;
-    const firstSeenAt = [winner.firstSeenAt, legacy.firstSeenAt]
-      .filter((date) => Number.isFinite(Date.parse(date)))
-      .sort((a, b) => Date.parse(a) - Date.parse(b))[0];
-    if (firstSeenAt) merged.firstSeenAt = firstSeenAt;
-    if (compareExpiredAt(merged.expiredAt, legacy.expiredAt) < 0) merged.expiredAt = legacy.expiredAt;
-    removed.add(legacy);
-    mergedByWinner.set(winner, merged);
-    winnersBySignature.set(signature, merged);
-  }
-
-  const equivalents = new Map();
-  if (removed.size > 0) {
-    for (const record of existing) {
-      if (stableIds(record).length > 0) continue;
-      const winner = winnersBySignature.get(legacyArchiveSignature(record));
-      if (winner) equivalents.set(record, winner);
-    }
-  }
-  return {
-    records: candidates.filter((record) => !removed.has(record))
-      .map((record) => mergedByWinner.get(record) ?? record),
-    equivalents,
-    conflictingPaths,
-    mergedCount: removed.size,
-  };
-}
-
 function routeOwnersByKey(records) {
   const owners = new Map();
   const identitiesByRecord = new Map();
@@ -837,6 +760,40 @@ function addRouteOwnershipConflictKeys(ownersByKey, isAmbiguousIdentity, conflic
     if (conflicts.has(routeKey)) continue;
     conflicts.add(routeKey);
   }
+}
+
+/**
+ * Who claims each of `routeKeys`, one signature per record. An `unresolved:`
+ * key names a locale and slug whose canton is unknown for some claimant, so it
+ * collects every holder of that locale and slug.
+ */
+function routeClaimants(ownersByKey, routeKeys) {
+  const claimants = new Map([...routeKeys].map((routeKey) => [routeKey, new Set()]));
+  const unresolvedKeyOf = ({ locale, slug }) => `unresolved:${JSON.stringify([locale, slug])}`;
+  for (const [routeKey, holders] of ownersByKey) {
+    for (const holder of holders) {
+      const signature = JSON.stringify([
+        holder.source,
+        holder.canton || '',
+        holder.identities.size > 0
+          ? [...holder.identities].sort()
+          : [holder.record?.slug || '', holder.record?.title || ''],
+      ]);
+      for (const key of new Set([routeKey, unresolvedKeyOf(holder)])) claimants.get(key)?.add(signature);
+    }
+  }
+  return claimants;
+}
+
+function conflictsAlreadyOnDisk(routeKeys, { before, after }) {
+  if (routeKeys.size === 0) return new Set();
+  const claimantsBefore = routeClaimants(before, routeKeys);
+  const claimantsAfter = after.map((ownersByKey) => routeClaimants(ownersByKey, routeKeys));
+  return new Set([...routeKeys].filter((routeKey) => {
+    const known = claimantsBefore.get(routeKey);
+    return known.size > 1
+      && claimantsAfter.every((claimants) => [...claimants.get(routeKey)].every((claimant) => known.has(claimant)));
+  }));
 }
 
 function routeOwnerChanges(beforeByKey, afterByKey, isAmbiguousIdentity) {
@@ -1081,9 +1038,20 @@ export function processSlice(sliceFile, {
   for (const { json } of historicalExpiredByRoute.values()) {
     listingIdentities.addArchiveRow(JSON.parse(json));
   }
+  // What the archive serves before this run: none of it may disappear below.
   const routesServedBefore = new Set(routeOwnersByKey(
     existing.map((record) => ({ record, source: 'expired' })),
   ).keys());
+  // History keeps the rows an earlier run merged away. One that names no source
+  // posting and holds only routes the archive already serves adds no URL, and
+  // the route collapse never merges it into a record that does name one: adding
+  // it back only gives those routes a second owner. Since the final gate stopped
+  // committing the assembled slices, nothing repaired that on main (2026-11-28:
+  // every duplicate route the checkpoints added to soh-solothurner-spitaeler,
+  // tschuggen and buergenstock-hotels came from such a row).
+  const addsOnlyServedRoutes = (entry) => archiveRecordSourceIdentities(entry).size === 0
+    && [...routeOwnersByKey([{ record: entry, source: 'expired' }]).keys()]
+      .every((route) => routesServedBefore.has(route));
   const indexArchive = () => createSameIdentityArchiveIndex([...bySlug.values()], {
     activeJobs: currentJobs,
     isAmbiguousIdentity: listingIdentities.isAmbiguous,
@@ -1116,6 +1084,7 @@ export function processSlice(sliceFile, {
       }
     }
     if (!previous) {
+      if (addsOnlyServedRoutes(entry)) return false;
       bySlug.set(slotKey, entry);
       identityIndex.add(entry);
       return true;
@@ -1204,24 +1173,8 @@ export function processSlice(sliceFile, {
   // The slot index preserves separate emitted paths for equal locale slugs.
   // Collapse exact-path components independently so an unrelated canton
   // distinction cannot disable safe same-route dedup elsewhere in the slice.
-  const legacyMerge = mergeLegacyArchiveRows(
-    [...bySlug.values()],
-    existing,
-    `backfill-expired-from-history/${sliceFile}`,
-  );
-  const archiveCandidates = legacyMerge.records
+  const archiveCandidates = [...bySlug.values()]
     .sort((a, b) => compareExpiredAt(b.expiredAt, a.expiredAt));
-  // Le rotte iniziali restano quelle effettive, con l'identità provata per la scheda senza ID.
-  if (legacyMerge.equivalents.size > 0) {
-    for (const holders of routeOwnersBefore.values()) {
-      for (const holder of holders) {
-        const winner = legacyMerge.equivalents.get(holder.record);
-        if (!winner || holder.source !== 'expired') continue;
-        holder.record = winner;
-        holder.identities = routeOwnerIdentities(winner);
-      }
-    }
-  }
   const routesBefore = includeRouteSnapshots
     ? routeSnapshot(routeOwnersBefore, listingIdentities.isAmbiguous)
     : null;
@@ -1248,11 +1201,29 @@ export function processSlice(sliceFile, {
     routeChanges[field] = new Set(candidateRouteChanges[field]);
     for (const routeKey of persistedRouteChanges[field]) routeChanges[field].add(routeKey);
   }
-  const ownershipConflictKeys = legacyMerge.conflictingPaths;
+  const ownershipConflictKeys = new Set();
   addRouteOwnershipConflictKeys(routeOwnersAfter, listingIdentities.isAmbiguous, ownershipConflictKeys);
   addRouteOwnershipConflictKeys(persistedRouteOwners, listingIdentities.isAmbiguous, ownershipConflictKeys);
   const lostDuringCollapse = new Set([...servedAfter].filter((routeKey) => !persistedRouteOwners.has(routeKey)));
-  const duplicateArchiveRoutes = duplicateExpiredRouteKeys(archived);
+  const duplicateArchiveRoutes = new Set(duplicateExpiredRouteKeys(archived));
+  // Two postings already share these routes on disk. Refusing the slice keeps
+  // the conflict and also drops every job it could recover: on 2027-01-01
+  // a-group, with five such routes, stopped the whole batch. A conflict that
+  // is new, or that gains a claimant, is still refused.
+  const preexistingConflictKeys = conflictsAlreadyOnDisk(
+    new Set([...ownershipConflictKeys, ...duplicateArchiveRoutes]),
+    { before: routeOwnersBefore, after: [routeOwnersAfter, persistedRouteOwners] },
+  );
+  for (const routeKey of preexistingConflictKeys) {
+    ownershipConflictKeys.delete(routeKey);
+    duplicateArchiveRoutes.delete(routeKey);
+  }
+  if (preexistingConflictKeys.size > 0) {
+    console.warn(
+      `::warning::backfill-expired-from-history/${sliceFile}: ${preexistingConflictKeys.size} route(s) already `
+      + `claimed by more than one posting, left as they are: ${[...preexistingConflictKeys].slice(0, 5).join(', ')}`,
+    );
+  }
   const droppedRoutes = new Set([...routesServedBefore].filter((routeKey) => !servedAfter.has(routeKey)));
   const refusedRouteKeys = new Set();
   for (const routeKeys of [
@@ -1282,7 +1253,7 @@ export function processSlice(sliceFile, {
       + `lost=${routeChanges.lost.size} ownerChanged=${routeChanges.ownerChanged.size} `
       + `cantonLost=${routeChanges.cantonLost.size} `
       + `unresolved=${routeChanges.unresolved.size} `
-      + `collapseLost=${lostDuringCollapse.size} duplicateArchive=${duplicateArchiveRoutes.length} `
+      + `collapseLost=${lostDuringCollapse.size} duplicateArchive=${duplicateArchiveRoutes.size} `
       + `ambiguous=${ownershipConflictKeys.size} historyComplete=${historyComplete} `
       + `routes=${[...refusedRouteKeys].slice(0, 10).join(', ')}`,
     );
@@ -1305,6 +1276,7 @@ export function processSlice(sliceFile, {
       cantonLost: routeChanges.cantonLost.size,
       unresolvedRoutes: routeChanges.unresolved.size,
       ambiguousRoutes: ownershipConflictKeys.size,
+      preexistingAmbiguousRoutes: preexistingConflictKeys.size,
       refusedRoutes: refusedRouteKeys.size,
       ...(includeRouteSnapshots ? { routesBefore, routesAfter } : {}),
     };
@@ -1312,7 +1284,6 @@ export function processSlice(sliceFile, {
 
   if (
     added === 0
-    && legacyMerge.mergedCount === 0
     && recoveredFromHistory === 0
     && repaired === 0
     && metadata.enrichedEntries === 0
@@ -1337,6 +1308,7 @@ export function processSlice(sliceFile, {
       cantonLost: routeChanges.cantonLost.size,
       unresolvedRoutes: routeChanges.unresolved.size,
       ambiguousRoutes: ownershipConflictKeys.size,
+      preexistingAmbiguousRoutes: preexistingConflictKeys.size,
       refusedRoutes: 0,
       ...(includeRouteSnapshots ? { routesBefore, routesAfter } : {}),
     };
@@ -1371,6 +1343,7 @@ export function processSlice(sliceFile, {
     cantonLost: routeChanges.cantonLost.size,
     unresolvedRoutes: routeChanges.unresolved.size,
     ambiguousRoutes: ownershipConflictKeys.size,
+    preexistingAmbiguousRoutes: preexistingConflictKeys.size,
     refusedRoutes: 0,
     ...(includeRouteSnapshots ? { routesBefore, routesAfter } : {}),
   };

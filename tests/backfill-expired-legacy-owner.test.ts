@@ -5,73 +5,76 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { processSlice } from '../scripts/backfill-expired-from-history.mjs';
 
-describe('Identità delle schede scadute', () => {
-  it.each([
-    { name: 'senza ID e stessa sede', legacyId: undefined, location: 'Chiasso', merged: true },
-    { name: 'senza ID presente solo nella storia', legacyId: undefined, location: 'Chiasso', merged: true, historical: true },
-    { name: 'con ID diverso', legacyId: 'acme-old', location: 'Chiasso', merged: false },
-    { name: 'senza ID e sede diversa', legacyId: undefined, location: 'Mendrisio', merged: false },
-    { name: 'senza ID e rotte diverse', legacyId: undefined, location: 'Chiasso', merged: false, differentRoutes: true },
-  ])('verifica la deduplicazione dell’archivio: $name', ({ legacyId, location, merged, historical, differentRoutes }) => {
-    const root = mkdtempSync(path.join(tmpdir(), 'backfill-legacy-owner-'));
-    const activePath = path.join(root, 'data/jobs/by-crawler/acme.json');
-    const expiredPath = path.join(root, 'data/jobs/expired/by-crawler/acme.json');
-    const git = (args: string[]) => execFileSync('git', args, {
-      cwd: root,
-      env: {
-        ...process.env,
-        GIT_AUTHOR_NAME: 'test', GIT_AUTHOR_EMAIL: 'test@example.invalid',
-        GIT_COMMITTER_NAME: 'test', GIT_COMMITTER_EMAIL: 'test@example.invalid',
-      },
-    });
-    const now = Date.now();
-    const daysAgo = (days: number) => new Date(now - days * 86_400_000).toISOString();
-    try {
-      mkdirSync(path.dirname(activePath), { recursive: true });
-      mkdirSync(path.dirname(expiredPath), { recursive: true });
-      git(['init', '-q', '-b', 'main']);
-      const slug = 'gestore-immobiliare-chiasso';
-      const identified = {
-        id: 'acme-9', slug, title: 'Posting 9', companyKey: 'acme',
-        location: 'Chiasso', canton: 'TI', firstSeenAt: daysAgo(35), expiredAt: daysAgo(30),
-        slugByLocale: { it: slug, en: 'property-manager-chiasso', de: 'immobilienverwalter-chiasso', fr: 'gestionnaire-immobilier-chiasso' },
-      };
-      const legacy = {
-        ...identified,
-        id: legacyId,
-        sourceIdentity: undefined,
-        title: '  POSTING   9 ',
-        location,
-        previousSlugs: differentRoutes ? ['gestore-immobiliare'] : undefined,
-        firstSeenAt: daysAgo(60),
-        expiredAt: daysAgo(50),
-      };
-      writeFileSync(activePath, '[]');
-      writeFileSync(expiredPath, JSON.stringify([identified, legacy]));
-      git(['add', '-A']);
-      git(['commit', '-qm', 'archivio iniziale']);
-      if (historical) {
-        writeFileSync(expiredPath, JSON.stringify([identified]));
-        git(['commit', '-qam', 'archivio corrente']);
-      }
-      const before = readFileSync(expiredPath, 'utf8');
+const daysAgo = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
 
-      const result = processSlice('acme.json', { rootDir: root, includeRouteSnapshots: true });
+/** Runs the backfill of one slice whose history is `history` and whose archive on disk is `archive`. */
+function backfill(history: object[], archive: object[]) {
+  const root = mkdtempSync(path.join(tmpdir(), 'backfill-known-conflict-'));
+  const activePath = path.join(root, 'data/jobs/by-crawler/acme.json');
+  const expiredPath = path.join(root, 'data/jobs/expired/by-crawler/acme.json');
+  const git = (args: string[]) => execFileSync('git', args, {
+    cwd: root,
+    env: {
+      ...process.env,
+      GIT_AUTHOR_NAME: 'test', GIT_AUTHOR_EMAIL: 'test@example.invalid',
+      GIT_COMMITTER_NAME: 'test', GIT_COMMITTER_EMAIL: 'test@example.invalid',
+    },
+  });
+  try {
+    mkdirSync(path.dirname(activePath), { recursive: true });
+    mkdirSync(path.dirname(expiredPath), { recursive: true });
+    git(['init', '-q', '-b', 'main']);
+    writeFileSync(activePath, JSON.stringify(history));
+    writeFileSync(expiredPath, '[]');
+    git(['add', '-A']);
+    git(['commit', '-qm', 'history']);
+    writeFileSync(activePath, '[]');
+    writeFileSync(expiredPath, JSON.stringify(archive));
+    git(['commit', '-qam', 'current']);
+    const before = readFileSync(expiredPath, 'utf8');
+    const result = processSlice('acme.json', { rootDir: root });
+    const after = readFileSync(expiredPath, 'utf8');
+    return { result, written: after !== before, slugs: JSON.parse(after).map((job: { slug: string }) => job.slug).sort() };
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+}
 
-      expect(result).toMatchObject({ lost: 0, lostJobs: 0 });
-      if (merged) {
-        expect(result).toMatchObject({ ambiguousRoutes: 0, refusedRoutes: 0, ownerChanged: 0 });
-        const archive = JSON.parse(readFileSync(expiredPath, 'utf8'));
-        expect(archive).toHaveLength(1);
-        expect(archive[0]).toMatchObject({ id: 'acme-9', firstSeenAt: daysAgo(60) });
-        expect(result?.routesAfter?.map((route) => route.routeKey))
-          .toEqual(result?.routesBefore?.map((route) => route.routeKey));
-      } else {
-        expect(result?.ambiguousRoutes).toBeGreaterThan(0);
-        expect(readFileSync(expiredPath, 'utf8')).toBe(before);
-      }
-    } finally {
-      rmSync(root, { recursive: true, force: true });
-    }
+describe('expired backfill: routes two postings already share on disk', () => {
+  const shared = 'project-manager-acme-chiasso';
+  const recent = {
+    id: 'acme-9', slug: shared, title: 'Project Manager & Property Manager 100%', companyKey: 'acme',
+    location: 'Chiasso', canton: 'TI', firstSeenAt: daysAgo(90), expiredAt: daysAgo(2),
+    slugByLocale: { it: shared, en: 'project-manager-acme', de: 'projektleiter-acme', fr: 'chef-de-projet-acme' },
+  };
+  // An earlier posting of the same employer: no id, no canton, its own title.
+  const earlier = {
+    slug: 'responsabile-progetto-acme-chiasso', title: 'Project Manager', companyKey: 'acme',
+    location: 'Chiasso', expiredAt: daysAgo(200), previousSlugs: [shared],
+  };
+  const dropped = {
+    id: 'acme-5', slug: 'contabile-acme-chiasso', title: 'Contabile', companyKey: 'acme',
+    location: 'Chiasso', canton: 'TI', firstSeenAt: daysAgo(40),
+  };
+
+  it('recovers the other jobs and leaves both postings as they are', () => {
+    const { result, written, slugs } = backfill([dropped], [recent, earlier]);
+    expect(result).toMatchObject({ refusedRoutes: 0, ambiguousRoutes: 0, lost: 0, ownerChanged: 0, added: 1 });
+    expect(result?.preexistingAmbiguousRoutes).toBeGreaterThan(0);
+    expect(written).toBe(true);
+    expect(slugs).toEqual([dropped.slug, recent.slug, earlier.slug].sort());
+  });
+
+  it('still refuses a conflict that the recovery itself would create', () => {
+    const { result, written } = backfill([dropped, { ...earlier, id: 'acme-1', previousSlugs: [shared] }], [recent]);
+    expect(result?.ambiguousRoutes).toBeGreaterThan(0);
+    expect(result?.refusedRoutes).toBeGreaterThan(0);
+    expect(written).toBe(false);
+  });
+
+  it('still refuses when a known conflict would gain a claimant', () => {
+    const { result, written } = backfill([{ ...dropped, previousSlugs: [shared] }], [recent, earlier]);
+    expect(result?.ambiguousRoutes).toBeGreaterThan(0);
+    expect(written).toBe(false);
   });
 });
