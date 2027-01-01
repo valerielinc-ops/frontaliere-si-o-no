@@ -993,7 +993,6 @@ const enCore: Record<string, string> = {
  'jobBoard.assisted.payLater.limit': 'You already have two applications waiting to be sent with this way of paying. As soon as one goes out or closes, you can choose it again.',
  'jobBoard.assisted.bar.today': 'Today you pay',
  'jobBoard.assisted.bar.later': ', then {amount} once the application is sent',
- 'jobBoard.assisted.card.payTitle': 'Pay by card',
  'jobBoard.assisted.card.registerTitle': 'Save your card',
  'jobBoard.assisted.card.payCta': 'Pay {amount}',
  'jobBoard.assisted.card.registerCta': 'Order, with the duty to pay',
