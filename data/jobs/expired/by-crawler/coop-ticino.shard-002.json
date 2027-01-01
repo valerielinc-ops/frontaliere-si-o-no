@@ -424,36 +424,43 @@
     "expiredAt": "2027-01-01T11:08:41.633Z",
     "previousSlugs": [
       "verkaufer-in-frischprodukte-coop-zurich-w2c30z",
+      "vendita-prodotti-freschi-coop-genossenschaft-zurich-9674da",
       "verkaufer-in-frischprodukte-coop-zurich-3",
-      "vendita-prodotti-freschi-coop-genossenschaft-zurich-9674da"
+      "verkaufer-in-frischprodukte-coop-zurich-df40afe8",
+      "verkaufer-in-frischprodukte-coop-zurich-2-2dab9f72",
+      "verkaufer-in-frischprodukte-coop-zurich-3-64124582"
     ],
     "previousSlugsByLocale": {
       "it": [
         "verkaufer-in-frischprodukte-coop-zurich-w2c30z",
         "verkaufer-in-frischprodukte-coop-zurich-df40afe8",
         "verkaufer-in-frischprodukte-coop-zurich-2-2dab9f72",
+        "verkaufer-in-frischprodukte-coop-zurich-3-64124582",
         "verkaufer-in-frischprodukte-coop-zurich-3"
       ],
       "en": [
         "verkaufer-in-frischprodukte-coop-zurich-w2c30z",
-        "verkaufer-in-frischprodukte-coop-zurich-3",
+        "verkaufer-in-frischprodukte-coop-zurich-3-64124582",
         "vendita-prodotti-freschi-coop-genossenschaft-zurich-9674da",
         "verkaufer-in-frischprodukte-coop-zurich-df40afe8",
-        "verkaufer-in-frischprodukte-coop-zurich-2-2dab9f72"
+        "verkaufer-in-frischprodukte-coop-zurich-2-2dab9f72",
+        "verkaufer-in-frischprodukte-coop-zurich-3"
       ],
       "de": [
         "verkaufer-in-frischprodukte-coop-zurich-w2c30z",
-        "verkaufer-in-frischprodukte-coop-zurich-3",
+        "verkaufer-in-frischprodukte-coop-zurich-3-64124582",
         "vendita-prodotti-freschi-coop-genossenschaft-zurich-9674da",
         "verkaufer-in-frischprodukte-coop-zurich-df40afe8",
-        "verkaufer-in-frischprodukte-coop-zurich-2-2dab9f72"
+        "verkaufer-in-frischprodukte-coop-zurich-2-2dab9f72",
+        "verkaufer-in-frischprodukte-coop-zurich-3"
       ],
       "fr": [
         "verkaufer-in-frischprodukte-coop-zurich-w2c30z",
-        "verkaufer-in-frischprodukte-coop-zurich-3",
+        "verkaufer-in-frischprodukte-coop-zurich-3-64124582",
         "vendita-prodotti-freschi-coop-genossenschaft-zurich-9674da",
         "verkaufer-in-frischprodukte-coop-zurich-df40afe8",
-        "verkaufer-in-frischprodukte-coop-zurich-2-2dab9f72"
+        "verkaufer-in-frischprodukte-coop-zurich-2-2dab9f72",
+        "verkaufer-in-frischprodukte-coop-zurich-3"
       ]
     },
     "postalCode": "8048",
@@ -475,20 +482,24 @@
     "previousSlugCantonByLocale": {
       "it": {
         "verkaufer-in-frischprodukte-coop-zurich-df40afe8": "ZH",
-        "verkaufer-in-frischprodukte-coop-zurich-2-2dab9f72": "ZH"
+        "verkaufer-in-frischprodukte-coop-zurich-2-2dab9f72": "ZH",
+        "verkaufer-in-frischprodukte-coop-zurich-3-64124582": "ZH"
       },
       "en": {
         "verkaufer-in-frischprodukte-coop-zurich-df40afe8": "ZH",
-        "verkaufer-in-frischprodukte-coop-zurich-2-2dab9f72": "ZH"
+        "verkaufer-in-frischprodukte-coop-zurich-2-2dab9f72": "ZH",
+        "verkaufer-in-frischprodukte-coop-zurich-3-64124582": "ZH"
       },
       "de": {
         "verkaufer-in-frischprodukte-coop-genossenschaft-zurich-aecfc85b": "ZH",
         "verkaufer-in-frischprodukte-coop-zurich-df40afe8": "ZH",
-        "verkaufer-in-frischprodukte-coop-zurich-2-2dab9f72": "ZH"
+        "verkaufer-in-frischprodukte-coop-zurich-2-2dab9f72": "ZH",
+        "verkaufer-in-frischprodukte-coop-zurich-3-64124582": "ZH"
       },
       "fr": {
         "verkaufer-in-frischprodukte-coop-zurich-df40afe8": "ZH",
-        "verkaufer-in-frischprodukte-coop-zurich-2-2dab9f72": "ZH"
+        "verkaufer-in-frischprodukte-coop-zurich-2-2dab9f72": "ZH",
+        "verkaufer-in-frischprodukte-coop-zurich-3-64124582": "ZH"
       }
     }
   },
@@ -678,104 +689,6 @@
     ]
   },
   {
-    "id": "company-tutubs",
-    "slug": "vendita-prodotti-alimentari-freschi-coop-genossenschaft-biberist",
-    "title": "Verkäufer:in Food / Frischprodukte",
-    "titleByLocale": {
-      "it": "Vendita Prodotti alimentari / freschi",
-      "en": "Seller Food / Fresh Products",
-      "de": "Verkäufer:in Food / Frischprodukte",
-      "fr": "Produits de vente / Produits frais"
-    },
-    "company": "Coop Genossenschaft",
-    "companyKey": "coop-ticino",
-    "location": "Biberist",
-    "canton": "SO",
-    "addressLocality": "Biberist",
-    "descriptionByLocale": {
-      "it": "## Venditore: in Food / Prodotti freschi\n\nCoop cooperative — Biberist, SO, Svizzera\n\n- Apertura del lavoro: immediatamente o per accordo\n- Specialità: Vendita Cibo\n- Ubicazione: Coop, Hauptstrasse 44, 4562 Biberist\n- Pensum: fino a 8 ore / settimana\n\n## Compiti\n- Amate la varietà, quindi servite e consigliate i nostri clienti in diversi reparti – sempre cordiali e impegnati.\n- Grazie al vostro uso attivo, le merci vendono meglio e sono gestiti top.\n- È chiaro che si rispettano le nostre esigenze, sia esso freschezza e qualità, igiene, regolamenti di temperatura o la data di scadenza.\n- I vostri sforzi nei registri di cassa sono anche variati se supporta il team.\n\n## Requisiti\n- Sei addestrato in vendita al dettaglio (istruzione di base) o hai già acquisito molta esperienza nelle vendite? Bingo, allora applica.\n- I tempi di assegnazione sono flessibili, ma questo non ti causerà problemi.\n- Padroneggiare bene il tedesco, in conversazione e su carta.\n- Sconti: Sconti sull'offerta di viaggio ITS Coop Travel, 5 volte il numero di punti super nel supermercato, fino a 20% di sconto su vari servizi assicurativi, fino a 20% di sconto in tutti i formati del Gruppo Coop, abbonamenti mobili e prepagati su Coop Mobile, Reka Card: Sconto sull'acquisto, Sconto sulla Mobility CarSharing, Sconto del personale anche per partner:in (vivere nella stessa famiglia), Sconti su abbonamento GA, Sconti sugli eventi culturali\n- Condizioni di lavoro: Fondo pensione: 2/3 è pagato da Coop, Condizioni di lavoro e parità di retribuzione certificata, premi di fedeltà, piano di risparmio del Fondo pensione, contratto di lavoro totale (GAV), 18 settimane di congedo di maternità retribuito e tre settimane di congedo di paternità retribuito\n- Orario di lavoro: 5 settimane vacanze, modelli di tempo di lavoro flessibili\n- Ulteriore istruzione: Più di 600 corsi di formazione interna, gestione del talento con diverse opportunità di sviluppo, formazione e ulteriori offerte di istruzione della L-GAV e Coop\n- Sostenibilità: Impegno a persone, animali e natura con oltre 400 azioni\n- Comunicazione: applicazione interna per i dipendenti\n- Salute: Aggiornamento Fitness: Fr. 200.– Sconto su abbonamento annuale, partecipazione gratuita a varie piste aziendali, offerte sportive interne\n\n## La persona di contatto\ntedesco Steiner\nHR Marketing\n\nTipo: Tempo parziale\n♪ Sede. ♪ Biberista",
-      "en": "## Seller: in Food / Fresh Products\n\n**Coop cooperative** — Biberist, SO, Svizzera\n\n- Job opening: immediately or by agreement\n- Specialty: Sales Food\n- Location: Coop, Hauptstrasse 44, 4562 Biberist\n- Pensum: up to 8 hours/week\n\n## Tasks\n- You love variety, so you serve and advise our customers in different departments – always friendly and committed.\n- Thanks to your active use, the goods sell better and are managed top.\n- It is clear that you comply with our requirements, be it freshness and quality, hygiene, temperature regulations or the expiration date.\n- Your efforts at the cash registers are also varied if you support the team.\n\n## Requirements\n- Are you trained in retail (basic education) or have you already gained a lot of experience in sales? Bingo, then apply.\n- Your assignment times are flexible, but that won’t cause you any problems.\n- You master German well, in conversation and on paper.\n- Discounts: Discount on the travel offer ITS Coop Travel, 5 times the number of super points in the supermarket, up to 20% discount on various insurance services, up to 20% discount in all formats of the Coop Group, cheaper mobile and prepaid subscriptions on Coop Mobile, Reka Card: Discount on purchase, Discount on Mobility CarSharing, Personnel discount also for partners:in (living in the same household), Discount on GA subscription, Discounts on cultural events, Discounts for leisure activities\n- Conditions of Employment: Pension Fund: 2/3 is paid by Coop, Attractive Conditions of Employment and Certified Equal Pay, Loyalty Premiums, Pension Fund Savings Plan, Total Employment Contract (GAV), 18 weeks of paid maternity leave and three weeks of paid paternity leave\n- Working time: 5 weeks holidays, flexible working time models\n- Further education: More than 600 internal training courses, talent management with diverse development opportunities, training and further education offers of the L-GAV and Coop\n- Sustainability: Commitment to people, animals and nature with more than 400 actions\n- Communication: internal app for employees\n- Health: Update Fitness: Fr. 200.– Discount on annual subscription, free participation in various company runs, in-house sports offers\n\n## Your contact person\nGermann Steiner\nHR Marketing\n\n**Tipo:** Part-time\n**Sede:** Biberist",
-      "de": "## Verkäufer:in Food / Frischprodukte\n\n**Coop Genossenschaft** — Biberist, SO, Svizzera\n\n- Stellenantritt: per sofort oder nach Vereinbarung\n- Fachrichtung: Verkauf Food\n- Arbeitsort: Coop, Hauptstrasse 44, 4562 Biberist\n- Pensum: bis 8 Std./Woche\n\n## Aufgaben\n- Du liebst die Abwechslung, darum bedienst und berätst du unsere Kundschaft in verschiedenen Abteilungen – stets freundlich und engagiert.\n- Dank deinem aktiven Einsatz verkaufen sich die Waren besser und werden top bewirtschaftet.\n- Klar, dass du unsere Vorgaben einhältst, sei es bei Frische und Qualität, punkto Hygiene, Temperaturvorschriften oder des Verfalldatums.\n- Abwechslungsreich ist auch dein Einsatz an den Kassen, wenn du das Team unterstützt.\n\n## Anforderungen\n- Bist du im Detailhandel ausgebildet (Grundbildung) oder hast du bereits viel Erfahrung im Verkauf gemacht? Bingo, dann bewirb dich.\n- Deine Einsatzzeiten sind flexibel, aber das macht dir keine Probleme.\n- Deutsch beherrschst du gut, und zwar im Gespräch und auf Papier.\n- Vergünstigungen: Rabatt auf das Reiseangebot ITS Coop Travel, 5-fache Anzahl Superpunkte im Supermarkt, bis zu 20% Rabatt auf verschiedene Versicherungsleistungen, bis zu 20% Rabatt in allen Formaten der Coop-Gruppe, günstigere Mobile- und Prepaid-Abos bei Coop Mobile, Reka-Card: Vergünstigung bei Bezug, Vergünstigung bei Mobility CarSharing, Personalrabatt auch für Partner:in (im gleichen Haushalt lebend), Vergünstigung bei GA-Abonnement, Vergünstigungen bei Kulturanlässen, Vergünstigungen für Freizeitaktivitäten\n- Anstellungsbedingungen: Pensionskasse: 2/3 wird von Coop einbezahlt, Attraktive Anstellungsbedingungen und zertifizierte Lohngleichheit, Treueprämien, Sparplan bei der Pensionskasse,Gesamtarbeitsvertrag (GAV), 18 Wochen bezahlter Mutterschaftsurlaub und drei Wochen bezahlter Vaterschaftsurlaub\n- Arbeitszeit: 5 Wochen Ferien, flexible Arbeitszeitmodelle\n- Weiterbildung: Über 600 interne Weiterbildungskurse, Talentmanagement mit vielfältigen Entwicklungsmöglichkeiten, Aus- und Weiterbildungsangeboten des L-GAV und Coop\n- Nachhaltigkeit: Engagement für Mensch, Tier und Natur mit über 400 Taten\n- Kommunikation: interne App für Mitarbeitende\n- Gesundheit: Update-Fitness: Fr. 200.– Rabatt aufs Jahresabonnement, Gratis Teilnahme an verschiedenen Firmenläufen, Firmeninterne Sportangebote\n\n## Deine Ansprechperson\nGermann Steiner\nHR Marketing\n\n**Tipo:** Part-time\n**Sede:** Biberist",
-      "fr": "## Vendeur: dans les aliments / produits frais\n\n**Coop cooperative** — Biberist, SO, Svizzera\n\n- Ouverture d'emploi: immédiatement ou par accord\n- Spécialité: Vente d'aliments\n- Lieu: Coop, Hauptstrasse 44, 4562 Biberist\n- Pensum: jusqu'à 8 heures/semaine\n\n## Tâches\n- Vous aimez la variété, de sorte que vous servez et conseillez nos clients dans différents départements – toujours amical et engagé.\n- Grâce à votre utilisation active, les marchandises se vendent mieux et sont gérées haut.\n- Il est clair que vous respectez nos exigences, qu'il s'agisse de fraîcheur et de qualité, d'hygiène, de régulation de la température ou de la date d'expiration.\n- Vos efforts aux caisses enregistreuses sont également variés si vous soutenez l'équipe.\n\n## Exigences\n- Êtes-vous formé au commerce de détail (éducation de base) ou avez-vous déjà acquis beaucoup d'expérience dans les ventes? Bingo, puis appliquez.\n- Vos temps d'affectation sont flexibles, mais cela ne vous cause aucun problème.\n- Vous maîtrisez bien l'allemand, en conversation et sur papier.\n- Réductions: Réduction sur l'offre de voyage ITS Coop Travel, 5 fois le nombre de super points dans le supermarché, jusqu'à 20% de réduction sur les différents services d'assurance, jusqu'à 20% de réduction dans tous les formats du groupe Coop, abonnements mobiles et prépayés moins chers sur Coop Mobile, Reka Card: Réduction sur l'achat, Réduction sur le partage de voiture de mobilité, Réduction personnel également pour les partenaires:dans (habitant dans le même ménage), Réduction sur l'abonnement GA, Réductions sur les événements culturels, Réductions pour les activités de loisirs\n- Conditions d'emploi: Caisse de retraite: 2/3 est payé par Coop, Conditions d'emploi attrayantes et salaire égal certifié, Primes de fidélité, Régime d'épargne-retraite, Contrat d'emploi total (GAV), 18 semaines de congé de maternité payé et trois semaines de congé de paternité payé\n- Temps de travail: 5 semaines de vacances, modèles flexibles de temps de travail\n- Formation complémentaire: plus de 600 cours de formation interne, gestion des talents avec des possibilités de développement diverses, formation et offres de formation complémentaire du L-GAV et du Coop\n- Durabilité : Engagement envers les personnes, les animaux et la nature avec plus de 400 actions\n- Communication: application interne pour les salariés\n- Santé : Mise à jour de la condition physique : 200.– Réduction sur l'abonnement annuel, participation gratuite à diverses activités d'entreprise, offres de sports maison\n\n## Votre personne à contacter\nAllemand Steiner\nMarketing des ressources humaines\n\n**Tipo:** Temps partiel\n**Sécurité :** Biberiste"
-    },
-    "slugByLocale": {
-      "it": "vendita-prodotti-alimentari-freschi-coop-genossenschaft-biberist",
-      "en": "seller-food-fresh-products-coop-genossenschaft-biberist",
-      "de": "verkaufer-in-food-frischprodukte-coop-genossenschaft-biberist",
-      "fr": "produits-de-vente-produits-frais-coop-genossenschaft-biberist"
-    },
-    "sector": "",
-    "expiredAt": "2027-01-01T11:08:41.625Z",
-    "previousSlugs": [
-      "verkaufer-in-food-frischprodukte-coop-biberist-tutubs",
-      "vendita-prodotti-alimentari-freschi-coop-genossenschaft-biberist",
-      "verkaufer-in-food-frischprodukte-coop-biberist-2"
-    ],
-    "previousSlugsByLocale": {
-      "it": [
-        "verkaufer-in-food-frischprodukte-coop-biberist-tutubs",
-        "verkaufer-in-food-frischprodukte-coop-biberist-6d970e89",
-        "verkaufer-in-food-frischprodukte-coop-biberist-2",
-        "verkaufer-in-food-frischprodukte-coop-biberist-l8km8h-60b77989"
-      ],
-      "en": [
-        "verkaufer-in-food-frischprodukte-coop-biberist-tutubs",
-        "verkaufer-in-food-frischprodukte-coop-biberist-6d970e89",
-        "vendita-prodotti-alimentari-freschi-coop-genossenschaft-biberist",
-        "verkaufer-in-food-frischprodukte-coop-biberist-2",
-        "verkaufer-in-food-frischprodukte-coop-biberist-l8km8h-60b77989"
-      ],
-      "de": [
-        "verkaufer-in-food-frischprodukte-coop-biberist-tutubs",
-        "verkaufer-in-food-frischprodukte-coop-biberist-6d970e89",
-        "vendita-prodotti-alimentari-freschi-coop-genossenschaft-biberist",
-        "verkaufer-in-food-frischprodukte-coop-biberist-2",
-        "verkaufer-in-food-frischprodukte-coop-biberist-l8km8h-60b77989"
-      ],
-      "fr": [
-        "verkaufer-in-food-frischprodukte-coop-biberist-tutubs",
-        "verkaufer-in-food-frischprodukte-coop-biberist-6d970e89",
-        "vendita-prodotti-alimentari-freschi-coop-genossenschaft-biberist",
-        "verkaufer-in-food-frischprodukte-coop-biberist-2",
-        "verkaufer-in-food-frischprodukte-coop-biberist-l8km8h-60b77989"
-      ]
-    },
-    "postalCode": "4562",
-    "streetAddress": "Hauptstrasse 44",
-    "salaryMin": 70500,
-    "salaryMax": 105500,
-    "salaryCurrency": "CHF",
-    "salaryPeriod": "YEAR",
-    "sourceIdentity": "url:https://jobs.coopjobs.ch/offene-stellen/verkaeufer-in-food-frischprodukte/8b20e628-ecc5-45ca-8ce3-e09e7fc05426",
-    "firstSeenAt": "2026-11-04T21:31:23.145Z",
-    "routeOwners": [
-      {
-        "locale": "it",
-        "slug": "vendita-prodotti-alimentari-freschi-coop-genossenschaft-biberist",
-        "path": "/cerca-lavoro-ticino/vendita-prodotti-alimentari-freschi-coop-genossenschaft-biberist",
-        "canton": "TI"
-      }
-    ],
-    "previousSlugCantonByLocale": {
-      "it": {
-        "verkaufer-in-food-frischprodukte-coop-biberist-6d970e89": "SO",
-        "verkaufer-in-food-frischprodukte-coop-biberist-l8km8h-60b77989": "SO"
-      },
-      "en": {
-        "verkaufer-in-food-frischprodukte-coop-biberist-6d970e89": "SO",
-        "verkaufer-in-food-frischprodukte-coop-biberist-l8km8h-60b77989": "SO"
-      },
-      "de": {
-        "verkaufer-in-food-frischprodukte-coop-biberist-6d970e89": "SO",
-        "verkaufer-in-food-frischprodukte-coop-biberist-l8km8h-60b77989": "SO"
-      },
-      "fr": {
-        "verkaufer-in-food-frischprodukte-coop-biberist-6d970e89": "SO",
-        "verkaufer-in-food-frischprodukte-coop-biberist-l8km8h-60b77989": "SO"
-      }
-    }
-  },
-  {
     "id": "company-gki77p",
     "slug": "lagermitarbeiter-in-ultrafrische-fleisch-sonntags-coop-bern-2",
     "title": "Lagermitarbeiter:in Ultrafrische/Fleisch (Sonntags)",
@@ -799,7 +712,7 @@
     "slugByLocale": {
       "it": "lavoratori-del-magazzino-ultrafresh-meat-domenica-coop-genossenschaft-bern",
       "en": "warehouse-workers-ultrafresh-meat-sundays-coop-genossenschaft-bern",
-      "de": "lagermitarbeiter-in-ultrafrische-fleisch-sonntags-coop-genossenschaft-bern",
+      "de": "lagermitarbeiter-in-ultrafrische-fleisch-sonntags-coop-genossenschaft-bern-d15db546",
       "fr": "ouvriers-d-entrepot-ultrafresh-meat-dimanche-coop-genossenschaft-bern"
     },
     "sector": "",
@@ -807,7 +720,10 @@
     "previousSlugs": [
       "lagermitarbeiter-in-ultrafrische-fleisch-sonntags-coop-bern-gki77p",
       "lavoratori-del-magazzino-ultrafresh-meat-domenica-coop-genossenschaft-bern",
-      "lagermitarbeiter-in-ultrafrische-fleisch-sonntags-coop-bern-2"
+      "lagermitarbeiter-in-ultrafrische-fleisch-sonntags-coop-bern-2",
+      "lagermitarbeiter-in-ultrafrische-fleisch-sonntags-coop-bern-4a7b502e",
+      "lagermitarbeiter-in-ultrafrische-fleisch-sonntags-coop-bern-t8r8ic-97a7fece",
+      "lagermitarbeiter-in-ultrafrische-fleisch-sonntags-coop-genossenschaft-bern"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -827,7 +743,8 @@
         "lagermitarbeiter-in-ultrafrische-fleisch-sonntags-coop-bern-4a7b502e",
         "lavoratori-del-magazzino-ultrafresh-meat-domenica-coop-genossenschaft-bern",
         "lagermitarbeiter-in-ultrafrische-fleisch-sonntags-coop-bern-2",
-        "lagermitarbeiter-in-ultrafrische-fleisch-sonntags-coop-bern-t8r8ic-97a7fece"
+        "lagermitarbeiter-in-ultrafrische-fleisch-sonntags-coop-bern-t8r8ic-97a7fece",
+        "lagermitarbeiter-in-ultrafrische-fleisch-sonntags-coop-genossenschaft-bern"
       ],
       "fr": [
         "lagermitarbeiter-in-ultrafrische-fleisch-sonntags-coop-bern-gki77p",
@@ -870,7 +787,8 @@
       },
       "de": {
         "lagermitarbeiter-in-ultrafrische-fleisch-sonntags-coop-bern-4a7b502e": "BE",
-        "lagermitarbeiter-in-ultrafrische-fleisch-sonntags-coop-bern-t8r8ic-97a7fece": "BE"
+        "lagermitarbeiter-in-ultrafrische-fleisch-sonntags-coop-bern-t8r8ic-97a7fece": "BE",
+        "lagermitarbeiter-in-ultrafrische-fleisch-sonntags-coop-genossenschaft-bern-d15db546": "BE"
       },
       "fr": {
         "lagermitarbeiter-in-ultrafrische-fleisch-sonntags-coop-bern-4a7b502e": "BE",
@@ -900,18 +818,23 @@
       "fr": "## Boulangeries:\n\n**Coopérative Coop** — Zug, ZG, Svizzera\n\n- Ouverture d'emploi: par accord\n- Spécialité: Vente d'aliments\n- Lieu: Coop City, Bundesplatz 11, 6300 Zug\n- Pensum: 80 - 100%\n\n## Tâches\n- Conseils et fonctionnement: Dans le workflow quotidien, vous êtes là pour nos clients exigeants.\n- Toujours frais et séduisant: attention consciencieuse Ils parlent de la variété du pain et des produits de boulangerie.\n- Le soin de la rayonne est assuré grâce à vos soins.\n- Il est clair pour vous que vous respectez les exigences de qualité telles que la fraîcheur et la qualité, l'hygiène, les règlements de température et les dates d'expiration sans exception.\n\n## Exigences\n- Ils ont de l'expérience dans l'industrie alimentaire et de production.\n- Leur connaissance de l'allemand est très bonne en paroles et en écriture.\n- Ils font preuve de souplesse en termes de temps de déploiement.\n- Ils ont une méthode de travail indépendante, prudente et propre.\n- Le contact avec les clients et la coopération au sein de l'équipe vous motivent chaque jour.\n\n## Ce que nous offrons\n- Réductions: Réduction sur l'offre voyage ITS Coop Travel, 5 fois le nombre de super points dans le supermarché, jusqu'à 20% de réduction sur les différents services d'assurance, jusqu'à 20% de réduction dans tous les formats du groupe Coop, abonnements mobiles et prépayés moins chers chez Coop Mobile, Reka Card: réduction sur l'abonnement, rabais personnel également pour les partenaires:dans (habitant dans le même ménage), réduction sur l'abonnement GA\n- Conditions d'emploi: Caisse de retraite: 2/3 est payé par Coop, contrat de travail collectif (GAV), 18 semaines de congé de maternité payé et 4 semaines de congé de paternité payé, primes de fidélité, plan d'épargne à la caisse de retraite, régime flexible et attrayant de retraite anticipée à partir de 58. Année\n- Heures de travail: 5 semaines de congés\n- Formation : Plus de 600 cours de formation interne, soutien à l ' éducation et à la formation externes, gestion des talents avec un large éventail de possibilités de développement\n- Santé : Mise à jour de la condition physique : Fr. 200.– Rabais d'abonnement annuel\n\n## Votre personne à contacter\nYves Sanarica\nMarketing des ressources humaines\n\n**Tipo:** Temps partiel\n**Sécurité :** Train"
     },
     "slugByLocale": {
-      "it": "panifici-coop-genossenschaft-zug",
-      "en": "bakers-coop-genossenschaft-zug",
-      "de": "backer-in-coop-genossenschaft-zug",
-      "fr": "boulangeries-coop-genossenschaft-zug"
+      "it": "panifici-coop-genossenschaft-zug-15452e52",
+      "en": "bakers-coop-genossenschaft-zug-b2526d3f",
+      "de": "backer-in-coop-genossenschaft-zug-64776ee3",
+      "fr": "boulangeries-coop-genossenschaft-zug-6a5d69c2"
     },
     "sector": "",
     "expiredAt": "2027-01-01T11:08:41.617Z",
     "previousSlugs": [
       "backer-in-coop-city-zug-vy26ik",
-      "panifici-coop-genossenschaft-zug",
       "backer-in-coop-city-zug-2",
-      "backer-in-coop-city-zug-tqrahm"
+      "backer-in-coop-city-zug-tqrahm",
+      "panifici-coop-genossenschaft-zug",
+      "backer-in-coop-city-zug-b5298686",
+      "backer-in-coop-city-zug-tylqsa-0148dd35",
+      "bakers-coop-genossenschaft-zug",
+      "backer-in-coop-genossenschaft-zug",
+      "boulangeries-coop-genossenschaft-zug"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -923,26 +846,32 @@
       "en": [
         "backer-in-coop-city-zug-vy26ik",
         "backer-in-coop-city-zug-b5298686",
-        "panifici-coop-genossenschaft-zug",
+        "panifici-coop-genossenschaft-zug-15452e52",
         "backer-in-coop-city-zug-2",
         "backer-in-coop-city-zug-tqrahm",
-        "backer-in-coop-city-zug-tylqsa-0148dd35"
+        "backer-in-coop-city-zug-tylqsa-0148dd35",
+        "panifici-coop-genossenschaft-zug",
+        "bakers-coop-genossenschaft-zug"
       ],
       "de": [
         "backer-in-coop-city-zug-vy26ik",
         "backer-in-coop-city-zug-b5298686",
-        "panifici-coop-genossenschaft-zug",
+        "panifici-coop-genossenschaft-zug-15452e52",
         "backer-in-coop-city-zug-2",
         "backer-in-coop-city-zug-tqrahm",
-        "backer-in-coop-city-zug-tylqsa-0148dd35"
+        "backer-in-coop-city-zug-tylqsa-0148dd35",
+        "panifici-coop-genossenschaft-zug",
+        "backer-in-coop-genossenschaft-zug"
       ],
       "fr": [
         "backer-in-coop-city-zug-vy26ik",
         "backer-in-coop-city-zug-b5298686",
-        "panifici-coop-genossenschaft-zug",
+        "panifici-coop-genossenschaft-zug-15452e52",
         "backer-in-coop-city-zug-2",
         "backer-in-coop-city-zug-tqrahm",
-        "backer-in-coop-city-zug-tylqsa-0148dd35"
+        "backer-in-coop-city-zug-tylqsa-0148dd35",
+        "panifici-coop-genossenschaft-zug",
+        "boulangeries-coop-genossenschaft-zug"
       ]
     },
     "postalCode": "6300",
@@ -970,19 +899,26 @@
     "previousSlugCantonByLocale": {
       "it": {
         "backer-in-coop-city-zug-b5298686": "ZG",
-        "backer-in-coop-city-zug-tylqsa-0148dd35": "ZG"
+        "backer-in-coop-city-zug-tylqsa-0148dd35": "ZG",
+        "panifici-coop-genossenschaft-zug-15452e52": "ZG"
       },
       "en": {
         "backer-in-coop-city-zug-b5298686": "ZG",
-        "backer-in-coop-city-zug-tylqsa-0148dd35": "ZG"
+        "backer-in-coop-city-zug-tylqsa-0148dd35": "ZG",
+        "bakers-coop-genossenschaft-zug-b2526d3f": "ZG",
+        "panifici-coop-genossenschaft-zug-15452e52": "ZG"
       },
       "de": {
         "backer-in-coop-city-zug-b5298686": "ZG",
-        "backer-in-coop-city-zug-tylqsa-0148dd35": "ZG"
+        "backer-in-coop-city-zug-tylqsa-0148dd35": "ZG",
+        "backer-in-coop-genossenschaft-zug-64776ee3": "ZG",
+        "panifici-coop-genossenschaft-zug-15452e52": "ZG"
       },
       "fr": {
         "backer-in-coop-city-zug-b5298686": "ZG",
-        "backer-in-coop-city-zug-tylqsa-0148dd35": "ZG"
+        "backer-in-coop-city-zug-tylqsa-0148dd35": "ZG",
+        "boulangeries-coop-genossenschaft-zug-6a5d69c2": "ZG",
+        "panifici-coop-genossenschaft-zug-15452e52": "ZG"
       }
     }
   },
@@ -1008,17 +944,21 @@
       "fr": "## Vendeur:dans la nourriture\n\nCoopérative Coop — Sigriswil, BE, Svizzera\n\n- Ouverture de l'emploi: 01.10.2026\n- Spécialité: Vente d'aliments\n- Lieu: Coop, Dorfstrasse 19, 3655 Sigriswil\n- Pensum: 40 - 80 %\n\n## Tâches\n- Vous aimez la variété, donc vous servez et conseillez nos clients dans différents départements – toujours amical et engagé.\n- Grâce à votre utilisation active, les marchandises se vendent mieux et sont gérées haut.\n- Il est clair que vous respectez nos exigences, que ce soit la fraîcheur et la qualité, l'hygiène, les règlements de température ou la date d'expiration.\n- Votre engagement aux caisses enregistreuses est également varié si vous soutenez l'équipe.\n\n## Exigences\n- Êtes-vous formé au commerce de détail (éducation de base) ou avez-vous déjà acquis beaucoup d'expérience dans les ventes? Bingo, puis appliquez.\n- Vos temps d'affectation sont flexibles, mais cela ne vous cause aucun problème.\n- Vous maîtrisez bien l'allemand, en conversation et sur papier.\n- Réductions: Réduction sur l'offre voyage ITS Coop Travel, 5 fois le nombre de super points dans le supermarché, jusqu'à 20% de réduction sur les différents services d'assurance, jusqu'à 20% de réduction dans tous les formats du groupe Coop, abonnements mobiles et prépayés moins chers sur Coop Mobile, Reka Card: Remise sur l'achat, réduction sur Mobility CarSharing, réduction personnelle également pour les partenaires:dans (habitant dans le même ménage), réduction sur l'abonnement GA, réductions sur les événements culturels, réductions sur les activités de loisirs\n- Conditions d'emploi: Caisse de retraite: 2/3 est payé par la Coop, les conditions d'emploi attractives et l'égalité de rémunération certifiée, les primes de fidélité, le régime d'épargne de la Caisse de retraite, le contrat d'emploi total, 18 semaines de congé de maternité payé et trois semaines de congé de paternité payé\n- Temps de travail: 5 semaines de vacances, modèles flexibles de temps de travail\n- Formation complémentaire: plus de 600 cours de formation interne, gestion des talents avec des possibilités de développement diverses, formation et offres de formation complémentaire du L-GAV et du Coop\n- Durabilité : Engagement envers les personnes, les animaux et la nature avec plus de 400 actions\n- Communication: application interne pour les employés\n- Santé : Mise à jour de la condition physique : Fr. 200.– Rabais sur l'abonnement annuel, participation gratuite à diverses activités de l'entreprise, offres de sports maison\n\n## Votre personne à contacter\nAllemand Steiner\nMarketing des ressources humaines\n\nTipo: Temps partiel\nSécurité :* Sigriswil"
     },
     "slugByLocale": {
-      "it": "vendita-prodotti-alimentari-coop-genossenschaft-sigriswil",
-      "en": "seller-food-coop-genossenschaft-sigriswil",
-      "de": "verkaufer-in-food-coop-genossenschaft-sigriswil",
+      "it": "vendita-prodotti-alimentari-coop-genossenschaft-sigriswil-413e7bec",
+      "en": "seller-food-coop-genossenschaft-sigriswil-95ca9fec",
+      "de": "verkaufer-in-food-coop-genossenschaft-sigriswil-1caacb9d",
       "fr": "aliments-pour-vendeurs-coop-genossenschaft-sigriswil"
     },
     "sector": "",
     "expiredAt": "2027-01-01T11:08:41.617Z",
     "previousSlugs": [
       "verkaufer-in-food-coop-sigriswil-9c5c7b",
+      "verkaufer-in-food-coop-sigriswil-2",
       "vendita-prodotti-alimentari-coop-genossenschaft-sigriswil",
-      "verkaufer-in-food-coop-sigriswil-2"
+      "verkaufer-in-food-coop-sigriswil-ffc81617",
+      "verkaufer-in-food-coop-sigriswil-y6u7sg-7aa66520",
+      "seller-food-coop-genossenschaft-sigriswil",
+      "verkaufer-in-food-coop-genossenschaft-sigriswil"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -1029,23 +969,28 @@
       "en": [
         "verkaufer-in-food-coop-sigriswil-9c5c7b",
         "verkaufer-in-food-coop-sigriswil-ffc81617",
-        "vendita-prodotti-alimentari-coop-genossenschaft-sigriswil",
+        "vendita-prodotti-alimentari-coop-genossenschaft-sigriswil-413e7bec",
         "verkaufer-in-food-coop-sigriswil-2",
-        "verkaufer-in-food-coop-sigriswil-y6u7sg-7aa66520"
+        "verkaufer-in-food-coop-sigriswil-y6u7sg-7aa66520",
+        "vendita-prodotti-alimentari-coop-genossenschaft-sigriswil",
+        "seller-food-coop-genossenschaft-sigriswil"
       ],
       "de": [
         "verkaufer-in-food-coop-sigriswil-9c5c7b",
         "verkaufer-in-food-coop-sigriswil-ffc81617",
-        "vendita-prodotti-alimentari-coop-genossenschaft-sigriswil",
+        "vendita-prodotti-alimentari-coop-genossenschaft-sigriswil-413e7bec",
         "verkaufer-in-food-coop-sigriswil-2",
-        "verkaufer-in-food-coop-sigriswil-y6u7sg-7aa66520"
+        "verkaufer-in-food-coop-sigriswil-y6u7sg-7aa66520",
+        "vendita-prodotti-alimentari-coop-genossenschaft-sigriswil",
+        "verkaufer-in-food-coop-genossenschaft-sigriswil"
       ],
       "fr": [
         "verkaufer-in-food-coop-sigriswil-9c5c7b",
         "verkaufer-in-food-coop-sigriswil-ffc81617",
-        "vendita-prodotti-alimentari-coop-genossenschaft-sigriswil",
+        "vendita-prodotti-alimentari-coop-genossenschaft-sigriswil-413e7bec",
         "verkaufer-in-food-coop-sigriswil-2",
-        "verkaufer-in-food-coop-sigriswil-y6u7sg-7aa66520"
+        "verkaufer-in-food-coop-sigriswil-y6u7sg-7aa66520",
+        "vendita-prodotti-alimentari-coop-genossenschaft-sigriswil"
       ]
     },
     "postalCode": "3655",
@@ -1073,19 +1018,25 @@
     "previousSlugCantonByLocale": {
       "it": {
         "verkaufer-in-food-coop-sigriswil-ffc81617": "BE",
-        "verkaufer-in-food-coop-sigriswil-y6u7sg-7aa66520": "BE"
+        "verkaufer-in-food-coop-sigriswil-y6u7sg-7aa66520": "BE",
+        "vendita-prodotti-alimentari-coop-genossenschaft-sigriswil-413e7bec": "BE"
       },
       "en": {
         "verkaufer-in-food-coop-sigriswil-ffc81617": "BE",
-        "verkaufer-in-food-coop-sigriswil-y6u7sg-7aa66520": "BE"
+        "verkaufer-in-food-coop-sigriswil-y6u7sg-7aa66520": "BE",
+        "seller-food-coop-genossenschaft-sigriswil-95ca9fec": "BE",
+        "vendita-prodotti-alimentari-coop-genossenschaft-sigriswil-413e7bec": "BE"
       },
       "de": {
         "verkaufer-in-food-coop-sigriswil-ffc81617": "BE",
-        "verkaufer-in-food-coop-sigriswil-y6u7sg-7aa66520": "BE"
+        "verkaufer-in-food-coop-sigriswil-y6u7sg-7aa66520": "BE",
+        "verkaufer-in-food-coop-genossenschaft-sigriswil-1caacb9d": "BE",
+        "vendita-prodotti-alimentari-coop-genossenschaft-sigriswil-413e7bec": "BE"
       },
       "fr": {
         "verkaufer-in-food-coop-sigriswil-ffc81617": "BE",
-        "verkaufer-in-food-coop-sigriswil-y6u7sg-7aa66520": "BE"
+        "verkaufer-in-food-coop-sigriswil-y6u7sg-7aa66520": "BE",
+        "vendita-prodotti-alimentari-coop-genossenschaft-sigriswil-413e7bec": "BE"
       }
     }
   },
@@ -1188,17 +1139,22 @@
       "fr": "## Metzger:in (spécialiste de la viande / spécialiste de la viande)\n\n**Coopérative Coop** — Interlaken, BE, Svizzera\n\n- Ouverture d'emploi: immédiatement ou par accord\n- Spécialité: Vente d'aliments\n- Lieu: Coop, Untere Bönigstrasse 10, 3800 Interlaken\n- Pensum: 80 - 100%\n\n## Tâches\n- Le comptoir ouvert est notre phare et un point de contact important pour nos clients. Vous les conseillez et les servez passionnément au buffet.\n- Fraisement coupés et habillés: Vous préparez les produits de viande de manière professionnelle et attrayante et vous produisez également des produits maison tels que des saucisses.\n- Vous gérez les marchandises en libre-service et les aidez à mieux vendre.\n- Les commandes du client par l'intermédiaire de l'entreprise de vacances, mais aussi à l'extérieur, sont également enregistrées et fournies.\n\n## Exigences\n- Vous apportez joie / flair dans les conseils ou le service à la clientèle, idéalement dans le secteur alimentaire, et sont intéressés par la viande et le poisson.\n- Vous marquez également avec une expérience professionnelle dans une boucherie desservie. Les expériences en tant que cuisinier (h/f/d) vous aident également dans votre travail quotidien de conseil.\n- Vous appréciez l'échange de clients et êtes heureux de vous conseiller pour votre vie.\n- Vous appliquez systématiquement les spécifications de qualité et les lignes directrices.\n- Réductions: Réduction sur l'offre de voyage ITS Coop Travel, 5 fois le nombre de super points dans le supermarché, jusqu'à 20% de réduction sur les différents services d'assurance, jusqu'à 20% de réduction dans tous les formats du groupe Coop, abonnements mobiles et prépayés moins chers sur Coop Mobile, Reka Card: Réduction sur l'achat, Réduction sur le partage de voiture de mobilité, Réduction personnel également pour les partenaires:dans (habitant dans le même ménage), Réduction sur l'abonnement GA, Réductions sur les événements culturels, Réductions pour les activités de loisirs\n- Conditions d'emploi: Caisse de retraite: 2/3 est payé par Coop, Conditions d'emploi attrayantes et salaire égal certifié, Primes de fidélité, Régime d'épargne-retraite, Contrat d'emploi total (GAV), 18 semaines de congé de maternité payé et trois semaines de congé de paternité payé\n- Temps de travail: 5 semaines de vacances, modèles flexibles de temps de travail\n- Formation complémentaire: plus de 600 cours de formation interne, gestion des talents avec des possibilités de développement diverses, formation et offres de formation complémentaire du L-GAV et du Coop\n- Durabilité: Engagement envers les personnes, les animaux et la nature avec plus de 400 actions\n- Communication: application interne pour les salariés\n- Santé: Mise à jour de la condition physique: 200.– Réduction sur l'abonnement annuel, participation gratuite à diverses activités d'entreprise, offres de sports maison\n\n## Votre personne à contacter\nAllemand Steiner\nMarketing des ressources humaines\n\n**Tipo:** Temps partiel\n**Sécurité:** Intercalaire"
     },
     "slugByLocale": {
-      "it": "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-interlaken",
-      "en": "butcher-meat-specialist-meat-specialist-coop-genossenschaft-interlaken",
-      "de": "metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-interlaken",
-      "fr": "boucher-specialiste-de-la-viande-specialiste-de-la-viande-coop-genossenschaft-interlaken"
+      "it": "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-interlaken-adec310c",
+      "en": "butcher-meat-specialist-meat-specialist-coop-genossenschaft-interlaken-1fe6b62a",
+      "de": "metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-interlaken-8c02bc86",
+      "fr": "boucher-specialiste-de-la-viande-specialiste-de-la-viande-coop-genossenschaft-interlaken-5cfaf656"
     },
     "sector": "",
     "expiredAt": "2027-01-01T11:08:41.615Z",
     "previousSlugs": [
       "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-h5ulbe",
+      "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-2",
       "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-interlaken",
-      "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-2"
+      "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-4825e2e9",
+      "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-j3rgur-dc7174b0",
+      "butcher-meat-specialist-meat-specialist-coop-genossenschaft-interlaken",
+      "metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-interlaken",
+      "boucher-specialiste-de-la-viande-specialiste-de-la-viande-coop-genossenschaft-interlaken"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -1209,23 +1165,29 @@
       "en": [
         "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-h5ulbe",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-4825e2e9",
-        "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-interlaken",
+        "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-interlaken-adec310c",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-j3rgur-dc7174b0",
-        "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-2"
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-2",
+        "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-interlaken",
+        "butcher-meat-specialist-meat-specialist-coop-genossenschaft-interlaken"
       ],
       "de": [
         "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-h5ulbe",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-4825e2e9",
-        "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-interlaken",
+        "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-interlaken-adec310c",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-j3rgur-dc7174b0",
-        "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-2"
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-2",
+        "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-interlaken",
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-interlaken"
       ],
       "fr": [
         "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-h5ulbe",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-4825e2e9",
-        "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-interlaken",
+        "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-interlaken-adec310c",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-j3rgur-dc7174b0",
-        "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-2"
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-2",
+        "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-interlaken",
+        "boucher-specialiste-de-la-viande-specialiste-de-la-viande-coop-genossenschaft-interlaken"
       ]
     },
     "postalCode": "3800",
@@ -1253,19 +1215,26 @@
     "previousSlugCantonByLocale": {
       "it": {
         "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-4825e2e9": "BE",
-        "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-j3rgur-dc7174b0": "BE"
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-j3rgur-dc7174b0": "BE",
+        "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-interlaken-adec310c": "BE"
       },
       "en": {
         "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-4825e2e9": "BE",
-        "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-j3rgur-dc7174b0": "BE"
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-j3rgur-dc7174b0": "BE",
+        "butcher-meat-specialist-meat-specialist-coop-genossenschaft-interlaken-1fe6b62a": "BE",
+        "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-interlaken-adec310c": "BE"
       },
       "de": {
         "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-4825e2e9": "BE",
-        "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-j3rgur-dc7174b0": "BE"
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-j3rgur-dc7174b0": "BE",
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-interlaken-8c02bc86": "BE",
+        "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-interlaken-adec310c": "BE"
       },
       "fr": {
         "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-4825e2e9": "BE",
-        "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-j3rgur-dc7174b0": "BE"
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-interlaken-j3rgur-dc7174b0": "BE",
+        "boucher-specialiste-de-la-viande-specialiste-de-la-viande-coop-genossenschaft-interlaken-5cfaf656": "BE",
+        "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-interlaken-adec310c": "BE"
       }
     }
   },
@@ -1370,14 +1339,16 @@
     "slugByLocale": {
       "it": "franchising-partner-in-coop-pronto-con-tankstelle-coop-pronto-region-biel-solothurn-g5smid",
       "en": "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-region-biel-solothurn-g5smid",
-      "de": "franchising-partner-in-coop-pronto-mit-tankstelle-coop-genossenschaft-region-biel-solothurn",
+      "de": "franchising-partner-in-coop-pronto-mit-tankstelle-coop-genossenschaft-region-biel-solothurn-e495b9fc",
       "fr": "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-region-biel-solothurn-g5smid"
     },
     "sector": "",
     "expiredAt": "2027-01-01T11:08:41.611Z",
     "previousSlugs": [
       "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-region-biel-solothurn-g5smid",
-      "franchising-partner-in-coop-pronto-con-tankstelle-coop-pronto-region-biel-solothurn-g5smid"
+      "franchising-partner-in-coop-pronto-con-tankstelle-coop-pronto-region-biel-solothurn-g5smid",
+      "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-region-biel-solothurn-d7b43cb2",
+      "franchising-partner-in-coop-pronto-mit-tankstelle-coop-genossenschaft-region-biel-solothurn"
     ],
     "previousSlugsByLocale": {
       "en": [
@@ -1387,7 +1358,8 @@
       "de": [
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-region-biel-solothurn-g5smid",
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-region-biel-solothurn-d7b43cb2",
-        "franchising-partner-in-coop-pronto-con-tankstelle-coop-pronto-region-biel-solothurn-g5smid"
+        "franchising-partner-in-coop-pronto-con-tankstelle-coop-pronto-region-biel-solothurn-g5smid",
+        "franchising-partner-in-coop-pronto-mit-tankstelle-coop-genossenschaft-region-biel-solothurn"
       ],
       "fr": [
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-region-biel-solothurn-d7b43cb2",
@@ -1444,7 +1416,8 @@
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-region-biel-solothurn-d7b43cb2": "SO"
       },
       "de": {
-        "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-region-biel-solothurn-d7b43cb2": "SO"
+        "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-region-biel-solothurn-d7b43cb2": "SO",
+        "franchising-partner-in-coop-pronto-mit-tankstelle-coop-genossenschaft-region-biel-solothurn-e495b9fc": "SO"
       },
       "fr": {
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-region-biel-solothurn-d7b43cb2": "SO"
@@ -1475,14 +1448,16 @@
     "slugByLocale": {
       "it": "franchising-partner-coop-pronto-senza-stazione-a-gas-famiglia-business-coop-genossenschaft-basel-greifengasse",
       "en": "franchising-partner-coop-pronto-without-gas-station-family-business-coop-genossenschaft-basel-greifengasse",
-      "de": "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-genossenschaft-basel-greifengasse",
+      "de": "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-genossenschaft-basel-greifengasse-c9a289b1",
       "fr": "franchising-partner-coop-pronto-sans-station-service-entreprise-familiale-coop-genossenschaft-basel-greifengasse"
     },
     "sector": "",
     "expiredAt": "2027-01-01T11:08:41.610Z",
     "previousSlugs": [
       "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-basel-greifengasse-odsx97",
-      "franchising-partner-coop-pronto-senza-stazione-a-gas-famiglia-business-coop-genossenschaft-basel-greifengasse"
+      "franchising-partner-coop-pronto-senza-stazione-a-gas-famiglia-business-coop-genossenschaft-basel-greifengasse",
+      "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-basel-greifengasse-1ffee067",
+      "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-genossenschaft-basel-greifengasse"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -1497,7 +1472,8 @@
       "de": [
         "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-basel-greifengasse-odsx97",
         "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-basel-greifengasse-1ffee067",
-        "franchising-partner-coop-pronto-senza-stazione-a-gas-famiglia-business-coop-genossenschaft-basel-greifengasse"
+        "franchising-partner-coop-pronto-senza-stazione-a-gas-famiglia-business-coop-genossenschaft-basel-greifengasse",
+        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-genossenschaft-basel-greifengasse"
       ],
       "fr": [
         "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-basel-greifengasse-odsx97",
@@ -1552,7 +1528,8 @@
         "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-basel-greifengasse-1ffee067": "BS"
       },
       "de": {
-        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-basel-greifengasse-1ffee067": "BS"
+        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-basel-greifengasse-1ffee067": "BS",
+        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-genossenschaft-basel-greifengasse-c9a289b1": "BS"
       },
       "fr": {
         "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-basel-greifengasse-1ffee067": "BS"
@@ -2772,17 +2749,17 @@
     "previousSlugs": [
       "mitarbeiter-in-gastronomie-coop-ristorante-winterthur-jastfh",
       "collaboratore-trice-gastronomie-coop-ristorante-winterthur-jastfh",
-      "mitarbeiter-in-gastronomie-coop-genossenschaft-winterthur",
       "mitarbeiter-in-gastronomie-coop-ristorante-winterthur-6685c039",
       "collaboratore-trice-gastronomie-coop-ristorante-winterthur-snfdvy-7ee69978",
       "associate-gastronomie-coop-ristorante-winterthur-snfdvy",
       "mitarbeiter-in-gastronomie-coop-ristorante-winterthur-snfdvy",
       "collaborateur-trice-gastronomie-coop-ristorante-winterthur-snfdvy",
       "associate-gastronomie-coop-ristorante-winterthur-snfdvy-3965123a",
-      "collaboratore-trice-gastronomie-coop-ristorante-winterthur-snfdvy",
       "mitarbeiter-in-gastronomie-coop-ristorante-winterthur-snfdvy-15847175",
       "collaborateur-trice-gastronomie-coop-ristorante-winterthur-snfdvy-9ba4ab2c",
-      "mitarbeiter-in-gastronomie-coop-genossenschaft-winterthur-a2f7312a"
+      "mitarbeiter-in-gastronomie-coop-genossenschaft-winterthur-a2f7312a",
+      "mitarbeiter-in-gastronomie-coop-genossenschaft-winterthur",
+      "collaboratore-trice-gastronomie-coop-ristorante-winterthur-snfdvy"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -2797,29 +2774,29 @@
         "collaboratore-trice-gastronomie-coop-ristorante-winterthur-jastfh",
         "mitarbeiter-in-gastronomie-coop-ristorante-winterthur-6685c039",
         "associate-gastronomie-coop-ristorante-winterthur-snfdvy-3965123a",
-        "collaboratore-trice-gastronomie-coop-ristorante-winterthur-snfdvy",
         "mitarbeiter-in-gastronomie-coop-ristorante-winterthur-snfdvy",
         "collaborateur-trice-gastronomie-coop-ristorante-winterthur-snfdvy",
-        "mitarbeiter-in-gastronomie-coop-genossenschaft-winterthur"
+        "mitarbeiter-in-gastronomie-coop-genossenschaft-winterthur",
+        "collaboratore-trice-gastronomie-coop-ristorante-winterthur-snfdvy"
       ],
       "de": [
         "mitarbeiter-in-gastronomie-coop-ristorante-winterthur-jastfh",
         "collaboratore-trice-gastronomie-coop-ristorante-winterthur-jastfh",
-        "mitarbeiter-in-gastronomie-coop-genossenschaft-winterthur",
         "mitarbeiter-in-gastronomie-coop-ristorante-winterthur-snfdvy-15847175",
-        "collaboratore-trice-gastronomie-coop-ristorante-winterthur-snfdvy",
         "associate-gastronomie-coop-ristorante-winterthur-snfdvy",
         "collaborateur-trice-gastronomie-coop-ristorante-winterthur-snfdvy",
-        "mitarbeiter-in-gastronomie-coop-genossenschaft-winterthur-a2f7312a"
+        "mitarbeiter-in-gastronomie-coop-genossenschaft-winterthur-a2f7312a",
+        "mitarbeiter-in-gastronomie-coop-genossenschaft-winterthur",
+        "collaboratore-trice-gastronomie-coop-ristorante-winterthur-snfdvy"
       ],
       "fr": [
         "collaboratore-trice-gastronomie-coop-ristorante-winterthur-jastfh",
         "mitarbeiter-in-gastronomie-coop-ristorante-winterthur-6685c039",
         "collaborateur-trice-gastronomie-coop-ristorante-winterthur-snfdvy-9ba4ab2c",
-        "collaboratore-trice-gastronomie-coop-ristorante-winterthur-snfdvy",
         "associate-gastronomie-coop-ristorante-winterthur-snfdvy",
         "mitarbeiter-in-gastronomie-coop-ristorante-winterthur-snfdvy",
-        "mitarbeiter-in-gastronomie-coop-genossenschaft-winterthur"
+        "mitarbeiter-in-gastronomie-coop-genossenschaft-winterthur",
+        "collaboratore-trice-gastronomie-coop-ristorante-winterthur-snfdvy"
       ]
     },
     "postalCode": "8400",
@@ -2845,16 +2822,19 @@
       },
       "en": {
         "mitarbeiter-in-gastronomie-coop-ristorante-winterthur-6685c039": "ZH",
-        "associate-gastronomie-coop-ristorante-winterthur-snfdvy-3965123a": "ZH"
+        "associate-gastronomie-coop-ristorante-winterthur-snfdvy-3965123a": "ZH",
+        "collaboratore-trice-gastronomie-coop-ristorante-winterthur-snfdvy-7ee69978": "ZH"
       },
       "de": {
         "mitarbeiter-in-gastronomie-coop-ristorante-winterthur-6685c039": "ZH",
         "mitarbeiter-in-gastronomie-coop-ristorante-winterthur-snfdvy-15847175": "ZH",
-        "mitarbeiter-in-gastronomie-coop-genossenschaft-winterthur-a2f7312a": "ZH"
+        "mitarbeiter-in-gastronomie-coop-genossenschaft-winterthur-a2f7312a": "ZH",
+        "collaboratore-trice-gastronomie-coop-ristorante-winterthur-snfdvy-7ee69978": "ZH"
       },
       "fr": {
         "mitarbeiter-in-gastronomie-coop-ristorante-winterthur-6685c039": "ZH",
-        "collaborateur-trice-gastronomie-coop-ristorante-winterthur-snfdvy-9ba4ab2c": "ZH"
+        "collaborateur-trice-gastronomie-coop-ristorante-winterthur-snfdvy-9ba4ab2c": "ZH",
+        "collaboratore-trice-gastronomie-coop-ristorante-winterthur-snfdvy-7ee69978": "ZH"
       }
     }
   },
@@ -17425,12 +17405,6 @@
     "routeOwners": [
       {
         "locale": "it",
-        "slug": "ot-security-spezialist-in-ot-architekt-in-80-100-coop-wangen-bei-olten",
-        "path": "/cerca-lavoro-ticino/ot-security-spezialist-in-ot-architekt-in-80-100-coop-wangen-bei-olten",
-        "canton": "TI"
-      },
-      {
-        "locale": "it",
         "slug": "ot-security-spezialist-in-ot-architekt-in-80-100-coop-wangen-bei-olten-51755280",
         "path": "/cerca-lavoro-soletta/ot-security-spezialist-in-ot-architekt-in-80-100-coop-wangen-bei-olten-51755280",
         "canton": "SO"
@@ -17862,7 +17836,7 @@
     "slugByLocale": {
       "it": "magazziniere-a-vendita-coop-aesch",
       "en": "warehouse-worker-sales-coop-aesch",
-      "de": "magaziner-in-verkauf-coop-genossenschaft-aesch",
+      "de": "magaziner-in-verkauf-coop-genossenschaft-aesch-8cf3694b",
       "fr": "magasinier-magasiniere-vente-coop-aesch"
     },
     "sector": "",
@@ -17870,33 +17844,40 @@
     "previousSlugs": [
       "magaziner-in-vendita-coop-aesch-gwubis",
       "magaziner-in-verkauf-coop-aesch-gwubis",
-      "magaziner-in-verkauf-coop-aesch",
       "magaziner-in-sales-coop-aesch-gwubis",
       "magaziner-in-vente-coop-aesch-gwubis",
-      "magazziniere-a-vendita-coop-aesch"
+      "magazziniere-a-vendita-coop-aesch",
+      "magaziner-in-verkauf-coop-aesch",
+      "magaziner-in-verkauf-coop-aesch-edb809be",
+      "magaziner-in-verkauf-coop-genossenschaft-aesch"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "magaziner-in-verkauf-coop-aesch",
-        "magaziner-in-vendita-coop-aesch-gwubis"
+        "magaziner-in-verkauf-coop-aesch-edb809be",
+        "magaziner-in-vendita-coop-aesch-gwubis",
+        "magaziner-in-verkauf-coop-aesch"
       ],
       "en": [
         "magaziner-in-vendita-coop-aesch-gwubis",
-        "magaziner-in-verkauf-coop-aesch",
+        "magaziner-in-verkauf-coop-aesch-edb809be",
         "magaziner-in-sales-coop-aesch-gwubis",
-        "magazziniere-a-vendita-coop-aesch"
+        "magazziniere-a-vendita-coop-aesch",
+        "magaziner-in-verkauf-coop-aesch"
       ],
       "de": [
         "magaziner-in-vendita-coop-aesch-gwubis",
         "magaziner-in-verkauf-coop-aesch-gwubis",
+        "magaziner-in-verkauf-coop-aesch-edb809be",
+        "magazziniere-a-vendita-coop-aesch",
         "magaziner-in-verkauf-coop-aesch",
-        "magazziniere-a-vendita-coop-aesch"
+        "magaziner-in-verkauf-coop-genossenschaft-aesch"
       ],
       "fr": [
         "magaziner-in-vendita-coop-aesch-gwubis",
-        "magaziner-in-verkauf-coop-aesch",
+        "magaziner-in-verkauf-coop-aesch-edb809be",
         "magaziner-in-vente-coop-aesch-gwubis",
-        "magazziniere-a-vendita-coop-aesch"
+        "magazziniere-a-vendita-coop-aesch",
+        "magaziner-in-verkauf-coop-aesch"
       ]
     },
     "postalCode": "4147",
@@ -17914,7 +17895,22 @@
         "path": "/cerca-lavoro-ticino/magazziniere-a-vendita-coop-aesch",
         "canton": "TI"
       }
-    ]
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "magaziner-in-verkauf-coop-aesch-edb809be": "BE"
+      },
+      "en": {
+        "magaziner-in-verkauf-coop-aesch-edb809be": "BE"
+      },
+      "de": {
+        "magaziner-in-verkauf-coop-genossenschaft-aesch-8cf3694b": "BE",
+        "magaziner-in-verkauf-coop-aesch-edb809be": "BE"
+      },
+      "fr": {
+        "magaziner-in-verkauf-coop-aesch-edb809be": "BE"
+      }
+    }
   },
   {
     "id": "company-5a243d",
@@ -19679,12 +19675,6 @@
     "routeOwners": [
       {
         "locale": "it",
-        "slug": "aspirant-in-stv-geschaftsfuhrer-in-coop-buochs",
-        "path": "/cerca-lavoro-ticino/aspirant-in-stv-geschaftsfuhrer-in-coop-buochs",
-        "canton": "TI"
-      },
-      {
-        "locale": "it",
         "slug": "aspirant-in-stv-geschaftsfuhrer-in-coop-buochs-3767aa90",
         "path": "/cerca-lavoro-nidvaldo/aspirant-in-stv-geschaftsfuhrer-in-coop-buochs-3767aa90",
         "canton": "NW"
@@ -19803,12 +19793,6 @@
     "routeOwners": [
       {
         "locale": "it",
-        "slug": "aspirant-in-stv-geschaftsfuhrer-in-coop-unterageri",
-        "path": "/cerca-lavoro-ticino/aspirant-in-stv-geschaftsfuhrer-in-coop-unterageri",
-        "canton": "TI"
-      },
-      {
-        "locale": "it",
         "slug": "aspirant-in-stv-geschaftsfuhrer-in-coop-unterageri-6e662d0f",
         "path": "/cerca-lavoro-zugo/aspirant-in-stv-geschaftsfuhrer-in-coop-unterageri-6e662d0f",
         "canton": "ZG"
@@ -19925,12 +19909,6 @@
     "sourceIdentity": "url:https://jobs.coopjobs.ch/offene-stellen/aspirant-in-stv-geschaeftsfuehrer-in/12ce9fda-5d90-4a8b-85a5-604ec5ef1608",
     "firstSeenAt": "2026-08-27T03:38:12.323Z",
     "routeOwners": [
-      {
-        "locale": "it",
-        "slug": "aspirant-in-stv-geschaftsfuhrer-in-coop-zug",
-        "path": "/cerca-lavoro-ticino/aspirant-in-stv-geschaftsfuhrer-in-coop-zug",
-        "canton": "TI"
-      },
       {
         "locale": "it",
         "slug": "aspirant-in-stv-geschaftsfuhrer-in-coop-zug-0be9ec85",
@@ -30447,7 +30425,8 @@
       "magazziniere-a-addetto-a-alle-vendite-coop-genossenschaft-ilanz-glion-044459b2",
       "magaziner-in-verkauf-coop-ilanz-glion-fb875cf7",
       "magaziner-in-verkauf-coop-genossenschaft-ilanz-glion",
-      "magaziner-in-verkauf-coop-ilanz-glion"
+      "magaziner-in-verkauf-coop-ilanz-glion",
+      "magaziner-in-verkauf-coop-ilanz-glion-2"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -31685,9 +31664,10 @@
       "verkaufer-in-food-coop-zurich-5-06f5d7d4",
       "verkaufer-in-food-coop-zurich-8-450ef6bb",
       "seller-food-coop-genossenschaft-zurich-728ba797",
-      "verkaufer-in-food-coop-zurich-8",
       "produits-alimentaires-vendus-coop-genossenschaft-zurich-73c42463",
-      "aliments-pour-vendeurs-coop-genossenschaft-zurich-0f27e92c"
+      "aliments-pour-vendeurs-coop-genossenschaft-zurich-0f27e92c",
+      "verkaufer-in-food-coop-zurich-8",
+      "aliments-pour-vendeurs-coop-genossenschaft-zurich"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -31734,8 +31714,8 @@
         "verkaufer-in-food-coop-zurich-9-0ba221c3",
         "verkaufer-in-food-coop-zurich-4-adc2151d",
         "verkaufer-in-food-coop-zurich-7-e37f4985",
-        "verkaufer-in-food-coop-zurich-8",
-        "aliments-pour-vendeurs-coop-genossenschaft-zurich"
+        "aliments-pour-vendeurs-coop-genossenschaft-zurich",
+        "verkaufer-in-food-coop-zurich-8"
       ],
       "de": [
         "verkaufer-in-food-coop-zurich-2vkebc",
@@ -31746,8 +31726,8 @@
         "verkaufer-in-food-coop-zurich-9-0ba221c3",
         "verkaufer-in-food-coop-zurich-4-adc2151d",
         "verkaufer-in-food-coop-zurich-7-e37f4985",
-        "verkaufer-in-food-coop-zurich-8",
-        "aliments-pour-vendeurs-coop-genossenschaft-zurich"
+        "aliments-pour-vendeurs-coop-genossenschaft-zurich",
+        "verkaufer-in-food-coop-zurich-8"
       ],
       "fr": [
         "produits-alimentaires-vendus-coop-genossenschaft-zurich-73c42463",
@@ -31877,7 +31857,6 @@
         "verkaufer-in-food-coop-genossenschaft-zurich-pnesf1": "ZH",
         "verkaufer-in-food-coop-genossenschaft-zurich-r42yg2": "ZH",
         "verkaufer-in-food-coop-genossenschaft-zurich-s1kqwn": "ZH",
-        "verkaufer-in-food-coop-zurich-8": "ZH",
         "verkaufer-in-food-coop-zurich-2vkebc": "ZH",
         "verkaufer-in-food-coop-zurich-lzcumx": "ZH",
         "seller-food-coop-genossenschaft-zurich-728ba797": "ZH",
@@ -31891,7 +31870,8 @@
         "verkaufer-in-food-coop-zurich-12-51651fc8": "ZH",
         "verkaufer-in-food-coop-zurich-37804894": "ZH",
         "verkaufer-in-food-coop-zurich-5-06f5d7d4": "ZH",
-        "produits-alimentaires-vendus-coop-genossenschaft-zurich-73c42463": "ZH"
+        "produits-alimentaires-vendus-coop-genossenschaft-zurich-73c42463": "ZH",
+        "verkaufer-in-food-coop-zurich-8-450ef6bb": "ZH"
       },
       "de": {
         "verkaufer-in-food-coop-zurich-zc0in8": "ZH",
@@ -31931,7 +31911,6 @@
         "verkaufer-in-food-coop-genossenschaft-zurich-pnesf1": "ZH",
         "verkaufer-in-food-coop-genossenschaft-zurich-r42yg2": "ZH",
         "verkaufer-in-food-coop-genossenschaft-zurich-s1kqwn": "ZH",
-        "verkaufer-in-food-coop-zurich-8": "ZH",
         "verkaufer-in-food-coop-zurich-2vkebc": "ZH",
         "verkaufer-in-food-coop-zurich-lzcumx": "ZH",
         "verkaufer-in-food-coop-genossenschaft-zurich-0c99bed9": "ZH",
@@ -31946,7 +31925,8 @@
         "verkaufer-in-food-coop-zurich-37804894": "ZH",
         "verkaufer-in-food-coop-zurich-5-06f5d7d4": "ZH",
         "seller-food-coop-genossenschaft-zurich-728ba797": "ZH",
-        "produits-alimentaires-vendus-coop-genossenschaft-zurich-73c42463": "ZH"
+        "produits-alimentaires-vendus-coop-genossenschaft-zurich-73c42463": "ZH",
+        "verkaufer-in-food-coop-zurich-8-450ef6bb": "ZH"
       },
       "fr": {
         "verkaufer-in-food-coop-zurich-zc0in8": "ZH",
@@ -31988,7 +31968,6 @@
         "verkaufer-in-food-coop-genossenschaft-zurich-pnesf1": "ZH",
         "verkaufer-in-food-coop-genossenschaft-zurich-r42yg2": "ZH",
         "verkaufer-in-food-coop-genossenschaft-zurich-s1kqwn": "ZH",
-        "verkaufer-in-food-coop-zurich-8": "ZH",
         "verkaufer-in-food-coop-zurich-2vkebc": "ZH",
         "verkaufer-in-food-coop-zurich-lzcumx": "ZH",
         "produits-alimentaires-vendus-coop-genossenschaft-zurich-73c42463": "ZH",
@@ -32003,7 +31982,8 @@
         "verkaufer-in-food-coop-zurich-37804894": "ZH",
         "verkaufer-in-food-coop-zurich-5-06f5d7d4": "ZH",
         "seller-food-coop-genossenschaft-zurich-728ba797": "ZH",
-        "aliments-pour-vendeurs-coop-genossenschaft-zurich-0f27e92c": "ZH"
+        "aliments-pour-vendeurs-coop-genossenschaft-zurich-0f27e92c": "ZH",
+        "verkaufer-in-food-coop-zurich-8-450ef6bb": "ZH"
       }
     },
     "postalCode": "8047",
@@ -43691,8 +43671,8 @@
       "kochin-koch-m-w-d-coop-ristorante-uzwil-1fqznn-20b8761f",
       "kochin-koch-m-w-d-coop-ristorante-uzwil-4f258eb1",
       "kochin-koch-m-w-d-coop-ristorante-uzwil-2-394d6476",
-      "kochin-koch-m-w-d-coop-ristorante-uzwil",
-      "kochin-koch-w-m-d-coop-genossenschaft-uzwil"
+      "kochin-koch-w-m-d-coop-genossenschaft-uzwil",
+      "kochin-koch-m-w-d-coop-ristorante-uzwil"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -156622,5 +156602,110 @@
         "title": "Mitarbeiter:in Gastronomie"
       }
     ]
+  },
+  {
+    "id": "company-tutubs",
+    "slug": "vendita-prodotti-alimentari-freschi-coop-genossenschaft-biberist-317cd3f8",
+    "title": "Verkäufer:in Food / Frischprodukte",
+    "titleByLocale": {
+      "it": "Vendita Prodotti alimentari / freschi",
+      "en": "Seller Food / Fresh Products",
+      "de": "Verkäufer:in Food / Frischprodukte",
+      "fr": "Produits de vente / Produits frais"
+    },
+    "company": "Coop Genossenschaft",
+    "companyKey": "coop-ticino",
+    "location": "Biberist",
+    "canton": "SO",
+    "addressLocality": "Biberist",
+    "descriptionByLocale": {
+      "it": "## Venditore: in Food / Prodotti freschi\n\nCoop cooperative — Biberist, SO, Svizzera\n\n- Apertura del lavoro: immediatamente o per accordo\n- Specialità: Vendita Cibo\n- Ubicazione: Coop, Hauptstrasse 44, 4562 Biberist\n- Pensum: fino a 8 ore / settimana\n\n## Compiti\n- Amate la varietà, quindi servite e consigliate i nostri clienti in diversi reparti – sempre cordiali e impegnati.\n- Grazie al vostro uso attivo, le merci vendono meglio e sono gestiti top.\n- È chiaro che si rispettano le nostre esigenze, sia esso freschezza e qualità, igiene, regolamenti di temperatura o la data di scadenza.\n- I vostri sforzi nei registri di cassa sono anche variati se supporta il team.\n\n## Requisiti\n- Sei addestrato in vendita al dettaglio (istruzione di base) o hai già acquisito molta esperienza nelle vendite? Bingo, allora applica.\n- I tempi di assegnazione sono flessibili, ma questo non ti causerà problemi.\n- Padroneggiare bene il tedesco, in conversazione e su carta.\n- Sconti: Sconti sull'offerta di viaggio ITS Coop Travel, 5 volte il numero di punti super nel supermercato, fino a 20% di sconto su vari servizi assicurativi, fino a 20% di sconto in tutti i formati del Gruppo Coop, abbonamenti mobili e prepagati su Coop Mobile, Reka Card: Sconto sull'acquisto, Sconto sulla Mobility CarSharing, Sconto del personale anche per partner:in (vivere nella stessa famiglia), Sconti su abbonamento GA, Sconti sugli eventi culturali\n- Condizioni di lavoro: Fondo pensione: 2/3 è pagato da Coop, Condizioni di lavoro e parità di retribuzione certificata, premi di fedeltà, piano di risparmio del Fondo pensione, contratto di lavoro totale (GAV), 18 settimane di congedo di maternità retribuito e tre settimane di congedo di paternità retribuito\n- Orario di lavoro: 5 settimane vacanze, modelli di tempo di lavoro flessibili\n- Ulteriore istruzione: Più di 600 corsi di formazione interna, gestione del talento con diverse opportunità di sviluppo, formazione e ulteriori offerte di istruzione della L-GAV e Coop\n- Sostenibilità: Impegno a persone, animali e natura con oltre 400 azioni\n- Comunicazione: applicazione interna per i dipendenti\n- Salute: Aggiornamento Fitness: Fr. 200.– Sconto su abbonamento annuale, partecipazione gratuita a varie piste aziendali, offerte sportive interne\n\n## La persona di contatto\ntedesco Steiner\nHR Marketing\n\nTipo: Tempo parziale\n♪ Sede. ♪ Biberista",
+      "en": "## Seller: in Food / Fresh Products\n\n**Coop cooperative** — Biberist, SO, Svizzera\n\n- Job opening: immediately or by agreement\n- Specialty: Sales Food\n- Location: Coop, Hauptstrasse 44, 4562 Biberist\n- Pensum: up to 8 hours/week\n\n## Tasks\n- You love variety, so you serve and advise our customers in different departments – always friendly and committed.\n- Thanks to your active use, the goods sell better and are managed top.\n- It is clear that you comply with our requirements, be it freshness and quality, hygiene, temperature regulations or the expiration date.\n- Your efforts at the cash registers are also varied if you support the team.\n\n## Requirements\n- Are you trained in retail (basic education) or have you already gained a lot of experience in sales? Bingo, then apply.\n- Your assignment times are flexible, but that won’t cause you any problems.\n- You master German well, in conversation and on paper.\n- Discounts: Discount on the travel offer ITS Coop Travel, 5 times the number of super points in the supermarket, up to 20% discount on various insurance services, up to 20% discount in all formats of the Coop Group, cheaper mobile and prepaid subscriptions on Coop Mobile, Reka Card: Discount on purchase, Discount on Mobility CarSharing, Personnel discount also for partners:in (living in the same household), Discount on GA subscription, Discounts on cultural events, Discounts for leisure activities\n- Conditions of Employment: Pension Fund: 2/3 is paid by Coop, Attractive Conditions of Employment and Certified Equal Pay, Loyalty Premiums, Pension Fund Savings Plan, Total Employment Contract (GAV), 18 weeks of paid maternity leave and three weeks of paid paternity leave\n- Working time: 5 weeks holidays, flexible working time models\n- Further education: More than 600 internal training courses, talent management with diverse development opportunities, training and further education offers of the L-GAV and Coop\n- Sustainability: Commitment to people, animals and nature with more than 400 actions\n- Communication: internal app for employees\n- Health: Update Fitness: Fr. 200.– Discount on annual subscription, free participation in various company runs, in-house sports offers\n\n## Your contact person\nGermann Steiner\nHR Marketing\n\n**Tipo:** Part-time\n**Sede:** Biberist",
+      "de": "## Verkäufer:in Food / Frischprodukte\n\n**Coop Genossenschaft** — Biberist, SO, Svizzera\n\n- Stellenantritt: per sofort oder nach Vereinbarung\n- Fachrichtung: Verkauf Food\n- Arbeitsort: Coop, Hauptstrasse 44, 4562 Biberist\n- Pensum: bis 8 Std./Woche\n\n## Aufgaben\n- Du liebst die Abwechslung, darum bedienst und berätst du unsere Kundschaft in verschiedenen Abteilungen – stets freundlich und engagiert.\n- Dank deinem aktiven Einsatz verkaufen sich die Waren besser und werden top bewirtschaftet.\n- Klar, dass du unsere Vorgaben einhältst, sei es bei Frische und Qualität, punkto Hygiene, Temperaturvorschriften oder des Verfalldatums.\n- Abwechslungsreich ist auch dein Einsatz an den Kassen, wenn du das Team unterstützt.\n\n## Anforderungen\n- Bist du im Detailhandel ausgebildet (Grundbildung) oder hast du bereits viel Erfahrung im Verkauf gemacht? Bingo, dann bewirb dich.\n- Deine Einsatzzeiten sind flexibel, aber das macht dir keine Probleme.\n- Deutsch beherrschst du gut, und zwar im Gespräch und auf Papier.\n- Vergünstigungen: Rabatt auf das Reiseangebot ITS Coop Travel, 5-fache Anzahl Superpunkte im Supermarkt, bis zu 20% Rabatt auf verschiedene Versicherungsleistungen, bis zu 20% Rabatt in allen Formaten der Coop-Gruppe, günstigere Mobile- und Prepaid-Abos bei Coop Mobile, Reka-Card: Vergünstigung bei Bezug, Vergünstigung bei Mobility CarSharing, Personalrabatt auch für Partner:in (im gleichen Haushalt lebend), Vergünstigung bei GA-Abonnement, Vergünstigungen bei Kulturanlässen, Vergünstigungen für Freizeitaktivitäten\n- Anstellungsbedingungen: Pensionskasse: 2/3 wird von Coop einbezahlt, Attraktive Anstellungsbedingungen und zertifizierte Lohngleichheit, Treueprämien, Sparplan bei der Pensionskasse,Gesamtarbeitsvertrag (GAV), 18 Wochen bezahlter Mutterschaftsurlaub und drei Wochen bezahlter Vaterschaftsurlaub\n- Arbeitszeit: 5 Wochen Ferien, flexible Arbeitszeitmodelle\n- Weiterbildung: Über 600 interne Weiterbildungskurse, Talentmanagement mit vielfältigen Entwicklungsmöglichkeiten, Aus- und Weiterbildungsangeboten des L-GAV und Coop\n- Nachhaltigkeit: Engagement für Mensch, Tier und Natur mit über 400 Taten\n- Kommunikation: interne App für Mitarbeitende\n- Gesundheit: Update-Fitness: Fr. 200.– Rabatt aufs Jahresabonnement, Gratis Teilnahme an verschiedenen Firmenläufen, Firmeninterne Sportangebote\n\n## Deine Ansprechperson\nGermann Steiner\nHR Marketing\n\n**Tipo:** Part-time\n**Sede:** Biberist",
+      "fr": "## Vendeur: dans les aliments / produits frais\n\n**Coop cooperative** — Biberist, SO, Svizzera\n\n- Ouverture d'emploi: immédiatement ou par accord\n- Spécialité: Vente d'aliments\n- Lieu: Coop, Hauptstrasse 44, 4562 Biberist\n- Pensum: jusqu'à 8 heures/semaine\n\n## Tâches\n- Vous aimez la variété, de sorte que vous servez et conseillez nos clients dans différents départements – toujours amical et engagé.\n- Grâce à votre utilisation active, les marchandises se vendent mieux et sont gérées haut.\n- Il est clair que vous respectez nos exigences, qu'il s'agisse de fraîcheur et de qualité, d'hygiène, de régulation de la température ou de la date d'expiration.\n- Vos efforts aux caisses enregistreuses sont également variés si vous soutenez l'équipe.\n\n## Exigences\n- Êtes-vous formé au commerce de détail (éducation de base) ou avez-vous déjà acquis beaucoup d'expérience dans les ventes? Bingo, puis appliquez.\n- Vos temps d'affectation sont flexibles, mais cela ne vous cause aucun problème.\n- Vous maîtrisez bien l'allemand, en conversation et sur papier.\n- Réductions: Réduction sur l'offre de voyage ITS Coop Travel, 5 fois le nombre de super points dans le supermarché, jusqu'à 20% de réduction sur les différents services d'assurance, jusqu'à 20% de réduction dans tous les formats du groupe Coop, abonnements mobiles et prépayés moins chers sur Coop Mobile, Reka Card: Réduction sur l'achat, Réduction sur le partage de voiture de mobilité, Réduction personnel également pour les partenaires:dans (habitant dans le même ménage), Réduction sur l'abonnement GA, Réductions sur les événements culturels, Réductions pour les activités de loisirs\n- Conditions d'emploi: Caisse de retraite: 2/3 est payé par Coop, Conditions d'emploi attrayantes et salaire égal certifié, Primes de fidélité, Régime d'épargne-retraite, Contrat d'emploi total (GAV), 18 semaines de congé de maternité payé et trois semaines de congé de paternité payé\n- Temps de travail: 5 semaines de vacances, modèles flexibles de temps de travail\n- Formation complémentaire: plus de 600 cours de formation interne, gestion des talents avec des possibilités de développement diverses, formation et offres de formation complémentaire du L-GAV et du Coop\n- Durabilité : Engagement envers les personnes, les animaux et la nature avec plus de 400 actions\n- Communication: application interne pour les salariés\n- Santé : Mise à jour de la condition physique : 200.– Réduction sur l'abonnement annuel, participation gratuite à diverses activités d'entreprise, offres de sports maison\n\n## Votre personne à contacter\nAllemand Steiner\nMarketing des ressources humaines\n\n**Tipo:** Temps partiel\n**Sécurité :** Biberiste"
+    },
+    "slugByLocale": {
+      "it": "vendita-prodotti-alimentari-freschi-coop-genossenschaft-biberist-317cd3f8",
+      "en": "seller-food-fresh-products-coop-genossenschaft-biberist-72db44c9",
+      "de": "verkaufer-in-food-frischprodukte-coop-genossenschaft-biberist-dc0ff7da",
+      "fr": "produits-de-vente-produits-frais-coop-genossenschaft-biberist-7b4409dd"
+    },
+    "sector": "",
+    "expiredAt": "2027-01-01T11:08:41.625Z",
+    "previousSlugs": [
+      "verkaufer-in-food-frischprodukte-coop-biberist-tutubs",
+      "verkaufer-in-food-frischprodukte-coop-biberist-2"
+    ],
+    "previousSlugsByLocale": {
+      "it": [
+        "verkaufer-in-food-frischprodukte-coop-biberist-tutubs",
+        "verkaufer-in-food-frischprodukte-coop-biberist-6d970e89",
+        "verkaufer-in-food-frischprodukte-coop-biberist-2",
+        "verkaufer-in-food-frischprodukte-coop-biberist-l8km8h-60b77989",
+        "vendita-prodotti-alimentari-freschi-coop-genossenschaft-biberist-317cd3f8"
+      ],
+      "en": [
+        "verkaufer-in-food-frischprodukte-coop-biberist-tutubs",
+        "verkaufer-in-food-frischprodukte-coop-biberist-6d970e89",
+        "vendita-prodotti-alimentari-freschi-coop-genossenschaft-biberist-317cd3f8",
+        "verkaufer-in-food-frischprodukte-coop-biberist-2",
+        "verkaufer-in-food-frischprodukte-coop-biberist-l8km8h-60b77989"
+      ],
+      "de": [
+        "verkaufer-in-food-frischprodukte-coop-biberist-tutubs",
+        "verkaufer-in-food-frischprodukte-coop-biberist-6d970e89",
+        "vendita-prodotti-alimentari-freschi-coop-genossenschaft-biberist-317cd3f8",
+        "verkaufer-in-food-frischprodukte-coop-biberist-2",
+        "verkaufer-in-food-frischprodukte-coop-biberist-l8km8h-60b77989"
+      ],
+      "fr": [
+        "verkaufer-in-food-frischprodukte-coop-biberist-tutubs",
+        "verkaufer-in-food-frischprodukte-coop-biberist-6d970e89",
+        "vendita-prodotti-alimentari-freschi-coop-genossenschaft-biberist-317cd3f8",
+        "verkaufer-in-food-frischprodukte-coop-biberist-2",
+        "verkaufer-in-food-frischprodukte-coop-biberist-l8km8h-60b77989"
+      ]
+    },
+    "postalCode": "4562",
+    "streetAddress": "Hauptstrasse 44",
+    "salaryMin": 70500,
+    "salaryMax": 105500,
+    "salaryCurrency": "CHF",
+    "salaryPeriod": "YEAR",
+    "sourceIdentity": "url:https://jobs.coopjobs.ch/offene-stellen/verkaeufer-in-food-frischprodukte/8b20e628-ecc5-45ca-8ce3-e09e7fc05426",
+    "firstSeenAt": "2026-11-04T21:31:23.145Z",
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "vendita-prodotti-alimentari-freschi-coop-genossenschaft-biberist-317cd3f8",
+        "path": "/cerca-lavoro-ticino/vendita-prodotti-alimentari-freschi-coop-genossenschaft-biberist-317cd3f8",
+        "canton": "TI"
+      }
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "verkaufer-in-food-frischprodukte-coop-biberist-6d970e89": "SO",
+        "verkaufer-in-food-frischprodukte-coop-biberist-l8km8h-60b77989": "SO",
+        "vendita-prodotti-alimentari-freschi-coop-genossenschaft-biberist-317cd3f8": "SO"
+      },
+      "en": {
+        "verkaufer-in-food-frischprodukte-coop-biberist-6d970e89": "SO",
+        "verkaufer-in-food-frischprodukte-coop-biberist-l8km8h-60b77989": "SO",
+        "seller-food-fresh-products-coop-genossenschaft-biberist-72db44c9": "SO",
+        "vendita-prodotti-alimentari-freschi-coop-genossenschaft-biberist-317cd3f8": "SO"
+      },
+      "de": {
+        "verkaufer-in-food-frischprodukte-coop-biberist-6d970e89": "SO",
+        "verkaufer-in-food-frischprodukte-coop-biberist-l8km8h-60b77989": "SO",
+        "verkaufer-in-food-frischprodukte-coop-genossenschaft-biberist-dc0ff7da": "SO",
+        "vendita-prodotti-alimentari-freschi-coop-genossenschaft-biberist-317cd3f8": "SO"
+      },
+      "fr": {
+        "verkaufer-in-food-frischprodukte-coop-biberist-6d970e89": "SO",
+        "verkaufer-in-food-frischprodukte-coop-biberist-l8km8h-60b77989": "SO",
+        "produits-de-vente-produits-frais-coop-genossenschaft-biberist-7b4409dd": "SO",
+        "vendita-prodotti-alimentari-freschi-coop-genossenschaft-biberist-317cd3f8": "SO"
+      }
+    }
   }
 ]
