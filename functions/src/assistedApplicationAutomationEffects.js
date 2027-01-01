@@ -35,7 +35,7 @@ import {
   sendOrderNotification,
 } from './assistedApplicationNotifications.js';
 import { getReviewTokenSecret, mintReviewToken } from './assistedApplicationReviewToken.js';
-import { openRequiredDocuments } from './assistedApplicationExtraDocuments.js';
+import { currentDocumentHolds, openRequiredDocuments } from './assistedApplicationExtraDocuments.js';
 import { fitNoticeOf, fitNoticeWording } from './assistedApplicationFitNotice.js';
 import { candidateWithEdits, questionsForCandidate, requiredPortalConsentAffirmed } from './assistedApplicationCandidateEdits.js';
 import { withOperationalQuestionAnswers } from './assistedApplicationOperationalAnswers.js';
@@ -133,9 +133,8 @@ async function sendAutomationEmail({ db, orderId, effect, flow, nowMs, deps }) {
   ]);
   const waitingForCandidateRequirements = CANDIDATE_REQUIREMENT_EMAILS.has(effect.kind)
     || (effect.kind === 'candidate_review' && effect.held === true);
-  const heldRequirements = (Array.isArray(flow?.heldBy) ? flow.heldBy : [])
-    .filter((held) => /^(question|document):/.test(String(held)))
-    .map(String);
+  const heldRequirements = currentDocumentHolds(flow?.heldBy, draft, flow)
+    .filter((held) => /^(question|document):/.test(held));
   // A notification is actionable only when the current draft can render the
   // exact hold that caused it. This is the last line of defence for legacy or
   // truncated flows: no blank candidate link, no reminder for a stale hold.

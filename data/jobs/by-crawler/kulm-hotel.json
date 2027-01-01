@@ -5,10 +5,10 @@
   "jobs": [
     {
       "id": "kulm-hotel-657db14b1a7a",
-      "slug": "sous-chef-cucina-principale-16-punti-gaultmillau-in-un-grand-hotel-5-stelle-superior-m-f-d-kulm-hotel-st-moritz",
+      "slug": "sous-chef-cucina-principale-16-punti-gaultmillau-in-un-grand-hotel-5-stelle-superior-m-w-d-kulm-hotel-st-moritz-pontresina",
       "slugByLocale": {
-        "it": "sous-chef-cucina-principale-16-punti-gaultmillau-in-un-grand-hotel-5-stelle-superior-m-f-d-kulm-hotel-st-moritz",
         "en": "sous-chef-main-kitchen-16-gaultmillau-points-in-a-5-star-superior-grand-hotel-m-w-d-kulm",
+        "it": "sous-chef-cucina-principale-16-punti-gaultmillau-in-un-grand-hotel-5-stelle-superior-m-w-d-kulm-hotel-st-moritz-pontresina",
         "de": "souschef-hauptkuche-16-gaultmillau-punkte-in-einem-5-sterne-superior-grandhotel-m-w-d-kulm-hotel-st-moritz-pontresina",
         "fr": "sous-chef-cuisine-principale-16-gaultmillau-points-dans-un-grand-hotel-superieur-5-etoiles-h-f-d-kulm-hotel-st-moritz"
       },
@@ -57,21 +57,6 @@
       "requirementsByLocale": {},
       "department": "Grand Hotel Kronenhof",
       "pensum": "100%",
-      "previousSlugsByLocale": {
-        "it": [
-          "sous-chef-main-kitchen-16-gaultmillau-points-in-a-5-star-superior-grand-hotel-m-w-d-kulm"
-        ],
-        "de": [
-          "sous-chef-main-kitchen-16-gaultmillau-points-in-a-5-star-superior-grand-hotel-m-w-d-kulm"
-        ],
-        "fr": [
-          "sous-chef-main-kitchen-16-gaultmillau-points-in-a-5-star-superior-grand-hotel-m-w-d-kulm"
-        ]
-      },
-      "previousSlugs": [
-        "sous-chef-main-kitchen-16-gaultmillau-points-in-a-5-star-superior-grand-hotel-m-w-d-kulm"
-      ],
-      "firstSeenAt": "2026-12-31T21:08:17.883Z",
       "salaryMin": 63500,
       "salaryMax": 79000,
       "salarySource": "estimated",
@@ -88,7 +73,29 @@
       "streetAddress": "Pontresina",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-04-01T09:07:10.396Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-31T21:08:17.883Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sous-chef-main-kitchen-16-gaultmillau-points-in-a-5-star-superior-grand-hotel-m-w-d-kulm",
+          "sous-chef-cucina-principale-16-punti-gaultmillau-in-un-grand-hotel-5-stelle-superior-m-f-d-kulm-hotel-st-moritz"
+        ],
+        "de": [
+          "sous-chef-cucina-principale-16-punti-gaultmillau-in-un-grand-hotel-5-stelle-superior-m-f-d-kulm-hotel-st-moritz",
+          "sous-chef-main-kitchen-16-gaultmillau-points-in-a-5-star-superior-grand-hotel-m-w-d-kulm"
+        ],
+        "fr": [
+          "sous-chef-cucina-principale-16-punti-gaultmillau-in-un-grand-hotel-5-stelle-superior-m-f-d-kulm-hotel-st-moritz",
+          "sous-chef-main-kitchen-16-gaultmillau-points-in-a-5-star-superior-grand-hotel-m-w-d-kulm"
+        ],
+        "en": [
+          "sous-chef-cucina-principale-16-punti-gaultmillau-in-un-grand-hotel-5-stelle-superior-m-f-d-kulm-hotel-st-moritz"
+        ]
+      },
+      "previousSlugs": [
+        "sous-chef-main-kitchen-16-gaultmillau-points-in-a-5-star-superior-grand-hotel-m-w-d-kulm",
+        "sous-chef-cucina-principale-16-punti-gaultmillau-in-un-grand-hotel-5-stelle-superior-m-f-d-kulm-hotel-st-moritz"
+      ]
     },
     {
       "id": "kulm-hotel-be7bcb987c48",

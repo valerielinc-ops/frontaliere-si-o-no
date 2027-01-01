@@ -240,6 +240,31 @@ describe('AssistedApplicationOffer, two ways to pay', () => {
     expect(screen.getByTestId('assisted-application-payment-options')).not.toContainElement(rule);
   });
 
+  it('keeps the disclaimer in the left column, which stays put while the payment scrolls', () => {
+    renderOffer();
+
+    const aside = screen.getByTestId('assisted-application-offer-aside');
+    expect(aside).toContainElement(screen.getByTestId('assisted-application-job-details'));
+    expect(aside).toContainElement(screen.getByTestId('assisted-application-charge-failed-rule'));
+    expect(aside).not.toContainElement(screen.getByTestId('assisted-application-offer-actions'));
+    // On a phone the column dissolves into the single stack.
+    expect(aside).toHaveClass('contents', 'md:sticky');
+  });
+
+  it('puts the benefits under the prices when the payment is only a button in the bar', () => {
+    renderOffer();
+    const benefits = () => screen.getByTestId('assisted-application-supporting-benefits');
+    expect(screen.getByTestId('assisted-application-offer-aside')).toContainElement(benefits());
+    cleanup();
+
+    renderOffer({ paymentInBar: true });
+    expect(screen.getByTestId('assisted-application-offer-aside')).not.toContainElement(benefits());
+    expect(screen.getByTestId('assisted-application-payment-options').compareDocumentPosition(benefits()))
+      .toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    // Same place as before in the single stack of a phone.
+    expect(benefits()).toHaveClass('order-5');
+  });
+
   it('on a phone sums up company, place, pay and contract on two lines and keeps the prices', () => {
     renderOffer();
 

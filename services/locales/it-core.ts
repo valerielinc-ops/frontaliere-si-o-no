@@ -1035,7 +1035,6 @@ const translations: Record<string, string> = {
  'jobBoard.assisted.payLater.limit': 'Hai già due candidature in attesa di essere inviate con questo modo di pagare. Appena una parte o si chiude, potrai sceglierlo di nuovo.',
  'jobBoard.assisted.bar.today': 'Oggi paghi',
  'jobBoard.assisted.bar.later': ', poi {amount} a candidatura inviata',
- 'jobBoard.assisted.card.payTitle': 'Paga con carta',
  'jobBoard.assisted.card.registerTitle': 'Registra la carta',
  'jobBoard.assisted.card.payCta': 'Paga {amount}',
  'jobBoard.assisted.card.registerCta': 'Ordina con obbligo di pagare',

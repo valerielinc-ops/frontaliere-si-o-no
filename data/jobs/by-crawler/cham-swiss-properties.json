@@ -1,7 +1,7 @@
 {
   "crawlerKey": "cham-swiss-properties",
-  "assembledAt": "2026-12-31T11:04:31.585Z",
-  "runId": "179870767229978461",
+  "assembledAt": "2027-01-01T11:03:52.366Z",
+  "runId": "179879407229979901",
   "jobs": [
     {
       "id": "cham-swiss-properties-2cb3d7705d07",
@@ -35,7 +35,7 @@
       "url": "https://jobs.dualoo.com/portal/6j9quii0/88897b95-a537-4f28-a65b-89ea72d64752/detail?lang=DE",
       "source": "Cham Swiss Properties Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T11:04:13.817Z",
+      "crawledAt": "2027-01-01T11:03:42.823Z",
       "addressLocality": "Cham",
       "addressRegion": "ZG",
       "streetAddress": "Fabrikstrasse 5",
@@ -92,7 +92,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-30T11:04:13.817Z",
+      "validThrough": "2027-01-31T11:03:42.823Z",
       "validThroughSource": "last-observed-window"
     }
   ]

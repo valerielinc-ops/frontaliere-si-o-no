@@ -999,7 +999,6 @@ const deCore: Record<string, string> = {
  'jobBoard.assisted.payLater.limit': 'Du hast bereits zwei Bewerbungen, die mit dieser Zahlungsart auf den Versand warten. Sobald eine verschickt oder geschlossen ist, kannst du sie wieder wählen.',
  'jobBoard.assisted.bar.today': 'Heute zahlst du',
  'jobBoard.assisted.bar.later': ', danach {amount}, sobald die Bewerbung versendet ist',
- 'jobBoard.assisted.card.payTitle': 'Mit Karte bezahlen',
  'jobBoard.assisted.card.registerTitle': 'Karte hinterlegen',
  'jobBoard.assisted.card.payCta': '{amount} bezahlen',
  'jobBoard.assisted.card.registerCta': 'Zahlungspflichtig bestellen',
