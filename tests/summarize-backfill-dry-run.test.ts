@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { parseRouteEvidenceJsonl, summarizeBackfillDryRun } from '../scripts/ci/summarize-backfill-dry-run.mjs';
+import { writeRouteEvidenceJsonl } from '../scripts/backfill-expired-from-history.mjs';
 
 const routes = (owner = 'id:coop-1', canton = 'TI') => [{
   routeKey: '/cerca-lavoro-ticino/contabile-lugano',
@@ -85,6 +89,108 @@ describe('backfill dry-run summary gate', () => {
     });
     expect(summary.complete).toBe(true);
     expect(summary.elapsedSeconds).toBe(4_800);
+  });
+
+  it('writes route-equivalence evidence as bounded per-route JSONL records', async () => {
+    const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'backfill-route-evidence-'));
+    const routeFile = path.join(tempDir, 'routes.jsonl');
+    const before = new Map();
+    const after = new Map();
+    for (let index = 0; index < 2_500; index += 1) {
+      const slug = `coop-route-${index}-${'x'.repeat(180)}`;
+      const routeKey = `/cerca-lavoro-ticino/${slug}`;
+      const holder = {
+        record: { id: `coop-${index}`, slug },
+        identities: new Set([`id:coop-${index}`]),
+        locale: 'it',
+        slug,
+        canton: 'TI',
+        routeResolved: true,
+      };
+      before.set(routeKey, [holder]);
+      after.set(routeKey, [holder]);
+    }
+    try {
+      writeRouteEvidenceJsonl(routeFile, 'coop-ticino', before, after, () => false);
+      const lines = fs.readFileSync(routeFile, 'utf8').trimEnd().split('\n');
+      expect(lines).toHaveLength(2_502);
+      expect(Math.max(...lines.map((line) => line.length))).toBeLessThan(1_048_576);
+
+      const input = report({
+        routeEvidenceRecords: 1,
+        reports: [{
+          ...report().reports[0],
+          routesBefore: undefined,
+          routesAfter: undefined,
+        }],
+      });
+      const summary = await summarizeBackfillDryRun(input, {
+        routeEvidence: parseRouteEvidenceJsonl(fs.readFileSync(routeFile, 'utf8')),
+        expectedCommitsByKey: { 'coop-ticino': 672 },
+        expectedHistorySince: input.historySince,
+      });
+      expect(summary.complete).toBe(true);
+      expect(summary.lost).toBe(0);
+      expect(summary.ownerChanged).toBe(0);
+    } finally {
+      fs.rmSync(tempDir, { recursive: true, force: true });
+    }
+  });
+
+  it('counts owner changes, lost routes, canton loss, and new unresolved routes in streamed evidence', async () => {
+    const before = routes('id:coop-1', 'TI')[0];
+    const changed = routes('id:coop-2', 'ZH')[0];
+    const lost = {
+      ...routes('id:coop-lost', 'BE')[0],
+      routeKey: '/cerca-lavoro-berna/consulente-coop',
+      slug: 'consulente-coop',
+    };
+    const unresolved = {
+      ...routes('id:coop-unresolved', 'TI')[0],
+      routeKey: 'unresolved:["it","coop-senza-cantone"]',
+      slug: 'coop-senza-cantone',
+      resolved: false,
+      cantons: [],
+    };
+    const input = report({
+      routeEvidenceRecords: 1,
+      reports: [{
+        ...report().reports[0],
+        lost: 1,
+        ownerChanged: 1,
+        cantonLost: 2,
+        unresolvedRoutes: 1,
+        refusedRoutes: 1,
+        routesBefore: undefined,
+        routesAfter: undefined,
+      }],
+    });
+    const routeEvidence = [
+      { type: 'snapshot-start', schemaVersion: 2, crawlerKey: 'coop-ticino', beforeCount: 2, afterCount: 2 },
+      { type: 'route-pair', crawlerKey: 'coop-ticino', routeKey: before.routeKey, before, after: changed },
+      { type: 'route-pair', crawlerKey: 'coop-ticino', routeKey: lost.routeKey, before: lost, after: null },
+      { type: 'route-pair', crawlerKey: 'coop-ticino', routeKey: unresolved.routeKey, before: null, after: unresolved },
+      { type: 'snapshot-end', crawlerKey: 'coop-ticino', routeCount: 3, beforeCount: 2, afterCount: 2 },
+    ];
+
+    const summary = await summarizeBackfillDryRun(input, { routeEvidence });
+
+    expect(summary.complete).toBe(false);
+    expect(summary.lost).toBe(1);
+    expect(summary.ownerChanged).toBe(1);
+    expect(summary.cantonLost).toBe(2);
+    expect(summary.unresolvedRoutes).toBe(1);
+  });
+
+  it('fails closed when streamed route evidence has no end marker', async () => {
+    const input = report({ routeEvidenceRecords: 1 });
+    const summary = await summarizeBackfillDryRun(input, {
+      routeEvidence: [
+        { type: 'snapshot-start', schemaVersion: 2, crawlerKey: 'coop-ticino', beforeCount: 0, afterCount: 0 },
+      ],
+    });
+    expect(summary.complete).toBe(false);
+    expect(summary.errors.join('\n')).toMatch(/end is missing/);
   });
 
   it('rejects a missing requested crawler even when the runner says complete', async () => {
