@@ -1,7 +1,7 @@
 {
   "key": "abad",
   "label": "Associazione Bellinzonese per l’Assistenza e cura a Domicilio",
-  "generatedAt": "2026-12-31T22:41:27.696Z",
+  "generatedAt": "2027-01-01T10:44:12.641Z",
   "total": 3,
   "discovered": 3,
   "parsed": 3,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 9618,
-  "avgDurationMs": 9618,
+  "durationMs": 7321,
+  "avgDurationMs": 7321,
   "durationHistory": [
-    9618
+    7321
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -36,7 +36,7 @@
       "companyDomain": "abad.ch",
       "source": "Associazione Bellinzonese per l’Assistenza e cura a Domicilio (abad.ch)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-31T22:41:22.706Z",
+      "crawledAt": "2027-01-01T10:44:09.382Z",
       "title": "Concorso generale",
       "needsRetranslation": false,
       "url": "https://www.abad.ch/wp-content/uploads/Concorso-generale.pdf",
@@ -65,7 +65,7 @@
       "salaryMax": 87500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-29T22:41:22.706Z",
+      "validThrough": "2027-03-30T10:44:09.382Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -85,9 +85,8 @@
       "companyDomain": "abad.ch",
       "source": "Associazione Bellinzonese per l’Assistenza e cura a Domicilio (abad.ch)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-31T22:41:20.443Z",
+      "crawledAt": "2027-01-01T10:44:07.170Z",
       "title": "Infermiera/e",
-      "needsRetranslation": false,
       "url": "https://www.abad.ch/wp-content/uploads/Ricerca-pers.-inf.pdf",
       "applyUrl": "https://www.abad.ch/wp-content/uploads/Ricerca-pers.-inf.pdf",
       "location": "Bellinzona",
@@ -117,7 +116,7 @@
       "salarySource": "estimated",
       "streetAddress": "Bellinzona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T22:41:20.443Z",
+      "validThrough": "2027-03-30T10:44:07.170Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -137,7 +136,7 @@
       "companyDomain": "abad.ch",
       "source": "Associazione Bellinzonese per l’Assistenza e cura a Domicilio (abad.ch)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-31T22:41:19.596Z",
+      "crawledAt": "2027-01-01T10:44:06.310Z",
       "title": "Stagiste/i e Civilisti",
       "needsRetranslation": false,
       "url": "https://www.abad.ch/wp-content/uploads/Ricerca-stagisti-e-civ.pdf",
@@ -172,7 +171,7 @@
       "salaryMax": 54000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-29T22:41:19.596Z",
+      "validThrough": "2027-03-30T10:44:06.310Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -183,5 +182,5 @@
       }
     }
   ],
-  "codeCommit": "c0ae3b4eeb00e8f613302afb9d80430bb4c679af"
+  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
 }
