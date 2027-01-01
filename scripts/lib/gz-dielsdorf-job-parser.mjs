@@ -13,7 +13,7 @@
  *   Distinct from `gesundheitszentrum-fricktal-job-parser.mjs` (Fricktal/AG)
  *   and the various Spitex tenants already covered.
  *
- * Public career site: https://www.gz-dielsdorf.ch/jobs
+ * Public career site: https://www.gzdielsdorf.ch/ueber-uns/jobs-und-ausbildung/jobs.html
  *   → iframes a Prospective careercenter (1005824). Apply backend is
  *     Umantis (recruitingapp-2896.umantis.com — "Bewerbermanagement GZ
  *     Dielsdorf"), but the public listing API is Prospective like other
@@ -29,7 +29,7 @@ import { createProspectiveChParser } from './prospective-ch-job-parser-common.mj
 
 export const GZ_DIELSDORF_KEY = 'gz-dielsdorf';
 export const GZ_DIELSDORF_COMPANY_NAME = 'Gesundheitszentrum Dielsdorf';
-export const GZ_DIELSDORF_COMPANY_DOMAIN = 'gz-dielsdorf.ch';
+export const GZ_DIELSDORF_COMPANY_DOMAIN = 'gzdielsdorf.ch';
 
 const parser = createProspectiveChParser({
   companyKey: GZ_DIELSDORF_KEY,
@@ -40,10 +40,10 @@ const parser = createProspectiveChParser({
   defaultCanton: 'ZH',
   defaultCity: 'Dielsdorf',
   defaultPostalCode: '8157',
-  publicCareerUrl: 'https://www.gz-dielsdorf.ch/jobs',
+  publicCareerUrl: 'https://www.gzdielsdorf.ch/ueber-uns/jobs-und-ausbildung/jobs.html',
   defaultSourceLang: 'de',
+  legacyCorporateHosts: ['gz-dielsdorf.ch'],
   extraTrustedHosts: [
-    'gz-dielsdorf.ch',
     'jobs.gz-dielsdorf.ch',
     'recruitingapp-2896.umantis.com',
   ],

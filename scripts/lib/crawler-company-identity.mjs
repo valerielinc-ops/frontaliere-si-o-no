@@ -18,6 +18,7 @@
  * materializzare i 444 MB di `data/jobs/by-crawler/` (assenti in un worktree
  * sparse).
  */
+import { crawlerCompanyWebsites } from './crawler-company-websites.mjs';
 import fs from 'node:fs';
 import { matchFirstQuotedLiteral } from './js-string-literal.mjs';
 import { TICINO_COMUNI_FAMILY_KEY } from './ticino-comune-employer-identity.mjs';
@@ -309,4 +310,10 @@ export function companyWebsiteFromDomain(companyDomain, resolvedDomains = {}) {
   } catch {
     return '';
   }
+}
+
+// Il dominio dello slice e la scheda precedente possono contenere dati storici.
+export function registryCompanyWebsite(slug, domain, resolvedDomains, previousWebsite) {
+  const verified = crawlerCompanyWebsites.get(slug);
+  return verified ? verified.website : companyWebsiteFromDomain(domain, resolvedDomains) || previousWebsite;
 }

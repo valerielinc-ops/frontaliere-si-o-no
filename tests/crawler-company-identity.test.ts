@@ -281,7 +281,12 @@ describe('data/crawler-companies-auto.json — invarianti della directory', () =
   it('ogni website e’ un https assoluto', () => {
     const bad = companies
       .filter((e) => e.website !== undefined)
-      .filter((e) => !/^https:\/\/[^/\s]+$/.test(e.website as string));
+      .filter((e) => {
+        const website = String(e.website);
+        const url = URL.parse(website);
+        return !/^https:\/\/[^/\s]/.test(website) || /\s/.test(website)
+          || !url?.hostname || url.username || url.password || url.search || url.hash;
+      });
     expect(bad.map((e) => `${e.key}=${e.website}`)).toEqual([]);
   });
 

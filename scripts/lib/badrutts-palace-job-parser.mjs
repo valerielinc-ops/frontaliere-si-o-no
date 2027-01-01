@@ -28,7 +28,7 @@ import { assertFeedEndpointHost } from './feed-endpoint-guard.mjs';
 
 export const BADRUTTS_PALACE_KEY = 'badrutts-palace';
 export const BADRUTTS_PALACE_COMPANY_NAME = "Badrutt's Palace Hotel";
-export const BADRUTTS_PALACE_COMPANY_DOMAIN = 'badruttscareers.com';
+export const BADRUTTS_PALACE_COMPANY_DOMAIN = 'badruttspalace.com';
 
 const CAREER_URL = 'https://jobs.badruttscareers.com/en-GB/jobs.rss';
 const CAREER_FEED_HOST = 'jobs.badruttscareers.com';

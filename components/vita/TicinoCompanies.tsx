@@ -148,7 +148,7 @@ const companies: (Company & { canton: string })[] = [
  { name: 'EY Lugano', sector: 'Consulenza', employees: 80, city: 'Lugano', canton: 'TI', coordinates: [46.0058, 8.9515], website: 'https://www.ey.com', description: 'Audit, advisory, tax e transaction' },
  { name: 'BDO Ticino', sector: 'Consulenza', employees: 60, city: 'Lugano', canton: 'TI', coordinates: [46.0046, 8.9522], website: 'https://www.bdo.ch', description: 'Audit, fiduciaria, consulenza PMI' },
  { name: 'LWP Ledermann Wieting & Partners', sector: 'Consulenza', employees: 35, city: 'Lugano', canton: 'TI', coordinates: [46.0061, 8.9518], website: 'https://www.lwphr.ch', careersUrl: 'https://www.lwphr.ch/opportunita-opportunities.html', description: 'Executive search, recruiting e consulenza HR con base a Lugano e portale opportunità Ticino in PDF' },
- { name: 'TSMG', sector: 'Tecnologia & IT', employees: 250, city: 'Lugano', canton: 'TI', coordinates: [46.0037, 8.9511], website: 'https://tsmg.co', careersUrl: 'https://jobs.lever.co/tsmg', description: 'Field data collection, speech data e progetti AI con ruoli operativi in Ticino e Grigioni.' },
+ { name: 'TSMG', sector: 'Tecnologia & IT', employees: 250, city: 'Lugano', canton: 'TI', coordinates: [46.0037, 8.9511], careersUrl: 'https://jobs.lever.co/tsmg', description: 'Field data collection, speech data e progetti AI con ruoli operativi in Ticino e Grigioni.' },
 
  // Energia
  { name: 'AET (Azienda Elettrica Ticinese)', sector: 'Energia', employees: 300, city: 'Bellinzona', canton: 'TI', coordinates: [46.1965, 9.0215], website: 'https://www.aet.ch', description: 'Produzione e distribuzione energia elettrica' },

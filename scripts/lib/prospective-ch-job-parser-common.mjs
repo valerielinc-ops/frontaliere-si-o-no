@@ -805,6 +805,7 @@ export function dropRepostedListings(jobs, label = 'prospective', { pageDescribe
  * @param {string} config.companyKey
  * @param {string} config.companyName
  * @param {string} config.companyDomain
+ * @param {string[]} [config.legacyCorporateHosts] Domini storici degli annunci.
  * @param {string|number} config.mediumId    Prospective tenant ID
  * @param {string} config.defaultCanton  HQ canton. It is NOT a fallback for a
  *   listing whose location is absent, foreign or unresolved — those listings
@@ -903,6 +904,7 @@ export function createProspectiveChParser(config) {
     locationResolver,
     postalCodeFallback,
     extraTrustedHosts = [],
+    legacyCorporateHosts = [],
     acceptDirectlinkHosts = [],
     sharedMedium = false,
     filterListing,
@@ -976,6 +978,10 @@ export function createProspectiveChParser(config) {
     (acceptDirectlinkHosts || []).map((h) => String(h).toLowerCase().replace(/^www\./, '')),
   );
 
+  const isLegacyCorporateHost = (host) => legacyCorporateHosts.some(
+    (legacy) => host === legacy || host.endsWith(`.${legacy}`),
+  );
+
   function isCompanyJob(job) {
     if (!job) return false;
     const key = normalize(job?.companyKey || '');
@@ -988,6 +994,10 @@ export function createProspectiveChParser(config) {
     if (company && companyName && company === normalize(companyName)) return true;
     if (corporateHost && company && company.includes(corporateHost.split('.')[0])) return true;
     if (corporateHost && url.includes(corporateHost)) return true;
+    if (legacyCorporateHosts.length) {
+      const source = URL.parse(url);
+      if (source && isLegacyCorporateHost(source.hostname)) return true;
+    }
     if (!sharedMedium && url.includes(`/medium/${mediumId}/`)) return true;
     return false;
   }
@@ -997,6 +1007,7 @@ export function createProspectiveChParser(config) {
       const host = new URL(rawUrl).hostname.toLowerCase();
       if (trustedHosts.has(host)) return true;
       if (corporateHost && host.endsWith(`.${corporateHost}`)) return true;
+      if (isLegacyCorporateHost(host)) return true;
       if (host === 'ohws.prospective.ch') {
         // Accept both tenant-scoped (/medium/{ID}/) and job-direct (/public/v1/jobs/{viewkey})
         // formats. The API returns the job-direct shape when a tenant has no

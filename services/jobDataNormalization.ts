@@ -19,6 +19,7 @@ export type CanonicalContractType = 'full-time' | 'part-time' | 'temporary' | 'i
 import { normalizeJobCategory as normalizeJobCategoryCore } from './jobCategoryNormalization.mjs';
 import { isAtsHost } from './atsHosts';
 import COMPANY_LOGOS_MANIFEST from '../data/company-logos-manifest.json';
+import { correctedCrawlerCompanyWebsite, crawlerCompanyWebsites } from '../scripts/lib/crawler-company-websites.mjs';
 import { companyLogoKeyForJob } from '../scripts/lib/company-logo-key.mjs';
 import { registrableDomain } from '../scripts/lib/prospector/registrable.mjs';
 import { isSlashSeparatedMultiLocation } from '../scripts/lib/job-location-display.mjs';
@@ -141,7 +142,7 @@ export const CRAWLED_COMPANY_LOGOS: Record<string, string> = {
  'bosch-thermotechnik-ag': gFavicon('bosch.ch'),
  'bps-suisse': cLogo('bps-suisse.ch'),
  'bracco': gFavicon('bracco.com'),
- 'brack-alltron': cLogo('brack.ch'),
+ 'brack-alltron': cLogo('www.brack.ch'),
  'buehler': cLogo('buhlergroup.com'),
  'buergenstock-hotels': cLogo('buergenstock.ch'),
  'burkhalter-group': '/images/brands/burkhalter-group.png',
@@ -628,7 +629,6 @@ export const CRAWLED_COMPANY_LOGOS: Record<string, string> = {
  'triaplus': cLogo('triaplus.ch'),
  'trumpf-schweiz': '/images/brands/trumpf-schweiz.png',
  'tschuggen': '/images/brands/tschuggen.png',
- 'tsmg': cLogo('tsmg.co'),
  'ubp': '/images/brands/ubp.png',
  'ubs': '/images/brands/ubs.png',
  'ukbb': cLogo('ukbb.ch'),
@@ -997,8 +997,13 @@ export function isMultiLocation(location: unknown): boolean {
 }
 
 export function resolveCompanyWebsiteHost(job: JobLike): string {
+ const verifiedWebsite = crawlerCompanyWebsites.get(String(job.companyKey || ''));
+ if (verifiedWebsite) return hostFromExternalUrl(verifiedWebsite.website ?? undefined);
+
  const explicitHost = toBaseDomain(job.companyDomain || '');
  const urlHost = hostFromExternalUrl(job.url);
+ const corrected = correctedCrawlerCompanyWebsite(explicitHost || urlHost);
+ if (corrected !== undefined) return hostFromExternalUrl(corrected ?? undefined);
 
  if (isMedacta(job)) return 'medacta.com';
  if (isVf(job)) return 'vfc.com';

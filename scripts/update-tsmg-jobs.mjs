@@ -66,7 +66,7 @@ const DATA_JOBS = crawlerScratchPathFor(COMPANY_KEY);
 const PUBLIC_JOBS = `${DATA_JOBS}.public.json`;
 const COMPANY_NAME = 'TSMG';
 const COMPANY_HOST = 'jobs.lever.co';
-const COMPANY_DOMAIN = 'tsmg.co';
+const COMPANY_DOMAIN = '';
 const CAREERS_URL = 'https://jobs.lever.co/tsmg';
 const API_URL = 'https://api.lever.co/v0/postings/tsmg?mode=json';
 const LOCALES = ['it', 'en', 'de', 'fr'];

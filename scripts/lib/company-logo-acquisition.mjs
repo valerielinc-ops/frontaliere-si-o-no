@@ -1,3 +1,5 @@
+import { correctedCrawlerCompanyWebsite, crawlerCompanyWebsites } from './crawler-company-websites.mjs';
+
 // These are publishing platforms, not the employer's brand domains. A
 // companyDomain on one of them must not be sent to Google as the logo source.
 const ATS_HOST_MARKERS = [
@@ -76,7 +78,6 @@ export const DOMAIN_OVERRIDES = {
   'fisiocare-sagl': ['fisiocare.ch', 'fisiocare.com'],
   gmo: ['gmo.ch'],
   'gz-dielsdorf': ['gzdielsdorf.ch'],
-  'elettra-1938': ['elettra1938.ch', 'elettra.ch'],
   // Global Sana's employer domain is verified on https://globalsana.ch/;
   // `ch.talent.com` is only the shared publishing source.
   'global-sana': ['globalsana.ch'],
@@ -295,7 +296,12 @@ export function domainCandidates(key, metadata = {}, options = {}) {
   const companyKey = String(key || '').trim();
   const candidates = [];
   const seen = new Set();
-  const add = (value) => addUnique(candidates, seen, value);
+  const add = (value) => {
+    const corrected = correctedCrawlerCompanyWebsite(normalizeDomain(value));
+    addUnique(candidates, seen, corrected === undefined ? value : corrected);
+  };
+
+  if (crawlerCompanyWebsites.get(companyKey)?.website === null) return candidates;
 
   for (const domain of DOMAIN_OVERRIDES[companyKey] || []) add(domain);
   for (const domain of metadata.sourceBackedCompanyDomains || []) {

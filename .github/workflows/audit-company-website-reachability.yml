@@ -97,7 +97,8 @@ jobs:
             --description "## Workflow fallito
           **Run:** https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
           **Trigger:** ${{ github.event_name }}
-          Il report completo e' l'artifact \`company-website-reachability-report\` della run." \
+          Il riepilogo della run elenca le aziende, gli URL e i motivi per ogni host irraggiungibile.
+          Il report completo è l'artifact \`company-website-reachability-report\` della run." \
             --priority 2 \
             --label Bug \
             --workflow "${{ github.workflow }}"

@@ -75,6 +75,10 @@ describe('TicinoCompanies con una voce senza sede', () => {
     const headings = screen.getAllByRole('heading', { name: 'Prova Ignota' });
     expect(headings).toHaveLength(1);
     expect(headings[0].closest('[data-testid="marker"]')).toBeNull();
+    const card = headings[0].parentElement!.parentElement!.parentElement!;
+    expect(card.querySelector('a[href^="https://"]')).toBeNull();
+    expect(card.querySelector('img')).toBeNull();
+    expect(organization('Prova Ignota')).not.toHaveProperty('url');
     expect(organization('Prova Ignota').address).toEqual({ '@type': 'PostalAddress', addressCountry: 'CH' });
   });
 

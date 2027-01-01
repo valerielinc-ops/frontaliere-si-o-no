@@ -55,7 +55,7 @@ async function fetchLavignyHtml(url, opts = {}) {
 
 export const INSTITUTION_LAVIGNY_KEY = 'institution-lavigny';
 export const INSTITUTION_LAVIGNY_COMPANY_NAME = 'Institution de Lavigny';
-export const INSTITUTION_LAVIGNY_COMPANY_DOMAIN = 'ilavigny.ch';
+export const INSTITUTION_LAVIGNY_COMPANY_DOMAIN = 'www.ilavigny.ch';
 
 const LISTING_URL = 'https://www.ilavigny.ch/emploi/';
 

@@ -25,7 +25,7 @@ import { fileURLToPath } from 'node:url';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { listSliceFileNames } from './lib/crawler-slice-files.mjs';
 import {
-  companyWebsiteFromDomain,
+  registryCompanyWebsite,
   extractDeclaredIdentity,
   isNonEmployerSlug,
   sliceDomainForName,
@@ -250,7 +250,7 @@ for (const slug of slugs) {
   // Un dominio puo' entrare fra le piattaforme candidate da un giorno all'altro
   // (`schindler.com`, visto da un link di un altro sito): il sito gia'
   // pubblicato resta.
-  const website = companyWebsiteFromDomain(companyDomain, resolvedWebsites) || previous?.website;
+  const website = registryCompanyWebsite(slug, companyDomain, resolvedWebsites, previous?.website);
 
   // Citta' e cantone viaggiano in coppia e dalla stessa fonte. La voce gia'
   // registrata precede gli annunci perche' il luogo piu' frequente cambia con

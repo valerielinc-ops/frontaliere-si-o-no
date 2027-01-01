@@ -40,7 +40,7 @@ describe("Badrutt's Palace Hotel crawler constants", () => {
   });
 
   it('has correct company domain', () => {
-    expect(BADRUTTS_PALACE_COMPANY_DOMAIN).toBe('badruttscareers.com');
+    expect(BADRUTTS_PALACE_COMPANY_DOMAIN).toBe('badruttspalace.com');
   });
 });
 
@@ -344,7 +344,7 @@ describe('job shape', () => {
     slugByLocale: { en: 'chef-de-partie-badrutts-palace-ch' },
     company: "Badrutt's Palace Hotel",
     companyKey: 'badrutts-palace',
-    companyDomain: 'badruttscareers.com',
+    companyDomain: 'badruttspalace.com',
     title: 'Chef de Partie',
     titleByLocale: { en: 'Chef de Partie' },
     description: "We are looking for a talented Chef de Partie to join our culinary team at Badrutt's Palace Hotel in St. Moritz.",
