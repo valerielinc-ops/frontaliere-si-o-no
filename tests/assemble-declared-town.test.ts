@@ -51,6 +51,16 @@ describe('A. a declared town is not replaced by one the text mentions', () => {
     expect(placed({ label: 'Bern (Wankdorf)', canton: 'BE', text: 'Unser Hauptsitz ist in Olten.' })?.[1]).toBe('BE');
   });
 
+  it.each([
+    ['Mendrisio, TI', 'ZH', 'Unser Hauptsitz ist in Zürich.', 'Mendrisio', 'TI'],
+    ['Mendrisio (TI)', 'ZH', 'Unser Hauptsitz ist in Zürich.', 'Mendrisio (TI)', 'TI'],
+    ['6850 Mendrisio', 'ZH', 'Unser Hauptsitz ist in Zürich.', 'Mendrisio', 'TI'],
+    ['Mendrisio, Kanton Tessin', 'ZH', 'Unser Hauptsitz ist in Zürich.', 'Mendrisio', 'TI'],
+    ['2540 Grenchen', 'GE', 'Notre siège se trouve à Genève.', 'Grenchen', 'SO'],
+  ])('%s writes its own canton: the record of %s and a town of it in the text do not count', (label, canton, text, town, expected) => {
+    expect(placed({ label, canton, text })).toEqual([town, expected]);
+  });
+
   it('does not move a Ticino job to the second town of its label', () => {
     expect(placed({ label: 'Lugano Ginevra', canton: 'TI', text: 'Cerchiamo personale di vendita.' })).toEqual(['Lugano', 'TI']);
   });

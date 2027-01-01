@@ -95,6 +95,7 @@ import { computeCrawlerQualityAggregate, computeJobQualityScore, buildStableId, 
 import { cantonsNamedByLocationLabel, inferAnyCanton, isAreaLocationLabel, isKnownSwissCity, isCantonOnlyLabel, isKnownSwissLocationFieldToken, isKnownSwissMunicipalityInCanton, locationFieldHasSwissSignal, normalizeSwissTargetLocationText, placeInTitle, swissCityFromLocationField, swissCityOfCantonInLocationField, rescueSwissCityFromText, structuredExonymTown, isTargetCanton, TARGET_CANTONS } from './lib/target-swiss-locations.mjs';
 import { crawlerCantonIsRuledOut, inferCantonFromJobEvidence, jobAdText, settledHomonymCanton } from './lib/canton-evidence.mjs';
 import { createCrawlerLocationRecordIndex } from './lib/crawler-location-record-index.mjs';
+import { cantonNamedByLocation } from './lib/job-location-display.mjs';
 import { getCantonDisplayName, markLocationDerivedFromVacancyText } from './lib/crawler-location-config.mjs';
 import { filterFixtureJobs } from './lib/fixture-data-filter.mjs';
 import { splitSwissLocalitySentences } from './lib/swiss-locality-sentence-split.mjs';
@@ -2450,6 +2451,25 @@ function labelNamesTown(label, labelTown, town) {
 }
 
 /**
+ * Whether the label itself writes the canton of its town: «Mendrisio, TI»,
+ * «Mendrisio, Kanton Tessin», «6850 Mendrisio». Such a label is complete: a
+ * record stamped with another canton is then wrong, and no town of that canton
+ * in the text can move the job there.
+ *
+ * @param {string} label
+ * @param {string} town the town read from the label
+ * @returns {boolean}
+ */
+function labelWritesItsCanton(label, town) {
+  const areas = label.split(/[,;/|()]/).filter((part) => isAreaLocationLabel(part));
+  const spelledOut = areas.length === 1 ? [...cantonsNamedByLocationLabel(areas[0])] : [];
+  const written = cantonNamedByLocation(label)
+    || (spelledOut.length === 1 ? spelledOut[0] : '')
+    || settledHomonymCanton(town, label);
+  return Boolean(written) && placeIsInCanton(town, written);
+}
+
+/**
  * Whether a town read in the ad's text may place a job whose label says less:
  * inside the area the label names, or announced as the area of the work.
  * «Kanton Aargau» plus «mit dem Zug schnell in Zürich» stays in Aargau, while
@@ -2651,12 +2671,14 @@ export function applySwissLocationGate(jobs) {
       // («Kantonsspital Münsterlingen», «Mendrisio, TI», «2540 Grenchen») is
       // no town of any canton, and a town of another canton named in the text
       // (St. Gallen, Oerlikon, Sion) is no reason to move the workplace. A
-      // label that lists several towns leaves the choice to the text.
+      // label that lists several towns leaves the choice to the text, and one
+      // that writes its own canton («Mendrisio, TI») leaves none.
       const textCity = rescueSwissCityFromText(haystack);
       const labelIsDecorated = !isKnownSwissMunicipalityInCanton(primaryLoc, job.canton, {
         allowOfficialLocality: true,
       });
-      const labelIsElsewhere = Boolean(job.canton) && !placeIsInCanton(directLocalityCity, job.canton);
+      const labelIsElsewhere = Boolean(job.canton) && !placeIsInCanton(directLocalityCity, job.canton)
+        && !labelWritesItsCanton(primaryLoc, directLocalityCity);
       if (textCity && (
         labelListsTown(primaryLoc, textCity)
         || (placeIsInCanton(textCity, job.canton)
