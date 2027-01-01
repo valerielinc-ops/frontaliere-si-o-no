@@ -31,7 +31,7 @@ import {
   experienceQuestionKind,
   verifyDecision,
 } from './assistedApplicationDecisionAnswers.js';
-import { CANDIDATE_LANGUAGE_OPTIONS, isLanguageAbilityQuestion, languageCodesIn } from './lib/languageFacts.js';
+import { CANDIDATE_LANGUAGE_OPTIONS, isLanguageAbilityQuestion, askedLanguageCodes } from './lib/languageFacts.js';
 
 export const CONCIERGE_PLATFORM_ANSWERS_VERSION = 'concierge-platform-answers-v2';
 export const CONCIERGE_PLATFORM_ANSWER_PROVENANCE = 'platform';
@@ -54,7 +54,7 @@ export function languageLevelCode(text) {
   const value = String(text || '');
   if (!LEVEL_WORDS.test(value) && !isLanguageAbilityQuestion(value)) return '';
   for (const variant of [value, LANGUAGE_FORMS.reduce((current, [re, to]) => current.replace(re, to), value)]) {
-    const codes = languageCodesIn(variant);
+    const codes = askedLanguageCodes(variant);
     if (codes.length === 1) return codes[0];
     if (codes.length > 1) return '';
   }

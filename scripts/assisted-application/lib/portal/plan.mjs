@@ -25,6 +25,7 @@ import { isIdentityEmailConfirmation } from '../../../../functions/src/lib/ident
 import { shapeFits } from './value-shape.mjs';
 import { withStandardFields } from './ats-form-rules.mjs';
 import {
+  askedLanguageCodes,
   explicitLanguageEntries,
   explicitLanguageEntry,
   isLanguageAbilityQuestion,
@@ -703,7 +704,8 @@ function singleLanguageCode(question) {
     if (headCodes.length === 1 && followupCodes.every((code) => headCodes.includes(code))) target = head;
   }
   if (hasMultipleLanguageTargets(target)) return '';
-  const codes = languageCodesIn(target);
+  // «Another language besides Italian» does not ask for Italian.
+  const codes = askedLanguageCodes(target);
   return codes.length === 1 ? codes[0] : '';
 }
 

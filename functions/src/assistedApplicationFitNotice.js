@@ -14,7 +14,7 @@
  * the fact warnings.
  */
 
-import { languageCodesIn, languageCodeOf, explicitLanguageEntry, hasCompleteLanguageList, isLanguageAbilityQuestion, isLanguageNameOnly } from './lib/languageFacts.js';
+import { askedLanguageCodes, languageCodesIn, languageCodeOf, explicitLanguageEntry, hasCompleteLanguageList, isLanguageAbilityQuestion, isLanguageNameOnly } from './lib/languageFacts.js';
 
 export const DECISIVE_REQUIREMENT_IMPORTANCES = ['critical', 'high'];
 const DECISIVE = DECISIVE_REQUIREMENT_IMPORTANCES;
@@ -105,7 +105,10 @@ export function conciergeProposalEligibility(requirements, match, { profile = nu
   for (const [index, row] of rows.entries()) {
     const listedLanguages = (requirements?.languageRequirements || []).filter(language => language.quote && text(row.quote, 400).toLocaleLowerCase().includes(text(language.quote, 300).toLocaleLowerCase()));
     if (!DECISIVE.includes(row.importance) || (!listedLanguages.length && !isLanguageAbilityQuestion(row.quote))) continue;
-    const codes = [...new Set([...languageCodesIn(row.quote || ''), ...listedLanguages.flatMap(({ language }) => {
+    // A posting that wants «German besides Italian» wants both; one that wants «another language besides Italian»
+    // does not ask for Italian.
+    const named = askedLanguageCodes(row.quote || '').length ? languageCodesIn(row.quote) : [];
+    const codes = [...new Set([...named, ...listedLanguages.flatMap(({ language }) => {
       const code = languageCodeOf(language);
       return code ? [code] : languageCodesIn(language);
     })])];
