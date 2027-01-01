@@ -774,6 +774,31 @@ describe('fetchOfficialAdTexts — partial legacy recovery', () => {
     vi.unstubAllGlobals();
   });
 
+  it.each([
+    { index: { results: [] }, failureClass: 'no-matching-refs' },
+    { index: {}, failureClass: 'invalid-index' },
+  ])('classifies an unusable legacy index without detail rows ($failureClass)', async ({ index, failureClass }) => {
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => String(url).includes('/stzh/jobsearch?')
+      ? new Response(JSON.stringify(index), { status: 200 })
+      : new Response('', { status: 404 })));
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    try {
+      await fetchOfficialAdTexts(new Set(['51726']), 0, {
+        fetchCurrentOfficialIndexPage: async () => '',
+      });
+
+      const legacyEvents = log.mock.calls
+        .flatMap((call) => call.map(String))
+        .filter((message) => message.startsWith('{"event":"zurich-detail-coverage"'))
+        .map((message) => JSON.parse(message))
+        .filter((event) => event.stage === 'legacy-json-index');
+      expect(legacyEvents).toHaveLength(1);
+      expect(legacyEvents[0]).toMatchObject({ failureClass });
+    } finally {
+      log.mockRestore();
+    }
+  });
+
   it('continues direct fallback after a partial current result for legacy-missing references', async () => {
     const legacyAd = `
       <stzh-pagecontent>

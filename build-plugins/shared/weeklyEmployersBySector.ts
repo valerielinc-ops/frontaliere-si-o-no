@@ -1,8 +1,11 @@
 import { SECTOR_HUB_DISPLAY, buildSectorHubPath, jobMatchesSector, type SectorHubKey } from '../jobSectorLanding';
 import { escHtml } from './htmlEscape';
 
-/** The sectors shown on the Ticino page: factories, building sites, transport, pharma. */
-const SECTORS = ['industria', 'edilizia', 'trasporti', 'farmaceutica'] as const satisfies readonly SectorHubKey[];
+/** The sectors shown on the Ticino page, in reading order. One with too few employers is left out below. */
+const SECTORS = [
+  'industria', 'edilizia', 'trasporti', 'farmaceutica', 'impiegati', 'stage',
+  'operai', 'giardinieri', 'apprendistato', 'idraulici', 'commercio',
+] as const satisfies readonly SectorHubKey[];
 /** A sector with fewer employers than this is left out: it would not be a list. */
 const MIN_EMPLOYERS = 3;
 const MAX_EMPLOYERS = 8;

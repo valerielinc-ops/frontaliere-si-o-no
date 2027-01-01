@@ -72,6 +72,12 @@ describe('employers by sector', () => {
     }]);
   });
 
+  it('lists the newer sectors after the first four', () => {
+    const gardeners = ['Verde', 'Prato', 'Siepe'].map((name) => vacancy(`${name} Giardini`, 'Giardiniere paesaggista'));
+    const sectors = employersBySector([...gardeners, ...builders], 'it', keyOf).map(({ sector }) => sector);
+    expect(sectors).toEqual(['edilizia', 'giardinieri']);
+  });
+
   it('leaves out a sector with two employers', () => {
     expect(employersBySector(builders.slice(0, 3), 'it', keyOf)).toEqual([]);
   });

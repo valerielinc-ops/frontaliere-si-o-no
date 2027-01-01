@@ -666,6 +666,7 @@ describe('allow-list sparse: il codice caricato deve essere materializzato', () 
         'build-plugins/shared/fuelRouteSlugs.mjs',
         'build-plugins/shared/redirectStubMarker.mjs',
         'build-plugins/shared/weeklyEmployersRoutes.mjs',
+        'data/job-historical-routes.json',
         'packages/articles/engine/shared/articleSectionCore.mjs',
         'packages/articles/engine/shared/cantonArticleSectionCore.generated.mjs',
         'services/publicConfigConstants.mjs',

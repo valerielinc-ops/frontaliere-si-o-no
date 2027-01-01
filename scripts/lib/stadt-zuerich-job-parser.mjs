@@ -1218,11 +1218,13 @@ export async function fetchOfficialAdTexts(wantedRefs, delayMs, {
     .filter((r) => !unit || unit.test(String(Array.isArray(r?.meta) ? r.meta[0] || '' : '')))
     .map((r) => String(r?.href || ''))
     .filter((href) => /\/job-detailseite\.\d+\.html$/.test(href)))];
-  if (hrefs.length === 0 && Array.isArray(detailRows) && detailRows.length > 0) {
+  if (hrefs.length === 0) {
     logDetailCoverage('legacy-json-index', wantedRefs.size, 0, 0, Array.isArray(index?.results) ? 'no-matching-refs' : 'invalid-index', { indexAttempts: 1 });
-    const recovered = await recoverReferenceBoundFallbacks();
-    if (recovered) return recovered;
-    throw new Error('Stadt Zürich official ad index returned no usable pages: no posting has its vacancy text');
+    if (Array.isArray(detailRows) && detailRows.length > 0) {
+      const recovered = await recoverReferenceBoundFallbacks();
+      if (recovered) return recovered;
+      throw new Error('Stadt Zürich official ad index returned no usable pages: no posting has its vacancy text');
+    }
   }
   console.log(`  📰 Official ad pages listed: ${hrefs.length}`);
   let attempts = 0;
@@ -1248,7 +1250,9 @@ export async function fetchOfficialAdTexts(wantedRefs, delayMs, {
     await new Promise((r) => setTimeout(r, delayMs));
   }
 
-  diagnostics.report('legacy-json-index', wantedRefs.size, byRef.size, attempts, { indexAttempts: 1 });
+  if (hrefs.length > 0) {
+    diagnostics.report('legacy-json-index', wantedRefs.size, byRef.size, attempts, { indexAttempts: 1 });
+  }
 
   // A partial legacy index can remain usable during a portal migration. Keep
   // explicit legacy matches and continue the reference-bound fallback chain
