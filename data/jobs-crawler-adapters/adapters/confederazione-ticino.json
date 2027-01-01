@@ -11,7 +11,7 @@
     "https://ohws.prospective.ch/public/v1/medium/1000624/jobs?lang=it"
   ],
   "notes": "Confederazione Svizzera — CH-wide federal jobs (all 26 cantons). Fetches the unfiltered national listing from the Prospective.ch API (medium 1000624 — Stellenportal Bund / jobs.admin.ch). Keeps only jobs whose source-named workplace resolves to a Swiss canton; the region facet may disambiguate a locality but cannot replace an absent or foreign workplace. Covers departments not handled by VTG or Agroscope crawlers: DATEC, DEFR/SECO, DFGP, TPF, etc. Includes apprenticeship and internship positions.",
-  "updatedAt": "2026-12-31T22:25:26.405Z",
+  "updatedAt": "2027-01-01T10:36:27.642Z",
   "seedMetaByUrl": {
     "https://jobs.admin.ch/posti-vacanti/paralegal-kontrollstelle/b6b55747-8bbb-4bf7-b21d-770734d973f6": {
       "location": "Bern",
@@ -925,6 +925,14 @@
       "postedDate": "2026-12-16T16:30:56Z",
       "postingDateSource": "reported"
     },
+    "https://jobs.admin.ch/posti-vacanti/lernende-r-logistiker-in-efz-fachrichtung-lager/5ed98503-5784-46b0-b4fa-640d5d9d0070": {
+      "location": "Riazzino (Hauptstandort) und Monteceneri",
+      "canton": "TI",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-12-31T23:00:00Z",
+      "postedDate": "2026-12-31T23:00:00Z",
+      "postingDateSource": "reported"
+    },
     "https://jobs.admin.ch/posti-vacanti/jurist-in-umweltrecht/322fdee2-7eab-4a86-bd53-28d6a86c0445": {
       "location": "Ittigen",
       "canton": "BE",
@@ -1011,6 +1019,14 @@
       "company": "Confederazione Svizzera",
       "datePosted": "2026-12-16T11:46:03Z",
       "postedDate": "2026-12-16T11:46:03Z",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.admin.ch/posti-vacanti/lernende-r-automobil-mechatroniker-in-efz-fachrichtung-nutzfahrzeuge/b95aaf43-374f-4f88-bbf7-1ab4a5cb36cb": {
+      "location": "Rivera",
+      "canton": "TI",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-12-31T23:00:00Z",
+      "postedDate": "2026-12-31T23:00:00Z",
       "postingDateSource": "reported"
     },
     "https://jobs.admin.ch/posti-vacanti/mitarbeiter-in-schneiderei/d49340bc-2c1b-4715-9ea0-0df7505534b9": {
@@ -1645,14 +1661,6 @@
       "postedDate": "2026-12-09T13:39:07Z",
       "postingDateSource": "reported"
     },
-    "https://jobs.admin.ch/posti-vacanti/policy-advisor-fuer-nachhaltigkeit-im-finanzsektor/39013c12-4bba-429d-82d0-0f01f6c2c461": {
-      "location": "Bern",
-      "canton": "BE",
-      "company": "Confederazione Svizzera",
-      "datePosted": "2026-12-09T23:00:00Z",
-      "postedDate": "2026-12-09T23:00:00Z",
-      "postingDateSource": "reported"
-    },
     "https://jobs.admin.ch/posti-vacanti/projektleiter-in-bauherr/af997b01-b2e3-41ba-984b-45786883e8a6": {
       "location": "Bern",
       "canton": "BE",
@@ -1883,6 +1891,46 @@
       "company": "Confederazione Svizzera",
       "datePosted": "2026-12-02T11:21:59Z",
       "postedDate": "2026-12-02T11:21:59Z",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.admin.ch/posti-vacanti/lernende-r-fachfrau-mann-betriebsunterhalt-efz-support-luftwaffe/d0903b96-3062-41a4-927a-270d3b34cc21": {
+      "location": "Riazzino",
+      "canton": "TI",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-12-31T23:00:00Z",
+      "postedDate": "2026-12-31T23:00:00Z",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.admin.ch/posti-vacanti/lernende-r-fachfrau-mann-betriebsunterhalt-efz-gebaeudebetrieb-monteceneri-1/3e198b81-a35b-4f81-bc6e-aab4ea370a99": {
+      "location": "Rivera",
+      "canton": "TI",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-12-31T23:00:00Z",
+      "postedDate": "2026-12-31T23:00:00Z",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.admin.ch/posti-vacanti/lernende-r-fachfrau-mann-betriebsunterhalt-efz-gebaeudebetrieb-airolo/f10b90b7-5108-4a2c-9a24-adc7abf86c61": {
+      "location": "Airolo",
+      "canton": "TI",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-12-31T23:00:00Z",
+      "postedDate": "2026-12-31T23:00:00Z",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.admin.ch/posti-vacanti/lernende-r-fachfrau-mann-betriebsunterhalt-efz-gebaeudebetrieb-monteceneri/61a42870-9372-43bd-972b-6810a3ec326b": {
+      "location": "Rivera",
+      "canton": "TI",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-12-31T23:00:00Z",
+      "postedDate": "2026-12-31T23:00:00Z",
+      "postingDateSource": "reported"
+    },
+    "https://jobs.admin.ch/posti-vacanti/lernende-r-fachfrau-mann-betriebsunterhalt-efz-gebaeudebetrieb-isone/a83c9aed-3d80-45b4-b2d1-89a0d5daab9c": {
+      "location": "Isone",
+      "canton": "TI",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-12-31T23:00:00Z",
+      "postedDate": "2026-12-31T23:00:00Z",
       "postingDateSource": "reported"
     },
     "https://jobs.admin.ch/posti-vacanti/koechin-koch/15505d09-f33d-4641-a542-e018c906c33e": {
@@ -2205,6 +2253,14 @@
       "postedDate": "2026-11-16T12:20:10Z",
       "postingDateSource": "reported"
     },
+    "https://jobs.admin.ch/posti-vacanti/schnuppern-im-armeelogistikcenter-othmarsingen/deaf6df8-bb03-492f-98b8-5ea826df696f": {
+      "location": "Othmarsingen und weitere Standorte in AG, LU, OW, UR",
+      "canton": "AG",
+      "company": "Confederazione Svizzera",
+      "datePosted": "2026-12-31T23:00:00Z",
+      "postedDate": "2026-12-31T23:00:00Z",
+      "postingDateSource": "reported"
+    },
     "https://jobs.admin.ch/posti-vacanti/expert-in-im-bereich-mineraloelsteuer-lenkungsabgaben-automobilsteuer-mla/73d79bb5-7ee7-4e83-8953-4e828bd71bad": {
       "location": "Zollikofen",
       "canton": "BE",
@@ -2379,14 +2435,6 @@
       "company": "Confederazione Svizzera",
       "datePosted": "2026-11-08T23:00:00Z",
       "postedDate": "2026-11-08T23:00:00Z",
-      "postingDateSource": "reported"
-    },
-    "https://jobs.admin.ch/posti-vacanti/lehrgang-als-ict-systemspezialist-in-junior-an-der-ict-warrior-academy-start-im-maerz-2027/85852838-ee1c-4fbd-afae-f0b4f9b2015c": {
-      "location": "Bern",
-      "canton": "BE",
-      "company": "Confederazione Svizzera",
-      "datePosted": "2026-11-03T23:00:00Z",
-      "postedDate": "2026-11-03T23:00:00Z",
       "postingDateSource": "reported"
     },
     "https://jobs.admin.ch/posti-vacanti/application-manager/6dd50e1d-2f8e-4af1-9e39-586fddc0a39a": {

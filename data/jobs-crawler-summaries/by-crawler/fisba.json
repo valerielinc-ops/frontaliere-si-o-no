@@ -1,33 +1,43 @@
 {
+  "detailCandidates": 0,
+  "detailGone": 0,
+  "detailRejected": 0,
   "key": "fisba",
   "label": "FISBA AG",
-  "generatedAt": "2026-12-31T10:21:42.498Z",
+  "generatedAt": "2027-01-01T10:32:19.198Z",
   "total": 0,
-  "discovered": null,
-  "parsed": null,
-  "lastFetchOutcome": "connection_error",
+  "discovered": 0,
+  "parsed": 0,
+  "lastFetchOutcome": null,
   "fetchReceipt": {
     "specKey": "fisba",
     "seedUrls": [
       "https://fisba.com/en/current-vacancies"
     ],
     "phase": "listing",
-    "pages": 1,
+    "pages": 2,
     "httpStatuses": [
       {
         "status": 403,
         "url": "https://fisba.com/en/current-vacancies"
+      },
+      {
+        "status": 200,
+        "url": "https://fisba.com/en/current-vacancies",
+        "proxiedBy": "jina"
       }
     ],
-    "listingTerminalStatus": 403,
-    "listingCompletion": null,
-    "proxiedBy": [],
+    "listingTerminalStatus": 200,
+    "listingCompletion": "incomplete",
+    "proxiedBy": [
+      "jina"
+    ],
     "fetchOutcome": null,
-    "fetchDetail": "Prospector fetch failed for https://fisba.com/en/current-vacancies: HTTP 403"
+    "fetchDetail": null
   },
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "abortKind": "connection-level-fetch",
+  "abortKind": "no-jobs-parsed",
   "written": 0,
   "newCount": 0,
   "updatedCount": 0,
@@ -39,5 +49,5 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "0e734bbb5a0bb3bfd9627494add10e918a18c990"
+  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
 }

@@ -1586,7 +1586,57 @@
     "expiredAt": "2026-12-02T15:20:36.708Z",
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
-    "sourceIdentity": "url:https://jobs.postfinance.ch/job/kundenberaterin-sales-zone-&-postfinance-corner/75436-de_de"
+    "sourceIdentity": "url:https://jobs.postfinance.ch/job/kundenberaterin-sales-zone-&-postfinance-corner/75436-de_de",
+    "previousSlugsByLocale": {
+      "it": [
+        "consulente-clienti-zona-vendite-postfinance-corner-postfinance-schaffhausen"
+      ],
+      "en": [
+        "customer-advisor-sales-zone-postfinance-corner-postfinance-schaffhausen",
+        "kundenberater-in-sales-zone-postfinance-corner-postfinance"
+      ],
+      "fr": [
+        "conseiller-conseillere-a-la-clientele-sales-zone-postfinance-corner-postfinance-schaffhausen",
+        "kundenberater-in-sales-zone-postfinance-corner-postfinance"
+      ]
+    },
+    "previousSlugCantonByLocale": {
+      "en": {
+        "customer-advisor-sales-zone-postfinance-corner-postfinance-schaffhausen": "SH",
+        "kundenberater-in-sales-zone-postfinance-corner-postfinance": "SH"
+      },
+      "fr": {
+        "conseiller-conseillere-a-la-clientele-sales-zone-postfinance-corner-postfinance-schaffhausen": "SH",
+        "kundenberater-in-sales-zone-postfinance-corner-postfinance": "SH"
+      }
+    },
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "consulente-clienti-zona-vendite-postfinance-corner-postfinance-schaffhausen",
+        "path": "/cerca-lavoro-ticino/consulente-clienti-zona-vendite-postfinance-corner-postfinance-schaffhausen",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "consulente-clienti-zona-vendite-postfinance-corner-postfinance-schaffhausen",
+        "path": "/en/find-jobs-schaffhausen/consulente-clienti-zona-vendite-postfinance-corner-postfinance-schaffhausen",
+        "canton": "SH"
+      },
+      {
+        "locale": "de",
+        "slug": "consulente-clienti-zona-vendite-postfinance-corner-postfinance-schaffhausen",
+        "path": "/de/jobs-in-schaffhausen/consulente-clienti-zona-vendite-postfinance-corner-postfinance-schaffhausen",
+        "canton": "SH"
+      },
+      {
+        "locale": "fr",
+        "slug": "consulente-clienti-zona-vendite-postfinance-corner-postfinance-schaffhausen",
+        "path": "/fr/trouver-emploi-schaffhouse/consulente-clienti-zona-vendite-postfinance-corner-postfinance-schaffhausen",
+        "canton": "SH"
+      }
+    ],
+    "id": "postfinance-1b1c33751b41"
   },
   {
     "slug": "credit-analyst-fixed-income-w-m-d-postfinance",

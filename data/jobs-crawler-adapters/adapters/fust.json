@@ -10,6 +10,17 @@
     "jsonld"
   ],
   "seedMetaByUrl": {
+    "https://jobs.fust.ch/offene-stellen/mitarbeiter-in-kommissionierung-allrounder-in/d684a659-2a50-4942-9fc4-e0d3e32cd4f6": {
+      "location": "Oberbüren",
+      "canton": "SG",
+      "title": "Mitarbeiter:in Kommissionierung / Allrounder:in",
+      "sourceId": "10310186",
+      "company": "Fust",
+      "contract": "A tempo indeterminato",
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown"
+    },
     "https://jobs.fust.ch/offene-stellen/verkaufsberater-in-fuer-elektrohaushalt-multimedia/87955479-4c27-4f22-bb11-1e748f49d022": {
       "location": "Visp",
       "canton": "VS",
@@ -356,17 +367,6 @@
       "canton": "SG",
       "title": "Process Owner Category- und Supply Chain Management",
       "sourceId": "10292337",
-      "company": "Fust",
-      "contract": "A tempo indeterminato",
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown"
-    },
-    "https://jobs.fust.ch/offene-stellen/bauleiter-in/374bb1d4-0f7c-49ae-8617-37a28950ce27": {
-      "location": "Niederwangen",
-      "canton": "BE",
-      "title": "Bauleiter:in",
-      "sourceId": "10282626",
       "company": "Fust",
       "contract": "A tempo indeterminato",
       "datePosted": "",
@@ -859,8 +859,9 @@
     }
   },
   "notes": "Fust (Coop Group) — CH-wide discovery across all 26 cantons via Prospective.ch JobBooster (Career Center 1000103). Detail pages on jobs.fust.ch expose JSON-LD JobPosting and source workplace metadata.",
-  "updatedAt": "2026-12-31T22:15:29.507Z",
+  "updatedAt": "2027-01-01T10:26:10.462Z",
   "seedDetailUrls": [
+    "https://jobs.fust.ch/offene-stellen/mitarbeiter-in-kommissionierung-allrounder-in/d684a659-2a50-4942-9fc4-e0d3e32cd4f6",
     "https://jobs.fust.ch/offene-stellen/verkaufsberater-in-fuer-elektrohaushalt-multimedia/87955479-4c27-4f22-bb11-1e748f49d022",
     "https://jobs.fust.ch/offene-stellen/sanitaermonteur-in-kuechen-baeder/96f7246a-e560-4342-80bb-b7ff360cb809",
     "https://jobs.fust.ch/offene-stellen/sachbearbeiter-in-qualitaetsverantwortliche-r-heimlieferung/92440560-5123-41f7-8305-0cd015e18a0f",
@@ -893,7 +894,6 @@
     "https://jobs.fust.ch/offene-stellen/verkaufsberater-in-fuer-elektrohaushalt-und-multimedia/0e802831-7258-4db5-b350-918b4b38d148",
     "https://jobs.fust.ch/offene-stellen/sachbearbeiter-in-qualitaetsverantwortliche-r-heimlieferung/ac68bceb-7a84-45ba-9368-b02eddfba1d4",
     "https://jobs.fust.ch/offene-stellen/process-owner-category-und-supply-chain-management/b9ad98ec-3e35-4774-b6d9-4848790065a9",
-    "https://jobs.fust.ch/offene-stellen/bauleiter-in/374bb1d4-0f7c-49ae-8617-37a28950ce27",
     "https://jobs.fust.ch/offene-stellen/servicetechniker-in-heimservice/1dab2951-104f-4b7b-9428-8c890c0e6bdd",
     "https://jobs.fust.ch/offene-stellen/verkaufsberater-in-fuer-elektrohaushalt-und-multimedia/9e5675de-a410-4d4b-a4e5-26a9cf47eae0",
     "https://jobs.fust.ch/offene-stellen/verkaeufer-in-planer-in-von-kuechen-baedern/ffdd7977-6f21-4994-9f55-0581c318ba58",
