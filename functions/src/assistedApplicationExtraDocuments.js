@@ -27,45 +27,26 @@
 import { safeFileStem } from './assistedApplicationAiDraftCore.js';
 import { DOCUMENT_KINDS } from './assistedApplicationConstants.js';
 import { isDegreeCertificateRequirement, isPhotoRequirement } from './lib/assistedApplicationDocumentKind.js';
-import { detectCvFileType, isAssistedApplicationCvKey } from './assistedApplicationCvCheck.js';
+import { isAssistedApplicationCvKey } from './assistedApplicationCvCheck.js';
+import { MAX_UPLOAD_BYTES, isUploadedFileType, sentFileExtension } from './lib/uploadedFileType.js';
 
 export { DOCUMENT_KINDS };
 // At most this many requested documents, and files per document.
 // Keep enough slots for a posting's attachments plus live portal-only fields;
 // dropping a ninth required file would let the runner send an incomplete application.
 export const MAX_REQUIRED_DOCUMENTS = 16;
-export const MAX_FILES_PER_DOCUMENT = 5;
+// Certificates are often photographed one page at a time: 15 pages fit, and the page names what does not.
+export const MAX_FILES_PER_DOCUMENT = 15;
 // The form planner names a document by slot (a fixed enum for the model's
 // schema): photo is reserved for portraits; extra_1..N keep the document order.
 export const EXTRA_DOCUMENT_SLOTS = Object.freeze(['photo', ...Array.from({ length: MAX_REQUIRED_DOCUMENTS }, (_, index) => `extra_${index + 1}`)]);
-export const DOCUMENT_TYPES = Object.freeze(['pdf', 'docx', 'doc', 'jpg', 'png']);
-export const DOCUMENT_CONTENT_TYPES = Object.freeze({
-  pdf: 'application/pdf',
-  doc: 'application/msword',
-  docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-  jpg: 'image/jpeg',
-  png: 'image/png',
-});
-// Per file: a scan of three school reports fits; the request stays far under the 32 MB limit in base64.
-export const MAX_DOCUMENT_BYTES = 10 * 1024 * 1024;
+// Per file, of whatever format (lib/uploadedFileType.js: how the limit was measured).
+export const MAX_DOCUMENT_BYTES = MAX_UPLOAD_BYTES;
 // Portal photo inputs commonly enforce a much smaller image limit.
 export const MAX_PORTAL_PHOTO_BYTES = 2 * 1024 * 1024;
 // What the candidate's browser concluded about the file (owner decision
 // 2026-10-02: a warning, never a block; recorded, never checked again).
 export const CLIENT_CHECK_VERDICTS = Object.freeze(['match', 'mismatch', 'looks_like_cv', 'unreadable', 'unknown']);
-
-const IMAGE_SIGNATURES = [
-  { type: 'jpg', bytes: [0xff, 0xd8, 0xff] },
-  { type: 'png', bytes: [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a] },
-];
-
-/** The file's real type from its first bytes: the CV's types, and a photo or scan (jpg, png). */
-export function detectDocumentType(head) {
-  const bytes = head instanceof Uint8Array ? head : new Uint8Array(head || []);
-  const office = detectCvFileType(bytes);
-  if (office) return office;
-  return IMAGE_SIGNATURES.find((signature) => signature.bytes.every((value, index) => bytes[index] === value))?.type || null;
-}
 
 /** The browser's verdict as recorded: one of the known verdicts, the matched word bounded. */
 export function sanitizeClientCheck(raw) {
@@ -98,6 +79,8 @@ export function documentsView(draft, flow, fileUrls = {}) {
         detectedType: file.detectedType || null,
         uploadedAt: Number(file.uploadedAt) || null,
         clientCheck: sanitizeClientCheck(file.clientCheck),
+        // A photo the portals would refuse is kept and shown, and the page says another version is needed.
+        ...(document.kind === 'photo' && !photoFileAccepted(document, file) ? { portalReady: false } : {}),
       })),
       preparedAt: Number(given.preparedAt) || null,
       exemption: (document.exemptions || []).includes(given.exemption) ? given.exemption : null,
@@ -292,7 +275,7 @@ export function documentFilesOf(flow, orderId, id) {
       const belongsToDocument = key.startsWith(prefix) || (name && !name.includes('/') && !slotSpecificName);
       return isAssistedApplicationCvKey(orderId, key)
         && belongsToDocument
-        && DOCUMENT_TYPES.includes(file?.detectedType);
+        && isUploadedFileType(file?.detectedType);
     })
     .slice(0, MAX_FILES_PER_DOCUMENT);
 }
@@ -361,9 +344,13 @@ export function enclosedDocumentLabels(draft, flow, orderId) {
   return requiredDocumentsOf(draft).filter((document) => document.required).map((document) => document.label);
 }
 
-/** "Bulletins_scolaires_2_Mario_Rossi.pdf": the document's label, its number when it has several files, the candidate. */
-export function extraDocumentFileName({ label, index = 0, count = 1, name = '', type = 'pdf' }) {
-  const ext = DOCUMENT_TYPES.includes(type) ? type : 'pdf';
+/**
+ * "Bulletins_scolaires_2_Mario_Rossi.pdf": the document's label, its number when it has several files, the
+ * candidate. The extension is the file's own (`originalName` gives it when the bytes told nothing): a file of
+ * another format never leaves under the name of a PDF.
+ */
+export function extraDocumentFileName({ label, index = 0, count = 1, name = '', type = 'pdf', originalName = '' }) {
+  const ext = sentFileExtension(type, originalName);
   const part = count > 1 ? `_${index + 1}` : '';
   return `${safeFileStem(label).slice(0, 60)}${part}_${safeFileStem(name)}.${ext}`;
 }

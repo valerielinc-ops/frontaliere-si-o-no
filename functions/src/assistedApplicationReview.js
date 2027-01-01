@@ -61,6 +61,9 @@ import { followupRefFor } from './assistedApplicationFollowup.js';
 import { fitNoticeOf } from './assistedApplicationFitNotice.js';
 import { companyContactsFor } from './applicationContactsStore.js';
 import { readAssistedPublicJob } from './assistedApplicationJobCard.js';
+import { fitPhoto } from './lib/fitPhoto.js';
+import { normalizeUploadedCvBuffer } from './lib/imageCvToPdf.js';
+import { MAX_UPLOAD_BASE64_CHARS, classifyUploadedFile, detectRasterImage, refusedUpload, uploadMetadata } from './lib/uploadedFileType.js';
 import { resolveAssistedCantonCode } from './applicationConciergeGeography.js';
 import { answerMessage, validateAnswer } from './lib/answerRules.js';
 import { permitOmitted, permitStatusOf } from './lib/permitStatus.js';
@@ -80,12 +83,10 @@ import {
 import { decideFollowup, followupReviewPayload } from './assistedApplicationFollowupSweep.js';
 import { randomUUID } from 'node:crypto';
 import {
-  DOCUMENT_CONTENT_TYPES,
   MAX_DOCUMENT_BYTES,
   MAX_FILES_PER_DOCUMENT,
   MAX_REQUIRED_DOCUMENTS,
   MAX_PORTAL_PHOTO_BYTES,
-  detectDocumentType,
   documentFileId,
   documentsView,
   documentFilesOf,
@@ -336,8 +337,8 @@ async function postalPacketFile({ bucket, order, orderId, flow, draft }) {
   if (!readiness.ready) throw new PostalPacketError('postal_packet_not_ready', 409, readiness);
   const { cv, documents, includeHandwrittenLetter } = postalPacketSources({ order, orderId, flow, draft });
   const sources = [
-    ...(cv ? [{ key: cv.key, type: String(cv.type || '').toLowerCase(), name: cv.name, label: 'Curriculum vitae', purpose: 'document' }] : []),
-    ...documents.map((file) => ({ key: file.key, type: String(file.detectedType || '').toLowerCase(), name: file.name, label: file.label, purpose: file.purpose })),
+    ...(cv ? [{ key: cv.key, type: String(cv.type || '').toLowerCase(), name: cv.name, label: 'Curriculum vitae', purpose: 'document', documentId: 'curriculum_vitae', separate: cv.separate }] : []),
+    ...documents.map((file) => ({ key: file.key, type: String(file.detectedType || '').toLowerCase(), name: file.name, label: file.label, purpose: file.purpose, documentId: file.documentId, separate: file.separate })),
   ];
   const metadata = [];
   let totalBytes = 0;
@@ -351,21 +352,32 @@ async function postalPacketFile({ bucket, order, orderId, flow, draft }) {
     }
     const size = Number(details?.size);
     if (!Number.isSafeInteger(size) || size <= 0) throw new PostalPacketError('postal_packet_file_unavailable', 409, { fileName: source.name });
-    totalBytes += size;
+    if (!source.separate) totalBytes += size;
     if (totalBytes > POSTAL_PACKET_MAX_SOURCE_BYTES) throw new PostalPacketError('postal_packet_too_large', 413, { maxBytes: POSTAL_PACKET_MAX_SOURCE_BYTES });
     metadata.push({ ...source, size });
   }
 
   const files = [];
   for (const source of metadata) {
+    // Printed apart by the candidate: named in the packet, not read.
+    if (source.separate) {
+      files.push(source);
+      continue;
+    }
     let buffer;
     try {
       [buffer] = await bucket.file(source.key).download();
     } catch {
       throw new PostalPacketError('postal_packet_file_unavailable', 409, { fileName: source.name });
     }
-    if (!Buffer.isBuffer(buffer) || buffer.length !== source.size || detectDocumentType(buffer.subarray(0, 16)) !== source.type) {
+    if (!Buffer.isBuffer(buffer) || buffer.length !== source.size || classifyUploadedFile(buffer, source.name) !== source.type) {
       throw new PostalPacketError('postal_packet_file_invalid', 422, { fileName: source.name });
+    }
+    // WEBP, GIF, TIFF and AVIF become a page; one that cannot be read is printed apart as the others are.
+    if (!['pdf', 'jpg', 'png'].includes(source.type)) {
+      const converted = await normalizeUploadedCvBuffer(buffer, { maxImageInputBytes: MAX_DOCUMENT_BYTES });
+      files.push(converted ? { ...source, type: 'pdf', buffer: converted.buffer } : { ...source, separate: true });
+      continue;
     }
     files.push({ ...source, buffer });
   }
@@ -847,7 +859,7 @@ async function saveCvLineChoices({ db, bucket, orderId, order, flow, draft, body
 
 /**
  * The candidate's photo for the tailored CV: given (a JPG or PNG by its bytes,
- * at most 2 MB) or taken back. The tailored CV is rebuilt with or without it;
+ * at most 2 MB; another image, or a larger one, is converted and reduced) or taken back. The tailored CV is rebuilt with or without it;
  * the photo lives in the order's folder, so the retention deletes it with the
  * order. A photo taken back or replaced is deleted at once, with the PDF that
  * carried it.
@@ -856,17 +868,18 @@ async function savePhotoChange({ db, bucket, orderId, order, flow, draft, action
   if (!bucket) throw new ReviewError('storage_unavailable', 503);
   let photo = null;
   if (action === 'photo_upload') {
-    const base64 = String(body.contentBase64 || '');
-    if (base64.length > Math.ceil(MAX_PHOTO_BYTES / 3) * 4 + 4) throw new ReviewError('photo_too_large', 413);
-    const buffer = Buffer.from(base64, 'base64');
-    if (!buffer.length) throw new ReviewError('invalid_file');
-    if (buffer.length > MAX_PHOTO_BYTES) throw new ReviewError('photo_too_large', 413);
-    const type = detectDocumentType(buffer.subarray(0, 16));
-    if (!PHOTO_TYPES.has(type)) throw new ReviewError('photo_type_not_allowed');
+    let buffer = uploadedBytes(body, 'photo_too_large');
+    let type = classifyUploadedFile(buffer, body.fileName);
+    if (!PHOTO_TYPES.has(type) || buffer.length > MAX_PHOTO_BYTES) {
+      if (!detectRasterImage(buffer)) throw new ReviewError('photo_type_not_allowed');
+      const fitted = await fitPhoto(buffer, { maxBytes: MAX_PHOTO_BYTES });
+      if (!fitted) throw new ReviewError('photo_unreadable');
+      ({ buffer, type } = fitted);
+    }
     // A JPG cut on the way passes the first-bytes check and Typst prints what arrived, half grey: refused here.
     if (type === 'jpg' && !jpegIsWhole(buffer)) throw new ReviewError('photo_unreadable');
     const key = `assisted-application-uploads/${orderId}/photo-${nowMs}-${randomUUID().slice(0, 8)}.${type}`;
-    await bucket.file(key).save(buffer, { contentType: DOCUMENT_CONTENT_TYPES[type], resumable: false });
+    await bucket.file(key).save(buffer, { ...uploadMetadata(type), resumable: false });
     photo = { key, detectedType: type, size: buffer.length, uploadedAt: nowMs };
   }
   let rebuilt;
@@ -898,9 +911,24 @@ async function savePhotoChange({ db, bucket, orderId, order, flow, draft, action
   return Boolean(photo);
 }
 
+// The id the page gives an upload, the same when it sends the file again.
+const UPLOAD_ID_RE = /^[A-Za-z0-9_-]{8,64}$/;
+
+/** The bytes of an uploaded file. Refused: nothing in it, a program, or more than one request can carry. */
+function uploadedBytes(body, tooLarge) {
+  const base64 = String(body.contentBase64 || '');
+  if (base64.length > MAX_UPLOAD_BASE64_CHARS) throw new ReviewError(tooLarge, 413, { maxBytes: MAX_DOCUMENT_BYTES });
+  const buffer = Buffer.from(base64, 'base64');
+  const refused = refusedUpload(buffer);
+  if (refused) throw new ReviewError(refused === 'empty' ? 'file_empty' : 'file_is_program');
+  if (buffer.length > MAX_DOCUMENT_BYTES) throw new ReviewError(tooLarge, 413, { maxBytes: MAX_DOCUMENT_BYTES });
+  return buffer;
+}
+
 /**
- * One change to a requested document: a file uploaded (its real type from its
- * bytes, the browser's verdict recorded as given), or a file removed. Nothing
+ * One change to a requested document: a file uploaded, whatever its format
+ * (owner rule of 2027-01-01: kept as it is, with a notice at most; its real
+ * type from its bytes, the browser's verdict recorded as given), or a file removed. Nothing
  * else: a required document is given, or the application waits
  * (assistedApplicationExtraDocuments.js).
  */
@@ -912,35 +940,36 @@ async function saveDocumentChange({ db, bucket, orderId, flow, requested, action
     && (requested.delivery !== 'offline' || flow?.postalSubmission?.enabled === true);
   if (action === 'document_upload') {
     if (!canStoreFile) throw new ReviewError('not_allowed', 409);
-    const base64 = String(body.contentBase64 || '');
-    if (base64.length > Math.ceil(MAX_DOCUMENT_BYTES / 3) * 4 + 4) throw new ReviewError('file_too_large', 413);
-    const buffer = Buffer.from(base64, 'base64');
-    if (!buffer.length) throw new ReviewError('invalid_file');
-    if (buffer.length > MAX_DOCUMENT_BYTES) throw new ReviewError('file_too_large', 413);
-    const type = detectDocumentType(buffer.subarray(0, 16));
-    if (!type) throw new ReviewError('file_type_not_allowed');
+    const uploadId = UPLOAD_ID_RE.test(String(body.uploadId || '')) ? String(body.uploadId) : '';
+    const alreadyGiven = (current) => Boolean(uploadId) && filesOf(current).some((file) => file.uploadId === uploadId);
+    // The page sends the same file again when the answer was lost on the way: it is stored once.
+    if (alreadyGiven(flow)) return;
+    let buffer = uploadedBytes(body, 'file_too_large');
+    let type = classifyUploadedFile(buffer, body.fileName);
     if (requested.kind === 'photo'
       && !photoFileAccepted(requested, { detectedType: type, size: buffer.length })) {
-      const typeAccepted = photoFileAccepted(requested, { detectedType: type, size: 1 });
-      throw typeAccepted
-        ? new ReviewError('file_too_large', 413, { maxBytes: Math.min(MAX_PORTAL_PHOTO_BYTES, requested.maxBytes || MAX_PORTAL_PHOTO_BYTES) })
-        : new ReviewError('file_type_not_allowed', 415);
+      // Within the portal's own limits when the image can be read; otherwise kept as given, and the page
+      // says that another version is needed (documentsView `portalReady`).
+      const fitted = await fitPhoto(buffer, {
+        maxBytes: Math.min(MAX_PORTAL_PHOTO_BYTES, requested.maxBytes || MAX_PORTAL_PHOTO_BYTES),
+        types: ['jpg', 'png'].filter((candidate) => photoFileAccepted(requested, { detectedType: candidate, size: 1 })),
+      });
+      if (fitted) ({ buffer, type } = fitted);
     }
-    if (flow?.postalSubmission?.enabled === true && !['pdf', 'jpg', 'png'].includes(type)) {
-      throw new ReviewError('postal_packet_unsupported_file', 422);
-    }
-    // A JPG cut on the way passes the first-bytes check and would print half grey inside the grouped
-    // PDF of the documents (scripts/assisted-application/lib/dossier.mjs): refused here, as the photo is.
-    if (type === 'jpg' && !jpegIsWhole(buffer)) throw new ReviewError('file_unreadable');
     if (filesOf(flow).length >= MAX_FILES_PER_DOCUMENT) throw new ReviewError('too_many_files', 409);
     const key = `assisted-application-uploads/${orderId}/doc-${requested.id.slice(0, 30)}-${nowMs}-${randomUUID().slice(0, 8)}.${type}`;
     if (!bucket) throw new ReviewError('storage_unavailable', 503);
-    await bucket.file(key).save(buffer, { contentType: DOCUMENT_CONTENT_TYPES[type], resumable: false });
-    const clientCheck = flow?.postalSubmission?.enabled === true
-      ? sanitizeClientCheck({ verdict: 'unreadable' })
+    await bucket.file(key).save(buffer, { ...uploadMetadata(type), resumable: false });
+    // A JPG cut on the way opens half grey: kept, and never vouched for. Inside the grouped PDF of the
+    // documents it is set apart (scripts/assisted-application/lib/dossier.mjs).
+    const clientCheck = flow?.postalSubmission?.enabled === true || (type === 'jpg' && !jpegIsWhole(buffer))
+      ? sanitizeClientCheck({ verdict: 'unreadable', version: body.clientCheck?.version })
       : sanitizeClientCheck(body.clientCheck);
-    const file = { key, name: clean(body.fileName, 120) || `${requested.id}.${type}`, size: buffer.length, detectedType: type, uploadedAt: nowMs, clientCheck };
+    const file = { key, name: clean(body.fileName, 120) || `${requested.id}.${type}`, size: buffer.length, detectedType: type, uploadedAt: nowMs, clientCheck, ...(uploadId ? { uploadId } : {}) };
+    let repeated = false;
     const added = await db.runTransaction(async (transaction) => {
+      repeated = alreadyGiven((await transaction.get(flowRef)).data() || {});
+      if (repeated) return false;
       const current = (await transaction.get(flowRef)).data() || {};
       const files = filesOf(current);
       if (files.length >= MAX_FILES_PER_DOCUMENT) return false;
@@ -949,6 +978,7 @@ async function saveDocumentChange({ db, bucket, orderId, flow, requested, action
     });
     if (!added) {
       await bucket.file(key).delete().catch(() => {});
+      if (repeated) return;
       throw new ReviewError('too_many_files', 409);
     }
     return;
