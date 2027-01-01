@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ritterschumacher-com",
-  "assembledAt": "2027-01-01T09:14:22.948Z",
-  "runId": "179879407229979901",
+  "assembledAt": "2027-01-01T21:12:02.419Z",
+  "runId": "179883726829980621",
   "jobs": [
     {
       "id": "ritterschumacher-com-c245dba08291",
@@ -34,7 +34,7 @@
       "url": "https://ritterschumacher.com/menschen/offene-stellen/gesamtprojektleiterin-hochbau-chur-oder-engadin",
       "source": "Ritter Schumacher AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T09:14:12.557Z",
+      "crawledAt": "2027-01-01T21:11:51.612Z",
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -93,7 +93,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T09:14:12.557Z",
+      "validThrough": "2027-02-16T21:11:51.612Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -127,7 +127,7 @@
       "url": "https://ritterschumacher.com/menschen/offene-stellen/projekt-und-bauleiterin-energetische-sanierungen-und-bestandsbauten-chur",
       "source": "Ritter Schumacher AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T09:14:12.556Z",
+      "crawledAt": "2027-01-01T21:11:51.611Z",
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -162,30 +162,30 @@
           "responsabile-di-progetto-e-direttore-trice-dei-lavori-per-riqualificazioni-energetiche-e-edifici-esistenti-coira-ritter",
           "projekt-und-bauleiter-in-energetische-sanierungen-und-bestandsbauten-chur-chur"
         ],
+        "de": [
+          "responsabile-di-progetto-e-direttore-trice-dei-lavori-per-riqualificazioni-energetiche-e-edifici-esistenti-coira-ritter"
+        ],
         "fr": [
           "responsabile-di-progetto-e-direttore-trice-dei-lavori-per-riqualificazioni-energetiche-e-edifici-esistenti-coira-ritter",
           "projekt-und-bauleiter-in-energetische-sanierungen-und-bestandsbauten-chur-chur"
-        ],
-        "de": [
-          "responsabile-di-progetto-e-direttore-trice-dei-lavori-per-riqualificazioni-energetiche-e-edifici-esistenti-coira-ritter"
         ]
       },
       "firstSeenAt": "2026-11-17T21:23:04.690Z",
-      "salaryMin": 113000,
-      "salaryMax": 165500,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 165500,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T09:14:12.556Z",
+      "validThrough": "2027-02-16T21:11:51.611Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -219,7 +219,7 @@
       "url": "https://ritterschumacher.com/menschen/offene-stellen/fachspezialistin-bauphysik-und-energie-chur",
       "source": "Ritter Schumacher AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T09:14:12.556Z",
+      "crawledAt": "2027-01-01T21:11:51.611Z",
       "addressLocality": "Chur",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -276,7 +276,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T09:14:12.556Z",
+      "validThrough": "2027-02-16T21:11:51.611Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -310,7 +310,7 @@
       "url": "https://ritterschumacher.com/menschen/offene-stellen/bauleiterin-arosa",
       "source": "Ritter Schumacher AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T09:14:12.555Z",
+      "crawledAt": "2027-01-01T21:11:51.610Z",
       "addressLocality": "Arosa",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -365,7 +365,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T09:14:12.555Z",
+      "validThrough": "2027-02-16T21:11:51.610Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -399,7 +399,7 @@
       "url": "https://ritterschumacher.com/menschen/offene-stellen/bauleiterin-zuerichzentralschweiz",
       "source": "Ritter Schumacher AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T09:14:12.553Z",
+      "crawledAt": "2027-01-01T21:11:51.609Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -456,7 +456,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T09:14:12.553Z",
+      "validThrough": "2027-02-16T21:11:51.609Z",
       "validThroughSource": "last-observed-window"
     }
   ]

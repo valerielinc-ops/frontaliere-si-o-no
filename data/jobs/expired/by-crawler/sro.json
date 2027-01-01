@@ -22,41 +22,40 @@
     },
     "slugByLocale": {
       "it": "dipl-terapeuta-del-discorso-terapeuta-del-discorso-40-80-sro-ag-spital-region-oberaargau-langenthal-4cc09e95c5",
-      "en": "dipl-speech-therapist-speech-therapist-40-80-sro-ag-spital-region-oberaargau-langenthal",
-      "de": "dipl-logopade-logopadin-40-80-sro-langenthal",
-      "fr": "dipl-orthophoniste-orthophoniste-40-80-sro-ag-spital-region-oberaargau-langenthal"
+      "en": "dipl-speech-therapist-speech-therapist-40-80-sro-ag-spital-region-oberaargau-langenthal-ded22e3a",
+      "de": "dipl-logopade-logopadin-40-80-sro-langenthal-e50212d7",
+      "fr": "dipl-orthophoniste-orthophoniste-40-80-sro-ag-spital-region-oberaargau-langenthal-a35f3200"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2027-01-01T09:11:16.435Z",
     "previousSlugs": [
-      "dipl-logopade-logopadin-40-80-sro-langenthal",
-      "dipl-terapeuta-del-discorso-terapeuta-del-discorso-40-80-sro-ag-spital-region-oberaargau-langenthal",
       "dipl-logopade-logopadin-40-80-sro-langenthal-e50212d7",
       "dipl-terapeuta-del-discorso-terapeuta-del-discorso-40-80-sro-ag-spital-region-oberaargau-langenthal-e128a34c",
-      "dipl-speech-therapist-speech-therapist-40-80-sro-ag-spital-region-oberaargau-langenthal-ded22e3a",
-      "dipl-orthophoniste-orthophoniste-40-80-sro-ag-spital-region-oberaargau-langenthal-a35f3200"
+      "dipl-logopade-logopadin-40-80-sro-langenthal",
+      "dipl-terapeuta-del-discorso-terapeuta-del-discorso-40-80-sro-ag-spital-region-oberaargau-langenthal",
+      "dipl-speech-therapist-speech-therapist-40-80-sro-ag-spital-region-oberaargau-langenthal",
+      "dipl-orthophoniste-orthophoniste-40-80-sro-ag-spital-region-oberaargau-langenthal"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "dipl-logopade-logopadin-40-80-sro-langenthal",
-        "dipl-terapeuta-del-discorso-terapeuta-del-discorso-40-80-sro-ag-spital-region-oberaargau-langenthal",
         "dipl-logopade-logopadin-40-80-sro-langenthal-e50212d7",
-        "dipl-terapeuta-del-discorso-terapeuta-del-discorso-40-80-sro-ag-spital-region-oberaargau-langenthal-e128a34c"
+        "dipl-terapeuta-del-discorso-terapeuta-del-discorso-40-80-sro-ag-spital-region-oberaargau-langenthal-e128a34c",
+        "dipl-logopade-logopadin-40-80-sro-langenthal",
+        "dipl-terapeuta-del-discorso-terapeuta-del-discorso-40-80-sro-ag-spital-region-oberaargau-langenthal"
       ],
       "en": [
-        "dipl-logopade-logopadin-40-80-sro-langenthal",
-        "dipl-speech-therapist-speech-therapist-40-80-sro-ag-spital-region-oberaargau-langenthal-ded22e3a",
         "dipl-logopade-logopadin-40-80-sro-langenthal-e50212d7",
-        "dipl-terapeuta-del-discorso-terapeuta-del-discorso-40-80-sro-ag-spital-region-oberaargau-langenthal-e128a34c"
+        "dipl-terapeuta-del-discorso-terapeuta-del-discorso-40-80-sro-ag-spital-region-oberaargau-langenthal-e128a34c",
+        "dipl-logopade-logopadin-40-80-sro-langenthal",
+        "dipl-speech-therapist-speech-therapist-40-80-sro-ag-spital-region-oberaargau-langenthal"
       ],
       "fr": [
-        "dipl-logopade-logopadin-40-80-sro-langenthal",
-        "dipl-orthophoniste-orthophoniste-40-80-sro-ag-spital-region-oberaargau-langenthal-a35f3200",
         "dipl-logopade-logopadin-40-80-sro-langenthal-e50212d7",
-        "dipl-terapeuta-del-discorso-terapeuta-del-discorso-40-80-sro-ag-spital-region-oberaargau-langenthal-e128a34c"
+        "dipl-terapeuta-del-discorso-terapeuta-del-discorso-40-80-sro-ag-spital-region-oberaargau-langenthal-e128a34c",
+        "dipl-logopade-logopadin-40-80-sro-langenthal",
+        "dipl-orthophoniste-orthophoniste-40-80-sro-ag-spital-region-oberaargau-langenthal"
       ],
       "de": [
-        "dipl-logopade-logopadin-40-80-sro-langenthal-e50212d7",
         "dipl-terapeuta-del-discorso-terapeuta-del-discorso-40-80-sro-ag-spital-region-oberaargau-langenthal-e128a34c"
       ]
     },
@@ -2299,7 +2298,8 @@
       ],
       "fr": [
         "dipl-physiotherapeut-in-akutstation-und-ambulatorium-80-100-sro-langenthal"
-      ]
+      ],
+      "de": []
     },
     "previousSlugCantonByLocale": {
       "it": {
@@ -8356,9 +8356,9 @@
       "senior-physician-orthopaedia-80-100-sro-ag-spital-region-oberaargau-langenthal",
       "oberarztin-oberarzt-erwachsenenpsychiatrie-80-100-sro-langenthal",
       "assistenzarztin-assistenzarzt-erwachsenenpsychiatrie-ambulatorium-80-100-sro-langenthal-1d785673",
+      "assistente-medico-psichiatria-per-adulti-ambulatorium-80-100-sro-ag-spital-region-oberaargau-langenthal-a005bf6e",
       "assistente-medico-psichiatria-per-adulti-ambulatorium-80-100-sro-ag-spital-region-oberaargau-langenthal",
-      "assistenzarztin-assistenzarzt-erwachsenenpsychiatrie-ambulatorium-80-100-sro-langenthal",
-      "assistente-medico-psichiatria-per-adulti-ambulatorium-80-100-sro-ag-spital-region-oberaargau-langenthal-a005bf6e"
+      "assistenzarztin-assistenzarzt-erwachsenenpsychiatrie-ambulatorium-80-100-sro-langenthal"
     ],
     "previousSlugsByLocale": {
       "it": [
