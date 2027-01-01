@@ -1,0 +1,417 @@
+{
+  "version": 1,
+  "kind": "article",
+  "slotDay": "2026-12-31",
+  "builtAt": "2027-01-01T09:40:41.723Z",
+  "script": {
+    "version": 1,
+    "id": "article-2026-12-31",
+    "kind": "article",
+    "day": "2026-12-31",
+    "sourceUrl": "https://frontaliereticino.ch/articoli-frontaliere/neve-autostrade-svizzera/",
+    "sourceLabel": "frontaliereticino.ch · Autostrade svizzere: sgombero neve entro due ore",
+    "scenes": [
+      {
+        "type": "hook",
+        "show": {
+          "kicker": "NEVE IN AUTOSTRADA",
+          "title": "2 ore garantiscono strada libera se nevica ancora?"
+        },
+        "say": "2 ore garantiscono strada libera se nevica ancora?"
+      },
+      {
+        "type": "number",
+        "say": "Sulle autostrade, il primo sgombero è previsto di norma entro due ore. Il termine decorre dall’attivazione del servizio.",
+        "show": {
+          "label": "Primo sgombero",
+          "value": 2,
+          "unit": "ore",
+          "note": "Dall’attivazione, di norma"
+        }
+      },
+      {
+        "type": "steps",
+        "say": "Non descrive passate a intervalli fissi. Se continua a nevicare, lo sgombero va ripetuto.",
+        "show": {
+          "title": "Se continua a nevicare",
+          "items": [
+            "Lo sgombero va ripetuto",
+            "Nessun intervallo fisso indicato"
+          ]
+        }
+      },
+      {
+        "type": "follow",
+        "say": "Seguimi e salva questo promemoria: così controlli tempi e ripetizioni quando percorri autostrade d’inverno.",
+        "show": {
+          "text": "Tempi e ripetizioni, da ricordare"
+        }
+      },
+      {
+        "type": "compare",
+        "say": "Dopo una segnalazione, il personale reperibile può intervenire entro 30 minuti. È un tempo diverso dalle due ore dello sgombero.",
+        "show": {
+          "title": "Due tempi distinti",
+          "left": {
+            "label": "Primo sgombero",
+            "value": 2,
+            "unit": "ore"
+          },
+          "right": {
+            "label": "Dopo la segnalazione",
+            "value": 30,
+            "unit": "minuti"
+          }
+        }
+      },
+      {
+        "type": "steps",
+        "say": "Il servizio invernale è di competenza della Confederazione e opera da ottobre ad aprile.",
+        "show": {
+          "title": "Servizio invernale",
+          "items": [
+            "Competenza della Confederazione",
+            "Attivo da ottobre ad aprile"
+          ]
+        }
+      },
+      {
+        "type": "document",
+        "say": "Le scorte pronte all’uso comprendono 64000 tonnellate di sale. Sono disponibili anche 1900 tonnellate di soluzione salina.",
+        "show": {
+          "title": "Scorte pronte all’uso",
+          "lines": [
+            "64.000 tonnellate di sale",
+            "1.900 tonnellate di soluzione salina"
+          ]
+        }
+      },
+      {
+        "type": "recap",
+        "say": "In breve: primo sgombero entro due ore dall’attivazione, ripetuto se continua a nevicare.",
+        "show": {
+          "title": "In breve",
+          "rows": [
+            {
+              "badge": "Tempi",
+              "text": "Di norma, entro due ore dall’attivazione"
+            },
+            {
+              "badge": "Nevicate",
+              "text": "Sgombero ripetuto se continua a nevicare"
+            }
+          ]
+        }
+      },
+      {
+        "type": "outro",
+        "say": "Mandalo a chi fa il frontaliere. Leggi l’articolo completo sul sito, link in bio.",
+        "show": {
+          "question": "Mandalo a chi percorre le autostrade d’inverno?",
+          "cta": "Articolo completo: link in bio"
+        }
+      }
+    ],
+    "summary": "Sulle autostrade svizzere, il primo sgombero è previsto di norma entro due ore dall’attivazione del servizio.",
+    "searchKeyword": "2 ore garantiscono strada libera se nevica ancora?",
+    "searchKeywordSource": "domanda",
+    "hookFamily": "mito",
+    "hashtags": [
+      "#frontalieri",
+      "#Svizzera",
+      "#sgomberoneve"
+    ]
+  },
+  "ledgerItems": [
+    {
+      "id": "neve-autostrade-svizzera",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/neve-autostrade-svizzera/",
+      "views": 8
+    }
+  ],
+  "lines": [],
+  "video": {
+    "bytes": 11688703,
+    "sha256": "7d50492367be9e103e39b2539412519039931e2050681e517886a0859cce6b99",
+    "durationMs": 57966,
+    "width": 1080,
+    "height": 1920
+  },
+  "trace": {
+    "kitVersion": "2.0.0+e173d959",
+    "voiceId": "cedar",
+    "voiceDirection": "openai-realtime-direction-1/naturale",
+    "hookMotif": "question",
+    "hookType": "titolo",
+    "qaOutcome": "ok · 17/17 superati",
+    "aiDisclosureInVideo": false,
+    "searchKeyword": "2 ore garantiscono strada libera se nevica ancora?",
+    "searchKeywordSource": "domanda",
+    "hookFamily": "mito",
+    "theme": "collage",
+    "voiceProvider": "openai-realtime"
+  },
+  "story": true,
+  "aiDisclosureInVideo": false,
+  "meaning": {
+    "calls": 15,
+    "claims": [
+      {
+        "n": 1,
+        "scene": 1,
+        "channel": "card",
+        "text": "Entro quanto interviene lo sgombero neve sulle autostrade?",
+        "verdetto": "sostenuta",
+        "citazione": "il primo sgombero è previsto, di norma, entro due ore dall’attivazione del servizio",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 2,
+        "scene": 2,
+        "channel": "voce",
+        "text": "Sulle autostrade, il primo sgombero è previsto di norma entro due ore.",
+        "verdetto": "sostenuta",
+        "citazione": "il primo sgombero è previsto di norma entro due ore dall’attivazione del servizio",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 3,
+        "scene": 2,
+        "channel": "voce",
+        "text": "Il termine decorre dall’attivazione del servizio.",
+        "verdetto": "sostenuta",
+        "citazione": "Il termine delle due ore riguarda il primo intervento e decorre dall’attivazione del servizio",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 4,
+        "scene": 2,
+        "channel": "card",
+        "text": "Primo sgombero: 2 ore (Dall’attivazione, di norma)",
+        "verdetto": "sostenuta",
+        "citazione": "il primo sgombero è previsto di norma entro due ore dall’attivazione del servizio",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 5,
+        "scene": 3,
+        "channel": "voce",
+        "text": "Non descrive passate a intervalli fissi.",
+        "verdetto": "sostenuta",
+        "citazione": "non descrive un passaggio programmato a intervalli fissi",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 6,
+        "scene": 3,
+        "channel": "voce",
+        "text": "Se continua a nevicare, lo sgombero va ripetuto.",
+        "verdetto": "sostenuta",
+        "citazione": "In caso di nevicate che proseguono, l’USTRA indica la necessità di ripetere lo sgombero",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 7,
+        "scene": 3,
+        "channel": "card",
+        "text": "Lo sgombero va ripetuto",
+        "verdetto": "sostenuta",
+        "citazione": "quando la neve continua a cadere, l’operazione va ripetuta",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 8,
+        "scene": 3,
+        "channel": "card",
+        "text": "Nessun intervallo fisso indicato",
+        "verdetto": "sostenuta",
+        "citazione": "non indica una cadenza fissa delle passate successive",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 9,
+        "scene": 5,
+        "channel": "voce",
+        "text": "Dopo una segnalazione, il personale reperibile può intervenire entro 30 minuti.",
+        "verdetto": "sostenuta",
+        "citazione": "il servizio di reperibilità, invece, è in grado di intervenire entro 30 minuti dalla segnalazione",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 10,
+        "scene": 5,
+        "channel": "voce",
+        "text": "È un tempo diverso dalle due ore dello sgombero.",
+        "verdetto": "sostenuta",
+        "citazione": "la pagina li riferisce a passaggi distinti dell’organizzazione",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 11,
+        "scene": 5,
+        "channel": "card",
+        "text": "Due tempi distinti: Primo sgombero 2 ore contro Dopo la segnalazione 30 minuti",
+        "verdetto": "sostenuta",
+        "citazione": "Il primo valore riguarda quindi l’intervento di sgombero dopo l’attivazione, il secondo la disponibilità del personale reperibile dopo una segnalazione.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 12,
+        "scene": 6,
+        "channel": "voce",
+        "text": "Il servizio invernale è di competenza della Confederazione e opera da ottobre ad aprile.",
+        "verdetto": "sostenuta",
+        "citazione": "Sulle strade nazionali, il servizio invernale è di competenza della Confederazione e opera da ottobre ad aprile.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 13,
+        "scene": 6,
+        "channel": "card",
+        "text": "Competenza della Confederazione",
+        "verdetto": "sostenuta",
+        "citazione": "Sulle strade nazionali, il servizio invernale è di competenza della Confederazione",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 14,
+        "scene": 6,
+        "channel": "card",
+        "text": "Attivo da ottobre ad aprile",
+        "verdetto": "sostenuta",
+        "citazione": "il servizio invernale è di competenza della Confederazione e opera da ottobre ad aprile",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 15,
+        "scene": 7,
+        "channel": "voce",
+        "text": "Le scorte pronte all’uso comprendono 64000 tonnellate di sale.",
+        "verdetto": "sostenuta",
+        "citazione": "Le scorte pronte all’uso ammontano a 64 000 tonnellate di sale e 1900 tonnellate di soluzione salina.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 16,
+        "scene": 7,
+        "channel": "voce",
+        "text": "Sono disponibili anche 1900 tonnellate di soluzione salina.",
+        "verdetto": "sostenuta",
+        "citazione": "Le scorte pronte all’uso ammontano a 64 000 tonnellate di sale e 1900 tonnellate di soluzione salina.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 17,
+        "scene": 7,
+        "channel": "card",
+        "text": "Scorte pronte all’uso: 64.000 tonnellate di sale 1.900 tonnellate di soluzione salina",
+        "verdetto": "sostenuta",
+        "citazione": "Le scorte pronte all’uso ammontano a 64 000 tonnellate di sale e 1900 tonnellate di soluzione salina.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 18,
+        "scene": 8,
+        "channel": "voce",
+        "text": "In breve: primo sgombero entro due ore dall’attivazione, ripetuto se continua a nevicare.",
+        "verdetto": "sostenuta",
+        "citazione": "Il primo sgombero è il passaggio iniziale; quando la neve continua a cadere, l’operazione va ripetuta.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 19,
+        "scene": 8,
+        "channel": "card",
+        "text": "Tempi: Di norma, entro due ore dall’attivazione",
+        "verdetto": "sostenuta",
+        "citazione": "di norma, entro due ore dall’attivazione del servizio",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 20,
+        "scene": 8,
+        "channel": "card",
+        "text": "Nevicate: Sgombero ripetuto se continua a nevicare",
+        "verdetto": "sostenuta",
+        "citazione": "quando la neve continua a cadere, l’operazione va ripetuta",
+        "correzione": "",
+        "motivo": "sostenuta"
+      }
+    ],
+    "hooks": [
+      {
+        "g": 0,
+        "text": "Entro quanto interviene lo sgombero neve sulle autostrade?",
+        "verdetto": "sostenuta",
+        "ok": true,
+        "citazione": "il primo sgombero è previsto, di norma, entro due ore dall’attivazione del servizio",
+        "concretezza": 2,
+        "posta": 2,
+        "sorpresa": 1,
+        "punti": 5
+      },
+      {
+        "g": 1,
+        "text": "2 ore garantiscono strada libera se nevica ancora?",
+        "verdetto": "sostenuta",
+        "ok": true,
+        "citazione": "non è una garanzia che la strada resti sgombra per il resto della nevicata",
+        "concretezza": 2,
+        "posta": 3,
+        "sorpresa": 2,
+        "punti": 7
+      },
+      {
+        "g": 2,
+        "text": "1900 tonnellate: sale o soluzione salina?",
+        "verdetto": "sostenuta",
+        "ok": true,
+        "citazione": "Sono due materiali distinti e le quantità sono riportate separatamente dall’USTRA.",
+        "concretezza": 3,
+        "posta": 1,
+        "sorpresa": 2,
+        "punti": 6
+      }
+    ],
+    "hookChoice": {
+      "writer": 0,
+      "final": 1,
+      "swapped": true
+    },
+    "freshness": {
+      "verdetto": "attuale",
+      "motivo": "La fonte descrive una regola operativa continuativa per il servizio invernale, non una scadenza o un evento passato.",
+      "citazione": "il servizio invernale è di competenza della Confederazione e opera da ottobre ad aprile"
+    },
+    "modelCalls": 15
+  },
+  "urls": {
+    "instagram": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/instagram/article-2026-12-31.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/instagram/article-2026-12-31-0.jpg"
+    },
+    "tiktok": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/tiktok/article-2026-12-31.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/tiktok/article-2026-12-31-0.jpg"
+    }
+  }
+}
