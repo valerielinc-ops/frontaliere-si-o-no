@@ -409,17 +409,20 @@ describe('the CV', () => {
     expect(await order.receive(mail({ parts: [{ name: 'CV.pdf', content: large }] }))).toMatchObject({ cv: 'stored' });
     expect(order.files.get(order.order().cvStorageKey)!.content.length).toBe(large.length);
 
-    // Fourteen pages do not fit the 5 MB a portal likes: one PDF all the same, none left out.
+    // Twelve pages of grain do not fit the 5 MB a portal likes: one PDF all the same, none left out.
     const pages = setup({ flow: null, order: { cvStorageKey: undefined, submissionStatus: 'awaiting_upload' } });
     const sharp = (await import('sharp')).default;
-    const parts = await Promise.all(Array.from({ length: 14 }, async (_, index) => ({
-      name: `IMG_${index}.jpg`, type: 'image/jpeg', content: await sharp(photo).modulate({ brightness: 1 + index / 200 }).jpeg({ quality: 80 }).toBuffer(),
-    })));
+    const parts = await Promise.all(Array.from({ length: 12 }, async (_, index) => {
+      const raw = Buffer.alloc(900 * 1200);
+      let seed = index + 1;
+      for (let at = 0; at < raw.length; at += 1) { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; raw[at] = seed >>> 24; }
+      return { name: `IMG_${index}.jpg`, type: 'image/jpeg', content: await sharp(raw, { raw: { width: 900, height: 1200, channels: 1 } }).jpeg({ quality: 60 }).toBuffer() };
+    }));
     expect(await pages.receive(mail({ parts }))).toMatchObject({ cv: 'stored' });
     const stored = pages.files.get(pages.order().cvStorageKey)!.content;
     expect(stored.length).toBeGreaterThan(5 * 1024 * 1024);
     const { PDFDocument } = await import('pdf-lib');
-    expect((await PDFDocument.load(stored)).getPageCount()).toBe(14);
+    expect((await PDFDocument.load(stored)).getPageCount()).toBe(12);
     expect(pages.record().files.every(({ usedAs }: any) => usedAs === 'cv')).toBe(true);
   }, 60_000);
 
