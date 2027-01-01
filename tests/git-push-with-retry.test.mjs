@@ -121,6 +121,8 @@ async function setupScenario({
 
 for (const { name, budget, remoteFile, expectedRuns, skipped } of [
   { name: 'oltre il tetto salta il secondo rebase pulito', budget: 5, remoteFile: 'remote.txt', expectedRuns: 1, skipped: true },
+  { name: 'senza tetto rigenera a ogni rebase pulito', budget: null, remoteFile: 'remote.txt', expectedRuns: 2, skipped: false },
+  { name: 'al tetto esatto non rigenera più', budget: 6, remoteFile: 'remote.txt', expectedRuns: 1, skipped: true },
   { name: 'sotto il tetto rigenera a ogni rebase pulito', budget: 20, remoteFile: 'remote.txt', expectedRuns: 2, skipped: false },
   { name: 'oltre il tetto rigenera comunque in caso di conflitto', budget: 5, remoteFile: 'conflict.txt', expectedRuns: 2, skipped: false },
 ]) {
@@ -150,9 +152,9 @@ fi
       const result = command('bash', [
         scriptPath, '--max-attempts', '3', '--regenerate-after-rebase',
         '--regenerate-cmd', `bash '${regenerate}'`,
+        ...(budget === null ? [] : ['--clean-regen-budget-seconds', String(budget)]),
       ], scenario.local, {
         PATH: `${scenario.sleepPath}:${process.env.PATH}`,
-        GIT_PUSH_WITH_RETRY_CLEAN_REGEN_BUDGET_SECONDS: String(budget),
         REGEN_CLOCK: clock,
         REMOTE_FILE: remoteFile,
         UPDATER: scenario.updater,
@@ -171,6 +173,22 @@ fi
     }
   });
 }
+
+test('rifiuta un tetto che non è un numero o senza rigenerazione dopo il rebase', async () => {
+  const scenario = await setupScenario({ cleanRebase: true });
+  try {
+    for (const args of [
+      ['--regenerate-after-rebase', '--regenerate-cmd', 'true', '--clean-regen-budget-seconds', 'dieci'],
+      ['--clean-regen-budget-seconds', '300'],
+    ]) {
+      const result = command('bash', [scriptPath, ...args], scenario.local, {});
+      assert.equal(result.status, 2, result.output);
+      assert.match(result.output, /--clean-regen-budget-seconds requires/);
+    }
+  } finally {
+    await rm(scenario.root, { recursive: true, force: true });
+  }
+});
 
 function invoke(scenario, args) {
   return command(

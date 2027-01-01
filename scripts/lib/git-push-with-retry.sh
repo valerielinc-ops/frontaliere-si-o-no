@@ -59,7 +59,11 @@
 #   - --regenerate-after-rebase opts in to rerunning --regenerate-cmd after a
 #     successful conflict-free rebase too. The generated commit is amended only
 #     when regeneration stages a changed result.
-#     Dopo un rebase pulito, la rigenerazione ha un budget di tempo cumulativo.
+#   - --clean-regen-budget-seconds N (opzionale, senza valore predefinito) mette
+#     un tetto al tempo totale di quelle rigenerazioni: raggiunto il tetto, i
+#     tentativi successivi pubblicano i dati già calcolati. Serve solo a chi
+#     rigenera più lentamente di quanto avanza main (#19849) e accetta dati
+#     calcolati qualche commit prima. Senza opzione si rigenera sempre.
 #
 # Caller contract:
 #   - Caller must have already configured `git config user.email/user.name`,
@@ -96,9 +100,6 @@ MAIN_PUSH_GUARD_SCRIPT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/main-push-
 # test bench; production keeps the declared defaults.
 GIT_PUSH_WITH_RETRY_FETCH_TIMEOUT_SECONDS="${GIT_PUSH_WITH_RETRY_FETCH_TIMEOUT_SECONDS:-300}"
 GIT_PUSH_WITH_RETRY_PUSH_TIMEOUT_SECONDS="${GIT_PUSH_WITH_RETRY_PUSH_TIMEOUT_SECONDS:-180}"
-# Cinque minuti lasciano spazio alle rigenerazioni rapide ed evitano di
-# ripetere quella dello snapshot (#19849), più lenta dei commit dei crawler.
-GIT_PUSH_WITH_RETRY_CLEAN_REGEN_BUDGET_SECONDS="${GIT_PUSH_WITH_RETRY_CLEAN_REGEN_BUDGET_SECONDS:-300}"
 
 run_bounded() {
   local seconds="$1" label="$2"
@@ -162,6 +163,7 @@ BRANCH="main"
 MAX_ATTEMPTS=40
 REGENERATE_CMD=""
 REGENERATE_AFTER_REBASE=""
+CLEAN_REGEN_BUDGET_SECONDS=""
 IN_PLACE_RESOLVER_CMD=""
 STASH_DIRTY=""
 DATA_INTEGRITY_GUARD=""
@@ -174,6 +176,7 @@ while [ $# -gt 0 ]; do
     --max-attempts) MAX_ATTEMPTS="$2"; shift 2 ;;
     --regenerate-cmd) REGENERATE_CMD="$2"; shift 2 ;;
     --regenerate-after-rebase) REGENERATE_AFTER_REBASE="1"; shift 1 ;;
+    --clean-regen-budget-seconds) CLEAN_REGEN_BUDGET_SECONDS="$2"; shift 2 ;;
     --in-place-resolver-cmd) IN_PLACE_RESOLVER_CMD="$2"; shift 2 ;;
     --stash-dirty) STASH_DIRTY="1"; shift 1 ;;
     --data-integrity-guard) DATA_INTEGRITY_GUARD="1"; shift 1 ;;
@@ -181,6 +184,13 @@ while [ $# -gt 0 ]; do
     *) echo "::error::Unknown arg: $1"; exit 2 ;;
   esac
 done
+
+if [ -n "$CLEAN_REGEN_BUDGET_SECONDS" ]; then
+  if ! [[ "$CLEAN_REGEN_BUDGET_SECONDS" =~ ^[1-9][0-9]*$ ]] || [ -z "$REGENERATE_AFTER_REBASE" ]; then
+    echo "::error::--clean-regen-budget-seconds requires a positive integer and --regenerate-after-rebase"
+    exit 2
+  fi
+fi
 
 if [ -n "$REGENERATE_AFTER_REBASE" ]; then
   if [ -z "$REGENERATE_CMD" ]; then
@@ -713,7 +723,7 @@ until push_head; do
       exit 1
     fi
   elif [ -n "$REGENERATE_AFTER_REBASE" ]; then
-    if [ "$clean_regen_seconds" -gt "$GIT_PUSH_WITH_RETRY_CLEAN_REGEN_BUDGET_SECONDS" ]; then
+    if [ -n "$CLEAN_REGEN_BUDGET_SECONDS" ] && [ "$clean_regen_seconds" -ge "$CLEAN_REGEN_BUDGET_SECONDS" ]; then
       commits_behind="$(git rev-list --count "${generated_base}..origin/${BRANCH}")"
       echo "::warning::Rigenerazione dopo rebase puliti: ${clean_regen_seconds} s cumulati. Riprovo il push con dati calcolati sulla base di ${commits_behind} commit prima."
       repair_compat_manifest_before_push || exit 1
