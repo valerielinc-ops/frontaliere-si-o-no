@@ -2861,13 +2861,15 @@
       "en": [
         "collaborateur-trice-logistique-60-ikea-aubonne",
         "collaborateur-trice-logistique-60-ikea-vernier",
-        "logistics-contributor-60-ikea-riddes-valais-40508479"
+        "logistics-contributor-60-ikea-riddes-valais-40508479",
+        "collaborateur-trice-logistique-60-ikea-ch"
       ],
       "de": [
         "mitarbeiter-logistikmanager-60-ikea-aubonne",
         "collaborateur-trice-logistique-60-ikea-aubonne",
         "collaborateur-trice-logistique-60-ikea-vernier",
-        "logistikbeitrag-60-ikea-riddes-valais-b6d3eee9"
+        "logistikbeitrag-60-ikea-riddes-valais-b6d3eee9",
+        "collaborateur-trice-logistique-60-ikea-ch"
       ],
       "fr": [
         "collaborateur-trice-logistique-60-ikea-ch-ba0a90d5"
@@ -2886,13 +2888,15 @@
       "en": {
         "collaborateur-trice-logistique-60-ikea-aubonne": "VD",
         "collaborateur-trice-logistique-60-ikea-vernier": "GE",
-        "logistics-contributor-60-ikea-riddes-valais-40508479": "VD"
+        "logistics-contributor-60-ikea-riddes-valais-40508479": "VD",
+        "collaborateur-trice-logistique-60-ikea-ch": "GE"
       },
       "de": {
         "mitarbeiter-logistikmanager-60-ikea-aubonne": "VD",
         "collaborateur-trice-logistique-60-ikea-aubonne": "VD",
         "collaborateur-trice-logistique-60-ikea-vernier": "GE",
-        "logistikbeitrag-60-ikea-riddes-valais-b6d3eee9": "VD"
+        "logistikbeitrag-60-ikea-riddes-valais-b6d3eee9": "VD",
+        "collaborateur-trice-logistique-60-ikea-ch": "GE"
       },
       "fr": {
         "collaborateur-trice-logistique-60-ikea-ch-ba0a90d5": "VD"
@@ -2926,6 +2930,56 @@
         "sourceIdentity": "url:https://jobs.ikea.com/en/job/vernier/collaborateur-trice-logistique-60/24107/102876325680",
         "firstSeenAt": "2026-08-26T09:53:00.147Z",
         "title": "Collaborateur*trice logistique-60%"
+      }
+    ],
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "collaboratore-logistico-60-ikea-riddes-valais",
+        "path": "/cerca-lavoro-ginevra/collaboratore-logistico-60-ikea-riddes-valais",
+        "canton": "GE"
+      },
+      {
+        "locale": "en",
+        "slug": "logistics-contributor-60-ikea-riddes-valais",
+        "path": "/en/find-jobs-geneva/logistics-contributor-60-ikea-riddes-valais",
+        "canton": "GE"
+      },
+      {
+        "locale": "de",
+        "slug": "logistikbeitrag-60-ikea-riddes-valais",
+        "path": "/de/jobs-in-genf/logistikbeitrag-60-ikea-riddes-valais",
+        "canton": "GE"
+      },
+      {
+        "locale": "fr",
+        "slug": "collaborateur-trice-logistique-60-ikea-ch",
+        "path": "/fr/trouver-emploi-geneve/collaborateur-trice-logistique-60-ikea-ch",
+        "canton": "GE"
+      },
+      {
+        "locale": "it",
+        "slug": "collaboratore-logistico-60-ikea-riddes-valais",
+        "path": "/cerca-lavoro-ticino/collaboratore-logistico-60-ikea-riddes-valais",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "collaboratore-logistico-60-ikea-riddes-valais",
+        "path": "/en/find-jobs-geneva/collaboratore-logistico-60-ikea-riddes-valais",
+        "canton": "GE"
+      },
+      {
+        "locale": "de",
+        "slug": "collaboratore-logistico-60-ikea-riddes-valais",
+        "path": "/de/jobs-in-genf/collaboratore-logistico-60-ikea-riddes-valais",
+        "canton": "GE"
+      },
+      {
+        "locale": "fr",
+        "slug": "collaboratore-logistico-60-ikea-riddes-valais",
+        "path": "/fr/trouver-emploi-geneve/collaboratore-logistico-60-ikea-riddes-valais",
+        "canton": "GE"
       }
     ]
   },
