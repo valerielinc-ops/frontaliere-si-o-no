@@ -5676,12 +5676,12 @@
     },
     {
       "id": "kobot-ch-329794d5e175",
-      "slug": "sanitarmonteur-100-zurich-zh-kobot-ch-ch",
+      "slug": "montaggio-sanitario-100-kobot-personal-gmbh-zurich",
       "slugByLocale": {
         "de": "sanitarmonteur-100-zurich-zh-kobot-ch-ch",
-        "it": "sanitarmonteur-100-zurich-zh-kobot-ch-ch",
-        "en": "sanitarmonteur-100-zurich-zh-kobot-ch-ch",
-        "fr": "sanitarmonteur-100-zurich-zh-kobot-ch-ch"
+        "it": "montaggio-sanitario-100-kobot-personal-gmbh-zurich",
+        "en": "sanitary-fitting-100-kobot-personal-gmbh-zurich",
+        "fr": "equipement-sanitaire-100-kobot-personal-gmbh-zurich"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -5736,21 +5736,20 @@
         "sanitary-fitting-100-kobot-personal-gmbh-zurich-zh",
         "equipement-sanitaire-100-kobot-personal-gmbh-zurich-zh",
         "montaggio-sanitario-100-kobot-personal-gmbh-zurich",
-        "sanitary-fitting-100-kobot-personal-gmbh-zurich",
         "installation-sanitaire-100-kobot-personal-gmbh-zurich-zh"
       ],
       "previousSlugsByLocale": {
         "it": [
           "montaggio-sanitario-100-kobot-personal-gmbh-zurich-zh-18659c23",
           "montaggio-sanitario-100-kobot-personal-gmbh-zurich-zh",
-          "montaggio-sanitario-100-kobot-personal-gmbh-zurich"
+          "sanitarmonteur-100-zurich-zh-kobot-ch-ch"
         ],
         "en": [
           "montaggio-sanitario-100-kobot-personal-gmbh-zurich-zh",
           "sanitary-fitting-100-kobot-personal-gmbh-zurich-zh-3690f956",
           "sanitary-fitting-100-kobot-personal-gmbh-zurich-zh",
           "montaggio-sanitario-100-kobot-personal-gmbh-zurich",
-          "sanitary-fitting-100-kobot-personal-gmbh-zurich"
+          "sanitarmonteur-100-zurich-zh-kobot-ch-ch"
         ],
         "de": [
           "montaggio-sanitario-100-kobot-personal-gmbh-zurich-zh",
@@ -5762,7 +5761,8 @@
           "equipement-sanitaire-100-kobot-personal-gmbh-zurich-zh-2647e447",
           "equipement-sanitaire-100-kobot-personal-gmbh-zurich-zh",
           "montaggio-sanitario-100-kobot-personal-gmbh-zurich",
-          "installation-sanitaire-100-kobot-personal-gmbh-zurich-zh"
+          "installation-sanitaire-100-kobot-personal-gmbh-zurich-zh",
+          "sanitarmonteur-100-zurich-zh-kobot-ch-ch"
         ]
       },
       "salaryMin": 79000,
@@ -6551,12 +6551,12 @@
     },
     {
       "id": "kobot-ch-a44d3837a642",
-      "slug": "flachdachisoleur-100-zurich-zh-kobot-ch-ch",
+      "slug": "suola-per-tetto-piatto-100-kobot-personal-gmbh-zurich-zh",
       "slugByLocale": {
         "de": "flachdachisoleur-100-zurich-zh-kobot-ch-ch",
-        "it": "flachdachisoleur-100-zurich-zh-kobot-ch-ch",
-        "en": "flachdachisoleur-100-zurich-zh-kobot-ch-ch",
-        "fr": "flachdachisoleur-100-zurich-zh-kobot-ch-ch"
+        "it": "suola-per-tetto-piatto-100-kobot-personal-gmbh-zurich-zh",
+        "en": "flat-roof-insole-100-kobot-personal-gmbh-zurich-zh",
+        "fr": "semelle-interieure-plate-100-kobot-personal-gmbh-zurich-zh"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -6603,24 +6603,22 @@
         "de": []
       },
       "previousSlugs": [
-        "suola-per-tetto-piatto-100-kobot-personal-gmbh-zurich-zh",
-        "flat-roof-insole-100-kobot-personal-gmbh-zurich-zh",
-        "semelle-interieure-plate-100-kobot-personal-gmbh-zurich-zh"
+        "suola-per-tetto-piatto-100-kobot-personal-gmbh-zurich-zh"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "suola-per-tetto-piatto-100-kobot-personal-gmbh-zurich-zh"
+          "flachdachisoleur-100-zurich-zh-kobot-ch-ch"
         ],
         "en": [
           "suola-per-tetto-piatto-100-kobot-personal-gmbh-zurich-zh",
-          "flat-roof-insole-100-kobot-personal-gmbh-zurich-zh"
+          "flachdachisoleur-100-zurich-zh-kobot-ch-ch"
         ],
         "de": [
           "suola-per-tetto-piatto-100-kobot-personal-gmbh-zurich-zh"
         ],
         "fr": [
           "suola-per-tetto-piatto-100-kobot-personal-gmbh-zurich-zh",
-          "semelle-interieure-plate-100-kobot-personal-gmbh-zurich-zh"
+          "flachdachisoleur-100-zurich-zh-kobot-ch-ch"
         ]
       },
       "salaryMin": 79000,

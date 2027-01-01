@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "okjob-e171970de8e3",
-      "slug": "hauswart-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-e171970d",
+      "slug": "custode-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-e171970d",
       "slugByLocale": {
         "de": "hauswart-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-e171970d",
-        "it": "hauswart-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-e171970d",
-        "en": "hauswart-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-e171970d",
-        "fr": "hauswart-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-e171970d"
+        "it": "custode-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-e171970d",
+        "en": "caretaker-100-m-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-e171970d",
+        "fr": "concierge-100-h-f-d-ok-job-sa-succursale-di-mendrisio-4051-basel-e171970d"
       },
       "slugDisambiguator": "e171970d",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -73,16 +73,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-04-01T09:50:08.072Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T09:50:08.072Z"
+      "firstSeenAt": "2027-01-01T09:50:08.072Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hauswart-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-e171970d"
+        ],
+        "en": [
+          "hauswart-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-e171970d"
+        ],
+        "fr": [
+          "hauswart-in-100-m-w-d-ok-job-sa-succursale-di-mendrisio-4051-basel-e171970d"
+        ]
+      }
     },
     {
       "id": "okjob-e68369451ca9",
-      "slug": "senior-conseiller-ere-en-personnel-ok-job-sa-succursale-di-mendrisio-1630-bulle-e6836945",
+      "slug": "consigliere-senior-ok-job-sa-succursale-di-mendrisio-1630-bulle-e6836945",
       "slugByLocale": {
         "fr": "senior-conseiller-ere-en-personnel-ok-job-sa-succursale-di-mendrisio-1630-bulle-e6836945",
-        "it": "senior-conseiller-ere-en-personnel-ok-job-sa-succursale-di-mendrisio-1630-bulle-e6836945",
-        "en": "senior-conseiller-ere-en-personnel-ok-job-sa-succursale-di-mendrisio-1630-bulle-e6836945",
-        "de": "senior-conseiller-ere-en-personnel-ok-job-sa-succursale-di-mendrisio-1630-bulle-e6836945"
+        "it": "consigliere-senior-ok-job-sa-succursale-di-mendrisio-1630-bulle-e6836945",
+        "en": "senior-staff-counsellor-ok-job-sa-succursale-di-mendrisio-1630-bulle-e6836945",
+        "de": "senior-staff-counselel-ok-job-sa-succursale-di-mendrisio-1630-bulle-e6836945"
       },
       "slugDisambiguator": "e6836945",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -145,7 +156,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-04-01T09:50:08.070Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T09:50:08.070Z"
+      "firstSeenAt": "2027-01-01T09:50:08.070Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-conseiller-ere-en-personnel-ok-job-sa-succursale-di-mendrisio-1630-bulle-e6836945"
+        ],
+        "en": [
+          "senior-conseiller-ere-en-personnel-ok-job-sa-succursale-di-mendrisio-1630-bulle-e6836945"
+        ],
+        "de": [
+          "senior-conseiller-ere-en-personnel-ok-job-sa-succursale-di-mendrisio-1630-bulle-e6836945"
+        ]
+      }
     },
     {
       "id": "okjob-1358496bdf8f",
@@ -401,12 +423,12 @@
     },
     {
       "id": "okjob-53d383f11b07",
-      "slug": "mecanicien-regleur-h-f-ok-job-sa-succursale-di-mendrisio-la-chaux-de-fonds-53d383f1",
+      "slug": "ingegnere-regolatore-m-f-ok-job-sa-succursale-di-mendrisio-la-chaux-de-fonds-53d383f1",
       "slugByLocale": {
         "fr": "mecanicien-regleur-h-f-ok-job-sa-succursale-di-mendrisio-la-chaux-de-fonds-53d383f1",
-        "it": "mecanicien-regleur-h-f-ok-job-sa-succursale-di-mendrisio-la-chaux-de-fonds-53d383f1",
-        "en": "mecanicien-regleur-h-f-ok-job-sa-succursale-di-mendrisio-la-chaux-de-fonds-53d383f1",
-        "de": "mecanicien-regleur-h-f-ok-job-sa-succursale-di-mendrisio-la-chaux-de-fonds-53d383f1"
+        "it": "ingegnere-regolatore-m-f-ok-job-sa-succursale-di-mendrisio-la-chaux-de-fonds-53d383f1",
+        "en": "engineer-m-f-adjuster-ok-job-sa-succursale-di-mendrisio-la-chaux-de-fonds-53d383f1",
+        "de": "ingenieur-m-w-einsteller-ok-job-sa-succursale-di-mendrisio-la-chaux-de-fonds-53d383f1"
       },
       "slugDisambiguator": "53d383f1",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -469,16 +491,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-04-01T09:50:08.069Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T09:50:08.069Z"
+      "firstSeenAt": "2027-01-01T09:50:08.069Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mecanicien-regleur-h-f-ok-job-sa-succursale-di-mendrisio-la-chaux-de-fonds-53d383f1"
+        ],
+        "en": [
+          "mecanicien-regleur-h-f-ok-job-sa-succursale-di-mendrisio-la-chaux-de-fonds-53d383f1"
+        ],
+        "de": [
+          "mecanicien-regleur-h-f-ok-job-sa-succursale-di-mendrisio-la-chaux-de-fonds-53d383f1"
+        ]
+      }
     },
     {
       "id": "okjob-62cb02427d93",
-      "slug": "mecanicien-mecatronicien-vehicules-lourds-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-62cb0242",
+      "slug": "ingegnere-meccanico-heavy-del-veicolo-m-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-62cb0242",
       "slugByLocale": {
         "fr": "mecanicien-mecatronicien-vehicules-lourds-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-62cb0242",
-        "it": "mecanicien-mecatronicien-vehicules-lourds-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-62cb0242",
-        "en": "mecanicien-mecatronicien-vehicules-lourds-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-62cb0242",
-        "de": "mecanicien-mecatronicien-vehicules-lourds-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-62cb0242"
+        "it": "ingegnere-meccanico-heavy-del-veicolo-m-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-62cb0242",
+        "en": "mechanic-heavy-vehicle-engineer-m-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-62cb0242",
+        "de": "mechanischer-schwerer-fahrzeugingenieur-m-w-ok-job-sa-succursale-di-mendrisio-1400-yverdon-62cb0242"
       },
       "slugDisambiguator": "62cb0242",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -541,16 +574,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-04-01T09:50:08.069Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T09:50:08.069Z"
+      "firstSeenAt": "2027-01-01T09:50:08.069Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mecanicien-mecatronicien-vehicules-lourds-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-62cb0242"
+        ],
+        "en": [
+          "mecanicien-mecatronicien-vehicules-lourds-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-62cb0242"
+        ],
+        "de": [
+          "mecanicien-mecatronicien-vehicules-lourds-h-f-ok-job-sa-succursale-di-mendrisio-1400-yverdon-62cb0242"
+        ]
+      }
     },
     {
       "id": "okjob-1ad9f65ee32e",
-      "slug": "responsable-ventes-techniques-h-f-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-1ad9f65e",
+      "slug": "responsabile-vendite-tecnico-m-f-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-1ad9f65e",
       "slugByLocale": {
         "fr": "responsable-ventes-techniques-h-f-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-1ad9f65e",
-        "it": "responsable-ventes-techniques-h-f-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-1ad9f65e",
-        "en": "responsable-ventes-techniques-h-f-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-1ad9f65e",
-        "de": "responsable-ventes-techniques-h-f-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-1ad9f65e"
+        "it": "responsabile-vendite-tecnico-m-f-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-1ad9f65e",
+        "en": "technical-sales-manager-m-f-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-1ad9f65e",
+        "de": "technischer-vertriebsleiter-m-w-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-1ad9f65e"
       },
       "slugDisambiguator": "1ad9f65e",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -613,16 +657,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-04-01T09:50:08.068Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T09:50:08.068Z"
+      "firstSeenAt": "2027-01-01T09:50:08.068Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-ventes-techniques-h-f-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-1ad9f65e"
+        ],
+        "en": [
+          "responsable-ventes-techniques-h-f-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-1ad9f65e"
+        ],
+        "de": [
+          "responsable-ventes-techniques-h-f-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-1ad9f65e"
+        ]
+      }
     },
     {
       "id": "okjob-1caf1072f5c5",
-      "slug": "mecanicien-faiseur-etampes-h-f-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-1caf1072",
+      "slug": "timbro-meccanico-m-f-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-1caf1072",
       "slugByLocale": {
         "fr": "mecanicien-faiseur-etampes-h-f-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-1caf1072",
-        "it": "mecanicien-faiseur-etampes-h-f-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-1caf1072",
-        "en": "mecanicien-faiseur-etampes-h-f-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-1caf1072",
-        "de": "mecanicien-faiseur-etampes-h-f-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-1caf1072"
+        "it": "timbro-meccanico-m-f-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-1caf1072",
+        "en": "mechanic-making-stamp-m-f-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-1caf1072",
+        "de": "maschinenbaustempel-m-w-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-1caf1072"
       },
       "slugDisambiguator": "1caf1072",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -685,16 +740,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-04-01T09:50:08.068Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T09:50:08.068Z"
+      "firstSeenAt": "2027-01-01T09:50:08.068Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mecanicien-faiseur-etampes-h-f-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-1caf1072"
+        ],
+        "en": [
+          "mecanicien-faiseur-etampes-h-f-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-1caf1072"
+        ],
+        "de": [
+          "mecanicien-faiseur-etampes-h-f-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-1caf1072"
+        ]
+      }
     },
     {
       "id": "okjob-b337357fd360",
-      "slug": "regleur-sur-presse-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-b337357f",
+      "slug": "stampa-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-b337357f",
       "slugByLocale": {
         "fr": "regleur-sur-presse-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-b337357f",
-        "it": "regleur-sur-presse-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-b337357f",
-        "en": "regleur-sur-presse-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-b337357f",
-        "de": "regleur-sur-presse-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-b337357f"
+        "it": "stampa-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-b337357f",
+        "en": "press-release-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-b337357f",
+        "de": "presseleaten-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-b337357f"
       },
       "slugDisambiguator": "b337357f",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -757,16 +823,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-04-01T09:50:08.068Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T09:50:08.068Z"
+      "firstSeenAt": "2027-01-01T09:50:08.068Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "regleur-sur-presse-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-b337357f"
+        ],
+        "en": [
+          "regleur-sur-presse-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-b337357f"
+        ],
+        "de": [
+          "regleur-sur-presse-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-b337357f"
+        ]
+      }
     },
     {
       "id": "okjob-d74a4f80e845",
-      "slug": "2-operateurs-regleur-m5-2x8-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-d74a4f80",
+      "slug": "2-operatori-regolatori-m5-2x8-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-d74a4f80",
       "slugByLocale": {
         "fr": "2-operateurs-regleur-m5-2x8-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-d74a4f80",
-        "it": "2-operateurs-regleur-m5-2x8-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-d74a4f80",
-        "en": "2-operateurs-regleur-m5-2x8-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-d74a4f80",
-        "de": "2-operateurs-regleur-m5-2x8-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-d74a4f80"
+        "it": "2-operatori-regolatori-m5-2x8-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-d74a4f80",
+        "en": "2-m5-regulator-operators-2x8-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-d74a4f80",
+        "de": "2-m5-regulierungsbetreiber-2x8-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-d74a4f80"
       },
       "slugDisambiguator": "d74a4f80",
       "company": "OK Job SA, succursale di Mendrisio",
@@ -829,7 +906,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-04-01T09:50:08.067Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T09:50:08.067Z"
+      "firstSeenAt": "2027-01-01T09:50:08.067Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "2-operateurs-regleur-m5-2x8-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-d74a4f80"
+        ],
+        "en": [
+          "2-operateurs-regleur-m5-2x8-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-d74a4f80"
+        ],
+        "de": [
+          "2-operateurs-regleur-m5-2x8-ok-job-sa-succursale-di-mendrisio-2300-la-chaux-de-fonds-d74a4f80"
+        ]
+      }
     },
     {
       "id": "okjob-c24764af8285",

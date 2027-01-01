@@ -1781,6 +1781,7 @@
           "compliance-officer-legal-counsel-w-m-d-valora-muttenz"
         ]
       },
+      "needsRetranslation": true,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 4160,
       "retranslationAttempts": 29,
@@ -1800,8 +1801,7 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-02T10:48:01.062Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "valora-fbd5c8e06a8f",
@@ -3242,10 +3242,10 @@
     },
     {
       "id": "valora-0e5af8f62c28",
-      "slug": "verkauferin-verkauferin-avec-20-std-valora-wangen-a-d-aare",
+      "slug": "venditrice-con-20-ore-valora-group-wangen-a-d-aare",
       "slugByLocale": {
         "de": "verkauferin-verkauferin-avec-20-std-valora-wangen-a-d-aare",
-        "it": "verkauferin-verkauferin-avec-20-std-valora-wangen-a-d-aare",
+        "it": "venditrice-con-20-ore-valora-group-wangen-a-d-aare",
         "en": "verkauferin-verkauferin-avec-20-std-valora-wangen-a-d-aare",
         "fr": "verkauferin-verkauferin-avec-20-std-valora-wangen-a-d-aare"
       },
@@ -3310,7 +3310,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-31T10:48:01.034Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T10:48:01.034Z"
+      "firstSeenAt": "2027-01-01T10:48:01.034Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkauferin-verkauferin-avec-20-std-valora-wangen-a-d-aare"
+        ]
+      }
     }
   ]
 }

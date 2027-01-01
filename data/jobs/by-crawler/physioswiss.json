@@ -18741,7 +18741,7 @@
         "fr": "physiotherapeute-2950-courgenay-physioswiss-ch",
         "it": "physiotherapeute-physio-swiss-courgenay",
         "en": "physiotherapeute-physio-swiss-courgenay",
-        "de": "physiotherapeute-2950-courgenay-physioswiss-ch"
+        "de": "physiotherapie-physio-swiss-2950-courgenay"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -18791,6 +18791,9 @@
           "physiotherapeute-2950-courgenay-physioswiss-ch"
         ],
         "en": [
+          "physiotherapeute-2950-courgenay-physioswiss-ch"
+        ],
+        "de": [
           "physiotherapeute-2950-courgenay-physioswiss-ch"
         ]
       },
@@ -18903,12 +18906,12 @@
     },
     {
       "id": "physioswiss-e34b6e52559d",
-      "slug": "dipl-physiotherapeut-in-40-80-in-worb-physio-swiss-worb",
+      "slug": "fisioterapista-diplomato-a-40-80-presso-worb-physio-swiss-3076-worb",
       "slugByLocale": {
         "de": "dipl-physiotherapeut-in-40-80-in-worb-3076-worb-physioswiss-ch",
-        "it": "dipl-physiotherapeut-in-40-80-in-worb-physio-swiss-worb",
-        "en": "dipl-physiotherapeut-in-40-80-in-worb-physio-swiss-worb",
-        "fr": "dipl-physiotherapeut-in-40-80-in-worb-physio-swiss-worb"
+        "it": "fisioterapista-diplomato-a-40-80-presso-worb-physio-swiss-3076-worb",
+        "en": "qualified-physiotherapist-40-80-in-worb-physio-swiss-3076-worb",
+        "fr": "physiotherapeute-diplome-e-40-80-a-worb-physio-swiss-3076-worb"
       },
       "company": "Physio swiss",
       "companyKey": "physioswiss",
@@ -18955,16 +18958,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "dipl-physiotherapeut-in-40-80-in-worb-3076-worb-physioswiss-ch"
+          "dipl-physiotherapeut-in-40-80-in-worb-3076-worb-physioswiss-ch",
+          "dipl-physiotherapeut-in-40-80-in-worb-physio-swiss-worb"
         ],
         "en": [
-          "dipl-physiotherapeut-in-40-80-in-worb-3076-worb-physioswiss-ch"
+          "dipl-physiotherapeut-in-40-80-in-worb-3076-worb-physioswiss-ch",
+          "dipl-physiotherapeut-in-40-80-in-worb-physio-swiss-worb"
         ],
         "fr": [
-          "dipl-physiotherapeut-in-40-80-in-worb-3076-worb-physioswiss-ch"
+          "dipl-physiotherapeut-in-40-80-in-worb-3076-worb-physioswiss-ch",
+          "dipl-physiotherapeut-in-40-80-in-worb-physio-swiss-worb"
+        ],
+        "de": [
+          "dipl-physiotherapeut-in-40-80-in-worb-physio-swiss-worb"
         ]
       },
       "previousSlugs": [
+        "dipl-physiotherapeut-in-40-80-in-worb-physio-swiss-worb",
         "dipl-physiotherapeut-in-40-80-in-worb-3076-worb-physioswiss-ch"
       ],
       "salaryMin": 56400,

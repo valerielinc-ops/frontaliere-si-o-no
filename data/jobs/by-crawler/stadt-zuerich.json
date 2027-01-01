@@ -4350,12 +4350,12 @@
     },
     {
       "id": "stadt-zuerich-b18528c3159a",
-      "slug": "assistent-in-memory-clinic-auch-teilzeit-im-job-sharing-moglich-standort-entlisberg-stadt",
+      "slug": "assistente-della-memory-clinic-possibile-anche-part-time-in-job-sharing-sede-entlisberg-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "assistent-in-memory-clinic-auch-teilzeit-im-job-sharing-moglich-standort-entlisberg-stadt",
-        "it": "assistent-in-memory-clinic-auch-teilzeit-im-job-sharing-moglich-standort-entlisberg-stadt",
-        "en": "assistent-in-memory-clinic-auch-teilzeit-im-job-sharing-moglich-standort-entlisberg-stadt",
-        "fr": "assistent-in-memory-clinic-auch-teilzeit-im-job-sharing-moglich-standort-entlisberg-stadt"
+        "it": "assistente-della-memory-clinic-possibile-anche-part-time-in-job-sharing-sede-entlisberg-stadt-zurich-zurich",
+        "en": "memory-clinic-assistant-part-time-job-sharing-also-possible-entlisberg-site-stadt-zurich-zurich",
+        "fr": "assistant-e-de-la-memory-clinic-temps-partiel-egalement-possible-en-job-sharing-site-d-entlisberg-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -4420,7 +4420,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-08T10:56:21.778Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-10T10:03:15.544Z"
+      "firstSeenAt": "2026-11-10T10:03:15.544Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistent-in-memory-clinic-auch-teilzeit-im-job-sharing-moglich-standort-entlisberg-stadt"
+        ],
+        "en": [
+          "assistent-in-memory-clinic-auch-teilzeit-im-job-sharing-moglich-standort-entlisberg-stadt"
+        ],
+        "fr": [
+          "assistent-in-memory-clinic-auch-teilzeit-im-job-sharing-moglich-standort-entlisberg-stadt"
+        ]
+      }
     },
     {
       "id": "stadt-zuerich-1da04506cd9c",
@@ -4784,10 +4795,10 @@
     },
     {
       "id": "stadt-zuerich-eb27e370cadd",
-      "slug": "spontanbewerbung-dipl-pflegefachperson-hf-diverse-standorte-stadt-zurich-zurich",
+      "slug": "applicazione-spontanea-dipl-infermiera-hf-varie-localita-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "spontanbewerbung-dipl-pflegefachperson-hf-diverse-standorte-stadt-zuerich-zurigo-52541",
-        "it": "spontanbewerbung-dipl-pflegefachperson-hf-diverse-standorte-stadt-zurich-zurich",
+        "it": "applicazione-spontanea-dipl-infermiera-hf-varie-localita-stadt-zurich-zurich",
         "en": "spontanbewerbung-dipl-pflegefachperson-hf-diverse-standorte-stadt-zurich-zurich",
         "fr": "spontanbewerbung-dipl-pflegefachperson-hf-diverse-standorte-stadt-zurich-zurich"
       },
@@ -4840,16 +4851,21 @@
       "referenceNumber": "52541",
       "previousSlugsByLocale": {
         "it": [
-          "spontanbewerbung-dipl-pflegefachperson-hf-diverse-standorte-stadt-zuerich-zurigo-52541"
+          "spontanbewerbung-dipl-pflegefachperson-hf-diverse-standorte-stadt-zuerich-zurigo-52541",
+          "spontanbewerbung-dipl-pflegefachperson-hf-diverse-standorte-stadt-zurich-zurich"
         ],
         "en": [
           "spontanbewerbung-dipl-pflegefachperson-hf-diverse-standorte-stadt-zuerich-zurigo-52541"
         ],
         "fr": [
           "spontanbewerbung-dipl-pflegefachperson-hf-diverse-standorte-stadt-zuerich-zurigo-52541"
+        ],
+        "de": [
+          "spontanbewerbung-dipl-pflegefachperson-hf-diverse-standorte-stadt-zurich-zurich"
         ]
       },
       "previousSlugs": [
+        "spontanbewerbung-dipl-pflegefachperson-hf-diverse-standorte-stadt-zurich-zurich",
         "spontanbewerbung-dipl-pflegefachperson-hf-diverse-standorte-stadt-zuerich-zurigo-52541"
       ],
       "salaryMin": 85228,
@@ -7738,12 +7754,12 @@
     },
     {
       "id": "stadt-zuerich-cc23555388ed",
-      "slug": "coach-berufliche-integration-stadt-zuerich-zurigo-52543",
+      "slug": "coach-integrazione-professionale-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "coach-berufliche-integration-stadt-zuerich-zurigo-52543",
-        "it": "coach-berufliche-integration-stadt-zuerich-zurigo-52543",
-        "en": "coach-berufliche-integration-stadt-zuerich-zurigo-52543",
-        "fr": "coach-berufliche-integration-stadt-zuerich-zurigo-52543"
+        "it": "coach-integrazione-professionale-stadt-zurich-zurich",
+        "en": "coach-professional-integration-stadt-zurich-zurich",
+        "fr": "coach-integration-professionnelle-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -7808,7 +7824,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-04-01T10:56:21.778Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T10:56:21.778Z"
+      "firstSeenAt": "2027-01-01T10:56:21.778Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "coach-berufliche-integration-stadt-zuerich-zurigo-52543"
+        ],
+        "en": [
+          "coach-berufliche-integration-stadt-zuerich-zurigo-52543"
+        ],
+        "fr": [
+          "coach-berufliche-integration-stadt-zuerich-zurigo-52543"
+        ]
+      }
     },
     {
       "id": "stadt-zuerich-8eebdf9d35f8",
@@ -10472,8 +10499,8 @@
       "slugByLocale": {
         "de": "kindheitspadagog-in-hf-mit-berufsbildungsverantwortung-stadt-zuerich-zurigo-52601",
         "it": "kindheitspadagog-in-hf-mit-berufsbildungsverantwortung-stadt-zurich-zurich",
-        "en": "kindheitspadagog-in-hf-mit-berufsbildungsverantwortung-stadt-zurich-zurich",
-        "fr": "kindheitspadagog-in-hf-mit-berufsbildungsverantwortung-stadt-zurich-zurich"
+        "en": "early-childhood-educator-hf-with-responsibility-for-vocational-training-stadt-zurich-zurich",
+        "fr": "pedagogue-de-l-enfance-es-avec-responsabilite-de-formation-professionnelle-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -10527,10 +10554,12 @@
           "kindheitspadagog-in-hf-mit-berufsbildungsverantwortung-stadt-zuerich-zurigo-52601"
         ],
         "en": [
-          "kindheitspadagog-in-hf-mit-berufsbildungsverantwortung-stadt-zuerich-zurigo-52601"
+          "kindheitspadagog-in-hf-mit-berufsbildungsverantwortung-stadt-zuerich-zurigo-52601",
+          "kindheitspadagog-in-hf-mit-berufsbildungsverantwortung-stadt-zurich-zurich"
         ],
         "fr": [
-          "kindheitspadagog-in-hf-mit-berufsbildungsverantwortung-stadt-zuerich-zurigo-52601"
+          "kindheitspadagog-in-hf-mit-berufsbildungsverantwortung-stadt-zuerich-zurigo-52601",
+          "kindheitspadagog-in-hf-mit-berufsbildungsverantwortung-stadt-zurich-zurich"
         ]
       },
       "previousSlugs": [
@@ -10556,12 +10585,12 @@
     },
     {
       "id": "stadt-zuerich-dbaa4b18c317",
-      "slug": "fachperson-betreuung-kinder-efz-stadt-zuerich-zurigo-52602",
+      "slug": "operatore-trice-socioassistenziale-per-l-infanzia-afc-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "fachperson-betreuung-kinder-efz-stadt-zuerich-zurigo-52602",
-        "it": "fachperson-betreuung-kinder-efz-stadt-zuerich-zurigo-52602",
-        "en": "fachperson-betreuung-kinder-efz-stadt-zuerich-zurigo-52602",
-        "fr": "fachperson-betreuung-kinder-efz-stadt-zuerich-zurigo-52602"
+        "it": "operatore-trice-socioassistenziale-per-l-infanzia-afc-stadt-zurich-zurich",
+        "en": "specialist-child-care-efz-stadt-zurich-zurich-a2499a",
+        "fr": "soins-specialises-pour-enfants-efz-stadt-zurich-zurich-a2499a"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -10626,16 +10655,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-04-01T10:56:21.778Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T10:56:21.778Z"
+      "firstSeenAt": "2027-01-01T10:56:21.778Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-betreuung-kinder-efz-stadt-zuerich-zurigo-52602"
+        ],
+        "en": [
+          "fachperson-betreuung-kinder-efz-stadt-zuerich-zurigo-52602"
+        ],
+        "fr": [
+          "fachperson-betreuung-kinder-efz-stadt-zuerich-zurigo-52602"
+        ]
+      }
     },
     {
       "id": "stadt-zuerich-4c005d821eaa",
-      "slug": "collaboratore-trice-in-hauswirtschaft-stadt-zurich",
+      "slug": "collaboratore-trice-nel-settore-dell-economia-domestica-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "mitarbeiter-in-hauswirtschaft-stadt-zuerich-zurigo-52603",
-        "it": "collaboratore-trice-in-hauswirtschaft-stadt-zurich",
-        "en": "mitarbeiter-in-hauswirtschaft-stadt-zurich-zurich",
-        "fr": "mitarbeiter-in-hauswirtschaft-stadt-zurich-zurich"
+        "it": "collaboratore-trice-nel-settore-dell-economia-domestica-stadt-zurich-zurich",
+        "en": "housekeeping-employee-stadt-zurich-zurich",
+        "fr": "employe-e-en-intendance-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -10686,17 +10726,27 @@
       "referenceNumber": "52603",
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-hauswirtschaft-stadt-zuerich-zurigo-52603"
+          "mitarbeiter-in-hauswirtschaft-stadt-zuerich-zurigo-52603",
+          "collaboratore-trice-in-hauswirtschaft-stadt-zurich"
         ],
         "en": [
-          "mitarbeiter-in-hauswirtschaft-stadt-zuerich-zurigo-52603"
+          "collaboratore-trice-in-hauswirtschaft-stadt-zurich",
+          "mitarbeiter-in-hauswirtschaft-stadt-zuerich-zurigo-52603",
+          "mitarbeiter-in-hauswirtschaft-stadt-zurich-zurich"
         ],
         "fr": [
-          "mitarbeiter-in-hauswirtschaft-stadt-zuerich-zurigo-52603"
+          "collaboratore-trice-in-hauswirtschaft-stadt-zurich",
+          "mitarbeiter-in-hauswirtschaft-stadt-zuerich-zurigo-52603",
+          "mitarbeiter-in-hauswirtschaft-stadt-zurich-zurich"
+        ],
+        "de": [
+          "collaboratore-trice-in-hauswirtschaft-stadt-zurich"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-hauswirtschaft-stadt-zuerich-zurigo-52603"
+        "collaboratore-trice-in-hauswirtschaft-stadt-zurich",
+        "mitarbeiter-in-hauswirtschaft-stadt-zuerich-zurigo-52603",
+        "mitarbeiter-in-hauswirtschaft-stadt-zurich-zurich"
       ],
       "salaryMin": 80500,
       "salaryMax": 129500,
@@ -10718,10 +10768,10 @@
     },
     {
       "id": "stadt-zuerich-691a79b17f6c",
-      "slug": "kindheitspadagog-in-hf-stadt-zurich-zurich",
+      "slug": "pedagogista-dell-infanzia-hf-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "kindheitspadagog-in-hf-stadt-zuerich-zurigo-52600",
-        "it": "kindheitspadagog-in-hf-stadt-zurich-zurich",
+        "it": "pedagogista-dell-infanzia-hf-stadt-zurich-zurich",
         "en": "kindheitspadagog-in-hf-stadt-zurich-zurich",
         "fr": "kindheitspadagog-in-hf-stadt-zurich-zurich"
       },
@@ -10774,16 +10824,21 @@
       "referenceNumber": "52600",
       "previousSlugsByLocale": {
         "it": [
-          "kindheitspadagog-in-hf-stadt-zuerich-zurigo-52600"
+          "kindheitspadagog-in-hf-stadt-zuerich-zurigo-52600",
+          "kindheitspadagog-in-hf-stadt-zurich-zurich"
         ],
         "en": [
           "kindheitspadagog-in-hf-stadt-zuerich-zurigo-52600"
         ],
         "fr": [
           "kindheitspadagog-in-hf-stadt-zuerich-zurigo-52600"
+        ],
+        "de": [
+          "kindheitspadagog-in-hf-stadt-zurich-zurich"
         ]
       },
       "previousSlugs": [
+        "kindheitspadagog-in-hf-stadt-zurich-zurich",
         "kindheitspadagog-in-hf-stadt-zuerich-zurigo-52600"
       ],
       "salaryMin": 80500,
@@ -13319,12 +13374,12 @@
     },
     {
       "id": "stadt-zuerich-8df8b4e6fb4a",
-      "slug": "koch-in-standort-mattenhof-stadt-zuerich-zurigo-52658",
+      "slug": "cuoco-a-sede-mattenhof-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "koch-in-standort-mattenhof-stadt-zuerich-zurigo-52658",
-        "it": "koch-in-standort-mattenhof-stadt-zuerich-zurigo-52658",
-        "en": "koch-in-standort-mattenhof-stadt-zuerich-zurigo-52658",
-        "fr": "koch-in-standort-mattenhof-stadt-zuerich-zurigo-52658"
+        "it": "cuoco-a-sede-mattenhof-stadt-zurich-zurich",
+        "en": "cook-mattenhof-site-stadt-zurich-zurich",
+        "fr": "cuisinier-ere-site-de-mattenhof-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -13389,7 +13444,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-04-01T10:56:21.778Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T10:56:21.778Z"
+      "firstSeenAt": "2027-01-01T10:56:21.778Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "koch-in-standort-mattenhof-stadt-zuerich-zurigo-52658"
+        ],
+        "en": [
+          "koch-in-standort-mattenhof-stadt-zuerich-zurigo-52658"
+        ],
+        "fr": [
+          "koch-in-standort-mattenhof-stadt-zuerich-zurigo-52658"
+        ]
+      }
     },
     {
       "id": "stadt-zuerich-e640d8bc024f",
@@ -16461,12 +16527,12 @@
     },
     {
       "id": "stadt-zuerich-ae482f139adb",
-      "slug": "sachbearbeiter-in-finanz-e-rechnungswesen-stadt-zurich",
+      "slug": "impiegato-a-nel-settore-finanziario-e-contabile-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-finanz-und-rechnungswesen-stadt-zuerich-zurigo-52696",
-        "it": "sachbearbeiter-in-finanz-e-rechnungswesen-stadt-zurich",
-        "en": "sachbearbeiter-in-finanz-und-rechnungswesen-stadt-zurich-zurich",
-        "fr": "sachbearbeiter-in-finanz-und-rechnungswesen-stadt-zurich-zurich"
+        "it": "impiegato-a-nel-settore-finanziario-e-contabile-stadt-zurich-zurich",
+        "en": "finance-and-accounting-clerk-stadt-zurich-zurich",
+        "fr": "gestionnaire-en-finances-et-comptabilite-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -16517,17 +16583,27 @@
       "referenceNumber": "52696",
       "previousSlugsByLocale": {
         "it": [
-          "sachbearbeiter-in-finanz-und-rechnungswesen-stadt-zuerich-zurigo-52696"
+          "sachbearbeiter-in-finanz-und-rechnungswesen-stadt-zuerich-zurigo-52696",
+          "sachbearbeiter-in-finanz-e-rechnungswesen-stadt-zurich"
         ],
         "en": [
-          "sachbearbeiter-in-finanz-und-rechnungswesen-stadt-zuerich-zurigo-52696"
+          "sachbearbeiter-in-finanz-e-rechnungswesen-stadt-zurich",
+          "sachbearbeiter-in-finanz-und-rechnungswesen-stadt-zuerich-zurigo-52696",
+          "sachbearbeiter-in-finanz-und-rechnungswesen-stadt-zurich-zurich"
         ],
         "fr": [
-          "sachbearbeiter-in-finanz-und-rechnungswesen-stadt-zuerich-zurigo-52696"
+          "sachbearbeiter-in-finanz-e-rechnungswesen-stadt-zurich",
+          "sachbearbeiter-in-finanz-und-rechnungswesen-stadt-zuerich-zurigo-52696",
+          "sachbearbeiter-in-finanz-und-rechnungswesen-stadt-zurich-zurich"
+        ],
+        "de": [
+          "sachbearbeiter-in-finanz-e-rechnungswesen-stadt-zurich"
         ]
       },
       "previousSlugs": [
-        "sachbearbeiter-in-finanz-und-rechnungswesen-stadt-zuerich-zurigo-52696"
+        "sachbearbeiter-in-finanz-e-rechnungswesen-stadt-zurich",
+        "sachbearbeiter-in-finanz-und-rechnungswesen-stadt-zuerich-zurigo-52696",
+        "sachbearbeiter-in-finanz-und-rechnungswesen-stadt-zurich-zurich"
       ],
       "salaryMin": 80500,
       "salaryMax": 129500,
@@ -16549,12 +16625,12 @@
     },
     {
       "id": "stadt-zuerich-7bf1461c084c",
-      "slug": "leitung-betreuung-schule-nordstrassse-stadt-zuerich-zurigo-52698",
+      "slug": "capo-della-scuola-di-cura-nordstrassse-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "leitung-betreuung-schule-nordstrassse-stadt-zuerich-zurigo-52698",
-        "it": "leitung-betreuung-schule-nordstrassse-stadt-zuerich-zurigo-52698",
-        "en": "leitung-betreuung-schule-nordstrassse-stadt-zuerich-zurigo-52698",
-        "fr": "leitung-betreuung-schule-nordstrassse-stadt-zuerich-zurigo-52698"
+        "it": "capo-della-scuola-di-cura-nordstrassse-stadt-zurich-zurich",
+        "en": "head-of-care-school-nordstrassse-stadt-zurich-zurich",
+        "fr": "chef-de-l-ecole-de-soins-nordstrasse-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -16619,7 +16695,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-04-01T10:56:21.778Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T10:56:21.778Z"
+      "firstSeenAt": "2027-01-01T10:56:21.778Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitung-betreuung-schule-nordstrassse-stadt-zuerich-zurigo-52698"
+        ],
+        "en": [
+          "leitung-betreuung-schule-nordstrassse-stadt-zuerich-zurigo-52698"
+        ],
+        "fr": [
+          "leitung-betreuung-schule-nordstrassse-stadt-zuerich-zurigo-52698"
+        ]
+      }
     },
     {
       "id": "stadt-zuerich-7db5297cbfaa",
@@ -25117,12 +25204,12 @@
     },
     {
       "id": "stadt-zuerich-a7af9a311a2b",
-      "slug": "praktikant-in-hotellerie-standort-trotte-stadt-zuerich-zurigo-52717",
+      "slug": "stagista-nel-settore-alberghiero-sede-trotte-stadt-zurich-zurich",
       "slugByLocale": {
         "de": "praktikant-in-hotellerie-standort-trotte-stadt-zuerich-zurigo-52717",
-        "it": "praktikant-in-hotellerie-standort-trotte-stadt-zuerich-zurigo-52717",
-        "en": "praktikant-in-hotellerie-standort-trotte-stadt-zuerich-zurigo-52717",
-        "fr": "praktikant-in-hotellerie-standort-trotte-stadt-zuerich-zurigo-52717"
+        "it": "stagista-nel-settore-alberghiero-sede-trotte-stadt-zurich-zurich",
+        "en": "hospitality-intern-trotte-site-stadt-zurich-zurich",
+        "fr": "stagiaire-en-hotellerie-site-de-trotte-stadt-zurich-zurich"
       },
       "company": "Stadt Zürich",
       "companyKey": "stadt-zuerich",
@@ -25187,7 +25274,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-04-01T10:56:21.778Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T10:56:21.778Z"
+      "firstSeenAt": "2027-01-01T10:56:21.778Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "praktikant-in-hotellerie-standort-trotte-stadt-zuerich-zurigo-52717"
+        ],
+        "en": [
+          "praktikant-in-hotellerie-standort-trotte-stadt-zuerich-zurigo-52717"
+        ],
+        "fr": [
+          "praktikant-in-hotellerie-standort-trotte-stadt-zuerich-zurigo-52717"
+        ]
+      }
     },
     {
       "id": "stadt-zuerich-b62a658ddb3a",

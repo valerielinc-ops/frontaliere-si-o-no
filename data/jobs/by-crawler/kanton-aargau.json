@@ -5825,12 +5825,12 @@
     },
     {
       "id": "kanton-aargau-35893130c1b3",
-      "slug": "gebaudetechnikerin-gebaudetechniker-100-kanton-aargau-ch",
+      "slug": "tecnico-di-costruzione-100-kanton-aargau-schafisheim",
       "slugByLocale": {
         "de": "gebaudetechnikerin-gebaudetechniker-100-kanton-aargau-ch",
-        "it": "gebaudetechnikerin-gebaudetechniker-100-kanton-aargau-ch",
-        "en": "gebaudetechnikerin-gebaudetechniker-100-kanton-aargau-ch",
-        "fr": "gebaudetechnikerin-gebaudetechniker-100-kanton-aargau-ch"
+        "it": "tecnico-di-costruzione-100-kanton-aargau-schafisheim",
+        "en": "building-technician-100-kanton-aargau-schafisheim",
+        "fr": "technicien-du-batiment-100-kanton-aargau-schafisheim"
       },
       "company": "Kanton Aargau",
       "companyKey": "kanton-aargau",
@@ -5893,7 +5893,18 @@
       "streetAddress": "Schafisheim",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2027-01-01T09:07:16.639Z"
+      "firstSeenAt": "2027-01-01T09:07:16.639Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gebaudetechnikerin-gebaudetechniker-100-kanton-aargau-ch"
+        ],
+        "en": [
+          "gebaudetechnikerin-gebaudetechniker-100-kanton-aargau-ch"
+        ],
+        "fr": [
+          "gebaudetechnikerin-gebaudetechniker-100-kanton-aargau-ch"
+        ]
+      }
     },
     {
       "id": "kanton-aargau-a08f583b1f0a",

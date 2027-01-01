@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "work4youag-ch-work4youag-ch-3b0c4b832cdc",
-      "slug": "operativer-einkauf-100-a-muttenz-region-basel-work4youag-ch-work4youag-ch-ch",
+      "slug": "acquisizione-operativa-100-a-work4you-ag-muttenz-region-basel",
       "slugByLocale": {
         "de": "operativer-einkauf-100-a-muttenz-region-basel-work4youag-ch-work4youag-ch-ch",
-        "it": "operativer-einkauf-100-a-muttenz-region-basel-work4youag-ch-work4youag-ch-ch",
-        "en": "operativer-einkauf-100-a-muttenz-region-basel-work4youag-ch-work4youag-ch-ch",
-        "fr": "operativer-einkauf-100-a-muttenz-region-basel-work4youag-ch-work4youag-ch-ch"
+        "it": "acquisizione-operativa-100-a-work4you-ag-muttenz-region-basel",
+        "en": "operational-purchasing-100-a-work4you-ag-muttenz-region-basel",
+        "fr": "achats-operationnels-100-a-work4you-ag-muttenz-region-basel"
       },
       "company": "Work4You AG",
       "companyKey": "work4youag-ch-work4youag-ch",
@@ -72,16 +72,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-04T10:44:03.906Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T10:44:03.906Z"
+      "firstSeenAt": "2027-01-01T10:44:03.906Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "operativer-einkauf-100-a-muttenz-region-basel-work4youag-ch-work4youag-ch-ch"
+        ],
+        "en": [
+          "operativer-einkauf-100-a-muttenz-region-basel-work4youag-ch-work4youag-ch-ch"
+        ],
+        "fr": [
+          "operativer-einkauf-100-a-muttenz-region-basel-work4youag-ch-work4youag-ch-ch"
+        ]
+      }
     },
     {
       "id": "work4youag-ch-work4youag-ch-7af2a4ce1990",
-      "slug": "produktionsmitarbeiterin-100-3-tage-arbeiten-4-tage-frei-work4you-ag-schmerikon",
+      "slug": "dipendente-di-produzione-100-lavoro-3-giorni-4-giorni-di-riposo-work4you-ag-schmerikon-stadt-zurich-zurichsee",
       "slugByLocale": {
         "de": "produktionsmitarbeiterin-100-3-tage-arbeiten-4-tage-frei-schmerikon-stadt-zurich-zurichsee",
-        "it": "produktionsmitarbeiterin-100-3-tage-arbeiten-4-tage-frei-work4you-ag-schmerikon",
-        "en": "produktionsmitarbeiterin-100-3-tage-arbeiten-4-tage-frei-work4you-ag-schmerikon",
-        "fr": "produktionsmitarbeiterin-100-3-tage-arbeiten-4-tage-frei-work4you-ag-schmerikon"
+        "it": "dipendente-di-produzione-100-lavoro-3-giorni-4-giorni-di-riposo-work4you-ag-schmerikon-stadt-zurich-zurichsee",
+        "en": "production-employee-100-working-3-days-4-days-off-work4you-ag-schmerikon-stadt-zurich-zurichsee",
+        "fr": "employe-de-production-100-travailler-3-jours-4-jours-de-conge-work4you-ag-schmerikon-stadt-zurich-zurichsee"
       },
       "company": "Work4You AG",
       "companyKey": "work4youag-ch-work4youag-ch",
@@ -129,16 +140,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "produktionsmitarbeiterin-100-3-tage-arbeiten-4-tage-frei-schmerikon-stadt-zurich-zurichsee"
+          "produktionsmitarbeiterin-100-3-tage-arbeiten-4-tage-frei-schmerikon-stadt-zurich-zurichsee",
+          "produktionsmitarbeiterin-100-3-tage-arbeiten-4-tage-frei-work4you-ag-schmerikon"
         ],
         "en": [
-          "produktionsmitarbeiterin-100-3-tage-arbeiten-4-tage-frei-schmerikon-stadt-zurich-zurichsee"
+          "produktionsmitarbeiterin-100-3-tage-arbeiten-4-tage-frei-schmerikon-stadt-zurich-zurichsee",
+          "produktionsmitarbeiterin-100-3-tage-arbeiten-4-tage-frei-work4you-ag-schmerikon"
         ],
         "fr": [
-          "produktionsmitarbeiterin-100-3-tage-arbeiten-4-tage-frei-schmerikon-stadt-zurich-zurichsee"
+          "produktionsmitarbeiterin-100-3-tage-arbeiten-4-tage-frei-schmerikon-stadt-zurich-zurichsee",
+          "produktionsmitarbeiterin-100-3-tage-arbeiten-4-tage-frei-work4you-ag-schmerikon"
+        ],
+        "de": [
+          "produktionsmitarbeiterin-100-3-tage-arbeiten-4-tage-frei-work4you-ag-schmerikon"
         ]
       },
       "previousSlugs": [
+        "produktionsmitarbeiterin-100-3-tage-arbeiten-4-tage-frei-work4you-ag-schmerikon",
         "produktionsmitarbeiterin-100-3-tage-arbeiten-4-tage-frei-schmerikon-stadt-zurich-zurichsee"
       ],
       "salaryMin": 65000,

@@ -2286,12 +2286,12 @@
     },
     {
       "id": "moreno-placements-ch-668487ae2472",
-      "slug": "installatrice-installateur-solaire-cfc-vaud-valais-geneve-vd-moreno-placements-ch-ch",
+      "slug": "installatore-solar-installer-cfc-moreno-placements-ch-vaud-valais-geneve-vd",
       "slugByLocale": {
         "fr": "installatrice-installateur-solaire-cfc-vaud-valais-geneve-vd-moreno-placements-ch-ch",
-        "it": "installatrice-installateur-solaire-cfc-vaud-valais-geneve-vd-moreno-placements-ch-ch",
-        "en": "installatrice-installateur-solaire-cfc-vaud-valais-geneve-vd-moreno-placements-ch-ch",
-        "de": "installatrice-installateur-solaire-cfc-vaud-valais-geneve-vd-moreno-placements-ch-ch"
+        "it": "installatore-solar-installer-cfc-moreno-placements-ch-vaud-valais-geneve-vd",
+        "en": "installer-solar-installer-cfc-moreno-placements-ch-vaud-valais-geneve-vd",
+        "de": "installateur-solarinstallateur-cfc-moreno-placements-ch-vaud-valais-geneve-vd"
       },
       "company": "moreno-placements.ch",
       "companyKey": "moreno-placements-ch",
@@ -2353,7 +2353,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-26T09:21:49.675Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T09:21:49.675Z"
+      "firstSeenAt": "2027-01-01T09:21:49.675Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "installatrice-installateur-solaire-cfc-vaud-valais-geneve-vd-moreno-placements-ch-ch"
+        ],
+        "en": [
+          "installatrice-installateur-solaire-cfc-vaud-valais-geneve-vd-moreno-placements-ch-ch"
+        ],
+        "de": [
+          "installatrice-installateur-solaire-cfc-vaud-valais-geneve-vd-moreno-placements-ch-ch"
+        ]
+      }
     },
     {
       "id": "moreno-placements-ch-e75caf913653",

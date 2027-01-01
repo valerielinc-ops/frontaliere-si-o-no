@@ -5,7 +5,7 @@
   "jobs": [
     {
       "id": "prospective-kanton-schwyz-e169a9b1-a7c2-48e2-9eec-0f53e8bde1e5",
-      "slug": "revisorin-revisor-juristische-personen-steuerverwaltung-80-100-schwyz-kanton-schwyz",
+      "slug": "amministrazione-fiscale-delle-persone-giuridiche-80-100-schwyz-kanton-schwyz-schwyz-schwyz",
       "company": "Kanton Schwyz",
       "companyKey": "prospective-kanton-schwyz",
       "companyDomain": "jobs.sz.ch",
@@ -40,10 +40,10 @@
       "postedDate": "2027-01-01",
       "postingDateSource": "reported",
       "slugByLocale": {
-        "it": "revisorin-revisor-juristische-personen-steuerverwaltung-80-100-schwyz-kanton-schwyz",
-        "en": "revisorin-revisor-juristische-personen-steuerverwaltung-80-100-schwyz-kanton-schwyz",
+        "it": "amministrazione-fiscale-delle-persone-giuridiche-80-100-schwyz-kanton-schwyz-schwyz-schwyz",
+        "en": "legal-persons-tax-administration-80-100-schwyz-kanton-schwyz-schwyz-schwyz",
         "de": "revisorin-revisor-juristische-personen-steuerverwaltung-80-100-schwyz-kanton-schwyz",
-        "fr": "revisorin-revisor-juristische-personen-steuerverwaltung-80-100-schwyz-kanton-schwyz"
+        "fr": "administration-fiscale-des-personnes-morales-80-100-schwyz-kanton-schwyz-schwyz-schwyz"
       },
       "category": "finance",
       "experienceLevel": "mid",
@@ -64,7 +64,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-04-01T10:53:14.433Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T10:53:14.433Z"
+      "firstSeenAt": "2027-01-01T10:53:14.433Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "revisorin-revisor-juristische-personen-steuerverwaltung-80-100-schwyz-kanton-schwyz"
+        ],
+        "en": [
+          "revisorin-revisor-juristische-personen-steuerverwaltung-80-100-schwyz-kanton-schwyz"
+        ],
+        "fr": [
+          "revisorin-revisor-juristische-personen-steuerverwaltung-80-100-schwyz-kanton-schwyz"
+        ]
+      }
     },
     {
       "id": "prospective-kanton-schwyz-0450305a-a6c4-4beb-8ad3-6ee4d545c441",
@@ -105,14 +116,20 @@
       "needsRetranslation": true,
       "slugByLocale": {
         "it": "fachperson-revisorat-reporting-stab-in-der-kindes-e-erwachsenenschutzbehorde-ausserschwyz-80-100-schwyz-ab-sofort-o-nach-vereinbarung-kanton-schwyz-freienbach",
-        "en": "fachperson-revisorat-reporting-stab-in-der-kindes-und-erwachsenenschutzbehorde",
+        "en": "specialist-auditor-reporting-staff-in-the-child-and-adult-protection-authority-ausserschwyz-80-100-schwyz-as-of-now-or",
         "de": "fachperson-revisorat-reporting-stab-in-der-kindes-und-erwachsenenschutzbehorde",
-        "fr": "fachperson-revisorat-reporting-stab-in-der-kindes-und-erwachsenenschutzbehorde"
+        "fr": "auditeur-specialise-personnel-au-sein-de-l-autorite-de-protection-de-l-enfant-et-de-l-adulte-ausserschwyz-80-100-kanton"
       },
       "category": "finance",
       "experienceLevel": "mid",
       "previousSlugsByLocale": {
         "it": [
+          "fachperson-revisorat-reporting-stab-in-der-kindes-und-erwachsenenschutzbehorde"
+        ],
+        "en": [
+          "fachperson-revisorat-reporting-stab-in-der-kindes-und-erwachsenenschutzbehorde"
+        ],
+        "fr": [
           "fachperson-revisorat-reporting-stab-in-der-kindes-und-erwachsenenschutzbehorde"
         ]
       },

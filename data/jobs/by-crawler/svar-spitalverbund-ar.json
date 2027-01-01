@@ -698,12 +698,12 @@
     },
     {
       "id": "svar-spitalverbund-ar-cb82c545d7bd",
-      "slug": "fachperson-operationstechnik-hf-mit-zusatzfunktion-berufsbildung-svar-spitalverbund-ar",
+      "slug": "specialista-in-tecnica-operatoria-sss-con-funzione-aggiuntiva-nella-formazione-professionale-spitalverbund-appenzell",
       "slugByLocale": {
         "de": "fachperson-operationstechnik-hf-mit-zusatzfunktion-berufsbildung-svar-spitalverbund-ar",
-        "it": "fachperson-operationstechnik-hf-mit-zusatzfunktion-berufsbildung-svar-spitalverbund-ar",
-        "en": "fachperson-operationstechnik-hf-mit-zusatzfunktion-berufsbildung-svar-spitalverbund-ar",
-        "fr": "fachperson-operationstechnik-hf-mit-zusatzfunktion-berufsbildung-svar-spitalverbund-ar"
+        "it": "specialista-in-tecnica-operatoria-sss-con-funzione-aggiuntiva-nella-formazione-professionale-spitalverbund-appenzell",
+        "en": "specialist-operations-engineering-hf-with-additional-function-vocational-training-spitalverbund-appenzell-ausserrhoden",
+        "fr": "specialiste-des-operations-ingenierie-hf-avec-fonction-supplementaire-formation-professionnelle-spitalverbund-appenzell"
       },
       "company": "Spitalverbund Appenzell Ausserrhoden (SVAR)",
       "companyKey": "svar-spitalverbund-ar",
@@ -766,14 +766,25 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-04-01T11:05:30.277Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T11:05:30.277Z"
+      "firstSeenAt": "2027-01-01T11:05:30.277Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachperson-operationstechnik-hf-mit-zusatzfunktion-berufsbildung-svar-spitalverbund-ar"
+        ],
+        "en": [
+          "fachperson-operationstechnik-hf-mit-zusatzfunktion-berufsbildung-svar-spitalverbund-ar"
+        ],
+        "fr": [
+          "fachperson-operationstechnik-hf-mit-zusatzfunktion-berufsbildung-svar-spitalverbund-ar"
+        ]
+      }
     },
     {
       "id": "svar-spitalverbund-ar-7e044d50d0b7",
-      "slug": "assistenzarzt-assistenzarztin-allgemeinstation-o-abhb-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+      "slug": "medico-assistente-per-reparto-generale-o-abhb-spitalverbund-appenzell-ausserrhoden-svar-herisau",
       "slugByLocale": {
         "de": "assistenzarzt-assistenzarztin-allgemeinstation-oder-abhb-svar-spitalverbund-ar-herisau",
-        "it": "assistenzarzt-assistenzarztin-allgemeinstation-o-abhb-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+        "it": "medico-assistente-per-reparto-generale-o-abhb-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "en": "assistenzarzt-assistenzarztin-allgemeinstation-oder-abhb-svar-spitalverbund-ar-herisau",
         "fr": "assistenzarzt-assistenzarztin-allgemeinstation-oder-abhb-svar-spitalverbund-ar-herisau"
       },
@@ -823,10 +834,21 @@
       "externalId": "4121873",
       "previousSlugsByLocale": {
         "it": [
-          "assistenzarzt-assistenzarztin-allgemeinstation-oder-abhb-svar-spitalverbund-ar-herisau"
+          "assistenzarzt-assistenzarztin-allgemeinstation-oder-abhb-svar-spitalverbund-ar-herisau",
+          "assistenzarzt-assistenzarztin-allgemeinstation-o-abhb-spitalverbund-appenzell-ausserrhoden-svar-herisau"
+        ],
+        "en": [
+          "assistenzarzt-assistenzarztin-allgemeinstation-o-abhb-spitalverbund-appenzell-ausserrhoden-svar-herisau"
+        ],
+        "de": [
+          "assistenzarzt-assistenzarztin-allgemeinstation-o-abhb-spitalverbund-appenzell-ausserrhoden-svar-herisau"
+        ],
+        "fr": [
+          "assistenzarzt-assistenzarztin-allgemeinstation-o-abhb-spitalverbund-appenzell-ausserrhoden-svar-herisau"
         ]
       },
       "previousSlugs": [
+        "assistenzarzt-assistenzarztin-allgemeinstation-o-abhb-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "assistenzarzt-assistenzarztin-allgemeinstation-oder-abhb-svar-spitalverbund-ar-herisau"
       ],
       "salaryMin": 80000,

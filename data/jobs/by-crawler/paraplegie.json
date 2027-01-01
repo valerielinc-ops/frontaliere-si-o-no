@@ -3584,12 +3584,12 @@
     },
     {
       "id": "paraplegie-f741575aab4e",
-      "slug": "fachfrau-mann-gesundheit-schweizer-paraplegiker-gruppe-nottwil",
+      "slug": "specialista-in-assistenza-sanitaria-schweizer-paraplegiker-gruppe-nottwil",
       "slugByLocale": {
         "de": "fachfrau-mann-gesundheit-paraplegie-nottwil",
-        "it": "fachfrau-mann-gesundheit-schweizer-paraplegiker-gruppe-nottwil",
-        "en": "fachfrau-mann-gesundheit-paraplegie-nottwil",
-        "fr": "fachfrau-mann-gesundheit-paraplegie-nottwil"
+        "it": "specialista-in-assistenza-sanitaria-schweizer-paraplegiker-gruppe-nottwil",
+        "en": "healthcare-specialist-schweizer-paraplegiker-gruppe-nottwil",
+        "fr": "specialiste-en-sante-schweizer-paraplegiker-gruppe-nottwil"
       },
       "company": "Schweizer Paraplegiker-Gruppe",
       "companyKey": "paraplegie",
@@ -3637,10 +3637,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fachfrau-mann-gesundheit-paraplegie-nottwil",
+          "fachfrau-mann-gesundheit-schweizer-paraplegiker-gruppe-nottwil"
+        ],
+        "en": [
+          "fachfrau-mann-gesundheit-schweizer-paraplegiker-gruppe-nottwil",
           "fachfrau-mann-gesundheit-paraplegie-nottwil"
+        ],
+        "fr": [
+          "fachfrau-mann-gesundheit-schweizer-paraplegiker-gruppe-nottwil",
+          "fachfrau-mann-gesundheit-paraplegie-nottwil"
+        ],
+        "de": [
+          "fachfrau-mann-gesundheit-schweizer-paraplegiker-gruppe-nottwil"
         ]
       },
       "previousSlugs": [
+        "fachfrau-mann-gesundheit-schweizer-paraplegiker-gruppe-nottwil",
         "fachfrau-mann-gesundheit-paraplegie-nottwil"
       ],
       "salaryMin": 85500,

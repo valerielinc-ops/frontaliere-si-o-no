@@ -5032,12 +5032,12 @@
     },
     {
       "id": "unibe-6b7fcc23dacf",
-      "slug": "sachbearbeiter-in-studiendekanat-der-medizinischen-fakultat-60-70-unibe-bern",
+      "slug": "impiegato-a-presso-il-decanato-degli-studi-della-facolta-di-medicina-60-70-universitat-bern-bern",
       "slugByLocale": {
         "de": "sachbearbeiter-in-studiendekanat-der-medizinischen-fakultat-60-70-unibe-bern",
-        "it": "sachbearbeiter-in-studiendekanat-der-medizinischen-fakultat-60-70-unibe-bern",
-        "en": "sachbearbeiter-in-studiendekanat-der-medizinischen-fakultat-60-70-unibe-bern",
-        "fr": "sachbearbeiter-in-studiendekanat-der-medizinischen-fakultat-60-70-unibe-bern"
+        "it": "impiegato-a-presso-il-decanato-degli-studi-della-facolta-di-medicina-60-70-universitat-bern-bern",
+        "en": "administrative-assistant-dean-s-office-of-the-faculty-of-medicine-60-70-universitat-bern-bern",
+        "fr": "employe-e-administratif-ve-au-decanat-des-etudes-de-la-faculte-de-medecine-60-70-universitat-bern-bern"
       },
       "company": "Universität Bern",
       "companyKey": "unibe",
@@ -5099,7 +5099,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-04-01T09:54:01.965Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T09:54:01.965Z"
+      "firstSeenAt": "2027-01-01T09:54:01.965Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-studiendekanat-der-medizinischen-fakultat-60-70-unibe-bern"
+        ],
+        "en": [
+          "sachbearbeiter-in-studiendekanat-der-medizinischen-fakultat-60-70-unibe-bern"
+        ],
+        "fr": [
+          "sachbearbeiter-in-studiendekanat-der-medizinischen-fakultat-60-70-unibe-bern"
+        ]
+      }
     },
     {
       "id": "unibe-8627c238cf2f",

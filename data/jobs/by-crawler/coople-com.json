@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "coople-com-630ba64d2beb",
-      "slug": "housekeeping-im-zurich-zurich-coople-com-ch",
+      "slug": "le-pulizie-a-zurigo-coople-ag-zurich",
       "slugByLocale": {
         "de": "housekeeping-im-zurich-zurich-coople-com-ch",
-        "it": "housekeeping-im-zurich-zurich-coople-com-ch",
+        "it": "le-pulizie-a-zurigo-coople-ag-zurich",
         "en": "housekeeping-im-zurich-zurich-coople-com-ch",
-        "fr": "housekeeping-im-zurich-zurich-coople-com-ch"
+        "fr": "menage-a-zurich-coople-ag-zurich"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -72,7 +72,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T10:30:53.035Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T10:30:53.035Z"
+      "firstSeenAt": "2027-01-01T10:30:53.035Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "housekeeping-im-zurich-zurich-coople-com-ch"
+        ],
+        "fr": [
+          "housekeeping-im-zurich-zurich-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-55d59a6081be",
@@ -80,8 +88,8 @@
       "slugByLocale": {
         "de": "pflegehelfer-in-srk-oder-ags-3-og-ennetbaden-coople-com-ch",
         "it": "pflegehelfer-in-srk-o-ags-3-og-coople-ag-ennetbaden",
-        "en": "pflegehelfer-in-srk-oder-ags-3-og-ennetbaden-coople-com-ch",
-        "fr": "pflegehelfer-in-srk-oder-ags-3-og-ennetbaden-coople-com-ch"
+        "en": "nursing-assistant-srk-or-ags-3rd-floor-coople-ag-ennetbaden",
+        "fr": "auxiliaire-de-sante-crs-ou-asa-3e-etage-coople-ag-ennetbaden"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -130,6 +138,12 @@
       "previousSlugsByLocale": {
         "it": [
           "pflegehelfer-in-srk-oder-ags-3-og-ennetbaden-coople-com-ch"
+        ],
+        "en": [
+          "pflegehelfer-in-srk-oder-ags-3-og-ennetbaden-coople-com-ch"
+        ],
+        "fr": [
+          "pflegehelfer-in-srk-oder-ags-3-og-ennetbaden-coople-com-ch"
         ]
       },
       "previousSlugs": [
@@ -159,8 +173,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-abwaschkuche-und-altersheim-kuche-belp-coople-com-ch",
         "it": "collaboratore-trice-abwaschkuche-e-altersheim-kuche-coople-ag-belp",
-        "en": "mitarbeiter-abwaschkuche-und-altersheim-kuche-belp-coople-com-ch",
-        "fr": "mitarbeiter-abwaschkuche-und-altersheim-kuche-belp-coople-com-ch"
+        "en": "employee-washing-room-and-retirement-home-kitchen-coople-ag-belp",
+        "fr": "salle-de-lavage-des-employes-et-cuisine-de-la-maison-de-retraite-coople-ag-belp"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -209,6 +223,12 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-abwaschkuche-und-altersheim-kuche-belp-coople-com-ch"
+        ],
+        "en": [
+          "mitarbeiter-abwaschkuche-und-altersheim-kuche-belp-coople-com-ch"
+        ],
+        "fr": [
+          "mitarbeiter-abwaschkuche-und-altersheim-kuche-belp-coople-com-ch"
         ]
       },
       "previousSlugs": [
@@ -234,12 +254,12 @@
     },
     {
       "id": "coople-com-82558bc8e009",
-      "slug": "pflegehelfer-in-altendorf-coople-com-ch",
+      "slug": "assistente-di-cura-coople-ag-altendorf",
       "slugByLocale": {
         "de": "pflegehelfer-in-altendorf-coople-com-ch",
-        "it": "pflegehelfer-in-altendorf-coople-com-ch",
-        "en": "pflegehelfer-in-altendorf-coople-com-ch",
-        "fr": "pflegehelfer-in-altendorf-coople-com-ch"
+        "it": "assistente-di-cura-coople-ag-altendorf",
+        "en": "nursing-assistant-coople-ag-altendorf",
+        "fr": "aide-soignant-e-coople-ag-altendorf-59c8c8"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -301,7 +321,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T10:30:53.034Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:34:41.339Z"
+      "firstSeenAt": "2026-12-28T10:34:41.339Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegehelfer-in-altendorf-coople-com-ch"
+        ],
+        "en": [
+          "pflegehelfer-in-altendorf-coople-com-ch"
+        ],
+        "fr": [
+          "pflegehelfer-in-altendorf-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-2782fe55eaaa",
@@ -388,12 +419,12 @@
     },
     {
       "id": "coople-com-068dd683f1bc",
-      "slug": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch",
+      "slug": "assistente-di-cura-srk-coople-ag-uetikon-am-see-b39292",
       "slugByLocale": {
         "de": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch",
-        "it": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch",
-        "en": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch",
-        "fr": "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch"
+        "it": "assistente-di-cura-srk-coople-ag-uetikon-am-see-b39292",
+        "en": "nursing-assistant-srk-coople-ag-uetikon-am-see-b39292",
+        "fr": "auxiliaire-de-sante-crs-coople-ag-uetikon-am-see-b39292"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -455,7 +486,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-31T10:30:53.033Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T22:25:29.117Z"
+      "firstSeenAt": "2026-12-30T22:25:29.117Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch"
+        ],
+        "en": [
+          "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch"
+        ],
+        "fr": [
+          "pflegehelfer-in-srk-uetikon-am-see-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-147fd3d3a34a",
@@ -463,8 +505,8 @@
       "slugByLocale": {
         "de": "pflegehelfer-in-srk-oder-ags-2-og-ennetbaden-coople-com-ch",
         "it": "pflegehelfer-in-srk-o-ags-2-og-coople-ag-ennetbaden",
-        "en": "pflegehelfer-in-srk-oder-ags-2-og-ennetbaden-coople-com-ch",
-        "fr": "pflegehelfer-in-srk-oder-ags-2-og-ennetbaden-coople-com-ch"
+        "en": "care-aide-srk-or-ags-2nd-floor-coople-ag-ennetbaden",
+        "fr": "auxiliaire-de-sante-crs-ou-asa-2e-etage-coople-ag-ennetbaden"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -512,6 +554,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "pflegehelfer-in-srk-oder-ags-2-og-ennetbaden-coople-com-ch"
+        ],
+        "en": [
+          "pflegehelfer-in-srk-oder-ags-2-og-ennetbaden-coople-com-ch"
+        ],
+        "fr": [
           "pflegehelfer-in-srk-oder-ags-2-og-ennetbaden-coople-com-ch"
         ]
       },
@@ -711,12 +759,12 @@
     },
     {
       "id": "coople-com-07dd552bcf86",
-      "slug": "fachfrau-fachmann-gesundheit-fage-efz-horgen-coople-com-ch",
+      "slug": "operatrice-operatore-sanitario-a-fage-efz-coople-ag-horgen",
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-fage-efz-horgen-coople-com-ch",
-        "it": "fachfrau-fachmann-gesundheit-fage-efz-horgen-coople-com-ch",
-        "en": "fachfrau-fachmann-gesundheit-fage-efz-horgen-coople-com-ch",
-        "fr": "fachfrau-fachmann-gesundheit-fage-efz-horgen-coople-com-ch"
+        "it": "operatrice-operatore-sanitario-a-fage-efz-coople-ag-horgen",
+        "en": "professional-health-fage-efz-coople-ag-horgen",
+        "fr": "sante-professionnelle-fage-efz-coople-ag-horgen"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -778,7 +826,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-04-01T10:30:53.031Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T10:30:53.031Z"
+      "firstSeenAt": "2027-01-01T10:30:53.031Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-gesundheit-fage-efz-horgen-coople-com-ch"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-fage-efz-horgen-coople-com-ch"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-fage-efz-horgen-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-a16386acbdf9",
@@ -881,8 +940,8 @@
       "slugByLocale": {
         "de": "pflegeassistent-in-oder-pflegehelfer-in-srk-2-stock-basel-coople-com-ch",
         "it": "pflegeassistent-in-o-pflegehelfer-in-srk-2-stock-coople-ag-basel",
-        "en": "pflegeassistent-in-oder-pflegehelfer-in-srk-2-stock-basel-coople-com-ch",
-        "fr": "pflegeassistent-in-oder-pflegehelfer-in-srk-2-stock-basel-coople-com-ch"
+        "en": "nursing-assistant-or-care-aide-srk-2nd-floor-coople-ag-basel",
+        "fr": "assistant-e-en-soins-ou-auxiliaire-de-sante-crs-2e-etage-coople-ag-basel"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -931,6 +990,12 @@
       "previousSlugsByLocale": {
         "it": [
           "pflegeassistent-in-oder-pflegehelfer-in-srk-2-stock-basel-coople-com-ch"
+        ],
+        "en": [
+          "pflegeassistent-in-oder-pflegehelfer-in-srk-2-stock-basel-coople-com-ch"
+        ],
+        "fr": [
+          "pflegeassistent-in-oder-pflegehelfer-in-srk-2-stock-basel-coople-com-ch"
         ]
       },
       "previousSlugs": [
@@ -956,12 +1021,12 @@
     },
     {
       "id": "coople-com-8cadb66ca69a",
-      "slug": "pflegehelfer-in-srk-ph-horgen-coople-com-ch",
+      "slug": "ausiliario-a-di-cura-crs-ph-coople-ag-horgen",
       "slugByLocale": {
         "de": "pflegehelfer-in-srk-ph-horgen-coople-com-ch",
-        "it": "pflegehelfer-in-srk-ph-horgen-coople-com-ch",
-        "en": "pflegehelfer-in-srk-ph-horgen-coople-com-ch",
-        "fr": "pflegehelfer-in-srk-ph-horgen-coople-com-ch"
+        "it": "ausiliario-a-di-cura-crs-ph-coople-ag-horgen",
+        "en": "care-aide-srk-ph-coople-ag-horgen",
+        "fr": "auxiliaire-de-sante-crs-ph-coople-ag-horgen"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1023,7 +1088,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T10:30:53.031Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T10:30:53.031Z"
+      "firstSeenAt": "2027-01-01T10:30:53.031Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegehelfer-in-srk-ph-horgen-coople-com-ch"
+        ],
+        "en": [
+          "pflegehelfer-in-srk-ph-horgen-coople-com-ch"
+        ],
+        "fr": [
+          "pflegehelfer-in-srk-ph-horgen-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-c98f3408be56",
@@ -1289,8 +1365,8 @@
       "slugByLocale": {
         "de": "haus-c-fachmann-frau-gesundheit-efz-burgdorf-coople-com-ch",
         "it": "haus-c-fachmann-frau-gesundheit-cfc-coople-ag-burgdorf",
-        "en": "haus-c-fachmann-frau-gesundheit-efz-burgdorf-coople-com-ch",
-        "fr": "haus-c-fachmann-frau-gesundheit-efz-burgdorf-coople-com-ch"
+        "en": "house-c-healthcare-specialist-efz-coople-ag-burgdorf",
+        "fr": "batiment-c-assistant-e-en-soins-et-sante-communautaire-cfc-coople-ag-burgdorf"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1339,6 +1415,12 @@
       "previousSlugsByLocale": {
         "it": [
           "haus-c-fachmann-frau-gesundheit-efz-burgdorf-coople-com-ch"
+        ],
+        "en": [
+          "haus-c-fachmann-frau-gesundheit-efz-burgdorf-coople-com-ch"
+        ],
+        "fr": [
+          "haus-c-fachmann-frau-gesundheit-efz-burgdorf-coople-com-ch"
         ]
       },
       "previousSlugs": [
@@ -1364,12 +1446,12 @@
     },
     {
       "id": "coople-com-42da37f4598b",
-      "slug": "pflegehelfer-in-srk-weinfelden-coople-com-ch",
+      "slug": "assistente-di-cura-srk-coople-ag-weinfelden",
       "slugByLocale": {
         "de": "pflegehelfer-in-srk-weinfelden-coople-com-ch",
-        "it": "pflegehelfer-in-srk-weinfelden-coople-com-ch",
-        "en": "pflegehelfer-in-srk-weinfelden-coople-com-ch",
-        "fr": "pflegehelfer-in-srk-weinfelden-coople-com-ch"
+        "it": "assistente-di-cura-srk-coople-ag-weinfelden",
+        "en": "nursing-assistant-srk-coople-ag-weinfelden",
+        "fr": "auxiliaire-de-sante-crs-coople-ag-weinfelden"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1431,16 +1513,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T10:30:53.029Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T10:30:53.029Z"
+      "firstSeenAt": "2027-01-01T10:30:53.029Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegehelfer-in-srk-weinfelden-coople-com-ch"
+        ],
+        "en": [
+          "pflegehelfer-in-srk-weinfelden-coople-com-ch"
+        ],
+        "fr": [
+          "pflegehelfer-in-srk-weinfelden-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-e126f8ec2f2c",
-      "slug": "pflegehelfer-in-srk-zurich-coople-com-ch",
+      "slug": "assistente-di-cura-srk-coople-ag-zurich",
       "slugByLocale": {
         "de": "pflegehelfer-in-srk-zurich-coople-com-ch",
-        "it": "pflegehelfer-in-srk-zurich-coople-com-ch",
-        "en": "pflegehelfer-in-srk-zurich-coople-com-ch",
-        "fr": "pflegehelfer-in-srk-zurich-coople-com-ch"
+        "it": "assistente-di-cura-srk-coople-ag-zurich",
+        "en": "nursing-assistant-srk-coople-ag-zurich",
+        "fr": "auxiliaire-de-sante-crs-coople-ag-zurich"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1502,7 +1595,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T10:30:53.029Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T10:30:53.029Z"
+      "firstSeenAt": "2027-01-01T10:30:53.029Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegehelfer-in-srk-zurich-coople-com-ch"
+        ],
+        "en": [
+          "pflegehelfer-in-srk-zurich-coople-com-ch"
+        ],
+        "fr": [
+          "pflegehelfer-in-srk-zurich-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-348dcfa19d2c",
@@ -1510,8 +1614,8 @@
       "slugByLocale": {
         "de": "dipl-pflegefachperson-oder-fage-weinfelden-coople-com-ch",
         "it": "dipl-pflegefachperson-o-fage-coople-ag-weinfelden",
-        "en": "dipl-pflegefachperson-oder-fage-weinfelden-coople-com-ch",
-        "fr": "dipl-pflegefachperson-oder-fage-weinfelden-coople-com-ch"
+        "en": "dipl-nurse-or-fage-coople-ag-weinfelden",
+        "fr": "dipl-infirmiere-ou-fage-coople-ag-weinfelden"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1559,6 +1663,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachperson-oder-fage-weinfelden-coople-com-ch"
+        ],
+        "en": [
+          "dipl-pflegefachperson-oder-fage-weinfelden-coople-com-ch"
+        ],
+        "fr": [
           "dipl-pflegefachperson-oder-fage-weinfelden-coople-com-ch"
         ]
       },
@@ -1680,8 +1790,8 @@
       "slugByLocale": {
         "de": "fachperson-gesundheit-oder-dipl-pflegefachperson-meilen-coople-com-ch",
         "it": "fachperson-gesundheit-o-dipl-pflegefachperson-coople-ag-meilen",
-        "en": "fachperson-gesundheit-oder-dipl-pflegefachperson-meilen-coople-com-ch",
-        "fr": "fachperson-gesundheit-oder-dipl-pflegefachperson-meilen-coople-com-ch"
+        "en": "specialist-health-or-dipl-nursing-professional-coople-ag-meilen",
+        "fr": "specialiste-sante-ou-dipl-professionnels-des-soins-infirmiers-coople-ag-meilen"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1730,6 +1840,12 @@
       "previousSlugsByLocale": {
         "it": [
           "fachperson-gesundheit-oder-dipl-pflegefachperson-meilen-coople-com-ch"
+        ],
+        "en": [
+          "fachperson-gesundheit-oder-dipl-pflegefachperson-meilen-coople-com-ch"
+        ],
+        "fr": [
+          "fachperson-gesundheit-oder-dipl-pflegefachperson-meilen-coople-com-ch"
         ]
       },
       "previousSlugs": [
@@ -1755,12 +1871,12 @@
     },
     {
       "id": "coople-com-387af5b17260",
-      "slug": "fruhdienst-schlieren-coople-com-ch",
+      "slug": "servizio-rapido-coople-ag-schlieren",
       "slugByLocale": {
         "de": "fruhdienst-schlieren-coople-com-ch",
-        "it": "fruhdienst-schlieren-coople-com-ch",
-        "en": "fruhdienst-schlieren-coople-com-ch",
-        "fr": "fruhdienst-schlieren-coople-com-ch"
+        "it": "servizio-rapido-coople-ag-schlieren",
+        "en": "early-service-coople-ag-schlieren",
+        "fr": "service-precoce-coople-ag-schlieren"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1822,7 +1938,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-04-01T10:30:53.026Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T10:30:53.026Z"
+      "firstSeenAt": "2027-01-01T10:30:53.026Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fruhdienst-schlieren-coople-com-ch"
+        ],
+        "en": [
+          "fruhdienst-schlieren-coople-com-ch"
+        ],
+        "fr": [
+          "fruhdienst-schlieren-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-cf3d1fcf2ca2",

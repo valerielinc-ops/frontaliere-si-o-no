@@ -129854,12 +129854,12 @@
     },
     {
       "id": "sta-b821d468cfb2",
-      "slug": "maler-in-per-umbauten-im-raum-emmen-sta-personal-ag-luzern",
+      "slug": "imbianchino-a-per-ristrutturazioni-nella-zona-di-emmen-sta-personal-ag-luzern-luzern",
       "slugByLocale": {
         "de": "maler-in-fur-umbauten-im-raum-emmen-luzern-luzern-sta-ch",
-        "it": "maler-in-per-umbauten-im-raum-emmen-sta-personal-ag-luzern",
-        "en": "maler-in-fur-umbauten-im-raum-emmen-luzern-luzern-sta-ch",
-        "fr": "maler-in-fur-umbauten-im-raum-emmen-luzern-luzern-sta-ch"
+        "it": "imbianchino-a-per-ristrutturazioni-nella-zona-di-emmen-sta-personal-ag-luzern-luzern",
+        "en": "painter-for-renovations-in-the-emmen-area-sta-personal-ag-luzern-luzern",
+        "fr": "peintre-pour-travaux-de-transformation-dans-la-region-d-emmen-sta-personal-ag-luzern-luzern"
       },
       "company": "STA Personal AG",
       "companyKey": "sta",
@@ -129905,10 +129905,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-fur-umbauten-im-raum-emmen-luzern-luzern-sta-ch",
+          "maler-in-per-umbauten-im-raum-emmen-sta-personal-ag-luzern"
+        ],
+        "en": [
+          "maler-in-per-umbauten-im-raum-emmen-sta-personal-ag-luzern",
           "maler-in-fur-umbauten-im-raum-emmen-luzern-luzern-sta-ch"
+        ],
+        "fr": [
+          "maler-in-per-umbauten-im-raum-emmen-sta-personal-ag-luzern",
+          "maler-in-fur-umbauten-im-raum-emmen-luzern-luzern-sta-ch"
+        ],
+        "de": [
+          "maler-in-per-umbauten-im-raum-emmen-sta-personal-ag-luzern"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-umbauten-im-raum-emmen-sta-personal-ag-luzern",
         "maler-in-fur-umbauten-im-raum-emmen-luzern-luzern-sta-ch"
       ],
       "salaryMin": 72000,
@@ -129930,7 +129943,7 @@
       "validThrough": "2027-04-01T09:34:57.552Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2027-01-01T09:34:57.552Z",
-      "translationHoldSince": "2027-01-01T09:35:27.419Z"
+      "translationHoldReleasedAt": "2027-01-01T19:12:33.680Z"
     },
     {
       "id": "sta-453ffe78c41f",

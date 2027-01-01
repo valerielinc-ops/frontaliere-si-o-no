@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "sygnum-a1b5d5bb3ece",
-      "slug": "product-design-lead-80-100-sygnum-zurich",
+      "slug": "piombo-di-progettazione-del-prodotto-80-100-sygnum-bank-zurich",
       "slugByLocale": {
         "en": "product-design-lead-80-100-sygnum-zurich",
-        "it": "product-design-lead-80-100-sygnum-zurich",
-        "de": "product-design-lead-80-100-sygnum-zurich",
-        "fr": "product-design-lead-80-100-sygnum-zurich"
+        "it": "piombo-di-progettazione-del-prodotto-80-100-sygnum-bank-zurich",
+        "de": "leitung-produktdesign-80-100-sygnum-bank-zurich",
+        "fr": "conception-du-produit-plomb-80-100-sygnum-bank-zurich"
       },
       "company": "Sygnum Bank",
       "companyKey": "sygnum",
@@ -73,7 +73,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-08T10:38:35.956Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T10:38:35.956Z"
+      "firstSeenAt": "2027-01-01T10:38:35.956Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "product-design-lead-80-100-sygnum-zurich"
+        ],
+        "de": [
+          "product-design-lead-80-100-sygnum-zurich"
+        ],
+        "fr": [
+          "product-design-lead-80-100-sygnum-zurich"
+        ]
+      }
     },
     {
       "id": "sygnum-f11752de2e9d",
