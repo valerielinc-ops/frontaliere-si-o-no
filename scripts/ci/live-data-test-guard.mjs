@@ -855,7 +855,7 @@ export const LIVE_DATA_SCAN_EXEMPTIONS = Object.freeze([
     roots: [
       'data/instagram-posted.json',
       'data/instagram-queue.json',
-  'data/instagram-story-posted.json',
+      'data/instagram-story-posted.json',
       'data/jobs/',
       'data/tiktok-posted.json',
       'data/tiktok-queue.json',
