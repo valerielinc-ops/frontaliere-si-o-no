@@ -44,10 +44,10 @@ describe('Artificialy cross-source identity quarantine', () => {
     });
   });
 
-  it('does not use an absent or country-only location to disambiguate', () => {
+  it('does not use an absent, country-only or multi-city location to disambiguate', () => {
     const existing = [linkedinJob('Lugano')];
 
-    for (const location of [undefined, 'Switzerland']) {
+    for (const location of [undefined, 'Switzerland', 'Geneva or Lausanne', 'Zurich and Basel']) {
       const discovered = [jazzHrJob(location)];
       expect(selectArtificialySourceUpserts(existing, discovered)).toEqual({
         items: [],

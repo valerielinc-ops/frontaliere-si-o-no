@@ -77,10 +77,10 @@ function municipalityKey(value = '', cantonHint = '') {
   return isKnownSwissMunicipality(text) ? canonicalKeyFromFound(text) : '';
 }
 
-// Dedicated source fields use these separators for a list of sites. Split
-// before calling findSwissCityInText(), whose contract intentionally returns
-// the first matching municipality in free text.
-const CRAWLER_LOCATION_LIST_SEPARATOR_RE = /\s*(?:\/|,|;|\||&|\r?\n)\s*/u;
+// Dedicated source fields use these separators, or a conjunction («Geneva or
+// Lausanne»), for a list of sites. Split before calling findSwissCityInText(),
+// whose contract intentionally returns the first matching municipality in free text.
+const CRAWLER_LOCATION_LIST_SEPARATOR_RE = /\s*(?:\/|,|;|\||&|\r?\n)\s*|\s+(?:or|and|oder|und|ou|et|o|e)\s+/iu;
 
 /**
  * Resolve the first concrete locality in a source field. A list-separated
