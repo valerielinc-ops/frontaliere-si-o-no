@@ -1,7 +1,7 @@
 {
   "key": "clinique-cic",
   "label": "Clinique CIC (Saxon & Clarens)",
-  "generatedAt": "2026-12-31T22:00:30.842Z",
+  "generatedAt": "2027-01-01T09:47:35.455Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 12811,
-  "avgDurationMs": 12811,
+  "durationMs": 11804,
+  "avgDurationMs": 11804,
   "durationHistory": [
-    12811
+    11804
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
       "url": "https://company.jobcloud.ch/fr/jobs/clinique-cic-suisse/d040cfb3-b169-49e6-8da9-9893161e4bc5/",
       "source": "Clinique CIC (Saxon & Clarens) Dedicated Parser (JobCloud Company Page)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-31T22:00:20.701Z",
+      "crawledAt": "2027-01-01T09:47:26.103Z",
       "addressLocality": "Clarens",
       "addressRegion": "VD",
       "streetAddress": "Clarens",
@@ -65,7 +65,7 @@
       "salaryMax": 121000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:00:20.701Z",
+      "validThrough": "2027-03-11T09:47:26.103Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -88,7 +88,7 @@
       "url": "https://company.jobcloud.ch/fr/jobs/clinique-cic-suisse/4500ff90-c69a-45c7-aab7-4211eb4c7f31/",
       "source": "Clinique CIC (Saxon & Clarens) Dedicated Parser (JobCloud Company Page)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-31T22:00:19.317Z",
+      "crawledAt": "2027-01-01T09:47:24.755Z",
       "addressLocality": "Clarens",
       "addressRegion": "VD",
       "streetAddress": "Clarens",
@@ -114,7 +114,7 @@
       "salaryMax": 121000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-27T22:00:19.317Z",
+      "validThrough": "2027-03-27T09:47:24.755Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -125,5 +125,5 @@
       }
     }
   ],
-  "codeCommit": "c0ae3b4eeb00e8f613302afb9d80430bb4c679af"
+  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
 }

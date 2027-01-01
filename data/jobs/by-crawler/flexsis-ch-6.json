@@ -1,7 +1,7 @@
 {
   "crawlerKey": "flexsis-ch-6",
-  "assembledAt": "2026-12-31T09:49:43.898Z",
-  "runId": "179870767229978461",
+  "assembledAt": "2027-01-01T09:51:56.768Z",
+  "runId": "179879407229979901",
   "jobs": [
     {
       "id": "flexsis-ch-6-287fa620694c",
@@ -34,7 +34,7 @@
       "url": "https://www.flexsis.ch/emploi/640556444-responsable-dexploitation-electrique-h-f-x-fr",
       "source": "Flexsis SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-31T09:49:34.956Z",
+      "crawledAt": "2027-01-01T09:51:47.360Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -54,6 +54,9 @@
       "applyUrl": "https://www.flexsis.ch/emploi/640556444-responsable-dexploitation-electrique-h-f-x-fr",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "responsable-d-exploitation-electrique-h-f-x-lausanne-flexsis-ch-6-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "responsable-d-exploitation-electrique-h-f-x-lausanne-flexsis-ch-6-ch"
@@ -65,9 +68,6 @@
           "responsable-d-exploitation-electrique-h-f-x-lausanne-flexsis-ch-6-ch"
         ]
       },
-      "previousSlugs": [
-        "responsable-d-exploitation-electrique-h-f-x-lausanne-flexsis-ch-6-ch"
-      ],
       "firstSeenAt": "2026-12-30T22:02:04.886Z",
       "salaryMin": 69000,
       "salaryMax": 101000,
@@ -83,7 +83,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T09:49:34.956Z",
+      "validThrough": "2027-03-23T09:51:47.360Z",
       "validThroughSource": "last-observed-window"
     }
   ]

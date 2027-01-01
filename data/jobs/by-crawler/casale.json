@@ -1,7 +1,7 @@
 {
   "crawlerKey": "casale",
-  "assembledAt": "2026-12-31T09:45:13.495Z",
-  "runId": "179870767229978461",
+  "assembledAt": "2027-01-01T09:47:26.765Z",
+  "runId": "179879407229979901",
   "jobs": [
     {
       "url": "https://recruit.casale.ch/o/process-engineer-recently-graduated",
@@ -51,10 +51,10 @@
         "location": "Lugano"
       },
       "firstSeenAt": "2026-11-11T21:15:11.220Z",
-      "crawledAt": "2026-12-31T09:45:13.277Z",
+      "crawledAt": "2027-01-01T09:47:26.542Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T09:45:13.277Z",
+      "validThrough": "2027-02-10T09:47:26.542Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 56000,
       "salaryMax": 82000,
@@ -118,19 +118,19 @@
         "canton": "TI",
         "location": "Lugano"
       },
+      "previousSlugs": [
+        "senior-estimating-engineer-casale-lugano"
+      ],
       "previousSlugsByLocale": {
         "de": [
           "senior-estimating-engineer-casale-lugano"
         ]
       },
-      "previousSlugs": [
-        "senior-estimating-engineer-casale-lugano"
-      ],
       "firstSeenAt": "2026-10-09T09:16:20.980Z",
-      "crawledAt": "2026-12-31T09:45:13.277Z",
+      "crawledAt": "2027-01-01T09:47:26.542Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-30T09:45:13.277Z",
+      "validThrough": "2027-01-31T09:47:26.542Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 97500,
       "salaryMax": 143000,
