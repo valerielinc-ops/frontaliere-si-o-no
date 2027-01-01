@@ -3294,6 +3294,10 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   }
  }
  const historicalBuildId = process.env.DEPLOY_BUILD_ID;
+ // The plan sees the active postings only: the archives are too many to hold at once and are read one slice at a
+ // time further on. There `includeOffensiveRedirectTargets` compares every archived address with the routes planned
+ // here, and a route another archived posting claims is rejected as `foreign_archived_claim` before
+ // `setProvenHistoricalJobSources`, so before any old address is written (tests/job-canton-relocation-render.test.ts).
  const historicalPlan = historicalBuildId
   ? planHistoricalJobRoutes({ activeJobs: validJobs, seedsByOwner: loadHistoricalJobRouteSeeds(rootDir) })
   : { active: [], rejected: [] };
