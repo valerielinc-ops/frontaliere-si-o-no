@@ -61,6 +61,7 @@
  */
 
 import { appendFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 
 import { SECTION_ROUTES } from '../infra/cloudflare-worker/locale-router.js';
 import {
@@ -105,14 +106,38 @@ const SECTION_API = {
   articolifrontaliere: {
     articles: 'articles.json',
     slugKey: 'blog',
+    counter: 'articles',
     topicsSitemap: 'sitemap-topics-frontaliere.xml',
   },
   articolisvizzera: {
     articles: 'swiss-articles.json',
     slugKey: 'swiss',
+    counter: 'swissArticles',
     topicsSitemap: 'sitemap-topics-svizzera.xml',
   },
 };
+
+const TOPIC_INDEX = {
+  it: { segment: 'argomenti', label: 'Articoli' },
+  en: { segment: 'topics', label: 'Articles' },
+  de: { segment: 'themen', label: 'Artikel' },
+  fr: { segment: 'sujets', label: 'Articles' },
+};
+
+export function topicIndexCountProblem(html, locale, total, recent) {
+  const label = TOPIC_INDEX[locale].label;
+  const pattern = new RegExp(
+    `<div class=(?:"s-tlbl"|'s-tlbl'|s-tlbl)>\\s*${label}\\s*</div>\\s*<div class=(?:"s-tval"|'s-tval'|s-tval)>\\s*(\\d+)\\s*</div>`,
+    'g',
+  );
+  const counters = [...html.matchAll(pattern)];
+  if (counters.length !== 1) return 'contatore degli articoli assente o ambiguo';
+  const count = Number(counters[0][1]);
+  if (Math.abs(total - count) > recent) {
+    return `indice: ${count}, API: ${total}, pubblicati nelle ultime 48 ore: ${recent}`;
+  }
+  return null;
+}
 
 function fetchHub(url, init = {}) {
   return fetch(url, {
@@ -146,6 +171,10 @@ async function main() {
     process.exit(1);
   }
 
+  const manifest = await getJson(`${API_BASE}/manifest.json`);
+  const recentBySection = new Map();
+  const now = Date.now();
+  const cutoff = now - 48 * 60 * 60 * 1000;
   const slugs = await getJson(`${API_BASE}/slugs.json`);
   /** section -> newest published article id, by date desc. */
   const newestBySection = new Map();
@@ -158,6 +187,15 @@ async function main() {
       process.exit(1);
     }
     const articles = await getJson(`${API_BASE}/${api.articles}`);
+    if (!Array.isArray(articles) || articles.length !== manifest.counts?.[api.counter]) {
+      throw new Error(`${api.articles}: il conteggio non corrisponde al manifest`);
+    }
+    const recent = articles.filter((article) => {
+      const published = Date.parse(article.date);
+      if (!Number.isFinite(published)) throw new Error(`${api.articles}: data articolo illeggibile`);
+      return published >= cutoff && published <= now;
+    }).length;
+    recentBySection.set(section, { total: articles.length, recent });
     const newest = [...articles].sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
     if (!newest) {
       console.error(`::error::${api.articles} is empty`);
@@ -195,6 +233,16 @@ async function main() {
   for (const route of routes) {
     const url = `${SITE_ORIGIN}${route.prefix}/`;
     const label = `${route.section}/${route.locale}`;
+    const topicUrl = `${url}${TOPIC_INDEX[route.locale].segment}/`;
+    try {
+      const { total, recent } = recentBySection.get(route.section);
+      const problem = topicIndexCountProblem(await getText(topicUrl), route.locale, total, recent);
+      if (problem) throw new Error(problem);
+      lines.push(`ok   ${label} ${topicUrl} — conteggio entro il margine di 48 ore`);
+    } catch (err) {
+      lines.push(`FAIL ${label} ${topicUrl} — ${err.message}`);
+      failed++;
+    }
     let html;
     try {
       const res = await fetchHub(url, { headers: { 'User-Agent': 'check-article-hub-landings' } });
@@ -308,16 +356,18 @@ async function main() {
     );
   }
 
-  // Two pages per route since #5270: the landing and its /tutti/ archive.
-  const probed = routes.length * 2;
+  // Landing, archivio e indice degli argomenti per ogni lingua.
+  const probed = routes.length * 3;
   if (failed > 0) {
     console.error(`::error::${failed} of ${probed} article-hub pages are degraded`);
     process.exit(1);
   }
-  console.log(`[hub-landings] all ${probed} pages healthy (${routes.length} landings + archives)`);
+  console.log(`[hub-landings] all ${probed} pages healthy (${routes.length} percorsi per tipo)`);
 }
 
-main().catch((err) => {
-  console.error(`::error::${err.stack ?? err.message}`);
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch((err) => {
+    console.error(`::error::${err.stack ?? err.message}`);
+    process.exitCode = 1;
+  });
+}

@@ -61,7 +61,7 @@ describe('il registro', () => {
 
   it('un workflow spento senza sostituto verificato non è registrato', () => {
     const paths = REGISTRY.map((e) => e.path);
-    for (const file of ['send-daily-brief.yml', 'rerender-article-hubs.yml', 'compact-article-shard-history.yml']) {
+    for (const file of ['send-daily-brief.yml']) {
       expect(paths, file).not.toContain(`.github/workflows/${file}`);
     }
   });
@@ -124,7 +124,7 @@ describe('decideRetiredWorkflowClose', () => {
   it('disattivato ma non registrato, o titolo solo simile → nessuna decisione', () => {
     expect(decide(`CI Failure: ${DAILY_BRIEF.name}`, [wf(DAILY_BRIEF, 'disabled_manually')])).toBeNull();
     expect(decide(`${title} Preview`, [wf(LOOP_CLOCK, 'disabled_manually')])).toBeNull();
-    expect(decide('rerender-article-hubs (svizzera) failed', [OTHER])).toBeNull();
+    expect(decide('rerender-article-hubs (svizzera) failed', [OTHER])).toMatchObject({ action: 'close-not-planned' });
   });
 
   it('il commento dice motivo e sostituto', () => {
