@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import YAML from 'yaml';
 import {
- classifyTransfer, isValidRun, maxSessionCls, median, medianInp, medianReadingShift, parseRuns, pickInteractionEntry,
+ classifyTransfer, expectedScrollTop, isValidRun, maxSessionCls, median, medianInp, medianReadingShift, parseRuns, pickInteractionEntry,
  readingShift, scenariosWithoutMeasurement, scrollBreaches, summarizeInteraction, tapShownByItsEffect, transferKb,
  worstBlock,
 } from '../scripts/perf/lib/inp-probe-summary.mjs';
@@ -126,6 +126,26 @@ describe('scroll probe summary', () => {
  expect(readingShift([{ expected: 50, top: 51.4 }, { expected: 50, top: -190.2 }, { expected: 600, top: 600 }])).toBe(240);
  expect(readingShift([{ expected: 50, top: 50 }])).toBe(0);
  expect(readingShift([{ expected: 50, top: null }, { expected: 50, top: 50 }])).toBeNull();
+ });
+
+ it('usa lo scroll reale quando il link conserva la coordinata nel documento', () => {
+ const before = { beforeTop: 600, scrollYBefore: 100, distance: 550 };
+ expect(expectedScrollTop({ ...before, scrollYAfter: 647, top: 53 })).toBe(53);
+ });
+
+ it('misura lo spostamento residuo quando il contenuto sopra il link cresce', () => {
+ const before = { beforeTop: 600, scrollYBefore: 100, distance: 550 };
+ for (const [scrollYAfter, top, shift] of [[650, 150, 100], [710, 90, 40], [750, 50, 0]]) {
+ const expected = expectedScrollTop({ ...before, scrollYAfter, top });
+ expect(readingShift([{ expected, top }])).toBe(shift);
+ }
+ expect(expectedScrollTop({ ...before, distance: 0, scrollYAfter: 200, top: 600 })).toBe(600);
+ });
+
+ it('esclude dalla misura un gesto fallito anche con CLS zero', () => {
+ const blocked = { scenario: 'blocked', kind: 'scroll', ok: true, scroll: { cls: 0, failedGesture: { step: 1 } } };
+ expect(isValidRun(blocked)).toBe(false);
+ expect(scenariosWithoutMeasurement([blocked], ['blocked'])).toEqual(['blocked']);
  });
 
  it('reports the reading position lost as soon as one run lost it', () => {

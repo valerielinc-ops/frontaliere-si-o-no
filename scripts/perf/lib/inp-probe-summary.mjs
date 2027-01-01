@@ -79,7 +79,7 @@ export function medianInp(values) {
 /** A run counts only when it produced its own number: the INP of a tap, the CLS of a scroll. */
 export function isValidRun(result) {
  if (!result?.ok) return false;
- if (result.kind === 'scroll') return Number.isFinite(result.scroll?.cls);
+ if (result.kind === 'scroll') return !result.scroll?.failedGesture && Number.isFinite(result.scroll?.cls);
  return result.tap?.inp === UNDER_THRESHOLD || Number.isFinite(result.tap?.inp);
 }
 
@@ -136,6 +136,14 @@ export function classifyTransfer(url) {
 export function transferKb(transfers, kind, since = 0) {
  const bytes = transfers.filter((t) => t.at >= since && classifyTransfer(t.url) === kind).reduce((sum, t) => sum + t.bytes, 0);
  return Math.round(bytes / 1024);
+}
+
+export function expectedScrollTop({ beforeTop, top, scrollYBefore, scrollYAfter, distance }) {
+ const delta = scrollYAfter - scrollYBefore;
+ // Se cambia la coordinata nel documento, il delta può includere lo scroll anchoring.
+ // Il riferimento resta il gesto richiesto, così emerge lo spostamento rimasto a schermo.
+ const sameDocumentPosition = top !== null && Math.abs(top - beforeTop + delta) < 1;
+ return beforeTop - (distance > 0 && sameDocumentPosition ? delta : distance);
 }
 
 /**
