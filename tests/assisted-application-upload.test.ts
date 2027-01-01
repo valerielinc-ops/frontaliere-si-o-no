@@ -97,9 +97,18 @@ describe('assisted application post-payment upload', () => {
   it('takes a second CV only while the automation waits for one', () => {
     const block = directRules(matchBlock(firestoreRules, 'match /assisted_applications/{orderId}'));
     expect(block.match(/resource\.data\.cvStorageKey == null \|\| resource\.data\.get\('automationNeedsCv', false\) == true/g)).toHaveLength(2);
-    // The flag is the server's: the candidate may not write it.
-    expect(block).not.toContain("'automationNeedsCv',\n");
-    expect(/hasOnly\(\[([\s\S]*?)\]\)/.exec(block)![1]).not.toContain('automationNeedsCv');
+    // The flag is the server's: the candidate cannot give themselves a second CV by writing it. One way to write, and
+    // the fields it may change are these alone.
+    expect(block.match(/allow [^;:]*/g)!.map((rule) => rule.trim())).toEqual(['allow get', 'allow list', 'allow create', 'allow update', 'allow delete']);
+    for (const closed of ['list', 'create', 'delete']) expect(block).toMatch(new RegExp(`allow ${closed}: if false;`));
+    const changed = /request\.resource\.data\.diff\(resource\.data\)\.affectedKeys\(\)\.hasOnly\(\[([^\]]*)\]\)/.exec(block)![1];
+    expect(changed.match(/'(\w+)'/g)!.map((field) => field.slice(1, -1)).sort()).toEqual([
+      'applicantEmail', 'applicantName', 'applicantPhone', 'candidateFacts', 'candidateLinks', 'consentVersion', 'consentedAt', 'coverLetterStorageKey',
+      'cvFileName', 'cvStorageKey', 'cvUploadedAt', 'submissionStatus', 'submittedAt', 'updatedAt',
+    ]);
+    // Rules add up: no other one reaches an order (the one wildcard of the file stops at a collection of its own).
+    expect(firestoreRules.match(/match \/assisted_applications\/\{\w+\} \{/g)).toHaveLength(1);
+    expect(firestoreRules.match(/match \/\S*=\*\*\}\S*/g)).toEqual(['match /{path=**}/alerts/{alertId}']);
   });
 
   // Review of #10633: an order consented under v1 must not be asked again (the rules forbid rewriting the version).
