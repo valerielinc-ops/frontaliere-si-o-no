@@ -9,8 +9,19 @@ vi.mock('../functions/src/remoteConfigSecrets.js', () => ({
   bridgeEmailCascadeCredentialsToEnv: vi.fn(async () => {}),
 }));
 
+// The real conversion, with a switch for «does not fit what a portal takes».
+const conversion = vi.hoisted(() => ({ fitsPortals: true, limits: [] as Array<number | undefined> }));
+vi.mock('../functions/src/lib/imageCvToPdf.js', async (importOriginal) => {
+  const actual: any = await importOriginal();
+  return { ...actual, convertCvImagesToPdf: async (images: unknown, options?: { maxOutputBytes?: number }) => {
+    conversion.limits.push(options?.maxOutputBytes);
+    return conversion.fitsPortals || options?.maxOutputBytes ? actual.convertCvImagesToPdf(images, options) : null;
+  } };
+});
+
 const { candidateNotesFrom, handleAssistedApplicationEmailCv, MAX_RAW_MESSAGE_BYTES }: any = await import('../functions/src/assistedApplicationEmailCv.js');
 const { chooseCv, kindsNamed, matchFiles, readEmailFiles }: any = await import('../functions/src/assistedApplicationEmailAttachments.js');
+const { MAX_UPLOAD_BYTES }: any = await import('../functions/src/lib/uploadedFileType.js');
 const { parseMimeMessage }: any = await import('../functions/src/lib/mimeMessage.js');
 const { runAutomationEffect }: any = await import('../functions/src/assistedApplicationAutomationEffects.js');
 const { maybeStartAutomation }: any = await import('../functions/src/assistedApplicationAutomation.js');
@@ -409,22 +420,22 @@ describe('the CV', () => {
     expect(await order.receive(mail({ parts: [{ name: 'CV.pdf', content: large }] }))).toMatchObject({ cv: 'stored' });
     expect(order.files.get(order.order().cvStorageKey)!.content.length).toBe(large.length);
 
-    // Twelve pages of grain do not fit the 5 MB a portal likes: one PDF all the same, none left out.
+    // Pages that do not fit the 5 MB a portal likes (said here, as fabricating them takes half a minute): one PDF
+    // all the same, up to the size of any other upload, none left out.
     const pages = setup({ flow: null, order: { cvStorageKey: undefined, submissionStatus: 'awaiting_upload' } });
     const sharp = (await import('sharp')).default;
-    const parts = await Promise.all(Array.from({ length: 12 }, async (_, index) => {
-      const raw = Buffer.alloc(900 * 1200);
-      let seed = index + 1;
-      for (let at = 0; at < raw.length; at += 1) { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; raw[at] = seed >>> 24; }
-      return { name: `IMG_${index}.jpg`, type: 'image/jpeg', content: await sharp(raw, { raw: { width: 900, height: 1200, channels: 1 } }).jpeg({ quality: 60 }).toBuffer() };
-    }));
-    expect(await pages.receive(mail({ parts }))).toMatchObject({ cv: 'stored' });
+    const parts = await Promise.all([0, 1, 2].map(async (index) => ({
+      name: `IMG_${index}.jpg`, type: 'image/jpeg', content: await sharp(photo).modulate({ brightness: 1 + index / 10 }).jpeg({ quality: 80 }).toBuffer(),
+    })));
+    conversion.limits = [];
+    conversion.fitsPortals = false;
+    try { expect(await pages.receive(mail({ parts }))).toMatchObject({ cv: 'stored' }); } finally { conversion.fitsPortals = true; }
+    expect(conversion.limits).toEqual([undefined, MAX_UPLOAD_BYTES]);
     const stored = pages.files.get(pages.order().cvStorageKey)!.content;
-    expect(stored.length).toBeGreaterThan(5 * 1024 * 1024);
     const { PDFDocument } = await import('pdf-lib');
-    expect((await PDFDocument.load(stored)).getPageCount()).toBe(12);
+    expect((await PDFDocument.load(stored)).getPageCount()).toBe(3);
     expect(pages.record().files.every(({ usedAs }: any) => usedAs === 'cv')).toBe(true);
-  }, 60_000);
+  });
 
   it('a format nobody can read is still the candidate\'s CV when it is the only file', async () => {
     const order = setup({ flow: null, order: { cvStorageKey: undefined, submissionStatus: 'awaiting_upload' } });
@@ -558,7 +569,7 @@ describe('what cannot be kept', () => {
     expect(order.flow().heldBy).toEqual(['document:diploma']);
     expect(order.sent).toHaveLength(1);
     expect(chooseCv([{ name: 'CV.pdf', type: 'pdf', sure: true, size: content.length, kinds: kindsNamed('CV.pdf') }])).toBeNull();
-  }, 60_000);
+  });
 
   it('a message too large leaves its trace, and the candidate is asked for the files on the page', async () => {
     const order = setup();
