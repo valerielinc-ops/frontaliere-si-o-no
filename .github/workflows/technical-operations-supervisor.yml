@@ -134,6 +134,18 @@ jobs:
             exit "$STATUS"
           fi
 
+      - name: Chiudi la issue dell’audit pulito
+        if: steps.audit.outputs.resolved_issue_title != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+          ISSUE_TITLE: ${{ steps.audit.outputs.resolved_issue_title }}
+        run: |
+          node scripts/lib/github-issue-creator.mjs --resolve \
+            --title "$ISSUE_TITLE" --exact-title \
+            --workflow "${{ github.workflow }}" \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
       - name: Record canonical L11 evidence
         if: always()
         env:
