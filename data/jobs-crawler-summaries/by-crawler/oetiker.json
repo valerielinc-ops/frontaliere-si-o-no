@@ -1,7 +1,7 @@
 {
   "key": "oetiker",
   "label": "Oetiker",
-  "generatedAt": "2026-12-31T22:41:50.160Z",
+  "generatedAt": "2027-01-01T10:48:05.498Z",
   "total": 3,
   "discovered": null,
   "parsed": 3,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 11588,
-  "avgDurationMs": 11588,
+  "durationMs": 15000,
+  "avgDurationMs": 15000,
   "durationHistory": [
-    11588
+    15000
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://jobs.smartrecruiters.com/Oetiker/744000167096019-hr-business-partner-60-all-?oga=true",
       "source": "Oetiker Dedicated Parser (SmartRecruiters)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:41:38.510Z",
+      "crawledAt": "2027-01-01T10:47:50.395Z",
       "addressLocality": "Horgen",
       "addressRegion": "ZH",
       "streetAddress": "Spätzstrasse 11",
@@ -62,7 +62,7 @@
       "salaryMax": 68100,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:41:38.510Z",
+      "validThrough": "2027-03-15T10:47:50.395Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -84,7 +84,7 @@
       "url": "https://jobs.smartrecruiters.com/Oetiker/744000164545137-projektleiter-produktentwicklung-produktpflege-100-all-?oga=true",
       "source": "Oetiker Dedicated Parser (SmartRecruiters)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:41:38.509Z",
+      "crawledAt": "2027-01-01T10:47:50.394Z",
       "addressLocality": "Horgen",
       "addressRegion": "ZH",
       "streetAddress": "Spätzstrasse 11",
@@ -108,7 +108,7 @@
       "salaryMax": 116000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T22:41:38.509Z",
+      "validThrough": "2027-03-02T10:47:50.394Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -130,7 +130,7 @@
       "url": "https://jobs.smartrecruiters.com/Oetiker/744000152841739-head-quality-hse-all-?oga=true",
       "source": "Oetiker Dedicated Parser (SmartRecruiters)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:41:38.506Z",
+      "crawledAt": "2027-01-01T10:47:50.390Z",
       "addressLocality": "Horgen",
       "addressRegion": "ZH",
       "streetAddress": "Spätzstrasse 11",
@@ -154,7 +154,7 @@
       "salaryMax": 178000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-30T22:41:38.506Z",
+      "validThrough": "2027-01-31T10:47:50.390Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -165,5 +165,5 @@
       }
     }
   ],
-  "codeCommit": "c0ae3b4eeb00e8f613302afb9d80430bb4c679af"
+  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
 }

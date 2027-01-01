@@ -1,7 +1,7 @@
 {
   "key": "weisse-arena",
   "label": "Weisse Arena Gruppe",
-  "generatedAt": "2026-12-31T22:41:57.492Z",
+  "generatedAt": "2027-01-01T10:48:28.269Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -14,19 +14,20 @@
   "resurrectedWindowDays": 7,
   "snapshotCoverage": "partial",
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 4926,
-  "avgDurationMs": 4926,
+  "durationMs": 19536,
+  "avgDurationMs": 19536,
   "durationHistory": [
-    4926
+    19536
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "weisse-arena-7b0ef7bede29",
-      "slug": "collaboratore-trice-wellness-weisse-arena-gruppe-laax",
+      "slug": "addetto-a-al-wellness-weisse-arena-gruppe-laax",
       "company": "Weisse Arena Gruppe",
       "companyKey": "weisse-arena",
       "companyDomain": "weissearena.com",
@@ -36,7 +37,7 @@
       "url": "https://www.weissearena.com/jobs/details.html?jobId=4870&jobTitle=Mitarbeiter%3Ain+Wellness",
       "source": "Weisse Arena Gruppe Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:41:53.386Z",
+      "crawledAt": "2027-01-01T10:48:09.392Z",
       "addressLocality": "Laax",
       "postalCode": "7031",
       "addressCountry": "CH",
@@ -56,27 +57,25 @@
       "jobNumber": "WAG02553",
       "pensum": "20 - 40%",
       "contractLabel": "Saisonanstellung",
-      "needsRetranslation": true,
+      "firstSeenAt": "2026-09-19T22:51:52.361Z",
       "salaryMin": 63500,
       "salaryMax": 79000,
       "salarySource": "estimated",
       "addressRegion": "GR",
       "streetAddress": "Laax",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T22:41:53.386Z",
+      "validThrough": "2027-01-31T10:48:09.392Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-19T22:51:52.361Z",
-      "_qualityScore": 87,
+      "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 18,
-        "translation": 21,
+        "translation": 25,
         "completeness": 23
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "c0ae3b4eeb00e8f613302afb9d80430bb4c679af"
+  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
 }
