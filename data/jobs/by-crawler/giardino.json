@@ -1,7 +1,7 @@
 {
   "crawlerKey": "giardino",
-  "assembledAt": "2026-12-31T22:02:33.267Z",
-  "runId": "179875087229979181",
+  "assembledAt": "2027-01-01T22:13:42.736Z",
+  "runId": "179883726829980621",
   "jobs": [
     {
       "id": "giardino-1dfc14db67b0",
@@ -34,7 +34,7 @@
       "url": "https://giardinohotels.ch/talents/job-florist-in-jahresanstellung.html",
       "source": "Giardino Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:02:22.218Z",
+      "crawledAt": "2027-01-01T22:13:32.972Z",
       "addressLocality": "Champfèr",
       "postalCode": "7512",
       "addressRegion": "GR",
@@ -71,6 +71,9 @@
           "Gepflegtes Erscheinungsbild und sicheres Auftreten"
         ]
       },
+      "previousSlugs": [
+        "florist-in-jahresanstellung-giardino-group-champfer"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "florist-in-jahresanstellung-giardino-group-champfer"
@@ -82,9 +85,6 @@
           "florist-in-jahresanstellung-giardino-group-champfer"
         ]
       },
-      "previousSlugs": [
-        "florist-in-jahresanstellung-giardino-group-champfer"
-      ],
       "firstSeenAt": "2026-12-31T10:26:02.976Z",
       "salaryMin": 63500,
       "salaryMax": 79000,
@@ -101,7 +101,7 @@
       },
       "streetAddress": "Champfèr",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-31T22:02:22.218Z",
+      "validThrough": "2027-03-31T22:13:32.972Z",
       "validThroughSource": "last-observed-window"
     }
   ]

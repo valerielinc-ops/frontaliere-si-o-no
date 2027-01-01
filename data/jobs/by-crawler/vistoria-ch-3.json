@@ -1,7 +1,7 @@
 {
   "crawlerKey": "vistoria-ch-3",
-  "assembledAt": "2026-12-31T22:05:30.354Z",
-  "runId": "179875087229979181",
+  "assembledAt": "2027-01-01T22:16:16.984Z",
+  "runId": "179883726829980621",
   "jobs": [
     {
       "id": "vistoria-ch-3-bdef213fd3c5",
@@ -34,7 +34,7 @@
       "url": "https://vistoria.ch/stellen/vg-153-heizungs-und-sanitaerinstallateure-gesucht-region-limmatthal-und-zuerc-20261225.html",
       "source": "Vistoria Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:05:20.781Z",
+      "crawledAt": "2027-01-01T22:16:05.684Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -94,7 +94,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T22:05:20.781Z",
+      "validThrough": "2027-03-25T22:16:05.684Z",
       "validThroughSource": "last-observed-window"
     }
   ]
