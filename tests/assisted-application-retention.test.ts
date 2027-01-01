@@ -14,7 +14,7 @@ const chargeMock = vi.fn(async () => ({}));
 
 const deleteFileMock = vi.fn(async () => {});
 // The whole folder of an order.
-const deleteFolderMock = vi.fn(async () => {});
+const deleteFolderMock = vi.fn(async (_options: { prefix: string }) => {});
 // The ids of the private documents the purge deletes next to an order (`{order}/{collection}/{id}`).
 const deletedSubdocs: string[] = [];
 
