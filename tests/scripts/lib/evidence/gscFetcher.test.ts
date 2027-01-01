@@ -265,6 +265,24 @@ describe('fetchGscPageImpressions', () => {
     expect(fetchImpl).toHaveBeenCalledTimes(1);
   });
 
+  it('sums the variants of a page before applying the floor', async () => {
+    const at = (url: string, impressions: number) => ({ keys: [url], clicks: 0, impressions });
+    const result = await fetchGscPageImpressions({
+      startDate: '2026-07-01',
+      endDate: '2026-07-01',
+      minImpressions: 10,
+      fetchImpl: vi.fn(async () => jsonRes({ rows: [
+        at('https://frontaliereticino.ch/p/?a=1', 900),
+        at('https://frontaliereticino.ch/p/?a=2', 7),
+        at('https://frontaliereticino.ch/q/?a=1', 6),
+        at('https://frontaliereticino.ch/q/?a=2', 6),
+        at('https://frontaliereticino.ch/r/', 9),
+      ] })),
+      getTokenImpl: async () => 'fake-token',
+    });
+    expect(result.pages).toEqual({ '/p/': 907, '/q/': 12 });
+  });
+
   it('defaults minImpressions to 1 (matches fetchGscQueries Pass 3 threshold)', async () => {
     const fetchImpl = vi.fn(async () =>
       jsonRes({ rows: [{ keys: ['/foo/'], impressions: 1 }] }),

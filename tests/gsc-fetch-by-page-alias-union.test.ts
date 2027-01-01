@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { fetchGscByPage } from '../scripts/lib/perf-sources/gsc.mjs';
+import { fetchGscByPage, mergeGscPageRows } from '../scripts/lib/perf-sources/gsc.mjs';
 
 // Regression guard for issue #5964: the Search Console API ANDs multiple
 // `contains` filters on the same dimension no matter how they're grouped in
@@ -77,5 +77,36 @@ describe('fetchGscByPage — locale-alias union (issue #5964)', () => {
 
     expect(rows).toBe(1);
     expect(perPath.get('/articoli-frontaliere/un-post/')).toBeTruthy();
+  });
+});
+
+describe('mergeGscPageRows — the variants of one page', () => {
+  const at = (url: string, impressions: number, clicks: number, position: number) => ({ url, impressions, clicks, position, ctr: clicks / impressions });
+  const page = 'https://frontaliereticino.ch/guida-frontaliere/tassa-salute-frontalieri/';
+
+  it('keeps the page row and adds the clicks of its section links, in any order', () => {
+    const rows = [at(page, 716, 20, 4.9), at(`${page}#guide-dossier-section-2`, 12, 1, 10.3), at(`${page}#guide-dossier-section-3`, 10, 0, 10.1)];
+    for (const order of [rows, [...rows].reverse()]) {
+      const merged = mergeGscPageRows(order);
+      expect(merged.size).toBe(1);
+      expect(merged.get('/guida-frontaliere/tassa-salute-frontalieri/')).toEqual({
+        clicks: 21, impressions: 716, position: 4.9, ctr: 21 / 716,
+      });
+    }
+  });
+
+  it('uses the most shown section when the page itself has no row', () => {
+    const merged = mergeGscPageRows([at(`${page}#a`, 12, 1, 8), at(`${page}#b`, 30, 2, 6)]);
+    expect([...merged.values()]).toEqual([{ clicks: 3, impressions: 30, position: 6, ctr: 0.1 }]);
+  });
+
+  it('adds up results of their own: another scheme, host or query string', () => {
+    const merged = mergeGscPageRows([at(page, 100, 10, 4), at(page.replace('https:', 'http:'), 50, 1, 7), at(`${page}?fromSlug=x`, 50, 1, 9)]);
+    expect([...merged.values()]).toEqual([{ clicks: 12, impressions: 200, position: 6, ctr: 0.06 }]);
+  });
+
+  it('counts a URL returned by two requests once and leaves single rows as they are', () => {
+    const merged = mergeGscPageRows([at(page, 100, 10, 4), at(page, 100, 10, 4), { url: 'not a url' }]);
+    expect([...merged.values()]).toEqual([{ clicks: 10, impressions: 100, position: 4, ctr: 0.1 }]);
   });
 });

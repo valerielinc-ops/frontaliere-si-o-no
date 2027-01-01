@@ -17,6 +17,7 @@ import {
   ORPHAN_MIN_POS,
   SITE_DOMAIN,
 } from './constants.mjs';
+import { mergeGscPageRows } from '../perf-sources/gsc.mjs';
 
 const SCOPES = ['https://www.googleapis.com/auth/webmasters.readonly'];
 const MAX_PAGES = 10;
@@ -74,6 +75,12 @@ function pathFromGscPage(value) {
   } catch {
     return '';
   }
+}
+
+/** A `page` row of Search Console as `mergeGscPageRows` reads it. */
+function gscPageRow(row) {
+  const page = row.keys?.[0] || '';
+  return { url: page.startsWith('/') ? `https://${SITE_DOMAIN}${page}` : page, clicks: row.clicks, impressions: row.impressions };
 }
 
 /**
@@ -196,6 +203,7 @@ export async function fetchGscQueries({
   // pages are invisible to the "has-traffic" gate and risk being thinned
   // despite confirmed Google interest. Threshold at 1 impression so any
   // page Google has shown is protected.
+  const pageRows = [];
   try {
     let startRow = 0;
     while (true) {
@@ -211,24 +219,22 @@ export async function fetchGscQueries({
         fetchImpl,
       );
       const rows = data.rows || [];
-      for (const r of rows) {
-        const path = pathFromGscPage(r.keys?.[0] || '');
-        if (!path) continue;
-        const imp = r.impressions || 0;
-        if (imp < 1) continue;
-        // Store impressions as a compact number (key presence is what the
-        // filter checks; the count aids diagnostics/tuning).
-        pages[path] = imp;
-        // Kept apart because that filter reads `pages` values as numbers. Ranks
-        // the links of the canton job hubs (build-plugins/shared/hubDemandLinks.ts).
-        if (r.clicks >= 1) pageClicks[path] = r.clicks;
-      }
+      pageRows.push(...rows.map(gscPageRow));
       if (rows.length < rowLimit) break;
       startRow += rowLimit;
       if (startRow >= rowLimit * MAX_PAGES) throw new Error(`pagination incomplete: reached ${startRow} row safety cap`);
     }
   } catch (err) {
     errors.push(`pass3 (page): ${err && err.message ? err.message : String(err)}`);
+  }
+  for (const [path, row] of mergeGscPageRows(pageRows)) {
+    if (row.impressions < 1) continue;
+    // Store impressions as a compact number (key presence is what the
+    // filter checks; the count aids diagnostics/tuning).
+    pages[path] = row.impressions;
+    // Kept apart because that filter reads `pages` values as numbers. Ranks
+    // the links of the canton job hubs (build-plugins/shared/hubDemandLinks.ts).
+    if (row.clicks >= 1) pageClicks[path] = row.clicks;
   }
 
   const queries = {};
@@ -306,7 +312,10 @@ export async function fetchGscPageImpressions({
     return { pages: {}, error: reason };
   }
 
-  const pages = {};
+  const pageRows = [];
+  const collected = () => Object.fromEntries([...mergeGscPageRows(pageRows)]
+    .filter(([, row]) => row.impressions >= minImpressions)
+    .map(([path, row]) => [path, row.impressions]));
   try {
     let startRow = 0;
     while (true) {
@@ -322,20 +331,14 @@ export async function fetchGscPageImpressions({
         fetchImpl,
       );
       const rows = data.rows || [];
-      for (const r of rows) {
-        const path = pathFromGscPage(r.keys?.[0] || '');
-        if (!path) continue;
-        const imp = r.impressions || 0;
-        if (imp < minImpressions) continue;
-        pages[path] = imp;
-      }
+      pageRows.push(...rows.map(gscPageRow));
       if (rows.length < rowLimit) break;
       startRow += rowLimit;
       // Same bounded sweep and incomplete-coverage contract as fetchGscQueries.
       if (startRow >= rowLimit * MAX_PAGES) throw new Error(`pagination incomplete: reached ${startRow} row safety cap`);
     }
   } catch (err) {
-    return { pages, error: `page: ${err && err.message ? err.message : String(err)}` };
+    return { pages: collected(), error: `page: ${err && err.message ? err.message : String(err)}` };
   }
-  return { pages };
+  return { pages: collected() };
 }
