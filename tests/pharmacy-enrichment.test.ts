@@ -18,6 +18,24 @@ const sanGiorgioHtml = readFileSync(new URL('./fixtures/pharmacy-enrichment/vost
 const bregnanoPdfText = readFileSync(new URL('./fixtures/pharmacy-enrichment/ats-insubria-bregnano-2026.txt', import.meta.url), 'utf8');
 const checkedAt = '2026-10-05T12:00:00.000Z';
 
+// These PDF and SEO cases describe the legal identity in dated source fixtures.
+// Keep their input stable when the live Ministry catalogue renames a pharmacy.
+const casciagoHistoricLegalEntity: Pharmacy = {
+  id: 'it-msal-3907',
+  name: 'FARMACIA INTERNAZIONALE DI CASCIAGO DEL DOTT. MASSIMO DE BERNARDI & C. S.A.S.',
+  slug: 'farmacia-internazionale-di-casciago',
+  address: 'Via Giacomo Matteotti, 43',
+  postalCode: '21020',
+  city: 'Casciago',
+  country: 'IT',
+  province: 'VA',
+  region: 'Lombardia',
+  ministryId: '3907',
+  sourceUrl: 'https://www.dati.salute.gov.it/it/dataset/farmacie/',
+  sourceType: 'official',
+  lastVerifiedAt: checkedAt,
+};
+
 function requirePharmacyForTitle(id: string): Pharmacy {
   const record = pharmacyById(id);
   if (record === undefined) throw new Error(`Missing pharmacy title fixture ${id}`);
@@ -214,19 +232,19 @@ describe('pharmacy enrichment', () => {
       fields: ['phone'],
       status: 'active',
     } as const;
-    expect(extractPdfFacts(atsPdfText, pharmacy, source)).toMatchObject({
+    expect(extractPdfFacts(atsPdfText, casciagoHistoricLegalEntity, source)).toMatchObject({
       matched: true,
       facts: { phone: '0332227362' },
       sourceUpdatedAt: '2025-07-01T00:00:00.000Z',
     });
 
-    const result = await enrichPharmacyRecords([pharmacy], localConfig({ sources: [source] }), {
+    const result = await enrichPharmacyRecords([casciagoHistoricLegalEntity], localConfig({ sources: [source] }), {
       checkedAt,
       fetchPdfText: async () => atsPdfText,
     });
     expect(result.warnings).toEqual([]);
-    expect(result.records[pharmacy.id]).toMatchObject({ phone: '0332227362' });
-    expect(result.records[pharmacy.id].externalSources).toEqual([expect.objectContaining({
+    expect(result.records[casciagoHistoricLegalEntity.id]).toMatchObject({ phone: '0332227362' });
+    expect(result.records[casciagoHistoricLegalEntity.id].externalSources).toEqual([expect.objectContaining({
       label: 'ATS Insubria',
       sourceType: 'official',
       fields: ['phone'],
@@ -897,18 +915,18 @@ describe('pharmacy enrichment', () => {
       fields: ['vatNumber'],
       status: 'active',
     } as const;
-    expect(extractPdfFacts(pnrrPdfText, pharmacy, source)).toMatchObject({
+    expect(extractPdfFacts(pnrrPdfText, casciagoHistoricLegalEntity, source)).toMatchObject({
       matched: true,
       facts: { vatNumber: '04109170128' },
     });
 
-    const result = await enrichPharmacyRecords([pharmacy], localConfig({ sources: [source] }), {
+    const result = await enrichPharmacyRecords([casciagoHistoricLegalEntity], localConfig({ sources: [source] }), {
       checkedAt,
       fetchPdfText: async () => pnrrPdfText,
     });
     expect(result.warnings).toEqual([]);
-    expect(result.records[pharmacy.id]).toMatchObject({ vatNumber: '04109170128' });
-    expect(result.records[pharmacy.id].fieldSources?.vatNumber).toMatchObject({ sourceType: 'official' });
+    expect(result.records[casciagoHistoricLegalEntity.id]).toMatchObject({ vatNumber: '04109170128' });
+    expect(result.records[casciagoHistoricLegalEntity.id].fieldSources?.vatNumber).toMatchObject({ sourceType: 'official' });
   });
 
   it('does not copy one PDF row VAT number to a different matched pharmacy row', () => {
@@ -1387,8 +1405,8 @@ describe('pharmacy enrichment', () => {
   });
 
   it('keeps the legal entity in the body while making the SEO title extractable', () => {
-    expect(pharmacyNameForSeo(pharmacy.name)).toBe('FARMACIA INTERNAZIONALE DI CASCIAGO');
-    const title = buildPharmacyTitle(pharmacy, [pharmacy]);
+    expect(pharmacyNameForSeo(casciagoHistoricLegalEntity.name)).toBe('FARMACIA INTERNAZIONALE DI CASCIAGO');
+    const title = buildPharmacyTitle(casciagoHistoricLegalEntity, [casciagoHistoricLegalEntity]);
     expect(title).toBe('FARMACIA INTERNAZIONALE DI CASCIAGO — Casciago');
     expect(title).not.toContain('…');
   });
