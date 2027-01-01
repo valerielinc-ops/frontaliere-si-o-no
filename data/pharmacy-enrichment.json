@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T16:36:04.286Z",
+  "generatedAt": "2027-01-01T22:33:59.737Z",
   "records": {
     "it-msal-3907": {
-      "checkedAt": "2027-01-01T16:36:04.286Z",
+      "checkedAt": "2027-01-01T22:33:59.737Z",
       "phone": "+390332227362",
       "openingHours": [
         {
@@ -46,22 +46,28 @@
         "phone": {
           "url": "https://comune.casciago.va.it/vivere-il-comune/luoghi/farmacia-internazionale-di-casciago/",
           "sourceType": "official",
-          "checkedAt": "2027-01-01T16:36:04.286Z"
+          "checkedAt": "2027-01-01T22:33:59.737Z"
         },
         "openingHours": {
           "url": "https://comune.casciago.va.it/vivere-il-comune/luoghi/farmacia-internazionale-di-casciago/",
           "sourceType": "official",
-          "checkedAt": "2027-01-01T16:36:04.286Z"
+          "checkedAt": "2027-01-01T22:33:59.737Z"
         },
         "services": {
           "url": "https://comune.casciago.va.it/vivere-il-comune/luoghi/farmacia-internazionale-di-casciago/",
           "sourceType": "official",
-          "checkedAt": "2027-01-01T16:36:04.286Z"
+          "checkedAt": "2027-01-01T22:33:59.737Z"
         },
         "contactEmail": {
           "url": "https://comune.casciago.va.it/vivere-il-comune/luoghi/farmacia-internazionale-di-casciago/",
           "sourceType": "official",
-          "checkedAt": "2027-01-01T16:36:04.286Z"
+          "checkedAt": "2027-01-01T22:33:59.737Z"
+        },
+        "vatNumber": {
+          "url": "https://atoka.io/public/it/azienda/farmacia-internazionale-di-casciago-del-dott-massimo-de-bernardi-c-sas/7601ad2f09a8",
+          "sourceType": "directory",
+          "checkedAt": "2027-01-01T22:33:59.737Z",
+          "legalEntityName": "Lafarmacia.casciago Srl"
         }
       },
       "externalSources": [
@@ -78,7 +84,7 @@
           "url": "https://comune.casciago.va.it/vivere-il-comune/luoghi/farmacia-internazionale-di-casciago/",
           "label": "Comune di Casciago",
           "sourceType": "official",
-          "checkedAt": "2027-01-01T16:36:04.286Z",
+          "checkedAt": "2027-01-01T22:33:59.737Z",
           "fields": [
             "phone",
             "openingHours",
@@ -92,26 +98,37 @@
           "url": "https://www.ats-insubria.it/documentazione?catid=1048&id=3760&m=0&task=download.send",
           "label": "ATS Insubria — elenco farmacie (luglio 2025)",
           "sourceType": "official",
-          "checkedAt": "2027-01-01T16:36:04.286Z",
+          "checkedAt": "2027-01-01T22:33:59.737Z",
           "fields": [
             "phone"
           ],
           "status": "verified"
+        },
+        {
+          "url": "https://atoka.io/public/it/azienda/farmacia-internazionale-di-casciago-del-dott-massimo-de-bernardi-c-sas/7601ad2f09a8",
+          "label": "Atoka — scheda impresa pubblica",
+          "sourceType": "directory",
+          "checkedAt": "2027-01-01T22:33:59.737Z",
+          "fields": [
+            "vatNumber"
+          ],
+          "status": "verified"
         }
       ],
-      "googlePlaceId": "ChIJTyMvHid_hkcRGsfc2a7YeOc"
+      "googlePlaceId": "ChIJTyMvHid_hkcRGsfc2a7YeOc",
+      "vatNumber": "04109170128"
     },
     "ti-ofct-6946-farmacia-san-giorgio-ponte-capriasca": {
-      "checkedAt": "2027-01-01T16:36:04.286Z"
+      "checkedAt": "2027-01-01T22:33:59.737Z"
     },
     "it-msal-21338": {
-      "checkedAt": "2027-01-01T16:36:04.286Z",
+      "checkedAt": "2027-01-01T22:33:59.737Z",
       "phone": "0314978928",
       "fieldSources": {
         "phone": {
           "url": "https://www.ats-insubria.it/amministrazione-trasparente-cat?catid=1048&id=3760%3Aelenco-farmacie&task=download.send",
           "sourceType": "official",
-          "checkedAt": "2027-01-01T16:36:04.286Z"
+          "checkedAt": "2027-01-01T22:33:59.737Z"
         }
       },
       "externalSources": [
@@ -119,7 +136,7 @@
           "url": "https://www.ats-insubria.it/amministrazione-trasparente-cat?catid=1048&id=3760%3Aelenco-farmacie&task=download.send",
           "label": "ATS Insubria — Elenco farmacie (04.09.2026)",
           "sourceType": "official",
-          "checkedAt": "2027-01-01T16:36:04.286Z",
+          "checkedAt": "2027-01-01T22:33:59.737Z",
           "fields": [
             "phone"
           ],
@@ -128,13 +145,13 @@
       ]
     },
     "it-msal-2192": {
-      "checkedAt": "2027-01-01T16:36:04.286Z",
+      "checkedAt": "2027-01-01T22:33:59.737Z",
       "phone": "0039031427082",
       "fieldSources": {
         "phone": {
           "url": "https://www.farmaciaturuani.it/",
           "sourceType": "pharmacy",
-          "checkedAt": "2027-01-01T16:36:04.286Z"
+          "checkedAt": "2027-01-01T22:33:59.737Z"
         }
       },
       "externalSources": [
@@ -142,7 +159,7 @@
           "url": "https://www.farmaciaturuani.it/",
           "label": "Farmacia Turuani — sito della sede",
           "sourceType": "pharmacy",
-          "checkedAt": "2027-01-01T16:36:04.286Z",
+          "checkedAt": "2027-01-01T22:33:59.737Z",
           "fields": [
             "phone"
           ],
@@ -153,8 +170,7 @@
   },
   "warnings": [
     "casciago-pnrr-2026-0218: PDF did not match it-msal-3907; no facts published",
-    "san-giorgio-pharmasuisse-vostra-farmacia: HTTP 403 for https://vostra-farmacia.ch/it/179/pharmacy",
-    "it-msal-3907: partita IVA ritirata (soggetto giuridico diverso o privo di riscontro nello snapshot)"
+    "san-giorgio-pharmasuisse-vostra-farmacia: HTTP 403 for https://vostra-farmacia.ch/it/179/pharmacy"
   ],
   "providerUsage": {
     "month": "2027-01",

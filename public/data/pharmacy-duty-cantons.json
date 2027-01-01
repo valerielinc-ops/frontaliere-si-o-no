@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-01T16:36:00.048Z",
+  "generatedAt": "2027-01-01T22:33:56.250Z",
   "windowDays": 7,
   "dutyHubPath": "/farmacie-di-turno/",
   "cantons": {
@@ -9,7 +9,7 @@
         "TI"
       ],
       "state": "fresh",
-      "fetchedAt": "2027-01-01T16:35:10.476Z",
+      "fetchedAt": "2027-01-01T22:33:07.550Z",
       "sourceUrl": "https://www.ofct.ch/farmacieturno/",
       "sourceType": "official",
       "duties": [
@@ -120,16 +120,25 @@
           "startsAt": "2027-01-08T08:00:00.000Z",
           "endsAt": "2027-01-11T08:00:00.000Z",
           "sourceUrl": "https://www.ofct.ch/bellinzonese/"
+        },
+        {
+          "pharmacy": "Amavita Biasca",
+          "city": "Biasca",
+          "coverageName": "Biasca e Valli",
+          "dutyType": "day",
+          "startsAt": "2027-01-08T17:00:00.000Z",
+          "endsAt": "2027-01-15T17:00:00.000Z",
+          "sourceUrl": "https://www.ofct.ch/biasca-e-valli/"
         }
       ],
-      "unresolvedDuties": 4
+      "unresolvedDuties": 3
     },
     "GE": {
       "members": [
         "GE"
       ],
       "state": "fresh",
-      "fetchedAt": "2027-01-01T16:35:58.205Z",
+      "fetchedAt": "2027-01-01T22:33:54.682Z",
       "sourceUrl": "https://pharmageneve.swiss/pharmacie-de-garde/",
       "sourceType": "association",
       "duties": [
@@ -224,7 +233,7 @@
         "BS"
       ],
       "state": "fresh",
-      "fetchedAt": "2027-01-01T16:36:00.048Z",
+      "fetchedAt": "2027-01-01T22:33:56.250Z",
       "sourceUrl": "https://www.bs.ch/gd/md/hoheitliche-funktionen/kantonsapothekerin/liste-der-apotheken-basel-stadt",
       "sourceType": "official",
       "duties": [
@@ -308,7 +317,7 @@
         "ZH"
       ],
       "state": "fresh",
-      "fetchedAt": "2027-01-01T16:36:00.048Z",
+      "fetchedAt": "2027-01-01T22:33:56.250Z",
       "sourceUrl": "https://www.avkz.ch/notfalldienst",
       "sourceType": "association",
       "duties": [
@@ -392,7 +401,7 @@
         "SO"
       ],
       "state": "fresh",
-      "fetchedAt": "2027-01-01T16:36:00.048Z",
+      "fetchedAt": "2027-01-01T22:33:56.250Z",
       "sourceUrl": "https://avso.ch/notfalldienst-apotheken/",
       "sourceType": "association",
       "duties": [
