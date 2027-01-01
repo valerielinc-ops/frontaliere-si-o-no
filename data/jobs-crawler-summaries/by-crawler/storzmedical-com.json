@@ -1,7 +1,7 @@
 {
   "key": "storzmedical-com",
   "label": "Storz Medical AG",
-  "generatedAt": "2026-12-31T23:08:26.726Z",
+  "generatedAt": "2027-01-01T10:47:52.368Z",
   "total": 1,
   "discovered": 5,
   "parsed": 4,
@@ -80,10 +80,10 @@
   "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 16641,
-  "avgDurationMs": 16641,
+  "durationMs": 18382,
+  "avgDurationMs": 18382,
   "durationHistory": [
-    16641
+    18382
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -99,7 +99,7 @@
       "url": "https://www.storzmedical.com/it/azienda/offerte-di-lavoro-carriera/posizione-a-taegerwilen-svizzera",
       "source": "Storz Medical AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T23:08:23.350Z",
+      "crawledAt": "2027-01-01T10:47:47.143Z",
       "addressLocality": "Tägerwilen",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -122,7 +122,7 @@
       "salaryMax": 75000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-30T23:08:23.350Z",
+      "validThrough": "2027-01-31T10:47:47.143Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-28T10:50:39.262Z",
       "_qualityScore": 93,
@@ -136,5 +136,5 @@
   ],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "c0ae3b4eeb00e8f613302afb9d80430bb4c679af"
+  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
 }
