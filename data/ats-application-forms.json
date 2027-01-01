@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31T13:33:50.667Z",
+  "updatedAt": "2027-01-01T14:02:10.663Z",
   "snapshots": {
     "teamtailor:mks-pamp-74eaacf6a62f:773e8366508c": {
       "provider": "teamtailor",
@@ -38614,115 +38614,6 @@
         ]
       }
     },
-    "greenhouse:proton-3a2ccc9e229d:2d91fe1b5b59": {
-      "provider": "greenhouse",
-      "jobId": "proton-3a2ccc9e229d",
-      "jobSlug": "senior-marketing-data-analista-proton-geneva",
-      "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5024892101",
-      "snapshot": {
-        "provider": "greenhouse",
-        "sourceUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5024892101",
-        "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5024892101",
-        "checkedAt": "2026-12-29T14:01:34.810Z",
-        "stage": "Senior Marketing Data Analyst",
-        "fields": [
-          {
-            "label": "First Name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Last Name",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Preferred First Name",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Email",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Phone",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Resume/CV",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Resume/CV",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Cover Letter",
-            "type": "file",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Cover Letter",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Which Proton office are you applying for?",
-            "type": "select",
-            "required": true,
-            "kind": "question",
-            "options": [
-              "Geneva",
-              "Barcelona"
-            ]
-          },
-          {
-            "label": "Do you have a work permit or eligibility to work at the office location you're applying for? If yes, please specify.",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Where are you currently located? Please state the country.",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "What are your salary expectations? Please include the currency and specify whether it's monthly/annual, gross/net. We only ask this to make sure we're in the same ballpark before asking you to commit your time to interviewing with us.",
-            "type": "text",
-            "required": true,
-            "kind": "question"
-          },
-          {
-            "label": "Please share your LinkedIn profile / GitHub / Portfolio",
-            "type": "text",
-            "required": false,
-            "kind": "question"
-          },
-          {
-            "label": "Anything else you want to share?",
-            "type": "textarea",
-            "required": false,
-            "kind": "question"
-          }
-        ]
-      }
-    },
     "recruitee:brack-alltron-recruitee-2891111:3d7b36246288": {
       "provider": "recruitee",
       "jobId": "brack-alltron-recruitee-2891111",
@@ -40534,6 +40425,207 @@
           }
         ]
       }
+    },
+    "workable:seco-jobroom-113f41c3-c723-4149-8f64-64cb78c07089:ebedd7c276f1": {
+      "provider": "workable",
+      "jobId": "seco-jobroom-113f41c3-c723-4149-8f64-64cb78c07089",
+      "jobSlug": "senior-multiphysics-r-d-engineer-electro-mechanical-secheron-sa-satigny-113f41c3",
+      "jobUrl": "https://apply.workable.com/secheron-s-dot-a/j/5B922B4E95",
+      "snapshot": {
+        "provider": "workable",
+        "sourceUrl": "https://apply.workable.com/secheron-s-dot-a/j/5B922B4E95/",
+        "jobUrl": "https://apply.workable.com/secheron-s-dot-a/j/5B922B4E95/",
+        "checkedAt": "2027-01-01T14:02:10.438Z",
+        "stage": "",
+        "fields": [
+          {
+            "label": "First name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Last name",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Email",
+            "type": "email",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Headline",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Phone",
+            "type": "tel",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Address",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Photo",
+            "type": "file",
+            "required": false,
+            "kind": "question",
+            "section": "Personal information"
+          },
+          {
+            "label": "Summary",
+            "type": "textarea",
+            "required": false,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Resume",
+            "type": "file",
+            "required": true,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Diploma/Certificate",
+            "type": "text",
+            "required": false,
+            "kind": "question",
+            "section": "Profile"
+          },
+          {
+            "label": "Cover letter",
+            "type": "textarea",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Notice period",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Salary expectation",
+            "type": "number",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Currency",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "section": "Details",
+            "options": [
+              "210761",
+              "210762",
+              "210763",
+              "210764",
+              "216723",
+              "216724",
+              "221737",
+              "229975",
+              "229976"
+            ]
+          },
+          {
+            "label": "Do you know or are you related to anyone who currently works or has worked in the past for Sécheron or Haslerrail?",
+            "type": "text",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Work certificate",
+            "type": "file",
+            "required": false,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "How many years of hands-on experience do you have in R&D for low voltage and/or medium voltage electric equipment? Could you share examples of the types of projects you've worked on?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you fluently speak and write in English?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Can you describe your experience with testing and validation in high-voltage environments? What kinds of systems or equipment have you worked with, and what were your main responsibilities?",
+            "type": "textarea",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Are you an EU/EEA or Swiss citizen? Please, consider that we do not provide VISA sponsorship.",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "What is your proficiency level in English?",
+            "type": "select",
+            "required": true,
+            "kind": "question",
+            "section": "Details",
+            "options": [
+              "6606090",
+              "6606091",
+              "6606092",
+              "6606093",
+              "6606094"
+            ]
+          },
+          {
+            "label": "Do you have at least 5 years experience in R&D for low voltage and/or medium voltage electric equipment?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you have a Master's or PhD in Electrical Engineering, Power Electronics, Applied Sciences or similar?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          },
+          {
+            "label": "Do you have a good knowledge of electro-mechanical and magnetic systems?",
+            "type": "checkbox",
+            "required": true,
+            "kind": "question",
+            "section": "Details"
+          }
+        ]
+      }
     }
   },
   "attempts": {
@@ -40572,9 +40664,9 @@
     "workable:debiopharm-4235ae2758a9:a64e6d0de19f": {
       "provider": "workable",
       "jobUrl": "https://apply.workable.com/debiopharm/j/0C581CCBA8/apply",
-      "attemptedAt": "2026-12-25T12:40:23.437Z",
-      "nextAttemptAt": "2027-01-01T12:40:23.625Z",
-      "attemptCount": 3,
+      "attemptedAt": "2027-01-01T14:02:10.451Z",
+      "nextAttemptAt": "2027-01-08T14:02:10.578Z",
+      "attemptCount": 4,
       "outcome": "gone",
       "status": 404
     },
@@ -40597,9 +40689,9 @@
     "workable:debiopharm-5597e6d10fe7:7c4f3991424a": {
       "provider": "workable",
       "jobUrl": "https://apply.workable.com/debiopharm/j/59653399E4/apply",
-      "attemptedAt": "2026-12-25T12:40:23.453Z",
-      "nextAttemptAt": "2027-01-01T12:40:23.628Z",
-      "attemptCount": 3,
+      "attemptedAt": "2027-01-01T14:02:10.451Z",
+      "nextAttemptAt": "2027-01-08T14:02:10.586Z",
+      "attemptCount": 4,
       "outcome": "gone",
       "status": 404
     },
@@ -40674,9 +40766,9 @@
     "workable:debiopharm-da23c8b1f25f:341382b83ceb": {
       "provider": "workable",
       "jobUrl": "https://apply.workable.com/debiopharm/j/2EBAF3007D/apply",
-      "attemptedAt": "2026-12-25T12:40:23.695Z",
-      "nextAttemptAt": "2027-01-01T12:40:23.807Z",
-      "attemptCount": 3,
+      "attemptedAt": "2027-01-01T14:02:10.452Z",
+      "nextAttemptAt": "2027-01-08T14:02:10.661Z",
+      "attemptCount": 4,
       "outcome": "gone",
       "status": 404
     },
@@ -43256,14 +43348,6 @@
       "attemptCount": 1,
       "outcome": "captured"
     },
-    "greenhouse:proton-3a2ccc9e229d:2d91fe1b5b59": {
-      "provider": "greenhouse",
-      "jobUrl": "https://job-boards.eu.greenhouse.io/proton/jobs/5024892101",
-      "attemptedAt": "2026-12-29T14:01:34.810Z",
-      "nextAttemptAt": "2027-01-28T14:01:34.996Z",
-      "attemptCount": 1,
-      "outcome": "captured"
-    },
     "recruitee:brack-alltron-recruitee-2891111:3d7b36246288": {
       "provider": "recruitee",
       "jobUrl": "https://brackalltronag.recruitee.com/o/operative-einkaufer-ict-solutions-befristet-auf-6-monate/c/new",
@@ -43393,6 +43477,14 @@
       "jobUrl": "https://swisselect.recruitee.com/o/responsable-ventes-marketing-hfd-100",
       "attemptedAt": "2026-12-31T13:33:50.387Z",
       "nextAttemptAt": "2027-01-30T13:33:50.663Z",
+      "attemptCount": 1,
+      "outcome": "captured"
+    },
+    "workable:seco-jobroom-113f41c3-c723-4149-8f64-64cb78c07089:ebedd7c276f1": {
+      "provider": "workable",
+      "jobUrl": "https://apply.workable.com/secheron-s-dot-a/j/5B922B4E95",
+      "attemptedAt": "2027-01-01T14:02:10.438Z",
+      "nextAttemptAt": "2027-01-31T14:02:10.660Z",
       "attemptCount": 1,
       "outcome": "captured"
     }

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 43,
+  "count": 48,
   "channels": [
     {
       "employerKey": "afry",
@@ -73,7 +73,7 @@
       "sourceCrawler": "cseb",
       "firstSeenAt": "2026-12-17T22:00:14.082Z",
       "evidence": "page",
-      "lastSeenAt": "2026-12-25T09:45:32.771Z",
+      "lastSeenAt": "2027-01-01T09:53:21.820Z",
       "lastVerifiedAt": "2026-12-18T02:12:31.734Z",
       "status": "active"
     },
@@ -89,7 +89,7 @@
       "firstSeenAt": "2026-12-18T01:28:37.240Z",
       "evidence": "feed",
       "lastSeenAt": "2026-12-25T10:32:58.431Z",
-      "lastVerifiedAt": "2026-12-25T12:40:25.040Z",
+      "lastVerifiedAt": "2027-01-01T14:02:10.732Z",
       "status": "active"
     },
     {
@@ -103,7 +103,7 @@
       "sourceCrawler": "css-versicherung",
       "firstSeenAt": "2026-12-17T21:12:25.496Z",
       "evidence": "page",
-      "lastSeenAt": "2026-12-25T09:06:59.461Z",
+      "lastSeenAt": "2027-01-01T09:35:10.581Z",
       "lastVerifiedAt": "2026-12-18T02:12:31.734Z",
       "status": "active"
     },
@@ -123,6 +123,22 @@
       "status": "active"
     },
     {
+      "employerKey": "eoc-ente-ospedaliero-cantonale",
+      "companyKey": "eoc-ente-ospedaliero-cantonale",
+      "company": "EOC – Ente Ospedaliero Cantonale",
+      "url": "https://recruitingapp-2761.umantis.com/Jobs/4?CompanyID=68%7C66%7C64%7C62%7C60%7C58%7C56%7C54%7C53%7C52%7C51%7C50%7C49%7C48%7C47%7C46%7C45%7C44&DesignID=10003&lang=ita&Reset=G&Search=Cerca",
+      "canton": "TI",
+      "location": "Bellinzona",
+      "titleLang": "it",
+      "listing": true,
+      "sourceCrawler": "eoc-ente-ospedaliero-cantonale",
+      "firstSeenAt": "2026-12-31T23:08:18.467Z",
+      "evidence": "feed",
+      "lastSeenAt": "2026-12-31T23:08:18.467Z",
+      "lastVerifiedAt": "2027-01-01T14:02:10.732Z",
+      "status": "active"
+    },
+    {
       "employerKey": "faulhaber",
       "companyKey": "faulhaber",
       "company": "Faulhaber",
@@ -138,6 +154,21 @@
       "status": "active"
     },
     {
+      "employerKey": "fondazione-diamante",
+      "companyKey": "fondazione-diamante",
+      "company": "Fondazione Diamante",
+      "url": "https://candidature.f-diamante.ch/jobs/detail/candidatura-spontanea-1",
+      "canton": "TI",
+      "location": "Manno",
+      "titleLang": "it",
+      "sourceCrawler": "fondazione-diamante",
+      "firstSeenAt": "2026-12-31T21:13:27.504Z",
+      "evidence": "page",
+      "lastSeenAt": "2026-12-31T21:13:27.504Z",
+      "lastVerifiedAt": "2027-01-01T14:02:10.732Z",
+      "status": "active"
+    },
+    {
       "employerKey": "geberit",
       "companyKey": "geberit",
       "company": "Geberit",
@@ -148,7 +179,7 @@
       "sourceCrawler": "geberit",
       "firstSeenAt": "2026-12-17T22:44:38.870Z",
       "evidence": "page",
-      "lastSeenAt": "2026-12-25T09:17:50.812Z",
+      "lastSeenAt": "2027-01-01T10:29:01.422Z",
       "lastVerifiedAt": "2026-12-18T02:12:31.734Z",
       "status": "active"
     },
@@ -163,7 +194,7 @@
       "sourceCrawler": "gz-dielsdorf",
       "firstSeenAt": "2026-12-17T22:00:18.514Z",
       "evidence": "page",
-      "lastSeenAt": "2026-12-25T09:45:53.142Z",
+      "lastSeenAt": "2027-01-01T09:57:37.843Z",
       "lastVerifiedAt": "2026-12-18T02:12:31.734Z",
       "status": "active"
     },
@@ -208,7 +239,7 @@
       "sourceCrawler": "hoch-health",
       "firstSeenAt": "2026-12-17T22:50:30.179Z",
       "evidence": "page",
-      "lastSeenAt": "2026-12-25T09:11:36.142Z",
+      "lastSeenAt": "2027-01-01T10:23:30.604Z",
       "lastVerifiedAt": "2026-12-18T02:12:31.734Z",
       "status": "active"
     },
@@ -253,7 +284,7 @@
       "sourceCrawler": "ksw",
       "firstSeenAt": "2026-12-18T01:44:38.995Z",
       "evidence": "page",
-      "lastSeenAt": "2026-12-25T10:16:05.612Z",
+      "lastSeenAt": "2027-01-01T10:42:47.284Z",
       "lastVerifiedAt": "2026-12-18T02:12:31.734Z",
       "status": "active"
     },
@@ -268,7 +299,7 @@
       "sourceCrawler": "kellerhals-carrard",
       "firstSeenAt": "2026-12-17T22:44:17.830Z",
       "evidence": "page",
-      "lastSeenAt": "2026-12-25T09:04:23.160Z",
+      "lastSeenAt": "2027-01-01T10:17:31.527Z",
       "lastVerifiedAt": "2026-12-18T02:12:31.734Z",
       "status": "active"
     },
@@ -283,7 +314,7 @@
       "sourceCrawler": "klinik-barmelweid",
       "firstSeenAt": "2026-12-18T02:12:02.680Z",
       "evidence": "page",
-      "lastSeenAt": "2026-12-25T10:42:40.678Z",
+      "lastSeenAt": "2027-01-01T10:48:36.679Z",
       "lastVerifiedAt": "2026-12-20T11:16:23.429Z",
       "status": "active"
     },
@@ -393,6 +424,21 @@
       "status": "active"
     },
     {
+      "employerKey": "luzerner-hohenklinik-montana",
+      "companyKey": "lhm-luzerner-hohenklinik-montana",
+      "company": "Luzerner Höhenklinik Montana",
+      "url": "https://www.lhm.ch/de/allgemein/jobs/spontanbewerbung",
+      "canton": "VS",
+      "location": "Crans-Montana",
+      "titleLang": "de",
+      "sourceCrawler": "lhm-luzerner-hohenklinik-montana",
+      "firstSeenAt": "2026-12-31T22:46:24.826Z",
+      "evidence": "page",
+      "lastSeenAt": "2026-12-31T22:46:24.826Z",
+      "lastVerifiedAt": "2027-01-01T14:02:10.732Z",
+      "status": "active"
+    },
+    {
       "employerKey": "ospedale-malcantonese-oscam-fondazione-giuseppe-rossi",
       "companyKey": "oscam-castelrotto",
       "company": "Ospedale Malcantonese OSCAM (Fondazione Giuseppe Rossi)",
@@ -478,7 +524,7 @@
       "sourceCrawler": "rfsm-fribourg",
       "firstSeenAt": "2026-12-18T02:38:17.086Z",
       "evidence": "page",
-      "lastSeenAt": "2026-12-25T11:04:00.233Z",
+      "lastSeenAt": "2027-01-01T11:07:15.782Z",
       "lastVerifiedAt": "2026-12-18T11:44:00.334Z",
       "status": "active"
     },
@@ -523,7 +569,7 @@
       "sourceCrawler": "spital-affoltern",
       "firstSeenAt": "2026-12-17T21:07:02.914Z",
       "evidence": "page",
-      "lastSeenAt": "2026-12-25T09:03:02.664Z",
+      "lastSeenAt": "2027-01-01T09:04:10.688Z",
       "lastVerifiedAt": "2026-12-18T02:12:31.734Z",
       "status": "active"
     },
@@ -538,7 +584,7 @@
       "sourceCrawler": "spital-buelach",
       "firstSeenAt": "2026-12-17T22:46:56.127Z",
       "evidence": "page",
-      "lastSeenAt": "2026-12-25T09:16:43.416Z",
+      "lastSeenAt": "2027-01-01T10:25:46.382Z",
       "lastVerifiedAt": "2026-12-18T02:12:31.734Z",
       "status": "active"
     },
@@ -573,6 +619,21 @@
       "status": "active"
     },
     {
+      "employerKey": "stiftung-diaconis",
+      "companyKey": "stiftung-diaconis",
+      "company": "Stiftung Diaconis",
+      "url": "https://karriere.diaconis.ch/job-advertisement/616cb853-848e-e9b4-0d73-8a261444f3df",
+      "canton": "BE",
+      "location": "Bern",
+      "titleLang": "de",
+      "sourceCrawler": "stiftung-diaconis",
+      "firstSeenAt": "2026-12-31T22:40:12.027Z",
+      "evidence": "feed",
+      "lastSeenAt": "2026-12-31T22:40:12.027Z",
+      "lastVerifiedAt": "2027-01-01T14:02:10.732Z",
+      "status": "active"
+    },
+    {
       "employerKey": "swiss-medical-network",
       "companyKey": "swiss-medical-network",
       "company": "Swiss Medical Network",
@@ -585,6 +646,21 @@
       "evidence": "page",
       "lastSeenAt": "2026-12-25T09:04:09.944Z",
       "lastVerifiedAt": "2026-12-18T02:12:31.734Z",
+      "status": "active"
+    },
+    {
+      "employerKey": "thurklinik",
+      "companyKey": "thurklinik",
+      "company": "Thurklinik",
+      "url": "https://thurklinik.ch/stellen/spontanbewerbung-pflegefachperson-hf/",
+      "canton": "SG",
+      "location": "Niederuzwil",
+      "titleLang": "de",
+      "sourceCrawler": "thurklinik",
+      "firstSeenAt": "2026-12-31T21:09:55.882Z",
+      "evidence": "page",
+      "lastSeenAt": "2026-12-31T21:09:55.882Z",
+      "lastVerifiedAt": "2027-01-01T14:02:10.732Z",
       "status": "active"
     },
     {
