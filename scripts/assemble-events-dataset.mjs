@@ -84,6 +84,7 @@ import {
   haversineKm,
   EVENT_PRICE_SOURCES,
   hasConfidentPrice,
+  hasStructuredPrice,
   isEventImageSourceAllowed,
   serializeEventsDataset,
 } from './lib/events-utils.mjs';
@@ -327,22 +328,27 @@ function samePrice(a, b) {
 }
 
 /**
- * The reliable tariff of a fuzzy-duplicate group, by source precedence
- * (EVENT_PRICE_SOURCES: MySwitzerland before Guidle), plus every other known
- * duplicate tariff that disagrees with it. Only structured source fields
- * (`hasConfidentPrice`) can be chosen; a disagreeing text tariff is still
- * recorded as a conflict, never silently dropped.
+ * The reliable tariff of a fuzzy-duplicate group: a structured source field
+ * first, then an amount read from a tariff text, and a free admission read from
+ * a text only when no duplicate asks for money. Within each, by source
+ * precedence (EVENT_PRICE_SOURCES: MySwitzerland before Guidle). Every other
+ * known duplicate tariff that disagrees is recorded as a conflict, never
+ * silently dropped.
  */
-function structuredGroupPrice(group) {
+function reliableGroupPrice(group) {
+  const evidence = ({ price }) => (hasStructuredPrice(price) ? 0 : price.isFree === true || price.amount === 0 ? 2 : 1);
   const ranked = group
     .filter((event) => hasConfidentPrice(event.price) && knownPrice(event.price))
     .sort((a, b) => (
-      EVENT_PRICE_SOURCES.indexOf(a.price.priceSource) - EVENT_PRICE_SOURCES.indexOf(b.price.priceSource)
+      evidence(a) - evidence(b)
+      || EVENT_PRICE_SOURCES.indexOf(a.price.priceSource) - EVENT_PRICE_SOURCES.indexOf(b.price.priceSource)
       || String(a.id).localeCompare(String(b.id))
     ));
   if (!ranked.length) return undefined;
   const chosen = ranked[0];
   const value = knownPrice(chosen.price);
+  // «Free» read from a text, while a duplicate asks for money: neither is sure.
+  if (evidence(chosen) === 2 && group.some((event) => knownPrice(event.price)?.amount > 0)) return undefined;
   const conflicts = group
     .filter((event) => event !== chosen && knownPrice(event.price) && !samePrice(knownPrice(event.price), value))
     .sort((a, b) => String(a.id).localeCompare(String(b.id)))
@@ -357,11 +363,10 @@ function structuredGroupPrice(group) {
  * highest richness score wins; ties broken by SOURCE_PRIORITY; any remaining
  * tie (same source, e.g. a future multi-slice source) is broken by the
  * lexicographically smaller id, so the result is deterministic run-to-run.
- * The tariff follows the owner's source precedence (2026-10-04): a structured
- * MySwitzerland, then Guidle, price of any duplicate replaces the winner's
- * price as a whole (amount and that record's own Offer metadata), and
+ * The most reliable tariff of any duplicate (`reliableGroupPrice`) replaces the
+ * winner's price as a whole (amount and that record's own Offer metadata), and
  * disagreeing duplicate tariffs are kept in `price.priceConflicts`.
- * Without a structured price, a missing tariff is recovered only when the
+ * Without a reliable price, a missing tariff is recovered only when the
  * known prices of its duplicates agree. Neither path changes the winner's
  * identity. The end hour, the days of a repeated event and the ticket link a
  * duplicate gives for the same schedule fill the ones the winner lacks.
@@ -377,13 +382,13 @@ export function pickRichestEvent(group) {
     if (prioDiff !== 0) return prioDiff;
     return String(a.id).localeCompare(String(b.id));
   })[0];
-  // A structured MySwitzerland/Guidle tariff wins over any other duplicate
-  // price, the winner's own included; a disagreement is recorded on the price.
-  const structured = structuredGroupPrice(group);
+  // The most reliable tariff wins over any other duplicate price, the winner's
+  // own included; a disagreement is recorded on the price.
+  const reliable = reliableGroupPrice(group);
   const prices = group.map((event) => knownPrice(event.price)).filter(Boolean);
   const agreedPrice = prices.length && prices.every((price) => samePrice(price, prices[0])) ? prices[0] : undefined;
   let enrichedWinner = winner;
-  if (structured && !(structured.chosen === winner && !structured.conflicts.length)) {
+  if (reliable && !(reliable.chosen === winner && !reliable.conflicts.length)) {
     // The whole Offer comes from the chosen record: its ticket url,
     // availability, validFrom and evidence describe that value. The winner's
     // own ticketing metadata belongs to a price that lost (or was absent), so
@@ -391,14 +396,17 @@ export function pickRichestEvent(group) {
     enrichedWinner = {
       ...winner,
       price: {
-        ...withoutPriceProvenance(structured.chosen.price),
-        ...structured.value,
-        ...(structured.conflicts.length ? { priceConflicts: structured.conflicts } : {}),
+        ...withoutPriceProvenance(reliable.chosen.price),
+        ...reliable.value,
+        ...(reliable.conflicts.length ? { priceConflicts: reliable.conflicts } : {}),
       },
     };
-  } else if (!structured && !knownPrice(winner.price) && agreedPrice) {
+  } else if (!reliable && hasConfidentPrice(winner.price)) {
+    // The winner's own «free» is the one a duplicate contradicts.
+    enrichedWinner = { ...winner, price: { ...withoutPriceProvenance(winner.price), amount: null, isFree: false } };
+  } else if (!reliable && !knownPrice(winner.price) && agreedPrice) {
     // No reliable tariff: carry the agreed value with the provenance of the
-    // record it came from, so a text tariff never looks structured.
+    // record it came from, so it never looks reliable.
     const donor = group.find((event) => knownPrice(event.price));
     enrichedWinner = {
       ...winner,
@@ -499,7 +507,7 @@ function stableJson(value) {
  * omitted coordinates. Ignore only fields that vary because the crawler
  * assigned a different identity, retained URL history, or read one of the two
  * pages before it knew the end hour, the repeated days, the ticket link and
- * whether a price text was one exact price.
+ * how to tell apart the texts of a price box.
  */
 function sameSourcePayloadKey(event) {
   if (typeof event?.sourceKey !== 'string' || !event.sourceKey.trim()) return null;
@@ -513,7 +521,7 @@ function sameSourcePayloadKey(event) {
   delete payload.everyDay;
   delete payload.occurrenceDates;
   delete payload.ticketUrl;
-  if (payload.price?.priceField === 'price-accordion-exact') payload.price = { ...payload.price, priceField: 'price-accordion' };
+  if (/^price-accordion-/.test(payload.price?.priceField ?? '')) payload.price = { ...payload.price, priceField: 'price-accordion' };
   return stableJson(payload);
 }
 

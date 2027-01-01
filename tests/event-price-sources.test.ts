@@ -4,11 +4,14 @@
  * Owner decision 2026-10-04 (FU-2026-10-03-002): event tariffs come from
  * MySwitzerland (primary) and Guidle (secondary), the source travels with the
  * value (`priceSource` + `priceField`), and a numeric price is reliable —
- * published as `offers.price`/`isAccessibleForFree` and in the visible price
- * line — only when read from a structured field. Unverified tariff text stays
- * in the data but is never emitted as a numeric price: JSON-LD still carries
- * no Offer when the price is unknown, and the visible page omits
- * its price line.
+ * published as `offers`/`isAccessibleForFree` and in the visible price line —
+ * only when read from a field registered for its source.
+ *
+ * Owner decision 2027-01-01: the prices are always published, from every source.
+ * A tariff text is registered as `<field>-exact` (one price) or `<field>-tariff`
+ * (a minimum, «da CHF X», or free), after every structured field. A price
+ * without provenance, or read by the earlier reader, still gives no Offer and
+ * no price line.
  *
  * Fixtures under tests/fixtures/event-price-sources/ are real, PII-free
  * source shapes: a live Guidle page (no JSON-LD Offer, tariff only in the
@@ -26,6 +29,7 @@ import {
   eventfrogLowestTicketPrice,
   hasConfidentPrice,
   hasParsedPrice,
+  hasStructuredPrice,
   isFromEventPrice,
   openAgendaGratuitPrice,
 } from '../scripts/lib/events-utils.mjs';
@@ -96,16 +100,19 @@ function visiblePrice(price: Record<string, unknown> | undefined, locale: 'it' |
 }
 
 describe('Tariffe eventi: un prezzo mostrato come affidabile senza una fonte strutturata', () => {
-  it('admits exactly the registered (source, field) pairs, in precedence order (2026-10-04 + D4 2026-10-05 + the exact Guidle text)', () => {
-    expect(EVENT_PRICE_SOURCES).toEqual(['myswitzerland', 'guidle', 'classicascona', 'eventfrog', 'openagenda']);
+  it('admits exactly the registered (source, field) pairs, in precedence order (2026-10-04, 2026-10-05, 2027-01-01)', () => {
+    expect(EVENT_PRICE_SOURCES).toEqual(['myswitzerland', 'guidle', 'classicascona', 'eventfrog', 'openagenda', 'tio-agenda',
+      'nw-agenda', 'ow-agenda', 'chur-agenda', 'herisau-agenda', 'schwyz-agenda']);
     expect(Object.fromEntries(Object.entries(EVENT_PRICE_FIELD_RULES).map(([source, fields]) => [source, Object.keys(fields)]))).toEqual({
-      myswitzerland: ['offers.price', 'isAccessibleForFree'],
-      guidle: ['offers.price', 'isAccessibleForFree', 'price-accordion-exact'],
+      myswitzerland: ['offers.price', 'isAccessibleForFree', 'detail-table-exact', 'detail-table-tariff', 'index-content', 'booking-page'],
+      guidle: ['offers.price', 'isAccessibleForFree', 'price-accordion-exact', 'price-accordion-tariff', 'booking-page'],
       classicascona: ['offers.price', 'offers.lowPrice'],
       eventfrog: ['lowestTicketPrice'],
-      openagenda: ['gratuit'],
+      openagenda: ['gratuit', 'conditions-exact', 'conditions-tariff'],
+      'tio-agenda': ['price-label-exact', 'price-label-tariff', 'description-free'],
+      ...Object.fromEntries(['nw', 'ow', 'chur', 'herisau', 'schwyz'].map((place) => [`${place}-agenda`, ['preis-exact', 'preis-tariff']])),
     });
-    expect(STRUCTURED_EVENT_PRICE_FIELDS).toEqual(['offers.price', 'isAccessibleForFree', 'price-accordion-exact', 'offers.lowPrice', 'lowestTicketPrice', 'gratuit']);
+    expect(STRUCTURED_EVENT_PRICE_FIELDS).toEqual(['offers.price', 'isAccessibleForFree', 'offers.lowPrice', 'lowestTicketPrice', 'gratuit']);
     expect(Object.isFrozen(EVENT_PRICE_FIELD_RULES.eventfrog.lowestTicketPrice)).toBe(true);
   });
 
@@ -141,24 +148,28 @@ describe('Tariffe eventi: un prezzo mostrato come affidabile senza una fonte str
     expect(published.priceLine).toBe(true);
   });
 
-  it('text only (MySwitzerland detail table) → recorded with its field, no numeric price published', () => {
+  it('text only (MySwitzerland detail table) → published as a minimum', () => {
     const price = mySwitzerlandPrice('myswitzerland-detail-table.html');
-    expect(price).toMatchObject({ amount: 5.3, priceSource: 'myswitzerland', priceField: 'detail-table' });
-    expect(hasParsedPrice(price)).toBe(true);
-    expect(hasConfidentPrice(price)).toBe(false);
-    expect(publishedPrice(price)).toMatchObject({
-      offers: undefined,
-      isAccessibleForFree: undefined,
-      priceLine: false,
-    });
+    expect(price).toMatchObject({ amount: 5.3, priceSource: 'myswitzerland', priceField: 'detail-table-tariff' });
+    expect([hasParsedPrice(price), hasConfidentPrice(price), hasStructuredPrice(price)]).toEqual([true, true, false]);
+    expect(publishedPrice(price).offers).toEqual({ '@type': 'AggregateOffer', lowPrice: 5.3, priceCurrency: 'CHF' });
   });
 
-  it('text only (Guidle accordion, no structured Offer on the live page) → no price assertion', () => {
-    const mapped = mapDetailPageToLocaleData(fixture('guidle-price-accordion.html'), 'it', GUIDLE_URL);
-    expect(mapped?.price).toMatchObject({ amount: 18, priceSource: 'guidle', priceField: 'price-accordion' });
-    expect(hasConfidentPrice(mapped?.price)).toBe(false);
-    expect(publishedPrice(mapped?.price).offers).toBeUndefined();
-    expect(publishedPrice(mapped?.price).isAccessibleForFree).toBeUndefined();
+  it('text only (Guidle accordion, no structured Offer on the live page) → «da CHF X», in every language', () => {
+    const price = mapDetailPageToLocaleData(fixture('guidle-price-accordion.html'), 'it', GUIDLE_URL)?.price;
+    expect(price).toMatchObject({ amount: 18, priceSource: 'guidle', priceField: 'price-accordion-tariff' });
+    expect(hasConfidentPrice(price)).toBe(true);
+    expect(publishedPrice(price).offers).toMatchObject({ '@type': 'AggregateOffer', lowPrice: 18, priceCurrency: 'CHF' });
+    expect((['it', 'en', 'de', 'fr'] as const).map((locale) => visiblePrice(price, locale))).toEqual(['da CHF 18', 'from CHF 18', 'ab CHF 18', 'dès CHF 18']);
+  });
+
+  it('a tariff text that says free admission → free, never a minimum of zero', () => {
+    const price = { amount: 0, currency: 'CHF', isFree: true, priceSource: 'tio-agenda', priceField: 'description-free' };
+    for (const free of [price, { ...price, priceSource: 'guidle', priceField: 'price-accordion-tariff' }]) {
+      expect([hasConfidentPrice(free), isFromEventPrice(free)]).toEqual([true, false]);
+      expect(publishedPrice(free)).toMatchObject({ offers: { '@type': 'Offer', price: 0 }, isAccessibleForFree: true });
+      expect(visiblePrice(free)).toBe('Gratis');
+    }
   });
 
   it('Guidle accordion that is one CHF price → published as an amount, never as free admission', () => {
@@ -168,7 +179,7 @@ describe('Tariffe eventi: un prezzo mostrato come affidabile senza una fonte str
     const exact = tariff('Entrata: CHF 18.00');
     expect(exact).toMatchObject({ amount: 18, priceSource: 'guidle', priceField: 'price-accordion-exact' });
     expect(publishedPrice(exact)).toMatchObject({ offers: { price: 18, priceCurrency: 'CHF' }, isAccessibleForFree: undefined, priceLine: true });
-    expect(hasConfidentPrice(tariff('da CHF 18.00'))).toBe(false);
+    expect(tariff('da CHF 18.00')).toMatchObject({ amount: 18, priceField: 'price-accordion-tariff' });
     expect(hasConfidentPrice({ ...exact, amount: 0, isFree: true })).toBe(false);
     expect(hasConfidentPrice({ ...exact, currency: 'EUR' })).toBe(false);
     expect(hasConfidentPrice({ ...exact, priceSource: 'tio-agenda' })).toBe(false);
@@ -186,9 +197,10 @@ describe('Tariffe eventi: un prezzo mostrato come affidabile senza una fonte str
 
   it.each([
     ['legacy record without provenance', { amount: 20, currency: 'CHF', isFree: false }],
-    ['free admission read from text', { amount: 0, currency: 'CHF', isFree: true, priceSource: 'guidle', priceField: 'price-accordion' }],
+    ['an amount of the earlier text reader', { amount: 2, currency: 'CHF', isFree: false, priceSource: 'guidle', priceField: 'price-accordion' }],
+    ['free admission of the earlier text reader', { amount: 0, currency: 'CHF', isFree: true, priceSource: 'guidle', priceField: 'price-accordion' }],
     ['unknown source with a structured field', { amount: 20, currency: 'CHF', isFree: false, priceSource: 'tio-agenda', priceField: 'offers.price' }],
-    ['third-party ticketing page', { amount: 20, currency: 'CHF', isFree: false, priceSource: 'myswitzerland', priceField: 'booking-page' }],
+    ['a free ticket of a third-party ticketing page', { amount: 0, currency: 'CHF', isFree: true, priceSource: 'myswitzerland', priceField: 'booking-page' }],
   ])('%s → no numeric price, no visible price line', (_label, price) => {
     expect(hasConfidentPrice(price)).toBe(false);
     expect(publishedPrice(price)).toMatchObject({
@@ -271,8 +283,24 @@ describe('Tariffe eventi: un prezzo mostrato come affidabile senza una fonte str
     const winner = pickRichestEvent([mySwitzerlandText, guidle]);
     expect(winner.price).toMatchObject({ amount: 30, priceSource: 'guidle', priceField: 'offers.price' });
     expect(winner.price.priceConflicts).toEqual([
-      expect.objectContaining({ eventId: 'myswitzerland:spengler', amount: 5.3, priceField: 'detail-table' }),
+      expect.objectContaining({ eventId: 'myswitzerland:spengler', amount: 5.3, priceField: 'detail-table-tariff' }),
     ]);
+  });
+
+  it('among texts an amount comes before «free», and «free» is dropped when a duplicate asks for money', () => {
+    const of = (id: string, price: object) => ({ ...BASE_EVENT, id, sourceKey: id.split(':')[0], price: { currency: 'CHF', isFree: false, ...price } });
+    const free = of('myswitzerland:a', { amount: 0, isFree: true, priceSource: 'myswitzerland', priceField: 'index-content' });
+    const paid = of('guidle:a', { amount: 25, priceSource: 'guidle', priceField: 'price-accordion-tariff' });
+    const old = of('guidle:b', { amount: 25, priceSource: 'guidle', priceField: 'price-accordion' });
+    const structured = of('openagenda:a', { amount: 0, isFree: true, priceSource: 'openagenda', priceField: 'gratuit' });
+    expect(pickRichestEvent([free, paid]).price).toMatchObject({ amount: 25, priceConflicts: [{ eventId: 'myswitzerland:a', isFree: true }] });
+    expect(pickRichestEvent([free, paid, structured]).price).toMatchObject({ amount: 0, priceField: 'gratuit' });
+    const richest = { description: 'Testo inventato.', imageUrl: '/images/events/x.webp' };
+    for (const group of [[{ ...free, ...richest }, old], [{ ...old, ...richest }, free]]) {
+      const winner = pickRichestEvent(group);
+      expect(winner.id).toBe(group[0].id);
+      expect(hasConfidentPrice(winner.price)).toBe(false);
+    }
   });
 
   it('leaves a winner untouched when it already holds the chosen structured price and nobody disagrees', () => {

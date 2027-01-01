@@ -21,7 +21,7 @@ import {
   addIcmsEventDetails,
 } from '../scripts/lib/icms-agenda.mjs';
 import { ICMS_AGENDAS, parserFor, readIdsOfSlice } from '../scripts/crawl-icms-agenda.mjs';
-import { EVENT_SOURCES } from '../scripts/lib/events-utils.mjs';
+import { EVENT_SOURCES, hasConfidentPrice } from '../scripts/lib/events-utils.mjs';
 
 const fixture = (name: string) => fs.readFileSync(path.join(__dirname, 'fixtures', 'events-agendas', name), 'utf8');
 
@@ -227,7 +227,7 @@ describe('iCMS event pages', () => {
       ...events[1], startTime: '10:00', endTime: '11:30', address: { street: 'Hauptplatz 1', locality: 'Schwyz' }, sourceDescriptionHash: 'a'.repeat(64),
     };
     const { events: out, readIds } = await addIcmsEventDetails(events, {
-      ...options, previousEvents: [known], readIds: ['known', 'gone'], fetchHtml, limit: 1,
+      ...options, previousEvents: [known], readIds: ['known', 'gone'], priceReadIds: ['known', 'gone'], fetchHtml, limit: 1,
     });
     expect(fetchHtml.mock.calls).toEqual([['https://www.example.ch/near']]);
     expect(readIds).toEqual(['known', 'near']);
@@ -238,10 +238,40 @@ describe('iCMS event pages', () => {
     expect(out[2]).not.toHaveProperty('endTime');
   });
 
+  it('reads the price of the «Preis» row, and no other amount of the page', () => {
+    const priceOf = (value: string) => parseIcmsEventDetail(
+      `${schwyz}<dl><dt>Organisator</dt><dd>Abo CHF 99.00</dd><dt>Preis</dt><dd>${value}</dd><dt>Sonstiges</dt><dd>Parkplatz CHF 2.00</dd></dl>`,
+      { sourceKey: 'schwyz-agenda' },
+    )?.price;
+    const price = { currency: 'CHF', isFree: false, priceSource: 'schwyz-agenda', priceField: 'preis-tariff' };
+    expect(priceOf('CHF 28.00')).toEqual({ ...price, amount: 28, priceField: 'preis-exact' });
+    expect(priceOf('<div class="icms-wysiwyg">CHF 15.00 / 12.00<br /> Kinder und Jugendliche bis 18 Jahre kostenlos</div>')).toEqual({ ...price, amount: 12 });
+    expect(priceOf('CHF 5 / 2.50')).toEqual({ ...price, amount: 2.5 });
+    expect(priceOf('<div class="icms-wysiwyg">frei</div>')).toEqual({ ...price, amount: 0, isFree: true });
+    for (const unread of ['', 'auf Anfrage', 'CHF 0.00 bis 20.00']) expect(priceOf(unread)).toBeUndefined();
+    expect(hasConfidentPrice(priceOf('CHF 28.00'))).toBe(true);
+  });
+
+  it('reads once more, after the unread pages, the ones read before the price was, and loses no fact meanwhile', async () => {
+    const withPrice = `${schwyz}<dl><dt>Preis</dt><dd>CHF 28.00</dd></dl>`;
+    const listed = [event('old1', '2027-01-02'), event('old2', '2027-01-03'), event('new1', '2027-02-01')];
+    const facts = { startTime: '19:00', endTime: '21:00', address: { street: 'Bergstrasse 7', postalCode: '6432', locality: 'Schwyz' } };
+    let state = { events: listed.slice(0, 2).map((row) => ({ ...row, ...facts })), readIds: ['old1', 'old2'], priceReadIds: [] as string[] };
+    const asked: string[] = [];
+    for (let run = 0; run < 3; run += 1) {
+      state = await addIcmsEventDetails(listed, {
+        ...options, ...state, previousEvents: state.events, limit: 2, fetchHtml: async (url: string) => { asked.push(url.split('/').at(-1)!); return withPrice; },
+      });
+      for (const row of state.events.slice(0, 2)) expect(row).toMatchObject(facts);
+    }
+    expect(asked).toEqual(['new1', 'old1', 'old2']);
+    expect(state.events.map((row: { price?: { amount: number } }) => row.price?.amount)).toEqual([28, 28, 28]);
+  });
+
   it('stops after three unreadable pages in a row and keeps every listing row', async () => {
     const fetchHtml = vi.fn(async () => null);
     const events = [1, 2, 3, 4, 5].map((n) => event(`e${n}`, `2027-01-0${n}`));
-    expect(await addIcmsEventDetails(events, { ...options, fetchHtml })).toEqual({ events, readIds: [] });
+    expect(await addIcmsEventDetails(events, { ...options, fetchHtml })).toEqual({ events, readIds: [], priceReadIds: [] });
     expect(fetchHtml).toHaveBeenCalledTimes(3);
   });
 
@@ -258,6 +288,7 @@ describe('iCMS event pages', () => {
     // Lists saved before this rule carry no slice: every page is read again.
     expect(readIdsOfSlice({ readIds: ['a'] }, slice)).toEqual([]);
     expect(readIdsOfSlice({ readIds: ['a'] }, {})).toEqual([]);
+    expect(readIdsOfSlice({ sliceAssembledAt: slice.assembledAt, readIds: ['a'] }, slice, 'priceReadIds')).toEqual([]);
   });
 });
 

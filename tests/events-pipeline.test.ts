@@ -744,10 +744,30 @@ describe('eventLd — schema.org/Event completeness gate', () => {
   });
 });
 
+const PRICE_LABEL = { priceSource: 'tio-agenda', priceField: 'price-label-exact' };
+
 describe('extractTioPrice + enrichEventsWithPrice (offers/JSON-LD gap, tio.ch "Prezzo:" label)', () => {
   it('parses a real "N CHF" price off a detail page', () => {
     const html = '<div><span><strong>Prezzo:</strong> 19 CHF </span></div>';
-    expect(extractTioPrice(html)).toEqual({ amount: 19, currency: 'CHF', isFree: false });
+    expect(extractTioPrice(html)).toEqual({ amount: 19, currency: 'CHF', isFree: false, ...PRICE_LABEL });
+  });
+
+  it('reads the lowest of two prices as a minimum', () => {
+    expect(extractTioPrice('<span><strong>Prezzo:</strong> 12/10 CHF </span>'))
+      .toEqual({ amount: 10, currency: 'CHF', isFree: false, priceSource: 'tio-agenda', priceField: 'price-label-tariff' });
+  });
+
+  it.each([
+    ['Presentazione del libro, segue rinfresco. Ingresso libero e gratuito, segue firma copie.', true],
+    ['Un incontro per chi vuole riprendere a correre. La partecipazione è gratuita, con prenotazione.', true],
+    ['Porte aperte della scuola di ballo e lezione di prova gratuita, tutti i giovedì sera.', false],
+    ['Film in lingua originale. Ingresso gratuito per i possessori dell’abbonamento culturale.', false],
+    ['Il cineclub dei bambini: CHF 40.- per la stagione, gratuito per gli altri figli. Entrata libera alla prova.', false],
+  ])('free admission only when the description says it for everybody: %s', (text, free) => {
+    const { price } = extractTioDetailMetadata(`<div class="col-12 col-xl-8"><h1>Serata inventata</h1><p>${text}</p></div>`);
+    expect(price).toEqual(free
+      ? { amount: 0, currency: 'CHF', isFree: true, priceSource: 'tio-agenda', priceField: 'description-free' }
+      : undefined);
   });
 
   it('returns undefined when the label is present but empty (tio.ch has no price on file)', () => {
@@ -762,12 +782,12 @@ describe('extractTioPrice + enrichEventsWithPrice (offers/JSON-LD gap, tio.ch "P
 
   it('keeps looking for a confident tariff after an unknown inline value', () => {
     const html = '<p><strong>Prezzo:</strong> Kategorie 1</p><p>Prezzo: CHF 20</p>';
-    expect(extractTioPrice(html)).toEqual({ amount: 20, currency: 'CHF', isFree: false });
+    expect(extractTioPrice(html)).toEqual({ amount: 20, currency: 'CHF', isFree: false, ...PRICE_LABEL });
   });
 
   it('keeps looking past unknown labelled paragraphs', () => {
     const html = '<p>Prezzo: Kategorie 1</p><p>Prezzo: CHF 20</p>';
-    expect(extractTioPrice(html)).toEqual({ amount: 20, currency: 'CHF', isFree: false });
+    expect(extractTioPrice(html)).toEqual({ amount: 20, currency: 'CHF', isFree: false, ...PRICE_LABEL });
     expect(extractTioPrice('<p>Prezzo: Kategorie 1</p>')).toBeUndefined();
   });
 
@@ -777,7 +797,7 @@ describe('extractTioPrice + enrichEventsWithPrice (offers/JSON-LD gap, tio.ch "P
       description: 'E TU CHI SEI? Uno spettacolo di e con Isabella Giampaolo. Con curiosità, empatia e un pizzico di salvifica ironia, lo spettacolo racconta una storia. Entrata libera con prenotazione gradita.',
       address: { street: 'Via Chiosso 9', postalCode: '6948', locality: 'Porza' },
       venue: 'Tertianum Cornaredo',
-      price: { amount: 0, currency: 'CHF', isFree: true },
+      price: { amount: 0, currency: 'CHF', isFree: true, priceSource: 'tio-agenda', priceField: 'description-free' },
       performer: { name: 'Isabella Giampaolo', credited: true },
     });
   });
@@ -810,7 +830,7 @@ describe('extractTioPrice + enrichEventsWithPrice (offers/JSON-LD gap, tio.ch "P
     const fakeFetch = async (url: string) =>
       url.endsWith('63071') ? '<strong>Prezzo:</strong> 19 CHF' : '<span class="d-none"><strong>Prezzo:</strong></span>';
     const out = await enrichEventsWithPrice(events, fakeFetch);
-    expect(out[0].price).toEqual({ amount: 19, currency: 'CHF', isFree: false });
+    expect(out[0].price).toEqual({ amount: 19, currency: 'CHF', isFree: false, ...PRICE_LABEL });
     expect(out[0].organizer).toBeUndefined();
     expect(out[0].performer).toBeUndefined();
     expect(out[1].price).toBeUndefined();

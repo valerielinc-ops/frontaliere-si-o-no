@@ -1905,6 +1905,9 @@ export function hasParsedPrice(price) {
   return Boolean(price) && (price.isFree === true || typeof price.amount === 'number');
 }
 
+const TEXT_EXACT = { free: 'never', from: false, text: true, currency: 'CHF' };
+const TEXT_TARIFF = { free: 'any', from: true, text: true };
+
 /**
  * Registry of publishable tariffs (rule H5): for each admitted source, the
  * structured fields whose value may be shown, and how. A price is published
@@ -1924,33 +1927,44 @@ export function hasParsedPrice(price) {
  *       field carries no currency: it is CHF only because the event location
  *       is in Switzerland (`currencySource: 'location.country'`).
  *     - OpenAgenda: the boolean `gratuit`, shown only as «free», never as an
- *       amount. The free-text `conditions` is never a price.
+ *       amount.
+ *   - 2027-01-01: the prices are always published, whatever the source, also
+ *     when the organizer wrote them as text. `eventTariffPrice()` in
+ *     event-metadata.mjs reads that text: `<field>-exact` is one CHF price and
+ *     nothing else, `<field>-tariff` the lowest price of the text, shown as
+ *     «from CHF X» or as free. A text it cannot read for sure gives no amount.
  *
- * One admitted field is a text: Guidle's `price-accordion-exact`, the tariff box
- * when all it says is one CHF price (`exactChfPrice` in crawl-guidle-events.mjs).
- * It never asserts free admission. The other tariff texts stay out.
+ * A bare `price-accordion`, or a price without `priceField`, was written by a
+ * reader that took «CHF 2» from «97.90 CHF / 2. Kategorie»: it stays out until
+ * the page is read again (`needsPriceRead` in crawl-guidle-events.mjs).
  *
  * Per-field rule:
  *   - `free`: 'only' (the field can only assert free admission), 'never'
  *     (a zero or free value from it is discarded), 'any'.
  *   - `from`: the amount is a minimum («from CHF X», AggregateOffer.lowPrice).
+ *   - `text`: a tariff read from prose. A structured field of any source comes
+ *     before it (`hasStructuredPrice`).
  *   - `currency` / `currencySource`: required on the price object when the
  *     source field itself has no currency.
  *
  * Key order is the precedence among duplicates (assemble-events-dataset.mjs).
- * A source outside this registry (Turismo Ticino, tio.ch, Genève agenda, …)
- * never makes a price reliable until its terms have been verified and the
- * owner adds it here.
+ * A source outside this registry never makes a price reliable.
  */
 export const EVENT_PRICE_FIELD_RULES = deepFreeze({
   myswitzerland: {
     'offers.price': { free: 'any', from: false },
     isAccessibleForFree: { free: 'only', from: false },
+    'detail-table-exact': TEXT_EXACT,
+    'detail-table-tariff': TEXT_TARIFF,
+    'index-content': TEXT_TARIFF,
+    'booking-page': { free: 'never', from: true, text: true },
   },
   guidle: {
     'offers.price': { free: 'any', from: false },
     isAccessibleForFree: { free: 'only', from: false },
-    'price-accordion-exact': { free: 'never', from: false, currency: 'CHF' },
+    'price-accordion-exact': TEXT_EXACT,
+    'price-accordion-tariff': TEXT_TARIFF,
+    'booking-page': { free: 'never', from: true, text: true },
   },
   classicascona: {
     'offers.price': { free: 'never', from: false },
@@ -1961,7 +1975,16 @@ export const EVENT_PRICE_FIELD_RULES = deepFreeze({
   },
   openagenda: {
     gratuit: { free: 'only', from: false },
+    'conditions-exact': TEXT_EXACT,
+    'conditions-tariff': TEXT_TARIFF,
   },
+  'tio-agenda': {
+    'price-label-exact': TEXT_EXACT,
+    'price-label-tariff': TEXT_TARIFF,
+    'description-free': { free: 'only', from: false, text: true },
+  },
+  ...Object.fromEntries(['nw-agenda', 'ow-agenda', 'chur-agenda', 'herisau-agenda', 'schwyz-agenda']
+    .map((source) => [source, { 'preis-exact': TEXT_EXACT, 'preis-tariff': TEXT_TARIFF }])),
 });
 
 function deepFreeze(value) {
@@ -1975,14 +1998,13 @@ function deepFreeze(value) {
 export const EVENT_PRICE_SOURCES = Object.freeze(Object.keys(EVENT_PRICE_FIELD_RULES));
 
 /**
- * Every field admitted for at least one source. Labelled HTML
- * tariff boxes (`detail-table`, `price-accordion`), indexed copy
- * (`index-content`), third-party ticketing pages (`booking-page`) and
- * OpenAgenda `conditions` are free text read by a parser: recorded, never
- * reliable. Publication is decided per source by `hasConfidentPrice`.
+ * Every structured field admitted for at least one source: the tariff texts are
+ * admitted too, but not listed here. Publication is decided per source by
+ * `hasConfidentPrice`.
  */
 export const STRUCTURED_EVENT_PRICE_FIELDS = Object.freeze([
-  ...new Set(Object.values(EVENT_PRICE_FIELD_RULES).flatMap((fields) => Object.keys(fields))),
+  ...new Set(Object.values(EVENT_PRICE_FIELD_RULES)
+    .flatMap((fields) => Object.keys(fields).filter((field) => !fields[field].text))),
 ]);
 
 /** The rule for a price's (source, field) pair, or undefined when not admitted. */
@@ -2003,10 +2025,8 @@ export function withEventPriceSource(price, priceSource, priceField) {
  * Whether a price is reliable enough to publish (schema.org `offers`,
  * `isAccessibleForFree`, the visible price line): it carries a value AND was
  * read from a field admitted for its source (`EVENT_PRICE_FIELD_RULES`),
- * within that field's rule. A tariff parsed from free text — or a legacy
- * record without `priceSource`/`priceField` — stays in the data but is not
- * reliable: asserting `price:"0"` or a parsed amount there would publish an
- * inference as a source fact.
+ * within that field's rule. A legacy record without `priceSource`/`priceField`
+ * stays in the data but is not reliable.
  */
 export function hasConfidentPrice(price) {
   if (!hasParsedPrice(price)) return false;
@@ -2020,15 +2040,20 @@ export function hasConfidentPrice(price) {
   return true;
 }
 
-/** Whether a reliable price is a minimum («from CHF X», AggregateOffer.lowPrice). */
+/** Whether a reliable price comes from a structured field and not from a tariff text. */
+export function hasStructuredPrice(price) {
+  return hasConfidentPrice(price) && eventPriceFieldRule(price).text !== true;
+}
+
+/** Whether a reliable price is a minimum («from CHF X», AggregateOffer.lowPrice). Free admission is not. */
 export function isFromEventPrice(price) {
-  return hasConfidentPrice(price) && eventPriceFieldRule(price).from === true;
+  return hasConfidentPrice(price) && eventPriceFieldRule(price).from === true
+    && price.isFree !== true && price.amount !== 0;
 }
 
 /**
  * OpenAgenda `gratuit` → a «free» price with its provenance, or undefined.
- * Only the boolean `true` counts; `false`, a missing field and the free-text
- * `conditions` never produce a price (D4, 2026-10-05).
+ * Only the boolean `true` counts (D4, 2026-10-05).
  */
 export function openAgendaGratuitPrice(event) {
   if (event?.gratuit !== true) return undefined;

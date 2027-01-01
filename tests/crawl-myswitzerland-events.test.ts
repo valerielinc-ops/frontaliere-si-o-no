@@ -54,7 +54,7 @@ import { reverseGeocodeCacheKey } from '../scripts/lib/events-utils.mjs';
 // structured; every other price is recorded with its field but not reliable.
 const OFFER_PRICE = { priceSource: 'myswitzerland', priceField: 'offers.price' };
 const FREE_FLAG = { priceSource: 'myswitzerland', priceField: 'isAccessibleForFree' };
-const DETAIL_TABLE = { priceSource: 'myswitzerland', priceField: 'detail-table' };
+const DETAIL_TABLE = { priceSource: 'myswitzerland', priceField: 'detail-table-tariff' };
 const INDEX_CONTENT = { priceSource: 'myswitzerland', priceField: 'index-content' };
 const BOOKING_PAGE = { priceSource: 'myswitzerland', priceField: 'booking-page' };
 
@@ -339,6 +339,9 @@ describe('extractIndexedEventPrice', () => {
   });
 
   it.each([
+    'buffetPrice: CHF 40',
+    'Una festa in piazza. buffetPrice: CHF 40',
+    'Una festa in piazza con buffet. Buffet price: CHF 40',
     'Il parcheggio è gratuito.',
     'Parking, free',
     'Drinks, gratis',

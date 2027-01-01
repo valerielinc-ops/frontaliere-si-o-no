@@ -29,17 +29,16 @@ import { realpathSync } from 'node:fs';
  *
  * Campi mai scritti: `location.email`, `location.phone`, i recapiti di
  * `registration` (se ne legge solo la voce `link`, che diventa `ticketUrl`) e
- * `conditions` (testo libero, al massimo 255 caratteri, mai un prezzo). Il
+ * il testo di `conditions` (libero, al massimo 255 caratteri: se ne scrive solo
+ * il prezzo che contiene). Il
  * mapping legge campi nominati, quindi un campo nuovo della API non entra nello
  * slice per caso.
  *
- * Prezzo (regola H5: solo un campo strutturato, con la fonte nel dato): SOLO
- * il booleano `gratuit` dell'ACG, e solo quando vale `true`, diventa
- * `{ amount: 0, isFree: true, priceSource: 'openagenda', priceField: 'gratuit' }`.
- * Lo pubblica soltanto `hasConfidentPrice()`, cioè quando il registro
- * `EVENT_PRICE_SOURCES`/`STRUCTURED_EVENT_PRICE_FIELDS` di events-utils.mjs
- * ammette quella coppia: finché non la ammette il dato resta nello slice e la
- * pagina non mostra nessun prezzo.
+ * Prezzo: il booleano `gratuit` dell'ACG, solo quando vale `true`, diventa
+ * «gratuito» (`priceField: 'gratuit'`); altrimenti vale il prezzo scritto in
+ * `conditions` (`eventTariffPrice`, decisione del proprietario del 2027-01-01).
+ * Lo pubblica soltanto `hasConfidentPrice()`, secondo il registro
+ * `EVENT_PRICE_FIELD_RULES` di events-utils.mjs.
  *
  * Immagini: la guida immagini di OpenAgenda ricorda che le agende sono
  * esportabili in licenza aperta e che chi pubblica deve avere i diritti per
@@ -66,7 +65,7 @@ import {
   normalizeText,
   resolveComuneNationwide,
 } from './lib/events-utils.mjs';
-import { fillEventPeopleDefaults } from './lib/event-metadata.mjs';
+import { fillEventPeopleDefaults, openAgendaConditionsPrice } from './lib/event-metadata.mjs';
 import { eventTicketUrl, scheduleDaysOf, sharedEndTime } from './lib/event-occurrences.mjs';
 import { mergeEventsIntoSlice } from './lib/crawl-checkpoint.mjs';
 
@@ -388,6 +387,9 @@ export function mapOpenAgendaEvent(raw, agenda) {
   };
   if (agenda.readsGratuit && raw.gratuit === true) {
     record.price = { amount: 0, currency: 'CHF', isFree: true, priceSource: 'openagenda', priceField: 'gratuit' };
+  } else {
+    const tariff = openAgendaConditionsPrice(raw);
+    if (tariff) record.price = tariff;
   }
   return record;
 }

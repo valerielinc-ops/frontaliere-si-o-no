@@ -37,10 +37,9 @@ import {
   scheduleFactsFromTimings,
 } from '../scripts/crawl-openagenda-events.mjs';
 import {
-  EVENT_PRICE_SOURCES,
   EVENT_SOURCES,
-  STRUCTURED_EVENT_PRICE_FIELDS,
   hasConfidentPrice,
+  hasStructuredPrice,
   slugifyEvent,
 } from '../scripts/lib/events-utils.mjs';
 import { RC_TO_ENV } from '../scripts/load-rc-env.mjs';
@@ -168,7 +167,7 @@ describe('OpenAgenda: mappatura sul record evento', () => {
   });
 });
 
-describe('OpenAgenda: prezzo solo dal booleano gratuit dell\'ACG', () => {
+describe('OpenAgenda: prezzo dal booleano gratuit dell\'ACG, altrimenti dalle condizioni', () => {
   it('gratuit === true → prezzo gratuito con fonte e campo nel dato', () => {
     const record = mapOpenAgendaEvent(raw(70000001), ACG)!;
     expect(record.price).toEqual({
@@ -176,22 +175,23 @@ describe('OpenAgenda: prezzo solo dal booleano gratuit dell\'ACG', () => {
     });
   });
 
-  it('gratuit === false, gratuit assente o un\'agenda diversa dall\'ACG → nessun prezzo', () => {
-    expect(mapOpenAgendaEvent(raw(70000002), ACG)!.price).toBeUndefined();
-    expect(mapOpenAgendaEvent(raw(70000005), ACG)!.price).toBeUndefined();
-    expect(mapOpenAgendaEvent(raw(70000001), VILLE)!.price).toBeUndefined();
+  it('senza gratuit: true vale il prezzo scritto in conditions, in ogni agenda', () => {
+    const tariff = { currency: 'CHF', priceSource: 'openagenda', priceField: 'conditions-tariff' };
+    expect(mapOpenAgendaEvent(raw(70000002), ACG)!.price).toEqual({ ...tariff, amount: 15, isFree: false });
+    expect(mapOpenAgendaEvent(raw(70000005), ACG)!.price).toEqual({ ...tariff, amount: 0, isFree: true });
+    expect(mapOpenAgendaEvent(raw(70000001), VILLE)!.price).toEqual({ ...tariff, amount: 0, isFree: true });
   });
 
-  it('conditions non diventa mai un prezzo, nemmeno quando dice «Gratuit»', () => {
-    const atelier = raw(70000005);
-    expect(atelier.conditions.fr).toMatch(/gratuit/i);
-    expect(mapOpenAgendaEvent(atelier, ACG)!.price).toBeUndefined();
+  it('conditions senza un prezzo leggibile → nessun prezzo', () => {
+    for (const conditions of [undefined, {}, { fr: 'Sur inscription' }, { fr: 'De 0.- à 30.- CHF' }, { fr: 'Gratuit pour les enfants' }]) {
+      expect(mapOpenAgendaEvent({ ...raw(70000005), conditions }, ACG)!.price).toBeUndefined();
+    }
   });
 
-  it('si pubblica solo quando il registro H5 ammette openagenda/gratuit', () => {
-    const { price } = mapOpenAgendaEvent(raw(70000001), ACG)!;
-    const admitted = EVENT_PRICE_SOURCES.includes('openagenda') && STRUCTURED_EVENT_PRICE_FIELDS.includes('gratuit');
-    expect(hasConfidentPrice(price)).toBe(admitted);
+  it('il registro ammette entrambi, e solo il booleano è un campo strutturato', () => {
+    const [free, tariff] = [70000001, 70000002].map((uid) => mapOpenAgendaEvent(raw(uid), ACG)!.price);
+    expect([hasConfidentPrice(free), hasStructuredPrice(free)]).toEqual([true, true]);
+    expect([hasConfidentPrice(tariff), hasStructuredPrice(tariff)]).toEqual([true, false]);
   });
 });
 

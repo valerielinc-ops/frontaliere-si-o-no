@@ -56,11 +56,13 @@ import {
   loadEventTitleTranslationCache,
   saveEventTitleTranslationCache,
   hasParsedPrice,
+  withEventPriceSource,
 } from './lib/events-utils.mjs';
 import { freeTranslateWithRetryDetailed, asTranslationResult } from './lib/free-translate.mjs';
 import {
   extractEventPeopleFromText,
-  parseEventPriceText,
+  eventTariffPrice,
+  statesFreeAdmission,
   extractEventPeopleFromTitle,
   fillEventPeopleDefaults,
   normalizeEventPeople,
@@ -348,17 +350,17 @@ export async function mirrorEventImages(events, mirrorFn = mirrorEventImage) {
 }
 
 /**
- * Parse an event detail page's "Prezzo:" label into `{amount, currency,
- * isFree}` via the shared `parseEventPriceText` (same parser guidle's price
- * accordion uses). tio.ch renders the label unconditionally but leaves it
- * empty when no price is on file — `parseEventPriceText('')` correctly returns
- * `undefined` for that case, so no price signal never becomes a fabricated
- * one. Returns `undefined` when the label itself is missing (page shape
+ * Parse an event detail page's "Prezzo:" label via the shared
+ * `eventTariffPrice` (same reader guidle's price accordion uses), stamped
+ * `price-label-exact` or `price-label-tariff`. tio.ch renders the label
+ * unconditionally but leaves it empty when no price is on file: the reader
+ * returns `undefined` for that case, so no price signal never becomes a
+ * fabricated one. Returns `undefined` when the label itself is missing (page shape
  * changed, or fetch returned something unexpected).
  */
 export function extractTioPrice(html) {
   const m = /<strong>\s*Prezzo:\s*<\/strong>\s*([^<]*)/i.exec(html || '');
-  const inline = m ? parseEventPriceText(m[1]) : undefined;
+  const inline = m ? eventTariffPrice(m[1], SOURCE.key, 'price-label') : undefined;
   if (hasParsedPrice(inline)) return inline;
 
   // Some detail pages render the label as a plain paragraph, while the
@@ -370,7 +372,7 @@ export function extractTioPrice(html) {
     const value = text(paragraph);
     const labelled = /^Prezzo:\s*(.+)$/i.exec(value);
     if (!labelled) continue;
-    const parsed = parseEventPriceText(labelled[1]);
+    const parsed = eventTariffPrice(labelled[1], SOURCE.key, 'price-label');
     if (hasParsedPrice(parsed)) return parsed;
   }
   return undefined;
@@ -464,8 +466,9 @@ export function extractTioDetailMetadata(html) {
     address.locality = postalMatch[2].trim();
   }
 
-  const price = extractTioPrice(html) || (/(?:entrata libera|ingresso libero|gratuit[oa])/i.test(descriptionText)
-    ? parseEventPriceText('entrata libera')
+  // «Lezione di prova gratuita» or a free concert of a festival is not free admission.
+  const price = extractTioPrice(html) || (statesFreeAdmission(descriptionText)
+    ? withEventPriceSource({ amount: 0, currency: 'CHF', isFree: true }, SOURCE.key, 'description-free')
     : undefined);
   const sourcePeople = extractEventPeopleFromText(descriptionText, { includePerformer: 'explicit' });
   const titlePeople = extractEventPeopleFromTitle(titleText);
