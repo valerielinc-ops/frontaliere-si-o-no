@@ -145,6 +145,9 @@ describe('Tio targeted event refresh', () => {
   });
 });
 
+// 180 day pages through the real DOM parser take about 15 s on a busy runner.
+const LONG_SCAN_TIMEOUT_MS = 60_000;
+
 describe('Tio schedule and scan', () => {
   const panel = (dates: string) => `<div class="info"><p><strong>Info Evento</strong></p><p>Per tutti</p><p>${dates}<br> dalle 20.30</p></div>`;
   const range = panel('da Sabato 30 Maggio 2026 <br> a Mercoledì 30 Dicembre 2026');
@@ -353,7 +356,7 @@ describe('Tio schedule and scan', () => {
       expect(retry.pagesFail).toBe(0);
       expect(retry.pagesUnknown).toBe(0);
     }
-  });
+  }, LONG_SCAN_TIMEOUT_MS);
 
   it('caps a requested horizon at 180 days', async () => {
     const requestedUrls: string[] = [];
@@ -367,7 +370,7 @@ describe('Tio schedule and scan', () => {
     expect(result.pagesOk).toBe(180);
     expect(result.pagesFail).toBe(0);
     expect(result.events).toHaveLength(180);
-  });
+  }, LONG_SCAN_TIMEOUT_MS);
 
   it('refreshes a detail daily or weekly according to its known start date', () => {
     const previous = { ...event, startDate: '2027-02-25', crawledAt: '2026-12-26T08:00:00Z' };

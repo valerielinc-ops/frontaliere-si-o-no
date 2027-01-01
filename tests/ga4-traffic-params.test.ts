@@ -31,7 +31,10 @@ describe('neutralizeGa4TrafficParams', () => {
   const body = analyticsSource.slice(analyticsSource.indexOf('const logFirebaseOnly ='), analyticsSource.indexOf('const log = ('));
   expect(body).toContain('params = neutralizeGa4TrafficParams(params);');
   const log = analyticsSource.slice(analyticsSource.indexOf('const log = ('));
-  expect(log.indexOf('posthogCapture(eventName, enrichedParams)')).toBeLessThan(log.indexOf('logFirebaseOnly(eventName, enrichedParams)'));
+  const mirrorAt = log.indexOf('posthogCapture(eventName, enrichedParams)');
+  const firebaseAt = log.indexOf('logFirebaseOnly(eventName, withJobSimilarTopVariant(eventName, enrichedParams))');
+  expect(mirrorAt).toBeGreaterThanOrEqual(0);
+  expect(firebaseAt).toBeGreaterThan(mirrorAt);
  });
 });
 
