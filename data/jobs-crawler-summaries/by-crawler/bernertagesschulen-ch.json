@@ -1,7 +1,7 @@
 {
   "key": "bernertagesschulen-ch",
   "label": "Verein Berner Tagesschulen",
-  "generatedAt": "2027-01-01T10:30:23.657Z",
+  "generatedAt": "2027-01-01T22:32:43.015Z",
   "total": 5,
   "discovered": 7,
   "parsed": 5,
@@ -74,10 +74,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 5,
-  "durationMs": 28082,
-  "avgDurationMs": 28082,
+  "durationMs": 23388,
+  "avgDurationMs": 23388,
   "durationHistory": [
-    28082
+    23388
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -95,7 +95,7 @@
       "url": "https://oda-soziales-bern.ch/stellenportal/detail/eine-einen-mitarbeiterin-mitarbeiter-mit-paedagogischer-ausbildung-1155",
       "source": "Verein Berner Tagesschulen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:30:07.468Z",
+      "crawledAt": "2027-01-01T22:32:31.614Z",
       "addressLocality": "Grossaffoltern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -118,7 +118,7 @@
       "salaryMax": 105500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:30:07.468Z",
+      "validThrough": "2027-03-15T22:32:31.614Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -140,7 +140,7 @@
       "url": "https://oda-soziales-bern.ch/stellenportal/detail/lerncoach-1154",
       "source": "Verein Berner Tagesschulen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:30:07.468Z",
+      "crawledAt": "2027-01-01T22:32:31.614Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -163,7 +163,7 @@
       "salaryMax": 105500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:30:07.468Z",
+      "validThrough": "2027-03-15T22:32:31.614Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -185,7 +185,7 @@
       "url": "https://oda-soziales-bern.ch/stellenportal/detail/fachperson-fruehe-kindheit-m-f-d-1156",
       "source": "Verein Berner Tagesschulen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:30:07.463Z",
+      "crawledAt": "2027-01-01T22:32:31.613Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -208,7 +208,7 @@
       "salaryMax": 105500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:30:07.463Z",
+      "validThrough": "2027-03-15T22:32:31.613Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -230,7 +230,7 @@
       "url": "https://oda-soziales-bern.ch/stellenportal/detail/stellvertretende-standortleitung-1157",
       "source": "Verein Berner Tagesschulen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:30:07.459Z",
+      "crawledAt": "2027-01-01T22:32:31.612Z",
       "addressLocality": "Köniz",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -253,7 +253,7 @@
       "salaryMax": 119000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T10:30:07.459Z",
+      "validThrough": "2027-03-19T22:32:31.612Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -275,7 +275,7 @@
       "url": "https://oda-soziales-bern.ch/stellenportal/detail/sozialpaedagoge-sozialpaedagogin-1158",
       "source": "Verein Berner Tagesschulen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:30:07.447Z",
+      "crawledAt": "2027-01-01T22:32:31.611Z",
       "addressLocality": "Toffen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -298,7 +298,7 @@
       "salaryMax": 105500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:30:07.447Z",
+      "validThrough": "2027-03-22T22:32:31.611Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -309,5 +309,5 @@
       }
     }
   ],
-  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
+  "codeCommit": "9e63e8cd6e8d12673a4acef020eb7768ec3e5628"
 }

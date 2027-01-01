@@ -1,16 +1,16 @@
 {
   "key": "cambiavalute",
   "label": "Cambiavalute",
-  "generatedAt": "2027-01-01T10:29:49.593Z",
+  "generatedAt": "2027-01-01T22:32:13.111Z",
   "total": 2,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 340274,
-  "avgDurationMs": 340274,
+  "durationMs": 180097,
+  "avgDurationMs": 180097,
   "durationHistory": [
-    340274
+    180097
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -37,7 +37,7 @@
       },
       "companyKey": "cambiavalute",
       "companyDomain": "cambiavalute.ch",
-      "crawledAt": "2026-12-31T22:33:42.945Z",
+      "crawledAt": "2027-01-01T22:32:00.692Z",
       "firstSeenAt": "2026-04-24T09:46:25.778Z",
       "country": "CH",
       "sourceLang": "it",
@@ -55,7 +55,7 @@
       "postalCode": "6500",
       "streetAddress": "Ticino",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T22:33:42.945Z",
+      "validThrough": "2027-01-31T22:32:00.692Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "_qualityScore": 94,
@@ -87,7 +87,7 @@
       },
       "companyKey": "cambiavalute",
       "companyDomain": "cambiavalute.ch",
-      "crawledAt": "2026-12-31T22:33:42.945Z",
+      "crawledAt": "2027-01-01T22:32:00.692Z",
       "firstSeenAt": "2026-04-24T09:46:25.778Z",
       "country": "CH",
       "sourceLang": "it",
@@ -105,7 +105,7 @@
       "postalCode": "6500",
       "streetAddress": "Ticino",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T22:33:42.945Z",
+      "validThrough": "2027-01-31T22:32:00.692Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "junior",
       "_qualityScore": 94,
@@ -117,5 +117,5 @@
       }
     }
   ],
-  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
+  "codeCommit": "9e63e8cd6e8d12673a4acef020eb7768ec3e5628"
 }
