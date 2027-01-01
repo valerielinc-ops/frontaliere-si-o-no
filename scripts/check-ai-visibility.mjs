@@ -3,7 +3,7 @@ import { pathToFileURL } from 'node:url';
 /**
  * check-ai-visibility.mjs — Monitor AI search engine citations of frontaliereticino.ch
  *
- * Checks whether AI platforms (Perplexity, ChatGPT, Google AI Overviews)
+ * Checks whether AI platforms (Perplexity and grounded search models)
  * cite frontaliereticino.ch for the site's top keyword queries.
  *
  * Usage:
@@ -12,13 +12,13 @@ import { pathToFileURL } from 'node:url';
  *
  * Environment variables (loaded via load-rc-env.mjs in CI):
  *   PERPLEXITY_API_KEY  — Perplexity Sonar API (primary, supports citations)
- *   OPENROUTER_API_KEY  — OpenRouter with the web-search plugin (second grounded
- *                         platform; metered, see OPENROUTER_MAX_REQUESTS)
- *   GH_MODELS_PAT       — GitHub Models PAT for GPT-4o (tertiary check)
- *   GROQ_API_KEY        — Groq API (fallback)
+ *   GROQ_API_KEY        — Groq GPT-OSS with built-in browser search (grounded)
+ *   OPENROUTER_API_KEY  — OpenRouter with the web-search plugin (metered; capped
+ *                         at OPENROUTER_MAX_REQUESTS real HTTP attempts)
  *
  *   AI_VISIBILITY_OPENROUTER_DISABLED=1 — kill switch: drops the OpenRouter
  *                         platform entirely (not listed, no requests, no cost)
+ *   AI_VISIBILITY_GROQ_DISABLED=1 — kill switch: drops Groq entirely
  *
  * Outputs:
  *   reports/ai-visibility-{YYYY-MM-DD}.json   — Full structured report
@@ -29,8 +29,6 @@ import { readFile, writeFile, appendFile, mkdir } from 'node:fs/promises';
 import { existsSync, realpathSync, readFileSync } from 'node:fs';
 import { join, dirname, resolve, basename, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-
-import { GH_MODELS_URL } from './lib/gh-models-endpoint.mjs';
 
 const AI_VISIBILITY_SCRIPT_PATH = fileURLToPath(import.meta.url);
 const __dirname = dirname(AI_VISIBILITY_SCRIPT_PATH);
@@ -99,14 +97,15 @@ const VERBOSE = process.argv.includes('--verbose');
 
 // ─── API helpers ────────────────────────────────────────────────────────────
 
-function getPerplexityKey() { return (process.env.PERPLEXITY_API_KEY || '').trim(); }
-function getGhModelsPat() { return (process.env.GH_MODELS_PAT || '').trim(); }
-function getOpenRouterKey() { return (process.env.OPENROUTER_API_KEY || '').trim(); }
+const MAX_ATTEMPTS = 3;
 
-// OpenRouter's web search is METERED, so this platform — unlike the others,
-// whose cost is either zero or a flat quota — ships with an explicit per-run
-// ceiling and a kill switch. One billable search request per monitored query,
-// never more.
+function getPerplexityKey() { return (process.env.PERPLEXITY_API_KEY || '').trim(); }
+function getOpenRouterKey() { return (process.env.OPENROUTER_API_KEY || '').trim(); }
+function getGroqKey() { return (process.env.GROQ_API_KEY || '').trim(); }
+
+// OpenRouter's web search is metered and has a dedicated per-run request
+// ceiling and kill switch. One billable search request per monitored query,
+// never more. Groq browser search has its own bounded retry-inclusive cap below.
 //
 // The bound that actually holds is OPENROUTER_MAX_REQUESTS: it is the number of
 // billable search requests per run, and it is independent of how OpenRouter
@@ -144,14 +143,41 @@ const OPENROUTER_WEB_ENGINE = 'exa';
 function openRouterWebEngine() { return OPENROUTER_WEB_ENGINE; }
 const OPENROUTER_MAX_REQUESTS = QUERIES.length;
 let openRouterRequests = 0;
+let openRouterOutOfCredit = false;
+const OPENROUTER_NO_CREDIT = Object.freeze({ unmeasured: 'openrouter-no-credit' });
+
+// Bound Groq browser-search calls, including retries, to three attempts per
+// tracked query. This puts a hard upper bound on a run's browser-search spend.
+const GROQ_MAX_REQUESTS = QUERIES.length * MAX_ATTEMPTS;
+let groqRequests = 0;
+let groqNextRequestAt = 0;
+let groqTokenEstimate = 6000;
+// Il job ha 30 minuti. Riserviamo il tempo restante alla scrittura dei report.
+const RUN_TIME_MS = 25 * 60_000;
+let measurementDeadline = Infinity;
+const UNMEASURED_DEADLINE = Object.freeze({ unmeasured: 'run-time-limit' });
+const UNMEASURED_GROQ_BUDGET_CAP = Object.freeze({ unmeasured: 'groq-per-run-cap' });
 
 /** Kill switch — read at call time so it can be flipped per run (and stubbed). */
 function isOpenRouterDisabled() {
   return /^(1|true|yes|on)$/i.test((process.env.AI_VISIBILITY_OPENROUTER_DISABLED || '').trim());
 }
 
+function isGroqDisabled() {
+  return /^(1|true|yes|on)$/i.test((process.env.AI_VISIBILITY_GROQ_DISABLED || '').trim());
+}
+
 /** Reset the per-run request budget (a run = one process; tests need it too). */
-function resetOpenRouterBudget() { openRouterRequests = 0; }
+function resetOpenRouterBudget() {
+  openRouterRequests = 0;
+  openRouterOutOfCredit = false;
+}
+
+function resetGroqBudget() {
+  groqRequests = 0;
+  groqNextRequestAt = 0;
+  groqTokenEstimate = 6000;
+}
 
 // A query the spend cap PREVENTED from being sent is not the same outcome as a
 // query that ran and surfaced nothing: the first was never measured, the second
@@ -188,7 +214,7 @@ async function queryPerplexity(query) {
     }),
   });
 
-    if (!res) return null;
+  if (!res) return null;
 
   const data = await readJsonResponse('Perplexity', res, hasChatCompletionEnvelope);
   if (!data) return null;
@@ -198,40 +224,103 @@ async function queryPerplexity(query) {
   return { content, citations, raw: data };
 }
 
-/**
- * Call GitHub Models (GPT-4o) via OpenAI-compatible API.
- */
-async function queryGitHubModels(query) {
-  const key = getGhModelsPat();
-  if (!key) return null;
+function updateGroqPacing(headers, totalTokens) {
+  if (Number.isFinite(totalTokens)) groqTokenEstimate = Math.max(groqTokenEstimate, totalTokens);
+  const remaining = headers.get('x-ratelimit-remaining-tokens');
+  if (remaining === null || !Number.isFinite(Number(remaining)) || Number(remaining) >= groqTokenEstimate) return;
 
-  const res = await fetchWithRetry('GitHub Models', GH_MODELS_URL, {
+  const reset = headers.get('x-ratelimit-reset-tokens')?.match(/^(?:(\d+)m)?(?:(\d+(?:\.\d+)?)s)?$/);
+  if (!reset || (!reset[1] && !reset[2])) return;
+  const resetMs = Number(reset[1] || 0) * 60_000 + Number(reset[2] || 0) * 1000;
+  groqNextRequestAt = Date.now() + Math.min(resetMs + 500, 70_000);
+}
+
+function parseGroqSources(message) {
+  const citations = new Set(extractUrls(message.content));
+  const retrieved = new Set();
+  const toolsByCursor = new Map();
+
+  for (const tool of Array.isArray(message.executed_tools) ? message.executed_tools : []) {
+    const results = tool?.search_results?.results;
+    const urls = Array.isArray(results) ? results.map(result => result?.url) : [];
+    if (tool?.type === 'browser_search' || tool?.type === 'browser.open') {
+      for (const url of urls) {
+        if (typeof url === 'string' && /^https?:\/\//i.test(url)) retrieved.add(url);
+      }
+    }
+    if (!Number.isInteger(tool?.index) || tool.index < 0) continue;
+
+    // Il cursore della citazione è l'indice dello strumento. L'ID nel
+    // risultato della ricerca serve invece a scegliere quale pagina aprire.
+    const page = typeof tool.output === 'string'
+      ? tool.output.match(/^L1: URL:[ \t]*(?:\r?\nL2: )?(https?:\/\/\S+)[ \t]*$/m)?.[1]
+      : undefined;
+    const uniquePage = tool.type === 'browser.open' && urls.length === 1 && page === urls[0];
+    toolsByCursor.set(tool.index, !toolsByCursor.has(tool.index) && uniquePage ? page : null);
+  }
+
+  for (const marker of message.content.matchAll(/【(\d+)†L\d+(?:-L\d+)?】/g)) {
+    const page = toolsByCursor.get(Number(marker[1]));
+    if (page) citations.add(page);
+  }
+
+  return {
+    citations: [...citations],
+    retrieved: [...retrieved].filter(url => isSiteUrl(url) && !citations.has(url)),
+  };
+}
+
+async function queryGroq(query) {
+  const key = getGroqKey();
+  if (!key || isGroqDisabled()) return null;
+
+  const waitMs = groqNextRequestAt - Date.now();
+  if (waitMs > 0 && groqRequests < GROQ_MAX_REQUESTS) {
+    if (waitMs >= measurementDeadline - Date.now()) return UNMEASURED_DEADLINE;
+    await sleep(waitMs);
+  }
+  groqNextRequestAt = 0;
+
+  let cappedBySpendGuard = false;
+  const res = await fetchWithRetry('Groq', 'https://api.groq.com/openai/v1/chat/completions', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
       'Authorization': `Bearer ${key}`,
     },
     body: JSON.stringify({
-      // models.github.ai requires publisher-prefixed ids.
-      model: 'openai/gpt-4o',
+      model: 'openai/gpt-oss-120b',
       messages: [
         {
           role: 'system',
-          content: 'You are a helpful assistant. When answering, cite specific websites with full URLs.',
+          content: 'Answer in the language of the query using browser search. Cite the pages you used with their full URLs.',
         },
         { role: 'user', content: query },
       ],
-      max_tokens: 1024,
-      temperature: 0.2,
+      max_completion_tokens: 2048,
+      reasoning_effort: 'low',
+      tool_choice: 'required',
+      tools: [{ type: 'browser_search' }],
     }),
+  }, {
+    beforeAttempt: () => {
+      if (groqRequests >= GROQ_MAX_REQUESTS) {
+        console.warn(`  ⚠ Groq per-run cap reached (${GROQ_MAX_REQUESTS} requests) — not measured`);
+        cappedBySpendGuard = true;
+        return false;
+      }
+      groqRequests++;
+      return true;
+    },
   });
 
-  if (!res) return null;
+  if (!res) return cappedBySpendGuard ? UNMEASURED_GROQ_BUDGET_CAP : null;
 
-  const data = await readJsonResponse('GitHub Models', res, hasChatCompletionEnvelope);
+  const data = await readJsonResponse('Groq', res, hasChatCompletionEnvelope);
+  updateGroqPacing(res.headers, data?.usage?.total_tokens);
   if (!data) return null;
-  const content = data.choices?.[0]?.message?.content || '';
-  return { content, citations: [], raw: data };
+  const message = data.choices[0].message;
+  return { content: message.content, ...parseGroqSources(message), raw: data };
 }
 
 /**
@@ -245,6 +334,7 @@ async function queryGitHubModels(query) {
 async function queryOpenRouter(query) {
   const key = getOpenRouterKey();
   if (!key || isOpenRouterDisabled()) return null;
+  if (openRouterOutOfCredit) return OPENROUTER_NO_CREDIT;
 
   let cappedBySpendGuard = false;
   const res = await fetchWithRetry('OpenRouter', 'https://openrouter.ai/api/v1/chat/completions', {
@@ -269,6 +359,12 @@ async function queryOpenRouter(query) {
       temperature: 0.2,
     }),
   }, {
+    stopOnStatus: status => {
+      if (status !== 402) return false;
+      openRouterOutOfCredit = true;
+      console.warn('  ⚠ OpenRouter API 402: credito esaurito, piattaforma sospesa per questa esecuzione');
+      return true;
+    },
     // The cap is this metered platform's only spend guarantee, so it is
     // charged per HTTP request emitted, retries included.
     beforeAttempt: () => {
@@ -327,8 +423,6 @@ async function queryOpenRouter(query) {
  * callers turn that into `checked: false`, never into "not cited": a rate limit
  * is not a visibility signal (see the score accounting in runCheck).
  */
-const MAX_ATTEMPTS = 3;
-
 // Per-platform, per-RUN ceiling on time spent sleeping between retries (issue #7398).
 // MAX_ATTEMPTS bounds the wait of a SINGLE call (<=120s with `Retry-After: 60`),
 // but runCheck makes one call per platform per query: 20 queries x ~120s is ~40
@@ -347,18 +441,17 @@ function resetRetryBudget() { retryBudgetLeftMs.clear(); }
 /**
  * Reset EVERY per-run budget, at the one place a run begins.
  *
- * Both ceilings live in module state, so "per run" only holds if something
- * clears them per run. The OpenRouter cap was cleared at the top of runCheck();
- * the retry budget was cleared nowhere, so it was per-IMPORT — a second
- * runCheck() in the same process (or a test that imported this surface after
- * one that burned retries) started with the waiting budget already spent and
- * gave up on the first transient failure without retrying, recording an
- * unreached platform for a query that would have answered on attempt 2 (issue
- * #7489 item 3). Resetting them one by one at call sites is what let them
- * drift apart: any budget added here is reset by construction.
+ * Provider request caps and retry waits live in module state, so "per run" only
+ * holds if something clears them per run. The OpenRouter cap was reset at the
+ * top of runCheck(), but the retry budget was not; a second runCheck() in the
+ * same process could then give up on its first transient failure without
+ * retrying, recording an unreached platform for a query that would have
+ * answered on attempt 2 (issue #7489 item 3). Resetting every budget together
+ * keeps later additions from drifting apart.
  */
 function resetRunBudgets() {
   resetOpenRouterBudget();
+  resetGroqBudget();
   resetRetryBudget();
 }
 
@@ -366,8 +459,7 @@ function resetRunBudgets() {
  * Parse and validate a successful provider response without allowing an
  * upstream brownout page, health response, or unrelated JSON payload to abort
  * the whole visibility run. A 2xx response does not prove the provider
- * contract (GitHub Models returned plain-text `OK` during its retirement
- * brownout).
+ * contract.
  */
 function isRecord(value) {
   return value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -382,7 +474,13 @@ function hasChatCompletionEnvelope(data) {
 }
 
 async function readJsonResponse(label, res, isExpectedEnvelope = isRecord) {
-  const body = await res.text();
+  let body;
+  try {
+    body = await res.text();
+  } catch (err) {
+    if (Date.now() >= measurementDeadline) return null;
+    throw err;
+  }
   let data;
   try {
     data = JSON.parse(body);
@@ -414,8 +512,10 @@ function spendRetryBudget(label, ms) {
   return true;
 }
 
-async function fetchWithRetry(label, url, init, { beforeAttempt } = {}) {
+async function fetchWithRetry(label, url, init, { beforeAttempt, stopOnStatus } = {}) {
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+    const remaining = measurementDeadline - Date.now();
+    if (remaining <= 0) return null;
     const last = attempt === MAX_ATTEMPTS;
     // Metered callers charge their budget HERE, per HTTP request actually
     // emitted (issue #7404): a retry re-sends the request, so counting once
@@ -423,8 +523,10 @@ async function fetchWithRetry(label, url, init, { beforeAttempt } = {}) {
     // aborts without emitting.
     if (beforeAttempt && beforeAttempt(attempt) === false) return null;
     try {
-      const res = await fetch(url, init);
+      const options = Number.isFinite(remaining) ? { ...init, signal: AbortSignal.timeout(remaining) } : init;
+      const res = await fetch(url, options);
       if (res.ok) return res;
+      if (stopOnStatus?.(res.status)) return null;
 
       const body = await res.text();
       const transient = res.status === 429 || res.status >= 500;
@@ -436,7 +538,7 @@ async function fetchWithRetry(label, url, init, { beforeAttempt } = {}) {
       const waitMs = Number.isFinite(retryAfter) && retryAfter > 0
         ? Math.min(retryAfter * 1000, 60_000)
         : 2000 * 2 ** (attempt - 1);
-      if (!spendRetryBudget(label, waitMs)) return null;
+      if (waitMs >= measurementDeadline - Date.now() || !spendRetryBudget(label, waitMs)) return null;
       console.warn(`  ⚠ ${label} API ${res.status} (attempt ${attempt}/${MAX_ATTEMPTS}) — retry in ${Math.round(waitMs / 1000)}s`);
       await sleep(waitMs);
     } catch (err) {
@@ -445,7 +547,7 @@ async function fetchWithRetry(label, url, init, { beforeAttempt } = {}) {
         return null;
       }
       const backoffMs = 2000 * 2 ** (attempt - 1);
-      if (!spendRetryBudget(label, backoffMs)) return null;
+      if (backoffMs >= measurementDeadline - Date.now() || !spendRetryBudget(label, backoffMs)) return null;
       console.warn(`  ⚠ ${label} error: ${err.message} (attempt ${attempt}/${MAX_ATTEMPTS})`);
       await sleep(backoffMs);
     }
@@ -454,6 +556,21 @@ async function fetchWithRetry(label, url, init, { beforeAttempt } = {}) {
 }
 
 // ─── Analysis helpers ───────────────────────────────────────────────────────
+
+function extractUrls(content) {
+  return (content.match(/https?:\/\/[^\s"'<>\])}*`【】]+/gi) || [])
+    .map(url => url.replace(/[.,;:!?)]+$/, ''));
+}
+
+function isSiteUrl(url) {
+  if (!/^https?:\/\//i.test(url)) return false;
+  try {
+    const host = new URL(url).hostname;
+    return host === SITE_DOMAIN || host.endsWith(`.${SITE_DOMAIN}`);
+  } catch {
+    return false;
+  }
+}
 
 /**
  * Check if text or citations reference our site.
@@ -564,13 +681,18 @@ function applyPlatformAnswer(result, platform, answer) {
     result.platforms[platform] = {
       checked: false,
       unmeasured: answer.unmeasured,
-      error: 'not measured: per-run request cap reached',
+      error: answer.unmeasured.endsWith('-cap')
+        ? 'not measured: per-run request cap reached'
+        : 'non misurata: ' + answer.unmeasured,
     };
     return result.platforms[platform];
   }
 
   const citations = answer.citations || [];
-  const mention = findSiteMention(answer.content, citations);
+  const citedUrls = platform === 'groq' ? citations.filter(isSiteUrl) : null;
+  const mention = citedUrls
+    ? { cited: citedUrls.length > 0, citedUrls }
+    : findSiteMention(answer.content, citations);
   const competitors = findCompetitorMentions(answer.content, citations);
 
   result.platforms[platform] = {
@@ -579,6 +701,7 @@ function applyPlatformAnswer(result, platform, answer) {
     citedUrls: mention.citedUrls,
     competitorsCited: competitors,
     totalCitations: citations.length,
+    ...(platform === 'groq' ? { retrieved: answer.retrieved || [] } : {}),
   };
   if (mention.cited) {
     result.citedByAny = true;
@@ -598,7 +721,7 @@ function applyPlatformAnswer(result, platform, answer) {
 function detectPlatforms() {
   return {
     perplexity: !!getPerplexityKey(),
-    chatgpt: !!getGhModelsPat(),
+    groq: !!getGroqKey() && !isGroqDisabled(),
     openrouter: !!getOpenRouterKey() && !isOpenRouterDisabled(),
   };
 }
@@ -649,8 +772,8 @@ async function runCheck() {
     if (availablePlatforms.length === 0) {
       console.log('\n⚠ No API keys detected. Set one or more of:');
       console.log('   PERPLEXITY_API_KEY  — Perplexity Sonar API (best: returns native citations)');
+      console.log('   GROQ_API_KEY        — Groq browser search (grounded; capped per run)');
       console.log('   OPENROUTER_API_KEY  — OpenRouter web search (grounded; metered, capped per run)');
-      console.log('   GH_MODELS_PAT       — GitHub Models (GPT-4o)');
       console.log('\n   In CI, keys are loaded from Firebase Remote Config via load-rc-env.mjs.');
       console.log('   Locally: export PERPLEXITY_API_KEY="pplx-..." before running.');
     }
@@ -659,56 +782,53 @@ async function runCheck() {
 
   if (availablePlatforms.length === 0) {
     console.error('\n❌ No API keys available. Cannot perform visibility check.');
-    console.error('   Set at least one of: PERPLEXITY_API_KEY, OPENROUTER_API_KEY, GH_MODELS_PAT');
+    console.error('   Set at least one of: PERPLEXITY_API_KEY, GROQ_API_KEY, OPENROUTER_API_KEY');
     process.exit(1);
   }
 
   // Run checks
   const results = [];
 
-  for (const [i, { q, lang, category }] of QUERIES.entries()) {
-    console.log(`\n[${i + 1}/${QUERIES.length}] "${q}" (${lang})`);
+  measurementDeadline = Date.now() + RUN_TIME_MS;
+  try {
+    for (const [i, { q, lang, category }] of QUERIES.entries()) {
+      console.log(`\n[${i + 1}/${QUERIES.length}] "${q}" (${lang})`);
 
-    const result = {
-      query: q,
-      lang,
-      category,
-      platforms: {},
-      citedByAny: false,
-      citedUrls: [],
-      competitorsCited: [],
-    };
+      const result = {
+        query: q,
+        lang,
+        category,
+        platforms: {},
+        citedByAny: false,
+        citedUrls: [],
+        competitorsCited: [],
+      };
 
-    // Perplexity (primary — has native citations)
-    if (platforms.perplexity) {
-      console.log('  → Perplexity...');
-      applyPlatformAnswer(result, 'perplexity', await queryPerplexity(q));
-      await sleep(1500); // Rate limit: ~20 req/min for Sonar
+      for (const [platform, queryProvider, delay] of [
+        ['perplexity', queryPerplexity, 1500],
+        ['groq', queryGroq, 0],
+        ['openrouter', queryOpenRouter, 1000],
+      ]) {
+        if (!platforms[platform]) continue;
+        const answer = Date.now() < measurementDeadline ? await queryProvider(q) : UNMEASURED_DEADLINE;
+        const entry = applyPlatformAnswer(result, platform,
+          Date.now() >= measurementDeadline ? UNMEASURED_DEADLINE : answer);
+        if (delay && !entry.unmeasured && i < QUERIES.length - 1) {
+          await sleep(Math.max(0, Math.min(delay, measurementDeadline - Date.now())));
+        }
+      }
+
+      result.checkedByAny = Object.values(result.platforms).some(p => p.checked);
+      result.citedUrls = [...new Set(result.citedUrls)];
+      result.competitorsCited = [...new Set(result.competitorsCited)];
+      results.push(result);
     }
+  } finally {
+    measurementDeadline = Infinity;
+  }
 
-    // OpenRouter (second grounded platform — web-search plugin, metered)
-    if (platforms.openrouter) {
-      console.log('  → OpenRouter (web search)...');
-      applyPlatformAnswer(result, 'openrouter', await queryOpenRouter(q));
-      await sleep(1000);
-    }
-
-    // ChatGPT (via GitHub Models)
-    if (platforms.chatgpt) {
-      console.log('  → ChatGPT (GitHub Models)...');
-      applyPlatformAnswer(result, 'chatgpt', await queryGitHubModels(q));
-      await sleep(1000);
-    }
-
-    // A query counts as observed only if at least one platform answered. A
-    // query nobody could reach is unknown, not "not cited".
-    result.checkedByAny = Object.values(result.platforms).some(p => p?.checked);
-
-    // Deduplicate
-    result.citedUrls = [...new Set(result.citedUrls)];
-    result.competitorsCited = [...new Set(result.competitorsCited)];
-
-    results.push(result);
+  if (platforms.groq) {
+    console.log(`   Groq browser-search requests: ${groqRequests}/${GROQ_MAX_REQUESTS}`);
   }
 
   // ── Build report ────────────────────────────────────────────────────────
@@ -719,6 +839,9 @@ async function runCheck() {
   // total API outage into a credible-looking 0/20 report (issue #7005).
   const queriesChecked = results.filter(r => r.checkedByAny).length;
 
+  const platformsAnswered = availablePlatforms.filter(platform =>
+    results.some(result => result.platforms[platform]?.checked));
+
   const report = {
     meta: {
       date: dateStr,
@@ -727,6 +850,7 @@ async function runCheck() {
       totalQueries: QUERIES.length,
       queriesChecked,
       platformsChecked: availablePlatforms,
+      platformsAnswered,
       score: citedCount,
       scoreMax: queriesChecked,
       scorePercent: queriesChecked > 0 ? Math.round((citedCount / queriesChecked) * 100) : 0,
@@ -736,7 +860,7 @@ async function runCheck() {
   };
 
   // Load previous report for trend comparison
-  const trend = await loadPreviousReport(dateStr);
+  const trend = await loadPreviousReport(dateStr, platformsAnswered);
   if (trend) {
     report.trend = trend;
   }
@@ -776,6 +900,7 @@ async function runCheck() {
     totalQueries: QUERIES.length,
     scorePercent: report.meta.scorePercent,
     platformsChecked: availablePlatforms,
+    platformsAnswered,
     // `null` = the query could not be checked this run, distinct from `false`
     // (checked, not cited) — the month-over-month diff must skip it.
     results: Object.fromEntries(results.map(r => [r.query, r.checkedByAny ? r.citedByAny : null])),
@@ -818,7 +943,12 @@ function buildCompetitorSummary(results) {
 
 // ─── Load previous report for trend ─────────────────────────────────────────
 
-async function loadPreviousReport(currentDate) {
+function sameAnsweredPlatforms(current, previous) {
+  return current.length > 0 && Array.isArray(previous)
+    && current.length === previous.length && current.every(platform => previous.includes(platform));
+}
+
+async function loadPreviousReport(currentDate, platformsAnswered) {
   // Primary source: committed append-only history file. reports/ is gitignored,
   // so in CI it starts empty every run — only this file survives across the
   // monthly schedule and can back the trend.
@@ -834,6 +964,9 @@ async function loadPreviousReport(currentDate) {
         if (!entry?.date || entry.date === currentDate) continue;
         // A run where no platform answered carries no score to compare against.
         if (entry.queriesChecked === 0) continue;
+        // Lo storico precedente elencava le chiavi disponibili. Solo il nuovo
+        // campo prova quali piattaforme abbiano effettivamente risposto.
+        if (!sameAnsweredPlatforms(platformsAnswered, entry.platformsAnswered)) return null;
         return {
           previousDate: entry.date,
           previousScore: entry.score ?? 0,
@@ -858,6 +991,9 @@ async function loadPreviousReport(currentDate) {
     if (files.length === 0) return null;
 
     const prevData = JSON.parse(await readFile(join(REPORTS_DIR, files[0]), 'utf8'));
+    const previousPlatforms = [...new Set((prevData.results || []).flatMap(result =>
+      Object.keys(result.platforms || {}).filter(platform => result.platforms[platform]?.checked)))];
+    if (!sameAnsweredPlatforms(platformsAnswered, previousPlatforms)) return null;
     const prevScore = prevData.meta?.score ?? 0;
     const prevDate = prevData.meta?.date ?? 'unknown';
 
@@ -891,6 +1027,7 @@ function generateMarkdown(report) {
     `**Score**: ${meta.score}/${meta.scoreMax} checked queries cite us (${meta.scorePercent}%)`,
     `**Queries checked**: ${meta.queriesChecked ?? meta.scoreMax}/${meta.totalQueries} (the rest: no platform answered — not counted as a miss)`,
     `**Platforms checked**: ${meta.platformsChecked.join(', ')}`,
+    ...(meta.platformsAnswered ? [`**Piattaforme con risposta**: ${meta.platformsAnswered.join(', ') || 'nessuna'}`] : []),
   ];
 
   // Trend
@@ -901,7 +1038,7 @@ function generateMarkdown(report) {
   }
 
   lines.push('', '---', '', '## Per-Query Results', '',
-    'Legend: ✅ cited · ❌ checked, not cited · ⚪ platform unreachable · ⏸ not measured, per-run spend cap reached (both excluded from the score)', '');
+    'Legend: ✅ cited · ❌ checked, not cited · ⚪ platform unreachable · ⏸ not measured (limite di richieste, credito o tempo) (both excluded from the score)', '');
 
   // Table header
   const platformCols = meta.platformsChecked.map(p => p.charAt(0).toUpperCase() + p.slice(1));
@@ -925,6 +1062,14 @@ function generateMarkdown(report) {
     lines.push('', '## Cited URLs', '');
     for (const r of citedResults) {
       lines.push(`- **"${r.query}"**: ${r.citedUrls.join(', ')}`);
+    }
+  }
+
+  const retrievedResults = results.filter(r => r.platforms.groq?.retrieved?.length);
+  if (retrievedResults.length > 0) {
+    lines.push('', '## Pagine trovate da Groq e non citate (retrieved)', '');
+    for (const r of retrievedResults) {
+      lines.push(`- **"${r.query}"**: ${r.platforms.groq.retrieved.join(', ')}`);
     }
   }
 
@@ -1035,7 +1180,7 @@ export {
   generateMarkdown,
   loadPreviousReport,
   queryPerplexity,
-  queryGitHubModels,
+  queryGroq,
   runCheck,
   queryOpenRouter,
   applyPlatformAnswer,
@@ -1043,9 +1188,12 @@ export {
   openRouterWebEngine,
   listAvailablePlatforms,
   resetOpenRouterBudget,
+  resetGroqBudget,
   resetRetryBudget,
   resetRunBudgets,
   OPENROUTER_MAX_REQUESTS,
+  GROQ_MAX_REQUESTS,
   RETRY_BUDGET_MS,
   UNMEASURED_BUDGET_CAP,
+  UNMEASURED_GROQ_BUDGET_CAP,
 };

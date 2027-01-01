@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it, vi, afterEach } from 'vitest';
 
 import {
+  GROQ_MAX_REQUESTS,
   OPENROUTER_MAX_REQUESTS,
   applyPlatformAnswer,
   citedHosts,
@@ -16,12 +17,14 @@ import {
   listAvailablePlatforms,
   openRouterWebEngine,
   queryPerplexity,
-  queryGitHubModels,
+  queryGroq,
   queryOpenRouter,
+  resetGroqBudget,
   resetOpenRouterBudget,
   resetRetryBudget,
   RETRY_BUDGET_MS,
   UNMEASURED_BUDGET_CAP,
+  UNMEASURED_GROQ_BUDGET_CAP,
 } from '../scripts/check-ai-visibility.mjs';
 
 /**
@@ -61,6 +64,7 @@ afterEach(() => {
   vi.unstubAllEnvs();
   vi.useRealTimers();
   resetOpenRouterBudget();
+  resetGroqBudget();
   resetRetryBudget();
 });
 
@@ -72,6 +76,33 @@ const openRouterAnswer = (url: string) => new Response(JSON.stringify({
     },
   }],
 }), { status: 200 });
+
+const permessoG = 'https://frontaliereticino.ch/articoli-frontaliere/permesso-g-pro-contro-2024/';
+const altraPagina = 'https://frontaliereticino.ch/guides/permesso-g-vantaggi-svantaggi/';
+
+const groqAnswer = (content: string, headers?: Record<string, string>, totalTokens = 5700) =>
+  new Response(JSON.stringify({
+    choices: [{
+      message: {
+        content,
+        executed_tools: [
+          {
+            index: 0,
+            type: 'browser_search',
+            search_results: { results: [{ url: permessoG }, { url: altraPagina }] },
+          },
+          {
+            index: 1,
+            type: 'browser.open',
+            arguments: '{"cursor":0,"id":0}',
+            output: `L0: \nL1: URL:\nL2: ${permessoG}\nL3: Permesso G frontaliere: vantaggi e svantaggi`,
+            search_results: { results: [{ url: permessoG }] },
+          },
+        ],
+      },
+    }],
+    usage: { total_tokens: totalTokens },
+  }), { status: 200, headers });
 
 describe('script entry point', () => {
   it('runs when dynamically imported by an npm bin wrapper', () => {
@@ -177,18 +208,18 @@ describe('fetchWithRetry', () => {
     const fetchMock = vi.spyOn(globalThis, 'fetch')
       .mockImplementation(async () => new Response('retired', { status: 410 }));
 
-    expect(await fetchWithRetry('GitHub Models', 'https://example.test', {})).toBeNull();
+    expect(await fetchWithRetry('Retired service', 'https://example.test', {})).toBeNull();
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 });
 
 describe('provider response parsing', () => {
-  it('treats a successful non-JSON GitHub Models response as unavailable', async () => {
-    vi.stubEnv('GH_MODELS_PAT', 'ghp-test');
+  it('treats a successful non-JSON Groq response as unavailable', async () => {
+    vi.stubEnv('GROQ_API_KEY', 'gsk-test');
     const fetchMock = vi.spyOn(globalThis, 'fetch')
       .mockResolvedValue(new Response('OK\n', { status: 200 }));
 
-    await expect(queryGitHubModels('costo vita Ticino')).resolves.toBeNull();
+    await expect(queryGroq('costo vita Ticino')).resolves.toBeNull();
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
@@ -201,28 +232,145 @@ describe('provider response parsing', () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
-  it.each(['"OK"', '[]', '{}'])('treats HTTP 200 JSON %s without a GitHub Models answer envelope as unavailable', async body => {
-    vi.stubEnv('GH_MODELS_PAT', 'ghp-test');
+  it.each(['"OK"', '[]', '{}'])('treats HTTP 200 JSON %s without a Groq answer envelope as unavailable', async body => {
+    vi.stubEnv('GROQ_API_KEY', 'gsk-test');
     const fetchMock = vi.spyOn(globalThis, 'fetch')
       .mockResolvedValue(new Response(body, { status: 200 }));
 
-    await expect(queryGitHubModels('costo vita Ticino')).resolves.toBeNull();
+    await expect(queryGroq('costo vita Ticino')).resolves.toBeNull();
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 
   it('accepts the valid answer envelopes for the active providers', async () => {
     vi.stubEnv('PERPLEXITY_API_KEY', 'pplx-test');
-    vi.stubEnv('GH_MODELS_PAT', 'ghp-test');
+    vi.stubEnv('GROQ_API_KEY', 'gsk-test');
     const responseBodies = [
       JSON.stringify({ choices: [{ message: { content: 'Perplexity answer' } }], citations: [] }),
-      JSON.stringify({ choices: [{ message: { content: 'GitHub Models answer' } }] }),
+      JSON.stringify({ choices: [{ message: { content: 'Groq answer' } }] }),
     ];
     const fetchMock = vi.spyOn(globalThis, 'fetch')
       .mockImplementation(async () => new Response(responseBodies.shift()!, { status: 200 }));
 
     await expect(queryPerplexity('costo vita Ticino')).resolves.toMatchObject({ content: 'Perplexity answer' });
-    await expect(queryGitHubModels('costo vita Ticino')).resolves.toMatchObject({ content: 'GitHub Models answer' });
+    await expect(queryGroq('costo vita Ticino')).resolves.toMatchObject({ content: 'Groq answer' });
     expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe('Groq browser-search platform', () => {
+  it('requires browser search and records its grounded citation URLs', async () => {
+    vi.stubEnv('GROQ_API_KEY', 'gsk-test');
+    const fetchMock = vi.spyOn(globalThis, 'fetch')
+      .mockImplementation(async () => groqAnswer(`Fonte: **${permessoG}**`));
+
+    const result = { platforms: {}, citedByAny: false, citedUrls: [], competitorsCited: [] };
+    const entry = applyPlatformAnswer(result, 'groq', await queryGroq('costo vita Ticino'));
+    const [url, init] = fetchMock.mock.calls[0];
+    const body = JSON.parse((init as RequestInit).body as string);
+
+    expect(url).toBe('https://api.groq.com/openai/v1/chat/completions');
+    expect((init as RequestInit).headers).toMatchObject({ Authorization: 'Bearer gsk-test' });
+    expect(body).toMatchObject({
+      model: 'openai/gpt-oss-120b',
+      max_completion_tokens: 2048,
+      tool_choice: 'required',
+      tools: [{ type: 'browser_search' }],
+    });
+    expect(body).not.toHaveProperty('citation_options');
+    expect(listAvailablePlatforms()).toContain('groq');
+    expect(entry).toMatchObject({ checked: true, cited: true, totalCitations: 1 });
+    expect(entry.citedUrls).toEqual([permessoG]);
+    expect(entry.retrieved).toEqual([altraPagina]);
+    expect(result.citedByAny).toBe(true);
+  });
+
+  it.each([
+    ['Fonte【1†L17-L33】【1†L39-L53】', true, [altraPagina]],
+    ['Fonte ambigua【0†L4-L6】【7†L17-L33】', false, [permessoG, altraPagina]],
+    ['Fonte: https://altro.example/?q=frontaliereticino.ch', false, [permessoG, altraPagina]],
+  ])('interpreta le fonti in %s', async (content, cited, retrieved) => {
+    vi.stubEnv('GROQ_API_KEY', 'gsk-test');
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async () => groqAnswer(content));
+
+    const result = query({ checkedByAny: true });
+    const entry = applyPlatformAnswer(result, 'groq', await queryGroq('permesso G vantaggi svantaggi'));
+    expect(entry).toMatchObject({ checked: true, cited, retrieved });
+    expect(entry.citedUrls).toEqual(cited ? [permessoG] : []);
+    const markdown = generateMarkdown({
+      meta: meta({ platformsChecked: ['groq'] }),
+      results: [result],
+      competitorSummary: [],
+    });
+    expect(markdown).toContain('## Pagine trovate da Groq e non citate (retrieved)');
+    expect(markdown.split('(retrieved)')[1]).toContain(altraPagina);
+  });
+
+  it.each([
+    ['7.66s', 6000, 5700, 0],
+    ['7.66s', 5999, 5700, 8160],
+    ['1m2.5s', 6200, 6500, 63000],
+    ['1m20s', 5999, 5700, 70000],
+  ])('attende il reset %s con %i token rimasti e %i consumati', async (reset, remaining, used, wait) => {
+    vi.stubEnv('GROQ_API_KEY', 'gsk-test');
+    vi.useFakeTimers();
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => groqAnswer('Risposta', {
+      'x-ratelimit-remaining-tokens': String(remaining),
+      'x-ratelimit-reset-tokens': reset,
+    }, used));
+    await queryGroq('prima domanda');
+    const next = queryGroq('seconda domanda');
+    if (wait > 0) {
+      await vi.advanceTimersByTimeAsync(wait - 1);
+      expect(fetchMock).toHaveBeenCalledTimes(1);
+      await vi.advanceTimersByTimeAsync(1);
+    }
+    await next;
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('is absent without its key or when disabled, and ignores the retired GitHub Models key', async () => {
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => groqAnswer('https://x.test'));
+    vi.stubEnv('GH_MODELS_PAT', 'ghp-test');
+    vi.stubEnv('GROQ_API_KEY', '');
+    expect(listAvailablePlatforms()).not.toContain('groq');
+    expect(listAvailablePlatforms()).not.toContain('chatgpt');
+
+    vi.stubEnv('GROQ_API_KEY', 'gsk-test');
+    vi.stubEnv('AI_VISIBILITY_GROQ_DISABLED', '1');
+    expect(listAvailablePlatforms()).not.toContain('groq');
+    await expect(queryGroq('costo vita Ticino')).resolves.toBeNull();
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it('caps real requests including retries and marks queries after the cap unmeasured', async () => {
+    vi.stubEnv('GROQ_API_KEY', 'gsk-test');
+    vi.spyOn(globalThis, 'setTimeout').mockImplementation(((fn: () => void) => {
+      fn();
+      return 0 as unknown as ReturnType<typeof setTimeout>;
+    }) as typeof setTimeout);
+    let requests = 0;
+    const fetchMock = vi.spyOn(globalThis, 'fetch').mockImplementation(async () => {
+      requests++;
+      return requests <= 3
+        ? new Response('slow down', { status: 429 })
+        : groqAnswer('https://comparis.ch/x');
+    });
+
+    await queryGroq('retry this query');
+    expect(fetchMock).toHaveBeenCalledTimes(3);
+    for (let i = 3; i < GROQ_MAX_REQUESTS; i++) await queryGroq(`q${i}`);
+
+    expect(fetchMock).toHaveBeenCalledTimes(GROQ_MAX_REQUESTS);
+    expect(await queryGroq('costo vita Ticino')).toEqual(UNMEASURED_GROQ_BUDGET_CAP);
+
+    const result = { platforms: {}, citedByAny: false, citedUrls: [], competitorsCited: [] };
+    const entry = applyPlatformAnswer(result, 'groq', UNMEASURED_GROQ_BUDGET_CAP);
+    expect(entry).toEqual({
+      checked: false,
+      unmeasured: 'groq-per-run-cap',
+      error: 'not measured: per-run request cap reached',
+    });
+    expect(entry.cited).toBeUndefined();
   });
 });
 
