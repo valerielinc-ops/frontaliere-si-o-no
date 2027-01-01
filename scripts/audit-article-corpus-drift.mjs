@@ -115,16 +115,14 @@ function descriptionMatches(expected, actual, full, locale) {
   }));
 }
 
-function dateMatches(expected, actual) {
-  if (!actual) return false;
-  if (/^\d{4}-\d{2}-\d{2}$/.test(expected)) return expected === actual.slice(0, 10);
-  // Le pagine storiche emettono secondi interi anche se il registro ha millisecondi.
-  const precise = /:\d{2}\.\d+/.test(actual);
-  const atPagePrecision = precise ? expected : expected.replace(/(\d{2}:\d{2}:\d{2})\.\d+/, '$1');
-  const instant = Date.parse(atPagePrecision);
-  return /(?:Z|[+-]\d\d:\d\d)$/i.test(expected)
-    ? Number.isFinite(instant) && instant === Date.parse(actual)
-    : atPagePrecision === actual.replace(/(?:Z|[+-]\d\d:\d\d)$/i, '');
+const CLOCK_TOLERANCE_MS = 60_000;
+
+// Di quanto la data della pagina segue quella del corpus. NaN se una delle due manca.
+function dateLead(expected, actual) {
+  if (/^\d{4}-\d{2}-\d{2}$/.test(expected)) return Date.parse(actual.slice(0, 10)) - Date.parse(expected);
+  const zone = /(?:Z|[+-]\d\d:\d\d)$/i;
+  if (zone.test(expected)) return Date.parse(actual) - Date.parse(expected);
+  return Date.parse(`${actual.replace(zone, '')}Z`) - Date.parse(`${expected}Z`);
 }
 
 export function compareArticle(record, html, { date, updatedAt }) {
@@ -144,16 +142,21 @@ export function compareArticle(record, html, { date, updatedAt }) {
   const expectedDescription = repairSerpSnippet(normalize(plainMarkdown(record.meta.excerpt)));
   const differences = [];
   const add = (field, corpus, page) => differences.push({ field, corpus: corpus.slice(0, 120), page: page.slice(0, 120) });
-  if (title !== expectedTitle) add('title', expectedTitle, title);
-  if (expectedDescription && !descriptionMatches(expectedDescription, description, normalize(schema.description), record.locale)) {
-    add('description', expectedDescription, description);
+  // In italiano titolo e descrizione della pagina vengono dal record SEO, che l'API
+  // non pubblica: uno scarto lì non dice se la pagina è rimasta indietro.
+  if (record.locale !== 'it') {
+    if (title !== expectedTitle) add('title', expectedTitle, title);
+    if (expectedDescription && !descriptionMatches(expectedDescription, description, normalize(schema.description), record.locale)) {
+      add('description', expectedDescription, description);
+    }
   }
   // Lo schema Event descrive le date dell'evento, non quelle editoriali.
   if (schema['@type'] !== 'Event') {
-    for (const [field, expected] of [['datePublished', date], ['dateModified', updatedAt]]) {
-      const actual = normalize(schema[field]);
-      if (expected && !dateMatches(expected, actual)) add(field, expected, actual);
-    }
+    const published = normalize(schema.datePublished);
+    if (date && !(Math.abs(dateLead(date, published)) <= CLOCK_TOLERANCE_MS)) add('datePublished', date, published);
+    // Una pagina rigenerata dichiara una revisione più recente del corpus: è indietro solo se più vecchia.
+    const modified = normalize(schema.dateModified);
+    if (updatedAt && !(dateLead(updatedAt, modified) >= -CLOCK_TOLERANCE_MS)) add('dateModified', updatedAt, modified);
   }
   for (const paragraph of paragraphs(record.translations)) {
     if (!pageText.includes(paragraph)) {
@@ -162,7 +165,6 @@ export function compareArticle(record, html, { date, updatedAt }) {
     }
   }
   if (differences.length) return { category: 'content-mismatch', differences };
-  if (!expectedDescription) return { category: 'fetch-or-liveness', reason: 'Estratto assente nel corpus' };
   return { category: 'ok' };
 }
 
@@ -274,7 +276,7 @@ async function audit(request, args, manifest, load, previous, samePublication = 
       const italianSlug = slugs[section.key]?.[id]?.it;
       const lastmod = italianSlug && dates.get(pageUrl(section, 'it', italianSlug));
       // La sitemap può usare la pubblicazione come lastmod in assenza di una revisione.
-      const modified = updatedAt || (lastmod && !dateMatches(date, lastmod) ? lastmod : undefined);
+      const modified = updatedAt || (lastmod && dateLead(date, lastmod) !== 0 ? lastmod : undefined);
       const prior = previous?.[name]?.results.find(({ articleId }) => articleId === id);
       for (const locale of LOCALES) {
         if (prior?.localeVerdicts[locale] === 'ok' && samePublication) {

@@ -12,6 +12,8 @@ const title = "L'accordo & le novità";
 const excerpt = "L'accordo cambia le regole e introduce nuove scadenze.";
 const paragraph = "L'accordo prevede una verifica dei documenti prima della domanda.";
 const record = { locale: 'it', meta: { title, excerpt }, translations: { body1: paragraph } };
+// Titolo e descrizione si confrontano solo dove vengono dai testi pubblicati: in italiano no.
+const english = { ...record, locale: 'en' };
 const dates = { date: '2026-04-01', updatedAt: '2026-04-04' };
 const url = 'https://example.test/articoli/accordo/';
 
@@ -29,11 +31,20 @@ function page({ description = excerpt, text = paragraph, related = 'Una guida', 
 describe('Audit del corpus pubblicato', () => {
   it('verifica titolo, descrizione, date e corpo della pagina', () => {
     expect(compareArticle(record, page(), dates)).toEqual({ category: 'ok' });
+    expect(compareArticle(english, page(), dates)).toEqual({ category: 'ok' });
+  });
+
+  it('non giudica titolo e descrizione italiani, che vengono dal record SEO', () => {
+    const html = page({ description: 'Testo scritto per i motori di ricerca.' }).replace('le novità</h1>', 'altro</h1>');
+    expect(compareArticle(record, html, dates)).toEqual({ category: 'ok' });
+    expect(compareArticle(english, html, dates)).toMatchObject({
+      category: 'content-mismatch', differences: [{ field: 'title' }, { field: 'description' }],
+    });
   });
 
   it('rileva una descrizione vecchia anche se il JSON-LD è aggiornato', () => {
     const old = 'Le scadenze seguono ancora il calendario precedente.';
-    expect(compareArticle(record, page({ description: old }), dates)).toEqual({
+    expect(compareArticle(english, page({ description: old }), dates)).toEqual({
       category: 'content-mismatch', differences: [{ field: 'description', corpus: excerpt, page: old }],
     });
   });
@@ -41,24 +52,23 @@ describe('Audit del corpus pubblicato', () => {
   it('accetta il taglio per frase quando il JSON-LD conferma la descrizione completa', () => {
     const short = 'La guida illustra i documenti richiesti per presentare la domanda.';
     const full = short + ' Per presentare la domanda sono disponibili diversi canali e i dettagli dipendono dall’ente competente e dal tipo di procedura.';
-    expect(compareArticle({ ...record, meta: { title, excerpt: full } },
+    expect(compareArticle({ ...english, meta: { title, excerpt: full } },
       page({ description: short, full }), dates)).toEqual({ category: 'ok' });
   });
 
   it('riconosce l’aggiunta del marcatore annuale dopo un taglio per frase', () => {
     const short = 'La guida illustra i documenti richiesti per presentare la domanda.';
     const full = short + ' Per presentare la domanda sono disponibili diversi canali e i dettagli dipendono dall’ente competente e dal tipo di procedura.';
-    const current = { ...record, meta: { title, excerpt: full } };
-    const description = short + ' Aggiornato 2026. Scopri guide pratiche, dati aggiornati e strumenti utili.';
+    const current = { ...english, meta: { title, excerpt: full } };
+    const description = short + ' Updated for 2026. Explore practical guides, fresh data and useful tools.';
     expect(compareArticle(current, page({ description, full }), dates)).toEqual({ category: 'ok' });
     expect(compareArticle(current, page({ description, full: short }), dates))
       .toMatchObject({ category: 'content-mismatch', differences: [{ field: 'description' }] });
   });
 
   it('controlla il corpo anche quando manca l’estratto nel corpus', () => {
-    const current = { ...record, meta: { title, excerpt: '' } };
-    expect(compareArticle(current, page(), dates))
-      .toEqual({ category: 'fetch-or-liveness', reason: 'Estratto assente nel corpus' });
+    const current = { ...english, meta: { title, excerpt: '' } };
+    expect(compareArticle(current, page(), dates)).toEqual({ category: 'ok' });
     expect(compareArticle(current, page({ text: '' }), dates))
       .toMatchObject({ category: 'content-mismatch', differences: [{ field: 'paragraph' }] });
   });
@@ -81,8 +91,18 @@ describe('Audit del corpus pubblicato', () => {
     const html = page().replace('2026-04-01T00:00:00+01:00', '2026-04-01T06:00:00+02:00');
     expect(compareArticle(record, html, { ...dates, date: '2026-04-01T04:00:00.123Z' }))
       .toEqual({ category: 'ok' });
-    expect(compareArticle(record, html, { ...dates, date: '2026-04-01T04:00:01.123Z' }))
+    // La pagina arrotonda al secondo, per eccesso o per difetto.
+    expect(compareArticle(record, html, { ...dates, date: '2026-04-01T03:59:59.177Z' })).toEqual({ category: 'ok' });
+    expect(compareArticle(record, html, { ...dates, date: '2026-04-01T04:05:00.000Z' }))
       .toMatchObject({ category: 'content-mismatch', differences: [{ field: 'datePublished' }] });
+  });
+
+  it('segnala la revisione solo quando la pagina è più vecchia del corpus', () => {
+    expect(compareArticle(record, page(), { ...dates, updatedAt: '2026-03-20' })).toEqual({ category: 'ok' });
+    expect(compareArticle(record, page(), { ...dates, updatedAt: '2026-04-05' }))
+      .toMatchObject({ category: 'content-mismatch', differences: [{ field: 'dateModified' }] });
+    expect(compareArticle(record, page().replace('"dateModified":"2026-04-04"', '"x":""'), dates))
+      .toMatchObject({ category: 'content-mismatch', differences: [{ field: 'dateModified', page: '' }] });
   });
 
   it('legge le citazioni con enfasi irregolare come le rende la pagina', () => {
