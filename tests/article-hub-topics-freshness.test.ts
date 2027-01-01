@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { topicIndexCountProblem } from '../scripts/check-article-hub-landings.mjs';
+import { recentArticleCount, topicIndexCountProblem } from '../scripts/check-article-hub-landings.mjs';
 
 function tile(count: number, label = 'Articoli') {
   return `<div class="s-tlbl">${label}</div> <div class="s-tval">${count}</div>`;
@@ -18,5 +18,16 @@ describe('Freschezza degli indici degli argomenti', () => {
     expect(topicIndexCountProblem(tile(10, 'Artikel').replaceAll('"', ''), 'de', 10, 0)).toBeNull();
     expect(topicIndexCountProblem(tile(10, 'Themen'), 'de', 10, 0)).toMatch(/assente/);
     expect(topicIndexCountProblem(tile(10) + tile(10), 'it', 10, 0)).toMatch(/ambiguo/);
+  });
+
+  it('conta tra i recenti solo gli articoli con una data verificata nella finestra', () => {
+    const now = Date.now();
+    const hoursAgo = (hours: number) => new Date(now - hours * 3_600_000).toISOString();
+    const count = (date: string) => recentArticleCount([{ id: 'esempio', date }], now - 48 * 3_600_000, now);
+    expect(count(hoursAgo(3))).toBe(1);
+    expect(count(hoursAgo(60))).toBe(0);
+    // Il corpus lascia vuota una data storica che non si può verificare.
+    expect(count('')).toBe(0);
+    expect(() => count('ieri')).toThrow(/esempio/);
   });
 });

@@ -124,6 +124,20 @@ const TOPIC_INDEX = {
   fr: { segment: 'sujets', label: 'Articles' },
 };
 
+/**
+ * Articles published inside the window. An empty date is a real state: the
+ * corpus leaves it blank when a historical date cannot be verified. Any other
+ * value that does not parse is a broken API and throws.
+ */
+export function recentArticleCount(articles, cutoff, now) {
+  return articles.filter(({ id, date }) => {
+    if (!date) return false;
+    const published = Date.parse(date);
+    if (!Number.isFinite(published)) throw new Error(`data illeggibile per l'articolo ${id}: ${date}`);
+    return published >= cutoff && published <= now;
+  }).length;
+}
+
 export function topicIndexCountProblem(html, locale, total, recent) {
   const label = TOPIC_INDEX[locale].label;
   const pattern = new RegExp(
@@ -190,11 +204,7 @@ async function main() {
     if (!Array.isArray(articles) || articles.length !== manifest.counts?.[api.counter]) {
       throw new Error(`${api.articles}: il conteggio non corrisponde al manifest`);
     }
-    const recent = articles.filter((article) => {
-      const published = Date.parse(article.date);
-      if (!Number.isFinite(published)) throw new Error(`${api.articles}: data articolo illeggibile`);
-      return published >= cutoff && published <= now;
-    }).length;
+    const recent = recentArticleCount(articles, cutoff, now);
     recentBySection.set(section, { total: articles.length, recent });
     const newest = [...articles].sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
     if (!newest) {
