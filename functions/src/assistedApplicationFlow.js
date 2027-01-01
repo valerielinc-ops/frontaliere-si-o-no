@@ -1511,13 +1511,17 @@ export function transition(flow, event, { order = {}, draft = null, answers = {}
       break;
     case 'candidate_reject': {
       if (state !== 'candidate_review') return ignore('not_candidate_review');
-      const feedback = String(event.feedback || '').trim().slice(0, 2000);
+      // Whole: the endpoint refuses a text over its limit and says so (assistedApplicationReview.js), nothing is cut here.
+      const feedback = String(event.feedback || '').trim();
       next.feedback = [...current.feedback, { round: current.round, at: nowMs, text: feedback }];
+      // The owner reads it too (1 January 2027): candidates use this field to say they are stuck (a file that does
+      // not upload), and a new draft alone does not answer them. The words are read from the flow when the e-mail is built.
+      const ownerNotice = { type: 'email', kind: 'owner_candidate_feedback', feedbackRound: current.round };
       // The third draft the candidate was shown, whatever its number (roundsShown).
       if (current.shownRounds.length >= MAX_REVIEW_ROUNDS) {
         next.state = 'owner_takeover';
         next.heldBy = ['max_rounds'];
-        effects = [{ type: 'email', kind: 'owner_takeover', reason: 'max_rounds' }];
+        effects = [{ type: 'email', kind: 'owner_takeover', reason: 'max_rounds' }, ownerNotice];
         break;
       }
       next.state = 'regenerating';
@@ -1525,7 +1529,7 @@ export function transition(flow, event, { order = {}, draft = null, answers = {}
       next.deadlineAt = null;
       next.reminderAt = null;
       next.heldBy = [];
-      effects = [{ type: 'dispatch', mode: 'draft', reason: 'candidate_feedback' }];
+      effects = [{ type: 'dispatch', mode: 'draft', reason: 'candidate_feedback' }, ownerNotice];
       break;
     }
     case 'submit_succeeded':

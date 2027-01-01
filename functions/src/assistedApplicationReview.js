@@ -42,7 +42,9 @@ import {
   tailoredCvDocumentFor,
 } from './assistedApplicationTailoredCvPdf.js';
 import { reviewQuestionGroup } from './assistedApplicationReviewGroups.js';
-import { CvCommitError, commitRebuild, deleteStored, rebuildCvToCommit, saveAnswersWithCv } from './assistedApplicationCvCommit.js';
+import { CvCommitError, commitRebuild, deleteStored, rebuildCvToCommit, retentionWriteAllowed, saveAnswersWithCv } from './assistedApplicationCvCommit.js';
+import { keptAnswerEntries, keptAnswersView, nextKeptAnswers } from './assistedApplicationKeptAnswers.js';
+import { asksForSensitiveData } from './lib/sensitiveQuestion.js';
 import { DOCX_CONTENT_TYPE, cvChoiceOf, cvToSend, inPlaceReady } from './assistedApplicationDocxInPlace.js';
 import { renderCvDocx, renderLetterDocx } from './assistedApplicationDocx.js';
 import { isAssistedApplicationCvKey } from './assistedApplicationCvCheck.js';
@@ -107,8 +109,12 @@ const MAX_CANDIDATE_SOURCE = 20000;
 // inplace: the candidate's own Word file with the adapted lines (phase 5), when the runner made one.
 const CV_CHOICES = new Set(['tailored', 'original', 'inplace']);
 const FOLLOWUP_ACTIONS = new Set(['followup_send', 'followup_skip']);
-const MAX_ANSWER_CHARS = 500;
+// Read whole: an answer longer than its rule allows (answerRules.js) is refused as too long, never cut to fit.
+const ANSWER_READ_CHARS = Infinity;
+const MAX_FEEDBACK_CHARS = 5000;
 const MIN_FEEDBACK_CHARS = 5;
+// Saves of two tabs that overlap: read again and saved on top, at most this many times.
+const ANSWER_SAVE_ATTEMPTS = 3;
 // The candidate's editable Word copies (owner decision 2026-10-03): built at each request, never stored, never sent.
 const WORD_FILES = new Set(['letter.docx', 'cv.docx']);
 const POSTAL_PACKET_FILE = 'postal-packet.pdf';
@@ -232,6 +238,8 @@ function questionView(question, nowMs = Date.now(), cvText = '') {
     options: question.options || [],
     required: Boolean(question.required),
     ...(question.requiresAffirmativeConsent === true ? { requiresAffirmativeConsent: true } : {}),
+    // Written here but not saved yet: the page keeps it in this browser for a few days, never for these questions.
+    ...(asksForSensitiveData(question) ? { sensitive: true } : {}),
     minDate: minDateFor(question, nowMs),
     // The rule the page checks while the candidate types (answerRules.js).
     validation: question.validation || null,
@@ -598,11 +606,14 @@ export function buildReviewPayload({ order, orderId = '', flow, draft, round, co
     fit: ready ? fitNoticeOf(draft) : null,
     answers: Object.fromEntries(questions.map((question) => [question.id, String(answers[question.id] ?? '')])),
     dismissedAnswerSuggestionIds,
+    // What the candidate wrote and a save could not take: back in its field, or listed when its question is gone.
+    keptAnswers: keptAnswersView(flow, { questions, answers, round: current }),
     answerQuestionSnapshots: answerConfirmationSnapshotsFor({ userId: order?.userId, orderId, order, flow: confirmationFlow,
       questions: askedQuestions, draft, communicationLocale: locale, nowMs }),
     documents,
     documentLimits: { maxBytes: MAX_DOCUMENT_BYTES, maxFiles: MAX_FILES_PER_DOCUMENT },
     feedback: (flow?.feedback || []).map((item) => ({ round: item.round, text: item.text })),
+    feedbackMaxChars: MAX_FEEDBACK_CHARS,
     // The tailored ATS CV (sent unless the candidate chooses their original).
     tailoredCv: draft?.tailoredCv?.status === 'ready' ? {
       url: tailoredCvUrl,
@@ -669,7 +680,8 @@ async function loadAll(db, orderId, { documentEmail = false } = {}) {
 /**
  * The answers kept, each checked with its question's rule, the same check the
  * page runs while the candidate types (functions/src/lib/answerRules.js). Any
- * failure refuses the whole save with a message per field.
+ * failure refuses the whole save with a message per field; what was written is kept apart
+ * (assistedApplicationKeptAnswers.js), and a text longer than the rule allows is refused, never cut.
  * @param {object} [stored] the answers as stored: one kept unchanged is not checked again
  */
 export function sanitizeAnswers(raw, draft, nowMs = Date.now(), locale = 'it', stored = {}, questionAnswers = {}, order = {}) {
@@ -681,9 +693,9 @@ export function sanitizeAnswers(raw, draft, nowMs = Date.now(), locale = 'it', s
   for (const [id, value] of Object.entries(raw && typeof raw === 'object' ? raw : {})) {
     const question = allowed.get(id);
     if (!question) continue;
-    const text = clean(value, MAX_ANSWER_CHARS);
+    const text = clean(value, ANSWER_READ_CHARS);
     // An answer kept as stored never blocks the save (a legacy permit, the owner's free text: decision 10).
-    if (text === clean(stored?.[id], MAX_ANSWER_CHARS)) {
+    if (text === clean(stored?.[id], ANSWER_READ_CHARS)) {
       out[id] = text;
       continue;
     }
@@ -997,6 +1009,189 @@ async function saveDocumentChange({ db, bucket, orderId, flow, requested, action
 }
 
 /**
+ * What a refused save could not take, written beside the answers (`flow.keptAnswers`), in its own transaction:
+ * the round and the retention are read again. A failure here never hides why the save was refused.
+ * @returns {Promise<string[]>} the ids really kept: the page keeps its own copy of every other one
+ */
+async function keepUnsavedAnswers({ db, orderId, round, entries, nowMs }) {
+  if (!Object.keys(entries).length) return [];
+  try {
+    return await db.runTransaction(async (transaction) => {
+      const [orderSnapshot, flowSnapshot] = await Promise.all([
+        transaction.get(orderRefFor(db, orderId)), transaction.get(flowRefFor(db, orderId)),
+      ]);
+      const flow = flowSnapshot.data() || {};
+      if (!orderSnapshot.exists || !flowSnapshot.exists || !retentionWriteAllowed(orderSnapshot.data(), Date.now())
+        || (Number(flow.round) || 1) !== round) return [];
+      const { map, kept } = nextKeptAnswers(flow.keptAnswers, { add: entries });
+      transaction.set(flowRefFor(db, orderId), { keptAnswers: map, updatedAt: nowMs }, { mergeFields: ['keptAnswers', 'updatedAt'] });
+      return kept;
+    });
+  } catch (error) {
+    console.warn('[assistedApplicationReview] unsaved answers not kept', orderId, String(error?.code || error?.name || 'error').slice(0, 60));
+    return [];
+  }
+}
+
+/**
+ * One save of answers from the order, flow and draft in `loaded`.
+ * @returns {Promise<{response?:object, unmatched?:string[]}>} response: nothing left to save, answered as is;
+ *   unmatched: the ids no question takes any more, kept as written
+ */
+async function saveReviewAnswers({ deps, claims, body, orderId, loaded: { order, flow, draft }, nowMs, checks }) {
+  const orderContext = orderQuestionAnswerContext({ orderId, order, flow, draft, nowMs });
+  const runnerContext = await loadRunnerAnswerContext({ db: deps.db, orderId, order, flow, draft, nowMs });
+  const communicationLocale = normalizeAnswerCommunicationLocale(runnerContext.communicationLocale)
+    || normalizeAnswerCommunicationLocale(order?.locale) || 'it';
+  const displayLegacyAnswers = runnerContext.retained
+    && flow?.orderQuestionAnswersEvidenceVersion !== ORDER_QUESTION_ANSWER_EVIDENCE_VERSION;
+  const questionAnswers = runnerContext.retained
+    ? { ...(displayLegacyAnswers ? flow?.questionAnswers || {} : {}), ...(runnerContext.flow.questionAnswers || {}), ...orderContext.orderAnswers }
+    : { ...runnerContext.flow.questionAnswers, ...orderContext.orderAnswers };
+  // The values the page showed: the one projection its revisions were made from.
+  const storedAnswers = candidateVisibleAnswers({ orderId, order, flow, draft, runnerContext, nowMs });
+  const reviewFlow = { ...runnerContext.flow, answers: storedAnswers, questionAnswers };
+  const candidate = candidateWithEdits({ order, draft, flow: reviewFlow, locale: communicationLocale });
+  const visibleQuestions = questionsForCandidate(draft?.questions, candidate.profile, candidate.answers, questionAnswers, draft);
+  // What this request cannot save as an answer stays as written beside the answers, never dropped.
+  const currentFlowRound = Number(flow?.round) || 1;
+  const unsaved = (options) => keptAnswerEntries({ raw: body.answers, visible: visibleQuestions, all: draft?.questions,
+    stored: storedAnswers, written: body.answersWritten, round: currentFlowRound, nowMs, ...options });
+  const refuse = async (fields) => {
+    const kept = await keepUnsavedAnswers({ db: deps.db, orderId, round: currentFlowRound, entries: unsaved({ fields }), nowMs });
+    throw new ReviewError('invalid_answers', 400, { fields, kept });
+  };
+  let answers;
+  try {
+    answers = sanitizeAnswers(body.answers, draft, nowMs, communicationLocale, storedAnswers, questionAnswers, order);
+  } catch (error) {
+    if (error instanceof ReviewError && error.code === 'invalid_answers') await refuse(error.details?.fields || {});
+    throw error;
+  }
+  const unmatched = unsaved({ onlyUnmatched: true });
+  if (!Object.keys(answers).length) {
+    const kept = await keepUnsavedAnswers({ db: deps.db, orderId, round: currentFlowRound, entries: unmatched, nowMs });
+    throw new ReviewError('no_valid_answers', 400, kept.length ? { kept, unmatched: kept } : null);
+  }
+  // The kept texts this save settles: the questions it changes and those whose kept text the page showed.
+  const shownKept = new Set((Array.isArray(body.keptAnswersShown) ? body.keptAnswersShown : []).map(String));
+  const settled = Object.keys(answers).filter((id) => shownKept.has(id) || answerRevisionText(storedAnswers[id]) !== answerRevisionText(answers[id]));
+  // Each answer against the stored value the page loaded (answerRevisions): one another save changed
+  // meanwhile is either left alone (this page did not touch it: the newer answer stays) or a conflict
+  // (both changed it). The same save sent twice finds its own value and goes through.
+  const loadedRevisions = body.answerRevisions && typeof body.answerRevisions === 'object' && !Array.isArray(body.answerRevisions)
+    ? body.answerRevisions : null;
+  if (loadedRevisions) {
+    const flowRound = Number(flow?.round) || 1;
+    for (const id of Object.keys(answers)) {
+      const loaded = loadedRevisions[id];
+      if (typeof loaded !== 'string') continue;
+      const revisionOf = (value) => answerRevision({ secret: claims.reviewSecret, orderId, round: flowRound, id, value });
+      if (revisionOf(storedAnswers[id]) === loaded) continue;
+      if (revisionOf(answers[id]) === loaded) {
+        delete answers[id];
+        continue;
+      }
+      if (answerRevisionText(storedAnswers[id]) === answerRevisionText(answers[id])) continue;
+      throw new ReviewError('changed_meanwhile', 409);
+    }
+    if (!Object.keys(answers).length) {
+      const kept = await keepUnsavedAnswers({ db: deps.db, orderId, round: currentFlowRound, entries: unmatched, nowMs });
+      return { response: { status: 200, body: { ok: true, state: flow.state, ...(kept.length ? { unmatched: kept } : {}) } } };
+    }
+  }
+  const currentRound = Number(runnerContext.flow?.round || flow?.round) || 1;
+  const previousDismissals = runnerContext.flow?.answerSuggestionDismissals || flow?.answerSuggestionDismissals;
+  const dismissedAnswerSuggestionIds = new Set(
+    Number(previousDismissals?.round) === currentRound && Array.isArray(previousDismissals?.ids)
+      ? previousDismissals.ids.filter(id => typeof id === 'string')
+      : [],
+  );
+  for (const question of visibleQuestions) {
+    const hasVerifiedSuggestion = Boolean(questionView(question, nowMs, draft?.factSources?.text || '').suggestedAnswer);
+    if (!hasVerifiedSuggestion || !Object.hasOwn(answers, question.id)) continue;
+    if (String(answers[question.id] ?? '').trim()) dismissedAnswerSuggestionIds.delete(question.id);
+    else dismissedAnswerSuggestionIds.add(question.id);
+  }
+  const answerSuggestionDismissals = {
+    round: currentRound,
+    ids: [...dismissedAnswerSuggestionIds].slice(0, 80),
+  };
+  const displayedOrigins = answerOriginsForQuestions({ questions: visibleQuestions, answers: candidate.answers,
+    answerEvidence: runnerContext.answerEvidence, flow: reviewFlow });
+  const confirmationFlow = { ...reviewFlow, answerOrigins: displayedOrigins };
+  const currentSnapshots = answerConfirmationSnapshotsFor({ userId: order?.userId, orderId, order, flow: confirmationFlow,
+    questions: visibleQuestions, draft, communicationLocale, nowMs });
+  const suppliedSnapshots = body.answerQuestionSnapshots && typeof body.answerQuestionSnapshots === 'object' && !Array.isArray(body.answerQuestionSnapshots)
+    ? body.answerQuestionSnapshots : {};
+  if (Object.keys(answers).some(id => !currentSnapshots[id] || suppliedSnapshots[id] !== currentSnapshots[id])) {
+    const strict = deps.requireAnswerContracts === true;
+    throw new ReviewError(strict ? 'answer_contract_required' : 'changed_meanwhile', 409,
+      strict ? answerContractRequiredDetails : null);
+  }
+  // The questions are dynamic (one set per posting), so the fixed rules
+  // above cannot catch placeholders or answers of the wrong kind. The
+  // dependency is injected by functions/index.js so unit tests never call
+  // a real provider and older callers remain fail-open when it is absent.
+  if (deps.checkAnswers) {
+    // One check per set of answers: a save read again after another tab's does not ask twice.
+    const checkedKey = JSON.stringify(answers);
+    if (!checks.has(checkedKey)) {
+      checks.set(checkedKey, await deps.checkAnswers({
+        questions: (draft?.questions || []).filter((question) => Object.hasOwn(answers, question.id)),
+        answers,
+        locale: communicationLocale,
+        job: { title: draft?.job?.title || order?.jobTitle || '', company: order?.companyName || '' },
+        todayIso: zurichToday(nowMs),
+      }));
+    }
+    const check = checks.get(checkedKey);
+    if (!check.ok) await refuse(check.fields || {});
+  }
+  // A status or an availability the tailored CV prints: rebuilt and committed with the answers, before the
+  // event can dispatch the submission (decision 7).
+  const confirmedOrigins = answerOriginsForQuestions({ questions: visibleQuestions, answers, answerEvidence: runnerContext.answerEvidence, flow: reviewFlow });
+  await saveAnswersWithCv({ db: deps.db, bucket: deps.bucket, orderId, order, flow: confirmationFlow, draft, answers,
+    answerQuestionSnapshots: suppliedSnapshots, answerSnapshotQuestions: visibleQuestions, confirmedAnswerOrigins: confirmedOrigins,
+    answerSuggestionDismissals, nowMs, answerActor: 'candidate', communicationLocale, requireAnswerContracts: deps.requireAnswerContracts === true,
+    readAnswers: storedAnswers, storedFlow: flow,
+    keptAnswers: settled.length || Object.keys(unmatched).length ? { drop: settled, add: unmatched } : null });
+  // A convenience, never a condition of the save: a failure here leaves the answers saved.
+  if (deps.answerMemory === true) {
+    try {
+      await rememberFreeAnswers({ db: deps.db, orderId, order, questions: visibleQuestions, answers, locale: communicationLocale, draft, nowMs });
+    } catch (error) {
+      console.warn('[assistedApplicationReview] answer memory not saved', orderId, String(error?.message || error).slice(0, 120));
+    }
+  }
+  return { unmatched: Object.keys(unmatched) };
+}
+
+/**
+ * The save of the answers, tried again on top of another save that landed between its read and its commit
+ * (two tabs, a slow check, a double click): read again, compared again answer by answer (`answerRevisions`),
+ * so a real conflict still answers 409 and an answer of the other save is never written over. A page that
+ * sends no revision for an answer cannot be compared: its conflict stays a 409, as before.
+ */
+async function saveAnswersOnTop({ deps, claims, body, orderId, round, loaded, nowMs }) {
+  const revisions = body.answerRevisions && typeof body.answerRevisions === 'object' ? body.answerRevisions : {};
+  const comparable = Object.keys(body.answers && typeof body.answers === 'object' ? body.answers : {})
+    .every((id) => typeof revisions[id] === 'string' || !(loaded.draft?.questions || []).some((question) => question.id === id));
+  const checks = new Map();
+  let current = loaded;
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      return await saveReviewAnswers({ deps, claims, body, orderId, loaded: current, nowMs, checks });
+    } catch (error) {
+      const overlapped = error instanceof CvCommitError && error.code === 'changed_meanwhile';
+      if (!overlapped || !comparable || attempt >= ANSWER_SAVE_ATTEMPTS) throw error;
+      current = await loadAll(deps.db, orderId, { documentEmail: true });
+      if (Number(current.flow.round || 1) !== round) throw new ReviewError('stale_link', 409);
+    }
+  }
+}
+
+/**
  * @param {{method:string, query?:object, body?:object}} req
  * @param {{db, runEffect, bucket?, sendCascade?, getSecret?, signUrl?, nowMs?}} deps bucket: the order's Storage, for
  *   the files a request stores and the PDFs a change rebuilds
@@ -1204,102 +1399,11 @@ export async function handleAssistedApplicationReview(req, deps) {
       });
       return { status: 200, body: { ok: true, state: result.flow?.state || flow.state } };
     }
+    let answersSaved = null;
     if (action === 'answers') {
-      const orderContext = orderQuestionAnswerContext({ orderId, order, flow, draft, nowMs });
-      const runnerContext = await loadRunnerAnswerContext({ db: deps.db, orderId, order, flow, draft, nowMs });
-      const communicationLocale = normalizeAnswerCommunicationLocale(runnerContext.communicationLocale)
-        || normalizeAnswerCommunicationLocale(order?.locale) || 'it';
-      const displayLegacyAnswers = runnerContext.retained
-        && flow?.orderQuestionAnswersEvidenceVersion !== ORDER_QUESTION_ANSWER_EVIDENCE_VERSION;
-      const questionAnswers = runnerContext.retained
-        ? { ...(displayLegacyAnswers ? flow?.questionAnswers || {} : {}), ...(runnerContext.flow.questionAnswers || {}), ...orderContext.orderAnswers }
-        : { ...runnerContext.flow.questionAnswers, ...orderContext.orderAnswers };
-      // The values the page showed: the one projection its revisions were made from.
-      const storedAnswers = candidateVisibleAnswers({ orderId, order, flow, draft, runnerContext, nowMs });
-      const reviewFlow = { ...runnerContext.flow, answers: storedAnswers, questionAnswers };
-      const candidate = candidateWithEdits({ order, draft, flow: reviewFlow, locale: communicationLocale });
-      const visibleQuestions = questionsForCandidate(draft?.questions, candidate.profile, candidate.answers, questionAnswers, draft);
-      const answers = sanitizeAnswers(body.answers, draft, nowMs, communicationLocale, storedAnswers, questionAnswers, order);
-      if (!Object.keys(answers).length) throw new ReviewError('no_valid_answers');
-      // Each answer against the stored value the page loaded (answerRevisions): one another save changed
-      // meanwhile is either left alone (this page did not touch it: the newer answer stays) or a conflict
-      // (both changed it). The same save sent twice finds its own value and goes through.
-      const loadedRevisions = body.answerRevisions && typeof body.answerRevisions === 'object' && !Array.isArray(body.answerRevisions)
-        ? body.answerRevisions : null;
-      if (loadedRevisions) {
-        const flowRound = Number(flow?.round) || 1;
-        for (const id of Object.keys(answers)) {
-          const loaded = loadedRevisions[id];
-          if (typeof loaded !== 'string') continue;
-          const revisionOf = (value) => answerRevision({ secret: claims.reviewSecret, orderId, round: flowRound, id, value });
-          if (revisionOf(storedAnswers[id]) === loaded) continue;
-          if (revisionOf(answers[id]) === loaded) {
-            delete answers[id];
-            continue;
-          }
-          if (answerRevisionText(storedAnswers[id]) === answerRevisionText(answers[id])) continue;
-          throw new ReviewError('changed_meanwhile', 409);
-        }
-        if (!Object.keys(answers).length) return { status: 200, body: { ok: true, state: flow.state } };
-      }
-      const currentRound = Number(runnerContext.flow?.round || flow?.round) || 1;
-      const previousDismissals = runnerContext.flow?.answerSuggestionDismissals || flow?.answerSuggestionDismissals;
-      const dismissedAnswerSuggestionIds = new Set(
-        Number(previousDismissals?.round) === currentRound && Array.isArray(previousDismissals?.ids)
-          ? previousDismissals.ids.filter(id => typeof id === 'string')
-          : [],
-      );
-      for (const question of visibleQuestions) {
-        const hasVerifiedSuggestion = Boolean(questionView(question, nowMs, draft?.factSources?.text || '').suggestedAnswer);
-        if (!hasVerifiedSuggestion || !Object.hasOwn(answers, question.id)) continue;
-        if (String(answers[question.id] ?? '').trim()) dismissedAnswerSuggestionIds.delete(question.id);
-        else dismissedAnswerSuggestionIds.add(question.id);
-      }
-      const answerSuggestionDismissals = {
-        round: currentRound,
-        ids: [...dismissedAnswerSuggestionIds].slice(0, 80),
-      };
-      const displayedOrigins = answerOriginsForQuestions({ questions: visibleQuestions, answers: candidate.answers,
-        answerEvidence: runnerContext.answerEvidence, flow: reviewFlow });
-      const confirmationFlow = { ...reviewFlow, answerOrigins: displayedOrigins };
-      const currentSnapshots = answerConfirmationSnapshotsFor({ userId: order?.userId, orderId, order, flow: confirmationFlow,
-        questions: visibleQuestions, draft, communicationLocale, nowMs });
-      const suppliedSnapshots = body.answerQuestionSnapshots && typeof body.answerQuestionSnapshots === 'object' && !Array.isArray(body.answerQuestionSnapshots)
-        ? body.answerQuestionSnapshots : {};
-      if (Object.keys(answers).some(id => !currentSnapshots[id] || suppliedSnapshots[id] !== currentSnapshots[id])) {
-        const strict = deps.requireAnswerContracts === true;
-        throw new ReviewError(strict ? 'answer_contract_required' : 'changed_meanwhile', 409,
-          strict ? answerContractRequiredDetails : null);
-      }
-      // The questions are dynamic (one set per posting), so the fixed rules
-      // above cannot catch placeholders or answers of the wrong kind. The
-      // dependency is injected by functions/index.js so unit tests never call
-      // a real provider and older callers remain fail-open when it is absent.
-      if (deps.checkAnswers) {
-        const check = await deps.checkAnswers({
-          questions: (draft?.questions || []).filter((question) => Object.hasOwn(answers, question.id)),
-          answers,
-          locale: communicationLocale,
-          job: { title: draft?.job?.title || order?.jobTitle || '', company: order?.companyName || '' },
-          todayIso: zurichToday(nowMs),
-        });
-        if (!check.ok) throw new ReviewError('invalid_answers', 400, { fields: check.fields });
-      }
-      // A status or an availability the tailored CV prints: rebuilt and committed with the answers, before the
-      // event can dispatch the submission (decision 7).
-      const confirmedOrigins = answerOriginsForQuestions({ questions: visibleQuestions, answers, answerEvidence: runnerContext.answerEvidence, flow: reviewFlow });
-      await saveAnswersWithCv({ db: deps.db, bucket: deps.bucket, orderId, order, flow: confirmationFlow, draft, answers,
-        answerQuestionSnapshots: suppliedSnapshots, answerSnapshotQuestions: visibleQuestions, confirmedAnswerOrigins: confirmedOrigins,
-        answerSuggestionDismissals, nowMs, answerActor: 'candidate', communicationLocale, requireAnswerContracts: deps.requireAnswerContracts === true,
-        readAnswers: storedAnswers });
-      // A convenience, never a condition of the save: a failure here leaves the answers saved.
-      if (deps.answerMemory === true) {
-        try {
-          await rememberFreeAnswers({ db: deps.db, orderId, order, questions: visibleQuestions, answers, locale: communicationLocale, draft, nowMs });
-        } catch (error) {
-          console.warn('[assistedApplicationReview] answer memory not saved', orderId, String(error?.message || error).slice(0, 120));
-        }
-      }
+      const saved = await saveAnswersOnTop({ deps, claims, body, orderId, round, loaded: { order, flow, draft }, nowMs });
+      if (saved.response) return saved.response;
+      answersSaved = saved;
     }
     const postalPacket = flow?.postalSubmission?.enabled === true
       ? postalPacketReadiness({ order, orderId, flow, draft })
@@ -1309,7 +1413,7 @@ export async function handleAssistedApplicationReview(req, deps) {
     }
     const event = {
       approve: { type: 'candidate_approve' },
-      reject: { type: 'candidate_reject', feedback: cleanBlock(body.feedback, 2000) },
+      reject: { type: 'candidate_reject', feedback: cleanBlock(body.feedback, MAX_FEEDBACK_CHARS + 1) },
       answers: { type: 'candidate_answers' },
       confirm_submitted: { type: 'candidate_confirmed_submitted' },
     }[action];
@@ -1332,12 +1436,18 @@ export async function handleAssistedApplicationReview(req, deps) {
       }, { transaction });
     }
     if (action === 'reject' && event.feedback.length < MIN_FEEDBACK_CHARS) throw new ReviewError('feedback_required');
+    // Said, not cut: the page counts against the same limit (feedbackMaxChars).
+    if (action === 'reject' && event.feedback.length > MAX_FEEDBACK_CHARS) {
+      throw new ReviewError('feedback_too_long', 400, { maxChars: MAX_FEEDBACK_CHARS });
+    }
     const result = await applyAutomationEvent({
       db: deps.db, orderId, event, actor: 'candidate', runEffect: deps.runEffect, nowMs,
       expectedRound: action === 'confirm_submitted' ? round : null, writeSubmissionReceipt,
     });
     if (!result.ok && action !== 'answers') throw new ReviewError(result.ignored || 'not_allowed', 409);
-    return { status: 200, body: { ok: true, state: result.flow?.state || flow.state } };
+    return { status: 200, body: { ok: true, state: result.flow?.state || flow.state,
+      // Texts for questions no longer asked: kept as written, and the page says so.
+      ...(answersSaved?.unmatched?.length ? { unmatched: answersSaved.unmatched } : {}) } };
   } catch (error) {
     if (error instanceof ReviewError || error instanceof WithdrawalError || error instanceof DocumentRecheckError || error instanceof PostalPacketError) return { status: error.status, body: { ok: false, error: error.code, ...(error.details || {}) } };
     // A guarded commit refused (another request saved first) or no Storage for the rebuild.

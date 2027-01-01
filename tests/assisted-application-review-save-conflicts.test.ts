@@ -267,6 +267,37 @@ describe('review page save: contract and concurrency', () => {
     expect(store.read(FLOW)?.answers?.salary_expectation).toBe('CHF 120000');
   });
 
+  // 1 January 2027: a save that lands between another save's read and its commit loses nothing. The second one
+  // rewrote the whole answer maps (questionAnswers, snapshots, confirmations) from what it had read, so the
+  // first answer lost its proof and with it the hold it had released.
+  it.each([['the whole form', true], ['only its own answer', false]])('keeps an answer saved by another request between this save’s read and its commit (the page sends %s)', async (_label, wholeForm) => {
+    seed([unownedPortalQuestion, salaryQuestion, noticeQuestion]);
+    const tabA = await load();
+    const tabB = await load();
+    let overlapped = false;
+    const slowCheck = async () => {
+      if (!overlapped) {
+        overlapped = true;
+        expect(await save(tabA, { portal_record_entry: 'Nein', salary_expectation: 'CHF 100000' })).toMatchObject({ status: 200 });
+      }
+      return { ok: true, fields: {} };
+    };
+    const second = await handleAssistedApplicationReview({ method: 'POST', body: {
+      t: reviewToken(), action: 'answers', answers: { ...(wholeForm ? tabB.answers : {}), notice_period: '3 mesi' },
+      answerQuestionSnapshots: tabB.answerQuestionSnapshots, answerRevisions: tabB.answerRevisions,
+    } }, { ...deps(), checkAnswers: slowCheck });
+    expect(second).toMatchObject({ status: 200, body: { ok: true } });
+    const flow = store.read(FLOW);
+    expect(flow.answers).toMatchObject({ portal_record_entry: 'Nein', salary_expectation: 'CHF 100000', notice_period: '3 mesi' });
+    // All three keep the proof the runner and the holds read, not only the raw value.
+    const runner = await loadRunnerAnswerContext({ db: store.db, orderId: ORDER, order: store.read(BASE), flow,
+      draft: store.read(`${BASE}/ai_drafts/current`), nowMs: T0 });
+    for (const question of [unownedPortalQuestion, salaryQuestion, noticeQuestion]) {
+      expect(runner.orderAnswerSnapshots[orderQuestionAnswerIdentity(question)], question.id).toMatch(/^[a-f0-9]{64}$/);
+    }
+    expect((await load()).answers).toMatchObject({ portal_record_entry: 'Nein', salary_expectation: 'CHF 100000', notice_period: '3 mesi' });
+  });
+
   it('saves from the concierge portal link (child order, locale from the service)', async () => {
     seed([unownedPortalQuestion, salaryQuestion], { locale: null, parentServiceId: 'service_save42', parentProposalId: 'proposal_1' });
     await store.db.collection('application_concierge_services').doc('service_save42').set({ userId: 'candidate-save-test', locale: 'de' });

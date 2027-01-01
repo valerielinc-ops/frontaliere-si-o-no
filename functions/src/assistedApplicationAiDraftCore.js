@@ -754,13 +754,20 @@ export function splitName(fullName) {
   return { firstName: parts.slice(0, start).join(' '), lastName: parts.slice(start).join(' ') };
 }
 
+/**
+ * Longest letter read or written back, one character past what an edit accepts (TEXT_LIMITS.coverLetterText): a
+ * longer one is refused with its reason, never cut. No part has a shorter limit of its own: a letter the
+ * candidate wrote as one long paragraph used to lose everything after its 3000th character.
+ */
+const MAX_LETTER_READ_CHARS = 8001;
+
 export function letterText(letter) {
-  return [letter?.salutation, ...(letter?.paragraphs || []), letter?.closing].map((part) => cleanBlock(part, 3000)).filter(Boolean).join('\n\n');
+  return [letter?.salutation, ...(letter?.paragraphs || []), letter?.closing].map((part) => cleanBlock(part, MAX_LETTER_READ_CHARS)).filter(Boolean).join('\n\n');
 }
 
 /** Parse an edited letter back into salutation / paragraphs / closing. */
 export function parseLetterText(text) {
-  const blocks = cleanBlock(text, 8000).split(/\n\s*\n/).map((block) => block.trim()).filter(Boolean);
+  const blocks = cleanBlock(text, MAX_LETTER_READ_CHARS).split(/\n\s*\n/).map((block) => block.trim()).filter(Boolean);
   if (blocks.length <= 2) return { salutation: '', paragraphs: blocks, closing: '' };
   return { salutation: blocks[0], paragraphs: blocks.slice(1, -1), closing: blocks[blocks.length - 1] };
 }

@@ -23,6 +23,8 @@ import { isPlausibleEmail } from './assistedApplicationAiJob.js';
 import { candidateWithEdits, factSourcesNow, formAnswersWithEdits, questionsForCandidate } from './assistedApplicationCandidateEdits.js';
 import { withRegisteredCandidateEmail } from './assistedApplicationDocumentIdentity.js';
 import { CvCommitError, saveAnswersWithCv } from './assistedApplicationCvCommit.js';
+import { keptAnswersForOwner } from './assistedApplicationKeptAnswers.js';
+import { MAX_ANSWER_CHARS } from './lib/answerRules.js';
 import { answerContractRequiredDetails } from './assistedApplicationAnswerConfirmation.js';
 import { answerConfirmationSnapshotsFor, loadRunnerAnswerContext, orderQuestionAnswerContext, resolveAnswerCommunicationLocale } from './assistedApplicationAnswerEvidence.js';
 import { isAssistedApplicationCvKey } from './assistedApplicationCvCheck.js';
@@ -245,6 +247,8 @@ export async function loadAutomationForAdmin(db, orderId, { signUrl } = {}) {
       withdrawnReason: flow.withdrawnReason || null,
       withdrawalEvidence: flow.withdrawalEvidence || null,
       feedback: flow.feedback || [],
+      // What the candidate wrote and the page could not save as an answer, as written (assistedApplicationKeptAnswers.js).
+      keptAnswers: keptAnswersForOwner(flow),
       answers: candidateState.answers,
       platformAnswers,
       requestedDocumentsOverride: flow.requestedDocumentsOverride === true,
@@ -668,7 +672,12 @@ export async function handleAutomationAdminAction(db, raw, adminEmail, deps) {
       const draft = draftSnapshot.exists ? draftSnapshot.data() || null : null;
       const answers = {};
       for (const [id, value] of Object.entries(raw.answers && typeof raw.answers === 'object' ? raw.answers : {})) {
-        if (/^[a-z0-9_]{1,60}$/.test(id)) answers[id] = clean(value, 500);
+        if (!/^[a-z0-9_]{1,60}$/.test(id)) continue;
+        answers[id] = clean(value, Infinity);
+        // Often the candidate's own words copied from a message: refused when too long, never cut without a word.
+        if (answers[id].length > MAX_ANSWER_CHARS && !(draft?.questions || []).some((question) => question?.id === id && question.options?.includes(answers[id]))) {
+          throw new AutomationAdminError('answer_too_long', 400, { questionId: id, maxChars: MAX_ANSWER_CHARS });
+        }
       }
       const order = await withRegisteredCandidateEmail(orderSnapshot.data() || {});
       const communicationLocale = await resolveAnswerCommunicationLocale({ db, order }) || 'it';
@@ -693,6 +702,7 @@ export async function handleAutomationAdminAction(db, raw, adminEmail, deps) {
         await saveAnswersWithCv({
           db, bucket: deps.bucket, orderId, order, flow, draft, answers, answerQuestionSnapshots: suppliedSnapshots,
           answerSnapshotQuestions: visibleQuestions, nowMs, answerActor: 'owner', communicationLocale, requireAnswerContracts: deps.requireAnswerContracts === true,
+          keptAnswers: { drop: Object.keys(answers) },
         });
       } catch (error) {
         if (error instanceof CvCommitError) throw new AutomationAdminError(error.code, error.status, error.details);
