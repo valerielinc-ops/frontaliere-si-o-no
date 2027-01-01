@@ -1,7 +1,7 @@
 {
   "key": "on-running",
   "label": "On Running",
-  "generatedAt": "2027-01-01T10:21:15.814Z",
+  "generatedAt": "2027-01-01T22:29:38.781Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 11006,
-  "avgDurationMs": 11006,
+  "durationMs": 11431,
+  "avgDurationMs": 11431,
   "durationHistory": [
-    11006
+    11431
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://boards.greenhouse.io/onrunning/jobs/7384378?gh_jid=7384378",
       "source": "On Running Dedicated Parser (Greenhouse)",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T10:21:04.549Z",
+      "crawledAt": "2027-01-01T22:29:27.148Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Förrlibuckstrasse 190",
@@ -66,7 +66,7 @@
       "salaryMax": 202000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-31T10:21:04.549Z",
+      "validThrough": "2027-01-31T22:29:27.148Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -88,7 +88,7 @@
       "url": "https://boards.greenhouse.io/onrunning/jobs/8030127?gh_jid=8030127",
       "source": "On Running Dedicated Parser (Greenhouse)",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T10:21:04.531Z",
+      "crawledAt": "2027-01-01T22:29:27.123Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Förrlibuckstrasse 190",
@@ -116,7 +116,7 @@
       "salaryMax": 113500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-31T10:21:04.531Z",
+      "validThrough": "2027-01-31T22:29:27.123Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -127,5 +127,5 @@
       }
     }
   ],
-  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
+  "codeCommit": "9e63e8cd6e8d12673a4acef020eb7768ec3e5628"
 }

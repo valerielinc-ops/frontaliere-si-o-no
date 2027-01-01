@@ -1,7 +1,7 @@
 {
   "crawlerKey": "sophia-genetics",
-  "assembledAt": "2026-12-31T10:31:08.097Z",
-  "runId": "179870767229978461",
+  "assembledAt": "2027-01-01T22:30:54.995Z",
+  "runId": "179883726829980621",
   "jobs": [
     {
       "id": "sophia-genetics-1ebe71f30e5b",
@@ -34,7 +34,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/2D72A10E9E/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-31T10:30:55.947Z",
+      "crawledAt": "2027-01-01T22:30:39.660Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -81,7 +81,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T10:30:55.947Z",
+      "validThrough": "2027-03-14T22:30:39.660Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -115,7 +115,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/D2178F935F/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-31T10:30:54.727Z",
+      "crawledAt": "2027-01-01T22:30:38.415Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -151,7 +151,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-16T10:30:54.727Z",
+      "validThrough": "2027-02-16T22:30:38.415Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -185,7 +185,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/2BC999723E/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-31T10:30:54.421Z",
+      "crawledAt": "2027-01-01T22:30:38.090Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -221,15 +221,15 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-30T10:30:54.421Z",
+      "validThrough": "2027-01-31T22:30:38.090Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "sophia-genetics-ee646fd6cdfa",
       "slug": "senior-product-manager-cdx-tumori-solidi-sophia-genetics-rolle",
       "slugByLocale": {
-        "en": "senior-product-manager-cdx-solid-tumour-sophia-genetics-rolle",
         "it": "senior-product-manager-cdx-tumori-solidi-sophia-genetics-rolle",
+        "en": "senior-product-manager-cdx-solid-tumour-sophia-genetics-rolle",
         "de": "senior-product-manager-cdx-solid-tumour-sophia-genetics-rolle",
         "fr": "gestionnaire-principal-de-produits-cdx-solid-tumour-sophia-genetics-rolle"
       },
@@ -255,7 +255,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/50F21BA313/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-31T10:30:54.238Z",
+      "crawledAt": "2027-01-01T22:30:37.939Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -276,6 +276,18 @@
       "jobReqId": "50F21BA313",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "senior-product-manager-cdx-solid-tumour-sophia-genetics-rolle"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-product-manager-cdx-solid-tumour-sophia-genetics-rolle"
+        ],
+        "fr": [
+          "senior-product-manager-cdx-solid-tumour-sophia-genetics-rolle"
+        ]
+      },
+      "firstSeenAt": "2026-12-30T22:25:41.849Z",
       "salaryMin": 93500,
       "salaryMax": 151000,
       "salarySource": "estimated",
@@ -290,20 +302,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-30T10:30:54.238Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-30T22:25:41.849Z",
-      "previousSlugsByLocale": {
-        "fr": [
-          "senior-product-manager-cdx-solid-tumour-sophia-genetics-rolle"
-        ],
-        "it": [
-          "senior-product-manager-cdx-solid-tumour-sophia-genetics-rolle"
-        ]
-      },
-      "previousSlugs": [
-        "senior-product-manager-cdx-solid-tumour-sophia-genetics-rolle"
-      ]
+      "validThrough": "2027-03-30T22:30:37.939Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "sophia-genetics-a85899187eab",
@@ -336,7 +336,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/8FED2C584F/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-31T10:30:54.087Z",
+      "crawledAt": "2027-01-01T22:30:37.663Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -372,7 +372,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-30T10:30:54.087Z",
+      "validThrough": "2027-01-31T22:30:37.663Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -406,7 +406,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/B6153E1EB1/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-31T10:30:53.934Z",
+      "crawledAt": "2027-01-01T22:30:37.432Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -441,7 +441,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T10:30:53.934Z",
+      "validThrough": "2027-03-08T22:30:37.432Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -475,7 +475,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/86D7D17FDA/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-31T10:30:53.784Z",
+      "crawledAt": "2027-01-01T22:30:37.277Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -529,7 +529,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T10:30:53.784Z",
+      "validThrough": "2027-03-14T22:30:37.277Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -563,7 +563,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/F621F907DE/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-31T10:30:53.469Z",
+      "crawledAt": "2027-01-01T22:30:36.961Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -599,7 +599,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T10:30:53.469Z",
+      "validThrough": "2027-03-17T22:30:36.961Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -633,7 +633,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/58D4DE3FA1/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-31T10:30:53.307Z",
+      "crawledAt": "2027-01-01T22:30:36.766Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -715,7 +715,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T10:30:53.307Z",
+      "validThrough": "2027-03-09T22:30:36.766Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -749,7 +749,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/FC044D8835/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-31T10:30:52.358Z",
+      "crawledAt": "2027-01-01T22:30:35.843Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -799,7 +799,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T10:30:52.358Z",
+      "validThrough": "2027-03-03T22:30:35.843Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -833,7 +833,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/687CEC4C2A/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-31T10:30:52.040Z",
+      "crawledAt": "2027-01-01T22:30:35.354Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -869,7 +869,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T10:30:52.040Z",
+      "validThrough": "2027-03-22T22:30:35.354Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -903,7 +903,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/D9707E7F37/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-31T10:30:51.887Z",
+      "crawledAt": "2027-01-01T22:30:35.195Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -955,7 +955,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T10:30:51.887Z",
+      "validThrough": "2027-03-14T22:30:35.195Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -989,7 +989,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/5282592E1F/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-31T10:30:51.412Z",
+      "crawledAt": "2027-01-01T22:30:34.716Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -1025,7 +1025,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-30T10:30:51.412Z",
+      "validThrough": "2027-01-31T22:30:34.716Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1059,7 +1059,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/C0FA32562F/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-31T10:30:51.090Z",
+      "crawledAt": "2027-01-01T22:30:34.393Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -1109,7 +1109,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T10:30:51.090Z",
+      "validThrough": "2027-03-10T22:30:34.393Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1143,7 +1143,7 @@
       "url": "https://apply.workable.com/sophia-genetics/j/0AC0C60E7E/",
       "source": "SOPHiA GENETICS Dedicated Parser (Workable)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-31T10:30:50.765Z",
+      "crawledAt": "2027-01-01T22:30:34.081Z",
       "addressLocality": "Rolle",
       "addressRegion": "Vaud",
       "streetAddress": "La Pièce 12",
@@ -1179,7 +1179,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-30T10:30:50.765Z",
+      "validThrough": "2027-01-31T22:30:34.081Z",
       "validThroughSource": "last-observed-window"
     }
   ]

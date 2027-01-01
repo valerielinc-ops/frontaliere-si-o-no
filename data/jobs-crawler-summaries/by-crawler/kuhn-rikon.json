@@ -1,7 +1,7 @@
 {
   "key": "kuhn-rikon",
   "label": "Kuhn Rikon",
-  "generatedAt": "2027-01-01T10:24:06.577Z",
+  "generatedAt": "2027-01-01T22:33:11.538Z",
   "total": 6,
   "discovered": null,
   "parsed": 6,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 6,
-  "durationMs": 12675,
-  "avgDurationMs": 12675,
+  "durationMs": 11656,
+  "avgDurationMs": 11656,
   "durationHistory": [
-    12675
+    11656
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
       "url": "https://my.jobalino.ch/job/7ae949ca06781987fbd101ae9e246d6a/verkaufsberater-in-outlet-landquart-w-m",
       "source": "Kuhn Rikon Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:23:55.304Z",
+      "crawledAt": "2027-01-01T22:33:01.168Z",
       "addressLocality": "Landquart",
       "streetAddress": "Industriestrasse 1",
       "postalCode": "7302",
@@ -65,7 +65,7 @@
       "salaryMax": 86000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-31T10:23:55.304Z",
+      "validThrough": "2027-01-31T22:33:01.168Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -88,7 +88,7 @@
       "url": "https://my.jobalino.ch/job/093cd182d6b09fd293edc53c732daa2d/lehrstelle-detailhandelsfachmann-frau-efz-gestalten-von-einkaufserlebnissen-haushalt",
       "source": "Kuhn Rikon Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:23:55.000Z",
+      "crawledAt": "2027-01-01T22:33:00.878Z",
       "addressLocality": "Rikon im Tösstal",
       "streetAddress": "Neschwilerstrasse 4",
       "postalCode": "8486",
@@ -113,7 +113,7 @@
       "salaryMax": 18200,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-31T10:23:55.000Z",
+      "validThrough": "2027-01-31T22:33:00.878Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -135,7 +135,7 @@
       "url": "https://my.jobalino.ch/job/32d44bf225d93aeca1f2eea1de8acc55/produktionsmitarbeiter-in_1275",
       "source": "Kuhn Rikon Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:23:54.695Z",
+      "crawledAt": "2027-01-01T22:33:00.583Z",
       "addressLocality": "Rikon",
       "streetAddress": "Neschwilerstrasse 4",
       "postalCode": "8486",
@@ -160,7 +160,7 @@
       "salaryMax": 107000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-31T10:23:54.695Z",
+      "validThrough": "2027-01-31T22:33:00.583Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -183,7 +183,7 @@
       "url": "https://my.jobalino.ch/job/e4d6d5c22448bf0488f22b458dfc3c7b/verkaufsberater-in-im-store-luzern-m-w_9104",
       "source": "Kuhn Rikon Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:23:54.394Z",
+      "crawledAt": "2027-01-01T22:33:00.299Z",
       "addressLocality": "Luzern",
       "streetAddress": "Weinmarkt 9",
       "postalCode": "6003",
@@ -209,7 +209,7 @@
       "salaryMax": 62000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T10:23:54.394Z",
+      "validThrough": "2027-02-09T22:33:00.299Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -232,7 +232,7 @@
       "url": "https://my.jobalino.ch/job/c61e58abe5e399c34a90717c1135565a/teamleiter-in-kunden-und-verkaufsinnendienst",
       "source": "Kuhn Rikon Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:23:54.092Z",
+      "crawledAt": "2027-01-01T22:33:00.011Z",
       "addressLocality": "Rikon",
       "streetAddress": "Neschwilerstrasse 4",
       "postalCode": "8486",
@@ -258,7 +258,7 @@
       "salaryMax": 185500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T10:23:54.092Z",
+      "validThrough": "2027-02-22T22:33:00.011Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -281,7 +281,7 @@
       "url": "https://my.jobalino.ch/job/d88599d7e31642a3df9a96034ccb2b88/sachbearbeiter-in-produktmanagement-80-100_2203",
       "source": "Kuhn Rikon Dedicated Parser (Jobalino)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:23:53.774Z",
+      "crawledAt": "2027-01-01T22:32:59.714Z",
       "addressLocality": "Rikon",
       "streetAddress": "Neschwilerstrasse 4",
       "postalCode": "8486",
@@ -307,7 +307,7 @@
       "salaryMax": 113500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T10:23:53.774Z",
+      "validThrough": "2027-03-03T22:32:59.714Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -318,5 +318,5 @@
       }
     }
   ],
-  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
+  "codeCommit": "9e63e8cd6e8d12673a4acef020eb7768ec3e5628"
 }

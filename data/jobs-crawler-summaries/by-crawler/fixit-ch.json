@@ -1,7 +1,7 @@
 {
   "key": "fixit-ch",
   "label": "Fixit AG",
-  "generatedAt": "2027-01-01T10:26:36.547Z",
+  "generatedAt": "2027-01-01T22:37:05.934Z",
   "total": 3,
   "discovered": 3,
   "parsed": 3,
@@ -48,10 +48,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 37097,
-  "avgDurationMs": 37097,
+  "durationMs": 38149,
+  "avgDurationMs": 38149,
   "durationHistory": [
-    37097
+    38149
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -69,7 +69,7 @@
       "url": "https://www.fixit.ch/fr/carriere/postes-vacants/position/conseiller-technique-architectes-et-prescripteurs-site-fh-region-geneve-la-cote-vaudois-nord",
       "source": "Fixit AG Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:26:23.805Z",
+      "crawledAt": "2027-01-01T22:36:53.793Z",
       "addressLocality": "Bex",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -92,7 +92,7 @@
       "salaryMax": 101000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T10:26:23.805Z",
+      "validThrough": "2027-03-10T22:36:53.793Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -114,7 +114,7 @@
       "url": "https://www.fixit.ch/fr/carriere/postes-vacants/position/conseil-commercial-fh",
       "source": "Fixit AG Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:26:23.800Z",
+      "crawledAt": "2027-01-01T22:36:53.792Z",
       "addressLocality": "Bex",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -137,7 +137,7 @@
       "salaryMax": 91000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-31T10:26:23.800Z",
+      "validThrough": "2027-01-31T22:36:53.792Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -159,7 +159,7 @@
       "url": "https://www.fixit.ch/fr/carriere/postes-vacants/position/electricien-dusine",
       "source": "Fixit AG Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:26:23.799Z",
+      "crawledAt": "2027-01-01T22:36:53.790Z",
       "addressLocality": "Bex",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -182,7 +182,7 @@
       "salaryMax": 101000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-31T10:26:23.799Z",
+      "validThrough": "2027-01-31T22:36:53.790Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -193,5 +193,5 @@
       }
     }
   ],
-  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
+  "codeCommit": "9e63e8cd6e8d12673a4acef020eb7768ec3e5628"
 }
