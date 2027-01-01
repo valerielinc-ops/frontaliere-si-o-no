@@ -1,9 +1,9 @@
 {
   "key": "integra-biosciences",
   "label": "INTEGRA Biosciences",
-  "generatedAt": "2027-01-01T10:23:51.915Z",
+  "generatedAt": "2027-01-01T23:32:22.216Z",
   "total": 0,
-  "discovered": 0,
+  "discovered": 9,
   "parsed": 0,
   "lastFetchOutcome": "source_extraction_failed",
   "fetchReceipt": null,
@@ -23,5 +23,5 @@
   "exitCode": 0,
   "failureStage": "unknown",
   "failureKind": "unknown",
-  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
+  "codeCommit": "78d4bc3276420f858ec895f64e492ca27a716bfd"
 }

@@ -1,33 +1,15 @@
 {
   "key": "averecura",
   "label": "averecura",
-  "generatedAt": "2027-01-01T22:29:47.101Z",
+  "generatedAt": "2027-01-01T23:32:09.270Z",
   "total": 0,
   "discovered": null,
-  "parsed": 0,
-  "lastFetchOutcome": "source_extraction_failed",
-  "fetchReceipt": {
-    "specKey": "averecura",
-    "seedUrls": [
-      "https://app.reflinejobs.io/3034/0072/index.html"
-    ],
-    "phase": "listing",
-    "pages": 1,
-    "httpStatuses": [
-      {
-        "status": 404,
-        "url": "https://app.reflinejobs.io/3034/0072/index.html"
-      }
-    ],
-    "listingTerminalStatus": 404,
-    "listingCompletion": null,
-    "proxiedBy": [],
-    "fetchOutcome": null,
-    "fetchDetail": "Prospector fetch failed for https://app.reflinejobs.io/3034/0072/index.html: HTTP 404"
-  },
+  "parsed": null,
+  "lastFetchOutcome": "connection_error",
+  "fetchReceipt": null,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "abortKind": "source-extraction-failed",
+  "abortKind": "connection-level-fetch",
   "written": 0,
   "newCount": 0,
   "updatedCount": 0,
@@ -39,7 +21,5 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "failureStage": "unknown",
-  "failureKind": "unknown",
-  "codeCommit": "9e63e8cd6e8d12673a4acef020eb7768ec3e5628"
+  "codeCommit": "78d4bc3276420f858ec895f64e492ca27a716bfd"
 }
