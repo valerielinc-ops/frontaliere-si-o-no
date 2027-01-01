@@ -58,8 +58,9 @@ export interface AssistedApplicationCardWidgetContext {
   directPayment?: boolean;
 }
 
-// Height of the compact SumUp form (~297 px plus the frame): the page does not jump when it appears.
-const OPTION_HEIGHT_CLASS = 'min-h-[340px]';
+// Height of the compact SumUp form with its frame: the page does not jump when it appears. From `lg` the form is
+// a row shorter (see `.sumup-compact` in index.css).
+const OPTION_HEIGHT_CLASS = 'min-h-[340px] lg:min-h-[260px]';
 
 /**
  * One card form at a time, with our own pay button: «Paga 3,99 €» for the immediate payment,

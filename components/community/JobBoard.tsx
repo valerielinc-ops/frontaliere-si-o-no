@@ -10628,7 +10628,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  const registerCheckoutId = !activeSumUpPayment || sheetCheckoutNeedsRefresh
   ? null : cardSetup?.orderId === activeSumUpPayment.orderId ? cardSetup.checkoutId : null;
  const assistedApplicationCardPanelJsx = (
-  <Suspense fallback={<div className="min-h-[272px] rounded-stripe border border-edge bg-surface-alt" aria-busy="true" />}>
+  <Suspense fallback={<div className="min-h-[340px] rounded-stripe border border-edge bg-surface-alt lg:min-h-[260px]" aria-busy="true" />}>
    <AssistedApplicationCardPanel
     option={panelPaymentOption}
     checkoutId={panelPaymentOption === 'on_submission' ? registerCheckoutId : payCheckoutId}
