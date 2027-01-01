@@ -108,8 +108,8 @@ export function eventOfferPriceAmount(value) {
 
 const TARIFF_NUMBER = String.raw`(?:\d{1,3}(?:['’\u00a0\u202f ]\d{3})+|\d+)(?:[.,]\d{1,2})?`;
 const TARIFF_AMOUNT = String.raw`${TARIFF_NUMBER}(?:[.,][-–—]{1,2})?`;
-// "30/20/10" and "45.00 / 35.00" are one tariff per audience; "15/3h" is not.
-const TARIFF_LIST = String.raw`(?:${TARIFF_NUMBER}(?:\/${TARIFF_NUMBER})+|\d+[.,]\d{2}(?:\s*[/,]\s+\d+[.,]\d{2})+)(?![\p{N}/]|[.,]\d|\s*(?:h|std|stunden|min|ore|heures?|hours?|pers|jahre|anni|ans|years?|x|mal|volte|fois)(?!\p{L}))`;
+// "30/20/10", "45.00 / 35.00" and "5 / 2.50" are one tariff per audience; "15/3h" is not.
+const TARIFF_LIST = String.raw`(?:${TARIFF_NUMBER}(?:\/${TARIFF_NUMBER})+|\d+[.,]\d{2}(?:\s*[/,]\s+\d+[.,]\d{2})+|\d+(?:\s*/\s+\d+[.,]\d{2})+)(?![\p{N}/]|[.,]\d|\s*(?:h|uhr|std|stunden|min|ore|heures?|hours?|pers|jahre|anni|ans|years?|x|mal|volte|fois)(?!\p{L}))`;
 const TARIFF_RANGE = String.raw`(?:${TARIFF_LIST}|${TARIFF_AMOUNT}(?:\s*[-–—]\s*${TARIFF_AMOUNT})?)`;
 const TARIFF_CURRENCY = String.raw`(?:CHF|EUR|€|S?Fr\.|francs?|franchi|franken)(?!\p{L})`;
 const TARIFF_MONEY_RE = new RegExp(
@@ -188,6 +188,9 @@ export function parseEventPriceText(value) {
   if (money.length) {
     // Different currencies are not comparable without an exchange rate.
     const paid = money.filter(({ amount }) => amount > 0);
+    // "CHF 0 bis 20": the second end of the range has no currency of its own.
+    const opensRange = /^\s*(?:bis|[àa]|al|to|until|jusqu['’][àa]|fino\s+a)\s+(?:CHF\s*)?[1-9]/iu;
+    if (!paid.length && [...tariff.matchAll(TARIFF_MONEY_RE)].some(({ 0: written, index }) => opensRange.test(tariff.slice(index + written.length)))) return unknown;
     if (!paid.length) return { ...money[0], isFree: true };
     const cheapest = paid.reduce((best, candidate) => candidate.amount < best.amount ? candidate : best);
     // "CHF 0.- à CHF 30.-" is neither free nor from CHF 30.
@@ -269,7 +272,9 @@ function tariffLines(html) {
 export function eventTariffPrice(markup, priceSource, field) {
   const amount = exactChfPrice(markup);
   if (amount) return withEventPriceSource({ amount, currency: 'CHF', isFree: false }, priceSource, `${field}-exact`);
-  const price = parseEventPriceText(tariffLines(markup));
+  const text = tariffLines(markup);
+  // Alone in a tariff box, «frei» can only mean the admission.
+  const price = parseEventPriceText(/^(?:frei|libre|libero)[.!]?$/iu.test(text) ? 'gratis' : text);
   return hasParsedPrice(price) ? withEventPriceSource(price, priceSource, `${field}-tariff`) : price;
 }
 

@@ -1983,6 +1983,8 @@ export const EVENT_PRICE_FIELD_RULES = deepFreeze({
     'price-label-tariff': TEXT_TARIFF,
     'description-free': { free: 'only', from: false, text: true },
   },
+  ...Object.fromEntries(['nw-agenda', 'ow-agenda', 'chur-agenda', 'herisau-agenda', 'schwyz-agenda']
+    .map((source) => [source, { 'preis-exact': TEXT_EXACT, 'preis-tariff': TEXT_TARIFF }])),
 });
 
 function deepFreeze(value) {

@@ -11,7 +11,7 @@ import { readFileSync, realpathSync } from 'node:fs';
  *
  * Each source is one document fetched once per run (the whole upcoming
  * agenda is in it), parsed by scripts/lib/icms-agenda.mjs. The "Anlässe"
- * sources also read the page of each event once, for its time and address.
+ * sources also read the page of each event once, for its time, address and price.
  * Only facts are taken: nw.ch, chur.ch and herisau.ch require written
  * permission to reproduce their texts, so `detailText` stays off there.
  * HTTP 403 or 429 ends the run at once, with the previous slice kept.
@@ -65,8 +65,8 @@ function savedSlice(sourceKey) {
  * it saves the slices: trusting such a list would skip those pages for good and
  * leave 300 events without the time and address already read (28 December 2026).
  */
-export function readIdsOfSlice(cursor, slice) {
-  return slice?.assembledAt && cursor?.sliceAssembledAt === slice.assembledAt ? cursor.readIds || [] : [];
+export function readIdsOfSlice(cursor, slice, list = 'readIds') {
+  return slice?.assembledAt && cursor?.sliceAssembledAt === slice.assembledAt ? cursor[list] || [] : [];
 }
 
 function sourceArg(argv) {
@@ -86,20 +86,22 @@ async function main() {
   const parse = parserFor(sourceKey);
   const checkpoint = path.join(CHECKPOINT_DIR, `${sourceKey}-visti.json`);
   const before = savedSlice(sourceKey);
-  let readIds;
+  let checkpointLists;
   const crawler = createAgendaCrawler({
     sourceKey,
     baseUrl: () => agenda.url,
     parseDayHtml: agenda.format === 'rss' ? parse : async (html) => {
-      const detailed = await addIcmsEventDetails(parse(html), {
+      const cursor = loadGenericCursor(checkpoint, {});
+      const { events, ...lists } = await addIcmsEventDetails(parse(html), {
         sourceKey,
         previousEvents: before.events || [],
-        readIds: readIdsOfSlice(loadGenericCursor(checkpoint, {}), before),
+        readIds: readIdsOfSlice(cursor, before),
+        priceReadIds: readIdsOfSlice(cursor, before, 'priceReadIds'),
         fetchHtml: crawler.fetchHtml,
         text: agenda.detailText === true,
       });
-      readIds = detailed.readIds;
-      return detailed.events;
+      checkpointLists = lists;
+      return events;
     },
     iterations: 1,
     stopOnAccessBlocked: true,
@@ -107,8 +109,8 @@ async function main() {
   const dryRun = argv.includes('--dry-run');
   const result = await crawler.crawl({ dryRun });
   failIfSourceUnreachable(sourceKey, result);
-  if (result.written && readIds) {
-    saveGenericCursor(checkpoint, { sliceAssembledAt: savedSlice(sourceKey).assembledAt, readIds });
+  if (result.written && checkpointLists) {
+    saveGenericCursor(checkpoint, { sliceAssembledAt: savedSlice(sourceKey).assembledAt, ...checkpointLists });
   }
   if (dryRun) console.log(JSON.stringify(result.events.slice(0, 3).map(sanitizeEventForPublication), null, 2));
 }

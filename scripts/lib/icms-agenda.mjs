@@ -25,7 +25,8 @@
 import { JSDOM } from 'jsdom';
 import { XMLParser } from 'fast-xml-parser';
 import { sharedEndTime } from './event-occurrences.mjs';
-import { eventStableId, cleanEventText, resolveComuneNationwide, resolveComune, loadCantonComuni, isEventImageSourceAllowed } from './events-utils.mjs';
+import { eventTariffPrice } from './event-metadata.mjs';
+import { eventStableId, cleanEventText, hasParsedPrice, resolveComuneNationwide, resolveComune, loadCantonComuni, isEventImageSourceAllowed } from './events-utils.mjs';
 
 const ISO_DAY_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
 
@@ -242,13 +243,14 @@ export function parseIcmsAnlaesseHtml(html, { sourceKey, canton, origin, today =
  * Facts of one event page (`/anlaesseaktuelles/<id>`). The platform prints
  * them in one block, one per line: venue, street (optional), "6430 Schwyz",
  * "14. Jan. 2027, 19.00 Uhr - 21.00 Uhr". The contact person has a block of
- * its own (`<address>`), which is never read.
+ * its own (`<address>`), which is never read. The price stands further down, in
+ * the «Preis» row of the information list.
  *
  * `description` is the organizer's text. The caller asks for it only where
  * the site allows it, and it goes to the private rewrite input, never to git.
- * @returns {{ startTime?: string, endTime?: string, street?: string, postalCode?: string, locality?: string, description?: string } | null}
+ * @returns {{ startTime?: string, endTime?: string, street?: string, postalCode?: string, locality?: string, price?: object, description?: string } | null}
  */
-export function parseIcmsEventDetail(html, { text = false } = {}) {
+export function parseIcmsEventDetail(html, { text = false, sourceKey } = {}) {
   const dom = new JSDOM(String(html || ''));
   try {
     const doc = dom.window.document;
@@ -265,6 +267,8 @@ export function parseIcmsEventDetail(html, { text = false } = {}) {
     const startTime = parseIcmsTime(clock?.[1]);
     // Both hours stand after one date, so they belong to the same day.
     const endTime = sharedEndTime([{ start: { time: startTime }, end: { time: parseIcmsTime(clock?.[2]) } }]);
+    const priceLabel = [...doc.querySelectorAll('dt')].find((label) => cleanEventText(label.innerHTML) === 'Preis');
+    const price = eventTariffPrice(priceLabel?.nextElementSibling?.innerHTML ?? '', sourceKey, 'preis');
     const description = text
       ? cleanEventText([...doc.querySelectorAll('.icms-text-container > .icms-wysiwyg')].map((el) => el.innerHTML).join(' '))
         .replace(/[\w.+-]+@[\w.-]+\.\w+/gu, '')
@@ -277,6 +281,7 @@ export function parseIcmsEventDetail(html, { text = false } = {}) {
       ...(endTime ? { endTime } : {}),
       ...(street ? { street } : {}),
       ...(postalCode ? { postalCode, locality } : {}),
+      ...(hasParsedPrice(price) ? { price } : {}),
       ...(description ? { description } : {}),
     };
   } finally {
@@ -285,7 +290,7 @@ export function parseIcmsEventDetail(html, { text = false } = {}) {
 }
 
 /** The listing's own values win; the event page only fills what the listing lacks. */
-function withDetail(event, { startTime, endTime, street, postalCode, locality, description }) {
+function withDetail(event, { startTime, endTime, street, postalCode, locality, price, description }) {
   const address = {
     ...(street ? { street } : {}),
     ...(postalCode ? { postalCode } : {}),
@@ -297,6 +302,7 @@ function withDetail(event, { startTime, endTime, street, postalCode, locality, d
     // An end hour counts only with the start hour it was printed with.
     ...(endTime && !event.endTime && (event.startTime || startTime) === startTime ? { endTime } : {}),
     ...(Object.keys(address).length ? { address } : {}),
+    ...(price ? { price } : {}),
     ...(description ? { description } : {}),
   };
 }
@@ -309,26 +315,29 @@ const MAX_CONSECUTIVE_DETAIL_FAILURES = 3;
  * source's checkpoint) names the pages already read, and their facts are
  * carried over from the previous slice, because the fresh row replaces it.
  * Unread events are read nearest first, at most `limit` per run; the rest
- * waits for the next runs. A page that cannot be read leaves the listing row
- * as it is and is tried again.
- * @returns the rows, and the ids whose page is read by now
+ * waits for the next runs. Then come, once, the pages read before the price was
+ * (those not in `priceReadIds`): until then the row keeps the facts it has. A
+ * page that cannot be read leaves the row as it is and is tried again.
+ * @returns the rows, the ids whose page is read by now and the ones read for the price
  */
 export async function addIcmsEventDetails(events, {
-  sourceKey, previousEvents = [], readIds = [], fetchHtml, text = false, limit = 150, delayMs = 600, today = zurichToday(),
+  sourceKey, previousEvents = [], readIds = [], priceReadIds = [], fetchHtml, text = false, limit = 150, delayMs = 600, today = zurichToday(),
 }) {
   const previousById = new Map(previousEvents.map((event) => [event.id, event]));
   const known = new Set(readIds);
   const isRead = (event) => known.has(event.id) && previousById.has(event.id);
+  const priced = new Set(priceReadIds);
+  const isPriceRead = (event) => isRead(event) && priced.has(event.id);
   const queue = events
-    .filter((event) => event.url && !isRead(event) && (event.endDate || event.startDate) >= today)
-    .sort((a, b) => a.startDate.localeCompare(b.startDate))
+    .filter((event) => event.url && !isPriceRead(event) && (event.endDate || event.startDate) >= today)
+    .sort((a, b) => Number(isRead(a)) - Number(isRead(b)) || a.startDate.localeCompare(b.startDate))
     .slice(0, limit);
   const details = new Map();
   let failures = 0;
   let consecutiveFailures = 0;
   for (const event of queue) {
     const html = await fetchHtml(event.url);
-    const detail = html ? parseIcmsEventDetail(html, { text }) : null;
+    const detail = html ? parseIcmsEventDetail(html, { text, sourceKey }) : null;
     if (detail) {
       details.set(event.id, detail);
       consecutiveFailures = 0;
@@ -343,14 +352,15 @@ export async function addIcmsEventDetails(events, {
   const rows = events.map((event) => {
     if (details.has(event.id)) return withDetail(event, details.get(event.id));
     if (!isRead(event)) return event;
-    const { startTime, endTime, address, sourceDescriptionHash } = previousById.get(event.id);
+    const { startTime, endTime, address, price, sourceDescriptionHash } = previousById.get(event.id);
     // The hash ties the row to the description written from its source text.
     return {
-      ...withDetail(event, { startTime, endTime, ...address }),
+      ...withDetail(event, { startTime, endTime, ...address, price }),
       ...(sourceDescriptionHash ? { sourceDescriptionHash } : {}),
     };
   });
-  return { events: rows, readIds: rows.filter((event) => details.has(event.id) || isRead(event)).map((event) => event.id) };
+  const idsOf = (wasRead) => rows.filter((event) => details.has(event.id) || wasRead(event)).map((event) => event.id);
+  return { events: rows, readIds: idsOf(isRead), priceReadIds: idsOf(isPriceRead) };
 }
 
 function textOf(value) {

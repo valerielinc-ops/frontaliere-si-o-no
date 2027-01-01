@@ -1340,6 +1340,7 @@ describe('the lowest price of a tariff box', () => {
 
   it.each([
     ['a range that starts at zero', '<p>de CHF 0.- à CHF 30.-</p>'],
+    ['a range that starts at zero, with one currency', 'CHF 0 bis 20'],
     ['a free minimum', '<p>minimum price: Free</p><p>maximum price: CHF 40</p>'],
     ['a lower amount without its currency', '<p>CHF 30.00, 40.00, 50.00 | erm. 20.00</p>'],
     ['free admission, and a meal to pay', '<p>Eintritt frei</p><p>Essen CHF 25</p>'],

@@ -101,7 +101,8 @@ function visiblePrice(price: Record<string, unknown> | undefined, locale: 'it' |
 
 describe('Tariffe eventi: un prezzo mostrato come affidabile senza una fonte strutturata', () => {
   it('admits exactly the registered (source, field) pairs, in precedence order (2026-10-04, 2026-10-05, 2027-01-01)', () => {
-    expect(EVENT_PRICE_SOURCES).toEqual(['myswitzerland', 'guidle', 'classicascona', 'eventfrog', 'openagenda', 'tio-agenda']);
+    expect(EVENT_PRICE_SOURCES).toEqual(['myswitzerland', 'guidle', 'classicascona', 'eventfrog', 'openagenda', 'tio-agenda',
+      'nw-agenda', 'ow-agenda', 'chur-agenda', 'herisau-agenda', 'schwyz-agenda']);
     expect(Object.fromEntries(Object.entries(EVENT_PRICE_FIELD_RULES).map(([source, fields]) => [source, Object.keys(fields)]))).toEqual({
       myswitzerland: ['offers.price', 'isAccessibleForFree', 'detail-table-exact', 'detail-table-tariff', 'index-content', 'booking-page'],
       guidle: ['offers.price', 'isAccessibleForFree', 'price-accordion-exact', 'price-accordion-tariff', 'booking-page'],
@@ -109,6 +110,7 @@ describe('Tariffe eventi: un prezzo mostrato come affidabile senza una fonte str
       eventfrog: ['lowestTicketPrice'],
       openagenda: ['gratuit', 'conditions-exact', 'conditions-tariff'],
       'tio-agenda': ['price-label-exact', 'price-label-tariff', 'description-free'],
+      ...Object.fromEntries(['nw', 'ow', 'chur', 'herisau', 'schwyz'].map((place) => [`${place}-agenda`, ['preis-exact', 'preis-tariff']])),
     });
     expect(STRUCTURED_EVENT_PRICE_FIELDS).toEqual(['offers.price', 'isAccessibleForFree', 'offers.lowPrice', 'lowestTicketPrice', 'gratuit']);
     expect(Object.isFrozen(EVENT_PRICE_FIELD_RULES.eventfrog.lowestTicketPrice)).toBe(true);
