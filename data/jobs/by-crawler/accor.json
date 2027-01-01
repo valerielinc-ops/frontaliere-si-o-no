@@ -1,7 +1,7 @@
 {
   "crawlerKey": "accor",
-  "assembledAt": "2027-01-01T10:52:24.600Z",
-  "runId": "179879407229979901",
+  "assembledAt": "2027-01-01T22:52:12.238Z",
+  "runId": "179883726829980621",
   "jobs": [
     {
       "id": "accor-ff02465983b7",
@@ -85,7 +85,9 @@
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T10:52:11.293Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2027-01-01T22:51:59.529Z"
     },
     {
       "id": "accor-c952a9744233",
@@ -169,7 +171,9 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T10:52:11.290Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2027-01-01T22:51:59.529Z"
     },
     {
       "id": "accor-31b9eebef27c",
@@ -253,7 +257,9 @@
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T10:52:11.290Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2027-01-01T22:51:59.529Z"
     },
     {
       "id": "accor-496581e19447",
@@ -323,7 +329,9 @@
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-31T10:52:11.290Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2027-01-01T22:51:59.529Z"
     },
     {
       "id": "accor-c4a3ad6d46a9",
@@ -357,7 +365,7 @@
       "url": "https://careers.accor.com/fr/fr/job/assistant-manager-montreux-jazz-cafe-and-funky-claude-s-bar-cdi-h-f-in-fairmont-le-montreux-palace-montreux-switzerland-jid-117117",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:52:11.289Z",
+      "crawledAt": "2027-01-01T22:51:59.513Z",
       "addressLocality": "Montreux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -406,7 +414,7 @@
       "postalCode": "1820",
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T10:52:11.289Z",
+      "validThrough": "2027-02-08T22:51:59.513Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -441,7 +449,7 @@
       "url": "https://careers.accor.com/fr/fr/job/sous-chef-banquet-in-geneva-switzerland-jid-116420",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:52:11.289Z",
+      "crawledAt": "2027-01-01T22:51:59.513Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -490,7 +498,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T10:52:11.289Z",
+      "validThrough": "2027-02-02T22:51:59.513Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -525,7 +533,7 @@
       "url": "https://careers.accor.com/fr/fr/job/senior-bartender-f-m-d-in-25hours-hotel-zurich-langstrasse-zuerich-switzerla-jid-36066",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T10:52:11.289Z",
+      "crawledAt": "2027-01-01T22:51:59.514Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -571,7 +579,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T10:52:11.289Z",
+      "validThrough": "2027-01-31T22:51:59.514Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -606,7 +614,7 @@
       "url": "https://careers.accor.com/fr/fr/job/stagiaire-en-restauration-h-f-x-in-rotary-hotel-geneva-mgallery-collection-geneva-swi-jid-118604",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:52:11.288Z",
+      "crawledAt": "2027-01-01T22:51:59.511Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -655,7 +663,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T10:52:11.288Z",
+      "validThrough": "2027-02-23T22:51:59.511Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -690,7 +698,7 @@
       "url": "https://careers.accor.com/fr/fr/job/stagiaire-en-hebergement-h-f-x-in-rotary-hotel-geneva-mgallery-collection-geneva-swi-jid-118602",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:52:11.288Z",
+      "crawledAt": "2027-01-01T22:51:59.512Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -739,7 +747,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T10:52:11.288Z",
+      "validThrough": "2027-02-22T22:51:59.512Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -774,7 +782,7 @@
       "url": "https://careers.accor.com/fr/fr/job/commis-de-cuisine-extra-h-f-x-in-rotary-hotel-geneva-mgallery-collection-geneva-swi-jid-118705",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:52:11.287Z",
+      "crawledAt": "2027-01-01T22:51:59.511Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -823,7 +831,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T10:52:11.287Z",
+      "validThrough": "2027-02-23T22:51:59.511Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -858,7 +866,7 @@
       "url": "https://careers.accor.com/fr/fr/job/temporary-evening-service-staff-ribelli-f-m-d-in-25hours-hotel-zurich-west-zuerich-switzerland-jid-58413",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T10:52:11.286Z",
+      "crawledAt": "2027-01-01T22:51:59.510Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -914,7 +922,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T10:52:11.286Z",
+      "validThrough": "2027-03-03T22:51:59.510Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -949,7 +957,7 @@
       "url": "https://careers.accor.com/fr/fr/job/portier-d-etages-h-f-x-cdd-printemps-2027-in-fairmont-le-montreux-palace-montreux-switzerland-jid-119593",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:52:11.286Z",
+      "crawledAt": "2027-01-01T22:51:59.509Z",
       "addressLocality": "Montreux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -998,7 +1006,7 @@
       "postalCode": "1820",
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T10:52:11.286Z",
+      "validThrough": "2027-03-03T22:51:59.509Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1033,7 +1041,7 @@
       "url": "https://careers.accor.com/fr/fr/job/femme-de-chambre-sur-appel-cdd-h-f-x-printemps-2027-in-fairmont-le-montreux-palace-montreux-switzerland-jid-119590",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:52:11.285Z",
+      "crawledAt": "2027-01-01T22:51:59.508Z",
       "addressLocality": "Montreux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1082,7 +1090,7 @@
       "postalCode": "1820",
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T10:52:11.285Z",
+      "validThrough": "2027-03-03T22:51:59.508Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1117,7 +1125,7 @@
       "url": "https://careers.accor.com/fr/fr/job/commis-de-cuisine-demi-chef-de-partie-chef-de-partie-h-f-x-banquets-petit-dejeuner-montreux-jazz-caf-in-fairmont-le-montreux-palace-montreux-switzerland-jid-120020",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:52:11.284Z",
+      "crawledAt": "2027-01-01T22:51:59.506Z",
       "addressLocality": "Montreux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1166,7 +1174,7 @@
       "postalCode": "1820",
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T10:52:11.284Z",
+      "validThrough": "2027-03-08T22:51:59.506Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1201,7 +1209,7 @@
       "url": "https://careers.accor.com/fr/fr/job/receptionniste-tournant-h-f-x-in-moevenpick-hotel-lausanne-lausanne-switzerland-jid-119721",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:52:11.284Z",
+      "crawledAt": "2027-01-01T22:51:59.507Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1250,7 +1258,7 @@
       "postalCode": "1003",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-05T10:52:11.284Z",
+      "validThrough": "2027-03-04T22:51:59.507Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1285,7 +1293,7 @@
       "url": "https://careers.accor.com/fr/fr/job/fr-receptionniste-h-f-x-80-in-ibis-lausanne-centre-lausanne-switzerland-jid-120203",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:52:11.283Z",
+      "crawledAt": "2027-01-01T22:51:59.505Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1338,7 +1346,7 @@
       "postalCode": "1003",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T10:52:11.283Z",
+      "validThrough": "2027-03-09T22:51:59.505Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1373,7 +1381,7 @@
       "url": "https://careers.accor.com/fr/fr/job/en-reception-agent-in-ibis-styles-zurich-city-center-zuerich-switzerland-jid-120076",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T10:52:11.283Z",
+      "crawledAt": "2027-01-01T22:51:59.506Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1422,7 +1430,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T10:52:11.283Z",
+      "validThrough": "2027-03-08T22:51:59.506Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1457,7 +1465,7 @@
       "url": "https://careers.accor.com/fr/fr/job/serveur-h-f-x-cdd-au-funky-claude-s-bar-printemps-2027-in-fairmont-le-montreux-palace-montreux-switzerland-jid-120408",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:52:11.282Z",
+      "crawledAt": "2027-01-01T22:51:59.503Z",
       "addressLocality": "Montreux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1506,7 +1514,7 @@
       "postalCode": "1820",
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T10:52:11.282Z",
+      "validThrough": "2027-03-10T22:51:59.503Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1541,7 +1549,7 @@
       "url": "https://careers.accor.com/fr/fr/job/prepose-a-l-office-plongeur-stewarding-cdd-h-f-x-printemps-2027-in-fairmont-le-montreux-palace-montreux-switzerland-jid-120406",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:52:11.282Z",
+      "crawledAt": "2027-01-01T22:51:59.504Z",
       "addressLocality": "Montreux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1594,7 +1602,7 @@
       "postalCode": "1820",
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T10:52:11.282Z",
+      "validThrough": "2027-03-10T22:51:59.504Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1629,7 +1637,7 @@
       "url": "https://careers.accor.com/fr/fr/job/assistent-front-office-manager-in-ibis-styles-zurich-city-center-zuerich-switzerland-jid-107635",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T10:52:11.282Z",
+      "crawledAt": "2027-01-01T22:51:59.504Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1688,7 +1696,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T10:52:11.282Z",
+      "validThrough": "2027-03-09T22:51:59.504Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1723,7 +1731,7 @@
       "url": "https://careers.accor.com/fr/fr/job/commis-patisserie-h-f-x-cdd-printemps-2027-in-fairmont-le-montreux-palace-montreux-switzerland-jid-120410",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:52:11.281Z",
+      "crawledAt": "2027-01-01T22:51:59.501Z",
       "addressLocality": "Montreux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1776,7 +1784,7 @@
       "postalCode": "1820",
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T10:52:11.281Z",
+      "validThrough": "2027-03-10T22:51:59.501Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1811,7 +1819,7 @@
       "url": "https://careers.accor.com/fr/fr/job/serveur-banquets-petit-dejeuner-f-h-x-cdd-printemps-2027-in-fairmont-le-montreux-palace-montreux-switzerland-jid-120409",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:52:11.281Z",
+      "crawledAt": "2027-01-01T22:51:59.502Z",
       "addressLocality": "Montreux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1864,7 +1872,7 @@
       "postalCode": "1820",
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T10:52:11.281Z",
+      "validThrough": "2027-03-10T22:51:59.502Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1899,7 +1907,7 @@
       "url": "https://careers.accor.com/fr/fr/job/chef-de-rang-demi-chef-de-rang-commis-de-rang-montreux-jazz-cafe-terrasse-petit-palais-h-f-x-cdd-pri-in-fairmont-le-montreux-palace-montreux-switzerland-jid-120502",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:52:11.280Z",
+      "crawledAt": "2027-01-01T22:51:59.499Z",
       "addressLocality": "Montreux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1948,7 +1956,7 @@
       "postalCode": "1820",
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-12T10:52:11.280Z",
+      "validThrough": "2027-03-11T22:51:59.499Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1983,7 +1991,7 @@
       "url": "https://careers.accor.com/fr/fr/job/preposee-au-minibar-in-room-dining-cdd-h-f-x-printemps-2027-in-fairmont-le-montreux-palace-montreux-switzerland-jid-120407",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:52:11.280Z",
+      "crawledAt": "2027-01-01T22:51:59.500Z",
       "addressLocality": "Montreux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2032,7 +2040,7 @@
       "postalCode": "1820",
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T10:52:11.280Z",
+      "validThrough": "2027-03-10T22:51:59.500Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2067,7 +2075,7 @@
       "url": "https://careers.accor.com/fr/fr/job/aide-cuisine-h-f-x-cdi-in-fairmont-le-montreux-palace-montreux-switzerland-jid-120503",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:52:11.279Z",
+      "crawledAt": "2027-01-01T22:51:59.498Z",
       "addressLocality": "Montreux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2116,7 +2124,7 @@
       "postalCode": "1820",
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-12T10:52:11.279Z",
+      "validThrough": "2027-03-11T22:51:59.498Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2151,7 +2159,7 @@
       "url": "https://careers.accor.com/fr/fr/job/chef-de-rang-demi-chef-de-rang-commis-de-rang-f-h-x-cdd-in-room-dining-pureaty-cafe-printemps-2027-in-fairmont-le-montreux-palace-montreux-switzerland-jid-120505",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:52:11.278Z",
+      "crawledAt": "2027-01-01T22:51:59.497Z",
       "addressLocality": "Montreux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2200,7 +2208,7 @@
       "postalCode": "1820",
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-12T10:52:11.278Z",
+      "validThrough": "2027-03-11T22:51:59.497Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2235,7 +2243,7 @@
       "url": "https://careers.accor.com/fr/fr/job/therapeute-estheticienne-h-f-x-cdd-printemps-2027-in-fairmont-le-montreux-palace-montreux-switzerland-jid-120508",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:52:11.277Z",
+      "crawledAt": "2027-01-01T22:51:59.489Z",
       "addressLocality": "Montreux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2284,7 +2292,7 @@
       "postalCode": "1820",
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-12T10:52:11.277Z",
+      "validThrough": "2027-03-11T22:51:59.489Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2319,7 +2327,7 @@
       "url": "https://careers.accor.com/fr/fr/job/receptionniste-polyvalente-fairmont-spa-f-h-x-sur-appel-cdi-in-fairmont-le-montreux-palace-montreux-switzerland-jid-120506",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:52:11.277Z",
+      "crawledAt": "2027-01-01T22:51:59.490Z",
       "addressLocality": "Montreux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2368,7 +2376,7 @@
       "postalCode": "1820",
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-12T10:52:11.277Z",
+      "validThrough": "2027-03-11T22:51:59.490Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2403,7 +2411,7 @@
       "url": "https://careers.accor.com/fr/fr/job/reservation-executive-h-f-x-in-ibis-styles-zurich-city-center-zuerich-switzerland-jid-120517",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T10:52:11.276Z",
+      "crawledAt": "2027-01-01T22:51:59.488Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2452,7 +2460,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-12T10:52:11.276Z",
+      "validThrough": "2027-03-11T22:51:59.488Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2487,7 +2495,7 @@
       "url": "https://careers.accor.com/fr/fr/job/hotesse-montreux-jazz-cafe-terrasse-petit-palais-h-f-x-cdd-printemps-2027-in-fairmont-le-montreux-palace-montreux-switzerland-jid-120504",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:52:11.274Z",
+      "crawledAt": "2027-01-01T22:51:59.485Z",
       "addressLocality": "Montreux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2536,7 +2544,7 @@
       "postalCode": "1820",
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-12T10:52:11.274Z",
+      "validThrough": "2027-03-11T22:51:59.485Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2571,7 +2579,7 @@
       "url": "https://careers.accor.com/fr/fr/job/meetings-and-events-coordinator-in-geneva-switzerland-jid-121865",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:52:11.273Z",
+      "crawledAt": "2027-01-01T22:51:59.483Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2617,7 +2625,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T10:52:11.273Z",
+      "validThrough": "2027-03-29T22:51:59.483Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2652,7 +2660,7 @@
       "url": "https://careers.accor.com/fr/fr/job/chef-de-partie-banquet-in-geneva-switzerland-jid-121864",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:52:11.273Z",
+      "crawledAt": "2027-01-01T22:51:59.483Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2703,7 +2711,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T10:52:11.273Z",
+      "validThrough": "2027-03-29T22:51:59.483Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2738,7 +2746,7 @@
       "url": "https://careers.accor.com/fr/fr/job/trainee-front-office-zuerich-langstrasse-f-m-d-in-25hours-hotel-zurich-west-zuerich-switzerland-jid-12766",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T10:52:11.273Z",
+      "crawledAt": "2027-01-01T22:51:59.484Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2787,7 +2795,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T10:52:11.273Z",
+      "validThrough": "2027-02-10T22:51:59.484Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2822,7 +2830,7 @@
       "url": "https://careers.accor.com/fr/fr/job/receptionniste-h-f-x-cdd-printemps-2027-in-fairmont-le-montreux-palace-montreux-switzerland-jid-122008",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:52:11.272Z",
+      "crawledAt": "2027-01-01T22:51:59.482Z",
       "addressLocality": "Montreux",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2871,17 +2879,17 @@
       "postalCode": "1820",
       "streetAddress": "Montreux",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-30T10:52:11.272Z",
+      "validThrough": "2027-03-30T22:51:59.482Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "accor-be2df86040dd",
       "slug": "responsabile-vendite-m-f-x-ibis-budget-ginevra-be2df860",
       "slugByLocale": {
-        "fr": "sales-manager-h-f-x-ibis-budget-rotary-hotel-geneva-mgallery-collection-geneva-switzerland-be2df860",
         "it": "responsabile-vendite-m-f-x-ibis-budget-ginevra-be2df860",
+        "en": "responsabile-vendite-m-f-x-ibis-budget-ginevra-be2df860",
         "de": "verkaufsleiter-m-w-x-ibis-budget-ginevra-be2df860",
-        "en": "responsabile-vendite-m-f-x-ibis-budget-ginevra-be2df860"
+        "fr": "sales-manager-h-f-x-ibis-budget-rotary-hotel-geneva-mgallery-collection-geneva-switzerland-be2df860"
       },
       "slugDisambiguator": "be2df860",
       "company": "Ibis Budget",
@@ -2889,24 +2897,24 @@
       "companyDomain": "careers.accor.com",
       "title": "Sales Manager (H/F/X)",
       "titleByLocale": {
-        "fr": "Sales Manager (H/F/X)",
         "it": "Responsabile vendite (M/F/X)",
         "en": "Sales Manager (M/F/X)",
-        "de": "Verkaufsleiter (M/W/X)"
+        "de": "Verkaufsleiter (M/W/X)",
+        "fr": "Sales Manager (H/F/X)"
       },
       "description": "Description de l'entrepriseBoutique-hôtel 4 étoiles Supérieur de 95 chambres situé au cœur de Genève, l'Hôtel Rotary Geneva fait partie de la prestigieuse MGallery Collection du groupe Accor. Nous incarnons une hospitalité haut de gamme, responsable et personnalisée.Rejoindre notre équipe en tant que Heartist®, c'est intégrer un environnement de travail dynamique offrant de réelles perspectives d'évolution au sein d'un réseau hôtelier mondial.Description du posteStratégie commerciale & développementDéfinir, élaborer et déployer une stratégie commerciale innovante et ambitieuse, en cohérence avec le positionnement de l’hôtel, ses objectifs de chiffre d’affaires et sa stratégie de développement.Identifier et conquérir de nouveaux marchés (corporate, loisirs, groupes, MICE, agences de voyages, clientèle individuelle haut de gamme, etc.) afin de diversifier les segments de clientèle et d'optimiser le taux d'occupation de l'hôtel.Développer activement la prospection commerciale en identifiant de nouveaux clients et comptes à potentiel, en établissant des contacts ciblés, en organisant des rendez-vous commerciaux et en assurant un suivi régulier des opportunités.Développer et fidéliser un portefeuille de clients existants et prospects, notamment à travers des actions commerciales personnalisées, des visites clients, des négociations tarifaires et la mise en place d'accords commerciaux.Créer, développer et entretenir des partenariats durables avec les agences de voyages, entreprises, tour-opérateurs, organisateurs d'événements et acteurs clés du secteur hôtelier.Identifier de nouvelles opportunités de revenus et proposer des actions commerciales permettant d'accroître le chiffre d'affaires de l'hébergement et de la restauration.Assurer la promotion globale de l'hôtel, de son offre d'hébergement et de restauration, en collaboration avec les départements concernés.Collaborer étroitement avec les équipes de réception, de réservation, de restauration et d'hébergement afin de garantir la cohérence de l'expérience client et l'optimisation des performances commerciales.Travailler en étroite collaboration avec les équipes de ventes luxe d'Accor afin d'assurer le suivi des relations entre l'hôtel et les agences partenaires, de renforcer sa visibilité sur les marchés stratégiques et d'identifier de nouveaux axes de développement.Participer à des salons professionnels, événements commerciaux, workshops et opérations de représentation, avec la possibilité de voyager sur les marchés concernés.Suivre et analyser les indicateurs de performance commerciale (chiffre d'affaires, taux d'occupation, ADR, RevPAR, production par segment et par canal de distribution) et mettre en œuvre des plans d'action correctifs pour atteindre les objectifs fixés.Assurer une veille concurrentielle et commerciale permanente : analyser le marché local genevois, identifier les tendances du secteur, suivre les évolutions de la demande et anticiper les opportunités de développement.Coordination de l'équipe de réservationCoordonner et superviser les activités quotidiennes de l'équipe de réservation afin de garantir la qualité du service, la fluidité des opérations et l'atteinte des objectifs commerciaux.Accompagner, encadrer et motiver les collaborateurs de l'équipe de réservation dans leurs missions quotidiennes, en veillant au respect des procédures et des standards de qualité de l'hôtel.Veiller à la bonne gestion des demandes de réservation individuelles, groupes et corporate, en garantissant un suivi rigoureux des dossiers et des demandes clients.Optimiser la conversion des demandes en réservations confirmées grâce à une approche commerciale proactive, à la qualité des échanges et à la pertinence des propositions tarifaires.Développer les ventes additionnelles (upselling et cross-selling) en valorisant les différentes catégories de chambres, les prestations complémentaires et les offres de restauration.Garantir une bonne communication entre les équipes de réservation, de réception, de revenue management et les autres départements de l'hôtel.Suivre les performances de l'équipe à travers des indicateurs précis : volume de demandes, taux de conversion, chiffre d'affaires généré, panier moyen et ventes additionnelles.Participer à l'amélioration continue des procédures, des outils et des pratiques commerciales afin d'améliorer la productivité et la satisfaction client.Veiller à la bonne utilisation des outils de réservation et du PMS, notamment OPERA CLOUD, ainsi qu'à la fiabilité des informations tarifaires et des disponibilités. QualificationsFormation supérieure en commerce, marketing, tourisme ou hôtellerie.Minimum 2 ans d'expérience professionnelle dans une fonction similaire, idéalement dans l'hôtellerie haut de gamme ou de luxe. Une connaissance de l'univers Accor et du marché genevois constitue un atout.Expérience en développement commercial, prospection, négociation et gestion de portefeuille clients.Une expérience en coordination ou supervision d'une équipe de réservation constitue un avantage.Anglais et Français courant, à l'oral comme à l'écrit, indispensable.Excellent sens de la négociation et du relationnel : capacité à créer du lien, inspirer confiance et entretenir des partenariats durables.Autonomie, rigueur, organisation et forte orientation résultats.Esprit d'équipe, leadership et capacité à fédérer les collaborateurs autour d'objectifs communs.Curiosité, proactivité et capacité d'analyse, avec une réelle aptitude à anticiper les tendances et à proposer de nouvelles initiatives commerciales.Maîtrise impérative des outils PMS et de reporting (Pack Office et OPERA CLOUD).La connaissance de l'environnement Accor et du système TARS constitue un avantage significatif.Informations supplémentairesNous offronsL'opportunité d'évoluer au sein d'un des leaders mondiaux de l'hôtellerie, le Groupe Accor.Des conditions de travail attractives et des avantages collaborateurs exclusifs.Les tarifs préférentiels Heartist dans les hôtels du groupe à travers le monde.Un environnement de travail élégant, stimulant et multiculturel au cœur de Genève.De réelles perspectives d'évolution et de développement professionnel L'Hôtel Rotary Geneva - MGallery Collection s'engage en faveur de l'égalité des chances et d'un recrutement fondé exclusivement sur les compétences, l'expérience et le potentiel des candidats. Toutes les candidatures sont examinées sans distinction d'origine, de nationalité, de genre, d'identité ou d'expression de genre, d'orientation affective et sexuelle, d'âge, de situation de handicap, de religion ou de toute autre caractéristique protégée par la législation applicable.Si vous souhaitez rejoindre une équipe passionnée et participer activement à l'expérience client d'un hôtel emblématique au cœur de Genève, nous serons ravis de recevoir votre candidature.",
       "descriptionByLocale": {
-        "fr": "Description de l'entrepriseBoutique-hôtel 4 étoiles Supérieur de 95 chambres situé au cœur de Genève, l'Hôtel Rotary Geneva fait partie de la prestigieuse MGallery Collection du groupe Accor. Nous incarnons une hospitalité haut de gamme, responsable et personnalisée.Rejoindre notre équipe en tant que Heartist®, c'est intégrer un environnement de travail dynamique offrant de réelles perspectives d'évolution au sein d'un réseau hôtelier mondial.Description du posteStratégie commerciale & développementDéfinir, élaborer et déployer une stratégie commerciale innovante et ambitieuse, en cohérence avec le positionnement de l’hôtel, ses objectifs de chiffre d’affaires et sa stratégie de développement.Identifier et conquérir de nouveaux marchés (corporate, loisirs, groupes, MICE, agences de voyages, clientèle individuelle haut de gamme, etc.) afin de diversifier les segments de clientèle et d'optimiser le taux d'occupation de l'hôtel.Développer activement la prospection commerciale en identifiant de nouveaux clients et comptes à potentiel, en établissant des contacts ciblés, en organisant des rendez-vous commerciaux et en assurant un suivi régulier des opportunités.Développer et fidéliser un portefeuille de clients existants et prospects, notamment à travers des actions commerciales personnalisées, des visites clients, des négociations tarifaires et la mise en place d'accords commerciaux.Créer, développer et entretenir des partenariats durables avec les agences de voyages, entreprises, tour-opérateurs, organisateurs d'événements et acteurs clés du secteur hôtelier.Identifier de nouvelles opportunités de revenus et proposer des actions commerciales permettant d'accroître le chiffre d'affaires de l'hébergement et de la restauration.Assurer la promotion globale de l'hôtel, de son offre d'hébergement et de restauration, en collaboration avec les départements concernés.Collaborer étroitement avec les équipes de réception, de réservation, de restauration et d'hébergement afin de garantir la cohérence de l'expérience client et l'optimisation des performances commerciales.Travailler en étroite collaboration avec les équipes de ventes luxe d'Accor afin d'assurer le suivi des relations entre l'hôtel et les agences partenaires, de renforcer sa visibilité sur les marchés stratégiques et d'identifier de nouveaux axes de développement.Participer à des salons professionnels, événements commerciaux, workshops et opérations de représentation, avec la possibilité de voyager sur les marchés concernés.Suivre et analyser les indicateurs de performance commerciale (chiffre d'affaires, taux d'occupation, ADR, RevPAR, production par segment et par canal de distribution) et mettre en œuvre des plans d'action correctifs pour atteindre les objectifs fixés.Assurer une veille concurrentielle et commerciale permanente : analyser le marché local genevois, identifier les tendances du secteur, suivre les évolutions de la demande et anticiper les opportunités de développement.Coordination de l'équipe de réservationCoordonner et superviser les activités quotidiennes de l'équipe de réservation afin de garantir la qualité du service, la fluidité des opérations et l'atteinte des objectifs commerciaux.Accompagner, encadrer et motiver les collaborateurs de l'équipe de réservation dans leurs missions quotidiennes, en veillant au respect des procédures et des standards de qualité de l'hôtel.Veiller à la bonne gestion des demandes de réservation individuelles, groupes et corporate, en garantissant un suivi rigoureux des dossiers et des demandes clients.Optimiser la conversion des demandes en réservations confirmées grâce à une approche commerciale proactive, à la qualité des échanges et à la pertinence des propositions tarifaires.Développer les ventes additionnelles (upselling et cross-selling) en valorisant les différentes catégories de chambres, les prestations complémentaires et les offres de restauration.Garantir une bonne communication entre les équipes de réservation, de réception, de revenue management et les autres départements de l'hôtel.Suivre les performances de l'équipe à travers des indicateurs précis : volume de demandes, taux de conversion, chiffre d'affaires généré, panier moyen et ventes additionnelles.Participer à l'amélioration continue des procédures, des outils et des pratiques commerciales afin d'améliorer la productivité et la satisfaction client.Veiller à la bonne utilisation des outils de réservation et du PMS, notamment OPERA CLOUD, ainsi qu'à la fiabilité des informations tarifaires et des disponibilités. QualificationsFormation supérieure en commerce, marketing, tourisme ou hôtellerie.Minimum 2 ans d'expérience professionnelle dans une fonction similaire, idéalement dans l'hôtellerie haut de gamme ou de luxe. Une connaissance de l'univers Accor et du marché genevois constitue un atout.Expérience en développement commercial, prospection, négociation et gestion de portefeuille clients.Une expérience en coordination ou supervision d'une équipe de réservation constitue un avantage.Anglais et Français courant, à l'oral comme à l'écrit, indispensable.Excellent sens de la négociation et du relationnel : capacité à créer du lien, inspirer confiance et entretenir des partenariats durables.Autonomie, rigueur, organisation et forte orientation résultats.Esprit d'équipe, leadership et capacité à fédérer les collaborateurs autour d'objectifs communs.Curiosité, proactivité et capacité d'analyse, avec une réelle aptitude à anticiper les tendances et à proposer de nouvelles initiatives commerciales.Maîtrise impérative des outils PMS et de reporting (Pack Office et OPERA CLOUD).La connaissance de l'environnement Accor et du système TARS constitue un avantage significatif.Informations supplémentairesNous offronsL'opportunité d'évoluer au sein d'un des leaders mondiaux de l'hôtellerie, le Groupe Accor.Des conditions de travail attractives et des avantages collaborateurs exclusifs.Les tarifs préférentiels Heartist dans les hôtels du groupe à travers le monde.Un environnement de travail élégant, stimulant et multiculturel au cœur de Genève.De réelles perspectives d'évolution et de développement professionnel L'Hôtel Rotary Geneva - MGallery Collection s'engage en faveur de l'égalité des chances et d'un recrutement fondé exclusivement sur les compétences, l'expérience et le potentiel des candidats. Toutes les candidatures sont examinées sans distinction d'origine, de nationalité, de genre, d'identité ou d'expression de genre, d'orientation affective et sexuelle, d'âge, de situation de handicap, de religion ou de toute autre caractéristique protégée par la législation applicable.Si vous souhaitez rejoindre une équipe passionnée et participer activement à l'expérience client d'un hôtel emblématique au cœur de Genève, nous serons ravis de recevoir votre candidature.",
-        "it": "Descrizione dell'aziendaHotel boutique 4 stelle Superior con 95 camere, situato nel cuore di Ginevra, l'Hôtel Rotary Geneva fa parte della prestigiosa MGallery Collection del gruppo Accor. Offriamo un'ospitalità di alto livello, responsabile e personalizzata.Entrare a far parte del nostro team come Heartist® significa integrarsi in un ambiente di lavoro dinamico che offre reali prospettive di crescita all'interno di una rete alberghiera globale.Descrizione della posizioneStrategia commerciale & sviluppoDefinire, elaborare e attuare una strategia commerciale innovativa e ambiziosa, in linea con il posizionamento dell'hotel, i suoi obiettivi di fatturato e la sua strategia di sviluppo.Individuare e conquistare nuovi mercati (corporate, leisure, gruppi, MICE, agenzie di viaggio, clientela individuale di alto livello, ecc.) al fine di diversificare i segmenti di clientela e ottimizzare il tasso di occupazione dell'hotel.Sviluppare attivamente la prospezione commerciale individuando nuovi clienti e account potenziali, stabilendo contatti mirati, organizzando appuntamenti commerciali e assicurando un follow-up regolare delle opportunità.Sviluppare e fidelizzare un portafoglio di clienti esistenti e potenziali, in particolare attraverso iniziative commerciali personalizzate, visite ai clienti, negoziazioni tariffarie e la stipula di accordi commerciali.Creare, sviluppare e mantenere partnership durature con agenzie di viaggio, aziende, tour operator, organizzatori di eventi e attori chiave del settore alberghiero.Individuare nuove opportunità di ricavo e proporre iniziative commerciali che permettano di aumentare il fatturato dei servizi di alloggio e ristorazione.Assicurare la promozione complessiva dell'hotel e della sua offerta di alloggio e ristorazione, in collaborazione con i reparti interessati.Collaborare strettamente con i team di reception, prenotazioni, ristorazione e alloggio per garantire coerenza nell'esperienza cliente e ottimizzare le performance commerciali.Collaborare a stretto contatto con i team vendite lusso di Accor per assicurare il follow-up delle relazioni tra l'hotel e le agenzie partner, rafforzare la sua visibilità sui mercati strategici e individuare nuovi ambiti di sviluppo.Partecipare a fiere professionali, eventi commerciali, workshop e attività di rappresentanza, con la possibilità di viaggiare nei mercati interessati.Monitorare e analizzare gli indicatori di performance commerciale (fatturato, tasso di occupazione, ADR, RevPAR, produzione per segmento e canale distributivo) e attuare piani d'azione correttivi per raggiungere gli obiettivi stabiliti.Assicurare un monitoraggio costante della concorrenza e del mercato: analizzare il mercato locale ginevrino, individuare le tendenze del settore, seguire l'evoluzione della domanda e anticipare le opportunità di sviluppo.Coordinamento del team prenotazioniCoordinare e supervisionare le attività quotidiane del team prenotazioni per garantire la qualità del servizio, la fluidità delle operazioni e il raggiungimento degli obiettivi commerciali.Affiancare, guidare e motivare i collaboratori del team prenotazioni nelle loro attività quotidiane, vigilando sul rispetto delle procedure e degli standard qualitativi dell'hotel.Assicurare una corretta gestione delle richieste di prenotazione individuali, di gruppo e corporate, garantendo un follow-up rigoroso delle pratiche e delle richieste dei clienti.Ottimizzare la conversione delle richieste in prenotazioni confermate grazie a un approccio commerciale proattivo, alla qualità delle interazioni e alla pertinenza delle proposte tariffarie.Sviluppare le vendite aggiuntive (upselling e cross-selling) valorizzando le diverse categorie di camere, i servizi complementari e le offerte di ristorazione.Garantire una buona comunicazione tra i team prenotazioni, reception, revenue management e gli altri reparti dell'hotel.Monitorare le performance del team attraverso indicatori precisi: volume delle richieste, tasso di conversione, fatturato generato, valore medio degli acquisti e vendite aggiuntive.Contribuire al miglioramento continuo delle procedure, degli strumenti e delle pratiche commerciali al fine di migliorare la produttività e la soddisfazione dei clienti.Vigilare sul corretto utilizzo degli strumenti di prenotazione e del PMS, in particolare OPERA CLOUD, nonché sull'affidabilità delle informazioni tariffarie e delle disponibilità. QualificheFormazione superiore in ambito commerciale, marketing, turismo o alberghiero.Almeno 2 anni di esperienza professionale in una posizione analoga, idealmente nel settore alberghiero di alto livello o di lusso. La conoscenza dell'universo Accor e del mercato ginevrino costituisce un vantaggio.Esperienza nello sviluppo commerciale, nella prospezione, nella negoziazione e nella gestione di un portafoglio clienti.L'esperienza nel coordinamento o nella supervisione di un team prenotazioni costituisce un vantaggio.Ottima conoscenza dell'inglese e del francese, indispensabile sia a livello orale che scritto.Eccellenti capacità negoziali e relazionali: capacità di instaurare rapporti, ispirare fiducia e mantenere partnership durature.Autonomia, rigore, organizzazione e forte orientamento ai risultati.Spirito di squadra, leadership e capacità di coinvolgere i collaboratori nel raggiungimento di obiettivi comuni.Curiosità, proattività e capacità analitiche, con una reale attitudine ad anticipare le tendenze e a proporre nuove iniziative commerciali.Conoscenza approfondita degli strumenti PMS e di reporting (Pack Office e OPERA CLOUD).La conoscenza dell'ambiente Accor e del sistema TARS costituisce un vantaggio significativo.Informazioni aggiuntiveOffriamoL'opportunità di crescere all'interno di uno dei leader mondiali del settore alberghiero, il Gruppo Accor.Condizioni di lavoro interessanti e vantaggi esclusivi per i collaboratori.Tariffe preferenziali Heartist negli hotel del gruppo in tutto il mondo.Un ambiente di lavoro elegante, stimolante e multiculturale nel cuore di Ginevra.Reali prospettive di crescita e sviluppo professionale L'Hôtel Rotary Geneva - MGallery Collection si impegna a favore delle pari opportunità e di una selezione basata esclusivamente sulle competenze, l'esperienza e il potenziale dei candidati. Tutte le candidature vengono esaminate senza distinzione di origine, nazionalità, genere, identità o espressione di genere, orientamento affettivo e sessuale, età, disabilità, religione o qualsiasi altra caratteristica tutelata dalla legislazione applicabile.Se desiderate unirvi a un team appassionato e contribuire attivamente all'esperienza cliente di un hotel iconico nel cuore di Ginevra, saremo lieti di ricevere la vostra candidatura.",
+        "it": "Descrizione dell'aziendaHotel boutique 4 stelle Superior con 95 camere, situato nel cuore di Ginevra, l'Hôtel Rotary Geneva fa parte della prestigiosa MGallery Collection del gruppo Accor. \n• Offriamo un'ospitalità di alto livello, responsabile e personalizzata.Entrare a far parte del nostro team come Heartist® significa integrarsi in un ambiente di lavoro dinamico che offre reali prospettive di crescita all'interno di una rete alberghiera globale.Descrizione della posizioneStrategia commerciale & sviluppoDefinire, elaborare e attuare una strategia commerciale innovativa e ambiziosa, in linea con il posizionamento dell'hotel, i suoi obiettivi di fatturato e la sua strategia di sviluppo.Individuare e conquistare nuovi mercati (corporate, leisure, gruppi, MICE, agenzie di viaggio, clientela individuale di alto livello, ecc.) al fine di diversificare i segmenti di clientela e ottimizzare il tasso di occupazione dell'hotel.Sviluppare attivamente la prospezione commerciale individuando nuovi clienti e account potenziali, stabilendo contatti mirati, organizzando appuntamenti commerciali e assicurando un follow-up regolare delle opportunità.Sviluppare e fidelizzare un portafoglio di clienti esistenti e potenziali, in particolare attraverso iniziative commerciali personalizzate, visite ai clienti, negoziazioni tariffarie e la stipula di accordi commerciali.Creare, sviluppare e mantenere partnership durature con agenzie di viaggio, aziende, tour operator, organizzatori di eventi e attori chiave del settore alberghiero.Individuare nuove opportunità di ricavo e proporre iniziative commerciali che permettano di aumentare il fatturato dei servizi di alloggio e ristorazione.Assicurare la promozione complessiva dell'hotel e della sua offerta di alloggio e ristorazione, in collaborazione con i reparti interessati.Collaborare strettamente con i team di reception, prenotazioni, ristorazione e alloggio per garantire coerenza nell'esperienza cliente e ottimizzare le performance commerciali.Collaborare a stretto contatto con i team vendite lusso di Accor per assicurare il follow-up delle relazioni tra l'hotel e le agenzie partner, rafforzare la sua visibilità sui mercati strategici e individuare nuovi ambiti di sviluppo.Partecipare a fiere professionali, eventi commerciali, workshop e attività di rappresentanza, con la possibilità di viaggiare nei mercati interessati.Monitorare e analizzare gli indicatori di performance commerciale (fatturato, tasso di occupazione, ADR, RevPAR, produzione per segmento e canale distributivo) e attuare piani d'azione correttivi per raggiungere gli obiettivi stabiliti.Assicurare un monitoraggio costante della concorrenza e del mercato: analizzare il mercato locale ginevrino, individuare le tendenze del settore, seguire l'evoluzione della domanda e anticipare le opportunità di sviluppo.Coordinamento del team prenotazioniCoordinare e supervisionare le attività quotidiane del team prenotazioni per garantire la qualità del servizio, la fluidità delle operazioni e il raggiungimento degli obiettivi commerciali.Affiancare, guidare e motivare i collaboratori del team prenotazioni nelle loro attività quotidiane, vigilando sul rispetto delle procedure e degli standard qualitativi dell'hotel.Assicurare una corretta gestione delle richieste di prenotazione individuali, di gruppo e corporate, garantendo un follow-up rigoroso delle pratiche e delle richieste dei clienti.Ottimizzare la conversione delle richieste in prenotazioni confermate grazie a un approccio commerciale proattivo, alla qualità delle interazioni e alla pertinenza delle proposte tariffarie.Sviluppare le vendite aggiuntive (upselling e cross-selling) valorizzando le diverse categorie di camere, i servizi complementari e le offerte di ristorazione.Garantire una buona comunicazione tra i team prenotazioni, reception, revenue management e gli altri reparti dell'hotel.Monitorare le performance del team attraverso indicatori precisi: volume delle richieste, tasso di conversione, fatturato generato, valore medio degli acquisti e vendite aggiuntive.Contribuire al miglioramento continuo delle procedure, degli strumenti e delle pratiche commerciali al fine di migliorare la produttività e la soddisfazione dei clienti.Vigilare sul corretto utilizzo degli strumenti di prenotazione e del PMS, in particolare OPERA CLOUD, nonché sull'affidabilità delle informazioni tariffarie e delle disponibilità. QualificheFormazione superiore in ambito commerciale, marketing, turismo o alberghiero.Almeno 2 anni di esperienza professionale in una posizione analoga, idealmente nel settore alberghiero di alto livello o di lusso. La conoscenza dell'universo Accor e del mercato ginevrino costituisce un vantaggio.Esperienza nello sviluppo commerciale, nella prospezione, nella negoziazione e nella gestione di un portafoglio clienti.L'esperienza nel coordinamento o nella supervisione di un team prenotazioni costituisce un vantaggio.Ottima conoscenza dell'inglese e del francese, indispensabile sia a livello orale che scritto.Eccellenti capacità negoziali e relazionali: capacità di instaurare rapporti, ispirare fiducia e mantenere partnership durature.Autonomia, rigore, organizzazione e forte orientamento ai risultati.Spirito di squadra, leadership e capacità di coinvolgere i collaboratori nel raggiungimento di obiettivi comuni.Curiosità, proattività e capacità analitiche, con una reale attitudine ad anticipare le tendenze e a proporre nuove iniziative commerciali.Conoscenza approfondita degli strumenti PMS e di reporting (Pack Office e OPERA CLOUD).La conoscenza dell'ambiente Accor e del sistema TARS costituisce un vantaggio significativo.Informazioni aggiuntiveOffriamoL'opportunità di crescere all'interno di uno dei leader mondiali del settore alberghiero, il Gruppo Accor.Condizioni di lavoro interessanti e vantaggi esclusivi per i collaboratori.Tariffe preferenziali Heartist negli hotel del gruppo in tutto il mondo.Un ambiente di lavoro elegante, stimolante e multiculturale nel cuore di Ginevra.Reali prospettive di crescita e sviluppo professionale L'Hôtel Rotary Geneva - MGallery Collection si impegna a favore delle pari opportunità e di una selezione basata esclusivamente sulle competenze, l'esperienza e il potenziale dei candidati. Tutte le candidature vengono esaminate senza distinzione di origine, nazionalità, genere, identità o espressione di genere, orientamento affettivo e sessuale, età, disabilità, religione o qualsiasi altra caratteristica tutelata dalla legislazione applicabile.Se desiderate unirvi a un team appassionato e contribuire attivamente all'esperienza cliente di un hotel iconico nel cuore di Ginevra, saremo lieti di ricevere la vostra candidatura.",
         "en": "Company DescriptionFour-star Superior boutique hotel with 95 rooms located in the heart of Geneva, Hôtel Rotary Geneva is part of the prestigious MGallery Collection by the Accor Group. We embody upscale, responsible and personalized hospitality. Joining our team as a Heartist® means becoming part of a dynamic working environment offering real opportunities for career development within a global hotel network.Job DescriptionCommercial strategy & developmentDefine, develop and deploy an innovative and ambitious commercial strategy, in line with the hotel’s positioning, revenue targets and development strategy.Identify and win new markets (corporate, leisure, groups, MICE, travel agencies, high-end individual guests, etc.) in order to diversify customer segments and optimize the hotel’s occupancy rate.Actively develop business prospecting by identifying new potential clients and accounts, establishing targeted contacts, organizing sales meetings and regularly following up on opportunities.Develop and build loyalty within a portfolio of existing and prospective clients, particularly through personalized sales initiatives, client visits, rate negotiations and the establishment of commercial agreements.Create, develop and maintain lasting partnerships with travel agencies, companies, tour operators, event organizers and key players in the hotel industry.Identify new revenue opportunities and propose commercial initiatives to increase accommodation and food and beverage revenue.Oversee the overall promotion of the hotel and its accommodation and food and beverage offerings, in collaboration with the relevant departments.Work closely with the front desk, reservations, food and beverage and accommodation teams to ensure a consistent guest experience and optimize commercial performance.Work closely with Accor’s luxury sales teams to manage relationships between the hotel and partner agencies, strengthen its visibility in strategic markets and identify new areas for development.Participate in trade fairs, sales events, workshops and representation activities, with the possibility of traveling to the relevant markets.Monitor and analyze commercial performance indicators (revenue, occupancy rate, ADR, RevPAR, production by segment and distribution channel) and implement corrective action plans to achieve the targets set.Continuously monitor the competitive and commercial landscape: analyze the local Geneva market, identify industry trends, track changes in demand and anticipate development opportunities.Reservations team coordinationCoordinate and oversee the daily activities of the reservations team to ensure service quality, smooth operations and achievement of commercial objectives.Support, supervise and motivate reservations team members in their daily duties, ensuring compliance with the hotel’s procedures and quality standards.Ensure the effective management of individual, group and corporate reservation requests, with rigorous follow-up on files and client requests.Optimize the conversion of inquiries into confirmed reservations through a proactive sales approach, high-quality interactions and relevant rate proposals.Develop additional sales (upselling and cross-selling) by showcasing the various room categories, additional services and food and beverage offers.Ensure good communication between the reservations, front desk and revenue management teams and the hotel’s other departments.Monitor team performance using precise indicators: inquiry volume, conversion rate, revenue generated, average spend and additional sales.Contribute to the continuous improvement of procedures, tools and sales practices to improve productivity and guest satisfaction.Ensure the proper use of reservation tools and the PMS, particularly OPERA CLOUD, as well as the accuracy of rate and availability information. QualificationsHigher education in business, marketing, tourism or hospitality.At least 2 years of professional experience in a similar role, ideally in upscale or luxury hospitality. Knowledge of Accor and the Geneva market is an asset.Experience in business development, prospecting, negotiation and client portfolio management.Experience coordinating or supervising a reservations team is an advantage.Fluent English and French, both spoken and written, essential.Excellent negotiation and interpersonal skills: ability to build rapport, inspire trust and maintain lasting partnerships.Autonomy, attention to detail, organization and a strong results orientation.Team spirit, leadership and the ability to bring employees together around shared objectives.Curiosity, proactivity and analytical skills, with a genuine ability to anticipate trends and propose new commercial initiatives.Proficiency with PMS and reporting tools (Microsoft Office and OPERA CLOUD) is essential.Knowledge of the Accor environment and the TARS system is a significant advantage.Additional InformationWe offerThe opportunity to develop your career with one of the world’s leading hospitality groups, Accor Group.Attractive working conditions and exclusive employee benefits.Preferential Heartist rates at the group’s hotels around the world.An elegant, stimulating and multicultural working environment in the heart of Geneva.Real opportunities for career development and professional growth Hôtel Rotary Geneva - MGallery Collection is committed to equal opportunity and recruitment based exclusively on candidates’ skills, experience and potential. All applications are reviewed without distinction based on origin, nationality, gender, gender identity or expression, sexual orientation, age, disability, religion or any other characteristic protected by applicable law.If you would like to join a passionate team and actively contribute to the guest experience at an iconic hotel in the heart of Geneva, we would be delighted to receive your application.",
-        "de": "Beschreibung des UnternehmensDas 4-Sterne-Superior-Boutiquehotel mit 95 Zimmern im Herzen von Genf, das Hôtel Rotary Geneva, gehört zur renommierten MGallery Collection der Accor-Gruppe. Das Haus steht für hochwertige, verantwortungsbewusste und individuelle Gastfreundschaft. Der Einstieg in unser Team als Heartist® bedeutet, in einem dynamischen Arbeitsumfeld mit echten Entwicklungsperspektiven innerhalb eines weltweiten Hotelnetzwerks tätig zu sein.Beschreibung der StelleVertriebsstrategie & -entwicklungEine innovative und ambitionierte Vertriebsstrategie entwickeln und umsetzen, die auf die Positionierung des Hotels, seine Umsatzziele und seine Entwicklungsstrategie abgestimmt ist.Neue Märkte (Corporate, Freizeit, Gruppen, MICE, Reisebüros, gehobene Individualkundschaft usw.) erschließen und gewinnen, um die Kundensegmente zu diversifizieren und die Auslastung des Hotels zu optimieren.Die aktive Neukundenakquise vorantreiben, indem neue potenzielle Kunden und Accounts identifiziert, gezielte Kontakte geknüpft, Vertriebstermine vereinbart und Geschäftsmöglichkeiten regelmäßig nachverfolgt werden.Einen bestehenden Kunden- und Interessentenstamm ausbauen und pflegen, insbesondere durch individuelle Vertriebsmaßnahmen, Kundenbesuche, Preisverhandlungen und den Abschluss von Rahmenvereinbarungen.Nachhaltige Partnerschaften mit Reisebüros, Unternehmen, Reiseveranstaltern, Eventorganisatoren und wichtigen Akteuren der Hotellerie aufbauen und pflegen.Neue Umsatzpotenziale identifizieren und Vertriebsmaßnahmen vorschlagen, mit denen sich der Umsatz im Bereich Beherbergung und Gastronomie steigern lässt.Die umfassende Vermarktung des Hotels sowie seines Angebots in den Bereichen Beherbergung und Gastronomie in Zusammenarbeit mit den zuständigen Abteilungen sicherstellen.Eng mit den Teams an der Rezeption, in der Reservierung, Gastronomie und Beherbergung zusammenarbeiten, um ein stimmiges Gästeerlebnis und eine optimale Vertriebsleistung zu gewährleisten.Eng mit den Luxusvertriebsteams von Accor zusammenarbeiten, um die Beziehungen zwischen dem Hotel und den Partneragenturen zu betreuen, die Sichtbarkeit des Hotels in strategischen Märkten zu stärken und neue Entwicklungsfelder zu identifizieren.An Fachmessen, Vertriebsveranstaltungen, Workshops und Repräsentationsaktivitäten teilnehmen, gegebenenfalls mit Reisen in die betreffenden Märkte.Die Vertriebskennzahlen (Umsatz, Auslastung, ADR, RevPAR, Umsatzbeitrag je Segment und Vertriebskanal) verfolgen und analysieren sowie Korrekturmaßnahmen umsetzen, um die festgelegten Ziele zu erreichen.Eine kontinuierliche Wettbewerbs- und Marktbeobachtung sicherstellen: den lokalen Genfer Markt analysieren, Branchentrends erkennen, die Entwicklung der Nachfrage verfolgen und Entwicklungsmöglichkeiten frühzeitig erkennen.Koordination des ReservierungsteamsDie täglichen Aktivitäten des Reservierungsteams koordinieren und beaufsichtigen, um Servicequalität, reibungslose Abläufe und das Erreichen der Vertriebsziele sicherzustellen.Die Mitarbeitenden des Reservierungsteams bei ihren täglichen Aufgaben unterstützen, anleiten und motivieren und dabei auf die Einhaltung der Verfahren und Qualitätsstandards des Hotels achten.Die ordnungsgemäße Bearbeitung individueller Reservierungsanfragen sowie von Gruppen- und Firmenanfragen sicherstellen und eine sorgfältige Nachverfolgung der Vorgänge und Kundenanfragen gewährleisten.Die Umwandlung von Anfragen in bestätigte Reservierungen durch proaktives verkäuferisches Vorgehen, hochwertige Kommunikation und passende Preisangebote optimieren.Zusatzverkäufe (Upselling und Cross-Selling) fördern, indem verschiedene Zimmerkategorien, Zusatzleistungen und Gastronomieangebote attraktiv präsentiert werden.Eine gute Kommunikation zwischen den Reservierungsteams, der Rezeption, dem Revenue Management und den anderen Hotelabteilungen sicherstellen.Die Leistung des Teams anhand klarer Kennzahlen verfolgen: Anfragevolumen, Konversionsrate, erzielter Umsatz, durchschnittlicher Umsatz pro Buchung und Zusatzverkäufe.An der kontinuierlichen Verbesserung von Verfahren, Tools und Vertriebspraktiken mitwirken, um Produktivität und Gästezufriedenheit zu steigern.Die sachgerechte Nutzung der Reservierungssysteme und des PMS, insbesondere OPERA CLOUD, sowie die Zuverlässigkeit der Preis- und Verfügbarkeitsangaben sicherstellen. QualifikationenHochschulausbildung in den Bereichen Wirtschaft, Marketing, Tourismus oder Hotellerie.Mindestens 2 Jahre Berufserfahrung in einer vergleichbaren Position, idealerweise in der gehobenen oder Luxushotellerie. Kenntnisse des Accor-Umfelds und des Genfer Marktes sind von Vorteil.Erfahrung in Geschäftsentwicklung, Neukundenakquise, Verhandlungen und Kundenstammpflege.Erfahrung in der Koordination oder Leitung eines Reservierungsteams ist von Vorteil.Fließende Englisch- und Französischkenntnisse in Wort und Schrift sind unerlässlich.Ausgeprägtes Verhandlungsgeschick und hervorragende zwischenmenschliche Fähigkeiten: die Fähigkeit, Beziehungen aufzubauen, Vertrauen zu schaffen und nachhaltige Partnerschaften zu pflegen.Selbstständigkeit, Sorgfalt, Organisationstalent und starke Ergebnisorientierung.Teamgeist, Führungskompetenz und die Fähigkeit, Mitarbeitende für gemeinsame Ziele zu gewinnen.Neugier, Eigeninitiative und analytisches Denkvermögen sowie die ausgeprägte Fähigkeit, Trends frühzeitig zu erkennen und neue Vertriebsinitiativen vorzuschlagen.Zwingend erforderlich sind fundierte Kenntnisse in PMS- und Reporting-Tools (Pack Office und OPERA CLOUD).Kenntnisse des Accor-Umfelds und des TARS-Systems sind ein erheblicher Vorteil.Zusätzliche InformationenGeboten werdenDie Möglichkeit, sich innerhalb eines der weltweit führenden Hotelunternehmen, der Accor-Gruppe, weiterzuentwickeln.Attraktive Arbeitsbedingungen und exklusive Mitarbeitervorteile.Weltweit in den Hotels der Gruppe geltende Heartist-Sonderpreise.Ein elegantes, inspirierendes und multikulturelles Arbeitsumfeld im Herzen von Genf.Echte Karriere- und berufliche Entwicklungsperspektiven Das Hôtel Rotary Geneva - MGallery Collection setzt sich für Chancengleichheit und eine Einstellung ein, die ausschließlich auf den Kompetenzen, der Erfahrung und dem Potenzial der Bewerbenden beruht. Alle Bewerbungen werden unabhängig von Herkunft, Nationalität, Geschlecht, Geschlechtsidentität oder -ausdruck, sexueller Orientierung, Alter, Behinderung, Religion oder anderen durch die geltende Gesetzgebung geschützten Merkmalen geprüft.Wenn Sie Teil eines leidenschaftlichen Teams werden und aktiv zum Gästeerlebnis in einem renommierten Hotel im Herzen von Genf beitragen möchten, ist Ihre Bewerbung herzlich willkommen."
+        "de": "Beschreibung des UnternehmensDas 4-Sterne-Superior-Boutiquehotel mit 95 Zimmern im Herzen von Genf, das Hôtel Rotary Geneva, gehört zur renommierten MGallery Collection der Accor-Gruppe. Das Haus steht für hochwertige, verantwortungsbewusste und individuelle Gastfreundschaft. Der Einstieg in unser Team als Heartist® bedeutet, in einem dynamischen Arbeitsumfeld mit echten Entwicklungsperspektiven innerhalb eines weltweiten Hotelnetzwerks tätig zu sein.Beschreibung der StelleVertriebsstrategie & -entwicklungEine innovative und ambitionierte Vertriebsstrategie entwickeln und umsetzen, die auf die Positionierung des Hotels, seine Umsatzziele und seine Entwicklungsstrategie abgestimmt ist.Neue Märkte (Corporate, Freizeit, Gruppen, MICE, Reisebüros, gehobene Individualkundschaft usw.) erschließen und gewinnen, um die Kundensegmente zu diversifizieren und die Auslastung des Hotels zu optimieren.Die aktive Neukundenakquise vorantreiben, indem neue potenzielle Kunden und Accounts identifiziert, gezielte Kontakte geknüpft, Vertriebstermine vereinbart und Geschäftsmöglichkeiten regelmäßig nachverfolgt werden.Einen bestehenden Kunden- und Interessentenstamm ausbauen und pflegen, insbesondere durch individuelle Vertriebsmaßnahmen, Kundenbesuche, Preisverhandlungen und den Abschluss von Rahmenvereinbarungen.Nachhaltige Partnerschaften mit Reisebüros, Unternehmen, Reiseveranstaltern, Eventorganisatoren und wichtigen Akteuren der Hotellerie aufbauen und pflegen.Neue Umsatzpotenziale identifizieren und Vertriebsmaßnahmen vorschlagen, mit denen sich der Umsatz im Bereich Beherbergung und Gastronomie steigern lässt.Die umfassende Vermarktung des Hotels sowie seines Angebots in den Bereichen Beherbergung und Gastronomie in Zusammenarbeit mit den zuständigen Abteilungen sicherstellen.Eng mit den Teams an der Rezeption, in der Reservierung, Gastronomie und Beherbergung zusammenarbeiten, um ein stimmiges Gästeerlebnis und eine optimale Vertriebsleistung zu gewährleisten.Eng mit den Luxusvertriebsteams von Accor zusammenarbeiten, um die Beziehungen zwischen dem Hotel und den Partneragenturen zu betreuen, die Sichtbarkeit des Hotels in strategischen Märkten zu stärken und neue Entwicklungsfelder zu identifizieren.An Fachmessen, Vertriebsveranstaltungen, Workshops und Repräsentationsaktivitäten teilnehmen, gegebenenfalls mit Reisen in die betreffenden Märkte.Die Vertriebskennzahlen (Umsatz, Auslastung, ADR, RevPAR, Umsatzbeitrag je Segment und Vertriebskanal) verfolgen und analysieren sowie Korrekturmaßnahmen umsetzen, um die festgelegten Ziele zu erreichen.Eine kontinuierliche Wettbewerbs- und Marktbeobachtung sicherstellen: den lokalen Genfer Markt analysieren, Branchentrends erkennen, die Entwicklung der Nachfrage verfolgen und Entwicklungsmöglichkeiten frühzeitig erkennen.Koordination des ReservierungsteamsDie täglichen Aktivitäten des Reservierungsteams koordinieren und beaufsichtigen, um Servicequalität, reibungslose Abläufe und das Erreichen der Vertriebsziele sicherzustellen.Die Mitarbeitenden des Reservierungsteams bei ihren täglichen \n• Aufgaben unterstützen, anleiten und motivieren und dabei auf die Einhaltung der Verfahren und Qualitätsstandards des Hotels achten.Die ordnungsgemäße Bearbeitung individueller Reservierungsanfragen sowie von Gruppen- und Firmenanfragen sicherstellen und eine sorgfältige Nachverfolgung der Vorgänge und Kundenanfragen gewährleisten.Die Umwandlung von Anfragen in bestätigte Reservierungen durch proaktives verkäuferisches Vorgehen, hochwertige Kommunikation und passende Preisangebote optimieren.Zusatzverkäufe (Upselling und Cross-Selling) fördern, indem verschiedene Zimmerkategorien, Zusatzleistungen und Gastronomieangebote attraktiv präsentiert werden.Eine gute Kommunikation zwischen den Reservierungsteams, der Rezeption, dem Revenue Management und den anderen Hotelabteilungen sicherstellen.Die Leistung des Teams anhand klarer Kennzahlen verfolgen: Anfragevolumen, Konversionsrate, erzielter Umsatz, durchschnittlicher Umsatz pro Buchung und Zusatzverkäufe.An der kontinuierlichen Verbesserung von Verfahren, Tools und Vertriebspraktiken mitwirken, um Produktivität und Gästezufriedenheit zu steigern.Die sachgerechte Nutzung der Reservierungssysteme und des PMS, insbesondere OPERA CLOUD, sowie die Zuverlässigkeit der Preis- und Verfügbarkeitsangaben sicherstellen. QualifikationenHochschulausbildung in den Bereichen Wirtschaft, Marketing, Tourismus oder Hotellerie.Mindestens 2 Jahre Berufserfahrung in einer vergleichbaren Position, idealerweise in der gehobenen oder Luxushotellerie. Kenntnisse des Accor-Umfelds und des Genfer Marktes sind von Vorteil.Erfahrung in Geschäftsentwicklung, Neukundenakquise, Verhandlungen und Kundenstammpflege.Erfahrung in der Koordination oder Leitung eines Reservierungsteams ist von Vorteil.Fließende Englisch- und Französischkenntnisse in Wort und Schrift sind unerlässlich.Ausgeprägtes Verhandlungsgeschick und hervorragende zwischenmenschliche Fähigkeiten: die Fähigkeit, Beziehungen aufzubauen, Vertrauen zu schaffen und nachhaltige Partnerschaften zu pflegen.Selbstständigkeit, Sorgfalt, Organisationstalent und starke Ergebnisorientierung.Teamgeist, Führungskompetenz und die Fähigkeit, Mitarbeitende für gemeinsame Ziele zu gewinnen.Neugier, Eigeninitiative und analytisches Denkvermögen sowie die ausgeprägte Fähigkeit, Trends frühzeitig zu erkennen und neue Vertriebsinitiativen vorzuschlagen.Zwingend erforderlich sind fundierte Kenntnisse in PMS- und Reporting-Tools (Pack Office und OPERA CLOUD).Kenntnisse des Accor-Umfelds und des TARS-Systems sind ein erheblicher Vorteil.Zusätzliche InformationenGeboten werdenDie Möglichkeit, sich innerhalb eines der weltweit führenden Hotelunternehmen, der Accor-Gruppe, weiterzuentwickeln.Attraktive Arbeitsbedingungen und exklusive Mitarbeitervorteile.Weltweit in den Hotels der Gruppe geltende Heartist-Sonderpreise.Ein elegantes, inspirierendes und multikulturelles Arbeitsumfeld im Herzen von Genf.Echte Karriere- und berufliche Entwicklungsperspektiven Das Hôtel Rotary Geneva - MGallery Collection setzt sich für Chancengleichheit und eine Einstellung ein, die ausschließlich auf den Kompetenzen, der Erfahrung und dem Potenzial der Bewerbenden beruht. Alle Bewerbungen werden unabhängig von Herkunft, Nationalität, Geschlecht, Geschlechtsidentität oder -ausdruck, sexueller Orientierung, Alter, Behinderung, Religion oder anderen durch die geltende Gesetzgebung geschützten Merkmalen geprüft.Wenn Sie Teil eines leidenschaftlichen Teams werden und aktiv zum Gästeerlebnis in einem renommierten Hotel im Herzen von Genf beitragen möchten, ist Ihre Bewerbung herzlich willkommen.",
+        "fr": "Description de l'entrepriseBoutique-hôtel 4 étoiles Supérieur de 95 chambres situé au cœur de Genève, l'Hôtel Rotary Geneva fait partie de la prestigieuse MGallery Collection du groupe Accor. Nous incarnons une hospitalité haut de gamme, responsable et personnalisée.Rejoindre notre équipe en tant que Heartist®, c'est intégrer un environnement de travail dynamique offrant de réelles perspectives d'évolution au sein d'un réseau hôtelier mondial.Description du posteStratégie commerciale & développementDéfinir, élaborer et déployer une stratégie commerciale innovante et ambitieuse, en cohérence avec le positionnement de l’hôtel, ses objectifs de chiffre d’affaires et sa stratégie de développement.Identifier et conquérir de nouveaux marchés (corporate, loisirs, groupes, MICE, agences de voyages, clientèle individuelle haut de gamme, etc.) afin de diversifier les segments de clientèle et d'optimiser le taux d'occupation de l'hôtel.Développer activement la prospection commerciale en identifiant de nouveaux clients et comptes à potentiel, en établissant des contacts ciblés, en organisant des rendez-vous commerciaux et en assurant un suivi régulier des opportunités.Développer et fidéliser un portefeuille de clients existants et prospects, notamment à travers des actions commerciales personnalisées, des visites clients, des négociations tarifaires et la mise en place d'accords commerciaux.Créer, développer et entretenir des partenariats durables avec les agences de voyages, entreprises, tour-opérateurs, organisateurs d'événements et acteurs clés du secteur hôtelier.Identifier de nouvelles opportunités de revenus et proposer des actions commerciales permettant d'accroître le chiffre d'affaires de l'hébergement et de la restauration.Assurer la promotion globale de l'hôtel, de son offre d'hébergement et de restauration, en collaboration avec les départements concernés.Collaborer étroitement avec les équipes de réception, de réservation, de restauration et d'hébergement afin de garantir la cohérence de l'expérience client et l'optimisation des performances commerciales.Travailler en étroite collaboration avec les équipes de ventes luxe d'Accor afin d'assurer le suivi des relations entre l'hôtel et les agences partenaires, de renforcer sa visibilité sur les marchés stratégiques et d'identifier de nouveaux axes de développement.Participer à des salons professionnels, événements commerciaux, workshops et opérations de représentation, avec la possibilité de voyager sur les marchés concernés.Suivre et analyser les indicateurs de performance commerciale (chiffre d'affaires, taux d'occupation, ADR, RevPAR, production par segment et par canal de distribution) et mettre en œuvre des plans d'action correctifs pour atteindre les objectifs fixés.Assurer une veille concurrentielle et commerciale permanente : analyser le marché local genevois, identifier les tendances du secteur, suivre les évolutions de la demande et anticiper les opportunités de développement.Coordination de l'équipe de réservationCoordonner et superviser les activités quotidiennes de l'équipe de réservation afin de garantir la qualité du service, la fluidité des opérations et l'atteinte des objectifs commerciaux.Accompagner, encadrer et motiver les collaborateurs de l'équipe de réservation dans leurs missions quotidiennes, en veillant au respect des procédures et des standards de qualité de l'hôtel.Veiller à la bonne gestion des demandes de réservation individuelles, groupes et corporate, en garantissant un suivi rigoureux des dossiers et des demandes clients.Optimiser la conversion des demandes en réservations confirmées grâce à une approche commerciale proactive, à la qualité des échanges et à la pertinence des propositions tarifaires.Développer les ventes additionnelles (upselling et cross-selling) en valorisant les différentes catégories de chambres, les prestations complémentaires et les offres de restauration.Garantir une bonne communication entre les équipes de réservation, de réception, de revenue management et les autres départements de l'hôtel.Suivre les performances de l'équipe à travers des indicateurs précis : volume de demandes, taux de conversion, chiffre d'affaires généré, panier moyen et ventes additionnelles.Participer à l'amélioration continue des procédures, des outils et des pratiques commerciales afin d'améliorer la productivité et la satisfaction client.Veiller à la bonne utilisation des outils de réservation et du PMS, notamment OPERA CLOUD, ainsi qu'à la fiabilité des informations tarifaires et des disponibilités. QualificationsFormation supérieure en commerce, marketing, tourisme ou hôtellerie.Minimum 2 ans d'expérience professionnelle dans une fonction similaire, idéalement dans l'hôtellerie haut de gamme ou de luxe. Une connaissance de l'univers Accor et du marché genevois constitue un atout.Expérience en développement commercial, prospection, négociation et gestion de portefeuille clients.Une expérience en coordination ou supervision d'une équipe de réservation constitue un avantage.Anglais et Français courant, à l'oral comme à l'écrit, indispensable.Excellent sens de la négociation et du relationnel : capacité à créer du lien, inspirer confiance et entretenir des partenariats durables.Autonomie, rigueur, organisation et forte orientation résultats.Esprit d'équipe, leadership et capacité à fédérer les collaborateurs autour d'objectifs communs.Curiosité, proactivité et capacité d'analyse, avec une réelle aptitude à anticiper les tendances et à proposer de nouvelles initiatives commerciales.Maîtrise impérative des outils PMS et de reporting (Pack Office et OPERA CLOUD).La connaissance de l'environnement Accor et du système TARS constitue un avantage significatif.Informations supplémentairesNous offronsL'opportunité d'évoluer au sein d'un des leaders mondiaux de l'hôtellerie, le Groupe Accor.Des conditions de travail attractives et des avantages collaborateurs exclusifs.Les tarifs préférentiels Heartist dans les hôtels du groupe à travers le monde.Un environnement de travail élégant, stimulant et multiculturel au cœur de Genève.De réelles perspectives d'évolution et de développement professionnel L'Hôtel Rotary Geneva - MGallery Collection s'engage en faveur de l'égalité des chances et d'un recrutement fondé exclusivement sur les compétences, l'expérience et le potentiel des candidats. Toutes les candidatures sont examinées sans distinction d'origine, de nationalité, de genre, d'identité ou d'expression de genre, d'orientation affective et sexuelle, d'âge, de situation de handicap, de religion ou de toute autre caractéristique protégée par la législation applicable.Si vous souhaitez rejoindre une équipe passionnée et participer activement à l'expérience client d'un hôtel emblématique au cœur de Genève, nous serons ravis de recevoir votre candidature."
       },
       "location": "Ginevra",
       "canton": "GE",
       "url": "https://careers.accor.com/fr/fr/job/sales-manager-h-f-x-in-rotary-hotel-geneva-mgallery-collection-geneva-swi-jid-118422",
       "source": "Ibis Budget Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:52:11.270Z",
+      "crawledAt": "2027-01-01T22:51:59.480Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2923,9 +2931,10 @@
       "postingDateSource": "reported",
       "applyUrl": "https://careers.accor.com/fr/fr/job/sales-manager-h-f-x-in-rotary-hotel-geneva-mgallery-collection-geneva-swi-jid-118422",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "sales-manager-h-f-x-ibis-budget-rotary-hotel-geneva-mgallery-collection-geneva-switzerland-be2df860"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "sales-manager-h-f-x-ibis-budget-rotary-hotel-geneva-mgallery-collection-geneva-switzerland-be2df860"
@@ -2937,9 +2946,7 @@
           "sales-manager-h-f-x-ibis-budget-rotary-hotel-geneva-mgallery-collection-geneva-switzerland-be2df860"
         ]
       },
-      "previousSlugs": [
-        "sales-manager-h-f-x-ibis-budget-rotary-hotel-geneva-mgallery-collection-geneva-switzerland-be2df860"
-      ],
+      "firstSeenAt": "2026-11-23T21:43:55.210Z",
       "salaryMin": 72500,
       "salaryMax": 113500,
       "salarySource": "estimated",
@@ -2956,9 +2963,8 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-04-01T10:52:11.270Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-23T21:43:55.210Z"
+      "validThrough": "2027-03-31T22:51:59.480Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }
