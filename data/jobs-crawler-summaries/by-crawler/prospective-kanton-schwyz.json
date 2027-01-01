@@ -1,7 +1,7 @@
 {
   "key": "prospective-kanton-schwyz",
   "label": "Kanton Schwyz",
-  "generatedAt": "2027-01-01T10:53:47.411Z",
+  "generatedAt": "2027-01-01T23:04:52.393Z",
   "total": 10,
   "discovered": 8,
   "parsed": 8,
@@ -13,26 +13,29 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 2,
+  "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 8,
-  "durationMs": 32756,
-  "avgDurationMs": 32756,
+  "unchangedCount": 10,
+  "durationMs": 36638,
+  "avgDurationMs": 36638,
   "durationHistory": [
-    32756
+    36638
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "prospective-kanton-schwyz-e169a9b1-a7c2-48e2-9eec-0f53e8bde1e5",
-      "slug": "revisorin-revisor-juristische-personen-steuerverwaltung-80-100-schwyz-kanton-schwyz",
+      "slug": "amministrazione-fiscale-delle-persone-giuridiche-80-100-schwyz-kanton-schwyz-schwyz-schwyz",
       "company": "Kanton Schwyz",
       "companyKey": "prospective-kanton-schwyz",
       "companyDomain": "jobs.sz.ch",
       "source": "Kanton Schwyz",
       "title": "Revisorin / Revisor Juristische Personen Steuerverwaltung - 80-100% | Schwyz",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:53:14.433Z",
+      "crawledAt": "2027-01-01T23:04:15.450Z",
       "url": "https://jobs.sz.ch/offene-stellen/revisorin-revisor-juristische-personen-steuerverwaltung/e169a9b1-a7c2-48e2-9eec-0f53e8bde1e5",
       "applyUrl": "https://jobs.sz.ch/offene-stellen/revisorin-revisor-juristische-personen-steuerverwaltung/e169a9b1-a7c2-48e2-9eec-0f53e8bde1e5",
       "location": "Schwyz, Schwyz",
@@ -46,7 +49,7 @@
       "datePosted": "2027-01-01",
       "postedDate": "2027-01-01",
       "postingDateSource": "reported",
-      "needsRetranslation": true,
+      "firstSeenAt": "2027-01-01T10:53:14.433Z",
       "category": "finance",
       "experienceLevel": "mid",
       "salaryMin": 100500,
@@ -54,14 +57,13 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-04-01T10:53:14.433Z",
+      "validThrough": "2027-04-01T23:04:15.450Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T10:53:14.433Z",
-      "_qualityScore": 88,
+      "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 22,
-        "translation": 16,
+        "translation": 25,
         "completeness": 25
       }
     },
@@ -74,7 +76,7 @@
       "source": "Kanton Schwyz",
       "title": "Fachperson Revisorat, Reporting (Stab), in der Kindes- und Erwachsenenschutzbehörde Ausserschwyz - 80-100% | Schwyz | ab sofort oder nach Vereinbarung",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:53:14.433Z",
+      "crawledAt": "2027-01-01T23:04:15.450Z",
       "url": "https://jobs.sz.ch/offene-stellen/fachperson-revisorat-reporting-stab-in-der-kindes-und-erwachsenenschutzbehoerde-ausserschwyz/0450305a-a6c4-4beb-8ad3-6ee4d545c441",
       "applyUrl": "https://jobs.sz.ch/offene-stellen/fachperson-revisorat-reporting-stab-in-der-kindes-und-erwachsenenschutzbehoerde-ausserschwyz/0450305a-a6c4-4beb-8ad3-6ee4d545c441",
       "location": "Freienbach, Schwyz",
@@ -89,6 +91,7 @@
       "postedDate": "2027-01-01",
       "postingDateSource": "reported",
       "needsRetranslation": true,
+      "firstSeenAt": "2027-01-01T10:53:14.433Z",
       "category": "finance",
       "experienceLevel": "mid",
       "salaryMin": 100500,
@@ -96,21 +99,16 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-04-01T10:53:14.433Z",
+      "validThrough": "2027-04-01T23:04:15.450Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T10:53:14.433Z",
-      "_qualityScore": 91,
+      "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 22,
-        "translation": 19,
+        "translation": 25,
         "completeness": 25
       }
-    }
-  ],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+    },
     {
       "id": "prospective-kanton-schwyz-7dfc85c6-1f0a-4568-9ba1-4c534bd712eb",
       "slug": "scuola-di-giorno-di-stage-kanton-schwyz-freienbach",
@@ -120,7 +118,7 @@
       "source": "Kanton Schwyz",
       "title": "Praktikantin / Praktikant Tagesschule",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:53:14.433Z",
+      "crawledAt": "2027-01-01T23:04:15.450Z",
       "url": "https://jobs.sz.ch/offene-stellen/praktikantin-praktikant-tagesschule/7dfc85c6-1f0a-4568-9ba1-4c534bd712eb",
       "applyUrl": "https://jobs.sz.ch/offene-stellen/praktikantin-praktikant-tagesschule/7dfc85c6-1f0a-4568-9ba1-4c534bd712eb",
       "location": "Freienbach",
@@ -141,7 +139,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-30T10:53:14.433Z",
+      "validThrough": "2027-03-30T23:04:15.450Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -160,7 +158,7 @@
       "source": "Kanton Schwyz",
       "title": "Heilpädagogin / Heilpädagoge / Lehrperson verstärkte Massnahmen im integrativen Setting (vMis)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:53:14.433Z",
+      "crawledAt": "2027-01-01T23:04:15.450Z",
       "url": "https://jobs.sz.ch/offene-stellen/heilpaedagogin-heilpaedagoge-lehrperson-verstaerkte-massnahmen-im-integrativen-setting-vmis/4d01f09b-0abd-456d-b8e4-536861a4b67b",
       "applyUrl": "https://jobs.sz.ch/offene-stellen/heilpaedagogin-heilpaedagoge-lehrperson-verstaerkte-massnahmen-im-integrativen-setting-vmis/4d01f09b-0abd-456d-b8e4-536861a4b67b",
       "location": "Unteriberg",
@@ -181,7 +179,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:53:14.433Z",
+      "validThrough": "2027-03-22T23:04:15.450Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -200,7 +198,7 @@
       "source": "Kanton Schwyz",
       "title": "Stv. Chefin / Stv. Chef Dienst Innenfahndung - 80-100% | Schwyz | ab sofort oder nach Vereinbarung",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:53:14.433Z",
+      "crawledAt": "2027-01-01T23:04:15.450Z",
       "url": "https://jobs.sz.ch/offene-stellen/stv-chefin-stv-chef-dienst-innenfahndung/d6cf5070-ea8f-46da-b4b7-5bb916f98ac8",
       "applyUrl": "https://jobs.sz.ch/offene-stellen/stv-chefin-stv-chef-dienst-innenfahndung/d6cf5070-ea8f-46da-b4b7-5bb916f98ac8",
       "location": "Schwyz, Schwyz",
@@ -221,7 +219,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T10:53:14.433Z",
+      "validThrough": "2027-03-22T23:04:15.450Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -240,7 +238,7 @@
       "source": "Kanton Schwyz",
       "title": "Revisorin / Revisor AG-Aktionäre - 80-100 % | Schwyz | nach Vereinbarung",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:53:14.433Z",
+      "crawledAt": "2027-01-01T23:04:15.450Z",
       "url": "https://jobs.sz.ch/offene-stellen/revisorin-revisor-ag-aktionaere/d8cc7407-4234-4ac4-918f-21c91bf70812",
       "applyUrl": "https://jobs.sz.ch/offene-stellen/revisorin-revisor-ag-aktionaere/d8cc7407-4234-4ac4-918f-21c91bf70812",
       "location": "Schwyz, Schwyz",
@@ -262,7 +260,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T10:53:14.433Z",
+      "validThrough": "2027-03-22T23:04:15.450Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -281,7 +279,7 @@
       "source": "Kanton Schwyz",
       "title": "Schulpsychologin / Schulpsychologe (Stellvertretung) - 35% | Pfäffikon SZ | befristet vom 1. Februar 2027 bis 31. Juli 2027 oder nach Vereinbarung mit Option einer Verlängerung",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:53:14.433Z",
+      "crawledAt": "2027-01-01T23:04:15.450Z",
       "url": "https://jobs.sz.ch/offene-stellen/schulpsychologin-schulpsychologe-stellvertretung/595f75dd-87dd-4ff5-87fd-025e841a5240",
       "applyUrl": "https://jobs.sz.ch/offene-stellen/schulpsychologin-schulpsychologe-stellvertretung/595f75dd-87dd-4ff5-87fd-025e841a5240",
       "location": "Freienbach, Schwyz",
@@ -302,7 +300,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T10:53:14.433Z",
+      "validThrough": "2027-03-21T23:04:15.450Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -321,7 +319,7 @@
       "source": "Kanton Schwyz",
       "title": "Kauffrau / Kaufmann Sekretariat Amt für Mittel- und Hochschulen (Aushilfe) - 50% | Schwyz | ab 1. Februar 2027 oder nach Vereinbarung befristet bis 31. Juli 2027",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:53:14.433Z",
+      "crawledAt": "2027-01-01T23:04:15.450Z",
       "url": "https://jobs.sz.ch/offene-stellen/kauffrau-kaufmann-sekretariat-amt-fuer-mittel-und-hochschulen-aushilfe/5f61d8a8-13ef-42ad-b380-6fbd449d58a9",
       "applyUrl": "https://jobs.sz.ch/offene-stellen/kauffrau-kaufmann-sekretariat-amt-fuer-mittel-und-hochschulen-aushilfe/5f61d8a8-13ef-42ad-b380-6fbd449d58a9",
       "location": "Schwyz, Schwyz",
@@ -343,7 +341,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T10:53:14.433Z",
+      "validThrough": "2027-03-17T23:04:15.450Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -439,5 +437,5 @@
       }
     }
   ],
-  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
+  "codeCommit": "9e63e8cd6e8d12673a4acef020eb7768ec3e5628"
 }
