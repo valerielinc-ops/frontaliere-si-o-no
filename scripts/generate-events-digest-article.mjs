@@ -23,7 +23,6 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { loadEventsDataset, isoDay } from './lib/events-utils.mjs';
 import { buildWeekendDigestArticle } from './lib/events-digest-content.mjs';
-import { withoutSportsDays } from './lib/sports-days.mjs';
 import {
   registerArticleFiles,
   checkArticleIdExists,
@@ -65,7 +64,7 @@ const STATIC_META = {
 /** Build the full registration `data` object from the current weekend's events. */
 export function buildData(todayIso) {
   const dataset = loadEventsDataset(path.join(REPO_ROOT, 'data', 'events.json'));
-  const article = buildWeekendDigestArticle({ events: withoutSportsDays(dataset.events), todayIso });
+  const article = buildWeekendDigestArticle({ events: dataset.events, todayIso });
   return {
     id: article.id,
     ...STATIC_META,

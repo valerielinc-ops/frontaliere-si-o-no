@@ -27,9 +27,10 @@ export function sportsDayTitle(sport, venue, locale) {
 }
 
 /**
- * Events for the selections that choose a few out of many (Facebook posts, the
- * weekend article, the public copy the corpus reads): on a Saturday the sports
- * days alone would fill them. They stay on the pages of their town and canton.
+ * Events for the selections that choose a few out of many: the Facebook posts
+ * and the public copy, from which the corpus writes the weekend article. On a
+ * Saturday the sports days alone would fill them. They stay on the pages of
+ * their town and canton.
  */
 export function withoutSportsDays(events) {
   return events.filter((event) => !Array.isArray(event?.fixtures));
