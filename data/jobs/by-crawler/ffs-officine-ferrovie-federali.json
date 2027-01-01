@@ -91,7 +91,6 @@
       "url": "https://jobs.sbb.ch/v2/offene-stellen/automatiker-in-80/10dcb976-df0b-4c46-bc71-933a51fed694",
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-31T21:04:32.291Z",
-      "needsRetranslation": true,
       "salaryMin": 87500,
       "salaryMax": 151000,
       "salarySource": "estimated",
@@ -8070,7 +8069,8 @@
       "source": "SBB Dedicated Parser (API + login.org)",
       "crawledAt": "2026-12-31T21:04:32.292Z",
       "previousSlugs": [
-        "automatiker-in-80-100-ffs-officine-ferrovie-federali-bern"
+        "automatiker-in-80-100-ffs-officine-ferrovie-federali-bern",
+        "automatiker-in-80-100-ffs-officine-ferrovie-federali-bern-j31onf"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -8081,6 +8081,9 @@
         ],
         "fr": [
           "automatiker-in-80-100-ffs-officine-ferrovie-federali-bern"
+        ],
+        "de": [
+          "automatiker-in-80-100-ffs-officine-ferrovie-federali-bern-j31onf"
         ]
       },
       "firstSeenAt": "2026-11-23T09:30:27.157Z",

@@ -48526,7 +48526,7 @@
       "title": "Technicien de maintenance incendie / Technicienne de maintenance incendie",
       "titleByLocale": {
         "it": "Tecnico di manutenzione antincendio / Tecnica di manutenzione antincendio",
-        "en": "Fire Maintenance Technician / Fire Maintenance Technician",
+        "en": "Fire Maintenance Technician",
         "de": "Techniker für Brandschutzwartung / Technikerin für Brandschutzwartung",
         "fr": "Technicien de maintenance incendie / Technicienne de maintenance incendie"
       },
@@ -51951,7 +51951,7 @@
       "title": "Technicien de service ascenseurs / Technicienne de service ascenseurs",
       "titleByLocale": {
         "it": "Tecnico manutentore di ascensori / Tecnica manutentrice di ascensori",
-        "en": "Elevator Service Technician / Elevator Service Technician",
+        "en": "Elevator Service Technician",
         "de": "Aufzug-Servicetechniker / Aufzug-Servicetechnikerin",
         "fr": "Technicien de service ascenseurs / Technicienne de service ascenseurs"
       },
@@ -73007,7 +73007,7 @@
       "title": "Technicien SAV / Technicienne SAV",
       "titleByLocale": {
         "it": "Tecnico assistenza post-vendita / Tecnica assistenza post-vendita",
-        "en": "After-Sales Service Technician / After-Sales Service Technician",
+        "en": "After-Sales Service Technician",
         "de": "Kundendiensttechniker / Kundendiensttechnikerin",
         "fr": "Technicien SAV / Technicienne SAV"
       },
@@ -73981,7 +73981,7 @@
       "title": "Technicien de service / Technicienne de service",
       "titleByLocale": {
         "it": "Tecnico di servizio / Tecnica di servizio",
-        "en": "Service Technician / Service Technician",
+        "en": "Service Technician",
         "de": "Servicetechniker / Servicetechnikerin",
         "fr": "Technicien de service / Technicienne de service"
       },
@@ -76937,7 +76937,7 @@
       "title": "Contrôleur de gestion / Contrôleuse de gestion",
       "titleByLocale": {
         "it": "Controller di gestione",
-        "en": "Management Controller / Management Controller",
+        "en": "Management Controller",
         "de": "Controller / Controllerin",
         "fr": "Contrôleur de gestion / Contrôleuse de gestion"
       },
@@ -77990,7 +77990,7 @@
       "title": "Mécanicien en machine agricole / Mécanicienne en machine agricole",
       "titleByLocale": {
         "it": "Meccanico di macchine agricole / Meccanica di macchine agricole",
-        "en": "Agricultural Machinery Mechanic / Agricultural Machinery Mechanic",
+        "en": "Agricultural Machinery Mechanic",
         "de": "Landmaschinenmechaniker / Landmaschinenmechanikerin",
         "fr": "Mécanicien en machine agricole / Mécanicienne en machine agricole"
       },
@@ -86001,7 +86001,7 @@
       "title": "Comptable confirmé / Comptable confirmée",
       "titleByLocale": {
         "it": "Contabile esperto / Contabile esperta",
-        "en": "Experienced Accountant / Experienced Accountant",
+        "en": "Experienced Accountant",
         "de": "Erfahrener Buchhalter / Erfahrene Buchhalterin",
         "fr": "Comptable confirmé / Comptable confirmée"
       },
@@ -88273,7 +88273,7 @@
       "title": "Consultant en recrutement / Consultante en recrutement",
       "titleByLocale": {
         "it": "Consulente per il reclutamento",
-        "en": "Recruitment Consultant / Recruitment Consultant",
+        "en": "Recruitment Consultant",
         "de": "Personalberater / Personalberaterin",
         "fr": "Consultant en recrutement / Consultante en recrutement"
       },
@@ -90798,7 +90798,7 @@
       "title": "Technicien SAV / Technicienne SAV",
       "titleByLocale": {
         "it": "Tecnico assistenza post-vendita / Tecnica assistenza post-vendita",
-        "en": "After-Sales Service Technician / After-Sales Service Technician",
+        "en": "After-Sales Service Technician",
         "de": "Kundendiensttechniker / Kundendiensttechnikerin",
         "fr": "Technicien SAV / Technicienne SAV"
       },
@@ -153569,7 +153569,7 @@
       "title": "Peintre qualifié / qualifiée (h/f/d)",
       "titleByLocale": {
         "it": "Pittore qualificato / pittrice qualificata (m/f/d)",
-        "en": "Qualified painter / qualified painter (m/f/d)",
+        "en": "Qualified painter (m/f/d)",
         "de": "Qualifizierter Maler / qualifizierte Malerin (m/w/d)",
         "fr": "Peintre qualifié / qualifiée (h/f/d)"
       },
@@ -156092,7 +156092,7 @@
       "title": "Plâtrier qualifié / Plâtrière qualifiée (h/f/d)",
       "titleByLocale": {
         "it": "Intonacatore qualificato / Intonacatrice qualificata (m/f/d)",
-        "en": "Qualified Plasterer / Qualified Plasterer (m/f/d)",
+        "en": "Qualified Plasterer (m/f/d)",
         "de": "Qualifizierter Gipser / Qualifizierte Gipserin (m/w/d)",
         "fr": "Plâtrier qualifié / Plâtrière qualifiée (h/f/d)"
       },
@@ -276042,7 +276042,7 @@
       "title": "Electricien de réseau / Electricienne de réseau",
       "titleByLocale": {
         "it": "Rete elettrica",
-        "en": "Grid electrician / Grid electrician",
+        "en": "Grid electrician",
         "de": "Netzelektriker/in",
         "fr": "Electricien de réseau / Electricienne de réseau"
       },
@@ -407783,7 +407783,6 @@
       "requirementsByLocale": {
         "fr": []
       },
-      "needsRetranslation": true,
       "salaryMin": 72500,
       "salaryMax": 113500,
       "salarySource": "estimated",
@@ -407857,7 +407856,6 @@
       "validThrough": "2027-03-01T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "regleur-cnc-manpower-lausanne-73c80fde"
@@ -407945,7 +407943,6 @@
       "validThrough": "2027-02-28T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "operateur-regleur-cnc-2x8-ok-job-neuchatel-175c78db"
@@ -408381,7 +408378,6 @@
       "validThrough": "2027-02-27T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "salaryMin": 69000,
       "salaryMax": 101000,
       "salarySource": "estimated",
@@ -408542,7 +408538,6 @@
       "validThrough": "2027-02-20T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "salaryMin": 81500,
       "salaryMax": 122000,
       "salarySource": "estimated",

@@ -1363588,7 +1363588,8 @@
     "slugByLocale": {
       "de": "dipl-pflegefachfrau-pflegefachmann-hf-allenfalls-mit-ndk-uwp-ksa-ch",
       "en": "dipl-nursing-specialist-nursing-specialist-hf-at-most-with-ndk-uwp-kantonsspital-aarau-ksa-aarau",
-      "fr": "dipl-specialiste-des-soins-infirmiers-specialiste-des-soins-infirmiers-hf-au-plus-avec-ndk-uwp-kantonsspital-aarau-ksa"
+      "fr": "dipl-specialiste-des-soins-infirmiers-specialiste-des-soins-infirmiers-hf-au-plus-avec-ndk-uwp-kantonsspital-aarau-ksa",
+      "it": "dipl-pflegefachfrau-pflegefachmann-hf-con-ndk-uwp-al-meglio-kantonsspital-aarau-ksa-aarau"
     },
     "createdAt": "2026-12-30",
     "canton": "AG"
@@ -1365752,7 +1365753,10 @@
   "id|fr.ch|1380862957": {
     "canonicalSlug": "architecte-de-domaine-sirh-ict-architect-senior-etat-de-fribourg-ch",
     "slugByLocale": {
-      "fr": "architecte-de-domaine-sirh-ict-architect-senior-etat-de-fribourg-ch"
+      "fr": "architecte-de-domaine-sirh-ict-architect-senior-etat-de-fribourg-ch",
+      "it": "architecte-de-domaine-sirh-ict-architetto-senior-etat-de-fribourg-givisiez",
+      "en": "sirh-domain-architect-ict-architect-senior-etat-de-fribourg-givisiez",
+      "de": "sirh-domain-architect-ict-architect-senior-etat-de-fribourg-givisiez"
     },
     "createdAt": "2026-12-31",
     "canton": "FR"
@@ -1365761,7 +1365765,9 @@
     "canonicalSlug": "architecte-ict-senior-en-cybersecurite-sitel-etat-de-fribourg-ch",
     "slugByLocale": {
       "fr": "architecte-ict-senior-en-cybersecurite-sitel-etat-de-fribourg-ch",
-      "it": "senior-ict-architect-in-cybersecurity-sitel-etat-de-fribourg-givisiez"
+      "it": "senior-ict-architect-in-cybersecurity-sitel-etat-de-fribourg-givisiez",
+      "en": "senior-ict-architect-in-cybersecurity-sitel-etat-de-fribourg-givisiez",
+      "de": "senior-ict-architect-in-cybersecurity-sitel-etat-de-fribourg-givisiez"
     },
     "createdAt": "2026-12-31",
     "canton": "FR"
@@ -1365803,7 +1365809,9 @@
     "canonicalSlug": "ict-ingenieur-systeme-orient-devsecops-sitel-etat-de-fribourg-ch",
     "slugByLocale": {
       "fr": "ict-ingenieur-systeme-orient-devsecops-sitel-etat-de-fribourg-ch",
-      "it": "ict-ingegnere-di-sistemi-orientato-devsecops-sitel-etat-de-fribourg-givisiez"
+      "it": "ict-ingegnere-di-sistemi-orientato-devsecops-sitel-etat-de-fribourg-givisiez",
+      "en": "ict-engineer-orient-devsecops-sitel-etat-de-fribourg-givisiez",
+      "de": "ict-engineer-orient-devsecops-sitel-etat-de-fribourg-givisiez"
     },
     "createdAt": "2026-12-31",
     "canton": "FR"
@@ -1365824,7 +1365832,8 @@
     "slugByLocale": {
       "fr": "ict-application-operation-manager-sitel-etat-de-fribourg-ch",
       "it": "gestione-delle-applicazioni-ict-sitel-etat-de-fribourg-givisiez",
-      "de": "manager-fur-den-betrieb-von-ict-anwendungen-sitel-etat-de-fribourg-givisiez"
+      "de": "manager-fur-den-betrieb-von-ict-anwendungen-sitel-etat-de-fribourg-givisiez",
+      "en": "ict-application-operations-manager-sitel-etat-de-fribourg-givisiez"
     },
     "createdAt": "2026-12-31",
     "canton": "FR"
@@ -1365843,7 +1365852,10 @@
   "id|fr.ch|1380812857": {
     "canonicalSlug": "architecte-workplace-sitel-etat-de-fribourg-ch",
     "slugByLocale": {
-      "fr": "architecte-workplace-sitel-etat-de-fribourg-ch"
+      "fr": "architecte-workplace-sitel-etat-de-fribourg-ch",
+      "it": "architect-workplace-sitel-etat-de-fribourg-givisiez",
+      "en": "architect-workplace-sitel-etat-de-fribourg-givisiez",
+      "de": "architect-workplace-sitel-etat-de-fribourg-givisiez"
     },
     "createdAt": "2026-12-31",
     "canton": "FR"
@@ -1366135,7 +1366147,10 @@
   "id|bkw.com|fb77481c-1a7b-4ae1-bab5-cd891344c713": {
     "canonicalSlug": "audio-video-techniker-in-bkw-ch",
     "slugByLocale": {
-      "de": "audio-video-techniker-in-bkw-ch"
+      "de": "audio-video-techniker-in-bkw-ch",
+      "it": "tecnico-a-audio-video-bkw-kloten",
+      "en": "audio-video-technician-bkw-kloten",
+      "fr": "technicien-ne-audio-video-bkw-kloten"
     },
     "createdAt": "2026-12-31",
     "canton": "ZH"
@@ -1368223,5 +1368238,174 @@
     },
     "createdAt": "2026-12-31",
     "canton": "AG"
+  },
+  "id|galenica.com|3163368": {
+    "canonicalSlug": "galenica-galenica-assistant-assistante-en-pharmacie-f-h-d-rolle",
+    "slugByLocale": {
+      "fr": "galenica-galenica-assistant-assistante-en-pharmacie-f-h-d-rolle"
+    },
+    "createdAt": "2027-01-01",
+    "canton": "VD"
+  },
+  "url|https://www.ksml.apps.be.ch/ksml?q=stellen%2fad%2f52583": {
+    "canonicalSlug": "if-lehrperson-5-bis-6-klasse-mit-20-28-lektionen-schule-aarwangen-aarwangen-52583",
+    "slugByLocale": {
+      "de": "if-lehrperson-5-bis-6-klasse-mit-20-28-lektionen-schule-aarwangen-aarwangen-52583"
+    },
+    "createdAt": "2027-01-01",
+    "canton": "BE"
+  },
+  "url|https://www.ksml.apps.be.ch/ksml?q=stellen%2fad%2f52452": {
+    "canonicalSlug": "con-herz-e-freude-unterrichten-teilpensum-3-4-klasse-schule-brenzkofen-brenzikofen",
+    "slugByLocale": {
+      "de": "mit-herz-und-freude-unterrichten-teilpensum-3-4-klasse-schule-brenzkofen-brenzikofen-52452",
+      "it": "con-herz-e-freude-unterrichten-teilpensum-3-4-klasse-schule-brenzkofen-brenzikofen"
+    },
+    "createdAt": "2027-01-01",
+    "canton": "BE"
+  },
+  "url|https://www.stellen-profis.ch/job/stelle-8050_32346-fpo": {
+    "canonicalSlug": "anlagen-e-apparatebauer-gesucht-stellenprofis-zurich-ag-solothurn",
+    "slugByLocale": {
+      "de": "anlagen-und-apparatebauer-gesucht-solothurn-solothurn-stellen-profis-ch-ch",
+      "it": "anlagen-e-apparatebauer-gesucht-stellenprofis-zurich-ag-solothurn"
+    },
+    "createdAt": "2027-01-01",
+    "canton": "SO"
+  },
+  "id|pinpointhq.com|7aa4ca5b-fac2-408d-a84d-42e88665c58e": {
+    "canonicalSlug": "florist-f-m-d-647307",
+    "slugByLocale": {
+      "it": "florist-f-m-d-647307",
+      "en": "florist-f-m-d-grand-hotel-des-bains-kempinski-st-moritz-st-moritz",
+      "de": "florist-f-m-d-647307",
+      "fr": "florist-f-m-d-647307"
+    },
+    "createdAt": "2027-01-01",
+    "canton": "GR"
+  },
+  "id|spitexjobs.ch|j1003766": {
+    "canonicalSlug": "assistentin-assistent-gesundheit-soziales-eba-60-80-spitex-ch-bulach",
+    "slugByLocale": {
+      "de": "assistentin-assistent-gesundheit-soziales-eba-60-80-spitex-ch-bulach"
+    },
+    "createdAt": "2027-01-01",
+    "canton": "ZH"
+  },
+  "id|recruitingapp-122706.umantis.com|6023": {
+    "canonicalSlug": "medizinische-r-praxisassistent-in-kantonsspital-aarau-ksa-aarau",
+    "slugByLocale": {
+      "de": "medizinische-r-praxisassistent-in-ksa-ch",
+      "it": "medizinische-r-praxisassistent-in-kantonsspital-aarau-ksa-aarau",
+      "en": "medizinische-r-praxisassistent-in-kantonsspital-aarau-ksa-aarau",
+      "fr": "medizinische-r-praxisassistent-in-kantonsspital-aarau-ksa-aarau"
+    },
+    "createdAt": "2027-01-01",
+    "canton": "AG"
+  },
+  "id|recruitingapp-122706.umantis.com|6052": {
+    "canonicalSlug": "befristete-anstellung-come-pflegehelferin-pflegehelfer-kantonsspital-aarau-ksa-aarau",
+    "slugByLocale": {
+      "de": "befristete-anstellung-als-pflegehelferin-pflegehelfer-ksa-ch",
+      "it": "befristete-anstellung-come-pflegehelferin-pflegehelfer-kantonsspital-aarau-ksa-aarau"
+    },
+    "createdAt": "2027-01-01",
+    "canton": "AG"
+  },
+  "id|zkb.ch|257-de_de": {
+    "canonicalSlug": "kundenberater-in-privatkunden-zurcher-kantonalbank-dubendorf",
+    "slugByLocale": {
+      "de": "kundenberater-in-privatkunden-zkb-dubendorf",
+      "it": "kundenberater-in-privatkunden-zurcher-kantonalbank-dubendorf",
+      "en": "kundenberater-in-privatkunden-zurcher-kantonalbank-dubendorf",
+      "fr": "kundenberater-in-privatkunden-zurcher-kantonalbank-dubendorf"
+    },
+    "createdAt": "2027-01-01",
+    "canton": "ZH"
+  },
+  "id|unibe.ch|ec8644bf-3f46-43e7-bd19-08d3beb61322": {
+    "canonicalSlug": "phd-student-in-meteorite-research-40k-k-cosmic-ray-exposure-ages-and-the-constancy-of",
+    "slugByLocale": {
+      "en": "phd-student-in-meteorite-research-40k-k-cosmic-ray-exposure-ages-and-the-constancy-of"
+    },
+    "createdAt": "2027-01-01",
+    "canton": "BE"
+  },
+  "id|csl.wd1.myworkdayjobs.com|r-296782-1": {
+    "canonicalSlug": "head-of-finance-international-csl-behring-ch",
+    "slugByLocale": {
+      "en": "head-of-finance-international-csl-behring-ch"
+    },
+    "createdAt": "2027-01-01",
+    "canton": "BE"
+  },
+  "id|prospective.ch|7e6304b6-15c3-4134-b559-b256fbf64084": {
+    "canonicalSlug": "duale-r-student-in-maschinenbau-bachelor-of-engineering-equans-basel",
+    "slugByLocale": {
+      "de": "duale-r-student-in-maschinenbau-bachelor-of-engineering-equans-basel"
+    },
+    "createdAt": "2027-01-01",
+    "canton": "BS"
+  },
+  "id|prospective.ch|54d753a6-edd3-4bcd-ae52-9e3e1d877775": {
+    "canonicalSlug": "concierge-technique-a-100-lausanne-equans-localisation-la-cote-canton-de-vaud",
+    "slugByLocale": {
+      "fr": "concierge-technique-a-100-lausanne-equans-localisation-la-cote-canton-de-vaud"
+    },
+    "createdAt": "2027-01-01",
+    "canton": "VD"
+  },
+  "url|https://www.sta.jobs/stellen/maler-in-frauenfeld-dauerstelle-120745": {
+    "canonicalSlug": "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-frauenfeld",
+    "slugByLocale": {
+      "de": "maler-in-fur-innen-und-aussenarbeiten-frauenfeld-thurgau-sta-ch",
+      "it": "maler-in-per-innen-e-aussenarbeiten-sta-personal-ag-frauenfeld"
+    },
+    "createdAt": "2027-01-01",
+    "canton": "TG"
+  },
+  "id|ag.ch|1e5ee7f4-12e8-436b-849e-909261614078": {
+    "canonicalSlug": "personalberaterin-personalberater-rav-80-100-kanton-aargau-ch",
+    "slugByLocale": {
+      "de": "personalberaterin-personalberater-rav-80-100-kanton-aargau-ch"
+    },
+    "createdAt": "2027-01-01",
+    "canton": "AG"
+  },
+  "id|stadtluzern.ch|16fbc353-829f-4886-814e-eb3efe9aec18": {
+    "canonicalSlug": "collaboratore-trice-in-kundendienst-steueramt-80-100-stadt-luzern",
+    "slugByLocale": {
+      "de": "mitarbeiter-in-kundendienst-steueramt-80-100-stadt-luzern-luzern",
+      "it": "collaboratore-trice-in-kundendienst-steueramt-80-100-stadt-luzern"
+    },
+    "createdAt": "2027-01-01",
+    "canton": "LU"
+  },
+  "id|raiffeisen.ch|5cd0e793-3873-4847-a08e-639029455a94": {
+    "canonicalSlug": "privatkundenberater-in-mit-schwerpunkt-finanzieren-raiffeisen-dornach",
+    "slugByLocale": {
+      "de": "privatkundenberater-in-mit-schwerpunkt-finanzieren-raiffeisen-dornach"
+    },
+    "createdAt": "2027-01-01",
+    "canton": "SO"
+  },
+  "id|raiffeisen.ch|4a2e1663-d72c-4c8e-9523-7c3404c845d8": {
+    "canonicalSlug": "consulente-clienti-o-consulente-cliente-privato-con-lavoro-di-commutazione-raiffeisen-menzingen-30fe4ab571",
+    "slugByLocale": {
+      "de": "kundenberater-in-oder-privatkundenberater-in-mit-schaltertatigkeit-raiffeisen-menzingen",
+      "it": "consulente-clienti-o-consulente-cliente-privato-con-lavoro-di-commutazione-raiffeisen-menzingen-30fe4ab571",
+      "en": "customer-consultant-or-private-client-consultant-with-switch-work-raiffeisen-menzingen",
+      "fr": "consultant-client-prive-avec-travail-de-commutation-raiffeisen-menzingen"
+    },
+    "createdAt": "2027-01-01",
+    "canton": "ZG"
+  },
+  "id|sbb.ch|10dcb976-df0b-4c46-bc71-933a51fed694": {
+    "canonicalSlug": "automatiker-in-80-100-ffs-officine-ferrovie-federali-bern",
+    "slugByLocale": {
+      "de": "automatiker-in-80-100-ffs-officine-ferrovie-federali-bern"
+    },
+    "createdAt": "2027-01-01",
+    "canton": "BE"
   }
 }
