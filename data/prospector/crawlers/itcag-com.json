@@ -1,0 +1,27 @@
+{
+  "companyKey": "itcag-com",
+  "companyName": "Itech Consult AG",
+  "companyHost": "itcag.com",
+  "verifiedEmployerDomain": "itcag.com",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.itcag.com/jobs/"
+  ],
+  "detailTemplate": "/jobs/search/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 130,
+  "sampleTitles": [
+    "Aerospace",
+    "Banking",
+    "Engineering",
+    "Financial Services",
+    "Insurance"
+  ],
+  "canton": "BS",
+  "sourceLang": "de",
+  "learnedAt": "2027-01-01T14:31:24.901Z",
+  "candidateKey": "itech-consult@baar"
+}
