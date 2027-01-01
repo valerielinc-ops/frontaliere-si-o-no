@@ -18,6 +18,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { extractStableJobId } from './lib/job-match-key.mjs';
+import { canonicalCrawlerLocationKey } from './lib/crawler-location-equivalence.mjs';
 import {
   printPublishedJobUrls,
   writeJobsSummary,
@@ -447,11 +448,20 @@ function jobMatchKey(job = {}) {
     : extractStableJobId(job.url) || String(job.slug || '').trim().toLowerCase();
 }
 
+function artificialyLocationKey(job = {}) {
+  return canonicalCrawlerLocationKey(String(job.location || '')) || null;
+}
+
 /** Matching role names flag ambiguity across sources. They never move identity or history. */
 export function selectArtificialySourceUpserts(existing, discovered) {
   const titles = (job) => [job.title, ...Object.values(job.titleByLocale || {})]
     .map((title) => String(title || '').normalize('NFKC').toLowerCase().replace(/\s+/g, ' ').trim())
     .filter(Boolean);
+  const differentKnownLocations = (left, right) => {
+    const leftLocation = artificialyLocationKey(left);
+    const rightLocation = artificialyLocationKey(right);
+    return Boolean(leftLocation && rightLocation && leftLocation !== rightLocation);
+  };
   const priorKeys = new Set(existing.map(jobMatchKey));
   const items = [];
   let quarantined = 0;
@@ -461,6 +471,10 @@ export function selectArtificialySourceUpserts(existing, discovered) {
     const ambiguous = !priorKeys.has(jobMatchKey(job)) && [...existing, ...discovered].some((other) => (
       Boolean(artificialyJazzHrPostingId(other.url)) !== fromJazzHr
       && titles(other).some((name) => names.has(name))
+      // A shared title alone cannot identify one posting across providers.
+      // Only distinct, explicit source cities disambiguate; an absent or
+      // generic location remains ambiguous and fail-closed.
+      && !differentKnownLocations(job, other)
     ));
     if (ambiguous) quarantined += 1;
     else items.push(job);

@@ -97,7 +97,7 @@ describe('crawler/published location equivalence', () => {
       sourceCanton: 'VD',
       publishedCanton: 'ZH',
     })).toBe('unknown');
-    for (const sourceLocation of ['Zurich, Bern', 'Zurich; Bern', 'Zurich | Bern', 'Zurich\nBern']) {
+    for (const sourceLocation of ['Zurich, Bern', 'Zurich; Bern', 'Zurich | Bern', 'Zurich\nBern', 'Zurich or Bern', 'Zürich und Bern', 'Zurich et Berne']) {
       expect(canonicalCrawlerLocationKey(sourceLocation)).toBe('');
       expect(compareCrawlerPublishedLocation({
         sourceLocation,
