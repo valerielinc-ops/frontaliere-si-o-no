@@ -8,7 +8,8 @@
  * weekday baseline); a GA4 drop with stable edge traffic means the visitors are
  * there and the measurement is not. Cloudflare keeps ~3 days of hourly
  * analytics, so both sides are compared with the same hour 1 and 2 days
- * earlier (median), never with weekly baselines.
+ * earlier (median). Nei confronti che coinvolgono festivi, GA4 verifica anche
+ * il calo rispetto a una base più lunga, senza estendere la query Cloudflare.
  *
  * GA4 intraday lag is NOT a zero (ga4_freshness, scripts/lib/revenue-signals.mjs):
  * a target hour is judged only when GA4 has already returned a LATER hour. If it
@@ -23,7 +24,9 @@
  * CLI: scripts/monitor-tracking-health.mjs
  * Workflow: .github/workflows/tracking-health-monitor.yml
  */
-import { dateHourInZone, latestAvailableHour, parseDateHour, shiftDateHour } from './revenue-signals.mjs';
+import { dateHourInZone, latestAvailableHour, median, parseDateHour, shiftDateHour } from './revenue-signals.mjs';
+
+import { isTrafficHoliday, trafficBaseline } from './traffic-holidays.mjs';
 
 /** @typedef {{ sessions?: number, events?: number }} Ga4Hour */
 
@@ -82,12 +85,6 @@ export function cfRowsToHours(rows) {
 
 const has = (obj, key) => Object.prototype.hasOwnProperty.call(obj, key);
 
-function median(values) {
-  const s = [...values].sort((a, b) => a - b);
-  const mid = Math.floor(s.length / 2);
-  return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
-}
-
 function ageHours(currentHour, latest) {
   return latest === null ? null : (parseDateHour(currentHour).getTime() - parseDateHour(latest).getTime()) / 3_600_000;
 }
@@ -111,10 +108,10 @@ function checkSignal({ name, ga4Hours, cfHours, currentHour, config }) {
 
   const ga4Now = has(ga4Hours, target) ? signal.ga4(ga4Hours[target]) : 0;
   const cfNow = cfHours[target];
+  const baselineKeys = config.baselineDays.map((days) => shiftDateHour(target, -24 * days));
   const baseGa4 = [];
   const baseCf = [];
-  for (const days of config.baselineDays) {
-    const key = shiftDateHour(target, -24 * days);
+  for (const key of baselineKeys) {
     if (!has(ga4Hours, key) || !has(cfHours, key)) continue;
     baseGa4.push(signal.ga4(ga4Hours[key]));
     baseCf.push(cfHours[key]);
@@ -125,7 +122,14 @@ function checkSignal({ name, ga4Hours, cfHours, currentHour, config }) {
   if (ga4Base < config.minBaselineGa4 || cfBase < config.minBaselineCf) return { ...check, status: 'low_volume' };
   const ga4Ratio = ga4Now / ga4Base;
   const cfRatio = cfNow / cfBase;
-  const broken = ga4Ratio < config.maxGa4Ratio && cfRatio >= config.minCfRatio;
+  let broken = ga4Ratio < config.maxGa4Ratio && cfRatio >= config.minCfRatio;
+  if (broken && ga4Now > 0 && [target, ...baselineKeys].some(isTrafficHoliday)) {
+    const longBaseline = trafficBaseline(target).keys
+      .filter((key) => has(ga4Hours, key))
+      .map((key) => signal.ga4(ga4Hours[key]));
+    const longBase = longBaseline.length >= config.minBaselineDays ? median(longBaseline) : 0;
+    if (longBase > 0) broken = ga4Now < config.maxGa4Ratio * longBase;
+  }
   return { ...check, status: broken ? 'alarm' : 'ok', ga4Ratio, cfRatio, ga4Missing: !has(ga4Hours, target) };
 }
 
@@ -226,7 +230,14 @@ export function trackingTargetHistoryHours(config = DEFAULT_CONFIG) {
 /** Oldest hour needed for the earliest replay target's widest baseline. */
 export function earliestHourNeeded(currentHour, config = DEFAULT_CONFIG) {
   const oldestReplayBack = trackingTargetHistoryHours(config) - 1;
-  return shiftDateHour(currentHour, -(config.targetLag + oldestReplayBack + 24 * Math.max(...config.baselineDays)));
+  let earliest = shiftDateHour(currentHour, -(config.targetLag + oldestReplayBack + 24 * Math.max(...config.baselineDays)));
+  for (let back = 0; back <= oldestReplayBack; back++) {
+    const target = shiftDateHour(currentHour, -config.targetLag - back);
+    const shortBaseline = config.baselineDays.map((days) => shiftDateHour(target, -24 * days));
+    if (![target, ...shortBaseline].some(isTrafficHoliday)) continue;
+    for (const key of trafficBaseline(target).keys) if (key < earliest) earliest = key;
+  }
+  return earliest;
 }
 
 /** Issue body in the bl-planner card shape. Public repo: measurements stay private. */

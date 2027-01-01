@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, expect, it, vi } from 'vitest';
 
 import { shiftDateHour } from '../scripts/lib/revenue-signals.mjs';
+import { isTrafficHoliday, trafficBaseline } from '../scripts/lib/traffic-holidays.mjs';
 import {
   ISSUE_TITLE,
   buildIssueBody,
@@ -286,4 +287,65 @@ describe('runMonitor', () => {
     const f = vi.fn(async () => Response.json({ data: { viewer: { zones: [{ httpRequestsAdaptiveGroups: [] }] } } }));
     await expect(fetchCfHours({ token: 't', zoneId: 'z', now, fetchImpl: f as unknown as typeof fetch })).rejects.toThrow(/no hourly rows/);
   });
+});
+
+describe('verifica GA4 nei festivi', () => {
+  const currentHour = '2030122514';
+  const target = '2030122512';
+
+  function natale(sessions: number) {
+    const ga4Hours: Ga4 = {
+      [target]: { sessions, events: sessions },
+      '2030122513': { sessions: 100, events: 100 },
+    };
+    const cfHours: Record<string, number> = { [target]: 900 };
+    for (const day of ['20301223', '20301224']) {
+      ga4Hours[day + '12'] = { sessions: 200, events: 200 };
+      cfHours[day + '12'] = 900;
+    }
+    for (const day of ['20301201', '20301215', '20301222']) {
+      ga4Hours[day + '12'] = { sessions: 100, events: 100 };
+    }
+    return { ga4Hours, cfHours, currentHour };
+  }
+
+  it('evita l’allarme con il traffico delle domeniche e rileva un tag morto', () => {
+    expect(evaluateTracking(natale(100)).alarms).toHaveLength(0);
+    const input = natale(0);
+    delete input.ga4Hours[target];
+    expect(evaluateTracking(input).alarms).toHaveLength(2);
+    expect(evaluateTracking(natale(50)).alarms).toHaveLength(2);
+    expect(earliestHourNeeded(currentHour) <= '2030120112').toBe(true);
+  });
+
+  it('mantiene il verdetto precedente se manca la storia GA4 lunga', () => {
+    const input = natale(100);
+    for (const day of ['20301201', '20301215', '20301222']) delete input.ga4Hours[day + '12'];
+    expect(evaluateTracking(input).alarms).toHaveLength(2);
+  });
+});
+
+it('riconosce Epifania, le vigilie e Pasqua dal calendario IT+CH', () => {
+  for (const hour of ['2030010612', '2030042112', '2030122412', '2030123112']) {
+    expect(isTrafficHoliday(hour)).toBe(true);
+  }
+  expect(trafficBaseline('2030010612').keys).toEqual([
+    '2029123012', '2029122312', '2029121612',
+  ]);
+  expect(isTrafficHoliday('2030122712')).toBe(false);
+});
+
+it('usa le settimane ordinarie se il confronto breve include un festivo', () => {
+  const currentHour = '2030122714';
+  const ga4Hours: Ga4 = {
+    '2030122712': { sessions: 100, events: 100 },
+    '2030122713': { sessions: 100, events: 100 },
+    '2030122612': { sessions: 200, events: 200 },
+    '2030122512': { sessions: 200, events: 200 },
+    '2030122012': { sessions: 100, events: 100 },
+    '2030121312': { sessions: 100, events: 100 },
+    '2030120612': { sessions: 100, events: 100 },
+  };
+  const cfHours = { '2030122712': 900, '2030122612': 900, '2030122512': 900 };
+  expect(evaluateTracking({ currentHour, ga4Hours, cfHours }).alarms).toHaveLength(0);
 });

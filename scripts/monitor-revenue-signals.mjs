@@ -33,6 +33,7 @@ import { pathToFileURL } from 'node:url';
 import { GA4_READONLY_SCOPE, getServiceAccountToken, runGa4Report } from './lib/ga4-service-account.mjs';
 import { buildTargetMarketCountryFilter, TARGET_MARKET_COUNTRIES } from './lib/ga4-target-market.mjs';
 import { DEFAULT_CONFIG, buildIssueBody, dateHourInZone, formatDateHour, monitorDecision, parseDateHour, shiftDateHour } from './lib/revenue-signals.mjs';
+import { trafficBaseline } from './lib/traffic-holidays.mjs';
 
 const AD_EVENTS = ['ad_filled', 'ad_consent_granted', 'ad_consent_denied'];
 const CHECKOUT_FAILED_EVENT = 'checkout_failed';
@@ -54,8 +55,15 @@ const isoDate = (key) => `${key.slice(0, 4)}-${key.slice(4, 6)}-${key.slice(6, 8
 
 /** Oldest hour any evaluation of this run reads: baseline weeks + recovery look-back + widest window. */
 export function earliestHourNeeded(currentHour, config = DEFAULT_CONFIG) {
-  const back = Math.max(...config.baselineWeeks) * 168 + config.recoveryRuns + config.revenueWindow.from;
-  return shiftDateHour(currentHour, -back);
+  const replayBack = config.recoveryRuns - 1 + Math.max(0, ...Object.values(config.persistence ?? {}).map((runs) => runs - 1));
+  const first = Math.min(config.eventsWindow.to, config.revenueWindow.to);
+  const last = replayBack + Math.max(config.eventsWindow.from, config.revenueWindow.from);
+  let earliest = shiftDateHour(currentHour, -last);
+  for (let back = first; back <= last; back++) {
+    const { keys } = trafficBaseline(shiftDateHour(currentHour, -back), config.baselineWeeks);
+    for (const key of keys) if (key < earliest) earliest = key;
+  }
+  return earliest;
 }
 
 /**
@@ -188,7 +196,11 @@ export async function runMonitor({ argv = [], env = process.env, now = new Date(
       latestAvailableHour: decision.evaluation.latestAvailableHour,
       alarms: decision.evaluation.alarms.map((a) => a.signal),
       lastAlarmHour: decision.lastAlarmHour ?? null,
-      checks: decision.evaluation.checks,
+      checks: decision.evaluation.checks.map((check) => ({
+        signal: check.signal,
+        status: check.status,
+        baselineLabel: 'baselineLabel' in check ? check.baselineLabel : undefined,
+      })),
     };
     const json = JSON.stringify(result, null, 2);
     if (out) writeFileSync(out, `${json}\n`);
