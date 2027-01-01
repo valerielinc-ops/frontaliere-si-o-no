@@ -87,3 +87,23 @@ it('disables both controls during a save and exposes the existing field validati
   expect(screen.getByRole('alert')).toHaveTextContent('Check the residence');
   await waitFor(() => expect(loader).toHaveBeenCalledWith('IT'));
 });
+
+it('counts a place too long to be saved instead of cutting it, with the country in the count', async () => {
+  loader.mockResolvedValue([]);
+  render(<Form initial="Como, Italia" />);
+  const town = screen.getByLabelText('jobBoard.concierge.location') as HTMLInputElement;
+  expect(document.querySelector('[data-text-limit]')).toBeNull();
+
+  // «, Italia» takes 8 of the 120 characters the server accepts.
+  const longest = 'x'.repeat(112);
+  fireEvent.change(town, { target: { value: longest } });
+  expect(screen.getByTestId('saved').textContent).toHaveLength(120);
+  expect(document.querySelector('[data-text-limit="near"]')).not.toBeNull();
+  expect(town).not.toHaveAttribute('aria-invalid');
+
+  fireEvent.change(town, { target: { value: `${longest}y` } });
+  expect(town.value).toBe(`${longest}y`);
+  expect(screen.getByTestId('saved').textContent).toBe(`${longest}y, Italia`);
+  expect(document.querySelector('[data-text-limit="over"]')).not.toBeNull();
+  expect(town).toHaveAttribute('aria-invalid', 'true');
+});
