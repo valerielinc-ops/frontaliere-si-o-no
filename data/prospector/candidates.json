@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2027-01-01T15:32:07.835Z",
+  "updatedAt": "2027-01-01T15:32:54.557Z",
   "candidates": {
     "2225": {
       "key": "2225",
@@ -641454,12 +641454,12 @@
     },
     "flexsis@la-chaux-de-fonds": {
       "key": "flexsis@la-chaux-de-fonds",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-28T15:31:18.197Z",
-      "updatedAt": "2027-01-01T14:56:45.275Z",
+      "updatedAt": "2027-01-01T15:32:54.503Z",
       "name": "Flexsis SA",
       "city": "La Chaux-de-Fonds",
       "zip": "2300",
@@ -641747,7 +641747,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "24416",
+      "promotionBranch": "prospector/promote-2027-01-01"
     },
     "flexsis@luzern": {
       "key": "flexsis@luzern",
@@ -1090834,12 +1090836,12 @@
     },
     "les-elfes-int@verbier": {
       "key": "les-elfes-int@verbier",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T08:31:08.770Z",
-      "updatedAt": "2027-01-01T15:05:15.056Z",
+      "updatedAt": "2027-01-01T15:32:54.504Z",
       "name": "Les Elfes Int. SA",
       "city": "Verbier",
       "zip": "1936",
@@ -1091760,7 +1091762,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "24416",
+      "promotionBranch": "prospector/promote-2027-01-01"
     },
     "les-enchanteurs.ch": {
       "key": "les-enchanteurs.ch",
@@ -1695117,12 +1695121,12 @@
     },
     "stecher-consulting": {
       "key": "stecher-consulting",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T08:29:55.562Z",
-      "updatedAt": "2027-01-01T14:56:33.243Z",
+      "updatedAt": "2027-01-01T15:32:54.504Z",
       "name": "Stecher Consulting",
       "city": "",
       "zip": "",
@@ -1695633,7 +1695637,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "24416",
+      "promotionBranch": "prospector/promote-2027-01-01"
     },
     "stecher-holz@davos-platz": {
       "key": "stecher-holz@davos-platz",
@@ -2810231,14 +2810237,14 @@
     },
     "hotel-heiden@heiden": {
       "key": "hotel-heiden@heiden",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco",
         "web",
         "osm"
       ],
       "firstSeenAt": "2026-08-29T10:22:42.419Z",
-      "updatedAt": "2027-01-01T14:56:39.288Z",
+      "updatedAt": "2027-01-01T15:32:54.504Z",
       "name": "Hotel Heiden",
       "secoEmployerName": "Hotel Heiden",
       "secoEmployerClassification": "direct",
@@ -2810522,7 +2810528,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "24416",
+      "promotionBranch": "prospector/promote-2027-01-01"
     },
     "dorfhus-gupf@rehetobel": {
       "key": "dorfhus-gupf@rehetobel",
