@@ -13766,8 +13766,8 @@
     "routeOwners": [
       {
         "locale": "it",
-        "slug": "giardini-nuovi-m-f-yellowshark-ag-zug-zg",
-        "path": "/cerca-lavoro-ticino/giardini-nuovi-m-f-yellowshark-ag-zug-zg",
+        "slug": "giardini-nuovi-m-f-yellowshark-ag-zug-zg-bf9fec18",
+        "path": "/cerca-lavoro-ticino/giardini-nuovi-m-f-yellowshark-ag-zug-zg-bf9fec18",
         "canton": "TI"
       },
       {
@@ -60002,23 +60002,27 @@
       "it": "techniker-gebaudeautomation-con-perspektive-zum-projektleiter-m-w-d-80-100-yellowshark-ag-luzern-891c3c0d",
       "en": "building-automation-technician-with-perspective-on-project-manager-m-f-80-100-yellowshark-ag-luzern",
       "de": "techniker-gebaudeautomation-mit-perspektive-zum-projektleiter-m-w-80-100-luzern-lu-9121f615",
-      "fr": "technicien-d-automatisation-du-batiment-avec-perspective-sur-le-gestionnaire-de-projet-h-f-80-100-yellowshark-ag-luzern"
+      "fr": "technicien-d-automatisation-du-batiment-avec-perspective-sur-le-gestionnaire-de-projet-h-f-80-100-yellowshark-4061772a"
     },
     "sector": "Altro",
     "expiredAt": "2026-12-03T22:03:58.976Z",
-    "previousSlugs": [
-      "building-automation-technician-with-perspective-on-project-manager-m-f-80-100-yellowshark-ag-luzern-lu"
-    ],
     "previousSlugsByLocale": {
       "it": [
-        "techniker-gebaudeautomation-mit-perspektive-zum-projektleiter-m-w-80-100-luzern-lu-9121f615"
-      ],
-      "en": [
         "techniker-gebaudeautomation-mit-perspektive-zum-projektleiter-m-w-80-100-luzern-lu-9121f615",
         "building-automation-technician-with-perspective-on-project-manager-m-f-80-100-yellowshark-ag-luzern-lu"
       ],
+      "en": [
+        "techniker-gebaudeautomation-mit-perspektive-zum-projektleiter-m-w-80-100-luzern-lu-9121f615",
+        "building-automation-technician-with-perspective-on-project-manager-m-f-80-100-yellowshark-ag-luzern-lu-18e3de75",
+        "building-automation-technician-with-perspective-on-project-manager-m-f-80-100-yellowshark-ag-luzern-lu"
+      ],
       "fr": [
-        "techniker-gebaudeautomation-mit-perspektive-zum-projektleiter-m-w-80-100-luzern-lu-9121f615"
+        "techniker-gebaudeautomation-mit-perspektive-zum-projektleiter-m-w-80-100-luzern-lu-9121f615",
+        "building-automation-technician-with-perspective-on-project-manager-m-f-80-100-yellowshark-ag-luzern-lu",
+        "technicien-d-automatisation-du-batiment-avec-perspective-sur-le-gestionnaire-de-projet-h-f-80-100-yellowshark-ag-luzern"
+      ],
+      "de": [
+        "building-automation-technician-with-perspective-on-project-manager-m-f-80-100-yellowshark-ag-luzern-lu"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -60027,11 +60031,12 @@
         "techniker-gebaudeautomation-con-perspektive-zum-projektleiter-m-w-d-80-100-yellowshark-ag-luzern-891c3c0d": "LU"
       },
       "en": {
-        "building-automation-technician-with-perspective-on-project-manager-m-f-80-100-yellowshark-ag-luzern-lu": "LU",
-        "techniker-gebaudeautomation-mit-perspektive-zum-projektleiter-m-w-80-100-luzern-lu-9121f615": "LU"
+        "techniker-gebaudeautomation-mit-perspektive-zum-projektleiter-m-w-80-100-luzern-lu-9121f615": "LU",
+        "building-automation-technician-with-perspective-on-project-manager-m-f-80-100-yellowshark-ag-luzern-lu-18e3de75": "LU"
       },
       "fr": {
-        "techniker-gebaudeautomation-mit-perspektive-zum-projektleiter-m-w-80-100-luzern-lu-9121f615": "LU"
+        "techniker-gebaudeautomation-mit-perspektive-zum-projektleiter-m-w-80-100-luzern-lu-9121f615": "LU",
+        "technicien-d-automatisation-du-batiment-avec-perspective-sur-le-gestionnaire-de-projet-h-f-80-100-yellowshark-4061772a": "LU"
       },
       "de": {
         "techniker-gebaudeautomation-mit-perspektive-zum-projektleiter-m-w-80-100-luzern-lu-9121f615": "LU"
@@ -60044,7 +60049,12 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.yellowshark.com/job/sa067213",
-    "firstSeenAt": "2026-09-28T21:58:25.608Z"
+    "firstSeenAt": "2026-09-28T21:58:25.608Z",
+    "previousSlugs": [
+      "building-automation-technician-with-perspective-on-project-manager-m-f-80-100-yellowshark-ag-luzern-lu",
+      "building-automation-technician-with-perspective-on-project-manager-m-f-80-100-yellowshark-ag-luzern-lu-18e3de75",
+      "technicien-d-automatisation-du-batiment-avec-perspective-sur-le-gestionnaire-de-projet-h-f-80-100-yellowshark-ag-luzern"
+    ]
   },
   {
     "id": "yellowshark-32b8ce4c34ee",
