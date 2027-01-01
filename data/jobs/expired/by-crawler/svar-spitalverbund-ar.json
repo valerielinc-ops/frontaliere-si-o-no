@@ -1668,38 +1668,43 @@
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-12-19T00:02:03.957Z",
-    "previousSlugs": [
-      "assistenzarzt-assistenzarztin-allgemeinstation-o-abhb-spitalverbund-appenzell-ausserrhoden-svar-herisau",
-      "assistenzarzt-assistenzarztin-allgemeinstation-oder-abhb-svar-spitalverbund-ar-herisau"
-    ],
     "previousSlugsByLocale": {
       "it": [
         "assistenzarzt-assistenzarztin-allgemeinstation-oder-abhb-svar-spitalverbund-ar-herisau-35532c64",
+        "assistenzarzt-assistenzarztin-allgemeinstation-o-abhb-spitalverbund-appenzell-ausserrhoden-svar-herisau-75785aeb",
         "assistenzarzt-assistenzarztin-allgemeinstation-o-abhb-spitalverbund-appenzell-ausserrhoden-svar-herisau",
         "assistenzarzt-assistenzarztin-allgemeinstation-oder-abhb-svar-spitalverbund-ar-herisau"
       ],
       "en": [
         "assistenzarzt-assistenzarztin-allgemeinstation-oder-abhb-svar-spitalverbund-ar-herisau-35532c64",
+        "assistenzarzt-assistenzarztin-allgemeinstation-o-abhb-spitalverbund-appenzell-ausserrhoden-svar-herisau-75785aeb",
         "assistenzarzt-assistenzarztin-allgemeinstation-oder-abhb-svar-spitalverbund-ar-herisau"
       ],
       "fr": [
         "assistenzarzt-assistenzarztin-allgemeinstation-oder-abhb-svar-spitalverbund-ar-herisau-35532c64",
+        "assistenzarzt-assistenzarztin-allgemeinstation-o-abhb-spitalverbund-appenzell-ausserrhoden-svar-herisau-75785aeb",
         "assistenzarzt-assistenzarztin-allgemeinstation-oder-abhb-svar-spitalverbund-ar-herisau"
+      ],
+      "de": [
+        "assistenzarzt-assistenzarztin-allgemeinstation-o-abhb-spitalverbund-appenzell-ausserrhoden-svar-herisau-75785aeb"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "assistenzarzt-assistenzarztin-allgemeinstation-o-abhb-spitalverbund-appenzell-ausserrhoden-svar-herisau": "AR",
-        "assistenzarzt-assistenzarztin-allgemeinstation-oder-abhb-svar-spitalverbund-ar-herisau-35532c64": "AR"
+        "assistenzarzt-assistenzarztin-allgemeinstation-oder-abhb-svar-spitalverbund-ar-herisau-35532c64": "AR",
+        "assistenzarzt-assistenzarztin-allgemeinstation-o-abhb-spitalverbund-appenzell-ausserrhoden-svar-herisau-75785aeb": "AR"
       },
       "en": {
-        "assistenzarzt-assistenzarztin-allgemeinstation-oder-abhb-svar-spitalverbund-ar-herisau-35532c64": "AR"
+        "assistenzarzt-assistenzarztin-allgemeinstation-oder-abhb-svar-spitalverbund-ar-herisau-35532c64": "AR",
+        "assistenzarzt-assistenzarztin-allgemeinstation-o-abhb-spitalverbund-appenzell-ausserrhoden-svar-herisau-75785aeb": "AR"
       },
       "fr": {
-        "assistenzarzt-assistenzarztin-allgemeinstation-oder-abhb-svar-spitalverbund-ar-herisau-35532c64": "AR"
+        "assistenzarzt-assistenzarztin-allgemeinstation-oder-abhb-svar-spitalverbund-ar-herisau-35532c64": "AR",
+        "assistenzarzt-assistenzarztin-allgemeinstation-o-abhb-spitalverbund-appenzell-ausserrhoden-svar-herisau-75785aeb": "AR"
       },
       "de": {
-        "assistenzarzt-assistenzarztin-allgemeinstation-oder-abhb-svar-spitalverbund-ar-herisau-35532c64": "AR"
+        "assistenzarzt-assistenzarztin-allgemeinstation-oder-abhb-svar-spitalverbund-ar-herisau-35532c64": "AR",
+        "assistenzarzt-assistenzarztin-allgemeinstation-o-abhb-spitalverbund-appenzell-ausserrhoden-svar-herisau-75785aeb": "AR"
       }
     },
     "postalCode": "9100",
@@ -1709,7 +1714,12 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://live.solique.ch/svar/job/details/4110416",
-    "firstSeenAt": "2026-12-03T09:16:21.315Z"
+    "firstSeenAt": "2026-12-03T09:16:21.315Z",
+    "previousSlugs": [
+      "assistenzarzt-assistenzarztin-allgemeinstation-o-abhb-spitalverbund-appenzell-ausserrhoden-svar-herisau",
+      "assistenzarzt-assistenzarztin-allgemeinstation-oder-abhb-svar-spitalverbund-ar-herisau",
+      "assistenzarzt-assistenzarztin-allgemeinstation-o-abhb-spitalverbund-appenzell-ausserrhoden-svar-herisau-75785aeb"
+    ]
   },
   {
     "id": "svar-spitalverbund-ar-eed983c77f7e",
@@ -1734,9 +1744,9 @@
     },
     "slugByLocale": {
       "it": "tecnico-a-di-sala-operatoria-sss-con-funzione-aggiuntiva-di-formazione-professionale-spitalverbund-appenzell",
-      "en": "specialist-operations-engineering-hf-with-additional-function-vocational-training-spitalverbund-appenzell-ausserrhoden",
+      "en": "specialist-operations-engineering-hf-with-additional-function-vocational-training-spitalverbund-appenzell-2b441e43",
       "de": "fachperson-operationstechnik-hf-mit-zusatzfunktion-berufsbildung-svar-spitalverbund-ar-1b6cd587",
-      "fr": "specialiste-des-operations-ingenierie-hf-avec-fonction-supplementaire-formation-professionnelle-spitalverbund-appenzell"
+      "fr": "specialiste-des-operations-ingenierie-hf-avec-fonction-supplementaire-formation-professionnelle-spitalverbund-f8150292"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-12-19T00:02:03.956Z",
@@ -1747,11 +1757,13 @@
       ],
       "en": [
         "fachperson-operationstechnik-hf-mit-zusatzfunktion-berufsbildung-svar-spitalverbund-ar-1b6cd587",
-        "fachperson-operationstechnik-hf-mit-zusatzfunktion-berufsbildung-svar-spitalverbund-ar"
+        "fachperson-operationstechnik-hf-mit-zusatzfunktion-berufsbildung-svar-spitalverbund-ar",
+        "specialist-operations-engineering-hf-with-additional-function-vocational-training-spitalverbund-appenzell-ausserrhoden"
       ],
       "fr": [
         "fachperson-operationstechnik-hf-mit-zusatzfunktion-berufsbildung-svar-spitalverbund-ar-1b6cd587",
-        "fachperson-operationstechnik-hf-mit-zusatzfunktion-berufsbildung-svar-spitalverbund-ar"
+        "fachperson-operationstechnik-hf-mit-zusatzfunktion-berufsbildung-svar-spitalverbund-ar",
+        "specialiste-des-operations-ingenierie-hf-avec-fonction-supplementaire-formation-professionnelle-spitalverbund-appenzell"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -1759,10 +1771,12 @@
         "fachperson-operationstechnik-hf-mit-zusatzfunktion-berufsbildung-svar-spitalverbund-ar-1b6cd587": "AR"
       },
       "en": {
-        "fachperson-operationstechnik-hf-mit-zusatzfunktion-berufsbildung-svar-spitalverbund-ar-1b6cd587": "AR"
+        "fachperson-operationstechnik-hf-mit-zusatzfunktion-berufsbildung-svar-spitalverbund-ar-1b6cd587": "AR",
+        "specialist-operations-engineering-hf-with-additional-function-vocational-training-spitalverbund-appenzell-2b441e43": "AR"
       },
       "fr": {
-        "fachperson-operationstechnik-hf-mit-zusatzfunktion-berufsbildung-svar-spitalverbund-ar-1b6cd587": "AR"
+        "fachperson-operationstechnik-hf-mit-zusatzfunktion-berufsbildung-svar-spitalverbund-ar-1b6cd587": "AR",
+        "specialiste-des-operations-ingenierie-hf-avec-fonction-supplementaire-formation-professionnelle-spitalverbund-f8150292": "AR"
       },
       "de": {
         "fachperson-operationstechnik-hf-mit-zusatzfunktion-berufsbildung-svar-spitalverbund-ar-1b6cd587": "AR"
@@ -1777,7 +1791,9 @@
     "sourceIdentity": "url:https://live.solique.ch/svar/job/details/4110622",
     "firstSeenAt": "2026-12-03T09:16:22.317Z",
     "previousSlugs": [
-      "fachperson-operationstechnik-hf-mit-zusatzfunktion-berufsbildung-svar-spitalverbund-ar"
+      "fachperson-operationstechnik-hf-mit-zusatzfunktion-berufsbildung-svar-spitalverbund-ar",
+      "specialist-operations-engineering-hf-with-additional-function-vocational-training-spitalverbund-appenzell-ausserrhoden",
+      "specialiste-des-operations-ingenierie-hf-avec-fonction-supplementaire-formation-professionnelle-spitalverbund-appenzell"
     ]
   },
   {

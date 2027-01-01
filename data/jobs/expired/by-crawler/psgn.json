@@ -739,8 +739,8 @@
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-2",
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-3b1dd841",
         "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-c119d722",
-        "dipl-pflegefachperson-hf-fh-psgn-pfafers",
-        "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
+        "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
+        "dipl-pflegefachperson-hf-fh-psgn-pfafers"
       ],
       "fr": [
         "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-c0e909d963",
@@ -1881,54 +1881,63 @@
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-12-23T14:28:42.496Z",
     "previousSlugs": [
-      "dipl-pflegefachperson-hf-fh-psgn-wil-sg",
       "dipl-pflegefachperson-hf-fh-psgn-pfafers-2-0780ed5c",
       "dipl-pflegefachperson-hf-fh-psgn-pfafers-8ddb42d1",
-      "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-a8689084"
+      "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-a8689084",
+      "dipl-pflegefachperson-hf-fh-psgn-wil-sg",
+      "dipl-pflegefachperson-hf-fh-psgn-wil-sg-c7fd2e37"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "dipl-pflegefachperson-hf-fh-psgn-wil-sg",
+        "dipl-pflegefachperson-hf-fh-psgn-wil-sg-c7fd2e37",
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-2-0780ed5c",
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-8ddb42d1",
-        "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-a8689084"
+        "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-a8689084",
+        "dipl-pflegefachperson-hf-fh-psgn-wil-sg"
       ],
       "en": [
         "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-a8689084",
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-2-0780ed5c",
-        "dipl-pflegefachperson-hf-fh-psgn-pfafers-8ddb42d1"
+        "dipl-pflegefachperson-hf-fh-psgn-pfafers-8ddb42d1",
+        "dipl-pflegefachperson-hf-fh-psgn-wil-sg-c7fd2e37"
       ],
       "de": [
-        "dipl-pflegefachperson-hf-fh-psgn-wil-sg",
+        "dipl-pflegefachperson-hf-fh-psgn-wil-sg-c7fd2e37",
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-2-0780ed5c",
-        "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-a8689084"
+        "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-a8689084",
+        "dipl-pflegefachperson-hf-fh-psgn-wil-sg"
       ],
       "fr": [
         "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-a8689084",
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-2-0780ed5c",
-        "dipl-pflegefachperson-hf-fh-psgn-pfafers-8ddb42d1"
+        "dipl-pflegefachperson-hf-fh-psgn-pfafers-8ddb42d1",
+        "dipl-pflegefachperson-hf-fh-psgn-wil-sg-c7fd2e37"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-2-0780ed5c": "SG",
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-8ddb42d1": "SG",
-        "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-a8689084": "SG"
+        "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-a8689084": "SG",
+        "dipl-pflegefachperson-hf-fh-psgn-wil-sg-c7fd2e37": "SG"
       },
       "en": {
         "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-a8689084": "SG",
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-2-0780ed5c": "SG",
-        "dipl-pflegefachperson-hf-fh-psgn-pfafers-8ddb42d1": "SG"
+        "dipl-pflegefachperson-hf-fh-psgn-pfafers-8ddb42d1": "SG",
+        "dipl-pflegefachperson-hf-fh-psgn-wil-sg-c7fd2e37": "SG"
       },
       "de": {
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-8ddb42d1": "SG",
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-2-0780ed5c": "SG",
-        "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-a8689084": "SG"
+        "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-a8689084": "SG",
+        "dipl-pflegefachperson-hf-fh-psgn-wil-sg-c7fd2e37": "SG"
       },
       "fr": {
         "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-a8689084": "SG",
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-2-0780ed5c": "SG",
-        "dipl-pflegefachperson-hf-fh-psgn-pfafers-8ddb42d1": "SG"
+        "dipl-pflegefachperson-hf-fh-psgn-pfafers-8ddb42d1": "SG",
+        "dipl-pflegefachperson-hf-fh-psgn-wil-sg-c7fd2e37": "SG"
       }
     },
     "postalCode": "7312",
@@ -5221,9 +5230,9 @@
         "dipl-care-professional-hf-fh-psychiatrie-st-gallen-pfafers-ece5ee-b1482a3e",
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-741fd992",
         "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-pfafers-ece5ee",
-        "dipl-pflegefachperson-hf-fh-psgn-wil-sg",
         "dipl-care-professional-hf-fh-psychiatrie-st-gallen-wil-sg",
-        "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-wil-sg"
+        "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-wil-sg",
+        "dipl-pflegefachperson-hf-fh-psgn-wil-sg"
       ],
       "de": [
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-741fd992-3663b28e",
@@ -5249,9 +5258,9 @@
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-741fd992",
         "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-pfafers-ece5ee-531df308",
         "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-wil-sg-8e26ae",
-        "dipl-pflegefachperson-hf-fh-psgn-wil-sg",
         "dipl-care-professional-hf-fh-psychiatrie-st-gallen-wil-sg",
-        "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-wil-sg"
+        "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-wil-sg",
+        "dipl-pflegefachperson-hf-fh-psgn-wil-sg"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -5368,7 +5377,6 @@
         "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-pfafers-7709f4ca": "SG",
         "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-pfafers-e4209853": "SG",
         "dipl-professionista-hf-fh-psychiatrie-st-gallen-pfafers-ff99fce062": "SG",
-        "dipl-pflegefachperson-hf-fh-psgn-wil-sg": "SG",
         "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-wil-sg": "SG",
         "dipl-professionista-hf-fh-psychiatrie-st-gallen-wil-sg-c1f9b3": "SG",
         "dipl-professionista-hf-fh-psychiatrie-st-gallen-wil-sg": "SG",
@@ -5391,7 +5399,8 @@
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-2-17a746eb": "SG",
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-3-cec71548": "SG",
         "dipl-care-professional-hf-fh-psychiatrie-st-gallen-pfafers-6c3fd5a9": "SG",
-        "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-pfafers-17c3ee03": "SG"
+        "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-pfafers-17c3ee03": "SG",
+        "dipl-pflegefachperson-hf-fh-psgn-wil-sg-b8cb8402": "SG"
       },
       "de": {
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-46162496": "SG",
@@ -5489,7 +5498,6 @@
         "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-pfafers-7709f4ca": "SG",
         "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-pfafers-e4209853": "SG",
         "dipl-professionista-hf-fh-psychiatrie-st-gallen-pfafers-ff99fce062": "SG",
-        "dipl-pflegefachperson-hf-fh-psgn-wil-sg": "SG",
         "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-wil-sg": "SG",
         "dipl-professionista-hf-fh-psychiatrie-st-gallen-wil-sg-c1f9b3": "SG",
         "dipl-professionista-hf-fh-psychiatrie-st-gallen-wil-sg": "SG",
@@ -5512,7 +5520,8 @@
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-2-17a746eb": "SG",
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-3-cec71548": "SG",
         "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-pfafers-17c3ee03": "SG",
-        "dipl-care-professional-hf-fh-psychiatrie-st-gallen-pfafers-6c3fd5a9": "SG"
+        "dipl-care-professional-hf-fh-psychiatrie-st-gallen-pfafers-6c3fd5a9": "SG",
+        "dipl-pflegefachperson-hf-fh-psgn-wil-sg-b8cb8402": "SG"
       }
     },
     "postalCode": "7312",
@@ -6075,7 +6084,6 @@
       "senior-physician-senior-physician-mbf-psychiatrie-st-gallen-wil-sg",
       "oberarztin-oberarzt-mbf-psgn-pfafers-4831922e",
       "medecin-principal-medecin-principal-mbf-psychiatrie-st-gallen-wil-sg",
-      "oberarztin-oberarzt-mbf-psgn-wil-sg",
       "senior-medico-senior-medico-mbf-psychiatrie-st-gallen-wil-sg",
       "oberarztin-oberarzt-mbf-psychiatrie-st-gallen-pfafers",
       "oberarztin-oberarzt-mbf-psgn-pfafers-4c0da60d",
@@ -6128,7 +6136,9 @@
       "oberarztin-oberarzt-mbf-psgn-pfafers-52d8a611",
       "oberarztin-oberarzt-mbf-psgn-pfafers-a23f4a46",
       "senior-physician-senior-physician-mbf-psychiatrie-st-gallen-pfafers",
-      "senior-physician-senior-physician-mbf-psychiatrie-st-gallen-pfafers-550d1e22"
+      "senior-physician-senior-physician-mbf-psychiatrie-st-gallen-pfafers-550d1e22",
+      "oberarztin-oberarzt-mbf-psgn-wil-sg",
+      "oberarztin-oberarzt-mbf-psgn-wil-sg-c5f9d4d5"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -6152,33 +6162,37 @@
         "oberarztin-oberarzt-mbf-psgn-pfafers-e7fd767d",
         "oberarztin-oberarzt-mbf-psgn-pfafers-f038ab6e",
         "oberarztin-oberarzt-mbf-psgn-pfafers-3c0e9505",
-        "oberarztin-oberarzt-mbf-psgn-wil-sg",
+        "oberarztin-oberarzt-mbf-psgn-wil-sg-c5f9d4d5",
         "senior-medico-senior-medico-mbf-psychiatrie-st-gallen-wil-sg",
         "oberarztin-oberarzt-mbf-psychiatrie-st-gallen-pfafers",
-        "senior-physician-senior-physician-mbf-psychiatrie-st-gallen-pfafers"
+        "senior-physician-senior-physician-mbf-psychiatrie-st-gallen-pfafers",
+        "oberarztin-oberarzt-mbf-psgn-wil-sg"
       ],
       "en": [
         "oberarztin-oberarzt-mbf-psgn-pfafers-c6e81f6f",
         "senior-physician-senior-physician-mbf-psychiatrie-st-gallen-pfafers-550d1e22",
         "senior-physician-senior-physician-mbf-psychiatrie-st-gallen-wil-sg",
-        "oberarztin-oberarzt-mbf-psgn-wil-sg",
+        "oberarztin-oberarzt-mbf-psgn-wil-sg-c5f9d4d5",
         "senior-medico-senior-medico-mbf-psychiatrie-st-gallen-wil-sg",
-        "oberarztin-oberarzt-mbf-psychiatrie-st-gallen-pfafers"
+        "oberarztin-oberarzt-mbf-psychiatrie-st-gallen-pfafers",
+        "oberarztin-oberarzt-mbf-psgn-wil-sg"
       ],
       "fr": [
         "oberarztin-oberarzt-mbf-psgn-pfafers-c6e81f6f",
         "medecin-principal-medecin-principal-mbf-psychiatrie-st-gallen-wil-sg",
-        "oberarztin-oberarzt-mbf-psgn-wil-sg",
+        "oberarztin-oberarzt-mbf-psgn-wil-sg-c5f9d4d5",
         "senior-medico-senior-medico-mbf-psychiatrie-st-gallen-wil-sg",
         "oberarztin-oberarzt-mbf-psychiatrie-st-gallen-pfafers",
-        "senior-physician-senior-physician-mbf-psychiatrie-st-gallen-pfafers"
+        "senior-physician-senior-physician-mbf-psychiatrie-st-gallen-pfafers",
+        "oberarztin-oberarzt-mbf-psgn-wil-sg"
       ],
       "de": [
         "oberarztin-oberarzt-mbf-psgn-pfafers-4831922e",
-        "oberarztin-oberarzt-mbf-psgn-wil-sg",
+        "oberarztin-oberarzt-mbf-psgn-wil-sg-c5f9d4d5",
         "senior-medico-senior-medico-mbf-psychiatrie-st-gallen-wil-sg",
         "oberarztin-oberarzt-mbf-psychiatrie-st-gallen-pfafers",
-        "senior-physician-senior-physician-mbf-psychiatrie-st-gallen-pfafers"
+        "senior-physician-senior-physician-mbf-psychiatrie-st-gallen-pfafers",
+        "oberarztin-oberarzt-mbf-psgn-wil-sg"
       ]
     },
     "postalCode": "7312",
@@ -6233,7 +6247,6 @@
         "oberarztin-oberarzt-mbf-psgn-pfafers-f038ab6e": "SG",
         "oberarztin-oberarzt-mbf-psgn-pfafers-3c0e9505": "SG",
         "oberarztin-oberarzt-mbf-psgn-pfafers-4f8c776b": "SG",
-        "oberarztin-oberarzt-mbf-psgn-wil-sg": "SG",
         "senior-medico-senior-medico-mbf-psychiatrie-st-gallen-wil-sg": "SG",
         "oberarztin-oberarzt-mbf-psychiatrie-st-gallen-pfafers": "SG",
         "oberarztin-oberarzt-mbf-psgn-pfafers-4c0da60d": "SG",
@@ -6286,12 +6299,12 @@
         "oberarztin-oberarzt-mbf-psgn-pfafers-52d8a611": "SG",
         "oberarztin-oberarzt-mbf-psgn-pfafers-a23f4a46": "SG",
         "oberarztin-oberarzt-mbf-psgn-pfafers-c6e81f6f": "SG",
-        "senior-medico-senior-medico-mbf-psychiatrie-st-gallen-pfafers-e4332518": "SG"
+        "senior-medico-senior-medico-mbf-psychiatrie-st-gallen-pfafers-e4332518": "SG",
+        "oberarztin-oberarzt-mbf-psgn-wil-sg-c5f9d4d5": "SG"
       },
       "en": {
         "senior-physician-senior-physician-mbf-psychiatrie-st-gallen-wil-sg": "SG",
         "oberarztin-oberarzt-mbf-psgn-pfafers-4f8c776b": "SG",
-        "oberarztin-oberarzt-mbf-psgn-wil-sg": "SG",
         "senior-medico-senior-medico-mbf-psychiatrie-st-gallen-wil-sg": "SG",
         "oberarztin-oberarzt-mbf-psychiatrie-st-gallen-pfafers": "SG",
         "oberarztin-oberarzt-mbf-psgn-pfafers-4c0da60d": "SG",
@@ -6344,12 +6357,12 @@
         "oberarztin-oberarzt-mbf-psgn-pfafers-52d8a611": "SG",
         "oberarztin-oberarzt-mbf-psgn-pfafers-a23f4a46": "SG",
         "oberarztin-oberarzt-mbf-psgn-pfafers-c6e81f6f": "SG",
-        "senior-physician-senior-physician-mbf-psychiatrie-st-gallen-pfafers-550d1e22": "SG"
+        "senior-physician-senior-physician-mbf-psychiatrie-st-gallen-pfafers-550d1e22": "SG",
+        "oberarztin-oberarzt-mbf-psgn-wil-sg-c5f9d4d5": "SG"
       },
       "de": {
         "oberarztin-oberarzt-mbf-psgn-pfafers-4831922e": "SG",
         "oberarztin-oberarzt-mbf-psgn-pfafers-4f8c776b": "SG",
-        "oberarztin-oberarzt-mbf-psgn-wil-sg": "SG",
         "senior-medico-senior-medico-mbf-psychiatrie-st-gallen-wil-sg": "SG",
         "oberarztin-oberarzt-mbf-psychiatrie-st-gallen-pfafers": "SG",
         "oberarztin-oberarzt-mbf-psgn-pfafers-4c0da60d": "SG",
@@ -6401,12 +6414,12 @@
         "oberarztin-oberarzt-mbf-psgn-pfafers-51d13c05": "SG",
         "oberarztin-oberarzt-mbf-psgn-pfafers-52d8a611": "SG",
         "oberarztin-oberarzt-mbf-psgn-pfafers-a23f4a46": "SG",
-        "oberarztin-oberarzt-mbf-psgn-pfafers-c6e81f6f": "SG"
+        "oberarztin-oberarzt-mbf-psgn-pfafers-c6e81f6f": "SG",
+        "oberarztin-oberarzt-mbf-psgn-wil-sg-c5f9d4d5": "SG"
       },
       "fr": {
         "medecin-principal-medecin-principal-mbf-psychiatrie-st-gallen-wil-sg": "SG",
         "oberarztin-oberarzt-mbf-psgn-pfafers-4f8c776b": "SG",
-        "oberarztin-oberarzt-mbf-psgn-wil-sg": "SG",
         "senior-medico-senior-medico-mbf-psychiatrie-st-gallen-wil-sg": "SG",
         "oberarztin-oberarzt-mbf-psychiatrie-st-gallen-pfafers": "SG",
         "oberarztin-oberarzt-mbf-psgn-pfafers-4c0da60d": "SG",
@@ -6458,7 +6471,8 @@
         "oberarztin-oberarzt-mbf-psgn-pfafers-51d13c05": "SG",
         "oberarztin-oberarzt-mbf-psgn-pfafers-52d8a611": "SG",
         "oberarztin-oberarzt-mbf-psgn-pfafers-a23f4a46": "SG",
-        "oberarztin-oberarzt-mbf-psgn-pfafers-c6e81f6f": "SG"
+        "oberarztin-oberarzt-mbf-psgn-pfafers-c6e81f6f": "SG",
+        "oberarztin-oberarzt-mbf-psgn-wil-sg-c5f9d4d5": "SG"
       }
     }
   },
