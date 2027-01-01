@@ -1926,6 +1926,10 @@ export function hasParsedPrice(price) {
  *     - OpenAgenda: the boolean `gratuit`, shown only as «free», never as an
  *       amount. The free-text `conditions` is never a price.
  *
+ * One admitted field is a text: Guidle's `price-accordion-exact`, the tariff box
+ * when all it says is one CHF price (`exactChfPrice` in crawl-guidle-events.mjs).
+ * It never asserts free admission. The other tariff texts stay out.
+ *
  * Per-field rule:
  *   - `free`: 'only' (the field can only assert free admission), 'never'
  *     (a zero or free value from it is discarded), 'any'.
@@ -1946,6 +1950,7 @@ export const EVENT_PRICE_FIELD_RULES = deepFreeze({
   guidle: {
     'offers.price': { free: 'any', from: false },
     isAccessibleForFree: { free: 'only', from: false },
+    'price-accordion-exact': { free: 'never', from: false, currency: 'CHF' },
   },
   classicascona: {
     'offers.price': { free: 'never', from: false },
@@ -1970,7 +1975,7 @@ function deepFreeze(value) {
 export const EVENT_PRICE_SOURCES = Object.freeze(Object.keys(EVENT_PRICE_FIELD_RULES));
 
 /**
- * Every structured field admitted for at least one source. Labelled HTML
+ * Every field admitted for at least one source. Labelled HTML
  * tariff boxes (`detail-table`, `price-accordion`), indexed copy
  * (`index-content`), third-party ticketing pages (`booking-page`) and
  * OpenAgenda `conditions` are free text read by a parser: recorded, never
