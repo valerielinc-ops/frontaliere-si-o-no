@@ -8532,7 +8532,34 @@
       "manor-mitarbeiter-in-logistik-100-hochdorf-2zmirq",
       "addetto-a-alla-logistica-100-manor-ag-hochdorf",
       "collaborateur-rice-en-logistique-100-manor-ag-hochdorf"
-    ]
+    ],
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "collaboratore-trice-in-logistik-100-manor-ag-hochdorf",
+        "path": "/cerca-lavoro-ticino/collaboratore-trice-in-logistik-100-manor-ag-hochdorf",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "collaboratore-trice-in-logistik-100-manor-ag-hochdorf",
+        "path": "/en/find-jobs-lucerne/collaboratore-trice-in-logistik-100-manor-ag-hochdorf",
+        "canton": "LU"
+      },
+      {
+        "locale": "de",
+        "slug": "collaboratore-trice-in-logistik-100-manor-ag-hochdorf",
+        "path": "/de/jobs-in-luzern/collaboratore-trice-in-logistik-100-manor-ag-hochdorf",
+        "canton": "LU"
+      },
+      {
+        "locale": "fr",
+        "slug": "collaboratore-trice-in-logistik-100-manor-ag-hochdorf",
+        "path": "/fr/trouver-emploi-lucerne/collaboratore-trice-in-logistik-100-manor-ag-hochdorf",
+        "canton": "LU"
+      }
+    ],
+    "id": "manor-cd18620ab6f0"
   },
   {
     "slug": "manor-mitarbeiter-in-service-bks-50-chur",
@@ -13494,8 +13521,7 @@
       "addetto-a-al-servizio-60-manor-ag-emmen-9f05e42566",
       "addetto-a-al-servizio-60-manor-ag-emmen-bce553df6f",
       "collaboratore-trice-in-service-60-manor-ag-emmen",
-      "manor-mitarbeiter-in-service-60-emmen-evibbc",
-      "manor-mitarbeiter-in-service-60-emmen"
+      "manor-mitarbeiter-in-service-60-emmen-evibbc"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -13504,29 +13530,25 @@
         "collaborateur-rice-de-service-60-manor-ag-emmen",
         "addetto-a-al-servizio-60-manor-ag-emmen-9f05e42566",
         "addetto-a-al-servizio-60-manor-ag-emmen-bce553df6f",
-        "collaboratore-trice-in-service-60-manor-ag-emmen",
-        "manor-mitarbeiter-in-service-60-emmen"
+        "collaboratore-trice-in-service-60-manor-ag-emmen"
       ],
       "en": [
         "mitarbeiter-in-service-60-manor-ag-emmen-mitarbeiterin-service-60",
         "manor-mitarbeiter-in-service-60-emmen-806bd4d8",
         "service-staff-member-60-manor-ag-emmen",
-        "collaborateur-rice-de-service-60-manor-ag-emmen",
-        "manor-mitarbeiter-in-service-60-emmen"
+        "collaborateur-rice-de-service-60-manor-ag-emmen"
       ],
       "fr": [
         "mitarbeiter-in-service-60-manor-ag-emmen-mitarbeiterin-service-60",
         "manor-mitarbeiter-in-service-60-emmen-806bd4d8",
         "service-staff-member-60-manor-ag-emmen",
-        "collaborateur-rice-de-service-60-manor-ag-emmen",
-        "manor-mitarbeiter-in-service-60-emmen"
+        "collaborateur-rice-de-service-60-manor-ag-emmen"
       ],
       "de": [
         "manor-mitarbeiter-in-service-60-emmen-806bd4d8",
         "service-staff-member-60-manor-ag-emmen",
         "collaborateur-rice-de-service-60-manor-ag-emmen",
-        "manor-mitarbeiter-in-service-60-emmen-evibbc",
-        "manor-mitarbeiter-in-service-60-emmen"
+        "manor-mitarbeiter-in-service-60-emmen-evibbc"
       ]
     },
     "previousSlugCantonByLocale": {
