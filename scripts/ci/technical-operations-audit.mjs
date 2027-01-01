@@ -56,7 +56,7 @@ export const PERMISSION_KEYS = new Set([
 const INPUT_TYPES = new Set(['boolean', 'choice', 'environment', 'number', 'string']);
 const WORKFLOW_RUN_TYPES = new Set(['completed', 'requested', 'in_progress']);
 const STEP_ID_RE = /^[A-Za-z_][A-Za-z0-9_-]*$/;
-const PATH_RE = /\b((?:scripts|functions|tests|\.github\/actions|\.github\/scripts)\/[A-Za-z0-9_./-]+\.(?:mjs|cjs|js|ts|sh|yml|yaml))\b/g;
+const PATH_RE = /\b((?:scripts|functions|tests|\.github\/actions|\.github\/scripts)\/[A-Za-z0-9_./-]+\.(?:mjs|cjs|js|mts|ts|sh|yml|yaml))\b/g;
 const DATA_PATH_RE = /\b((?:data|public\/data)\/[A-Za-z0-9_./-]+\.(?:json|jsonl|csv|ts))\b/g;
 const OUTPUT_RE = /(?:echo|printf)\s+["']?([A-Za-z_][A-Za-z0-9_-]*)(?:=|<<)/g;
 const SHELL_ASSIGNMENT_RE = /(?:^|[;\n])\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)=/gm;
@@ -67,9 +67,9 @@ const OUTPUT_HELPER_SHELL_RE = /\b(?:write_output|writeOutput|writeGithubOutput|
 const OUTPUT_ACTIONS_FILE_RE = /\bappend(?:Actions|GitHub)File\s*\(\s*["']GITHUB_OUTPUT["']\s*,\s*["']([A-Za-z_][A-Za-z0-9_-]*)["']/g;
 const MAX_LITERAL_SHELL_LOOP_VALUES = 32;
 const LOCAL_MODULE_RE = /\b(?:from\s*|import\s*\(\s*|require\s*\(\s*)["'](\.{1,2}\/[^"']+)["']/g;
-const INVOKED_COMMAND_RE = /\b(?:node|bash|sh|tsx|bun|deno)\s+["']?((?:scripts|functions|tests|\.github\/actions|\.github\/scripts)\/[A-Za-z0-9_./-]+\.(?:mjs|cjs|js|ts|sh|yml|yaml))\b/g;
+const INVOKED_COMMAND_RE = /\b(?:node|bash|sh|tsx|bun|deno)\s+(?:--import\s+tsx\s+)?["']?(?:\.\/|\$(?:\{[A-Za-z_][A-Za-z0-9_]*\}|[A-Za-z_][A-Za-z0-9_]*)\/)?((?:scripts|functions|tests|\.github\/actions|\.github\/scripts)\/[A-Za-z0-9_./-]+\.(?:mjs|cjs|js|mts|ts|sh|yml|yaml))\b/g;
 const SCRIPT_DIR_COMMAND_RE = /\b(?:bash|sh|source|\.)\s+["']?\$\{SCRIPT_DIR\}\/([^"'\s]+)/g;
-const FILE_EXISTENCE_PATH_RE = /^(?:scripts|functions|tests|\.github\/actions|\.github\/scripts)\/[A-Za-z0-9_./-]+\.(?:mjs|cjs|js|ts|sh|yml|yaml)$/;
+const FILE_EXISTENCE_PATH_RE = /^(?:scripts|functions|tests|\.github\/actions|\.github\/scripts)\/[A-Za-z0-9_./-]+\.(?:mjs|cjs|js|mts|ts|sh|yml|yaml)$/;
 const MAX_OUTPUT_REFERENCE_FILES = 16;
 
 function isRecord(value) {
@@ -374,6 +374,8 @@ function extractDataPaths(run) {
   return [...new Set([...String(run || '').matchAll(DATA_PATH_RE)].map((match) => match[1]))];
 }
 
+const TEMPORARY_SHELL_PATH = Symbol();
+
 function shellDataPathAssignments(source) {
   const assignments = new Map();
   const { commands } = parseShellCommands(source);
@@ -383,7 +385,9 @@ function shellDataPathAssignments(source) {
       if (!token || token.type !== 'word' || token.quotedOnly) break;
       const assignment = /^([A-Za-z_][A-Za-z0-9_]*)=(.*)$/.exec(token.value);
       if (!assignment) break;
-      assignments.set(assignment[1], assignment[2]);
+      const valueSource = source.slice(token.start + assignment[1].length + 1);
+      const temporary = /^(?:"\$\(\s*mktemp\s*\)"|\$\(\s*mktemp\s*\))(?=[\s;&|]|$)/u.test(valueSource);
+      assignments.set(assignment[1], temporary ? TEMPORARY_SHELL_PATH : assignment[2]);
     }
   }
   return assignments;
@@ -395,6 +399,7 @@ function resolveShellDataPath(value, assignments, seen = new Set()) {
   if (variable) {
     const name = variable[1] || variable[2];
     if (seen.has(name) || !assignments.has(name)) return null;
+    if (assignments.get(name) === TEMPORARY_SHELL_PATH) return null;
     seen.add(name);
     return resolveShellDataPath(`${assignments.get(name)}${variable[3] || ''}`, assignments, seen);
   }
@@ -409,6 +414,7 @@ function isKnownNonDataShellTarget(value, assignments, seen = new Set()) {
     const name = variable[1] || variable[2];
     if (seen.has(name)) return false;
     if (assignments.has(name)) {
+      if (assignments.get(name) === TEMPORARY_SHELL_PATH) return true;
       seen.add(name);
       return isKnownNonDataShellTarget(`${assignments.get(name)}${variable[3] || ''}`, assignments, seen);
     }
@@ -1306,7 +1312,7 @@ function shellOutputAliasBindings(source) {
 function destructuredGithubOutputAliases(source) {
   const raw = String(source || '');
   const aliases = new Set();
-  const destructuringRe = /\b(?:const|let|var)\s*\{([\s\S]*?)\}\s*=\s*process\.env\b/g;
+  const destructuringRe = /\b(?:const|let|var)\s*\{([^{}]*)\}\s*=\s*process\.env\b/g;
   for (const match of raw.matchAll(destructuringRe)) {
     for (const property of match[1].split(',')) {
       const output = /^\s*GITHUB_OUTPUT(?:\s*:\s*([A-Za-z_$][A-Za-z0-9_$]*))?(?:\s*=.*)?\s*$/u.exec(property);
@@ -2402,7 +2408,10 @@ function outputKeysFromSource(source, { outputFlags = null, stdoutToGithubOutput
   for (const match of raw.matchAll(OUTPUT_HELPER_KV_CALL_RE)) keys.add(match[1]);
   for (const match of raw.matchAll(OUTPUT_HELPER_SHELL_RE)) keys.add(match[1]);
   for (const match of raw.matchAll(OUTPUT_ACTIONS_FILE_RE)) keys.add(match[1]);
-  for (const key of literalOutputKeys(raw, sinkRanges)) keys.add(key);
+  for (const { start, end } of sinkRanges) {
+    const sink = raw.slice(start, end);
+    for (const key of literalOutputKeys(sink, [{ start: 0, end: sink.length }])) keys.add(key);
+  }
   for (const key of literalShellLoopOutputKeys(raw)) keys.add(key);
   for (const key of literalOutputKeys(raw, stdoutRanges)) keys.add(key);
   for (const key of objectEntryOutputKeys(raw, sinkRanges)) keys.add(key);
@@ -2411,16 +2420,58 @@ function outputKeysFromSource(source, { outputFlags = null, stdoutToGithubOutput
   for (const key of functionOutputObjectKeys(raw)) keys.add(key);
   for (const key of defaultedOutputCallbackKeys(raw)) keys.add(key);
 
-  // A workflow commonly delegates its output writer to a first-party script.
-  // Follow only a statically-known output file (the literal env expression or
-  // a variable assigned from it) and only literal output prefixes. This keeps
-  // the audit conservative: dynamic keys remain unknown and still warn.
-  for (const { start, end } of sinkRanges) {
-    const sink = raw.slice(start, end);
-    const firstLiteralKey = sink.match(/(?:[`'\"])([A-Za-z_][A-Za-z0-9_-]*)(?:=|<<)/);
-    if (firstLiteralKey) keys.add(firstLiteralKey[1]);
-  }
   return keys;
+}
+
+function inspectDelegatedOutput(source, keys, importer) {
+  let searchable;
+  let known = true;
+  for (const { start, end } of outputSinkRanges(source)) {
+    const sink = source.slice(start, end);
+    const dynamicKey = /(?:`|\\n)\$\{([^}\n]+)\}(?:=|<<)/u.exec(sink);
+    if (!dynamicKey) {
+      if (/\b(?:echo|printf)\s+["']?\$[\w{][^\n]*?(?:=|<<)/u.test(sink)) known = false;
+      continue;
+    }
+    searchable ??= maskCommentsAndLiterals(source);
+    const name = dynamicKey[1].trim();
+    const declarations = [...searchable.slice(0, start).matchAll(
+      /\b(?:function\s+([\w$]+)\s*\(|const\s+([\w$]+)\s*=\s*\()\s*([\w$]+)[^()]*\)\s*(?:=>\s*)?\{/gu,
+    )];
+    const helper = declarations.findLast((match) => match[3] === name
+      && matchingBrace(source, match.index + match[0].length - 1) >= end - 1);
+    if (!helper) {
+      known = false;
+      continue;
+    }
+    const helperName = helper[1] || helper[2];
+    const callers = [{ source, searchable, name: helperName, after: helper.index + helper[0].length }];
+    if (importer) {
+      for (const match of importer.source.matchAll(/\bimport\s*\{([^{}]+)\}\s*from\s*["'](\.{1,2}\/[^"']+)["']/gu)) {
+        if (path.resolve(importer.directory, match[2]) !== importer.target) continue;
+        for (const specifier of match[1].split(',')) {
+          const [imported, local = imported] = specifier.trim().split(/\s+as\s+/u);
+          if (imported === helperName) {
+            callers.push({ source: importer.source, searchable: maskCommentsAndLiterals(importer.source), name: local, after: 0 });
+          }
+        }
+      }
+    }
+    let foundCall = false;
+    for (const caller of callers) {
+      const calls = new RegExp(`\\b${caller.name.replaceAll('$', '\\$')}\\s*\\(`, 'gu');
+      for (const call of caller.searchable.matchAll(calls)) {
+        if (call.index < caller.after) continue;
+        foundCall = true;
+        const argument = caller.source.slice(call.index + call[0].length);
+        const literal = /^\s*(["'`])([A-Za-z_][A-Za-z0-9_-]*)\1\s*,/u.exec(argument);
+        if (literal) keys.add(literal[2]);
+        else known = false;
+      }
+    }
+    if (!foundCall) known = false;
+  }
+  return known;
 }
 
 function stepOutputKeys(run, {
@@ -2432,7 +2483,8 @@ function stepOutputKeys(run, {
 } = {}) {
   const source = String(run || '');
   const keys = outputKeysFromSource(source);
-  if (!followReferences || workingRoot === null) return keys;
+  let known = true;
+  if (!followReferences || workingRoot === null) return { keys, known };
   const outputFlags = outputFlagsByCommandPath(source);
   const stdoutOutputPaths = stdoutOutputPathsByCommand(source);
   const references = extractCommandPaths(source);
@@ -2444,7 +2496,7 @@ function stepOutputKeys(run, {
   // Try the step's commands before incidental references, then follow their
   // dependencies breadth first so one deep import cannot consume the budget.
   const ordered = [
-    ...references.filter((candidate) => invocations.has(candidate)),
+    ...invocations,
     ...references.filter((candidate) => !invocations.has(candidate)),
   ];
   const pending = ordered.map((candidate) => ({
@@ -2455,7 +2507,7 @@ function stepOutputKeys(run, {
   }));
   const visited = new Set();
   for (let index = 0; index < pending.length && visited.size < MAX_OUTPUT_REFERENCE_FILES; index += 1) {
-    const { absolute, depth, flags, stdoutToGithubOutput } = pending[index];
+    const { absolute, depth, flags, stdoutToGithubOutput, importer } = pending[index];
     if (visited.has(absolute) || !exists(absolute)) continue;
     visited.add(absolute);
     let delegated;
@@ -2467,17 +2519,24 @@ function stepOutputKeys(run, {
     }
     const delegatedKeys = outputKeysFromSource(delegated, { outputFlags: flags, stdoutToGithubOutput });
     for (const key of delegatedKeys) keys.add(key);
-    if (delegatedKeys.size > 0 || depth >= 4) continue;
+    if (invocations.has(path.relative(workingRoot, absolute)) || depth === 1) {
+      if (!inspectDelegatedOutput(delegated, keys, importer)) known = false;
+    }
+    if (depth >= 4 || (depth > 0 && delegatedKeys.size > 0)) continue;
     const dependencies = [
       ...extractInvokedCommandPaths(delegated).map((candidate) => path.resolve(workingRoot, candidate)),
       ...extractScriptDirCommands(delegated).map((candidate) => path.resolve(path.dirname(absolute), candidate)),
       ...extractLocalModulePaths(delegated).map((candidate) => path.resolve(path.dirname(absolute), candidate)),
     ];
     for (const dependency of dependencies) {
-      pending.push({ absolute: dependency, depth: depth + 1 });
+      pending.push({
+        absolute: dependency,
+        depth: depth + 1,
+        importer: { source: delegated, directory: path.dirname(absolute), target: dependency },
+      });
     }
   }
-  return keys;
+  return { keys, known };
 }
 
 function expressionIsInComment(source, offset) {
@@ -2808,13 +2867,13 @@ function validateJobs(workflow, file, source, root, exists, readFile, knownWorkf
       if (hasUses && rawStep.uses.startsWith('./') && !localReferenceExists(root, rawStep.uses, '.', exists, checkoutPaths)) {
         findings.push(finding(file, 'workflow.local-action', 'error', `local action non trovata: ${rawStep.uses}`, stepLine));
       }
-      let outputKeys = new Set();
+      let outputInfo = { keys: new Set(), known: false };
       if (hasRun) {
         const workingRoot = staticWorkingDirectory(root, rawStep['working-directory']);
         const dynamicDirectory = workingRoot === null
           || /\b(?:cd|pushd)\s+["']?\$(?:\{)?[A-Za-z_][A-Za-z0-9_]*(?:\})?|\bgit\s+clone\b/i.test(rawStep.run);
         const runtimeCheckout = checkoutPathForWorkingDirectory(root, workingRoot, checkoutPaths);
-        outputKeys = stepOutputKeys(rawStep.run, {
+        outputInfo = stepOutputKeys(rawStep.run, {
           root,
           workingRoot,
           exists,
@@ -2864,9 +2923,7 @@ function validateJobs(workflow, file, source, root, exists, readFile, knownWorkf
           findings.push(finding(file, 'workflow.duplicate-step-id', 'error', `step id duplicato nel job ${jobName}: ${rawStep.id}`, stepLine));
         } else {
           idsForJob.add(rawStep.id);
-          outputsForJob.set(rawStep.id, hasRun
-            ? { keys: outputKeys, known: true }
-            : { keys: new Set(), known: false });
+          outputsForJob.set(rawStep.id, outputInfo);
         }
       }
     });
@@ -3444,6 +3501,9 @@ async function main() {
     } catch (error) {
       console.error(`Impossibile persistere l'issue audit: ${error.message}`);
     }
+  }
+  if (issueRequested && issueAllowed && summary.total === 0) {
+    setOutput('resolved_issue_title', DEFAULT_ISSUE_TITLE);
   }
   setOutput('files_scanned', report.filesScanned);
   setOutput('finding_count', summary.total);

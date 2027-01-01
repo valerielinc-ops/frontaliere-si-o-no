@@ -640,6 +640,70 @@ describe('technical operations audit', () => {
     expect(findings.filter((item: any) => item.rule === 'workflow.data-write-without-check')).toHaveLength(1);
   });
 
+  it.each([false, true])('distingue i file letti da jq da una scrittura esplicita (%s)', (writesData) => {
+    const run = [
+      'report=$(mktemp)',
+      'gh api /report > "$report"',
+      "jq -e '.ok' data/health.json >/dev/null",
+      "jq -e '.issues' data/issues.json >/dev/null",
+      ...(writesData ? ['cat "$report" > data/issues.json'] : []),
+    ];
+    const source = [
+      'name: reconcile',
+      'on: [push]',
+      'jobs:',
+      '  reconcile:',
+      '    runs-on: ubuntu-latest',
+      '    steps:',
+      '      - run: |',
+      ...run.map((line) => `          ${line}`),
+    ].join('\n');
+    const findings = auditWorkflowText('.github/workflows/reconcile.yml', source, { root: '/repo' });
+    const warnings = findings.filter((item: any) => item.rule === 'workflow.data-write-without-check');
+    expect(warnings.map((item: any) => item.message)).toEqual(
+      writesData ? [expect.stringContaining('data/issues.json')] : [],
+    );
+  });
+
+  it.each([
+    ['MODE=test node --import tsx scripts/producer.mts', 'producer.mts', 'ready', false],
+    ['npx tsx scripts/producer.mts', 'producer.mts', 'missing', true],
+    ['bash scripts/producer.sh', 'producer.sh', 'ready', false],
+    ['bash scripts/producer.sh', 'producer.sh', 'missing', true],
+    ['node scripts/dynamic.mjs', 'dynamic.mjs', 'expected', false],
+  ])('verifica gli output dello script invocato (%s, %s, %s)', (run, script, key, warns) => {
+    const files = new Map([
+      ['/repo/scripts/producer.mts', [
+        "import { emit } from './output.mjs';",
+        "emit('ready', true);",
+      ].join('\n')],
+      ['/repo/scripts/output.mjs', [
+        'export function emit(key, value) {',
+        '  appendFileSync(process.env.GITHUB_OUTPUT, `${key}=${value}\n`);',
+        '}',
+      ].join('\n')],
+      ['/repo/scripts/producer.sh', 'printf "ready=true\n" >> "$GITHUB_OUTPUT"'],
+      ['/repo/scripts/dynamic.mjs', 'appendFileSync(process.env.GITHUB_OUTPUT, `${process.env.KEY}=true\n`);'],
+    ]);
+    const source = [
+      'name: output',
+      'on: [push]',
+      'jobs:',
+      '  check:',
+      '    runs-on: ubuntu-latest',
+      '    steps:',
+      '      - id: producer',
+      `        run: ${run}`,
+      '      - run: echo "${{ steps.producer.outputs.' + key + ' }}"',
+    ].join('\n');
+    const findings = auditWorkflowText('.github/workflows/output.yml', source, {
+      root: '/repo',
+      exists: (candidate: string) => files.has(candidate),
+      readFile: (candidate: string) => files.get(candidate) || '',
+    });
+    expect(findings.filter((item: any) => item.rule === 'workflow.output-not-produced')).toHaveLength(warns ? 1 : 0);
+  });
+
   it('accetta queue:max come estensione supportata da GitHub Actions', () => {
     const source = [
       'name: queue-extension',
