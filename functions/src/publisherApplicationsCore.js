@@ -20,6 +20,7 @@ import { randomUUID } from 'node:crypto';
 import { getAdminDb } from './newsletterResendWebhookCore.js';
 import { bridgeEmailCascadeCredentialsToEnv } from './remoteConfigSecrets.js';
 import { sendEmailCascade, PROVIDERS, isProviderConfigured } from './emailCascade.js';
+import { cleanExtension, opensInBrowser } from './lib/uploadedFileType.js';
 
 const FROM_EMAIL = 'Frontaliere Ticino <confirmation@frontaliereticino.ch>';
 const RETENTION_DAYS = 90;
@@ -38,6 +39,28 @@ function db() {
 
 function esc(s) {
   return String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+}
+
+/** A text as it was written: its line breaks too. */
+const escText = (s) => esc(String(s ?? '').trim()).replace(/\r\n|\r|\n/g, '<br>');
+
+/**
+ * The e-mail the publisher reads.
+ * @param {{appData: object, jobTitle: string, cvLink: string|null}} input cvLink: null when no CV was given, or when
+ *   the one that was given has no link right now: the e-mail says so, a CV never goes missing in silence
+ */
+export function forwardedApplicationHtml({ appData, jobTitle, cvLink }) {
+  const cv = cvLink
+    ? `<p><strong>CV:</strong> <a href="${esc(cvLink)}">Apri il CV del candidato</a></p>`
+    : String(appData.cvUrl ?? '').trim()
+      ? '<p><strong>CV:</strong> il candidato ha allegato un CV, ma ora non riusciamo a crearne il link. Lo trovi nella tua area annunci; se non si apre, chiedilo al candidato all’indirizzo qui sopra.</p>'
+      : '';
+  return `<h2>Nuova candidatura — ${esc(jobTitle)}</h2>`
+    + `<p><strong>Nome:</strong> ${esc(appData.candidateName)}</p>`
+    + `<p><strong>Email:</strong> ${esc(appData.candidateEmail)}</p>`
+    + cv
+    + (appData.message ? `<p><strong>Messaggio:</strong><br>${escText(appData.message)}</p>` : '')
+    + `<hr><p style="font-size:12px;color:#666">Candidatura inviata tramite Frontaliere Ticino con consenso esplicito del candidato (${esc(appData.consentText || 'consenso registrato')}).</p>`;
 }
 
 /**
@@ -63,6 +86,8 @@ export async function resolveCvLink(cvRef) {
     const [url] = await file.getSignedUrl({
       action: 'read',
       expires: Date.now() + CV_SIGNED_URL_TTL_MS,
+      // What is neither a PDF nor a picture is downloaded, whatever content type it was uploaded with.
+      ...(opensInBrowser(cleanExtension(v)) ? {} : { responseDisposition: 'attachment', responseType: 'application/octet-stream' }),
     });
     return url;
   } catch (e) {
@@ -128,13 +153,7 @@ export async function handleForwardApplication(appData, appId) {
 
   const jobTitle = job.title || '';
   const cvLink = await resolveCvLink(appData.cvUrl);
-  const html =
-    `<h2>Nuova candidatura — ${esc(jobTitle)}</h2>` +
-    `<p><strong>Nome:</strong> ${esc(appData.candidateName)}</p>` +
-    `<p><strong>Email:</strong> ${esc(appData.candidateEmail)}</p>` +
-    (cvLink ? `<p><strong>CV:</strong> <a href="${esc(cvLink)}">Apri il CV del candidato</a></p>` : '') +
-    (appData.message ? `<p><strong>Messaggio:</strong><br>${esc(appData.message)}</p>` : '') +
-    `<hr><p style="font-size:12px;color:#666">Candidatura inviata tramite Frontaliere Ticino con consenso esplicito del candidato (${esc(appData.consentText || 'consenso registrato')}).</p>`;
+  const html = forwardedApplicationHtml({ appData, jobTitle, cvLink });
 
   const { failed } = await sendEmailCascade([{
     payload: {

@@ -177,6 +177,22 @@ describe('the text of a rejection', () => {
 });
 
 describe('the owner’s side', () => {
+  it('keeps a text of the candidate when the owner saves the other answers, and forgets it once its own changes', async () => {
+    expect(await save(await load(), { motive: 'Mi piace.', years: '6', notice_period: '3 mesi' })).toMatchObject({ status: 200 });
+    await save(await load(), { motive: 'x'.repeat(600) });
+    const ownerSaves = async (typed: Record<string, string>) => {
+      const view = await loadAutomationForAdmin(store.db, ORDER);
+      // The panel sends the answer of every question it shows, as it came, with what was typed.
+      const shown = Object.fromEntries(view.draft.questions.map((question: any) => [question.id, view.flow.answers[question.id]]));
+      await handleAutomationAdminAction(store.db, { orderId: ORDER, action: 'automationSetAnswers', answers: { ...shown, ...typed },
+        answerQuestionSnapshots: view.draft.questionSnapshots }, 'owner@example.test', { nowMs: T0, runEffect });
+      return Object.keys(store.read(FLOW).keptAnswers);
+    };
+    expect(await ownerSaves({ years: '7' })).toEqual(['motive']);
+    expect(store.read(FLOW).answers).toMatchObject({ motive: 'Mi piace.', years: '7' });
+    expect(await ownerSaves({ motive: 'Il motivo, in breve.' })).toEqual([]);
+  });
+
   it('lists what the candidate could not save, and refuses an answer over the limit instead of cutting it', async () => {
     const shown = await load();
     await save(shown, { motive: 'x'.repeat(600) });

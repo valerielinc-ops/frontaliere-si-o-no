@@ -5,6 +5,7 @@ import { JPEG_2X2 } from './helpers/pdfImages';
 import { buildPostalApplicationPacket, postalPacketReadiness, postalPacketSources } from '../functions/src/assistedApplicationPostalPacket.js';
 import { mergeLocalPostalDocuments } from '../services/assistedApplicationPostalPacket';
 import { downloadPostalPacket } from '../services/assistedApplicationReviewService';
+import { readCvText } from '../scripts/assisted-application/lib/cv-text.mjs';
 
 const ORDER = 'order_POSTAL1';
 const folder = `assisted-application-uploads/${ORDER}`;
@@ -130,15 +131,55 @@ describe('paper application packet readiness', () => {
     expect((await PDFDocument.load(withSignedAttachment)).getPageCount()).toBe((await PDFDocument.load(withoutAttachment)).getPageCount() + 2);
   });
 
-  it('rejects local files when the combined source size exceeds the packet limit', async () => {
-    const localPdf = new File([await pdfWithPages(1)], 'health-scan.pdf', { type: 'application/pdf' });
-    await expect(mergeLocalPostalDocuments({
-      basePdf: await pdfWithPages(1),
-      documents: [{ id: 'health_questionnaire', label: 'Health questionnaire', files: [localPdf] }],
-      sourceBytes: 8,
-      maxBytes: 8,
-    })).rejects.toMatchObject({ code: 'postal_packet_too_large' });
-  });
+  it('names the local files that cannot be pages of the PDF, and still merges the others', async () => {
+    const scan = new File([await pdfWithPages(1)], 'health-scan.pdf', { type: 'application/pdf' });
+    const word = new File(['PK\x03\x04 word'], 'questionario.docx');
+    const broken = new File(['%PDF-1.7 cut'], 'tagliato.pdf', { type: 'application/pdf' });
+    const merge = (files: File[], maxBytes = 1024 * 1024) => pdfWithPages(1).then((basePdf) => mergeLocalPostalDocuments({
+      basePdf, documents: [{ id: 'health_questionnaire', label: 'Health questionnaire', files }], sourceBytes: 0, maxBytes, locale: 'it',
+    }));
+    const merged = await merge([word, broken, scan]);
+    expect((await PDFDocument.load(merged)).getPageCount()).toBe(3); // base + local index + the scan
+    const { text } = await readCvText(Buffer.from(merged), 'pdf');
+    expect(text.replace(/\s+/g, ' ')).toContain('questionario.docx - NON incluso in questo PDF');
+    expect(text.replace(/\s+/g, ' ')).toContain('tagliato.pdf - NON incluso in questo PDF');
+    expect(text).not.toContain('health-scan.pdf - NON');
+    // No room left in the packet: on the index, never an error that loses the packet.
+    expect((await PDFDocument.load(await merge([scan], 8))).getPageCount()).toBe(2);
+  }, 60_000);
+
+  it('does not hold the packet for a file that cannot be a page of it, and says to print it apart', async () => {
+    const input: any = postalSources([
+      { key: `${folder}/doc-study_work_certificates-1.pdf`, name: 'certificati.pdf', size: 2000, detectedType: 'pdf' },
+      { key: `${folder}/doc-study_work_certificates-2.heic`, name: 'IMG_0001.HEIC', size: 3000, detectedType: 'heic' },
+      { key: `${folder}/doc-study_work_certificates-3.webp`, name: 'pagina.webp', size: 3000, detectedType: 'webp' },
+    ]);
+    input.order.cvStorageKey = `${folder}/cv.docx`;
+    input.order.cvFileCheck = { key: `${folder}/cv.docx`, detectedType: 'docx', size: 1200 };
+    const readiness = postalPacketReadiness(input);
+    expect(readiness).toMatchObject({ ready: true, unsupportedFiles: [], tooLarge: false, sourceBytes: 5000 });
+    expect(readiness.separateFiles).toHaveLength(2);
+    expect(readiness.separateFiles).toContain('IMG_0001.HEIC');
+
+    const postalSubmission = {
+      recipient: 'Ufficio candidature', address: 'Via Esempio 1\n6900 Lugano', deadline: '30 giugno 2026',
+      envelopeMarking: 'Candidatura', instructions: 'Spedisci entro la scadenza.',
+    };
+    const packet = await buildPostalApplicationPacket({
+      locale: 'it', jobTitle: 'Assistente', companyName: 'Comune', postalSubmission, includeHandwrittenLetter: false,
+      checklist: [{ documentId: 'study', label: 'Certificati', status: 'incluso' }],
+      files: [
+        { type: 'heic', separate: true, name: 'IMG_0001.HEIC', label: 'Certificati', documentId: 'study' },
+        { type: 'pdf', buffer: Buffer.from('%PDF-1.7 cut'), name: 'protetto.pdf', label: 'Certificati', documentId: 'study' },
+        { type: 'pdf', buffer: Buffer.from(await pdfWithPages(1)), name: 'buono.pdf', label: 'Certificati', documentId: 'study' },
+      ],
+    });
+    const text = (await readCvText(packet, 'pdf')).text.replace(/\s+/g, ' ');
+    expect(text).toContain('IMG_0001.HEIC - NON incluso');
+    expect(text).toContain('protetto.pdf - NON incluso');
+    expect(text).not.toContain('buono.pdf - NON incluso');
+    expect(text).toContain('Certificati: da stampare a parte e aggiungere alla busta');
+  }, 60_000);
 
   it('downloads the base packet without sending local scan bytes in a request', async () => {
     const basePdf = await pdfWithPages(1);

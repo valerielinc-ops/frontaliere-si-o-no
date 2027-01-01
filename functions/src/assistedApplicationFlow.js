@@ -998,7 +998,8 @@ export function transition(flow, event, { order = {}, draft = null, answers = {}
         }
         break;
       }
-      next.draftFailureKind = null;
+      // The candidate is asked for another version of the CV (assistedApplicationNotifications.js).
+      next.draftFailureKind = /^cv_unreadable(?::|$)/.test(String(event.error || '')) ? 'cv_unreadable' : null;
       // A transient failure gets another run first; the owner takes over only
       // after the last attempt, or for an error another run will not fix.
       const retry = transientRetry(flow, event, 'draft');
@@ -1549,7 +1550,8 @@ export function transition(flow, event, { order = {}, draft = null, answers = {}
       if (state !== 'submitting') return ignore('not_submitting');
       next.factRepairAttempts = 0;
       next.state = 'submitted';
-      effects = [{ type: 'mark_submitted' }];
+      // Sent, but the form had no place for a file the candidate gave: the owner sends it, it is never left unsaid.
+      effects = [{ type: 'mark_submitted' }, ...(event.documentsLeft > 0 ? [{ type: 'email', kind: 'owner_documents_left', count: event.documentsLeft }] : [])];
       break;
     case 'submit_acknowledged':
       // career-ops apply.md: an application is sent on the success page OR

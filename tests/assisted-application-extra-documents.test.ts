@@ -42,17 +42,19 @@ describe('requested documents', () => {
     expect(requiredDocumentsOf({ requiredDocuments: Array.from({ length: 20 }, (_, i) => ({ id: `d${i}`, label: `D${i}` })) })).toHaveLength(MAX_REQUIRED_DOCUMENTS);
   });
 
-  it('keeps only files in the order\'s folder, of a known type, at most five', () => {
+  it('keeps only files in the order\'s folder, whatever their format, up to the limit', () => {
     const flow = { documents: { reports: { files: [
       { key: key('a.pdf'), detectedType: 'pdf' },
       { key: 'assisted-application-uploads/other/a.pdf', detectedType: 'pdf' },
       { key: key('../x.pdf'), detectedType: 'pdf' },
       { key: key('b.exe'), detectedType: 'exe' },
-      ...Array.from({ length: 8 }, (_, i) => ({ key: key(`c${i}.png`), detectedType: 'png' })),
+      { key: key('foto.heic'), detectedType: 'heic' },
+      { key: key('cifrato.bin'), detectedType: 'bin' },
+      ...Array.from({ length: 18 }, (_, i) => ({ key: key(`c${i}.png`), detectedType: 'png' })),
     ] } } };
     const files = documentFilesOf(flow, ORDER, 'reports');
     expect(files).toHaveLength(MAX_FILES_PER_DOCUMENT);
-    expect(files[0].key).toBe(key('a.pdf'));
+    expect(files.slice(0, 3).map((file: any) => file.key)).toEqual([key('a.pdf'), key('foto.heic'), key('cifrato.bin')]);
     expect(files.every((file: any) => file.key.startsWith(`assisted-application-uploads/${ORDER}/`) && !file.key.includes('..'))).toBe(true);
   });
 
@@ -110,7 +112,10 @@ describe('requested documents', () => {
   it('names files after the document and the candidate', () => {
     expect(extraDocumentFileName({ label: 'Résultats du test EVA', name: 'Maria Rossi', type: 'pdf' })).toBe('Resultats_du_test_EVA_Maria_Rossi.pdf');
     expect(extraDocumentFileName({ label: 'Pagelle', index: 1, count: 3, name: 'Maria Rossi', type: 'jpg' })).toBe('Pagelle_2_Maria_Rossi.jpg');
-    expect(extraDocumentFileName({ label: 'X', name: 'M', type: 'exe' })).toBe('X_M.pdf');
+    // Never under the name of a PDF it is not, never with an extension a computer runs.
+    expect(extraDocumentFileName({ label: 'X', name: 'M', type: 'exe' })).toBe('X_M.bin');
+    expect(extraDocumentFileName({ label: 'X', name: 'M', type: 'heic' })).toBe('X_M.heic');
+    expect(extraDocumentFileName({ label: 'X', name: 'M', type: 'bin', originalName: 'firma.p7m' })).toBe('X_M.p7m');
   });
 
   // The requirements pass reads them from the posting (functions/src/assistedApplicationAiPrompts.js).

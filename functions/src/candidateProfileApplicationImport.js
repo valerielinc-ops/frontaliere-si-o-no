@@ -5,17 +5,12 @@ import {
   ASSISTED_APPLICATION_ORDER_ID_RE, ASSISTED_APPLICATIONS_COLLECTION, hasAssistedApplicationConsent,
   isAssistedApplicationOrderActive,
 } from './assistedApplicationConstants.js';
-import { ASSISTED_APPLICATION_STORAGE_BUCKET, detectCvFileType } from './assistedApplicationCvCheck.js';
-
+import { ASSISTED_APPLICATION_STORAGE_BUCKET } from './assistedApplicationCvCheck.js';
+import { MAX_UPLOAD_BYTES, classifyUploadedFile, refusedUpload, sentFileExtension, uploadContentType, uploadMetadata } from './lib/uploadedFileType.js';
 import { APPLICATION_INTENT_ACCOUNT_TOMBSTONES_COLLECTION } from './applicationIntentPrivacy.js';
 
 export const PROFILE_APPLICATION_IMPORT_VERSION = 'candidate-profile-application-import-v1';
-const CONTENT_TYPES = {
-  pdf: 'application/pdf',
-  doc: 'application/msword',
-  docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-};
-const MAX_CV_BYTES = 5 * 1024 * 1024;
+const MAX_CV_BYTES = MAX_UPLOAD_BYTES;
 
 export function importableApplicationCv(order, userId, orderId) {
   if (!userId || typeof orderId !== 'string' || !ASSISTED_APPLICATION_ORDER_ID_RE.test(orderId) || order?.userId !== userId
@@ -99,16 +94,15 @@ export async function importApplicationCvIntoProfile({ db, bucket, userId, order
   const size = Number(metadata?.size);
   if (!Number.isSafeInteger(size) || size < 1 || size > MAX_CV_BYTES) return { status: 'invalid_file' };
   const [bytes] = await input.download();
-  const type = detectCvFileType(bytes.subarray(0, 8));
-  const contentType = CONTENT_TYPES[type];
-  if (!contentType || bytes.length !== size) return { status: 'invalid_file' };
+  if (refusedUpload(bytes) || bytes.length !== size) return { status: 'invalid_file' };
+  const type = classifyUploadedFile(bytes, key);
 
   const storageKey = `candidate-cv-profiles/${userId}/${randomUUID()}`;
   const destination = storage.file(storageKey);
-  await destination.save(bytes, { contentType, resumable: false, preconditionOpts: { ifGenerationMatch: 0 } });
+  await destination.save(bytes, { ...uploadMetadata(type), resumable: false, preconditionOpts: { ifGenerationMatch: 0 } });
   const savedCv = {
     storageKey,
-    fileName: `CV.${type}`,
+    fileName: `CV.${sentFileExtension(type, key)}`,
     sourceType: 'assisted_application',
     sourceId: orderId,
     originalUploadedAt: order.cvUploadedAt ?? null,
@@ -153,11 +147,11 @@ export async function downloadImportedProfileCv({ db, bucket, userId }) {
   if (!saved || saved.deleting === true) return { status: 'unavailable' };
   const storage = bucket || getStorage().bucket(ASSISTED_APPLICATION_STORAGE_BUCKET);
   const [bytes] = await storage.file(saved.storageKey).download();
-  const type = detectCvFileType(bytes.subarray(0, 8));
-  if (!(type in CONTENT_TYPES) || bytes.length > MAX_CV_BYTES) return { status: 'unavailable' };
+  if (refusedUpload(bytes) || bytes.length > MAX_CV_BYTES) return { status: 'unavailable' };
+  const type = classifyUploadedFile(bytes, saved.fileName);
   const current = ownedSavedCv((await ref.get()).data(), userId);
   if (current?.storageKey !== saved.storageKey || current.deleting === true) return { status: 'unavailable' };
-  return { status: 'ready', fileName: `CV.${type}`, contentType: CONTENT_TYPES[type], base64: bytes.toString('base64') };
+  return { status: 'ready', fileName: `CV.${sentFileExtension(type, saved.fileName)}`, contentType: uploadContentType(type), base64: bytes.toString('base64') };
 }
 
 export async function deleteImportedProfileCv({ db, bucket, userId }) {
@@ -190,11 +184,10 @@ export async function saveCandidateProfileFile({ db, bucket, userId, fileId, fil
   const file = storage.file(storageKey);
   const [metadata] = await file.getMetadata();
   const size = Number(metadata.size);
-  const type = fileName.split('.').pop()?.toLowerCase();
-  if (!Object.hasOwn(CONTENT_TYPES, type) || metadata.contentType !== CONTENT_TYPES[type]
-    || !Number.isSafeInteger(size) || size < 1 || size > MAX_CV_BYTES) return { status: 'invalid_file' };
-  const [header] = await file.download({ start: 0, end: 7 });
-  if (detectCvFileType(header) !== type) return { status: 'invalid_file' };
+  if (!Number.isSafeInteger(size) || size < 1 || size > MAX_CV_BYTES) return { status: 'invalid_file' };
+  const [bytes] = await file.download();
+  if (refusedUpload(bytes)) return { status: 'invalid_file' };
+  const type = classifyUploadedFile(bytes, fileName);
 
   const result = await db.runTransaction(async tx => {
     const [snapshot, deletion, legacySnapshot] = await Promise.all([
@@ -214,7 +207,7 @@ export async function saveCandidateProfileFile({ db, bucket, userId, fileId, fil
     tx.set(ref, {
       userId,
       savedCv: {
-        storageKey, fileName: `CV.${type}`, sourceType: 'candidate_profile',
+        storageKey, fileName: `CV.${sentFileExtension(type, fileName)}`, sourceType: 'candidate_profile',
         confirmedAt: Timestamp.now(),
       },
       retiredProfileCvKeys: obsolete,

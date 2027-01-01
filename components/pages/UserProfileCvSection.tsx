@@ -3,6 +3,8 @@ import { FileCheck, Loader2, UploadCloud } from 'lucide-react';
 import { useTranslation } from '@/services/i18n';
 import { loadUserCvProfile, type UserCvProfileRecord } from '@/services/profileFirestore';
 import { uploadCandidateProfileCv } from '@/services/candidateJobProfile';
+import UploadProblemNotice, { type FailedUpload } from '@/components/shared/UploadProblemNotice';
+import { MAX_UPLOAD_BYTES, problemOfError } from '@/services/uploadedFile';
 
 interface UserProfileCvSectionProps {
   userId: string;
@@ -12,38 +14,25 @@ interface UserProfileCvSectionProps {
   onProfileChange: (profile: UserCvProfileRecord) => void;
 }
 
-function uploadErrorKey(error: unknown): string {
-  const message = String((error as { code?: unknown; message?: unknown } | null)?.code || '')
-    + ' ' + String((error as { message?: unknown } | null)?.message || '');
-  if (message.includes('candidate_cv_unsupported_type') || message.includes('candidate_cv_file_type_mismatch')) {
-    return 'profile.cv.upload.invalidType';
-  }
-  if (message.includes('candidate_cv_file_too_large')) return 'profile.cv.upload.tooLarge';
-  return 'profile.cv.upload.failed';
-}
-
 const UserProfileCvSection: React.FC<UserProfileCvSectionProps> = ({ userId, profile, onProfileChange, fileOnly = false, children }) => {
   const { t } = useTranslation();
   const fileInput = useRef<HTMLInputElement>(null);
   const activeUserId = useRef(userId);
   const [uploading, setUploading] = useState(false);
-  const [error, setError] = useState('');
+  const [problem, setProblem] = useState<FailedUpload | null>(null);
   const [feedback, setFeedback] = useState('');
 
   useEffect(() => {
     activeUserId.current = userId;
     setUploading(false);
-    setError('');
+    setProblem(null);
     setFeedback('');
   }, [userId]);
 
-  const handleFileChange = async (event: React.ChangeEvent<HTMLInputElement>) => {
-    const input = event.currentTarget;
-    const file = input.files?.[0];
-    input.value = '';
+  const handleFileChange = async (file: File | undefined) => {
     if (!file) return;
 
-    setError('');
+    setProblem(null);
     setFeedback('');
     setUploading(true);
     try {
@@ -58,8 +47,9 @@ const UserProfileCvSection: React.FC<UserProfileCvSectionProps> = ({ userId, pro
         setFeedback(t('profile.cv.upload.success'));
         return;
       }
+      const savedName = result.fileName || file.name;
       const nextProfile = refreshed?.userId === userId
-        && refreshed.cvDocument?.fileName === file.name
+        && refreshed.cvDocument?.fileName === savedName
         && refreshed.cvDocument?.sourceType === 'candidate_profile'
         ? refreshed
         : {
@@ -68,7 +58,7 @@ const UserProfileCvSection: React.FC<UserProfileCvSectionProps> = ({ userId, pro
           status: result.status || 'needs_review',
           cvDocument: {
             ...profile.cvDocument,
-            fileName: file.name,
+            fileName: savedName,
             sourceType: 'candidate_profile',
             sourceId: userId,
             uploadedAt: new Date(),
@@ -78,7 +68,7 @@ const UserProfileCvSection: React.FC<UserProfileCvSectionProps> = ({ userId, pro
       onProfileChange(nextProfile);
       setFeedback(t(result.status === 'ready' ? 'profile.cv.upload.success' : 'profile.cv.upload.needsReview'));
     } catch (uploadError) {
-      if (activeUserId.current === userId) setError(t(uploadErrorKey(uploadError)));
+      if (activeUserId.current === userId) setProblem({ file, problem: problemOfError(uploadError) });
     } finally {
       if (activeUserId.current === userId) setUploading(false);
     }
@@ -111,10 +101,13 @@ const UserProfileCvSection: React.FC<UserProfileCvSectionProps> = ({ userId, pro
             <input
               ref={fileInput}
               type="file"
-              accept=".pdf,.doc,.docx"
               aria-label={t('profile.cv.upload.inputLabel')}
               className="sr-only"
-              onChange={handleFileChange}
+              onChange={(event) => {
+                const file = event.currentTarget.files?.[0];
+                event.currentTarget.value = '';
+                void handleFileChange(file);
+              }}
               disabled={uploading}
             />
             <button
@@ -129,9 +122,11 @@ const UserProfileCvSection: React.FC<UserProfileCvSectionProps> = ({ userId, pro
                 : <UploadCloud size={16} aria-hidden="true" />}
               {t(uploading ? 'profile.cv.upload.busy' : 'profile.cv.upload.button')}
             </button>
-            <span className="text-xs text-subtle">{t('profile.cv.upload.hint')}</span>
+            <span className="text-xs text-subtle">{t('upload.anyFormat', { mb: MAX_UPLOAD_BYTES / (1024 * 1024) })}</span>
           </div>
-          {error && <p className="mt-2 text-sm text-danger" role="alert">{error}</p>}
+          <UploadProblemNotice failed={problem} onRetry={(file) => { void handleFileChange(file); }} disabled={uploading}>
+            <p className="mt-1">{t('profile.cv.upload.failed')}</p>
+          </UploadProblemNotice>
           {feedback && <p className="mt-2 text-sm text-success" role="status">{feedback}</p>}
         </div>
       </div>

@@ -1117,14 +1117,17 @@ service cloud.firestore {
         && (!request.resource.data.keys().hasAll(['cvUploadedAt'])
           || request.resource.data.cvUploadedAt == null
           || request.resource.data.cvUploadedAt is timestamp)
+        // One CV, and another version only while the automation waits for it: nothing could be read in the
+        // first (`automationNeedsCv`, written by functions/src/assistedApplicationAutomation.js). The first
+        // file is never deleted here.
         && (request.resource.data.cvStorageKey == resource.data.cvStorageKey
-          || (resource.data.cvStorageKey == null
+          || ((resource.data.cvStorageKey == null || resource.data.get('automationNeedsCv', false) == true)
             && request.resource.data.cvStorageKey is string
             && request.resource.data.keys().hasAll(['cvUploadedAt'])
             && request.resource.data.cvUploadedAt is timestamp))
         && (!resource.data.keys().hasAll(['cvUploadedAt'])
           || request.resource.data.cvUploadedAt == resource.data.cvUploadedAt
-          || (resource.data.cvStorageKey == null
+          || ((resource.data.cvStorageKey == null || resource.data.get('automationNeedsCv', false) == true)
             && request.resource.data.cvStorageKey is string
             && request.resource.data.keys().hasAll(['cvUploadedAt'])
             && request.resource.data.cvUploadedAt is timestamp))

@@ -117,6 +117,10 @@ export const NOTIFICATION_KEYS = Object.freeze({
   customerPaymentRecovery: 'customer_payment_recovery',
   customerReminder: 'customer_materials_reminder',
   customerMaterialsReceived: 'customer_materials_received',
+  // The CV is saved but nothing can be read in it: once for each CV given, three at most.
+  customerCvUnreadable1: 'customer_cv_unreadable',
+  customerCvUnreadable2: 'customer_cv_unreadable_2',
+  customerCvUnreadable3: 'customer_cv_unreadable_3',
   ownerMaterialsUploaded: 'owner_materials_uploaded',
   customerSubmitted: 'customer_submitted',
   customerWithdrawn: 'customer_withdrawn',
@@ -468,7 +472,7 @@ const COPY = {
     jobLink: "Vedi l'annuncio",
     needTitle: 'Per preparare e inviare la candidatura al posto tuo mi servono:',
     needs: [
-      'il tuo CV (PDF, DOC o DOCX);',
+      'il tuo CV (PDF, Word o anche una foto leggibile);',
       "nome e cognome, telefono ed email da indicare all'azienda;",
       'il tuo permesso di lavoro in Svizzera (per esempio G o B) oppure la tua nazionalità;',
       'da quando sei disponibile e se cerchi un tempo pieno o parziale;',
@@ -516,6 +520,20 @@ const COPY = {
     reminderSubject: 'Promemoria: mi servono i documenti per la tua candidatura a {job}',
     reminderLead: "ti ricordo che per inviare la tua candidatura a {job} presso {company} mi mancano ancora il CV e qualche informazione. Basta rispondere a questa email con il CV allegato: ci penso io al resto.",
     reminderOut: "Se nel frattempo hai cambiato idea, rispondi con «rimborso» e ti restituisco i {price}.",
+    cvUnreadable: {
+      subject: "Il tuo CV è salvato, ma mi serve un'altra versione",
+      hero: "Mi serve un'altra versione del CV",
+      preheader: "Il file è arrivato, ma non riesco a leggerne il testo.",
+      lead: "il tuo CV per {job} presso {company} è arrivato ed è salvato. Però non riesco a leggerne il testo, quindi non posso ancora preparare la candidatura.",
+      how: "Come fare",
+      steps: [
+        "apri il CV nel programma con cui l'hai scritto e salvalo in PDF;",
+        "se il file è protetto, togli prima la password;",
+        "se è una foto o una scansione, rifalla con buona luce e tutta la pagina dentro l'immagine.",
+      ],
+      cta: "Carica un'altra versione",
+      out: "Appena la ricevo riparto da sola: non devi fare altro. Se preferisci, rispondi a questa email allegando il CV.",
+    },
     receivedSubject: 'Ho ricevuto il tuo CV per {job}',
     receivedLead: "ho ricevuto il tuo CV e il mandato per la candidatura a {job} presso {company}. Preparo la candidatura e ti scrivo appena la invio, entro 2 giorni lavorativi. Se vuoi aggiungere qualcosa (lettera, certificati, disponibilità), rispondi pure a questa email.",
     receivedLeadAuto: "ho ricevuto il tuo CV e il mandato per la candidatura a {job} presso {company}. Per ora non devi fare nulla: sto preparando la candidatura. Entro poche ore ti mando una seconda email con la bozza (la lettera e i testi che invieremo a tuo nome) da approvare o correggere. Solo da quel momento hai 12 ore per rispondere; se non rispondi, la candidatura parte così com'è.",
@@ -559,7 +577,7 @@ const COPY = {
     jobLink: "Voir l'annonce",
     needTitle: "Pour préparer et envoyer la candidature à votre place, j'ai besoin de :",
     needs: [
-      'votre CV (PDF, DOC ou DOCX) ;',
+      'votre CV (PDF, Word ou même une photo lisible) ;',
       "vos nom et prénom, téléphone et e-mail à communiquer à l'entreprise ;",
       'votre permis de travail en Suisse (par exemple G ou B) ou votre nationalité ;',
       'votre date de disponibilité et si vous cherchez un temps plein ou partiel ;',
@@ -606,6 +624,20 @@ const COPY = {
     reminderSubject: "Rappel : j'ai besoin de vos documents pour la candidature à {job}",
     reminderLead: "petit rappel : pour envoyer votre candidature à {job} chez {company}, il me manque encore votre CV et quelques informations. Il suffit de répondre à cet e-mail avec le CV en pièce jointe, je m'occupe du reste.",
     reminderOut: 'Si vous avez changé d’avis entre-temps, répondez « remboursement » et je vous rends les {price}.',
+    cvUnreadable: {
+      subject: "Votre CV est enregistré, mais il me faut une autre version",
+      hero: "Il me faut une autre version de votre CV",
+      preheader: "Le fichier est arrivé, mais je n'arrive pas à en lire le texte.",
+      lead: "votre CV pour {job} chez {company} est arrivé et il est enregistré. Mais je n'arrive pas à en lire le texte et je ne peux donc pas encore préparer la candidature.",
+      how: "Comment faire",
+      steps: [
+        "ouvrez le CV dans le programme avec lequel vous l'avez écrit et enregistrez-le en PDF ;",
+        "si le fichier est protégé, retirez d'abord le mot de passe ;",
+        "si c'est une photo ou un scan, refaites-le avec une bonne lumière et toute la page dans l'image.",
+      ],
+      cta: "Téléverser une autre version",
+      out: "Dès que je la reçois, je continue : vous n'avez rien d'autre à faire. Si vous préférez, répondez à cet e-mail avec le CV en pièce jointe.",
+    },
     receivedSubject: "J'ai bien reçu votre CV pour {job}",
     receivedLead: "j'ai bien reçu votre CV et votre mandat pour la candidature à {job} chez {company}. Je prépare la candidature et je vous écris dès qu'elle est envoyée, dans les 2 jours ouvrables. Pour ajouter quelque chose (lettre, certificats, disponibilités), répondez simplement à cet e-mail.",
     receivedLeadAuto: "j'ai bien reçu votre CV et votre mandat pour la candidature à {job} chez {company}. Pour l'instant, vous n'avez rien à faire : je prépare la candidature. Dans quelques heures, je vous envoie un second e-mail avec le brouillon (la lettre et les textes que nous enverrons en votre nom) à approuver ou à corriger. C'est seulement à partir de ce moment que vous avez 12 heures pour répondre ; sans réponse, la candidature part telle quelle.",
@@ -649,7 +681,7 @@ const COPY = {
     jobLink: 'Zur Stellenanzeige',
     needTitle: 'Um die Bewerbung für dich vorzubereiten und zu versenden, brauche ich:',
     needs: [
-      'deinen Lebenslauf (PDF, DOC oder DOCX);',
+      'deinen Lebenslauf (PDF, Word oder auch ein gut lesbares Foto);',
       'Vor- und Nachname, Telefon und E-Mail für das Unternehmen;',
       'deine Arbeitsbewilligung in der Schweiz (zum Beispiel G oder B) oder deine Staatsangehörigkeit;',
       'ab wann du verfügbar bist und ob du Voll- oder Teilzeit suchst;',
@@ -696,6 +728,20 @@ const COPY = {
     reminderSubject: 'Erinnerung: Ich brauche deine Unterlagen für die Bewerbung auf {job}',
     reminderLead: 'eine kurze Erinnerung: Für deine Bewerbung auf {job} bei {company} fehlen mir noch dein Lebenslauf und einige Angaben. Antworte einfach auf diese E-Mail mit dem Lebenslauf im Anhang, um den Rest kümmere ich mich.',
     reminderOut: 'Falls du es dir anders überlegt hast, antworte mit «Rückerstattung» und du bekommst die {price} zurück.',
+    cvUnreadable: {
+      subject: "Dein Lebenslauf ist gespeichert, aber ich brauche eine andere Version",
+      hero: "Ich brauche eine andere Version deines Lebenslaufs",
+      preheader: "Die Datei ist angekommen, aber ich kann den Text nicht lesen.",
+      lead: "dein Lebenslauf für {job} bei {company} ist angekommen und gespeichert. Ich kann den Text aber nicht lesen und die Bewerbung deshalb noch nicht vorbereiten.",
+      how: "So geht es",
+      steps: [
+        "öffne den Lebenslauf in dem Programm, mit dem du ihn geschrieben hast, und speichere ihn als PDF;",
+        "ist die Datei geschützt, entferne zuerst das Passwort;",
+        "ist es ein Foto oder ein Scan, nimm ihn bei gutem Licht neu auf, mit der ganzen Seite im Bild.",
+      ],
+      cta: "Andere Version hochladen",
+      out: "Sobald ich sie habe, mache ich weiter: Du musst sonst nichts tun. Wenn du möchtest, antworte einfach auf diese E-Mail mit dem Lebenslauf im Anhang.",
+    },
     receivedSubject: 'Ich habe deinen Lebenslauf für {job} erhalten',
     receivedLead: 'ich habe deinen Lebenslauf und den Auftrag für die Bewerbung auf {job} bei {company} erhalten. Ich bereite die Bewerbung vor und melde mich, sobald sie versendet ist, innerhalb von 2 Arbeitstagen. Wenn du etwas ergänzen möchtest (Motivationsschreiben, Zeugnisse, Verfügbarkeit), antworte einfach auf diese E-Mail.',
     receivedLeadAuto: "ich habe deinen Lebenslauf und den Auftrag für die Bewerbung auf {job} bei {company} erhalten. Im Moment musst du nichts tun: Ich bereite die Bewerbung vor. In wenigen Stunden schicke ich dir eine zweite E-Mail mit dem Entwurf (Motivationsschreiben und die Texte, die wir in deinem Namen senden) zur Freigabe oder Korrektur. Erst ab dann hast du 12 Stunden Zeit; antwortest du nicht, wird die Bewerbung so versendet.",
@@ -738,7 +784,7 @@ const COPY = {
     jobLink: 'See the job ad',
     needTitle: 'To prepare and send the application on your behalf I need:',
     needs: [
-      'your CV (PDF, DOC or DOCX);',
+      'your CV (PDF, Word or even a readable photo);',
       'your full name, phone number and email to give the company;',
       'your Swiss work permit (for example G or B) or your nationality;',
       'when you can start and whether you want full-time or part-time work;',
@@ -785,6 +831,20 @@ const COPY = {
     reminderSubject: 'Reminder: I need your documents for the {job} application',
     reminderLead: "a quick reminder: to send your application for {job} at {company} I still need your CV and a few details. Just reply to this email with your CV attached and I'll take care of the rest.",
     reminderOut: "If you've changed your mind, reply «refund» and I'll give you back the {price}.",
+    cvUnreadable: {
+      subject: "Your CV is saved, but I need another version",
+      hero: "I need another version of your CV",
+      preheader: "The file arrived, but I cannot read its text.",
+      lead: "your CV for {job} at {company} has arrived and is saved. However, I cannot read its text, so I cannot prepare the application yet.",
+      how: "What to do",
+      steps: [
+        "open the CV in the program you wrote it with and save it as a PDF;",
+        "if the file is protected, remove the password first;",
+        "if it is a photo or a scan, take it again in good light with the whole page in the picture.",
+      ],
+      cta: "Upload another version",
+      out: "As soon as I receive it I carry on: there is nothing else to do. If you prefer, reply to this email with the CV attached.",
+    },
     receivedSubject: 'I received your CV for {job}',
     receivedLead: "I received your CV and your mandate for the application to {job} at {company}. I'm preparing the application and will write as soon as it's sent, within 2 working days. If you want to add anything (cover letter, certificates, availability), just reply to this email.",
     receivedLeadAuto: "I received your CV and your mandate for the application to {job} at {company}. For now you don't need to do anything: I'm preparing the application. Within a few hours I'll send you a second email with the draft (the cover letter and the texts we will send in your name) to approve or correct. Only from that moment do you have 12 hours to reply; if you don't, the application goes out as it is.",
@@ -829,7 +889,7 @@ const PAY_LATER_CUSTOMER_FR = {
   recoverySubject: 'Ta candidature pour {job} : reprenons ici',
   needTitle: "Pour préparer et envoyer la candidature à ta place, j'ai besoin de :",
   needs: [
-    'ton CV (PDF, DOC ou DOCX) ;',
+    'ton CV (PDF, Word ou même une photo lisible) ;',
     "tes nom et prénom, téléphone et e-mail à communiquer à l'entreprise ;",
     'ton permis de travail en Suisse (par exemple G ou B) ou ta nationalité ;',
     'ta date de disponibilité et si tu cherches un temps plein ou partiel ;',
@@ -861,6 +921,20 @@ const PAY_LATER_CUSTOMER_FR = {
   },
   reminderSubject: "Rappel : j'ai besoin de tes documents pour la candidature à {job}",
   reminderLead: "petit rappel : pour envoyer ta candidature à {job} chez {company}, il me manque encore ton CV et quelques informations. Il suffit de répondre à cet e-mail avec le CV en pièce jointe, je m'occupe du reste.",
+  cvUnreadable: {
+    subject: "Ton CV est enregistré, mais il me faut une autre version",
+    hero: "Il me faut une autre version de ton CV",
+    preheader: "Le fichier est arrivé, mais je n'arrive pas à en lire le texte.",
+    lead: "ton CV pour {job} chez {company} est arrivé et il est enregistré. Mais je n'arrive pas à en lire le texte et je ne peux donc pas encore préparer la candidature.",
+    how: "Comment faire",
+    steps: [
+      "ouvre le CV dans le programme avec lequel tu l'as écrit et enregistre-le en PDF ;",
+      "si le fichier est protégé, retire d'abord le mot de passe ;",
+      "si c'est une photo ou un scan, refais-le avec une bonne lumière et toute la page dans l'image.",
+    ],
+    cta: "Téléverser une autre version",
+    out: "Dès que je la reçois, je continue : tu n'as rien d'autre à faire. Si tu préfères, réponds à cet e-mail avec le CV en pièce jointe.",
+  },
   receivedSubject: "J'ai bien reçu ton CV pour {job}",
   receivedLead: "j'ai bien reçu ton CV et ton mandat pour la candidature à {job} chez {company}. Je prépare la candidature et je t’écris dès qu'elle est envoyée, dans les 2 jours ouvrables. Pour ajouter quelque chose (lettre, certificats, disponibilités), réponds simplement à cet e-mail.",
   receivedLeadAuto: "j'ai bien reçu ton CV et ton mandat pour la candidature à {job} chez {company}. Pour l'instant, tu n’as rien à faire : je prépare la candidature. Dans quelques heures, je t’envoie un second e-mail avec le brouillon (la lettre et les textes que nous enverrons en ton nom) à approuver ou à corriger. C'est seulement à partir de ce moment que tu as 12 heures pour répondre ; sans réponse, la candidature part telle quelle.",
@@ -1105,7 +1179,7 @@ export function buildCustomerEmail(kind, order, orderId, {
   // its steps (owner decision 2026-10-03), the candidate sends it from the phone.
   const whatsappUrl = kind === 'submitted' && order?.submissionChannel === 'whatsapp' ? safeHttpsUrl(order?.whatsappApplyUrl) : '';
   // Section of the «paga dopo» copy that gives the subject, hero and preheader of the three charge messages.
-  let section = null;
+  let section = kind === 'cv_unreadable' ? copy.cvUnreadable : null;
   let chargeShown = false;
   const payLaterBlock = () => {
     const block = payLaterSubmittedBlock(order, vars, pl, { chargeHeld });
@@ -1160,6 +1234,12 @@ export function buildCustomerEmail(kind, order, orderId, {
     const receivedLead = automation ? copy.receivedLeadAuto : copy.receivedLead;
     htmlParts.push(paragraph(fillHtml(receivedLead, vars)));
     textParts.push(fill(receivedLead, vars));
+  } else if (kind === 'cv_unreadable') {
+    // First that the file is there: a candidate who reads only «cannot be read» thinks the upload failed.
+    htmlParts.push(paragraph(fillHtml(section.lead, vars)), job.html, brandSectionLabel(section.how), brandChecklist(section.steps),
+      brandButton(pageUrl, section.cta), paragraph(esc(section.out)));
+    textParts.push(fill(section.lead, vars), job.text, `${section.how}:\n${section.steps.map((step, index) => `${index + 1}. ${step}`).join('\n')}`,
+      `${section.cta}: ${pageUrl}`, section.out);
   } else if (kind === 'withdrawn') {
     const withdrawnReason = clean(order?.withdrawalReason, 1000);
     const withdrawnLead = payLater ? pl.withdrawn.lead : copy.withdrawnLead;
@@ -1259,7 +1339,7 @@ export function buildCustomerEmail(kind, order, orderId, {
     throw new Error(`unknown_assisted_application_email:${kind}`);
   }
 
-  if (payLater && !['intro', 'recovery', 'reminder'].includes(kind) && !DUNNING_COPY_KEYS[kind]) {
+  if (payLater && !['intro', 'recovery', 'reminder', 'cv_unreadable'].includes(kind) && !DUNNING_COPY_KEYS[kind]) {
     htmlParts.push(brandButton(pageUrl, copy.uploadCta));
     textParts.push(`${copy.uploadCta}: ${pageUrl}`);
   }
@@ -2013,6 +2093,23 @@ export async function handleAssistedApplicationOrderWritten(
   // but they still need the same confirmation when their application is sent.
   if (!conciergeChild && after.unpaidWithdrawal?.status !== 'sent' && isPaid(after) && !isPaid(before)) {
     results.push(...await sendPaidOrderNotifications(db, orderId, { nowMs, automation: await automationEnabled(orderId) }));
+  }
+
+  // The automation stopped on a CV it cannot read: the file stays, the candidate is asked for another version
+  // (a concierge CV is read before its applications start: applicationConciergeEligibility.js).
+  if (!conciergeChild && after.automationNeedsCv === true && before?.automationNeedsCv !== true) {
+    const key = [NOTIFICATION_KEYS.customerCvUnreadable1, NOTIFICATION_KEYS.customerCvUnreadable2, NOTIFICATION_KEYS.customerCvUnreadable3]
+      .find((candidate) => !after.notifications?.[candidate]);
+    if (key) {
+      results.push(await sendOrderNotification({
+        db,
+        orderId,
+        key,
+        eligible: (order) => order.automationNeedsCv === true,
+        build: (order, { autologin } = {}) => buildCustomerEmail('cv_unreadable', order, orderId, { nowMs, autologin }),
+        nowMs,
+      }));
+    }
   }
 
   const fromStatus = before?.submissionStatus || null;

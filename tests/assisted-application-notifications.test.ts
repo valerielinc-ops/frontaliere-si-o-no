@@ -163,7 +163,7 @@ describe('assisted application concierge copy', () => {
     expect(email.locale).toBe('it');
     expect(email.subject).toBe('La tua candidatura per Infermiere/a cure acute: cosa mi serve per inviarla');
     expect(email.html).toContain('sono Valerie di Frontaliere Ticino');
-    expect(email.html).toContain('il tuo CV (PDF, DOC o DOCX)');
+    expect(email.html).toContain('il tuo CV (PDF, Word o anche una foto leggibile)');
     expect(email.html).toContain('rispondi a questa email');
     expect(email.html).toContain('https://frontaliereticino.ch/cerca-lavoro-ticino/?assisted_application_order_id=order-1');
     expect(email.text).toContain('https://jobs.example.ch/infermiere');
@@ -494,6 +494,33 @@ describe('follow-up emails', () => {
     checkCv.mockClear();
     await handleAssistedApplicationOrderWritten(store['order-1'], store['order-1'], 'order-1', { db, nowMs: NOW, checkCv });
     expect(checkCv).not.toHaveBeenCalled();
+  });
+
+  // Owner rule of 2027-01-01: the candidate reads first that the file is saved, then what helps.
+  it('asks once for each CV, three times at most, for another version of one nobody can read', async () => {
+    const before = paidOrder({ cvStorageKey: 'assisted-application-uploads/order-1/cv.heic', submissionStatus: 'in_progress', automationNeedsCv: false });
+    store['order-1'] = { ...before, automationNeedsCv: true };
+    const write = (previous: Doc) => handleAssistedApplicationOrderWritten(previous, store['order-1'], 'order-1', { db, nowMs: NOW, checkCv: vi.fn(async () => ({ verdict: 'ok' })) });
+    await write(before);
+    const [email] = payloads();
+    expect(email.to).toEqual(['candidate@example.com']);
+    expect(email.subject).toBe("Il tuo CV è salvato, ma mi serve un'altra versione");
+    expect(email.text.indexOf('è salvato')).toBeLessThan(email.text.indexOf('non riesco a leggerne il testo'));
+    expect(email.text).toContain("Carica un'altra versione");
+    // Any later write of the same wait says nothing more.
+    await write(store['order-1']);
+    expect(sendEmailCascade).toHaveBeenCalledTimes(1);
+    for (let given = 0; given < 4; given += 1) await write({ ...store['order-1'], automationNeedsCv: false });
+    expect(sendEmailCascade).toHaveBeenCalledTimes(3);
+  });
+
+  it('has the message in every language, never saying the file was lost', () => {
+    for (const [locale, saved] of [['it', 'salvato'], ['en', 'saved'], ['de', 'gespeichert'], ['fr', 'enregistré']]) {
+      const email = buildCustomerEmail('cv_unreadable', paidOrder({ locale }), 'order-1', { nowMs: NOW });
+      expect(email.subject, locale).toContain(saved);
+      expect(email.html, locale).toContain('Clinica Esempio');
+      expect(email.html + email.text, locale).not.toMatch(/\{(?:job|company)\}|undefined/);
+    }
   });
 
   it('tells the customer when Valerie marks the application as submitted', async () => {

@@ -9,6 +9,8 @@ export const POSTAL_PACKET_FILE_NAME = 'dossier-candidatura-cartacea.pdf';
 
 const MARGIN = 46;
 const MAX_PAGES = 240;
+// Kept for the cover, the letter to copy and the index: the files share the others, and one that does not fit is printed apart.
+const OWN_PAGES = 24;
 // pdf-lib's PageSizes.A4, spelled out so the library is loaded only when a packet is built.
 const A4 = [595.28, 841.89];
 
@@ -24,7 +26,13 @@ async function loadPdfLib() {
 }
 const PHOTO_WIDTH = 35 * 72 / 25.4;
 const PHOTO_HEIGHT = 45 * 72 / 25.4;
+// What the packet holds as it is, and the images turned into a page of it. Every other file the candidate gave
+// (a Word file, a HEIC photo, an unknown format) stays on the order and is listed as «print it apart»: it never
+// holds the packet back and never goes missing without a word.
 const SUPPORTED_TYPES = new Set(['pdf', 'jpg', 'png']);
+const CONVERTIBLE_TYPES = new Set(['webp', 'gif', 'tiff', 'avif']);
+/** Whether a file of this type becomes pages of the packet. */
+export const joinsPostalPacket = (type) => SUPPORTED_TYPES.has(type) || CONVERTIBLE_TYPES.has(type);
 
 export class PostalPacketError extends Error {
   constructor(code, status = 409, details = {}) {
@@ -57,6 +65,7 @@ const COPY = {
     resident: 'domiciliato/a nel Comune', employee: 'dipendente comunale',
     includedFile: 'allegato digitale', passportPhoto: 'Fotografia formato passaporto - stampa nel riquadro; verifica dimensioni e qualità prima di spedirla.',
     manualNote: 'Controlla nel bando se serve aggiungere anche un originale cartaceo. Le scansioni non sostituiscono gli originali quando sono richiesti.',
+    separate: 'da stampare a parte e aggiungere alla busta', separateFile: 'NON incluso: questo file non si può unire al PDF. Apri l’originale, stampalo e aggiungilo alla busta',
     noFiles: 'Nessun documento digitale da allegare a questo dossier.',
   },
   en: {
@@ -73,6 +82,7 @@ const COPY = {
     resident: 'domiciled in the municipality', employee: 'municipal employee',
     includedFile: 'digital attachment', passportPhoto: 'Passport-size photograph - print in the frame; check its dimensions and quality before mailing.',
     manualNote: 'Check the posting to see whether any paper original must also be added. A scan does not replace an original when one is required.',
+    separate: 'print it separately and add it to the envelope', separateFile: 'NOT included: this file cannot be merged into the PDF. Open your original, print it and add it to the envelope',
     noFiles: 'There are no digital documents to attach to this packet.',
   },
   de: {
@@ -89,6 +99,7 @@ const COPY = {
     resident: 'in der Gemeinde wohnhaft', employee: 'Gemeindeangestellte/r',
     includedFile: 'digitale Beilage', passportPhoto: 'Passfoto - im Rahmen ausdrucken; Grösse und Qualität vor dem Versand prüfen.',
     manualNote: 'Prüfe in der Ausschreibung, ob Papieroriginale zusätzlich beigelegt werden müssen. Ein Scan ersetzt kein verlangtes Original.',
+    separate: 'separat ausdrucken und in den Umschlag legen', separateFile: 'NICHT enthalten: Diese Datei lässt sich nicht in das PDF einfügen. Öffne das Original, drucke es aus und lege es in den Umschlag',
     noFiles: 'Diesem Paket sind keine digitalen Unterlagen beigefügt.',
   },
   fr: {
@@ -105,12 +116,12 @@ const COPY = {
     resident: 'domicilié dans la commune', employee: 'employé communal',
     includedFile: 'pièce jointe numérique', passportPhoto: 'Photo format passeport - imprimez-la dans le cadre ; vérifiez ses dimensions et sa qualité avant l’envoi.',
     manualNote: 'Vérifiez dans l’annonce si un original papier doit aussi être ajouté. Un scan ne remplace pas un original exigé.',
+    separate: 'à imprimer séparément et à ajouter à l’enveloppe', separateFile: 'NON inclus : ce fichier ne peut pas être fusionné dans le PDF. Ouvrez l’original, imprimez-le et ajoutez-le à l’enveloppe',
     noFiles: 'Aucun document numérique à joindre à ce dossier.',
   },
 };
 
 const copyFor = (locale) => COPY[String(locale || '').slice(0, 2).toLowerCase()] || COPY.it;
-const extensionOf = (file) => String(file?.detectedType || file?.extension || '').toLowerCase();
 const cleanName = (value) => safeText(value).replace(/[\\/:*?"<>|]/g, '_').slice(0, 160) || 'documento';
 
 export function postalPacketChecklistStatus(locale, status) {
@@ -165,28 +176,31 @@ export function postalPacketSources({ order, orderId, flow, draft }) {
     .filter((document) => filesForDocument(document).length === 0)
     .map((document) => document.label);
   if (cvRequirement?.required && !exemptionOf(cvRequirement, flow) && !cv?.key) missingDocuments.unshift(cvRequirement.label);
+  // What cannot be a page of the packet, for its format or because the packet is full, is printed apart.
+  let room = POSTAL_PACKET_MAX_SOURCE_BYTES;
+  const setApart = (type, size) => {
+    if (!joinsPostalPacket(String(type || '').toLowerCase()) || size > room) return true;
+    room -= size;
+    return false;
+  };
+  if (cv) cv.separate = setApart(cv.type, Number(cv.size) || 0);
+  for (const file of documents) file.separate = setApart(file.detectedType, Number(file.size) || 0);
   return { cv, documents, includeHandwrittenLetter, localDocuments, missingDocuments };
 }
 
 /** Preflight format and actual stored source sizes before approving a postal packet. */
 export function postalPacketReadiness({ order, orderId, flow, draft }) {
   const { cv, documents, localDocuments, missingDocuments } = postalPacketSources({ order, orderId, flow, draft });
-  const unsupportedFiles = [];
-  if (cv && (!cv.key || !isAssistedApplicationCvKey(orderId, cv.key))) {
-    unsupportedFiles.push('CV');
-  } else if (cv && !SUPPORTED_TYPES.has(String(cv.type || '').toLowerCase())) {
-    unsupportedFiles.push('CV');
-  }
-  for (const file of documents) {
-    if (!SUPPORTED_TYPES.has(extensionOf(file))) unsupportedFiles.push(cleanName(file.name));
-  }
-  const sourceSizes = [...(cv ? [cv.size] : []), ...documents.map((file) => Number(file.size) || 0)];
+  const unsupportedFiles = cv && (!cv.key || !isAssistedApplicationCvKey(orderId, cv.key)) ? ['CV'] : [];
+  const separateFiles = [...(cv?.key && cv.separate ? [cleanName(cv.name)] : []), ...documents.filter((file) => file.separate).map((file) => cleanName(file.name))];
+  const sourceSizes = [...(cv && !cv.separate ? [cv.size] : []), ...documents.filter((file) => !file.separate).map((file) => Number(file.size) || 0)];
   const missingSizes = sourceSizes.some((size) => !Number.isSafeInteger(size) || size <= 0);
   const sourceBytes = sourceSizes.reduce((sum, size) => sum + (Number.isSafeInteger(size) && size > 0 ? size : 0), 0);
   const tooLarge = sourceBytes > POSTAL_PACKET_MAX_SOURCE_BYTES;
   return {
     ready: unsupportedFiles.length === 0 && missingDocuments.length === 0 && !missingSizes && !tooLarge,
-    unsupportedFiles: [...new Set(unsupportedFiles)].slice(0, 12),
+    unsupportedFiles,
+    separateFiles: [...new Set(separateFiles)].slice(0, 12),
     missingDocuments: [...new Set(missingDocuments)].slice(0, 16),
     localDocuments,
     missingSizes,
@@ -298,56 +312,66 @@ function hasDigitalSignature(buffer) {
   return /\/SigFlags\b/.test(text) || (/\/ByteRange\s*\[/.test(text) && /\/Contents\s*</.test(text));
 }
 
-async function appendFile(pdf, file, regularFontBytes) {
-  const type = String(file.type || '').toLowerCase();
-  if (type === 'pdf') {
-    let source;
-    try {
-      source = await pdfLib.PDFDocument.load(file.buffer, { updateMetadata: false });
-    } catch {
-      throw new PostalPacketError('postal_packet_pdf_unreadable', 422, { fileName: cleanName(file.name) });
+/**
+ * The file opened before the index is written, so the index says the truth about it. `room.pages` is what is left
+ * in the packet for the files.
+ * @returns {Promise<{source:object}|{image:object}|null>} null: it cannot become pages (encrypted, damaged, an
+ *   XFA form, another format, too long), and the candidate prints it apart
+ */
+async function openFile(pdf, file, room) {
+  if (room.pages < 1) return null;
+  try {
+    if (file.type === 'pdf') {
+      const source = await pdfLib.PDFDocument.load(file.buffer, { updateMetadata: false });
+      const pages = source.getPageCount();
+      if (source.getForm().hasXFA() || pages > room.pages) return null;
+      room.pages -= pages;
+      return { source };
     }
-    const form = source.getForm();
-    if (form.hasXFA()) throw new PostalPacketError('postal_packet_pdf_unreadable', 422, { fileName: cleanName(file.name) });
-    if (form.getFields().length) {
-      source.registerFontkit(pdfLib.fontkit);
-      const appearanceFont = await source.embedFont(regularFontBytes, { subset: true });
-      form.updateFieldAppearances(appearanceFont);
-      // A signed source may have a signature widget without an appearance
-      // stream, which pdf-lib cannot flatten. Keep updated field appearances
-      // in the copied pages and leave the untouched original available.
-      if (!hasDigitalSignature(file.buffer)) {
-        form.flatten({ updateFieldAppearances: false });
-      }
+    const image = file.type === 'jpg' ? await pdf.embedJpg(file.buffer) : file.type === 'png' ? await pdf.embedPng(file.buffer) : null;
+    if (image) {
+      room.pages -= 1;
+      return { image };
     }
-    if (pdf.getPageCount() + source.getPageCount() > MAX_PAGES) throw new PostalPacketError('postal_packet_too_many_pages', 413);
-    const pages = await pdf.copyPages(source, source.getPageIndices());
-    pages.forEach((page) => pdf.addPage(page));
-    return;
+  } catch {
+    // Printed apart.
   }
-  if (type === 'jpg' || type === 'png') {
-    let image;
-    try {
-      image = type === 'jpg' ? await pdf.embedJpg(file.buffer) : await pdf.embedPng(file.buffer);
-    } catch {
-      throw new PostalPacketError('postal_packet_image_unreadable', 422, { fileName: cleanName(file.name) });
-    }
+  return null;
+}
+
+async function appendFile(pdf, file, { source, image }, regularFontBytes) {
+  if (image) {
     addImagePage(pdf, image, { photo: file.purpose === 'passport_photo' });
     return;
   }
-  throw new PostalPacketError('postal_packet_unsupported_file', 422, { fileName: cleanName(file.name) });
+  const form = source.getForm();
+  if (form.getFields().length) {
+    source.registerFontkit(pdfLib.fontkit);
+    const appearanceFont = await source.embedFont(regularFontBytes, { subset: true });
+    form.updateFieldAppearances(appearanceFont);
+    // A signed source may have a signature widget without an appearance
+    // stream, which pdf-lib cannot flatten. Keep updated field appearances
+    // in the copied pages and leave the untouched original available.
+    if (!hasDigitalSignature(file.buffer)) {
+      form.flatten({ updateFieldAppearances: false });
+    }
+  }
+  if (pdf.getPageCount() + source.getPageCount() > MAX_PAGES) throw new PostalPacketError('postal_packet_too_many_pages', 413);
+  const pages = await pdf.copyPages(source, source.getPageIndices());
+  pages.forEach((page) => pdf.addPage(page));
 }
 
-/** Build a short cover/checklist, handwriting draft, selected CV and uploaded scans as one PDF. */
+/**
+ * Build a short cover/checklist, handwriting draft, selected CV and uploaded scans as one PDF. A file marked
+ * `separate`, and one that does not open, is listed as «print it apart» on the checklist and on the index.
+ */
 export async function buildPostalApplicationPacket({ locale, jobTitle, companyName, postalSubmission, coverLetterText, includeHandwrittenLetter = true, checklist, files }) {
   if (!postalSubmission?.recipient || !postalSubmission?.address || !postalSubmission?.deadline || !postalSubmission?.envelopeMarking || !postalSubmission?.instructions) {
     throw new PostalPacketError('postal_submission_incomplete', 409);
   }
-  const unsupported = (files || []).filter((file) => !SUPPORTED_TYPES.has(String(file.type || '').toLowerCase()));
-  if (unsupported.length) throw new PostalPacketError('postal_packet_unsupported_file', 422, { files: unsupported.slice(0, 12).map((file) => cleanName(file.name)) });
   const totalBytes = (files || []).reduce((sum, file) => sum + (Buffer.isBuffer(file.buffer) ? file.buffer.length : 0), 0);
   if (totalBytes > POSTAL_PACKET_MAX_SOURCE_BYTES) throw new PostalPacketError('postal_packet_too_large', 413);
-  const signedPdfFiles = new Set((files || []).filter((file) => file.type === 'pdf' && hasDigitalSignature(file.buffer)));
+  const signedPdfFiles = new Set((files || []).filter((file) => file.type === 'pdf' && !file.separate && hasDigitalSignature(file.buffer)));
   await loadPdfLib();
   const pdf = await pdfLib.PDFDocument.create();
   pdf.registerFontkit(pdfLib.fontkit);
@@ -372,9 +396,16 @@ export async function buildPostalApplicationPacket({ locale, jobTitle, companyNa
   writer.field(copy.instructions, postalSubmission.instructions);
   if (postalSubmission.officialFormUrl) writer.field(copy.form, postalSubmission.officialFormUrl);
   writer.section(copy.checklist);
+  const opened = new Map();
+  const room = { pages: MAX_PAGES - OWN_PAGES };
+  for (const file of files || []) opened.set(file, file.separate ? null : await openFile(pdf, file, room));
   const signedDocumentIds = new Set([...signedPdfFiles].map((file) => file.documentId).filter(Boolean));
+  const separateDocumentIds = new Set((files || []).filter((file) => !opened.get(file)).map((file) => file.documentId).filter(Boolean));
   for (const item of checklist || []) {
-    const status = signedDocumentIds.has(item.documentId) ? `${item.status}; ${copy.signedPrintableShort}` : item.status;
+    const status = [
+      separateDocumentIds.has(item.documentId) ? copy.separate : item.status,
+      ...(signedDocumentIds.has(item.documentId) ? [copy.signedPrintableShort] : []),
+    ].join('; ');
     writer.line(`${item.label}: ${status}`, { size: 10, bold: true, gapAfter: 1 });
     if (item.instructions) writer.line(item.instructions, { size: 9.5, indent: 8, gapAfter: 4 });
   }
@@ -389,14 +420,12 @@ export async function buildPostalApplicationPacket({ locale, jobTitle, companyNa
 
   writer.newPage(copy.files);
   for (const file of files || []) {
-    const status = signedPdfFiles.has(file) ? copy.signedOriginalNote : copy.includedStatus;
+    const status = !opened.get(file) ? copy.separateFile : signedPdfFiles.has(file) ? copy.signedOriginalNote : copy.includedStatus;
     writer.line(`${file.label || copy.includedFile}: ${cleanName(file.name)} - ${status}`, { size: 10, gapAfter: 2 });
   }
   if (!files?.length) writer.line(copy.noFiles, { size: 10 });
 
-  for (const file of files || []) await appendFile(pdf, file, regularBytes);
+  for (const file of files || []) if (opened.get(file)) await appendFile(pdf, file, opened.get(file), regularBytes);
   const bytes = await pdf.save({ useObjectStreams: true });
   return Buffer.from(bytes);
 }
-
-export { SUPPORTED_TYPES as POSTAL_PACKET_SUPPORTED_TYPES };

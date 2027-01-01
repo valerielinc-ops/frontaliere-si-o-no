@@ -188,6 +188,7 @@ import {
 } from './src/assistedApplicationInbound.js';
 import { ensureOrderAlias } from './src/assistedApplicationAlias.js';
 import { codexStructured } from './src/lib/codexStructured.js';
+import { candidateSkillsProblem, distinctSkills } from './src/lib/candidateSkills.js';
 import { checkAnswersWithAi } from './src/assistedApplicationAnswerCheck.js';
 import {
   ASSISTED_APPLICATION_ANSWER_AI_RC_KEY,
@@ -650,10 +651,11 @@ export const manageRedazioneAdmin = onRequest(
 // performs every status/refund mutation server-side; `firestore.rules` keeps
 // the candidate-facing collection non-listable.
 export const manageAssistedApplicationAdmin = onRequest(
-  // 512MiB and 60 s, as assistedApplicationReview: the owner's edit of the letter
+  // 1GiB and 300 s, as assistedApplicationReview: the owner's edit of the letter
   // compiles it with Typst here, and a process killed for memory cannot fall
-  // back to the standard-font writer as a failed compile does.
-  { region: 'europe-west6', memory: '512MiB', timeoutSeconds: 60, cors: true },
+  // back to the standard-font writer as a failed compile does. A CV of 20 MB
+  // arrives in base64 in the request.
+  { region: 'europe-west6', memory: '1GiB', timeoutSeconds: 300, cors: true },
   async (req, res) => {
     try {
       const { status, body } = await handleAssistedApplicationAdmin(req);
@@ -3284,7 +3286,8 @@ export const purgePublisherApplications = onSchedule(
 // from valerie@ (and Valerie an internal notice). Transition-based, so the
 // handler's own `notifications.*` bookkeeping never re-triggers a send.
 export const notifyAssistedApplicationOrder = onDocumentWritten(
-  { region: 'europe-west6', memory: '256MiB', document: 'assisted_applications/{orderId}' },
+  // 512MiB: a Word CV of up to 20 MB is read whole to tell its real type, on top of the 190 MB of the bundle.
+  { region: 'europe-west6', memory: '512MiB', document: 'assisted_applications/{orderId}' },
   async (event) => {
     const after = event.data?.after;
     if (!after?.exists) return;
@@ -3517,6 +3520,7 @@ export const startAssistedApplicationAutomation = onDocumentWritten(
 // in the existing private storage namespace; only a safe profile projection
 // is shared between the two flows.
 export const enrichAssistedApplicationProfile = onDocumentWritten(
+  // 512MiB holds the text of a CV of 20 MB: measured with the whole bundle, about 250 MB at the peak.
   { region: 'europe-west6', memory: '512MiB', timeoutSeconds: 120, document: 'assisted_applications/{orderId}' },
   async (event) => {
     const after = event.data?.after;
@@ -3599,7 +3603,7 @@ export const processCandidateCvProfileUpload = onCall(
       if (code === 'candidate_cv_managed_by_another_service') {
         throw new HttpsError('failed-precondition', code);
       }
-      if (['invalid_candidate_cv_upload', 'candidate_cv_file_too_large', 'candidate_cv_unsupported_type', 'candidate_cv_file_type_mismatch'].includes(code)) {
+      if (['invalid_candidate_cv_upload', 'candidate_cv_file_too_large', 'candidate_cv_file_empty', 'candidate_cv_file_is_program'].includes(code)) {
         throw new HttpsError('invalid-argument', code);
       }
       console.error('[processCandidateCvProfileUpload]', error instanceof Error ? error.name : 'unknown_error');
@@ -3676,17 +3680,10 @@ export const saveCandidateJobProfileSkills = onCall(
     const userId = request.auth?.uid;
     if (!userId) throw new HttpsError('unauthenticated', 'Sign in is required.');
     const input = request.data?.skills;
-    if (!Array.isArray(input) || input.length > 40) throw new HttpsError('invalid-argument', 'invalid_candidate_skills');
-    const skills = [];
-    const seen = new Set();
-    for (const value of input) {
-      if (typeof value !== 'string') throw new HttpsError('invalid-argument', 'invalid_candidate_skill');
-      const skill = value.replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 100);
-      const key = skill.toLocaleLowerCase();
-      if (!skill || seen.has(key)) continue;
-      seen.add(key);
-      skills.push(skill);
-    }
+    if (!Array.isArray(input) || !input.every((value) => typeof value === 'string')) throw new HttpsError('invalid-argument', 'invalid_candidate_skills');
+    const skills = distinctSkills(input);
+    // Refused whole, never cut: the page keeps the text and says why (functions/src/lib/candidateSkills.js).
+    if (candidateSkillsProblem(skills)) throw new HttpsError('invalid-argument', 'invalid_candidate_skills');
     await getAdminDb().collection('candidate_job_profiles').doc(userId).set({
       userId,
       skills,
@@ -3697,7 +3694,8 @@ export const saveCandidateJobProfileSkills = onCall(
 );
 
 export const importAssistedApplicationCv = onCall(
-  { region: 'europe-west6', memory: '256MiB', timeoutSeconds: 60 },
+  // 512MiB: a CV of up to 20 MB (lib/uploadedFileType.js) is read whole, on top of the 190 MB of the bundle.
+  { region: 'europe-west6', memory: '512MiB', timeoutSeconds: 60 },
   async (request) => {
     const userId = request.auth?.uid;
     if (!userId) throw new HttpsError('unauthenticated', 'Sign in is required.');
@@ -3746,7 +3744,8 @@ export const editCandidateProfileAnswer = onCall(
 );
 
 export const saveCandidateCvFile = onCall(
-  { region: 'europe-west6', memory: '256MiB', timeoutSeconds: 60 },
+  // 512MiB: as importAssistedApplicationCv.
+  { region: 'europe-west6', memory: '512MiB', timeoutSeconds: 60 },
   async request => {
     if (!request.auth?.uid) throw new HttpsError('unauthenticated', 'Sign in is required.');
     return saveCandidateProfileFile({
@@ -3757,7 +3756,8 @@ export const saveCandidateCvFile = onCall(
 );
 
 export const downloadCandidateImportedCv = onCall(
-  { region: 'europe-west6', memory: '256MiB', timeoutSeconds: 60 },
+  // 512MiB and 120 s: a CV of 20 MB leaves as 27 MB of base64 (about 320 MB at the peak), to a phone that may be slow.
+  { region: 'europe-west6', memory: '512MiB', timeoutSeconds: 120 },
   async (request) => {
     const userId = request.auth?.uid;
     if (!userId) throw new HttpsError('unauthenticated', 'Sign in is required.');
@@ -4025,11 +4025,12 @@ export const sweepAssistedApplicationAutomation = onSchedule(
   },
 );
 
-// Fase 2: the customer's reply to valerie@ — the CV it carries and the facts it
+// Fase 2: the customer's reply to valerie@ — the files it carries and the facts it
 // states — handed over raw by the Cloudflare Email Worker (x-stop-secret gate,
-// as outreachStopReply).
+// as outreachStopReply). 1GiB and 300 s: a message of up to 25 MB is read whole,
+// its photos may become a PDF, and the last document given may restart the flow.
 export const assistedApplicationEmailCv = onRequest(
-  { region: 'europe-west6', memory: '512MiB', timeoutSeconds: 60, cors: false },
+  { region: 'europe-west6', memory: '1GiB', timeoutSeconds: 300, cors: false },
   async (req, res) => {
     try {
       const { newsletterSecret } = await getNewsletterSecrets();
@@ -4038,9 +4039,10 @@ export const assistedApplicationEmailCv = onRequest(
         bucket: getAssistedApplicationStorage().bucket(ASSISTED_APPLICATION_STORAGE_BUCKET),
         secret: newsletterSecret,
         isEnabled: (orderId) => isAutomationEnabledFor(orderId),
+        runEffect: (context) => runAutomationEffect(context),
       });
-      // Outcome codes only, never the sender or the order: the dropped replies are visible too.
-      console.log('[assistedApplicationEmailCv]', JSON.stringify({ matched: Boolean(body.matched), reason: body.reason || null, cv: body.cv || null, reply: body.reply || null }));
+      // Outcome codes and counts only, never the sender, the order or a file's name: the dropped replies are visible too.
+      console.log('[assistedApplicationEmailCv]', JSON.stringify({ matched: Boolean(body.matched), reason: body.reason || null, cv: body.cv || null, reply: body.reply || null, files: body.files || null }));
       res.status(status).json(body);
     } catch (error) {
       console.error('[assistedApplicationEmailCv]', error instanceof Error ? error.message : String(error));
@@ -4159,8 +4161,9 @@ export const sweepAssistedApplicationInboundForwards = onSchedule(
 
 // Candidate review page API (signed link from the review e-mails, no login).
 export const assistedApplicationReview = onRequest(
-  // 512MiB: an edit by the candidate rebuilds the letter PDF.
-  { region: 'europe-west6', memory: '512MiB', timeoutSeconds: 60, cors: true },
+  // 1GiB and 300 s: a file of 20 MB is 27 MB of base64 in the request (lib/uploadedFileType.js), a phone sends it
+  // slowly, a photo is decoded to be reduced, and the paper packet holds up to 48 MB of files.
+  { region: 'europe-west6', memory: '1GiB', timeoutSeconds: 300, cors: true },
   async (req, res) => {
     try {
       // JSON, or an editable Word copy as a download (file=letter.docx|cv.docx).

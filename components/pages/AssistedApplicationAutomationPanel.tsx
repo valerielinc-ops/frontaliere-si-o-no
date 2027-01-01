@@ -5,14 +5,19 @@ import {
   uploadAssistedApplicationCv,
   type AssistedApplicationAdminOrder,
   type AutomationAdminAction,
+  type AutomationKeptAnswerView,
   type AutomationPortalContractView,
   type AutomationRequestedDocumentView,
   type PostalSubmissionView,
 } from '@/services/assistedApplicationAdminService';
 import { LEGACY_RENDERER_NOTE } from '@/services/assistedApplicationPdfRendererStatus';
 import { sentSummaryIt } from '@/services/assistedApplicationSentRecord';
+import { prepareUpload } from '@/services/uploadedFile';
 import { normalizeExternalJobDetailUrl } from '@/services/jobApplicationDestination';
 import { useAdminConfirm } from '@/components/admin/ui/AdminConfirmDialog';
+import { AssistedApplicationReceivedFilesPanel } from '@/components/pages/AssistedApplicationReceivedFilesPanel';
+import TextLimitHint from '@/components/shared/TextLimitHint';
+import { answerMaxLength } from '../../functions/src/lib/answerRules.js';
 import { isCaptchaPortalHold, portalRetryDueAt } from '../../functions/src/assistedApplicationPortalRetryPolicy.js';
 import { isAssistedApplicationOrderActive } from '../../functions/src/assistedApplicationConstants.js';
 import { sendWaitLabel } from '../../functions/src/assistedApplicationSendWait.js';
@@ -43,6 +48,14 @@ const OTHER_OWNER_FLAGS: Record<string, string> = {
   channel_unknown: 'Canale di candidatura sconosciuto: il candidato completerà sul portale, procedi',
 };
 
+// Why a text of the candidate is not among the answers (functions/src/assistedApplicationKeptAnswers.js).
+const KEPT_ANSWER_REASONS: Record<AutomationKeptAnswerView['reason'], string> = {
+  invalid: 'rifiutata dal controllo',
+  waiting: 'valida, ma nello stesso salvataggio un’altra risposta è stata rifiutata',
+  unmatched: 'la domanda non c’è più',
+  '': 'non salvata',
+};
+
 const FOLLOWUP_STATES: Record<string, string> = {
   scheduled: 'programmato',
   awaiting_candidate: 'in attesa del candidato (12 ore)',
@@ -71,6 +84,8 @@ const HELD_LABELS: Record<string, string> = {
   legitimacy: 'annuncio sospetto (Block G)',
   max_rounds: '3 rifiuti del candidato',
   draft_failed: 'bozza non generata',
+  document_not_accepted: 'il portale non accetta un documento: convertilo o completala tu',
+  attachments_too_large: 'allegati troppo pesanti per l’email del datore: riducili o completala tu',
   // Owner decision 2026-11-11: the automatic refund holds only for an order under the Terms before that day.
   posting_closed: 'annuncio chiuso (rimborso automatico solo con i Termini precedenti)',
   portal_needs_candidate: 'il portale richiede il candidato',
@@ -200,19 +215,26 @@ export default function AssistedApplicationAutomationPanel({
   const [emailSubject, setEmailSubject] = useState(draft?.applicationEmail?.subject || '');
   const [emailBody, setEmailBody] = useState(draft?.applicationEmail?.body || '');
   const [answers, setAnswers] = useState<Record<string, string>>(flow?.answers || {});
+  // The answers typed here and not saved yet: reading the queue again (every action does, a refused one too) leaves them.
+  const typedAnswers = useRef<Record<string, string>>({});
+  const typeAnswer = (id: string, value: string) => {
+    typedAnswers.current = { ...typedAnswers.current, [id]: value };
+    setAnswers((current) => ({ ...current, [id]: value }));
+  };
   const [ackFlags, setAckFlags] = useState<Record<string, boolean>>({});
   const [requestedDocuments, setRequestedDocuments] = useState<AutomationRequestedDocumentView[]>(requestedDocumentsSource);
   const [postalSubmission, setPostalSubmission] = useState<PostalSubmissionView>(flow?.postalSubmission || EMPTY_POSTAL_SUBMISSION);
   const [requestedDocumentsDirty, setRequestedDocumentsDirty] = useState(false);
   const [postalSubmissionDirty, setPostalSubmissionDirty] = useState(false);
 
+  // One by one, when the stored text changes: reading the same draft again must not take away what is being written.
+  useEffect(() => { setLetter(draft?.coverLetter?.text || ''); }, [draft?.coverLetter?.text]);
+  useEffect(() => { setEmailTo(draft?.applicationEmail?.to || ''); }, [draft?.applicationEmail?.to]);
+  useEffect(() => { setEmailSubject(draft?.applicationEmail?.subject || ''); }, [draft?.applicationEmail?.subject]);
+  useEffect(() => { setEmailBody(draft?.applicationEmail?.body || ''); }, [draft?.applicationEmail?.body]);
   useEffect(() => {
-    setLetter(draft?.coverLetter?.text || '');
-    setEmailTo(draft?.applicationEmail?.to || '');
-    setEmailSubject(draft?.applicationEmail?.subject || '');
-    setEmailBody(draft?.applicationEmail?.body || '');
-    setAnswers(flow?.answers || {});
-  }, [draft?.coverLetter?.text, draft?.applicationEmail?.to, draft?.applicationEmail?.subject, draft?.applicationEmail?.body, draft?.questionSnapshots, flow?.answers]);
+    setAnswers({ ...(flow?.answers || {}), ...typedAnswers.current });
+  }, [draft?.questionSnapshots, flow?.answers]);
 
   useEffect(() => {
     if (!requestedDocumentsDirty) setRequestedDocuments(requestedDocumentsSource);
@@ -239,6 +261,19 @@ export default function AssistedApplicationAutomationPanel({
     } finally {
       setBusy(null);
     }
+  };
+
+  const saveAnswers = async () => {
+    const sent = typedAnswers.current;
+    // Cleared before the queue is read again: from there on the stored answers are what counts.
+    typedAnswers.current = {};
+    // Only the questions shown here: the stored answers hold others too (a salutation from the profile), and the server
+    // refuses the whole save for one it does not ask.
+    const shown = Object.fromEntries((draft?.questions || []).filter((question) => answers[question.id] !== undefined).map((question) => [question.id, answers[question.id]]));
+    const saved = await act('automationSetAnswers', { answers: shown, answerQuestionSnapshots: draft?.questionSnapshots || {} }, 'Risposte salvate.');
+    if (saved) return;
+    typedAnswers.current = { ...sent, ...typedAnswers.current };
+    setAnswers((current) => ({ ...current, ...typedAnswers.current }));
   };
 
   const updateRequestedDocument = (id: string, update: Partial<AutomationRequestedDocumentView>) => {
@@ -556,7 +591,8 @@ export default function AssistedApplicationAutomationPanel({
     if (!file || busy) return;
     setBusy('uploadCv');
     try {
-      await uploadAssistedApplicationCv(user, order.orderId, file);
+      // A photo taken with an iPhone or a very large one becomes a JPG here; everything else goes as it is.
+      await uploadAssistedApplicationCv(user, order.orderId, (await prepareUpload(file)).file);
       await onChanged({ ok: true, text: 'CV caricato: il controllo del file avvia l’automazione (se attiva).' });
     } catch (error) {
       await onChanged({ ok: false, text: error instanceof Error ? error.message : 'Caricamento non riuscito.' });
@@ -587,10 +623,10 @@ export default function AssistedApplicationAutomationPanel({
       </summary>
       <div className="mt-4 space-y-4">
       {canUpload && (
-        <label className={`${secondary} cursor-pointer`}>
+        <label className={`${secondary} min-h-[44px] cursor-pointer`} title="Qualunque formato, fino a 20 MB">
           {busy === 'uploadCv' ? <Loader2 size={14} className="animate-spin" aria-hidden="true" /> : <UploadCloud size={14} aria-hidden="true" />}
           {order.hasCv ? 'Sostituisci CV (ricevuto via email)' : 'Carica CV ricevuto via email'}
-          <input type="file" accept=".pdf,.doc,.docx" className="sr-only" disabled={Boolean(busy)} onChange={(event) => { void upload(event.target.files?.[0]); }} />
+          <input type="file" className="sr-only" disabled={Boolean(busy)} onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ''; void upload(file); }} />
         </label>
       )}
 
@@ -672,6 +708,17 @@ export default function AssistedApplicationAutomationPanel({
                   )}
                 </p>
               )}
+              {(draft.sent.notSent?.length ?? 0) > 0 && (
+                <p className="mt-1 text-warning">
+                  <strong>Non caricati, il portale non aveva un campo adatto:</strong>{' '}
+                  {draft.sent.notSent?.map((file, index) => (
+                    <span key={`left-${index}`}>
+                      {index > 0 ? ' · ' : ''}
+                      {file.url ? <a className="text-link hover:underline" href={file.url} target="_blank" rel="noreferrer">{file.name}</a> : file.name}
+                    </span>
+                  ))}
+                </p>
+              )}
             </div>
           )}
           {automation?.followup && (
@@ -689,6 +736,8 @@ export default function AssistedApplicationAutomationPanel({
           )}
         </div>
       )}
+
+      {automation?.receivedFiles && <AssistedApplicationReceivedFilesPanel received={automation.receivedFiles} />}
 
       {(automation?.accounts || []).length > 0 && (
         <div className="rounded-stripe border border-edge bg-surface p-3 text-xs text-body">
@@ -714,8 +763,27 @@ export default function AssistedApplicationAutomationPanel({
       {flow && flow.feedback.length > 0 && (
         <div className="rounded-stripe border border-warning-border bg-warning-subtle/50 p-3 text-xs text-body">
           <strong>Feedback del candidato:</strong>
-          <ul className="mt-1 list-disc pl-4">{flow.feedback.map((item) => <li key={`${item.round}-${item.at}`}>giro {item.round}: {item.text}</li>)}</ul>
+          <ul className="mt-1 list-disc pl-4">{flow.feedback.map((item) => <li key={`${item.round}-${item.at}`} className="whitespace-pre-wrap break-words">giro {item.round}: {item.text}</li>)}</ul>
         </div>
+      )}
+
+      {flow && (flow.keptAnswers || []).length > 0 && (
+        <section aria-label="Testi del candidato non salvati come risposta" className="rounded-stripe border border-warning-border bg-warning-subtle/50 p-3 text-xs text-body">
+          <strong>Testi del candidato non salvati come risposta:</strong>
+          <p className="mt-1 text-subtle">Li ha scritti sulla sua pagina e non partono con la candidatura. Restano qui per intero.</p>
+          <ul className="mt-2 space-y-2">
+            {(flow.keptAnswers || []).map((kept) => (
+              <li key={`${kept.round}-${kept.id}`} className="rounded border border-edge bg-surface p-2">
+                <p className="font-semibold">{kept.question || 'Domanda non più disponibile'}</p>
+                <p className="mt-1 whitespace-pre-wrap break-words text-sm">{kept.text}</p>
+                <p className="mt-1 text-muted">giro {kept.round} · {KEPT_ANSWER_REASONS[kept.reason] || KEPT_ANSWER_REASONS['']}{kept.message ? `: «${kept.message}»` : ''}</p>
+                {draft?.questions.some((question) => question.id === kept.id) && (
+                  <button type="button" className={`${secondary} mt-1`} disabled={Boolean(busy)} onClick={() => typeAnswer(kept.id, kept.text.replace(/\s*\n\s*/g, ' '))}>Metti nel campo della risposta</button>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       {draft && draft.status === 'ready' && (
@@ -799,7 +867,8 @@ export default function AssistedApplicationAutomationPanel({
                 return (
                   <label key={question.id} className="block text-xs text-body">
                     {question.question}{question.required ? ' *' : ''}
-                    <input value={answers[question.id] || ''} placeholder={platform?.value || undefined} onChange={(event) => setAnswers((current) => ({ ...current, [question.id]: event.target.value }))} className="mt-1 w-full rounded border border-edge bg-surface-alt px-2 py-1.5 text-sm" />
+                    <input value={answers[question.id] || ''} placeholder={platform?.value || undefined} onChange={(event) => typeAnswer(question.id, event.target.value)} className="mt-1 w-full rounded border border-edge bg-surface-alt px-2 py-1.5 text-sm" />
+                    {!question.options.includes(answers[question.id] || '') && <TextLimitHint length={(answers[question.id] || '').trim().length} max={answerMaxLength(question)} />}
                     {/* The answer the platform proposes to the candidate: the field stays empty, saving it stays the owner's choice. */}
                     {!answers[question.id] && platform && (
                       <span className="mt-0.5 block text-muted">
@@ -809,7 +878,7 @@ export default function AssistedApplicationAutomationPanel({
                   </label>
                 );
               })}
-              <button type="button" className={secondary} disabled={Boolean(busy)} onClick={() => { void act('automationSetAnswers', { answers, answerQuestionSnapshots: draft.questionSnapshots || {} }, 'Risposte salvate.'); }}>
+              <button type="button" className={secondary} disabled={Boolean(busy)} onClick={() => { void saveAnswers(); }}>
                 {spinner('automationSetAnswers') || <Save size={14} aria-hidden="true" />} Salva risposte
               </button>
             </div>

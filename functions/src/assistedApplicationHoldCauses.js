@@ -57,7 +57,10 @@ const CAUSES = Object.freeze({
   draft_missing_for_round: ['Bozza del giro mancante', '«Rigenera»'],
   answer_source_changed: ['Fonte di una risposta cambiata', 'Rivedi le risposte, poi «Rigenera» o riprova'],
   candidate_withdrawn: ['Candidato ritirato', 'Controlla l’ordine: l’invio non parte'],
-  cv_unavailable: ['CV non leggibile', 'Chiedi al candidato un nuovo CV, poi «Riprendi automazione»'],
+  cv_unavailable: ['CV non scaricabile', 'Apri il CV dalla scheda; se manca chiedilo al candidato, poi «Riprendi automazione»'],
+  cv_unreadable: ['CV salvato ma non leggibile', 'Il candidato ha ricevuto la richiesta di un’altra versione: quando la carica riparte da sola. Il file originale resta nella scheda'],
+  attachments_too_large: ['Allegati troppo pesanti per l’e-mail', 'Non è partito nulla: riduci o unisci i documenti dalla scheda, oppure completala tu'],
+  document_not_accepted: ['Il portale non accetta un documento', 'Non è partito nulla: il file è nella scheda, convertilo o completala tu'],
   requirement_context_changed: ['Requisiti dell’annuncio cambiati', '«Rigenera»'],
   charge_failed: ['Addebito rifiutato', 'Il candidato può pagare dalla pagina dell’ordine. Controlla scadenza e solleciti nella scheda.'],
   charge_held: ['Addebito da decidere', 'Apri l’ordine e decidi tu come chiudere l’addebito: l’invio è già partito'],
@@ -146,7 +149,7 @@ const CAUSES = Object.freeze({
 });
 
 // A code with a free tail (`cv_unavailable:<errore>`): the part before the colon names the cause.
-const TAIL_CAUSES = new Set(['cv_unavailable', 'requirement_context_changed']);
+const TAIL_CAUSES = new Set(['cv_unavailable', 'cv_unreadable', 'attachments_too_large', 'document_not_accepted', 'requirement_context_changed']);
 // `account_<anything>` is a stop on the portal's account whatever the flavour (NextStep: ACCOUNT_HOLD_RE).
 const ACCOUNT_RE = /^account(_|$)/;
 

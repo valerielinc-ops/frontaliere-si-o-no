@@ -82,6 +82,26 @@ const kit = {
 };
 const run = (F: any, document: Document) => F.fillPage(document, kit, { getFile: async () => null, attempts: new WeakMap(), uploaded: new Set() });
 
+// Owner rule of 2027-01-01: a file the field did not take is named to the person who fills the form.
+it('says how many files of a document are left to attach by hand', async () => {
+  const names = ['Diploma_1.pdf', 'Diploma_2.pdf', 'Diploma_3.pdf'];
+  const documents = { extra: [{ slot: 'extra_1', label: 'Diplomi', kind: 'diploma', keywords: ['diplomi'], files: names.map((fileName) => ({ url: 'u', fileName })) }] };
+  const fill = async (multiple: boolean, downloaded = names) => {
+    const { window, document, F } = page(`<form><label for="docs">Diplomi *</label><input id="docs" type="file" required ${multiple ? 'multiple' : ''}></form>`);
+    // jsdom has no DataTransfer, and its inputs take only a real FileList: a minimal stand-in for Chrome's.
+    (window as any).DataTransfer = class { files: File[] = []; items = { add: (file: File) => { this.files.push(file); } }; };
+    Object.defineProperty(document.getElementById('docs'), 'files', { value: null, writable: true });
+    const files = downloaded.map((name) => new (window as any).File(['x'], name, { type: 'application/pdf' }));
+    const result = await F.fillPage(document, { ...kit, documents }, { getFile: async () => files[0], getFiles: async () => files, attempts: new WeakMap(), uploaded: new Set() });
+    window.close();
+    return result;
+  };
+  // Not a missing answer: the form can go on, with the files named until the send.
+  expect(await fill(false)).toMatchObject({ missing: [], filesLeft: [expect.stringMatching(/^Diplomi.*: altri 2 file da allegare a mano$/)] });
+  expect((await fill(true, names.slice(0, 2))).filesLeft).toEqual([expect.stringMatching(/un altro file da allegare a mano$/)]);
+  expect((await fill(true)).filesLeft).toEqual([]);
+});
+
 it('keeps styled upload inputs but excludes controls under collapsed future steps', () => {
   const { window, document, F } = page(`<form>
     <label for="active-answer">Current question *</label><input id="active-answer" required>

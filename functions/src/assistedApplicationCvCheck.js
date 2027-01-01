@@ -2,15 +2,17 @@
  * Server-side type check for assisted-application CV uploads.
  *
  * storage.rules can only trust the client-declared contentType; this reads
- * the first bytes of the stored object (Admin SDK) and records whether they
- * really are a PDF, a legacy Word (OLE2) or a DOCX (ZIP) file. The owner queue
- * shows the CV as "type verified, not virus-scanned" and withholds the link
- * when the bytes do not match — see assistedApplicationAdminCore.js.
+ * the stored object (Admin SDK) and records what it really is. Any format is a
+ * good CV file (owner rule of 2027-01-01: the runner converts it, and asks the
+ * candidate for another version when it cannot read it); only a program and an
+ * empty file are not. The owner queue shows the CV as "type verified, not
+ * virus-scanned" and withholds the link of those two: assistedApplicationAdminCore.js.
  */
 
 import { getFirestore } from 'firebase-admin/firestore';
 import { getStorage } from 'firebase-admin/storage';
 import { ASSISTED_APPLICATIONS_COLLECTION } from './assistedApplicationConstants.js';
+import { classifyUploadedFile, refusedUpload } from './lib/uploadedFileType.js';
 
 /**
  * Bucket of every assisted-application file (CV, generated letters, run
@@ -46,10 +48,24 @@ export function isAssistedApplicationCvKey(orderId, key) {
     && /^[A-Za-z0-9._-]+$/.test(value.slice(prefix.length));
 }
 
+/** The stored file's type and whether it is one we keep. The whole file is read only when its head does not tell. */
+async function storedCvType(file, key) {
+  const [head] = await file.download({ start: 0, end: 1023 });
+  const refused = refusedUpload(head);
+  if (refused) return { verdict: refused, detectedType: null };
+  const type = classifyUploadedFile(head, key);
+  if (!['docx', 'doc', 'zip'].includes(type)) return { verdict: 'ok', detectedType: type };
+  // Word, LibreOffice, Pages… share the first bytes: the parts inside tell them apart.
+  const [content] = await file.download();
+  return { verdict: 'ok', detectedType: classifyUploadedFile(content, key) };
+}
+
 /**
- * Read the object's head, record `cvFileCheck` on the order and return it.
- * Verdicts: `ok` (bytes match a CV format), `type_mismatch`, `missing`
+ * Read the stored object, record `cvFileCheck` on the order and return it.
+ * Verdicts: `ok` (any document or picture), `program`, `empty`, `missing`
  * (object not found), `invalid_key` (reference outside this order's folder).
+ * Orders checked before 2027-01-01 may hold `type_mismatch`: bytes that were no
+ * PDF, DOC or DOCX, whatever they are.
  */
 export async function checkAssistedApplicationCv({ orderId, key, db = getFirestore(), bucket = null } = {}) {
   const checkedAt = new Date();
@@ -61,17 +77,16 @@ export async function checkAssistedApplicationCv({ orderId, key, db = getFiresto
   } else {
     const file = (bucket || getStorage().bucket(STORAGE_BUCKET)).file(key);
     try {
-      const [head] = await file.download({ start: 0, end: 7 });
-      detectedType = detectCvFileType(head);
-      verdict = detectedType ? 'ok' : 'type_mismatch';
+      ({ verdict, detectedType } = await storedCvType(file, key));
       if (detectedType && typeof file.getMetadata === 'function') {
         const [metadata] = await file.getMetadata();
         const actualSize = Number(metadata?.size);
         size = Number.isSafeInteger(actualSize) && actualSize > 0 ? actualSize : 0;
       }
     } catch (error) {
-      if (Number(error?.code) !== 404) throw error;
-      verdict = 'missing';
+      // 416: a range of an empty object.
+      if (![404, 416].includes(Number(error?.code))) throw error;
+      verdict = Number(error.code) === 416 ? 'empty' : 'missing';
     }
   }
   const cvFileCheck = { key: String(key || ''), verdict, detectedType, size, checkedAt };

@@ -62,6 +62,9 @@ export const PORTAL_STOP_CODES = Object.freeze({
   privacy_not_accepted: { recoverable: true },
   question_label_unreadable: { recoverable: true, rediscover: true },
   portal_choice_not_registered: { recoverable: true },
+  document_not_accepted: {
+    reason: 'il portale non accetta un documento del candidato, neanche convertito o unito in un PDF: nulla è stato inviato',
+  },
   upload_failed: { recoverable: true },
   cv_upload_failed: { recoverable: true },
 });
@@ -208,6 +211,8 @@ const PORTAL_STOP_RECOVERY_CONTRACT = Object.freeze({
   'portal:account_verification': AMBIGUOUS_STOP,
 
   'portal:portal_refused': TERMINAL_STOP,
+  // The same file meets the same field at every run: the owner converts it or sends it by hand.
+  'portal:document_not_accepted': TERMINAL_STOP,
   'portal:portal_validation': TERMINAL_STOP,
   'portal:portal_replay_final_click_blocked': TERMINAL_STOP,
   'portal:posting_closed': TERMINAL_STOP,

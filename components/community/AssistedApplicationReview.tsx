@@ -22,6 +22,7 @@ import { AssistedApplicationLegalLinks } from '@/components/community/AssistedAp
 import ResidenceLocationInput from '@/components/community/ResidenceLocationInput';
 import { normalizeExternalJobDetailUrl } from '@/services/jobApplicationDestination';
 import { AssistedApplicationDocuments } from '@/components/community/AssistedApplicationDocuments';
+import { AssistedApplicationReceivedFiles } from '@/components/community/AssistedApplicationReceivedFiles';
 import { AssistedApplicationFitNotice } from '@/components/community/AssistedApplicationFitNotice';
 import { AssistedApplicationCvChanges } from '@/components/community/AssistedApplicationCvChanges';
 import { AssistedApplicationKeptDocuments, WordCopyLink } from '@/components/community/AssistedApplicationKeptDocuments';
@@ -33,6 +34,8 @@ import { useAssistedApplicationDocumentRechecks } from '@/services/useAssistedAp
 import { REPLAY_PRIVATE_ATTRS, REPLAY_PRIVATE_CLASS } from '@/services/replayPrivacy';
 import { answerMaxLength, answerMessage, validateAnswer } from '@/functions/src/lib/answerRules.js';
 import TextLimitHint from '@/components/shared/TextLimitHint';
+import UploadProblemNotice, { type FailedUpload } from '@/components/shared/UploadProblemNotice';
+import { MAX_UPLOAD_BYTES, preparePhoto } from '@/services/uploadedFile';
 import { UnsavedTexts } from '@/components/community/UnsavedTexts';
 import { useTextDraft } from '@/hooks/useTextDraft';
 import {
@@ -71,6 +74,10 @@ const WAITING_STATES = new Set(['drafting', 'regenerating', 'owner_review', 'sub
 const STATE_ACTIONS = new Set<ReviewAction>(['approve', 'reject', 'withdraw', 'confirm_submitted', 'followup_send', 'followup_skip']);
 // As the server accepts it (functions/src/assistedApplicationWithdrawal.js, withdrawal_reason_too_long).
 const MAX_WITHDRAWAL_REASON = 1000;
+// Before the page says its own limits: MAX_PHOTO_BYTES in functions/src/assistedApplicationTailoredCvPdf.js and
+// MAX_FILES_PER_DOCUMENT in functions/src/assistedApplicationExtraDocuments.js.
+const MAX_CV_PHOTO_BYTES = 2 * 1024 * 1024;
+const MAX_FILES_PER_DOCUMENT = 15;
 const INTL: Record<string, string> = { it: 'it-CH', de: 'de-CH', fr: 'fr-CH', en: 'en-GB' };
 
 function localeForAfterSend(value: string): Locale {
@@ -335,6 +342,9 @@ function ReviewPage({ token }: { token: string }) {
   // Fields the candidate touched: their rule is checked as they type.
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [busy, setBusy] = useState<string | null>(null);
+  // The photo that is not with us yet, and why the last action failed.
+  const [photoFailed, setPhotoFailed] = useState<FailedUpload | null>(null);
+  const failureCode = useRef('');
   const [packetDownloadError, setPacketDownloadError] = useState<string | null>(null);
   // Sensitive scans for a paper application remain File objects in this page's memory.
   const [postalLocalFiles, setPostalLocalFiles] = useState<Record<string, File[]>>({});
@@ -508,6 +518,7 @@ function ReviewPage({ token }: { token: string }) {
       return true;
     } catch (reason) {
       const code = reason instanceof ReviewRequestError ? reason.code : 'network';
+      failureCode.current = code;
       // Saved from another tab meanwhile and nothing of this action was kept: show what is there now, then say
       // why (load clears the error it finds). What the candidate was writing stays: answers and edits are put
       // back on top of the new payload, and a text both sides changed is listed apart (UnsavedTexts).
@@ -576,13 +587,25 @@ function ReviewPage({ token }: { token: string }) {
     const contentBase64 = await fileToBase64(file);
     return run('document_upload', { documentId: document.id, fileName: file.name, contentBase64, clientCheck: check });
   };
-  // The optional photo of the tailored CV (JPG or PNG): the server rebuilds the PDF with it.
-  const uploadPhoto = async (file: File) => {
-    if (data?.tailoredCv?.photoMaxBytes && file.size > data.tailoredCv.photoMaxBytes) {
-      setError('photo_too_large');
-      return false;
+  // The optional photo of the tailored CV, whatever its format and size: made a small JPG here, or by the server
+  // when this browser cannot read it. The server rebuilds the PDF with it.
+  const uploadPhoto = async (chosen: File) => {
+    if (busy) return;
+    // Reading a large photo takes a while: nothing else starts meanwhile (run still sees the page as free).
+    setBusy('photo_upload');
+    setError(null);
+    setPhotoFailed(null);
+    const { file, problem } = await preparePhoto(chosen, data?.tailoredCv?.photoMaxBytes || MAX_CV_PHOTO_BYTES);
+    const contentBase64 = problem ? '' : await fileToBase64(file).catch(() => '');
+    if (!contentBase64) {
+      setBusy(null);
+      setPhotoFailed({ file: chosen, problem: problem || 'notOpened' });
+      return;
     }
-    return run('photo_upload', { contentBase64: await fileToBase64(file) });
+    // `photo_…`: the server looked at the picture and says what is wrong with it. Anything else can be tried again.
+    if (!await run('photo_upload', { fileName: file.name, contentBase64 }) && !failureCode.current.startsWith('photo_')) {
+      setPhotoFailed({ file: chosen, problem: 'failed' });
+    }
   };
   const removeDocument = (document: { id: string }, fileId: string) => run('document_remove', { documentId: document.id, fileId });
   const setDocumentPrepared = (document: { id: string }, prepared: boolean) => run('document_set_prepared', { documentId: document.id, prepared });
@@ -727,13 +750,12 @@ function ReviewPage({ token }: { token: string }) {
   );
   // Required documents not uploaded yet: they hold the send like an open question.
   const pageLocale = data?.locale || locale || 'it';
-  const localPostalDocuments = (data?.documents || []).filter((document) => document.localOnly && !document.exemption);
   const missingLocalDocuments = (data?.postalPacket?.localDocuments || [])
     .filter((document) => document.required && !(postalLocalFiles[document.id] || []).length)
     .map((document) => document.label);
-  const localSourceBytes = localPostalDocuments.reduce((sum, document) => sum + (postalLocalFiles[document.id] || []).reduce((bytes, file) => bytes + file.size, 0), 0);
-  const localPacketTooLarge = Boolean(data?.postalPacket && data.postalPacket.sourceBytes + localSourceBytes > data.postalPacket.maxBytes);
-  const postalPacketReady = Boolean(data?.postalPacket?.ready && !missingLocalDocuments.length && !localPacketTooLarge);
+  // However large the local files are: one that does not fit is named on the packet's index as «print it apart»
+  // (services/assistedApplicationPostalPacket.ts) and holds back neither the packet nor the approval.
+  const postalPacketReady = Boolean(data?.postalPacket?.ready && !missingLocalDocuments.length);
   const openDocuments = useMemo(() => (data?.documents || []).filter((document) => {
     if (!document.required || document.exemption) return false;
     if (data?.postalSubmission && document.localOnly) return !(postalLocalFiles[document.id] || []).length;
@@ -742,6 +764,8 @@ function ReviewPage({ token }: { token: string }) {
     return !document.files.length;
   }), [data, postalLocalFiles]);
 
+  // What is wrong with the photo is said next to it, not at the end of a long page.
+  const photoError = Boolean(error?.startsWith('photo_')) && Boolean(data?.can.uploadPhoto);
   const errorText = error ? t(`jobBoard.assisted.review.error.${error}`, t('jobBoard.assisted.review.error.generic')) : null;
   const afterSendLocale = localeForAfterSend(pageLocale);
   const conciergeOfferVisible = afterSendEnabled && data?.state === 'submitted' && !data.whatsappUrl
@@ -989,11 +1013,20 @@ function ReviewPage({ token }: { token: string }) {
           <AssistedApplicationFormPreview fields={data.formAnswers || []} questions={data.questions || []} answers={answers} />
         )}
 
+        {data?.receivedFiles && (
+          <AssistedApplicationReceivedFiles
+            received={data.receivedFiles}
+            disabled={Boolean(busy)}
+            onUse={(fileId, documentId) => run('received_file_use', { fileId, documentId })}
+            onRemove={(fileId) => run('received_file_remove', { fileId })}
+          />
+        )}
+
         {data && (data.can.uploadDocuments && data.state !== 'candidate_handoff'
           || (data.postalSubmission && data.state === 'candidate_handoff' && data.documents?.some((document) => document.localOnly))) && (data.documents?.length ?? 0) > 0 && (
           <AssistedApplicationDocuments
             documents={data.state === 'candidate_handoff' ? (data.documents || []).filter((document) => document.localOnly) : data.documents || []}
-            limits={data.documentLimits || { maxBytes: 10 * 1024 * 1024, maxFiles: 5 }}
+            limits={data.documentLimits || { maxBytes: MAX_UPLOAD_BYTES, maxFiles: MAX_FILES_PER_DOCUMENT }}
             disabled={Boolean(busy)}
             onUpload={uploadDocument}
             onRemove={removeDocument}
@@ -1008,7 +1041,7 @@ function ReviewPage({ token }: { token: string }) {
 
         {data?.postalSubmission && data.state === 'candidate_review' && data.postalPacket && !postalPacketReady && (
           <div className="rounded-lg border border-warning-border bg-warning-subtle/40 p-3 text-sm text-body" role="status">
-            {data.postalPacket.tooLarge || localPacketTooLarge
+            {data.postalPacket.tooLarge
               ? t('jobBoard.assisted.review.postal.packetTooLarge', { mb: Math.round(data.postalPacket.maxBytes / (1024 * 1024)) })
               : data.postalPacket.unsupportedFiles.length > 0
                 ? t('jobBoard.assisted.review.postal.packetUnsupported', { files: data.postalPacket.unsupportedFiles.join(', ') })
@@ -1235,7 +1268,7 @@ function ReviewPage({ token }: { token: string }) {
                       <label className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-lg border border-edge px-4 text-sm font-semibold text-subtle hover:border-accent hover:text-link">
                         <input
                           type="file"
-                          accept="image/jpeg,image/png"
+                          accept="image/*"
                           className="sr-only"
                           disabled={Boolean(busy)}
                           onChange={(event) => {
@@ -1244,9 +1277,12 @@ function ReviewPage({ token }: { token: string }) {
                             if (file) void uploadPhoto(file);
                           }}
                         />
+                        {busy === 'photo_upload' && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
                         {t('jobBoard.assisted.review.photoAdd')}
                       </label>
                     )}
+                    {photoError && <p className="text-sm text-danger" role="alert">{errorText}</p>}
+                    <UploadProblemNotice failed={photoFailed} onRetry={(file) => { void uploadPhoto(file); }} disabled={Boolean(busy)} />
                   </div>
                 )}
               </div>
@@ -1267,13 +1303,18 @@ function ReviewPage({ token }: { token: string }) {
               </button>
             ) : (
               <p className="rounded-lg border border-warning-border bg-warning-subtle/40 p-3 text-sm text-body" role="status">
-                {data.postalPacket?.tooLarge || localPacketTooLarge
+                {data.postalPacket?.tooLarge
                   ? t('jobBoard.assisted.review.postal.packetTooLarge', { mb: Math.round((data.postalPacket?.maxBytes || 0) / (1024 * 1024)) })
                   : (data.postalPacket?.unsupportedFiles.length || 0) > 0
                     ? t('jobBoard.assisted.review.postal.packetUnsupported', { files: data.postalPacket?.unsupportedFiles.join(', ') })
                     : (data.postalPacket?.missingDocuments.length || 0) > 0 || missingLocalDocuments.length > 0
                       ? t('jobBoard.assisted.review.postal.packetMissing', { documents: [...(data.postalPacket?.missingDocuments || []), ...missingLocalDocuments].join(', ') })
                       : t('jobBoard.assisted.review.postal.packetSizeUnavailable')}
+              </p>
+            )}
+            {postalPacketReady && (data.postalPacket?.separateFiles?.length || 0) > 0 && (
+              <p className="break-words rounded-lg border border-warning-border bg-warning-subtle/40 p-3 text-sm text-body" role="status">
+                {t('jobBoard.assisted.review.postal.packetSeparate', { files: data.postalPacket?.separateFiles?.join(', ') || '' })}
               </p>
             )}
             {packetDownloadError && <p className="text-sm text-danger" role="alert">{t(`jobBoard.assisted.review.postal.${packetDownloadError}`, t('jobBoard.assisted.review.postal.packetDownloadError'))}</p>}
@@ -1494,7 +1535,7 @@ function ReviewPage({ token }: { token: string }) {
           )}
         </div>}
 
-        {errorText && (
+        {errorText && !photoError && (
           <div role="alert" className="rounded-xl border border-danger-border bg-danger-subtle p-3 text-sm text-danger">{errorText}</div>
         )}
       </section>

@@ -280,14 +280,32 @@ describe('optional photo of the tailored CV', () => {
     expect(failures.map((call) => call[2]).sort()).toEqual([before.photo, before.pdf].map((key) => key.split('/').pop()).sort());
   }, 60_000);
 
-  it('accepts only a JPG or a PNG of at most 2 MB', async () => {
-    expect(await post({ action: 'photo_upload', contentBase64: pdfOf('CV').toString('base64') })).toMatchObject({ status: 400, body: { error: 'photo_type_not_allowed' } });
-    const big = Buffer.concat([PNG, Buffer.alloc(2 * 1024 * 1024)]);
-    expect(await post({ action: 'photo_upload', contentBase64: big.toString('base64') })).toMatchObject({ status: 413, body: { error: 'photo_too_large' } });
-    // Exactly 2 MiB passes the base64 preflight and the decoded-size check.
+  it('takes any picture, reduced to a JPG of at most 2 MB, and refuses what is not one', async () => {
+    const send = (content: Buffer) => post({ action: 'photo_upload', contentBase64: content.toString('base64') });
+    expect(await send(pdfOf('CV'))).toMatchObject({ status: 400, body: { error: 'photo_type_not_allowed' } });
+    expect(await send(Buffer.alloc(0))).toMatchObject({ status: 400, body: { error: 'file_empty' } });
+    expect(await send(Buffer.from('MZ program'))).toMatchObject({ status: 400, body: { error: 'file_is_program' } });
+    expect(await send(Buffer.concat([PNG, Buffer.alloc(20 * 1024 * 1024)]))).toMatchObject({ status: 413, body: { error: 'photo_too_large' } });
+    // Exactly 2 MiB is printed as given.
     const boundary = Buffer.concat([PNG, Buffer.alloc(2 * 1024 * 1024 - PNG.length)]);
-    expect(await post({ action: 'photo_upload', contentBase64: boundary.toString('base64') })).toMatchObject({ status: 200, body: { photo: true } });
-  }, 60_000);
+    expect(await send(boundary)).toMatchObject({ status: 200, body: { photo: true } });
+    expect(flowNow().photo).toMatchObject({ detectedType: 'png', size: boundary.length });
+
+    const { default: sharp } = await import('sharp');
+    const noise = { create: { width: 1400, height: 1800, channels: 3 as const, background: '#888', noise: { type: 'gaussian' as const, mean: 128, sigma: 40 } } };
+    const big = await sharp(noise).png().toBuffer();
+    expect(big.length).toBeGreaterThan(2 * 1024 * 1024);
+    expect(await send(big)).toMatchObject({ status: 200, body: { photo: true } });
+    expect(flowNow().photo.detectedType).toBe('jpg');
+    expect(flowNow().photo.size).toBeLessThanOrEqual(2 * 1024 * 1024);
+    expect(await send(await sharp(noise).resize(300, 400).webp().toBuffer())).toMatchObject({ status: 200, body: { photo: true } });
+    expect(flowNow().photo.detectedType).toBe('jpg');
+
+    // A picture nothing here can open: the good photo already given stays.
+    const before = flowNow().photo.key;
+    expect(await send(Buffer.concat([Buffer.from([0, 0, 0, 0x18]), Buffer.from('ftypheic'), Buffer.alloc(40)]))).toMatchObject({ status: 400, body: { error: 'photo_unreadable' } });
+    expect(flowNow().photo.key).toBe(before);
+  }, 120_000);
 
   it('does not offer the photo on a draft from before the tailored CV was kept', async () => {
     seed({ tailoredCv: tailoredCv({ cv: undefined }) });
