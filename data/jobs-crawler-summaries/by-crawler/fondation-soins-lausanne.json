@@ -1,7 +1,7 @@
 {
   "key": "fondation-soins-lausanne",
   "label": "Fondation Soins Lausanne",
-  "generatedAt": "2027-01-01T11:03:31.575Z",
+  "generatedAt": "2027-01-01T23:10:19.581Z",
   "total": 9,
   "discovered": null,
   "parsed": 9,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 9,
-  "durationMs": 17836,
-  "avgDurationMs": 17836,
+  "durationMs": 38021,
+  "avgDurationMs": 38021,
   "durationHistory": [
-    17836
+    38021
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/b613200b-ad8e-4a37-8f5e-56f85c2cd41b/",
       "source": "Fondation Soins Lausanne Dedicated Parser (CMS Vaud employer listing)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T11:03:20.488Z",
+      "crawledAt": "2027-01-01T23:09:48.214Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -62,7 +62,7 @@
       "salarySource": "estimated",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T11:03:20.488Z",
+      "validThrough": "2027-03-16T23:09:48.214Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -85,7 +85,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/bf2c53ea-7123-469a-bbab-2aab4b99df4c/",
       "source": "Fondation Soins Lausanne Dedicated Parser (CMS Vaud employer listing)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T11:03:19.807Z",
+      "crawledAt": "2027-01-01T23:09:47.650Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -109,7 +109,7 @@
       "salarySource": "estimated",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T11:03:19.807Z",
+      "validThrough": "2027-03-23T23:09:47.650Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -132,7 +132,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/396349ec-6382-4e55-b2db-a6104befa130/",
       "source": "Fondation Soins Lausanne Dedicated Parser (CMS Vaud employer listing)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T11:03:19.068Z",
+      "crawledAt": "2027-01-01T23:09:46.974Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -156,7 +156,7 @@
       "salarySource": "estimated",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T11:03:19.068Z",
+      "validThrough": "2027-02-12T23:09:46.974Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -179,7 +179,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/f26948bc-71f8-4599-ae27-80caeb6cd52d/",
       "source": "Fondation Soins Lausanne Dedicated Parser (CMS Vaud employer listing)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T11:03:18.513Z",
+      "crawledAt": "2027-01-01T23:09:46.361Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -203,7 +203,7 @@
       "salarySource": "estimated",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T11:03:18.513Z",
+      "validThrough": "2027-03-29T23:09:46.361Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -226,7 +226,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/b60d698c-0b3b-4a37-a36d-2188ebfcf89d/",
       "source": "Fondation Soins Lausanne Dedicated Parser (CMS Vaud employer listing)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T11:03:17.869Z",
+      "crawledAt": "2027-01-01T23:09:45.726Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -250,7 +250,7 @@
       "salarySource": "estimated",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T11:03:17.869Z",
+      "validThrough": "2027-03-29T23:09:45.726Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -272,7 +272,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/5ec141a2-edd3-48a2-8333-8bb18d8c2778/",
       "source": "Fondation Soins Lausanne Dedicated Parser (CMS Vaud employer listing)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T11:03:17.206Z",
+      "crawledAt": "2027-01-01T23:09:45.047Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -296,7 +296,7 @@
       "salarySource": "estimated",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T11:03:17.206Z",
+      "validThrough": "2027-03-29T23:09:45.047Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -319,7 +319,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/4d883e30-95e5-41eb-ae52-e5ee8f3aa786/",
       "source": "Fondation Soins Lausanne Dedicated Parser (CMS Vaud employer listing)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T11:03:16.557Z",
+      "crawledAt": "2027-01-01T23:09:44.374Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -343,7 +343,7 @@
       "salarySource": "estimated",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T11:03:16.557Z",
+      "validThrough": "2027-03-29T23:09:44.374Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -366,7 +366,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/79fc2a32-4f6e-4d63-a029-edae60c1dd4d/",
       "source": "Fondation Soins Lausanne Dedicated Parser (CMS Vaud employer listing)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T11:03:15.846Z",
+      "crawledAt": "2027-01-01T23:09:43.754Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -390,7 +390,7 @@
       "salarySource": "estimated",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T11:03:15.846Z",
+      "validThrough": "2027-03-29T23:09:43.754Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -412,7 +412,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/7a6edf2c-8524-454f-b5d7-60499682540f/",
       "source": "Fondation Soins Lausanne Dedicated Parser (CMS Vaud employer listing)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T11:03:15.194Z",
+      "crawledAt": "2027-01-01T23:09:43.055Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -436,7 +436,7 @@
       "salarySource": "estimated",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T11:03:15.194Z",
+      "validThrough": "2027-03-29T23:09:43.055Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -447,5 +447,5 @@
       }
     }
   ],
-  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
+  "codeCommit": "9e63e8cd6e8d12673a4acef020eb7768ec3e5628"
 }
