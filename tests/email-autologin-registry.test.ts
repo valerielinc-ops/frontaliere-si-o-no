@@ -59,6 +59,7 @@ const SENDING_FILES: Record<string, string> = {
   'functions/src/stripePublisherCore.js': excluded('destinatario datore'),
   'scripts/send-cold-emails.mjs': excluded('contatto a freddo verso datori'),
   'functions/src/consultingCore.js': excluded('la pagina usa session_id, non serve un account'),
+  'functions/src/contactSubmissionsCore.js': excluded('messaggio di un visitatore alla redazione'),
   'functions/src/sendCalculatorReport.js': excluded('nessun link nel corpo'),
   'scripts/monitor-gsc-job-indexation.mjs': excluded('email interna'),
   'scripts/notify-journalist-article-live.mjs': excluded('email interna allo staff'),
