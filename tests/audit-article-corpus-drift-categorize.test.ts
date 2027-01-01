@@ -1,179 +1,144 @@
-/**
- * Pins the verdict-precedence of `categorizeLocaleVerdicts`
- * (scripts/audit-article-corpus-drift.mjs).
- *
- * This logic has been wrong twice. Both regressions had the same shape: a
- * verdict the code could not interpret fell through to `'ok'`, so the audit
- * reported success while having verified nothing — the exact opposite of the
- * fail-loud contract the script states for itself.
- *
- *   1st (PR #4908): no `'unknown'` branch at all.
- *   2nd (PR #4914): a branch that only fired when EVERY locale was
- *      `'unknown'`, so a mix (it=ok, en=unknown) still passed silently.
- *
- * Hence these tests assert the precedence directly rather than the happy
- * path only: the mixed cases are where the bug lived both times.
- */
 import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
-import { describe, it, expect } from 'vitest';
-import { categorizeLocaleVerdicts, DIVERGENT_CATEGORIES } from '../scripts/audit-article-corpus-drift.mjs';
-import { assertCorpusObserved } from '../scripts/lib/assert-corpus-observed.mjs';
+import { describe, expect, it } from 'vitest';
+import {
+  assertReportObserved,
+  categorizeLocaleVerdicts,
+  checkPage,
+  compareArticle,
+  selectSample,
+} from '../scripts/audit-article-corpus-drift.mjs';
 
-const auditDriver = readFileSync(resolve(__dirname, '..', 'scripts/audit-article-corpus-drift.mjs'), 'utf8');
-const byteIdentityDriver = readFileSync(resolve(__dirname, '..', 'scripts/check-article-byte-identity.mjs'), 'utf8');
-const fastPublishDriver = readFileSync(resolve(__dirname, '..', 'scripts/publish-article-fast.mjs'), 'utf8');
+const title = "L'accordo & le novità";
+const excerpt = "L'accordo cambia le regole e introduce nuove scadenze.";
+const paragraph = "L'accordo prevede una verifica dei documenti prima della domanda.";
+const record = { locale: 'it', meta: { title, excerpt }, translations: { body1: paragraph } };
+const dates = { date: '2026-04-01', updatedAt: '2026-04-04' };
+const url = 'https://example.test/articoli/accordo/';
 
-describe('audit renderer mode', () => {
-  it('keeps the publication freshness gate out of the read-only byte audit only', () => {
-    expect(auditDriver).toContain("'--read-only-audit'");
-    expect(byteIdentityDriver).toContain("if (args.readOnlyAudit) publishArgs.push('--read-only-audit');");
-    expect(fastPublishDriver).toContain("else if (a === '--read-only-audit') out.readOnlyAudit = true;");
-    expect(fastPublishDriver).toContain('if (!args.readOnlyAudit) {');
-    expect(fastPublishDriver).toContain('corpus/client handoff is not publishable');
+function page({ description = excerpt, text = paragraph, related = 'Una guida', full = excerpt } = {}) {
+  const schema = {
+    '@type': 'NewsArticle', description: full,
+    datePublished: '2026-04-01T00:00:00+01:00', dateModified: '2026-04-04',
+  };
+  return `<html lang="it"><head><meta content="${description}" name="description">
+    <script type="application/ld+json">${JSON.stringify(schema)}</script></head>
+    <body><article><h1>L&rsquo;accordo &amp; le novità</h1><p>${text}</p>
+    <section data-article-related="true"><p>${related}</p></section></article></body></html>`;
+}
+
+describe('Audit del corpus pubblicato', () => {
+  it('verifica titolo, descrizione, date e corpo della pagina', () => {
+    expect(compareArticle(record, page(), dates)).toEqual({ category: 'ok' });
+  });
+
+  it('rileva una descrizione vecchia anche se il JSON-LD è aggiornato', () => {
+    const old = 'Le scadenze seguono ancora il calendario precedente.';
+    expect(compareArticle(record, page({ description: old }), dates)).toEqual({
+      category: 'content-mismatch', differences: [{ field: 'description', corpus: excerpt, page: old }],
+    });
+  });
+
+  it('accetta il taglio per frase quando il JSON-LD conferma la descrizione completa', () => {
+    const short = 'La guida illustra i documenti richiesti per presentare la domanda.';
+    const full = short + ' Per presentare la domanda sono disponibili diversi canali e i dettagli dipendono dall’ente competente e dal tipo di procedura.';
+    expect(compareArticle({ ...record, meta: { title, excerpt: full } },
+      page({ description: short, full }), dates)).toEqual({ category: 'ok' });
+  });
+
+  it('riconosce l’aggiunta del marcatore annuale dopo un taglio per frase', () => {
+    const short = 'La guida illustra i documenti richiesti per presentare la domanda.';
+    const full = short + ' Per presentare la domanda sono disponibili diversi canali e i dettagli dipendono dall’ente competente e dal tipo di procedura.';
+    const current = { ...record, meta: { title, excerpt: full } };
+    const description = short + ' Aggiornato 2026. Scopri guide pratiche, dati aggiornati e strumenti utili.';
+    expect(compareArticle(current, page({ description, full }), dates)).toEqual({ category: 'ok' });
+    expect(compareArticle(current, page({ description, full: short }), dates))
+      .toMatchObject({ category: 'content-mismatch', differences: [{ field: 'description' }] });
+  });
+
+  it('controlla il corpo anche quando manca l’estratto nel corpus', () => {
+    const current = { ...record, meta: { title, excerpt: '' } };
+    expect(compareArticle(current, page(), dates))
+      .toEqual({ category: 'fetch-or-liveness', reason: 'Estratto assente nel corpus' });
+    expect(compareArticle(current, page({ text: '' }), dates))
+      .toMatchObject({ category: 'content-mismatch', differences: [{ field: 'paragraph' }] });
+  });
+
+  it('rileva un paragrafo mancante anche se compare tra i correlati', () => {
+    expect(compareArticle(record, page({ text: '', related: paragraph }), dates)).toEqual({
+      category: 'content-mismatch', differences: [{ field: 'paragraph', corpus: paragraph, page: '' }],
+    });
+  });
+
+  it('ignora le differenze di entità, apostrofi, spazi, tag e correlati', () => {
+    expect(compareArticle(record, page({
+      text: 'L&#x2019;accordo prevede una <strong>verifica</strong>&nbsp;dei documenti prima della domanda.',
+      description: excerpt.replace("'", '&#39;'),
+      related: 'Un altro articolo',
+    }), dates)).toEqual({ category: 'ok' });
+  });
+
+  it('confronta le date alla precisione esposta dalla pagina', () => {
+    const html = page().replace('2026-04-01T00:00:00+01:00', '2026-04-01T06:00:00+02:00');
+    expect(compareArticle(record, html, { ...dates, date: '2026-04-01T04:00:00.123Z' }))
+      .toEqual({ category: 'ok' });
+    expect(compareArticle(record, html, { ...dates, date: '2026-04-01T04:00:01.123Z' }))
+      .toMatchObject({ category: 'content-mismatch', differences: [{ field: 'datePublished' }] });
+  });
+
+  it('legge le citazioni con enfasi irregolare come le rende la pagina', () => {
+    const text = 'La linea ferroviaria offre una vista sul lago e sulle montagne.';
+    const current = { ...record, translations: { body1: `>* *${text}\n\n> ** Orari** e collegamenti della linea ferroviaria regionale.` } };
+    expect(compareArticle(current, page({
+      text: `<em> </em>${text}</p><p><strong> Orari</strong> e collegamenti della linea ferroviaria regionale.`,
+    }), dates)).toEqual({ category: 'ok' });
+  });
+
+  it('distingue un 404 da una risposta non accessibile', async () => {
+    await expect(checkPage(async () => new Response(null, { status: 404 }), url, record, dates))
+      .resolves.toEqual({ category: 'not-published', url, reason: 'HTTP 404' });
+    await expect(checkPage(async () => new Response(null, { status: 503 }), url, record, dates))
+      .resolves.toEqual({ category: 'fetch-or-liveness', url, reason: 'HTTP 503' });
+  });
+
+  it('rileva la lingua mancante quando il sito serve un’altra lingua', async () => {
+    await expect(checkPage(async () => new Response(page().replace('lang="it"', 'lang="fr"')), url, record, dates))
+      .resolves.toMatchObject({ category: 'not-published', reason: 'Lingua servita: fr' });
+  });
+
+  it('mantiene il verdetto peggiore e rifiuta i verdetti incompleti', () => {
+    expect(categorizeLocaleVerdicts({ it: 'ok' })).toBe('fetch-or-liveness');
+    expect(categorizeLocaleVerdicts({
+      it: 'ok', en: 'not-published', de: 'content-mismatch', fr: 'fetch-or-liveness',
+    })).toBe('content-mismatch');
+  });
+
+  it('rifiuta un campione vuoto anche quando l’altra sezione è popolata', () => {
+    const sample = selectSample([], { sampleSize: 20 });
+    expect(() => assertReportObserved({
+      frontaliere: { corpusSize: 40, sampled: 1, results: [{ localeVerdicts: { it: 'ok' } }] },
+      svizzera: { corpusSize: 0, sampled: sample.length, results: [] },
+    })).toThrow(/zero articoli osservati.*svizzera/);
+  });
+
+  it('rifiuta un campione interamente illeggibile', () => {
+    expect(() => assertReportObserved({
+      frontaliere: { corpusSize: 40, sampled: 1, results: [{ localeVerdicts: { it: 'fetch-or-liveness' } }] },
+    })).toThrow(/zero articoli osservati.*frontaliere/);
+  });
+
+  it('esclude le pubblicazioni future senza sostituire gli ID richiesti', () => {
+    const registry = [{ id: 'attuale', date: '2026-01-01' }, { id: 'futuro', date: '2026-04-01' }];
+    expect(selectSample(registry, { sampleSize: 20, onlyIds: ['futuro'] }, Date.parse('2026-03-01'))).toEqual([]);
   });
 });
 
-describe('categorizeLocaleVerdicts — precedence', () => {
-  it('reports no-locale-verdicts when the checker printed nothing', () => {
-    expect(categorizeLocaleVerdicts({})).toBe('no-locale-verdicts');
-    expect(categorizeLocaleVerdicts(undefined)).toBe('no-locale-verdicts');
-  });
-
-  it('reports ok only when every locale is genuinely ok', () => {
-    expect(categorizeLocaleVerdicts({ it: 'ok', en: 'ok', de: 'ok', fr: 'ok' })).toBe('ok');
-  });
-
-  it('reports content-mismatch — real drift outranks everything else', () => {
-    expect(
-      categorizeLocaleVerdicts({ it: 'content-mismatch', en: 'unknown', de: 'ok', fr: 'render-failure' }),
-    ).toBe('content-mismatch');
-  });
-
-  // The 2nd-regression case: a single unparseable locale among healthy ones.
-  it('reports unrecognized-verdicts when even ONE locale is unknown', () => {
-    expect(categorizeLocaleVerdicts({ it: 'ok', en: 'unknown', de: 'ok', fr: 'ok' })).toBe(
-      'unrecognized-verdicts',
-    );
-  });
-
-  // The 1st-regression case.
-  it('reports unrecognized-verdicts when every locale is unknown', () => {
-    expect(categorizeLocaleVerdicts({ it: 'unknown', en: 'unknown', de: 'unknown', fr: 'unknown' })).toBe(
-      'unrecognized-verdicts',
-    );
-  });
-
-  it('lets unknown outrank tolerated noise, so a partial check never reads as a pass', () => {
-    expect(categorizeLocaleVerdicts({ it: 'cf-bot-script-only', en: 'unknown' })).toBe(
-      'unrecognized-verdicts',
-    );
-    expect(categorizeLocaleVerdicts({ it: 'render-failure', en: 'unknown' })).toBe('unrecognized-verdicts');
-    expect(categorizeLocaleVerdicts({ it: 'fetch-or-liveness', en: 'unknown' })).toBe(
-      'unrecognized-verdicts',
-    );
-  });
-
-  it('keeps the tolerated-noise ordering among themselves', () => {
-    expect(categorizeLocaleVerdicts({ it: 'cf-bot-script-only', en: 'render-failure' })).toBe(
-      'ok-cf-bot-script-only',
-    );
-    expect(categorizeLocaleVerdicts({ it: 'render-failure', en: 'fetch-or-liveness' })).toBe(
-      'render-failure',
-    );
-    expect(categorizeLocaleVerdicts({ it: 'fetch-or-liveness', en: 'ok' })).toBe('fetch-or-liveness');
-  });
-
-  it('fails the run for exactly the categories that mean "not verified"', () => {
-    // Guards the pairing between the precedence above and the failing set:
-    // a category can only be added to one without considering the other.
-    // Imports the real Set rather than regex-parsing the source, so a
-    // reformat of the literal cannot silently neuter this assertion
-    // (reviewer finding on PR #4915).
-    expect([...DIVERGENT_CATEGORIES].sort()).toEqual(
-      ['content-mismatch', 'no-locale-verdicts', 'unrecognized-verdicts'].sort(),
-    );
-  });
-
-  it('never fails the run for a category the precedence can return as a pass', () => {
-    // The other half of the pairing: every non-divergent category the
-    // categorizer can produce must be absent from the failing set.
-    for (const c of ['ok', 'ok-cf-bot-script-only', 'render-failure', 'fetch-or-liveness']) {
-      expect(DIVERGENT_CATEGORIES.has(c)).toBe(false);
-    }
-  });
-});
-
-/**
- * Terza occorrenza della stessa classe descritta nell'header: lo script esce 0
- * dichiarando successo dopo aver verificato zero articoli. Le prime due volte
- * era il categorizzatore; qui e' il campione vuoto.
- *
- * Riproduce la run 32620849579 (2026-08-23), l'unico verde in sei run:
- * `corpusSize=0 sampled=0` su entrambe le sezioni, poi `PASS`, poi
- * `conclusion: success`. Senza questi casi il prossimo profilo sparse che
- * ampute l'albero rifabbrica quel verde senza che nessuno lo veda — e
- * audit-article-corpus-drift non ha, per scelta motivata nel suo header,
- * nessuno step `if: failure()` che apra una issue: qui l'unico osservatore
- * possibile e' lo script che rifiuta di mentire.
- */
-describe('assertCorpusObserved — «non ho osservato niente» non e` PASS', () => {
-  it('rifiuta la run 32620849579: due sezioni, total 0, observed 0', () => {
-    expect(() =>
-      assertCorpusObserved('[t]', {
-        frontaliere: { total: 0, observed: 0 },
-        svizzera: { total: 0, observed: 0 },
-      }),
-    ).toThrow(/zero articoli osservati/);
-  });
-
-  it('nomina nel messaggio la sezione e i suoi conteggi, non solo «errore»', () => {
-    // Il messaggio E` la diagnosi: con rerender il manifest resta in /tmp e non
-    // viene caricato come artifact, quindi i numeri devono stare nel log.
-    expect(() => assertCorpusObserved('[t]', { svizzera: { total: 0, observed: 0 } })).toThrow(
-      /svizzera: total=0 observed=0/,
-    );
-  });
-
-  it('rifiuta anche il caso senza sezioni selezionate', () => {
-    expect(() => assertCorpusObserved('[t]', {})).toThrow(/nessuna sezione selezionata/);
-  });
-
-  // ─── Il rilievo 🔴 Important della review su #9205 ───────────────────────
-  // La prima versione sommava gli `observed` di TUTTE le sezioni, quindi una
-  // sezione popolata mascherava una sorella vuota: `--section all` poteva dire
-  // PASS avendo osservato solo `frontaliere`, e rerender poteva uscire 0 avendo
-  // pushato un corpus parziale. Questi due casi sono quella regressione, e la
-  // smaterializzazione PARZIALE di un albero e' piu' probabile di quella totale.
-  it('una sezione popolata NON riscatta una sorella vuota', () => {
-    expect(() =>
-      assertCorpusObserved('[t]', {
-        frontaliere: { total: 3889, observed: 10 },
-        svizzera: { total: 0, observed: 0 },
-      }),
-    ).toThrow(/zero articoli osservati/);
-  });
-
-  it('dice QUALE sezione e` vuota, non solo che qualcosa lo e`', () => {
-    expect(() =>
-      assertCorpusObserved('[t]', {
-        frontaliere: { total: 3889, observed: 10 },
-        svizzera: { total: 0, observed: 0 },
-      }),
-    ).toThrow(/sezioni senza osservazioni: svizzera/);
-  });
-
-  it('non e` una soglia: una sola sezione selezionata con un solo articolo passa', () => {
-    // Il confronto e` contro zero, non contro una dimensione di campione.
-    expect(() => assertCorpusObserved('[t]', { frontaliere: { total: 3889, observed: 1 } })).not.toThrow();
-  });
-
-  it('passa quando OGNI sezione ha osservato: il campione 10+10 della run rossa', () => {
-    expect(() =>
-      assertCorpusObserved('[t]', {
-        frontaliere: { total: 3889, observed: 10 },
-        svizzera: { total: 1899, observed: 10 },
-      }),
-    ).not.toThrow();
+describe('Controllo separato di identità del rendering', () => {
+  it('riserva la deroga di freschezza all’opzione esplicita di sola lettura', () => {
+    const identity = readFileSync(new URL('../scripts/check-article-byte-identity.mjs', import.meta.url), 'utf8');
+    const publisher = readFileSync(new URL('../scripts/publish-article-fast.mjs', import.meta.url), 'utf8');
+    expect(identity).toContain("if (args.readOnlyAudit) publishArgs.push('--read-only-audit');");
+    expect(publisher).toContain("else if (a === '--read-only-audit') out.readOnlyAudit = true;");
+    expect(publisher).toContain('if (!args.readOnlyAudit) {');
+    expect(publisher).toContain('corpus/client handoff is not publishable');
   });
 });

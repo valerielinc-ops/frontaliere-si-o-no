@@ -39,11 +39,10 @@
  *
  * ─── Perche' un modulo condiviso e non una guardia per script ────────────
  *
- * Due chiamanti hanno la stessa forma e la stessa sorgente di verita'
- * (`enumerateSectionArticleIds`), quindi una copia per file andrebbe in drift
- * alla prima modifica — AGENTS.md #6. I chiamanti sono:
+ * Entrambi i chiamanti devono verificare che ciascuna sezione sia osservabile.
+ * L’audit legge il corpus pubblico e il rerender legge i file locali:
  *
- *   - scripts/audit-article-corpus-drift.mjs (`sampled` per sezione)
+ *   - scripts/audit-article-corpus-drift.mjs (articoli osservati per sezione)
  *   - scripts/rerender-article-corpus.mjs   (`ids.length` per sezione)
  *
  * NON va messa dentro `enumerateSectionArticleIds`: una sezione vuota e'
@@ -71,11 +70,8 @@
  * quindi il caso mascherato e' anche il piu' frequente.
  *
  * Una sezione selezionata con zero osservati e' quindi sempre un abort. Non
- * esiste un caso legittimo fra questi chiamanti: con `--only-ids` entrambi gli
- * script assegnano la STESSA lista di id a ogni sezione
- * (`args.onlyIds && args.onlyIds.length ? args.onlyIds : enumerate...`), quindi
- * una sezione non puo' restare vuota per costruzione dell'input; e con
- * `--section <x>` la sezione selezionata e' una sola. Il chiamante che ha
+ * esiste un caso legittimo fra questi chiamanti. Un filtro sugli ID può
+ * svuotare una sezione e la guardia lo segnala. Il chiamante che ha
  * bisogno di tollerare una sezione vuota — build-plugins/staticPagesPlugin.ts —
  * non usa questa guardia e non deve usarla.
  *
@@ -103,8 +99,8 @@ export function assertCorpusObserved(label, sections) {
       '  materializzati e le sezioni risultavano vuote.\n' +
       '  Il controllo e per-sezione di proposito: una sezione popolata non riscatta una\n' +
       '  sorella vuota, altrimenti un albero smaterializzato a META` passerebbe.\n' +
-      '  Cause tipiche, in ordine di probabilita:\n' +
-      "    - un profilo sparse-checkout che ampute l'albero (vedi assertHeroImagesOnDisk);\n" +
+      '  Cause tipiche:\n' +
+      '    - sorgente del corpus illeggibile o checkout incompleto;\n' +
       '    - `--only-ids` con id che non esistono nella sezione richiesta;\n' +
       '    - `--section <x>` su una sezione che non ha articoli.\n' +
       '  Nessuna di queste e un corpus sano, quindi nessuna deve uscire 0.',

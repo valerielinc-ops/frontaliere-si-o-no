@@ -60,11 +60,6 @@ const RENDER_WORKFLOWS = [
     renderStep: /^Render article \(fast path\)$/,
   },
   {
-    file: '.github/workflows/audit-article-corpus-drift.yml',
-    job: 'audit',
-    renderStep: /^Run the drift audit$/,
-  },
-  {
     file: HUB_WORKFLOW,
     job: 'rerender',
     renderStep: /^Rerender .* hubs$/,
@@ -291,6 +286,20 @@ describe('rerender-article-corpus.yml push filter covers the real article render
       expect(installIndex, `${file} must install dependencies before rendering`).toBeLessThan(renderIndex);
       expect(steps[installIndex].run).toContain(`bash ${RUNTIME_DEPS_INSTALLER}`);
     }
+  });
+});
+
+describe('Audit del corpus pubblico', () => {
+  it('avvia Node con un checkout sparse e senza preparare il renderer', () => {
+    const file = '.github/workflows/audit-article-corpus-drift.yml';
+    const workflow = YAML.parse(fs.readFileSync(path.join(ROOT, file), 'utf8'));
+    const steps = workflow.jobs.audit.steps;
+    const checkout = steps.find((step: { uses?: string }) => step.uses?.startsWith('actions/checkout@'));
+    expect(checkout?.with?.['sparse-checkout-cone-mode']).toBe(false);
+    expect(checkout?.with?.['sparse-checkout']).toContain('/scripts/audit-article-corpus-drift.mjs');
+    const commands = steps.flatMap((step: { run?: string }) => step.run ?? []).join('\n');
+    expect(commands).toContain('node scripts/audit-article-corpus-drift.mjs');
+    expect(commands).not.toMatch(/install-article-renderer|load-rc-env|publish-article-fast/);
   });
 });
 
