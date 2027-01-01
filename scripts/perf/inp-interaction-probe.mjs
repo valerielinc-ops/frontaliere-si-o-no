@@ -40,7 +40,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { chromium, devices } from 'playwright';
 import {
- isValidRun, maxSessionCls, median, medianInp, medianReadingShift, parseRuns, readingShift,
+ expectedScrollTop, isValidRun, maxSessionCls, median, medianInp, medianReadingShift, parseRuns, readingShift,
  scenariosWithoutMeasurement, scrollBreaches, summarizeInteraction, tapShownByItsEffect, transferKb, worstBlock,
 } from './lib/inp-probe-summary.mjs';
 import { SECTION_LEGACY_TI } from '../../build-plugins/shared/cantonResolvers.mjs';
@@ -149,7 +149,25 @@ async function openJobBoard(page, target) {
  * that no change of the page can fall between the two. The app's own copy of
  * the listing is laid out but hidden while the static one is on screen.
  */
-function lookAtListing({ followed, fingerY }) {
+function lookAtListing({ followed }) {
+ const x = 180;
+ const points = [600, 520, 440, 360, 280].filter((y) => y < innerHeight).map((y) => {
+ const element = document.elementFromPoint(x, y);
+ let fixed = false;
+ for (let ancestor = element; ancestor; ancestor = ancestor.parentElement) {
+ if (getComputedStyle(ancestor).position === 'fixed') {
+ fixed = true;
+ break;
+ }
+ }
+ const tag = element?.localName ?? null;
+ const iframe = tag === 'iframe' || window !== window.top;
+ return {
+ x, y, tag, id: element?.id.slice(0, 60), className: element?.getAttribute('class')?.slice(0, 80),
+ fixed, iframe, inMain: Boolean(element?.closest('main')),
+ };
+ });
+ const finger = points.find((point) => point.inMain && !point.fixed && !point.iframe);
  const links = [...document.querySelectorAll('main a[href]')]
  .filter((a) => a.checkVisibility({ visibilityProperty: true }))
  .map((a) => ({ href: a.href, top: a.getBoundingClientRect().top }));
@@ -157,39 +175,60 @@ function lookAtListing({ followed, fingerY }) {
  const pageHeight = document.documentElement.scrollHeight;
  return {
  followedTop: followed ? nearest(links.filter((l) => l.href === followed.href), followed.expected)?.top ?? null : null,
- link: nearest(links, fingerY),
+ link: nearest(links, finger?.y ?? points[0]?.y ?? 0),
+ scrollY, finger, points,
  room: pageHeight - innerHeight - scrollY,
  pageHeight,
  };
 }
 
-async function measureScroll(page, cdp, transfers) {
+async function measureScroll(page, cdp, transfers, artifactName) {
  const since = await page.evaluate(() => performance.now());
  const at = Date.now();
- const fingerY = 600;
  const steps = [];
- const start = await page.evaluate(lookAtListing, { fingerY });
+ const start = await page.evaluate(lookAtListing, {});
  if (!start.link) throw new Error('no link to follow in the listing');
  let seen = start;
- const follow = async (distance, move) => {
- // Nothing left to follow: the step that emptied the screen already recorded the position as lost.
- if (!seen.link) return;
- const followed = { href: seen.link.href, expected: seen.link.top - Math.min(distance, seen.room) };
- await move();
- seen = await page.evaluate(lookAtListing, { followed, fingerY });
- steps.push({ ...followed, top: seen.followedTop });
- };
- for (let i = 0; i < 12; i += 1) {
- await follow(550, async () => {
- await cdp.send('Input.synthesizeScrollGesture', { x: 180, y: fingerY, yDistance: -550, speed: 1500, gestureSourceType: 'touch' });
+ let failedGesture = null;
+ for (let i = 0; i <= 12; i += 1) {
+ const waiting = i === 12;
+ const before = await page.evaluate(lookAtListing, {});
+ if (!before.link) break;
+ const distance = waiting ? 0 : Math.min(550, Math.max(0, before.room));
+ if (!waiting && distance === 0) continue;
+ const { finger } = before;
+ if (waiting) {
+ await page.waitForTimeout(AFTER_SCROLL_MS);
+ } else if (finger) {
+ await cdp.send('Input.synthesizeScrollGesture', { x: finger.x, y: finger.y, yDistance: -550, speed: 1500, gestureSourceType: 'touch' });
  await page.waitForTimeout(300);
- });
  }
- await follow(0, () => page.waitForTimeout(AFTER_SCROLL_MS));
+ const followed = { href: before.link.href, expected: before.link.top - distance };
+ seen = await page.evaluate(lookAtListing, { followed });
+ const step = {
+ href: followed.href, beforeTop: before.link.top, top: seen.followedTop, distance,
+ scrollYBefore: before.scrollY, scrollYAfter: seen.scrollY,
+ finger: finger ?? null, ...(waiting ? {} : { points: before.points }),
+ };
+ if (!waiting && (!finger || seen.scrollY === before.scrollY)) {
+ failedGesture = { step: i + 1, ...step };
+ const screenshot = `${artifactName}-gesto-fallito.png`;
+ try {
+ await page.screenshot({ path: path.join(outDir, screenshot), timeout: 5000 });
+ failedGesture.screenshot = screenshot;
+ } catch (error) {
+ failedGesture.screenshotError = String(error);
+ }
+ steps.push(step);
+ break;
+ }
+ steps.push({ ...step, expected: expectedScrollTop(step) });
+ }
  const probe = await page.evaluate(() => window.__inpProbe);
  return {
  cls: maxSessionCls(probe.shifts, since),
- readingShift: readingShift(steps),
+ readingShift: failedGesture ? null : readingShift(steps),
+ failedGesture,
  dataKbAfter: transferKb(transfers, 'data', at),
  dataKbTotal: transferKb(transfers, 'data'),
  jsKbAfter: transferKb(transfers, 'js', at),
@@ -210,7 +249,7 @@ async function recordTransfers(cdp) {
 }
 
 /** Every result of one cold page: a scenario that has to open the board first also yields that first tap. */
-async function runScenario(browser, scenario) {
+async function runScenario(browser, scenario, run) {
  const context = await browser.newContext({ ...devices['Pixel 5'] });
  await context.addInitScript(observeInit);
  const page = await context.newPage();
@@ -225,7 +264,8 @@ async function runScenario(browser, scenario) {
  const loadBlocking = await page.evaluate(() => Math.round(window.__inpProbe.loaf.reduce((s, f) => s + (f.blocking || 0), 0)));
  const consent = await acceptConsent(page);
  if (scenario.kind === 'scroll') {
- return [{ ...base, ok: true, loadBlocking, consent, scroll: await measureScroll(page, cdp, transfers) }];
+ const scroll = await measureScroll(page, cdp, transfers, `${scenario.id}-${run}`);
+ return [{ ...base, ok: !scroll.failedGesture, loadBlocking, consent, scroll }];
  }
  const target = scenario.locate(page);
  if (scenario.open) {
@@ -245,11 +285,12 @@ async function runScenario(browser, scenario) {
  return results;
 }
 
+await fs.mkdir(outDir, { recursive: true });
 const browser = await chromium.launch();
 const results = [];
 try {
  for (const scenario of SCENARIOS) {
- for (let i = 0; i < runs; i += 1) results.push(...(await runScenario(browser, scenario)).map((r) => ({ run: i + 1, ...r })));
+ for (let i = 0; i < runs; i += 1) results.push(...(await runScenario(browser, scenario, i + 1)).map((r) => ({ run: i + 1, ...r })));
  }
 } finally {
  await browser.close();
@@ -288,6 +329,14 @@ for (const scenario of tapScenarios) {
  }
 }
 
+function describeFailedGesture(gesture) {
+ const points = gesture.finger ? [gesture.finger] : gesture.points;
+ const targets = points.map(({ y, tag, id, className, fixed, iframe }) =>
+ `y=${y} ${tag ?? 'nessun elemento'}${id ? `#${id}` : ''}${className ? ` [${className}]` : ''} (fixed=${fixed}, iframe=${iframe})`);
+ return `gesto non eseguito: ${targets.join(', ') || 'nessun elemento'} (scrollY ${gesture.scrollYBefore} → ${gesture.scrollYAfter})`
+ .replaceAll('|', '&#124;').replace(/\s+/g, ' ');
+}
+
 const scrollRows = SCENARIOS.filter((s) => s.kind === 'scroll').map((scenario) => {
  const ok = results.filter((r) => r.scenario === scenario.id && isValidRun(r));
  const pick = (fn, digits) => median(ok.map((r) => fn(r.scroll)), digits);
@@ -306,6 +355,8 @@ const scrollRows = SCENARIOS.filter((s) => s.kind === 'scroll').map((scenario) =
  worstBlock: worst ? `${worst.blocking} ${worst.script}`.trim() : null,
  consent: `${ok.filter((r) => r.consent).length}/${ok.length} accepted`,
  breaches: ok.length ? scrollBreaches(measured) : [],
+ failedGestures: results.filter((r) => r.scenario === scenario.id && r.scroll?.failedGesture)
+ .map((r) => `run ${r.run}: ${describeFailedGesture(r.scroll.failedGesture)}`),
  };
 });
 
@@ -319,12 +370,11 @@ const markdown = [
  '',
  '| scroll | runs | CLS | reading position moved px | data KB after / whole visit | JS KB after | worst block ms (any run) | consent | outcome |',
  '|---|---|---|---|---|---|---|---|---|',
- ...scrollRows.map((r) => `| ${r.scenario} | ${r.runs} | ${fmt(r.cls)} | ${fmt(r.readingShift)} | ${fmt(r.dataKbAfter)} / ${fmt(r.dataKbTotal)} | ${fmt(r.jsKbAfter)} | ${fmt(r.worstBlock)} | ${r.consent} | ${r.breaches.join('; ') || (r.cls === null ? '—' : 'within limits')} |`),
+ ...scrollRows.map((r) => `| ${r.scenario} | ${r.runs} | ${fmt(r.cls)} | ${fmt(r.readingShift)} | ${fmt(r.dataKbAfter)} / ${fmt(r.dataKbTotal)} | ${fmt(r.jsKbAfter)} | ${fmt(r.worstBlock)} | ${r.consent} | ${[...r.breaches, ...r.failedGestures].join('; ') || (r.cls === null ? '—' : 'within limits')} |`),
  '',
- ...results.filter((r) => !r.ok).map((r) => `- ${r.scenario} run ${r.run}: ${r.error}`),
+ ...results.filter((r) => !r.ok && !r.scroll?.failedGesture).map((r) => `- ${r.scenario} run ${r.run}: ${r.error}`),
 ].join('\n');
 
-await fs.mkdir(outDir, { recursive: true });
 await fs.writeFile(path.join(outDir, 'inp-probe.json'), JSON.stringify({ origin, runs, measuredAt: new Date().toISOString(), rows, scrollRows, results }, null, 2));
 await fs.writeFile(path.join(outDir, 'inp-probe.md'), `${markdown}\n`);
 if (process.env.GITHUB_STEP_SUMMARY) await fs.appendFile(process.env.GITHUB_STEP_SUMMARY, `${markdown}\n`);
@@ -336,5 +386,10 @@ if (missing.length) {
 }
 if (enforce && scrollRows.some((r) => r.breaches.length)) {
  console.error('scroll limits exceeded, see the table above');
+ process.exitCode = 1;
+}
+
+if (enforce && scrollRows.some((r) => r.failedGestures.length)) {
+ console.error('gesto non eseguito, vedi la tabella');
  process.exitCode = 1;
 }
