@@ -1,3 +1,4 @@
+import type { Locale } from '../i18n';
 import type { Pharmacy } from './types';
 
 const ITALIAN_COMPANY_FORM = String.raw`(?:S\.?\s*A\.?\s*S\.?|S\.?\s*R\.?\s*L\.?|S\.?\s*N\.?\s*C\.?)`;
@@ -72,11 +73,36 @@ function fitNameWithoutEllipsis(value: string, budget: number): string {
   return fitted || value;
 }
 
-function pharmacyTitleBase(pharmacy: Pharmacy, discriminator: string): string {
-  const citySuffix = ` — ${pharmacy.city}`;
-  const nameBudget = Math.max(1, 52 - citySuffix.length - discriminator.length);
-  const name = fitNameWithoutEllipsis(pharmacyNameForSeo(pharmacy.name), nameBudget);
-  return `${name}${citySuffix}${discriminator}`;
+const PHARMACY_TITLE_MAX = 52;
+const HOURS_SUFFIX: Record<Locale, string> = {
+  it: ': orari',
+  en: ': opening hours',
+  de: ': Öffnungszeiten',
+  fr: ': horaires',
+};
+const LOWERCASE_NAME_WORDS = new Set(['di', 'del', 'della', 'dei', 'delle', 'al', 'alla', 'e', 'in']);
+
+function pharmacyTitleName(name: string): string {
+  const seoName = pharmacyNameForSeo(name);
+  if (!seoName.includes(' ') || seoName !== seoName.toUpperCase()) return seoName;
+  return seoName.split(' ').map((word, index) => {
+    if (/^(?:\p{Lu}\.)+\p{Lu}?$/u.test(word)) return word;
+    const lower = word.toLowerCase();
+    if (index > 0 && LOWERCASE_NAME_WORDS.has(lower)) return lower;
+    // "DR.FABIO" is two words, "DR.SSA" and "DOTT.RI" are one abbreviation.
+    return lower.replace(/(^|[^\p{L}])(\p{L}+)/gu, (match, separator, part) =>
+      separator === '.' && /^(?:ssa|sse|ri|i)$/.test(part) ? match : separator + part[0].toUpperCase() + part.slice(1));
+  }).join(' ');
+}
+
+function pharmacyTitleBase(pharmacy: Pharmacy, discriminator: string, locale?: Locale): string {
+  const citySuffix = ` — ${pharmacy.city}${discriminator}`;
+  const name = pharmacyTitleName(pharmacy.name);
+  const suffix = locale && pharmacy.openingHours?.length ? HOURS_SUFFIX[locale] : '';
+  if (suffix && name.length + citySuffix.length + suffix.length <= PHARMACY_TITLE_MAX) {
+    return `${name}${citySuffix}${suffix}`;
+  }
+  return `${fitNameWithoutEllipsis(name, Math.max(1, PHARMACY_TITLE_MAX - citySuffix.length))}${citySuffix}`;
 }
 
 function pharmacyDiscriminator(pharmacy: Pharmacy, duplicateKeys: ReadonlySet<string>): string {
@@ -89,10 +115,11 @@ function pharmacyDiscriminator(pharmacy: Pharmacy, duplicateKeys: ReadonlySet<st
   return ` · ${pharmacy.ministryId ? `#${pharmacy.ministryId}` : `${pharmacy.postalCode} ${compactAddress}`}`;
 }
 
-const pharmacyTitleCache = new WeakMap<object, Map<string, string>>();
+const pharmacyTitleCache = new WeakMap<readonly Pharmacy[], Map<Locale | undefined, Map<string, string>>>();
 
-function buildPharmacyTitleMap(pharmacies: readonly Pharmacy[]): Map<string, string> {
-  const cached = pharmacyTitleCache.get(pharmacies);
+function buildPharmacyTitleMap(pharmacies: readonly Pharmacy[], locale?: Locale): Map<string, string> {
+  const catalogueTitles = pharmacyTitleCache.get(pharmacies) ?? new Map();
+  const cached = catalogueTitles.get(locale);
   if (cached) return cached;
 
   const duplicateKeys = new Set(
@@ -117,13 +144,17 @@ function buildPharmacyTitleMap(pharmacies: readonly Pharmacy[]): Map<string, str
     const discriminator = rank
       ? ` · #${rank}`
       : pharmacyDiscriminator(pharmacy, duplicateKeys);
-    titles.set(pharmacy.id, pharmacyTitleBase(pharmacy, discriminator));
+    titles.set(pharmacy.id, pharmacyTitleBase(pharmacy, discriminator, locale));
   }
-  pharmacyTitleCache.set(pharmacies, titles);
+  catalogueTitles.set(locale, titles);
+  pharmacyTitleCache.set(pharmacies, catalogueTitles);
   return titles;
 }
 
-/** Build the unique pharmacy title used by both static pages and SPA SEO. */
-export function buildPharmacyTitle(pharmacy: Pharmacy, pharmacies: readonly Pharmacy[]): string {
-  return buildPharmacyTitleMap(pharmacies).get(pharmacy.id) || pharmacy.name;
+export function buildPharmacyTitle(pharmacy: Pharmacy, pharmacies: readonly Pharmacy[], locale: Locale = 'it'): string {
+  return buildPharmacyTitleMap(pharmacies, locale).get(pharmacy.id) || pharmacyTitleBase(pharmacy, '', locale);
+}
+
+export function buildPharmacyTitleWithoutHours(pharmacy: Pharmacy, pharmacies: readonly Pharmacy[]): string {
+  return buildPharmacyTitleMap(pharmacies).get(pharmacy.id) || pharmacyTitleBase(pharmacy, '');
 }

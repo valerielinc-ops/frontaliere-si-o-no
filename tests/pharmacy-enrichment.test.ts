@@ -1463,7 +1463,7 @@ describe('pharmacy enrichment', () => {
   it('keeps the legal entity in the body while making the SEO title extractable', () => {
     expect(pharmacyNameForSeo(pharmacy.name)).toBe('FARMACIA INTERNAZIONALE DI CASCIAGO');
     const title = buildPharmacyTitle(pharmacy, [pharmacy]);
-    expect(title).toBe('FARMACIA INTERNAZIONALE DI CASCIAGO — Casciago');
+    expect(title).toBe('Farmacia Internazionale di Casciago — Casciago');
     expect(title).not.toContain('…');
   });
 
@@ -1503,9 +1503,26 @@ describe('pharmacy enrichment', () => {
 
   it('builds clean, complete local titles from the reported directory records', () => {
     const farm = { ...pharmacy, name: 'FARMACIA ALFA & C.SAS', city: 'Lavena Ponte Tresa' };
-    expect(buildPharmacyTitle(farm, [farm])).toBe('FARMACIA ALFA — Lavena Ponte Tresa');
+    expect(buildPharmacyTitle(farm, [farm])).toBe('Farmacia Alfa — Lavena Ponte Tresa');
     const ponteChiasso = { ...pharmacy, name: 'Farmacia di Ponte Chiasso S.a.s. della HSA Farma S.r.l.', city: 'Como' };
     expect(buildPharmacyTitle(ponteChiasso, [ponteChiasso])).toBe('Farmacia di Ponte Chiasso — Como');
+  });
+
+  it('aggiunge gli orari localizzati solo se il nome intero e la città entrano nel limite', () => {
+    const openingHours: Pharmacy['openingHours'] = [{ dayOfWeek: 'monday', opens: '08:30', closes: '20:00' }];
+    const short = { ...pharmacy, id: 'titolo-breve', name: 'FARMACIA S. G.B. DI SAN GIORGIO', city: 'Como', openingHours };
+    const long = { ...pharmacy, id: 'titolo-lungo', name: 'Farmacia Santissima Trinità di Ponte', city: 'Casciago', openingHours };
+    const noHours = { ...short, id: 'senza-orari', name: 'Farmacia Beta', openingHours: [] };
+    const catalogue = [short, long, noHours];
+
+    expect(buildPharmacyTitle(short, catalogue)).toBe('Farmacia S. G.B. di San Giorgio — Como: orari');
+    expect(buildPharmacyTitle(short, catalogue, 'en')).toBe('Farmacia S. G.B. di San Giorgio — Como');
+    expect(buildPharmacyTitle(noHours, catalogue)).toBe('Farmacia Beta — Como');
+    const named = (name: string) => buildPharmacyTitle({ ...noHours, id: name, name }, []);
+    expect(named('FARMACIA DR.FABIO ESEMPIO')).toBe('Farmacia Dr.Fabio Esempio — Como');
+    expect(named("FARMACIA SANT'ANNA DELLA DR.SSA ESEMPIO")).toBe("Farmacia Sant'Anna della Dr.ssa Esempio — Como");
+    expect(named('LAFARMACIA.COMO')).toBe('LAFARMACIA.COMO — Como');
+    expect(buildPharmacyTitle(long, catalogue)).toBe('Farmacia Santissima Trinità di Ponte — Casciago');
   });
 
   it('keeps whole name tokens and removes separators left at the title budget boundary', () => {

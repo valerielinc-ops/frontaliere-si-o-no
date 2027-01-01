@@ -1,3 +1,4 @@
+import { normalizeShellTitle } from '../../build-plugins/shared/titleSuffix';
 import { pharmacyMetaDescription } from './faq';
 import type { Locale } from '../i18n';
 import type { SEOMetadata } from '../seoService';
@@ -22,7 +23,7 @@ import { dutyWeekArchiveMetaTitle, isClosedDutyWeek } from './dutyWeekHistory';
 import { buildDutyCoverageMatrix, type DutyCoverageMatrixModel } from './dutyCoverageMatrix';
 import { buildItalyDutyWeekModel, currentItalyDutyWeekStart, type ItalyDutySourceRegistry, type ItalyDutyWeekModel } from './italyDuty';
 import { currentDutyForRegion } from './duties';
-import { buildPharmacyTitle } from './title';
+import { buildPharmacyTitle, buildPharmacyTitleWithoutHours } from './title';
 import { pharmacyFaqStructuredData } from './faq';
 import { pharmacyGoogleMapsSearchUrl, pharmacyGoogleMapsUrl, safePharmacyUrl, type Pharmacy, type PharmacyCatalogueDataset, type PharmacyDutiesDataset } from './types';
 import dutiesJson from '../../data/pharmacy-duties-ticino.json';
@@ -205,7 +206,7 @@ function pharmacyRuntimeTitle(path: PharmacyPath, locale: Locale): { title: stri
       && pharmacyCitySlug(pharmacy!.city) === path.citySlug
       && (expectedCountry !== 'IT' || provinceSlugForPharmacy(pharmacy!) === path.areaSlug);
     return matchesRoute
-      ? { title: buildPharmacyTitle(pharmacy!, BORDER_PHARMACIES), resolved: true, pharmacy }
+      ? { title: normalizeShellTitle(buildPharmacyTitle(pharmacy!, BORDER_PHARMACIES, locale)), resolved: true, pharmacy }
       : { title: expectedCountry === 'IT' ? copy.italyTitle : copy.cantonTitle, resolved: false };
   }
   return { title: copy.hubTitle, resolved: false };
@@ -481,7 +482,7 @@ export function resolvePharmacySeoMetadata(
         ? coverageMatrix.releaseReady
         : true);
   const description = pharmacy
-    ? pharmacyMetaDescription(pharmacy, title, locale)
+    ? pharmacyMetaDescription(pharmacy, buildPharmacyTitleWithoutHours(pharmacy, BORDER_PHARMACIES), locale)
     : model
     ? copy.dutyWeekDescription
     : italyModel

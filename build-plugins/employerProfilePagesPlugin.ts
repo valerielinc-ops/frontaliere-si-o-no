@@ -43,6 +43,7 @@
 import { cantonPlacePhrase, capitalizeFirst, frenchTheCanton } from '../services/cantonList';
 import { reportedSalarySummary, isReportedAnnualChfSalary } from './shared/realSalaryMedian';
 import { reportedSalaryNote } from './shared/reportedSalaryNote';
+import { SALARY_ESTIMATE_SUFFIX } from './shared/salaryEstimateSuffix';
 import fs from 'node:fs';
 import np from 'node:path';
 import type { Plugin } from 'vite';
@@ -314,40 +315,56 @@ const EOC_CAREERS_URL = 'https://www.eoc.ch/lavorare-in-eoc/offerte-lavoro.html'
 
 const EOC_PROFILE_COPY = {
   it: {
-    title: 'Ente Ospedaliero Cantonale (EOC): rete e carriere',
+    title: "Lavorare all'EOC: offerte di lavoro e stipendi stimati",
+    titleWithoutPay: "Lavorare all'EOC: offerte di lavoro negli ospedali",
+    titleWithoutJobs: 'Ente Ospedaliero Cantonale (EOC): rete e carriere',
     heading: 'EOC – Ente Ospedaliero Cantonale',
     lede: 'L’EOC riunisce gli ospedali pubblici del Ticino in una rete con più sedi.',
-    description: 'Scopri l’Ente Ospedaliero Cantonale (EOC), la rete ospedaliera pubblica del Ticino, le sue sedi e il percorso per candidarti.',
+    description: 'Consulta le offerte di lavoro aperte dell’Ente Ospedaliero Cantonale (EOC), con stipendi stimati e sedi di lavoro.',
+    descriptionWithoutPay: 'Consulta le offerte di lavoro aperte dell’Ente Ospedaliero Cantonale (EOC), con le sedi e come candidarti.',
+    descriptionWithoutJobs: 'Scopri l’Ente Ospedaliero Cantonale (EOC), la rete ospedaliera pubblica del Ticino, le sue sedi e il percorso per candidarti.',
     network: 'La rete comprende gli ospedali regionali di Bellinzona, Locarno, Lugano e Mendrisio.',
     sitesWithJobs: 'Sedi con annunci',
     networkLink: 'Ospedali e istituti EOC',
     careersLink: 'Portale ufficiale per le candidature EOC',
   },
   en: {
-    title: 'Ente Ospedaliero Cantonale (EOC): network and careers',
+    title: 'Jobs at EOC: openings and estimated salaries',
+    titleWithoutPay: 'Jobs at EOC: openings in Ticino’s hospitals',
+    titleWithoutJobs: 'Ente Ospedaliero Cantonale (EOC): network and careers',
     heading: 'EOC – Ticino’s public hospital network',
     lede: 'The Ente Ospedaliero Cantonale brings together Ticino’s public hospitals across multiple sites.',
-    description: 'Explore the Ente Ospedaliero Cantonale (EOC), Ticino’s public hospital network, its sites and how to apply.',
+    description: 'Browse open jobs at Ente Ospedaliero Cantonale (EOC), with estimated salaries and work locations.',
+    descriptionWithoutPay: 'Browse open jobs at Ente Ospedaliero Cantonale (EOC), with work locations and how to apply.',
+    descriptionWithoutJobs: 'Explore the Ente Ospedaliero Cantonale (EOC), Ticino’s public hospital network, its sites and how to apply.',
     network: 'The network includes the regional hospitals of Bellinzona, Locarno, Lugano and Mendrisio.',
     sitesWithJobs: 'Sites with active listings',
     networkLink: 'EOC hospitals and institutes',
     careersLink: 'Official EOC careers portal',
   },
   de: {
-    title: 'Ente Ospedaliero Cantonale (EOC): Spitäler und Karriere',
+    title: 'EOC: offene Stellen und geschätzte Löhne',
+    titleWithoutPay: 'EOC: offene Stellen in den Tessiner Spitälern',
+    titleWithoutJobs: 'Ente Ospedaliero Cantonale (EOC): Spitäler und Karriere',
     heading: 'EOC – Öffentliches Spitalnetz im Tessin',
     lede: 'Das Ente Ospedaliero Cantonale verbindet die öffentlichen Spitäler des Tessins an mehreren Standorten.',
-    description: 'Lernen Sie das öffentliche Spitalnetz des Tessins kennen: Standorte und Bewerbung beim Ente Ospedaliero Cantonale (EOC).',
+    description: 'Hier finden Sie offene Stellen beim Ente Ospedaliero Cantonale (EOC) mit geschätzten Löhnen und Arbeitsorten.',
+    descriptionWithoutPay: 'Hier finden Sie offene Stellen beim Ente Ospedaliero Cantonale (EOC) mit Arbeitsorten und Bewerbungsweg.',
+    descriptionWithoutJobs: 'Lernen Sie das öffentliche Spitalnetz des Tessins kennen: Standorte und Bewerbung beim Ente Ospedaliero Cantonale (EOC).',
     network: 'Zum Netz gehören die Regionalspitäler in Bellinzona, Locarno, Lugano und Mendrisio.',
     sitesWithJobs: 'Standorte mit offenen Stellen',
     networkLink: 'Spitäler und Institute des EOC',
     careersLink: 'Offizielles Bewerbungsportal des EOC',
   },
   fr: {
-    title: 'Ente Ospedaliero Cantonale (EOC) : réseau et carrières',
+    title: "EOC : offres d'emploi et salaires estimés",
+    titleWithoutPay: "EOC : offres d'emploi dans les hôpitaux du Tessin",
+    titleWithoutJobs: 'Ente Ospedaliero Cantonale (EOC) : réseau et carrières',
     heading: 'EOC – Réseau hospitalier public du Tessin',
     lede: 'L’Ente Ospedaliero Cantonale réunit les hôpitaux publics du Tessin sur plusieurs sites.',
-    description: 'Découvrez le réseau hospitalier public du Tessin, ses établissements et les démarches pour postuler à l’Ente Ospedaliero Cantonale (EOC).',
+    description: 'Consultez les offres d’emploi de l’Ente Ospedaliero Cantonale (EOC), avec les salaires estimés et les lieux de travail.',
+    descriptionWithoutPay: 'Consultez les offres d’emploi de l’Ente Ospedaliero Cantonale (EOC), avec les lieux de travail et comment postuler.',
+    descriptionWithoutJobs: 'Découvrez le réseau hospitalier public du Tessin, ses établissements et les démarches pour postuler à l’Ente Ospedaliero Cantonale (EOC).',
     network: 'Le réseau comprend les hôpitaux régionaux de Bellinzone, Locarno, Lugano et Mendrisio.',
     sitesWithJobs: 'Sites avec des annonces actives',
     networkLink: 'Hôpitaux et instituts de l’EOC',
@@ -355,9 +372,14 @@ const EOC_PROFILE_COPY = {
   },
 } satisfies Record<Locale, {
   title: string;
+  /** Jobs are listed, but no card shows a salary. */
+  titleWithoutPay: string;
+  titleWithoutJobs: string;
   heading: string;
   lede: string;
   description: string;
+  descriptionWithoutPay: string;
+  descriptionWithoutJobs: string;
   network: string;
   sitesWithJobs: string;
   networkLink: string;
@@ -1197,6 +1219,8 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
         // The slug groups display names, so even a row withheld in one locale
         // can contradict the identity of the employer shared by the bucket.
         const hasEocConflict = group.some(isAttestedEocJob) && group.some(hasConflictingEocJobIdentity);
+        const emptyEocProfile = !hasEocConflict && (group.some(isAttestedEocJob)
+          || (group.length === 0 && slug === EOC_COMPANY_KEY && profile.companyKey === EOC_COMPANY_KEY));
         const rendered = LOCALES.map((locale) => {
           const localeGroup = filterJobsToActiveDetails(
             selectProfileLocaleInventory(group, locale),
@@ -1320,14 +1344,20 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
           // numbers behind the wording and for why <title> is brand-first
           // while <h1> is phrase-first.
           const titleCandidates = employerTitleCandidates(locale, liveProfile.name, hasReportedPay);
-          const title = eocCopy
-            ? normalizeShellTitle(eocCopy.title)
+          const eocMetaCopy = eocCopy ?? (liveActive === 0 && emptyEocProfile ? EOC_PROFILE_COPY[locale] : undefined);
+          const hasListedJobs = itemListElements.length > 0;
+          // «Stipendi stimati» is a promise about this page: made only when a listed card shows an estimate.
+          const showsSalaryEstimate = bodyHtml.includes(SALARY_ESTIMATE_SUFFIX[locale]);
+          const title = eocMetaCopy
+            ? normalizeShellTitle(!hasListedJobs ? eocMetaCopy.titleWithoutJobs : showsSalaryEstimate ? eocMetaCopy.title : eocMetaCopy.titleWithoutPay)
             : composePlaceTitle(titleCandidates, TITLE_MAX_CHARS, (s) => esc(s).length);
           if (!metadataOnlySlugs) {
             const html = buildSeoPageHtml({
               locale,
               title,
-              description: eocCopy?.description ?? employerProfileMetaDescription(liveProfile, locale, hasReportedPay),
+              description: eocMetaCopy
+                ? !hasListedJobs ? eocMetaCopy.descriptionWithoutJobs : showsSalaryEstimate ? eocMetaCopy.description : eocMetaCopy.descriptionWithoutPay
+                : employerProfileMetaDescription(liveProfile, locale, hasReportedPay),
               canonicalUrl,
               robots: indexable ? 'index,follow' : 'noindex,follow',
               extraHeadHtml: indexable ? undefined : EMPLOYER_PROFILE_NOINDEX_MARKER,

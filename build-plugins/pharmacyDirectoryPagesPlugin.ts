@@ -45,7 +45,7 @@ import { pharmacyGoogleMapsSearchUrl, pharmacyGoogleMapsUrl, safePharmacyUrl, ty
 import dutiesJson from '../data/pharmacy-duties-ticino.json';
 import completeTicinoJson from '../data/pharmacies-ticino-complete.json';
 import { shouldEmitLocale } from './shared/localeEmitFilter';
-import { buildPharmacyTitle } from '../services/pharmacies/title';
+import { buildPharmacyTitle, buildPharmacyTitleWithoutHours } from '../services/pharmacies/title';
 import { PARTIAL_HOURS, hoursAreComplete, publishedHours, pharmacyMetaDescription, pharmacyFaqHeading, pharmacyFaqItems, pharmacyFaqStructuredData } from '../services/pharmacies/faq';
 import { getSafeDistPageTargets } from './shared/distPathSafety';
 import { hasClaimedOrReservedPath } from './sharedWriteRegistry';
@@ -849,7 +849,7 @@ function pageTitle(kind: PharmacyPageKind, locale: Locale, descriptor: PageDescr
     : DUTY_WEEK_COPY[locale].title(descriptor.weekStart || '');
   if (kind === 'italy-duty-hub') return locale === 'it' ? 'Farmacie di turno in Italia' : locale === 'en' ? 'On-duty pharmacies in Italy' : locale === 'de' ? 'Notdienst-Apotheken in Italien' : 'Pharmacies de garde en Italie';
   if (kind === 'italy-duty-week') return ITALY_DUTY_COPY[locale].title(descriptor.weekStart || '');
-  if (kind === 'pharmacy') return buildPharmacyTitle(descriptor.pharmacy!, BORDER_PHARMACIES);
+  if (kind === 'pharmacy') return buildPharmacyTitleWithoutHours(descriptor.pharmacy!, BORDER_PHARMACIES);
   return copy.cityTitle(descriptor.cityName || '', descriptor.country || 'CH');
 }
 
@@ -885,15 +885,15 @@ function compactTitle(value: string, max = 52): string {
 }
 
 function shellTitle(descriptor: PageDescriptor, locale: Locale): string {
-  const title = pageTitle(descriptor.kind, locale, descriptor);
-  return descriptor.kind === 'pharmacy' ? title : compactTitle(title);
+  if (descriptor.kind === 'pharmacy') return buildPharmacyTitle(descriptor.pharmacy!, BORDER_PHARMACIES, locale);
+  return compactTitle(pageTitle(descriptor.kind, locale, descriptor));
 }
 
 function pageDescription(descriptor: PageDescriptor, locale: Locale): string {
   const copy = COPY[locale];
   if (descriptor.kind === 'pharmacy' && descriptor.pharmacy) {
     const pharmacy = descriptor.pharmacy;
-    return pharmacyMetaDescription(pharmacy, buildPharmacyTitle(pharmacy, BORDER_PHARMACIES), locale);
+    return pharmacyMetaDescription(pharmacy, buildPharmacyTitleWithoutHours(pharmacy, BORDER_PHARMACIES), locale);
   }
   if (descriptor.kind === 'city' || descriptor.kind === 'area' || descriptor.kind === 'duty-city') {
     return `${descriptor.cityName || descriptor.areaName || ''}: ${pageLede(descriptor.kind, locale, descriptor.country)}`;
