@@ -587,7 +587,7 @@ import { listJobsSeoAdapterFiles, listJobsSeoExpiredSliceFiles } from './shared/
 import type { EmittedEmployerProfile } from './shared/buildSignals';
 import { MIN_JOBS_FOR_CANTON_PAGE } from './weeklyEmployersData';
 import { EOC_COMPANY_KEY, hasConflictingEocJobIdentity, isAttestedEocJob } from './employerProfilePagesPlugin';
-import { dominant, foldDeclaredAliases, hasMixedEmployerKeys, settleDeclaredEmployers } from './shared/employerProfileRecords.mjs';
+import { dominant, foldDeclaredAliases, hasMixedEmployerKeys, settleDeclaredEmployerCities, settleDeclaredEmployers } from './shared/employerProfileRecords.mjs';
 import { forceGc } from './shared/forceGc';
 import {
   resolveCantonSection as sharedResolveCantonSection,
@@ -4588,6 +4588,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  citySlug: (rawLocation) => normalizeCitySlug(rawLocation),
  };
  const companyCityPlan = buildCompanyCityPlan(validJobs, companyCityDeps);
+ settleDeclaredEmployerCities(companyCityPlan);
  /** Path of a company × city hub — the ONE builder used by Phase 3.4's emit and by every link to it. */
  const companyCityHubPath = (locale: (typeof localeList)[number], canton: string, companySlug: string, citySlug: string): string =>
  withSlash(`${localePrefix[locale]}/${sharedResolveCantonSection(locale, canton)}/${companyRoutePrefix[locale]}-${companySlug}-${citySlug}`.replace(/\/+/g, '/'));

@@ -89,6 +89,9 @@ describe('place link', () => {
 
 describe('employer link', () => {
   it('keeps the Ticino employer page', () => {
+    // A declared alias opens the page that lists the ads of its employer.
+    expect(jobCompanyTarget({ company: 'Coop Genossenschaft', canton: 'TI' }, [], 'it').href)
+      .toBe('/cerca-lavoro-ticino/azienda-coop/');
     expect(jobCompanyTarget({ company: 'Acme SA', canton: 'TI' }, [], 'de').href)
       .toBe('/de/jobs-im-tessin/unternehmen-acme-sa/');
   });

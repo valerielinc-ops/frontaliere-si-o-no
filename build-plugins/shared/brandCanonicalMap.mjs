@@ -84,6 +84,10 @@ export const BRAND_CANONICAL_MAP = {
     aliases: ['ente-ospedaliero-cantonale-eoc'],
   },
   'corner-banca': { canonical: 'corner-banca', aliases: ['corner-banca-sa'] },
+  // One crawler, two display names for the same cooperative: about half of the
+  // ads carry the legal form. Owner decision 2027-01-01: one employer. The other
+  // formats (Coop City, Coop Ristorante, Coop Pronto AG, …) stay on their own.
+  coop: { canonical: 'coop', aliases: ['coop-genossenschaft'] },
   // The same case, for every employer whose Job-Room ads open the vacancy site
   // its own crawler reads, or name the same company with its legal form
   // (compared on the job slices of 2026-12-29).

@@ -14,7 +14,6 @@
 
 import type { Firestore } from 'firebase/firestore';
 import { canonicalCompanyProfileSlug } from '../build-plugins/shared/companyProfileSlug.mjs';
-import { sameCompanyFollowGroup } from '../build-plugins/shared/companyFollowGroups.mjs';
 import {
   buildJobAlertConsentProof,
   planJobAlertConsentUpgrade,
@@ -411,9 +410,9 @@ export async function createAlert(
   // One followed employer = one alert, whichever writer got there first:
   // the exact key (the confirmation endpoint may already have created it from
   // the server-side follow intent, functions/src/companyFollowIntents.js, with
-  // another locale or provenance, i.e. another idempotency key) or another
-  // member of the same follow group (build-plugins/shared/companyFollowGroups.mjs:
-  // following `coop` while `coop-genossenschaft` is followed returns that one).
+  // another locale or provenance, i.e. another idempotency key) or a former name
+  // of the employer (build-plugins/shared/brandCanonicalMap.mjs: following `coop`
+  // while `coop-genossenschaft` is followed returns that one).
   const existingFollow = canonicalSpecificCompanyKey
     ? findCompanyAlertForKey(
       existing.docs.map((d) => ({ doc: d, ...(d.data() as { specificCompanyKey?: string | null; active?: boolean }) })),
@@ -957,10 +956,11 @@ export async function listFollowedCompanies(userId: string): Promise<JobAlert[]>
 }
 
 /**
- * The alert that follows `key`: the exact pin first, then any pin of the same
- * follow group (build-plugins/shared/companyFollowGroups.mjs), so a user who
- * follows `coop-genossenschaft` sees «following» on the `coop` page too and the
- * group keeps one follow. Inactive rows never count.
+ * The alert that follows `key`: the exact pin first, then a pin saved under a
+ * declared alias of the employer (build-plugins/shared/brandCanonicalMap.mjs).
+ * The stored key is never rewritten, so a user who followed `coop-genossenschaft`
+ * sees «following» on the `coop` page and the employer keeps one follow. Inactive
+ * rows never count.
  */
 export function findCompanyAlertForKey<T extends { specificCompanyKey?: string | null; active?: boolean }>(
   alerts: readonly T[],
@@ -969,7 +969,7 @@ export function findCompanyAlertForKey<T extends { specificCompanyKey?: string |
   if (!key) return null;
   const live = alerts.filter((a) => a.active !== false && Boolean(a.specificCompanyKey));
   return live.find((a) => a.specificCompanyKey === key)
-    || live.find((a) => sameCompanyFollowGroup(String(a.specificCompanyKey), key))
+    || live.find((a) => canonicalCompanyProfileSlug(String(a.specificCompanyKey)) === canonicalCompanyProfileSlug(key))
     || null;
 }
 

@@ -14,6 +14,7 @@ import {
 } from '@/build-plugins/shared/cantonSection';
 import { resolveCantonCityHub } from '@/build-plugins/shared/cantonCities';
 import { canonicalCompanyProfileSlug, rawCompanySlug } from '@/build-plugins/shared/companyProfileSlug.mjs';
+import { resolveBrandCanonical } from '@/build-plugins/shared/brandCanonicalMap.mjs';
 import { CITY_HUB_KEYS } from '@/build-plugins/cityJobsHub';
 import { buildPath } from '@/services/router';
 import { getCantonI18nParams, type Locale } from '@/services/i18n';
@@ -86,7 +87,8 @@ export function jobCompanyTarget(
   const canton = resolveJobListingCanton(job);
   let company = '';
   if (canton === 'TI') {
-    company = rawCompanySlug(job.company || '');
+    const own = rawCompanySlug(job.company || '');
+    company = resolveBrandCanonical(own) ?? own;
   } else if (canton !== AGGREGATE_KEY) {
     const wanted = canonicalCompanyProfileSlug(job.company || '', job.companyKey);
     const proof = wanted && activeJobs.some((active) =>

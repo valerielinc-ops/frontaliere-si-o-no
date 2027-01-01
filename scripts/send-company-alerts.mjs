@@ -144,7 +144,6 @@ import { FIRESTORE_BATCH_SIZE } from './lib/firestore-batch.mjs';
 import { getFirestoreDb } from './lib/firestore-admin.mjs';
 import { isImmediateCompanyAlert, IMMEDIATE_FREQUENCY } from './lib/company-alert-routing.mjs';
 import { canonicalCompanyAlertKey, companyAlertQuarantineReason } from './lib/company-alert-routing.mjs';
-import { companyFollowGroupKey } from '../build-plugins/shared/companyFollowGroups.mjs';
 import { translationHoldReleasedMs } from './lib/translation-publication-hold.mjs';
 import { createSenderMetrics, emitSenderMetrics } from './lib/sender-metrics.mjs';
 import { installFirestoreOpCounterOnAdminSdk } from './lib/firestore-op-counter.mjs';
@@ -637,11 +636,11 @@ export function companyAlertJobQuarantines(alert, jobs) {
  *
  * One recipient never receives the same job twice. Two of their alerts can
  * match the same job: an exact duplicate pin (measured 2026-10-05: one address
- * with two identical `citta-di-bellinzona` alerts) or two members of a follow
- * group (build-plugins/shared/companyFollowGroups.mjs: `coop` and
+ * with two identical `citta-di-bellinzona` alerts) or two names of one employer
+ * (build-plugins/shared/brandCanonicalMap.mjs: `coop` and its alias
  * `coop-genossenschaft`). So a job already placed in an earlier section of
- * this email is not placed again, and a job any alert of the same follow group
- * already delivered counts as sent for every member — otherwise the alert that
+ * this email is not placed again, and a job any alert on the same employer
+ * already delivered counts as sent for all of them — otherwise the alert that
  * lost the claim would mail it on the next run. Each section's own `sentMap`
  * is still the one that gets written back.
  *
@@ -672,28 +671,28 @@ export function buildRecipientSections(
   const recoverConsentDeferrals = options?.recoverConsentDeferrals === true;
   const publicationGate = options?.publicationGate ?? _publicationGate ?? ALWAYS_LIVE_GATE;
   const sections = [];
-  const followGroupOf = (alert) => companyFollowGroupKey(canonicalCompanyAlertKey(alert?.specificCompanyKey));
-  // Delivery history shared by every alert of one follow group, so the window
-  // check sees what ANY member already sent (union, latest timestamp wins) and
-  // what any member has in flight: a `claimed`/`ambiguous` ledger entry on one
-  // member blocks the job for the others too, or it would go out twice.
-  const sentByGroup = new Map();
-  const ledgerByGroup = new Map();
+  const employerOf = (alert) => canonicalCompanyAlertKey(alert?.specificCompanyKey);
+  // Delivery history shared by every alert on one employer, so the window
+  // check sees what ANY of them already sent (union, latest timestamp wins) and
+  // what any of them has in flight: a `claimed`/`ambiguous` ledger entry on one
+  // blocks the job for the others too, or it would go out twice.
+  const sentByEmployer = new Map();
+  const ledgerByEmployer = new Map();
   for (const alert of alerts || []) {
-    const group = followGroupOf(alert);
-    if (!group) continue;
-    const merged = sentByGroup.get(group) || {};
+    const employer = employerOf(alert);
+    if (!employer) continue;
+    const merged = sentByEmployer.get(employer) || {};
     for (const [key, ms] of Object.entries(normalizeSentMap(alert?.sentJobIds))) {
       if (!(merged[key] >= ms)) merged[key] = ms;
     }
-    sentByGroup.set(group, merged);
-    const ledger = ledgerByGroup.get(group) || {};
+    sentByEmployer.set(employer, merged);
+    const ledger = ledgerByEmployer.get(employer) || {};
     for (const [key, entry] of Object.entries(deliveryLedgerForMatching(alert, recoverConsentDeferrals))) {
       if (!ledger[key] || (deliveryEntryBlocksRetry(entry, nowMs) && !deliveryEntryBlocksRetry(ledger[key], nowMs))) {
         ledger[key] = entry;
       }
     }
-    ledgerByGroup.set(group, ledger);
+    ledgerByEmployer.set(employer, ledger);
   }
   // Stable claim order: a retry of a failed send must compose the same email.
   const ordered = [...(alerts || [])].sort((a, b) => String(a?.id || '').localeCompare(String(b?.id || '')));
@@ -724,10 +723,10 @@ export function buildRecipientSections(
     const sentMap = normalizeSentMap(alert.sentJobIds);
     const unsent = filterUnsentJobs(
       matched,
-      sentByGroup.get(followGroupOf(alert)) || sentMap,
+      sentByEmployer.get(employerOf(alert)) || sentMap,
       nowMs,
       dedupWindowMs,
-      ledgerByGroup.get(followGroupOf(alert)) || alert.deliveryLedger,
+      ledgerByEmployer.get(employerOf(alert)) || alert.deliveryLedger,
       true,
     )
       .filter((job) => !claimed.has(jobDedupKey(job)))

@@ -67,6 +67,7 @@ import { buildCanonicalJobDetailPath } from './shared/jobDetailPath';
 import { localizedActiveJobSlug } from './shared/activeJobPageSelection';
 import { buildCurrentWeekPath } from './weeklyEmployersData';
 import { buildCantonSectorHubPath, SECTOR_HUB_KEYS, type SectorHubKey } from './jobSectorLanding';
+import { isBrandAlias } from './shared/brandCanonicalMap';
 import { buildEmployerProfilePath, canonicalCompanyProfileSlug } from './shared/companyProfileSlug.mjs';
 import {
   isEmployerProfileLocaleRouteOwner,
@@ -1004,6 +1005,9 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
       // postings, absent from the snapshot the build read).
       //
       // Rules:
+      //  0. A snapshot taken before an employer became a declared alias of
+      //     another (brandCanonicalMap) still lists it: its jobs are counted
+      //     under the canonical name and the Worker sends its address there.
       //  1. Snapshot `profiles` keep their route and committed trend; all
       //     current facts are re-derived from the filtered live group below.
       //  2. Snapshot `belowFloor` entries whose live count has crossed
@@ -1026,7 +1030,7 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
 
       for (const profile of snapshotProfiles) {
         const slug = String(profile.slug || '').trim();
-        if (!slug || seenSlugs.has(slug)) continue;
+        if (!slug || isBrandAlias(slug) || seenSlugs.has(slug)) continue;
         seenSlugs.add(slug);
         profiles.push(profile);
       }
@@ -1034,7 +1038,7 @@ export function employerProfilePagesPlugin(rootDir: string, options: EmployerPro
       const liveCandidateProfiles: EmployerProfile[] = [];
       for (const rec of snapshotBelowFloor) {
         const slug = String(rec.slug || '').trim();
-        if (!slug || seenSlugs.has(slug)) continue;
+        if (!slug || isBrandAlias(slug) || seenSlugs.has(slug)) continue;
         seenSlugs.add(slug);
         const group = bySlug.get(slug) || [];
         if (group.length >= MIN_ACTIVE_JOBS) {

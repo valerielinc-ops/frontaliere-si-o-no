@@ -13,6 +13,7 @@ const aliases = {
   'migros-genossenschafts-bund': 'migros-hq-zurich',
   'ente-ospedaliero-cantonale-eoc': 'eoc-ente-ospedaliero-cantonale',
   'corner-banca-sa': 'corner-banca',
+  'coop-genossenschaft': 'coop',
   'post-ch-ag': 'die-schweizerische-post',
   'raiffeisen-schweiz': 'raiffeisen',
   helvetia: 'helvetia-versicherungen',
@@ -57,13 +58,34 @@ describe.each(['GET', 'HEAD'])('employer pages of a canton under a declared alia
   });
 
   it('does not touch an employer without a declared alias, nor a job', async () => {
-    for (const from of ['/cerca-lavoro-basilea/azienda-coop-genossenschaft/', '/cerca-lavoro-basilea/helvetia/']) {
+    for (const from of ['/cerca-lavoro-basilea/azienda-coop-city/', '/cerca-lavoro-basilea/azienda-coop/', '/cerca-lavoro-basilea/azienda-helvetia-versicherungen-basel/', '/cerca-lavoro-basilea/helvetia/']) {
       const fetchMock = mockOrigin(from, '/unused/');
       const response = await worker.fetch(new Request(`${APEX}${from}`, { method }), {}, ctx);
       expect(response.status).toBe(200);
       expect(fetchMock.mock.calls).toHaveLength(1);
       fetchMock.mockRestore();
     }
+  });
+});
+
+describe.each(['GET', 'HEAD'])('employer pages of a city under a declared alias (%s)', (method) => {
+  it.each(['/cerca-lavoro-zurigo/azienda-', '/en/find-jobs-zurich/company-', '/de/jobs-in-zurich/unternehmen-', '/fr/trouver-emploi-zurich/entreprise-']
+    .flatMap((base) => ['winterthur', 'affoltern-am-albis'].map((city) => ({ from: `${base}coop-genossenschaft-${city}/`, to: `${base}coop-${city}/` }))))(
+    'moves $from to the same city', async ({ from, to }) => {
+      for (const status of [200, 404]) {
+        mockOrigin(from, to, status);
+        const response = await worker.fetch(new Request(`${APEX}${from}?utm_source=gsc`, { method }), {}, ctx);
+        expect(response.status).toBe(301);
+        expect(response.headers.get('Location')).toBe(`${to}?utm_source=gsc`);
+      }
+    });
+
+  it.each([404, 503, 'network'] as const)('leaves a page alone when the other one does not answer 200 (%s): it may be another employer', async (target) => {
+    const from = '/cerca-lavoro-zurigo/azienda-sunrise-medical-ag/';
+    mockOrigin(from, '/cerca-lavoro-zurigo/azienda-sunrise-communications-ag-medical-ag/', 200, target);
+    const response = await worker.fetch(new Request(`${APEX}${from}`, { method }), {}, ctx);
+    expect(response.status).toBe(200);
+    expect(response.headers.get('Location')).toBeNull();
   });
 });
 

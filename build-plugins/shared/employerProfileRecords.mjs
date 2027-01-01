@@ -161,10 +161,28 @@ export function foldDeclaredAliases(companies, umbrellas) {
  */
 export function settleDeclaredEmployers(companies) {
   for (const [slug, entry] of companies) {
-    if (!Object.hasOwn(BRAND_CANONICAL_MAP, slug)) continue;
-    const jobs = withoutRepeatedBoardAds(entry.jobs);
-    companies.set(slug, { ...entry, name: employerDisplayName(jobs) || entry.name, jobs });
+    if (Object.hasOwn(BRAND_CANONICAL_MAP, slug)) companies.set(slug, settledEmployer(entry));
   }
+}
+
+/**
+ * {@link settleDeclaredEmployers} for the company × city pages.
+ *
+ * @template {{ company?: string, companyKey?: string | null, applyUrl?: string | null }} T
+ * @param {Map<string, Map<string, Map<string, { name: string, jobs: T[] }>>>} plan canton → company slug → city slug
+ */
+export function settleDeclaredEmployerCities(plan) {
+  for (const companies of plan.values()) {
+    for (const [slug, cities] of companies) {
+      if (!Object.hasOwn(BRAND_CANONICAL_MAP, slug)) continue;
+      for (const [city, entry] of cities) cities.set(city, settledEmployer(entry));
+    }
+  }
+}
+
+function settledEmployer(entry) {
+  const jobs = withoutRepeatedBoardAds(entry.jobs);
+  return { ...entry, name: employerDisplayName(jobs) || entry.name, jobs };
 }
 
 /** Aggregate a field into [{ name, count }] sorted by count desc, name asc. */

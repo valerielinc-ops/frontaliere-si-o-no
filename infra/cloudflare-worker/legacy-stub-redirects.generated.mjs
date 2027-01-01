@@ -6,7 +6,7 @@
 // Read by infra/cloudflare-worker/locale-router.js: a GET/HEAD on one of these
 // paths that the origin answers 200 with the legacy redirect stub becomes a
 // real 301 to the value. A live page at the same path is served untouched.
-// 4852 entries.
+// 4856 entries.
 export const EDGE_LEGACY_STUB_REDIRECTS = Object.freeze({
   "/about/": "/en/about-us/",
   "/articoli-frontaliere/a9-chiusure-notturne-chiasso-como/": "/articoli-frontaliere/chiasso-como-autostrada-a9-chiusure-notturne-cantieri/",
@@ -80,6 +80,7 @@ export const EDGE_LEGACY_STUB_REDIRECTS = Object.freeze({
   "/cerca-lavoro-ticino/azienda-casale-group/": "/cerca-lavoro-ticino/azienda-casale-sa/",
   "/cerca-lavoro-ticino/azienda-casale-lugano/": "/cerca-lavoro-ticino/azienda-casale-sa/",
   "/cerca-lavoro-ticino/azienda-casale/": "/cerca-lavoro-ticino/azienda-casale-sa/",
+  "/cerca-lavoro-ticino/azienda-coop-genossenschaft/": "/cerca-lavoro-ticino/azienda-coop/",
   "/cerca-lavoro-ticino/azienda-corner-banca-sa/": "/cerca-lavoro-ticino/azienda-corner-banca/",
   "/cerca-lavoro-ticino/azienda-dein-neuer-job-erfassen-modellieren-und-verarbeiten-von-strukturierten-sowie-unstrukturierten-daten-durchfuhren-von-ad-hoc-analysen-und-a/": "/cerca-lavoro-ticino/azienda-banca-cler/",
   "/cerca-lavoro-ticino/azienda-denner-ag/": "/cerca-lavoro-ticino/azienda-denner/",
@@ -1282,6 +1283,7 @@ export const EDGE_LEGACY_STUB_REDIRECTS = Object.freeze({
   "/de/jobs-im-tessin/unternehmen-casale-group/": "/de/jobs-im-tessin/unternehmen-casale-sa/",
   "/de/jobs-im-tessin/unternehmen-casale-lugano/": "/de/jobs-im-tessin/unternehmen-casale-sa/",
   "/de/jobs-im-tessin/unternehmen-casale/": "/de/jobs-im-tessin/unternehmen-casale-sa/",
+  "/de/jobs-im-tessin/unternehmen-coop-genossenschaft/": "/de/jobs-im-tessin/unternehmen-coop/",
   "/de/jobs-im-tessin/unternehmen-corner-banca-sa/": "/de/jobs-im-tessin/unternehmen-corner-banca/",
   "/de/jobs-im-tessin/unternehmen-dein-neuer-job-erfassen-modellieren-und-verarbeiten-von-strukturierten-sowie-unstrukturierten-daten-durchfuhren-von-ad-hoc-analysen-und-a/": "/de/jobs-im-tessin/unternehmen-banca-cler/",
   "/de/jobs-im-tessin/unternehmen-denner-ag/": "/de/jobs-im-tessin/unternehmen-denner/",
@@ -1605,6 +1607,7 @@ export const EDGE_LEGACY_STUB_REDIRECTS = Object.freeze({
   "/en/find-jobs-ticino/company-casale-group/": "/en/find-jobs-ticino/company-casale-sa/",
   "/en/find-jobs-ticino/company-casale-lugano/": "/en/find-jobs-ticino/company-casale-sa/",
   "/en/find-jobs-ticino/company-casale/": "/en/find-jobs-ticino/company-casale-sa/",
+  "/en/find-jobs-ticino/company-coop-genossenschaft/": "/en/find-jobs-ticino/company-coop/",
   "/en/find-jobs-ticino/company-corner-banca-sa/": "/en/find-jobs-ticino/company-corner-banca/",
   "/en/find-jobs-ticino/company-dein-neuer-job-erfassen-modellieren-und-verarbeiten-von-strukturierten-sowie-unstrukturierten-daten-durchfuhren-von-ad-hoc-analysen-und-a/": "/en/find-jobs-ticino/company-banca-cler/",
   "/en/find-jobs-ticino/company-denner-ag/": "/en/find-jobs-ticino/company-denner/",
@@ -3706,6 +3709,7 @@ export const EDGE_LEGACY_STUB_REDIRECTS = Object.freeze({
   "/fr/trouver-emploi-tessin/entreprise-casale-group/": "/fr/trouver-emploi-tessin/entreprise-casale-sa/",
   "/fr/trouver-emploi-tessin/entreprise-casale-lugano/": "/fr/trouver-emploi-tessin/entreprise-casale-sa/",
   "/fr/trouver-emploi-tessin/entreprise-casale/": "/fr/trouver-emploi-tessin/entreprise-casale-sa/",
+  "/fr/trouver-emploi-tessin/entreprise-coop-genossenschaft/": "/fr/trouver-emploi-tessin/entreprise-coop/",
   "/fr/trouver-emploi-tessin/entreprise-corner-banca-sa/": "/fr/trouver-emploi-tessin/entreprise-corner-banca/",
   "/fr/trouver-emploi-tessin/entreprise-dein-neuer-job-erfassen-modellieren-und-verarbeiten-von-strukturierten-sowie-unstrukturierten-daten-durchfuhren-von-ad-hoc-analysen-und-a/": "/fr/trouver-emploi-tessin/entreprise-banca-cler/",
   "/fr/trouver-emploi-tessin/entreprise-denner-ag/": "/fr/trouver-emploi-tessin/entreprise-denner/",

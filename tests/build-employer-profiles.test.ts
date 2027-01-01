@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 
-import { employerDisplayName, foldDeclaredAliases, groupJobsByEmployerSlug, settleDeclaredEmployers, withoutRepeatedBoardAds } from '../build-plugins/shared/employerProfileRecords.mjs';
+import { employerDisplayName, foldDeclaredAliases, groupJobsByEmployerSlug, settleDeclaredEmployerCities, settleDeclaredEmployers, withoutRepeatedBoardAds } from '../build-plugins/shared/employerProfileRecords.mjs';
 import { buildTrendMap } from '../scripts/build-employer-profiles.mjs';
 
 it('loads the deploy prep entry point in native Node ESM', () => {
@@ -119,6 +119,21 @@ describe('an employer read again on a job board', () => {
     settleDeclaredEmployers(companies);
     expect(companies.get('raiffeisen')).toEqual({ name: 'Raiffeisen', jobs: [board(c), direct(a), direct(b)] });
     expect(companies.get('esempio-sa')).toBe(other);
+  });
+
+  it('names the pages of a city the same way', () => {
+    const coop = (company: string, id: string) => ({ company, companyKey: 'coop-ticino', applyUrl: `https://jobs.example.ch/${id}` });
+    const other = { name: 'Esempio SA', jobs: [coop('Esempio SA', 'x')] };
+    const ads = [coop('Coop Genossenschaft', 'a'), coop('Coop', 'b')];
+    const onlyAlias = [coop('Coop Genossenschaft', 'c')];
+    const plan = new Map([['ZH', new Map([
+      ['coop', new Map([['winterthur', { name: 'Coop Genossenschaft', jobs: ads }], ['uster', { name: 'Coop Genossenschaft', jobs: onlyAlias }]])],
+      ['esempio-sa', new Map([['uster', other]])],
+    ])]]);
+    settleDeclaredEmployerCities(plan);
+    expect(plan.get('ZH')!.get('coop')!.get('winterthur')).toEqual({ name: 'Coop', jobs: ads });
+    expect(plan.get('ZH')!.get('coop')!.get('uster')).toEqual({ name: 'Coop Genossenschaft', jobs: onlyAlias });
+    expect(plan.get('ZH')!.get('esempio-sa')!.get('uster')).toBe(other);
   });
 
   it('shows the name of a declared alias only when no ad carries the own name', () => {

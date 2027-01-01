@@ -42,9 +42,11 @@ const isPortalKey = (key) => portalKeys.has(String(key || '').trim().toLowerCase
  * @typedef {ReadonlyMap<string, EmployerIdentity>} EmployerDirectory
  */
 
-/** Highest count first, then the name already spelled as the address, then the alphabet. */
+/** A name of its own before a declared alias, then the highest count, the name spelled as the address, the alphabet. */
 function pickSpelling(entries, identity) {
-  return [...entries].sort((a, b) => b.count - a.count
+  const isAlias = (entry) => Number(isBrandAlias(rawCompanySlug(entry.company)));
+  return [...entries].sort((a, b) => isAlias(a) - isAlias(b)
+    || b.count - a.count
     || Number(rawCompanySlug(b.company) === identity) - Number(rawCompanySlug(a.company) === identity)
     || (a.company < b.company ? -1 : a.company > b.company ? 1 : 0))[0];
 }
