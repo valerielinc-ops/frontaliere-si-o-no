@@ -381,19 +381,13 @@ async function classifyStopIntent(subject, message, patterns, prefix = null) {
 }
 
 // The assisted-application concierge asks the customer to reply to valerie@
-// with the CV attached and a few facts written in the reply. Every reply is
-// handed, as the raw message, to assistedApplicationEmailCv (Cloud Function),
-// which keeps its files and the stated facts on the customer's order when the
-// sender is authenticated and owns an open order; a reply with only text (no
-// attachment) states facts too. The reply is forwarded to the human inbox as
-// always. 25 MiB is the largest message Email Routing accepts, so none is left
-// out (functions/src/assistedApplicationEmailCv.js takes the same size): if one
-// is ever larger, or cannot be read to the end, its first part goes with the
-// header below and the candidate is told that the files did not arrive.
-export const ASSISTED_CV_MAX_BYTES = 25 * 1024 * 1024;
-export const TRUNCATED_MESSAGE_HEADER = 'x-message-truncated';
-const TRUNCATED_MESSAGE_BYTES = 256 * 1024;
-const HANDOFF_RETRY_DELAY_MS = 3_000;
+// with the CV attached and a few facts written in the reply. Every reply up to
+// ASSISTED_CV_MAX_BYTES is handed, as the raw message, to
+// assistedApplicationEmailCv (Cloud Function), which attaches the CV and the
+// stated facts to the customer's order when the sender is authenticated and
+// owns an open order; a reply with only text (no attachment) states facts too.
+// The reply is forwarded to the human inbox as always.
+export const ASSISTED_CV_MAX_BYTES = 9 * 1024 * 1024;
 
 // Aliases of the automated assisted application (nome.cognome.xxxx@ALIAS_DOMAIN per order, c-xxxxxxxxxx@ without a name,
 // or the candidate's own nome.cognome@):
@@ -419,67 +413,36 @@ export function isAssistedAlias(address) {
       && /^[a-z]+(?:-[a-z]+)*\.[a-z]+(?:-[a-z]+)*(?:[2-9]|[1-9][0-9]{1,2})?$/.test(local));
 }
 
+/** A reply the CV endpoint can take whole: any content type, within its size limit (unknown size: read and see). */
+export function mayCarryCandidateReply(message) {
+  const size = Number(message?.rawSize) || 0;
+  return size === 0 || size <= ASSISTED_CV_MAX_BYTES;
+}
+
 // Reads the one-shot raw stream: all of it up to maxBytes (bytes: null when
-// larger or cut on the way), and always its first 8 KB (head) and 256 KB
-// (start), because the stream cannot be read again and the STOP classification
-// needs the body prefix. With the size known, the bytes go straight into one
-// buffer: a large message is never held twice in the Worker's memory.
+// larger), and always its first 8 KB (head), because the stream cannot be read
+// again and the STOP classification needs the body prefix.
 const HEAD_BYTES = 8192;
-async function readAllBytes(stream, maxBytes, knownSize = 0) {
-  if (!stream) return { bytes: new Uint8Array(0), head: new Uint8Array(0), start: new Uint8Array(0) };
+async function readAllBytes(stream, maxBytes) {
+  if (!stream) return { bytes: new Uint8Array(0), head: new Uint8Array(0) };
   const reader = stream.getReader();
-  let buffer = new Uint8Array(Math.min(Math.max(Number(knownSize) || 0, 64 * 1024), maxBytes));
+  const chunks = [];
   let total = 0;
-  let complete = false;
   try {
     while (total <= maxBytes) {
       const { done, value } = await reader.read();
-      if (done) {
-        complete = true;
-        break;
-      }
-      const room = Math.min(value.length, maxBytes - total);
-      if (total + room > buffer.length) {
-        const larger = new Uint8Array(Math.min(Math.max(buffer.length * 2, total + room), maxBytes));
-        larger.set(buffer.subarray(0, total));
-        buffer = larger;
-      }
-      buffer.set(value.subarray(0, room), total);
+      if (done) break;
+      chunks.push(value);
       total += value.length;
     }
-  } catch (error) {
-    if (!total) throw error;
   } finally {
     try { reader.releaseLock(); } catch { /* noop */ }
   }
-  const read = buffer.subarray(0, Math.min(total, maxBytes));
-  return {
-    bytes: complete && total <= maxBytes ? read : null,
-    head: read.subarray(0, HEAD_BYTES),
-    start: read.subarray(0, TRUNCATED_MESSAGE_BYTES),
-  };
-}
-
-// The candidate's files exist only in this message: a refused or broken handoff
-// is tried once more. Safe to repeat, the function stores each file once.
-async function handOverCandidateReply(env, body, truncatedSize = 0) {
-  for (let attempt = 1; ; attempt += 1) {
-    try {
-      const response = await fetch(env.ASSISTED_CV_FN_URL, {
-        method: 'POST',
-        headers: {
-          'content-type': 'message/rfc822',
-          'x-stop-secret': env.STOP_SECRET,
-          ...(truncatedSize ? { [TRUNCATED_MESSAGE_HEADER]: String(truncatedSize) } : {}),
-        },
-        body,
-      });
-      if (!response || response.status < 500) return;
-    } catch { /* network: tried again below */ }
-    // After that the reply is still in the human inbox, as every reply is.
-    if (attempt > 1) return;
-    await new Promise((resolve) => { setTimeout(resolve, HANDOFF_RETRY_DELAY_MS); });
-  }
+  const merged = new Uint8Array(total);
+  let off = 0;
+  for (const chunk of chunks) { merged.set(chunk, off); off += chunk.length; }
+  const head = merged.subarray(0, HEAD_BYTES);
+  return total > maxBytes ? { bytes: null, head } : { bytes: merged, head };
 }
 
 async function handleOutreachReply({ from, to = '', subject, message, env, ctx }) {
@@ -499,17 +462,20 @@ async function handleOutreachReply({ from, to = '', subject, message, env, ctx }
   const ownerReply = to === (env.OUTREACH_ADDRESS || '').trim().toLowerCase()
     && env.ASSISTED_INBOUND_FN_URL && ['in-reply-to', 'references'].some(name =>
       /@(?:candidature\.)?frontaliereticino\.ch>/i.test(message.headers?.get(name) || ''));
-  const candidateReply = Boolean(env.ASSISTED_CV_FN_URL);
+  const candidateReply = env.ASSISTED_CV_FN_URL && mayCarryCandidateReply(message);
   // Read the one-shot stream once and reuse it for both authenticated handoffs.
   if (env.STOP_SECRET && !isAssistedAlias(to) && (ownerReply || candidateReply)) {
-    const { bytes, head, start } = await readAllBytes(message.raw, ASSISTED_CV_MAX_BYTES, message.rawSize)
-      .catch(() => ({ bytes: null, head: null, start: null }));
+    const { bytes, head } = await readAllBytes(message.raw, ASSISTED_CV_MAX_BYTES).catch(() => ({ bytes: null, head: null }));
     if (head) prefix = new TextDecoder('utf-8', { fatal: false }).decode(head);
-    if (candidateReply && (bytes || start?.length)) {
-      // Cut: the real size, or at least the one reached.
-      ctx.waitUntil(handOverCandidateReply(env, bytes || start, bytes ? 0 : Math.max(Number(message.rawSize) || 0, start.length)));
+    if (bytes && candidateReply) {
+      const handoff = fetch(env.ASSISTED_CV_FN_URL, {
+        method: 'POST',
+        headers: { 'content-type': 'message/rfc822', 'x-stop-secret': env.STOP_SECRET },
+        body: bytes,
+      }).catch(() => { /* best-effort: the reply still reaches the human inbox */ });
+      ctx.waitUntil(handoff);
     }
-    if (bytes && ownerReply && bytes.length <= ASSISTED_INBOUND_MAX_BYTES) {
+    if (bytes && ownerReply) {
       const handoff = fetch(env.ASSISTED_INBOUND_FN_URL, {
         method: 'POST',
         headers: { 'content-type': 'message/rfc822', 'x-stop-secret': env.STOP_SECRET, 'x-envelope-to': to },

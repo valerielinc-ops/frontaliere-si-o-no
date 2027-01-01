@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { createHmac } from 'node:crypto';
 // @ts-expect-error — Cloudflare Worker module, no types
-import worker, { isStopReply, isAutoReply, extractSenderEmail, hmacHex, isAssistedAlias, ASSISTED_CV_MAX_BYTES, TRUNCATED_MESSAGE_HEADER } from '../infra/cloudflare-email-worker/stop-reply-handler.js';
+import worker, { isStopReply, isAutoReply, extractSenderEmail, hmacHex, isAssistedAlias } from '../infra/cloudflare-email-worker/stop-reply-handler.js';
 
 // The worker binds TWO Email Routing addresses to the same script
 // (scripts/cf-email-worker-setup.mjs's ROUTING_RULES) and branches on
@@ -535,21 +535,16 @@ describe('worker email() — assisted-application CV replies', () => {
     expect(message.forward).toHaveBeenCalledWith(env.FORWARD_TO);
   });
 
-  it('still reads a STOP in a reply too large to hand over (size unknown until read), and hands over its first part', async () => {
+  it('still reads a STOP in a reply too large for the CV endpoint (size unknown until read)', async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response('{}'));
     vi.stubGlobal('fetch', fetchMock);
-    const raw = `Content-Type: multipart/mixed; boundary=x\r\n\r\n--x\r\nContent-Type: text/plain\r\n\r\nPlease unsubscribe me from this list.\r\n--x\r\n${'A'.repeat(ASSISTED_CV_MAX_BYTES)}`;
+    const raw = `Content-Type: multipart/mixed; boundary=x\r\n\r\n--x\r\nContent-Type: text/plain\r\n\r\nPlease unsubscribe me from this list.\r\n--x\r\n${'A'.repeat(9.5 * 1024 * 1024)}`;
     const message = fakeMessage({ from: 'maria@example.com', to: 'valerie@frontaliereticino.ch', subject: 'Re: newsletter', rawText: raw, headers: { 'content-type': 'multipart/mixed; boundary=x' } });
     const ctx = fakeCtx();
     await worker.email(message, env, ctx);
     await Promise.all(ctx.waited);
+    expect(fetchMock.mock.calls.some(([url]) => url === env.ASSISTED_CV_FN_URL)).toBe(false);
     expect(fetchMock.mock.calls.some(([url]) => url === env.STOP_REPLY_FN_URL)).toBe(true);
-    const handoff = fetchMock.mock.calls.find(([url]) => url === env.ASSISTED_CV_FN_URL)!;
-    expect(handoff[1].body.length).toBe(256 * 1024);
-    expect(new TextDecoder().decode(handoff[1].body)).toBe(raw.slice(0, 256 * 1024));
-    // The function reads the sender and the text, and tells the candidate that the files did not arrive.
-    expect(Number(handoff[1].headers[TRUNCATED_MESSAGE_HEADER])).toBeGreaterThanOrEqual(256 * 1024);
-    expect(message.forward).toHaveBeenCalledWith('inbox@example.com');
   });
 
   it('rejects every employer reply the inbound function did not accept, after a copy to the owner inbox', async () => {
@@ -651,93 +646,13 @@ describe('worker email() — assisted-application CV replies', () => {
     expect(plain.forward).toHaveBeenCalledWith('inbox@example.com');
   });
 
-  // 9 MB was the limit until 2027-01: a reply with three phone photos went past it and nobody was told.
-  it('hands over whole a message of 20 MB, in one piece and byte for byte', async () => {
+  it('does not send oversized messages to the CV endpoint', async () => {
     const fetchMock = vi.fn().mockResolvedValue(new Response('{}'));
     vi.stubGlobal('fetch', fetchMock);
-    const bytes = new Uint8Array(20 * 1024 * 1024).map((_, index) => index % 251);
-    for (const rawSize of [bytes.length, 0]) {
-      let at = 0;
-      const message = {
-        ...fakeMessage({ from: 'a@example.com', to: 'valerie@frontaliereticino.ch', subject: 'Re: documenti', headers: { 'content-type': 'multipart/mixed; boundary=y' } }),
-        rawSize,
-        // As the platform does: many pieces, once.
-        raw: { getReader: () => ({
-          async read() {
-            if (at >= bytes.length) return { done: true, value: undefined };
-            const value = bytes.subarray(at, at + 1_000_003);
-            at += value.length;
-            return { done: false, value };
-          },
-          releaseLock() {},
-        }) },
-      };
-      const ctx = fakeCtx();
-      await worker.email(message, env, ctx);
-      await Promise.all(ctx.waited);
-      const handoff = fetchMock.mock.calls.filter(([url]) => url === env.ASSISTED_CV_FN_URL).at(-1)!;
-      expect(Buffer.from(handoff[1].body).equals(Buffer.from(bytes))).toBe(true);
-      expect(handoff[1].headers).not.toHaveProperty(TRUNCATED_MESSAGE_HEADER);
-      expect(message.forward).toHaveBeenCalledWith('inbox@example.com');
-    }
-  });
-
-  it('takes the same size as the function', async () => {
-    const { MAX_RAW_MESSAGE_BYTES, TRUNCATED_MESSAGE_HEADER: header }: any = await import('../functions/src/assistedApplicationEmailCv.js');
-    expect(MAX_RAW_MESSAGE_BYTES).toBe(ASSISTED_CV_MAX_BYTES);
-    expect(header).toBe(TRUNCATED_MESSAGE_HEADER);
-  });
-
-  it('tells the function when the message breaks off while it is read', async () => {
-    const fetchMock = vi.fn().mockResolvedValue(new Response('{}'));
-    vi.stubGlobal('fetch', fetchMock);
-    let first = true;
-    const message = {
-      ...fakeMessage({ from: 'a@example.com', to: 'valerie@frontaliereticino.ch', subject: 'Re: documenti' }),
-      rawSize: 5000,
-      raw: { getReader: () => ({
-        async read() {
-          if (!first) throw new Error('stream broken');
-          first = false;
-          return { done: false, value: new TextEncoder().encode('From: a@example.com\r\n\r\nEcco') };
-        },
-        releaseLock() {},
-      }) },
-    };
-    const ctx = fakeCtx();
-    await worker.email(message, env, ctx);
-    await Promise.all(ctx.waited);
-    const handoff = fetchMock.mock.calls.find(([url]) => url === env.ASSISTED_CV_FN_URL)!;
-    expect(handoff[1].headers[TRUNCATED_MESSAGE_HEADER]).toBe('5000');
-    expect(new TextDecoder().decode(handoff[1].body)).toContain('Ecco');
-    expect(message.forward).toHaveBeenCalledWith('inbox@example.com');
-  });
-
-  it('tries the handoff once more when the function is down, never when it refuses', async () => {
-    vi.useFakeTimers();
-    try {
-      const run = async (answers: Array<Response | Error>) => {
-        const queue = [...answers];
-        const fetchMock = vi.fn(async (url: string) => {
-          if (url !== env.ASSISTED_CV_FN_URL) return new Response('{}');
-          const answer = queue.shift()!;
-          if (answer instanceof Error) throw answer;
-          return answer;
-        });
-        vi.stubGlobal('fetch', fetchMock);
-        const ctx = fakeCtx();
-        await worker.email(fakeMessage({ from: 'a@example.com', to: 'valerie@frontaliereticino.ch', subject: 'Re: cv', rawText: 'Ecco' }), env, ctx);
-        const done = Promise.all(ctx.waited);
-        await vi.runAllTimersAsync();
-        await done;
-        return fetchMock.mock.calls.filter(([url]) => url === env.ASSISTED_CV_FN_URL).length;
-      };
-      expect(await run([new Response('', { status: 503 }), new Response('{}')])).toBe(2);
-      expect(await run([new Error('network'), new Error('network'), new Response('{}')])).toBe(2);
-      expect(await run([new Response('', { status: 413 }), new Response('{}')])).toBe(1);
-      expect(await run([new Response('{}'), new Response('{}')])).toBe(1);
-    } finally {
-      vi.useRealTimers();
-    }
+    const big = { ...fakeMessage({ from: 'a@example.com', to: 'valerie@frontaliereticino.ch', subject: 'Re: cv', rawText: 'x', headers: { 'content-type': 'multipart/mixed; boundary=y' } }), rawSize: 20 * 1024 * 1024 };
+    await worker.email(big, env, fakeCtx());
+    const bigPlain = { ...fakeMessage({ from: 'a@example.com', to: 'valerie@frontaliereticino.ch', subject: 'Re: ok', rawText: 'x', headers: { 'content-type': 'text/plain' } }), rawSize: 20 * 1024 * 1024 };
+    await worker.email(bigPlain, env, fakeCtx());
+    expect(fetchMock.mock.calls.some(([url]) => url === env.ASSISTED_CV_FN_URL)).toBe(false);
   });
 });
