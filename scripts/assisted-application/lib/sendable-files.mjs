@@ -35,11 +35,32 @@ const MAX_INPUT_PIXELS = 120_000_000;
 const MAX_CONVERTED_BYTES = 10 * 1024 * 1024;
 
 /**
- * An e-mail's attachments together. Base64 makes them a third larger: 18 MB are 24 MB in the message, under
- * the 25 MB where common mailboxes refuse one. Past it nothing is sent (`attachments_too_large`): a message
- * the employer's server bounces would leave the person believing they applied.
+ * The largest message that leaves, whole: common mailboxes refuse one past 25 MB. Past it nothing is sent
+ * (`attachments_too_large`): a message the employer's server bounces would leave the person believing they applied.
  */
-export const EMAIL_ATTACHMENTS_MAX_BYTES = 18 * 1024 * 1024;
+export const EMAIL_MESSAGE_MAX_BYTES = 25_000_000;
+// What travels around the content: the headers a provider and the relays add (Received, DKIM…) and the multipart frame.
+const ENVELOPE_BYTES = 16 * 1024;
+const PART_HEADER_BYTES = 512;
+
+/** `size` bytes in base64, in lines of 76 characters ended by CRLF. */
+function base64Bytes(size) {
+  const characters = Math.ceil(size / 3) * 4;
+  return characters + Math.ceil(characters / 76) * 2;
+}
+
+/**
+ * The size of an e-mail as the employer's server receives it, never less: the files in base64 (a third larger,
+ * plus the line ends), the two bodies and the headers, each counted at the longest encoding it may get.
+ * @param {{subject?:string, text?:string, html?:string, attachments?:Array<{name:string, size:number}>}} message
+ */
+export function emailMessageBytes({ subject = '', text = '', html = '', attachments = [] }) {
+  // Quoted-printable takes at most three characters per byte, and a soft line end every 72.
+  const encodedText = (value) => Math.ceil(Buffer.byteLength(String(value || ''), 'utf8') * 3 * (76 / 72));
+  return ENVELOPE_BYTES + encodedText(subject) + encodedText(text) + encodedText(html) + 2 * PART_HEADER_BYTES
+    // The name is written twice, as the type's and as the disposition's.
+    + attachments.reduce((sum, { name, size }) => sum + base64Bytes(size) + PART_HEADER_BYTES + 2 * encodedText(name), 0);
+}
 
 async function asJpg(buffer, { maxSide = PAGE_PIXELS, quality = 88 } = {}) {
   const sharp = (await import('sharp')).default;

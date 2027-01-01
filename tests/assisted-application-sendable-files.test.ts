@@ -13,7 +13,7 @@ vi.mock('../functions/src/remoteConfigSecrets.js', () => ({
   bridgeEmailCascadeCredentialsToEnv: vi.fn(async () => {}),
 }));
 
-const { EMAIL_ATTACHMENTS_MAX_BYTES, asPdf, readableCv, sendableDocument, withLighterPictures } = await import('../scripts/assisted-application/lib/sendable-files.mjs');
+const { EMAIL_MESSAGE_MAX_BYTES, asPdf, emailMessageBytes, readableCv, sendableDocument, withLighterPictures } = await import('../scripts/assisted-application/lib/sendable-files.mjs');
 const { fieldAccepts, mergedFileName, slotUploadNames, uploadNames, uploadPathsFor, withCompanions } = await import('../scripts/assisted-application/lib/portal/upload-files.mjs');
 const { downloadExtraDocuments, submitApplication } = await import('../scripts/assisted-application/lib/submit.mjs');
 const { convertCvImagesToPdf } = await import('../functions/src/lib/imageCvToPdf.js');
@@ -311,7 +311,9 @@ describe('the application that leaves', () => {
   }, 60_000);
 
   it('makes photos lighter to fit an e-mail, and sends nothing when the files are still too many', async () => {
-    const half = Math.ceil(EMAIL_ATTACHMENTS_MAX_BYTES / 2) + 1;
+    // 18 MiB of files, under 25 MB as files and over it as a message (review of #24390).
+    const half = 9 * 1024 * 1024;
+    expect(half * 2).toBeLessThan(EMAIL_MESSAGE_MAX_BYTES);
     const { event, sendCascade, store, bucket } = await submit({ documents: { attestati: [['a.zip', noise(half, 'a')], ['b.zip', noise(half, 'b')]] } });
     expect(event).toEqual({ type: 'submit_failed', error: 'attachments_too_large' });
     expect(sendCascade).not.toHaveBeenCalled();
@@ -321,11 +323,29 @@ describe('the application that leaves', () => {
     expect(bucket.stored.has(documentKey('attestati', 0, 'zip'))).toBe(true);
 
     const photo = await sharp(noise(2600 * 2000 * 3), { raw: { width: 2600, height: 2000, channels: 3 } }).png().toBuffer();
-    expect(photo.length * 2).toBeGreaterThan(EMAIL_ATTACHMENTS_MAX_BYTES);
+    const messageOf = (sizes: number[]) => emailMessageBytes({ attachments: sizes.map((size) => ({ name: 'x.png', size })) });
+    expect(messageOf([photo.length, photo.length])).toBeGreaterThan(EMAIL_MESSAGE_MAX_BYTES);
     const lighter = await submit({ documents: { attestati: [['a.png', photo], ['b.png', photo]] } });
     expect(lighter.event).toMatchObject({ type: 'submit_succeeded' });
-    expect(lighter.attachments.reduce((sum, item) => sum + item.content.length * 0.75, 0)).toBeLessThan(EMAIL_ATTACHMENTS_MAX_BYTES);
+    expect(messageOf(lighter.attachments.map((item) => Buffer.from(item.content, 'base64').length))).toBeLessThan(EMAIL_MESSAGE_MAX_BYTES);
   }, 90_000);
+
+  it('weighs an e-mail as the employer receives it, never less than the message written out', () => {
+    const lines = (content: Buffer) => content.toString('base64').replace(/.{1,76}/g, '$&\r\n');
+    const attachments = [['CV_Mario_Rossi.pdf', 7_000_001], ['Attestati_è_Mario_Rossi.jpg', 10_500_000], ['nota.txt', 1]].map(([name, size]) => ({ name: String(name), content: noise(Number(size), String(name)) }));
+    const text = 'Gentili signore, egregi signori, in allegato trovate la mia candidatura perché è completa.\n'.repeat(20);
+    const html = `<p>${text}</p>`;
+    const subject = 'Candidatura – addetto al magazzino';
+    const part = (type: string, name: string, body: Buffer) => `--frontiera\r\nContent-Type: ${type}; name="${name}"\r\nContent-Disposition: attachment; filename="${name}"\r\nContent-Transfer-Encoding: base64\r\n\r\n${lines(body)}\r\n`;
+    const written = Buffer.byteLength(`From: candidature@example.test\r\nTo: lavoro@example.test\r\nSubject: ${subject}\r\nMIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary="frontiera"\r\n\r\n`
+      + part('text/plain', '', Buffer.from(text)) + part('text/html', '', Buffer.from(html))
+      + attachments.map(({ name, content }) => part('application/octet-stream', name, content)).join('') + '--frontiera--\r\n');
+    const estimate = emailMessageBytes({ subject, text, html, attachments: attachments.map(({ name, content }) => ({ name, size: content.length })) });
+    expect(estimate).toBeGreaterThanOrEqual(written);
+    expect(estimate - written).toBeLessThan(64 * 1024);
+    // The same files are 17.5 MB before the encoding.
+    expect(written).toBeGreaterThan(23_000_000);
+  });
 
   it('tells the owner which files the form had no field for', async () => {
     const uploads = [{ document: 'cv' }, { document: 'extra_1', files: 1 }];

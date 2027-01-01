@@ -48,7 +48,7 @@ import { storeEvidence } from './secure-run.mjs';
 import { portalPassFrom } from './portal/stop-report.mjs';
 import { compactApplicationContract } from './portal/application-contract.mjs';
 import { adPackaging, dossierMode, draftCandidateType, packageAttachments } from './dossier.mjs';
-import { EMAIL_ATTACHMENTS_MAX_BYTES, sendableDocument, withLighterPictures } from './sendable-files.mjs';
+import { EMAIL_MESSAGE_MAX_BYTES, emailMessageBytes, sendableDocument, withLighterPictures } from './sendable-files.mjs';
 
 const OWNER_MAILBOX = EMPLOYER_MAIL_FROM;
 // PastaHR's application page (QR code / «Open WhatsApp»), over https.
@@ -584,8 +584,13 @@ export async function submitApplication(ctx) {
     const letter = await letterForSubmission({ bucket, order, orderId, draft, flow: submitFlow, nowMs });
     const stem = safeFileStem(identity.name);
     let extras = await downloadExtraDocuments({ bucket, draft, flow: submitFlow, orderId, name: identity.name });
-    const bytesOf = (items) => items.reduce((sum, item) => sum + item.buffer.length, 0);
-    if (cvBuffer.length + letter.pdf.length + bytesOf(extras.flatMap((document) => document.files)) > EMAIL_ATTACHMENTS_MAX_BYTES) {
+    // The whole message, not the files alone: in base64 they weigh a third more.
+    const messageOf = (files) => emailMessageBytes({
+      subject: draft.applicationEmail?.subject, text: emailBody, html: textToHtml(emailBody),
+      attachments: files.map(({ name, buffer }) => ({ name, size: buffer.length })),
+    });
+    if (messageOf([{ name: stem, buffer: cvBuffer }, { name: stem, buffer: letter.pdf },
+      ...extras.flatMap((document) => document.files.map((file) => ({ name: file.fileName, buffer: file.buffer })))]) > EMAIL_MESSAGE_MAX_BYTES) {
       extras = await withLighterPictures(extras);
     }
     // How the files leave (dossier.mjs): the posting's own instruction, then the switch; by
@@ -601,7 +606,7 @@ export async function submitApplication(ctx) {
       `documents=${packaged.documentsGrouped ? 'grouped' : packaged.documentsReason || packaged.attachments.filter((item) => item.kind === 'document').length}`,
       packaged.pages ? `${packaged.pages} pages ${packaged.bytes} bytes` : '');
     // Nothing is claimed, kept or sent: the owner sends this one, no file is left out to make it fit.
-    if (bytesOf(packaged.attachments) > EMAIL_ATTACHMENTS_MAX_BYTES) return { type: 'submit_failed', error: 'attachments_too_large' };
+    if (messageOf(packaged.attachments) > EMAIL_MESSAGE_MAX_BYTES) return { type: 'submit_failed', error: 'attachments_too_large' };
     const attachments = packaged.attachments.map((item) => ({ filename: item.name, content: item.buffer.toString('base64') }));
     const keep = (prefix) => keepSentFiles({ bucket, orderId, round: Number(draft.round) || 1, nowMs, prefix, letter: { buffer: letter.pdf, key: letter.key }, attachments: packaged.attachments });
     const recordOf = (kept) => recordOfSend({ ...packaged, ...kept, at: nowMs, channel: 'email', letterRenderer: letter.renderer });
