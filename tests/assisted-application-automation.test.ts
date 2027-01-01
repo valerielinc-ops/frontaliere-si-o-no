@@ -159,6 +159,45 @@ describe('starting the flow', () => {
     expect(await startAutomation({ db: store.db, orderId: ORDER, runEffect, nowMs: T0 + 1 })).toMatchObject({ skipped: 'already_started_or_ineligible' });
   });
 
+  // Owner rule of 2027-01-01: no format stops an order, and an unreadable CV asks for another one instead of losing it.
+  it.each(['jpg', 'heic', 'odt', 'rtf', 'bin'])('starts on a CV of any format: %s', async (detectedType) => {
+    const key = `assisted-application-uploads/${ORDER}/1-cv.${detectedType}`;
+    store = createMemoryFirestore({ [ORDER_PATH]: paidOrder({ cvStorageKey: key, cvFileCheck: { key, verdict: 'ok', detectedType } }) });
+    expect(await startAutomation({ db: store.db, orderId: ORDER, runEffect, nowMs: T0 })).toMatchObject({ started: true });
+  });
+
+  it('asks for another CV when nothing can be read in the first, and starts again by itself with it', async () => {
+    rc.values.ASSISTED_APPLICATION_AUTOMATION = 'true';
+    await startAutomation({ db: store.db, orderId: ORDER, runEffect, nowMs: T0 });
+    expect(store.read(ORDER_PATH)?.automationNeedsCv).toBe(false);
+    await applyAutomationEvent({ db: store.db, orderId: ORDER, event: { type: 'draft_failed', error: 'cv_unreadable:heic' }, runEffect, nowMs: T0 + 1000 });
+    expect(store.read(`${ORDER_PATH}/automation/flow`)).toMatchObject({ state: 'owner_takeover', draftFailureKind: 'cv_unreadable' });
+    // The order keeps its file, and its page may take another.
+    expect(store.read(ORDER_PATH)).toMatchObject({ automationNeedsCv: true, cvStorageKey: CV_KEY, paymentStatus: 'paid' });
+    effects = [];
+
+    // The same CV, or one still to be checked, restarts nothing.
+    const stopped = store.read(ORDER_PATH)!;
+    expect(await maybeStartAutomation(stopped, stopped, ORDER, { db: store.db, runEffect, nowMs: T0 + 2000 })).toMatchObject({ skipped: 'no_new_cv' });
+    const key = `assisted-application-uploads/${ORDER}/2-cv.pdf`;
+    const replaced = { ...stopped, cvStorageKey: key };
+    expect(await maybeStartAutomation(stopped, replaced, ORDER, { db: store.db, runEffect, nowMs: T0 + 2000 })).toMatchObject({ skipped: 'no_new_cv' });
+
+    const checked = { ...replaced, cvFileCheck: { key, verdict: 'ok', detectedType: 'pdf' } };
+    await store.db.collection('assisted_applications').doc(ORDER).set(checked);
+    expect(await maybeStartAutomation(replaced, checked, ORDER, { db: store.db, runEffect, nowMs: T0 + 3000 })).toMatchObject({ started: true });
+    expect(store.read(`${ORDER_PATH}/automation/flow`)).toMatchObject({ state: 'drafting' });
+    expect(store.read(ORDER_PATH)?.automationNeedsCv).toBe(false);
+    expect(effects).toEqual([{ type: 'dispatch', mode: 'draft', reason: 'cv_verified' }]);
+  });
+
+  it('never restarts a takeover for another reason because a CV arrived', async () => {
+    await startAutomation({ db: store.db, orderId: ORDER, runEffect, nowMs: T0 });
+    await applyAutomationEvent({ db: store.db, orderId: ORDER, event: { type: 'draft_failed', error: 'cv_unavailable:not_found' }, runEffect, nowMs: T0 + 1000 });
+    expect(store.read(ORDER_PATH)).toMatchObject({ automationState: 'owner_takeover', automationNeedsCv: false });
+    expect(await startAutomation({ db: store.db, orderId: ORDER, runEffect, nowMs: T0 + 2000, reason: 'cv_verified' })).toMatchObject({ skipped: 'already_started_or_ineligible' });
+  });
+
   it('reopens a withdrawn flow only after an explicit owner CV-replacement marker', async () => {
     const oldKey = CV_KEY;
     const newKey = `assisted-application-uploads/${ORDER}/reopen-eliana-cv-20261105.pdf`;

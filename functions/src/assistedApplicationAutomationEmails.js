@@ -627,7 +627,9 @@ const TAKEOVER_REASONS = {
 // The runner's error codes (scripts/assisted-application), in words.
 const RUNNER_ERRORS = [
   [/^cv_unavailable/, 'il CV non si scarica dallo Storage'],
-  [/^cv_unreadable/, 'dal CV non si ricava testo leggibile'],
+  [/^cv_unreadable/, 'dal CV non si ricava testo leggibile (scansione, foto o file protetto)'],
+  [/^attachments_too_large/, 'i documenti insieme superano la dimensione che le caselle email dei datori accettano'],
+  [/^document_not_accepted/, 'il portale non accetta il formato di un documento del candidato e non siamo riusciti a convertirlo'],
   [/^documents_empty$/, 'Codex ha restituito una lettera o un’email vuota'],
   [/^draft_missing_for_round$/, 'manca la bozza del round approvato'],
   [/^fact_check_not_acknowledged$/, 'i testi richiedono una correzione automatica dei fatti'],
@@ -685,6 +687,9 @@ const RUNNER_HINTS = {
   // The gate is run again right before sending: nothing left, there is nothing to check at the employer.
   fact_check_not_acknowledged: 'Non è partito nulla. L’automazione riscrive i passaggi non verificati e ripropone la bozza al candidato; non serve controllare i fatti a mano.',
   fact_repair_failed: 'Non è partito nulla. La correzione automatica dei testi ha esaurito i tentativi: serve una verifica tecnica del generatore. Non confermare fatti non supportati.',
+  cv_unreadable: 'Il file è salvato e lo apri dalla scheda dell’ordine. Il candidato ha ricevuto un’email che gli chiede un’altra versione: appena la carica, l’automazione riparte da sola. Se il CV lo leggi tu, puoi anche caricare dalla scheda un PDF con il testo.',
+  attachments_too_large: 'Non è partito nulla e nessun documento è stato tolto. Apri i documenti dalla scheda: riducili e ricaricali, oppure invia tu la candidatura.',
+  document_not_accepted: 'Non è partito nulla e il documento resta nella scheda. Convertilo e ricaricalo, oppure completa tu l’invio sul portale.',
   // The files are kept before the send is claimed: nothing left either.
   sent_files_not_stored: 'Non è partito nulla e non c’è niente da controllare presso il datore: «Riprova l’invio automatico».',
   sent_attempt_not_stored: 'Non è partito nulla e non c’è niente da controllare presso il datore: «Riprova l’invio automatico».',
@@ -749,7 +754,8 @@ export function describeTakeover({ reason, stage, attempts, portalAutoRetryAt })
   const runs = Number(attempts) > 1 ? `, anche dopo ${Number(attempts)} tentativi automatici` : '';
   return {
     reason: cause ? `${step}: ${cause}${runs}` : `${step}${runs}`,
-    hint: RUNNER_HINTS[normalizedReason] || STAGE_HINTS[stage] || '',
+    // A code may carry a tail (`cv_unreadable:ocr`): the part before the colon has the hint.
+    hint: RUNNER_HINTS[normalizedReason] || RUNNER_HINTS[String(normalizedReason).split(':')[0]] || STAGE_HINTS[stage] || '',
     detail: known ? '' : clean(raw, 300),
   };
 }
@@ -903,7 +909,7 @@ export function asksForTechnicalHelp(text) {
 }
 
 /**
- * @param {'owner_review'|'owner_takeover'|'owner_candidate_silent'|'owner_candidate_feedback'|'owner_posting_expired'} kind
+ * @param {'owner_review'|'owner_takeover'|'owner_candidate_silent'|'owner_candidate_feedback'|'owner_posting_expired'|'owner_documents_left'} kind
  * @param {{job:string, company:string, orderId:string, deadlineAt?:number, flags?:string[], reason?:string,
  *   verdict?:string, summary?:string, channel?:string, candidateEmail?:string, days?:number, nudges?:number,
  *   portalAutoRetryAt?:number, noRefundAfterStartConsent?:boolean, refundEndsAtStart?:boolean,
@@ -955,6 +961,16 @@ export function buildOwnerAutomationEmail(kind, vars) {
       html.push(brandFinePrint(esc(`Dettaglio tecnico: ${detail}`)));
       text.push(`Dettaglio tecnico: ${detail}`);
     }
+  } else if (kind === 'owner_documents_left') {
+    const count = Number(vars.count) || 1;
+    subject = `[Candidatura] Documenti da mandare a parte: ${job} — ${company}`;
+    hero = 'Inviata, ma il portale non aveva posto per tutti i documenti';
+    const lead = count === 1
+      ? 'La candidatura è partita. Un documento del candidato non è stato caricato, perché nel modulo del portale non c’era un campo adatto.'
+      : `La candidatura è partita. ${count} file del candidato non sono stati caricati, perché nel modulo del portale non c’era un campo adatto.`;
+    const next = 'Li trovi nella scheda dell’ordine, alla voce «Dopo l’invio». Se servono al datore, mandali tu o scrivi al candidato.';
+    html.push(brandParagraph(esc(lead)), brandParagraph(esc(next)));
+    text.push(lead, next);
   } else if (kind === 'owner_candidate_silent') {
     subject = `[Candidatura] Il candidato non risponde: ${job} — ${company}`;
     hero = 'Il candidato non ha ancora risposto';

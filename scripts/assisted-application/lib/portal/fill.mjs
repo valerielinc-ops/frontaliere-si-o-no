@@ -7,6 +7,7 @@ import { isStudyFieldQuestion, studyFieldSearchKeys } from '../../../../function
 import { dismissOptionalAutofill } from './optional-autofill.mjs';
 import { beginChoiceObservation, choiceFailureEvidence } from './choice-evidence.mjs';
 import { DEFAULT_METHOD, fillTextByMethod, selectNativeByMethod, setChoiceByMethod } from './field-methods.mjs';
+import { needsFieldLimits, rememberUploadedPaths, uploadPathsFor } from './upload-files.mjs';
 
 const isResidenceCountryField = (fieldOrLabel) => {
   const field = fieldOrLabel && typeof fieldOrLabel === 'object' ? fieldOrLabel : null;
@@ -1317,9 +1318,18 @@ export async function chooseChooserFiles(page, chooser, paths, options = {}) {
   return chooseUploadControl(page, input, () => chooser.setFiles(paths), paths, options);
 }
 
-/** The files a file input can actually accept from this document. */
-function selectedUploadPaths(paths, multiple) {
-  return paths.length > 1 && multiple ? paths : paths.slice(0, 1);
+/**
+ * The files to put into a file input: all of the document's, as one PDF when the input takes a single file
+ * (upload-files.mjs). Throws `document_not_accepted` when that is impossible.
+ * @param {string[]} paths
+ * @param {import('playwright').Locator | import('playwright').ElementHandle} locator
+ * @param {{multiple?: boolean}} [known] a file chooser says by itself whether it takes several
+ */
+export async function pathsForInput(paths, locator, { multiple = null } = {}) {
+  if (!needsFieldLimits(paths)) return paths;
+  const several = multiple ?? (paths.length > 1 && await locator.evaluate((element) => Boolean(element.multiple)).catch(() => false));
+  const accept = await locator.evaluate((element) => String(element.getAttribute?.('accept') || '')).catch(() => '');
+  return uploadPathsFor(paths, { multiple: several === true, accept });
 }
 
 /**
@@ -1375,10 +1385,12 @@ export async function uploadReceipt(page, locator, paths, {
   return false;
 }
 
-/** The local paths of one document: the CV, the letter, or the files of a requested document (extra_N). */
-export function documentPaths(files, document) {
-  const value = files?.[document];
-  return (Array.isArray(value) ? value : [value]).filter((path) => typeof path === 'string' && path);
+/**
+ * The local paths of one document: the CV, the letter, or the files of a requested document (extra_N), with
+ * those of the documents that go into the same field (upload-files.mjs withCompanions).
+ */
+export function documentPaths(files, document, companions = []) {
+  return [document, ...companions].flatMap((slot) => files?.[slot] || []).filter((path) => typeof path === 'string' && path);
 }
 
 /**
@@ -1420,16 +1432,15 @@ export async function applyActions(page, fields, actions, files, {
       await dismissOptionalAutofill(page);
       const locator = locatorFor(page, field);
       if (action.action === 'upload') {
-        const paths = documentPaths(files, action.document);
+        const paths = documentPaths(files, action.document, action.companions);
         if (!paths.length) throw new Error('document_unavailable');
-        // Every file of a requested document when the input takes several, else the first.
-        const multiple = paths.length > 1 && await locator.evaluate((element) => Boolean(element.multiple)).catch(() => false);
-        const selectedPaths = selectedUploadPaths(paths, multiple);
+        const selectedPaths = await pathsForInput(paths, locator);
         const receipt = await chooseFiles(page, locator, selectedPaths.length > 1 ? selectedPaths : selectedPaths[0], {
           onSelection: () => onUploadSelection(field.id, selectedPaths),
         });
-        uploaded = selectedPaths.length;
-        const result = { fieldId: field.id, ok: true, files: uploaded, ...(receipt.accepted ? { uploadAccepted: true } : {}) };
+        // The candidate's files that went in, be it as one PDF.
+        uploaded = paths.length;
+        const result = rememberUploadedPaths({ fieldId: field.id, ok: true, files: uploaded, ...(receipt.accepted ? { uploadAccepted: true } : {}) }, selectedPaths);
         const widgetReceipt = lbwpSelectionReceipts.get(receipt);
         if (widgetReceipt) lbwpSelectionReceipts.set(result, widgetReceipt);
         results.push(result);

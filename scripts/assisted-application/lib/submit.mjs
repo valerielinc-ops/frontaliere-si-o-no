@@ -33,6 +33,7 @@ import { classifyApplicationChannel, isPlausibleEmail, jobRoomAdvertisementIdent
 import { extraDocumentFileName, extraDocumentsToSend, openRequiredDocuments } from '../../../functions/src/assistedApplicationExtraDocuments.js';
 import { prepareCvPortraitDocument } from '../../../functions/src/assistedApplicationPhoto.js';
 import { employerMailIdentity, EMPLOYER_MAIL_FROM, replyThreadMessageId, textToHtml } from '../../../functions/src/assistedApplicationEmployerMail.js';
+import { uploadContentType } from '../../../functions/src/lib/uploadedFileType.js';
 import { operationalEmailBody, withOperationalQuestionAnswers } from '../../../functions/src/assistedApplicationOperationalAnswers.js';
 import { factCheckAcknowledged } from '../../../functions/src/assistedApplicationFlow.js';
 import { chromeErrorPageFailure, emailInfrastructureFailure, navigationInfrastructureFailure } from '../../../functions/src/assistedApplicationTransportRetryPolicy.js';
@@ -47,6 +48,7 @@ import { storeEvidence } from './secure-run.mjs';
 import { portalPassFrom } from './portal/stop-report.mjs';
 import { compactApplicationContract } from './portal/application-contract.mjs';
 import { adPackaging, dossierMode, draftCandidateType, packageAttachments } from './dossier.mjs';
+import { EMAIL_MESSAGE_MAX_BYTES, emailMessageBytes, sendableDocument, withLighterPictures } from './sendable-files.mjs';
 
 const OWNER_MAILBOX = EMPLOYER_MAIL_FROM;
 // PastaHR's application page (QR code / «Open WhatsApp»), over https.
@@ -222,12 +224,13 @@ function portalAnswersForFlow(questions, answers, recordedAnswers, memory = {}) 
  * The CV that leaves: the tailored ATS CV when it passed the fact gate and the
  * candidate did not choose their original on the review page; their own Word
  * file with the adapted lines when they chose it (phase 5).
- * `cvKey`: where the CV that leaves is in Storage (the record of the send names it).
+ * `cvKey`: where the CV that leaves is in Storage (the record of the send names it). `cvConvertedFrom`: the
+ * original was a photo or another format and leaves as the PDF made of it (sendable-files.mjs).
  */
-export async function chooseCv({ draft, flow, bucket, cvBuffer, cvType, cvKey = null }) {
+export async function chooseCv({ draft, flow, bucket, cvBuffer, cvType, cvKey = null, cvConvertedFrom = null }) {
   // The rule the owner's fill kit and the candidate's page apply too (cvToSend).
   const cv = cvToSend(draft, flow);
-  if (cv.cv === 'original') return { cvBuffer, cvType, cvSent: 'original', cvKey };
+  if (cv.cv === 'original') return { cvBuffer, cvType, cvSent: 'original', cvKey, ...(cvConvertedFrom ? { cvConvertedFrom } : {}) };
   const [buffer] = await bucket.file(cv.key).download();
   return { cvBuffer: Buffer.from(buffer), cvType: cv.extension, cvSent: cv.cv, cvKey: cv.key };
 }
@@ -235,17 +238,32 @@ export async function chooseCv({ draft, flow, bucket, cvBuffer, cvType, cvKey = 
 /**
  * The documents the posting requires besides the CV and the letter, as the
  * candidate gave them on the review page (flow.documents), downloaded and named.
- * `type`: the type its bytes were verified as at upload; `key`: where it is in Storage. `keywords`: the names the
+ * A format employers do not open leaves as a PDF or a JPG when it can (sendable-files.mjs), else as it is.
+ * `type`: the type of what leaves; `convertedFrom`: the one it was uploaded in; `key`: where the candidate's own file is in Storage. `keywords`: the names the
  * document goes by in the other languages, for the form planner (plan.mjs attachedDocumentYes).
  * @returns {Promise<Array<{slot:string, label:string, kind:string, keywords:string[], files:Array<{fileName:string, buffer:Buffer, key:string, type:string}>}>>}
  */
-export async function downloadExtraDocuments({ bucket, draft, flow, orderId, name }) {
+export async function downloadExtraDocuments({ bucket, draft, flow, orderId, name, sendable = sendableDocument }) {
   const out = [];
+  // One name for each file: two documents with the same label, or one called like the CV, would take each other's
+  // place in the run's folder.
+  const taken = new Set([applicationFileName('cv', { name, language: draft?.language, extension: '' }), applicationFileName('letter', { name, language: draft?.language, extension: '' })]);
+  const freeName = (label, rest) => {
+    for (let copy = 1; ; copy += 1) {
+      const fileName = extraDocumentFileName({ ...rest, label: copy > 1 ? `${label.slice(0, 56)} ${copy}` : label });
+      const stem = fileName.replace(/[^.]*$/, '');
+      if (!taken.has(stem)) { taken.add(stem); return fileName; }
+    }
+  };
   for (const document of extraDocumentsToSend(draft, flow, orderId)) {
     const files = [];
     for (const [index, file] of document.files.entries()) {
-      const [buffer] = await bucket.file(file.key).download();
-      files.push({ fileName: extraDocumentFileName({ label: document.label, index, count: document.files.length, name, type: file.detectedType }), buffer: Buffer.from(buffer), key: file.key, type: file.detectedType });
+      const [stored] = await bucket.file(file.key).download();
+      const { buffer, type, convertedFrom } = await sendable(Buffer.from(stored), file.detectedType);
+      files.push({
+        fileName: freeName(String(document.label || ''), { index, count: document.files.length, name, type, originalName: file.name }),
+        buffer, key: file.key, type, ...(convertedFrom ? { convertedFrom } : {}),
+      });
     }
     out.push({ slot: document.slot, label: document.label, kind: document.kind, keywords: document.keywords, files });
   }
@@ -277,7 +295,7 @@ export async function letterForSubmission({ bucket, order, orderId, draft, flow,
  * older value. The file names carry the candidate's name: the record never goes into the automation event
  * or the log (agent.mjs keepSentRecord).
  */
-export function recordOfSend({ at, channel, packaging, reason = 'default', ad = '', adCue = '', documentsGrouped = false, documentsReason = null, pages = null, bytes = null, letterRenderer = null, letterKey = null, files = [] }) {
+export function recordOfSend({ at, channel, packaging, reason = 'default', ad = '', adCue = '', documentsGrouped = false, documentsReason = null, pages = null, bytes = null, letterRenderer = null, letterKey = null, files = [], notSent = [] }) {
   return {
     at, channel, packaging, reason,
     ad: ad === 'single' || ad === 'separate' ? ad : '',
@@ -289,10 +307,12 @@ export function recordOfSend({ at, channel, packaging, reason = 'default', ad = 
     letterRenderer: RENDERERS.has(letterRenderer) ? letterRenderer : null,
     letterKey: letterKey || null,
     files: files.map(({ kind, name, key }) => ({ kind, name, key: key || null })),
+    // Documents the candidate gave that the form had no field for.
+    notSent: notSent.map(({ kind, name, key }) => ({ kind, name, key: key || null })),
   };
 }
 
-// What a send makes that is not in Storage yet: PDFs only (the letter is passed apart).
+// What a send makes that is not in Storage yet: PDFs (the letter is passed apart). A converted file is kept too.
 const NEW_FILE_KINDS = new Set(['dossier', 'documents']);
 
 /**
@@ -305,15 +325,17 @@ const NEW_FILE_KINDS = new Set(['dossier', 'documents']);
  * @returns {Promise<{letterKey:string|null, files:Array<{kind:string, name:string, key:string|null}>}>}
  */
 export async function keepSentFiles({ bucket, orderId, round, nowMs, prefix = 'sent', letter = null, attachments }) {
-  const keep = async (kind, buffer) => {
-    const key = `assisted-application-uploads/${orderId}/${prefix}-r${round}-${nowMs}-${kind}.pdf`;
-    await bucket.file(key).save(buffer, { contentType: 'application/pdf', resumable: false });
+  const keep = async (kind, buffer, type = 'pdf') => {
+    const key = `assisted-application-uploads/${orderId}/${prefix}-r${round}-${nowMs}-${kind}.${type}`;
+    await bucket.file(key).save(buffer, { contentType: uploadContentType(type), resumable: false });
     return key;
   };
   const letterKey = letter ? letter.key || await keep('letter', letter.buffer) : null;
   const files = [];
-  for (const item of attachments) {
-    const key = item.kind === 'letter' ? letterKey : NEW_FILE_KINDS.has(item.kind) ? await keep(item.kind, item.buffer) : item.key || null;
+  for (const [index, item] of attachments.entries()) {
+    const key = item.kind === 'letter' ? letterKey
+      : NEW_FILE_KINDS.has(item.kind) ? await keep(item.kind, item.buffer)
+        : item.convertedFrom ? await keep(`${item.kind}-${index + 1}`, item.buffer, item.type) : item.key || null;
     files.push({ kind: item.kind, name: item.name, key });
   }
   return { letterKey, files };
@@ -399,7 +421,9 @@ export async function submitApplication(ctx) {
   })) {
     return { type: 'submit_handoff', reason: 'posting_unbound' };
   }
-  const { cvBuffer, cvType, cvSent, cvKey } = await chooseCv({ draft, flow, bucket, cvBuffer: ctx.cvBuffer, cvType: ctx.cvType, cvKey: order?.cvStorageKey || null });
+  const { cvBuffer, cvType, cvSent, cvKey, cvConvertedFrom = null } = await chooseCv({
+    draft, flow, bucket, cvBuffer: ctx.cvBuffer, cvType: ctx.cvType, cvKey: order?.cvStorageKey || null, cvConvertedFrom: ctx.cvConvertedFrom || null,
+  });
   const nowMs = ctx.nowMs || Date.now();
   // Resolve facts that the CV already states before the generic required-question gate.
   // Older drafts can contain a newly discovered portal question with an empty answer;
@@ -437,7 +461,9 @@ export async function submitApplication(ctx) {
   let preparedPhoto = null;
   if (!ctx.dryRun) {
     try {
-      preparedPhoto = await prepareCvPortraitDocument({ bucket, orderId, order, draft, flow: submitFlow, cvBuffer, cvType, cvKey, nowMs });
+      // From the candidate's own PDF only: in one made of a photographed page the largest picture is the page.
+      preparedPhoto = cvConvertedFrom ? null
+        : await prepareCvPortraitDocument({ bucket, orderId, order, draft, flow: submitFlow, cvBuffer, cvType, cvKey, nowMs });
     } catch {
       // An unavailable or ambiguous CV portrait stays a required candidate document.
     }
@@ -557,12 +583,21 @@ export async function submitApplication(ctx) {
     const { identity } = edited;
     const letter = await letterForSubmission({ bucket, order, orderId, draft, flow: submitFlow, nowMs });
     const stem = safeFileStem(identity.name);
-    const extras = await downloadExtraDocuments({ bucket, draft, flow: submitFlow, orderId, name: identity.name });
+    let extras = await downloadExtraDocuments({ bucket, draft, flow: submitFlow, orderId, name: identity.name });
+    // The whole message, not the files alone: in base64 they weigh a third more.
+    const messageOf = (files) => emailMessageBytes({
+      subject: draft.applicationEmail?.subject, text: emailBody, html: textToHtml(emailBody),
+      attachments: files.map(({ name, buffer }) => ({ name, size: buffer.length })),
+    });
+    if (messageOf([{ name: stem, buffer: cvBuffer }, { name: stem, buffer: letter.pdf },
+      ...extras.flatMap((document) => document.files.map((file) => ({ name: file.fileName, buffer: file.buffer })))]) > EMAIL_MESSAGE_MAX_BYTES) {
+      extras = await withLighterPictures(extras);
+    }
     // How the files leave (dossier.mjs): the posting's own instruction, then the switch; by
     // default the CV and the letter apart and the requested documents grouped.
     const packaged = await packageAttachments({
       language: draft.language, name: identity.name, stem, ad: adPackaging(draft), nowMs,
-      cv: { buffer: cvBuffer, type: cvType, name: applicationFileName('cv', { name: identity.name, language: draft.language, extension: EXTENSION[cvType] || 'pdf' }), key: cvKey },
+      cv: { buffer: cvBuffer, type: cvType, name: applicationFileName('cv', { name: identity.name, language: draft.language, extension: EXTENSION[cvType] || 'pdf' }), key: cvKey, convertedFrom: cvConvertedFrom },
       letter: { buffer: letter.pdf, name: applicationFileName('letter', { name: identity.name, language: draft.language, extension: 'pdf' }), key: letter.key },
       extras, mode: dossierMode(), candidateType: draftCandidateType(draft),
     });
@@ -570,6 +605,8 @@ export async function submitApplication(ctx) {
     log('attachments', packaged.packaging, packaged.reason, `ad=${packaged.ad || 'none'}`,
       `documents=${packaged.documentsGrouped ? 'grouped' : packaged.documentsReason || packaged.attachments.filter((item) => item.kind === 'document').length}`,
       packaged.pages ? `${packaged.pages} pages ${packaged.bytes} bytes` : '');
+    // Nothing is claimed, kept or sent: the owner sends this one, no file is left out to make it fit.
+    if (messageOf(packaged.attachments) > EMAIL_MESSAGE_MAX_BYTES) return { type: 'submit_failed', error: 'attachments_too_large' };
     const attachments = packaged.attachments.map((item) => ({ filename: item.name, content: item.buffer.toString('base64') }));
     const keep = (prefix) => keepSentFiles({ bucket, orderId, round: Number(draft.round) || 1, nowMs, prefix, letter: { buffer: letter.pdf, key: letter.key }, attachments: packaged.attachments });
     const recordOf = (kept) => recordOfSend({ ...packaged, ...kept, at: nowMs, channel: 'email', letterRenderer: letter.renderer });
@@ -808,17 +845,20 @@ export async function submitApplication(ctx) {
         const uploads = portalUploads({ uploads: uploadList });
         const letterLeft = uploads.has('cover_letter') ? { buffer: letter.pdf, key: letter.key } : null;
         const uploaded = [
-          ...(uploads.has('cv') ? [{ kind: 'cv', name: path.basename(files.cv), key: cvKey }] : []),
+          ...(uploads.has('cv') ? [{ kind: 'cv', name: path.basename(files.cv), key: cvKey, buffer: cvBuffer, type: cvType, convertedFrom: cvConvertedFrom }] : []),
           ...(letterLeft ? [{ kind: 'letter', name: path.basename(files.cover_letter) }] : []),
           ...extras.flatMap((document) => document.files.slice(0, uploads.get(document.slot) || 0)
-            .map((file) => ({ kind: 'document', name: file.fileName, key: file.key }))),
+            .map((file) => ({ kind: 'document', name: file.fileName, key: file.key, buffer: file.buffer, type: file.type, convertedFrom: file.convertedFrom }))),
         ];
+        // What the candidate gave and no field of the form took: on record, and shown to the owner.
+        const notSent = extras.flatMap((document) => document.files.slice(uploads.get(document.slot) || 0)
+          .map((file) => ({ kind: 'document', name: file.fileName, key: file.key })));
         const kept = await keepSentFiles({ bucket, orderId, round: Number(draft.round) || 1, nowMs, prefix, letter: letterLeft, attachments: uploaded })
           .catch(() => {
             log('sent files not kept');
             return { letterKey: letterLeft?.key || null, files: uploaded.map(({ kind, name, key }) => ({ kind, name, key: key || null })) };
           });
-        return recordOfSend({ at: nowMs, channel: channelType, packaging: 'portal', letterRenderer: letterLeft ? letter.renderer : null, ...kept });
+        return recordOfSend({ at: nowMs, channel: channelType, packaging: 'portal', letterRenderer: letterLeft ? letter.renderer : null, ...kept, notSent });
       };
       // A round the guard releases sent nothing: the attempt recorded at its final click is no record.
       const release = async (reason, accountFailure = null) => {
@@ -969,7 +1009,7 @@ export async function submitApplication(ctx) {
       const pass = portalPass ? { portalPass } : {};
       const applicationContract = compactApplicationContract(evidence.portalContract);
       return succeeded
-        ? { ...event, type: 'submit_succeeded', channel: channelType, portalAnswers, sent: sentRecord, ...(receiptId ? { receiptId } : {}), ...(applicationContract ? { applicationContract } : {}), ...pass }
+        ? { ...event, type: 'submit_succeeded', channel: channelType, portalAnswers, sent: sentRecord, ...(sentRecord?.notSent?.length ? { documentsLeft: sentRecord.notSent.length } : {}), ...(receiptId ? { receiptId } : {}), ...(applicationContract ? { applicationContract } : {}), ...pass }
         : { ...event, portalAnswers, ...(applicationContract ? { applicationContract } : {}), ...stopReport, ...pass };
     } catch (error) {
       if (receiptPersisted) {

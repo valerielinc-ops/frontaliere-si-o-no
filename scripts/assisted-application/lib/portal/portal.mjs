@@ -76,6 +76,7 @@ import { serializeAccountFailure } from '../../../../functions/src/assistedAppli
 import { aliasLocalPart } from '../../../../functions/src/assistedApplicationAlias.js';
 import { addressQuestionAnswer, residenceCountryCode, resolveResidenceAddress } from './residence-address.mjs';
 import { CONFIRM_RE, NEXT_RE, REFUSED_RE, SUBMIT_RE, VALIDATION_RE, applyActions, chooseChooserFiles, documentPaths, findButton, hasNewValidationText, locatorFor, uploadReceipt } from './fill.mjs';
+import { DOCUMENT_NOT_ACCEPTED, slotUploadNames, uploadedPathsOf, withCompanions } from './upload-files.mjs';
 export { hasNewValidationText } from './fill.mjs';
 import { detectLanguageWithConfidence } from '../../../lib/detect-language.mjs';
 import { classifyLiveness, isHardClosed } from '../liveness.mjs';
@@ -13974,7 +13975,7 @@ export async function handleAuth({ page, snapshot, ctx, allowExistingRegistratio
     && appliedRegistrationUploads.get(field.id) === uploadControlKey(field));
   const confirmRegistrationUpload = async (action, field, result) => {
     if (!field || !result?.ok) return false;
-    const selectedPaths = documentPaths(ctx.files, action.document).slice(0, Number(result.files) || 1);
+    const selectedPaths = uploadedPathsOf(result) || documentPaths(ctx.files, action.document).slice(0, Number(result.files) || 1);
     if (!selectedPaths.length) return false;
     const confirmed = await uploadReceipt(page, locatorFor(page, field), selectedPaths, {
       selection: result,
@@ -18419,7 +18420,7 @@ export async function submitViaPortal(ctx) {
       const sentNow = new Set(evidence.uploads.map((upload) => upload.document));
       const earlier = Object.keys(ctx.files || {}).filter((document) => !sentNow.has(document) && !selectedDocumentsThisRun.has(document))
         .flatMap((document) => {
-          const names = documentPaths(ctx.files, document).map((file) => path.basename(file));
+          const names = slotUploadNames(ctx.files, document);
           const removals = removalsOf(snapshot.buttons, names).map((button) => ({ document, button, names }));
           return removals;
         });
@@ -18430,7 +18431,7 @@ export async function submitViaPortal(ctx) {
       const keptEarlier = [];
       for (const document of Object.keys(ctx.files || {}).filter((item) =>
         !sentNow.has(item) && !selectedDocumentsThisRun.has(item))) {
-        const names = documentPaths(ctx.files, document).map((file) => path.basename(file));
+        const names = slotUploadNames(ctx.files, document);
         const matchingRemoval = earlier.some((item) => item.document === document);
         for (const name of names) {
           const visible = await page.getByText(name, { exact: false }).first().isVisible().catch(() => false);
@@ -18597,10 +18598,11 @@ export async function submitViaPortal(ctx) {
           evidence.steps.at(-1).uploadIdentityAmbiguous = true;
           return await handoff('portal_needs_candidate');
         }
-        const actions = plannedActions.filter((action) => {
+        const sentSlots = new Set(evidence.uploads.map((upload) => upload.document));
+        const actions = withCompanions(plannedActions.filter((action) => {
           if (action.action !== 'upload') return true;
           return !uploaded.has(uploadKeys.get(action.fieldId));
-        });
+        }), snapshot.fields, ctx.files, (slot) => sentSlots.has(slot) || selectedDocumentsThisRun.has(slot));
         const plannedUrl = page.url();
         const redrawKey = `${pageEpoch}|${plannedUrl}`;
         // Choices first: one of them may redraw the form (on Workday the name and address fields follow the
@@ -18664,7 +18666,7 @@ export async function submitViaPortal(ctx) {
               if (paths.length) {
                 rememberUploadSelection(fieldId, snapshot.fields, page.url(), pageEpoch);
                 const selectedAction = actions.find((action) => action.fieldId === fieldId && action.action === 'upload');
-                if (selectedAction?.document) selectedDocumentsThisRun.add(selectedAction.document);
+                for (const slot of [selectedAction?.document, ...(selectedAction?.companions || [])]) if (slot) selectedDocumentsThisRun.add(slot);
               }
             },
           });
@@ -18712,7 +18714,7 @@ export async function submitViaPortal(ctx) {
               } else results.push({ fieldId: action.fieldId, ok: false, error: 'upload_not_confirmed' });
               evidence.steps.at(-1).actions = actions.map(({ fieldId, action: kind, source, document }) => ({ fieldId, action: kind, source, document }));
               evidence.steps.at(-1).failures = results.filter((item) => !item.ok);
-              return await handoff('upload_failed');
+              return await handoff(result?.error === DOCUMENT_NOT_ACCEPTED ? DOCUMENT_NOT_ACCEPTED : 'upload_failed');
             }
           }
         }
@@ -18720,7 +18722,8 @@ export async function submitViaPortal(ctx) {
           if (result.ok && actions.some((action) => action.fieldId === result.fieldId && action.action === 'upload')) uploaded.add(uploadKey(result.fieldId));
           const uploadAction = result.ok && actions.find((item) => item.fieldId === result.fieldId && item.action === 'upload');
           if (uploadAction) {
-            noteUpload(uploadAction.document, result.files);
+            if (!uploadAction.companions) noteUpload(uploadAction.document, result.files);
+            else for (const slot of [uploadAction.document, ...uploadAction.companions]) noteUpload(slot, documentPaths(ctx.files, slot).length);
             if (uploadAction.document === 'cv') uploadedCvUrls.add(uploadedCvPageKey(page.url()));
           }
           const action = result.ok && actions.find((item) => item.fieldId === result.fieldId);
@@ -18890,7 +18893,7 @@ export async function submitViaPortal(ctx) {
         const agentUrl = page.url();
         const agent = await runAgent(after, agentHint);
         const liveAfterAgent = await extractFields(page, NAVIGATION).catch(() => after);
-        if (agent?.handoffReason === 'application_stage_unknown') return await handoff('application_stage_unknown');
+        if (['application_stage_unknown', DOCUMENT_NOT_ACCEPTED].includes(agent?.handoffReason)) return await handoff(agent.handoffReason);
         if (agent?.captcha || (agent?.status === 'PARKED' && isCaptchaQuestion(agent.reason)) || liveAfterAgent?.captcha) {
           return await handoff('captcha');
         }
@@ -19058,6 +19061,7 @@ export async function submitViaPortal(ctx) {
         stuckOnPage = pageSignature(page, snapshot) === before ? stuckOnPage + 1 : 0;
         if (stuckOnPage >= 2) {
           const agent = await runAgent(snapshot, 'refused');
+          if (agent?.handoffReason === DOCUMENT_NOT_ACCEPTED) return await handoff(DOCUMENT_NOT_ACCEPTED);
           const liveSnapshot = await extractFields(page, NAVIGATION).catch(() => snapshot);
           if (agent?.captcha || (agent?.status === 'PARKED' && isCaptchaQuestion(agent.reason)) || liveSnapshot?.captcha) {
             return await handoff('captcha');
@@ -19238,6 +19242,7 @@ export async function submitViaPortal(ctx) {
         const onlyTriedAutocompletes = emptyBeforeRepair.length > 0
           && emptyBeforeRepair.every((field) => offeredSuggestions.has(suggestionKey(field)));
         const repair = onlyTriedAutocompletes ? { status: 'AUTOCOMPLETE_UNMATCHED' } : await runAgent(after, 'required_fields_unfilled');
+        if (repair?.handoffReason === DOCUMENT_NOT_ACCEPTED) return await handoff(DOCUMENT_NOT_ACCEPTED);
         const liveAfterRepair = await extractFields(page, NAVIGATION).catch(() => after);
         if (repair?.captcha || (repair?.status === 'PARKED' && isCaptchaQuestion(repair.reason)) || liveAfterRepair?.captcha) {
           return await handoff('captcha');

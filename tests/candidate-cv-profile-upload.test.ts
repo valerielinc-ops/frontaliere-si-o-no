@@ -11,6 +11,7 @@ vi.mock('../functions/src/assistedApplicationAiDocuments.js', () => ({
   extractCvText: vi.fn(async () => 'Esperienza professionale\nSpecialista supporto informatico\nCompetenze\nAssistenza tecnica'),
 }));
 
+import { extractCvText } from '../functions/src/assistedApplicationAiDocuments.js';
 import { processCandidateProfileCvUpload } from '../functions/src/candidateCvProfile.js';
 
 type CandidateProfileCvUploadInput = Parameters<typeof processCandidateProfileCvUpload>[0] & {
@@ -172,7 +173,40 @@ describe('candidate profile CV replacement persistence', () => {
     expect(objects.has(SENT_APPLICATION_KEY)).toBe(true);
   });
 
-  it('rejects a synthetic file with a false PDF extension and keeps the previous CV', async () => {
+  // Owner rule of 2027-01-01: any format is kept, a name that does not match the bytes included.
+  it.each([
+    ['IMG_0001.HEIC', Buffer.concat([Buffer.from([0, 0, 0, 24]), Buffer.from('ftypheic')])],
+    ['CV_aggiornato.pdf', Buffer.from('not a PDF')],
+    ['curriculum', Buffer.from([1, 2, 3, 4])],
+  ])('keeps a CV in any format: %s', async (fileName, bytes) => {
+    const store = createDb({ [`user_cv_profiles/${USER_ID}`]: priorCandidateProfile() });
+    const objects = createBucket({ [NEW_KEY]: { bytes, contentType: 'application/octet-stream' } });
+    const result = await processProfileCvUpload({
+      db: store.db as unknown as Firestore, bucket: objects.bucket, userId: USER_ID, storageKey: NEW_KEY, sourceId: NEW_SOURCE_ID, fileName,
+    });
+    expect(result.status).toMatch(/^(ready|needs_review)$/);
+    expect(objects.has(NEW_KEY)).toBe(true);
+    expect(store.read(`user_cv_profiles/${USER_ID}`)).toMatchObject({ cvDocument: { fileName } });
+  });
+
+  it('keeps a CV whose text cannot be read, as a profile to review', async () => {
+    vi.mocked(extractCvText).mockRejectedValueOnce(new Error('password protected'));
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const store = createDb({ [`user_cv_profiles/${USER_ID}`]: priorCandidateProfile() });
+    const objects = createBucket({ [NEW_KEY]: { bytes: syntheticPdf() } });
+    await expect(processProfileCvUpload({
+      db: store.db as unknown as Firestore, bucket: objects.bucket, userId: USER_ID, storageKey: NEW_KEY, sourceId: NEW_SOURCE_ID, fileName: 'protetto.pdf',
+    })).resolves.toMatchObject({ status: 'needs_review' });
+    expect(objects.has(NEW_KEY)).toBe(true);
+    // Nothing of the file in the logs.
+    expect(JSON.stringify(warn.mock.calls)).not.toMatch(/protetto|password/);
+    warn.mockRestore();
+  });
+
+  it.each([
+    ['a program', Buffer.from('MZ\u0090'), 'candidate_cv_file_is_program'],
+    ['an empty file', Buffer.alloc(0), 'candidate_cv_file_empty'],
+  ])('refuses only %s, and keeps the previous CV', async (_, bytes, error) => {
     const priorProfile = priorCandidateProfile();
     const priorSource = { userId: USER_ID, cvStorageKey: OLD_PROFILE_KEY, cvFileName: 'CV_precedente.pdf' };
     const store = createDb({
@@ -180,7 +214,7 @@ describe('candidate profile CV replacement persistence', () => {
       [`candidate_cv_sources/${USER_ID}`]: priorSource,
     });
     const objects = createBucket({
-      [NEW_KEY]: { bytes: Buffer.from('not a PDF') },
+      [NEW_KEY]: { bytes },
       [OLD_PROFILE_KEY]: { bytes: syntheticPdf() },
     });
 
@@ -191,7 +225,7 @@ describe('candidate profile CV replacement persistence', () => {
       storageKey: NEW_KEY,
       sourceId: NEW_SOURCE_ID,
       fileName: 'CV_aggiornato.pdf',
-    })).rejects.toThrow('candidate_cv_file_type_mismatch');
+    })).rejects.toThrow(error);
 
     expect(store.read(`user_cv_profiles/${USER_ID}`)).toEqual(priorProfile);
     expect(store.read(`candidate_cv_sources/${USER_ID}`)).toEqual(priorSource);

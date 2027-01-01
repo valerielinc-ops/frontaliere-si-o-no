@@ -21,7 +21,8 @@ import { cleanAgentSnapshot } from '../../../../functions/src/lib/postingGuard.j
 import { EXTRA_DOCUMENT_SLOTS } from '../../../../functions/src/assistedApplicationExtraDocuments.js';
 import { hasLanguageContext, isLanguageAbilityQuestion, isLanguageContextLabel, isLanguageIntentQuestion, isLanguageNameOnly } from '../../../../functions/src/lib/languageFacts.js';
 import { asksHeldStatus, BIRTH_FIELD_RE, NATIONALITY_FIELD_RE, PERMIT_FIELD_RE, isNationalityField, isPermitField } from '../../../../functions/src/lib/permitStatus.js';
-import { NEXT_RE, SUBMIT_RE, chooseChooserFiles, chooseFiles, documentPaths, nationalityFieldLanguage, nationalityOptionLabel, uploadReceipt } from './fill.mjs';
+import { NEXT_RE, SUBMIT_RE, chooseChooserFiles, chooseFiles, documentPaths, nationalityFieldLanguage, nationalityOptionLabel, pathsForInput, uploadReceipt } from './fill.mjs';
+import { DOCUMENT_NOT_ACCEPTED } from './upload-files.mjs';
 import { saysYes } from '../../../../functions/src/lib/documentQuestions.js';
 import { isOperationalDefaultValue } from '../../../../functions/src/assistedApplicationOperationalAnswers.js';
 import { KNOCK_OUT, PREFER_NOT, SENSITIVE, answeredByCandidate, asksAttachedDocument, birthDateAnswerMatches, candidateAnswerForField, candidateAnswerForQuestion, candidateRules, evidenceInData, evidenceSupports, isAddressLikeQuestion, knownAnswer, knownValuesOf, nativeLanguageAnswerMatches, nativeLanguageKnown, ownStatusAnswer, permitBooleanOptionLabel, questionFromLabel, questionTopic } from './plan.mjs';
@@ -873,14 +874,13 @@ async function chooseOption(page, locator, info, value, question = '') {
   }
 }
 
-// Returns how many files it set (the record of what left, submit.mjs).
+// Returns how many of the candidate's files it set, be it as one PDF (the record of what left, submit.mjs).
 async function upload(page, locator, info, paths) {
   const applyFileInput = async (inputLocator) => {
-    const multiple = paths.length > 1 && await inputLocator.evaluate((element) => Boolean(element.multiple)).catch(() => false);
-    const selected = multiple ? paths : [paths[0]];
-    const receipt = await chooseFiles(page, inputLocator, multiple ? selected : selected[0]);
+    const selected = await pathsForInput(paths, inputLocator);
+    const receipt = await chooseFiles(page, inputLocator, selected.length > 1 ? selected : selected[0]);
     if (!await uploadReceipt(page, inputLocator, selected, { selection: receipt })) throw new Error('upload_not_confirmed');
-    return selected.length;
+    return paths.length;
   };
   if (info.tag === 'input' && info.inputType === 'file') {
     return applyFileInput(locator);
@@ -905,10 +905,10 @@ async function upload(page, locator, info, paths) {
     }
     throw new Error('no_file_chooser');
   }
-  const selected = opened.isMultiple() ? paths : [paths[0]];
+  const selected = await pathsForInput(paths, await opened.element(), { multiple: Boolean(opened.isMultiple()) });
   const receipt = await chooseChooserFiles(page, opened, selected.length > 1 ? selected : selected[0]);
   if (!await uploadReceipt(page, await opened.element(), selected, { selection: receipt })) throw new Error('upload_not_confirmed');
-  return selected.length;
+  return paths.length;
 }
 
 /** One action on its ref; never throws. `files`: how many files an upload set. */
@@ -1818,6 +1818,12 @@ export async function completeWithAgent({
         return await finish({ status: 'ACCOUNT_STEP', reason: record.reason });
       }
       results.push({ ref: action.ref, action: action.action, question: action.question, ok: result.ok, ...(result.error ? { error: result.error } : {}) });
+      if (result.error === DOCUMENT_NOT_ACCEPTED) {
+        // No other step of the agent can make the file fit, and going on would leave it behind.
+        record.status = 'PARKED';
+        record.reason = `PARKED: ${DOCUMENT_NOT_ACCEPTED}`;
+        return await finish({ status: 'PARKED', reason: record.reason, handoffReason: DOCUMENT_NOT_ACCEPTED });
+      }
       if (result.error === 'workday_step_continuity_required') {
         record.status = 'PARKED';
         record.reason = 'PARKED: workday_step_dispatch_unproven';

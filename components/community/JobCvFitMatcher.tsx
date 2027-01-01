@@ -12,10 +12,12 @@ import {
   uploadCandidateProfileCv,
 } from '@/services/candidateJobProfile';
 import { computeCvMatch, type CvMatchResult } from '../../services/cvmatch';
+import UploadProblemNotice, { type FailedUpload } from '@/components/shared/UploadProblemNotice';
+import { MAX_UPLOAD_BYTES, problemOfError } from '@/services/uploadedFile';
+import { clearTextDraft, patchTextDraft, readTextDraft, textDraftScope } from '@/services/textDrafts';
+import { candidateSkillsProblem, distinctSkills } from '@/functions/src/lib/candidateSkills.js';
 
 const SKILLS_STORAGE_PREFIX = 'frontaliere_job_affinity_skills';
-const MAX_SKILLS_LENGTH = 1000;
-const MAX_CV_FILE_BYTES = 5 * 1024 * 1024;
 const ANONYMOUS_PROFILE_KEY = 'anonymous';
 
 export interface JobCvFitMatcherProps {
@@ -34,7 +36,7 @@ function storageKey(userId?: string | null): string {
 
 function loadCandidateSkills(userId?: string | null): string {
   try {
-    return (localStorage.getItem(storageKey(userId)) || '').slice(0, MAX_SKILLS_LENGTH);
+    return localStorage.getItem(storageKey(userId)) || '';
   } catch {
     return '';
   }
@@ -43,7 +45,7 @@ function loadCandidateSkills(userId?: string | null): string {
 function saveCandidateSkillsLocally(userId: string | null | undefined, skills: string): void {
   try {
     const key = storageKey(userId);
-    if (skills.trim()) localStorage.setItem(key, skills.slice(0, MAX_SKILLS_LENGTH));
+    if (skills.trim()) localStorage.setItem(key, skills);
     else localStorage.removeItem(key);
   } catch {
     // The current comparison still works when browser storage is unavailable.
@@ -51,25 +53,11 @@ function saveCandidateSkillsLocally(userId: string | null | undefined, skills: s
 }
 
 function skillEntries(value: string): string[] {
-  return value.split(/[,;\n•·]+/)
-    .map((skill) => skill.trim().replace(/^[-–—]+\s*/, ''))
-    .filter(Boolean)
-    .filter((skill, index, list) => list.findIndex((candidate) => candidate.toLocaleLowerCase() === skill.toLocaleLowerCase()) === index)
-    .slice(0, 40);
+  return distinctSkills(value.split(/[,;\n•·]+/).map((skill) => skill.trim().replace(/^[-–—]+\s*/, '')));
 }
 
-function mergeSkills(...groups: string[][]): string[] {
-  return groups.flat()
-    .map((skill) => skill.trim())
-    .filter(Boolean)
-    .filter((skill, index, list) => list.findIndex((candidate) => candidate.toLocaleLowerCase() === skill.toLocaleLowerCase()) === index)
-    .slice(0, 40);
-}
-
-function supportedCvFile(file: File): 'too-large' | 'unsupported' | null {
-  if (file.size <= 0 || file.size > MAX_CV_FILE_BYTES) return 'too-large';
-  return /\.(?:pdf|docx?)$/i.test(file.name) ? null : 'unsupported';
-}
+/** The list written on this page and not in the profile yet: a save that failed, or a list over a limit. */
+const unsavedScope = (userId: string) => textDraftScope('job-skills', userId);
 
 export const JobCvFitMatcher: React.FC<JobCvFitMatcherProps> = ({
   requirements = [],
@@ -90,12 +78,16 @@ export const JobCvFitMatcher: React.FC<JobCvFitMatcherProps> = ({
   const [isRemovingCv, setIsRemovingCv] = useState(false);
   const [confirmRemoveCv, setConfirmRemoveCv] = useState(false);
   const [cvError, setCvError] = useState('');
+  const [cvProblem, setCvProblem] = useState<FailedUpload | null>(null);
   const [cvStatus, setCvStatus] = useState('');
   const [cvStatusTone, setCvStatusTone] = useState<'success' | 'warning'>('success');
   const [skillsSaveError, setSkillsSaveError] = useState(false);
   const [isSavingSkills, setIsSavingSkills] = useState(false);
+  const [saveAttempt, setSaveAttempt] = useState(0);
 
   const candidateSkills = useMemo(() => skillEntries(candidateSkillsText), [candidateSkillsText]);
+  // The limits are the profile's: without an account the list stays in this browser, as long as it is.
+  const skillsProblem = useMemo(() => (userId ? candidateSkillsProblem(candidateSkills) : null), [candidateSkills, userId]);
   const isLoadingProfileSkills = Boolean(userId && skillsLoadedFor !== userId);
 
   useEffect(() => {
@@ -118,7 +110,11 @@ export const JobCvFitMatcher: React.FC<JobCvFitMatcherProps> = ({
         if (cancelled) return;
         const initialSkills = savedSkills ?? (profile ? cvSkillsFromProfile(profile) : skillEntries(loadCandidateSkills(userId)));
         setCvProfile(profile?.userId === userId ? profile : null);
-        if (!manuallyEditedSkillsRef.current) setCandidateSkillsText(initialSkills.join(', '));
+        // What an earlier visit could not save comes before the list in the profile, which is older.
+        const unsaved = readTextDraft(unsavedScope(userId)).skills;
+        if (!manuallyEditedSkillsRef.current) setCandidateSkillsText(typeof unsaved === 'string' ? unsaved : initialSkills.join(', '));
+        // Still to be shortened: the field and the reason are in view.
+        if (typeof unsaved === 'string' && candidateSkillsProblem(skillEntries(unsaved))) setIsEditing(true);
         setSkillsLoadedFor(userId);
       })
       .catch(() => {
@@ -132,18 +128,26 @@ export const JobCvFitMatcher: React.FC<JobCvFitMatcherProps> = ({
     saveCandidateSkillsLocally(userId, candidateSkillsText);
     const expectedProfile = userId?.trim() || ANONYMOUS_PROFILE_KEY;
     if (skillsLoadedFor !== expectedProfile || !userId) return;
+    setSkillsSaveError(false);
+    const scope = unsavedScope(userId);
+    patchTextDraft(scope, { skills: candidateSkillsText });
+    // Over a limit the server would refuse it: the text stays here, whole, and the page says what to do.
+    if (skillsProblem) return;
     const timeout = window.setTimeout(() => {
       setIsSavingSkills(true);
-      setSkillsSaveError(false);
       void saveCandidateJobSkills(userId, candidateSkills)
-        .then(() => setIsSavingSkills(false))
+        .then(() => {
+          setIsSavingSkills(false);
+          // Unless more was written meanwhile.
+          if (readTextDraft(scope).skills === candidateSkillsText) clearTextDraft(scope);
+        })
         .catch(() => {
           setIsSavingSkills(false);
           setSkillsSaveError(true);
         });
     }, 650);
     return () => window.clearTimeout(timeout);
-  }, [candidateSkills, candidateSkillsText, skillsLoadedFor, userId]);
+  }, [candidateSkills, candidateSkillsText, saveAttempt, skillsLoadedFor, skillsProblem, userId]);
 
   const matchResult: CvMatchResult = useMemo(() => computeCvMatch({
     candidateSkills,
@@ -190,20 +194,13 @@ export const JobCvFitMatcher: React.FC<JobCvFitMatcherProps> = ({
     },
   ].filter((group) => group.skills.length > 0);
 
-  const handleCvUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    event.target.value = '';
+  const handleCvUpload = async (file: File | undefined) => {
     if (!file) return;
     if (!userId) {
       onRequireAuth?.();
       return;
     }
-    const validation = supportedCvFile(file);
-    if (validation) {
-      setCvError(t(validation === 'too-large' ? 'jobBoard.affinity.cvFileTooLarge' : 'jobBoard.affinity.cvUnsupportedType'));
-      return;
-    }
-
+    setCvProblem(null);
     setCvError('');
     setCvStatus('');
     setIsUploadingCv(true);
@@ -215,12 +212,12 @@ export const JobCvFitMatcher: React.FC<JobCvFitMatcherProps> = ({
       setCvStatusTone(verifiedProfile?.status === 'ready' ? 'success' : 'warning');
       setCvStatus(t(verifiedProfile?.status === 'ready' ? 'jobBoard.affinity.cvUploaded' : 'jobBoard.affinity.cvNeedsReview'));
       if (verifiedProfile) {
-        const nextSkills = mergeSkills(candidateSkills, cvSkillsFromProfile(verifiedProfile));
+        const nextSkills = distinctSkills([...candidateSkills, ...cvSkillsFromProfile(verifiedProfile)]);
         setCandidateSkillsText(nextSkills.join(', '));
         setIsEditing(true);
       }
-    } catch {
-      setCvError(t('jobBoard.affinity.cvUploadFailed'));
+    } catch (uploadError) {
+      setCvProblem({ file, problem: problemOfError(uploadError) });
     } finally {
       setIsUploadingCv(false);
     }
@@ -375,21 +372,36 @@ export const JobCvFitMatcher: React.FC<JobCvFitMatcherProps> = ({
           value={candidateSkillsText}
           onChange={(event) => {
             manuallyEditedSkillsRef.current = true;
-            setCandidateSkillsText(event.target.value.slice(0, MAX_SKILLS_LENGTH));
+            setCandidateSkillsText(event.target.value);
           }}
           placeholder={t('jobBoard.affinity.skillsPlaceholder')}
-          maxLength={MAX_SKILLS_LENGTH}
+          aria-invalid={Boolean(skillsProblem) || undefined}
+          aria-describedby={skillsProblem ? 'job-affinity-skills-problem' : undefined}
           className="min-h-24 w-full rounded-md border border-edge bg-surface px-3 py-2 text-sm text-body caret-accent selection:bg-accent-subtle selection:text-heading placeholder:text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           rows={3}
         />
-        <p role="status" aria-live="polite" className="text-xs text-muted">
+        {skillsProblem && (
+          <p id="job-affinity-skills-problem" role="alert" className="text-sm text-danger">
+            {t(skillsProblem.reason === 'too_many' ? 'jobBoard.affinity.tooManySkills' : 'jobBoard.affinity.skillTooLong',
+              { count: skillsProblem.count, max: skillsProblem.max })}
+          </p>
+        )}
+        {!skillsProblem && !skillsSaveError && <p role="status" aria-live="polite" className="text-xs text-muted">
           {userId
             ? t(isLoadingProfileSkills
               ? 'jobBoard.affinity.loadingSkills'
               : isSavingSkills ? 'jobBoard.affinity.savingSkills' : 'jobBoard.affinity.savedProfile')
             : t('jobBoard.affinity.savedLocally')}
-        </p>
-        {skillsSaveError && <p role="alert" className="text-xs text-danger">{t('jobBoard.affinity.saveSkillsError')}</p>}
+        </p>}
+        {skillsSaveError && (
+          <div role="alert" className="flex flex-wrap items-center gap-3 text-sm text-danger">
+            <span>{t('jobBoard.affinity.saveSkillsError')}</span>
+            <button type="button" onClick={() => setSaveAttempt((attempt) => attempt + 1)}
+              className="inline-flex min-h-[44px] items-center rounded-md border border-edge px-3 font-semibold text-body hover:bg-surface-raised focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+              {t('upload.retry')}
+            </button>
+          </div>
+        )}
       </div>
 
       <div className="space-y-2 border-t border-edge/60 pt-3">
@@ -424,18 +436,22 @@ export const JobCvFitMatcher: React.FC<JobCvFitMatcherProps> = ({
             <input
               id="job-affinity-cv-file"
               type="file"
-              accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
               className="sr-only"
               disabled={isUploadingCv || isLoadingProfileSkills}
-              onChange={(event) => { void handleCvUpload(event); }}
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                event.target.value = '';
+                void handleCvUpload(file);
+              }}
               aria-label={t('jobBoard.affinity.uploadCv')}
             />
           )}
         </div>
 
-        <p className="text-xs leading-relaxed text-subtle">{t('jobBoard.affinity.cvPrivacy')}</p>
+        <p className="text-xs leading-relaxed text-subtle">{t('upload.anyFormat', { mb: MAX_UPLOAD_BYTES / (1024 * 1024) })} {t('jobBoard.affinity.cvPrivacy')}</p>
         {cvStatus && <p role="status" aria-live="polite" className={`text-sm ${cvStatusTone === 'success' ? 'text-success' : 'text-warning'}`}>{cvStatus}</p>}
         {cvError && <p role="alert" className="text-sm text-danger">{cvError}</p>}
+        <UploadProblemNotice failed={cvProblem} onRetry={(file) => { void handleCvUpload(file); }} disabled={isUploadingCv} />
 
         {cvOwnedByCandidate && !confirmRemoveCv && (
           <button

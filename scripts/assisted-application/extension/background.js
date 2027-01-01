@@ -142,6 +142,7 @@ async function handle(message, sender) {
         ...entry,
         sawForm: entry.sawForm || Boolean(message.sawForm),
         sawFinal: entry.sawFinal || Boolean(message.sawFinal),
+        ...(Array.isArray(message.filesLeft) ? { filesLeft: message.filesLeft.map((label) => String(label).slice(0, 300)).slice(0, 30) } : {}),
         // The portal account of this order the tab is working (registration, link or code, verified).
         ...(['created', 'link_opened', 'code_typed', 'done'].includes(message.accountStep)
           ? { accountStep: message.accountStep, accountHost: String(message.accountHost || '').toLowerCase().slice(0, 200) } : {}),

@@ -13,6 +13,8 @@ const deactivateCardMock = vi.fn(async () => ({}));
 const chargeMock = vi.fn(async () => ({}));
 
 const deleteFileMock = vi.fn(async () => {});
+// The whole folder of an order.
+const deleteFolderMock = vi.fn(async (_options: { prefix: string }) => {});
 // The ids of the private documents the purge deletes next to an order (`{order}/{collection}/{id}`).
 const deletedSubdocs: string[] = [];
 
@@ -117,6 +119,7 @@ vi.mock('firebase-admin/firestore', () => ({
 vi.mock('firebase-admin/storage', () => ({
   getStorage: () => ({
     bucket: () => ({
+      deleteFiles: (options: { prefix: string }) => deleteFolderMock(options),
       file: (path: string) => ({
         delete: (options: { ignoreNotFound: boolean }) => deleteFileMock(path, options),
       }),
@@ -179,6 +182,26 @@ beforeEach(() => {
 });
 
 describe('purgeExpiredAssistedApplicationFiles', () => {
+  it('deletes the files received by e-mail with their order, also when it never had a CV', async () => {
+    deleteFolderMock.mockClear();
+    deletedSubdocs.length = 0;
+    const waiting = { paymentStatus: 'paid', submissionStatus: 'awaiting_upload' };
+    orders = {
+      emailed_old: { ...waiting, emailFilesReceivedAt: { toMillis: () => NOW - 91 * DAY } },
+      emailed_recent: { ...waiting, emailFilesReceivedAt: { toMillis: () => NOW - 89 * DAY } },
+      // With a CV the order counts from the CV, as always.
+      cv_recent: { ...waiting, submissionStatus: 'in_progress', cvStorageKey: 'assisted-application-uploads/cv_recent/cv.pdf',
+        cvUploadedAt: { toMillis: () => NOW - 10 * DAY }, emailFilesReceivedAt: { toMillis: () => NOW - 91 * DAY } },
+    };
+    const { purgeExpiredAssistedApplicationFiles } = await load();
+    expect(await purgeExpiredAssistedApplicationFiles(90, NOW)).toMatchObject({ purged: 1, failed: 0 });
+    expect(deleteFolderMock.mock.calls).toEqual([[{ prefix: 'assisted-application-uploads/emailed_old/' }]]);
+    expect(deletedSubdocs).toContain('received_files');
+    expect(orders.emailed_old).toMatchObject({ emailFilesReceivedAt: null, retentionPurgedAt: '__server_timestamp__' });
+    expect(orders.emailed_recent.retentionPurgedAt).toBeUndefined();
+    expect(orders.cv_recent.cvStorageKey).toBeTruthy();
+  });
+
   it('is wired to a daily Cloud Scheduler function', () => {
     expect(functionsIndexSource).toContain("export const purgeAssistedApplicationFiles = onSchedule(");
     expect(functionsIndexSource).toMatch(/export const purgeAssistedApplicationFiles = onSchedule\(\s*\{[^}]*schedule: '\d+ \d+ \* \* \*'/);

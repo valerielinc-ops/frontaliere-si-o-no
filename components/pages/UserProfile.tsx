@@ -21,6 +21,8 @@ import AvgRentValue from '@/components/shared/AvgRentValue';
 import IrpefAddizionaleValue from '@/components/shared/IrpefAddizionaleValue';
 import { reportCaughtError } from '@/services/errorReporter';
 import { authorizeApplicationProfileImport, deleteCandidateApplicationProfileData, deleteImportedCandidateCv, downloadImportedCandidateCv, editCandidateProfileAnswer, updateCandidateProposalEmail, uploadCandidateProfileCv } from '@/services/candidateJobProfile';
+import UploadProblemNotice, { type FailedUpload } from '@/components/shared/UploadProblemNotice';
+import { MAX_UPLOAD_BYTES, problemOfError } from '@/services/uploadedFile';
 import { loadUserCvProfile, loadUserProfile as loadPrivateUserProfile, loadUserProfileWithStatus, saveUserProfile, type UserCvProfileRecord } from '@/services/profileFirestore';
 import { hasLegacyStoredUserProfile, loadLegacyStoredUserProfileForImport, loadStoredUserProfile, removeLegacyStoredUserProfileAfterImport, saveStoredUserProfile, userLocationCacheKey, userProfileStorageKey, userWeatherCacheKey } from '@/services/userProfileStorage';
 import UserProfileCvSection from '@/components/pages/UserProfileCvSection';
@@ -38,6 +40,9 @@ import { loadSavedJobs, SAVED_JOBS_CHANGED_EVENT, type SavedJobEntry } from '@/s
 import { fetchActiveJobIds } from '@/services/jobsService';
 import SubscriptionPreferencesController from '@/components/preferences/SubscriptionPreferencesController';
 import ResidenceLocationInput from '@/components/community/ResidenceLocationInput';
+import TextLimitHint from '@/components/shared/TextLimitHint';
+import { MAX_RESIDENCE_LENGTH } from '@/services/residenceLocalities';
+import { answerMaxLength, answerMessage, validateAnswer } from '@/functions/src/lib/answerRules.js';
 import { useAuth, getUserDisplayName, getUserPhotoURL, promptOneTap, renderGoogleButtonWithReadiness, cancelOneTap, deleteCurrentUser, signInWithFacebook, reAuthFacebook, getLinkedProviders, getAuthEmail, consumeFacebookProfilePrefill, eagerAuth, signInWithLinkedIn } from '@/services/authService';
 import { useLinkedInSignInAvailable, linkedInPendingClass } from '@/hooks/useLinkedInSignInAvailable';
 import { useJournalistRole } from '@/hooks/useJournalistRole';
@@ -201,6 +206,23 @@ const initFirestore = async () => {
 const saveProfileToFirestore = async (uid: string, data: Record<string, unknown>): Promise<boolean> => {
  return saveUserProfile(uid, data);
 };
+
+const residenceTooLong = (profile: Pick<UserProfileData, 'residenceLocation'>) => (profile.residenceLocation || '').trim().length > MAX_RESIDENCE_LENGTH;
+
+/** What goes to the profile: a residence no application would take stays on the page, which says so, and the one saved before stays saved. */
+export function savableProfile(profile: UserProfileData): Record<string, unknown> {
+ if (!residenceTooLong(profile)) return { ...profile };
+ const { residenceLocation, residenceCountry, ...rest } = profile;
+ return rest;
+}
+
+type ProfileAnswer = string | number | boolean | string[];
+
+/** The text of the field as the kind of answer the profile holds. */
+function profileAnswerFrom(text: string, current: ProfileAnswer): ProfileAnswer {
+ if (typeof current === 'boolean') return text === 'true';
+ return Array.isArray(current) ? text.split(',').map(item => item.trim()).filter(Boolean) : text;
+}
 
 const PROFILE_STRING_FIELDS = ['workPosition', 'age', 'gender', 'familySituation', 'frontaliereType', 'municipality', 'children', 'familyMembers', 'workplace', 'preferredDogana', 'preferredLanguage', 'grossSalary', 'permitExpiry'] as const;
 const PRIVATE_PROFILE_STRING_FIELDS = ['residenceLocation', 'residenceCountry'] as const;
@@ -473,6 +495,7 @@ const UserProfile: React.FC = () => {
  const [conciergeService, setConciergeService] = useState<ApplicationConciergeService | null>(null);
  const [profileImportBusy, setProfileImportBusy] = useState(false);
  const [profileImportError, setProfileImportError] = useState(false);
+ const [profileFileProblem, setProfileFileProblem] = useState<FailedUpload | null>(null);
  const runProfileImportAction = async (action: 'authorize' | 'download' | 'delete' | 'enableEmail' | 'disableEmail' | 'replace' | 'deleteProfile', file?: File) => {
    if (!user?.uid) return;
    const uid = user.uid;
@@ -480,6 +503,7 @@ const UserProfile: React.FC = () => {
    if (action === 'deleteProfile' && !window.confirm(t('profile.cv.import.deleteProfileConfirm'))) return;
    setProfileImportBusy(true);
    setProfileImportError(false);
+   setProfileFileProblem(null);
    try {
      if (action === 'authorize') await authorizeApplicationProfileImport(uid);
      if (action === 'download') await downloadImportedCandidateCv(uid);
@@ -492,20 +516,30 @@ const UserProfile: React.FC = () => {
        if (result.enabled !== enabled) throw new Error('candidate_proposal_email_unavailable');
      }
      if (action !== 'download') setCvProfile(await loadUserCvProfile(uid));
-   } catch {
-     setProfileImportError(true);
+   } catch (error) {
+     if (action === 'replace' && file) setProfileFileProblem({ file, problem: problemOfError(error) });
+     else setProfileImportError(true);
    } finally {
      setProfileImportBusy(false);
    }
  };
  const [cvProfile, setCvProfile] = useState<UserCvProfileRecord | null>(null);
- const [editingAnswer, setEditingAnswer] = useState<{ key: string; value: string } | null>(null);
+ const [editingAnswer, setEditingAnswerValue] = useState<{ key: string; value: string } | null>(null);
+ const [answerProblem, setAnswerProblem] = useState('');
+ const setEditingAnswer = (next: { key: string; value: string } | null) => {
+   setAnswerProblem('');
+   setEditingAnswerValue(next);
+ };
  const runAnswerAction = async (key: string, action: 'edit' | 'confirm' | 'delete') => {
    if (!user?.uid || !cvProfile?.confirmedProfileAnswers?.[key]) return;
    const record = cvProfile.confirmedProfileAnswers[key];
-   const text = editingAnswer?.value.trim() || '';
-   const answer = typeof record.answer === 'boolean' ? text === 'true'
-     : Array.isArray(record.answer) ? text.split(',').map(item => item.trim()).filter(Boolean) : text;
+   const answer = profileAnswerFrom(editingAnswer?.value.trim() || '', record.answer);
+   if (action === 'edit') {
+     // The rule the server applies (updateConfirmedProfileAnswer): the reason is said here, next to the text.
+     const check = validateAnswer(answer as string, record.question, { todayIso: new Date().toISOString().slice(0, 10) });
+     setAnswerProblem(check.ok ? '' : answerMessage(check, record.question, locale));
+     if (!check.ok) return;
+   }
    setProfileImportBusy(true);
    setProfileImportError(false);
    try {
@@ -680,7 +714,7 @@ const UserProfile: React.FC = () => {
  useEffect(() => { void ensureJobSlugMapLoaded().then(() => setSlugMapReady(true)); }, []);
  const [profile, setProfile] = useState<UserProfileData>(DEFAULT_PROFILE);
  const [profileCloudLoadedFor, setProfileCloudLoadedFor] = useState<string | null>(null);
- const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved'>('idle');
+ const [saveStatus, setSaveStatus] = useState<'idle' | 'saving' | 'saved' | 'failed'>('idle');
  const [showFamily, setShowFamily] = useState(false);
  const [validationErrors, setValidationErrors] = useState<string[]>([]);
  const googleButtonRef = useRef<HTMLDivElement>(null);
@@ -1170,8 +1204,9 @@ const UserProfile: React.FC = () => {
  saveTimerRef.current = setTimeout(async () => {
  setSaveStatus('saving');
  const uid = user?.uid;
- if (uid) {
- await saveProfileToFirestore(uid, updatedProfile as unknown as Record<string, unknown>);
+ if (uid && !await saveProfileToFirestore(uid, savableProfile(updatedProfile))) {
+ setSaveStatus('failed');
+ return;
  }
  setSaveStatus('saved');
  const fields = ['workPosition', 'age', 'familySituation', 'frontaliereType', 'municipality', 'grossSalary'] as const;
@@ -1852,14 +1887,16 @@ const UserProfile: React.FC = () => {
    )}
    {!cvProfile?.cvDocument && <label className="block space-y-1 text-sm text-body">
      <span>{t(cvProfile?.savedCv ? 'profile.cv.import.replaceFile' : 'profile.cv.import.addFile')}</span>
-     <input type="file" disabled={profileImportBusy || cvProfile?.profileDeletionPending} accept=".pdf,.doc,.docx"
-       className="block max-w-full rounded-md border border-edge p-2"
+     <input type="file" disabled={profileImportBusy || cvProfile?.profileDeletionPending}
+       className="block min-h-[44px] max-w-full rounded-md border border-edge p-2"
        onChange={event => {
          const file = event.currentTarget.files?.[0];
          event.currentTarget.value = '';
          if (file) void runProfileImportAction('replace', file);
        }} />
+     <span className="block text-xs text-subtle">{t('upload.anyFormat', { mb: MAX_UPLOAD_BYTES / (1024 * 1024) })}</span>
    </label>}
+   <UploadProblemNotice failed={profileFileProblem} onRetry={file => void runProfileImportAction('replace', file)} disabled={profileImportBusy} />
    {Object.entries(confirmedAnswers).map(([key, record]) => (
      <div key={key} className="text-sm text-body">
        <p className="font-semibold">{record.question.question}</p>
@@ -1884,8 +1921,11 @@ const UserProfile: React.FC = () => {
                    </> : record.question.options?.map(option => <option key={option} value={option}>{option}</option>)}
                  </select>
                : <input className="min-h-[44px] w-full rounded-md border border-edge bg-surface px-2"
-                   type={record.question.type === 'date' ? 'date' : 'text'} value={editingAnswer.value} maxLength={1000} required
+                   type={record.question.type === 'date' ? 'date' : 'text'} value={editingAnswer.value} required
+                   aria-invalid={Boolean(answerProblem) || undefined}
                    onChange={event => setEditingAnswer({ key, value: event.target.value })} />}
+             {typeof record.answer === 'string' && record.question.type !== 'choice' && <TextLimitHint length={editingAnswer.value.trim().length} max={answerMaxLength(record.question)} />}
+             {answerProblem && <span role="alert" className="mt-1 block text-sm text-danger">{answerProblem}</span>}
            </label>
            <button type="submit" disabled={profileImportBusy} className="min-h-[44px] px-2">{t('profile.cv.import.answerConfirm')}</button>
            <button type="button" disabled={profileImportBusy} className="min-h-[44px] px-2"
@@ -1953,6 +1993,16 @@ const UserProfile: React.FC = () => {
  </span>
  )}
  </div>
+
+ {saveStatus === 'failed' && (
+ <div role="alert" className="flex flex-wrap items-center gap-3 rounded-xl border border-danger-border bg-danger-subtle/40 p-3 text-sm text-body">
+ <span>{t('profile.saveFailed')}</span>
+ <button type="button" onClick={() => autoSave(profile)}
+ className="inline-flex min-h-[44px] items-center rounded-lg border border-edge bg-surface px-4 font-semibold text-body hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
+ {t('upload.retry')}
+ </button>
+ </div>
+ )}
 
  {/* Validation errors */}
  {validationErrors.length > 0 && (
@@ -2095,6 +2145,7 @@ const UserProfile: React.FC = () => {
   countryCode={profile.residenceCountry ?? ''}
   onChange={(value, country) => updateResidenceLocation(value, country || '')}
   label={t('profile.applicationResidence')}
+  error={residenceTooLong(profile) ? t('profile.residenceNotSaved') : undefined}
  />
  </div>
 

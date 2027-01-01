@@ -2106,10 +2106,18 @@
     return anonymousUploadIds.get(element);
   }
 
+  /** How many files the candidate gave for what goes into a field: one, or those of the requested documents. */
+  function filesGiven(kit, which) {
+    if (!String(which).startsWith('extra_')) return 1;
+    return (kit?.documents?.extra || []).filter((item) => which === 'extra_all' || item.slot === which)
+      .reduce((sum, item) => sum + (item.files || []).length, 0);
+  }
+
   async function fillPage(doc, kit, { getFile, getFiles, attempts, uploaded = new Set() }) {
     const filled = [];
     const missing = [];
     const failed = [];
+    const filesLeft = [];
     const entries = collect(doc, kit?.channelType);
     const cvControls = entries.filter(entry => entry.kind === 'file' && answerFor(entry, kit)?.document === 'cv');
     const preferredCv = new Set(preferredDocumentControls(cvControls));
@@ -2149,9 +2157,12 @@
       const ok = await fillEntry(entry, answer, { getFile, getFiles }).catch(() => false);
       if (ok && documentKey) uploaded.add(documentKey);
       (ok ? filled : failed).push(entry.label || entry.kind);
+      // The field takes one file, or a download failed: the files left out are named, never dropped in silence.
+      const left = ok && answer.document ? filesGiven(kit, answer.document) - (entry.element.files?.length || 0) : 0;
+      if (left > 0) filesLeft.push(`${entry.label || entry.kind}: ${left === 1 ? 'un altro file' : `altri ${left} file`} da allegare a mano`);
       if (!ok && entry.required) missing.push({ label: entry.label, answer: answer.value || answer.document || '' });
     }
-    return { filled, missing, failed, entries: entries.length };
+    return { filled, missing, failed, filesLeft, entries: entries.length };
   }
 
   /**

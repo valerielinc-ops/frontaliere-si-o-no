@@ -14,7 +14,8 @@ import { getStorage } from 'firebase-admin/storage';
 import { randomUUID } from 'node:crypto';
 import { getAdminDb } from './newsletterResendWebhookCore.js';
 import { extractCvText, MAX_CV_SOURCE_BYTES } from './assistedApplicationAiDocuments.js';
-import { detectCvFileType, ASSISTED_APPLICATION_STORAGE_BUCKET } from './assistedApplicationCvCheck.js';
+import { ASSISTED_APPLICATION_STORAGE_BUCKET } from './assistedApplicationCvCheck.js';
+import { MAX_UPLOAD_BYTES, classifyUploadedFile, cleanExtension, refusedUpload, sentFileExtension } from './lib/uploadedFileType.js';
 import { ASSISTED_APPLICATION_ORDER_ID_RE, ASSISTED_APPLICATIONS_COLLECTION, hasAssistedApplicationConsent, canStartAssistedApplicationWork } from './assistedApplicationConstants.js';
 import { CV_PROFILE_PARSER_VERSION } from './candidateCvProfileContract.js';
 
@@ -23,7 +24,7 @@ export { CV_PROFILE_PARSER_VERSION } from './candidateCvProfileContract.js';
 const MAX_SEARCH_TEXT = 18_000;
 const MAX_SKILLS = 40;
 const MAX_EXPERIENCE_LINES = 12;
-const MAX_PROFILE_CV_BYTES = 5 * 1024 * 1024;
+const MAX_PROFILE_CV_BYTES = MAX_UPLOAD_BYTES;
 const PROFILE_CV_PREFIX = 'candidate-cv-profiles';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -602,9 +603,8 @@ export async function readCandidateProposalCvEvidence({
   const size = Number(metadata.size);
   if (!Number.isSafeInteger(size) || size < 1 || size > MAX_PROFILE_CV_BYTES) return null;
   const [bytes] = await file.download();
-  const type = detectCvFileType(bytes.subarray(0, 8));
-  if (!type || bytes.length !== size) return null;
-  const text = await extractText(bytes, type);
+  if (refusedUpload(bytes) || bytes.length !== size) return null;
+  const text = await extractText(bytes, classifyUploadedFile(bytes, saved.fileName));
   const extracted = parseCandidateCvText(text);
   if (!extracted.extractedTextAvailable) return null;
   const selected = applyCandidateCvFieldControls(extracted, profileRecord);
@@ -616,12 +616,12 @@ export async function readCandidateProposalCvEvidence({
   return { ...evidence, extractedTextAvailable: true, searchText: normalizedSearchText(evidence) };
 }
 
+/** The candidate's own file name, kept whatever its format (one without an extension included). */
 function profileCvFileName(value) {
   const name = String(value || '').replace(/[\\/]/g, '').replace(/[\u0000-\u001f\u007f]/g, '').trim();
-  const extension = name.match(/\.(pdf|docx?)$/i)?.[0] || '';
-  if (!extension) return '';
-  const base = clean(name.slice(0, -extension.length), 140);
-  return `${base}${extension}`.slice(0, 160);
+  const extension = name.slice(name.length - cleanExtension(name).length);
+  const base = clean(extension ? name.slice(0, -extension.length - 1) : name, 140);
+  return extension ? `${base}.${extension}` : base;
 }
 
 function assistedApplicationAcceptsCv(order) {
@@ -694,17 +694,7 @@ export async function processCandidateProfileCvUpload({
   const size = Number(metadata?.size);
   if (!Number.isSafeInteger(size) || size <= 0 || size > MAX_PROFILE_CV_BYTES) {
     await file.delete({ ignoreNotFound: true });
-    throw new Error('candidate_cv_file_too_large');
-  }
-  const declaredType = String(metadata?.contentType || '').toLowerCase();
-  const allowedTypes = new Set([
-    'application/pdf',
-    'application/msword',
-    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-  ]);
-  if (!allowedTypes.has(declaredType)) {
-    await file.delete({ ignoreNotFound: true });
-    throw new Error('candidate_cv_unsupported_type');
+    throw new Error(size === 0 ? 'candidate_cv_file_empty' : 'candidate_cv_file_too_large');
   }
 
   let buffer;
@@ -714,13 +704,11 @@ export async function processCandidateProfileCvUpload({
     await file.delete({ ignoreNotFound: true });
     throw error;
   }
-  const detectedType = detectCvFileType(buffer.subarray(0, 8));
-  const extension = name.split('.').pop().toLowerCase();
-  if (!detectedType || (extension === 'pdf' && detectedType !== 'pdf')
-    || (extension === 'doc' && detectedType !== 'doc')
-    || (extension === 'docx' && detectedType !== 'docx')) {
+  // Any format is kept: what has no readable text gives a profile to review, not a refusal.
+  const refused = refusedUpload(buffer);
+  if (refused) {
     await file.delete({ ignoreNotFound: true });
-    throw new Error('candidate_cv_file_type_mismatch');
+    throw new Error(refused === 'empty' ? 'candidate_cv_file_empty' : 'candidate_cv_file_is_program');
   }
 
   const profileRef = db.collection('user_cv_profiles').doc(uid);
@@ -762,10 +750,10 @@ export async function processCandidateProfileCvUpload({
       fileNameOverride: name,
       uploadedAt: stampedAt,
     });
-    // A scanned document with no text layer is a valid upload and returns
-    // needs_review without an error. Extraction or Firestore failures also
-    // return needs_review, but include `error`; those must roll back to the
-    // previous profile and keep its file available.
+    // A file whose text cannot be read (a scan, a photo, a protected PDF) is a
+    // valid upload and returns needs_review without an error. Storage or
+    // Firestore failures also return needs_review, but include `error`; those
+    // must roll back to the previous profile and keep its file available.
     if (result.error || !['ready', 'needs_review'].includes(String(result.status || ''))) {
       throw new Error('candidate_cv_profile_save_failed');
     }
@@ -894,22 +882,11 @@ export async function reuseCandidateProfileCvForAssistedApplication({
     throw new Error('candidate_cv_source_unavailable');
   }
 
-  const contentType = String(metadata?.contentType || '').toLowerCase();
-  const detectedType = detectCvFileType(buffer.subarray(0, 8));
-  const extension = fileName.split('.').pop()?.toLowerCase() || '';
-  const allowedTypes = new Set([
-    'application/pdf',
-    'application/msword',
-    'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-  ]);
-  if (!allowedTypes.has(contentType) || !detectedType
-    || (extension === 'pdf' && detectedType !== 'pdf')
-    || (extension === 'doc' && detectedType !== 'doc')
-    || (extension === 'docx' && detectedType !== 'docx')) {
-    throw new Error('candidate_cv_source_invalid');
-  }
+  if (refusedUpload(buffer)) throw new Error('candidate_cv_source_invalid');
 
-  const destinationName = fileName.replace(/[^A-Za-z0-9._-]/g, '_').slice(0, 100) || `cv.${extension}`;
+  const extension = sentFileExtension(classifyUploadedFile(buffer, fileName), fileName);
+  const base = (cleanExtension(fileName) ? fileName.replace(/\.[^.]*$/, '') : fileName).replace(/[^A-Za-z0-9._-]/g, '_');
+  const destinationName = `${base.slice(0, 91) || 'cv'}.${extension}`;
   const targetKey = `assisted-application-uploads/${id}/${Date.now()}-${randomUUID()}-${destinationName}`;
   const targetFile = storageBucket.file(targetKey);
   try {
@@ -1081,8 +1058,12 @@ export async function enrichCandidateProfileFromCv({
     const size = Number(metadata.size);
     if (!Number.isSafeInteger(size) || size < 0 || size > MAX_CV_SOURCE_BYTES) throw new Error('cv_file_too_large');
     const [buffer] = await file.download();
-    const detectedType = detectCvFileType(buffer.subarray(0, 8));
-    const text = detectedType ? await extractCvText(buffer, detectedType) : '';
+    const detectedType = refusedUpload(buffer) ? null : classifyUploadedFile(buffer, fileName);
+    // A protected or damaged file is kept as the candidate gave it: no text, a profile to review.
+    const text = detectedType ? await extractCvText(buffer, detectedType).catch((error) => {
+      console.warn('[enrichCandidateProfileFromCv] text not readable', error instanceof Error ? error.name : 'unknown_error');
+      return '';
+    }) : '';
     const extracted = parseCandidateCvText(text);
     const parsed = await db.runTransaction(async tx => {
       const [snapshot, deletedAccount] = await Promise.all([tx.get(profileRef), tx.get(accountDeletionRef)]);

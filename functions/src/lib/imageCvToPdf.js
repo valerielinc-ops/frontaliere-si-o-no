@@ -1,4 +1,5 @@
 import { detectCvFileType } from '../assistedApplicationCvCheck.js';
+import { detectRasterImage } from './uploadedFileType.js';
 
 // sharp and pdf-lib are loaded on first use: static imports put ~20 MB resident in every function of the
 // codebase, the 256 MiB assisted-application functions among them (functions/tests/functions-import-weight.test.ts).
@@ -8,10 +9,14 @@ async function loadSharp() {
 
 export const MAX_CV_OUTPUT_BYTES = 5 * 1024 * 1024;
 export const MAX_CV_IMAGE_INPUT_BYTES = 8 * 1024 * 1024;
-const MAX_INPUT_PIXELS = 40_000_000;
+// A phone at full resolution (48 and 50 megapixels) is an ordinary way to photograph a page.
+const MAX_INPUT_PIXELS = 120_000_000;
 const MIN_EMAIL_IMAGE_DIMENSION_PX = 200;
 const MIN_SMALL_SIGNATURE_BYTES = 25 * 1024;
 const SMALL_SIGNATURE_DIMENSION_PX = 500;
+// A scanner writes a whole document as one TIFF: every page is one of the PDF. Past this the file is not
+// converted at all (it stays as it is) rather than shortened.
+const MAX_TIFF_PAGES = 60;
 const A4_WIDTH_PT = 595.28;
 const A4_HEIGHT_PT = 841.89;
 
@@ -22,36 +27,19 @@ const IMAGE_COMPRESSION_LADDER = [
   { maxWidth: 1240, maxHeight: 1754, quality: 58 },
 ];
 
-const HEIF_BRANDS = new Set(['heic', 'heix', 'hevc', 'hevx', 'mif1', 'msf1', 'avif', 'avis']);
+/** A raster image by its first bytes, never by its MIME header or extension (lib/uploadedFileType.js). */
+export const detectCvImageType = detectRasterImage;
 
-function matchesBytes(bytes, signature, offset = 0) {
-  if (bytes.length < offset + signature.length) return false;
-  return signature.every((value, index) => bytes[offset + index] === value);
-}
-
-/**
- * Inspects file magic bytes to identify supported raster CV image formats.
- * Never trusts MIME headers or file extensions alone.
- * @param {Uint8Array|Buffer} head
- * @returns {'jpeg'|'png'|'webp'|'gif'|'tiff'|'heif'|null}
- */
-export function detectCvImageType(head) {
-  const bytes = head instanceof Uint8Array ? head : new Uint8Array(head || []);
-  if (matchesBytes(bytes, [0xff, 0xd8, 0xff])) return 'jpeg';
-  if (matchesBytes(bytes, [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a])) return 'png';
-  if (matchesBytes(bytes, [0x52, 0x49, 0x46, 0x46]) && matchesBytes(bytes, [0x57, 0x45, 0x42, 0x50], 8)) return 'webp';
-  if (matchesBytes(bytes, [0x47, 0x49, 0x46, 0x38, 0x37, 0x61]) || matchesBytes(bytes, [0x47, 0x49, 0x46, 0x38, 0x39, 0x61])) return 'gif';
-  if (matchesBytes(bytes, [0x49, 0x49, 0x2a, 0x00]) || matchesBytes(bytes, [0x4d, 0x4d, 0x00, 0x2a])) return 'tiff';
-  if (bytes.length >= 12 && matchesBytes(bytes, [0x66, 0x74, 0x79, 0x70], 4)) {
-    const brand = Buffer.from(bytes.subarray(8, 12)).toString('ascii').toLowerCase();
-    if (HEIF_BRANDS.has(brand)) return 'heif';
-  }
-  return null;
+/** The pages an image file holds: one, or those of a scanned TIFF. A GIF's frames are not pages. */
+async function pagesOfImage(sharp, input) {
+  if (detectRasterImage(input.subarray(0, 16)) !== 'tiff') return [{ input, page: 0 }];
+  const { pages = 1 } = await sharp(input, { limitInputPixels: MAX_INPUT_PIXELS }).metadata();
+  return Array.from({ length: Math.max(1, pages) }, (_, page) => ({ input, page }));
 }
 
 /**
  * Converts one or more raster CV images into a single A4-proportioned PDF
- * bounded cleanly below `maxOutputBytes`.
+ * bounded cleanly below `maxOutputBytes`. A TIFF of several pages gives all of them.
  * @param {Array<Buffer|Uint8Array>} buffers
  * @param {{ maxOutputBytes?: number }} [options]
  * @returns {Promise<{ pdf: Buffer, pageCount: number }|null>}
@@ -64,10 +52,13 @@ export async function convertCvImagesToPdf(buffers, { maxOutputBytes = MAX_CV_OU
 
   const sharp = await loadSharp();
   const { PDFDocument } = await import('pdf-lib');
+  const pages = [];
+  for (const input of inputs) pages.push(...await pagesOfImage(sharp, input));
+  if (pages.length > MAX_TIFF_PAGES) return null;
   for (const step of IMAGE_COMPRESSION_LADDER) {
     const doc = await PDFDocument.create();
-    for (const input of inputs) {
-      const { data, info } = await sharp(input, { limitInputPixels: MAX_INPUT_PIXELS })
+    for (const { input, page: index } of pages) {
+      const { data, info } = await sharp(input, { limitInputPixels: MAX_INPUT_PIXELS, page: index })
         .rotate()
         .flatten({ background: { r: 255, g: 255, b: 255 } })
         .resize({
@@ -88,7 +79,7 @@ export async function convertCvImagesToPdf(buffers, { maxOutputBytes = MAX_CV_OU
     }
     const pdf = Buffer.from(await doc.save());
     if (pdf.length <= maxOutputBytes) {
-      return { pdf, pageCount: inputs.length };
+      return { pdf, pageCount: pages.length };
     }
   }
   return null;

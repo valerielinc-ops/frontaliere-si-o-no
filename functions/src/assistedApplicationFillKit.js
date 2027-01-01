@@ -195,7 +195,7 @@ export function buildFillKit({ orderId, order = {}, draft = {}, flow = {}, docum
           label: text(document.label, 160),
           kind: text(document.kind, 30),
           keywords: (document.keywords || []).map((word) => text(word, 40)).filter(Boolean).slice(0, 12),
-          files: files.map((file, index) => ({ url: file.url, fileName: extraDocumentFileName({ label: document.label, index, count: files.length, name: identity.name, type: file.detectedType }) })),
+          files: files.map((file, index) => ({ url: file.url, fileName: extraDocumentFileName({ originalName: file.name, label: document.label, index, count: files.length, name: identity.name, type: file.detectedType }) })),
         };
       }).filter((document) => document.slot && document.files.length),
     },
