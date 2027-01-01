@@ -1,7 +1,7 @@
 {
   "key": "holmes-place",
   "label": "Holmes Place",
-  "generatedAt": "2026-12-31T22:54:17.328Z",
+  "generatedAt": "2027-01-01T10:40:54.194Z",
   "total": 5,
   "discovered": 5,
   "parsed": 5,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 5,
-  "durationMs": 38873,
-  "avgDurationMs": 38873,
+  "durationMs": 41057,
+  "avgDurationMs": 41057,
   "durationHistory": [
-    38873
+    41057
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://www.holmesplace.ch/jobs/jel-rezeptionist-m-f-d/",
       "source": "Holmes Place Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:54:06.394Z",
+      "crawledAt": "2027-01-01T10:40:43.711Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
@@ -61,7 +61,7 @@
       "salaryMax": 113500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T22:54:06.394Z",
+      "validThrough": "2027-01-31T10:40:43.711Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -83,7 +83,7 @@
       "url": "https://www.holmesplace.ch/jobs/jel-personal-trainer-m-f-d/",
       "source": "Holmes Place Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:54:06.394Z",
+      "crawledAt": "2027-01-01T10:40:43.711Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
@@ -106,7 +106,7 @@
       "salaryMax": 129500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T22:54:06.394Z",
+      "validThrough": "2027-01-31T10:40:43.711Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -128,7 +128,7 @@
       "url": "https://www.holmesplace.ch/jobs/jel-gruppenfitness-instruktor-m-f-d/",
       "source": "Holmes Place Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:54:06.392Z",
+      "crawledAt": "2027-01-01T10:40:43.709Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
@@ -151,7 +151,7 @@
       "salaryMax": 113500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T22:54:06.392Z",
+      "validThrough": "2027-01-31T10:40:43.709Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -173,7 +173,7 @@
       "url": "https://www.holmesplace.ch/jobs/gen-fitness-manager-m-f-d/",
       "source": "Holmes Place Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:54:06.389Z",
+      "crawledAt": "2027-01-01T10:40:43.707Z",
       "addressLocality": "Oberrieden",
       "addressRegion": "ZH",
       "streetAddress": "Seestrasse 97",
@@ -196,7 +196,7 @@
       "salaryMax": 129500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-30T22:54:06.389Z",
+      "validThrough": "2027-01-31T10:40:43.707Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -218,7 +218,7 @@
       "url": "https://www.holmesplace.ch/jobs/see-ernaehrungscoach-m-f-d/",
       "source": "Holmes Place Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:54:06.387Z",
+      "crawledAt": "2027-01-01T10:40:43.705Z",
       "addressLocality": "Oberrieden",
       "addressRegion": "ZH",
       "streetAddress": "Seestrasse 97",
@@ -241,7 +241,7 @@
       "salaryMax": 129500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-30T22:54:06.387Z",
+      "validThrough": "2027-01-31T10:40:43.705Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -252,5 +252,5 @@
       }
     }
   ],
-  "codeCommit": "c0ae3b4eeb00e8f613302afb9d80430bb4c679af"
+  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
 }

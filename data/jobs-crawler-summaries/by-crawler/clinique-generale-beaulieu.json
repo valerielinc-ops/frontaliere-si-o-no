@@ -1,7 +1,7 @@
 {
   "key": "clinique-generale-beaulieu",
   "label": "Clinique Générale-Beaulieu",
-  "generatedAt": "2026-12-31T22:55:11.875Z",
+  "generatedAt": "2027-01-01T10:41:53.384Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 81801,
-  "avgDurationMs": 81801,
+  "durationMs": 84428,
+  "avgDurationMs": 84428,
   "durationHistory": [
-    81801
+    84428
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -41,7 +41,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000168743329-cuisinier-ere-",
       "source": "Clinique Générale-Beaulieu Dedicated Parser (SMN public board CGB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-31T22:55:01.966Z",
+      "crawledAt": "2027-01-01T10:41:41.047Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -62,7 +62,7 @@
       "salaryMax": 121000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:55:01.966Z",
+      "validThrough": "2027-03-24T10:41:41.047Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -86,7 +86,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000169093350-infirmiere-responsable-d-unite-de-soins-pole-de-nuit-",
       "source": "Clinique Générale-Beaulieu Dedicated Parser (SMN public board CGB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-31T22:55:01.965Z",
+      "crawledAt": "2027-01-01T10:41:41.045Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -107,7 +107,7 @@
       "salaryMax": 164000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-28T22:55:01.965Z",
+      "validThrough": "2027-03-28T10:41:41.045Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -118,5 +118,5 @@
       }
     }
   ],
-  "codeCommit": "c0ae3b4eeb00e8f613302afb9d80430bb4c679af"
+  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
 }
