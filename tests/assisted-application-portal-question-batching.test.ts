@@ -480,6 +480,14 @@ describe('assisted portal question batching', () => {
     expect(partial.status).toBe('timeout');
     expect(partial.snapshot.fields.map((field: any) => field.options)).toEqual([loaded, []]);
 
+    // Confirmed in two reads, then the list box is redrawn empty or shows something else once.
+    const other = [{ label: 'Night', value: 'NI' }];
+    for (const later of [[], other]) {
+      const redrawn = await wait([[loaded, []], [loaded, []], [later, []], [[], []]]);
+      expect(redrawn.status).toBe('timeout');
+      expect(redrawn.snapshot.fields.map((field: any) => field.options)).toEqual([loaded, []]);
+    }
+
     // A catalogue that keeps changing was never stable: nothing is carried over.
     const halves = loaded.map((option) => [option]);
     let turn = 0;

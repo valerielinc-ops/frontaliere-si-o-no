@@ -3805,7 +3805,16 @@ export async function waitForStableSuccessFactorsPicklist(page, snapshot, { read
   if (String(snapshot?.url || '').trim() !== expectedUrl) return { status: 'moved', snapshot };
 
   const lastSeen = new Map();
+  // The last catalogue each field showed in two reads in a row. A later empty or
+  // different read does not erase it: the field keeps it until another one is confirmed.
   const stableOptions = new Map();
+  const withStableOptions = (base) => ({
+    ...base,
+    fields: base.fields.map((field) => {
+      const options = stableOptions.get(fieldKey(base, field));
+      return options ? { ...field, options } : field;
+    }),
+  });
   // A full read opens the lazy list boxes: one a second, not one per surface poll.
   for (let observedMs = 0; observedMs < QUESTION_SURFACE_WAIT_MS; observedMs += SUCCESSFACTORS_PICKLIST_POLL_MS) {
     await page.waitForTimeout(SUCCESSFACTORS_PICKLIST_POLL_MS);
@@ -3817,26 +3826,19 @@ export async function waitForStableSuccessFactorsPicklist(page, snapshot, { read
     }
     const merged = mergePortalChoiceOptions(snapshot, live);
     const byIdentity = fieldsByIdentity(merged);
+    let changing = false;
     for (const key of pendingKeys) {
       const field = byIdentity.get(key);
       const signature = field && portalHasChoiceCatalogue(field) ? JSON.stringify(field.options) : '';
       if (signature && signature === lastSeen.get(key)) stableOptions.set(key, field.options);
-      else stableOptions.delete(key);
+      else if (signature && signature !== JSON.stringify(stableOptions.get(key))) changing = true;
       lastSeen.set(key, signature);
     }
-    if (pendingKeys.every((key) => stableOptions.has(key))) return { status: 'ready', snapshot: merged };
+    if (!changing && pendingKeys.every((key) => stableOptions.has(key))) {
+      return { status: 'ready', snapshot: withStableOptions(merged) };
+    }
   }
-  if (!stableOptions.size) return { status: 'timeout', snapshot };
-  return {
-    status: 'timeout',
-    snapshot: {
-      ...snapshot,
-      fields: snapshot.fields.map((field) => {
-        const options = stableOptions.get(fieldKey(snapshot, field));
-        return options ? { ...field, options } : field;
-      }),
-    },
-  };
+  return { status: 'timeout', snapshot: stableOptions.size ? withStableOptions(snapshot) : snapshot };
 }
 
 /**
