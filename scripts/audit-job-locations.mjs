@@ -87,7 +87,7 @@ import {
   isCantonRelevant,
   swissCityFromLocationField,
 } from './lib/target-swiss-locations.mjs';
-import { inferCantonFromJobEvidence, sourceLocationContainsCity } from './lib/canton-evidence.mjs';
+import { inferCantonFromJobEvidence, jobAdText, sourceLocationContainsCity } from './lib/canton-evidence.mjs';
 import { createCrawlerLocationRecordIndex } from './lib/crawler-location-record-index.mjs';
 import { cantonNamedByLocation, splitJobLocation } from './lib/job-location-display.mjs';
 import { descriptionRepeatsRegion, implausibilityReasons } from './lib/job-location-plausibility.mjs';
@@ -578,6 +578,7 @@ for (const job of jobsToAudit) {
         locationText: crawlerRecord.location || crawlerRecord.city,
         crawlerCanton: crawlerRecord.canton,
         sourceLocationCanton: crawlerRecord.sourceLocationCanton,
+        adText: jobAdText(job),
       })
     : '';
   const inferredCanton = postalCanton || sourceCanton || inferAnyCanton(city);

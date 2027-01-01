@@ -518,6 +518,65 @@ const CANTON_EXPLICIT_NAMES = {
   ZH: ['zürich', 'zurich', 'zuerich', 'zurigo'],
 };
 
+// Regions of several towns that sources write where a town would go. Only
+// regions with a settled border: «Mittelland» or «Nordschweiz» mean something
+// else to every employer and bound nothing.
+const REGION_CANTONS = new Map(Object.entries({
+  ostschweiz: ['AI', 'AR', 'GL', 'GR', 'SG', 'SH', 'TG'],
+  'suisse romande': ['FR', 'GE', 'JU', 'NE', 'VD', 'VS'],
+  romandie: ['FR', 'GE', 'JU', 'NE', 'VD', 'VS'],
+  zentralschweiz: ['LU', 'NW', 'OW', 'SZ', 'UR', 'ZG'],
+  'berner oberland': ['BE'],
+  // Two districts of Solothurn, not the village of Thal (SG).
+  'thal gau': ['SO'],
+  viamala: ['GR'],
+}));
+
+const AREA_WORD_RE = /^(?:grossraum|raum|region|r[eé]gion|regione)\s+/iu;
+const CANTON_WORD_RE = /^(?:kanton|kt\.?|cantone?)\s+(?:(?:of|de|des|du|di|del|della|dei)\s+|d['’])?/iu;
+const LABEL_PART_RE = /[,;/|&()]|\s[-–]\s|\s(?:und|and|et|e|oder|or|ou|o)\s/iu;
+
+/**
+ * Cantons a location label bounds the workplace to when it names an area
+ * instead of a town: «Kanton Aargau», «NE-Neuenburg», «Neuenburg, Schweiz»,
+ * «Ostschweiz». Null when it names none, i.e. when it bounds nothing. «Zürich»
+ * is in the result as the canton it also is; whether the label names the town
+ * is for the caller, which has the town lookup.
+ *
+ * @param {string} value
+ * @returns {Set<string> | null}
+ */
+export function cantonsNamedByLocationLabel(value = '') {
+  const cantons = new Set();
+  for (const rawPart of String(value || '').split(LABEL_PART_RE)) {
+    const part = rawPart.trim().replace(AREA_WORD_RE, '');
+    const region = REGION_CANTONS.get(normalizeToken(part));
+    if (region) {
+      for (const code of region) cantons.add(code);
+      continue;
+    }
+    const coded = part.match(/^([A-Z]{2})-(.+)$/u);
+    const name = normalizeToken((coded ? coded[2] : part).replace(CANTON_WORD_RE, ''));
+    for (const [code, names] of Object.entries(CANTON_EXPLICIT_NAMES)) {
+      if ((!coded || coded[1] === code) && names.some((known) => normalizeToken(known) === name)) cantons.add(code);
+    }
+  }
+  return cantons.size > 0 ? cantons : null;
+}
+
+/**
+ * Whether the label is an area and nothing else, so that a town name inside it
+ * is not the workplace: «Kanton Zürich» is not the city, «Thal-Gäu» is not Thal.
+ *
+ * @param {string} value
+ * @returns {boolean}
+ */
+export function isAreaLocationLabel(value = '') {
+  const label = String(value || '').trim().replace(AREA_WORD_RE, '');
+  return REGION_CANTONS.has(normalizeToken(label))
+    || (CANTON_WORD_RE.test(label) && cantonsNamedByLocationLabel(label) !== null);
+}
+
 const normalizedCantonTokens = new Map();
 /** Only the curated names of this module come here, so the map stays small. */
 function normalizedCantonToken(token) {
@@ -893,6 +952,15 @@ const STRUCTURED_ONLY_ENGLISH_EXONYM_CANONICAL_NAMES = new Map([
   ['berne', 'Bern'],
   ['basle', 'Basel'],
 ]);
+/**
+ * The town an English exonym stands for («Geneva» is Genève), or the name given.
+ *
+ * @param {string} name
+ * @returns {string}
+ */
+export function structuredExonymTown(name = '') {
+  return STRUCTURED_ONLY_ENGLISH_EXONYM_CANONICAL_NAMES.get(normalizeToken(name)) || name;
+}
 const STRUCTURED_ONLY_ENGLISH_EXONYM_TOKENS = new Set(
   STRUCTURED_ONLY_ENGLISH_EXONYM_CANONICAL_NAMES.keys(),
 );
@@ -1061,6 +1129,53 @@ const _canonicalCityNameByToken = (() => {
   return map;
 })();
 
+let accentedHomographs = null;
+// Places whose names differ only by an accent and lie in different cantons:
+// Brügg (BE) and Brugg (AG), Thürnen (BL) and Thurnen (BE). Every lookup here
+// works on folded names, where the two are one.
+function accentedHomographIndex() {
+  if (accentedHomographs) return accentedHomographs;
+  const byToken = new Map();
+  const add = (name, code) => {
+    const bare = name.replace(/\s*\([A-Z]{2}\)$/, '').trim().normalize('NFC');
+    const token = normalizeToken(bare);
+    if (!token) return;
+    const spellings = byToken.get(token) || new Map();
+    const entry = spellings.get(bare.toLowerCase()) || { name: bare, cantons: new Set() };
+    entry.cantons.add(code);
+    byToken.set(token, spellings.set(bare.toLowerCase(), entry));
+  };
+  for (const code of Object.keys(SWISS_CANTONS)) {
+    for (const name of MUNICIPALITY_DATA.cantons?.[code]?.municipalities || []) add(name, code);
+    for (const name of Object.keys(SWISS_LOCALITY_POSTAL_CODES.cantons?.[code] || {})) add(name, code);
+  }
+  accentedHomographs = new Map();
+  for (const spellings of byToken.values()) {
+    for (const [key, { name, cantons }] of spellings) {
+      const others = [...spellings].filter(([other]) => other !== key).flatMap(([, entry]) => [...entry.cantons]);
+      if (cantons.size === 1 && others.length > 0 && !others.includes([...cantons][0])) {
+        accentedHomographs.set(key, { name, canton: [...cantons][0] });
+      }
+    }
+  }
+  return accentedHomographs;
+}
+
+/**
+ * The place an accented name can only be, or null: «Brügg» is in Bern. The name
+ * without the accent proves nothing, because sources drop accents: «Brugg» may
+ * be either, and is left to the other evidence.
+ *
+ * @param {string} name
+ * @returns {{ name: string, canton: string } | null}
+ */
+export function accentedHomograph(name = '') {
+  const key = String(name || '').trim().normalize('NFC').toLowerCase();
+  // eslint-disable-next-line no-control-regex
+  if (!/[^\x00-\x7f]/.test(key)) return null;
+  return accentedHomographIndex().get(key) || null;
+}
+
 /**
  * Map a Swiss city token (as returned by `findSwissCityInText`, or any free
  * city string) to its canonical BFS municipality display name, preserving
@@ -1072,6 +1187,8 @@ const _canonicalCityNameByToken = (() => {
 export function canonicalSwissCityName(value = '') {
   const raw = String(value || '').trim();
   if (!raw) return '';
+  const homograph = accentedHomograph(raw);
+  if (homograph) return homograph.name;
   const token = normalizeToken(raw);
   if (token && _canonicalCityNameByToken.has(token)) {
     return _canonicalCityNameByToken.get(token);
@@ -1416,6 +1533,46 @@ export function rescueSwissCityFromText(text = '', { foreignContext = false, isF
   return '';
 }
 
+const TITLE_PART_RE = /\s[-–—]\s|[,;:|()/&]|\s(?:und|et|and|oder|ou|or)\s/iu;
+
+/**
+ * Where in an area the ad's title places the job: a town or a canton written as
+ * a part of its own («… Affluent - Bulle (80-100%)», «… post-maturité - JU -
+ * Mars»), or a town named in it. For a location that is only an area, whose
+ * record canton is one of several. Null when the title names no place there, a
+ * name that two of the cantons share, or places of two cantons («Lausanne /
+ * Genève»): the first one is no better than the second.
+ *
+ * @param {string} title
+ * @param {Set<string>} area
+ * @returns {{ town: string, canton: string } | null}
+ */
+export function placeInTitle(title, area) {
+  const cantonsWith = (name) => [...area]
+    .filter((code) => isKnownSwissMunicipalityInCanton(name, code, { allowOfficialLocality: true }));
+  const towns = new Map();
+  const cantons = new Set();
+  const parts = String(title || '').split(TITLE_PART_RE).map((part) => part.trim()).filter(Boolean);
+  for (const part of parts) {
+    const owners = cantonsWith(part);
+    if (owners.length === 1) towns.set(canonicalSwissCityName(part), owners[0]);
+    if (owners.length > 0) continue;
+    const named = area.has(part) ? [part] : [...cantonsNamedByLocationLabel(part) || []].filter((code) => area.has(code));
+    if (named.length === 1) cantons.add(named[0]);
+  }
+  const skipTokens = new Set();
+  for (let town = rescueSwissCityFromText(title); town; town = rescueSwissCityFromText(title, { skipTokens })) {
+    const token = normalizeToken(town);
+    if (skipTokens.has(token)) break;
+    skipTokens.add(token);
+    const owners = cantonsWith(town);
+    if (owners.length === 1) towns.set(town, owners[0]);
+  }
+  for (const canton of towns.values()) cantons.add(canton);
+  if (cantons.size !== 1) return null;
+  return { town: towns.size === 1 ? [...towns.keys()][0] : '', canton: [...cantons][0] };
+}
+
 /**
  * Extract the Swiss city named inside a LOCATION FIELD — `addressLocality`,
  * `location`, a crawler's raw location string. Companion to
@@ -1429,7 +1586,8 @@ export function rescueSwissCityFromText(text = '', { foreignContext = false, isF
  *     IS Rolle (VD) → no blocklist, and no ≥4-char rule either.
  *
  * Handles the decoration crawlers wrap around a city name: "Baden, Aargau",
- * "Luzern / hybrid", "2540 Grenchen Phone", "Visp-Eyholz". A canton hint
+ * "Luzern / hybrid", "2540 Grenchen Phone", "Visp-Eyholz", and the umlauts a
+ * source cannot write ("BUELACH", "KOENIZ"). A canton hint
  * also makes a bare homonym inside a decorated field safe ("Gossau, SG",
  * "Bremgarten, Aargau"). Returns '' when the field names no known Swiss
  * municipality.
@@ -1482,12 +1640,44 @@ function findSwissCityInCantonText(text = '', canton = '') {
   return '';
 }
 
-function canonicalLocationFieldCity(city, markers, { includeOfficialLocalities = false } = {}) {
-  const canonical = canonicalSwissCityName(city);
+/**
+ * A recognised town as the source spells it. The lookups work on folded words,
+ * and a name the directories list only with its canton («Pfäffikon ZH») has no
+ * canonical form to go back to: «pfaffikon» would be published as Pfaffikon.
+ */
+function townAsSpelledInField(city, raw, cantonHint = '') {
+  const token = normalizeToken(city);
+  if (!token) return '';
+  const spelled = normalizeToken(raw) === token ? raw : wordsOfField(raw, token);
+  const known = accentedHomograph(spelled)?.name || _canonicalCityNameByToken.get(token);
+  if (known) return known;
+  if (/\p{Ll}/u.test(spelled) && /^\p{Lu}/u.test(spelled)) return spelled;
+  return _canonicalCityNameByToken.get(normalizeToken(`${city} ${cantonHint}`)) || canonicalSwissCityName(city);
+}
+
+/** The run of words of `raw` that folds to `token`, or ''. */
+function wordsOfField(raw, token) {
+  const words = [...raw.matchAll(FREE_TEXT_WORD_RE)];
+  for (let i = 0; i < words.length; i += 1) {
+    for (let j = i; j < words.length; j += 1) {
+      const run = raw.slice(words[i].index, words[j].index + words[j][0].length);
+      const folded = normalizeToken(run);
+      if (folded === token) return run;
+      if (folded.length > token.length) break;
+    }
+  }
+  return '';
+}
+
+function canonicalLocationFieldCity(city, markers, raw, cantonHint, { includeOfficialLocalities = false } = {}) {
+  const canonical = townAsSpelledInField(city, raw, cantonHint);
   if (markers.length !== 1 || /\\([A-Z]{2}\\)$/i.test(canonical)) return canonical;
   const bareCity = stripLocationCantonMarker(city);
   if (swissMunicipalityCantons(bareCity, { includeOfficialLocalities }).length <= 1) return canonical;
-  return canonicalSwissCityName(`${bareCity} ${markers[0]}`);
+  const qualified = `${bareCity} ${markers[0]}`;
+  return _canonicalCityNameByToken.has(normalizeToken(qualified))
+    ? canonicalSwissCityName(qualified)
+    : `${townAsSpelledInField(bareCity, raw)} ${markers[0]}`;
 }
 
 function englishExonymFromLocationField(value = '', allowUnqualifiedEnglishExonyms = false) {
@@ -1521,7 +1711,8 @@ export function swissCityFromLocationField(value = '', cantonHintOrOptions = '')
   const allowUnqualifiedEnglishExonyms = options.allowUnqualifiedEnglishExonyms === true;
   if (!raw) return '';
   const markers = locationCantonMarkers(raw);
-  const directFieldCity = isKnownSwissLocationFieldToken(raw, cantonHint) ? raw : '';
+  const directFieldCity = [raw, raw.replace(/([aou])e/gi, '$1')]
+    .find((name) => isKnownSwissLocationFieldToken(name, cantonHint)) || '';
   const scopedCity = markers.length === 1
     ? findSwissCityInCantonText(raw, markers[0])
     : '';
@@ -1539,7 +1730,21 @@ export function swissCityFromLocationField(value = '', cantonHintOrOptions = '')
     })
     || englishExonymFromLocationField(value, allowUnqualifiedEnglishExonyms);
   if (!city || !hasMatchingCantonMarker(raw, city, { includeOfficialLocalities: true })) return '';
-  return canonicalLocationFieldCity(city, markers, { includeOfficialLocalities: true });
+  return canonicalLocationFieldCity(city, markers, raw, cantonHint, { includeOfficialLocalities: true });
+}
+
+/**
+ * The town of `canton` a location field names, or ''. For a field that lists
+ * several places («Basel oder Aarau» on an Aargau record).
+ *
+ * @param {string} value
+ * @param {string} canton
+ * @returns {string}
+ */
+export function swissCityOfCantonInLocationField(value = '', canton = '') {
+  const raw = String(value || '').trim();
+  const city = findSwissCityInCantonText(raw, normalizeCantonCode(canton));
+  return city ? townAsSpelledInField(city, raw) : '';
 }
 
 // A work mode written where a city would go: EN/DE/FR/IT forms seen on

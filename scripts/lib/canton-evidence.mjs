@@ -11,16 +11,21 @@
  * locality itself carries a validated canton marker, it is more specific than
  * a stale listing-level location marker and wins before the crawler stamp.
  *
- * @param {{cityText?: string, locationText?: string, crawlerCanton?: string, sourceLocationCanton?: string}} input
+ * `adText`, when the caller has it, is the ad's own text: a postal code written
+ * there next to the town settles a homonym that the crawler could only guess.
+ *
+ * @param {{cityText?: string, locationText?: string, crawlerCanton?: string, sourceLocationCanton?: string, adText?: string}} input
  * @returns {string}
  */
 import { cantonNamedByLocation } from './job-location-display.mjs';
-import { officialLocalityPostalCode, resolveUnqualifiedSwissLocalityCanton } from './swiss-locality-directory.mjs';
+import { cantonsOfPostalPairInText, officialLocalityPostalCode, resolveUnqualifiedSwissLocalityCanton } from './swiss-locality-directory.mjs';
 import {
+  accentedHomograph,
   inferAnyCanton,
   isKnownSwissMunicipalityInCanton,
   isTargetCanton,
   swissCityFromLocationField,
+  swissMunicipalityCantons,
 } from './target-swiss-locations.mjs';
 
 /**
@@ -73,11 +78,60 @@ export function sourceLocationContainsCity(sourceLocation, city) {
   });
 }
 
+/**
+ * The ad's own text in every language, for the `adText` of the functions below.
+ *
+ * @param {{description?: string, descriptionByLocale?: Record<string, string>}} job
+ * @returns {string}
+ */
+export function jobAdText(job) {
+  return [job?.description, ...Object.values(job?.descriptionByLocale || {})].filter(Boolean).join('\n');
+}
+
+/**
+ * Canton of a town whose name alone has several readings, when the ad settles
+ * it: the postal code it writes next to the town, or an accent that only one of
+ * the namesakes has. A code the directory lists in two cantons (4105
+ * Biel-Benken, across the border of BL and SO) goes to the one the municipality
+ * belongs to. '' when nothing settles it.
+ *
+ * @param {string} place
+ * @param {string} [adText]
+ * @returns {string}
+ */
+export function settledHomonymCanton(place, adText = '') {
+  const listed = cantonsOfPostalPairInText(place, adText);
+  const municipality = listed.length > 1 ? swissMunicipalityCantons(place) : [];
+  const settled = listed.length > 1 ? listed.filter((canton) => municipality.includes(canton)) : listed;
+  return settled.length === 1 ? settled[0] : accentedHomograph(place)?.canton || '';
+}
+
+/**
+ * Whether the published town rules out the canton the crawler stamped: no place
+ * of that name lies there, or the ad settles the homonym elsewhere. Such a
+ * stamp is the employer's headquarters or a guess from other prose («Rotkreuz»
+ * on a record of St. Gallen), and must not overrule the pin ledger as the
+ * posting's own evidence would.
+ *
+ * @param {{cityText?: string, crawlerCanton?: string, inferredCanton?: string | null, adText?: string}} input
+ * @returns {boolean}
+ */
+export function crawlerCantonIsRuledOut({ cityText = '', crawlerCanton = '', inferredCanton = '', adText = '' } = {}) {
+  const inferred = String(inferredCanton || '').trim().toUpperCase();
+  const crawler = String(crawlerCanton || '').trim().toUpperCase();
+  if (!inferred || !crawler || inferred === crawler) return false;
+  const place = String(cityText || '').replace(/\s*\(?\b([A-Z]{2})\)?$/, (tail, code) => (isTargetCanton(code) ? '' : tail)).trim();
+  if (settledHomonymCanton(place, adText) === inferred) return true;
+  const lies = (canton) => isKnownSwissMunicipalityInCanton(place, canton, { allowOfficialLocality: true });
+  return lies(inferred) && !lies(crawler);
+}
+
 export function inferCantonFromJobEvidence({
   cityText = '',
   locationText = '',
   crawlerCanton = '',
   sourceLocationCanton = '',
+  adText = '',
 } = {}) {
   const city = String(cityText || '').trim();
   const location = String(locationText || '').trim();
@@ -98,6 +152,9 @@ export function inferCantonFromJobEvidence({
   ) {
     return cityEncoded;
   }
+
+  const settled = settledHomonymCanton(city, adText);
+  if (settled) return settled;
 
   // An explicit source marker is safe only when it agrees with the crawler's
   // own canton. A disagreement is a real data-quality conflict, not a reason

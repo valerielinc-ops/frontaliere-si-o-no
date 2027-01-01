@@ -32,7 +32,7 @@ import { sourcePostingDateFields } from './source-posting-date.mjs';
 import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml, normalizeSpace, normalizeDescriptionSpace } from './crawler-template.mjs';
-import { inferAnyCanton, rescueSwissCityFromText } from './target-swiss-locations.mjs';
+import { cantonsNamedByLocationLabel, inferAnyCanton, placeInTitle, rescueSwissCityFromText } from './target-swiss-locations.mjs';
 import { markLocationDerivedFromVacancyText } from './crawler-location-config.mjs';
 import { assertJsonListShapeMultiKey } from './assert-json-list-shape.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
@@ -218,8 +218,22 @@ function inferCanton(city = '', region = '') {
   return inferAnyCanton(city) || inferAnyCanton(region) || '';
 }
 
-function resolveSwissLocation(cityStr = '', region = '') {
+/**
+ * Place of a posting filed under a macro region without a town. The region has
+ * one stand-in canton (Suisse romande → VD), while the title usually says which
+ * it is: «… post-maturité - JU - Mars», «… Affluent - Bulle (80-100%)».
+ */
+function placeOfMacroRegion(region = '', title = '') {
+ const location = fallbackCantonFromRegion(region) ? fallbackLocationFromRegion(region) : '';
+ const area = cantonsNamedByLocationLabel(location);
+ const place = area && placeInTitle(title, area);
+ return place ? { city: place.town || location, canton: place.canton } : null;
+}
+
+function resolveSwissLocation(cityStr = '', region = '', title = '') {
  const city = primaryCity(cityStr);
+ const titled = city ? null : placeOfMacroRegion(region, title);
+ if (titled) return titled;
  // A populated region that does NOT look Swiss must never be overridden by a
  // city-name alias match (inferAnyCanton/inferCanton can match a foreign city
  // whose name happens to alias a Swiss canton). A blank region is left
@@ -600,7 +614,7 @@ function buildJobFromTaleo(taleoJob, siteId = SITE_IDS[0]) {
   // States - New York") — that's the legit regionLooksForeign guard inside
   // resolveSwissLocation(), not a lack-of-signal case.
   const regionExplicitlyForeign = Boolean(region) && !isSwissRegion(region);
- const resolvedLocation = resolveSwissLocation(cityStr, region) || (regionExplicitlyForeign ? null : (() => {
+ const resolvedLocation = resolveSwissLocation(cityStr, region, title) || (regionExplicitlyForeign ? null : (() => {
     const cityFromText = rescueSwissCityFromText(descriptionText);
     return cityFromText
       ? { city: cityFromText, canton: inferAnyCanton(cityFromText), fromVacancyText: true }

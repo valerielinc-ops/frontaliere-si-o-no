@@ -75,7 +75,7 @@ import { buildCorpusIndex, comparableTitle, matchCorpus } from './seco-jobroom-c
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { hasPublishableTitles } from './translation-publication-hold.mjs';
 import { sourcePostingDateCandidatesFields } from './source-posting-date.mjs';
-import { canonicalSwissCityName, isKnownSwissMunicipalityInCanton } from './target-swiss-locations.mjs';
+import { canonicalSwissCityName, isKnownSwissMunicipalityInCanton, rescueSwissCityFromText } from './target-swiss-locations.mjs';
 
 import { originalSecoRoleTitles, SECO_JOBROOM_KEY } from './job-title-semantic-repair.mjs';
 
@@ -117,6 +117,7 @@ export const EXCLUSION_REASONS = Object.freeze([
   'rav-exclusive',
   'publication-ended',
   'no-swiss-location',
+  'town-read-from-prose',
   'anonymous-employer',
   'job-board-as-employer',
   'missing-title',
@@ -238,6 +239,20 @@ function boardLabel(url) {
 export function isJobBoardNamedAsEmployer(company, urls) {
   const name = normalizeCompanyName(company);
   return Boolean(name) && urls.some((url) => isKnownAggregatorDomain(url) && boardLabel(url) === name);
+}
+
+// Towns job-room reads out of the ad's own words when the employer gives none:
+// all eight ads it filed under Termine (6998, Ticino) on 2026-12-30 were German
+// ones about «Termine», deadlines, for jobs in Zürich, Schwyz, even Augsburg.
+const PROSE_WORD_TOWN_RE = new Map([['Termine', /(?<!\b6998\s)\bTermine\b/u]]);
+
+/**
+ * Whether the declared town is only a word of the ad, and the ad names no Swiss
+ * town of its own. With one, the assembly places the job there.
+ */
+function townIsOnlyAWord(city, text) {
+  return Boolean(PROSE_WORD_TOWN_RE.get(city)?.test(text))
+    && !rescueSwissCityFromText(text, { foreignContext: true });
 }
 
 const CITY_COUNTRY_RE = /\s*,\s*(?:Suisse|Schweiz|Svizzera|Switzerland|CH)$/iu;
@@ -452,6 +467,7 @@ export function classifyAdvertisement(row, now) {
     jobContent.publicContact,
   );
   if (!meetsSourceBodyFloor(description)) return { reason: 'thin-description' };
+  if (townIsOnlyAWord(sourceCity, description)) return { reason: 'town-read-from-prose' };
 
   const language = resolveSecoAdLanguage(title, description, picked?.languageIsoCode);
   const id = String(advertisement.id);

@@ -63,6 +63,23 @@ describe('resolveSwissLocation region guard (issue #3055 item 2)', () => {
     expect(__internals.inferCanton('Baden', austrianRegion)).toBe('AG');
     expect(__internals.resolveSwissLocation('Baden', austrianRegion)).toBeNull();
   });
+
+  it('reads the place of a macro region from the title, and keeps the stand-in when the title has none', () => {
+    const at = (title: string, city = '', region = 'Suisse - Suisse romande') => {
+      const place = __internals.resolveSwissLocation(city, region, title);
+      return place && [place.city, place.canton];
+    };
+    expect(at('Formation bancaire initiale post-maturité - JU - Mars')).toEqual(['Suisse romande', 'JU']);
+    expect(at('Conseiller Affluent - Bulle (80-100%)')).toEqual(['Bulle', 'FR']);
+    expect(at('Privatkundenberater/in, Ilanz (80-100%)', '', 'Schweiz - Ostschweiz')).toEqual(['Ilanz', 'GR']);
+    // Two cantons, a town outside the region, no place at all: nothing to read.
+    expect(at('Conseiller Lausanne / Genève')).toEqual(['Suisse romande', 'VD']);
+    expect(at('Conseiller, Zürich')).toEqual(['Suisse romande', 'VD']);
+    expect(at('Client Manager Outbound - 40% - 80%')).toEqual(['Suisse romande', 'VD']);
+    // The declared town, and a foreign region, come before the title.
+    expect(at('Conseiller Affluent - Bulle', 'Lausanne')).toEqual(['Lausanne', 'VD']);
+    expect(at('Conseiller - Bulle', '', 'France - Auvergne-Rhône-Alpes')).toBeNull();
+  });
 });
 
 describe('UBS crawler parser', () => {
