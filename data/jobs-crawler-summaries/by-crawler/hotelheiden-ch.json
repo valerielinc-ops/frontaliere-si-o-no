@@ -1,0 +1,98 @@
+{
+  "key": "hotelheiden-ch",
+  "label": "Bar Acht",
+  "generatedAt": "2027-01-01T23:12:35.141Z",
+  "total": 1,
+  "discovered": 1,
+  "parsed": 1,
+  "lastFetchOutcome": null,
+  "fetchReceipt": {
+    "specKey": "hotelheiden-ch",
+    "seedUrls": [
+      "https://www.hotelheiden.ch/en/about-us-career-job/chef-de-partie-40-m-w-d-41"
+    ],
+    "phase": "listing",
+    "pages": 1,
+    "httpStatuses": [
+      {
+        "status": 200,
+        "url": "https://www.hotelheiden.ch/en/about-us-career-job/chef-de-partie-40-m-w-d-41"
+      }
+    ],
+    "listingTerminalStatus": 200,
+    "listingCompletion": "complete",
+    "proxiedBy": [],
+    "fetchOutcome": null,
+    "fetchDetail": null
+  },
+  "sourceBodyFailureCount": 0,
+  "sourceBodyFailures": [],
+  "written": 1,
+  "detailCandidates": 1,
+  "detailGone": 0,
+  "detailRejected": 0,
+  "resurrectedJobs": 0,
+  "resurrectedWindowDays": 7,
+  "authoritativeEmptySnapshot": false,
+  "newCount": 1,
+  "updatedCount": 0,
+  "removedCount": 0,
+  "unchangedCount": 0,
+  "durationMs": 7437,
+  "avgDurationMs": 7437,
+  "durationHistory": [
+    7437
+  ],
+  "newJobs": [
+    {
+      "id": "hotelheiden-ch-fb840cdd2f28",
+      "slug": "chef-de-partie-40-m-w-d-41-60-100-heiden-hotelheiden-ch-ch",
+      "company": "Bar Acht",
+      "companyKey": "hotelheiden-ch",
+      "companyDomain": "hotelheiden.ch",
+      "title": "Chef de Partie (m/w/d) (60-100%)",
+      "location": "Heiden",
+      "canton": "AR",
+      "url": "https://www.hotelheiden.ch/en/about-us-career-job/chef-de-partie-40-m-w-d-41",
+      "source": "Bar Acht Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2027-01-01T23:12:28.310Z",
+      "addressLocality": "Heiden",
+      "addressRegion": "AR",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "9410",
+      "streetAddress": "Seeallee 8",
+      "category": "hospitality",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "senior",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2025-05-28",
+      "postedDate": "2025-05-28",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.hotelheiden.ch/en/about-us-career-job/chef-de-partie-40-m-w-d-41",
+      "needsRetranslation": true,
+      "salaryMin": 65000,
+      "salaryMax": 81000,
+      "salarySource": "estimated",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-31T23:12:28.310Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2027-01-01T23:12:28.310Z",
+      "_qualityScore": 93,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 21,
+        "completeness": 25
+      }
+    }
+  ],
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "9e63e8cd6e8d12673a4acef020eb7768ec3e5628"
+}

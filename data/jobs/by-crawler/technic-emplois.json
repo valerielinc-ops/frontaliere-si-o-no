@@ -1,7 +1,7 @@
 {
   "crawlerKey": "technic-emplois",
-  "assembledAt": "2026-12-31T10:52:09.923Z",
-  "runId": "179870767229978461",
+  "assembledAt": "2027-01-01T23:11:47.356Z",
+  "runId": "179883726829980621",
   "jobs": [
     {
       "id": "technic-emplois-54a9443aa3c5",
@@ -38,7 +38,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/426c0c67-a18e-4237-899a-70ad1bc65474/",
       "source": "Technic Emplois SA (Jobup employer search)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-31T10:51:55.299Z",
+      "crawledAt": "2027-01-01T23:11:32.700Z",
       "category": "engineering",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
@@ -88,7 +88,7 @@
       "postalCode": "1201",
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T10:51:55.299Z",
+      "validThrough": "2027-03-14T23:11:32.700Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -126,7 +126,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/f54fcd50-ad06-4db3-81a7-dff139e95e0e/",
       "source": "Technic Emplois SA (Jobup employer search)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-31T10:51:54.279Z",
+      "crawledAt": "2027-01-01T23:11:31.755Z",
       "category": "Tecnica",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
@@ -175,7 +175,7 @@
       "postalCode": "1003",
       "streetAddress": "Vaud",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T10:51:54.279Z",
+      "validThrough": "2027-03-14T23:11:31.755Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "key": "technic-emplois",
   "label": "Technic Emplois SA",
-  "generatedAt": "2027-01-01T10:41:34.918Z",
+  "generatedAt": "2027-01-01T23:11:47.480Z",
   "total": 2,
   "discovered": 2,
   "parsed": 2,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 21533,
-  "avgDurationMs": 21533,
+  "durationMs": 25422,
+  "avgDurationMs": 25422,
   "durationHistory": [
-    21533
+    25422
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -42,7 +42,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/426c0c67-a18e-4237-899a-70ad1bc65474/",
       "source": "Technic Emplois SA (Jobup employer search)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:41:22.851Z",
+      "crawledAt": "2027-01-01T23:11:32.700Z",
       "category": "engineering",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
@@ -62,7 +62,7 @@
       "postalCode": "1201",
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T10:41:22.851Z",
+      "validThrough": "2027-03-14T23:11:32.700Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -88,7 +88,7 @@
       "url": "https://www.jobup.ch/fr/emplois/detail/f54fcd50-ad06-4db3-81a7-dff139e95e0e/",
       "source": "Technic Emplois SA (Jobup employer search)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:41:21.871Z",
+      "crawledAt": "2027-01-01T23:11:31.755Z",
       "category": "Tecnica",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
@@ -108,7 +108,7 @@
       "postalCode": "1003",
       "streetAddress": "Vaud",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T10:41:21.871Z",
+      "validThrough": "2027-03-14T23:11:31.755Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -119,5 +119,5 @@
       }
     }
   ],
-  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
+  "codeCommit": "9e63e8cd6e8d12673a4acef020eb7768ec3e5628"
 }
