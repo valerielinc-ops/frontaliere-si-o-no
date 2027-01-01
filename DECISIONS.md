@@ -27,7 +27,6 @@ Data|Atto|Da
 | 2026-09-24 | **`companyKey` duplicate: SÌ, procedi** con regola deterministica dell'agente (chiave canonica = host/ATS dell'URL; slug ritirati in `previousSlugs`) | sessione 24-09 (#6759, #7139) |
 | 2026-09-24 | **Secret e chiavi: completa autonomia**, creazione inclusa; ogni secret va salvato in Remote Config e mappato in `RC_TO_ENV` | istruzione diretta, sessione 24-09 |
 | 2026-09-24 | #9559: **SÌ, procedi** — il click su “Candidati” è consenso esplicito per il segnale `application_intent` (distinto dalla candidatura completata). Il record Firebase salva timestamp, versione e testo mostrati, origine, identificatore, IP anonimizzato e user-agent troncato; testo/terms accanto al CTA prima del click; reminder e ranking entro retention, opt-out e cancellazione | istruzione diretta, sessione 24-09 |
-| 2026-09-24 | #1715 corpus: **SÌ, procedi** — stessa decisione applicata al handoff dal corpus al sito; il click su “Candidati” è un consenso esplicito per registrare l’intento e alimentare reminder/ranking secondo il contratto Firebase del sito | istruzione diretta, sessione 24-09 |
 | 2026-08-24 | **Uso dei secret dal ciclo autonomo: AUTORIZZATO in modo permanente.** Non va più chiesto caso per caso. `blocked-secrets` non è un limite di capacità: è un verdetto da usare solo quando la variabile è davvero vuota, e allora è un difetto della mappa `RC_TO_ENV` | istruzione diretta, sessione 24-08 |
 | 2026-09-23 | Quando una PR è `MERGED` e il run post-fix è verde, è autorizzata la chiusura manuale dell'issue anche se la riapertura punta soltanto a un run storico; la verifica deve restare nel ledger | istruzione diretta, sessione 23-09 |
 | 2026-09-23 | Un crawler apparentemente morto non si ritira per prima cosa: si triangolano sorgente ufficiale, fonti secondarie, raggiungibilità, selettori e recenza. Ritiro solo dopo evidenza, decisa dall'agente con l'evidenza nella PR (2026-09-24) | istruzione diretta, sessione 23-09 |
@@ -52,3 +51,4 @@ Data|Atto|Da
 | 2026-12-24 | **Sitemap**: fuori i vecchi slug degli annunci chiusi e le pagine italiane scadute; le pagine restano online | owner, 24-12 |
 | 2026-12-26 | #22955: stime by design, prevale la fonte del datore | owner |
 |2026-12-27|Indicizza ogni evento futuro|owner
+| 2027-01-01 | Controlli CI: #11884 basta 1 provider IA sano (Codex), niente riserve richieste; #19493 `eteria-ops` fuori dalla ricerca secret; #17631 doppioni storici dell'archivio tollerati, bloccati solo i nuovi | istruzione diretta, 01-01 |
