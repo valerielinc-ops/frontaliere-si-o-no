@@ -2012,33 +2012,36 @@
     "slugByLocale": {
       "it": "venditrice-venditrice-con-20-ore-valora-group-wangen-a",
       "en": "saleswoman-saleswoman-with-20-hrs-valora-group-wangen-a",
-      "de": "verkauferin-verkauferin-avec-20-std-valora-wangen-a-d-aare",
+      "de": "verkauferin-verkauferin-avec-20-std-valora-wangen-a-d-aare-5c3f8501",
       "fr": "vendeur-avec-20-heures-valora-group-wangen-a"
     },
     "sector": "Retail / Foodvenience",
     "expiredAt": "2026-11-06T09:15:10.720Z",
     "previousSlugs": [
-      "verkauferin-verkauferin-avec-20-std-valora-wangen-a-d-aare",
       "venditrice-venditrice-con-20-ore-valora-group-wangen-a-d-aare",
       "saleswoman-saleswoman-with-20-hrs-valora-group-wangen-a-d-aare",
       "vendeur-avec-20-heures-valora-group-wangen-a-d-aare",
       "venditrice-avec-20-ore-valora-group-wangen-a",
-      "seller-avec-20-hours-valora-group-wangen-a"
+      "seller-avec-20-hours-valora-group-wangen-a",
+      "verkauferin-verkauferin-avec-20-std-valora-wangen-a-d-aare"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "verkauferin-verkauferin-avec-20-std-valora-wangen-a-d-aare",
+        "verkauferin-verkauferin-avec-20-std-valora-wangen-a-d-aare-5c3f8501",
         "venditrice-venditrice-con-20-ore-valora-group-wangen-a-d-aare",
-        "venditrice-avec-20-ore-valora-group-wangen-a"
+        "venditrice-avec-20-ore-valora-group-wangen-a",
+        "verkauferin-verkauferin-avec-20-std-valora-wangen-a-d-aare"
       ],
       "en": [
-        "verkauferin-verkauferin-avec-20-std-valora-wangen-a-d-aare",
+        "verkauferin-verkauferin-avec-20-std-valora-wangen-a-d-aare-5c3f8501",
         "saleswoman-saleswoman-with-20-hrs-valora-group-wangen-a-d-aare",
-        "seller-avec-20-hours-valora-group-wangen-a"
+        "seller-avec-20-hours-valora-group-wangen-a",
+        "verkauferin-verkauferin-avec-20-std-valora-wangen-a-d-aare"
       ],
       "fr": [
-        "verkauferin-verkauferin-avec-20-std-valora-wangen-a-d-aare",
-        "vendeur-avec-20-heures-valora-group-wangen-a-d-aare"
+        "verkauferin-verkauferin-avec-20-std-valora-wangen-a-d-aare-5c3f8501",
+        "vendeur-avec-20-heures-valora-group-wangen-a-d-aare",
+        "verkauferin-verkauferin-avec-20-std-valora-wangen-a-d-aare"
       ]
     },
     "postalCode": "3380",
@@ -2064,16 +2067,19 @@
     "canton": "BE",
     "previousSlugCantonByLocale": {
       "it": {
-        "verkauferin-verkauferin-avec-20-std-valora-wangen-a-d-aare": "BE",
-        "venditrice-venditrice-con-20-ore-valora-group-wangen-a-d-aare": "BE"
+        "venditrice-venditrice-con-20-ore-valora-group-wangen-a-d-aare": "BE",
+        "verkauferin-verkauferin-avec-20-std-valora-wangen-a-d-aare-5c3f8501": "BE"
       },
       "en": {
-        "verkauferin-verkauferin-avec-20-std-valora-wangen-a-d-aare": "BE",
-        "saleswoman-saleswoman-with-20-hrs-valora-group-wangen-a-d-aare": "BE"
+        "saleswoman-saleswoman-with-20-hrs-valora-group-wangen-a-d-aare": "BE",
+        "verkauferin-verkauferin-avec-20-std-valora-wangen-a-d-aare-5c3f8501": "BE"
       },
       "fr": {
-        "verkauferin-verkauferin-avec-20-std-valora-wangen-a-d-aare": "BE",
-        "vendeur-avec-20-heures-valora-group-wangen-a-d-aare": "BE"
+        "vendeur-avec-20-heures-valora-group-wangen-a-d-aare": "BE",
+        "verkauferin-verkauferin-avec-20-std-valora-wangen-a-d-aare-5c3f8501": "BE"
+      },
+      "de": {
+        "verkauferin-verkauferin-avec-20-std-valora-wangen-a-d-aare-5c3f8501": "BE"
       }
     }
   },
