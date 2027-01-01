@@ -22,6 +22,7 @@ import { AssistedApplicationLegalLinks } from '@/components/community/AssistedAp
 import ResidenceLocationInput from '@/components/community/ResidenceLocationInput';
 import { normalizeExternalJobDetailUrl } from '@/services/jobApplicationDestination';
 import { AssistedApplicationDocuments } from '@/components/community/AssistedApplicationDocuments';
+import { AssistedApplicationReceivedFiles } from '@/components/community/AssistedApplicationReceivedFiles';
 import { AssistedApplicationFitNotice } from '@/components/community/AssistedApplicationFitNotice';
 import { AssistedApplicationCvChanges } from '@/components/community/AssistedApplicationCvChanges';
 import { AssistedApplicationKeptDocuments, WordCopyLink } from '@/components/community/AssistedApplicationKeptDocuments';
@@ -1010,6 +1011,15 @@ function ReviewPage({ token }: { token: string }) {
         {/* A portal form: the fields and answers as they stand, to check before approving (no screenshot of the portal exists). */}
         {data && data.state === 'candidate_review' && !data.stale && data.ready && data.job.channel !== 'email' && (
           <AssistedApplicationFormPreview fields={data.formAnswers || []} questions={data.questions || []} answers={answers} />
+        )}
+
+        {data?.receivedFiles && (
+          <AssistedApplicationReceivedFiles
+            received={data.receivedFiles}
+            disabled={Boolean(busy)}
+            onUse={(fileId, documentId) => run('received_file_use', { fileId, documentId })}
+            onRemove={(fileId) => run('received_file_remove', { fileId })}
+          />
         )}
 
         {data && (data.can.uploadDocuments && data.state !== 'candidate_handoff'

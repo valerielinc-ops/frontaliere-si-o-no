@@ -10,6 +10,7 @@ import { MAX_ANSWER_CHARS } from '@/functions/src/lib/answerRules.js';
 import { FUNCTIONS_BASE } from './functionsBase';
 import { MAX_UPLOAD_BYTES } from './uploadedFile';
 import type { AssistedApplicationVariant } from './assistedApplicationExperiment';
+import type { OwnerReceivedFiles } from './assistedApplicationReceivedFiles';
 import { ASSISTED_APPLICATION_ADMIN_STATUSES as SHARED_ASSISTED_APPLICATION_ADMIN_STATUSES } from '@/functions/src/assistedApplicationConstants.js';
 
 export const ASSISTED_APPLICATION_ADMIN_ENDPOINT =
@@ -149,6 +150,8 @@ export interface AutomationSentView {
 
 export interface AssistedApplicationAutomationView {
   candidateAlias?: string | null;
+  /** Files the candidate sent by e-mail: what became of each, and those that did not arrive. */
+  receivedFiles?: OwnerReceivedFiles | null;
   /** Newest ten employer messages plus pending owner reviews. */
   inbox?: Array<{ messageId: string; receivedAt: number | null; from: string; subject: string; category: string; summaryIt: string; interviewWhen: string; forwarded: string | null; forwardedReason?: string | null; ownerReviewRequired?: boolean; ownerReviewStatus?: string | null }>;
   /** Mail on the candidate's own address that two or more of their orders could own: waits for the owner to assign it. */

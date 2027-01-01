@@ -15,6 +15,7 @@ import { sentSummaryIt } from '@/services/assistedApplicationSentRecord';
 import { prepareUpload } from '@/services/uploadedFile';
 import { normalizeExternalJobDetailUrl } from '@/services/jobApplicationDestination';
 import { useAdminConfirm } from '@/components/admin/ui/AdminConfirmDialog';
+import { AssistedApplicationReceivedFilesPanel } from '@/components/pages/AssistedApplicationReceivedFilesPanel';
 import TextLimitHint from '@/components/shared/TextLimitHint';
 import { answerMaxLength } from '../../functions/src/lib/answerRules.js';
 import { isCaptchaPortalHold, portalRetryDueAt } from '../../functions/src/assistedApplicationPortalRetryPolicy.js';
@@ -735,6 +736,8 @@ export default function AssistedApplicationAutomationPanel({
           )}
         </div>
       )}
+
+      {automation?.receivedFiles && <AssistedApplicationReceivedFilesPanel received={automation.receivedFiles} />}
 
       {(automation?.accounts || []).length > 0 && (
         <div className="rounded-stripe border border-edge bg-surface p-3 text-xs text-body">

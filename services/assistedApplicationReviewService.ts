@@ -1,5 +1,6 @@
 import type { CheckedDocument } from './assistedApplicationDocumentCheck';
 import type { EmployerResponse } from './assistedApplicationEmployerResponse';
+import type { ReviewReceivedFiles } from './assistedApplicationReceivedFiles';
 /**
  * Client of the candidate review page of the automated assisted application
  * (functions/src/assistedApplicationReview.js). The signed token from the
@@ -11,7 +12,8 @@ import { mergeLocalPostalDocuments, type LocalPostalDocument } from './assistedA
 import { MAX_UPLOAD_BYTES } from './uploadedFile';
 
 export type ReviewAction = 'approve' | 'reject' | 'withdraw' | 'answers' | 'confirm_submitted' | 'cv_choice' | 'edit' | 'followup_send' | 'followup_skip'
-  | 'document_upload' | 'document_remove' | 'document_recheck' | 'document_set_prepared' | 'document_set_exemption' | 'photo_upload' | 'photo_remove' | 'cv_lines';
+  | 'document_upload' | 'document_remove' | 'document_recheck' | 'document_set_prepared' | 'document_set_exemption' | 'photo_upload' | 'photo_remove' | 'cv_lines'
+  | 'received_file_use' | 'received_file_remove';
 
 /** The candidate's choice for one line of the tailored CV (functions/src/assistedApplicationReview.js cvChangesView). */
 export interface ReviewCvLineChoice {
@@ -289,6 +291,8 @@ export interface ReviewPayload {
   answerQuestionSnapshots?: Record<string, string>;
   /** Opaque revision (keyed HMAC) of each shown answer as stored when the page loaded. */
   answerRevisions?: Record<string, string>;
+  /** Files sent by e-mail still to be given a purpose, and those that did not arrive. */
+  receivedFiles?: ReviewReceivedFiles | null;
   /** School reports, test results… the posting requires besides the CV and the letter. */
   documents?: ReviewDocument[];
   documentLimits?: { maxBytes: number; maxFiles: number };
