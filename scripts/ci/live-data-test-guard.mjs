@@ -60,6 +60,7 @@ export const BOT_AUDIT_LIVE_DATA_ROOTS = Object.freeze([
   'data/build-history/memory-peaks.jsonl',
   'data/campaign-goal-status.json',
   'data/canton-notices.json',
+  'data/canton-tax/2026.json',
   'data/canton-url-drift-history.jsonl',
   'data/cascade-company-skip.json',
   'data/cf-5xx-history.jsonl',
@@ -82,18 +83,20 @@ export const BOT_AUDIT_LIVE_DATA_ROOTS = Object.freeze([
   'data/events-translation-cache.json',
   'data/evidence-index.json',
   'data/experimental-candidates.json',
+  'data/facebook-video-posted.json',
   'data/fb-posted-articles.json',
   'data/fb-posted-events.json',
   'data/fb-posted-jobs.json',
   // The weekly funnel metrics snapshot appends this runtime history.
   'data/funnel-metrics-history.json',
   'data/gsc-top-marquee-candidates.json',
-  'data/health-premiums-eu/2026.json',
+  'data/health-premiums-eu/',
   'data/health-premiums.json',
   'data/indexed-cluster-urls.json',
   'data/inspection-state.json',
   'data/instagram-posted.json',
   'data/instagram-queue.json',
+  'data/instagram-story-posted.json',
   'data/job-canton-pins.json',
   'data/jobs-ai-cache.json',
   'data/jobs-crawler-adapters/adapters/',
@@ -102,11 +105,13 @@ export const BOT_AUDIT_LIVE_DATA_ROOTS = Object.freeze([
   'data/jobs-stats-history/',
   'data/keyword-pages-config.json',
   'data/linkedin-member-posted.json',
+  'data/linkedin-video-posted.json',
   'data/local-mt-negative-cache.json',
   'data/locale-slug-route-owners.json',
   'data/noslash-keep.json',
   'data/orphan-indexed-job-slugs.json',
   'data/orphan-reconciliation-history.json',
+  'data/pension-parameters/',
   'data/previous-slug-winners.json',
   'data/profession-keyword-opportunities.json',
   'data/quality-alerts-history.jsonl',
@@ -207,11 +212,16 @@ export const LIVE_DATA_ROOTS = Object.freeze([
   'data/pharmacy-sources-registry.json',
   'data/pharmacy-ticino-retired.json',
   // These are emitted only by unattended data PRs (not direct main commits).
+  'data/pharmacy-duty-week-history/',
+  'data/pharmacy-google-usage-reservation.json',
   'data/pharmacy-enrichment.json',
   'data/pharmacy-enrichment-sources.json',
   // Bot PRs can replace these license/image ledgers without a human choosing
   // their contents; they are live inputs even though no direct bot commit writes them.
   'data/blog-cover-ledger.json',
+  'data/blog-cover-replacements.json',
+  'data/image-credits-blog.json',
+  'data/published-blog-generated-image-evidence.json',
   'data/event-image-library.json',
   'data/blog-generated-image-registry.json',
   'data/search-cluster-301-map.json',
@@ -219,6 +229,13 @@ export const LIVE_DATA_ROOTS = Object.freeze([
   'data/slug-registry.json',
   'data/translation-cache/',
   'data/weather-snapshot.json',
+  // Registri e snapshot riscritti dai workflow social e di pubblicazione video.
+  'data/social-explainer/',
+  'data/video-library.json',
+  'data/youtube-video-posted.json',
+  // Il cron aggiorna l’indice e gli shard per crawler.
+  'data/spontaneous-channels.json',
+  'data/spontaneous-channels/by-crawler/',
   ...BOT_AUDIT_LIVE_DATA_ROOTS,
   'public/data/',
   // Sync and topic-hub publishers rewrite these snapshots without a human
@@ -362,6 +379,10 @@ export function liveRootsFromRelativeImports(source, testFile, root = ROOT) {
  * quando il guard e' nato. Non e' un'assoluzione, e' un registro del debito.
  */
 export const KNOWN_LIVE_DATA_TESTS = Object.freeze([
+  // I test fiscali importano gli snapshot annuali e il test social verifica che esista il registro pubblicato.
+  { file: 'tests/fiscal-examples-2026.test.ts', roots: ['data/pension-parameters/'], since: '2027-01-01', evidence: 'review' },
+  { file: 'tests/pension-parameters.test.ts', roots: ['data/pension-parameters/', 'public/data/'], since: '2027-01-01', evidence: 'review' },
+  { file: 'tests/social-robot-story.test.ts', roots: ['data/instagram-story-posted.json'], since: '2027-01-01', evidence: 'review' },
   { file: 'tests/article-body-wordcount.test.ts', roots: ['services/locales/'] },
   { file: 'tests/article-fabrication-guard.test.ts', roots: ['services/locales/'] },
   { file: 'tests/article-frontaliere-density.test.ts', roots: ['services/locales/'] },
@@ -490,7 +511,6 @@ export const KNOWN_LIVE_DATA_TESTS = Object.freeze([
   { file: "tests/pharmacy-directory-pages.test.ts", roots: ["data/pharmacies-italy-border.json", "data/pharmacies-ticino-complete.json", "data/pharmacy-duties-italy-status.json", "data/pharmacy-duties-italy.json", "data/pharmacy-duties-ticino.json"], since: "2026-09-19", evidence: "replay", runtime: true },
   { file: "tests/pharmacy-italy-import.test.ts", roots: ["data/pharmacies-italy-border.json"], since: "2026-09-19", evidence: "replay", runtime: true },
   { file: "tests/pharmacy-italy-release.test.ts", roots: ["data/pharmacies-italy-border.json", "data/pharmacy-duties-italy-status.json", "data/pharmacy-duties-italy.json"], since: "2026-09-19", evidence: "replay", runtime: true },
-  { file: "tests/pharmacy-locarnese-parser.test.ts", roots: ["data/pharmacies-ticino-complete.json"], since: "2026-09-19", evidence: "replay", runtime: true },
   { file: "tests/prospector-location-contract.test.ts", roots: ["data/prospector/"], since: "2026-09-19", evidence: "replay", runtime: true },
   { file: "tests/recruitingapp-1123-crawler.test.ts", roots: ["data/prospector/"], since: "2026-09-19", evidence: "replay", runtime: true },
   { file: "tests/recruitingapp-2649-crawler.test.ts", roots: ["data/prospector/"], since: "2026-09-19", evidence: "replay", runtime: true },
@@ -527,7 +547,7 @@ export const KNOWN_LIVE_DATA_TESTS = Object.freeze([
   { file: 'tests/pharmacy-sources-registry.test.ts', roots: ['data/pharmacy-sources-registry.json'], since: '2026-10-10', evidence: 'replay', runtime: true },
   { file: 'tests/pharmacy-swiss-canton-duty.test.ts', roots: ['data/pharmacy-duties-swiss-cantons.json', 'data/pharmacy-sources-registry.json'], since: '2026-10-10', evidence: 'replay', runtime: true },
   { file: 'tests/seo-title-parity-factual.test.ts', roots: ['services/locales/'], since: '2026-10-10', evidence: 'replay', runtime: true },
-  { file: 'tests/pharmacy-enrichment.test.ts', roots: ['data/pharmacy-enrichment-sources.json', 'data/pharmacy-enrichment.json'], since: '2026-10-10', evidence: 'replay', runtime: true },
+  { file: 'tests/pharmacy-enrichment.test.ts', roots: ['data/pharmacies-italy-border.json', 'data/pharmacies-ticino-complete.json', 'data/pharmacy-enrichment-sources.json', 'data/pharmacy-enrichment.json'], since: '2026-10-10', evidence: 'replay', runtime: true },
 ]);
 
 /**
@@ -539,6 +559,13 @@ export const KNOWN_LIVE_DATA_TESTS = Object.freeze([
  * classifying them as live-data tests would silently remove useful code gates.
  */
 export const LIVE_DATA_SCAN_EXEMPTIONS = Object.freeze([
+  {
+    file: 'tests/spontaneous-channels.test.ts',
+    roots: ['data/spontaneous-channels/by-crawler/'],
+    since: '2027-01-01',
+    evidence: 'review',
+    reason: 'i percorsi del checkout sono cercati nel testo degli script. Il test legge i dati da fixture temporanee e passa a memberDataPaths un elenco sintetico.',
+  },
   {
     file: 'tests/workflows/crawl-events-source-isolation.test.ts',
     roots: ['data/events/'],
@@ -828,6 +855,7 @@ export const LIVE_DATA_SCAN_EXEMPTIONS = Object.freeze([
     roots: [
       'data/instagram-posted.json',
       'data/instagram-queue.json',
+      'data/instagram-story-posted.json',
       'data/jobs/',
       'data/tiktok-posted.json',
       'data/tiktok-queue.json',

@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import pharmacies from '../data/pharmacies-ticino-complete.json';
 import { localDateTimeToIso } from '../services/pharmacies/time.mjs';
 import { assertCompleteDutyResult } from '../scripts/import-pharmacy-duties-ticino.mjs';
 import {
@@ -29,9 +28,16 @@ function sourceDate(daysFromNow: number): string {
   return `${parts.day}.${parts.month}.${parts.year}`;
 }
 
-const LOCARNESE_CATALOGUE = pharmacies.pharmacies.filter((pharmacy) =>
-  ['Ascona', 'Locarno', 'Losone', 'Tenero'].includes(pharmacy.city),
-);
+const LOCARNESE_CATALOGUE = [
+  { id: 'ti-ofct-6612-farmacia-amavita-centro-ascona-ascona', name: 'Farmacia Amavita Centro Ascona', city: 'Ascona', address: 'Via Borgo 28', postalCode: '6612' },
+  { id: 'ti-ofct-6612-farmacia-nuova-ascona', name: 'Farmacia Nuova', city: 'Ascona', address: 'Via Borgo 20', postalCode: '6612' },
+  { id: 'ti-ofct-6600-farmacia-celesia-sa-locarno', name: 'Farmacia Celesia SA', city: 'Locarno', address: 'Piazza Grande', postalCode: '6600' },
+  { id: 'ti-ofct-6600-farmacia-delta-locarno', name: 'Farmacia Delta', city: 'Locarno', address: 'Via Stefano Franscini 33', postalCode: '6600' },
+  { id: 'ti-ofct-6600-farmacia-soldati-sa-locarno', name: 'Farmacia Soldati SA', city: 'Locarno', address: 'Via Vallemaggia 61', postalCode: '6600' },
+  { id: 'ti-ofct-6600-farmacia-solduno-locarno', name: 'Farmacia Solduno', city: 'Locarno', address: 'Via Franzoni 73', postalCode: '6600' },
+  { id: 'ti-ofct-6616-farmacia-centro-losone-sa-losone', name: 'Farmacia Centro Losone SA', city: 'Losone', address: 'Via Mezzana', postalCode: '6616' },
+  { id: 'ti-ofct-6598-farmacia-stella-d-oro-tenero', name: "Farmacia Stella d'Oro", city: 'Tenero', address: 'Via San Gottardo 28d', postalCode: '6598' },
+].map((pharmacy) => ({ ...pharmacy, country: 'CH', canton: 'Ticino' }));
 
 const LIVE_SHAPE_HTML = `
 <div class="gridview-wrapper">
@@ -108,7 +114,6 @@ describe('Locarnese pharmacy duty parser', () => {
       LOCARNESE_CATALOGUE,
     );
     expect(result.unresolved).toEqual([]);
-    // cron-count-ok: righe della fixture LIVE_SHAPE_HTML dentro la finestra di pubblicazione; il catalogo vivo serve solo a risolvere le identita' (unresolved vuoto qui sopra).
     expect(result.duties).toHaveLength(2);
     expect(result.duties[0]).toMatchObject({
       pharmacyId: 'ti-ofct-6612-farmacia-amavita-centro-ascona-ascona',
@@ -168,7 +173,7 @@ describe('Locarnese pharmacy duty parser', () => {
     );
   });
 
-  it('maps the current live abbreviated names only through unique catalogue records', () => {
+  it('risolve le abbreviazioni della fonte su record univoci del catalogo', () => {
     const mapping = locarneseCatalogueMapping(LOCARNESE_CATALOGUE);
     expect(mapping({ name: 'Nuova', city: 'Ascona' }).map(({ id }) => id)).toEqual([
       'ti-ofct-6612-farmacia-nuova-ascona',

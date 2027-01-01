@@ -75,6 +75,77 @@ function normalizedTokens(value) {
     .filter((token) => token.length > 2 && !['farmacia', 'farmacie', 'dott', 'dr', 'del', 'dei', 'della', 'sas', 'srl'].includes(token)));
 }
 
+function legalEntityKey(name) {
+  return normalize(name)
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+    .replace(/\b(?:dott|dr) +/g, '')
+    .replace(/\bsocieta a responsabilita limitata\b/g, 'srl')
+    .replace(/\bsocieta in accomandita semplice\b/g, 'sas')
+    .replace(/\bsocieta in nome collettivo\b/g, 'snc')
+    .replace(/\bsocieta per azioni\b/g, 'spa')
+    .replace(/\b(?:s a s|s r l|s n c|s p a)(?= |$)/g, (form) => form.replaceAll(' ', ''));
+}
+
+function sameLegalEntity(left, right) {
+  const key = legalEntityKey(left);
+  return Boolean(key && key === legalEntityKey(right));
+}
+
+const VAT_PATTERN = /\b(?:p\.?\s*iva|partita\s+iva|vat)\s*[:#-]?\s*((?:\d[ ./-]*){10}\d)(?!\d)/gi;
+
+const LEGAL_FORM = /\b(?:srls?|sas|snc|spa|sapa|scarl|sagl|sarl|sa|ag|gmbh|ltd|llc|inc)\b/;
+// Righe di recapito o di registro che possono stare fra il nome della società e la sua partita IVA.
+const ENTITY_DETAIL_ROW = /^(?:sede(?: legale| operativa)?|indirizzo|via|viale|piazza|piazzale|corso|largo|strada|vicolo|contrada|cap|c\.?\s*f\b|codice fiscale|(?:n\.?\s*)?rea|telefono|tel|e-?mail|pec|\d)/;
+
+function isEntityDetailRow(value) {
+  const row = normalize(value).replace(/^[^a-z0-9]+/, '');
+  return !row || (ENTITY_DETAIL_ROW.test(row) && !LEGAL_FORM.test(legalEntityKey(row)));
+}
+
+/** Testo del contenuto diviso nelle righe che la pagina mostra. */
+function blockRows(content) {
+  const rows = [];
+  const walk = (node, owner) => {
+    for (const child of node.childNodes) {
+      if (child.nodeType === 3) {
+        const last = rows.at(-1);
+        if (last?.owner === owner) last.value += child.textContent;
+        else if (text(child.textContent)) rows.push({ owner, value: child.textContent });
+      } else if (child.nodeType === 1) {
+        if (child.tagName === 'BR') owner = {};
+        else if (/^(?:A|ABBR|B|EM|I|SMALL|SPAN|STRONG)$/.test(child.tagName)) walk(child, owner);
+        else { walk(child, child); owner = {}; }
+      }
+    }
+  };
+  walk(content, content);
+  return rows.map(({ owner, value }) => ({ heading: owner?.tagName === 'H1', value: text(value) }));
+}
+
+/**
+ * Le partite IVA che la pagina attribuisce alla società del titolo: la riga
+ * che contiene il numero nomina quella società, oppure dal titolo la separano
+ * soltanto recapiti e dati di registro. Un altro nome in mezzo ferma la lettura.
+ */
+function vatNumbersOfHeading(content, headingName) {
+  const rows = blockRows(content);
+  const headingIndex = rows.findIndex((row) => row.heading && sameLegalEntity(row.value, headingName));
+  const numbers = new Set();
+  rows.forEach((row, index) => {
+    for (const match of row.value.matchAll(VAT_PATTERN)) {
+      const parts = row.value.slice(0, match.index).split(/[,;|–—]| - /).filter((part) => /[a-z0-9]/i.test(part));
+      // Il nome della società può contenere virgole: vale il gruppo iniziale che lo ricompone.
+      const nameEnd = parts.findIndex((_part, last) => sameLegalEntity(parts.slice(0, last + 1).join(' '), headingName));
+      if (!parts.slice(nameEnd + 1).every(isEntityDetailRow)) continue;
+      const followsHeading = headingIndex >= 0 && index > headingIndex
+        && rows.slice(headingIndex + 1, index).every((between) => isEntityDetailRow(between.value));
+      if (nameEnd >= 0 || followsHeading) numbers.add(vatNumber(match[1]));
+    }
+  });
+  return numbers;
+}
+
 function digits(value) {
   return text(value).replace(/\D/g, '');
 }
@@ -212,41 +283,28 @@ function pdfPhoneCandidate(pdfText, pharmacy) {
 }
 
 function pdfVatNumberCandidate(pdfText, pharmacy) {
-  const normalizedPdf = normalize(pdfText);
-  const nameToken = [...normalizedTokens(pharmacy.name)]
-    .filter((token) => token !== normalize(pharmacy.city))
-    .sort((left, right) => right.length - left.length)[0];
-  if (!nameToken) return undefined;
-  const nameAnchors = [...new Set([
-    normalize(pharmacy.name),
-    `farmacia ${nameToken}`,
-  ].filter(Boolean))].sort((left, right) => right.length - left.length);
-  const matches = [...normalizedPdf.matchAll(/(?:p\.?\s*iva|partita\s+iva|vat)\s*[:#-]?\s*((?:\d[\s./-]*){10}\d)/gi)];
-  const candidates = matches
-    .filter((match) => {
-      const vatIndex = match.index ?? -1;
-      if (vatIndex < 0) return false;
-      const beforeVat = normalizedPdf.slice(Math.max(0, vatIndex - 720), vatIndex);
-      const anchor = nameAnchors
-        .map((value) => ({ value, index: beforeVat.lastIndexOf(value) }))
-        .filter((candidate) => candidate.index >= 0)
-        .sort((left, right) => right.index - left.index)[0];
-      if (!anchor) return false;
-      const absoluteAnchorIndex = Math.max(0, vatIndex - 720) + anchor.index;
-      // A VAT is valid only inside the row that starts at this pharmacy's
-      // explicit name anchor. Stop before the next pharmacy heading so a
-      // document-wide "sole VAT" cannot leak into an adjacent row.
-      const rowUntilVat = normalizedPdf.slice(absoluteAnchorIndex, vatIndex + match[0].length);
-      const nextIdentityOffset = rowUntilVat.slice(anchor.value.length).search(/\b(?:farmacia|pharmacie|apotheke)\b/i);
-      const row = nextIdentityOffset >= 0
-        ? rowUntilVat.slice(0, anchor.value.length + nextIdentityOffset)
-        : rowUntilVat;
-      return pdfIdentityMatches(pharmacy, row);
-    })
-    .map((match) => vatNumber(match[1]))
-    .filter(Boolean);
-  const unique = [...new Set(candidates)];
-  return unique.length === 1 ? unique[0] : undefined;
+  const candidates = new Map();
+  const rows = String(pdfText).split(/[;\f]/);
+  for (const row of rows) {
+    let previousVatEnd = 0;
+    for (const match of row.matchAll(VAT_PATTERN)) {
+      const context = row.slice(Math.max(previousVatEnd, match.index - 720), match.index);
+      previousVatEnd = match.index + match[0].length;
+      const lines = context.split(/\r?\n/).map(text).filter(Boolean);
+      const addressLine = lines.at(-1) || '';
+      const streetIndex = addressLine.search(/\b(?:via|viale|piazza|corso|largo|strada|vicolo|contrada)\b/i);
+      if (streetIndex < 0) continue;
+      // Il civico deve appartenere al blocco subito prima della partita IVA.
+      const entity = streetIndex === 0 ? lines.at(-2) : addressLine.slice(0, streetIndex);
+      if (!sameLegalEntity(entity, pharmacy.name)) continue;
+      const location = addressLine.slice(streetIndex);
+      if (/\b(?:farmacia|farmacie|pharmacie|apotheke)\b/i.test(location)) continue;
+      if (identityMatches(pharmacy, location, false)) candidates.set(vatNumber(match[1]), text(entity));
+    }
+  }
+  if (candidates.size !== 1) return {};
+  const [[value, legalEntityName]] = candidates;
+  return { value, legalEntityName };
 }
 
 /** Extract only allow-listed facts from an official PDF row/list. */
@@ -258,11 +316,9 @@ export function extractPdfFacts(pdfText, pharmacy, source) {
     const phone = pdfPhoneCandidate(pdfText, pharmacy);
     if (phone) facts.phone = phone;
   }
-  if (new Set(source.fields || []).has('vatNumber')) {
-    const value = pdfVatNumberCandidate(pdfText, pharmacy);
-    if (value) facts.vatNumber = value;
-  }
-  return { facts, sourceUpdatedAt, matched: true };
+  const vat = source.fields?.includes('vatNumber') ? pdfVatNumberCandidate(pdfText, pharmacy) : {};
+  if (vat.value) facts.vatNumber = vat.value;
+  return { facts, sourceUpdatedAt, matched: true, legalEntityName: vat.legalEntityName };
 }
 
 /** Convert PDF bytes to text without persisting the source document. */
@@ -370,7 +426,7 @@ function sanitizePublicFacebookFacts(value) {
   return sanitized;
 }
 
-function identityMatches(pharmacy, bodyText) {
+function identityMatches(pharmacy, bodyText, requireName = true) {
   const body = normalize(bodyText);
   const city = normalize(pharmacy.city);
   const address = normalize(pharmacy.address);
@@ -404,6 +460,7 @@ function identityMatches(pharmacy, bodyText) {
   });
   const streetMatch = fullStreetMatch || abbreviatedStreetMatch;
   if (!streetMatch) return false;
+  if (!requireName) return Boolean(number && streetName);
   const tokens = [...normalizedTokens(pharmacy.name)];
   return tokens.length === 0 || tokens.some((token) => body.includes(token));
 }
@@ -687,10 +744,21 @@ function extractHtmlFacts(html, pharmacy, source) {
     .find((value) => value && !/pec|privacy|noreply/i.test(value));
   if (wanted.has('contactEmail') && email) facts.contactEmail = email;
 
+  let legalEntityName;
   if (wanted.has('vatNumber')) {
-    const value = bodyText.match(/(?:p\.?\s*iva|partita\s+iva|vat)\s*[:#-]?\s*((?:\d[\s./-]*){10}\d)/i)?.[1];
-    const parsedVat = vatNumber(value);
-    if (parsedVat) facts.vatNumber = parsedVat;
+    // Altri titoli della pagina (un invito a iscriversi) non identificano la società.
+    const headings = [...document.querySelectorAll('h1')]
+      .filter((heading) => sameLegalEntity(heading.textContent, pharmacy.name));
+    if (headings.length === 1) {
+      // La partita IVA del gestore del sito può comparire nel piè di pagina.
+      const content = (headings[0].closest('main,article') || document.body).cloneNode(true);
+      content.querySelectorAll('footer,nav,aside,script,style,template').forEach((node) => node.remove());
+      const values = vatNumbersOfHeading(content, headings[0].textContent);
+      if (values.size === 1) {
+        legalEntityName = text(headings[0].textContent);
+        [facts.vatNumber] = values;
+      }
+    }
   }
 
   if (wanted.has('openingHours')) {
@@ -710,7 +778,7 @@ function extractHtmlFacts(html, pharmacy, source) {
     if (services.length) facts.services = services;
   }
 
-  return { facts, sourceUpdatedAt: parseSourceModifiedAt(document), matched: true };
+  return { facts, sourceUpdatedAt: parseSourceModifiedAt(document), matched: true, legalEntityName };
 }
 
 function scoreGooglePlace(pharmacy, place) {
@@ -776,21 +844,46 @@ function providerSourceIsFresh(record, sourceType, checkedAt, maxAgeDays) {
     && current - sourceCheckedAt < Number(maxAgeDays) * 86_400_000;
 }
 
+function withdrawVat(record, pharmacy, warnings, reason, source) {
+  if (!record) return;
+  const selected = record.fieldSources?.vatNumber;
+  const isSource = (candidate) => !source
+    || (candidate?.url === source.url && candidate?.sourceType === source.sourceType);
+  const hadFact = record.vatNumber && isSource(selected);
+  if (hadFact) {
+    delete record.vatNumber;
+    delete record.fieldSources?.vatNumber;
+    warnings.push(`${pharmacy.id}: partita IVA ritirata (${reason})`);
+  }
+  if (record.externalSources) {
+    record.externalSources = record.externalSources.flatMap((candidate) => {
+      if (!isSource(candidate) || !candidate.fields.includes('vatNumber')) return [candidate];
+      const fields = candidate.fields.filter((field) => field !== 'vatNumber');
+      return fields.length || candidate.placeId ? [{ ...candidate, fields }] : [];
+    });
+  }
+}
+
+function applyParsedSource(record, pharmacy, source, parsed, checkedAt, warnings) {
+  if (!parsed.facts.vatNumber) {
+    withdrawVat(record, pharmacy, warnings, `soggetto giuridico non confermato da ${source.id}`, source);
+  }
+  if (!parsed.matched) return;
+  const fields = (source.fields || []).filter((field) => hasFieldValue(parsed.facts[field]));
+  for (const field of fields) {
+    if (setFact(record, field, parsed.facts[field], source, checkedAt) && field === 'vatNumber') {
+      record.fieldSources.vatNumber.legalEntityName = parsed.legalEntityName;
+    }
+  }
+  addExternalSource(record, source, checkedAt, fields, parsed.sourceUpdatedAt);
+}
+
 async function enrichHtmlSource(record, pharmacy, source, checkedAt, fetchDocument, warnings) {
   try {
     const html = await fetchDocument(source.url);
     const parsed = extractHtmlFacts(html, pharmacy, source);
-    if (!parsed.matched) {
-      warnings.push(`${source.id}: page did not match ${pharmacy.id}; no facts published`);
-      return;
-    }
-    const observedFields = (source.fields || []).filter((field) => hasFieldValue(parsed.facts[field]));
-    for (const field of observedFields) setFact(record, field, parsed.facts[field], source, checkedAt);
-    // Keep a matched source even when its values lose field-level precedence
-    // to an official source. The selected fact and the corroborating source
-    // are separate pieces of provenance and both help readers/agents audit
-    // the identity without allowing a lower-trust source to overwrite it.
-    addExternalSource(record, source, checkedAt, observedFields, parsed.sourceUpdatedAt);
+    applyParsedSource(record, pharmacy, source, parsed, checkedAt, warnings);
+    if (!parsed.matched) warnings.push(`${source.id}: page did not match ${pharmacy.id}; no facts published`);
   } catch (error) {
     warnings.push(`${source.id}: ${error instanceof Error ? error.message : String(error)}`);
   }
@@ -800,13 +893,8 @@ async function enrichPdfSource(record, pharmacy, source, checkedAt, fetchPdfText
   try {
     const pdfText = await fetchPdfText(source.url);
     const parsed = extractPdfFacts(pdfText, pharmacy, source);
-    if (!parsed.matched) {
-      warnings.push(`${source.id}: PDF did not match ${pharmacy.id}; no facts published`);
-      return;
-    }
-    const observedFields = (source.fields || []).filter((field) => hasFieldValue(parsed.facts[field]));
-    for (const field of observedFields) setFact(record, field, parsed.facts[field], source, checkedAt);
-    addExternalSource(record, source, checkedAt, observedFields, parsed.sourceUpdatedAt);
+    applyParsedSource(record, pharmacy, source, parsed, checkedAt, warnings);
+    if (!parsed.matched) warnings.push(`${source.id}: PDF did not match ${pharmacy.id}; no facts published`);
   } catch (error) {
     warnings.push(`${source.id}: ${error instanceof Error ? error.message : String(error)}`);
   }
@@ -998,6 +1086,10 @@ export async function enrichPharmacyRecords(
     ...(config?.providers?.facebook?.pharmacyIds || []),
   ]);
   for (const pharmacy of pharmacies || []) {
+    const record = records[pharmacy.id];
+    if (!sameLegalEntity(record?.fieldSources?.vatNumber?.legalEntityName, pharmacy.name)) {
+      withdrawVat(record, pharmacy, warnings, 'soggetto giuridico diverso o privo di riscontro nello snapshot');
+    }
     if (!configuredIds.has(pharmacy.id)) continue;
     if (!records[pharmacy.id]) records[pharmacy.id] = { checkedAt };
     records[pharmacy.id].checkedAt = checkedAt;

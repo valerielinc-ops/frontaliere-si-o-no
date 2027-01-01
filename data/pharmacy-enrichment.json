@@ -42,7 +42,6 @@
         "Accesso senza barriere"
       ],
       "contactEmail": "farmaciadicasciago@enterpoint.it",
-      "vatNumber": "04109170128",
       "fieldSources": {
         "phone": {
           "url": "https://comune.casciago.va.it/vivere-il-comune/luoghi/farmacia-internazionale-di-casciago/",
@@ -63,24 +62,9 @@
           "url": "https://comune.casciago.va.it/vivere-il-comune/luoghi/farmacia-internazionale-di-casciago/",
           "sourceType": "official",
           "checkedAt": "2027-01-01T16:36:04.286Z"
-        },
-        "vatNumber": {
-          "url": "https://www.strutturapnrr.gov.it/media/2ilmk4mv/260310-decreto-n-32-2026-di-erogazione-fr25-ddg-40-n-01-signed.pdf",
-          "sourceType": "official",
-          "checkedAt": "2026-10-07T15:50:04.000Z"
         }
       },
       "externalSources": [
-        {
-          "url": "https://www.strutturapnrr.gov.it/media/2ilmk4mv/260310-decreto-n-32-2026-di-erogazione-fr25-ddg-40-n-01-signed.pdf",
-          "label": "Struttura di missione PNRR — decreto 32/2026",
-          "sourceType": "official",
-          "checkedAt": "2026-10-07T15:50:04.000Z",
-          "fields": [
-            "vatNumber"
-          ],
-          "status": "verified"
-        },
         {
           "url": "https://www.google.com/maps",
           "label": "Google Maps",
@@ -111,16 +95,6 @@
           "checkedAt": "2027-01-01T16:36:04.286Z",
           "fields": [
             "phone"
-          ],
-          "status": "verified"
-        },
-        {
-          "url": "https://atoka.io/public/it/azienda/farmacia-internazionale-di-casciago-del-dott-massimo-de-bernardi-c-sas/7601ad2f09a8",
-          "label": "Atoka — scheda impresa pubblica",
-          "sourceType": "directory",
-          "checkedAt": "2027-01-01T16:36:04.286Z",
-          "fields": [
-            "vatNumber"
           ],
           "status": "verified"
         }
@@ -179,7 +153,8 @@
   },
   "warnings": [
     "casciago-pnrr-2026-0218: PDF did not match it-msal-3907; no facts published",
-    "san-giorgio-pharmasuisse-vostra-farmacia: HTTP 403 for https://vostra-farmacia.ch/it/179/pharmacy"
+    "san-giorgio-pharmasuisse-vostra-farmacia: HTTP 403 for https://vostra-farmacia.ch/it/179/pharmacy",
+    "it-msal-3907: partita IVA ritirata (soggetto giuridico diverso o privo di riscontro nello snapshot)"
   ],
   "providerUsage": {
     "month": "2027-01",

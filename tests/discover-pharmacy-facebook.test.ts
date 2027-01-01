@@ -5,15 +5,16 @@ import {
   extractFacebookCandidateUrls,
   facebookSearchUrl,
 } from '../scripts/discover-pharmacy-facebook.mjs';
-import { pharmacyById } from '../services/pharmacies/data';
-
-const pharmacy = pharmacyById('it-msal-3907')!;
+const pharmacy = {
+  id: 'it-msal-3907', name: 'Farmacia Internazionale di Casciago & C. S.A.S.',
+  city: 'Casciago', address: 'Via Giacomo Matteotti, 43', country: 'IT', phone: '+39 0332 227362',
+};
 const checkedAt = '2026-10-07T06:00:00.000Z';
 
 describe('Facebook pharmacy discovery', () => {
   it('builds a public search URL without publishing any facts', () => {
     expect(facebookSearchUrl(pharmacy)).toBe(
-      'https://www.facebook.com/public/FARMACIA%20INTERNAZIONALE%20DI%20CASCIAGO%20DEL%20DOTT.%20MASSIMO%20DE%20BERNARDI%20%26%20C.%20S.A.S.%20Casciago',
+      'https://www.facebook.com/public/Farmacia%20Internazionale%20di%20Casciago%20%26%20C.%20S.A.S.%20Casciago',
     );
   });
 
