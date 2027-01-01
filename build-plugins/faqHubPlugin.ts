@@ -144,7 +144,7 @@ const COPY: Record<FaqHubLocale, FaqHubCopy> = {
     relatedLinks: [
       { href: '/en/calculate-salary/', label: 'Cross-border net-salary calculator' },
       { href: '/en/cross-border-comparisons/', label: 'CH vs IT comparison tables' },
-      { href: '/en/cross-border-guide/new-frontalieri-law-2026/', label: 'Guide to the 2026 cross-border law' },
+      { href: '/en/new-cross-border-agreement-2026/', label: 'Guide to the 2026 cross-border law' },
       { href: '/en/cross-border-worker/', label: 'Cross-border worker in Switzerland: the full guide' },
     ],
   },
@@ -171,7 +171,7 @@ const COPY: Record<FaqHubLocale, FaqHubCopy> = {
     relatedLinks: [
       { href: '/de/gehalt-berechnen/', label: 'Grenzgänger-Nettolohnrechner' },
       { href: '/de/grenzgaenger-vergleich/', label: 'Vergleichstabellen CH vs IT' },
-      { href: '/de/grenzgaenger-ratgeber/neues-grenzgaengergesetz-2026/', label: 'Leitfaden Grenzgängergesetz 2026' },
+      { href: '/de/grenzgaenger-ratgeber/', label: 'Leitfaden Grenzgängergesetz 2026' },
       { href: '/de/grenzgaenger/', label: 'Grenzgänger in der Schweiz: der komplette Leitfaden' },
     ],
   },
@@ -198,7 +198,7 @@ const COPY: Record<FaqHubLocale, FaqHubCopy> = {
     relatedLinks: [
       { href: '/fr/calculer-salaire/', label: 'Calculateur salaire net frontalier' },
       { href: '/fr/comparaisons-frontaliers/', label: 'Tableaux comparatifs CH vs IT' },
-      { href: '/fr/guide-frontalier/nouvelle-loi-frontaliers-2026/', label: 'Guide de la nouvelle loi 2026' },
+      { href: '/fr/guide-frontalier/', label: 'Guide de la nouvelle loi 2026' },
       { href: '/fr/frontalier/', label: 'Frontalier en Suisse : le guide complet' },
     ],
   },

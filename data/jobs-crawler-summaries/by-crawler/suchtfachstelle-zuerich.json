@@ -1,7 +1,7 @@
 {
   "key": "suchtfachstelle-zuerich",
   "label": "Suchtfachstelle Zürich",
-  "generatedAt": "2026-12-30T09:53:14.060Z",
+  "generatedAt": "2027-01-01T09:48:52.699Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 10573,
-  "avgDurationMs": 10573,
+  "durationMs": 10325,
+  "avgDurationMs": 10325,
   "durationHistory": [
-    10573
+    10325
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
       "url": "https://www.suchtfachstelle.zuerich/stellenausschreibung-fachperson-fuer-psychosoziale-suchtberatung-80",
       "source": "Suchtfachstelle Zürich Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T09:53:03.456Z",
+      "crawledAt": "2027-01-01T09:48:42.322Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -62,7 +62,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T09:53:03.456Z",
+      "validThrough": "2027-03-16T09:48:42.322Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -73,5 +73,5 @@
       }
     }
   ],
-  "codeCommit": "58a0d05a56bdceb1d6d3bcd9f2dbcd46fd7303c6"
+  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
 }

@@ -90,7 +90,6 @@ export function AssistedApplicationCandidateLinks({ value, onChange, prefilled =
                     className={fieldClass}
                     inputMode="url"
                     autoComplete="off"
-                    maxLength={300}
                     aria-invalid={issue ? true : undefined}
                     aria-describedby={issue ? errorId : undefined}
                   />

@@ -6,6 +6,7 @@ import { getPublicConfigValue } from '@/services/firebase';
 import { lazyRetry } from '@/services/lazyRetry';
 import { AssistedApplicationLegalLinks } from '@/components/community/AssistedApplicationLegalLinks';
 import { AssistedApplicationActionSlotContext } from '@/components/community/assistedApplicationActionSlot';
+import { AssistedPostingClosedLink, POSTING_CLOSED_CODE, POSTING_CLOSED_MESSAGE_KEY } from '@/components/community/AssistedPostingClosedLink';
 import { PASTE_LINK_EXPLAINER_VIDEOS } from '@/services/pasteLinkExplainerVideo';
 import { formatAssistedApplicationPrice } from '@/services/assistedApplicationPrice';
 import { preloadSumUpPaymentWidget } from '@/components/community/preloadSumUpPaymentWidget';
@@ -19,6 +20,7 @@ import {
   ASSISTED_APPLICATION_PRICE_EUR_CENTS,
   trackAssistedApplicationEvent,
 } from '@/services/assistedApplicationExperiment';
+import { getAssistedApplicationPaymentRecoveryErrorCode, resumeAssistedApplicationPayment } from '@/services/assistedApplicationPaymentRecovery';
 import {
   previewExternalPosting,
   type ExternalPostingPreview,
@@ -76,12 +78,19 @@ export default function PasteLinkApplicationPage({
   const [payment, setPayment] = useState<PendingPayment | null>(null);
   const [paying, setPaying] = useState(false);
   const [payError, setPayError] = useState<string | null>(null);
+  // `pending`: SumUp gave no certain outcome; only the server's answer to the status check frees the pay button.
+  const [paymentCheckStatus, setPaymentCheckStatus] = useState<'idle' | 'checking' | 'pending'>('idle');
+  const [widgetResetKey, setWidgetResetKey] = useState(0);
   const [redirectUrl, setRedirectUrl] = useState<string | null>(null);
   const [actionSlot, setActionSlot] = useState<HTMLElement | null>(null);
   const checkoutRunRef = useRef(0);
+  // An answer that arrives after the page is gone changes nothing and navigates nowhere.
+  useEffect(() => () => { checkoutRunRef.current += 1; }, []);
   const [exitQuestionRequested, setExitQuestionRequested] = useState(false);
   const paymentSubmittedRef = useRef(false);
   const paymentUncertainRef = useRef(false);
+  // Counts SumUp's answers, so that a status check started before the last one cannot free the pay button.
+  const paymentAnswersRef = useRef(0);
   // Each check has a number and remembers its link: an answer for another link, or for a check that is over, is dropped.
   const previewRunRef = useRef(0);
   const linkRef = useRef(link);
@@ -110,6 +119,7 @@ export default function PasteLinkApplicationPage({
     setPayment(null);
     setPaying(false);
     setPayError(null);
+    setPaymentCheckStatus('idle');
     setRedirectUrl(null);
   }, []);
 
@@ -194,6 +204,9 @@ export default function PasteLinkApplicationPage({
       if (code === 'external_posting_expired') {
         setPosting(null);
         setMessage(t('jobBoard.pasteLink.expired'));
+      } else if (code === POSTING_CLOSED_CODE) {
+        setPosting(null);
+        setMessage(t(POSTING_CLOSED_MESSAGE_KEY));
       } else if (code === 'application_concierge_proposal_already_accepted') {
         setPosting(null);
         setMessage(t('jobBoard.pasteLink.reason.already_applied'));
@@ -205,7 +218,7 @@ export default function PasteLinkApplicationPage({
       } else {
         setPayError(t('jobBoard.assisted.checkoutError'));
       }
-      trackAssistedApplicationEvent('checkout_failed', eventContext(found.jobId, { reason: 'session_creation_failed', error_code: code }));
+      trackAssistedApplicationEvent('checkout_failed', eventContext(found.jobId, { reason: code === POSTING_CLOSED_CODE ? code : 'session_creation_failed', error_code: code }));
     }
   }, [authUser, t]);
 
@@ -294,6 +307,7 @@ export default function PasteLinkApplicationPage({
     if (type === 'invalid' && !paymentUncertainRef.current) paymentSubmittedRef.current = false;
     if (type === 'success' || isAssistedPaymentStartedResponse(type) || type === 'fail' || type === 'error' || type === 'timeout') {
       paymentUncertainRef.current = true;
+      paymentAnswersRef.current += 1;
     }
     if (type === 'success') {
       setPaying(true);
@@ -303,11 +317,66 @@ export default function PasteLinkApplicationPage({
       return;
     }
     if (isAssistedPaymentStartedResponse(type)) return;
+    if (type === 'fail' || type === 'error' || type === 'timeout') setPaymentCheckStatus('pending');
     if (type === 'fail' || type === 'error') {
       setPayError(t('jobBoard.assisted.checkoutError'));
       trackAssistedApplicationEvent('checkout_failed', eventContext(payment.jobId, { reason: type === 'fail' ? 'payment_failed' : 'payment_error' }));
     }
   }, [payment, t]);
+
+  /** Ask the server what became of the payment, after an uncertain answer. It never sends a payment. */
+  const checkPayment = async () => {
+    if (!payment || !authUser?.getIdToken || paymentCheckStatus === 'checking') return;
+    const run = checkoutRunRef.current;
+    const answers = paymentAnswersRef.current;
+    setPaymentCheckStatus('checking');
+    try {
+      const result = await resumeAssistedApplicationPayment(payment.orderId, authUser, {
+        verifyPaymentStatus: true,
+        expectedCheckoutId: payment.checkoutId,
+      });
+      if (run !== checkoutRunRef.current) return;
+      if (result.status === 'paid') {
+        handlePaymentResponse('success');
+        return;
+      }
+      const freeForm = (next: PendingPayment | null, message: string | null) => {
+        paymentSubmittedRef.current = false;
+        paymentUncertainRef.current = false;
+        setPayment(next);
+        setPayError(message);
+        setWidgetResetKey((key) => key + 1);
+        setPaymentCheckStatus('idle');
+      };
+      if (result.status === 'terminal' && result.terminalStatus === 'EXPIRED') {
+        // An expired checkout can no longer be paid: the retry button asks the server for its replacement.
+        freeForm(null, t('jobBoard.assisted.checkoutError'));
+        return;
+      }
+      // This page records no attempt on the server before our button submits, so after a press `retryable` only
+      // says that the server knows of none: it frees the form when nothing but a wallet has answered.
+      if (result.paymentProvider === 'sumup' && result.status === 'open' && result.recoveryState === 'retryable'
+        && result.checkoutId && !paymentSubmittedRef.current && answers === paymentAnswersRef.current) {
+        freeForm({ ...payment, checkoutId: result.checkoutId, amountCents: result.amountCents ?? payment.amountCents }, null);
+        return;
+      }
+    } catch (error) {
+      // No answer from the server is no confirmation either.
+      if (run !== checkoutRunRef.current) return;
+      // The posting closed: said only where `retryable` would have freed the form, for the same reason.
+      if (getAssistedApplicationPaymentRecoveryErrorCode(error) === POSTING_CLOSED_CODE
+        && !paymentSubmittedRef.current && answers === paymentAnswersRef.current) {
+        paymentUncertainRef.current = false;
+        resetPayment();
+        setPosting(null);
+        setMessage(t(POSTING_CLOSED_MESSAGE_KEY));
+        trackAssistedApplicationEvent('checkout_failed', eventContext(payment.jobId, { reason: POSTING_CLOSED_CODE }));
+        return;
+      }
+    }
+    setPayError(t('jobBoard.assisted.paymentProcessing'));
+    setPaymentCheckStatus('pending');
+  };
 
   // The order is paid: the rest is the order page, as for any other application.
   if (orderId) {
@@ -433,6 +502,7 @@ export default function PasteLinkApplicationPage({
           {message && (
             <p role="alert" aria-live="assertive" className="mt-4 rounded-stripe border border-danger/20 bg-danger-subtle px-3 py-2.5 text-sm leading-relaxed text-heading" data-testid="paste-link-message">
               {message}
+              <AssistedPostingClosedLink message={message} />
             </p>
           )}
 
@@ -566,7 +636,7 @@ export default function PasteLinkApplicationPage({
               </a>
             ) : (
               <AssistedApplicationActionSlotContext.Provider value={actionSlot}>
-                <Suspense fallback={<div className="min-h-[340px] rounded-stripe border border-edge bg-surface-alt" aria-busy="true" />}>
+                <Suspense fallback={<div className="min-h-[340px] rounded-stripe border border-edge bg-surface-alt lg:min-h-[260px]" aria-busy="true" />}>
                   <AssistedApplicationCardPanel
                     option="now"
                     checkoutId={payment?.checkoutId ?? null}
@@ -583,6 +653,9 @@ export default function PasteLinkApplicationPage({
                       resetPayment();
                     }}
                     onRetry={() => { if (posting) void startCheckout(posting); }}
+                    onCheckPayment={() => { void checkPayment(); }}
+                    paymentCheckStatus={paymentCheckStatus}
+                    widgetResetKey={widgetResetKey}
                     error={payError}
                     busy={paying}
                     prepareFailed={Boolean(payError) && !payment}

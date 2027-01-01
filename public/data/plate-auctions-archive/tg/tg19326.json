@@ -2,9 +2,9 @@
   "schema": 1,
   "rows": [
     {
-      "id": "tg-109726",
+      "id": "tg-110102",
       "sourceKey": "TG",
-      "sourceRecordId": "109726",
+      "sourceRecordId": "110102",
       "canton": "Turgovia",
       "platePrefix": "TG",
       "plateNumber": "19326",
@@ -13,17 +13,17 @@
       "vehicleType": "car",
       "auctionStatus": "closed",
       "currentBidChf": 600,
-      "bidCount": 0,
-      "endsAt": "2026-11-04T18:00:00.000Z",
-      "closedAt": "2026-11-04T18:00:00.000Z",
+      "bidCount": 1,
+      "endsAt": "2026-12-30T18:00:00.000Z",
+      "closedAt": "2026-12-30T18:00:00.000Z",
       "officialAuctionUrl": "https://auktion.tg.ch/de/",
-      "officialDetailUrl": "https://auktion.tg.ch/de/auction/109726",
-      "sourceFetchedAt": "2026-11-04T14:33:42.278Z",
-      "lastVerifiedAt": "2026-11-04T14:33:42.278Z",
-      "firstSeenAt": "2026-10-21T11:49:02.461Z",
-      "lastSeenAt": "2026-11-04T14:33:42.278Z",
+      "officialDetailUrl": "https://auktion.tg.ch/de/auction/110102",
+      "sourceFetchedAt": "2026-12-30T14:23:17.488Z",
+      "lastVerifiedAt": "2026-12-30T14:23:17.488Z",
+      "firstSeenAt": "2026-12-17T00:05:02.776Z",
+      "lastSeenAt": "2026-12-30T14:23:17.488Z",
       "dataConfidence": "partial",
-      "rawSnapshotHash": "27b748cf456c"
+      "rawSnapshotHash": "b2e9c5594e6b"
     }
   ]
 }

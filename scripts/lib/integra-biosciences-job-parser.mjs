@@ -51,6 +51,7 @@ import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml, normalizeSpace } from './crawler-template.mjs';
 import {  inferSwissTargetCanton, inferAnyCanton  } from './target-swiss-locations.mjs';
 import { looksLikeAntiBotChallenge } from './jina-proxy.mjs';
+import { robotsEnforced } from './robots-policy.mjs';
 import { createPoliteClient } from './ticino-comuni-polite-client.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { readMetaContent } from './html-attr.mjs';
@@ -204,7 +205,7 @@ export function inferEmploymentType(title = '') {
 function createDirectHtmlFetcher() {
   const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20_000;
   const client = createPoliteClient({
-    respectRobots: true,
+    respectRobots: robotsEnforced(),
     timeoutMs,
     fetchImpl: async (url, options) => {
       const response = await fetch(url, {

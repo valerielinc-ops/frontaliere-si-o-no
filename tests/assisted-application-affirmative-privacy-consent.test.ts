@@ -105,4 +105,51 @@ describe('placeholders are a closed multilingual list', () => {
     expect(operationalDefaultAnswer({ question: 'I have read the privacy notice', type: 'select', options: ['Bitte auswählen', 'Yes', 'No', 'Only the short version'] })).toBeNull();
     expect(operationalDefaultAnswer({ question: 'I have read the privacy notice', type: 'select', options: ['Selection of documents', 'Yes', 'No'] })).toBeNull();
   });
+
+  it('covers German AGB consent checkboxes while keeping staffing-agency success-fee AGB refused', () => {
+    expect(ownConsent({
+      id: 'f15', kind: 'checkbox', required: true,
+      label: '*Ich habe die allgemeinen Geschäftsbedingungen gelesen und akzeptiert',
+    })).toBe(true);
+    expect(ownConsent({
+      id: 'f15', kind: 'checkbox', required: true,
+      label: 'Ich akzeptiere die AGB für die Personalvermittlung auf Erfolgsbasis',
+    })).toBe(false);
+    expect(operationalDefaultAnswer({
+      id: 'f9', question: 'preferredLanguage', applicationQuestion: 'preferredLanguage', type: 'select',
+      options: ['Keine', 'Englisch', 'Französisch', 'Italienisch', 'Deutsch'],
+    }, { facts: { language: 'fr', languages: [{ code: 'fr', level: 'native' }] } })).toMatchObject({
+      topic: 'platform:correspondence_language',
+      value: 'Französisch',
+      source: 'policy_default',
+    });
+  });
+
+  it('plans preferredLanguage deterministically and recovers React/MUI validation-required controls without DOM required', () => {
+    const preferredField = {
+      id: 'f9', name: 'preferredLanguage', label: 'preferredLanguage', kind: 'select', required: false,
+      options: ['Keine', 'Englisch', 'Französisch', 'Italienisch', 'Deutsch'],
+    };
+    const cand = {
+      profile: {}, answers: {}, identity: {}, portalQuestionsAnswered: [],
+      platformFacts: { language: 'fr', languages: [{ code: 'fr', level: 'native' }] },
+    };
+    expect(guardPlan({ actions: [], missingRequired: [] }, [preferredField], cand).actions).toEqual([
+      expect.objectContaining({ fieldId: 'f9', action: 'select', value: 'Französisch', source: 'policy_default' }),
+    ]);
+
+    const muiUnansweredField = {
+      id: 'f99', name: 'customAvailabilityNote', label: 'Verfügbare Schicht', kind: 'select', required: false,
+      options: ['Bitte wählen', 'Frühschicht', 'Spätschicht'],
+    };
+    const retryPlan = guardPlan(
+      { actions: [], missingRequired: [] },
+      [muiUnansweredField],
+      cand,
+      { errors: ['*Verfügbare Schicht Bitte wählen Frühschicht Spätschicht Erforderlich'] },
+    );
+    expect(retryPlan.missingRequired).toEqual([
+      expect.objectContaining({ fieldId: 'f99' }),
+    ]);
+  });
 });

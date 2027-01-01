@@ -18,11 +18,17 @@ import {
   assertEocAdapterParity,
   buildEocRegeneratedSlug,
   ensureAdapterSeedUrls,
+  eocSpontaneousChannel,
   fetchEocJobDetailUrls,
   postProcessEocJobsInMemory,
   partitionEocVacancies,
   stabilizeEocSlugsInMemory,
 } from '@/scripts/update-eoc-jobs.mjs';
+import {
+  createSightingBuffer,
+  flushSpontaneousChannels,
+  recordSpontaneousChannel,
+} from '@/scripts/lib/spontaneous-channels.mjs';
 
 function eocListing(ids: number[], { token = true } = {}) {
   return `${token ? '<a href="?x=1&_search_token66856=123456">next</a>' : ''}${ids
@@ -98,6 +104,66 @@ describe('EOC vacancy publication', () => {
     expect(result.jobs).toEqual([current[1], current[2], current[3], foreign]);
     expect(result.housekeepingProof).toEqual([{ job: previous[0], definitive: true, reason: 'eoc-spontaneous-application' }]);
     expect(partitionEocVacancies(current, previous, [], []).jobs).toEqual(current);
+  });
+});
+
+describe('EOC spontaneous-application channel', () => {
+  const key = 'eoc-ente-ospedaliero-cantonale';
+  const url = (id: number) => `https://recruitingapp-2761.umantis.com/Vacancies/${id}/Description/4`;
+  const withSidecarDir = (run: (dir: string, file: string) => void) => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'eoc-channel-'));
+    try { run(dir, path.join(dir, `${key}.json`)); } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  };
+  /** One nightly run: what main() records and the slice writer saves. */
+  const nightlyRun = (dir: string, vacancies: string[], pool: string[], now: Date) => {
+    const buffer = createSightingBuffer();
+    const channel = eocSpontaneousChannel(vacancies, pool);
+    if (channel) expect(recordSpontaneousChannel(channel, { buffer })).toBe(true);
+    return flushSpontaneousChannels(key, { dir, now, buffer });
+  };
+
+  it('is the pool listing the crawler reads, never the form of a single role', async () => {
+    const requests: string[] = [];
+    const pool = await fetchEocJobDetailUrls({
+      view: 'spontaneous', delayMs: 0,
+      fetchPageImpl: async (input: string) => { requests.push(input); return eocListing([1950, 1364]); },
+    });
+    const channel = eocSpontaneousChannel([url(2851)], pool.urls);
+    expect(channel).toMatchObject({ companyKey: key, sourceCrawler: key, canton: 'TI', titleLang: 'it', listing: true });
+    expect(channel?.url).toBe(requests[0]);
+    expect(channel?.url).not.toContain('/Vacancies/');
+  });
+
+  it('turns pool entries into one channel and into no vacancy', () => withSidecarDir((dir, file) => {
+    const pool = [url(1950), url(1364)];
+    expect(partitionEocVacancies([{ url: url(1950) }, { url: url(2851) }], [], [url(2851)], pool).jobs)
+      .toEqual([{ url: url(2851) }]);
+    expect(nightlyRun(dir, [url(2851)], pool, new Date())).toMatchObject({ written: true, count: 1 });
+    const { channels } = JSON.parse(fs.readFileSync(file, 'utf8'));
+    expect(channels).toHaveLength(1);
+    expect(channels[0]).toMatchObject({ companyKey: key, status: 'pending', listing: true });
+    expect(JSON.stringify(channels)).not.toMatch(/JobPosting|datePosted|validThrough/);
+  }));
+
+  it('records nothing for an empty pool or one that only repeats open vacancies', () => {
+    expect(eocSpontaneousChannel([url(2851)], [])).toBeNull();
+    expect(eocSpontaneousChannel([url(2851)], [url(2851)])).toBeNull();
+  });
+
+  it('keeps the known channel when the pool is empty or its file is unreadable', () => withSidecarDir((dir, file) => {
+    const start = Date.now();
+    nightlyRun(dir, [], [url(1950)], new Date(start));
+    const known = fs.readFileSync(file, 'utf8');
+    expect(nightlyRun(dir, [], [], new Date(start + 30 * 86_400_000))).toMatchObject({ written: false, reason: 'no-sightings' });
+    expect(fs.readFileSync(file, 'utf8')).toBe(known);
+    fs.writeFileSync(file, '{ truncated');
+    expect(nightlyRun(dir, [], [url(1950)], new Date(start))).toMatchObject({ written: false, reason: 'unreadable' });
+    expect(fs.readFileSync(file, 'utf8')).toBe('{ truncated');
+  }));
+
+  it('an unreadable pool listing stops the run before anything is recorded', async () => {
+    await expect(fetchEocJobDetailUrls({ view: 'spontaneous', delayMs: 0, fetchPageImpl: async () => null }))
+      .rejects.toThrow('page 1 was unavailable');
   });
 });
 

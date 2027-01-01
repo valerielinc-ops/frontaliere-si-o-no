@@ -34,7 +34,7 @@
 import { operationalDefaultAnswer, withOperationalQuestionAnswers } from './assistedApplicationOperationalAnswers.js';
 import { portalCodeVersion } from './assistedApplicationPortalRecoveryPolicy.js';
 import { isCaptchaQuestion } from './lib/captchaQuestion.js';
-import { openRequiredDocuments, requiredDocumentsFor } from './assistedApplicationExtraDocuments.js';
+import { currentDocumentHolds, holdsTouchedByGrouping, openRequiredDocuments, requiredDocumentById, requiredDocumentsFor } from './assistedApplicationExtraDocuments.js';
 import { sendOutcomeUnconfirmed } from './lib/applicationExistsReconciliation.js';
 import { autoRetryDelaysForFlow, isAutoRetryablePortalHold, isCaptchaHandoffReason, isCaptchaPortalHold, isInfrastructureRetryHold, isRateLimitRetryHold, rateLimitRetryCountValue, RATE_LIMIT_RETRY_AFTER_CAP_MS, portalAutoRetryCountValue, portalExhaustedRecoveryPending, portalFinalReviewAmbiguousRecoveryPending, portalRetryDueAt, PORTAL_AUTO_RETRY_DELAYS_MS as PORTAL_RETRY_DELAYS, PORTAL_FINAL_REVIEW_AMBIGUOUS_RECOVERY_VERSION, SWISS_EGRESS_NETWORK_RECOVERY_VERSION, TRANSPORT_AUTO_RETRY_DELAYS_MS } from './assistedApplicationPortalRetryPolicy.js';
 import { DRAFT_AUTO_RETRY_MAX_ATTEMPTS, draftAutoRetryAttemptsRemaining, draftAutoRetryCountValue, draftRetryDelayMs, draftRetryDueAt, draftRetryMaxAttempts, isCodexUsageLimitError } from './assistedApplicationDraftRetryPolicy.js';
@@ -297,8 +297,7 @@ function candidateHoldBelongsToDraft(hold, draft, flow) {
   if (!id) return false;
   if (kind === 'question') return (Array.isArray(draft?.questions) ? draft.questions : [])
     .some((question) => String(question?.id || '') === id);
-  if (kind === 'document') return requiredDocumentsFor(draft, flow)
-    .some((document) => String(document?.id || '') === id);
+  if (kind === 'document') return Boolean(requiredDocumentById(draft, flow, id));
   return false;
 }
 
@@ -309,11 +308,11 @@ function candidateHoldsBelongToDraft(holds, draft, flow) {
 }
 
 /** Do not ask the candidate about a runner requirement the review page cannot show. */
-function candidateRequestMatchesDraft(flags, unresolvedQuestions, eventDocuments) {
+function candidateRequestMatchesDraft(flags, unresolvedQuestions, eventDocuments, draft, flow) {
   const visibleQuestions = new Set((flags.candidate || []).map(String));
-  const visibleDocuments = new Set((flags.documents || []).map(String));
+  const visibleDocuments = new Set((flags.documents || []).map((id) => `document:${id}`));
   return unresolvedQuestions.every((id) => visibleQuestions.has(id))
-    && eventDocuments.every((id) => visibleDocuments.has(String(id)));
+    && currentDocumentHolds(eventDocuments.map((id) => `document:${id}`), draft, flow).every((hold) => visibleDocuments.has(hold));
 }
 
 function portalRecoveryMatchAnswerIds(flow) {
@@ -1113,6 +1112,10 @@ export function transition(flow, event, { order = {}, draft = null, answers = {}
       // A legacy question can become answerable from a complete CV list after
       // the draft was shown. Release that review on its next scheduled tick;
       // the original review link remains valid and no duplicate email is sent.
+      // An order held for one word of a general list (groupGenericDocuments) is
+      // different: its candidate had given the document and been told it was not
+      // enough. They get the review e-mail, once (one key per round), which says
+      // that the application is ready and when it leaves.
       if (
         state === 'candidate_review'
         && current.heldBy.length > 0
@@ -1120,7 +1123,7 @@ export function transition(flow, event, { order = {}, draft = null, answers = {}
         && candidateHoldsBelongToDraft(current.heldBy, draft, flow)
         && candidateHolds(flags).length === 0
       ) {
-        effects = enterCandidateReview(next, flags, nowMs, { resend: false });
+        effects = enterCandidateReview(next, flags, nowMs, { resend: holdsTouchedByGrouping(current.heldBy, draft, flow) });
         break;
       }
       // Some of those holds are answered now (a platform rule, the CV, the decision engine: owner directive
@@ -1136,8 +1139,10 @@ export function transition(flow, event, { order = {}, draft = null, answers = {}
         && candidateHoldsBelongToDraft(current.heldBy, draft, flow)
       ) {
         const open = new Set(candidateHolds(flags));
-        const remaining = current.heldBy.filter((held) => open.has(held));
-        if (remaining.length > 0 && remaining.length < current.heldBy.length && remaining.length === open.size) {
+        // Named as the draft names them now: two entries of one group are one hold.
+        const remaining = currentDocumentHolds(current.heldBy, draft, flow).filter((held) => open.has(held));
+        if (remaining.length > 0 && remaining.length === open.size
+          && (remaining.length !== current.heldBy.length || remaining.some((held, index) => held !== current.heldBy[index]))) {
           next.heldBy = remaining;
           effects = [];
           break;
@@ -1394,6 +1399,14 @@ export function transition(flow, event, { order = {}, draft = null, answers = {}
       // `candidateStaleArchivedAt` by the earlier archive-only rule closes the same way. A review waiting only
       // for its 12 h clock, or a portal step handed over (candidate_handoff), is not such a wait.
       if (!waitsForCandidate(current)) return ignore('not_waiting_for_candidate');
+      // Held before the general entries of a posting's list were read as one document: the next tick drops that
+      // hold or renames it, and the sweep that asks this gives the tick at once instead of at the next reminder.
+      // Only when the tick really changes the holds, so an order is ticked for this once. An ad known closed keeps
+      // its silent wait.
+      if (!current.postingExpiredAt && holdsTouchedByGrouping(current.heldBy, draft, flow)) {
+        const ticked = transition(flow, { type: 'tick' }, { order, draft, answers, documents, postalPacketReady, sendMayHaveLeft, ambiguousSendOpen, nowMs });
+        if (!ticked.ignored && JSON.stringify(ticked.flow.heldBy) !== JSON.stringify(current.heldBy)) return ignore('holds_regrouped');
+      }
       const since = candidateWaitSince(current);
       if (!since || nowMs - since < CANDIDATE_WAIT_EXPIRY_AFTER_MS) return ignore('not_stale');
       // The posting's own closure on record closes it as the employer's withdrawal (the sweep applies that).
@@ -1511,13 +1524,17 @@ export function transition(flow, event, { order = {}, draft = null, answers = {}
       break;
     case 'candidate_reject': {
       if (state !== 'candidate_review') return ignore('not_candidate_review');
-      const feedback = String(event.feedback || '').trim().slice(0, 2000);
+      // Whole: the endpoint refuses a text over its limit and says so (assistedApplicationReview.js), nothing is cut here.
+      const feedback = String(event.feedback || '').trim();
       next.feedback = [...current.feedback, { round: current.round, at: nowMs, text: feedback }];
+      // The owner reads it too (1 January 2027): candidates use this field to say they are stuck (a file that does
+      // not upload), and a new draft alone does not answer them. The words are read from the flow when the e-mail is built.
+      const ownerNotice = { type: 'email', kind: 'owner_candidate_feedback', feedbackRound: current.round };
       // The third draft the candidate was shown, whatever its number (roundsShown).
       if (current.shownRounds.length >= MAX_REVIEW_ROUNDS) {
         next.state = 'owner_takeover';
         next.heldBy = ['max_rounds'];
-        effects = [{ type: 'email', kind: 'owner_takeover', reason: 'max_rounds' }];
+        effects = [{ type: 'email', kind: 'owner_takeover', reason: 'max_rounds' }, ownerNotice];
         break;
       }
       next.state = 'regenerating';
@@ -1525,7 +1542,7 @@ export function transition(flow, event, { order = {}, draft = null, answers = {}
       next.deadlineAt = null;
       next.reminderAt = null;
       next.heldBy = [];
-      effects = [{ type: 'dispatch', mode: 'draft', reason: 'candidate_feedback' }];
+      effects = [{ type: 'dispatch', mode: 'draft', reason: 'candidate_feedback' }, ownerNotice];
       break;
     }
     case 'submit_succeeded':
@@ -1629,7 +1646,7 @@ export function transition(flow, event, { order = {}, draft = null, answers = {}
       // candidate-action e-mail would open a page with nothing to answer.
       // Unpredicted fields wait for bounded operator escalation; a candidate
       // is never asked to approve a field the review page cannot show.
-      if (!candidateRequestMatchesDraft(flags, unresolvedQuestions, eventDocuments)) {
+      if (!candidateRequestMatchesDraft(flags, unresolvedQuestions, eventDocuments, draft, flow)) {
         const visibleQuestions = new Set((flags.candidate || []).map(String));
         const unpredictedFields = unresolvedQuestions
           .filter((id) => !visibleQuestions.has(id))

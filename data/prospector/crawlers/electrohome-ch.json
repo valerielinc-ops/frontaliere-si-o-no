@@ -1,0 +1,27 @@
+{
+  "companyKey": "electrohome-ch",
+  "companyName": "electroHome.ch SA",
+  "companyHost": "electrohome.ch",
+  "verifiedEmployerDomain": "electrohome.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.electrohome.ch/jobs"
+  ],
+  "detailTemplate": "/jobs/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 5,
+  "sampleTitles": [
+    "Technicien SAV à Crissier 1 poste disponible Afin de renforcer notre équipe, nous recherchons pour notre succursale de Crissier un Technicien SAV en électroména",
+    "Technicien SAV à Martigny 1 poste disponible Afin de renforcer notre équipe, nous recherchons pour notre succursale de Domdidier un Technicien SAV en électromén",
+    "Technicien SAV à Carouge 1 poste disponible Afin de renforcer notre équipe, nous recherchons pour notre succursale de Carouge un Technicien SAV en électroménage",
+    "Assistant(e) administratif(ve) 1 poste disponible Afin de renforcer notre équipe, nous recherchons un(e) Assistant e administratif(ve) 80-100% H/F . Votre rôle",
+    "Technicien SAV à Domdidier 1 poste disponible Afin de renforcer notre équipe, nous recherchons pour notre succursale de Domdidier un Technicien SAV en électromé"
+  ],
+  "canton": "VD",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-31T13:59:36.012Z",
+  "candidateKey": "electrohome-ch@crissier"
+}

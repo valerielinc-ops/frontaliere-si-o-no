@@ -7,6 +7,7 @@ import YAML from 'yaml';
 import {
   compareMapTrees,
   parseRcloneChangedKeys,
+  requiredHistoricalShards,
 } from '../scripts/ci/job-canon-affected-files.mjs';
 import { verifyMapFreshness } from '../scripts/ci/job-canon-publish-handshake.mjs';
 import { verifyMarker } from '../scripts/ci/cdn-build-marker-handshake.mjs';
@@ -54,6 +55,37 @@ function fixtureTree() {
   mkdirSync(join(previous, 'v2'), { recursive: true });
   return { root, current, previous };
 }
+
+describe('historical route release activation', () => {
+  it('proves declared historical shards on retries, preserving old manifest compatibility', () => {
+    const { root, current } = fixtureTree();
+    const release = join(current, 'releases', BUILD_ID);
+    mkdirSync(release, { recursive: true });
+    const manifest = join(release, 'manifest.json');
+    try {
+      writeFileSync(manifest, JSON.stringify({ schemaVersion: 3 }));
+      expect(requiredHistoricalShards(current, BUILD_ID)).toEqual([]);
+      writeFileSync(manifest, JSON.stringify({ schemaVersion: 3, exactRoutes: { buildId: BUILD_ID, files: ['0af.json'] } }));
+      expect(requiredHistoricalShards(current, BUILD_ID)).toEqual([`job-canon/releases/${BUILD_ID}/v2/0af.json`]);
+      writeFileSync(manifest, JSON.stringify({ schemaVersion: 3, exactRoutes: { buildId: '1234', files: ['0af.json'] } }));
+      expect(() => requiredHistoricalShards(current, BUILD_ID)).toThrow(/invalid job-canon historical route inventory/i);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('defers the historical manifest until after shard proof and before the CDN marker', () => {
+    const r2 = PREP_SH.slice(PREP_SH.indexOf('local job_canon_target_prefix=job-canon'), PREP_SH.indexOf('# Generation marker last (atomicity #2569)'));
+    expect(r2).toContain('manifest_copy_option=defer-release-manifest');
+    expect(r2.indexOf('--affected-file="$job_canon_affected_file"')).toBeGreaterThan(0);
+    expect(r2.indexOf('copyto "$exact_routes_manifest"')).toBeGreaterThan(r2.indexOf('--affected-file="$job_canon_affected_file"'));
+    expect(r2.indexOf('--manifest-build-id="$DEPLOY_BUILD_ID"')).toBeGreaterThan(r2.indexOf('copyto "$exact_routes_manifest"'));
+    const pages = PREP_SH.slice(PREP_SH.indexOf('local deferred_exact_manifest=""'));
+    expect(pages.indexOf('mv "$exact_manifest" "$deferred_exact_manifest"')).toBeLessThan(pages.indexOf('--affected-file="$job_canon_affected_file"'));
+    expect(pages.indexOf('mv "$deferred_exact_manifest" "$exact_manifest"')).toBeGreaterThan(pages.indexOf('--affected-file="$job_canon_affected_file"'));
+    expect(pages.indexOf('git add "$exact_manifest"')).toBeLessThan(pages.indexOf('git add cdn-build-id.txt'));
+  });
+});
 
 describe('job-canon publication handshake', () => {
   it('exports the verified early source and build identity from cdn-ready', () => {

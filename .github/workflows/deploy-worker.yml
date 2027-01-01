@@ -25,6 +25,7 @@ on:
     branches: [main]
     paths:
       - 'infra/cloudflare-worker/**'
+      - 'data/job-historical-routes.json'
       - 'build-plugins/shared/weeklyEmployersRoutes.mjs'
       - 'scripts/lib/expired-job-edge-dataset.mjs'
       - 'scripts/lib/new-jobs-sitemap.mjs'

@@ -1,8 +1,147 @@
 {
   "crawlerKey": "suva",
-  "assembledAt": "2026-12-30T11:06:59.276Z",
-  "runId": "179862127129977021",
+  "assembledAt": "2027-01-01T10:48:23.420Z",
+  "runId": "179879407229979901",
   "jobs": [
+    {
+      "id": "suva-2e098e3125e1",
+      "slug": "analyst-all-genders-80-100-suva-luzern-luzern-6004-schweiz",
+      "slugByLocale": {
+        "de": "analyst-all-genders-80-100-suva-luzern-luzern-6004-schweiz",
+        "it": "analyst-all-genders-80-100-suva-luzern-luzern-6004-schweiz",
+        "en": "analyst-all-genders-80-100-suva-luzern-luzern-6004-schweiz",
+        "fr": "analyst-all-genders-80-100-suva-luzern-luzern-6004-schweiz"
+      },
+      "company": "Suva",
+      "companyKey": "suva",
+      "companyDomain": "suva.ch",
+      "title": "Analyst (all genders) 80 - 100 %",
+      "titleByLocale": {
+        "de": "Analyst (all genders) 80 - 100 %",
+        "it": "Analista (all genders) 80 - 100 %",
+        "en": "Analyst (all genders) 80 - 100 %",
+        "fr": "Analyste (all genders) 80 - 100 %"
+      },
+      "description": "Du rechnest nicht nur, du wirkst: Als Analyst:in in unserem Quant-Team machst du Zahlen für Entscheidungen nutzbar, prüfst unsere Modelle auf ihre Verlässlichkeit und sorgst dafür, dass die interdisziplinäre Zusammenarbeit zwischen den Teams jeden Tag reibungsloser wird. Was du bewirkst\n• Du identifizierst Automatisierungspotenzial für wiederkehrende Auswertungen und Abläufe, damit das Team seine Zeit in die eigentliche Analyse statt in Handarbeit investiert. Die Lösungen implementierst du eigenständig\n• Du begleitest Trades über den gesamten Lifecycle, verbesserst die STP Quote und löst exceptions\n• Du prüfst Bewertungs- und Risikomodelle kritisch, dokumentierst Annahmen und Grenzen sauber und machst sie für das Front Office und das Management entscheidungsreif\n• Du arbeitest eng mit dem Front- und Backoffice zusammen: Du verstehst, welche Fragen die Teams beschäftigen und übersetzt sie in konkrete Prozessverbesserungen Was du mitbringst\n• Du verfügst über einen Masterabschluss oder einen vergleichbaren Abschluss in quantitativer Finanzwirtschaft, Ökonomie, Mathematik, Statistik, Physik oder einer verwandten Fachrichtung.\n• Erste Berufserfahrungen in der Vermögensverwaltung, im Bankenumfeld oder in einem analytischen Tätigkeitsbereich sind von Vorteil.\n• Du gehst sicher mit Python, SQL, Datenbanken und Versionsverwaltung (Git) um und bringst idealerweise Erfahrung in der Automatisierung und Business-Analyse mit.\n• Du hast Freude daran, bestehende Prozesse kritisch zu hinterfragen und komplexe Sachverhalte für ein nicht-technisches Publikum verständlich aufzubereiten.\n• Wechselnde Prioritäten bringen dich nicht aus der Ruhe. Du organisierst deinen Arbeitsalltag selbstständig und behältst dabei stets den Überblick.\n• Du arbeitest lösungsorientiert und strukturiert, kommunizierst klar und übernimmst Verantwortung für deine Projekte. Zudem interessierst du dich für neue Technologien und blickst gerne über den Tellerrand hinaus.",
+      "descriptionByLocale": {
+        "de": "Du rechnest nicht nur, du wirkst: Als Analyst:in in unserem Quant-Team machst du Zahlen für Entscheidungen nutzbar, prüfst unsere Modelle auf ihre Verlässlichkeit und sorgst dafür, dass die interdisziplinäre Zusammenarbeit zwischen den Teams jeden Tag reibungsloser wird. Was du bewirkst\n• Du identifizierst Automatisierungspotenzial für wiederkehrende Auswertungen und Abläufe, damit das Team seine Zeit in die eigentliche Analyse statt in Handarbeit investiert. Die Lösungen implementierst du eigenständig\n• Du begleitest Trades über den gesamten Lifecycle, verbesserst die STP Quote und löst exceptions\n• Du prüfst Bewertungs- und Risikomodelle kritisch, dokumentierst Annahmen und Grenzen sauber und machst sie für das Front Office und das Management entscheidungsreif\n• Du arbeitest eng mit dem Front- und Backoffice zusammen: Du verstehst, welche Fragen die Teams beschäftigen und übersetzt sie in konkrete Prozessverbesserungen Was du mitbringst\n• Du verfügst über einen Masterabschluss oder einen vergleichbaren Abschluss in quantitativer Finanzwirtschaft, Ökonomie, Mathematik, Statistik, Physik oder einer verwandten Fachrichtung.\n• Erste Berufserfahrungen in der Vermögensverwaltung, im Bankenumfeld oder in einem analytischen Tätigkeitsbereich sind von Vorteil.\n• Du gehst sicher mit Python, SQL, Datenbanken und Versionsverwaltung (Git) um und bringst idealerweise Erfahrung in der Automatisierung und Business-Analyse mit.\n• Du hast Freude daran, bestehende Prozesse kritisch zu hinterfragen und komplexe Sachverhalte für ein nicht-technisches Publikum verständlich aufzubereiten.\n• Wechselnde Prioritäten bringen dich nicht aus der Ruhe. Du organisierst deinen Arbeitsalltag selbstständig und behältst dabei stets den Überblick.\n• Du arbeitest lösungsorientiert und strukturiert, kommunizierst klar und übernimmst Verantwortung für deine Projekte. Zudem interessierst du dich für neue Technologien und blickst gerne über den Tellerrand hinaus.",
+        "it": "Du rechnest nicht nur, du wirkst: Als Analyst:in in unserem Quant-Team machst du Zahlen für Entscheidungen nutzbar, prüfst unsere Modelle auf ihre Verlässlichkeit und sorgst dafür, dass die interdisziplinäre Zusammenarbeit zwischen den Teams jeden Tag reibungsloser wird. Was du bewirkst\n• Du identifizierst Automatisierungspotenzial für wiederkehrende Auswertungen und Abläufe, damit das Team seine Zeit in die eigentliche Analyse statt in Handarbeit investiert. Die Lösungen implementierst du eigenständig\n• Du begleitest Trades über den gesamten Lifecycle, verbesserst die STP Quote und löst exceptions\n• Du prüfst Bewertungs- und Risikomodelle kritisch, dokumentierst Annahmen und Grenzen sauber und machst sie für das Front Office und das Management entscheidungsreif\n• Du arbeitest eng mit dem Front- und Backoffice zusammen: Du verstehst, welche Fragen die Teams beschäftigen und übersetzt sie in konkrete Prozessverbesserungen Was du mitbringst\n• Du verfügst über einen Masterabschluss oder einen vergleichbaren Abschluss in quantitativer Finanzwirtschaft, Ökonomie, Mathematik, Statistik, Physik oder einer verwandten Fachrichtung.\n• Erste Berufserfahrungen in der Vermögensverwaltung, im Bankenumfeld oder in einem analytischen Tätigkeitsbereich sind von Vorteil.\n• Du gehst sicher mit Python, SQL, Datenbanken und Versionsverwaltung (Git) um und bringst idealerweise Erfahrung in der Automatisierung und Business-Analyse mit.\n• Du hast Freude daran, bestehende Prozesse kritisch zu hinterfragen und komplexe Sachverhalte für ein nicht-technisches Publikum verständlich aufzubereiten.\n• Wechselnde Prioritäten bringen dich nicht aus der Ruhe. Du organisierst deinen Arbeitsalltag selbstständig und behältst dabei stets den Überblick.\n• Du arbeitest lösungsorientiert und strukturiert, kommunizierst klar und übernimmst Verantwortung für deine Projekte. Zudem interessierst du dich für neue Technologien und blickst gerne über den Tellerrand hinaus.",
+        "en": "Du rechnest nicht nur, du wirkst: Als Analyst:in in unserem Quant-Team machst du Zahlen für Entscheidungen nutzbar, prüfst unsere Modelle auf ihre Verlässlichkeit und sorgst dafür, dass die interdisziplinäre Zusammenarbeit zwischen den Teams jeden Tag reibungsloser wird. Was du bewirkst\n• Du identifizierst Automatisierungspotenzial für wiederkehrende Auswertungen und Abläufe, damit das Team seine Zeit in die eigentliche Analyse statt in Handarbeit investiert. Die Lösungen implementierst du eigenständig\n• Du begleitest Trades über den gesamten Lifecycle, verbesserst die STP Quote und löst exceptions\n• Du prüfst Bewertungs- und Risikomodelle kritisch, dokumentierst Annahmen und Grenzen sauber und machst sie für das Front Office und das Management entscheidungsreif\n• Du arbeitest eng mit dem Front- und Backoffice zusammen: Du verstehst, welche Fragen die Teams beschäftigen und übersetzt sie in konkrete Prozessverbesserungen Was du mitbringst\n• Du verfügst über einen Masterabschluss oder einen vergleichbaren Abschluss in quantitativer Finanzwirtschaft, Ökonomie, Mathematik, Statistik, Physik oder einer verwandten Fachrichtung.\n• Erste Berufserfahrungen in der Vermögensverwaltung, im Bankenumfeld oder in einem analytischen Tätigkeitsbereich sind von Vorteil.\n• Du gehst sicher mit Python, SQL, Datenbanken und Versionsverwaltung (Git) um und bringst idealerweise Erfahrung in der Automatisierung und Business-Analyse mit.\n• Du hast Freude daran, bestehende Prozesse kritisch zu hinterfragen und komplexe Sachverhalte für ein nicht-technisches Publikum verständlich aufzubereiten.\n• Wechselnde Prioritäten bringen dich nicht aus der Ruhe. Du organisierst deinen Arbeitsalltag selbstständig und behältst dabei stets den Überblick.\n• Du arbeitest lösungsorientiert und strukturiert, kommunizierst klar und übernimmst Verantwortung für deine Projekte. Zudem interessierst du dich für neue Technologien und blickst gerne über den Tellerrand hinaus.",
+        "fr": "Du rechnest nicht nur, du wirkst: Als Analyst:in in unserem Quant-Team machst du Zahlen für Entscheidungen nutzbar, prüfst unsere Modelle auf ihre Verlässlichkeit und sorgst dafür, dass die interdisziplinäre Zusammenarbeit zwischen den Teams jeden Tag reibungsloser wird. Was du bewirkst\n• Du identifizierst Automatisierungspotenzial für wiederkehrende Auswertungen und Abläufe, damit das Team seine Zeit in die eigentliche Analyse statt in Handarbeit investiert. Die Lösungen implementierst du eigenständig\n• Du begleitest Trades über den gesamten Lifecycle, verbesserst die STP Quote und löst exceptions\n• Du prüfst Bewertungs- und Risikomodelle kritisch, dokumentierst Annahmen und Grenzen sauber und machst sie für das Front Office und das Management entscheidungsreif\n• Du arbeitest eng mit dem Front- und Backoffice zusammen: Du verstehst, welche Fragen die Teams beschäftigen und übersetzt sie in konkrete Prozessverbesserungen Was du mitbringst\n• Du verfügst über einen Masterabschluss oder einen vergleichbaren Abschluss in quantitativer Finanzwirtschaft, Ökonomie, Mathematik, Statistik, Physik oder einer verwandten Fachrichtung.\n• Erste Berufserfahrungen in der Vermögensverwaltung, im Bankenumfeld oder in einem analytischen Tätigkeitsbereich sind von Vorteil.\n• Du gehst sicher mit Python, SQL, Datenbanken und Versionsverwaltung (Git) um und bringst idealerweise Erfahrung in der Automatisierung und Business-Analyse mit.\n• Du hast Freude daran, bestehende Prozesse kritisch zu hinterfragen und komplexe Sachverhalte für ein nicht-technisches Publikum verständlich aufzubereiten.\n• Wechselnde Prioritäten bringen dich nicht aus der Ruhe. Du organisierst deinen Arbeitsalltag selbstständig und behältst dabei stets den Überblick.\n• Du arbeitest lösungsorientiert und strukturiert, kommunizierst klar und übernimmst Verantwortung für deine Projekte. Zudem interessierst du dich für neue Technologien und blickst gerne über den Tellerrand hinaus."
+      },
+      "location": "Luzern, Luzern 6004 Schweiz",
+      "canton": "LU",
+      "url": "https://jobs.suva.ch/job/Luzern-Analyst-%28all-genders%29-80-100-LU-6004/1468943633/",
+      "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
+      "sourceLang": "de",
+      "crawledAt": "2027-01-01T10:48:04.436Z",
+      "addressLocality": "Luzern, Luzern 6004 Schweiz",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "6003",
+      "category": "Assicurazioni",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Assicurazioni",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.suva.ch/job/Luzern-Analyst-%28all-genders%29-80-100-LU-6004/1468943633/",
+      "pensum": "80-100%",
+      "sfJobId": "1468943633",
+      "needsRetranslation": true,
+      "salaryMin": 80000,
+      "salaryMax": 144500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 80000,
+          "maxValue": 144500,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "LU",
+      "streetAddress": "Luzern, Luzern 6004 Schweiz",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-04-01T10:48:04.436Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2027-01-01T10:48:04.436Z"
+    },
+    {
+      "id": "suva-f42c7c17317c",
+      "slug": "hr-application-manager-sap-successfactors-80-100-suva-luzern-luzern-6004-schweiz",
+      "slugByLocale": {
+        "it": "hr-application-manager-sap-successfactors-80-100-suva-luzern-luzern-6004-schweiz",
+        "en": "hr-application-manager-sap-successfactors-80-100-suva-luzern-luzern-6004-schweiz",
+        "de": "hr-application-manager-sap-successfactors-80-100-suva-luzern-luzern-6004-schweiz",
+        "fr": "hr-application-manager-sap-successfactors-80-100-suva-luzern-luzern-6004-schweiz"
+      },
+      "company": "Suva",
+      "companyKey": "suva",
+      "companyDomain": "suva.ch",
+      "title": "HR Application Manager SAP SuccessFactors 80 - 100 %",
+      "titleByLocale": {
+        "it": "Risorse Umane Application Manager SAP SuccessFactors 80 - 100 %",
+        "en": "HR Application Manager SAP SuccessF Factors 80 - 100 %",
+        "de": "HR Application Manager SAP SuccessFactors 80 - 100 %",
+        "fr": "Ressources Humaines Application Manager SAP SuccessFactors 80 - 100 %"
+      },
+      "description": "Du möchtest deine Informatikkenntnisse in spannende Projekte einbringen und die SuccessFactors-Landschaft aktiv weiterentwickeln? Dann bist du bei uns richtig. Was du bewirkst\n• Du verantwortest auf technischer Seite die Einführung der SAP SuccessFactors-Lösungen für die Suva Kliniken.\n• Du koordinierst Releases, Changes, Incidents und Schnittstellen und stellst einen reibungslosen Betrieb sicher.\n• Du arbeitest eng mit HR, IT, den Kliniken sowie externen Partnern zusammen und bringst die unterschiedlichen Anforderungen zusammen.\n• Du sorgst dafür, dass die Anforderungen der Kliniken innerhalb der SuccessFactors-Landschaft zuverlässig umgesetzt und betrieben werden Was du mitbringst\n• Du hast eine abgeschlossene Ausbildung oder Weiterbildung im Bereich Informatik, Wirtschaftsinformatik, HR-IT oder eine vergleichbare Qualifikation.\n• Du bringst Erfahrung im Application Management mit SAP SuccessFactors sowie in der Einführung und im Betrieb komplexer HR-Lösungen mit.\n• Du verfügst über fundierte Kenntnisse in Employee Central und idealerweise auch in den Talent-Modulen und Employee Central Payroll. Erfahrung in der Konfiguration und selbstständigen Umsetzen von Anforderungen in Employee Central ist ein Plus.\n• Du verstehst HR-Prozessen und deren technologischer Umsetzung und bist mit agilen Arbeitsweisen vertraut.\n• Deutsch beherrschst du auf muttersprachlichem Niveau und bringst von Vorteil Französisch- oder Italienischkenntnisse mit.",
+      "descriptionByLocale": {
+        "it": "Vuoi contribuire alle tue competenze informatiche per progetti entusiasmanti e sviluppare attivamente il paesaggio di SuccessFactors? Allora hai ragione con noi. Cosa fai\n• Sul lato tecnico, sei responsabile dell'introduzione delle soluzioni SAP SuccessFactors per le cliniche Suva.\n• Si coordina le versioni, le modifiche, gli incidenti e le interfacce e assicura un funzionamento regolare.\n• Lavorate a stretto contatto con HR, IT, cliniche e partner esterni e riunite i diversi requisiti.\n• Assicurarsi che i requisiti delle cliniche all'interno del paesaggio di SuccessFactors siano implementati e gestiti in modo affidabile.\n• Hai completato la formazione o l'ulteriore formazione in informatica, informatica aziendale, HR-IT o una qualifica paragonabile.\n• Porti esperienza nella gestione delle applicazioni con SAP SuccessFactors e nell'introduzione e nel funzionamento di soluzioni HR complesse.\n• Hai una conoscenza approfondita in Employee Central e idealmente anche nei Talent Modules e Employee Central Payroll. Esperienza nella configurazione e implementazione indipendente dei requisiti in Employee Central è un plus.\n• Capisci i processi HR e la loro implementazione tecnologica e conosci i metodi di lavoro agili.\n• Si padroneggia il tedesco a livello di lingua nativa e con vantaggio portare competenze francesi o italiane.",
+        "en": "Description\n\nWould you like to bring your IT expertise to exciting projects and actively further develop the SuccessFactors landscape? Then you’ve come to the right place.\n\nWhat you’ll do\n\n- You are responsible on the technical side for implementing the SAP SuccessFactors solutions for Suva Kliniken.\n- You coordinate releases, changes, incidents, and interfaces, and ensure smooth operations.\n- You work closely with HR, IT, the clinics, and external partners, bringing together their different requirements.\n- You ensure that the clinics' requirements are reliably implemented and operated within the SuccessFactors landscape\n\nWhat you bring\n\n- You have completed training or further education in computer science, business informatics, HR IT, or a comparable qualification.\n- You have experience in application management with SAP SuccessFactors, as well as in implementing and operating complex HR solutions.\n- You have in-depth knowledge of Employee Central and ideally also of the Talent modules and Employee Central Payroll. Experience configuring and independently implementing requirements in Employee Central is a plus.\n- You understand HR processes and their technological implementation and are familiar with agile ways of working.\n- You have native-level proficiency in German and ideally also have knowledge of French or Italian.",
+        "de": "Du möchtest deine Informatikkenntnisse in spannende Projekte einbringen und die SuccessFactors-Landschaft aktiv weiterentwickeln? Dann bist du bei uns richtig. Was du bewirkst\n• Du verantwortest auf technischer Seite die Einführung der SAP SuccessFactors-Lösungen für die Suva Kliniken.\n• Du koordinierst Releases, Changes, Incidents und Schnittstellen und stellst einen reibungslosen Betrieb sicher.\n• Du arbeitest eng mit HR, IT, den Kliniken sowie externen Partnern zusammen und bringst die unterschiedlichen Anforderungen zusammen.\n• Du sorgst dafür, dass die Anforderungen der Kliniken innerhalb der SuccessFactors-Landschaft zuverlässig umgesetzt und betrieben werden Was du mitbringst\n• Du hast eine abgeschlossene Ausbildung oder Weiterbildung im Bereich Informatik, Wirtschaftsinformatik, HR-IT oder eine vergleichbare Qualifikation.\n• Du bringst Erfahrung im Application Management mit SAP SuccessFactors sowie in der Einführung und im Betrieb komplexer HR-Lösungen mit.\n• Du verfügst über fundierte Kenntnisse in Employee Central und idealerweise auch in den Talent-Modulen und Employee Central Payroll. Erfahrung in der Konfiguration und selbstständigen Umsetzen von Anforderungen in Employee Central ist ein Plus.\n• Du verstehst HR-Prozessen und deren technologischer Umsetzung und bist mit agilen Arbeitsweisen vertraut.\n• Deutsch beherrschst du auf muttersprachlichem Niveau und bringst von Vorteil Französisch- oder Italienischkenntnisse mit.",
+        "fr": "Voulez-vous apporter vos compétences en informatique à des projets passionnants et développer activement le paysage SuccessFactors? Alors vous avez raison avec nous. Ce que vous faites\n• Du côté technique, vous êtes responsable de l'introduction de solutions SAP SuccessFactors pour les cliniques Suva.\n• Vous coordonnez les rejets, les changements, les incidents et les interfaces et vous assurez un bon fonctionnement.\n• Vous travaillez en étroite collaboration avec les RH, les TI, les cliniques et les partenaires externes et rassemblez les différentes exigences.\n• Vous veillez à ce que les exigences des cliniques du paysage SuccessFactors soient mises en œuvre et exploitées de manière fiable.\n• Vous avez suivi une formation ou une formation continue en informatique, en informatique des affaires, en RH-IT ou une qualification comparable.\n• Vous apportez de l'expérience dans la gestion des applications avec SAP SuccessFactors ainsi que dans l'introduction et le fonctionnement de solutions RH complexes.\n• Vous avez une connaissance approfondie du service central des employés et, idéalement, des modules Talents et de la paie centrale des employés. L'expérience dans la configuration et la mise en œuvre indépendante des exigences dans Employee Central est un plus.\n• Vous comprenez les processus RH et leur mise en œuvre technologique et vous connaissez les méthodes de travail agiles.\n• Vous maîtrisez l'allemand au niveau de la langue maternelle et apportez avantageusement des compétences en français ou en italien."
+      },
+      "location": "Luzern, Luzern 6004 Schweiz",
+      "canton": "LU",
+      "url": "https://jobs.suva.ch/job/Luzern-HR-Application-Manager-SAP-SuccessFactors-80-100-LU-6004/1466415033/",
+      "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
+      "sourceLang": "de",
+      "crawledAt": "2027-01-01T10:48:03.604Z",
+      "addressLocality": "Luzern, Luzern 6004 Schweiz",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "6003",
+      "category": "Risorse Umane",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Assicurazioni",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.suva.ch/job/Luzern-HR-Application-Manager-SAP-SuccessFactors-80-100-LU-6004/1466415033/",
+      "pensum": "80-100%",
+      "sfJobId": "1466415033",
+      "firstSeenAt": "2026-12-18T02:06:53.985Z",
+      "salaryMin": 72000,
+      "salaryMax": 107500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 72000,
+          "maxValue": 107500,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "LU",
+      "streetAddress": "Luzern, Luzern 6004 Schweiz",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-18T10:48:03.604Z",
+      "validThroughSource": "last-observed-window"
+    },
     {
       "id": "suva-8cfeb210d5bd",
       "slug": "ingegnere-civile-in-baumeister-in-80-100-suva-luzern",
@@ -34,7 +173,7 @@
       "url": "https://jobs.suva.ch/job/Luzern-Bauingenieurin-Baumeisterin-80%C2%A0-%C2%A0100%C2%A0-LU-6004/1383023233/",
       "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:06:46.954Z",
+      "crawledAt": "2027-01-01T10:48:02.712Z",
       "addressLocality": "Luzern, Luzern 6004 Schweiz",
       "addressCountry": "CH",
       "country": "CH",
@@ -88,7 +227,263 @@
       "addressRegion": "LU",
       "streetAddress": "Luzern, Luzern 6004 Schweiz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T11:06:46.954Z",
+      "validThrough": "2027-01-31T10:48:02.712Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "suva-0125a406ec81",
+      "slug": "medico-a-assicurativo-a-80-100-suva-winterthur-zurich-8400-schweiz-zurich-zurich-8002-schweiz",
+      "slugByLocale": {
+        "it": "medico-a-assicurativo-a-80-100-suva-winterthur-zurich-8400-schweiz-zurich-zurich-8002-schweiz",
+        "en": "insurance-physician-80-100-suva-winterthur-zurich-8400-schweiz-zurich-zurich-8002-schweiz",
+        "de": "versicherungsmediziner-in-80-100-suva-winterthur-zurich-8400-schweiz-zurich-zurich-8002",
+        "fr": "medecin-conseil-en-assurance-80-100-suva-winterthur-zurich-8400-schweiz-zurich-zurich-8002-schweiz"
+      },
+      "company": "Suva",
+      "companyKey": "suva",
+      "companyDomain": "suva.ch",
+      "title": "Versicherungsmediziner:in 80 - 100 %",
+      "titleByLocale": {
+        "it": "Medico/a assicurativo/a 80 - 100 %",
+        "en": "Insurance physician 80 - 100 %",
+        "de": "Versicherungsmediziner:in 80 - 100 %",
+        "fr": "Médecin-conseil en assurance 80 - 100 %"
+      },
+      "description": "Du bewegst dich gerne an der Schnittstelle von Medizin, Recht und Versicherung und willst deine medizinische Expertise mit komplexen versicherungsmedizinischen Fragen verbinden? Dann bist du bei uns richtig. Was du bewirkst\n• Du erstellst fundierte versicherungsmedizinische Beurteilungen anhand von Akten oder medizinischen Untersuchungen.\n• Du beurteilst medizinische Sachverhalte und beantwortest Fragen zu Kausalität, Arbeitsfähigkeit, Zumutbarkeit und Integritätsschäden.\n• Du berätst die Mitarbeitenden der Fallführung bei versicherungsmedizinischen Fragestellungen und unterstützt sie bei komplexen Fällen.\n• Du arbeitest eng mit Versicherungsmediziner:innen verschiedener Fachrichtungen zusammen und bringst dein Fachwissen standortübergreifend ein.\n• Du bringst dich in der Weiterentwicklung versicherungsmedizinischer Prozesse, Methoden und Beurteilungspraxen ein und trägst damit zur Qualität und Konsistenz unserer Beurteilungen bei. Was du mitbringst\n• Du verfügst über einen Facharzttitel, vorzugsweise in Orthopädie oder Unfallchirurgie, und bringst mindestens 5 Jahre klinische Berufserfahrung mit.\n• Du interessierst dich für versicherungsmedizinische Fragestellungen und bist bereit, dein medizinisches Fachwissen in diesem Fachgebiet weiterzuentwickeln.\n• Du schätzt den fachlichen Austausch und bringst deine Expertise aktiv in interdisziplinäre Diskussionen ein.\n• Du überzeugst durch deine zuverlässige, selbstständige und sorgfältige Arbeitsweise.\n• Du verfügst über Deutschkenntnisse auf muttersprachlichem Niveau. Französisch- oder Italienischkenntnisse sind von Vorteil.",
+      "descriptionByLocale": {
+        "it": "Ti piace passare all'interfaccia di medicina, legge e assicurazione e vuoi combinare la tua esperienza medica con complesse domande di assicurazione? Allora hai ragione con noi. Cosa fai\n• Si preparano le valutazioni mediche di assicurazione ben fondate sulla base di file o esami medici.\n• Valutate le questioni mediche e rispondete a domande sulla causalità, sulla capacità di lavoro, sulla ragionevolezza e sul danno all'integrità.\n• Si consiglia il personale della gestione dei casi su questioni mediche di assicurazione e li supporta in casi complessi.\n• Si lavora a stretto contatto con i medici di assicurazione: in diverse discipline e portare la vostra esperienza in luoghi.\n• Sei coinvolto nell'ulteriore sviluppo di processi di sottoscrizione, metodi e pratiche di valutazione e quindi contribuire alla qualità e alla coerenza delle nostre valutazioni. Cosa porti\n• Hai un titolo specialistico, preferibilmente in ortopedia o chirurgia trauma, e hanno almeno 5 anni di esperienza clinica.\n• Siete interessati a problemi di assicurazione e sono pronti a sviluppare ulteriormente la vostra esperienza medica in questo campo.\n• Apprezzi lo scambio professionale e contribuisci attivamente alla tua esperienza nelle discussioni interdisciplinari.\n• Convinci il tuo metodo di lavoro affidabile, indipendente e attento.\n• Avete conoscenza del tedesco a livello nativo. La conoscenza di francese o italiano è un vantaggio.",
+        "en": "You like to move at the interface of medicine, law and insurance and want to combine your medical expertise with complex insurance questions? Then you are right with us. What you do\n• You prepare well-founded insurance medical assessments based on files or medical examinations.\n• You assess medical issues and answer questions about causality, working ability, reasonableness and damage to integrity.\n• You advise the staff of the case management on insurance medical issues and support them in complex cases.\n• You work closely with insurance physicians: in different disciplines and bring your expertise across locations.\n• You are involved in the further development of underwriting processes, methods and assessment practices and thus contribute to the quality and consistency of our assessments. What you bring\n• You have a specialist title, preferably in orthopaedics or trauma surgery, and have at least 5 years of clinical experience.\n• You are interested in insurance issues and are ready to further develop your medical expertise in this field.\n• You appreciate the professional exchange and actively contribute your expertise to interdisciplinary discussions.\n• You convince through your reliable, independent and careful working method.\n• You have knowledge of German at native level. Knowledge of French or Italian is an advantage.",
+        "de": "Du bewegst dich gerne an der Schnittstelle von Medizin, Recht und Versicherung und willst deine medizinische Expertise mit komplexen versicherungsmedizinischen Fragen verbinden? Dann bist du bei uns richtig. Was du bewirkst\n• Du erstellst fundierte versicherungsmedizinische Beurteilungen anhand von Akten oder medizinischen Untersuchungen.\n• Du beurteilst medizinische Sachverhalte und beantwortest Fragen zu Kausalität, Arbeitsfähigkeit, Zumutbarkeit und Integritätsschäden.\n• Du berätst die Mitarbeitenden der Fallführung bei versicherungsmedizinischen Fragestellungen und unterstützt sie bei komplexen Fällen.\n• Du arbeitest eng mit Versicherungsmediziner:innen verschiedener Fachrichtungen zusammen und bringst dein Fachwissen standortübergreifend ein.\n• Du bringst dich in der Weiterentwicklung versicherungsmedizinischer Prozesse, Methoden und Beurteilungspraxen ein und trägst damit zur Qualität und Konsistenz unserer Beurteilungen bei. Was du mitbringst\n• Du verfügst über einen Facharzttitel, vorzugsweise in Orthopädie oder Unfallchirurgie, und bringst mindestens 5 Jahre klinische Berufserfahrung mit.\n• Du interessierst dich für versicherungsmedizinische Fragestellungen und bist bereit, dein medizinisches Fachwissen in diesem Fachgebiet weiterzuentwickeln.\n• Du schätzt den fachlichen Austausch und bringst deine Expertise aktiv in interdisziplinäre Diskussionen ein.\n• Du überzeugst durch deine zuverlässige, selbstständige und sorgfältige Arbeitsweise.\n• Du verfügst über Deutschkenntnisse auf muttersprachlichem Niveau. Französisch- oder Italienischkenntnisse sind von Vorteil.",
+        "fr": "Vous aimez vous déplacer à l'interface de la médecine, du droit et de l'assurance et voulez combiner votre expertise médicale avec des questions d'assurance complexes? Alors tu as raison avec nous. Ce que tu fais\n• Vous préparez des évaluations médicales fondées sur des dossiers ou des examens médicaux.\n• Vous évaluez les problèmes médicaux et répondez aux questions sur la causalité, la capacité de travail, le caractère raisonnable et les dommages à l'intégrité.\n• Vous conseillez le personnel de la gestion de cas sur les questions médicales d'assurance et les aidez dans les cas complexes.\n• Vous travaillez en étroite collaboration avec des médecins d'assurance : dans différentes disciplines et apportez votre expertise à travers les lieux.\n• Vous participez au développement des processus de souscription, des méthodes et des pratiques d'évaluation et contribuez ainsi à la qualité et à la cohérence de nos évaluations. Ce que vous apportez\n• Vous avez un titre de spécialiste, de préférence en orthopédie ou en chirurgie de traumatisme, et avez au moins 5 ans d'expérience clinique.\n• Vous êtes intéressé par les questions d'assurance et êtes prêt à développer votre expertise médicale dans ce domaine.\n• Vous appréciez l'échange professionnel et contribuez activement à des discussions interdisciplinaires.\n• Vous convainquez par votre méthode de travail fiable, indépendante et prudente.\n• Vous connaissez l'allemand au niveau natif. La connaissance du français ou de l'italien est un avantage."
+      },
+      "location": "Winterthur, Zürich 8400 Schweiz Zürich, Zürich 8002 Schweiz",
+      "canton": "ZH",
+      "url": "https://jobs.suva.ch/job/Z%C3%BCrich-Versicherungsmedizinerin-80-100-ZH-8002/1451170833/",
+      "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
+      "sourceLang": "de",
+      "crawledAt": "2027-01-01T10:48:01.946Z",
+      "addressLocality": "Winterthur, Zürich 8400 Schweiz Zürich, Zürich 8002 Schweiz",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8400",
+      "category": "Assicurazioni",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Assicurazioni",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.suva.ch/job/Z%C3%BCrich-Versicherungsmedizinerin-80-100-ZH-8002/1451170833/",
+      "pensum": "80-100%",
+      "sfJobId": "1451170833",
+      "previousSlugs": [
+        "versicherungsmediziner-in-80-100-suva-winterthur-zurich-8400-schweiz-zurich-zurich-8002"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "versicherungsmediziner-in-80-100-suva-winterthur-zurich-8400-schweiz-zurich-zurich-8002"
+        ],
+        "en": [
+          "versicherungsmediziner-in-80-100-suva-winterthur-zurich-8400-schweiz-zurich-zurich-8002"
+        ],
+        "fr": [
+          "versicherungsmediziner-in-80-100-suva-winterthur-zurich-8400-schweiz-zurich-zurich-8002"
+        ]
+      },
+      "firstSeenAt": "2026-10-26T21:21:44.100Z",
+      "salaryMin": 85000,
+      "salaryMax": 153000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 85000,
+          "maxValue": 153000,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "ZH",
+      "streetAddress": "Winterthur, Zürich 8400 Schweiz Zürich, Zürich 8002 Schweiz",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-31T10:48:01.946Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "suva-7d9fe7867bb8",
+      "slug": "centro-di-competenza-80-100-suva-friburgo",
+      "slugByLocale": {
+        "it": "centro-di-competenza-80-100-suva-friburgo",
+        "en": "centre-of-competence-manager-80-100-suva-fribourg-fribourg-1700-suisse-la-chaux-de-fonds-neuchatel-2300-suisse",
+        "de": "kompetenzzentrum-manager-80-100-suva-friburgo",
+        "fr": "gestionnaire-centre-de-competence-80-100-suva-friburgo"
+      },
+      "company": "Suva",
+      "companyKey": "suva",
+      "companyDomain": "suva.ch",
+      "title": "Gestionnaire centre de compétence 80 - 100 %",
+      "titleByLocale": {
+        "it": "Centro di competenza 80 - 100%",
+        "en": "Centre of Competence Manager 80 - 100%",
+        "de": "Kompetenzzentrum Manager 80 - 100%",
+        "fr": "Gestionnaire centre de compétence 80 - 100 %"
+      },
+      "description": "Ce que tu accomplis\n• Tu assures un accueil téléphonique de qualité et renseignes les clients sur la gestion des cas d’accident, y compris ponctuellement au guichet.\n• Tu accompagnes les clients dans leurs démarches et réponds à leurs demandes via différents canaux de communication (e-mail, courrier, e-services et portail clients).\n• Tu veilles à la qualité des données et assures le traitement des documents (déclarations d’accident, certificats d’incapacité de travail, etc.).\n• Tu contribues activement à l’amélioration continue de nos processus et de nos services. Ce que tu apportes\n• Tu disposes d’une formation commerciale ou d’agent relation client niveau CFC, ainsi que d’une première expérience professionnelle en assurances.\n• De langue maternelle française, allemande ou italienne, tu parles couramment une deuxième langue nationale.\n• Tu apprécies le contact avec nos clients, fais preuve d’aisance dans les échanges et places la qualité du service au cœur de tes priorités.\n• Tu es à l’aise avec les outils numériques et t’adaptes facilement aux nouvelles technologies. Contrat : Nous proposons dans un premier temps un CDD de 12 mois, avec possibilité d'évolution en CDI en cas d'intérêt mutuel.",
+      "descriptionByLocale": {
+        "it": "Cosa fai\n• L'utente fornisce una reception telefonica di alta qualità e informa i clienti sulla gestione degli incidenti, anche su base ad hoc al bancone.\n• Accompagnate i clienti nei loro sforzi e rispondete alle loro richieste attraverso diversi canali di comunicazione (e-mail, mail, e-services e portale clienti).\n• Monitorare la qualità dei dati e garantire il trattamento dei documenti (relazioni degli incidenti, certificati di incapacità di lavoro, ecc.).\n• Stai attivamente contribuendo al continuo miglioramento dei nostri processi e servizi. Cosa porti\n• Hai formazione commerciale o rapporto cliente agente livello CFC, così come l'esperienza professionale iniziale in assicurazione.\n• In francese, tedesco o italiano, si parla fluentemente una seconda lingua nazionale.\n• Apprezzate il contatto con i nostri clienti, dimostrate facilità negli scambi e posizionate la qualità del servizio nel cuore delle vostre priorità.\n• Sei comodo con strumenti digitali e si adatta facilmente alle nuove tecnologie. Contratto: Proponiamo per la prima volta un CDD di 12 mesi, con la possibilità di evoluzione in CDI in caso di reciproco interesse.",
+        "en": "What You Do\n• You provide a high-quality telephone reception and inform clients about accident management, including on an ad hoc basis at the counter.\n• You accompany customers in their efforts and respond to their requests via different communication channels (e-mail, mail, e-services and customer portal).\n• You monitor the quality of the data and ensure the processing of documents (accident reports, work incapacity certificates, etc.).\n• You are actively contributing to the continuous improvement of our processes and services. What you bring\n• You have commercial training or customer relationship agent level CFC, as well as initial professional experience in insurance.\n• In French, German or Italian, you speak fluently a second national language.\n• You appreciate contact with our customers, show ease in exchanges and place quality of service at the heart of your priorities.\n• You are comfortable with digital tools and easily adapt to new technologies. Contract: We first propose a 12 month CDD, with the possibility of evolution in CDI in case of mutual interest.",
+        "de": "Was du tust\n• Sie bieten einen hochwertigen Telefonempfang und informieren Kunden über das Unfallmanagement, auch ad hoc am Schalter.\n• Sie begleiten Kunden in ihren Bemühungen und beantworten ihre Anfragen über verschiedene Kommunikationskanäle (E-Mail, Mail, E-Services und Kundenportal).\n• Sie überwachen die Qualität der Daten und sorgen für die Bearbeitung von Dokumenten (Unfallmeldungen, Arbeitsunfähigkeitszertifikate, etc.).\n• Sie tragen aktiv zur kontinuierlichen Verbesserung unserer Prozesse und Dienstleistungen bei. Was du mitbringst\n• Sie haben kaufmännische Ausbildung oder Customer Relationship Agent Level CFC, sowie erste Berufserfahrung in der Versicherung.\n• Auf Französisch, Deutsch oder Italienisch sprechen Sie fließend eine zweite Landessprache.\n• Sie schätzen den Kontakt zu unseren Kunden, zeigen Leichtigkeit im Austausch und stellen die Servicequalität in den Mittelpunkt Ihrer Prioritäten.\n• Sie sind mit digitalen Tools vertraut und passen sich leicht an neue Technologien an. Vertrag: Wir schlagen zunächst eine 12-Monats-CDD vor, mit der Möglichkeit der Entwicklung in CDI im Falle von gegenseitigem Interesse.",
+        "fr": "Ce que tu accomplis\n• Tu assures un accueil téléphonique de qualité et renseignes les clients sur la gestion des cas d’accident, y compris ponctuellement au guichet.\n• Tu accompagnes les clients dans leurs démarches et réponds à leurs demandes via différents canaux de communication (e-mail, courrier, e-services et portail clients).\n• Tu veilles à la qualité des données et assures le traitement des documents (déclarations d’accident, certificats d’incapacité de travail, etc.).\n• Tu contribues activement à l’amélioration continue de nos processus et de nos services. Ce que tu apportes\n• Tu disposes d’une formation commerciale ou d’agent relation client niveau CFC, ainsi que d’une première expérience professionnelle en assurances.\n• De langue maternelle française, allemande ou italienne, tu parles couramment une deuxième langue nationale.\n• Tu apprécies le contact avec nos clients, fais preuve d’aisance dans les échanges et places la qualité du service au cœur de tes priorités.\n• Tu es à l’aise avec les outils numériques et t’adaptes facilement aux nouvelles technologies. Contrat : Nous proposons dans un premier temps un CDD de 12 mois, avec possibilité d'évolution en CDI en cas d'intérêt mutuel."
+      },
+      "location": "Friburgo",
+      "canton": "FR",
+      "url": "https://jobs.suva.ch/job/Fribourg-Gestionnaire-centre-de-comp%C3%A9tence-80-100-FR-1700/1467873233/",
+      "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
+      "sourceLang": "fr",
+      "crawledAt": "2027-01-01T10:48:01.134Z",
+      "addressLocality": "Friburgo",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1700",
+      "category": "Amministrazione",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Assicurazioni",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.suva.ch/job/Fribourg-Gestionnaire-centre-de-comp%C3%A9tence-80-100-FR-1700/1467873233/",
+      "pensum": "80-100%",
+      "sfJobId": "1467873233",
+      "previousSlugsByLocale": {
+        "fr": [
+          "gestionnaire-centre-de-competence-80-100-suva-fribourg-fribourg-1700-suisse-la-chaux-de"
+        ],
+        "it": [
+          "gestionnaire-centre-de-competence-80-100-suva-fribourg-fribourg-1700-suisse-la-chaux-de",
+          "gestionnaire-centre-de-competence-80-100-suva-fribourg-1700-suisse-la-chaux-de-fonds-neuchatel-2300-suisse"
+        ],
+        "en": [
+          "gestionnaire-centre-de-competence-80-100-suva-fribourg-fribourg-1700-suisse-la-chaux-de"
+        ],
+        "de": [
+          "gestionnaire-centre-de-competence-80-100-suva-fribourg-fribourg-1700-suisse-la-chaux-de"
+        ]
+      },
+      "previousSlugs": [
+        "gestionnaire-centre-de-competence-80-100-suva-fribourg-fribourg-1700-suisse-la-chaux-de",
+        "gestionnaire-centre-de-competence-80-100-suva-fribourg-1700-suisse-la-chaux-de-fonds-neuchatel-2300-suisse"
+      ],
+      "firstSeenAt": "2026-12-21T10:26:24.269Z",
+      "salaryMin": 70500,
+      "salaryMax": 105500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 70500,
+          "maxValue": 105500,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "FR",
+      "streetAddress": "Friburgo",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-21T10:48:01.134Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "suva-7039c3d6da16",
+      "slug": "specialista-nella-gestione-dei-casi-80-100-suva-bern-bern-3008-schweiz",
+      "slugByLocale": {
+        "it": "specialista-nella-gestione-dei-casi-80-100-suva-bern-bern-3008-schweiz",
+        "en": "spezialist-in-fallfuhrung-80-100-suva-bern-bern-3008-schweiz",
+        "de": "spezialist-in-fallfuhrung-80-100-suva-bern-bern-3008-schweiz",
+        "fr": "spezialist-in-fallfuhrung-80-100-suva-bern-bern-3008-schweiz"
+      },
+      "company": "Suva",
+      "companyKey": "suva",
+      "companyDomain": "suva.ch",
+      "title": "Spezialist:in Fallführung 80 - 100 %",
+      "titleByLocale": {
+        "it": "Specialista nella gestione dei casi 80 - 100 %",
+        "en": "Case Management Specialist 80 - 100 %",
+        "de": "Spezialist:in Fallführung 80 - 100 %",
+        "fr": "Spécialiste en gestion de cas 80 - 100 %"
+      },
+      "description": "Möchtest du Menschen mit gezielter Fallsteuerung bei der Wiedereingliederung unterstützen? Dann bist du bei uns richtig. Was du bewirkst\n• UVG-Fälle bearbeitest du selbständig und proaktiv.\n• Du beurteilst Leistungsansprüche und Leistungserbringungen.\n• Zur Beurteilung und Steuerung der Fälle holst du medizinische, juristische und sonstige Informationen ein.\n• Versicherte und Betriebe betreust und berätst du selbständig und kompetent.\n• ​Du erkennst frühzeitig Schadenfälle mit Wiedereingliederungspotential. Was du mitbringst\n• ​​Du verfügst über eine kaufmännische Grundbildung oder eine gleichwertige Ausbildung.\n• ​Du bist bereits im Besitz des Diploms eidg. Sozialversicherungsfachfrau/-fachmann oder bereit diese Ausbildung zu absolvieren.\n• ​Du bringst Kenntnisse im Sozial- und Unfallversicherungswesen sowie in medizinischen und rechtlichen Fragen mit.\n• ​Deutsch beherrschst du auf muttersprachlichem Niveau und bringst Kenntnisse in einer 2. Landessprache mit.\n• ​Eine hohe Beratungskompetenz und eigenverantwortliches Denken sowie Handeln sind für dich eine Selbstverständlichkeit.​",
+      "descriptionByLocale": {
+        "it": "Vuoi sostenere le persone con controllo mirato dei casi in reintegrazione? Allora hai ragione con noi. Cosa fai\n• Elabori casi UVG in modo indipendente e proattivo.\n• Valutate le prestazioni e i servizi.\n• Per valutare e controllare i casi, si otterrà informazioni mediche, legali e altre.\n• Assicurazioni e società che supervisioni e consigli in modo indipendente e competente.\n• Riconosce i casi di danno precoce con il potenziale di reintegrazione. Cosa porti\n• Hai un'istruzione di base commerciale o un'istruzione equivalente.\n• Lei è già in possesso del diploma eidg. Specialista di sicurezza sociale o pronto a completare questa formazione.\n• Si porterà la conoscenza dell'assicurazione sociale e incidente, così come questioni mediche e legali.\n• Si padrone tedesco a livello nativo e portare la conoscenza di una seconda lingua nazionale.\n• Un alto livello di competenza di consulenza e di auto-responsabile pensiero e agire sono una questione naturalmente per voi.",
+        "en": "Do you want to support people with targeted case control in reintegration? Then you are right with us. What you do\n• You process UVG cases independently and proactively.\n• You assess performance claims and services.\n• To assess and control the cases, you will obtain medical, legal and other information.\n• Insured and companies you supervise and advise independently and competently.\n• You recognize early damage cases with reintegration potential. What you bring\n• You have a commercial basic education or an equivalent education.\n• You are already in possession of the diploma eidg. Social security specialist or ready to complete this training.\n• You will bring knowledge of social and accident insurance as well as medical and legal issues.\n• You master German at native level and bring knowledge of a second national language.\n• A high level of consulting competence and self-responsible thinking and acting are a matter of course for you.",
+        "de": "Möchtest du Menschen mit gezielter Fallsteuerung bei der Wiedereingliederung unterstützen? Dann bist du bei uns richtig. Was du bewirkst\n• UVG-Fälle bearbeitest du selbständig und proaktiv.\n• Du beurteilst Leistungsansprüche und Leistungserbringungen.\n• Zur Beurteilung und Steuerung der Fälle holst du medizinische, juristische und sonstige Informationen ein.\n• Versicherte und Betriebe betreust und berätst du selbständig und kompetent.\n• ​Du erkennst frühzeitig Schadenfälle mit Wiedereingliederungspotential. Was du mitbringst\n• ​​Du verfügst über eine kaufmännische Grundbildung oder eine gleichwertige Ausbildung.\n• ​Du bist bereits im Besitz des Diploms eidg. Sozialversicherungsfachfrau/-fachmann oder bereit diese Ausbildung zu absolvieren.\n• ​Du bringst Kenntnisse im Sozial- und Unfallversicherungswesen sowie in medizinischen und rechtlichen Fragen mit.\n• ​Deutsch beherrschst du auf muttersprachlichem Niveau und bringst Kenntnisse in einer 2. Landessprache mit.\n• ​Eine hohe Beratungskompetenz und eigenverantwortliches Denken sowie Handeln sind für dich eine Selbstverständlichkeit.​",
+        "fr": "Voulez-vous aider les personnes ayant un contrôle ciblé des cas dans la réinsertion? Alors vous avez raison avec nous. Ce que vous faites\n• Vous traitez les cas UVG de manière indépendante et proactive.\n• Vous évaluez les demandes de prestations et les services.\n• Pour évaluer et contrôler les cas, vous obtiendrez des renseignements médicaux, juridiques et autres.\n• Assurés et entreprises que vous supervisez et conseillez de manière indépendante et compétente.\n• Vous reconnaissez les premiers cas de dommages avec un potentiel de réinsertion. Ce que vous apportez\n• Vous avez une éducation de base commerciale ou une éducation équivalente.\n• Vous êtes déjà en possession du diplôme eidg. Spécialiste de la sécurité sociale ou prêt à suivre cette formation.\n• Vous apporterez une connaissance de l'assurance sociale et des accidents ainsi que des questions médicales et juridiques.\n• Vous maîtrisez l'allemand au niveau natif et apportez la connaissance d'une deuxième langue nationale.\n• Un haut niveau de compétence de consultation et de pensée et d'action auto-responsables sont une question de bien sûr pour vous."
+      },
+      "location": "Bern, Bern 3008 Schweiz",
+      "canton": "BE",
+      "url": "https://jobs.suva.ch/job/Bern-Spezialistin-Fallf%C3%BChrung-80-100-BE-3008/1463510933/",
+      "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
+      "sourceLang": "de",
+      "crawledAt": "2027-01-01T10:48:00.348Z",
+      "addressLocality": "Bern, Bern 3008 Schweiz",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "3004",
+      "category": "Risorse Umane",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Assicurazioni",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.suva.ch/job/Bern-Spezialistin-Fallf%C3%BChrung-80-100-BE-3008/1463510933/",
+      "pensum": "80-100%",
+      "sfJobId": "1463510933",
+      "previousSlugs": [
+        "case-management-specialist-80-100-suva-bern-bern-3008-schweiz",
+        "specialiste-en-gestion-de-cas-80-100-suva-bern-bern-3008-schweiz",
+        "spezialist-in-fallfuhrung-80-100-suva-bern-bern-3008-schweiz"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "spezialist-in-fallfuhrung-80-100-suva-bern-bern-3008-schweiz"
+        ],
+        "en": [
+          "case-management-specialist-80-100-suva-bern-bern-3008-schweiz"
+        ],
+        "fr": [
+          "specialiste-en-gestion-de-cas-80-100-suva-bern-bern-3008-schweiz"
+        ]
+      },
+      "firstSeenAt": "2026-10-22T21:27:37.703Z",
+      "salaryMin": 70500,
+      "salaryMax": 105500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 70500,
+          "maxValue": 105500,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "BE",
+      "streetAddress": "Bern, Bern 3008 Schweiz",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-31T10:48:00.348Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -122,7 +517,7 @@
       "url": "https://jobs.suva.ch/job/Bern-Spezialistin-F%C3%BChrungs-und-Projektunterst%C3%BCtzung-50-%28befristet-bis-30_6_2029%29-BE-3008/1465753733/",
       "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:06:45.915Z",
+      "crawledAt": "2027-01-01T10:47:59.597Z",
       "addressLocality": "Bern, Bern 3008 Schweiz",
       "addressCountry": "CH",
       "country": "CH",
@@ -203,7 +598,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern, Bern 3008 Schweiz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T11:06:45.915Z",
+      "validThrough": "2027-03-15T10:47:59.597Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -237,7 +632,7 @@
       "url": "https://jobs.suva.ch/job/St_-Gallen-Fach%C3%A4rztin-Facharzt-Psychiatrie-%28alle-Geschlechter%29-80-100-SG-9000/1452152033/",
       "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:06:45.171Z",
+      "crawledAt": "2027-01-01T10:47:58.800Z",
       "addressLocality": "San Gallo",
       "addressCountry": "CH",
       "country": "CH",
@@ -286,7 +681,7 @@
       "addressRegion": "SG",
       "streetAddress": "San Gallo",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T11:06:45.171Z",
+      "validThrough": "2027-01-31T10:47:58.800Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -320,7 +715,7 @@
       "url": "https://jobs.suva.ch/job/Lausanne-Psychiatre-80-100-VD-1003/1456320033/",
       "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T11:06:44.306Z",
+      "crawledAt": "2027-01-01T10:47:58.020Z",
       "addressLocality": "Vaud",
       "addressCountry": "CH",
       "country": "CH",
@@ -369,247 +764,7 @@
       "addressRegion": "VD",
       "streetAddress": "Vaud",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T11:06:44.306Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "suva-0125a406ec81",
-      "slug": "medico-a-assicurativo-a-80-100-suva-winterthur-zurich-8400-schweiz-zurich-zurich-8002-schweiz",
-      "slugByLocale": {
-        "it": "medico-a-assicurativo-a-80-100-suva-winterthur-zurich-8400-schweiz-zurich-zurich-8002-schweiz",
-        "en": "insurance-physician-80-100-suva-winterthur-zurich-8400-schweiz-zurich-zurich-8002-schweiz",
-        "de": "versicherungsmediziner-in-80-100-suva-winterthur-zurich-8400-schweiz-zurich-zurich-8002",
-        "fr": "medecin-conseil-en-assurance-80-100-suva-winterthur-zurich-8400-schweiz-zurich-zurich-8002-schweiz"
-      },
-      "company": "Suva",
-      "companyKey": "suva",
-      "companyDomain": "suva.ch",
-      "title": "Versicherungsmediziner:in 80 - 100 %",
-      "titleByLocale": {
-        "it": "Medico/a assicurativo/a 80 - 100 %",
-        "en": "Insurance physician 80 - 100 %",
-        "de": "Versicherungsmediziner:in 80 - 100 %",
-        "fr": "Médecin-conseil en assurance 80 - 100 %"
-      },
-      "description": "Du bewegst dich gerne an der Schnittstelle von Medizin, Recht und Versicherung und willst deine medizinische Expertise mit komplexen versicherungsmedizinischen Fragen verbinden? Dann bist du bei uns richtig. Was du bewirkst\n• Du erstellst fundierte versicherungsmedizinische Beurteilungen anhand von Akten oder medizinischen Untersuchungen.\n• Du beurteilst medizinische Sachverhalte und beantwortest Fragen zu Kausalität, Arbeitsfähigkeit, Zumutbarkeit und Integritätsschäden.\n• Du berätst die Mitarbeitenden der Fallführung bei versicherungsmedizinischen Fragestellungen und unterstützt sie bei komplexen Fällen.\n• Du arbeitest eng mit Versicherungsmediziner:innen verschiedener Fachrichtungen zusammen und bringst dein Fachwissen standortübergreifend ein.\n• Du bringst dich in der Weiterentwicklung versicherungsmedizinischer Prozesse, Methoden und Beurteilungspraxen ein und trägst damit zur Qualität und Konsistenz unserer Beurteilungen bei. Was du mitbringst\n• Du verfügst über einen Facharzttitel, vorzugsweise in Orthopädie oder Unfallchirurgie, und bringst mindestens 5 Jahre klinische Berufserfahrung mit.\n• Du interessierst dich für versicherungsmedizinische Fragestellungen und bist bereit, dein medizinisches Fachwissen in diesem Fachgebiet weiterzuentwickeln.\n• Du schätzt den fachlichen Austausch und bringst deine Expertise aktiv in interdisziplinäre Diskussionen ein.\n• Du überzeugst durch deine zuverlässige, selbstständige und sorgfältige Arbeitsweise.\n• Du verfügst über Deutschkenntnisse auf muttersprachlichem Niveau. Französisch- oder Italienischkenntnisse sind von Vorteil.",
-      "descriptionByLocale": {
-        "it": "Ti piace passare all'interfaccia di medicina, legge e assicurazione e vuoi combinare la tua esperienza medica con complesse domande di assicurazione? Allora hai ragione con noi. Cosa fai\n• Si preparano le valutazioni mediche di assicurazione ben fondate sulla base di file o esami medici.\n• Valutate le questioni mediche e rispondete a domande sulla causalità, sulla capacità di lavoro, sulla ragionevolezza e sul danno all'integrità.\n• Si consiglia il personale della gestione dei casi su questioni mediche di assicurazione e li supporta in casi complessi.\n• Si lavora a stretto contatto con i medici di assicurazione: in diverse discipline e portare la vostra esperienza in luoghi.\n• Sei coinvolto nell'ulteriore sviluppo di processi di sottoscrizione, metodi e pratiche di valutazione e quindi contribuire alla qualità e alla coerenza delle nostre valutazioni. Cosa porti\n• Hai un titolo specialistico, preferibilmente in ortopedia o chirurgia trauma, e hanno almeno 5 anni di esperienza clinica.\n• Siete interessati a problemi di assicurazione e sono pronti a sviluppare ulteriormente la vostra esperienza medica in questo campo.\n• Apprezzi lo scambio professionale e contribuisci attivamente alla tua esperienza nelle discussioni interdisciplinari.\n• Convinci il tuo metodo di lavoro affidabile, indipendente e attento.\n• Avete conoscenza del tedesco a livello nativo. La conoscenza di francese o italiano è un vantaggio.",
-        "en": "You like to move at the interface of medicine, law and insurance and want to combine your medical expertise with complex insurance questions? Then you are right with us. What you do\n• You prepare well-founded insurance medical assessments based on files or medical examinations.\n• You assess medical issues and answer questions about causality, working ability, reasonableness and damage to integrity.\n• You advise the staff of the case management on insurance medical issues and support them in complex cases.\n• You work closely with insurance physicians: in different disciplines and bring your expertise across locations.\n• You are involved in the further development of underwriting processes, methods and assessment practices and thus contribute to the quality and consistency of our assessments. What you bring\n• You have a specialist title, preferably in orthopaedics or trauma surgery, and have at least 5 years of clinical experience.\n• You are interested in insurance issues and are ready to further develop your medical expertise in this field.\n• You appreciate the professional exchange and actively contribute your expertise to interdisciplinary discussions.\n• You convince through your reliable, independent and careful working method.\n• You have knowledge of German at native level. Knowledge of French or Italian is an advantage.",
-        "de": "Du bewegst dich gerne an der Schnittstelle von Medizin, Recht und Versicherung und willst deine medizinische Expertise mit komplexen versicherungsmedizinischen Fragen verbinden? Dann bist du bei uns richtig. Was du bewirkst\n• Du erstellst fundierte versicherungsmedizinische Beurteilungen anhand von Akten oder medizinischen Untersuchungen.\n• Du beurteilst medizinische Sachverhalte und beantwortest Fragen zu Kausalität, Arbeitsfähigkeit, Zumutbarkeit und Integritätsschäden.\n• Du berätst die Mitarbeitenden der Fallführung bei versicherungsmedizinischen Fragestellungen und unterstützt sie bei komplexen Fällen.\n• Du arbeitest eng mit Versicherungsmediziner:innen verschiedener Fachrichtungen zusammen und bringst dein Fachwissen standortübergreifend ein.\n• Du bringst dich in der Weiterentwicklung versicherungsmedizinischer Prozesse, Methoden und Beurteilungspraxen ein und trägst damit zur Qualität und Konsistenz unserer Beurteilungen bei. Was du mitbringst\n• Du verfügst über einen Facharzttitel, vorzugsweise in Orthopädie oder Unfallchirurgie, und bringst mindestens 5 Jahre klinische Berufserfahrung mit.\n• Du interessierst dich für versicherungsmedizinische Fragestellungen und bist bereit, dein medizinisches Fachwissen in diesem Fachgebiet weiterzuentwickeln.\n• Du schätzt den fachlichen Austausch und bringst deine Expertise aktiv in interdisziplinäre Diskussionen ein.\n• Du überzeugst durch deine zuverlässige, selbstständige und sorgfältige Arbeitsweise.\n• Du verfügst über Deutschkenntnisse auf muttersprachlichem Niveau. Französisch- oder Italienischkenntnisse sind von Vorteil.",
-        "fr": "Vous aimez vous déplacer à l'interface de la médecine, du droit et de l'assurance et voulez combiner votre expertise médicale avec des questions d'assurance complexes? Alors tu as raison avec nous. Ce que tu fais\n• Vous préparez des évaluations médicales fondées sur des dossiers ou des examens médicaux.\n• Vous évaluez les problèmes médicaux et répondez aux questions sur la causalité, la capacité de travail, le caractère raisonnable et les dommages à l'intégrité.\n• Vous conseillez le personnel de la gestion de cas sur les questions médicales d'assurance et les aidez dans les cas complexes.\n• Vous travaillez en étroite collaboration avec des médecins d'assurance : dans différentes disciplines et apportez votre expertise à travers les lieux.\n• Vous participez au développement des processus de souscription, des méthodes et des pratiques d'évaluation et contribuez ainsi à la qualité et à la cohérence de nos évaluations. Ce que vous apportez\n• Vous avez un titre de spécialiste, de préférence en orthopédie ou en chirurgie de traumatisme, et avez au moins 5 ans d'expérience clinique.\n• Vous êtes intéressé par les questions d'assurance et êtes prêt à développer votre expertise médicale dans ce domaine.\n• Vous appréciez l'échange professionnel et contribuez activement à des discussions interdisciplinaires.\n• Vous convainquez par votre méthode de travail fiable, indépendante et prudente.\n• Vous connaissez l'allemand au niveau natif. La connaissance du français ou de l'italien est un avantage."
-      },
-      "location": "Winterthur, Zürich 8400 Schweiz Zürich, Zürich 8002 Schweiz",
-      "canton": "ZH",
-      "url": "https://jobs.suva.ch/job/Z%C3%BCrich-Versicherungsmedizinerin-80-100-ZH-8002/1451170833/",
-      "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:06:43.540Z",
-      "addressLocality": "Winterthur, Zürich 8400 Schweiz Zürich, Zürich 8002 Schweiz",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8400",
-      "category": "Assicurazioni",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Assicurazioni",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.suva.ch/job/Z%C3%BCrich-Versicherungsmedizinerin-80-100-ZH-8002/1451170833/",
-      "pensum": "80-100%",
-      "sfJobId": "1451170833",
-      "previousSlugs": [
-        "versicherungsmediziner-in-80-100-suva-winterthur-zurich-8400-schweiz-zurich-zurich-8002"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "versicherungsmediziner-in-80-100-suva-winterthur-zurich-8400-schweiz-zurich-zurich-8002"
-        ],
-        "en": [
-          "versicherungsmediziner-in-80-100-suva-winterthur-zurich-8400-schweiz-zurich-zurich-8002"
-        ],
-        "fr": [
-          "versicherungsmediziner-in-80-100-suva-winterthur-zurich-8400-schweiz-zurich-zurich-8002"
-        ]
-      },
-      "firstSeenAt": "2026-10-26T21:21:44.100Z",
-      "salaryMin": 85000,
-      "salaryMax": 153000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 85000,
-          "maxValue": 153000,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "ZH",
-      "streetAddress": "Winterthur, Zürich 8400 Schweiz Zürich, Zürich 8002 Schweiz",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T11:06:43.540Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "suva-f42c7c17317c",
-      "slug": "hr-application-manager-sap-successfactors-80-100-suva-luzern-luzern-6004-schweiz",
-      "slugByLocale": {
-        "it": "hr-application-manager-sap-successfactors-80-100-suva-luzern-luzern-6004-schweiz",
-        "en": "hr-application-manager-sap-successfactors-80-100-suva-luzern-luzern-6004-schweiz",
-        "de": "hr-application-manager-sap-successfactors-80-100-suva-luzern-luzern-6004-schweiz",
-        "fr": "hr-application-manager-sap-successfactors-80-100-suva-luzern-luzern-6004-schweiz"
-      },
-      "company": "Suva",
-      "companyKey": "suva",
-      "companyDomain": "suva.ch",
-      "title": "HR Application Manager SAP SuccessFactors 80 - 100 %",
-      "titleByLocale": {
-        "it": "Risorse Umane Application Manager SAP SuccessFactors 80 - 100 %",
-        "en": "HR Application Manager SAP SuccessF Factors 80 - 100 %",
-        "de": "HR Application Manager SAP SuccessFactors 80 - 100 %",
-        "fr": "Ressources Humaines Application Manager SAP SuccessFactors 80 - 100 %"
-      },
-      "description": "Du möchtest deine Informatikkenntnisse in spannende Projekte einbringen und die SuccessFactors-Landschaft aktiv weiterentwickeln? Dann bist du bei uns richtig. Was du bewirkst\n• Du verantwortest auf technischer Seite die Einführung der SAP SuccessFactors-Lösungen für die Suva Kliniken.\n• Du koordinierst Releases, Changes, Incidents und Schnittstellen und stellst einen reibungslosen Betrieb sicher.\n• Du arbeitest eng mit HR, IT, den Kliniken sowie externen Partnern zusammen und bringst die unterschiedlichen Anforderungen zusammen.\n• Du sorgst dafür, dass die Anforderungen der Kliniken innerhalb der SuccessFactors-Landschaft zuverlässig umgesetzt und betrieben werden Was du mitbringst\n• Du hast eine abgeschlossene Ausbildung oder Weiterbildung im Bereich Informatik, Wirtschaftsinformatik, HR-IT oder eine vergleichbare Qualifikation.\n• Du bringst Erfahrung im Application Management mit SAP SuccessFactors sowie in der Einführung und im Betrieb komplexer HR-Lösungen mit.\n• Du verfügst über fundierte Kenntnisse in Employee Central und idealerweise auch in den Talent-Modulen und Employee Central Payroll. Erfahrung in der Konfiguration und selbstständigen Umsetzen von Anforderungen in Employee Central ist ein Plus.\n• Du verstehst HR-Prozessen und deren technologischer Umsetzung und bist mit agilen Arbeitsweisen vertraut.\n• Deutsch beherrschst du auf muttersprachlichem Niveau und bringst von Vorteil Französisch- oder Italienischkenntnisse mit.",
-      "descriptionByLocale": {
-        "it": "Vuoi contribuire alle tue competenze informatiche per progetti entusiasmanti e sviluppare attivamente il paesaggio di SuccessFactors? Allora hai ragione con noi. Cosa fai\n• Sul lato tecnico, sei responsabile dell'introduzione delle soluzioni SAP SuccessFactors per le cliniche Suva.\n• Si coordina le versioni, le modifiche, gli incidenti e le interfacce e assicura un funzionamento regolare.\n• Lavorate a stretto contatto con HR, IT, cliniche e partner esterni e riunite i diversi requisiti.\n• Assicurarsi che i requisiti delle cliniche all'interno del paesaggio di SuccessFactors siano implementati e gestiti in modo affidabile.\n• Hai completato la formazione o l'ulteriore formazione in informatica, informatica aziendale, HR-IT o una qualifica paragonabile.\n• Porti esperienza nella gestione delle applicazioni con SAP SuccessFactors e nell'introduzione e nel funzionamento di soluzioni HR complesse.\n• Hai una conoscenza approfondita in Employee Central e idealmente anche nei Talent Modules e Employee Central Payroll. Esperienza nella configurazione e implementazione indipendente dei requisiti in Employee Central è un plus.\n• Capisci i processi HR e la loro implementazione tecnologica e conosci i metodi di lavoro agili.\n• Si padroneggia il tedesco a livello di lingua nativa e con vantaggio portare competenze francesi o italiane.",
-        "en": "Description\n\nWould you like to bring your IT expertise to exciting projects and actively further develop the SuccessFactors landscape? Then you’ve come to the right place.\n\nWhat you’ll do\n\n- You are responsible on the technical side for implementing the SAP SuccessFactors solutions for Suva Kliniken.\n- You coordinate releases, changes, incidents, and interfaces, and ensure smooth operations.\n- You work closely with HR, IT, the clinics, and external partners, bringing together their different requirements.\n- You ensure that the clinics' requirements are reliably implemented and operated within the SuccessFactors landscape\n\nWhat you bring\n\n- You have completed training or further education in computer science, business informatics, HR IT, or a comparable qualification.\n- You have experience in application management with SAP SuccessFactors, as well as in implementing and operating complex HR solutions.\n- You have in-depth knowledge of Employee Central and ideally also of the Talent modules and Employee Central Payroll. Experience configuring and independently implementing requirements in Employee Central is a plus.\n- You understand HR processes and their technological implementation and are familiar with agile ways of working.\n- You have native-level proficiency in German and ideally also have knowledge of French or Italian.",
-        "de": "Du möchtest deine Informatikkenntnisse in spannende Projekte einbringen und die SuccessFactors-Landschaft aktiv weiterentwickeln? Dann bist du bei uns richtig. Was du bewirkst\n• Du verantwortest auf technischer Seite die Einführung der SAP SuccessFactors-Lösungen für die Suva Kliniken.\n• Du koordinierst Releases, Changes, Incidents und Schnittstellen und stellst einen reibungslosen Betrieb sicher.\n• Du arbeitest eng mit HR, IT, den Kliniken sowie externen Partnern zusammen und bringst die unterschiedlichen Anforderungen zusammen.\n• Du sorgst dafür, dass die Anforderungen der Kliniken innerhalb der SuccessFactors-Landschaft zuverlässig umgesetzt und betrieben werden Was du mitbringst\n• Du hast eine abgeschlossene Ausbildung oder Weiterbildung im Bereich Informatik, Wirtschaftsinformatik, HR-IT oder eine vergleichbare Qualifikation.\n• Du bringst Erfahrung im Application Management mit SAP SuccessFactors sowie in der Einführung und im Betrieb komplexer HR-Lösungen mit.\n• Du verfügst über fundierte Kenntnisse in Employee Central und idealerweise auch in den Talent-Modulen und Employee Central Payroll. Erfahrung in der Konfiguration und selbstständigen Umsetzen von Anforderungen in Employee Central ist ein Plus.\n• Du verstehst HR-Prozessen und deren technologischer Umsetzung und bist mit agilen Arbeitsweisen vertraut.\n• Deutsch beherrschst du auf muttersprachlichem Niveau und bringst von Vorteil Französisch- oder Italienischkenntnisse mit.",
-        "fr": "Voulez-vous apporter vos compétences en informatique à des projets passionnants et développer activement le paysage SuccessFactors? Alors vous avez raison avec nous. Ce que vous faites\n• Du côté technique, vous êtes responsable de l'introduction de solutions SAP SuccessFactors pour les cliniques Suva.\n• Vous coordonnez les rejets, les changements, les incidents et les interfaces et vous assurez un bon fonctionnement.\n• Vous travaillez en étroite collaboration avec les RH, les TI, les cliniques et les partenaires externes et rassemblez les différentes exigences.\n• Vous veillez à ce que les exigences des cliniques du paysage SuccessFactors soient mises en œuvre et exploitées de manière fiable.\n• Vous avez suivi une formation ou une formation continue en informatique, en informatique des affaires, en RH-IT ou une qualification comparable.\n• Vous apportez de l'expérience dans la gestion des applications avec SAP SuccessFactors ainsi que dans l'introduction et le fonctionnement de solutions RH complexes.\n• Vous avez une connaissance approfondie du service central des employés et, idéalement, des modules Talents et de la paie centrale des employés. L'expérience dans la configuration et la mise en œuvre indépendante des exigences dans Employee Central est un plus.\n• Vous comprenez les processus RH et leur mise en œuvre technologique et vous connaissez les méthodes de travail agiles.\n• Vous maîtrisez l'allemand au niveau de la langue maternelle et apportez avantageusement des compétences en français ou en italien."
-      },
-      "location": "Luzern, Luzern 6004 Schweiz",
-      "canton": "LU",
-      "url": "https://jobs.suva.ch/job/Luzern-HR-Application-Manager-SAP-SuccessFactors-80-100-LU-6004/1466415033/",
-      "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:06:42.756Z",
-      "addressLocality": "Luzern, Luzern 6004 Schweiz",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6003",
-      "category": "Risorse Umane",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Assicurazioni",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.suva.ch/job/Luzern-HR-Application-Manager-SAP-SuccessFactors-80-100-LU-6004/1466415033/",
-      "pensum": "80-100%",
-      "sfJobId": "1466415033",
-      "firstSeenAt": "2026-12-18T02:06:53.985Z",
-      "salaryMin": 72000,
-      "salaryMax": 107500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 72000,
-          "maxValue": 107500,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "LU",
-      "streetAddress": "Luzern, Luzern 6004 Schweiz",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T11:06:42.756Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "suva-7d9fe7867bb8",
-      "slug": "centro-di-competenza-80-100-suva-friburgo",
-      "slugByLocale": {
-        "it": "centro-di-competenza-80-100-suva-friburgo",
-        "en": "centre-of-competence-manager-80-100-suva-fribourg-fribourg-1700-suisse-la-chaux-de-fonds-neuchatel-2300-suisse",
-        "de": "kompetenzzentrum-manager-80-100-suva-friburgo",
-        "fr": "gestionnaire-centre-de-competence-80-100-suva-friburgo"
-      },
-      "company": "Suva",
-      "companyKey": "suva",
-      "companyDomain": "suva.ch",
-      "title": "Gestionnaire centre de compétence 80 - 100 %",
-      "titleByLocale": {
-        "it": "Centro di competenza 80 - 100%",
-        "en": "Centre of Competence Manager 80 - 100%",
-        "de": "Kompetenzzentrum Manager 80 - 100%",
-        "fr": "Gestionnaire centre de compétence 80 - 100 %"
-      },
-      "description": "Ce que tu accomplis\n• Tu assures un accueil téléphonique de qualité et renseignes les clients sur la gestion des cas d’accident, y compris ponctuellement au guichet.\n• Tu accompagnes les clients dans leurs démarches et réponds à leurs demandes via différents canaux de communication (e-mail, courrier, e-services et portail clients).\n• Tu veilles à la qualité des données et assures le traitement des documents (déclarations d’accident, certificats d’incapacité de travail, etc.).\n• Tu contribues activement à l’amélioration continue de nos processus et de nos services. Ce que tu apportes\n• Tu disposes d’une formation commerciale ou d’agent relation client niveau CFC, ainsi que d’une première expérience professionnelle en assurances.\n• De langue maternelle française, allemande ou italienne, tu parles couramment une deuxième langue nationale.\n• Tu apprécies le contact avec nos clients, fais preuve d’aisance dans les échanges et places la qualité du service au cœur de tes priorités.\n• Tu es à l’aise avec les outils numériques et t’adaptes facilement aux nouvelles technologies. Contrat : Nous proposons dans un premier temps un CDD de 12 mois, avec possibilité d'évolution en CDI en cas d'intérêt mutuel.",
-      "descriptionByLocale": {
-        "it": "Cosa fai\n• L'utente fornisce una reception telefonica di alta qualità e informa i clienti sulla gestione degli incidenti, anche su base ad hoc al bancone.\n• Accompagnate i clienti nei loro sforzi e rispondete alle loro richieste attraverso diversi canali di comunicazione (e-mail, mail, e-services e portale clienti).\n• Monitorare la qualità dei dati e garantire il trattamento dei documenti (relazioni degli incidenti, certificati di incapacità di lavoro, ecc.).\n• Stai attivamente contribuendo al continuo miglioramento dei nostri processi e servizi. Cosa porti\n• Hai formazione commerciale o rapporto cliente agente livello CFC, così come l'esperienza professionale iniziale in assicurazione.\n• In francese, tedesco o italiano, si parla fluentemente una seconda lingua nazionale.\n• Apprezzate il contatto con i nostri clienti, dimostrate facilità negli scambi e posizionate la qualità del servizio nel cuore delle vostre priorità.\n• Sei comodo con strumenti digitali e si adatta facilmente alle nuove tecnologie. Contratto: Proponiamo per la prima volta un CDD di 12 mesi, con la possibilità di evoluzione in CDI in caso di reciproco interesse.",
-        "en": "What You Do\n• You provide a high-quality telephone reception and inform clients about accident management, including on an ad hoc basis at the counter.\n• You accompany customers in their efforts and respond to their requests via different communication channels (e-mail, mail, e-services and customer portal).\n• You monitor the quality of the data and ensure the processing of documents (accident reports, work incapacity certificates, etc.).\n• You are actively contributing to the continuous improvement of our processes and services. What you bring\n• You have commercial training or customer relationship agent level CFC, as well as initial professional experience in insurance.\n• In French, German or Italian, you speak fluently a second national language.\n• You appreciate contact with our customers, show ease in exchanges and place quality of service at the heart of your priorities.\n• You are comfortable with digital tools and easily adapt to new technologies. Contract: We first propose a 12 month CDD, with the possibility of evolution in CDI in case of mutual interest.",
-        "de": "Was du tust\n• Sie bieten einen hochwertigen Telefonempfang und informieren Kunden über das Unfallmanagement, auch ad hoc am Schalter.\n• Sie begleiten Kunden in ihren Bemühungen und beantworten ihre Anfragen über verschiedene Kommunikationskanäle (E-Mail, Mail, E-Services und Kundenportal).\n• Sie überwachen die Qualität der Daten und sorgen für die Bearbeitung von Dokumenten (Unfallmeldungen, Arbeitsunfähigkeitszertifikate, etc.).\n• Sie tragen aktiv zur kontinuierlichen Verbesserung unserer Prozesse und Dienstleistungen bei. Was du mitbringst\n• Sie haben kaufmännische Ausbildung oder Customer Relationship Agent Level CFC, sowie erste Berufserfahrung in der Versicherung.\n• Auf Französisch, Deutsch oder Italienisch sprechen Sie fließend eine zweite Landessprache.\n• Sie schätzen den Kontakt zu unseren Kunden, zeigen Leichtigkeit im Austausch und stellen die Servicequalität in den Mittelpunkt Ihrer Prioritäten.\n• Sie sind mit digitalen Tools vertraut und passen sich leicht an neue Technologien an. Vertrag: Wir schlagen zunächst eine 12-Monats-CDD vor, mit der Möglichkeit der Entwicklung in CDI im Falle von gegenseitigem Interesse.",
-        "fr": "Ce que tu accomplis\n• Tu assures un accueil téléphonique de qualité et renseignes les clients sur la gestion des cas d’accident, y compris ponctuellement au guichet.\n• Tu accompagnes les clients dans leurs démarches et réponds à leurs demandes via différents canaux de communication (e-mail, courrier, e-services et portail clients).\n• Tu veilles à la qualité des données et assures le traitement des documents (déclarations d’accident, certificats d’incapacité de travail, etc.).\n• Tu contribues activement à l’amélioration continue de nos processus et de nos services. Ce que tu apportes\n• Tu disposes d’une formation commerciale ou d’agent relation client niveau CFC, ainsi que d’une première expérience professionnelle en assurances.\n• De langue maternelle française, allemande ou italienne, tu parles couramment une deuxième langue nationale.\n• Tu apprécies le contact avec nos clients, fais preuve d’aisance dans les échanges et places la qualité du service au cœur de tes priorités.\n• Tu es à l’aise avec les outils numériques et t’adaptes facilement aux nouvelles technologies. Contrat : Nous proposons dans un premier temps un CDD de 12 mois, avec possibilité d'évolution en CDI en cas d'intérêt mutuel."
-      },
-      "location": "Friburgo",
-      "canton": "FR",
-      "url": "https://jobs.suva.ch/job/Fribourg-Gestionnaire-centre-de-comp%C3%A9tence-80-100-FR-1700/1467873233/",
-      "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-30T11:06:41.958Z",
-      "addressLocality": "Friburgo",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1700",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Assicurazioni",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.suva.ch/job/Fribourg-Gestionnaire-centre-de-comp%C3%A9tence-80-100-FR-1700/1467873233/",
-      "pensum": "80-100%",
-      "sfJobId": "1467873233",
-      "previousSlugsByLocale": {
-        "fr": [
-          "gestionnaire-centre-de-competence-80-100-suva-fribourg-fribourg-1700-suisse-la-chaux-de"
-        ],
-        "it": [
-          "gestionnaire-centre-de-competence-80-100-suva-fribourg-fribourg-1700-suisse-la-chaux-de",
-          "gestionnaire-centre-de-competence-80-100-suva-fribourg-1700-suisse-la-chaux-de-fonds-neuchatel-2300-suisse"
-        ],
-        "en": [
-          "gestionnaire-centre-de-competence-80-100-suva-fribourg-fribourg-1700-suisse-la-chaux-de"
-        ],
-        "de": [
-          "gestionnaire-centre-de-competence-80-100-suva-fribourg-fribourg-1700-suisse-la-chaux-de"
-        ]
-      },
-      "previousSlugs": [
-        "gestionnaire-centre-de-competence-80-100-suva-fribourg-fribourg-1700-suisse-la-chaux-de",
-        "gestionnaire-centre-de-competence-80-100-suva-fribourg-1700-suisse-la-chaux-de-fonds-neuchatel-2300-suisse"
-      ],
-      "firstSeenAt": "2026-12-21T10:26:24.269Z",
-      "salaryMin": 70500,
-      "salaryMax": 105500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 70500,
-          "maxValue": 105500,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "FR",
-      "streetAddress": "Friburgo",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T11:06:41.958Z",
+      "validThrough": "2027-02-09T10:47:58.020Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -643,7 +798,7 @@
       "url": "https://jobs.suva.ch/job/Luzern-Ausbildungsleiterin-80-100-LU-6004/1468976333/",
       "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:06:41.004Z",
+      "crawledAt": "2027-01-01T10:47:57.113Z",
       "addressLocality": "Luzern, Luzern 6004 Schweiz",
       "addressCountry": "CH",
       "country": "CH",
@@ -692,7 +847,7 @@
       "addressRegion": "LU",
       "streetAddress": "Luzern, Luzern 6004 Schweiz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-28T11:06:41.004Z",
+      "validThrough": "2027-03-28T10:47:57.113Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -726,7 +881,7 @@
       "url": "https://jobs.suva.ch/job/Luzern-System-Engineer-Linux-%28all-genders%29-80-100-LU-6004/1444401933/",
       "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:06:40.197Z",
+      "crawledAt": "2027-01-01T10:47:56.237Z",
       "addressLocality": "Luzern, Luzern 6004 Schweiz",
       "addressCountry": "CH",
       "country": "CH",
@@ -793,92 +948,7 @@
       "addressRegion": "LU",
       "streetAddress": "Luzern, Luzern 6004 Schweiz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T11:06:40.197Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "suva-7039c3d6da16",
-      "slug": "specialista-nella-gestione-dei-casi-80-100-suva-bern-bern-3008-schweiz",
-      "slugByLocale": {
-        "it": "specialista-nella-gestione-dei-casi-80-100-suva-bern-bern-3008-schweiz",
-        "en": "spezialist-in-fallfuhrung-80-100-suva-bern-bern-3008-schweiz",
-        "de": "spezialist-in-fallfuhrung-80-100-suva-bern-bern-3008-schweiz",
-        "fr": "spezialist-in-fallfuhrung-80-100-suva-bern-bern-3008-schweiz"
-      },
-      "company": "Suva",
-      "companyKey": "suva",
-      "companyDomain": "suva.ch",
-      "title": "Spezialist:in Fallführung 80 - 100 %",
-      "titleByLocale": {
-        "it": "Specialista nella gestione dei casi 80 - 100 %",
-        "en": "Case Management Specialist 80 - 100 %",
-        "de": "Spezialist:in Fallführung 80 - 100 %",
-        "fr": "Spécialiste en gestion de cas 80 - 100 %"
-      },
-      "description": "Möchtest du Menschen mit gezielter Fallsteuerung bei der Wiedereingliederung unterstützen? Dann bist du bei uns richtig. Was du bewirkst\n• UVG-Fälle bearbeitest du selbständig und proaktiv.\n• Du beurteilst Leistungsansprüche und Leistungserbringungen.\n• Zur Beurteilung und Steuerung der Fälle holst du medizinische, juristische und sonstige Informationen ein.\n• Versicherte und Betriebe betreust und berätst du selbständig und kompetent.\n• ​Du erkennst frühzeitig Schadenfälle mit Wiedereingliederungspotential. Was du mitbringst\n• ​​Du verfügst über eine kaufmännische Grundbildung oder eine gleichwertige Ausbildung.\n• ​Du bist bereits im Besitz des Diploms eidg. Sozialversicherungsfachfrau/-fachmann oder bereit diese Ausbildung zu absolvieren.\n• ​Du bringst Kenntnisse im Sozial- und Unfallversicherungswesen sowie in medizinischen und rechtlichen Fragen mit.\n• ​Deutsch beherrschst du auf muttersprachlichem Niveau und bringst Kenntnisse in einer 2. Landessprache mit.\n• ​Eine hohe Beratungskompetenz und eigenverantwortliches Denken sowie Handeln sind für dich eine Selbstverständlichkeit.​",
-      "descriptionByLocale": {
-        "it": "Vuoi sostenere le persone con controllo mirato dei casi in reintegrazione? Allora hai ragione con noi. Cosa fai\n• Elabori casi UVG in modo indipendente e proattivo.\n• Valutate le prestazioni e i servizi.\n• Per valutare e controllare i casi, si otterrà informazioni mediche, legali e altre.\n• Assicurazioni e società che supervisioni e consigli in modo indipendente e competente.\n• Riconosce i casi di danno precoce con il potenziale di reintegrazione. Cosa porti\n• Hai un'istruzione di base commerciale o un'istruzione equivalente.\n• Lei è già in possesso del diploma eidg. Specialista di sicurezza sociale o pronto a completare questa formazione.\n• Si porterà la conoscenza dell'assicurazione sociale e incidente, così come questioni mediche e legali.\n• Si padrone tedesco a livello nativo e portare la conoscenza di una seconda lingua nazionale.\n• Un alto livello di competenza di consulenza e di auto-responsabile pensiero e agire sono una questione naturalmente per voi.",
-        "en": "Do you want to support people with targeted case control in reintegration? Then you are right with us. What you do\n• You process UVG cases independently and proactively.\n• You assess performance claims and services.\n• To assess and control the cases, you will obtain medical, legal and other information.\n• Insured and companies you supervise and advise independently and competently.\n• You recognize early damage cases with reintegration potential. What you bring\n• You have a commercial basic education or an equivalent education.\n• You are already in possession of the diploma eidg. Social security specialist or ready to complete this training.\n• You will bring knowledge of social and accident insurance as well as medical and legal issues.\n• You master German at native level and bring knowledge of a second national language.\n• A high level of consulting competence and self-responsible thinking and acting are a matter of course for you.",
-        "de": "Möchtest du Menschen mit gezielter Fallsteuerung bei der Wiedereingliederung unterstützen? Dann bist du bei uns richtig. Was du bewirkst\n• UVG-Fälle bearbeitest du selbständig und proaktiv.\n• Du beurteilst Leistungsansprüche und Leistungserbringungen.\n• Zur Beurteilung und Steuerung der Fälle holst du medizinische, juristische und sonstige Informationen ein.\n• Versicherte und Betriebe betreust und berätst du selbständig und kompetent.\n• ​Du erkennst frühzeitig Schadenfälle mit Wiedereingliederungspotential. Was du mitbringst\n• ​​Du verfügst über eine kaufmännische Grundbildung oder eine gleichwertige Ausbildung.\n• ​Du bist bereits im Besitz des Diploms eidg. Sozialversicherungsfachfrau/-fachmann oder bereit diese Ausbildung zu absolvieren.\n• ​Du bringst Kenntnisse im Sozial- und Unfallversicherungswesen sowie in medizinischen und rechtlichen Fragen mit.\n• ​Deutsch beherrschst du auf muttersprachlichem Niveau und bringst Kenntnisse in einer 2. Landessprache mit.\n• ​Eine hohe Beratungskompetenz und eigenverantwortliches Denken sowie Handeln sind für dich eine Selbstverständlichkeit.​",
-        "fr": "Voulez-vous aider les personnes ayant un contrôle ciblé des cas dans la réinsertion? Alors vous avez raison avec nous. Ce que vous faites\n• Vous traitez les cas UVG de manière indépendante et proactive.\n• Vous évaluez les demandes de prestations et les services.\n• Pour évaluer et contrôler les cas, vous obtiendrez des renseignements médicaux, juridiques et autres.\n• Assurés et entreprises que vous supervisez et conseillez de manière indépendante et compétente.\n• Vous reconnaissez les premiers cas de dommages avec un potentiel de réinsertion. Ce que vous apportez\n• Vous avez une éducation de base commerciale ou une éducation équivalente.\n• Vous êtes déjà en possession du diplôme eidg. Spécialiste de la sécurité sociale ou prêt à suivre cette formation.\n• Vous apporterez une connaissance de l'assurance sociale et des accidents ainsi que des questions médicales et juridiques.\n• Vous maîtrisez l'allemand au niveau natif et apportez la connaissance d'une deuxième langue nationale.\n• Un haut niveau de compétence de consultation et de pensée et d'action auto-responsables sont une question de bien sûr pour vous."
-      },
-      "location": "Bern, Bern 3008 Schweiz",
-      "canton": "BE",
-      "url": "https://jobs.suva.ch/job/Bern-Spezialistin-Fallf%C3%BChrung-80-100-BE-3008/1463510933/",
-      "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:06:39.342Z",
-      "addressLocality": "Bern, Bern 3008 Schweiz",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3004",
-      "category": "Risorse Umane",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Assicurazioni",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.suva.ch/job/Bern-Spezialistin-Fallf%C3%BChrung-80-100-BE-3008/1463510933/",
-      "pensum": "80-100%",
-      "sfJobId": "1463510933",
-      "previousSlugs": [
-        "case-management-specialist-80-100-suva-bern-bern-3008-schweiz",
-        "specialiste-en-gestion-de-cas-80-100-suva-bern-bern-3008-schweiz",
-        "spezialist-in-fallfuhrung-80-100-suva-bern-bern-3008-schweiz"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "spezialist-in-fallfuhrung-80-100-suva-bern-bern-3008-schweiz"
-        ],
-        "en": [
-          "case-management-specialist-80-100-suva-bern-bern-3008-schweiz"
-        ],
-        "fr": [
-          "specialiste-en-gestion-de-cas-80-100-suva-bern-bern-3008-schweiz"
-        ]
-      },
-      "firstSeenAt": "2026-10-22T21:27:37.703Z",
-      "salaryMin": 70500,
-      "salaryMax": 105500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 70500,
-          "maxValue": 105500,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "BE",
-      "streetAddress": "Bern, Bern 3008 Schweiz",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T11:06:39.342Z",
+      "validThrough": "2027-01-31T10:47:56.237Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -912,7 +982,7 @@
       "url": "https://jobs.suva.ch/job/Luzern-Versicherungsmedizinerin-80-LU-6004/1455450133/",
       "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:06:38.571Z",
+      "crawledAt": "2027-01-01T10:47:55.364Z",
       "addressLocality": "Bern, Bern 3008 Schweiz Luzern, Luzern 6004 Schweiz",
       "addressCountry": "CH",
       "country": "CH",
@@ -961,7 +1031,7 @@
       "addressRegion": "LU",
       "streetAddress": "Bern, Bern 3008 Schweiz Luzern, Luzern 6004 Schweiz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T11:06:38.571Z",
+      "validThrough": "2027-02-07T10:47:55.364Z",
       "validThroughSource": "last-observed-window"
     }
   ]

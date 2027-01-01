@@ -6,6 +6,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { realpathSync } from 'node:fs';
 import { loadEventsDataset } from '../lib/events-utils.mjs';
+import { createPublicEventsDataset } from '../lib/events-dataset-split.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const DATASET_PATH = 'data/events.json';
@@ -139,12 +140,33 @@ export function validateEventPublicationData({
   baselineGeocodeCache = null,
   baselineTranslationCache = null,
   now = new Date(),
+  publicWindow = false,
 }) {
   const errors = [];
   const nowMs = now instanceof Date ? now.getTime() : new Date(now).getTime();
   validateDataset(dataset, DATASET_PATH, errors, nowMs);
   validateDataset(publicDataset, PUBLIC_DATASET_PATH, errors, nowMs);
-  if (JSON.stringify(dataset) !== JSON.stringify(publicDataset)) {
+  const internalById = new Map((dataset.events || []).map((event) => [event?.id, event]));
+  for (const [index, event] of (publicDataset.events || []).entries()) {
+    const internal = internalById.get(event?.id);
+    if (!internal || JSON.stringify(internal) !== JSON.stringify(event)) {
+      add(errors, PUBLIC_DATASET_PATH, `events[${index}]`, 'deve essere una copia esatta di un evento interno');
+    }
+  }
+  if (publicWindow) {
+    // The window belongs to the day the data was assembled, not to the day this
+    // check runs: a refresh carried over midnight is still the right projection.
+    const generatedMs = Date.parse(dataset.generatedAt ?? '');
+    if (!Number.isFinite(generatedMs)) {
+      add(errors, DATASET_PATH, 'generatedAt', 'obbligatorio per controllare la finestra pubblica');
+    } else {
+      const expected = createPublicEventsDataset(dataset, new Date(generatedMs).toISOString().slice(0, 10));
+      if (JSON.stringify(expected) !== JSON.stringify(publicDataset)) {
+        add(errors, PUBLIC_DATASET_PATH, '$', 'deve contenere la finestra pubblica di 30 giorni passati e 90 futuri');
+      }
+    }
+  } else if (JSON.stringify(dataset) !== JSON.stringify(publicDataset)) {
+    // A dataset still in one file has no window: the public copy is the dataset.
     add(errors, PUBLIC_DATASET_PATH, '$', 'deve essere identico a data/events.json');
   }
   validateGeocodeCache(geocodeCache, errors);
@@ -183,6 +205,7 @@ export function readHeadJson(root, relative) {
 function main(root = ROOT) {
   let values;
   try {
+    const rawDataset = readJson(root, DATASET_PATH);
     values = {
       dataset: loadEventsDataset(root, { normalizeStartTimes: false }),
       publicDataset: readJson(root, PUBLIC_DATASET_PATH),
@@ -191,6 +214,7 @@ function main(root = ROOT) {
       imageManifest: readJson(root, MANIFEST_PATH),
       baselineGeocodeCache: readHeadJson(root, GEOCODE_PATH),
       baselineTranslationCache: readHeadJson(root, TRANSLATION_PATH),
+      publicWindow: Array.isArray(rawDataset.parts),
     };
   } catch (error) {
     console.error(`❌ dati eventi non leggibili: ${error.message}`);

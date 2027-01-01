@@ -79,6 +79,11 @@ function firstNonEmptyNormalized(...values) {
     .find(Boolean) || '';
 }
 
+/** The stable identity of one listing row, '' when the source gives none. */
+function listingIdentity(listing) {
+  return firstNonEmptyValue(listing?.jobFields?.jobNumber, listing?.jobFields?.id, listing?.id);
+}
+
 function createIncompleteSnapshotError(message) {
   const error = new Error(message);
   error.code = PAGINATION_INCOMPLETE_ERROR_CODE;
@@ -346,8 +351,9 @@ async function verifyExistingJobsAgainstListingObservation(snapshot, baselineJob
 /**
  * Observe listings from the TalentLink API. Its count can be a total or an
  * offset-relative remainder, and it may be stale. Require an empty page after
- * the largest observed count, while keeping the result non-authoritative:
- * offset responses can come from different versions of the source.
+ * the largest observed count (or, for a list shorter than one page, the same
+ * complete list again), while keeping the result non-authoritative: offset
+ * responses can come from different versions of the source.
  */
 async function fetchJobListingsOnce() {
   const allJobs = [];
@@ -424,6 +430,22 @@ async function fetchJobListingsOnce() {
       break;
     }
 
+    // With a single short page of vacancies TalentLink ignores `firstResult`:
+    // every offset repeats the same rows and no empty page ever comes. That is
+    // the end of the list only when nothing on the page is new, the rows read
+    // are exactly the declared ones, and they could not have filled a page.
+    // Any other repetition is a broken pagination and fails below.
+    const repeatsWholeList = allJobs.length > 0
+      && allJobs.length < PAGE_SIZE
+      && allJobs.length === totalCount
+      && allJobs.length === minimumExpectedCount
+      && jobs.every((listing) => seenListingIds.has(listingIdentity(listing)));
+    if (repeatsWholeList) {
+      terminalOffset = offset;
+      terminalJobsCount = totalCount;
+      break;
+    }
+
     for (const [index, listing] of jobs.entries()) {
       const fields = listing?.jobFields;
       if (!fields || typeof fields !== 'object' || Array.isArray(fields)) {
@@ -433,7 +455,7 @@ async function fetchJobListingsOnce() {
       }
 
       const sourceJobNumber = firstNonEmptyValue(fields.jobNumber);
-      const identity = firstNonEmptyValue(sourceJobNumber, fields.id, listing.id);
+      const identity = listingIdentity(listing);
       if (!identity) {
         throw new Error(
           `Weisse Arena listing row ${index + 1} at offset ${offset} has no stable identity; refusing a partial crawl.`,

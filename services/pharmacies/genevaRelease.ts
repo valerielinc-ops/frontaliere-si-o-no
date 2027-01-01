@@ -7,15 +7,13 @@ import {
   GENEVA_DUTY_RELEASE_CANTON,
   GENEVA_DUTY_RELEASE_COVERAGE_NAME,
   GENEVA_DUTY_RELEASE_MAX_AGE_MS,
-  GENEVA_DUTY_RELEASE_MINIMUM_CALENDAR_DAYS,
   GENEVA_DUTY_RELEASE_SOURCE_KEY,
   GENEVA_DUTY_RELEASE_SOURCE_URL,
   GENEVA_DUTY_RELEASE_TIMEZONE,
-  GENEVA_DUTY_RELEASE_VALID_FROM,
-  GENEVA_DUTY_RELEASE_VALID_TO,
   buildAtomicGenevaDutySnapshots,
   buildGenevaDutyRelease,
   canonicalGenevaDutyJson,
+  genevaDutyCalendarDays,
   sha256GenevaDutyPayload,
   validateGenevaDutyRelease,
   validateGenevaDutySourceRegistry,
@@ -26,15 +24,13 @@ export {
   GENEVA_DUTY_RELEASE_CANTON,
   GENEVA_DUTY_RELEASE_COVERAGE_NAME,
   GENEVA_DUTY_RELEASE_MAX_AGE_MS,
-  GENEVA_DUTY_RELEASE_MINIMUM_CALENDAR_DAYS,
   GENEVA_DUTY_RELEASE_SOURCE_KEY,
   GENEVA_DUTY_RELEASE_SOURCE_URL,
   GENEVA_DUTY_RELEASE_TIMEZONE,
-  GENEVA_DUTY_RELEASE_VALID_FROM,
-  GENEVA_DUTY_RELEASE_VALID_TO,
   buildAtomicGenevaDutySnapshots,
   buildGenevaDutyRelease,
   canonicalGenevaDutyJson,
+  genevaDutyCalendarDays,
   sha256GenevaDutyPayload,
   validateGenevaDutyRelease,
   validateGenevaDutySourceRegistry,
@@ -204,10 +200,9 @@ function validateGenevaDiagnostics(
     errors.push(`${label}: _coverage is missing`);
   } else {
     const coverage = snapshot._coverage;
-    if (coverage.validFrom !== GENEVA_DUTY_RELEASE_VALID_FROM || coverage.validTo !== GENEVA_DUTY_RELEASE_VALID_TO) {
-      errors.push(`${label}: _coverage window is not the declared 2026 calendar`);
-    }
-    if (coverage.minimumCalendarDays !== GENEVA_DUTY_RELEASE_MINIMUM_CALENDAR_DAYS) {
+    const calendarDays = genevaDutyCalendarDays(coverage);
+    if (calendarDays === null) errors.push(`${label}: _coverage window is not a complete declared calendar`);
+    if (coverage.minimumCalendarDays !== calendarDays) {
       errors.push(`${label}: _coverage minimumCalendarDays is invalid`);
     }
     if (!Number.isInteger(coverage.observedCalendarDays) || (coverage.observedCalendarDays as number) < 0) {
@@ -292,9 +287,12 @@ export function evaluateGenevaDutyRelease({
   const coverageRecord = isRecord(statusRecord._coverage) ? statusRecord._coverage : {};
   const coverage = coverageState(coverageRecord.coverage);
   if (coverage !== 'covered') reasons.push(`Geneva coverage is ${coverage}`);
-  if (coverageRecord.observedCalendarDays !== GENEVA_DUTY_RELEASE_MINIMUM_CALENDAR_DAYS
-    || coverageRecord.uncoveredCalendarDays !== 0) {
-    reasons.push('Geneva calendar coverage is not a complete contiguous 2026 calendar');
+  const calendarDays = genevaDutyCalendarDays(coverageRecord);
+  const calendarComplete = calendarDays !== null
+    && coverageRecord.observedCalendarDays === calendarDays
+    && coverageRecord.uncoveredCalendarDays === 0;
+  if (!calendarComplete) {
+    reasons.push('Geneva calendar coverage is not a complete contiguous calendar');
   }
   if (source?.status !== 'active') reasons.push(`Geneva source status is ${typeof source?.status === 'string' ? source.status : 'unknown'}`);
   if (releaseValue !== 'fresh') reasons.push(`Geneva release state is ${releaseValue}`);
@@ -313,8 +311,7 @@ export function evaluateGenevaDutyRelease({
     && rowErrors.length === 0
     && freshness === 'fresh'
     && coverage === 'covered'
-    && coverageRecord.observedCalendarDays === GENEVA_DUTY_RELEASE_MINIMUM_CALENDAR_DAYS
-    && coverageRecord.uncoveredCalendarDays === 0
+    && calendarComplete
     && source?.status === 'active'
     && statusRecord._allSourcesFailed === false
     && dutiesRecord._releaseReady === true

@@ -61,10 +61,7 @@ describe('crawl-events.yml isolates failing sources without hiding them', () => 
     expect(workflowSource).toContain('data/events/checkpoints/');
     expect(reconcileSource).toContain("const EVENT_SOURCE_CHECKPOINT_ROOT = 'data/events/checkpoints'");
     expect(reconcileSource).toContain('path.posix.dirname(file)');
-    expect(crawlerSource).toContain("loadCursor(SOURCE.key)");
-    expect(crawlerSource).toContain("saveCursor(SOURCE.key, accepted.discoveryCursorNextIndex, crawledAt)");
     expect(crawlerSource).toContain("'guidle-visti.json'");
-    expect(crawlerSource).toContain("data/events/checkpoints/guidle.json");
     expect(crawlerSource).toContain('isEventImageSourceAllowed(SOURCE.key)');
     expect(crawlerSource).toContain("{ includePerformer: 'explicit' }");
   });
@@ -122,6 +119,22 @@ describe('crawl-events.yml isolates failing sources without hiding them', () => 
     ));
     expect(publishers).toEqual([indexOfId('persist-nationwide'), indexOfId('commit')]);
     for (const publisher of publishers) expect(publisher).toBeGreaterThan(renew);
+  });
+
+  it('restores and publishes the archive parts together with their index', () => {
+    // An index committed without its parts makes every later read fail.
+    const restore = steps.find((step) => /restore-stable-refresh-files\.sh/.test(step.run ?? ''));
+    const commit = steps[indexOfId('commit')];
+    for (const run of [restore?.run, commit.run]) {
+      expect(run).toContain('data/events.json');
+      expect(run).toContain('data/events-parti/');
+    }
+    const rewrite = fs.readFileSync(path.join(process.cwd(), '.github/workflows/event-description-rewrite.yml'), 'utf8');
+    expect(rewrite).toContain('--path data/events.json --path data/events-parti/ --path public/data/events.json');
+    expect(rewrite).toContain('--path data/events-description-rewrites.json --optional-path data/events-riscritture-archivio/');
+    const license = fs.readFileSync(path.join(process.cwd(), '.github/workflows/license-audit.yml'), 'utf8');
+    expect(license).toContain('--optional-path data/events-parti/');
+    for (const root of ['/data/events-parti/', '/data/events-riscritture-archivio/']) expect(license).toContain(`            ${root}\n`);
   });
 
   it('persists private source deltas with only successful sources before artifact encryption', () => {

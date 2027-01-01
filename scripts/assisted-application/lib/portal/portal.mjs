@@ -911,6 +911,8 @@ const AUTH_AGENT_RESERVED_BUTTONS = [
   /^(akzeptieren|akzeptiere|ich akzeptiere|accept|i accept|agree|i agree|zustimmen|stimme zu|ich stimme zu|accetta|accetto|accettare|accepter|acceptez|j['’]accepte)\b/i,
 ];
 
+const ACCOUNT_RECOVERY_HANDOFFS = new Set(['account_recovery_timeout', 'account_recovery_rejected']);
+
 function accountFailure(code, stage) {
   return serializeAccountFailure({ code, stage }) || { code: 'unknown', stage: 'unknown' };
 }
@@ -1991,11 +1993,17 @@ export function stopReportFrom({ url, reason, step, seen, agent = [], readback =
     host = '';
   }
   const accountFailure = serializeAccountFailure(rawAccountFailure);
+  const normalizedReason = String(reason || '').normalize('NFC').trim().toLowerCase();
+  const reportReason = accountFailure?.stage === 'login'
+    && accountFailure.code === normalizedReason
+    && ACCOUNT_RECOVERY_HANDOFFS.has(normalizedReason)
+    ? 'account'
+    : reason;
   const safeDiagnostics = sanitizePortalStopDiagnostics(diagnostics);
   return {
     host,
     path: anonymizePath(url),
-    reason,
+    reason: reportReason,
     step,
     buttons: [...new Set((seen?.buttons || []).map((button) => String(button.text || '').trim()).filter(Boolean))].slice(0, 30),
     fields: (seen?.fields || []).slice(0, 30).map((field) => {
@@ -2750,6 +2758,7 @@ function comparablePortalRoute(value, base = '') {
 const GENERIC_FIELDLESS_JOB_DETAIL_PATH_RE = /^(?:\/[a-zA-Z0-9%._-]+)?\/job\/[^/]+(?:\/[^/]+)?\/?$/i;
 const RECRUITEE_OFFER_DETAIL_PATH_RE = /^(?:\/[a-z]{2}(?:-[a-z]{2})?)?\/o\/[^/]+\/?$/i;
 const MIGROS_JOB_DETAIL_PATH_RE = /^\/(?:de|fr|it|en)\/unsere-unternehmen\/job\/[^/]+\/[^/]+\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\/?$/iu;
+const ADECCO_JOB_DETAIL_PATH_RE = /^\/(?:de|fr|it|en)(?:-[a-z]{2})?\/(?:jobsuche|jobs|offres-emploi|offerte-di-lavoro)\/[^/]+\/[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\/?$/iu;
 
 /**
  * A fieldless job detail can expose only a script Apply CTA. Keep the generic
@@ -2763,10 +2772,11 @@ function isFieldlessJobDetailRoute(value) {
     || RECRUITEE_OFFER_DETAIL_PATH_RE.test(route.pathname)) return true;
   try {
     const url = new URL(String(value || ''));
+    const host = url.hostname.toLowerCase();
     return url.protocol === 'https:'
       && !url.username && !url.password
-      && url.hostname.toLowerCase() === 'jobs.migros.ch'
-      && MIGROS_JOB_DETAIL_PATH_RE.test(route.pathname);
+      && ((host === 'jobs.migros.ch' && MIGROS_JOB_DETAIL_PATH_RE.test(route.pathname))
+        || (/^(?:www\.)?adecco\.(?:com|ch)$/i.test(host) && ADECCO_JOB_DETAIL_PATH_RE.test(route.pathname)));
   } catch {
     return false;
   }
@@ -3519,15 +3529,27 @@ export function applicationEntryControls(snapshot = {}, context = {}) {
     : unbound.filter((control) => applicationEntryContextMatchesPosting(control, context));
   if (proofBound.length === 1) return proofBound;
   // On the posting page itself, Apply links that all open one route carrying the posting's own id
-  // (applicationEntryCarriesPostingId) are that posting's entry, repeated above and below the text. A link
-  // without the id, or to another route, among them keeps the page unresolved.
+  // (applicationEntryCarriesPostingId) are that posting's entry, repeated above and below the text. Ignore only
+  // volatile cache-buster timestamp params when all unbound controls carry the posting id and share one label
+  // and canonical route (Living Circle renders top/bottom links with per-render `timestamp=`).
+  const canonicalPostingBoundRoute = (href) => {
+    try {
+      const target = new URL(String(href || ''), current?.origin || undefined);
+      for (const param of [...target.searchParams.keys()]) {
+        if (/^(?:timestamp|ts|_t)$/i.test(param)) target.searchParams.delete(param);
+      }
+      target.searchParams.sort();
+      const search = target.searchParams.toString();
+      return `${target.origin}${target.pathname.replace(/\/+$/, '') || '/'}${search ? `?${search}` : ''}`;
+    } catch {
+      return '';
+    }
+  };
   if (!context.postingRouteProof && !proofBound.length && unbound.length > 0 && current && posting
     && current.origin === posting.origin && current.pathname === posting.pathname && current.search === posting.search
     && unbound.every((control) => applicationEntryCarriesPostingId(control?.href, context.postingUrl))
-    && new Set(unbound.map((control) => {
-      const target = comparablePortalRoute(control.href);
-      return `${target.origin}${target.pathname}${target.search}`;
-    })).size === 1) return unbound.slice(0, 1);
+    && new Set(unbound.map((control) => applicationEntryLabel(control))).size === 1
+    && new Set(unbound.map((control) => canonicalPostingBoundRoute(control.href))).size === 1) return unbound.slice(0, 1);
   // The selected posting's own page, fieldless (no form, no file, no consent: `fields` is empty), with one
   // application link to one route and nothing else that applies: STA's «Jetzt bewerben!» opens `/bewerbung/?job-id=…`
   // (2026-11-28), a route that names neither the posting's URL id nor its role. The page is the one the order's posting
@@ -6216,13 +6238,22 @@ async function openApplicationForm(context, page, snapshot, stageContext = null)
     const applicationControls = allControls.filter((control) => !control?.disabled && !control?.chrome
       && (startsApplication(control?.text || control?.label) || isJobRoomExternalApplicationLabel(control)));
     const ownedEntries = applicationEntryControls(snapshot, stageContext);
+    const entryHostBrandWords = postingHostBrandWords({
+      pageUrl: page.url(),
+      postingUrl: stageContext?.postingUrl,
+      applyUrl: stageContext?.applyUrl,
+      job: stageContext?.job,
+    });
     const entryContextChecks = applicationControls.map((control) => {
       const context = String(control?.vacancyContext || '').trim();
       return {
         hasBoundedContext: Boolean(context),
         roleMatches: Boolean(context && jobTitleCandidates(stageContext?.job).length && titleMatchesJob(context, stageContext.job)),
         employerMatches: Boolean(context && postingMatch(context, stageContext?.job || {}, stageContext?.postingUrl) === 'match'),
-        otherEmployerDetected: Boolean(context && namesAnotherEmployer(context, stageContext?.job || {}, { allowPostingLocation: true })),
+        otherEmployerDetected: Boolean(context && namesAnotherEmployer(context, stageContext?.job || {}, {
+          allowPostingLocation: true,
+          hostBrandWords: entryHostBrandWords,
+        })),
         contextMatches: applicationEntryContextMatchesPosting(control, stageContext),
       };
     });
@@ -6942,7 +6973,7 @@ function currentVacancyIdentityContexts(snapshot = {}) {
 // the hotel is (review of #11064). Next to a word of the order's company it is a name, though:
 // «Esempio Resort» is not «Grand Hotel Esempio» (the neighbour rule does not take these for neutral).
 const EMPLOYER_KIND_WORDS = new Set([
-  'hotel', 'hotels', 'hotellerie', 'resort', 'restaurant', 'ristorante', 'gastronomie', 'spital', 'hospital', 'ospedale', 'hopital',
+  'hotel', 'hotels', 'hotellerie', 'resort', 'restaurant', 'ristorante', 'spital', 'hospital', 'ospedale', 'hopital',
   'klinik', 'clinica', 'clinique', 'bank', 'banca', 'banque', 'group', 'gruppe', 'gruppo', 'groupe',
 ]);
 // One kind of employer in the languages of a Swiss page. Next to a word of the order's company, the kind

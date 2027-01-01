@@ -1,6 +1,8 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { historicalJobRouteProjection } from '../scripts/lib/job-canton-relocation-plan.mjs';
+import { loadHistoricalJobRouteSeeds } from '../scripts/lib/job-historical-route-seeds.mjs';
 import { iterateJsonArrayFile } from '../scripts/lib/read-large-json.mjs';
 import type { Plugin } from 'vite';
 import {
@@ -370,6 +372,7 @@ export function localeJobsSplitPlugin(rootDir: string): Plugin {
  // referrer-aware fetch (e.g. /cerca-lavoro-ticino/<bridge>/ for a job now
  // in AI — JobBoard would otherwise show JobOrphanView even though the job
  // is alive). With id+canton the SPA can lazy-fetch /data/job-detail/{id}.json.
+ const historicalSeeds = loadHistoricalJobRouteSeeds(rootDir);
  const slugMap = jobs.map((j) => {
  const entry: Record<string, unknown> = {};
  if (j.id) entry.id = j.id;
@@ -379,6 +382,11 @@ export function localeJobsSplitPlugin(rootDir: string): Plugin {
  if (j.canton) entry.canton = j.canton;
  if (Array.isArray(j.previousSlugs) && j.previousSlugs.length) entry.previousSlugs = j.previousSlugs;
  if (j.previousSlugsByLocale) entry.previousSlugsByLocale = j.previousSlugsByLocale;
+ const historicalJobRoutes = historicalJobRouteProjection(j, historicalSeeds.get(j.id));
+ if (historicalJobRoutes) {
+  entry.historicalJobRoutes = historicalJobRoutes;
+  entry.sourcePostingUrlHref = historicalJobRoutes[0].sourcePostingUrlHref;
+ }
  return entry;
  }).filter((e) => Object.keys(e).length > 0);
  fs.writeFileSync(

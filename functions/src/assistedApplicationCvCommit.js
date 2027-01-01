@@ -16,6 +16,7 @@ import { answerRevisionText, candidateEditSnapshot, candidateReviewFlow, candida
 import { ASSISTED_APPLICATIONS_COLLECTION } from './assistedApplicationConstants.js';
 import { retentionPurgeDueAt, talentPoolConsentActive } from './assistedApplicationRetention.js';
 import { documentFileId } from './assistedApplicationExtraDocuments.js';
+import { nextKeptAnswers } from './assistedApplicationKeptAnswers.js';
 import { rebuildTailoredCvPdf, supersededPhotoPdf, tailoredCvChanges } from './assistedApplicationTailoredCvPdf.js';
 
 /** A refused commit or rebuild, answered with its status and code (409 changed_meanwhile, 503 storage_unavailable). */
@@ -44,7 +45,7 @@ export async function deleteStored(bucket, orderId, keys) {
   }));
 }
 
-function retentionWriteAllowed(order, nowMs) {
+export function retentionWriteAllowed(order, nowMs) {
   if (!order || order.retentionPurgingAt != null || order.retentionPurgedAt != null || order.retentionPayloadPurgedAt != null) return false;
   const purgeDueAt = retentionPurgeDueAt(order);
   return talentPoolConsentActive(order) || purgeDueAt == null || nowMs < purgeDueAt;
@@ -100,6 +101,27 @@ async function writeCandidateAnswerLedger(transaction, db, profileRef, profileSn
   if (patch) transaction.set(profileRef, patch, {
     mergeFields: ['applicationQuestionAnswers', 'applicationQuestionAnswerEvidence', 'applicationQuestionAnswersUpdatedAt'],
   });
+}
+
+/**
+ * The maps a save of answers writes WHOLE, computed from the flow it read: the answer by question, its proof
+ * and its origin. Two saves that overlap (two tabs, a slow check, a double click) would each write the maps
+ * without the other's answer, and the first answer, still in `answers`, would lose the proof that releases
+ * its hold. The commit is refused when they changed since the read; the review endpoint then reads again
+ * and saves on top (assistedApplicationReview.js).
+ */
+const WHOLE_ANSWER_MAPS = ['questionAnswers', 'questionAnswerSnapshots', 'questionAnswerSnapshotIds', 'questionAnswerCompatibility',
+  'questionAnswerConfirmationHashes', 'questionAnswerSources', 'orderQuestionAnswersEvidenceVersion', 'answerSuggestionDismissals'];
+
+function stableValue(value) {
+  if (Array.isArray(value)) return value.map(stableValue);
+  if (!value || typeof value !== 'object') return value ?? null;
+  return Object.fromEntries(Object.keys(value).sort().map((key) => [key, stableValue(value[key])]));
+}
+
+function sameAnswerMaps(left, right) {
+  const maps = (flow) => JSON.stringify(WHOLE_ANSWER_MAPS.map((field) => stableValue(flow?.[field])));
+  return maps(left) === maps(right);
 }
 
 /**
@@ -194,7 +216,7 @@ async function editSnapshotGuardMatches({ db, transaction, orderId, order, flow,
   return sameCandidateEditSnapshot(currentSnapshot, guard.snapshot);
 }
 
-export async function commitRebuild({ db, bucket, orderId, flow, draft, state = 'candidate_review', edits = false, created = [], flowPatch = null, draftPatch, answerSnapshotGuard = null, editSnapshotGuard = null, replaceAnswerMaps = false, candidateAnswerLedger = null, nowMs }) {
+export async function commitRebuild({ db, bucket, orderId, flow, draft, state = 'candidate_review', edits = false, created = [], flowPatch = null, draftPatch, answerSnapshotGuard = null, editSnapshotGuard = null, replaceAnswerMaps = false, storedFlow = null, keptAnswers = null, candidateAnswerLedger = null, nowMs }) {
   const orderRef = db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(orderId);
   const flowRef = flowRefFor(db, orderId);
   const draftRef = draftRefFor(db, orderId);
@@ -213,6 +235,7 @@ export async function commitRebuild({ db, bucket, orderId, flow, draft, state = 
     const current = { flow: flowSnapshot.data() || {}, draft: draftSnapshot.data() || {} };
     const unchanged = current.flow.state === state
       && Number(current.flow.round || 1) === Number(flow.round || 1)
+      && (!replaceAnswerMaps || sameAnswerMaps(current.flow, storedFlow || flow))
       && await answerSnapshotGuardMatches({ db, transaction, orderId, order: orderSnapshot.data() || {}, flow: current.flow, draft: current.draft,
         profileRecord: profileSnapshot?.data() || {}, guard: answerSnapshotGuard })
       && await editSnapshotGuardMatches({ db, transaction, orderId, order: orderSnapshot.data() || {}, flow: current.flow, draft: current.draft,
@@ -230,6 +253,9 @@ export async function commitRebuild({ db, bucket, orderId, flow, draft, state = 
       if (answers !== undefined) transaction.set(flowRef, { answers, updatedAt: nowMs }, { merge: true });
       if (Object.keys(answerMaps).length) transaction.set(flowRef, answerMaps, { mergeFields: Object.keys(answerMaps) });
     } else if (committedFlowPatch) transaction.set(flowRef, { ...committedFlowPatch, updatedAt: nowMs }, { merge: true });
+    if (keptAnswers) {
+      transaction.set(flowRef, { keptAnswers: nextKeptAnswers(current.flow.keptAnswers, keptAnswers).map }, { mergeFields: ['keptAnswers'] });
+    }
     transaction.set(draftRef, draftPatch, { merge: true });
     return true;
   });
@@ -264,11 +290,13 @@ export async function rebuildCvToCommit({ created = [], ...input }) {
  * the submission (decision 7). Only the request's own keys are written. A
  * submitted or failed flow keeps its PDF (the record of what left); a
  * renderer or a Storage that fails saves nothing; no bucket, no answers.
+ * @param {object} input storedFlow: the flow as read from Firestore when `flow` is a projection of it;
+ *   keptAnswers: what the save could not take and which kept texts it settles (assistedApplicationKeptAnswers.js)
  * @returns {Promise<{rebuilt:boolean}>}
  */
 export async function saveAnswersWithCv({ db, bucket, orderId, order, flow, draft, answers, answerQuestionSnapshots = {}, answerSnapshotQuestions = null,
   answerSuggestionDismissals = null, confirmedAnswerOrigins = {}, nowMs, answerActor = null, communicationLocale: requestedCommunicationLocale = null, requireAnswerContracts = false,
-  readAnswers = null }) {
+  readAnswers = null, storedFlow = flow, keptAnswers = null }) {
   const communicationLocale = normalizeAnswerCommunicationLocale(requestedCommunicationLocale)
     || normalizeAnswerCommunicationLocale(order?.locale)
     || await resolveAnswerCommunicationLocale({ db, order }) || 'it';
@@ -346,6 +374,7 @@ export async function saveAnswersWithCv({ db, bucket, orderId, order, flow, draf
       if (!currentOrder.exists || !retentionWriteAllowed(currentOrder.data(), Date.now())
         || !currentFlow.exists || currentFlow.data()?.state !== flow.state
         || Number(currentFlow.data()?.round || 1) !== Number(flow.round || 1)
+        || !sameAnswerMaps(currentFlow.data(), storedFlow)
         || !await answerSnapshotGuardMatches({ db, transaction, orderId, order: currentOrder.data() || {}, flow: currentFlow.data() || {}, draft: currentDraft.data() || {},
           profileRecord: profileSnapshot?.data() || {},
           guard: { answerIds: Object.keys(sourceQuestionSnapshotGuard), snapshots: sourceQuestionSnapshotGuard, storedAnswers: storedAnswerGuard,
@@ -366,6 +395,9 @@ export async function saveAnswersWithCv({ db, bucket, orderId, order, flow, draf
         questionAnswerSources: questionAnswerSnapshots.sources,
         orderQuestionAnswersEvidenceVersion }, { mergeFields: ['questionAnswers', 'questionAnswerSnapshots', 'questionAnswerSnapshotIds',
         'questionAnswerCompatibility', 'questionAnswerConfirmationHashes', 'questionAnswerSources', 'orderQuestionAnswersEvidenceVersion'] });
+      if (keptAnswers) {
+        transaction.set(flowRef, { keptAnswers: nextKeptAnswers(currentFlow.data()?.keptAnswers, keptAnswers).map }, { mergeFields: ['keptAnswers'] });
+      }
       return true;
     });
     if (!committed) throw new CvCommitError('changed_meanwhile', 409);
@@ -381,7 +413,7 @@ export async function saveAnswersWithCv({ db, bucket, orderId, order, flow, draf
       questionAnswerSources: questionAnswerSnapshots.sources,
       orderQuestionAnswersEvidenceVersion,
       ...(answerSuggestionDismissals ? { answerSuggestionDismissals } : {}) },
-    replaceAnswerMaps: true,
+    replaceAnswerMaps: true, storedFlow, keptAnswers,
     answerSnapshotGuard: { answerIds: Object.keys(sourceQuestionSnapshotGuard), snapshots: sourceQuestionSnapshotGuard, storedAnswers: storedAnswerGuard,
       answerOrigins: confirmedAnswerOrigins, draftRound: Number(draft?.round) || 1, actor: answerActor, nowMs, communicationLocale },
     candidateAnswerLedger,

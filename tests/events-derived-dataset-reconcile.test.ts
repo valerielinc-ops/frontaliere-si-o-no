@@ -9,6 +9,7 @@ import {
   EVENT_DESCRIPTION_PROMPT_VERSION,
   sourceDescriptionHash,
 } from '../scripts/lib/event-description-policy.mjs';
+import { loadEventsDataset } from '../scripts/lib/events-utils.mjs';
 
 const ROOT = path.resolve(__dirname, '..');
 const RECONCILE_SCRIPT = path.join(ROOT, 'scripts/ci/reconcile-data-refresh-main.mjs');
@@ -325,11 +326,25 @@ function createCarriedScenario({ editedOnMain = false, droppedByCrawl = false } 
 }
 
 function dataset(repository: string) {
-  return JSON.parse(git(repository, ['show', 'HEAD:data/events.json'])) as {
-    schemaVersion?: number;
-    generatedAt?: string;
-    events: Array<Record<string, unknown>>;
-  };
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'events-reconcile-dataset-read-'));
+  try {
+    const header = JSON.parse(git(repository, ['show', 'HEAD:data/events.json']));
+    const dataDir = path.join(temp, 'data');
+    fs.mkdirSync(dataDir, { recursive: true });
+    fs.writeFileSync(path.join(dataDir, 'events.json'), `${JSON.stringify(header)}\n`);
+    for (const part of Array.isArray(header.parts) ? header.parts : []) {
+      const target = path.join(dataDir, ...String(part.path).split('/'));
+      fs.mkdirSync(path.dirname(target), { recursive: true });
+      fs.writeFileSync(target, git(repository, ['show', `HEAD:data/${part.path}`]));
+    }
+    return loadEventsDataset(path.join(dataDir, 'events.json'), { normalizeStartTimes: false }) as {
+      schemaVersion?: number;
+      generatedAt?: string;
+      events: Array<Record<string, unknown>>;
+    };
+  } finally {
+    fs.rmSync(temp, { recursive: true, force: true });
+  }
 }
 
 function replaceHeadDatasetWithParts(scenario: { repository: string; refresh: string }) {
@@ -424,9 +439,9 @@ describe('events derived dataset reconciliation', () => {
 
     expect(result.status).toBe(1);
     // The caches conflict too, and the reconciler can merge them: the message
-    // lists the two files that stop it, not every file in conflict.
-    expect(result.stderr).toContain(
-      'Unresolved refresh conflict outside event caches: data/events.json, public/data/events.json',
+    // lists the derived files that stop it, not every file in conflict.
+    expect(result.stderr).toMatch(
+      /Unresolved refresh conflict outside event caches: data\/events-parti\/[a-z0-9-]+\.json, data\/events\.json, public\/data\/events\.json/u,
     );
     expect(result.stderr).not.toContain('data/events-geocode-cache.json');
     // Nothing was committed: the refresh branch is where it was.

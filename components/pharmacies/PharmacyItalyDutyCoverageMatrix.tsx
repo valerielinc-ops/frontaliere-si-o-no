@@ -4,6 +4,7 @@ import {
   buildItalyDutyWeekModel,
   currentItalyDutyWeekStart,
   formatItalyDutyDateTime,
+  hasPublishedItalyDutyIntervals,
   type ItalyDutySourceRegistry,
 } from '@/services/pharmacies/italyDuty';
 import { pharmacyById, pharmacyCitySlug, provinceSlugForPharmacy } from '@/services/pharmacies/data';
@@ -182,7 +183,7 @@ export default function PharmacyItalyDutyCoverageMatrix({ locale, now, duties, s
       <div className="grid gap-5 md:grid-cols-3">
         {model.provinces.map((province) => <section key={province.code} className="rounded-2xl border border-edge bg-surface p-5 shadow-sm" data-coverage-kind="italy-province" data-province-code={province.code} data-italy-duty-published={province.publishable ? 'true' : undefined}>
           <h3 className="font-display text-xl font-bold text-heading">{province.name}</h3>
-          {province.publishable && province.duties.length > 0
+          {hasPublishedItalyDutyIntervals(province)
             ? <div className="mt-4 space-y-3">{province.duties.map((duty) => {
               const pharmacy = pharmacyById(duty.pharmacyId);
               const path = detailPath(duty.pharmacyId, locale);

@@ -20,6 +20,7 @@ import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { useEscapeToClose } from '@/components/shared/useEscapeToClose';
 import { createPortal } from 'react-dom';
 import { X, Lightbulb, Send, CheckCircle2 } from 'lucide-react';
+import TextLimitHint from '@/components/shared/TextLimitHint';
 import { useTranslation } from '@/services/i18n';
 import { Analytics } from '@/services/analytics';
 import { captureEvent } from '@/services/posthog';
@@ -33,6 +34,7 @@ const DISMISSED_KEY = 'feature_survey_dismissed'; // timestamp once dismissed/an
 const PAGE_VIEW_KEY = 'feature_survey_pageviews';
 const DISMISS_DAYS = 90; // long cooldown — survey, not a recurring nag
 const MIN_TIME_MS = 25_000; // 25s on site before it may appear
+const MAX_OTHER_TEXT = 280; // the field counts, it never cuts
 const PAGE_VIEW_THRESHOLD = 2; // only engaged visitors
 
 // Stable option ids (locale-independent) so PostHog aggregates across languages.
@@ -121,9 +123,12 @@ const FeatureSurvey: React.FC = () => {
     Analytics.trackUIInteraction('feature_survey', 'card', 'survey', 'dismiss');
   };
 
+  const trimmed = otherText.trim();
+  const otherTooLong = selected === 'other' && trimmed.length > MAX_OTHER_TEXT;
+
   const handleSubmit = () => {
     if (!selected) return;
-    const trimmed = otherText.trim().slice(0, 280);
+    if (otherTooLong) return;
     const payload: Record<string, string> = {
       feature: selected,
       page: window.location.pathname,
@@ -206,14 +211,17 @@ const FeatureSurvey: React.FC = () => {
             </div>
 
             {selected === 'other' && (
-              <textarea
-                value={otherText}
-                onChange={(e) => setOtherText(e.target.value)}
-                maxLength={280}
-                rows={2}
-                placeholder={t('survey.feature.otherPlaceholder')}
-                className="mt-3 w-full px-3 py-2 bg-surface-alt border border-edge rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-info text-strong text-sm resize-none"
-              />
+              <>
+                <textarea
+                  value={otherText}
+                  onChange={(e) => setOtherText(e.target.value)}
+                  rows={2}
+                  placeholder={t('survey.feature.otherPlaceholder')}
+                  aria-invalid={otherTooLong || undefined}
+                  className="mt-3 w-full px-3 py-2 bg-surface-alt border border-edge rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-info text-strong text-sm resize-none"
+                />
+                <TextLimitHint length={trimmed.length} max={MAX_OTHER_TEXT} />
+              </>
             )}
 
             <div className="mt-3 flex items-center justify-between gap-2">
@@ -227,7 +235,7 @@ const FeatureSurvey: React.FC = () => {
               <button
                 type="button"
                 onClick={handleSubmit}
-                disabled={!selected}
+                disabled={!selected || otherTooLong}
                 className="inline-flex items-center gap-2 px-4 py-2.5 bg-gradient-to-r from-info-strong to-success-strong text-on-accent text-sm font-bold rounded-xl hover:from-info-strong-hover hover:to-success-strong-hover transition-[color,background-color,border-color,opacity] disabled:opacity-50 disabled:cursor-not-allowed shadow-lg"
               >
                 <Send className="w-4 h-4" />

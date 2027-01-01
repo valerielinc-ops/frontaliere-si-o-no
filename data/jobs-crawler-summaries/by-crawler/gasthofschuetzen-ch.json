@@ -1,38 +1,162 @@
 {
   "key": "gasthofschuetzen-ch",
   "label": "Gasthof zum Schützen",
-  "generatedAt": "2026-12-30T09:13:54.097Z",
-  "total": 0,
-  "discovered": null,
-  "parsed": null,
-  "lastFetchOutcome": "connection_error",
+  "generatedAt": "2027-01-01T09:11:21.563Z",
+  "total": 2,
+  "discovered": 2,
+  "parsed": 2,
+  "lastFetchOutcome": null,
   "fetchReceipt": {
     "specKey": "gasthofschuetzen-ch",
     "seedUrls": [
       "https://www.hotelcareer.ch/jobs/gasthof-zum-sch%C3%BCtzen-ag-75678"
     ],
-    "phase": "listing",
-    "pages": 1,
-    "httpStatuses": [],
-    "listingTerminalStatus": null,
-    "listingCompletion": null,
+    "phase": "detail",
+    "pages": 6,
+    "httpStatuses": [
+      {
+        "status": 200,
+        "url": "https://www.hotelcareer.ch/jobs/gasthof-zum-sch%C3%BCtzen-ag-75678"
+      },
+      {
+        "status": 200,
+        "url": "https://gasthofschuetzen.ch/"
+      },
+      {
+        "status": 200,
+        "url": "https://gasthofschuetzen.ch/kontakt/"
+      },
+      {
+        "status": 200,
+        "url": "https://gasthofschuetzen.ch/impressum/"
+      },
+      {
+        "status": 200,
+        "url": "https://www.hotelcareer.ch/jobs/gasthof-zum-sch%C3%BCtzen-ag-75678/chef-de-partie-3995560?rltr=comp"
+      },
+      {
+        "status": 200,
+        "url": "https://www.hotelcareer.ch/jobs/gasthof-zum-sch%C3%BCtzen-ag-75678/koch-k%C3%B6chin-100-im-waldhaus-gehren-3936751?rltr=comp"
+      }
+    ],
+    "listingTerminalStatus": 200,
+    "listingCompletion": "complete",
     "proxiedBy": [],
     "fetchOutcome": null,
-    "fetchDetail": "Prospector fetch failed for https://www.hotelcareer.ch/jobs/gasthof-zum-sch%C3%BCtzen-ag-75678: transport other"
+    "fetchDetail": null
   },
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "abortKind": "connection-level-fetch",
-  "written": 0,
+  "written": 2,
+  "detailCandidates": 2,
+  "detailGone": 0,
+  "detailRejected": 0,
+  "resurrectedJobs": 0,
+  "resurrectedWindowDays": 7,
+  "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 2,
   "removedCount": 0,
   "unchangedCount": 0,
+  "durationMs": 13112,
+  "avgDurationMs": 13112,
+  "durationHistory": [
+    13112
+  ],
   "newJobs": [],
-  "updatedJobs": [],
+  "updatedJobs": [
+    {
+      "id": "gasthofschuetzen-ch-008d5252f38c",
+      "slug": "koch-kochin-100-im-waldhaus-gehren-gasthof-zum-schutzen-aarau",
+      "company": "Gasthof zum Schützen",
+      "companyKey": "gasthofschuetzen-ch",
+      "companyDomain": "hotelcareer.ch",
+      "title": "Koch/Köchin 100% im Waldhaus Gehren",
+      "location": "Aarau",
+      "canton": "AG",
+      "url": "https://www.hotelcareer.ch/jobs/gasthof-zum-sch%c3%bctzen-ag-75678/koch-k%c3%b6chin-100-im-waldhaus-gehren-3936751?rltr=comp",
+      "source": "Gasthof zum Schützen Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2027-01-01T09:11:08.547Z",
+      "addressLocality": "Aarau",
+      "addressRegion": "AG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "5000",
+      "streetAddress": "Aarau",
+      "category": "hospitality",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-10",
+      "postedDate": "2026-12-10",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.hotelcareer.ch/jobs/gasthof-zum-sch%c3%bctzen-ag-75678/koch-k%c3%b6chin-100-im-waldhaus-gehren-3936751?rltr=comp",
+      "firstSeenAt": "2026-12-31T21:13:21.686Z",
+      "salaryMin": 68500,
+      "salaryMax": 85500,
+      "salarySource": "estimated",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-10T09:11:08.547Z",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 97,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 25,
+        "completeness": 25
+      }
+    },
+    {
+      "id": "gasthofschuetzen-ch-95b8c7845d9f",
+      "slug": "capo-partita-in-cucina-gasthof-zum-schutzen-aarau",
+      "company": "Gasthof zum Schützen",
+      "companyKey": "gasthofschuetzen-ch",
+      "companyDomain": "hotelcareer.ch",
+      "title": "Chef de Partie",
+      "location": "Aarau",
+      "canton": "AG",
+      "url": "https://www.hotelcareer.ch/jobs/gasthof-zum-sch%c3%bctzen-ag-75678/chef-de-partie-3995560?rltr=comp",
+      "source": "Gasthof zum Schützen Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2027-01-01T09:11:08.545Z",
+      "addressLocality": "Aarau",
+      "addressRegion": "AG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "5000",
+      "streetAddress": "Aarau",
+      "category": "hospitality",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "senior",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-10",
+      "postedDate": "2026-12-10",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.hotelcareer.ch/jobs/gasthof-zum-sch%c3%bctzen-ag-75678/chef-de-partie-3995560?rltr=comp",
+      "firstSeenAt": "2026-12-31T21:13:21.684Z",
+      "salaryMin": 68500,
+      "salaryMax": 85500,
+      "salarySource": "estimated",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-10T09:11:08.545Z",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 93,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 18,
+        "translation": 25,
+        "completeness": 25
+      }
+    }
+  ],
   "removedJobs": [],
   "unchangedJobs": [],
-  "earlyExit": true,
-  "exitCode": 0,
-  "codeCommit": "58a0d05a56bdceb1d6d3bcd9f2dbcd46fd7303c6"
+  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
 }

@@ -610,25 +610,30 @@
     "slugByLocale": {
       "it": "ufficio-fiscale-del-servizio-clienti-dei-dipendenti-80-100-stadt-luzern-luzern",
       "en": "employee-customer-service-tax-office-80-100-stadt-luzern-luzern",
-      "de": "mitarbeiter-in-kundendienst-steueramt-80-100-stadt-luzern-luzern",
+      "de": "mitarbeiter-in-kundendienst-steueramt-80-100-stadt-luzern-luzern-a3af9195",
       "fr": "bureau-des-impots-du-service-a-la-clientele-des-employes-80-100-stadt-luzern-luzern"
     },
     "sector": "Amministrazione Pubblica",
     "expiredAt": "2026-12-22T09:59:25.632Z",
-    "previousSlugs": [
-      "mitarbeiter-in-kundendienst-steueramt-80-100-stadt-luzern-luzern",
-      "collaboratore-trice-in-kundendienst-steueramt-80-100-stadt-luzern"
-    ],
     "previousSlugsByLocale": {
       "it": [
-        "mitarbeiter-in-kundendienst-steueramt-80-100-stadt-luzern-luzern",
-        "collaboratore-trice-in-kundendienst-steueramt-80-100-stadt-luzern"
+        "mitarbeiter-in-kundendienst-steueramt-80-100-stadt-luzern-luzern-a3af9195",
+        "collaboratore-trice-in-kundendienst-steueramt-80-100-stadt-luzern-385ec528",
+        "collaboratore-trice-in-kundendienst-steueramt-80-100-stadt-luzern",
+        "mitarbeiter-in-kundendienst-steueramt-80-100-stadt-luzern-luzern"
       ],
       "en": [
+        "mitarbeiter-in-kundendienst-steueramt-80-100-stadt-luzern-luzern-a3af9195",
+        "collaboratore-trice-in-kundendienst-steueramt-80-100-stadt-luzern-385ec528",
         "mitarbeiter-in-kundendienst-steueramt-80-100-stadt-luzern-luzern"
       ],
       "fr": [
+        "mitarbeiter-in-kundendienst-steueramt-80-100-stadt-luzern-luzern-a3af9195",
+        "collaboratore-trice-in-kundendienst-steueramt-80-100-stadt-luzern-385ec528",
         "mitarbeiter-in-kundendienst-steueramt-80-100-stadt-luzern-luzern"
+      ],
+      "de": [
+        "collaboratore-trice-in-kundendienst-steueramt-80-100-stadt-luzern-385ec528"
       ]
     },
     "postalCode": "6003",
@@ -664,6 +669,29 @@
         "path": "/fr/trouver-emploi-lucerne/ufficio-fiscale-del-servizio-clienti-dei-dipendenti-80-100-stadt-luzern-luzern",
         "canton": "LU"
       }
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "mitarbeiter-in-kundendienst-steueramt-80-100-stadt-luzern-luzern-a3af9195": "LU",
+        "collaboratore-trice-in-kundendienst-steueramt-80-100-stadt-luzern-385ec528": "LU"
+      },
+      "en": {
+        "mitarbeiter-in-kundendienst-steueramt-80-100-stadt-luzern-luzern-a3af9195": "LU",
+        "collaboratore-trice-in-kundendienst-steueramt-80-100-stadt-luzern-385ec528": "LU"
+      },
+      "de": {
+        "mitarbeiter-in-kundendienst-steueramt-80-100-stadt-luzern-luzern-a3af9195": "LU",
+        "collaboratore-trice-in-kundendienst-steueramt-80-100-stadt-luzern-385ec528": "LU"
+      },
+      "fr": {
+        "mitarbeiter-in-kundendienst-steueramt-80-100-stadt-luzern-luzern-a3af9195": "LU",
+        "collaboratore-trice-in-kundendienst-steueramt-80-100-stadt-luzern-385ec528": "LU"
+      }
+    },
+    "previousSlugs": [
+      "collaboratore-trice-in-kundendienst-steueramt-80-100-stadt-luzern",
+      "mitarbeiter-in-kundendienst-steueramt-80-100-stadt-luzern-luzern",
+      "collaboratore-trice-in-kundendienst-steueramt-80-100-stadt-luzern-385ec528"
     ]
   },
   {

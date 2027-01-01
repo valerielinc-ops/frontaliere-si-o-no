@@ -1,18 +1,24 @@
 {
   "schemaVersion": 1,
-  "year": 2026,
-  "generatedAt": "2026-10-05T09:44:09.891Z",
+  "year": 2027,
+  "generatedAt": "2027-01-01T07:05:30.590Z",
   "sources": [
     {
       "id": "ahv-iv-leaflets",
       "publisher": "Centro d'informazione AVS/AI con l'UFAS",
-      "url": "https://www.ahv-iv.ch/p/3.01.d",
-      "note": "Promemoria 3.01, 2.01, 2.08: URL permanenti, anno dichiarato in copertina"
+      "url": "https://www.ahv-iv.ch/p/2.01.d",
+      "note": "Promemoria 2.01 e 2.08 su contributi salariali e disoccupazione, con i rispettivi anni in copertina"
+    },
+    {
+      "id": "bsv-annual-amounts",
+      "publisher": "Ufficio federale delle assicurazioni sociali (UFAS/BSV)",
+      "url": "https://www.bsv.admin.ch/dam/it/sd-web/7b0mzel2zpRw/i_Importi-validi_2027_bf.pdf",
+      "note": "Rendite AVS e massimali 3a validi dal 1° gennaio 2027"
     },
     {
       "id": "bsv-pillar-3a",
       "publisher": "Ufficio federale delle assicurazioni sociali (UFAS/BSV)",
-      "url": "https://www.bsv.admin.ch/it/contributi-al-pilastro-3a"
+      "url": "https://www.bsv.admin.ch/dam/it/sd-web/7b0mzel2zpRw/i_Importi-validi_2027_bf.pdf"
     },
     {
       "id": "bsv-occupational",
@@ -43,12 +49,12 @@
   ],
   "federal": {
     "avs": {
-      "minMonthlyCHF": 1260,
-      "maxMonthlyCHF": 2520,
-      "maxAnnualCHF": 30240,
+      "minMonthlyCHF": 1280,
+      "maxMonthlyCHF": 2560,
+      "maxAnnualCHF": 30720,
       "fullContributionYears": 44,
-      "asOf": 2026,
-      "source": "https://www.ahv-iv.ch/p/3.01.d"
+      "asOf": 2027,
+      "source": "https://www.bsv.admin.ch/dam/it/sd-web/7b0mzel2zpRw/i_Importi-validi_2027_bf.pdf"
     },
     "contributions": {
       "avsPct": 8.7,
@@ -67,22 +73,22 @@
       "source": "https://www.ahv-iv.ch/p/2.08.d"
     },
     "lpp": {
-      "entryThresholdCHF": 22680,
-      "coordinationDeductionCHF": 26460,
-      "minCoordinatedSalaryCHF": 3780,
-      "maxInsuredSalaryCHF": 90720,
-      "minInterestRatePct": 1.25,
-      "minInterestRateSince": 2024,
+      "entryThresholdCHF": 23040,
+      "coordinationDeductionCHF": 26880,
+      "minCoordinatedSalaryCHF": 3840,
+      "maxInsuredSalaryCHF": 92160,
+      "minInterestRatePct": 2,
+      "minInterestRateSince": 2027,
       "minConversionRatePct": 6.8,
       "derivation": "soglie art. 2, 7 e 8 LPP: 3/4, 7/8, 1/8 e 3 volte la rendita AVS massima annua; conversione minima art. 14 cpv. 2 LPP",
       "source": "https://www.fedlex.admin.ch/eli/cc/1983/797_797_797/it",
       "interestSource": "https://www.bsv.admin.ch/de/altersvorsorge-beruflichen-vorsorge"
     },
     "pillar3a": {
-      "maxWithLppCHF": 7258,
-      "maxWithoutLppCHF": 36288,
+      "maxWithLppCHF": 7373,
+      "maxWithoutLppCHF": 36864,
       "derivation": "art. 7 cpv. 1 OPP3: 8% e 40% del limite superiore LPP",
-      "source": "https://www.bsv.admin.ch/it/contributi-al-pilastro-3a"
+      "source": "https://www.bsv.admin.ch/dam/it/sd-web/7b0mzel2zpRw/i_Importi-validi_2027_bf.pdf"
     }
   },
   "capitalWithdrawalTax": {
@@ -92,7 +98,7 @@
       250000,
       500000
     ],
-    "year": 2026
+    "year": 2027
   },
   "publicPensionFundsVerifiedAt": "2026-10-05",
   "cantons": {
@@ -109,9 +115,9 @@
         "municipality": "Aarau",
         "bfsId": 4001,
         "taxCHF": [
-          4679,
-          17188,
-          39899
+          4498,
+          16334,
+          37120
         ]
       }
     },
@@ -125,9 +131,9 @@
         "municipality": "Appenzell",
         "bfsId": 3101,
         "taxCHF": [
-          3311,
-          11501,
-          25701
+          3308,
+          11489,
+          25689
         ]
       }
     },
@@ -144,9 +150,9 @@
         "municipality": "Herisau",
         "bfsId": 3001,
         "taxCHF": [
-          7937,
-          22401,
-          49543
+          7934,
+          22389,
+          49531
         ]
       }
     },
@@ -163,9 +169,9 @@
         "municipality": "Bern",
         "bfsId": 351,
         "taxCHF": [
-          4628,
-          16323,
-          41259
+          4584,
+          16188,
+          40940
         ]
       }
     },
@@ -182,9 +188,9 @@
         "municipality": "Liestal",
         "bfsId": 2829,
         "taxCHF": [
-          3837,
-          12151,
-          33601
+          3834,
+          12139,
+          33589
         ]
       }
     },
@@ -201,9 +207,9 @@
         "municipality": "Basel",
         "bfsId": 2701,
         "taxCHF": [
-          5287,
-          20651,
-          47251
+          5284,
+          20639,
+          47239
         ]
       }
     },
@@ -220,9 +226,9 @@
         "municipality": "Fribourg",
         "bfsId": 2196,
         "taxCHF": [
-          3237,
-          17401,
-          46501
+          3234,
+          17389,
+          46489
         ]
       }
     },
@@ -239,9 +245,9 @@
         "municipality": "Genève",
         "bfsId": 6621,
         "taxCHF": [
-          4125,
-          15551,
-          37051
+          4116,
+          15530,
+          37019
         ]
       }
     },
@@ -258,9 +264,9 @@
         "municipality": "Glarus",
         "bfsId": 1632,
         "taxCHF": [
-          5365,
-          15971,
-          34641
+          5382,
+          16009,
+          34729
         ]
       }
     },
@@ -277,9 +283,9 @@
         "municipality": "Chur",
         "bfsId": 3901,
         "taxCHF": [
-          3237,
-          10651,
-          28501
+          3234,
+          10639,
+          28489
         ]
       }
     },
@@ -296,9 +302,9 @@
         "municipality": "Delémont",
         "bfsId": 6711,
         "taxCHF": [
-          6174,
-          21396,
-          48183
+          6171,
+          21384,
+          48171
         ]
       }
     },
@@ -315,9 +321,9 @@
         "municipality": "Luzern",
         "bfsId": 1061,
         "taxCHF": [
-          3553,
-          13007,
-          29757
+          3498,
+          12838,
+          29413
         ]
       }
     },
@@ -334,9 +340,9 @@
         "municipality": "Neuchâtel",
         "bfsId": 6458,
         "taxCHF": [
-          5676,
-          19562,
-          42276
+          5673,
+          19550,
+          42264
         ]
       }
     },
@@ -353,9 +359,9 @@
         "municipality": "Stans",
         "bfsId": 1509,
         "taxCHF": [
-          3572,
-          12421,
-          27546
+          3600,
+          12495,
+          27706
         ]
       }
     },
@@ -369,9 +375,9 @@
         "municipality": "Sarnen",
         "bfsId": 1407,
         "taxCHF": [
-          5656,
-          16699,
-          36097
+          5653,
+          16687,
+          36085
         ]
       }
     },
@@ -388,9 +394,9 @@
         "municipality": "St. Gallen",
         "bfsId": 3203,
         "taxCHF": [
-          5883,
-          17266,
-          37231
+          5880,
+          17254,
+          37219
         ]
       }
     },
@@ -407,9 +413,9 @@
         "municipality": "Schaffhausen",
         "bfsId": 2939,
         "taxCHF": [
-          3079,
-          11771,
-          26242
+          3076,
+          11759,
+          26230
         ]
       }
     },
@@ -426,9 +432,9 @@
         "municipality": "Solothurn",
         "bfsId": 2601,
         "taxCHF": [
-          5026,
-          17700,
-          38851
+          5023,
+          17688,
+          38839
         ]
       }
     },
@@ -445,9 +451,9 @@
         "municipality": "Schwyz",
         "bfsId": 1372,
         "taxCHF": [
-          1926,
-          12041,
-          31876
+          1923,
+          12029,
+          31864
         ]
       }
     },
@@ -464,9 +470,9 @@
         "municipality": "Frauenfeld",
         "bfsId": 4566,
         "taxCHF": [
-          6561,
-          18961,
-          40621
+          6558,
+          18949,
+          40609
         ]
       }
     },
@@ -483,9 +489,9 @@
         "municipality": "Bellinzona",
         "bfsId": 5002,
         "taxCHF": [
-          4397,
-          13551,
-          35342
+          4394,
+          13539,
+          35330
         ]
       }
     },
@@ -502,9 +508,9 @@
         "municipality": "Altdorf (UR)",
         "bfsId": 1201,
         "taxCHF": [
-          4242,
-          13164,
-          29026
+          4239,
+          13152,
+          29014
         ]
       }
     },
@@ -521,9 +527,9 @@
         "municipality": "Lausanne",
         "bfsId": 5586,
         "taxCHF": [
-          4589,
-          17361,
-          41947
+          4263,
+          16277,
+          39430
         ]
       }
     },
@@ -540,9 +546,9 @@
         "municipality": "Sion",
         "bfsId": 6266,
         "taxCHF": [
-          4737,
-          15335,
-          43921
+          4734,
+          15323,
+          43909
         ]
       }
     },
@@ -559,9 +565,9 @@
         "municipality": "Zug",
         "bfsId": 1711,
         "taxCHF": [
-          2734,
-          11253,
-          28253
+          2731,
+          11241,
+          28241
         ]
       }
     },
@@ -578,9 +584,9 @@
         "municipality": "Zürich",
         "bfsId": 261,
         "taxCHF": [
-          4817,
-          14601,
-          35068
+          4814,
+          14589,
+          35056
         ]
       }
     }

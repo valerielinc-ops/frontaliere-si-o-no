@@ -1,7 +1,7 @@
 {
   "key": "mountains-ch",
   "label": "Engadin St. Moritz Mountains AG",
-  "generatedAt": "2026-12-30T11:03:02.415Z",
+  "generatedAt": "2027-01-01T10:55:47.121Z",
   "total": 2,
   "discovered": 2,
   "parsed": 2,
@@ -12,7 +12,7 @@
       "https://www.mountains.ch/de/offene-stellen"
     ],
     "phase": "detail",
-    "pages": 6,
+    "pages": 5,
     "httpStatuses": [
       {
         "status": 200,
@@ -52,78 +52,16 @@
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 21738,
-  "avgDurationMs": 21738,
+  "durationMs": 16754,
+  "avgDurationMs": 16754,
   "durationHistory": [
-    21738
+    16754
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "mountains-ch-e8130da12b54",
-      "slug": "responsabile-della-reception-e-dei-banchetti-engadin-st-moritz-mountains-ag-7500-st-moritz",
-      "company": "Engadin St. Moritz Mountains AG",
-      "companyKey": "mountains-ch",
-      "companyDomain": "mountains.ch",
-      "title": "Leitung Rezeption und Bankette",
-      "location": "7500 St. Moritz",
-      "canton": "GR",
-      "url": "https://www.mountains.ch/de/offene-stellen/leitung-rezeption-und-bankette",
-      "source": "Engadin St. Moritz Mountains AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-28T10:56:36.192Z",
-      "addressLocality": "St. Moritz",
-      "addressRegion": "GR",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "7500",
-      "streetAddress": "Via S. Gian 30",
-      "category": "hospitality",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.mountains.ch/de/offene-stellen/leitung-rezeption-und-bankette",
-      "firstSeenAt": "2026-11-04T21:50:30.511Z",
-      "salaryMin": 63500,
-      "salaryMax": 79000,
-      "salarySource": "estimated",
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "Engadin St. Moritz Mountains AG",
-        "streetAddress": "Via S. Gian 30",
-        "postalCode": "7500",
-        "registeredName": "Engadin St. Moritz Mountains AG",
-        "matchType": "exact",
-        "streetAddressSource": "zefix-registry",
-        "jobPostalCode": "7500",
-        "addressLocality": "St. Moritz",
-        "addressRegion": "GR",
-        "checkedAt": "2026-11-16T15:23:08.822Z"
-      },
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T10:56:36.192Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-29T10:55:52.772Z",
-      "_qualityScore": 95,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 23
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "id": "mountains-ch-84dab299dc9e",
@@ -137,7 +75,7 @@
       "url": "https://www.mountains.ch/de/offene-stellen/schnupperlehre-seilbahnmechatronikerin-efz",
       "source": "Engadin St. Moritz Mountains AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:02:52.024Z",
+      "crawledAt": "2027-01-01T10:55:35.723Z",
       "addressLocality": "St. Moritz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -174,7 +112,7 @@
         "checkedAt": "2026-11-16T15:23:08.822Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T11:02:52.024Z",
+      "validThrough": "2027-02-03T10:55:35.723Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -196,7 +134,7 @@
       "url": "https://www.mountains.ch/de/offene-stellen/kassierer",
       "source": "Engadin St. Moritz Mountains AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T11:02:52.023Z",
+      "crawledAt": "2027-01-01T10:55:35.722Z",
       "addressLocality": "St. Moritz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -233,7 +171,7 @@
         "checkedAt": "2026-11-16T15:23:08.822Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-04T11:02:52.023Z",
+      "validThrough": "2027-03-04T10:55:35.722Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -244,5 +182,5 @@
       }
     }
   ],
-  "codeCommit": "58a0d05a56bdceb1d6d3bcd9f2dbcd46fd7303c6"
+  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
 }

@@ -23,7 +23,7 @@ describe('secret alert sweep', () => {
       'utf8',
     );
     expect(workflow).toContain(
-      "SECRET_SCAN_ALLOWED_UNAVAILABLE: 'valerielinc-ops/villacomo,valerielinc-ops/frontaliere-operator'",
+      "SECRET_SCAN_ALLOWED_UNAVAILABLE: 'valerielinc-ops/villacomo,valerielinc-ops/frontaliere-operator,valerielinc-ops/eteria-ops'",
     );
   });
 

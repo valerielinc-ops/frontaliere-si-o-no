@@ -32,7 +32,6 @@ describe('Swiss canton pharmacy calendar parser', () => {
       html: BASEL_SOURCE_HTML,
       sourceUrl: BASEL_SOURCE_URL,
       fetchedAt: FETCHED_AT,
-      calendarYear: 2026,
     });
 
     expect(parsed.coverageName).toBe('Basilea Città');
@@ -70,7 +69,6 @@ describe('Swiss canton pharmacy calendar parser', () => {
       html,
       sourceUrl: BASEL_SOURCE_URL,
       fetchedAt: FETCHED_AT,
-      calendarYear: 2026,
     })).toThrow('Basel-Stadt page no longer declares year-round opening');
   });
 
@@ -79,7 +77,6 @@ describe('Swiss canton pharmacy calendar parser', () => {
       html: ZURICH_SOURCE_HTML,
       sourceUrl: ZURICH_SOURCE_URL,
       fetchedAt: FETCHED_AT,
-      calendarYear: 2026,
     });
 
     expect(parsed.coverageName).toBe('Zurigo');
@@ -111,7 +108,6 @@ describe('Swiss canton pharmacy calendar parser', () => {
       html,
       sourceUrl: ZURICH_SOURCE_URL,
       fetchedAt: FETCHED_AT,
-      calendarYear: 2026,
     })).toThrow('Zürich page no longer declares daily 24-hour opening');
   });
 

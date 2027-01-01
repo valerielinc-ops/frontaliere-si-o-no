@@ -1,7 +1,7 @@
 {
   "crawlerKey": "veeam",
-  "assembledAt": "2026-12-29T23:09:18.445Z",
-  "runId": "179857807029976301",
+  "assembledAt": "2026-12-31T10:49:20.353Z",
+  "runId": "179870767229978461",
   "jobs": [
     {
       "id": "veeam-6af2e294fe2f",
@@ -34,7 +34,7 @@
       "url": "https://job-boards.eu.greenhouse.io/veeamsoftware/jobs/5079149101",
       "source": "Veeam Software Dedicated Parser (Greenhouse)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-29T23:08:59.023Z",
+      "crawledAt": "2026-12-31T10:49:08.569Z",
       "addressLocality": "Baar",
       "addressRegion": "ZG",
       "streetAddress": "Lindenstrasse 16",
@@ -89,7 +89,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T23:08:59.023Z",
+      "validThrough": "2027-03-17T10:49:08.569Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -181,6 +181,7 @@ import { readAttr, scanMarkupStartTagGroups, scanMarkupStartTags } from '../scri
 import { MID_PLUGINS_FAST } from '../scripts/lib/mid-plugins-flag.mjs';
 import { readHeadOrAll } from '../scripts/lib/readHead.mjs';
 import { RELATED_SEARCH_MIRROR_MARKER } from './shared/relatedSearchMirrorMarker.mjs';
+import { SEARCH_CLUSTER_NOINDEX_TARGET_MARKER } from './shared/searchClusterNoindexTargetMarker.mjs';
 import { shouldEmitLocale, EMIT_ALL_LOCALES, localeOfDistPath } from './shared/localeEmitFilter';
 import {
   normalizeRelatedSearchClusterPath,
@@ -3053,6 +3054,21 @@ export function decideClusterEmission(input: {
     noindex,
     sitemapEligible: !noindex,
   };
+}
+
+/**
+ * Write the emission verdict into the page: `noindex,follow` plus the marker
+ * that tells the SEO crawl this noindex is deliberate. Both read the composed
+ * `noindex`, so a new reason to withhold indexation is declared automatically.
+ * An indexable page is returned untouched.
+ */
+export function declareClusterNoindex(
+  html: string,
+  emission: Pick<ClusterEmissionDecision, 'noindex'>,
+): string {
+  if (!emission.noindex) return html;
+  return replaceRobotsMeta(html, 'noindex,follow')
+    .replace('</head>', ` ${SEARCH_CLUSTER_NOINDEX_TARGET_MARKER}\n </head>`);
 }
 
 /** Minimal structural view of GscDemandEvidence — keeps this decidable in tests. */
@@ -7160,9 +7176,7 @@ function buildRelatedSearchClustersPlugin(rootDir: string): Plugin {
           ctx.floorFillJobs,
           activeJobSitemapLocs,
         );
-        const __clHtml = __clNoindex
-          ? replaceRobotsMeta(__clWithFloorFill, 'noindex,follow')
-          : __clWithFloorFill;
+        const __clHtml = declareClusterNoindex(__clWithFloorFill, __clEmission);
         const __clMirrorHtml = __clMirrorPaths.size > 0
           ? stripHreflangForClusterMirror(__clHtml).replace(
               '</head>',

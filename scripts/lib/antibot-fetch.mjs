@@ -26,10 +26,12 @@
  *   - public vacancy pages only: no login, no paywall, no private area;
  *   - no CAPTCHA solving, human or paid: a CAPTCHA the browser cannot pass is a
  *     failed fetch (`null`) and the member stays blocked;
- *   - robots.txt is obeyed. It is read through the same rung as the page (a
- *     source that challenges even robots.txt only answers a browser). A robots
- *     file that cannot be read for a reason other than "not found" is NOT read
- *     as permission: the fetch fails closed;
+ *   - robots.txt is obeyed unless the owner switch says otherwise
+ *     (`robotsEnforced()`, CRAWLER_RESPECT_ROBOTS='0': the file is not read at
+ *     all). When obeyed it is read through the same rung as the page (a source
+ *     that challenges even robots.txt only answers a browser). A robots file
+ *     that cannot be read for a reason other than "not found" is NOT read as
+ *     permission: the fetch fails closed;
  *   - at most one request per host every `hostDelayMs` (default 2.5 s, or the
  *     host's own Crawl-delay when longer), with a growing wait after a 429/403;
  *   - a browser User-Agent is sent on these two rungs only.
@@ -39,6 +41,7 @@
  * fleet calls this module, and removing the field switches the member off.
  */
 import { looksLikeAntiBotChallenge } from './jina-proxy.mjs';
+import { robotsEnforced } from './robots-policy.mjs';
 import { chromeUserAgent, isStealthBrowser, launchStealthOrChromium } from './stealth-browser.mjs';
 
 export const ANTIBOT_STEPS = Object.freeze(['browser', 'tls', 'cloakbrowser']);
@@ -161,6 +164,7 @@ export function sameSiteAfterRedirect(requestedUrl, finalUrl) {
  * @param {'browser'|'tls'|'cloakbrowser'} options.step
  * @param {number} [options.hostDelayMs]
  * @param {number} [options.timeoutMs]
+ * @param {boolean} [options.respectRobots] default: the owner switch CRAWLER_RESPECT_ROBOTS
  * @param {(url: string) => Promise<AntiBotPage>} [options.transport] tests: replaces the rung
  * @param {typeof launchStealthOrChromium} [options.launch] tests: replaces the browser launcher
  * @param {() => number} [options.now]
@@ -171,6 +175,7 @@ export function createAntiBotFetcher({
   step,
   hostDelayMs = ANTIBOT_DEFAULT_HOST_DELAY_MS,
   timeoutMs = 45_000,
+  respectRobots = robotsEnforced(),
   transport,
   launch = launchStealthOrChromium,
   now = Date.now,
@@ -354,14 +359,14 @@ export function createAntiBotFetcher({
 
   /**
    * One public page through the member's rung. Resolves to the HTML, or `null`
-   * when robots.txt forbids it, cannot be read, or the page stays a challenge or
-   * a refusal after the bounded backoff.
+   * when robots.txt (if obeyed) forbids it or cannot be read, or the page stays
+   * a challenge or a refusal after the bounded backoff.
    */
   async function fetchHtml(rawUrl) {
     const url = new URL(rawUrl);
     if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
     const host = url.host.toLowerCase();
-    const robots = await readRobots(url.origin, host);
+    const robots = respectRobots ? await readRobots(url.origin, host) : { text: '', readable: true };
     if (!robots.readable) {
       log(`⚠️ antibot-fetch[${step}] ${host}: ${robots.reason}; robots.txt not readable, fetch refused`);
       return null;
@@ -382,7 +387,7 @@ export function createAntiBotFetcher({
         log(`⚠️ antibot-fetch[${step}] ${host}: redirected to another site (${new URL(page.url).host}) for ${url.pathname}`);
         return null;
       }
-      if (page.url && !sameOrigin(rawUrl, page.url)) {
+      if (respectRobots && page.url && !sameOrigin(rawUrl, page.url)) {
         // Same host, another scheme or port: that origin has its own robots.txt,
         // and it must allow the path the redirect landed on.
         const landed = new URL(page.url);

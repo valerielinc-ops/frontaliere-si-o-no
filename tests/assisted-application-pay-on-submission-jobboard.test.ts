@@ -103,7 +103,12 @@ describe('JobBoard, two ways to pay', () => {
 
     const payment = between('const boardCheckoutPaymentProps', 'const assistedApplicationOfferJsx');
     expect(payment).toContain('...unifiedPaymentOptions');
-    expect(payment).toContain('<div className="min-h-[496px] min-w-0">{assistedApplicationCardPanelJsx}</div>');
+    expect(payment).toContain('<div className="min-w-0">{assistedApplicationCardPanelJsx}</div>');
+    // The panel reserves its own height; the 496 px of the long SumUp form left an empty band under the compact one.
+    expect(source).not.toContain('min-h-[496px]');
+    // Without an account the widget is only the sign-in button of the bar, on both single screens.
+    expect(payment).toContain('paymentInBar: Boolean(assistedSignInJsx) && !sumUpPaymentDismissed,');
+    expect(source).toContain('paymentInBar={boardFallbackSingleScreen ? boardCheckoutPaymentProps.paymentInBar : unifiedAssistedCheckout && Boolean(assistedSignInJsx)}');
 
     const fallback = between('const assistedApplicationOfferJsx', 'const spontaneousOfferJsx');
     expect(fallback).toMatch(/activeSumUpPayment && !sumUpPaymentDismissed && !unifiedAssistedCheckout && !boardFallbackSingleScreen[^]*?<SumUpPaymentSheet/);

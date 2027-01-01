@@ -28,7 +28,13 @@ export const ANSWER_VALIDATION_SCHEMA = OBJ({
 });
 
 const MAX_PATTERN = 200;
-const MAX_ANSWER = 500;
+/**
+ * The longest answer a question takes when its rule states no shorter limit. It is part of the contract each
+ * confirmed answer is bound to (`sanitizeValidation` writes it in every rule): raising it would ask again
+ * what was already answered. The page counts against it and the server refuses past it: never a cut.
+ */
+export const MAX_ANSWER_CHARS = 500;
+const MAX_ANSWER = MAX_ANSWER_CHARS;
 const clean = (value, max) => String(value ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
 const int = (value, max) => (Number.isInteger(value) && value > 0 ? Math.min(value, max) : 0);
 const num = (value) => (typeof value === 'number' && Number.isFinite(value) ? value : null);
@@ -121,6 +127,12 @@ export function answerMessage(result, question, locale = 'it') {
   return own || (result.reason === 'pattern' ? `${fallback}${example}` : fallback);
 }
 
+/** How many characters the answer may have: the rule's own limit, else the shared one. */
+export function answerMaxLength(question) {
+  const own = Number(question?.validation?.maxLength);
+  return Number.isInteger(own) && own > 0 ? Math.min(own, MAX_ANSWER) : MAX_ANSWER;
+}
+
 /**
  * @param {string} value the answer
  * @param {{type?:string, options?:string[], required?:boolean, minDate?:string|null, validation?:object}} question
@@ -129,11 +141,13 @@ export function answerMessage(result, question, locale = 'it') {
  * @returns {{ok:true} | {ok:false, reason:string, message:string}}
  */
 export function validateAnswer(value, question, { todayIso = '' } = {}) {
-  const text = clean(value, MAX_ANSWER + 1);
+  const text = clean(value, Infinity);
   const rule = question?.validation || {};
   const fail = (reason) => ({ ok: false, reason, message: rule.message || '' });
   if (!text) return question?.required ? fail('required') : { ok: true };
-  if (text.length > (rule.maxLength || MAX_ANSWER)) return fail('too_long');
+  // A portal's own option is right whatever its length: the candidate did not write it and cannot shorten it.
+  if (question?.type === 'choice' && question.options?.includes(text)) return { ok: true };
+  if (text.length > answerMaxLength(question)) return fail('too_long');
   if (rule.minLength && text.length < rule.minLength) return fail('too_short');
   switch (question?.type) {
     case 'date': {

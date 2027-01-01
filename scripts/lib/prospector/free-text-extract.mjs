@@ -74,6 +74,12 @@ export const FREE_TEXT_RESPONSE_SCHEMA = {
 };
 
 const MAX_SOURCE_CHARS = 16000;
+// The answer repeats the text of every opening, so its room follows the page:
+// about half a token per character. The ceiling is the lowest output limit
+// among the models of the shared chain that accept a long answer.
+const MIN_ANSWER_TOKENS = 2200;
+const MAX_ANSWER_TOKENS = 8000;
+const ANSWER_TOKENS_PER_CHARACTER = 0.5;
 const MIN_SOURCE_WORDS = 4;
 const PERMANENT_APPLICATION_RE = /\b(?:candidatur[ae]\s+(?:permanent|spontan)|candidature\s+spontan(?:e|ée)|postulation\s+spontan(?:e|ée)|initiativbewerbung|blindbewerbung|spontaneous\s+application|unsolicited\s+application)\b/i;
 const FREE_TEXT_SYSTEM_PROMPT = [
@@ -164,6 +170,34 @@ function parseJsonResponse(value) {
   const end = raw.lastIndexOf('}');
   if (start < 0 || end <= start) return null;
   try { return JSON.parse(raw.slice(start, end + 1)); } catch { return null; }
+}
+
+function answerTokensFor(pageText) {
+  const wanted = Math.ceil(pageText.length * ANSWER_TOKENS_PER_CHARACTER);
+  return Math.min(MAX_ANSWER_TOKENS, Math.max(MIN_ANSWER_TOKENS, wanted));
+}
+
+/**
+ * Why an answer could not be read, without copying any of its text. An answer
+ * cut at `maxTokens` is either broken JSON or, when the provider closes it on
+ * its own, valid JSON without the last array.
+ */
+function unreadableAnswerReason(response, parsed, maxTokens) {
+  const raw = typeof response === 'string' ? response.trim() : JSON.stringify(response ?? '');
+  const missing = ['vacancies', 'permanentApplications'].filter((key) => !Array.isArray(parsed?.[key]));
+  const kind = parsed ? `missing ${missing.join(' and ')}` : /^(?:```(?:json)?\s*)?\{/i.test(raw) ? 'unterminated JSON' : 'not JSON';
+  return `invalid_free_text_response_shape (${kind}, ${raw.length} characters, maxTokens ${maxTokens})`;
+}
+
+/**
+ * The failure text ends in the public crawl receipt: drop the long list of
+ * models, which would push the actual errors out, and the account identifier.
+ */
+function llmErrorReason(error) {
+  return String(error?.message || error || 'llm_failed')
+    .replace(/ Chain: \[[^\]]*\]\./, '')
+    .replace(/\borg_\w+/g, 'org_[redacted]')
+    .slice(0, 300);
 }
 
 function parseAbsoluteUrl(value, baseUrl) {
@@ -379,6 +413,7 @@ export async function extractFreeTextOffers(html, pageUrl, context = {}) {
   }
   const pageText = bodyTextOf(html).slice(0, MAX_SOURCE_CHARS);
   const callLLM = context.callLLM || defaultCallLLM;
+  const maxTokens = answerTokensFor(pageText);
   let response;
   try {
     response = await callLLM([
@@ -388,7 +423,7 @@ export async function extractFreeTextOffers(html, pageUrl, context = {}) {
       jsonMode: true,
       jsonSchema: { name: 'prospector_free_text_offers_v1', schema: FREE_TEXT_RESPONSE_SCHEMA },
       temperature: 0,
-      maxTokens: 2200,
+      maxTokens,
       timeout: context.timeout ?? 45000,
     });
   } catch (error) {
@@ -396,7 +431,7 @@ export async function extractFreeTextOffers(html, pageUrl, context = {}) {
       vacancies: [],
       permanentApplications: [],
       contractVersion: FREE_TEXT_CONTRACT_VERSION,
-      llmFailure: String(error?.message || error || 'llm_failed').slice(0, 300),
+      llmFailure: llmErrorReason(error),
       reasonCode: 'free_text_llm_failure',
     };
   }
@@ -406,7 +441,7 @@ export async function extractFreeTextOffers(html, pageUrl, context = {}) {
       vacancies: [],
       permanentApplications: [],
       contractVersion: FREE_TEXT_CONTRACT_VERSION,
-      llmFailure: 'invalid_free_text_response_shape',
+      llmFailure: unreadableAnswerReason(response, parsed, maxTokens),
       reasonCode: 'free_text_llm_failure',
     };
   }

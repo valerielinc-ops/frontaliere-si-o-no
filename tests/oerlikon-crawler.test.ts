@@ -1,10 +1,11 @@
-import { describe, it, expect } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
 import {
   OERLIKON_KEY,
   OERLIKON_COMPANY_NAME,
   isOerlikonJob,
   isTrustedDomain,
   buildOerlikonJobUrl,
+  fetchAllOerlikonJobs,
 } from '../scripts/lib/oerlikon-job-parser.mjs';
 import { slugify } from '../scripts/lib/crawler-template.mjs';
 
@@ -84,6 +85,55 @@ describe('Oerlikon crawler parser', () => {
   it('decodes an HTML-escaped SuccessFactors URL title once', () => {
     expect(buildOerlikonJobUrl('Research&amp;Development-&apos;Team', '12345'))
       .toBe("https://careers.oerlikon.com/job/Research&Development-'Team/12345-en_US");
+  });
+
+  // ── Sede svizzera ──
+  describe('sede di un annuncio con piu\' luoghi', () => {
+    afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
+
+    // Righe con la forma reale dell'API (31-12-2026): ogni luogo chiude col paese ISO-3 e uno spazio.
+    async function crawl(rows: Array<{ id: number; title: string; places?: string[] }>) {
+      vi.spyOn(console, 'log').mockImplementation(() => {});
+      vi.stubGlobal('fetch', vi.fn(async (input: unknown) => {
+        const url = String((input as { url?: string })?.url ?? input);
+        if (!url.includes('/services/recruiting/v1/jobs')) return new Response('<html></html>', { status: 200 });
+        return new Response(JSON.stringify({
+          totalJobs: rows.length,
+          jobSearchResult: rows.map(({ id, title, places }) => ({
+            response: { id, unifiedStandardTitle: title, urlTitle: title.replace(/ /g, '-'), jobLocationShort: places },
+          })),
+        }), { status: 200, headers: { 'content-type': 'application/json' } });
+      }));
+      return fetchAllOerlikonJobs();
+    }
+
+    it('pubblica la sede CHE anche quando non e\' la prima', async () => {
+      const [job] = await crawl([{ id: 104785, title: 'Marketing Coordinator', places: ['München, DEU ', 'Pfäffikon, SZ, CHE '] }]);
+      expect(job).toMatchObject({ location: 'Pfäffikon, SZ', addressLocality: 'Pfäffikon, SZ', canton: 'SZ' });
+    });
+
+    it('non cambia gli annunci con la sede svizzera al primo posto', async () => {
+      const jobs = await crawl([
+        { id: 105619, title: 'Process Owner', places: ['Pfäffikon, SZ, CHE ', 'Warsaw, POL '] },
+        { id: 105595, title: 'Audit Specialist', places: ['Mendrisio, TI, CHE '] },
+        { id: 104915, title: 'Project Manager', places: ['Wohlen, CHE '] },
+      ]);
+      expect(jobs.map(({ location, canton }) => [location, canton])).toEqual([['Pfäffikon, SZ', 'SZ'], ['Mendrisio, TI', 'TI'], ['Wohlen', 'AG']]);
+    });
+
+    it('esclude l\'annuncio che dichiara solo sedi estere', async () => {
+      const jobs = await crawl([
+        { id: 1, title: 'Head of AI', places: ['Brugherio, ITA ', 'Garching, DEU '] },
+        { id: 2, title: 'Project Manager', places: ['Wohlen, CHE '] },
+      ]);
+      expect(jobs.map(({ title }) => title)).toEqual(['Project Manager']);
+    });
+
+    it('usa la sede aziendale solo se la fonte non dichiara alcun luogo', async () => {
+      const [job] = await crawl([{ id: 3, title: 'Engineer' }]);
+      expect(job.location).toBeTruthy();
+      expect(job.addressCountry).toBe('CH');
+    });
   });
 
   // ── Job Shape Validation ──

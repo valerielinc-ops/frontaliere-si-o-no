@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { cvToSend } from './assistedApplicationDocxInPlace.js';
-import { documentFilesOf, photoFilesOf, requiredDocumentsFor } from './assistedApplicationExtraDocuments.js';
+import { documentFilesToSend, requiredDocumentsFor } from './assistedApplicationExtraDocuments.js';
 import { isAssistedApplicationCvKey } from './assistedApplicationCvCheck.js';
 
 export const POSTAL_PACKET_MAX_SOURCE_BYTES = 48 * 1024 * 1024;
@@ -131,8 +131,7 @@ const exemptionOf = (document, flow) => {
 /** Include only materials the candidate must submit; an exempt document must not reappear as an attachment. */
 export function postalPacketSources({ order, orderId, flow, draft }) {
   const requested = requiredDocumentsFor(draft, flow);
-  const filesForDocument = (document) => document.kind === 'photo'
-    ? photoFilesOf(flow, orderId, document) : documentFilesOf(flow, orderId, document.id);
+  const filesForDocument = (document) => documentFilesToSend(flow, orderId, document);
   const selected = cvToSend(draft, flow, order);
   const cvRequirement = requested.find((document) => document.id === 'curriculum_vitae');
   const cv = cvRequirement && exemptionOf(cvRequirement, flow) ? null : {

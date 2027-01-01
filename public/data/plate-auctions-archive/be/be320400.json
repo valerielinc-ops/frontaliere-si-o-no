@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "be-232112",
+      "sourceKey": "BE",
+      "sourceRecordId": "232112",
+      "canton": "Berna",
+      "platePrefix": "BE",
+      "plateNumber": "320400",
+      "normalizedPlate": "BE320400",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 390,
+      "bidCount": 1,
+      "endsAt": "2026-12-30T20:00:00.000Z",
+      "closedAt": "2026-12-30T20:00:00.000Z",
+      "officialAuctionUrl": "https://auktion-be.ch/de/",
+      "officialDetailUrl": "https://auktion-be.ch/de/auction/232112",
+      "sourceFetchedAt": "2026-12-30T14:20:23.834Z",
+      "lastVerifiedAt": "2026-12-30T14:20:23.834Z",
+      "firstSeenAt": "2026-12-24T06:08:15.614Z",
+      "lastSeenAt": "2026-12-30T14:20:23.834Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "c189916cad78"
+    }
+  ]
+}

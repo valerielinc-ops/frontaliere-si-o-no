@@ -4604,7 +4604,6 @@
     "expiredAt": "2026-12-08T21:49:08.145Z",
     "previousSlugs": [
       "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-xppuj4",
-      "metzger-in-fleischfachfrau-fleischfachmann-coop-wil",
       "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-az1keg",
       "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-uq7887",
       "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-9363ef95",
@@ -4616,12 +4615,13 @@
       "boucher-specialiste-de-la-viande-specialiste-de-la-viande-coop-genossenschaft-turgovia",
       "boucher-specialiste-de-la-viande-specialiste-de-la-viande-coop-genossenschaft-turgovia-e28c92a4",
       "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-turgovia-dd37394a",
-      "metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-turgovia"
+      "metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-turgovia",
+      "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-9717658e"
     ],
     "previousSlugsByLocale": {
       "it": [
         "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-xppuj4",
-        "metzger-in-fleischfachfrau-fleischfachmann-coop-wil",
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-9717658e",
         "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-turgovia-dd37394a",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-az1keg",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-uq7887",
@@ -4636,7 +4636,7 @@
         "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-az1keg",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-uq7887",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-6mwpkp",
-        "metzger-in-fleischfachfrau-fleischfachmann-coop-wil",
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-9717658e",
         "butcher-meat-specialist-meat-specialist-coop-genossenschaft-turgovia-6ee3c1dc",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-turgovia"
       ],
@@ -4645,7 +4645,7 @@
         "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-az1keg",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-uq7887",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-6mwpkp",
-        "metzger-in-fleischfachfrau-fleischfachmann-coop-wil",
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-9717658e",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-turgovia-c5fd0f32"
       ],
       "fr": [
@@ -4654,7 +4654,7 @@
         "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-az1keg",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-uq7887",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-6mwpkp",
-        "metzger-in-fleischfachfrau-fleischfachmann-coop-wil",
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-9717658e",
         "boucher-specialiste-de-la-viande-specialiste-de-la-viande-coop-genossenschaft-turgovia-e28c92a4",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-turgovia"
       ]
@@ -4662,40 +4662,40 @@
     "previousSlugCantonByLocale": {
       "it": {
         "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-az1keg": "SG",
-        "metzger-in-fleischfachfrau-fleischfachmann-coop-wil": "SG",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-uq7887": "SG",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-9363ef95": "SG",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-6mwpkp": "SG",
         "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-turgovia-9605daa3": "SG",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-2": "SG",
-        "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-turgovia-dd37394a": "TG"
+        "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-turgovia-dd37394a": "TG",
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-9717658e": "TG"
       },
       "en": {
         "butcher-meat-specialist-meat-specialist-coop-genossenschaft-turgovia": "SG",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-az1keg": "SG",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-uq7887": "SG",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-6mwpkp": "SG",
-        "metzger-in-fleischfachfrau-fleischfachmann-coop-wil": "SG",
         "butcher-meat-specialist-meat-specialist-coop-genossenschaft-turgovia-6ee3c1dc": "SG",
-        "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-turgovia-dd37394a": "TG"
+        "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-turgovia-dd37394a": "TG",
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-9717658e": "TG"
       },
       "de": {
         "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-az1keg": "SG",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-uq7887": "SG",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-6mwpkp": "SG",
-        "metzger-in-fleischfachfrau-fleischfachmann-coop-wil": "SG",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-turgovia-c5fd0f32": "SG",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-turgovia-68bb65ad": "TG",
-        "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-turgovia-dd37394a": "TG"
+        "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-turgovia-dd37394a": "TG",
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-9717658e": "TG"
       },
       "fr": {
         "boucher-specialiste-de-la-viande-specialiste-de-la-viande-coop-genossenschaft-turgovia": "SG",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-az1keg": "SG",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-uq7887": "SG",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-6mwpkp": "SG",
-        "metzger-in-fleischfachfrau-fleischfachmann-coop-wil": "SG",
         "boucher-specialiste-de-la-viande-specialiste-de-la-viande-coop-genossenschaft-turgovia-e28c92a4": "SG",
-        "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-turgovia-dd37394a": "TG"
+        "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-turgovia-dd37394a": "TG",
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-wil-9717658e": "TG"
       }
     },
     "streetAddress": "Turgovia",
@@ -6735,8 +6735,7 @@
       "magaziner-in-verkauf-coop-genossenschaft-schwyz-ea19dcc0",
       "magaziner-in-vente-coop-schwyz-doy0rz-e13508e4",
       "ventes-specialisees-dans-les-magasin-coop-genossenschaft-schwyz",
-      "magaziner-in-vente-coop-schwyz-qo4zg4",
-      "warehouse-worker-sales-coop-genossenschaft-schwyz"
+      "magaziner-in-vente-coop-schwyz-qo4zg4"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -6816,7 +6815,8 @@
         "magaziner-in-verkauf-coop-schwyz-7a533db5",
         "magaziner-in-sales-coop-schwyz-doy0rz",
         "magaziner-in-verkauf-coop-schwyz-doy0rz",
-        "magaziner-in-vente-coop-schwyz-doy0rz"
+        "magaziner-in-vente-coop-schwyz-doy0rz",
+        "warehouse-worker-sales-coop-genossenschaft-schwyz"
       ],
       "en": [
         "magaziner-in-sales-coop-schwyz-4lfs1n",
@@ -6827,7 +6827,7 @@
         "magaziner-in-vendita-coop-schwyz-doy0rz",
         "magaziner-in-verkauf-coop-schwyz-doy0rz",
         "magaziner-in-vente-coop-schwyz-doy0rz",
-        "warehouse-worker-sales-coop-genossenschaft-schwyz"
+        "warehouse-worker-sales-coop-genossenschaft-schwyz-2ea0f475"
       ],
       "de": [
         "magaziner-in-verkauf-coop-schwyz-4lfs1n",
@@ -6878,7 +6878,8 @@
         "magaziner-in-verkauf-coop-genossenschaft-schwyz-ea19dcc0",
         "magaziner-in-vendita-coop-schwyz-doy0rz",
         "magaziner-in-sales-coop-schwyz-doy0rz",
-        "magaziner-in-vente-coop-schwyz-doy0rz"
+        "magaziner-in-vente-coop-schwyz-doy0rz",
+        "warehouse-worker-sales-coop-genossenschaft-schwyz"
       ],
       "fr": [
         "magaziner-in-vente-coop-schwyz-4lfs1n",
@@ -6888,7 +6889,8 @@
         "magaziner-in-verkauf-coop-genossenschaft-schwyz",
         "magaziner-in-vendita-coop-schwyz-doy0rz",
         "magaziner-in-sales-coop-schwyz-doy0rz",
-        "magaziner-in-verkauf-coop-schwyz-doy0rz"
+        "magaziner-in-verkauf-coop-schwyz-doy0rz",
+        "warehouse-worker-sales-coop-genossenschaft-schwyz"
       ]
     },
     "postalCode": "6423",
@@ -39131,130 +39133,6 @@
     }
   },
   {
-    "slug": "franchising-partner-coop-pronto-senza-distributore-di-benzina-famiglia-business-coop-genossenschaft-basel-greifengasse",
-    "title": "Franchising Partner:in Coop Pronto ohne Tankstelle (Familienbetrieb)",
-    "titleByLocale": {
-      "it": "Franchising Partner Coop Pronto senza distributore di benzina (famiglia business)",
-      "en": "Franchising Partner Coop Pronto without gas station (family business)",
-      "de": "Franchising Partner:in Coop Pronto ohne Tankstelle (Familienbetrieb)",
-      "fr": "Franchising Partner Coop Pronto sans station-service (entreprise familiale)"
-    },
-    "company": "Coop Genossenschaft",
-    "companyKey": "coop-ticino",
-    "location": "Basel Greifengasse",
-    "addressLocality": "Basel Greifengasse",
-    "descriptionByLocale": {
-      "it": "## Franchising Partner: a Coop Pronto senza distributore di benzina (famiglia business)\n\nCoop Genossenschaft — Basel Greifengasse, BS, Svizzera\n\n- Apertura del lavoro: all'inizio del 2028 o d'accordo\n- Specialità: Vendita di cibo\n\n## Coop Pronto AG è una società del Gruppo Coop. Come azienda svizzera leader nel settore della convenienza, della stazione di rifornimento e dell'energia, gestiamo una rete di oltre 330 Coop Pronto Shops con o senza stazioni di rifornimento in Svizzera e Liechtenstein. Le sedi Coop Pronto sono gestite con successo come parte del nostro concetto di franchising. Coop Pronto AG come franchisor ne sta cercando uno:\n\n## Compiti\n- Sei responsabile dell'organizzazione fluida del tuo negozio Coop Pronto e garantisci l'implementazione degli elevati standard di Coop Pronto\n- Effettuare con successo i compiti finanziari tra cui il controllo delle figure chiave di business di un negozio Coop Pronto\n- Essi si occupano della gestione delle merci (ordini, merci in entrata controlli e manutenzione delle merci)\n- Vendono i prodotti, consigliano i clienti: all'interno e mantengono la stazione di servizio (se disponibile)\n- Essi assicurano la conformità, l'applicazione e il controllo delle disposizioni legali in materia di garanzia della qualità, protezione dei giovani e sicurezza sul lavoro\n- Essi guidano i dipendenti: all'interno: ricerca, reclutamento, formazione, retribuzione e prestazioni sociali, nonché il rispetto delle condizioni quadro del diritto del lavoro (OR e diritto del lavoro)\n\n## Requisiti\n- Hai completato la formazione nel commercio al dettaglio (o la formazione comparabile nelle vendite), preferibilmente nel commercio al dettaglio alimentare\n- Hai già guadagnato diversi anni di esperienza di leadership, avere un alto livello di competenza sociale e sono un talento organizzativo\n- È possibile aumentare un capitale totale fino a CHF 145.000. I fondi pensione non possono essere concessi\n- Ti piace il contatto con i clienti attivo\n- Ti piace lavorare con un team, sono pronti a gestire il lavoro quotidiano insieme e sono motivati a guidare la tua azienda con chiare condizioni quadro\n- Le prestazioni elevate, la flessibilità, il forte orientamento del cliente e delle vendite e la comunicazione aperta e amichevole sono tra i vostri punti di forza\n- Affari così come il pensiero imprenditoriale e agire arrotondare il tuo profilo\n- La vostra residenza è preferibilmente vicino al negozio Coop Pronto o siete pronti a muoversi\n- Essi padroneggiano la lingua regionale nella parola e nella scrittura\n- I membri della famiglia. 8-10 persone\n\n## Cosa offriamo\n- Supporto professionale sul vostro percorso di successo\n- A Funded Pronto Start Training\n- Grandi opportunità di formazione attraverso il nostro team di formazione Coop Pronto\n- Luoghi moderni e intensivi con un forte marchio nazionale e un'organizzazione professionale del concetto\n- Prodotti di qualità eccezionali, un programma di fidelizzazione del cliente di grande successo e concetti di negozio di alto rendimento e di successo\n- Nessun \"tassa di entrata\" per il concetto di franchising\n- Organizzazione personale e flessibile dell'orario di lavoro e dell'organizzazione\n- Coop Personal Discount Card\n\nTipo: A tempo pieno\nSede: Basel Greifengasse",
-      "en": "## Franchising Partner: in Coop Pronto without gas station (family business)\n\n**Coop Genossenschaft** — Basel Greifengasse, BS, Svizzera\n\n- Job opening: at the beginning of 2028 or by agreement\n- Specialty: Selling Food\n\n## Coop Pronto AG is a company of the Coop Group. As a leading Swiss company in the convenience, filling station and energy sector, we operate a network of more than 330 Coop Pronto Shops with or without filling stations in Switzerland and Liechtenstein. The Coop Pronto locations are managed very successfully as part of our franchise concept.Coop Pronto AG as a franchisor is looking for one:\n\n## Tasks\n- You are responsible for the smooth organization of your Coop Pronto shop and guarantee the implementation of the high standards of Coop Pronto\n- You successfully carry out the financial tasks including controlling the business key figures of a Coop Pronto shop\n- They take care of the goods management (orders, goods incoming controls and goods maintenance)\n- They sell the products, advise customers: inside and maintain the gas station (if available)\n- They ensure compliance, enforcement and control of the legal provisions on quality assurance, youth protection and occupational safety\n- They lead the employees: inside: search, recruitment, training, payroll and social benefits as well as compliance with the labour law framework conditions (OR and labour law)\n\n## Requirements\n- You have completed training in the retail trade (or comparable training in sales), preferably in the food retail trade\n- You have already gained several years of leadership experience, have a high level of social competence and are an organizational talent\n- You can raise a total capital of up to CHF 145,000. Pension funds cannot be contributed\n- You enjoy active customer contact\n- You enjoy working with a team, are ready to handle the daily work together and are motivated to lead your own company with clear framework conditions\n- High performance, flexibility, strong customer and sales orientation as well as open and friendly communication are among your strengths\n- Business as well as entrepreneurial thinking and acting round off your profile\n- Your residence is preferably near the Coop Pronto shop or you are ready to move\n- They master the regional language in word and writing\n- Family members mind. 8-10 persons\n\n## What we offer\n- Professional support on your path to success\n- A Funded Pronto Start Training\n- Broad training opportunities through our own Coop Pronto training team\n- Modern and customer-intensive locations with a strong national brand and a professional organization of the concept\n- Outstanding quality products, a very successful customer loyalty program and high-turnover and successful shop concepts\n- No \"entry fee\" for the franchise concept\n- Own and flexible organisation of working hours and organisation\n- Coop Personal Discount Card\n\n**Tipo:** Full-time\n**Sede:** Basel Greifengasse",
-      "de": "## Franchising Partner:in Coop Pronto ohne Tankstelle (Familienbetrieb)\n\n**Coop Genossenschaft** — Basel Greifengasse, BS, Svizzera\n\n- Stellenantritt: per Anfang 2028 oder nach Vereinbarung\n- Fachrichtung: Verkauf Food\n\n## Die Coop Pronto AG ist ein Unternehmen der Coop Gruppe. Als führendes Schweizer Unternehmen im Convenience-, Tankstellen- und Energie-Bereich betreiben wir ein Netz von über 330 Coop Pronto Shop mit oder ohne Tankstellen in der Schweiz und Liechtenstein.Wir bauen unser Coop Pronto Shop- und Coop Tankstellen-Netz laufend aus. Die Coop Pronto Standorte werden im Rahmen unseres Franchisekonzepts sehr erfolgreich geführt.Die Coop Pronto AG als Franchisegeberin sucht eine:n\n\n## Aufgaben\n- Sie sind für die reibungslose Organisation Ihres Coop Pronto Shops verantwortlich und garantieren die Umsetzung der hohen Standards von Coop Pronto\n- Sie führen erfolgreich die finanziellen Aufgaben inklusive Controlling der betriebswirtschaftlichen Kennzahlen eines Coop Pronto Shops\n- Sie kümmern sich um die Warenbewirtschaftung (Bestellungen, Wareneingangskontrollen und Warenpflege)\n- Sie verkaufen die Produkte, beraten Kund:innen und unterhalten die Tankstelle (sofern vorhanden)\n- Sie stellen die Einhaltung, Durchsetzung und Kontrolle der gesetzlichen Bestimmungen zu Qualitätssicherung, Jugendschutz und Arbeitssicherheit sicher\n- Sie führen die Mitarbeiter:innen: Suche, Rekrutierung, Einarbeitung, Lohnabrechnungen und Sozialleistungen sowie Einhaltung der arbeitsrechtlichen Rahmenbedingungen (OR und Arbeitsgesetz)\n\n## Anforderungen\n- Sie haben eine abgeschlossene Ausbildung im Detailhandel (oder eine vergleichbare Ausbildung im Verkauf), vorzugsweise im Lebensmitteldetailhandel\n- Sie konnten bereits mehrjährige Führungserfahrung sammeln, weisen eine hohe Sozialkompetenz auf und sind ein Organisationstalent\n- Sie können ein Gesamtkapital von bis CHF 145'000 aufbringen. Pensionskassengelder können nicht eingebracht werden\n- Sie haben Freude am aktiven Kundenkontakt\n- Sie arbeiten gerne mit einem Team zusammen, sind bereit, die täglichen Arbeiten gemeinsam zu bewältigen und sind motiviert, ein eigenes Unternehmen mit klaren Rahmenbedingungen zu führen\n- Hohe Leistungsbereitschaft, Flexibilität, starke Kunden- und Verkaufsorientierung sowie eine offene und freundliche Kommunikation gehören zu Ihren Stärken\n- Betriebswirtschaftliches wie auch unternehmerisches Denken und Handeln runden Ihr Profil ab\n- Ihr Wohnsitz befindet sich vorzugsweise in der Nähe des Coop Pronto Shops oder Sie sind zu einem Umzug bereit\n- Sie beherrschen die regionale Landessprache in Wort und Schrift\n- Familienmitglieder mind. 8 -10 Personen\n\n## Was wir bieten\n- Professionelle Unterstützung auf Ihrem Weg zum Erfolg\n- Eine finanzierte Pronto Start Ausbildung\n- Breite Weiterbildungsmöglichkeiten durch unser eigenes Coop Pronto Ausbildungsteam\n- Moderne und kundenintensive Standorte mit einer starken nationalen Marke und einer professionellen Organisation des Konzeptes\n- Herausragende Qualitätsprodukte, ein sehr erfolgreiches Kundenbindungsprogramm und umsatzstarke und erfolgreiche Shopkonzepte\n- Keine \"Eintritts-Gebühr\" für das Franchisekonzept\n- Eigene und flexible Gestaltung der Arbeitszeiten und Organisation\n- Coop Personalrabattkarte\n\n**Tipo:** Full-time\n**Sede:** Basel Greifengasse",
-      "fr": "## Franchising Partner: à Coop Pronto sans station service (entreprise familiale)\n\n**Coop Genossenschaft** — Basel Greifengasse, BS, Svizzera\n\n- Ouverture d'emploi: au début de 2028 ou par accord\n- Spécialité: Vente d'aliments\n\n## Coop Pronto AG est une société du groupe Coop. En tant que leader suisse dans le secteur de la commodité, de la station-service et de l'énergie, nous exploitons un réseau de plus de 330 boutiques Coop Pronto avec ou sans stations-service en Suisse et au Liechtenstein. Les emplacements de Coop Pronto sont gérés avec succès dans le cadre de notre concept de franchise. Coop Pronto AG en tant que franchiseur en cherche un :\n\n## Tâche\n- Vous êtes responsable de l'organisation harmonieuse de votre boutique Coop Pronto et de garantir la mise en œuvre des standards élevés de Coop Pronto\n- Vous réalisez avec succès les tâches financières, y compris le contrôle des chiffres clés d'une boutique Coop Pronto\n- Ils s'occupent de la gestion des marchandises (commandes, contrôles entrants et entretien des marchandises)\n- Ils vendent les produits, conseillent les clients : à l'intérieur et maintiennent la station-service (si disponible)\n- Ils assurent le respect, l'application et le contrôle des dispositions légales en matière d'assurance de la qualité, de protection de la jeunesse et de sécurité au travail\n- Ils dirigent les salariés: à l'intérieur: recherche, recrutement, formation, rémunération et prestations sociales ainsi que le respect des conditions-cadres du droit du travail (RO et droit du travail)\n\n## Exigences\n- Vous avez suivi une formation dans le commerce de détail (ou une formation comparable dans les ventes), de préférence dans le commerce de détail alimentaire.\n- Vous avez déjà acquis plusieurs années d'expérience en leadership, avez un haut niveau de compétence sociale et êtes un talent organisationnel\n- Vous pouvez lever un capital total pouvant atteindre CHF 145 000. Les caisses de retraite ne peuvent pas être versées\n- Vous aimez les contacts clients actifs\n- Vous aimez travailler avec une équipe, êtes prêt à gérer le travail quotidien ensemble et sont motivés à diriger votre propre entreprise avec des conditions de cadre claires\n- Haute performance, flexibilité, forte orientation client et ventes ainsi que communication ouverte et amicale sont parmi vos forces\n- Les affaires et la pensée entrepreneuriale complètent votre profil\n- Votre résidence est de préférence près de la boutique Coop Pronto ou vous êtes prêt à déménager\n- Ils maîtrisent la langue régionale en parole et en écriture\n- Les membres de la famille pensent. 8-10 personnes\n\n## Ce que nous offrons\n- Soutien professionnel sur la voie du succès\n- Un pronto financé commence la formation\n- Grandes possibilités de formation grâce à notre propre équipe de formation Coop Pronto\n- Lieux modernes et à forte intensité de clients avec une marque nationale forte et une organisation professionnelle du concept\n- Des produits de qualité exceptionnelle, un programme de fidélisation des clients très réussi et des concepts de magasin haut de gamme et réussi\n- Pas de \"droit d'entrée\" pour le concept de franchise\n- Organisation propre et flexible du temps de travail et de l'organisation\n- Carte de réduction personnelle Coop\n\n**Tipo:** Temps plein\n**Sede:** Basel Greifengasse"
-    },
-    "slugByLocale": {
-      "it": "franchising-partner-coop-pronto-senza-distributore-di-benzina-famiglia-business-coop-genossenschaft-basel-greifengasse",
-      "en": "franchising-partner-coop-pronto-without-gas-station-family-business-coop-genossenschaft-basel-greifengasse-f64cdc9f",
-      "de": "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-basel-greifengasse-jmnlrp",
-      "fr": "franchising-partner-coop-pronto-sans-station-service-entreprise-familiale-coop-genossenschaft-basel-3e5b6d02"
-    },
-    "sector": "",
-    "expiredAt": "2026-11-11T12:31:02.564Z",
-    "previousSlugs": [
-      "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-basel-greifengasse-jmnlrp",
-      "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-basel-greifengasse-ceeb130c",
-      "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-basel-greifengasse-07b04596",
-      "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-basel-greifengasse-56o06l",
-      "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-genossenschaft-basel-greifengasse-b14857ee",
-      "franchising-partner-coop-pronto-senza-stazione-a-gas-famiglia-business-coop-genossenschaft-basel-greifengasse-84af740f",
-      "franchising-partner-coop-pronto-without-gas-station-family-business-coop-genossenschaft-basel-greifengasse-98dade22",
-      "franchising-partner-coop-pronto-sans-station-service-entreprise-familiale-coop-genossenschaft-basel-8a46c09f",
-      "franchising-partner-coop-pronto-without-gas-station-family-business-coop-genossenschaft-basel-greifengasse",
-      "franchising-partner-coop-pronto-sans-station-service-entreprise-familiale-coop-genossenschaft-basel-greifengasse"
-    ],
-    "previousSlugsByLocale": {
-      "it": [
-        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-basel-greifengasse-jmnlrp",
-        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-basel-greifengasse-ceeb130c",
-        "franchising-partner-coop-pronto-without-gas-station-family-business-coop-genossenschaft-basel-greifengasse",
-        "franchising-partner-coop-pronto-sans-station-service-entreprise-familiale-coop-genossenschaft-basel-greifengasse",
-        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-basel-greifengasse-07b04596",
-        "franchising-partner-coop-pronto-senza-stazione-a-gas-famiglia-business-coop-genossenschaft-basel-greifengasse-84af740f",
-        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-basel-greifengasse-56o06l"
-      ],
-      "en": [
-        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-basel-greifengasse-jmnlrp",
-        "franchising-partner-coop-pronto-sans-station-service-entreprise-familiale-coop-genossenschaft-basel-greifengasse",
-        "franchising-partner-coop-pronto-without-gas-station-family-business-coop-genossenschaft-basel-greifengasse-98dade22",
-        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-basel-greifengasse-56o06l"
-      ],
-      "fr": [
-        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-basel-greifengasse-jmnlrp",
-        "franchising-partner-coop-pronto-without-gas-station-family-business-coop-genossenschaft-basel-greifengasse",
-        "franchising-partner-coop-pronto-sans-station-service-entreprise-familiale-coop-genossenschaft-basel-8a46c09f",
-        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-basel-greifengasse-56o06l"
-      ],
-      "de": [
-        "franchising-partner-coop-pronto-without-gas-station-family-business-coop-genossenschaft-basel-greifengasse",
-        "franchising-partner-coop-pronto-sans-station-service-entreprise-familiale-coop-genossenschaft-basel-greifengasse",
-        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-genossenschaft-basel-greifengasse-b14857ee",
-        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-basel-greifengasse-56o06l"
-      ]
-    },
-    "streetAddress": "Basel Greifengasse",
-    "salaryMin": 107000,
-    "salaryMax": 187500,
-    "salaryCurrency": "CHF",
-    "salaryPeriod": "YEAR",
-    "sourceIdentity": "url:https://jobs.coopjobs.ch/offene-stellen/franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb/eacebb3f-d51a-444d-a350-1e4d2f644f7d",
-    "firstSeenAt": "2026-10-12T09:30:03.328Z",
-    "sourceIdentityHistory": [
-      {
-        "sourceIdentity": "url:https://jobs.coopjobs.ch/offene-stellen/franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb/ea0a738b-9585-4f0e-b715-53ca9a7b688e",
-        "firstSeenAt": "2026-10-12T09:30:03.328Z",
-        "title": "Franchising Partner:in Coop Pronto ohne Tankstelle (Familienbetrieb)"
-      },
-      {
-        "sourceIdentity": "url:https://jobs.coopjobs.ch/offene-stellen/franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb/eacebb3f-d51a-444d-a350-1e4d2f644f7d",
-        "firstSeenAt": "2026-10-12T09:30:03.328Z",
-        "title": "Franchising Partner:in Coop Pronto ohne Tankstelle (Familienbetrieb)"
-      }
-    ],
-    "canton": "BS",
-    "previousSlugCantonByLocale": {
-      "it": {
-        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-basel-greifengasse-jmnlrp": "BS",
-        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-basel-greifengasse-ceeb130c": "BS",
-        "franchising-partner-coop-pronto-without-gas-station-family-business-coop-genossenschaft-basel-greifengasse": "BS",
-        "franchising-partner-coop-pronto-sans-station-service-entreprise-familiale-coop-genossenschaft-basel-greifengasse": "BS",
-        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-basel-greifengasse-56o06l": "BS",
-        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-basel-greifengasse-07b04596": "BS",
-        "franchising-partner-coop-pronto-senza-stazione-a-gas-famiglia-business-coop-genossenschaft-basel-greifengasse-84af740f": "BS"
-      },
-      "en": {
-        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-basel-greifengasse-jmnlrp": "BS",
-        "franchising-partner-coop-pronto-sans-station-service-entreprise-familiale-coop-genossenschaft-basel-greifengasse": "BS",
-        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-basel-greifengasse-56o06l": "BS",
-        "franchising-partner-coop-pronto-without-gas-station-family-business-coop-genossenschaft-basel-greifengasse-98dade22": "BS",
-        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-basel-greifengasse-07b04596": "BS",
-        "franchising-partner-coop-pronto-senza-stazione-a-gas-famiglia-business-coop-genossenschaft-basel-greifengasse-84af740f": "BS"
-      },
-      "fr": {
-        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-basel-greifengasse-jmnlrp": "BS",
-        "franchising-partner-coop-pronto-without-gas-station-family-business-coop-genossenschaft-basel-greifengasse": "BS",
-        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-basel-greifengasse-56o06l": "BS",
-        "franchising-partner-coop-pronto-sans-station-service-entreprise-familiale-coop-genossenschaft-basel-8a46c09f": "BS",
-        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-basel-greifengasse-07b04596": "BS",
-        "franchising-partner-coop-pronto-senza-stazione-a-gas-famiglia-business-coop-genossenschaft-basel-greifengasse-84af740f": "BS"
-      },
-      "de": {
-        "franchising-partner-coop-pronto-without-gas-station-family-business-coop-genossenschaft-basel-greifengasse": "BS",
-        "franchising-partner-coop-pronto-sans-station-service-entreprise-familiale-coop-genossenschaft-basel-greifengasse": "BS",
-        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-basel-greifengasse-56o06l": "BS",
-        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-genossenschaft-basel-greifengasse-b14857ee": "BS",
-        "franchising-partner-in-coop-pronto-ohne-tankstelle-familienbetrieb-coop-pronto-basel-greifengasse-07b04596": "BS",
-        "franchising-partner-coop-pronto-senza-stazione-a-gas-famiglia-business-coop-genossenschaft-basel-greifengasse-84af740f": "BS"
-      }
-    }
-  },
-  {
     "slug": "marketing-assistant-m-w-d-bereich-korperpflege-und-hautschutz-40-coop-basel",
     "title": "Marketing Assistant (w/m/d) Bereich Körperpflege und Hautschutz, 40%",
     "titleByLocale": {
@@ -41084,7 +40962,7 @@
     "slugByLocale": {
       "it": "aspirante-vicedirettore-vicedirettrice-regione-basilea-campagna-coop-genossenschaft-basel-land",
       "en": "deputy-managing-director-trainee-basel-land-region-coop-basel-land-mposoc",
-      "de": "aspirant-in-stv-geschaftsfuhrung-region-basel-land-coop-genossenschaft-basel-land",
+      "de": "aspirant-in-stv-geschaftsfuhrung-region-basel-land-coop-genossenschaft-basel-land-fa07c277",
       "fr": "candidat-e-a-la-direction-adjointe-region-de-bale-campagne-coop-basel-land-mposoc"
     },
     "sector": "",
@@ -41094,16 +40972,20 @@
     ],
     "previousSlugsByLocale": {
       "it": [
-        "aspirant-in-stv-geschaftsfuhrung-region-basel-land-coop-basel-land-mposoc"
+        "aspirant-in-stv-geschaftsfuhrung-region-basel-land-coop-basel-land-mposoc",
+        "aspirant-in-stv-geschaftsfuhrung-region-basel-land-coop-genossenschaft-basel-land"
       ],
       "en": [
-        "aspirant-in-stv-geschaftsfuhrung-region-basel-land-coop-basel-land-mposoc"
+        "aspirant-in-stv-geschaftsfuhrung-region-basel-land-coop-basel-land-mposoc",
+        "aspirant-in-stv-geschaftsfuhrung-region-basel-land-coop-genossenschaft-basel-land"
       ],
       "de": [
-        "aspirant-in-stv-geschaftsfuhrung-region-basel-land-coop-basel-land-mposoc"
+        "aspirant-in-stv-geschaftsfuhrung-region-basel-land-coop-basel-land-mposoc",
+        "aspirant-in-stv-geschaftsfuhrung-region-basel-land-coop-genossenschaft-basel-land-fa07c277"
       ],
       "fr": [
-        "aspirant-in-stv-geschaftsfuhrung-region-basel-land-coop-basel-land-mposoc"
+        "aspirant-in-stv-geschaftsfuhrung-region-basel-land-coop-basel-land-mposoc",
+        "aspirant-in-stv-geschaftsfuhrung-region-basel-land-coop-genossenschaft-basel-land"
       ]
     },
     "streetAddress": "Basel-Land",
@@ -41123,7 +41005,8 @@
         "aspirant-in-stv-geschaftsfuhrung-region-basel-land-coop-basel-land-mposoc": "BL"
       },
       "de": {
-        "aspirant-in-stv-geschaftsfuhrung-region-basel-land-coop-basel-land-mposoc": "BL"
+        "aspirant-in-stv-geschaftsfuhrung-region-basel-land-coop-basel-land-mposoc": "BL",
+        "aspirant-in-stv-geschaftsfuhrung-region-basel-land-coop-genossenschaft-basel-land-fa07c277": "BL"
       },
       "fr": {
         "aspirant-in-stv-geschaftsfuhrung-region-basel-land-coop-basel-land-mposoc": "BL"
@@ -45461,8 +45344,7 @@
       "aliments-pour-vendeurs-coop-city-st-gallen-nf61lo",
       "vendita-prodotti-alimentari-coop-genossenschaft-st-gallen-528a2843",
       "verkaufer-in-food-coop-genossenschaft-st-gallen-ea43e720",
-      "seller-food-coop-genossenschaft-st-gallen-26f3d68e",
-      "vendita-prodotti-alimentari-coop-genossenschaft-st-gallen"
+      "seller-food-coop-genossenschaft-st-gallen-26f3d68e"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -45485,8 +45367,7 @@
         "aliments-pour-vendeurs-coop-genossenschaft-st-gallen-f98b08",
         "vendita-prodotti-alimentari-coop-genossenschaft-st-gallen-f0466897",
         "verkaufer-in-food-coop-st-gallen-fm0nxs",
-        "verkaufer-in-food-coop-city-st-gallen-nf61lo",
-        "vendita-prodotti-alimentari-coop-genossenschaft-st-gallen"
+        "verkaufer-in-food-coop-city-st-gallen-nf61lo"
       ],
       "en": [
         "verkaufer-in-food-coop-city-st-gallen-rk1mzi",
@@ -45544,8 +45425,7 @@
         "verkaufer-in-food-coop-city-st-gallen-nf61lo",
         "seller-food-coop-city-st-gallen-nf61lo",
         "verkaufer-in-food-coop-city-st-gallen-c3b84fe7",
-        "vendita-prodotti-alimentari-coop-genossenschaft-st-gallen-528a2843",
-        "vendita-prodotti-alimentari-coop-genossenschaft-st-gallen"
+        "vendita-prodotti-alimentari-coop-genossenschaft-st-gallen-528a2843"
       ],
       "de": [
         "verkaufer-in-food-coop-city-st-gallen-c6lsk3",
@@ -45559,8 +45439,7 @@
         "verkaufer-in-food-coop-st-gallen-fm0nxs",
         "verkaufer-in-food-coop-city-st-gallen-nf61lo",
         "verkaufer-in-food-coop-city-st-gallen-c3b84fe7",
-        "vendita-prodotti-alimentari-coop-genossenschaft-st-gallen-528a2843",
-        "vendita-prodotti-alimentari-coop-genossenschaft-st-gallen"
+        "vendita-prodotti-alimentari-coop-genossenschaft-st-gallen-528a2843"
       ],
       "fr": [
         "verkaufer-in-food-coop-city-st-gallen-rk1mzi",
@@ -45617,8 +45496,7 @@
         "verkaufer-in-food-coop-city-st-gallen-nf61lo",
         "aliments-pour-vendeurs-coop-city-st-gallen-nf61lo",
         "verkaufer-in-food-coop-city-st-gallen-c3b84fe7",
-        "vendita-prodotti-alimentari-coop-genossenschaft-st-gallen-528a2843",
-        "vendita-prodotti-alimentari-coop-genossenschaft-st-gallen"
+        "vendita-prodotti-alimentari-coop-genossenschaft-st-gallen-528a2843"
       ]
     },
     "postalCode": "9000",
@@ -49864,7 +49742,6 @@
     "expiredAt": "2026-11-06T10:10:16.348Z",
     "previousSlugs": [
       "rayonleiter-in-to-go-coop-city-winterthur-nls13n",
-      "rayonleiter-in-to-go-coop-city-winterthur",
       "rayon-leader-in-to-go-coop-genossenschaft-winterthur",
       "rayon-leader-in-to-go-coop-genossenschaft-winterthur-zurich",
       "rayonleiter-in-to-go-coop-genossenschaft-winterthur-zurich-27fgvk",
@@ -49881,7 +49758,7 @@
     "previousSlugsByLocale": {
       "it": [
         "rayonleiter-in-to-go-coop-city-winterthur-nls13n",
-        "rayonleiter-in-to-go-coop-city-winterthur",
+        "rayonleiter-in-to-go-coop-city-winterthur-e0edec78",
         "rayon-leader-in-to-go-coop-genossenschaft-winterthur",
         "rayon-leader-in-to-go-coop-genossenschaft-winterthur-zurich",
         "rayonleiter-in-to-go-coop-genossenschaft-winterthur-zurich-27fgvk",
@@ -49901,7 +49778,8 @@
         "rayonleiter-in-to-go-coop-city-winterthur-zurich-cd1imp",
         "rayonleiter-in-to-go-coop-genossenschaft-winterthur-zurich-27fgvk",
         "rayon-leader-in-food-coop-genossenschaft-winterthur",
-        "rayonleiter-in-food-coop-winterthur-zurich-rryp9j"
+        "rayonleiter-in-food-coop-winterthur-zurich-rryp9j",
+        "rayonleiter-in-to-go-coop-city-winterthur-e0edec78"
       ],
       "fr": [
         "rayonleiter-in-to-go-coop-city-winterthur-nls13n",
@@ -49909,12 +49787,14 @@
         "rayonleiter-in-to-go-coop-city-winterthur-zurich-cd1imp",
         "rayonleiter-in-to-go-coop-genossenschaft-winterthur-zurich-27fgvk",
         "rayon-leader-dans-la-nourriture-coop-genossenschaft-winterthur",
-        "rayonleiter-in-food-coop-winterthur-zurich-rryp9j"
+        "rayonleiter-in-food-coop-winterthur-zurich-rryp9j",
+        "rayonleiter-in-to-go-coop-city-winterthur-e0edec78"
       ],
       "de": [
         "rayonleiter-in-to-go-coop-city-winterthur-zurich-cd1imp",
         "rayonleiter-in-to-go-coop-genossenschaft-winterthur-zurich-27fgvk",
-        "rayonleiter-in-food-coop-winterthur-zurich-rryp9j"
+        "rayonleiter-in-food-coop-winterthur-zurich-rryp9j",
+        "rayonleiter-in-to-go-coop-city-winterthur-e0edec78"
       ]
     },
     "postalCode": "8400",
@@ -49951,7 +49831,6 @@
     "previousSlugCantonByLocale": {
       "it": {
         "rayonleiter-in-to-go-coop-city-winterthur-nls13n": "ZH",
-        "rayonleiter-in-to-go-coop-city-winterthur": "ZH",
         "rayon-leader-in-to-go-coop-genossenschaft-winterthur": "ZH",
         "rayon-leader-in-to-go-coop-genossenschaft-winterthur-zurich": "ZH",
         "rayonleiter-in-to-go-coop-genossenschaft-winterthur-zurich-27fgvk": "ZH",
@@ -49963,7 +49842,8 @@
         "rayon-leader-dans-la-nourriture-coop-genossenschaft-winterthur": "ZH",
         "rayonleiter-in-food-coop-winterthur-zurich": "ZH",
         "rayonleiter-in-to-go-coop-city-winterthur-zurich-cd1imp": "ZH",
-        "rayonleiter-in-to-go-coop-city-winterthur-zurich": "ZH"
+        "rayonleiter-in-to-go-coop-city-winterthur-zurich": "ZH",
+        "rayonleiter-in-to-go-coop-city-winterthur-e0edec78": "ZH"
       },
       "en": {
         "rayonleiter-in-to-go-coop-city-winterthur-nls13n": "ZH",
@@ -49971,7 +49851,8 @@
         "rayonleiter-in-to-go-coop-city-winterthur-zurich-cd1imp": "ZH",
         "rayonleiter-in-to-go-coop-genossenschaft-winterthur-zurich-27fgvk": "ZH",
         "rayon-leader-in-food-coop-genossenschaft-winterthur": "ZH",
-        "rayonleiter-in-food-coop-winterthur-zurich-rryp9j": "ZH"
+        "rayonleiter-in-food-coop-winterthur-zurich-rryp9j": "ZH",
+        "rayonleiter-in-to-go-coop-city-winterthur-e0edec78": "ZH"
       },
       "fr": {
         "rayonleiter-in-to-go-coop-city-winterthur-nls13n": "ZH",
@@ -49979,12 +49860,14 @@
         "rayonleiter-in-to-go-coop-city-winterthur-zurich-cd1imp": "ZH",
         "rayonleiter-in-to-go-coop-genossenschaft-winterthur-zurich-27fgvk": "ZH",
         "rayon-leader-dans-la-nourriture-coop-genossenschaft-winterthur": "ZH",
-        "rayonleiter-in-food-coop-winterthur-zurich-rryp9j": "ZH"
+        "rayonleiter-in-food-coop-winterthur-zurich-rryp9j": "ZH",
+        "rayonleiter-in-to-go-coop-city-winterthur-e0edec78": "ZH"
       },
       "de": {
         "rayonleiter-in-to-go-coop-city-winterthur-zurich-cd1imp": "ZH",
         "rayonleiter-in-to-go-coop-genossenschaft-winterthur-zurich-27fgvk": "ZH",
-        "rayonleiter-in-food-coop-winterthur-zurich-rryp9j": "ZH"
+        "rayonleiter-in-food-coop-winterthur-zurich-rryp9j": "ZH",
+        "rayonleiter-in-to-go-coop-city-winterthur-e0edec78": "ZH"
       }
     }
   },
@@ -50026,7 +49909,7 @@
     "canton": "BL",
     "previousSlugsByLocale": {
       "it": [
-        "verkaufer-in-food-coop-genossenschaft-liestal",
+        "verkaufer-in-food-coop-genossenschaft-liestal-2787ad1a",
         "vendeur-aliment-coop-genossenschaft-liestal-4p5gmf",
         "verkaufer-in-food-coop-liestal-hgr6xq",
         "vendeur-euse-food-coop-genossenschaft-liestal",
@@ -50050,7 +49933,7 @@
         "verkaufer-in-food-coop-liestal-2-7030c824"
       ],
       "en": [
-        "verkaufer-in-food-coop-genossenschaft-liestal",
+        "verkaufer-in-food-coop-genossenschaft-liestal-2787ad1a",
         "verkaufer-in-food-coop-liestal-hgr6xq",
         "seller-food-coop-genossenschaft-liestal-6c15d09e",
         "verkaufer-in-food-coop-liestal-irq40j-5cfbc4e9",
@@ -50069,7 +49952,7 @@
         "verkaufer-in-food-coop-liestal-2-7030c824"
       ],
       "fr": [
-        "verkaufer-in-food-coop-genossenschaft-liestal",
+        "verkaufer-in-food-coop-genossenschaft-liestal-2787ad1a",
         "verkaufer-in-food-coop-liestal-hgr6xq",
         "aliments-pour-vendeurs-coop-genossenschaft-liestal-a3370b03",
         "verkaufer-in-food-coop-liestal-irq40j-5cfbc4e9",
@@ -50150,10 +50033,10 @@
         "assistant-commercial-alimentaire-coop-genossenschaft-liestal-q6jhkw": "BL",
         "verkaufer-in-food-coop-liestal-irq40j-5cfbc4e9": "BL",
         "verkaufer-in-food-coop-genossenschaft-liestal-6d3ddb6a": "BL",
-        "verkaufer-in-food-coop-liestal-2-7030c824": "BL"
+        "verkaufer-in-food-coop-liestal-2-7030c824": "BL",
+        "verkaufer-in-food-coop-genossenschaft-liestal-2787ad1a": "BL"
       },
       "it": {
-        "verkaufer-in-food-coop-genossenschaft-liestal": "BL",
         "vendeur-aliment-coop-genossenschaft-liestal-4p5gmf": "BL",
         "verkaufer-in-food-coop-liestal-hgr6xq": "BL",
         "vendeur-euse-food-coop-genossenschaft-liestal": "BL",
@@ -50174,10 +50057,10 @@
         "vendeur-euse-food-coop-genossenschaft-liestal-q6jhkw": "BL",
         "vendeur-vendeuse-alimentaire-coop-genossenschaft-liestal": "BL",
         "assistant-commercial-alimentaire-coop-genossenschaft-liestal-q6jhkw": "BL",
-        "verkaufer-in-food-coop-liestal-2-7030c824": "BL"
+        "verkaufer-in-food-coop-liestal-2-7030c824": "BL",
+        "verkaufer-in-food-coop-genossenschaft-liestal-2787ad1a": "BL"
       },
       "en": {
-        "verkaufer-in-food-coop-genossenschaft-liestal": "BL",
         "verkaufer-in-food-coop-liestal-hgr6xq": "BL",
         "seller-food-coop-genossenschaft-liestal-6c15d09e": "BL",
         "verkaufer-in-food-coop-liestal-665bb6a3": "BL",
@@ -50193,10 +50076,10 @@
         "vendeur-vendeuse-alimentaire-coop-genossenschaft-liestal": "BL",
         "assistant-commercial-alimentaire-coop-genossenschaft-liestal-q6jhkw": "BL",
         "verkaufer-in-food-coop-liestal-irq40j-5cfbc4e9": "BL",
-        "verkaufer-in-food-coop-liestal-2-7030c824": "BL"
+        "verkaufer-in-food-coop-liestal-2-7030c824": "BL",
+        "verkaufer-in-food-coop-genossenschaft-liestal-2787ad1a": "BL"
       },
       "fr": {
-        "verkaufer-in-food-coop-genossenschaft-liestal": "BL",
         "verkaufer-in-food-coop-liestal-hgr6xq": "BL",
         "aliments-pour-vendeurs-coop-genossenschaft-liestal-a3370b03": "BL",
         "verkaufer-in-food-coop-liestal-665bb6a3": "BL",
@@ -50218,7 +50101,8 @@
         "salesman-in-food-coop-genossenschaft-liestal": "BL",
         "sales-assistant-food-coop-genossenschaft-liestal": "BL",
         "verkaufer-in-food-coop-liestal-irq40j-5cfbc4e9": "BL",
-        "verkaufer-in-food-coop-liestal-2-7030c824": "BL"
+        "verkaufer-in-food-coop-liestal-2-7030c824": "BL",
+        "verkaufer-in-food-coop-genossenschaft-liestal-2787ad1a": "BL"
       }
     },
     "previousSlugs": [
@@ -50251,9 +50135,9 @@
       "verkaufer-in-food-coop-liestal-basel-landschaft-q6jhkw",
       "aliments-pour-vendeurs-coop-genossenschaft-liestal-a3370b03",
       "seller-in-food-coop-genossenschaft-liestal-4p5gmf",
-      "verkaufer-in-food-coop-genossenschaft-liestal",
       "verkaufer-in-food-coop-genossenschaft-liestal-6d3ddb6a",
-      "verkaufer-in-food-coop-liestal-2-7030c824"
+      "verkaufer-in-food-coop-liestal-2-7030c824",
+      "verkaufer-in-food-coop-genossenschaft-liestal-2787ad1a"
     ],
     "sourceIdentityHistory": [
       {
@@ -57466,8 +57350,8 @@
       "aliments-pour-vendeurs-coop-genossenschaft-zurich-85b84a",
       "vendita-prodotti-alimentari-coop-genossenschaft-zurich-85b84a",
       "verkaufer-in-food-coop-zurich-3-3ab08695",
-      "aliments-pour-vendeurs-coop-genossenschaft-zurich",
-      "aliments-pour-vendeurs-coop-genossenschaft-zurich-22d5806a"
+      "aliments-pour-vendeurs-coop-genossenschaft-zurich-22d5806a",
+      "aliments-pour-vendeurs-coop-genossenschaft-zurich-67313360"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -57547,7 +57431,7 @@
         "verkaufer-in-food-coop-zurich-4-56b24fc9",
         "verkaufer-in-food-coop-zurich-2-732cfdad",
         "verkaufer-in-food-coop-genossenschaft-zurich-5ae7225e",
-        "aliments-pour-vendeurs-coop-genossenschaft-zurich",
+        "aliments-pour-vendeurs-coop-genossenschaft-zurich-67313360",
         "verkaufer-in-food-coop-zurich-4914e030",
         "verkaufer-in-food-coop-zurich-3-e51e071a",
         "verkaufer-in-food-coop-zurich-4-471014ed",
@@ -57681,7 +57565,7 @@
         "verkaufer-in-food-coop-zurich-2-4ae18357",
         "verkaufer-in-food-coop-genossenschaft-zurich-5ae7225e",
         "verkaufer-in-food-coop-zurich-3-8192b3c5",
-        "aliments-pour-vendeurs-coop-genossenschaft-zurich",
+        "aliments-pour-vendeurs-coop-genossenschaft-zurich-67313360",
         "verkaufer-in-food-coop-zurich-4-a0d7dc08",
         "verkaufer-in-food-coop-zurich-2-e6bb1e61",
         "verkaufer-in-food-coop-genossenschaft-zurich-5708c6a4",
@@ -57853,7 +57737,7 @@
         "verkaufer-in-food-coop-zurich-4-38a08977",
         "verkaufer-in-food-coop-zurich-2-4ae18357",
         "verkaufer-in-food-coop-zurich-3-8192b3c5",
-        "aliments-pour-vendeurs-coop-genossenschaft-zurich",
+        "aliments-pour-vendeurs-coop-genossenschaft-zurich-67313360",
         "verkaufer-in-food-coop-genossenschaft-zurich-77da7bee",
         "verkaufer-in-food-coop-zurich-4-a0d7dc08",
         "verkaufer-in-food-coop-zurich-2-e6bb1e61",
@@ -58224,7 +58108,6 @@
         "verkaufer-in-food-coop-zurich-4-56b24fc9": "ZH",
         "verkaufer-in-food-coop-zurich-2-732cfdad": "ZH",
         "verkaufer-in-food-coop-genossenschaft-zurich-5ae7225e": "ZH",
-        "aliments-pour-vendeurs-coop-genossenschaft-zurich": "ZH",
         "verkaufer-in-food-coop-zurich-4914e030": "ZH",
         "verkaufer-in-food-coop-zurich-3-e51e071a": "ZH",
         "verkaufer-in-food-coop-zurich-4-471014ed": "ZH",
@@ -58338,7 +58221,8 @@
         "verkaufer-in-food-coop-genossenschaft-zurich-i7qnfx-1f8c919e": "ZH",
         "verkaufer-in-food-coop-genossenschaft-zurich-ebljsd": "ZH",
         "aliments-pour-vendeurs-coop-genossenschaft-zurich-75ad8f-249e6ea6": "ZH",
-        "aliments-pour-vendeurs-coop-genossenschaft-zurich-85b84a": "ZH"
+        "aliments-pour-vendeurs-coop-genossenschaft-zurich-85b84a": "ZH",
+        "aliments-pour-vendeurs-coop-genossenschaft-zurich-67313360": "ZH"
       },
       "en": {
         "verkaufer-in-food-coop-zurich-p7sgfs": "ZH",
@@ -58358,7 +58242,6 @@
         "verkaufer-in-food-coop-zurich-2-4ae18357": "ZH",
         "verkaufer-in-food-coop-genossenschaft-zurich-5ae7225e": "ZH",
         "verkaufer-in-food-coop-zurich-3-8192b3c5": "ZH",
-        "aliments-pour-vendeurs-coop-genossenschaft-zurich": "ZH",
         "verkaufer-in-food-coop-zurich-4-a0d7dc08": "ZH",
         "verkaufer-in-food-coop-zurich-2-e6bb1e61": "ZH",
         "verkaufer-in-food-coop-genossenschaft-zurich-5708c6a4": "ZH",
@@ -58386,7 +58269,8 @@
         "verkaufer-in-food-coop-genossenschaft-zurich-ebljsd": "ZH",
         "aliments-pour-vendeurs-coop-genossenschaft-zurich-75ad8f-249e6ea6": "ZH",
         "aliments-pour-vendeurs-coop-genossenschaft-zurich-85b84a": "ZH",
-        "verkaufer-in-food-coop-zurich-3-3ab08695": "ZH"
+        "verkaufer-in-food-coop-zurich-3-3ab08695": "ZH",
+        "aliments-pour-vendeurs-coop-genossenschaft-zurich-67313360": "ZH"
       },
       "fr": {
         "verkaufer-in-food-coop-zurich-p7sgfs": "ZH",
@@ -58495,7 +58379,8 @@
         "verkaufer-in-food-coop-genossenschaft-zurich-i7qnfx-1f8c919e": "ZH",
         "verkaufer-in-food-coop-genossenschaft-zurich-ebljsd": "ZH",
         "verkaufer-in-food-coop-zurich-3-3ab08695": "ZH",
-        "aliments-pour-vendeurs-coop-genossenschaft-zurich-22d5806a": "ZH"
+        "aliments-pour-vendeurs-coop-genossenschaft-zurich-22d5806a": "ZH",
+        "aliments-pour-vendeurs-coop-genossenschaft-zurich-67313360": "ZH"
       },
       "de": {
         "verkaufer-in-food-coop-zurich-i7qnfx-f239069f-0230470f": "ZH",
@@ -58532,7 +58417,6 @@
         "verkaufer-in-food-coop-zurich-4-38a08977": "ZH",
         "verkaufer-in-food-coop-zurich-2-4ae18357": "ZH",
         "verkaufer-in-food-coop-zurich-3-8192b3c5": "ZH",
-        "aliments-pour-vendeurs-coop-genossenschaft-zurich": "ZH",
         "verkaufer-in-food-coop-genossenschaft-zurich-77da7bee": "ZH",
         "verkaufer-in-food-coop-zurich-4-a0d7dc08": "ZH",
         "verkaufer-in-food-coop-zurich-2-e6bb1e61": "ZH",
@@ -58559,7 +58443,8 @@
         "seller-food-coop-genossenschaft-zurich-85b84a": "ZH",
         "aliments-pour-vendeurs-coop-genossenschaft-zurich-75ad8f-249e6ea6": "ZH",
         "aliments-pour-vendeurs-coop-genossenschaft-zurich-85b84a": "ZH",
-        "verkaufer-in-food-coop-zurich-3-3ab08695": "ZH"
+        "verkaufer-in-food-coop-zurich-3-3ab08695": "ZH",
+        "aliments-pour-vendeurs-coop-genossenschaft-zurich-67313360": "ZH"
       }
     }
   },
@@ -65760,8 +65645,6 @@
       "boucher-specialiste-de-la-viande-specialiste-de-la-viande-et-cuisiner-cuisiner-h-f-d-coop-genossenschaft-bern-ded0189b",
       "butcher-meat-specialist-meat-specialist-and-cook-cook-m-f-d-coop-genossenschaft-bern-3a2b289e",
       "boucher-specialiste-de-la-viande-specialiste-de-la-viande-et-cuisiner-cuisiner-h-f-d-coop-genossenschaft-bern-344f7562",
-      "butcher-meat-specialist-meat-specialist-and-cook-cook-m-f-d-coop-genossenschaft-bern",
-      "boucher-specialiste-de-la-viande-specialiste-de-la-viande-et-cuisiner-cuisiner-h-f-d-coop-genossenschaft-bern",
       "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-32vt1v",
       "butcher-meat-specialist-meat-specialist-and-cook-cook-m-f-d-coop-genossenschaft-bern-c16d49-9200bdbc",
       "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-aduekj-294eeade",
@@ -65772,8 +65655,10 @@
       "metzger-in-fleischfachfrau-fleischfachmann-e-koch-kochin-m-w-d-coop-bern-aduekj-d99627bc",
       "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-w-m-d-coop-genossenschaft-bern-b4be6bd3",
       "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-w-m-d-coop-genossenschaft-bern-bffc1804",
-      "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-2",
-      "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-2-8c3efa80"
+      "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-2-8c3efa80",
+      "butcher-meat-specialist-meat-specialist-and-cook-cook-m-f-d-coop-genossenschaft-bern-4ebc2be9",
+      "boucher-specialiste-de-la-viande-specialiste-de-la-viande-et-cuisiner-cuisiner-h-f-d-coop-genossenschaft-bern-fa33b634",
+      "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-2"
     ],
     "previousSlugsByLocale": {
       "en": [
@@ -65838,7 +65723,7 @@
         "butcher-meat-specialist-meat-specialist-and-cook-cook-m-f-d-coop-genossenschaft-bern-eca6e59c",
         "butcher-meat-specialist-meat-specialist-and-cook-cook-m-f-d-coop-genossenschaft-bern-d1b7c175",
         "butcher-meat-specialist-meat-specialist-and-cook-cook-m-f-d-coop-genossenschaft-bern-3a2b289e",
-        "butcher-meat-specialist-meat-specialist-and-cook-cook-m-f-d-coop-genossenschaft-bern",
+        "butcher-meat-specialist-meat-specialist-and-cook-cook-m-f-d-coop-genossenschaft-bern-4ebc2be9",
         "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-32vt1v",
         "butcher-meat-specialist-meat-specialist-and-cook-cook-m-f-d-coop-genossenschaft-bern-c16d49-9200bdbc",
         "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-aduekj-294eeade",
@@ -65907,7 +65792,7 @@
         "boucher-specialiste-de-la-viande-specialiste-de-la-viande-et-cuisiner-cuisiner-h-f-d-coop-genossenschaft-bern-8b71a920",
         "boucher-specialiste-de-la-viande-specialiste-de-la-viande-et-cuisiner-cuisiner-h-f-d-coop-genossenschaft-bern-ded0189b",
         "boucher-specialiste-de-la-viande-specialiste-de-la-viande-et-cuisiner-cuisiner-h-f-d-coop-genossenschaft-bern-344f7562",
-        "boucher-specialiste-de-la-viande-specialiste-de-la-viande-et-cuisiner-cuisiner-h-f-d-coop-genossenschaft-bern",
+        "boucher-specialiste-de-la-viande-specialiste-de-la-viande-et-cuisiner-cuisiner-h-f-d-coop-genossenschaft-bern-fa33b634",
         "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-32vt1v",
         "boucher-specialiste-de-la-viande-specialiste-de-la-viande-et-cuisiner-cuisiner-h-f-d-coop-genossenschaft-bern-7af7369f",
         "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-aduekj-294eeade",
@@ -65962,7 +65847,6 @@
     "canton": "BE",
     "previousSlugCantonByLocale": {
       "en": {
-        "butcher-meat-specialist-meat-specialist-and-cook-cook-m-f-d-coop-genossenschaft-bern": "BE",
         "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-5qg1ao": "BE",
         "butcher-meat-specialist-meat-specialist-and-cook-cook-m-f-d-coop-genossenschaft-bern-77037f49": "BE",
         "butcher-meat-specialist-meat-specialist-and-cook-cook-m-f-d-coop-genossenschaft-bern-d0caf1ef": "BE",
@@ -66028,10 +65912,10 @@
         "butcher-meat-specialist-meat-specialist-and-cook-cook-m-f-d-coop-genossenschaft-bern-c16d49-9200bdbc": "BE",
         "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-aduekj-294eeade": "BE",
         "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-w-m-d-coop-genossenschaft-bern-b4be6bd3": "BE",
-        "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-2-8c3efa80": "BE"
+        "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-2-8c3efa80": "BE",
+        "butcher-meat-specialist-meat-specialist-and-cook-cook-m-f-d-coop-genossenschaft-bern-4ebc2be9": "BE"
       },
       "fr": {
-        "boucher-specialiste-de-la-viande-specialiste-de-la-viande-et-cuisiner-cuisiner-h-f-d-coop-genossenschaft-bern": "BE",
         "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-5qg1ao": "BE",
         "boucher-specialiste-de-la-viande-specialiste-de-la-viande-et-cuisiner-cuisiner-h-f-d-coop-genossenschaft-bern-7c4ce15b": "BE",
         "boucher-specialiste-de-la-viande-specialiste-de-la-viande-et-cuisiner-cuisiner-h-f-d-coop-genossenschaft-bern-77d977e2": "BE",
@@ -66097,7 +65981,8 @@
         "boucher-specialiste-de-la-viande-specialiste-de-la-viande-et-cuisiner-cuisiner-h-f-d-coop-genossenschaft-bern-7af7369f": "BE",
         "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-aduekj-294eeade": "BE",
         "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-w-m-d-coop-genossenschaft-bern-b4be6bd3": "BE",
-        "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-2-8c3efa80": "BE"
+        "metzger-in-fleischfachfrau-fleischfachmann-und-koch-kochin-m-w-d-coop-bern-2-8c3efa80": "BE",
+        "boucher-specialiste-de-la-viande-specialiste-de-la-viande-et-cuisiner-cuisiner-h-f-d-coop-genossenschaft-bern-fa33b634": "BE"
       },
       "it": {
         "butcher-meat-specialist-meat-specialist-and-cook-cook-m-f-d-coop-genossenschaft-bern": "BE",
@@ -68873,7 +68758,6 @@
       "magazziniere-a-addetto-a-alla-vendita-coop-genossenschaft-laupen",
       "magaziner-in-vendita-coop-laupen-546u8m",
       "magaziner-in-vendita-coop-laupen-ikk3hg-26064281",
-      "magaziner-in-verkauf-coop-laupen-2",
       "storekeeper-sales-coop-genossenschaft-laupen",
       "magaziner-in-sales-coop-laupen-546u8m",
       "magaziner-in-sales-coop-laupen-ikk3hg-69d6833a",
@@ -68882,7 +68766,8 @@
       "magaziner-in-verkauf-coop-laupen-ikk3hg-a77ac557",
       "magasinier-iere-vente-coop-genossenschaft-laupen",
       "magaziner-in-vente-coop-laupen-546u8m",
-      "magaziner-in-vente-coop-laupen-ikk3hg-8d46ccd3"
+      "magaziner-in-vente-coop-laupen-ikk3hg-8d46ccd3",
+      "magaziner-in-verkauf-coop-laupen-2-2f8e453e"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -68953,22 +68838,25 @@
         "magazziniere-a-addetto-a-alla-vendita-coop-genossenschaft-laupen",
         "magaziner-in-vendita-coop-laupen-546u8m",
         "magaziner-in-vendita-coop-laupen-ikk3hg-26064281",
-        "magaziner-in-verkauf-coop-laupen-2"
+        "magaziner-in-verkauf-coop-laupen-2-2f8e453e"
       ],
       "en": [
         "storekeeper-sales-coop-genossenschaft-laupen",
         "magaziner-in-sales-coop-laupen-546u8m",
-        "magaziner-in-sales-coop-laupen-ikk3hg-69d6833a"
+        "magaziner-in-sales-coop-laupen-ikk3hg-69d6833a",
+        "magaziner-in-verkauf-coop-laupen-2-2f8e453e"
       ],
       "de": [
         "magaziner-in-verkauf-coop-genossenschaft-laupen-3998e2f0",
         "magaziner-in-verkauf-coop-laupen-546u8m",
-        "magaziner-in-verkauf-coop-laupen-ikk3hg-a77ac557"
+        "magaziner-in-verkauf-coop-laupen-ikk3hg-a77ac557",
+        "magaziner-in-verkauf-coop-laupen-2-2f8e453e"
       ],
       "fr": [
         "magasinier-iere-vente-coop-genossenschaft-laupen",
         "magaziner-in-vente-coop-laupen-546u8m",
-        "magaziner-in-vente-coop-laupen-ikk3hg-8d46ccd3"
+        "magaziner-in-vente-coop-laupen-ikk3hg-8d46ccd3",
+        "magaziner-in-verkauf-coop-laupen-2-2f8e453e"
       ]
     },
     "postalCode": "3177",
@@ -69059,27 +68947,30 @@
         "magaziner-in-verkauf-coop-laupen-c0de442f": "BE",
         "magazziniere-a-addetto-a-alla-vendita-coop-genossenschaft-laupen": "BE",
         "magaziner-in-vendita-coop-laupen-546u8m": "BE",
-        "magaziner-in-verkauf-coop-laupen-2": "BE",
         "magaziner-in-vendita-coop-laupen-ikk3hg-26064281": "BE",
-        "magaziner-in-verkauf-coop-laupen-e199be2b": "BE"
+        "magaziner-in-verkauf-coop-laupen-e199be2b": "BE",
+        "magaziner-in-verkauf-coop-laupen-2-2f8e453e": "BE"
       },
       "en": {
         "storekeeper-sales-coop-genossenschaft-laupen": "BE",
         "magaziner-in-sales-coop-laupen-546u8m": "BE",
         "magaziner-in-sales-coop-laupen-ikk3hg-69d6833a": "BE",
-        "magaziner-in-verkauf-coop-laupen-e199be2b": "BE"
+        "magaziner-in-verkauf-coop-laupen-e199be2b": "BE",
+        "magaziner-in-verkauf-coop-laupen-2-2f8e453e": "BE"
       },
       "de": {
         "magaziner-in-verkauf-coop-laupen-546u8m": "BE",
         "magaziner-in-verkauf-coop-laupen-ikk3hg-a77ac557": "BE",
         "magaziner-in-verkauf-coop-genossenschaft-laupen-3998e2f0": "BE",
-        "magaziner-in-verkauf-coop-laupen-e199be2b": "BE"
+        "magaziner-in-verkauf-coop-laupen-e199be2b": "BE",
+        "magaziner-in-verkauf-coop-laupen-2-2f8e453e": "BE"
       },
       "fr": {
         "magasinier-iere-vente-coop-genossenschaft-laupen": "BE",
         "magaziner-in-vente-coop-laupen-546u8m": "BE",
         "magaziner-in-vente-coop-laupen-ikk3hg-8d46ccd3": "BE",
-        "magaziner-in-verkauf-coop-laupen-e199be2b": "BE"
+        "magaziner-in-verkauf-coop-laupen-e199be2b": "BE",
+        "magaziner-in-verkauf-coop-laupen-2-2f8e453e": "BE"
       }
     }
   },
@@ -75077,7 +74968,7 @@
     },
     "slugByLocale": {
       "it": "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-morges-za5xu7",
-      "en": "partner-restaurant-m-f-d-coop-genossenschaft-morges",
+      "en": "partner-restaurant-m-f-d-coop-genossenschaft-morges-8166f703",
       "de": "partnerrestaurant-m-w-d-coop-genossenschaft-morges-8d9b1f8c",
       "fr": "collaboratrice-collaborateur-restaurant-f-h-d-coop-genossenschaft-morges"
     },
@@ -75127,8 +75018,7 @@
       "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-la-tour-de-peilz-fzx371",
       "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-la-tour-de-peilz-ud9baq",
       "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-la-tour-de-peilz-2",
-      "partnerrestaurant-m-w-d-coop-genossenschaft-la-tour-de-peilz-d1511b",
-      "partnerrestaurant-m-w-d-coop-genossenschaft-morges"
+      "partnerrestaurant-m-w-d-coop-genossenschaft-la-tour-de-peilz-d1511b"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -75165,10 +75055,9 @@
         "collaboratrice-collaborateur-restaurant-f-m-d-coop-genossenschaft-la-tour-de-peilz",
         "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-la-tour-de-peilz-ud9baq",
         "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-la-tour-de-peilz-2",
-        "partnerrestaurant-m-w-d-coop-genossenschaft-morges"
+        "partner-restaurant-m-f-d-coop-genossenschaft-morges"
       ],
       "en": [
-        "partner-restaurant-m-f-d-coop-genossenschaft-morges-8166f703",
         "partner-restaurant-m-f-d-coop-genossenschaft-la-tour-de-peilz-fecdcb6a",
         "partner-restaurant-m-f-d-coop-genossenschaft-neuchatel-b27809ab",
         "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-neuchatel-qa2fcf",
@@ -75185,8 +75074,7 @@
         "ristorante-partner-m-f-d-coop-genossenschaft-morges",
         "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-la-tour-de-peilz-fzx371",
         "partner-restaurant-m-w-d-coop-ristorante-la-tour-de-peilz-dluecu",
-        "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-la-tour-de-peilz-ud9baq",
-        "partnerrestaurant-m-w-d-coop-genossenschaft-morges"
+        "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-la-tour-de-peilz-ud9baq"
       ],
       "de": [
         "partnerrestaurant-m-w-d-coop-genossenschaft-la-tour-de-peilz-3bbfc3dc",
@@ -75205,7 +75093,8 @@
         "ristorante-partner-m-f-d-coop-genossenschaft-morges",
         "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-la-tour-de-peilz-fzx371",
         "partnerrestaurant-m-w-d-coop-genossenschaft-la-tour-de-peilz-d1511b",
-        "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-la-tour-de-peilz-ud9baq"
+        "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-la-tour-de-peilz-ud9baq",
+        "partner-restaurant-m-f-d-coop-genossenschaft-morges"
       ],
       "fr": [
         "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-neuchatel-qa2fcf",
@@ -75228,7 +75117,7 @@
         "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-morges-rtuh2v",
         "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-la-tour-de-peilz-fzx371",
         "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-la-tour-de-peilz-ud9baq",
-        "partnerrestaurant-m-w-d-coop-genossenschaft-morges"
+        "partner-restaurant-m-f-d-coop-genossenschaft-morges"
       ]
     },
     "postalCode": "1110",
@@ -97918,13 +97807,14 @@
       "seller-food-coop-schaffhausen-wqbxvj",
       "verkaufer-in-food-coop-schaffhausen-wqbxvj-800e47e4",
       "aliments-pour-vendeurs-coop-schaffhausen-wqbxvj",
-      "verkaufer-in-food-coop-schaffhausen-2",
       "verkaufer-in-food-coop-schaffhausen-uyximw-808d03a5",
       "verkaufer-in-food-coop-genossenschaft-schaffhausen",
       "produits-alimentaires-vendus-coop-genossenschaft-schaffhausen",
       "verkaufer-in-food-coop-schaffhausen-wqbxvj",
       "produits-alimentaires-vendus-coop-genossenschaft-schaffhausen-9a37bc01",
-      "verkaufer-in-food-coop-genossenschaft-schaffhausen-a8129fa8"
+      "verkaufer-in-food-coop-genossenschaft-schaffhausen-a8129fa8",
+      "verkaufer-in-food-coop-schaffhausen-2",
+      "verkaufer-in-food-coop-schaffhausen-2-1cf67eb4"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -98029,10 +97919,11 @@
         "verkaufer-in-food-coop-schaffhausen-a5ee21af",
         "venditore-in-food-coop-genossenschaft-schaffhausen",
         "verkaufer-in-food-coop-schaffhausen-dzi3l8",
-        "verkaufer-in-food-coop-schaffhausen-2",
+        "verkaufer-in-food-coop-schaffhausen-2-1cf67eb4",
         "verkaufer-in-food-coop-schaffhausen-uyximw-808d03a5",
         "verkaufer-in-food-coop-genossenschaft-schaffhausen",
-        "produits-alimentaires-vendus-coop-genossenschaft-schaffhausen"
+        "produits-alimentaires-vendus-coop-genossenschaft-schaffhausen",
+        "verkaufer-in-food-coop-schaffhausen-2"
       ],
       "en": [
         "seller-in-food-coop-genossenschaft-schaffhausen-c8b54124",
@@ -98143,7 +98034,8 @@
         "verkaufer-in-food-coop-schaffhausen-wqbxvj",
         "verkaufer-in-food-coop-schaffhausen-uyximw-808d03a5",
         "verkaufer-in-food-coop-genossenschaft-schaffhausen",
-        "produits-alimentaires-vendus-coop-genossenschaft-schaffhausen"
+        "produits-alimentaires-vendus-coop-genossenschaft-schaffhausen",
+        "verkaufer-in-food-coop-schaffhausen-2"
       ],
       "fr": [
         "vendeur-dans-la-nourriture-coop-genossenschaft-schaffhausen-c95e9351",
@@ -98251,7 +98143,8 @@
         "verkaufer-in-food-coop-schaffhausen-dbc3899b",
         "verkaufer-in-food-coop-schaffhausen-wqbxvj",
         "verkaufer-in-food-coop-schaffhausen-uyximw-808d03a5",
-        "verkaufer-in-food-coop-genossenschaft-schaffhausen"
+        "verkaufer-in-food-coop-genossenschaft-schaffhausen",
+        "verkaufer-in-food-coop-schaffhausen-2"
       ],
       "de": [
         "verkaufer-in-lebensmittel-coop-genossenschaft-schaffhausen-6745faa3",
@@ -98355,7 +98248,8 @@
         "verkaufer-in-food-coop-schaffhausen-dbc3899b",
         "verkaufer-in-food-coop-schaffhausen-wqbxvj",
         "verkaufer-in-food-coop-schaffhausen-uyximw-808d03a5",
-        "produits-alimentaires-vendus-coop-genossenschaft-schaffhausen"
+        "produits-alimentaires-vendus-coop-genossenschaft-schaffhausen",
+        "verkaufer-in-food-coop-schaffhausen-2"
       ]
     },
     "postalCode": "8201",
@@ -98411,10 +98305,10 @@
     "previousSlugCantonByLocale": {
       "it": {
         "verkaufer-in-food-coop-schaffhausen-dzi3l8": "SH",
-        "verkaufer-in-food-coop-schaffhausen-2": "SH",
         "verkaufer-in-food-coop-schaffhausen-uyximw-808d03a5": "SH",
         "vendita-prodotti-alimentari-coop-genossenschaft-schaffhausen-811329d5": "SH",
-        "verkaufer-in-food-coop-schaffhausen-b6ebf023": "SH"
+        "verkaufer-in-food-coop-schaffhausen-b6ebf023": "SH",
+        "verkaufer-in-food-coop-schaffhausen-2-1cf67eb4": "SH"
       },
       "en": {
         "verkaufer-in-food-coop-schaffhausen-dzi3l8": "SH",
@@ -114373,8 +114267,7 @@
       "vendeuse-vendeur-fleurs-f-h-d-coop-genossenschaft-signy-avenex-6f3f70bc",
       "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-dd459f4f",
       "seller-flowers-m-f-d-coop-genossenschaft-signy-avenex-6d29c33e",
-      "verkaufer-blumen-m-w-d-coop-genossenschaft-signy-avenex-246d04f4",
-      "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex"
+      "verkaufer-blumen-m-w-d-coop-genossenschaft-signy-avenex-246d04f4"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -114575,8 +114468,7 @@
         "seller-flowers-m-f-d-coop-genossenschaft-signy-avenex-22efa6eb",
         "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-gg125d",
         "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-vibmsd-611379af",
-        "venditrice-venditore-fleurs-m-w-d-coop-signy-avenex-vibmsd",
-        "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex"
+        "venditrice-venditore-fleurs-m-w-d-coop-signy-avenex-vibmsd"
       ],
       "de": [
         "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-icoyhb",
@@ -114653,8 +114545,7 @@
         "verkaufer-blumen-m-w-d-coop-genossenschaft-signy-avenex-c44c50a7",
         "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-gg125d",
         "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-vibmsd-611379af",
-        "venditrice-venditore-fleurs-m-w-d-coop-signy-avenex-vibmsd",
-        "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex"
+        "venditrice-venditore-fleurs-m-w-d-coop-signy-avenex-vibmsd"
       ],
       "fr": [
         "vendeuse-vendeur-fleurs-f-h-d-coop-genossenschaft-signy-avenex-b9f90763",
@@ -114708,8 +114599,7 @@
         "vendeuse-vendeur-fleurs-f-h-d-coop-genossenschaft-signy-avenex-6f3f70bc",
         "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-gg125d",
         "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex-vibmsd-611379af",
-        "venditrice-venditore-fleurs-m-w-d-coop-signy-avenex-vibmsd",
-        "vendeuse-vendeur-fleurs-m-w-d-coop-signy-avenex"
+        "venditrice-venditore-fleurs-m-w-d-coop-signy-avenex-vibmsd"
       ]
     },
     "postalCode": "1274",
@@ -117469,7 +117359,6 @@
       "franchising-partner-in-coop-pronto-con-tankstelle-coop-pronto-grossraum-oftringen-zggwtp",
       "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-zggwtp",
       "franchising-partner-in-coop-pronto-mit-tankstelle-coop-genossenschaft-grossraum-oftringen-81a846b8",
-      "franchising-partner-in-coop-pronto-mit-tankstelle-coop-genossenschaft-grossraum-oftringen",
       "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-2-cc51bc3d"
     ],
     "previousSlugsByLocale": {
@@ -117531,7 +117420,6 @@
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-9dbb321b",
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-f8e0d759",
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-b1fa8c2f",
-        "franchising-partner-in-coop-pronto-mit-tankstelle-coop-genossenschaft-grossraum-oftringen",
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-3ddf4a12",
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-746f2100",
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-17ba711f",
@@ -117628,14 +117516,12 @@
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-2-cc51bc3d"
       ],
       "en": [
-        "franchising-partner-in-coop-pronto-mit-tankstelle-coop-genossenschaft-grossraum-oftringen",
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-e9108fc9",
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-s0ux7k",
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-zggwtp",
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-2-cc51bc3d"
       ],
       "fr": [
-        "franchising-partner-in-coop-pronto-mit-tankstelle-coop-genossenschaft-grossraum-oftringen",
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-e9108fc9",
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-s0ux7k",
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-zggwtp",
@@ -117726,13 +117612,13 @@
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-9dbb321b": "AG",
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-f8e0d759": "AG",
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-b1fa8c2f": "AG",
-        "franchising-partner-in-coop-pronto-mit-tankstelle-coop-genossenschaft-grossraum-oftringen": "AG",
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-3ddf4a12": "AG",
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-746f2100": "AG",
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-17ba711f": "AG",
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-63c5bf4b": "AG",
         "franchising-partner-in-coop-pronto-con-tankstelle-coop-pronto-grossraum-oftringen-zggwtp": "AG",
-        "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-e9108fc9": "AG"
+        "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-e9108fc9": "AG",
+        "franchising-partner-in-coop-pronto-mit-tankstelle-coop-genossenschaft-grossraum-oftringen-81a846b8": "AG"
       },
       "de": {
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-u8kcot": "AG",
@@ -117822,17 +117708,17 @@
       },
       "en": {
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-s0ux7k": "AG",
-        "franchising-partner-in-coop-pronto-mit-tankstelle-coop-genossenschaft-grossraum-oftringen": "AG",
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-zggwtp": "AG",
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-e9108fc9": "AG",
-        "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-2-cc51bc3d": "AG"
+        "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-2-cc51bc3d": "AG",
+        "franchising-partner-in-coop-pronto-mit-tankstelle-coop-genossenschaft-grossraum-oftringen-81a846b8": "AG"
       },
       "fr": {
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-s0ux7k": "AG",
-        "franchising-partner-in-coop-pronto-mit-tankstelle-coop-genossenschaft-grossraum-oftringen": "AG",
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-zggwtp": "AG",
         "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-e9108fc9": "AG",
-        "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-2-cc51bc3d": "AG"
+        "franchising-partner-in-coop-pronto-mit-tankstelle-coop-pronto-grossraum-oftringen-2-cc51bc3d": "AG",
+        "franchising-partner-in-coop-pronto-mit-tankstelle-coop-genossenschaft-grossraum-oftringen-81a846b8": "AG"
       }
     },
     "routeOwners": [
@@ -141476,9 +141362,9 @@
       "partner-restaurant-m-f-d-coop-genossenschaft-morges-14308127",
       "partnerrestaurant-m-w-d-coop-genossenschaft-morges-a6ebae3c",
       "collaboratrice-collaborateur-restaurant-f-h-d-coop-genossenschaft-morges-b253863a",
-      "partner-restaurant-m-f-d-coop-genossenschaft-morges",
       "collaboratrice-collaborateur-restaurant-f-h-d-coop-genossenschaft-morges",
-      "partnerrestaurant-m-w-d-coop-genossenschaft-morges-7dbf2ff4"
+      "partnerrestaurant-m-w-d-coop-genossenschaft-morges-7dbf2ff4",
+      "partner-restaurant-m-f-d-coop-genossenschaft-morges-a02b9009"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -141513,7 +141399,7 @@
         "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-morges-6acb1934",
         "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-morges-f79c2c22",
         "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-morges-ef743626",
-        "partner-restaurant-m-f-d-coop-genossenschaft-morges",
+        "partner-restaurant-m-f-d-coop-genossenschaft-morges-a02b9009",
         "partnerrestaurant-m-w-d-coop-genossenschaft-morges-7dbf2ff4",
         "collaboratrice-collaborateur-restaurant-f-h-d-coop-genossenschaft-morges",
         "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-morges-d96c6e73",
@@ -141622,7 +141508,7 @@
         "partnerrestaurant-m-w-d-coop-genossenschaft-morges-820ffb40",
         "partnerrestaurant-m-w-d-coop-genossenschaft-morges-3d40fbd4",
         "partnerrestaurant-m-w-d-coop-genossenschaft-morges-2ef0f664",
-        "partner-restaurant-m-f-d-coop-genossenschaft-morges",
+        "partner-restaurant-m-f-d-coop-genossenschaft-morges-a02b9009",
         "collaboratrice-collaborateur-restaurant-f-h-d-coop-genossenschaft-morges",
         "partnerrestaurant-m-w-d-coop-genossenschaft-morges-d6e89e59",
         "partnerrestaurant-m-w-d-coop-genossenschaft-morges-a6ebae3c"
@@ -141637,7 +141523,7 @@
         "collaboratrice-collaborateur-restaurant-f-h-d-coop-genossenschaft-morges-70627270",
         "collaboratrice-collaborateur-restaurant-f-h-d-coop-genossenschaft-morges-035212dc",
         "collaboratrice-collaborateur-restaurant-f-h-d-coop-genossenschaft-morges-f81d5f09",
-        "partner-restaurant-m-f-d-coop-genossenschaft-morges",
+        "partner-restaurant-m-f-d-coop-genossenschaft-morges-a02b9009",
         "partnerrestaurant-m-w-d-coop-genossenschaft-morges-7dbf2ff4",
         "collaboratrice-collaborateur-restaurant-f-h-d-coop-genossenschaft-morges-d934489b",
         "collaboratrice-collaborateur-restaurant-f-h-d-coop-genossenschaft-morges-b253863a"
@@ -141718,7 +141604,6 @@
         "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-morges-6acb1934": "VD",
         "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-morges-f79c2c22": "VD",
         "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-morges-ef743626": "VD",
-        "partner-restaurant-m-f-d-coop-genossenschaft-morges": "VD",
         "collaboratrice-collaborateur-restaurant-f-h-d-coop-genossenschaft-morges": "VD",
         "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-morges-d96c6e73": "VD",
         "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-morges-ybwukw": "VD",
@@ -141756,7 +141641,8 @@
         "partnerrestaurant-m-w-d-coop-genossenschaft-morges-aeddde10": "VD",
         "partnerrestaurant-m-w-d-coop-genossenschaft-morges-26882d18": "VD",
         "partnerrestaurant-m-w-d-coop-genossenschaft-morges-35c22412": "VD",
-        "partnerrestaurant-m-w-d-coop-genossenschaft-morges-7dbf2ff4": "VD"
+        "partnerrestaurant-m-w-d-coop-genossenschaft-morges-7dbf2ff4": "VD",
+        "partner-restaurant-m-f-d-coop-genossenschaft-morges-a02b9009": "VD"
       },
       "en": {
         "partner-restaurant-m-f-d-coop-genossenschaft-morges-14308127": "VD",
@@ -141898,7 +141784,6 @@
         "partnerrestaurant-m-w-d-coop-genossenschaft-morges-820ffb40": "VD",
         "partnerrestaurant-m-w-d-coop-genossenschaft-morges-3d40fbd4": "VD",
         "partnerrestaurant-m-w-d-coop-genossenschaft-morges-2ef0f664": "VD",
-        "partner-restaurant-m-f-d-coop-genossenschaft-morges": "VD",
         "collaboratrice-collaborateur-restaurant-f-h-d-coop-genossenschaft-morges": "VD",
         "partnerrestaurant-m-w-d-coop-genossenschaft-morges-d6e89e59": "VD",
         "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-morges-ybwukw": "VD",
@@ -141937,7 +141822,8 @@
         "partnerrestaurant-m-w-d-coop-genossenschaft-morges-26882d18": "VD",
         "partnerrestaurant-m-w-d-coop-genossenschaft-morges-35c22412": "VD",
         "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-morges-c0d23219": "VD",
-        "partnerrestaurant-m-w-d-coop-genossenschaft-morges-7dbf2ff4": "VD"
+        "partnerrestaurant-m-w-d-coop-genossenschaft-morges-7dbf2ff4": "VD",
+        "partner-restaurant-m-f-d-coop-genossenschaft-morges-a02b9009": "VD"
       },
       "fr": {
         "collaboratrice-collaborateur-restaurant-f-h-d-coop-genossenschaft-morges-b253863a": "VD",
@@ -141950,7 +141836,6 @@
         "collaboratrice-collaborateur-restaurant-f-h-d-coop-genossenschaft-morges-70627270": "VD",
         "collaboratrice-collaborateur-restaurant-f-h-d-coop-genossenschaft-morges-035212dc": "VD",
         "collaboratrice-collaborateur-restaurant-f-h-d-coop-genossenschaft-morges-f81d5f09": "VD",
-        "partner-restaurant-m-f-d-coop-genossenschaft-morges": "VD",
         "collaboratrice-collaborateur-restaurant-f-h-d-coop-genossenschaft-morges-d934489b": "VD",
         "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-morges-ybwukw": "VD",
         "partner-restaurant-m-f-d-coop-genossenschaft-morges-b9070640": "VD",
@@ -141988,7 +141873,8 @@
         "partnerrestaurant-m-w-d-coop-genossenschaft-morges-26882d18": "VD",
         "partnerrestaurant-m-w-d-coop-genossenschaft-morges-35c22412": "VD",
         "collaboratrice-collaborateur-restaurant-m-w-d-coop-ristorante-morges-c0d23219": "VD",
-        "partnerrestaurant-m-w-d-coop-genossenschaft-morges-7dbf2ff4": "VD"
+        "partnerrestaurant-m-w-d-coop-genossenschaft-morges-7dbf2ff4": "VD",
+        "partner-restaurant-m-f-d-coop-genossenschaft-morges-a02b9009": "VD"
       }
     }
   },
@@ -163221,8 +163107,7 @@
       "aspirant-in-stv-geschaftsfuhrer-in-coop-sarnen-7d728f5f",
       "aspirant-in-stv-geschaftsfuhrer-in-coop-genossenschaft-sarnen-8a9cd73e",
       "aspirant-in-stv-geschaftsfuhrer-in-coop-sarnen-24cebf6b",
-      "aspirant-in-stv-geschaftsfuhrer-in-coop-genossenschaft-sarnen-75d4487f",
-      "aspirant-in-stv-geschaftsfuhrer-in-coop-genossenschaft-sarnen"
+      "aspirant-in-stv-geschaftsfuhrer-in-coop-genossenschaft-sarnen-75d4487f"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -163307,15 +163192,13 @@
         "aspirant-in-stv-geschaftsfuhrer-in-coop-sarnen-aa92cfdf",
         "aspirant-in-stv-geschaftsfuhrer-in-coop-sarnen-f9f704f5",
         "aspirant-in-stv-geschaftsfuhrer-in-coop-sarnen-57235937",
-        "aspirant-in-stv-geschaftsfuhrer-in-coop-genossenschaft-sarnen",
         "aspirant-in-stv-geschaftsfuhrer-in-coop-sarnen-998ccaab",
         "aspirant-in-stv-geschaftsfuhrer-in-coop-sarnen-2813c948",
         "aspirant-in-stv-geschaftsfuhrer-in-coop-sarnen-7d728f5f",
         "aspirant-in-stv-geschaftsfuhrer-in-coop-sarnen-24cebf6b"
       ],
       "en": [
-        "aspirant-in-stv-geschaftsfuhrer-in-coop-sarnen-bf8js5",
-        "aspirant-in-stv-geschaftsfuhrer-in-coop-genossenschaft-sarnen"
+        "aspirant-in-stv-geschaftsfuhrer-in-coop-sarnen-bf8js5"
       ],
       "de": [
         "aspirant-in-stv-geschaftsfuhrer-in-coop-sarnen-bf8js5",
@@ -163434,11 +163317,11 @@
         "aspirant-in-stv-geschaftsfuhrer-in-coop-genossenschaft-sarnen-ee63f9f1",
         "aspirant-in-stv-geschaftsfuhrer-in-coop-genossenschaft-sarnen-6c31f700",
         "aspirant-in-stv-geschaftsfuhrer-in-coop-genossenschaft-sarnen-8a9cd73e",
-        "aspirant-in-stv-geschaftsfuhrer-in-coop-genossenschaft-sarnen-75d4487f"
+        "aspirant-in-stv-geschaftsfuhrer-in-coop-genossenschaft-sarnen-75d4487f",
+        "aspirant-in-stv-geschaftsfuhrer-in-coop-genossenschaft-sarnen"
       ],
       "fr": [
-        "aspirant-in-stv-geschaftsfuhrer-in-coop-sarnen-bf8js5",
-        "aspirant-in-stv-geschaftsfuhrer-in-coop-genossenschaft-sarnen"
+        "aspirant-in-stv-geschaftsfuhrer-in-coop-sarnen-bf8js5"
       ]
     },
     "postalCode": "6060",
@@ -163555,16 +163438,16 @@
         "aspirant-in-stv-geschaftsfuhrer-in-coop-sarnen-aa92cfdf": "OW",
         "aspirant-in-stv-geschaftsfuhrer-in-coop-sarnen-f9f704f5": "OW",
         "aspirant-in-stv-geschaftsfuhrer-in-coop-sarnen-57235937": "OW",
-        "aspirant-in-stv-geschaftsfuhrer-in-coop-genossenschaft-sarnen": "OW",
         "aspirant-in-stv-geschaftsfuhrer-in-coop-sarnen-998ccaab": "OW",
         "aspirant-in-stv-geschaftsfuhrer-in-coop-sarnen-2813c948": "OW",
         "aspirant-in-stv-geschaftsfuhrer-in-coop-sarnen-7d728f5f": "OW",
-        "aspirant-in-stv-geschaftsfuhrer-in-coop-sarnen-24cebf6b": "OW"
+        "aspirant-in-stv-geschaftsfuhrer-in-coop-sarnen-24cebf6b": "OW",
+        "aspirant-in-stv-geschaftsfuhrer-in-coop-genossenschaft-sarnen-721dc92c": "OW"
       },
       "en": {
         "aspirant-in-stv-geschaftsfuhrer-in-coop-sarnen-bf8js5": "OW",
         "aspirant-in-stv-geschaftsfuhrer-in-coop-sarnen-5e66838c": "OW",
-        "aspirant-in-stv-geschaftsfuhrer-in-coop-genossenschaft-sarnen": "OW"
+        "aspirant-in-stv-geschaftsfuhrer-in-coop-genossenschaft-sarnen-721dc92c": "OW"
       },
       "de": {
         "aspirant-in-stv-geschaftsfuhrer-in-coop-sarnen-bf8js5": "OW",
@@ -163690,7 +163573,7 @@
       "fr": {
         "aspirant-in-stv-geschaftsfuhrer-in-coop-sarnen-bf8js5": "OW",
         "aspirant-in-stv-geschaftsfuhrer-in-coop-sarnen-5e66838c": "OW",
-        "aspirant-in-stv-geschaftsfuhrer-in-coop-genossenschaft-sarnen": "OW"
+        "aspirant-in-stv-geschaftsfuhrer-in-coop-genossenschaft-sarnen-721dc92c": "OW"
       }
     }
   },
@@ -342062,11 +341945,11 @@
       "collaborateur-trice-gastronomie-coop-ristorante-thun-bern-d4weoo",
       "mitarbeiter-in-gastronomie-coop-genossenschaft-thun",
       "collaboratore-trice-gastronomie-coop-ristorante-thun-rzrlrf",
-      "mitarbeiter-in-gastronomie-coop-ristorante-thun",
       "collaboratore-trice-gastronomie-coop-ristorante-thun-yktbas",
       "mitarbeiter-in-gastronomie-coop-ristorante-thun-yktbas",
       "associate-gastronomie-coop-ristorante-thun-yktbas",
-      "collaborateur-trice-gastronomie-coop-ristorante-thun-yktbas"
+      "collaborateur-trice-gastronomie-coop-ristorante-thun-yktbas",
+      "mitarbeiter-in-gastronomie-coop-ristorante-thun"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -342221,8 +342104,8 @@
         "collaboratore-trice-gastronomie-coop-ristorante-thun-rzrlrf",
         "collaboratore-trice-gastronomie-coop-genossenschaft-thun",
         "collaboratore-trice-gastronomie-coop-ristorante-thun-mmxtcz",
-        "mitarbeiter-in-gastronomie-coop-ristorante-thun",
-        "collaboratore-trice-gastronomie-coop-ristorante-thun-yktbas"
+        "collaboratore-trice-gastronomie-coop-ristorante-thun-yktbas",
+        "mitarbeiter-in-gastronomie-coop-ristorante-thun"
       ],
       "de": [
         "mitarbeiter-in-gastronomie-coop-genossenschaft-thun-fc298206",
@@ -342480,8 +342363,8 @@
         "collaboratore-trice-gastronomie-coop-ristorante-thun-is7fpc": "BE",
         "collaboratore-trice-gastronomie-coop-genossenschaft-thun": "BE",
         "collaboratore-trice-gastronomie-coop-ristorante-thun-mmxtcz": "BE",
-        "mitarbeiter-in-gastronomie-coop-ristorante-thun": "BE",
-        "collaboratore-trice-gastronomie-coop-ristorante-thun-yktbas": "BE"
+        "collaboratore-trice-gastronomie-coop-ristorante-thun-yktbas": "BE",
+        "mitarbeiter-in-gastronomie-coop-ristorante-thun-760c71c4": "BE"
       },
       "en": {
         "associate-gastronomie-coop-ristorante-thun-is7fpc": "BE",
@@ -352850,7 +352733,7 @@
       "butcher-meat-specialist-meat-specialist-coop-genossenschaft-biel-97e63a",
       "boucher-specialiste-de-la-viande-specialiste-de-la-viande-coop-genossenschaft-biel-97e63a",
       "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-b0waz5",
-      "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-2"
+      "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-2-cb9691d3"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -352867,7 +352750,7 @@
         "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-biel-97e63a",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-mbk080",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-b0waz5",
-        "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-2"
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-2-cb9691d3"
       ],
       "en": [
         "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-bern-kou0bh",
@@ -352879,7 +352762,8 @@
         "metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-biel-lstkr1",
         "butcher-meat-specialist-meat-specialist-coop-genossenschaft-biel-97e63a",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-mbk080",
-        "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-b0waz5"
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-b0waz5",
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-2-cb9691d3"
       ],
       "fr": [
         "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-bern-kou0bh",
@@ -352891,14 +352775,16 @@
         "metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-biel-lstkr1",
         "boucher-specialiste-de-la-viande-specialiste-de-la-viande-coop-genossenschaft-biel-97e63a",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-mbk080",
-        "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-b0waz5"
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-b0waz5",
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-2-cb9691d3"
       ],
       "de": [
         "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-bern-kehf6f",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-bern-fugwg7",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-biel-lstkr1",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-mbk080",
-        "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-b0waz5"
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-b0waz5",
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-2-cb9691d3"
       ]
     },
     "postalCode": "2504",
@@ -352977,7 +352863,7 @@
         "macellaio-specialista-di-carne-specialista-di-carne-coop-genossenschaft-biel-97e63a": "BE",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-mbk080": "BE",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-b0waz5": "BE",
-        "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-2": "BE"
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-2-cb9691d3": "BE"
       },
       "en": {
         "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-bern-kou0bh": "BE",
@@ -352989,7 +352875,8 @@
         "metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-biel-lstkr1": "BE",
         "butcher-meat-specialist-meat-specialist-coop-genossenschaft-biel-97e63a": "BE",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-mbk080": "BE",
-        "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-b0waz5": "BE"
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-b0waz5": "BE",
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-2-cb9691d3": "BE"
       },
       "fr": {
         "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-bern-kou0bh": "BE",
@@ -353001,14 +352888,16 @@
         "metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-biel-lstkr1": "BE",
         "boucher-specialiste-de-la-viande-specialiste-de-la-viande-coop-genossenschaft-biel-97e63a": "BE",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-mbk080": "BE",
-        "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-b0waz5": "BE"
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-b0waz5": "BE",
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-2-cb9691d3": "BE"
       },
       "de": {
         "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-bern-kehf6f": "BE",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-bern-fugwg7": "BE",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-biel-lstkr1": "BE",
         "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-mbk080": "BE",
-        "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-b0waz5": "BE"
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-b0waz5": "BE",
+        "metzger-in-fleischfachfrau-fleischfachmann-coop-biel-2-cb9691d3": "BE"
       }
     }
   },
@@ -380632,14 +380521,14 @@
       "verkaufer-in-food-coop-saanen-713z97-8a926959",
       "verkaufer-in-food-coop-saanen-v1kade",
       "verkaufer-in-food-coop-saanen-sfmszn-cfece737",
-      "seller-food-coop-genossenschaft-saanen",
       "aliments-pour-vendeurs-coop-genossenschaft-saanen",
       "verkaufer-in-food-coop-genossenschaft-saanen-127a732d",
       "verkaufer-in-food-coop-genossenschaft-saanen",
       "vendita-prodotti-alimentari-coop-genossenschaft-saanen",
       "verkaufer-in-food-coop-saanen",
       "verkaufer-in-food-coop-saanen-2-b65695b2",
-      "verkaufer-in-food-coop-saanen-2"
+      "verkaufer-in-food-coop-saanen-2",
+      "seller-food-coop-genossenschaft-saanen"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -381278,7 +381167,8 @@
         "verkaufer-in-food-coop-saanen-sfmszn-cfece737",
         "verkaufer-in-food-coop-saanen-2-b65695b2",
         "verkaufer-in-food-coop-genossenschaft-saanen",
-        "verkaufer-in-food-coop-saanen"
+        "verkaufer-in-food-coop-saanen",
+        "seller-food-coop-genossenschaft-saanen"
       ],
       "en": [
         "seller-food-coop-genossenschaft-saanen-f8ace0-3f6b1039-ffd3b5bf",
@@ -381897,13 +381787,13 @@
         "verkaufer-in-food-coop-saanen-713z97-ed299ff9",
         "seller-food-coop-genossenschaft-saanen-f8ace0-ad97c9fc",
         "seller-food-coop-genossenschaft-saanen-f8ace0-6ee6a3ae",
-        "seller-food-coop-genossenschaft-saanen",
         "verkaufer-in-food-coop-saanen-v1kade",
         "verkaufer-in-food-coop-saanen-sfmszn-cfece737",
         "vendita-prodotti-alimentari-coop-genossenschaft-saanen",
         "verkaufer-in-food-coop-genossenschaft-saanen",
         "verkaufer-in-food-coop-saanen",
-        "verkaufer-in-food-coop-saanen-2"
+        "verkaufer-in-food-coop-saanen-2",
+        "seller-food-coop-genossenschaft-saanen"
       ],
       "fr": [
         "aliments-pour-vendeurs-coop-genossenschaft-saanen-bfc62c61-edeb9c13",
@@ -382523,7 +382413,8 @@
         "vendita-prodotti-alimentari-coop-genossenschaft-saanen",
         "verkaufer-in-food-coop-genossenschaft-saanen",
         "verkaufer-in-food-coop-saanen",
-        "verkaufer-in-food-coop-saanen-2"
+        "verkaufer-in-food-coop-saanen-2",
+        "seller-food-coop-genossenschaft-saanen"
       ],
       "de": [
         "verkaufer-in-food-coop-saanen-713z97-ac69f786-01933523",
@@ -383063,7 +382954,8 @@
         "verkaufer-in-food-coop-saanen-sfmszn-cfece737",
         "vendita-prodotti-alimentari-coop-genossenschaft-saanen",
         "verkaufer-in-food-coop-saanen",
-        "verkaufer-in-food-coop-saanen-2"
+        "verkaufer-in-food-coop-saanen-2",
+        "seller-food-coop-genossenschaft-saanen"
       ]
     },
     "postalCode": "3780",
@@ -383121,10 +383013,10 @@
         "verkaufer-in-food-coop-saanen-2-b65695b2": "BE"
       },
       "en": {
-        "seller-food-coop-genossenschaft-saanen": "BE",
         "verkaufer-in-food-coop-saanen-v1kade": "BE",
         "verkaufer-in-food-coop-saanen-sfmszn-cfece737": "BE",
-        "verkaufer-in-food-coop-saanen-9b25f6fb": "BE"
+        "verkaufer-in-food-coop-saanen-9b25f6fb": "BE",
+        "seller-food-coop-genossenschaft-saanen-cb0efb09": "BE"
       },
       "de": {
         "verkaufer-in-food-coop-saanen-v1kade": "BE",
@@ -388353,7 +388245,6 @@
     "expiredAt": "2026-10-07T10:09:13.601Z",
     "previousSlugs": [
       "kauffrau-mann-efz-coop-basel-dibwem",
-      "kauffrau-mann-efz-coop-basel",
       "kauffrau-mann-cfc-coop-basel-asjc0j",
       "businesswoman-man-efz-coop-basel-f3cdb5",
       "kauffrau-mann-efz-coop-basel-asjc0j",
@@ -388361,21 +388252,24 @@
     ],
     "previousSlugsByLocale": {
       "it": [
-        "kauffrau-mann-efz-coop-basel",
+        "kauffrau-mann-efz-coop-basel-1a001298",
         "kauffrau-mann-cfc-coop-basel-asjc0j"
       ],
       "en": [
         "kauffrau-mann-efz-coop-basel-dibwem",
         "businesswoman-man-efz-coop-basel-f3cdb5",
-        "kauffrau-mann-efz-coop-basel-asjc0j"
+        "kauffrau-mann-efz-coop-basel-asjc0j",
+        "kauffrau-mann-efz-coop-basel-1a001298"
       ],
       "fr": [
         "kauffrau-mann-efz-coop-basel-dibwem",
         "femme-d-affaires-homme-efz-coop-basel-f3cdb5",
-        "kauffrau-mann-efz-coop-basel-asjc0j"
+        "kauffrau-mann-efz-coop-basel-asjc0j",
+        "kauffrau-mann-efz-coop-basel-1a001298"
       ],
       "de": [
-        "kauffrau-mann-efz-coop-basel-asjc0j"
+        "kauffrau-mann-efz-coop-basel-asjc0j",
+        "kauffrau-mann-efz-coop-basel-1a001298"
       ]
     },
     "postalCode": "4002",
@@ -388401,21 +388295,24 @@
     "canton": "BS",
     "previousSlugCantonByLocale": {
       "it": {
-        "kauffrau-mann-efz-coop-basel": "BS",
-        "kauffrau-mann-cfc-coop-basel-asjc0j": "BS"
+        "kauffrau-mann-cfc-coop-basel-asjc0j": "BS",
+        "kauffrau-mann-efz-coop-basel-1a001298": "BS"
       },
       "en": {
         "kauffrau-mann-efz-coop-basel-dibwem": "BS",
         "businesswoman-man-efz-coop-basel-f3cdb5": "BS",
-        "kauffrau-mann-efz-coop-basel-asjc0j": "BS"
+        "kauffrau-mann-efz-coop-basel-asjc0j": "BS",
+        "kauffrau-mann-efz-coop-basel-1a001298": "BS"
       },
       "fr": {
         "kauffrau-mann-efz-coop-basel-dibwem": "BS",
         "femme-d-affaires-homme-efz-coop-basel-f3cdb5": "BS",
-        "kauffrau-mann-efz-coop-basel-asjc0j": "BS"
+        "kauffrau-mann-efz-coop-basel-asjc0j": "BS",
+        "kauffrau-mann-efz-coop-basel-1a001298": "BS"
       },
       "de": {
-        "kauffrau-mann-efz-coop-basel-asjc0j": "BS"
+        "kauffrau-mann-efz-coop-basel-asjc0j": "BS",
+        "kauffrau-mann-efz-coop-basel-1a001298": "BS"
       }
     }
   },
@@ -392637,20 +392534,17 @@
       "it": [
         "mitarbeiter-in-gastronomie-coop-ristorante-schaffhausen-eedd026d",
         "collaboratore-trice-gastronomie-coop-genossenschaft-schaffhausen",
-        "collaboratore-trice-gastronomie-coop-ristorante-schaffhausen-krsgrc",
-        "mitarbeiter-in-gastronomie-coop-genossenschaft-schaffhausen"
+        "collaboratore-trice-gastronomie-coop-ristorante-schaffhausen-krsgrc"
       ],
       "en": [
-        "associate-gastronomie-coop-ristorante-schaffhausen-krsgrc",
-        "mitarbeiter-in-gastronomie-coop-genossenschaft-schaffhausen"
+        "associate-gastronomie-coop-ristorante-schaffhausen-krsgrc"
       ],
       "de": [
         "mitarbeiter-in-gastronomie-coop-genossenschaft-schaffhausen-56042568",
         "mitarbeiter-in-gastronomie-coop-ristorante-schaffhausen-krsgrc"
       ],
       "fr": [
-        "collaborateur-trice-gastronomie-coop-ristorante-schaffhausen-krsgrc",
-        "mitarbeiter-in-gastronomie-coop-genossenschaft-schaffhausen"
+        "collaborateur-trice-gastronomie-coop-ristorante-schaffhausen-krsgrc"
       ]
     },
     "postalCode": "8200",
@@ -392666,11 +392560,13 @@
       "it": {
         "mitarbeiter-in-gastronomie-coop-ristorante-schaffhausen-eedd026d": "SH",
         "collaboratore-trice-gastronomie-coop-genossenschaft-schaffhausen": "SH",
-        "collaboratore-trice-gastronomie-coop-ristorante-schaffhausen-krsgrc": "SH"
+        "collaboratore-trice-gastronomie-coop-ristorante-schaffhausen-krsgrc": "SH",
+        "mitarbeiter-in-gastronomie-coop-genossenschaft-schaffhausen-56042568": "SH"
       },
       "en": {
         "associate-gastronomie-coop-ristorante-schaffhausen-krsgrc": "SH",
-        "mitarbeiter-in-gastronomie-coop-ristorante-schaffhausen-eedd026d": "SH"
+        "mitarbeiter-in-gastronomie-coop-ristorante-schaffhausen-eedd026d": "SH",
+        "mitarbeiter-in-gastronomie-coop-genossenschaft-schaffhausen-56042568": "SH"
       },
       "de": {
         "mitarbeiter-in-gastronomie-coop-ristorante-schaffhausen-krsgrc": "SH",
@@ -392679,7 +392575,8 @@
       },
       "fr": {
         "collaborateur-trice-gastronomie-coop-ristorante-schaffhausen-krsgrc": "SH",
-        "mitarbeiter-in-gastronomie-coop-ristorante-schaffhausen-eedd026d": "SH"
+        "mitarbeiter-in-gastronomie-coop-ristorante-schaffhausen-eedd026d": "SH",
+        "mitarbeiter-in-gastronomie-coop-genossenschaft-schaffhausen-56042568": "SH"
       }
     },
     "previousSlugs": [
@@ -392689,7 +392586,6 @@
       "associate-gastronomie-coop-ristorante-schaffhausen-krsgrc",
       "mitarbeiter-in-gastronomie-coop-ristorante-schaffhausen-krsgrc",
       "collaborateur-trice-gastronomie-coop-ristorante-schaffhausen-krsgrc",
-      "mitarbeiter-in-gastronomie-coop-genossenschaft-schaffhausen",
       "mitarbeiter-in-gastronomie-coop-genossenschaft-schaffhausen-56042568"
     ],
     "sourceIdentityHistory": [
@@ -423961,8 +423857,6 @@
       "mitarbeiter-in-gastronomie-coop-landquart-graubunden-5t9qhe",
       "collaborateur-trice-gastronomie-coop-landquart-graubunden-632dx5",
       "membre-de-l-equipe-de-gastronomie-coop-genossenschaft-landquart",
-      "associate-gastronomie-coop-genossenschaft-landquart",
-      "mitarbeiter-in-gastronomie-coop-genossenschaft-landquart",
       "associate-gastronomie-coop-genossenschaft-landquart-b2408cc2",
       "mitarbeiter-in-gastronomie-coop-genossenschaft-landquart-6a061b80"
     ],
@@ -423978,9 +423872,7 @@
         "addetto-a-alla-gastronomia-coop-genossenschaft-landquart",
         "collaboratore-trice-gastronomie-coop-landquart-graubunden-5t9qhe",
         "associate-gastronomie-coop-landquart-graubunden-5t9qhe",
-        "collaborateur-trice-gastronomie-coop-landquart-graubunden-5t9qhe",
-        "associate-gastronomie-coop-genossenschaft-landquart",
-        "mitarbeiter-in-gastronomie-coop-genossenschaft-landquart"
+        "collaborateur-trice-gastronomie-coop-landquart-graubunden-5t9qhe"
       ],
       "en": [
         "associate-gastronomie-coop-genossenschaft-landquart-graubunden-nnvjni",
@@ -423990,8 +423882,7 @@
         "gastronomy-team-member-coop-genossenschaft-landquart",
         "collaboratore-trice-gastronomie-coop-landquart-graubunden-5t9qhe",
         "associate-gastronomie-coop-landquart-graubunden-5t9qhe",
-        "collaborateur-trice-gastronomie-coop-landquart-graubunden-5t9qhe",
-        "mitarbeiter-in-gastronomie-coop-genossenschaft-landquart"
+        "collaborateur-trice-gastronomie-coop-landquart-graubunden-5t9qhe"
       ],
       "de": [
         "mitarbeiter-in-gastronomie-coop-genossenschaft-landquart-graubunden-nnvjni",
@@ -424001,8 +423892,7 @@
         "mitarbeiter-in-gastronomie-coop-landquart-graubunden-5t9qhe",
         "collaboratore-trice-gastronomie-coop-landquart-graubunden-5t9qhe",
         "associate-gastronomie-coop-landquart-graubunden-5t9qhe",
-        "collaborateur-trice-gastronomie-coop-landquart-graubunden-5t9qhe",
-        "associate-gastronomie-coop-genossenschaft-landquart"
+        "collaborateur-trice-gastronomie-coop-landquart-graubunden-5t9qhe"
       ],
       "fr": [
         "collaborateur-trice-gastronomie-coop-genossenschaft-landquart-graubunden-nnvjni",
@@ -424010,9 +423900,7 @@
         "membre-de-l-equipe-de-gastronomie-coop-genossenschaft-landquart",
         "collaboratore-trice-gastronomie-coop-landquart-graubunden-5t9qhe",
         "associate-gastronomie-coop-landquart-graubunden-5t9qhe",
-        "collaborateur-trice-gastronomie-coop-landquart-graubunden-5t9qhe",
-        "associate-gastronomie-coop-genossenschaft-landquart",
-        "mitarbeiter-in-gastronomie-coop-genossenschaft-landquart"
+        "collaborateur-trice-gastronomie-coop-landquart-graubunden-5t9qhe"
       ]
     },
     "postalCode": "7302",
@@ -424049,7 +423937,9 @@
         "addetto-a-alla-gastronomia-coop-genossenschaft-landquart": "GR",
         "collaboratore-trice-gastronomie-coop-landquart-graubunden-5t9qhe": "GR",
         "associate-gastronomie-coop-landquart-graubunden-5t9qhe": "GR",
-        "collaborateur-trice-gastronomie-coop-landquart-graubunden-5t9qhe": "GR"
+        "collaborateur-trice-gastronomie-coop-landquart-graubunden-5t9qhe": "GR",
+        "associate-gastronomie-coop-genossenschaft-landquart-b2408cc2": "GR",
+        "mitarbeiter-in-gastronomie-coop-genossenschaft-landquart-6a061b80": "GR"
       },
       "en": {
         "associate-gastronomie-coop-genossenschaft-landquart-graubunden-nnvjni": "GR",
@@ -424060,7 +423950,8 @@
         "collaboratore-trice-gastronomie-coop-landquart-graubunden-5t9qhe": "GR",
         "associate-gastronomie-coop-landquart-graubunden-5t9qhe": "GR",
         "collaborateur-trice-gastronomie-coop-landquart-graubunden-5t9qhe": "GR",
-        "associate-gastronomie-coop-genossenschaft-landquart-b2408cc2": "GR"
+        "associate-gastronomie-coop-genossenschaft-landquart-b2408cc2": "GR",
+        "mitarbeiter-in-gastronomie-coop-genossenschaft-landquart-6a061b80": "GR"
       },
       "de": {
         "mitarbeiter-in-gastronomie-coop-genossenschaft-landquart-graubunden-nnvjni": "GR",
@@ -424071,7 +423962,8 @@
         "collaboratore-trice-gastronomie-coop-landquart-graubunden-5t9qhe": "GR",
         "associate-gastronomie-coop-landquart-graubunden-5t9qhe": "GR",
         "collaborateur-trice-gastronomie-coop-landquart-graubunden-5t9qhe": "GR",
-        "mitarbeiter-in-gastronomie-coop-genossenschaft-landquart-6a061b80": "GR"
+        "mitarbeiter-in-gastronomie-coop-genossenschaft-landquart-6a061b80": "GR",
+        "associate-gastronomie-coop-genossenschaft-landquart-b2408cc2": "GR"
       },
       "fr": {
         "collaborateur-trice-gastronomie-coop-genossenschaft-landquart-graubunden-nnvjni": "GR",
@@ -424080,7 +423972,9 @@
         "membre-de-l-equipe-de-gastronomie-coop-genossenschaft-landquart": "GR",
         "collaboratore-trice-gastronomie-coop-landquart-graubunden-5t9qhe": "GR",
         "associate-gastronomie-coop-landquart-graubunden-5t9qhe": "GR",
-        "collaborateur-trice-gastronomie-coop-landquart-graubunden-5t9qhe": "GR"
+        "collaborateur-trice-gastronomie-coop-landquart-graubunden-5t9qhe": "GR",
+        "associate-gastronomie-coop-genossenschaft-landquart-b2408cc2": "GR",
+        "mitarbeiter-in-gastronomie-coop-genossenschaft-landquart-6a061b80": "GR"
       }
     }
   },
@@ -441091,9 +440985,7 @@
       "chauffeur-in-kat-ce-coop-genossenschaft-gossau-f82cb3fd",
       "chauffeur-in-kat-ce-coop-genossenschaft-gossau-71a78fb5",
       "chauffeur-in-kat-ce-coop-gossau-gqmtru-2cd0bd59",
-      "chauffeur-in-kat-ce-coop-genossenschaft-gossau",
       "chauffeur-cat-ce-coop-genossenschaft-gossau-ade62e93",
-      "chauffeur-cat-ce-coop-genossenschaft-gossau",
       "chauffeur-in-kat-ce-coop-gossau-2-1e919d3d"
     ],
     "previousSlugsByLocale": {
@@ -441249,7 +441141,6 @@
         "chauffeur-in-kat-ce-coop-gossau-a2de611a",
         "chauffeur-in-kat-ce-coop-gossau-e979189b",
         "chauffeur-in-kat-ce-coop-gossau-4il6f6",
-        "chauffeur-in-kat-ce-coop-genossenschaft-gossau",
         "chauffeur-cat-ce-coop-genossenschaft-gossau-ade62e93",
         "chauffeur-in-kat-ce-coop-genossenschaft-gossau-e1af3dd1",
         "chauffeur-in-kat-ce-coop-genossenschaft-gossau-9391926d",
@@ -441447,7 +441338,6 @@
         "chauffeur-in-kat-ce-coop-genossenschaft-gossau-327d4c93",
         "chauffeur-in-kat-ce-coop-genossenschaft-gossau-f82cb3fd",
         "chauffeur-in-kat-ce-coop-genossenschaft-gossau-71a78fb5",
-        "chauffeur-cat-ce-coop-genossenschaft-gossau",
         "chauffeur-in-kat-ce-coop-gossau-2-1e919d3d"
       ],
       "en": [
@@ -441456,7 +441346,6 @@
         "chauffeur-in-kat-ce-coop-genossenschaft-gossau-1d3025fa",
         "chauffeur-in-kat-ce-coop-genossenschaft-gossau-e1af3dd1",
         "chauffeur-in-kat-ce-coop-gossau-9t5x8m",
-        "chauffeur-in-kat-ce-coop-genossenschaft-gossau",
         "chauffeur-in-kat-ce-coop-gossau-qa06u8",
         "chauffeur-in-kat-ce-coop-gossau-4il6f6",
         "chauffeur-in-kat-ce-coop-gossau-gqmtru-2cd0bd59",
@@ -441488,7 +441377,6 @@
         "chauffeur-in-kat-ce-coop-genossenschaft-gossau-327d4c93",
         "chauffeur-in-kat-ce-coop-genossenschaft-gossau-f82cb3fd",
         "chauffeur-in-kat-ce-coop-genossenschaft-gossau-71a78fb5",
-        "chauffeur-cat-ce-coop-genossenschaft-gossau",
         "chauffeur-in-kat-ce-coop-gossau-2-1e919d3d"
       ],
       "fr": [
@@ -441498,7 +441386,6 @@
         "chauffeur-in-kat-ce-coop-genossenschaft-gossau-1d3025fa",
         "chauffeur-in-kat-ce-coop-genossenschaft-gossau-e1af3dd1",
         "chauffeur-in-kat-ce-coop-gossau-9t5x8m",
-        "chauffeur-in-kat-ce-coop-genossenschaft-gossau",
         "chauffeur-in-kat-ce-coop-gossau-qa06u8",
         "chauffeur-in-kat-ce-coop-gossau-gqmtru-2cd0bd59",
         "chauffeur-in-kat-ce-coop-genossenschaft-gossau-85f205c6",
@@ -441529,7 +441416,6 @@
         "chauffeur-in-kat-ce-coop-genossenschaft-gossau-327d4c93",
         "chauffeur-in-kat-ce-coop-genossenschaft-gossau-f82cb3fd",
         "chauffeur-in-kat-ce-coop-genossenschaft-gossau-71a78fb5",
-        "chauffeur-cat-ce-coop-genossenschaft-gossau",
         "chauffeur-in-kat-ce-coop-gossau-2-1e919d3d"
       ]
     },
@@ -441910,7 +441796,8 @@
         "chauffeur-in-kat-ce-coop-gossau-gqmtru-2cd0bd59": "SG",
         "chauffeur-in-kat-ce-coop-genossenschaft-gossau-519ec061": "SG",
         "chauffeur-in-kat-ce-coop-gossau-9f88dfcd": "SG",
-        "chauffeur-in-kat-ce-coop-gossau-2-1e919d3d": "SG"
+        "chauffeur-in-kat-ce-coop-gossau-2-1e919d3d": "SG",
+        "chauffeur-cat-ce-coop-genossenschaft-gossau-ade62e93": "SG"
       },
       "en": {
         "chauffeur-in-kat-ce-coop-gossau-9t5x8m": "SG",
@@ -441950,7 +441837,8 @@
         "chauffeur-in-kat-ce-coop-genossenschaft-gossau-71a78fb5": "SG",
         "chauffeur-in-kat-ce-coop-gossau-gqmtru-2cd0bd59": "SG",
         "chauffeur-in-kat-ce-coop-gossau-9f88dfcd": "SG",
-        "chauffeur-in-kat-ce-coop-gossau-2-1e919d3d": "SG"
+        "chauffeur-in-kat-ce-coop-gossau-2-1e919d3d": "SG",
+        "chauffeur-cat-ce-coop-genossenschaft-gossau-ade62e93": "SG"
       },
       "fr": {
         "chauffeur-in-kat-ce-coop-gossau-9t5x8m": "SG",
@@ -441990,7 +441878,8 @@
         "chauffeur-in-kat-ce-coop-genossenschaft-gossau-71a78fb5": "SG",
         "chauffeur-in-kat-ce-coop-gossau-gqmtru-2cd0bd59": "SG",
         "chauffeur-in-kat-ce-coop-gossau-9f88dfcd": "SG",
-        "chauffeur-in-kat-ce-coop-gossau-2-1e919d3d": "SG"
+        "chauffeur-in-kat-ce-coop-gossau-2-1e919d3d": "SG",
+        "chauffeur-cat-ce-coop-genossenschaft-gossau-ade62e93": "SG"
       }
     },
     "canton": "SG"
@@ -442928,9 +442817,7 @@
       "vendeur-dans-la-nourriture-coop-genossenschaft-schiers-83aee6",
       "vendeur-se-food-coop-genossenschaft-schiers",
       "verkaufer-in-food-coop-genossenschaft-schiers",
-      "verkaufer-in-food-coop-genossenschaft-schiers-5f5a5719",
-      "seller-food-coop-genossenschaft-schiers",
-      "produits-alimentaires-vendus-coop-genossenschaft-schiers"
+      "verkaufer-in-food-coop-genossenschaft-schiers-5f5a5719"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -442948,7 +442835,9 @@
         "vendeur-dans-la-nourriture-coop-genossenschaft-schiers-qfd5dq",
         "verkaufer-in-food-coop-genossenschaft-schiers-bv1qsy",
         "verkaufer-in-food-coop-schiers-graubunden-bv1qsy",
-        "verkaufer-in-food-coop-schiers-graubunden"
+        "verkaufer-in-food-coop-schiers-graubunden",
+        "seller-food-coop-genossenschaft-schiers",
+        "produits-alimentaires-vendus-coop-genossenschaft-schiers"
       ],
       "en": [
         "seller-in-food-coop-genossenschaft-schiers",
@@ -442961,7 +442850,8 @@
         "verkaufer-in-food-coop-schiers-graubunden-bv1qsy",
         "verkaufer-in-food-coop-schiers-graubunden",
         "verkaufer-in-food-coop-genossenschaft-schiers",
-        "seller-food-coop-genossenschaft-schiers"
+        "produits-alimentaires-vendus-coop-genossenschaft-schiers",
+        "seller-food-coop-genossenschaft-schiers-47730e81"
       ],
       "de": [
         "verkaufer-in-food-coop-genossenschaft-schiers-graubunden-ob5pc3",
@@ -442969,7 +442859,9 @@
         "verkaufer-in-food-coop-genossenschaft-schiers-5f5a5719",
         "verkaufer-in-food-coop-genossenschaft-schiers-bv1qsy",
         "verkaufer-in-food-coop-schiers-graubunden-bv1qsy",
-        "verkaufer-in-food-coop-schiers-graubunden"
+        "verkaufer-in-food-coop-schiers-graubunden",
+        "seller-food-coop-genossenschaft-schiers",
+        "produits-alimentaires-vendus-coop-genossenschaft-schiers"
       ],
       "fr": [
         "vendeur-dans-la-nourriture-coop-genossenschaft-schiers",
@@ -442982,7 +442874,8 @@
         "verkaufer-in-food-coop-schiers-graubunden-bv1qsy",
         "verkaufer-in-food-coop-schiers-graubunden",
         "verkaufer-in-food-coop-genossenschaft-schiers",
-        "produits-alimentaires-vendus-coop-genossenschaft-schiers"
+        "seller-food-coop-genossenschaft-schiers",
+        "produits-alimentaires-vendus-coop-genossenschaft-schiers-e32c7308"
       ]
     },
     "postalCode": "7220",
@@ -444690,7 +444583,6 @@
       "seller-cash-registers-services-coop-genossenschaft-dietlikon",
       "verkaufer-in-kassen-services-coop-dietlikon-32n62w-e065c962",
       "caisses-enregistreuses-services-du-vendeur-coop-genossenschaft-dietlikon",
-      "verkaufer-in-kassen-services-coop-genossenschaft-dietlikon",
       "verkaufer-in-kassen-services-coop-genossenschaft-dietlikon-03fe3993",
       "vendita-cassa-servizi-coop-genossenschaft-winterthur-af6b605771",
       "verkaufer-in-kassen-services-coop-winterthur-ig0xl0",
@@ -444707,7 +444599,8 @@
       "verkaufer-in-kassen-services-coop-genossenschaft-winterthur",
       "seller-cash-register-services-coop-genossenschaft-winterthur",
       "caisse-enregistreuse-services-du-vendeur-coop-genossenschaft-winterthur",
-      "verkaufer-in-kassen-services-coop-dietlikon-2-929d50fe"
+      "verkaufer-in-kassen-services-coop-dietlikon-2-929d50fe",
+      "verkaufer-in-kassen-services-coop-genossenschaft-dietlikon-96ff7caf"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -444833,7 +444726,7 @@
         "verkaufer-in-kassen-services-coop-genossenschaft-dietlikon-880457eb",
         "verkaufer-in-kassen-services-coop-genossenschaft-dietlikon-fa6621d9",
         "verkaufer-in-kassen-services-coop-dietlikon-2-929d50fe",
-        "verkaufer-in-kassen-services-coop-genossenschaft-dietlikon",
+        "verkaufer-in-kassen-services-coop-genossenschaft-dietlikon-96ff7caf",
         "vendita-cassa-servizi-coop-genossenschaft-winterthur-af6b605771",
         "verkaufer-in-kassen-services-coop-winterthur-ig0xl0",
         "vendita-cassa-servizi-coop-genossenschaft-winterthur-1e4e7bc9",
@@ -444857,7 +444750,7 @@
         "verkaufer-in-kassen-services-coop-wolhusen-luzern-i0l7qk",
         "seller-cash-registers-services-coop-genossenschaft-winterthur-1b1c80",
         "verkaufer-in-kassen-services-coop-winterthur-cx2gg5",
-        "verkaufer-in-kassen-services-coop-genossenschaft-dietlikon",
+        "verkaufer-in-kassen-services-coop-genossenschaft-dietlikon-96ff7caf",
         "seller-cash-registers-services-coop-genossenschaft-winterthur",
         "verkaufer-in-kassen-services-coop-winterthur-w9fe9g",
         "seller-cash-registers-services-coop-winterthur-qoymef",
@@ -444978,7 +444871,7 @@
         "verkaufer-in-kassen-services-coop-wolhusen-luzern-i0l7qk",
         "caisses-enregistreuses-services-du-vendeur-coop-genossenschaft-winterthur-1b1c80",
         "verkaufer-in-kassen-services-coop-winterthur-cx2gg5",
-        "verkaufer-in-kassen-services-coop-genossenschaft-dietlikon",
+        "verkaufer-in-kassen-services-coop-genossenschaft-dietlikon-96ff7caf",
         "caisses-enregistreuses-services-du-vendeur-coop-genossenschaft-winterthur",
         "verkaufer-in-kassen-services-coop-winterthur-w9fe9g",
         "caisses-enregistreuses-services-du-vendeur-coop-winterthur-qoymef",
@@ -445744,7 +445637,8 @@
         "verkaufer-in-kassen-services-coop-winterthur-2-39073fe6": "ZH",
         "verkaufer-in-kassen-services-coop-winterthur-lz477f-1c43e5a9": "ZH",
         "vendita-cassa-servizi-coop-genossenschaft-winterthur-1e4e7bc9": "ZH",
-        "verkaufer-in-kassen-services-coop-dietlikon-2-929d50fe": "ZH"
+        "verkaufer-in-kassen-services-coop-dietlikon-2-929d50fe": "ZH",
+        "verkaufer-in-kassen-services-coop-genossenschaft-dietlikon-96ff7caf": "ZH"
       },
       "en": {
         "seller-cash-registers-services-coop-genossenschaft-winterthur-1b1c80": "ZH",
@@ -445763,7 +445657,6 @@
         "verkaufer-in-kassen-services-coop-emmen-luzern-qlcdk9": "ZH",
         "seller-in-cash-registers-services-coop-genossenschaft-wolhusen": "ZH",
         "verkaufer-in-kassen-services-coop-wolhusen-luzern-i0l7qk": "ZH",
-        "verkaufer-in-kassen-services-coop-genossenschaft-dietlikon": "ZH",
         "venditore-a-cassa-servizi-coop-genossenschaft-grellingen": "ZH",
         "venditore-in-cassa-servizi-coop-genossenschaft-grellingen": "ZH",
         "venditore-in-cassa-servizi-coop-genossenschaft-schenkon": "ZH",
@@ -445812,7 +445705,8 @@
         "verkaufer-in-kassen-services-coop-winterthur-lz477f-1c43e5a9": "ZH",
         "seller-cash-register-services-coop-genossenschaft-winterthur-8df2a738": "ZH",
         "vendita-cassa-servizi-coop-genossenschaft-winterthur-1e4e7bc9": "ZH",
-        "verkaufer-in-kassen-services-coop-dietlikon-2-929d50fe": "ZH"
+        "verkaufer-in-kassen-services-coop-dietlikon-2-929d50fe": "ZH",
+        "verkaufer-in-kassen-services-coop-genossenschaft-dietlikon-96ff7caf": "ZH"
       },
       "de": {
         "verkaufer-in-kassen-services-coop-winterthur-cx2gg5": "ZH",
@@ -445871,7 +445765,8 @@
         "verkaufer-in-kassen-services-coop-winterthur-lz477f-1c43e5a9": "ZH",
         "verkaufer-in-kassen-services-coop-genossenschaft-winterthur-6db05e1e": "ZH",
         "vendita-cassa-servizi-coop-genossenschaft-winterthur-1e4e7bc9": "ZH",
-        "verkaufer-in-kassen-services-coop-dietlikon-2-929d50fe": "ZH"
+        "verkaufer-in-kassen-services-coop-dietlikon-2-929d50fe": "ZH",
+        "verkaufer-in-kassen-services-coop-genossenschaft-dietlikon-96ff7caf": "ZH"
       },
       "fr": {
         "caisses-enregistreuses-services-du-vendeur-coop-genossenschaft-winterthur-1b1c80": "ZH",
@@ -445891,7 +445786,6 @@
         "verkaufer-in-kassen-services-coop-emmen-luzern-qlcdk9": "ZH",
         "vendeur-dans-les-caisses-enregistreuses-services-coop-genossenschaft-wolhusen": "ZH",
         "verkaufer-in-kassen-services-coop-wolhusen-luzern-i0l7qk": "ZH",
-        "verkaufer-in-kassen-services-coop-genossenschaft-dietlikon": "ZH",
         "venditore-a-cassa-servizi-coop-genossenschaft-grellingen": "ZH",
         "venditore-in-cassa-servizi-coop-genossenschaft-grellingen": "ZH",
         "venditore-in-cassa-servizi-coop-genossenschaft-schenkon": "ZH",
@@ -445940,7 +445834,8 @@
         "verkaufer-in-kassen-services-coop-winterthur-lz477f-1c43e5a9": "ZH",
         "caisse-enregistreuse-services-du-vendeur-coop-genossenschaft-winterthur-bc7888a0": "ZH",
         "vendita-cassa-servizi-coop-genossenschaft-winterthur-1e4e7bc9": "ZH",
-        "verkaufer-in-kassen-services-coop-dietlikon-2-929d50fe": "ZH"
+        "verkaufer-in-kassen-services-coop-dietlikon-2-929d50fe": "ZH",
+        "verkaufer-in-kassen-services-coop-genossenschaft-dietlikon-96ff7caf": "ZH"
       }
     },
     "canton": "ZH",
@@ -458673,8 +458568,7 @@
       "kochin-koch-m-w-d-mit-stv-geschaftsfuhrer-in-funktion-einsatzort-region-zurich-coop-ristorante-zurich-9501159a",
       "kochin-koch-m-w-d-mit-stv-geschaftsfuhrer-in-funktion-einsatzort-region-zurich-coop-ristorante-zurich-041bfc0e",
       "kochin-koch-m-w-d-mit-stv-geschaftsfuhrer-in-funktion-einsatzort-region-zurich-coop-ristorante-zurich-e97117e8",
-      "chef-koch-m-f-d-with-stv-managing-director-function-location-zurich-region-coop-genossenschaft-zurich",
-      "kochin-koch-w-m-d-mit-stv-geschaftsfuhrer-in-funktion-einsatzort-region-zurich-coop-genossenschaft-zurich"
+      "chef-koch-m-f-d-with-stv-managing-director-function-location-zurich-region-coop-genossenschaft-zurich"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -458896,8 +458790,7 @@
         "kochin-koch-m-w-d-con-stv-geschaftsfuhrer-in-funktion-einsatzort-region-zurich-coop-ristorante-zurich-o8cqxl",
         "kochin-koch-f-m-d-avec-stv-directeur-general-in-fonction-lieu-region-zurich-coop-genossenschaft-zurich",
         "kochin-koch-w-m-d-con-stv-geschaftsfuhrer-in-funktion-einsatzort-region-zurich-coop-genossenschaft-zurich",
-        "kochin-koch-f-m-d-with-stv-managing-director-location-zurich-region-coop-genossenschaft-zurich",
-        "kochin-koch-w-m-d-mit-stv-geschaftsfuhrer-in-funktion-einsatzort-region-zurich-coop-genossenschaft-zurich"
+        "kochin-koch-f-m-d-with-stv-managing-director-location-zurich-region-coop-genossenschaft-zurich"
       ],
       "fr": [
         "kochin-koch-m-w-d-mit-stv-geschaftsfuhrer-in-funktion-einsatzort-region-zurich-coop-ristorante-zurich-u910rz",
@@ -462060,8 +461953,6 @@
       "backer-in-konditor-in-coop-kussnacht-46874q",
       "baker-confectioner-coop-genossenschaft-kussnacht-b4a19faf",
       "baker-confiseur-coop-genossenschaft-kussnacht-6521c065",
-      "baker-confectioner-coop-genossenschaft-kussnacht",
-      "baker-confiseur-coop-genossenschaft-kussnacht",
       "baker-pasticceria-coop-genossenschaft-kussnacht-445069",
       "backer-in-konditor-in-coop-kussnacht-e6fd0e37",
       "backer-in-konditor-in-coop-kussnacht-7cemh6",
@@ -462085,8 +461976,6 @@
         "backer-in-konditor-in-coop-genossenschaft-kussnacht-schwyz-23vyy2-a1d26478",
         "backer-in-konditor-in-coop-schwyz-y075fe-022bcef1",
         "backer-in-konditor-in-coop-schwyz-a985751c",
-        "baker-confectioner-coop-genossenschaft-kussnacht",
-        "baker-confiseur-coop-genossenschaft-kussnacht",
         "backer-in-konditor-in-coop-genossenschaft-schwyz-9febdd59",
         "baker-pastry-chef-coop-genossenschaft-kussnacht-fb677b7c",
         "baker-in-pastry-maker-in-coop-genossenschaft-schwyz-27576973",
@@ -462228,7 +462117,6 @@
         "baker-confectioner-coop-genossenschaft-kussnacht-f339d989",
         "baker-confectioner-coop-genossenschaft-kussnacht-e15563d5",
         "baker-confectioner-coop-genossenschaft-kussnacht-0a02e40b",
-        "baker-confiseur-coop-genossenschaft-kussnacht",
         "baker-confectioner-coop-genossenschaft-kussnacht-b9d6c09d",
         "baker-confectioner-coop-genossenschaft-kussnacht-fd238592",
         "baker-confectioner-coop-genossenschaft-kussnacht-626fc509",
@@ -462403,7 +462291,6 @@
         "baker-confiseur-coop-genossenschaft-kussnacht-3cfa45aa",
         "baker-confiseur-coop-genossenschaft-kussnacht-1baea728",
         "baker-confiseur-coop-genossenschaft-kussnacht-443c3476",
-        "baker-confectioner-coop-genossenschaft-kussnacht",
         "baker-confiseur-coop-genossenschaft-kussnacht-3dc74da7",
         "baker-confiseur-coop-genossenschaft-kussnacht-96feb2a7",
         "baker-confiseur-coop-genossenschaft-kussnacht-09e040f4",
@@ -462476,8 +462363,6 @@
         "backer-in-konditor-in-coop-genossenschaft-kussnacht-schwyz-23vyy2-a1d26478",
         "backer-in-konditor-in-coop-schwyz-y075fe-022bcef1",
         "backer-in-konditor-in-coop-genossenschaft-schwyz-y075fe-2e14245e",
-        "baker-confectioner-coop-genossenschaft-kussnacht",
-        "baker-confiseur-coop-genossenschaft-kussnacht",
         "backer-in-konditor-in-coop-kussnacht-schwyz",
         "baker-in-confectioner-in-coop-genossenschaft-kussnacht",
         "backer-in-konditor-in-coop-genossenschaft-kussnacht-schwyz",
@@ -462558,8 +462443,6 @@
         "backer-in-konditor-in-coop-genossenschaft-kussnacht-schwyz-23vyy2-a1d26478": "SZ",
         "backer-in-konditor-in-coop-schwyz-y075fe-022bcef1": "SZ",
         "backer-in-konditor-in-coop-schwyz-a985751c": "SZ",
-        "baker-confectioner-coop-genossenschaft-kussnacht": "SZ",
-        "baker-confiseur-coop-genossenschaft-kussnacht": "SZ",
         "backer-in-konditor-in-coop-genossenschaft-schwyz-9febdd59": "SZ",
         "baker-pastry-chef-coop-genossenschaft-kussnacht-fb677b7c": "SZ",
         "baker-in-pastry-maker-in-coop-genossenschaft-schwyz-27576973": "SZ",
@@ -462589,7 +462472,9 @@
         "boulangerie-en-cuisiniere-en-coop-genossenschaft-schwyz-y075fe": "SZ",
         "backer-in-konditor-in-coop-kussnacht-e6fd0e37": "SZ",
         "baker-pasticceria-coop-genossenschaft-kussnacht-6b673756": "SZ",
-        "backer-in-konditor-in-coop-kussnacht-2-e17bca56": "SZ"
+        "backer-in-konditor-in-coop-kussnacht-2-e17bca56": "SZ",
+        "baker-confectioner-coop-genossenschaft-kussnacht-28b5195e": "SZ",
+        "baker-confiseur-coop-genossenschaft-kussnacht-a2af92ba": "SZ"
       },
       "en": {
         "backer-in-konditor-in-coop-kussnacht-46874q": "SZ",
@@ -462701,7 +462586,6 @@
         "baker-confectioner-coop-genossenschaft-kussnacht-f339d989": "SZ",
         "baker-confectioner-coop-genossenschaft-kussnacht-e15563d5": "SZ",
         "baker-confectioner-coop-genossenschaft-kussnacht-0a02e40b": "SZ",
-        "baker-confiseur-coop-genossenschaft-kussnacht": "SZ",
         "baker-confectioner-coop-genossenschaft-kussnacht-b9d6c09d": "SZ",
         "baker-confectioner-coop-genossenschaft-kussnacht-fd238592": "SZ",
         "baker-confectioner-coop-genossenschaft-kussnacht-626fc509": "SZ",
@@ -462766,7 +462650,8 @@
         "backer-in-konditor-in-coop-kussnacht-ss0136": "SZ",
         "backer-in-konditor-in-coop-kussnacht-vj6q63-a1555f1f": "SZ",
         "backer-in-konditor-in-coop-schwyz-a985751c": "SZ",
-        "backer-in-konditor-in-coop-kussnacht-2-e17bca56": "SZ"
+        "backer-in-konditor-in-coop-kussnacht-2-e17bca56": "SZ",
+        "baker-confiseur-coop-genossenschaft-kussnacht-a2af92ba": "SZ"
       },
       "de": {
         "baker-confectioner-coop-genossenschaft-kussnacht-b4a19faf": "SZ",
@@ -462774,8 +462659,6 @@
         "backer-in-konditor-in-coop-genossenschaft-kussnacht-schwyz-23vyy2-a1d26478": "SZ",
         "backer-in-konditor-in-coop-schwyz-y075fe-022bcef1": "SZ",
         "backer-in-konditor-in-coop-genossenschaft-schwyz-y075fe-2e14245e": "SZ",
-        "baker-confectioner-coop-genossenschaft-kussnacht": "SZ",
-        "baker-confiseur-coop-genossenschaft-kussnacht": "SZ",
         "backer-in-konditor-in-coop-kussnacht-schwyz": "SZ",
         "baker-in-confectioner-in-coop-genossenschaft-kussnacht": "SZ",
         "backer-in-konditor-in-coop-genossenschaft-kussnacht-schwyz": "SZ",
@@ -462795,7 +462678,9 @@
         "backer-in-konditor-in-coop-kussnacht-vj6q63-a1555f1f": "SZ",
         "backer-in-konditor-in-coop-genossenschaft-kussnacht-a60503d4": "SZ",
         "backer-in-konditor-in-coop-schwyz-a985751c": "SZ",
-        "backer-in-konditor-in-coop-kussnacht-2-e17bca56": "SZ"
+        "backer-in-konditor-in-coop-kussnacht-2-e17bca56": "SZ",
+        "baker-confectioner-coop-genossenschaft-kussnacht-28b5195e": "SZ",
+        "baker-confiseur-coop-genossenschaft-kussnacht-a2af92ba": "SZ"
       },
       "fr": {
         "backer-in-konditor-in-coop-kussnacht-46874q": "SZ",
@@ -462906,7 +462791,6 @@
         "baker-confiseur-coop-genossenschaft-kussnacht-3cfa45aa": "SZ",
         "baker-confiseur-coop-genossenschaft-kussnacht-1baea728": "SZ",
         "baker-confiseur-coop-genossenschaft-kussnacht-443c3476": "SZ",
-        "baker-confectioner-coop-genossenschaft-kussnacht": "SZ",
         "baker-confiseur-coop-genossenschaft-kussnacht-3dc74da7": "SZ",
         "baker-confiseur-coop-genossenschaft-kussnacht-96feb2a7": "SZ",
         "baker-confiseur-coop-genossenschaft-kussnacht-09e040f4": "SZ",
@@ -462971,7 +462855,8 @@
         "backer-in-konditor-in-coop-kussnacht-ss0136": "SZ",
         "backer-in-konditor-in-coop-kussnacht-vj6q63-a1555f1f": "SZ",
         "backer-in-konditor-in-coop-schwyz-a985751c": "SZ",
-        "backer-in-konditor-in-coop-kussnacht-2-e17bca56": "SZ"
+        "backer-in-konditor-in-coop-kussnacht-2-e17bca56": "SZ",
+        "baker-confectioner-coop-genossenschaft-kussnacht-28b5195e": "SZ"
       }
     },
     "canton": "SZ"
@@ -463426,9 +463311,9 @@
     },
     "slugByLocale": {
       "it": "seller-food-danni-coop-genossenschaft-luzern-c345e299",
-      "en": "seller-food-dairy-coop-genossenschaft-luzern",
+      "en": "seller-food-dairy-coop-genossenschaft-luzern-5aee22b5",
       "de": "verkaufer-in-food-molkerei-coop-luzern-3ie49n",
-      "fr": "produits-alimentaires-vendus-produits-laitiers-coop-genossenschaft-luzern"
+      "fr": "produits-alimentaires-vendus-produits-laitiers-coop-genossenschaft-luzern-5dc41f1a"
     },
     "sector": "",
     "expiredAt": "2026-09-30T21:47:55.405Z",
@@ -463439,13 +463324,23 @@
     "previousSlugsByLocale": {
       "it": [
         "verkaufer-in-food-molkerei-coop-luzern-3ie49n",
-        "verkaufer-in-food-molkerei-coop-luzern-e759c586"
+        "verkaufer-in-food-molkerei-coop-luzern-e759c586",
+        "seller-food-dairy-coop-genossenschaft-luzern",
+        "produits-alimentaires-vendus-produits-laitiers-coop-genossenschaft-luzern"
       ],
       "en": [
-        "verkaufer-in-food-molkerei-coop-luzern-3ie49n"
+        "verkaufer-in-food-molkerei-coop-luzern-3ie49n",
+        "produits-alimentaires-vendus-produits-laitiers-coop-genossenschaft-luzern",
+        "seller-food-dairy-coop-genossenschaft-luzern-5aee22b5"
       ],
       "fr": [
-        "verkaufer-in-food-molkerei-coop-luzern-3ie49n"
+        "verkaufer-in-food-molkerei-coop-luzern-3ie49n",
+        "seller-food-dairy-coop-genossenschaft-luzern",
+        "produits-alimentaires-vendus-produits-laitiers-coop-genossenschaft-luzern-5dc41f1a"
+      ],
+      "de": [
+        "seller-food-dairy-coop-genossenschaft-luzern",
+        "produits-alimentaires-vendus-produits-laitiers-coop-genossenschaft-luzern"
       ]
     },
     "postalCode": "6004",
@@ -463465,11 +463360,13 @@
       },
       "en": {
         "verkaufer-in-food-molkerei-coop-luzern-3ie49n": "LU",
-        "verkaufer-in-food-molkerei-coop-luzern-e759c586": "LU"
+        "verkaufer-in-food-molkerei-coop-luzern-e759c586": "LU",
+        "seller-food-dairy-coop-genossenschaft-luzern-5aee22b5": "LU"
       },
       "fr": {
         "verkaufer-in-food-molkerei-coop-luzern-3ie49n": "LU",
-        "verkaufer-in-food-molkerei-coop-luzern-e759c586": "LU"
+        "verkaufer-in-food-molkerei-coop-luzern-e759c586": "LU",
+        "produits-alimentaires-vendus-produits-laitiers-coop-genossenschaft-luzern-5dc41f1a": "LU"
       },
       "de": {
         "verkaufer-in-food-molkerei-coop-luzern-e759c586": "LU"

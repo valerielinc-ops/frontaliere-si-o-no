@@ -1,0 +1,23 @@
+{
+  "companyKey": "hotelis-ch-2",
+  "companyName": "Hotelis SA",
+  "companyHost": "hotelis.ch",
+  "verifiedEmployerDomain": "hotelis.ch",
+  "platform": "",
+  "mode": "jsonld",
+  "seedUrls": [
+    "https://www.hotelis.ch/emploi/3467449285-cuisinier-chef-de-partie-fr/"
+  ],
+  "detailTemplate": "/emploi/3467449285-cuisinier-chef-de-partie-fr/",
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "Cuisinier / Chef de partie"
+  ],
+  "canton": "VS",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-31T13:54:32.416Z",
+  "candidateKey": "hotelis@crans-montana"
+}

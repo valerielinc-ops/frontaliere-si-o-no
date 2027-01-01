@@ -62,6 +62,7 @@
  *   - HUBER_SUHNER_KEY / _COMPANY_NAME / _COMPANY_DOMAIN
  */
 import { sourcePostingDateFields } from './source-posting-date.mjs';
+import { recordSpontaneousChannel } from './spontaneous-channels.mjs';
 import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml, normalizeSpace, fetchHtml } from './crawler-template.mjs';
@@ -254,7 +255,7 @@ function isSwissListingLocation(rawLocation = '') {
 
 /* ── Listing parser (Umantis "older UI" — tableaslist_contentrow) ─────── */
 
-function parseListing(html = '') {
+function parseListing(html = '', { onSpontaneous } = {}) {
   const out = [];
   const seen = new Set();
   const rowRx = /<tr\s+class="tableaslist_contentrow[12]"[^>]*>([\s\S]*?)<\/tr>/g;
@@ -268,9 +269,15 @@ function parseListing(html = '') {
 
     const title = normalizeSpace(decodeEntities(rawTitle));
     if (!title || title.length < 3) continue;
-    if (/^(initiativbewerbung|spontanbewerbung|blindbewerbung)$/i.test(title)) continue;
-
     const locMatch = row.match(/tableaslist_element_1152495">&nbsp;\|&nbsp;\s*([^<]*)<\/span>/);
+    if (/^(initiativbewerbung|spontanbewerbung|blindbewerbung)$/i.test(title)) {
+      // The board is worldwide: only the entry of a Swiss site is a channel here.
+      if (locMatch && isSwissListingLocation(locMatch[1])) {
+        onSpontaneous?.({ title, url: `${BASE_URL}/Vacancies/${id}/Description/${langCode}` });
+      }
+      continue;
+    }
+
     const dateMatch = row.match(/Online since:\s*(\d{1,2}\.\d{1,2}\.\d{4})(?=\s|<|$)/);
 
     seen.add(id);
@@ -350,7 +357,13 @@ export async function fetchAllHuberSuhnerJobs() {
   console.log(`   Public: ${PUBLIC_CAREER_URL}\n`);
 
   const html = await fetchHtml(LISTING_URL);
-  const entries = parseListing(html);
+  const entries = parseListing(html, {
+    // Dropped from the vacancies as before; kept apart as the employer's own channel.
+    onSpontaneous: ({ title, url }) => recordSpontaneousChannel({
+      company: HUBER_SUHNER_COMPANY_NAME, companyKey: HUBER_SUHNER_KEY, title, url,
+      canton: LOCATIONS.herisau.canton, location: LOCATIONS.herisau.city, sourceCrawler: HUBER_SUHNER_KEY,
+    }),
+  });
   console.log(`  📋 Listings found (worldwide): ${entries.length}`);
 
   const swissEntries = entries.filter((e) => isSwissListingLocation(e.rawLocation));

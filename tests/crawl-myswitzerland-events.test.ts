@@ -3,6 +3,9 @@
  * only — no live network calls here (see scripts/crawl-myswitzerland-events.mjs
  * header for the live Algolia + detail-page research this is built from).
  */
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import { describe, it, expect, vi } from 'vitest';
 import {
   parseCompactUtc,
@@ -22,18 +25,18 @@ import {
   extractEventJsonLd,
   mergeDetailEventMetadata,
   detailEnrichmentReady,
+  detailPageHours,
   mapEventRecord,
   keepDetailFields,
   selectMySwitzerlandIndexFallbackRecords,
   buildMySwitzerlandIndexFallbackEvents,
   retainGeoResolvedIndexFallbackEvents,
-  EVENTS_JSON_CEILING_BYTES,
   capMySwitzerlandIndexFallbackEvents,
-  newRowsFittingEventsJson,
   parseMySwitzerlandArgs,
   selectMySwitzerlandRecords,
   targetedMySwitzerlandResumeIndex,
 } from '../scripts/crawl-myswitzerland-events.mjs';
+import { EVENTS_JSON_CEILING_BYTES, growingEventsBlobBytes, newRowsFittingEventsJson } from '../scripts/lib/event-data-json.mjs';
 import {
   extractDetailContactName,
   extractEventPeopleFromText,
@@ -143,7 +146,63 @@ describe('extractDateInfo', () => {
       },
     };
     const info = extractDateInfo(hit);
-    expect(info).toEqual({ startDate: '2026-07-04', startTime: '19:00', endDate: '2026-07-04', recurring: false });
+    expect(info).toEqual({ startDate: '2026-07-04', startTime: '19:00', endTime: '22:00', endDate: '2026-07-04', recurring: false });
+  });
+
+  const compact = (value: Date) => value.toISOString().replace(/[-:]|\.\d{3}/gu, '');
+  const soon = (days: number, hour: number, minute = 0) => {
+    const value = new Date(Date.now() + days * 86_400_000);
+    value.setUTCHours(hour, minute, 0, 0);
+    return value;
+  };
+  const windowRule = (from: Date, to: Date, extra: object[] = []) => ({
+    conditions: { and: [{ type: 'currentdatebetween', from: compact(from), to: compact(to) }, ...extra] },
+  });
+  const infoOf = (rules: object[], extra = {}) => extractDateInfo({ applicableDates: { rules }, ...extra });
+
+  it('reads the hours of a nested window that opens and closes on the same day', () => {
+    const from = soon(5, 17, 30);
+    const to = soon(5, 20);
+    expect(infoOf([windowRule(from, to)])).toEqual({
+      startDate: zurichParts(from).date,
+      endDate: zurichParts(to).date,
+      startTime: zurichParts(from).time,
+      endTime: zurichParts(to).time,
+      recurring: false,
+    });
+  });
+
+  it.each([
+    ['midnight UTC to the last minute UTC', soon(5, 0), soon(5, 23, 59)],
+    ['a window longer than its own day', soon(5, 17), soon(6, 20)],
+  ])('reads no hour from %s', (_label, from, to) => {
+    const info = infoOf([windowRule(from, to)]);
+    expect(info).not.toHaveProperty('startTime');
+    expect(info).not.toHaveProperty('endTime');
+  });
+
+  it('lists the days of a repeated event only when every rule states one', () => {
+    const day = (days: number, extra?: object[]) => windowRule(soon(days, 17), soon(days, 19), extra);
+    const dates = [4, 11, 18].map((days) => zurichParts(soon(days, 17)).date);
+    const stated = infoOf([day(18), day(4), day(11)]);
+    expect(stated).toMatchObject({ startDate: dates[0], endDate: dates[2], recurring: true, occurrenceDates: dates });
+    expect(stated).not.toHaveProperty('startTime');
+    const daily = infoOf([day(6), day(4), day(5)]);
+    expect(daily).toMatchObject({ recurring: true, everyDay: true });
+    expect(daily).not.toHaveProperty('occurrenceDates');
+
+    const uncertain = [
+      infoOf([day(4), windowRule(soon(11, 8), soon(18, 16))]),
+      infoOf([day(4), day(11, [{ type: 'dayofweek', value: 2 }])]),
+      infoOf([day(4), day(11, [{ not: { type: 'currentdatebetween' } }])]),
+      // Generated opening days prove nothing by themselves.
+      infoOf([windowRule(soon(4, 8), soon(18, 16))], { executionDates: [4, 11, 18].map((days) => soon(days, 0).getTime() / 1000) }),
+    ];
+    for (const info of uncertain) {
+      expect(info?.recurring).toBe(true);
+      expect(info).not.toHaveProperty('occurrenceDates');
+      expect(info).not.toHaveProperty('everyDay');
+    }
   });
 
   it('flags recurring:true for multiple rules and spans first→last', () => {
@@ -732,6 +791,15 @@ describe('extractAddress', () => {
     expect(extractAddress({})).toBeUndefined();
     expect(extractAddress({ location: {} })).toBeUndefined();
     expect(extractAddress({ location: { address: {} } })).toBeUndefined();
+  });
+
+  it('reads the one-line address of a Swiss event page', () => {
+    const line = (address: string) => extractAddress({ location: { address } });
+    expect(line('Sala delle Lanterne, Via Inventata 8, 8570 Valfinta, Switzerland, CH'))
+      .toMatchObject({ street: 'Via Inventata 8', postalCode: '8570', locality: 'Valfinta' });
+    expect(line('Sala delle Lanterne, 8570 Valfinta, Switzerland, CH')?.street).toBeUndefined();
+    expect(line('Halle 3, Beispielweg 4, 9490 Musterstadt, Liechtenstein, LI')).toBeUndefined();
+    expect(line('Sala delle Lanterne, Switzerland, CH')).toBeUndefined();
   });
 });
 
@@ -1432,6 +1500,32 @@ describe('MySwitzerland long source text mapping', () => {
   });
 });
 
+describe('hours of a MySwitzerland event', () => {
+  const single = { startDate: '2027-02-19', endDate: '2027-02-19', recurring: false };
+
+  it('takes them from the page when it is about the same day', () => {
+    expect(detailPageHours({ startDate: '2027-02-19T19:00', endDate: '2027-02-19T20:30' }, single)).toEqual({ startTime: '19:00', endTime: '20:30' });
+    expect(detailPageHours({ startDate: '2027-02-19T19:00', endDate: '2027-02-19T00:00' }, single)).toEqual({ startTime: '19:00' });
+    expect(detailPageHours({ startDate: '2027-02-20T19:00' }, single)).toEqual({});
+    expect(detailPageHours({ startDate: '2027-02-19T00:00' }, single)).toEqual({});
+    expect(detailPageHours({ startDate: '2027-02-19T19:00' }, { ...single, recurring: true })).toEqual({});
+    expect(detailPageHours(undefined, single)).toEqual({});
+  });
+
+  it('keeps the published ones when a later index row of the same day has none', () => {
+    const previous = { id: 'myswitzerland:a', sourceKey: 'myswitzerland', ...single, startTime: '19:00', endTime: '20:30', ticketUrl: 'https://tickets.example/a' };
+    const row = { id: previous.id, sourceKey: 'myswitzerland', title: 'Serata', ...single };
+    expect(keepDetailFields(previous, row)).toMatchObject({ startTime: '19:00', endTime: '20:30', ticketUrl: previous.ticketUrl });
+    expect(keepDetailFields(previous, { ...row, startTime: '18:00' })).toMatchObject({ startTime: '18:00' });
+    expect(keepDetailFields(previous, { ...row, startTime: '18:00' })).not.toHaveProperty('endTime');
+    for (const changed of [{ startDate: '2027-02-20', endDate: '2027-02-20' }, { endDate: '2027-02-25' }, { recurring: true }]) {
+      expect(keepDetailFields(previous, { ...row, ...changed })).not.toHaveProperty('startTime');
+    }
+    // Midnight UTC rendered in Zurich was never an hour of the source.
+    expect(keepDetailFields({ ...previous, startTime: '01:00' }, row)).not.toHaveProperty('startTime');
+  });
+});
+
 describe('MySwitzerland index-only fallback', () => {
   const record = (objectID: string, title: string, startDate: string, endDate = startDate) => {
     const timestamp = (date: string) => `${date.replaceAll('-', '')}T120000Z`;
@@ -1486,6 +1580,37 @@ describe('MySwitzerland index-only fallback', () => {
     expect(newRowsFittingEventsJson(EVENTS_JSON_CEILING_BYTES)).toBe(0);
     expect(newRowsFittingEventsJson(EVENTS_JSON_CEILING_BYTES + 1)).toBe(0);
     expect(newRowsFittingEventsJson(undefined)).toBe(0);
+  });
+
+  it('measures the one file that new rows can still push over the limit', () => {
+    const dir = mkdtempSync(path.join(tmpdir(), 'myswitzerland-blob-'));
+    try {
+      const datasetPath = path.join(dir, 'events.json');
+      const slicePath = path.join(dir, 'myswitzerland.json');
+      expect(growingEventsBlobBytes({ datasetPath, slicePath })).toBeUndefined();
+
+      const monolithic = JSON.stringify({ events: [{ id: 'myswitzerland:1', title: 'x'.repeat(500) }] });
+      writeFileSync(datasetPath, monolithic);
+      writeFileSync(slicePath, '{}');
+      expect(growingEventsBlobBytes({ datasetPath, slicePath })).toBe(monolithic.length);
+
+      // An index is small whatever the archive weighs: the slice is what grows.
+      writeFileSync(datasetPath, JSON.stringify({ totalEvents: 0, parts: [] }));
+      const slice = JSON.stringify({ events: [{ id: 'myswitzerland:1', title: 'y'.repeat(900) }] });
+      writeFileSync(slicePath, slice);
+      expect(growingEventsBlobBytes({ datasetPath, slicePath })).toBe(slice.length);
+      // So does the public copy, which stays one file.
+      const indexed = path.join(dir, 'repo', 'data', 'events.json');
+      const publicPath = path.join(dir, 'repo', 'public', 'data', 'events.json');
+      for (const file of [indexed, publicPath]) mkdirSync(path.dirname(file), { recursive: true });
+      writeFileSync(indexed, JSON.stringify({ totalEvents: 0, parts: [] }));
+      writeFileSync(publicPath, 'z'.repeat(2_000));
+      expect(growingEventsBlobBytes({ datasetPath: indexed, slicePath })).toBe(2_000);
+      rmSync(slicePath);
+      expect(newRowsFittingEventsJson(growingEventsBlobBytes({ datasetPath, slicePath }))).toBe(0);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 
   it('keeps refreshing published rows when no new row fits', () => {

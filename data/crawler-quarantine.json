@@ -62,6 +62,12 @@
       "homeGroup": 24,
       "reason": "La PR #21793 ha rimosso il crawler duplicato e trasferito le offerte e gli indirizzi storici a skan-com, che copre ancora la stessa bacheca ufficiale SKAN."
     },
+    "riri": {
+      "retiredAt": "2026-12-31T13:59:05Z",
+      "issue": 22398,
+      "homeGroup": 13,
+      "reason": "Doppione di oerlikon: le offerte Riri di Mendrisio sono sulla bacheca careers.oerlikon.com e il crawler oerlikon le legge gia' dalla sua API. Il vecchio feed RSS di riri e' vietato da robots e ogni run chiudeva robots_disallowed; il suo ultimo annuncio e' nell'archivio degli scaduti."
+    },
     "internezzo-ag": {
       "retiredAt": "2026-11-16T08:49:10Z",
       "issue": 17537,

@@ -24,10 +24,13 @@ import { stripCodeFences } from './llm-json-repair.mjs';
 import { countWords, fitWords, speakLoneSeparators, stripThousandsSeparators } from './social-explainer-speech.mjs';
 import { foldText, validateScriptFacts } from './social-explainer-facts.mjs';
 import {
+  buildFreshnessMessages,
   buildMeaningMessages,
   extractClaims,
   loadMeaningPrompt,
+  parseFreshnessResponse,
   parseMeaningResponse,
+  quoteInSource,
   rankHooks,
   ruleOnMeaning,
 } from './social-explainer-meaning-check.mjs';
@@ -62,7 +65,7 @@ export const MAX_REVIEW_RETRIES = 1;
 /**
  * Hard ceiling on model calls (writing AND reviewing) for one run: three
  * articles × four drafts, each followed by one review. A retry of an invalid
- * review reply counts too.
+ * review reply and the question on an article's currency count too.
  */
 export const MAX_MODEL_CALLS = MAX_ARTICLES * (MAX_CORRECTION_ROUNDS + 1) * 2;
 /**
@@ -73,12 +76,16 @@ export const SOURCE_MAX_CHARS = 9_500;
 const SITE_URL = 'https://frontaliereticino.ch';
 
 export class ExplainerScriptError extends Error {
-  /** @param {string} message @param {{ attempts?: object[], superseded?: { slug: string, motivo: string }[] }} [detail] */
-  constructor(message, { attempts = [], superseded = [] } = {}) {
+  /**
+   * @param {string} message
+   * @param {{ attempts?: object[], superseded?: { slug: string, motivo: string }[], rejected?: { slug: string, motivo: string }[] }} [detail]
+   */
+  constructor(message, { attempts = [], superseded = [], rejected = [] } = {}) {
     super(message);
     this.name = 'ExplainerScriptError';
     this.attempts = attempts;
     this.superseded = superseded;
+    this.rejected = rejected;
   }
 }
 
@@ -630,6 +637,31 @@ export function withHook(script, hooks, index) {
   };
 }
 
+const supersededError = ({ motivo }) => `notizia superata: ${motivo || 'il fatto centrale è già passato'}`;
+
+/**
+ * Asked once per article, before its first draft: of the 15 articles dropped for age up to 31 December 2026, 13 were
+ * found out by the review of a finished script, after three or four rounds of writing each.
+ *
+ * It only saves that work. A model that does not answer, an unreadable reply or a verdict without a passage of the
+ * source leaves the article to the writer, and the review of the script still rules on its currency.
+ *
+ * @returns {Promise<string|null>} why the article is superseded, or null
+ */
+async function screenFreshness({ pick, source, when, screen, budget, log }) {
+  budget.take(`attualità di ${pick.slug}`);
+  let reply;
+  try {
+    reply = parseFreshnessResponse(await screen(buildFreshnessMessages({ source, when }), { slug: pick.slug, round: 0, purpose: 'freshness' }));
+  } catch (error) {
+    reply = { error: String(error.message).slice(0, 120) };
+  }
+  if (!reply.error && reply.value.verdetto !== 'superata') return null;
+  if (!reply.error && quoteInSource(reply.value.citazione, source.text)) return supersededError(reply.value);
+  log(`↪️  ${pick.slug}: attualità non decisa prima di scrivere (${reply.error ?? 'manca il passaggio della fonte'}), la giudica il revisore`);
+  return null;
+}
+
 /**
  * The meaning check of one script that passed the deterministic validators.
  * One call to the reviewer, separate from the writer's, plus one retry for an
@@ -669,7 +701,7 @@ export async function reviewMeaning({ wordRange = null, script, source, hooks, h
   if (freshness?.verdetto === 'superata') {
     return {
       superseded: true,
-      errors: [`notizia superata: ${freshness.motivo || 'il fatto centrale è già passato'}`],
+      errors: [supersededError(freshness)],
       script,
       hooks: { options: hooks, choice: hookChoice, swapped: false },
       meaning: { calls: budget.used, freshness, claims: [], hooks: [], hookChoice: { writer: hookChoice, final: hookChoice, swapped: false } },
@@ -724,7 +756,7 @@ export async function reviewMeaning({ wordRange = null, script, source, hooks, h
  *
  * @returns {Promise<{ ok: true, script: object, attempts: object[] }|{ ok: false, attempts: object[], unavailable?: boolean, superseded?: boolean }>}
  */
-export async function writeScriptForArticle({ pick, source, day, prompt, profile = 'standard', generate, verify, meaningPrompt = loadMeaningPrompt(), budget = createCallBudget(), maxCorrections = MAX_CORRECTION_ROUNDS, attempts = [], when = null, search = null, durationRewrite = null, nearMissRounds = durationRewrite ? 0 : NEAR_MISS_ROUNDS, log = () => {} }) {
+export async function writeScriptForArticle({ pick, source, day, prompt, profile = 'standard', generate, verify, screen = null, meaningPrompt = loadMeaningPrompt(), budget = createCallBudget(), maxCorrections = MAX_CORRECTION_ROUNDS, attempts = [], when = null, search = null, durationRewrite = null, nearMissRounds = durationRewrite ? 0 : NEAR_MISS_ROUNDS, log = () => {} }) {
   const wordRange = durationRewrite?.range ?? null;
   let previous = durationRewrite?.previous ?? null; // the model's last answer, as sent back to it
   let previousValue = null; // the same, parsed (scenes, hooks, hookChoice)
@@ -736,6 +768,12 @@ export async function writeScriptForArticle({ pick, source, day, prompt, profile
   let lastErrors = null;
   const today = when?.today ?? null;
   const publishedAt = when?.publishedAt ?? null;
+  const past = screen && today ? await screenFreshness({ pick, source, when, screen, budget, log }) : null;
+  if (past) {
+    attempts.push({ slug: pick.slug, round: 0, ok: false, errors: [past] });
+    log(`⏭️  ${pick.slug}: ${past}`);
+    return { ok: false, attempts, superseded: true };
+  }
   for (let round = 0; round <= maxCorrections + nearMissRounds; round += 1) {
     if (round > maxCorrections && !(nearMiss && budget.max - budget.used >= NEAR_MISS_CALLS_LEFT)) break;
     const messages = buildArticleMessages({ prompt, source, previous, errors, when, patchScenes, search });
@@ -836,19 +874,25 @@ export async function writeScriptForArticle({ pick, source, day, prompt, profile
  * Walk the ranking: the first unused article whose script passes wins.
  *
  * An article is skipped, without using one of the `maxArticles` tries and without a model call, when its own text tells
- * a deadline that is already past (a news item whose moment has gone); one whose script or reviewer says the central
- * fact is superseded is dropped the same way, after the calls already spent.
+ * a deadline that is already past (a news item whose moment has gone). `screen` asks the model the same of the whole
+ * article with one call, before its first draft; one whose script or reviewer says the central fact is superseded is
+ * dropped the same way, after the calls already spent.
+ *
+ * `superseded` and `rejected` (every correction round spent, no valid script) are given back with the result and with
+ * the error: the caller remembers them, so the next pass of the day does not start from the same articles.
  *
  * @param {{ candidates: object[], recent: Set<string>, day: string,
  *   fetchSource: (pick: object) => Promise<{title:string,text:string,publishedAt?:string,updatedAt?:string}|null>,
- *   generate: (messages: object[], meta: object) => Promise<string>, today?: string|null,
+ *   generate: (messages: object[], meta: object) => Promise<string>,
+ *   screen?: ((messages: object[], meta: object) => Promise<string>)|null, today?: string|null,
  *   prompt?: string, maxArticles?: number, maxCorrections?: number, log?: Function }} opts
  */
-export async function buildArticleScript({ candidates, recent, day, fetchSource, topSearchQuery, generate, verify, today = null, profile = 'standard', prompt = loadArticlePrompt(ARTICLE_PROMPT_PATH, profile), meaningPrompt = loadMeaningPrompt(), maxArticles = MAX_ARTICLES, maxCorrections = MAX_CORRECTION_ROUNDS, maxModelCalls = MAX_MODEL_CALLS, log = () => {} }) {
+export async function buildArticleScript({ candidates, recent, day, fetchSource, topSearchQuery, generate, verify, screen = null, today = null, profile = 'standard', prompt = loadArticlePrompt(ARTICLE_PROMPT_PATH, profile), meaningPrompt = loadMeaningPrompt(), maxArticles = MAX_ARTICLES, maxCorrections = MAX_CORRECTION_ROUNDS, maxModelCalls = MAX_MODEL_CALLS, log = () => {} }) {
   const allAttempts = [];
   const budget = createCallBudget(maxModelCalls);
   let tried = 0;
   const superseded = [];
+  const rejected = [];
   for (const pick of candidates || []) {
     if (recent.has(pick.slug)) continue;
     if (tried >= maxArticles) break;
@@ -890,12 +934,13 @@ export async function buildArticleScript({ candidates, recent, day, fetchSource,
     }
     let result;
     try {
-      result = await writeScriptForArticle({ pick, source, day, prompt, profile, generate, verify, meaningPrompt, budget, maxCorrections, attempts: articleAttempts, when, search, log });
+      result = await writeScriptForArticle({ pick, source, day, prompt, profile, generate, verify, screen, meaningPrompt, budget, maxCorrections, attempts: articleAttempts, when, search, log });
     } catch (error) {
       // a reviewer that is down or incoherent stops the run: keep what was tried for the artifact
       if (error instanceof ExplainerScriptError) {
         error.attempts = [...allAttempts, ...articleAttempts];
         error.superseded = superseded;
+        error.rejected = rejected;
       }
       throw error;
     }
@@ -917,18 +962,20 @@ export async function buildArticleScript({ candidates, recent, day, fetchSource,
         return { script: retry.script, meaning: { ...retry.meaning, modelCalls: budget.used } };
       };
       return {
-        script: result.script, pick, source, attempts: allAttempts, superseded, hooks: result.hooks,
+        script: result.script, pick, source, attempts: allAttempts, superseded, rejected, hooks: result.hooks,
         meaning: { ...result.meaning, modelCalls: budget.used }, ...(when ? { when } : {}),
         rewriteForDuration,
       };
     }
     if (result.unavailable) {
-      throw new ExplainerScriptError('nessun modello di testo disponibile per scrivere il copione', { attempts: allAttempts, superseded });
+      throw new ExplainerScriptError('nessun modello di testo disponibile per scrivere il copione', { attempts: allAttempts, superseded, rejected });
     }
     if (result.superseded) {
       // the reason is the last error of the article's last attempt; a result without one must not stop the run
       superseded.push({ slug: pick.slug, motivo: String(result.attempts?.at(-1)?.errors?.at(-1) ?? 'notizia superata') });
       tried -= 1; // dropped for age, not for quality: the try is given back
+    } else {
+      rejected.push({ slug: pick.slug, motivo: String(result.attempts?.at(-1)?.errors?.[0] ?? 'copione non valido').slice(0, 200) });
     }
   }
   const slugs = [...new Set(allAttempts.map((a) => a.slug))];
@@ -936,6 +983,6 @@ export async function buildArticleScript({ candidates, recent, day, fetchSource,
     tried === 0
       ? `nessun articolo candidato non ancora usato con testo leggibile${superseded.length ? ` e attuale (${superseded.length} scartati perché la notizia è superata)` : ''}`
       : `nessun copione ha superato il controllo sui fatti (articoli provati: ${slugs.join(', ')})`,
-    { attempts: allAttempts, superseded },
+    { attempts: allAttempts, superseded, rejected },
   );
 }

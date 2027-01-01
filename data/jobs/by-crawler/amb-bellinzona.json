@@ -1,7 +1,7 @@
 {
   "crawlerKey": "amb-bellinzona",
-  "assembledAt": "2026-12-29T22:56:37.649Z",
-  "runId": "179857807029976301",
+  "assembledAt": "2027-01-01T10:52:32.083Z",
+  "runId": "179879407229979901",
   "jobs": [
     {
       "id": "amb-bellinzona-elettricista-per-reti-di-distribuzione",
@@ -19,13 +19,13 @@
       "companyDomain": "amb.ch",
       "source": "Azienda Multiservizi Bellinzona (AMB) (amb.ch)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-29T22:56:27.581Z",
+      "crawledAt": "2027-01-01T10:52:28.932Z",
       "title": "Apprendista Elettricista per reti di distribuzione",
       "titleByLocale": {
         "it": "Apprendista Elettricista per reti di distribuzione",
-        "en": "Apprentice Elettricista per reti di distribuzione",
-        "de": "Lernende/r Elettricista per reti di distribuzione",
-        "fr": "Apprenti/e Elettricista per reti di distribuzione"
+        "en": "Apprentice Electrician for Distribution Networks",
+        "de": "Auszubildende/r Elektriker/in für Verteilnetze",
+        "fr": "Apprenti électricien pour les réseaux de distribution"
       },
       "description": "AMB, per l'anno scolastico 2027/2028 è alla ricerca di un/una: Apprendista Elettricista per reti di distribuzione.\n\nFormazione apprendisti\n• Elettricista per reti di distribuzione\n• Una delle principali attività di AMB è la gestione della rete elettrica e ad occuparsene è una figura fondamentale quale l’elettricista per reti di distribuzione.\nGli elettricisti lavorano in squadre, costruiscono e curano la manutenzione di impianti per il trasporto e la distribuzione di energia, fino all’ingresso degli edifici. AMB è orientata prevalentemente al ramo energia, che si esprime con attività variegate, che spaziano dalla posa, tiraggio e manutenzione di linee e cavi a bassa, media e alta tensione sia in sottostruttura che aeree. Montaggio e manutenzione delle cabine di distribuzione dei cavi, di trasformazione e di commutazione. Installazione e manutenzione dell’illuminazione pubblica. Esecuzione di misure di prova e di messa in funzione degli impianti.\nLe attività vengono sempre svolte sotto la supervisione di un caposquadra o di un montatore esperto. È un lavoro che richiede un’adeguata preparazione fisica, psichica e senso di responsabilità, per via delle condizioni di lavoro e delle strette misure di sicurezza da rispettare. L’attività, che viene svolta prettamente all’aperto, richiede una certa abilità per il lavoro manuale, resistenza, senso tecnico, corretta percezione dei colori, ma anche una buona attitudine per l’elettrotecnica, la matematica e la fisica, fattori che favoriscono la comprensione dei lavori nella vita professionale. Grazie agli sviluppi tecnologici e alle crescenti esigenze nel campo dell'elettricità, le prospettive sul mercato del lavoro sono molto buone.\n\nFormazione\nFormazione professionale di base (tirocinio) presso un'azienda formatrice e frequenza, 1 giorno alla settimana, della Scuola professionale artigianale industriale (SPAI) al Centro professionale tecnico (CPT) di Mendrisio. Nell'ambito della formazione sono possibili tre orientamenti: energia, telecomunicazioni, linee di contatto.\n• AMB forma nel ramo energia .\n• I corsi interaziendali sono organizzati dall’associazione di categoria, Elettricità Svizzera Italiana, ESI\n• Durata : 3 anni\n\nPost formazione\nMaturità professionale che consente l’accesso alle scuole universitarie professionali (SUP) e agevolare il perfezionamento professionale.\nÈ possibile, inoltre, conseguire il titolo di specialista per reti di distribuzione, il diploma di maestro/a elettricista per reti di distribuzione, oppure il diploma di tecnico/a in elettrotecnica; in telecomunicazioni o in processi aziendali.",
       "descriptionByLocale": {
@@ -57,7 +57,9 @@
       "requirements": [],
       "requirementsByLocale": {},
       "locationOrigin": "ad",
-      "firstSeenAt": "2026-12-29T11:11:28.428Z",
+      "previousSlugs": [
+        "apprendista-elettricista-per-reti-di-distribuzione-amb-bellinzona-bellinzona-cc758208"
+      ],
       "previousSlugsByLocale": {
         "en": [
           "apprendista-elettricista-per-reti-di-distribuzione-amb-bellinzona-bellinzona-cc758208"
@@ -69,9 +71,7 @@
           "apprendista-elettricista-per-reti-di-distribuzione-amb-bellinzona-bellinzona-cc758208"
         ]
       },
-      "previousSlugs": [
-        "apprendista-elettricista-per-reti-di-distribuzione-amb-bellinzona-bellinzona-cc758208"
-      ],
+      "firstSeenAt": "2026-12-29T11:11:28.428Z",
       "salaryMin": 9600,
       "salaryMax": 16900,
       "salarySource": "estimated",
@@ -86,8 +86,9 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-29T22:56:27.581Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-03-30T10:52:28.932Z",
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": false
     }
   ]
 }

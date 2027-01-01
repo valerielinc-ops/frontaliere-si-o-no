@@ -7,11 +7,17 @@ const INSPECTION_STATE_PATH = 'data/inspection-state.json';
 const PHARMACY_ENRICHMENT_PATH = 'data/pharmacy-enrichment.json';
 const CF_HOT_404_PATH = 'data/cf-hot-404s.json';
 const LEDGER_TRIM_LIMIT = 1000;
+const EVENT_REWRITE_ARCHIVE_PATH_RE = /^data\/events-riscritture-archivio\/\d{4}(?:-\d+)?\.json$/u;
+const EVENT_REWRITE_ARCHIVE_MAX_BYTES = 40_000_000;
 export const EVENT_CACHE_PATHS = new Set([
   'data/events-geocode-cache.json',
   'data/events-translation-cache.json',
   'data/events-description-rewrites.json',
 ]);
+
+export function isEventCachePath(file) {
+  return EVENT_CACHE_PATHS.has(file) || EVENT_REWRITE_ARCHIVE_PATH_RE.test(file);
+}
 
 // The article sync keeps destination-only cover-credit records when the
 // published API snapshot lags the site checkout. A stable refresh branch made
@@ -138,8 +144,63 @@ function mergeEventDescriptionRewriteCache(file, baseRaw, remoteRaw, refreshRaw)
     remote.entries ?? {},
     refresh.entries ?? {},
   )).sort(([left], [right]) => left.localeCompare(right)));
-  const json = serializeEventRewriteArchive({ ...remote, ...refresh, entries: mergedEntries });
+  const mergedRejections = Object.fromEntries(Object.entries(mergeCacheEntries(
+    base.rejections ?? {},
+    remote.rejections ?? {},
+    refresh.rejections ?? {},
+  )).sort(([left], [right]) => left.localeCompare(right)));
+  const baseParts = new Map((Array.isArray(base.parts) ? base.parts : [])
+    .filter((part) => typeof part?.path === 'string').map((part) => [part.path, part]));
+  const remoteParts = new Map((Array.isArray(remote.parts) ? remote.parts : [])
+    .filter((part) => typeof part?.path === 'string').map((part) => [part.path, part]));
+  const refreshParts = new Map((Array.isArray(refresh.parts) ? refresh.parts : [])
+    .filter((part) => typeof part?.path === 'string').map((part) => [part.path, part]));
+  const parts = [...new Set([...baseParts.keys(), ...remoteParts.keys(), ...refreshParts.keys()])]
+    .filter((pathname) => {
+      const had = baseParts.has(pathname);
+      const onRemote = remoteParts.has(pathname);
+      const onRefresh = refreshParts.has(pathname);
+      return onRemote === onRefresh ? onRemote : onRemote === had ? onRefresh : onRemote;
+    })
+    .map((pathname) => remoteParts.get(pathname) ?? refreshParts.get(pathname) ?? baseParts.get(pathname))
+    .sort((left, right) => left.path.localeCompare(right.path));
+  const hasRejections = [base, remote, refresh].some((cache) => Object.hasOwn(cache, 'rejections'));
+  const hasParts = [base, remote, refresh].some((cache) => Object.hasOwn(cache, 'parts'));
+  const merged = {
+    ...remote,
+    ...refresh,
+    entries: mergedEntries,
+    ...(hasRejections ? { rejections: mergedRejections } : {}),
+    ...(hasParts ? { parts } : {}),
+  };
+  const json = serializeEventRewriteArchive(merged);
   assertEventDataGitSize(json, file);
+  return json;
+}
+
+function mergeEventDescriptionRewriteArchive(file, baseRaw, remoteRaw, refreshRaw) {
+  const base = parseObject(baseRaw ?? '{}', `${file} merge base`);
+  const remote = parseObject(remoteRaw ?? '{}', `${file} other branch`);
+  const refresh = parseObject(refreshRaw ?? '{}', `${file} current refresh`);
+  const merged = {
+    ...remote,
+    ...refresh,
+    entries: Object.fromEntries(Object.entries(mergeCacheEntries(
+      base.entries ?? {},
+      remote.entries ?? {},
+      refresh.entries ?? {},
+    )).sort(([left], [right]) => left.localeCompare(right))),
+    rejections: Object.fromEntries(Object.entries(mergeCacheEntries(
+      base.rejections ?? {},
+      remote.rejections ?? {},
+      refresh.rejections ?? {},
+    )).sort(([left], [right]) => left.localeCompare(right))),
+  };
+  const json = serializeEventRewriteArchive(merged);
+  const bytes = Buffer.byteLength(json, 'utf8');
+  if (bytes > EVENT_REWRITE_ARCHIVE_MAX_BYTES) {
+    throw new Error(`${file} merged archive is ${bytes} bytes and exceeds the ${EVENT_REWRITE_ARCHIVE_MAX_BYTES}-byte part limit`);
+  }
   return json;
 }
 
@@ -288,6 +349,9 @@ function mergeBothChanged(file, baseRaw, remoteRaw, refreshRaw) {
   }
   if (file === 'data/events-description-rewrites.json') {
     return mergeEventDescriptionRewriteCache(file, baseRaw, remoteRaw, refreshRaw);
+  }
+  if (EVENT_REWRITE_ARCHIVE_PATH_RE.test(file)) {
+    return mergeEventDescriptionRewriteArchive(file, baseRaw, remoteRaw, refreshRaw);
   }
   if (file === CF_HOT_404_PATH) return mergeCloudflareHot404s(baseRaw, remoteRaw, refreshRaw);
   if (file === PHARMACY_ENRICHMENT_PATH) return mergePharmacyEnrichment(remoteRaw, refreshRaw);

@@ -94,6 +94,10 @@ describe('public copy of the channels', () => {
     expect(result.channels[0]).not.toHaveProperty('sourceCrawler');
     expect(result.channels[0]).not.toHaveProperty('employerKey');
   });
+  it('keeps the mark of a channel that opens a list, and adds none to the others', () => {
+    expect(buildPublicChannels({ channels: [compact({ listing: true })] }).channels[0]).toMatchObject({ id: ID, listing: true });
+    expect(buildPublicChannels({ channels: [compact()] }).channels[0]).not.toHaveProperty('listing');
+  });
   it('writes only on change, and never empties a full copy', () => {
     writeSource([compact()]);
     expect(publishPublicChannels(tmp)).toMatchObject({ written: true, count: 1 });
@@ -164,6 +168,14 @@ describe('server: the official channel', () => {
     const channels = [published().channels[0], withoutLanguage];
     const parsed = parsePublishedChannels({ version: 1, count: 2, channels });
     expect([...parsed!.keys()]).toEqual([ID]);
+  });
+  it('refuses a channel that opens a list, whatever the role; without the mark nothing changes', () => {
+    const channel = published().channels[0];
+    for (const desiredRole of ['Infermiere', ' ']) {
+      expect(spontaneousCheckoutFields({ ...channel, listing: true }, { desiredRole }, 'it'))
+        .toEqual({ ok: false, status: 409, error: 'spontaneous_channel_unavailable' });
+    }
+    expect(spontaneousCheckoutFields(channel, { desiredRole: 'Infermiere' }, 'it')).toMatchObject({ ok: true });
   });
   it('needs the role', () => {
     expect(spontaneousCheckoutFields(published().channels[0], { desiredRole: ' ' }, 'it')).toMatchObject({ ok: false, status: 400, error: 'spontaneous_role_required' });

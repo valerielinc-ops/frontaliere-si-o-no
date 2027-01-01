@@ -76,6 +76,7 @@ jobs:
           sparse-checkout: |
             /*
             !/data/
+            /data/job-historical-routes.json
             !/public/data/
             !/public/images/**/*.webp
           sparse-checkout-cone-mode: false
@@ -220,6 +221,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: |
             /build-plugins/
+            /data/job-historical-routes.json
             /infra/
             /packages/articles/engine/
             /scripts/

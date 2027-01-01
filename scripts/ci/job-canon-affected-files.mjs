@@ -175,6 +175,22 @@ function parseArgs(argv) {
   return flags;
 }
 
+export function requiredHistoricalShards(mapDir, buildId) {
+  if (!buildId) return [];
+  if (!/^[0-9]{1,20}$/.test(buildId)) throw new Error('Invalid job-canon build ID');
+  const release = `releases/${buildId}`;
+  const manifestPath = join(mapDir, release, 'manifest.json');
+  if (!existsSync(manifestPath)) return [];
+  const exact = JSON.parse(readFileSync(manifestPath, 'utf8')).exactRoutes;
+  if (exact === undefined) return [];
+  if (exact?.buildId !== buildId || !Array.isArray(exact.files) || exact.files.length === 0
+    || exact.files.some(file => typeof file !== 'string' || !/^[0-9a-f]{3}\.json$/.test(file))
+    || new Set(exact.files).size !== exact.files.length) {
+    throw new Error('Invalid job-canon historical route inventory');
+  }
+  return exact.files.map(file => mapKey(`${release}/v2/${file}`));
+}
+
 function main() {
   const flags = parseArgs(process.argv.slice(2));
   const currentDir = flags['current-dir'];
@@ -189,9 +205,11 @@ function main() {
   if (rcloneLog && !existsSync(rcloneLog)) {
     throw new Error(`rclone JSON log is missing: ${rcloneLog}`);
   }
-  const keys = previousDir
+  const changed = previousDir
     ? compareMapTrees(currentDir, previousDir)
     : parseRcloneChangedKeysForPrefix(readFileSync(rcloneLog, 'utf8'), rclonePrefix);
+  // Retries must prove the historical shards even when upload already copied them.
+  const keys = [...new Set([...changed, ...requiredHistoricalShards(currentDir, flags['build-id'])])].sort();
   mkdirSync(dirname(output), { recursive: true });
   writeFileSync(output, keys.length ? `${keys.join('\n')}\n` : '', 'utf8');
   console.log(`job-canon affected objects: ${keys.length}`);

@@ -11,7 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { spontaneousJobId } from '../../functions/src/lib/spontaneousChannelId.js';
-import { titleLangOf } from './spontaneous-channels.mjs';
+import { listingMark, titleLangOf } from './spontaneous-channels.mjs';
 
 export const PUBLIC_CHANNELS_SCHEMA_VERSION = 1;
 
@@ -60,6 +60,7 @@ export function buildPublicChannels(compact) {
       canton: String(record.canton || ''),
       location: String(record.location || ''),
       titleLang,
+      ...listingMark(record),
       evidence: record.evidence === 'feed' ? 'feed' : 'page',
       lastSeenAt: record.lastSeenAt || null,
       lastVerifiedAt: record.lastVerifiedAt || null,

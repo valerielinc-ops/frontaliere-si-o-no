@@ -1,7 +1,7 @@
 {
   "key": "hpjob-ch",
   "label": "HP Job GmbH",
-  "generatedAt": "2026-12-30T10:28:26.253Z",
+  "generatedAt": "2027-01-01T10:09:01.808Z",
   "total": 3,
   "discovered": 4,
   "parsed": 3,
@@ -68,10 +68,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 19189,
-  "avgDurationMs": 19189,
+  "durationMs": 17657,
+  "avgDurationMs": 17657,
   "durationHistory": [
-    19189
+    17657
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -89,7 +89,7 @@
       "url": "https://hpjob.ch/jobs/maschineneinrichter-profilieranlage-im-tagesbetrieb-oberriet-sg-47d9f",
       "source": "HP Job GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T10:28:15.501Z",
+      "crawledAt": "2027-01-01T10:08:51.637Z",
       "addressLocality": "Oberriet SG",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -112,7 +112,7 @@
       "salaryMax": 95000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:28:15.501Z",
+      "validThrough": "2027-03-18T10:08:51.637Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -134,7 +134,7 @@
       "url": "https://hpjob.ch/jobs/maschinenfuehrer-inliner-fuer-wellkartonverpackungen-weinfelden-e2b94",
       "source": "HP Job GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T10:28:15.500Z",
+      "crawledAt": "2027-01-01T10:08:51.636Z",
       "addressLocality": "Weinfelden",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -157,7 +157,7 @@
       "salaryMax": 86500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:28:15.500Z",
+      "validThrough": "2027-03-18T10:08:51.636Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -179,7 +179,7 @@
       "url": "https://hpjob.ch/jobs/werkzeugschaerfer-holzindustrie-gossau-sg-b4cd5",
       "source": "HP Job GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T10:28:15.498Z",
+      "crawledAt": "2027-01-01T10:08:51.635Z",
       "addressLocality": "Gossau SG",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -202,7 +202,7 @@
       "salaryMax": 95000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:28:15.498Z",
+      "validThrough": "2027-03-18T10:08:51.635Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -213,5 +213,5 @@
       }
     }
   ],
-  "codeCommit": "58a0d05a56bdceb1d6d3bcd9f2dbcd46fd7303c6"
+  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
 }

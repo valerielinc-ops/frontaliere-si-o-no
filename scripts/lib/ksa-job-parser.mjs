@@ -38,6 +38,7 @@
  *   - KSA_KEY / _COMPANY_NAME / _COMPANY_DOMAIN constants
  */
 import { sourcePostingDateFields } from './source-posting-date.mjs';
+import { recordSpontaneousChannel } from './spontaneous-channels.mjs';
 import { createHash } from 'node:crypto';
 import {
   slugify,
@@ -241,7 +242,7 @@ function extractColumnValue(rowHtml, elementId) {
   return normalizeSpace(decodeEntities(match[1]));
 }
 
-export function parseKsaListingPage(html = '') {
+export function parseKsaListingPage(html = '', { onSpontaneous } = {}) {
   const results = [];
   const seen = new Set();
   const rowRegex = /<tr\s+class="table-as-list__contentrow[12]"[^>]*>([\s\S]*?)<\/tr>/g;
@@ -262,7 +263,10 @@ export function parseKsaListingPage(html = '') {
     seen.add(vacancyId);
     const title = normalizeSpace(decodeEntities(titleMatch[2]));
     if (!title || title.length < 3) continue;
-    if (/^(initiativbewerbung|spontanbewerbung|blindbewerbung)$/i.test(title.trim())) continue;
+    if (/^(initiativbewerbung|spontanbewerbung|blindbewerbung)$/i.test(title.trim())) {
+      onSpontaneous?.({ title, url: `${BASE_URL}/Vacancies/${vacancyId}/Application/CheckLogin/1` });
+      continue;
+    }
 
     const snippet = extractElementText(rowHtml, '1184115');
     const department = extractColumnValue(rowHtml, '1184128') || extractColumnValue(rowHtml, '1184120');
@@ -412,7 +416,12 @@ export async function fetchAllKsaJobs() {
   const seenIds = new Set();
 
   const firstHtml = await fetchPage(LISTING_URL, cookieJar);
-  const firstListings = parseKsaListingPage(firstHtml);
+  // Dropped from the vacancies as before; kept apart as the employer's own channel.
+  const onSpontaneous = ({ title, url }) => recordSpontaneousChannel({
+    company: KSA_COMPANY_NAME, companyKey: KSA_KEY, title, url,
+    canton: 'AG', location: 'Aarau', sourceCrawler: KSA_KEY,
+  });
+  const firstListings = parseKsaListingPage(firstHtml, { onSpontaneous });
   for (const l of firstListings) {
     if (!seenIds.has(l.vacancyId)) {
       seenIds.add(l.vacancyId);
@@ -431,7 +440,7 @@ export async function fetchAllKsaJobs() {
         console.warn(`  ⚠️ Page ${pageNum} fetch failed: ${err?.message}`);
         throw err;
       }
-      const pageListings = parseKsaListingPage(pageHtml);
+      const pageListings = parseKsaListingPage(pageHtml, { onSpontaneous });
       let added = 0;
       for (const l of pageListings) {
         if (!seenIds.has(l.vacancyId)) {

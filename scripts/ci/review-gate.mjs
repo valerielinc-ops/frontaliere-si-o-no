@@ -1474,8 +1474,14 @@ function findingConfirmed(
       if (!Array.isArray(changedFiles) || !Array.isArray(repositoryPaths)) return false;
       if (finding.citations.some((citation) => citation.path === path && citation.line !== null)) return false;
       if (!changedContains(changedFiles, path) && isIgnoredPath(path)) return true;
-      const resolved = resolveCitedPath({ path }, repositoryPaths);
-      return resolved.status === 'resolved' && !changedContains(changedFiles, resolved.path);
+      // Un percorso puo' corrispondere a piu' file (`data/events.json` e
+      // `public/data/events.json`, #24231): qui non serve sapere quale, basta
+      // che la PR non ne tocchi nessuno. Un solo candidato nel diff lascia il
+      // finding aperto, e un basename ambiguo resta non risolto.
+      const { candidates } = resolveCitedPath({ path }, repositoryPaths);
+      return candidates.length > 0
+        && (candidates.length === 1 || path.includes('/'))
+        && candidates.every((candidate) => !changedContains(changedFiles, candidate));
     };
     if (citedPaths.every((path) => confirmedPaths.some((candidate) => citationPathMatches(candidate, path))
       || outOfDiffContext(path))) {

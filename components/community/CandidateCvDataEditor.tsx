@@ -1,5 +1,6 @@
 import ProfileFamilyMemberRow, { type FamilyMember } from './ProfileFamilyMemberRow';
 import { useState } from 'react';
+import TextLimitHint from '@/components/shared/TextLimitHint';
 import { useTranslation } from '@/services/i18n';
 import { editCandidateCvData } from '@/services/candidateJobProfile';
 import type { UserCvProfileRecord } from '@/services/profileFirestore';
@@ -9,6 +10,10 @@ const fields = [
   'frontaliereType', 'municipality', 'children', 'familyMembers', 'familyMembersList', 'preferredDogana',
   'preferredLanguage', 'grossSalary', 'permitExpiry', 'skills', 'languages', 'experienceSummary', 'previousPositions',
 ] as const;
+
+/** The server's limit, for a value or for each line of a list (functions/src/candidateCvProfile.js). */
+const MAX_VALUE = 400;
+const longest = ({ text, list }: { text: string; list: boolean }) => (list ? Math.max(...text.split('\n').map(item => item.trim().length)) : text.trim().length);
 
 export default function CandidateCvDataEditor({ record, onChange }: { record: UserCvProfileRecord; onChange: () => Promise<void> }) {
   const { t, locale } = useTranslation();
@@ -28,7 +33,8 @@ export default function CandidateCvDataEditor({ record, onChange }: { record: Us
         ? editing.list ? editing.text.split('\n').map(item => item.trim()).filter(Boolean) : editing.text
         : undefined;
       await editCandidateCvData(record.userId, action, field, value);
-      setEditing(null);
+      // Deleting another field leaves the one being written as it is.
+      if (action !== 'delete') setEditing(null);
       await onChange();
     } catch {
       setFailed(true);
@@ -98,9 +104,10 @@ export default function CandidateCvDataEditor({ record, onChange }: { record: Us
             {editing?.field === field ? (
               <form onSubmit={event => { event.preventDefault(); void change('edit', field); }}>
                 <textarea aria-label={t(`profile.cv.data.${field}`)} className="w-full rounded-md border border-edge bg-surface p-2"
-                  required value={editing.text} maxLength={editing.list ? 16000 : 400}
+                  required value={editing.text}
                   onChange={event => setEditing({ ...editing, text: event.target.value })} />
-                <button type="submit" disabled={busy} className="min-h-[44px] px-2">{t('profile.cv.import.answerConfirm')}</button>
+                <TextLimitHint length={longest(editing)} max={MAX_VALUE} />
+                <button type="submit" disabled={busy || longest(editing) > MAX_VALUE} className="min-h-[44px] px-2">{t('profile.cv.import.answerConfirm')}</button>
                 <button type="button" disabled={busy} className="min-h-[44px] px-2"
                   onClick={() => setEditing(null)}>{t('profile.cv.import.answerCancel')}</button>
               </form>
@@ -110,7 +117,8 @@ export default function CandidateCvDataEditor({ record, onChange }: { record: Us
                 <p className="text-xs text-subtle">{decision
                   ? `${t('profile.cv.import.profileOrigin')} · ${new Date(decision.confirmedAt).toLocaleDateString(locale)}`
                   : t('profile.cv.data.fromCv')}</p>
-                <button type="button" disabled={busy} className="min-h-[44px] px-2"
+                {/* One field at a time: opening another one would drop the text being written. */}
+                <button type="button" disabled={busy || editing !== null} className="min-h-[44px] px-2 disabled:opacity-60"
                   onClick={() => setEditing({ field, text, list: Array.isArray(value) })}>{t('profile.cv.import.answerEdit')}</button>
                 <button type="button" disabled={busy} className="min-h-[44px] px-2"
                   onClick={() => void change('delete', field)}>{t('profile.cv.import.answerDelete')}</button>

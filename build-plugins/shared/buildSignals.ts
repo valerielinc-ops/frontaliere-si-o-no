@@ -96,6 +96,7 @@ let expiredRoutePrefixes: ReadonlyMap<string, string> | null = null;
 let masterSlugRedirects: ReadonlyMap<string, MasterSlugRedirect> | null = null;
 let expiredOffensiveAliases: ReadonlyMap<string, string> | null = null;
 let verifiedExpiredTermPaths: ReadonlySet<string> | null = null;
+let provenHistoricalJobSources: ReadonlySet<string> | null = null;
 let jobSitemapAllowlist: ReadonlySet<string> | null = null;
 let emittedJobCategoryHubLocs: ReadonlySet<string> | null = null;
 let tiHubLatestJobsBlocks: Readonly<Record<string, string>> | null = null;
@@ -394,6 +395,19 @@ export function setMasterSlugRedirects(redirects: ReadonlyMap<string, MasterSlug
 
 export function getMasterSlugRedirects(): ReadonlyMap<string, MasterSlugRedirect> | null {
   return masterSlugRedirects;
+}
+
+/**
+ * Old addresses of relocated vacancies whose redirect the jobs SEO pass has
+ * proven (`planHistoricalJobRoutes` plus the archive and the emitted pages).
+ * The job-canon map publishes no other one. `null` = not decided (fast lane, no jobs).
+ */
+export function setProvenHistoricalJobSources(sources: ReadonlySet<string> | null): void {
+  provenHistoricalJobSources = sources;
+}
+
+export function getProvenHistoricalJobSources(): ReadonlySet<string> | null {
+  return provenHistoricalJobSources;
 }
 
 /** Carry renderer ownership decisions into the same build's Worker plan. */

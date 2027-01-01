@@ -1,0 +1,23 @@
+{
+  "companyKey": "hotelheiden-ch",
+  "companyName": "Bar Acht",
+  "companyHost": "hotelheiden.ch",
+  "verifiedEmployerDomain": "hotelheiden.ch",
+  "platform": "",
+  "mode": "jsonld",
+  "seedUrls": [
+    "https://www.hotelheiden.ch/en/about-us-career-job/chef-de-partie-40-m-w-d-41"
+  ],
+  "detailTemplate": "/en/about-us-career-job/chef-de-partie-40-m-w-d-41",
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "Chef de Partie &#40;m/w/d&#41; (60-100%)"
+  ],
+  "canton": "AR",
+  "sourceLang": "en",
+  "learnedAt": "2026-12-31T14:01:31.237Z",
+  "candidateKey": "hotel-heiden@heiden"
+}

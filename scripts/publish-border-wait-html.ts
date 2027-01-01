@@ -106,6 +106,15 @@ export function readTrafficManifest(run: (args: string[]) => string, root: strin
   return manifest;
 }
 
+/**
+ * The upload time comes from the listing itself. Without `--use-server-modtime` rclone asks the store for the time of
+ * every object, one HEAD each: on 31 December 2026 the daily pass went over its three minutes and turned a collection red
+ * after all its pages were already published and verified.
+ */
+export function pruneObjectsArgs(target: string, activeList: string): string[] {
+  return ['delete', target, '--min-age', '48h', '--exclude-from', activeList, '--use-server-modtime', '--checkers=32'];
+}
+
 function rcloneStore() {
   function required(name: string) {
     const value = process.env[name];
@@ -149,7 +158,7 @@ function rcloneStore() {
         '--header-upload', 'Cache-Control: public, max-age=30']);
     },
     pruneObjects(activeList: string) {
-      run(['delete', `${root}/${OBJECTS_KEY}`, '--min-age', '48h', '--exclude-from', activeList]);
+      run(pruneObjectsArgs(`${root}/${OBJECTS_KEY}`, activeList));
     },
   };
 }

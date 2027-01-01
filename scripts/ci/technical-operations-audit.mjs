@@ -53,7 +53,7 @@ export const PERMISSION_KEYS = new Set([
   'id-token', 'issues', 'models', 'packages', 'pages', 'pull-requests',
   'repository-projects', 'security-events', 'statuses',
 ]);
-const INPUT_TYPES = new Set(['boolean', 'choice', 'environment', 'string']);
+const INPUT_TYPES = new Set(['boolean', 'choice', 'environment', 'number', 'string']);
 const WORKFLOW_RUN_TYPES = new Set(['completed', 'requested', 'in_progress']);
 const STEP_ID_RE = /^[A-Za-z_][A-Za-z0-9_-]*$/;
 const PATH_RE = /\b((?:scripts|functions|tests|\.github\/actions|\.github\/scripts)\/[A-Za-z0-9_./-]+\.(?:mjs|cjs|js|ts|sh|yml|yaml))\b/g;

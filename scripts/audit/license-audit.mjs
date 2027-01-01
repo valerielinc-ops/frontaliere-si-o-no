@@ -12,6 +12,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { EVENT_IMAGE_LICENSES, isEventImageSourceAllowed, loadEventsDataset } from '../lib/events-utils.mjs';
+import { loadEventDescriptionRewriteCache } from '../lib/event-description-policy.mjs';
+import { serializeEventsDataset } from '../lib/event-data-json.mjs';
 import { isInvokedDirectly } from '../lib/is-invoked-directly.mjs';
 import {
   validateGeneratedImageRecord,
@@ -83,11 +85,15 @@ function readJson(file, fallback = null) {
   }
 }
 
-function writeJson(file, value) {
+function writeText(file, text) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const temporary = file + '.tmp-' + process.pid;
-  fs.writeFileSync(temporary, JSON.stringify(value, null, 2) + '\n', 'utf8');
+  fs.writeFileSync(temporary, text, 'utf8');
   fs.renameSync(temporary, file);
+}
+
+function writeJson(file, value) {
+  writeText(file, JSON.stringify(value, null, 2) + '\n');
 }
 
 function relative(root, file) {
@@ -1382,7 +1388,7 @@ function loadAuditContext(root) {
   const sharedRegistry = readJson(path.join(root, 'data', 'generated-image-registry.json'), { assets: [] });
   const blogRegistry = readJson(path.join(root, 'data', 'blog-generated-image-registry.json'), { assets: [] });
   const ledger = readJson(path.join(root, 'data', 'blog-cover-ledger.json'), { covers: {} });
-  const rewriteCache = readJson(path.join(root, 'data', 'events-description-rewrites.json'), { entries: {} });
+  const rewriteCache = loadEventDescriptionRewriteCache(path.join(root, 'data', 'events-description-rewrites.json'));
   const refs = parseSourceImageReferences(root);
   return {
     events: normalizeEventsDataset(eventsDataset),
@@ -1767,15 +1773,16 @@ function updateBlogLedgers(root, candidate, record) {
 }
 
 function updateEventDatasets(root, candidate, generated) {
-  const eventPaths = [
+  const jsonFilesIn = (dir) => (fs.existsSync(dir)
+    ? fs.readdirSync(dir).filter((file) => file.endsWith('.json')).map((file) => path.join(dir, file))
+    : []);
+  // data/events.json carries the events only while it is monolithic; as an
+  // index it points to data/events-parti/. Both are one compact row per event.
+  const assembled = new Set([
     path.join(root, 'data', 'events.json'),
-    ...fs.existsSync(path.join(root, 'data', 'events', 'by-source'))
-      ? fs.readdirSync(path.join(root, 'data', 'events', 'by-source'))
-        .filter((file) => file.endsWith('.json'))
-        .map((file) => path.join(root, 'data', 'events', 'by-source', file))
-      : [],
-  ];
-  for (const file of eventPaths) {
+    ...jsonFilesIn(path.join(root, 'data', 'events-parti')),
+  ]);
+  for (const file of [...assembled, ...jsonFilesIn(path.join(root, 'data', 'events', 'by-source'))]) {
     const value = readJson(file);
     if (!value) continue;
     const events = normalizeEventsDataset(value);
@@ -1790,7 +1797,9 @@ function updateEventDatasets(root, candidate, generated) {
       event.imageProvider = generated.provider;
       changed = true;
     }
-    if (changed) writeJson(file, value);
+    if (!changed) continue;
+    if (assembled.has(file) && Array.isArray(value.events)) writeText(file, serializeEventsDataset(value));
+    else writeJson(file, value);
   }
 }
 

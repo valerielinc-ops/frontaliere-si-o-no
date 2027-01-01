@@ -5,6 +5,7 @@ import { extractMetaDescriptionRaw } from './lib/meta-description-extract.mjs';
 import { readAllAttr, readAttr, readMetaContent, scanStartTags } from './lib/html-attr.mjs';
 import { REDIRECT_STUB_MARKER } from '../build-plugins/shared/redirectStubMarker.mjs';
 import { JOB_BOARD_NOINDEX_TARGET_MARKER } from '../build-plugins/shared/jobBoardNoindexTargetMarker.mjs';
+import { hasJobOrphanNoindexBridgeMarker } from '../build-plugins/shared/jobOrphanNoindexBridgeMarker.mjs';
 import { PHARMACY_NOINDEX_TARGET_MARKER } from '../build-plugins/shared/pharmacyNoindexTargetMarker.mjs';
 import { EVENT_ARCHIVE_NOINDEX_TARGET_MARKER } from '../build-plugins/shared/eventArchiveNoindexTargetMarker.mjs';
 import { EVENT_DETAIL_NOINDEX_TARGET_MARKER } from '../build-plugins/shared/eventDetailNoindexTargetMarker.mjs';
@@ -390,6 +391,12 @@ function isIntentionalJobBoardNoindexPage(html) {
     && hasNoindex(html);
 }
 
+// jobOrphanBridgePlugin declares its incomplete fallback (the live advert is not
+// in this shard) with its own meta marker, and the page is noindex by design.
+function isIntentionalJobOrphanBridgeNoindexPage(html) {
+  return hasNoindex(html) && hasJobOrphanNoindexBridgeMarker(html);
+}
+
 const PHARMACY_ROUTE_PREFIXES = [
   'farmacie',
   'farmacie-di-turno',
@@ -740,6 +747,7 @@ function validateIndexedSeoPage(page, html) {
   const isSearchPage = /\/(ricerca-|suche-|search-|recherche-)/.test('/' + pagePath);
   const noindexKinds = [
     ['jobBoard', isIntentionalJobBoardNoindexPage(html)],
+    ['jobOrphanBridge', isIntentionalJobOrphanBridgeNoindexPage(html)],
     ['pharmacy', isIntentionalPharmacyNoindexPage(pagePath, html)],
     ['eventArchive', isIntentionalEventArchiveNoindexPage(html)],
     ['eventDetail', isIntentionalEventDetailNoindexPage(pagePath, html)],
@@ -845,7 +853,7 @@ function main() {
     const sampleRate = Number.isFinite(requestedRate) && requestedRate > 0 && requestedRate <= 1 ? requestedRate : 1;
     const plan = executeIncrementalPageAudit({
       name: 'validate-page-seo',
-      validatorVersion: 'validate-page-seo-indexed-v1',
+      validatorVersion: 'validate-page-seo-indexed-v2',
       entries,
       receiptFile: process.env.PUBLISHER_AUDIT_RECEIPT_DIR
         ? join(process.env.PUBLISHER_AUDIT_RECEIPT_DIR, 'validate-page-seo.json')
@@ -933,7 +941,7 @@ function main() {
   let warningCount = 0;
   let errorCount = 0;
   // Noindex pages whose producer declared the noindex (printed, never silent).
-  const declaredNoindex = { jobBoard: 0, pharmacy: 0, eventArchive: 0, eventDetail: 0, companyCantonBridge: 0, autoSectorHub: 0, pagination: 0, article: 0, plateAuction: 0 };
+  const declaredNoindex = { jobBoard: 0, jobOrphanBridge: 0, pharmacy: 0, eventArchive: 0, eventDetail: 0, companyCantonBridge: 0, autoSectorHub: 0, pagination: 0, article: 0, plateAuction: 0 };
   const declaredCanonical = {};
   // Pages the edge answers 301/410 (EDGE_RETIRED_PATHS): the reassembled dist
   // still holds their bytes because article shards are append-only
@@ -1005,6 +1013,7 @@ function main() {
     // 7. Meta robots noindex (skip 404.html and search/combo landing pages which are intentionally noindex)
     const isSearchPage = /\/(ricerca-|suche-|search-|recherche-)/.test('/' + page.pagePath);
     const isIntentionalJobBoardNoindex = isIntentionalJobBoardNoindexPage(html);
+    const isIntentionalJobOrphanBridgeNoindex = isIntentionalJobOrphanBridgeNoindexPage(html);
     const isIntentionalPharmacyNoindex = isIntentionalPharmacyNoindexPage(page.pagePath, html);
     const isIntentionalEventArchiveNoindex = isIntentionalEventArchiveNoindexPage(html);
     const isIntentionalEventDetailNoindex = isIntentionalEventDetailNoindexPage(page.pagePath, html);
@@ -1014,6 +1023,7 @@ function main() {
     const isIntentionalArticleNoindex = isIntentionalArticleNoindexPage(page.pagePath, html);
     const isIntentionalPlateAuctionNoindex = isIntentionalPlateAuctionNoindexPage(page.pagePath, html);
     const declaredNoindexKind = isIntentionalJobBoardNoindex ? 'jobBoard'
+      : isIntentionalJobOrphanBridgeNoindex ? 'jobOrphanBridge'
       : isIntentionalPharmacyNoindex ? 'pharmacy'
         : isIntentionalEventArchiveNoindex ? 'eventArchive'
           : isIntentionalEventDetailNoindex ? 'eventDetail'
@@ -1070,7 +1080,7 @@ function main() {
   console.log(`  WITH ERRORS: ${pagesToCheck.length - passedCount}`);
   console.log(`  TOTAL ISSUES: ${errorCount}`);
   console.log(`  ADVISORY WARNINGS: ${warningCount}`);
-  console.log(`  DECLARED NOINDEX (producer marker, not errors): job-board ${declaredNoindex.jobBoard}, pharmacy ${declaredNoindex.pharmacy}, event archive ${declaredNoindex.eventArchive}, event detail ${declaredNoindex.eventDetail}, company-canton bridge ${declaredNoindex.companyCantonBridge}, auto sector hub ${declaredNoindex.autoSectorHub}, pagination ${declaredNoindex.pagination}, article ${declaredNoindex.article}, plate-auction ${declaredNoindex.plateAuction}`);
+  console.log(`  DECLARED NOINDEX (producer marker, not errors): job-board ${declaredNoindex.jobBoard}, job-orphan bridge ${declaredNoindex.jobOrphanBridge}, pharmacy ${declaredNoindex.pharmacy}, event archive ${declaredNoindex.eventArchive}, event detail ${declaredNoindex.eventDetail}, company-canton bridge ${declaredNoindex.companyCantonBridge}, auto sector hub ${declaredNoindex.autoSectorHub}, pagination ${declaredNoindex.pagination}, article ${declaredNoindex.article}, plate-auction ${declaredNoindex.plateAuction}`);
   console.log(`  DECLARED CROSS-URL CANONICAL (classified, not warnings): ${Object.entries(declaredCanonical).map(([k, v]) => `${k} ${v}`).join(', ') || 'none'}`);
   console.log(`  EDGE-RETIRED (301/410 at the Worker, not served): ${edgeRetired}`);
   console.log('='.repeat(60));
@@ -1249,6 +1259,7 @@ export {
   hasMetaRefresh,
   isIntentionalRedirectPage,
   isIntentionalJobBoardNoindexPage,
+  isIntentionalJobOrphanBridgeNoindexPage,
   isPharmacyRoutePage,
   isIntentionalPharmacyNoindexPage,
   isIntentionalEventArchiveNoindexPage,

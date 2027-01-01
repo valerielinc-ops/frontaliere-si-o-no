@@ -1,7 +1,7 @@
 {
   "key": "hausmanager-ch",
   "label": "Paul Hegglin GmbH für Liegenschaftenunterhalt und Hauswartungen",
-  "generatedAt": "2026-12-30T09:12:56.483Z",
+  "generatedAt": "2027-01-01T09:13:35.773Z",
   "total": 2,
   "discovered": 2,
   "parsed": 2,
@@ -58,10 +58,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 19920,
-  "avgDurationMs": 19920,
+  "durationMs": 15498,
+  "avgDurationMs": 15498,
   "durationHistory": [
-    19920
+    15498
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -79,7 +79,7 @@
       "url": "https://hausmanager.ch/job/fachfrau-fachmann-betriebsunterhalt-80-100-m-w-d",
       "source": "Paul Hegglin GmbH für Liegenschaftenunterhalt und Hauswartungen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T09:12:43.064Z",
+      "crawledAt": "2027-01-01T09:13:25.627Z",
       "addressLocality": "Sarnen",
       "addressRegion": "OW",
       "addressCountry": "CH",
@@ -102,7 +102,7 @@
       "salaryMax": 107500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T09:12:43.064Z",
+      "validThrough": "2027-03-17T09:13:25.627Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -124,7 +124,7 @@
       "url": "https://hausmanager.ch/job/fachmitarbeiter-in-unterhaltsreinigung-40-80-m-w-d",
       "source": "Paul Hegglin GmbH für Liegenschaftenunterhalt und Hauswartungen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T09:12:43.062Z",
+      "crawledAt": "2027-01-01T09:13:25.626Z",
       "addressLocality": "Sarnen",
       "addressRegion": "OW",
       "addressCountry": "CH",
@@ -147,7 +147,7 @@
       "salaryMax": 86000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T09:12:43.062Z",
+      "validThrough": "2027-03-17T09:13:25.626Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -158,5 +158,5 @@
       }
     }
   ],
-  "codeCommit": "58a0d05a56bdceb1d6d3bcd9f2dbcd46fd7303c6"
+  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
 }

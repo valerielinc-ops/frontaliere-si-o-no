@@ -15,6 +15,7 @@ import {
   assertNoDuplicateRoutesWithin,
   assertNoOverlappingJobs,
   auditExpiredArchiveRouteOverlaps,
+  introducedDuplicateRoutes,
   ISSUE_6759_COVERAGE,
   ISSUE_6797_SHARED_BOARD_TRANSFERS,
   localeRouteKeys,
@@ -512,6 +513,112 @@ describe('issue #6759 reconciliation', () => {
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
+  });
+
+  it('repairs a file that still holds a historical cross-company overlap (#17631, run 50604869129)', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'expired-historical-overlap-'));
+    const daysAgo = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
+    const entry = (companyKey: string, slug: string, expiredDaysAgo: number, alias: string) => ({
+      slug,
+      companyKey,
+      canton: 'TI',
+      expiredAt: daysAgo(expiredDaysAgo),
+      slugByLocale: { it: slug },
+      previousSlugsByLocale: { de: [alias] },
+    });
+    const agency = [
+      entry('agency', 'agency-old', 20, 'agency-own-route'),
+      entry('agency', 'agency-new', 10, 'agency-own-route'),
+      entry('agency', 'agency-other', 15, 'published-by-both'),
+    ];
+    const sister = [entry('sister', 'sister-only', 5, 'published-by-both')];
+    writeFileSync(join(dir, 'agency.json'), JSON.stringify(agency));
+    writeFileSync(join(dir, 'sister.json'), JSON.stringify(sister));
+    try {
+      const report = sweepExpiredArchiveSlices({ dir, apply: true });
+      expect(report).toMatchObject({
+        filesChanged: 1,
+        collapsed: 1,
+        crossSliceDuplicatesBefore: 1,
+        crossSliceDuplicatesAfter: 1,
+        crossSliceDuplicatesProven: 1,
+        duplicatesIntroduced: 0,
+      });
+      const written = JSON.parse(readFileSync(join(dir, 'agency.json'), 'utf8'));
+      expect(written.map((job: { slug: string }) => job.slug).sort()).toEqual(['agency-new', 'agency-other']);
+      expect(JSON.parse(readFileSync(join(dir, 'sister.json'), 'utf8'))).toEqual(sister);
+
+      // The weekly verification runs the same sweep on what was persisted.
+      expect(sweepExpiredArchiveSlices({ dir, apply: false })).toMatchObject({
+        filesChanged: 0,
+        crossSliceDuplicatesAfter: 1,
+      });
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('separates a proven overlap from a record whose path is unknown', () => {
+    const row = (companyKey: string, extra: object) => ({
+      companyKey,
+      slug: `${companyKey}-it`,
+      expiredAt: '2026-09-01T00:00:00.000Z',
+      slugByLocale: { it: `${companyKey}-it` },
+      previousSlugsByLocale: { de: ['shared-route'] },
+      ...extra,
+    });
+    const proven = (jobs: object[][]) => auditExpiredArchiveRouteOverlaps(
+      jobs.map((rows, index) => ({ file: `slice-${index}.json`, jobs: rows })),
+    ).crossSliceDuplicateRoutes.map((overlap) => overlap.proven);
+    expect(proven([[row('a', { canton: 'TI' })], [row('b', { canton: 'TI' })]])).toEqual([true]);
+    expect(proven([[row('a', {})], [row('b', { canton: 'TI' })]])).toEqual([false]);
+    expect(proven([[row('a', { canton: 'ZH' })], [row('b', { canton: 'TI' })]])).toEqual([]);
+  });
+
+  it('reports only the duplicates that a change creates, wherever the records are stored', () => {
+    const row = (slug: string, aliases: string[] = [], canton: string | undefined = 'TI') => ({
+      slug,
+      companyKey: 'acme',
+      ...(canton ? { canton } : {}),
+      expiredAt: '2026-09-01T00:00:00.000Z',
+      slugByLocale: { it: slug },
+      previousSlugsByLocale: { de: aliases },
+    });
+    const a = row('a', ['shared']);
+    const b = row('b', ['shared']);
+    const other = row('other', ['taken']);
+
+    // Same two owners, now in two files instead of one: nothing new.
+    expect(introducedDuplicateRoutes(
+      [{ before: [a, b], after: [a] }, { before: [], after: [b] }],
+      [{ jobs: [a] }, { jobs: [b] }],
+    )).toEqual([]);
+    // A new address with a single owner is not a duplicate.
+    const renamed = row('a', ['shared', 'fresh']);
+    expect(introducedDuplicateRoutes(
+      [{ before: [a], after: [renamed] }],
+      [{ jobs: [renamed] }, { jobs: [other] }],
+    )).toEqual([]);
+    // An address that an untouched file already owns is.
+    const clashing = row('a', ['shared', 'taken']);
+    expect(introducedDuplicateRoutes(
+      [{ before: [a], after: [clashing] }],
+      [{ jobs: [clashing] }, { jobs: [other] }],
+    )).toEqual([routeKey('de', 'taken')]);
+    // The same slug in another canton is another address.
+    const otherCanton = row('other', ['taken'], 'ZH');
+    expect(introducedDuplicateRoutes(
+      [{ before: [a], after: [clashing] }],
+      [{ jobs: [clashing] }, { jobs: [otherCanton] }],
+    )).toEqual([]);
+    // A record of unknown canton merged into one that has it: the address was
+    // already suspect and as many records claim its slug as before.
+    const unknownCanton = row('old', ['taken'], '');
+    const merged = row('a', ['shared', 'taken', 'old']);
+    expect(introducedDuplicateRoutes(
+      [{ before: [a, unknownCanton], after: [merged] }],
+      [{ jobs: [merged] }, { jobs: [other] }],
+    )).toEqual([]);
   });
 
   it('processes each overlapping company group without cloning unrelated archives', () => {
@@ -1081,6 +1188,61 @@ describe('issue #6759 reconciliation', () => {
       removeSpy.mockRestore();
       rmSync(root, { recursive: true, force: true });
     }
+  });
+
+  describe('a canonical archive whose own rows already share an unresolved route', () => {
+    const sharedAlias = 'shared-alias-of-two-rows-without-canton';
+    const daysAgo = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
+    const row = (slug: string, source: string, days: number) => ({
+      company: 'SOH',
+      companyKey: 'soh-solothurner-spitaeler',
+      slug,
+      title: slug,
+      expiredAt: daysAgo(days),
+      slugByLocale: { it: slug },
+      previousSlugs: [],
+      previousSlugsByLocale: { en: [sharedAlias] },
+      sourceIdentity: `url:https://jobs.so-h.ch/offene-stellen/${source}`,
+    });
+    const withArchive = (rows: object[], check: (file: string, runApply: () => unknown) => void) => {
+      const root = mkdtempSync(join(tmpdir(), 'soh-already-reconciled-'));
+      const activeDir = join(root, 'active');
+      const expiredDir = join(root, 'expired');
+      mkdirSync(activeDir, { recursive: true });
+      mkdirSync(expiredDir, { recursive: true });
+      const file = join(expiredDir, 'soh-solothurner-spitaeler.json');
+      writeFileSync(file, JSON.stringify(rows));
+      try {
+        check(file, () => run({ apply: true, slicesDir: activeDir, expiredSlicesDir: expiredDir }));
+      } finally {
+        rmSync(root, { recursive: true, force: true });
+      }
+    };
+
+    it('does not stop the run when the retired slice is gone and the merge writes nothing', () => {
+      withArchive([row('first-row', 'a', 3), row('second-row', 'b', 4)], (file, runApply) => {
+        const before = readFileSync(file, 'utf8');
+        const report = runApply() as Array<{ retired?: string; archive?: { skipped?: string } }>;
+
+        expect(report.find((item) => item.retired === 'solothurner-spitaeler')?.archive?.skipped)
+          .toContain('already absent');
+        // The later retirements are reached too.
+        expect(report.filter((item) => item.retired)).toHaveLength(RETIREMENTS.length);
+        expect(readFileSync(file, 'utf8')).toBe(before);
+      });
+    });
+
+    it('still refuses to write that archive when a repair would rewrite it', () => {
+      const unparsableDate = { ...row('second-row', 'b', 4), expiredAt: 'not-a-date' };
+      withArchive([row('first-row', 'a', 3), unparsableDate], (file, runApply) => {
+        const before = readFileSync(file, 'utf8');
+
+        expect(runApply).toThrow(
+          `archive merge: route unresolved:${JSON.stringify(['en', sharedAlias])} is owned by more than one job`,
+        );
+        expect(readFileSync(file, 'utf8')).toBe(before);
+      });
+    });
   });
 
   it('merges expired aliases by locale route without losing soft landings', () => {

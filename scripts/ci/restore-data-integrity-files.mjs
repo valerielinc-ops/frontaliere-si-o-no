@@ -8,11 +8,13 @@ import { realpathSync } from 'node:fs';
  * The guard workflow and shared main-push helper invoke this after a restore
  * or a conflicting rebase. BEFORE and VIOLATIONS are supplied by the workflow
  * and deliberately remain environment variables so the JSON is not reparsed
- * by shell quoting.
+ * by shell quoting. When the guard compared several pushes at once, a violation
+ * carries `restoreRef`: the last good version of that file, newer than BEFORE.
  */
 
 import { execFileSync } from 'node:child_process';
 import { isSliceFile } from '../lib/crawler-slice-files.mjs';
+import { EVENTS_DATASET_FILE, EVENTS_PARTS_DIR } from '../lib/events-dataset-split.mjs';
 
 const ACTIVE_CRAWLER_SLICE_PREFIX = 'data/jobs/by-crawler/';
 const EXPIRED_CRAWLER_SLICE_PREFIX = 'data/jobs/expired/by-crawler/';
@@ -42,15 +44,22 @@ export function pairedRestorePaths(file) {
   return [normalized];
 }
 
-export function restorePathsForViolations(violations) {
-  const paths = new Set();
+/** Path -> commit to restore it from. A guarded file keeps its own ref over the one of its pair. */
+export function restoreRefsForViolations(violations, before) {
+  const refs = new Map();
   for (const violation of violations) {
     if (!violation || typeof violation.file !== 'string' || violation.file.length === 0) {
       throw new Error('Every data-integrity violation must contain a file path');
     }
-    for (const file of pairedRestorePaths(violation.file)) paths.add(file);
+    const ref = violation.restoreRef ?? before;
+    for (const file of pairedRestorePaths(violation.file)) if (!refs.has(file)) refs.set(file, ref);
+    refs.set(normalizePath(violation.file), ref);
   }
-  return [...paths];
+  return refs;
+}
+
+export function restorePathsForViolations(violations) {
+  return [...restoreRefsForViolations(violations).keys()];
 }
 
 function isMissingAtRef(error, ref, file) {
@@ -63,6 +72,13 @@ function isMissingAtRef(error, ref, file) {
   // but present in the working tree; same "not in that tree" as the first form.
   return stderr.includes(`Not a valid object name ${ref}:${file}`)
     || stderr.includes(`exists on disk, but not in '${ref}'`);
+}
+
+/** Parts of the events dataset at BEFORE: the index restored without them reads nothing. */
+function eventsPartsAt(exec, ref) {
+  return String(exec('git', ['ls-tree', '--name-only', ref, '--', `${EVENTS_PARTS_DIR}/`], { encoding: 'utf8' }))
+    .split('\n')
+    .filter((file) => file.endsWith('.json'));
 }
 
 function existsAt(exec, ref, file) {
@@ -95,12 +111,17 @@ export function restoreDataIntegrityFiles({
   }
 
   const violationFiles = new Set(violations.map((violation) => normalizePath(violation?.file)));
-  for (const file of restorePathsForViolations(violations)) {
+  const refs = restoreRefsForViolations(violations, before);
+  if (violationFiles.has(EVENTS_DATASET_FILE)) {
+    const ref = refs.get(EVENTS_DATASET_FILE);
+    for (const part of eventsPartsAt(exec, ref)) refs.set(part, ref);
+  }
+  for (const [file, ref] of refs) {
     // A paired slice may not exist yet at BEFORE (for example, a newly added
     // crawler). Do not invent it while restoring the pre-push state.
-    if (!existsAt(exec, before, file)) {
+    if (!existsAt(exec, ref, file)) {
       if (violationFiles.has(file)) {
-        throw new Error(`Guard violation path is missing at BEFORE: ${file}`);
+        throw new Error(`Guard violation path is missing at ${ref === before ? 'BEFORE' : ref}: ${file}`);
       }
       continue;
     }
@@ -109,7 +130,7 @@ export function restoreDataIntegrityFiles({
     // Opt into the path for the restore instead of failing on its skip-worktree bit.
     exec(
       'git',
-      ['checkout', '--ignore-skip-worktree-bits', before, '--', file],
+      ['checkout', '--ignore-skip-worktree-bits', ref, '--', file],
       { stdio: 'inherit' },
     );
     exec('git', ['add', '--sparse', '--', file], { stdio: 'inherit' });

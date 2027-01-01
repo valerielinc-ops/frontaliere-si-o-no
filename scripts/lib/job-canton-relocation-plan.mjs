@@ -1,5 +1,6 @@
 import { activeJobPersistedSlugForLocale } from './active-job-route-slug.mjs';
 import { sourcePostingUrlHref } from './job-identity.mjs';
+import { exactVacancyPath, isExactVacancyOwnerId } from './job-canton-detail-path.mjs';
 import { jobDetailOwnershipPathsFor, jobDetailOwnershipRouteClaimsFor } from './published-slug-stability.mjs';
 
 const LOCALES = new Set(['it', 'en', 'de', 'fr']);
@@ -11,6 +12,138 @@ const pathsFor = (locale, slug, job) => (
 const claimsFor = (job, expired) => jobDetailOwnershipRouteClaimsFor(job, { expired })
   .filter((claim) => claim.resolved && claim.path)
   .map((claim) => withSlash(claim.path));
+
+/** Only canonical canton namespaces take part in an exact relocation. */
+function cantonDetailPath(path) {
+  try { return exactVacancyPath(path); } catch { return null; }
+}
+const isLocalizedRoute = ({ path, locale }) => {
+  const route = cantonDetailPath(path);
+  return route !== null && route.locale === locale;
+};
+
+/** Preserve the old canton on the route itself before reassigning any job fields. */
+export function mergeHistoricalJobRoutes(previous, next) {
+  const ownerId = next?.id;
+  const posting = sourcePostingUrlHref(next?.url);
+  const ownerMatches = entry => entry?.ownerId === ownerId && entry?.sourcePostingUrlHref === posting;
+  if (!posting || !isExactVacancyOwnerId(ownerId)) return undefined;
+  const history = new Map();
+  const retain = (entries) => {
+    for (const entry of Array.isArray(entries) ? entries : []) {
+      if (!ownerMatches(entry) || !isLocalizedRoute(entry)) continue;
+      history.set(entry.path, entry);
+    }
+  };
+  retain(next.historicalJobRoutes);
+  if (previous?.id === ownerId && sourcePostingUrlHref(previous.url) === posting) {
+    retain(previous.historicalJobRoutes);
+    if (previous.canton !== next.canton && pathsFor('it', 'test-vacancy', next).length) {
+      for (const path of claimsFor(previous, false)) {
+        const route = cantonDetailPath(path);
+        // Compatibility mirrors in other roots are outside a canton move.
+        if (!route || route.canton !== previous.canton || route.canton === next.canton) continue;
+        history.set(path, { path, locale: route.locale, ownerId, sourcePostingUrlHref: posting });
+      }
+    }
+  }
+  return history.size ? [...history.values()] : undefined;
+}
+
+export function historicalJobRouteProjection(job, seeds = []) {
+  const ownerId = job.id;
+  const posting = sourcePostingUrlHref(job.url);
+  if (!posting || !isExactVacancyOwnerId(ownerId)) return undefined;
+  const recorded = Array.isArray(job.historicalJobRoutes) ? job.historicalJobRoutes : [];
+  const entries = [...seeds, ...recorded].filter(entry => entry?.ownerId === ownerId
+    && entry.sourcePostingUrlHref === posting && isLocalizedRoute(entry));
+  return entries.length ? [...new Map(entries.map(entry => [entry.path, entry])).values()] : undefined;
+}
+
+/**
+ * Derive only current canonical destinations and check both ends for other route owners.
+ * A route that cannot be proven is rejected by itself, with its reason: one bad
+ * record must not stop the pages of every other vacancy.
+ */
+export function planHistoricalJobRoutes({ activeJobs, archivedJobs = [], seedsByOwner = new Map() }) {
+  const bySource = new Map();
+  const reasons = new Map();
+  const watched = new Map();
+  const idRows = new Map();
+  const postingRows = new Map();
+  const reject = (route, reason) => { if (!reasons.has(route)) reasons.set(route, reason); };
+  const watch = (path, route) => {
+    const routes = watched.get(path) ?? new Set();
+    routes.add(route);
+    watched.set(path, routes);
+  };
+  for (const job of activeJobs) {
+    const projected = historicalJobRouteProjection(job, seedsByOwner.get(job.id));
+    if (!projected) continue;
+    idRows.set(job.id, 0);
+    postingRows.set(sourcePostingUrlHref(job.url), 0);
+    for (const entry of projected) {
+      const [target] = pathsFor(entry.locale, activeJobPersistedSlugForLocale(job, entry.locale), job);
+      if (entry.path === target) continue;
+      const known = bySource.get(entry.path);
+      if (known) {
+        // The same posting listed twice is ambiguous below; two postings compete here.
+        if (known.ownerId !== entry.ownerId || known.sourcePostingUrlHref !== entry.sourcePostingUrlHref) {
+          reject(known, 'competing_historical_owner');
+        }
+        continue;
+      }
+      const route = { ...entry, source: entry.path, target };
+      bySource.set(entry.path, route);
+      if (!target || !cantonDetailPath(target)) reject(route, 'missing_current_canonical');
+      watch(entry.path, route);
+      if (target) watch(target, route);
+    }
+  }
+  if (!bySource.size) return { active: [], rejected: [] };
+  for (const { target } of bySource.values()) {
+    const chained = bySource.get(target);
+    if (chained) reject(chained, 'source_is_current_target');
+  }
+  for (const job of activeJobs) {
+    const posting = sourcePostingUrlHref(job.url);
+    if (idRows.has(job.id)) idRows.set(job.id, idRows.get(job.id) + 1);
+    if (postingRows.has(posting)) postingRows.set(posting, postingRows.get(posting) + 1);
+  }
+  for (const route of bySource.values()) {
+    if (idRows.get(route.ownerId) !== 1 || postingRows.get(route.sourcePostingUrlHref) !== 1) {
+      reject(route, 'ambiguous_active_owner');
+    }
+  }
+  for (const [jobs, expired] of [[activeJobs, false], [archivedJobs, true]]) {
+    for (const job of jobs) {
+      for (const path of claimsFor(job, expired)) {
+        for (const route of watched.get(path) ?? []) {
+          if (job.id !== route.ownerId || sourcePostingUrlHref(job.url) !== route.sourcePostingUrlHref) {
+            reject(route, expired ? 'foreign_archived_claim' : 'foreign_active_claim');
+          }
+        }
+      }
+    }
+  }
+  const active = [];
+  const rejected = [];
+  for (const route of bySource.values()) {
+    const reason = reasons.get(route);
+    if (reason) rejected.push({ ownerId: route.ownerId, source: route.source, reason });
+    else active.push(route);
+  }
+  return { active, rejected };
+}
+
+/** One build-log line for the routes left out: how many, why, and the first few. */
+export function describeRejectedHistoricalRoutes(rejected) {
+  const counts = {};
+  for (const { reason } of rejected) counts[reason] = (counts[reason] ?? 0) + 1;
+  const examples = rejected.slice(0, 10).map(({ ownerId, source, reason }) => `${ownerId} ${source} (${reason})`);
+  return `historical job routes left out=${rejected.length} reasons=${JSON.stringify(counts)}: ${examples.join(', ')}`
+    + (rejected.length > examples.length ? ` (+${rejected.length - examples.length} more)` : '');
+}
 
 function validateMove(move) {
   const { ownerId, sourcePostingUrl, fromCanton, toCanton, sources, historicalSlugs, compatibilitySource } = move ?? {};
@@ -46,7 +179,7 @@ function validateMove(move) {
 }
 
 /** Derive exact old-root bridges from explicitly attested canton moves. */
-export function planJobCantonRelocations({ moves, activeJobs, archivedJobs = [] }) {
+export function planJobCantonRelocations({ moves, activeJobs, archivedJobs = [], followCurrentCanton = false }) {
   const validated = moves.map(validateMove);
   const seenSources = new Set();
   const seenOwners = new Set();
@@ -77,7 +210,7 @@ export function planJobCantonRelocations({ moves, activeJobs, archivedJobs = [] 
       result.rejected.push({ ownerId, reason: 'ambiguous_or_changed_posting_owner' });
       continue;
     }
-    if (owner.canton !== fromCanton && owner.canton !== toCanton) {
+    if (owner.canton !== fromCanton && owner.canton !== toCanton && !followCurrentCanton) {
       result.rejected.push({ ownerId, reason: 'unexpected_canton' });
       continue;
     }

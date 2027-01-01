@@ -711,9 +711,9 @@ jobs:
             writeFileSync(process.argv[2], `${body}\n`);
           ' "$stats" "$body"
           node scripts/ci/pr-body-check-gate.mjs --body-file "$body"
-          paths=(--path data/events-description-rewrites.json)
+          paths=(--path data/events-description-rewrites.json --optional-path data/events-riscritture-archivio/)
           if [ "$ACCEPTED" != '0' ]; then
-            paths+=(--path data/events.json --path public/data/events.json)
+            paths+=(--path data/events.json --path data/events-parti/ --path public/data/events.json)
           fi
           GH_TOKEN="$GITHUB_PAT" bash scripts/lib/open-data-refresh-pr.sh \
             --reconcile-main \

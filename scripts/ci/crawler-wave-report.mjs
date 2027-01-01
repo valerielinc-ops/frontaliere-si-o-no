@@ -29,6 +29,11 @@
  * ledger) e aggregato con stati mancanti, esiti sistemici o meta' dei membri
  * falliti (`crawlerReportGrain` di scan-failed-runs: grana `group`).
  *
+ * Rilancio mirato (`CRAWLER_RUNNER_ONLY_MEMBERS`: uno o pochi membri scelti a mano o respinti da Milano). La
+ * proporzione dei falliti non dice niente sul gruppo: 1 su 1 e' il solo crawler guasto, gia' segnalato dalla sua issue.
+ * Percio' `majority-failed` conta solo insieme a stati mancanti o sistemici, e `receipt_missing` solo se manca la
+ * ricevuta di un membro che non risulta fallito. Le ondate complete non cambiano.
+ *
  * Modo. Solo `commit`: in `shadow` il runner non ha token (crawler-entry.sh scarta
  * ogni variabile GH_, GITHUB_ e PAT) e per costruzione non scrive nulla; qui il blocco e'
  * esplicito e coperto da test. `--dry-run` stampa repo, titolo, label e corpo e
@@ -45,6 +50,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { createGithubIssue, vmWaveLocation } from '../lib/github-issue-creator.mjs';
+import { memberCrawlStateDir, readMemberCrawlOutcomes } from '../crawler-group-generation-finalizer.mjs';
 
 export const SITE_ISSUE_REPOSITORY = 'valerielinc-ops/frontaliere-si-o-no';
 export const GROUP_FAILURE_PREFIX = 'Workflow Failure: ';
@@ -105,14 +111,32 @@ export function readGaps(stateDir, group) {
 
 const num = (value) => (Number.isFinite(Number(value)) ? Number(value) : 0);
 
+/** `crawler-entry.sh` esegue i soli membri di `CRAWLER_RUNNER_ONLY_MEMBERS`. */
+export function isTargetedRun(env = {}) {
+  return String(env.CRAWLER_RUNNER_ONLY_MEMBERS ?? '').trim() !== '';
+}
+
+/**
+ * Vero se ogni membro senza ricevuta ha un crawl fallito dimostrato (`<id>.crawl-exit` o watchdog, lo stesso segnale
+ * del finalizzatore). Un membro riuscito, interrotto o senza esito lascia `receipt_missing` tra i guasti.
+ */
+export function missingReceiptsAreFailedCrawls(stateDir, group, terminal) {
+  if (!stateDir || !Array.isArray(terminal?.expectedCrawlerIds) || !Array.isArray(terminal?.receiptEvidence)) return false;
+  const delivered = new Set(terminal.receiptEvidence.map((receipt) => receipt?.crawlerId));
+  const receiptless = terminal.expectedCrawlerIds.filter((crawlerId) => !delivered.has(crawlerId));
+  const outcomes = readMemberCrawlOutcomes(memberCrawlStateDir(stateDir, normalizeGroup(group)), receiptless);
+  return receiptless.length > 0 && receiptless.every((crawlerId) => outcomes[crawlerId] === 'crawl_failed');
+}
+
 /**
  * I guasti di gruppo che il risultato del launcher dimostra. Pura.
  *
  * @param {{ok?:boolean, phase?:string, exitCode?:number, aggregate?:object, mode?:string}} result
- * @param {{terminal?:object|null, gaps?:string[]}} extra
+ * @param {{terminal?:object|null, gaps?:string[], targeted?:boolean, receiptsExplained?:boolean}} extra
+ *   `targeted`: rilancio mirato; `receiptsExplained`: esito di `missingReceiptsAreFailedCrawls`, conta solo se `targeted`.
  * @returns {Array<{code:string, summary:string, immediate:boolean}>} `immediate`: salta il gate di ricorrenza.
  */
-export function classifyGroupFaults(result, { terminal = null, gaps = [] } = {}) {
+export function classifyGroupFaults(result, { terminal = null, gaps = [], targeted = false, receiptsExplained = false } = {}) {
   const faults = [];
   const exit = num(result?.exitCode);
   if (result && result.ok === false) {
@@ -152,7 +176,8 @@ export function classifyGroupFaults(result, { terminal = null, gaps = [] } = {})
 
   if (terminal && terminal.valid === false) {
     const reasons = Array.isArray(terminal.reasons) ? terminal.reasons.map(String) : [];
-    const blocking = reasons.filter((reason) => !ACCEPTED_LEDGER_REASONS.includes(reason));
+    const blocking = reasons.filter((reason) => !ACCEPTED_LEDGER_REASONS.includes(reason)
+      && !(reason === 'receipt_missing' && targeted && receiptsExplained));
     if (blocking.length > 0) {
       faults.push({
         code: 'ledger-invalid',
@@ -171,7 +196,8 @@ export function classifyGroupFaults(result, { terminal = null, gaps = [] } = {})
     const members = success + failed + missing + systemic;
     if (missing > 0) faults.push({ code: 'missing-status', immediate: false, summary: `${missing} membro/i senza stato terminale (worker morto prima di scriverlo)` });
     if (systemic > 0) faults.push({ code: 'systemic-143', immediate: false, summary: `${systemic} membro/i interrotti da SIGTERM/arresto del runner (exit 143): causa condivisa` });
-    if (members > 0 && failed > 0 && failed * 2 >= members) {
+    const onlyMemberFaults = targeted && missing === 0 && systemic === 0;
+    if (members > 0 && failed > 0 && failed * 2 >= members && !onlyMemberFaults) {
       faults.push({ code: 'majority-failed', immediate: false, summary: `${failed} membri su ${members} falliti: la causa e' comune, non dei singoli crawler` });
     }
   }
@@ -253,7 +279,10 @@ export async function reportGroupOutcome({
     const nn = normalizeGroup(group);
     const terminal = readTerminalManifest(stateDir, nn);
     const gaps = result?.phase === 'gap-check' ? readGaps(stateDir, nn) : [];
-    const faults = classifyGroupFaults(result, { terminal, gaps });
+    const targeted = isTargetedRun(env);
+    const faults = classifyGroupFaults(result, {
+      terminal, gaps, targeted, receiptsExplained: targeted && missingReceiptsAreFailedCrawls(stateDir, nn, terminal),
+    });
     if (faults.length === 0) return { reported: false, reason: 'no-group-fault' };
     const report = buildGroupReport({ group: nn, result, faults, terminal, gaps, env });
     if (dryRun) {

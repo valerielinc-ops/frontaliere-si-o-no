@@ -1,7 +1,7 @@
 {
   "crawlerKey": "creditx-ch",
-  "assembledAt": "2026-12-30T11:04:02.002Z",
-  "runId": "179862127129977021",
+  "assembledAt": "2026-12-31T23:00:01.759Z",
+  "runId": "179875087229979181",
   "jobs": [
     {
       "id": "creditx-ch-52825786a669",
@@ -34,7 +34,7 @@
       "url": "https://www.creditx.ch/careers/relationship-manager-senior-sion",
       "source": "CreditX Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T11:03:51.364Z",
+      "crawledAt": "2026-12-31T22:59:50.438Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -93,7 +93,7 @@
       },
       "streetAddress": "Place de l'Aubade 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-29T11:03:51.364Z",
+      "validThrough": "2027-01-30T22:59:50.438Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -127,7 +127,7 @@
       "url": "https://www.creditx.ch/careers/relationship-manager-junior-sion",
       "source": "CreditX Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-30T11:03:51.362Z",
+      "crawledAt": "2026-12-31T22:59:50.437Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -186,7 +186,7 @@
       },
       "streetAddress": "Place de l'Aubade 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-29T11:03:51.362Z",
+      "validThrough": "2027-01-30T22:59:50.437Z",
       "validThroughSource": "last-observed-window"
     }
   ]

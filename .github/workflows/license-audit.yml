@@ -67,6 +67,7 @@ jobs:
             /packages/articles/content/swiss-articles-data.ts
             /packages/articles/content/image-credits/
             /data/events.json
+            /data/events-parti/
             /data/events/
             /data/event-image-library.json
             /data/license-audit-latest.json
@@ -76,11 +77,13 @@ jobs:
             /data/blog-cover-replacements.json
             /data/image-credits-blog.json
             /data/events-description-rewrites.json
+            /data/events-riscritture-archivio/
             /data/authors.ts
             /data/company-logos-manifest.json
             /data/fuel-prices.json
             /data/fuel-prices-cantons.json
             /data/canton-url-slugs.json
+            /data/job-historical-routes.json
             /data/municipalities.ts
             /components/guide/FrontierGuide.tsx
             /services/
@@ -420,6 +423,7 @@ jobs:
           bash scripts/lib/open-data-refresh-pr.sh \
             --path data/license-audit-latest.json \
             --path data/events.json \
+            --optional-path data/events-parti/ \
             --path data/events/by-source/ \
             --path data/event-image-library.json \
             --path data/generated-image-registry.json \

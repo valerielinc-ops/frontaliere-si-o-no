@@ -45,9 +45,13 @@ import { RECOVERED_WORKFLOW_FAILURE_ISSUE_TITLE_RE } from '../lib/github-actions
  *   5. Exception for the workflows in VERDICT_STEPS (a monitor that ends red ON PURPOSE
  *      after opening its own issue family): a red run whose only failed step is the
  *      registered verdict is not a failure observation and leaves the history before
- *      steps 3-4. If such a run heads the history and no other red run read after the
- *      issue opened is a real failure, a `CI Failure:` thread on that workflow describes
- *      no fault and is closed `not planned` (action `close-not-planned`).
+ *      steps 3-4. If such a run heads the history, a `CI Failure:` thread on that workflow
+ *      is closed `not planned` (action `close-not-planned`) when no other red run is left
+ *      in the history, or when at least VERDICT_RECOVERY_STREAK such runs in a row since
+ *      the issue opened prove that the older failures are over.
+ *   6. Exception for the workflows in retired-workflows.json (their work moved elsewhere,
+ *      so no green run will ever come): the issue is closed `not planned` when the API
+ *      also reports the workflow disabled or absent. Either proof alone is not enough.
  *
  * ── STRUCTURAL DIAGNOSTIC (#5454): retain context without creating immortal issues ────
  *
@@ -584,8 +588,12 @@ export const RECOVERY_REQUIRED_JOBS = Object.freeze({
   'Issue fix (Codex Luna Max → PR)': Object.freeze([
     'fix',
   ]),
+  // Names as the Jobs API reports them: `<caller job id> / <name or id of the called job>`.
+  // #16956 (2026-11-04) replaced `validate-dist-postbuild` with the fast gate and this
+  // list kept the old name, so every green publish was discarded as unproven and #9246
+  // could not close. tests/close-recovered-history.test.ts resolves them from the YAML.
   'Publish to GitHub Pages (deploy + validate)': Object.freeze([
-    'validate-dist / validate-dist-postbuild',
+    'validate-dist / Validate sitemap and shard receipts',
     'validate-live / validate-live',
   ]),
   // L4 can finish green when path filters skip its export, audit, and evidence
@@ -990,7 +998,7 @@ export function crawlerRunToken(
   return repo && runRepo && repo === runRepo && repo !== issueRepo ? token : undefined;
 }
 
-function listFailureIssues() {
+function listFailureIssues(retiredRegistry = []) {
   const out = gh([
     'issue', 'list', '--state', 'open', '--limit', '300',
     // `labels` serve solo alla de-escalation cronica: arriva già in questa chiamata,
@@ -998,15 +1006,22 @@ function listFailureIssues() {
     '--json', 'number,title,body,createdAt,labels', ...repoFlag(),
   ]);
   return JSON.parse(out)
-    .filter(isGitHubActionsFailureIssue)
-    .map((issue) => ({ issue, m: TITLE_RE.exec(issue.title) }))
-    .map(({ issue, m }) => ({
+    .map((issue) => ({
+      issue,
+      m: isGitHubActionsFailureIssue(issue) ? TITLE_RE.exec(issue.title) : null,
+      retired: retiredWorkflowEntryForTitle(issue.title, retiredRegistry),
+    }))
+    .filter(({ m, retired }) => m || retired)
+    .map(({ issue, m, retired }) => ({
       number: issue.number,
       title: issue.title,
       body: issue.body || '',
       createdAt: issue.createdAt,
       labels: (issue.labels || []).map((l) => l?.name).filter(Boolean),
-      workflow: m[1].trim(),
+      workflow: m ? m[1].trim() : retired.name,
+      // Un titolo di dominio («rerender-article-corpus (svizzera) failed») non ha una
+      // storia da valutare: qui lo guarda solo la regola dei workflow ritirati.
+      retiredOnly: !m,
     }));
 }
 
@@ -1846,6 +1861,12 @@ export function isVerdictOnlyFailure(workflowPath, jobs) {
 export const VERDICT_JOBS_READ_LIMIT = 10;
 
 /**
+ * Quante run di solo verdetto CONSECUTIVE in testa allo storico provano che un guasto più
+ * vecchio è rientrato: ognuna ha eseguito tutti gli step del workflow fino al verdetto.
+ */
+export const VERDICT_RECOVERY_STREAK = 3;
+
+/**
  * Marca le run rosse nella finestra letta dello storico di un workflow registrato:
  * `verdictOnly: true` per quelle di solo verdetto, `verdictOnly: false` per ogni altra
  * rossa ESAMINATA (guasto vero, job illeggibili, `timed_out`, `cancelled`…). Le rosse
@@ -1893,22 +1914,19 @@ const CI_FAILURE_TITLE_RE = /^CI Failure: (.+)$/;
  * Il thread `CI Failure: <workflow registrato>` racconta solo il verdetto?
  *
  * Vero quando la run più recente dello storico (tolte le `skipped`) è di solo verdetto ed
- * è successiva all'apertura della issue, E OGNI rossa ancora presente nello storico —
- * prima o dopo l'apertura — è marcata `verdictOnly: true` da `markVerdictOnlyRuns`: il
- * workflow ha eseguito tutti i suoi step e il solo rosso è il segnale che la famiglia
- * `owner` porta già.
+ * è successiva all'apertura della issue, E vale una di queste due prove:
  *
- * «Solo verdetto» va dimostrato, non presunto. Una rossa vale come guasto sia quando è
- * stata esaminata e non è di solo verdetto (`verdictOnly: false`: anche la failure reale
- * che ha aperto il thread, precedente a `createdAt`), sia quando è oltre la FINESTRA letta
- * (le `VERDICT_JOBS_READ_LIMIT` `failure` più recenti) e nessuno ne ha letto i job (campo
- * assente). Altrimenti un guasto vero ancora nello storico lascerebbe chiudere il thread
- * `not planned` alla run-verdetto successiva. Il prezzo, dichiarato: la regola chiude
- * solo quando tutte le rosse dello storico letto (`RUN_HISTORY_LIMIT` run nella finestra
- * `--created`) sono state lette e provate di solo verdetto; un thread come la issue 9243,
- * che contiene la run 36717595714 del 2026-09-30 (guasto vero in «Commit updated health
- * state»), resta aperto finché quella rossa non esce dallo storico o non lo chiude un
- * verde vero (ramo `recovered`).
+ *   - ogni rossa ancora nello storico, prima o dopo l'apertura, è marcata
+ *     `verdictOnly: true` da `markVerdictOnlyRuns`;
+ *   - almeno `VERDICT_RECOVERY_STREAK` run di solo verdetto, consecutive in testa e
+ *     successive all'apertura: il workflow ha eseguito tutti i suoi step più volte di
+ *     fila, quindi i guasti più vecchi sono rientrati.
+ *
+ * La seconda prova serve perché la prima, da sola, non si avvera mai per un monitor sempre
+ * rosso: `markVerdictOnlyRuns` legge al massimo `VERDICT_JOBS_READ_LIMIT` rosse e quelle
+ * oltre la finestra restano non provate (issue 9243). Con una serie più corta una rossa
+ * mista (`verdictOnly: false`) o non letta (campo assente) vale ancora come guasto e tiene
+ * aperto il thread.
  *
  * Un `Workflow Failure:` sullo stesso workflow NON rientra: è il crash vero, e la regola
  * non lo tocca.
@@ -1922,24 +1940,25 @@ export function decideVerdictOnlyThread({ issue, history } = {}) {
   if (!m) return none;
   const entry = verdictStepEntryForWorkflowName(m[1].trim());
   if (!entry) return none;
-  const head = dropSkippedRuns(history)[0];
+  const executed = dropSkippedRuns(history);
+  const head = executed[0];
   if (!head || head.verdictOnly !== true) return { ...none, entry };
   const opened = Date.parse(issue?.createdAt ?? '');
   const created = Date.parse(head.createdAt ?? '');
   if (!Number.isFinite(opened) || !Number.isFinite(created) || created < opened) return { ...none, entry };
-  // Una rossa ancora nello storico che non sia PROVATA di solo verdetto tiene aperto il
-  // thread, PRIMA o dopo l'apertura: esaminata e mista (`verdictOnly: false`, anche la
-  // failure reale che ha aperto il thread) oppure oltre la finestra letta (campo assente).
+  const recovered = executed.length >= VERDICT_RECOVERY_STREAK
+    && executed.slice(0, VERDICT_RECOVERY_STREAK)
+      .every((r) => r?.verdictOnly === true && Date.parse(r.createdAt ?? '') >= opened);
   // Solo `success`/`skipped` non sono rosse; ogni altro esito, anche assente, lo è.
   const unprovenRed = history.some((r) => r?.verdictOnly !== true && !NOT_RED_CONCLUSIONS.has(r?.conclusion));
-  if (unprovenRed) return { ...none, entry };
+  if (unprovenRed && !recovered) return { ...none, entry };
   return { close: true, entry, run: head };
 }
 
 /** Il commento con cui il closer chiude `not planned` un thread di solo verdetto. */
 export function verdictOnlyThreadNote({ workflow, entry, runUrl } = {}) {
   return [
-    '🔕 Chiusa come **not planned**: questo thread non descrive un guasto.',
+    '🔕 Chiusa come **not planned**: questo thread non descrive un guasto ancora in corso.',
     '',
     `La run più recente di \`${workflow}\` è rossa per il solo step-verdetto \`${entry?.verdict}\`,`,
     'che chiude rossa la run APPOSTA dopo aver aperto le issue della propria famiglia.',
@@ -1952,6 +1971,116 @@ export function verdictOnlyThreadNote({ workflow, entry, runUrl } = {}) {
     '',
     '<!-- CLOSE_RECOVERED: verdict-only-thread -->',
   ].join('\n');
+}
+
+// ── Workflow ritirati: il verde che non arriverà mai ──────────────────────────────────
+//
+// Il closer chiude su una run verde. Un workflow il cui lavoro è passato altrove (corpus e
+// articoli su Google Cloud dal 15-12-2026) non ne avrà più: disattivato resta «still red»,
+// cancellato resta `workflow-missing`. Per chiudere servono DUE prove: la voce in
+// `retired-workflows.json` e lo stato letto dall'API. Lo stato da solo non basta, perché un
+// workflow spento può essere un blocco del proprietario (`send-daily-brief.yml`); la voce
+// da sola non basta, perché il workflow può essere stato riacceso.
+//
+// Le funzioni stanno qui e non in un modulo a parte per la stessa ragione di
+// `VERDICT_STEPS`. Dove il registro non esiste (il gemello del corpus) la regola non fa niente.
+
+export const RETIRED_WORKFLOWS_PATH = path.join(__dirname, 'retired-workflows.json');
+
+function isRetiredWorkflowEntry(entry) {
+  return ['name', 'path', 'reason', 'replacement'].every((k) => typeof entry?.[k] === 'string' && entry[k].trim() !== '')
+    && Array.isArray(entry.issueTitles) && entry.issueTitles.every((t) => typeof t === 'string' && t.trim() !== '');
+}
+
+/** Le voci del registro. Un file assente, illeggibile o malformato vale registro vuoto: non si chiude niente. */
+export function readRetiredWorkflows(file = RETIRED_WORKFLOWS_PATH) {
+  try {
+    const entries = JSON.parse(fs.readFileSync(file, 'utf8')).workflows;
+    if (!Array.isArray(entries) || !entries.every(isRetiredWorkflowEntry)) throw new Error('voci mancanti o incomplete');
+    return entries;
+  } catch (err) {
+    if (err?.code !== 'ENOENT') console.error(`::error::[close-recovered] ${path.basename(file)} non valido: ${err?.message ?? err}`);
+    return [];
+  }
+}
+
+/** La voce che elenca esattamente questo titolo di issue, o `null`. */
+export function retiredWorkflowEntryForTitle(title, registry) {
+  return registry.find((entry) => entry.issueTitles.includes(String(title ?? ''))) ?? null;
+}
+
+/** La voce del workflow di una run, per path o per nome, o `null`. */
+export function retiredWorkflowEntryForRun({ name, path: workflowPath } = {}, registry) {
+  return registry.find((entry) => entry.path === workflowPath || entry.name === name) ?? null;
+}
+
+/**
+ * Lo stato di un workflow registrato secondo l'elenco completo dell'API.
+ *
+ * `retired` = disattivato, cancellato o assente. `active` = almeno un workflow attivo ha
+ * quel path o quel nome. `unknown` = elenco non letto o stato mai visto: non prova niente.
+ *
+ * @param {{ name: string, path: string }} entry
+ * @param {Array<{ name?: string, path?: string, state?: string }>|null} workflows
+ * @returns {'retired'|'active'|'unknown'}
+ */
+export function retiredWorkflowState(entry, workflows) {
+  if (!Array.isArray(workflows) || workflows.length === 0) return 'unknown';
+  const states = workflows
+    .filter((w) => w?.path === entry.path || w?.name === entry.name)
+    .map((w) => String(w.state ?? ''));
+  if (states.includes('active')) return 'active';
+  return states.every((state) => state === 'deleted' || state.startsWith('disabled_')) ? 'retired' : 'unknown';
+}
+
+/**
+ * La decisione per una issue di un workflow ritirato; `null` se il titolo non è registrato.
+ *
+ * @returns {{ action: string, reason: string, runId: null, run: null, entry: object }|null}
+ */
+export function decideRetiredWorkflowClose({ issue, registry, workflows } = {}) {
+  const entry = retiredWorkflowEntryForTitle(issue?.title, registry);
+  if (!entry) return null;
+  const decision = (action, reason) => ({ action, reason, runId: null, run: null, entry });
+  if ((issue.labels ?? []).some((label) => SITE_EVIDENCE_NO_CLOSE_LABELS.includes(label))) return decision('keep', 'pinned');
+  const state = retiredWorkflowState(entry, workflows);
+  if (state === 'retired') return decision('close-not-planned', 'retired-workflow');
+  return decision('keep', state === 'active' ? 'retired-workflow-active' : 'retired-workflow-state-unknown');
+}
+
+/** Il commento con cui il closer chiude la issue di un workflow ritirato. */
+export function retiredWorkflowNote(entry) {
+  return [
+    `Chiusa come **not planned**: il workflow \`${entry.name}\` è stato ritirato.`,
+    '',
+    `- **Motivo:** ${entry.reason}`,
+    `- **Dove si fa oggi:** ${entry.replacement}`,
+    '',
+    `L'API riporta \`${entry.path}\` disattivato o assente. Se il workflow viene riattivato,`,
+    'le sue run rosse tornano segnalabili da `scan-unreported-failures.mjs`.',
+    'Registro: `scripts/ci/retired-workflows.json`.',
+    '',
+    '<!-- CLOSE_RECOVERED: retired-workflow -->',
+  ].join('\n');
+}
+
+/**
+ * Tutti i workflow del repository, o `null` se la lettura fallisce o è incompleta: solo un
+ * elenco completo prova che un workflow è assente.
+ */
+function readRepositoryWorkflows() {
+  const out = gh(
+    ['api', `repos/${REPO || '{owner}/{repo}'}/actions/workflows?per_page=100`, '--paginate', '--slurp'],
+    { allowFailure: true },
+  );
+  if (out === null) return null;
+  try {
+    const pages = JSON.parse(out);
+    const workflows = pages.flatMap((page) => page.workflows);
+    return workflows.length >= pages[0].total_count ? workflows : null;
+  } catch {
+    return null;
+  }
 }
 
 // Le run COMPLETATE più recenti del workflow sulla popolazione richiesta,
@@ -2841,10 +2970,8 @@ export function decideFailureIssueClose({ issue, run, history, l7RecoveryProof, 
   if (branch !== 'recovered') {
     // Regola LC-03: tolte le run di solo verdetto, un monitor registrato che è rosso
     // soltanto per il proprio verdetto non avrebbe mai più un verde successivo alla issue
-    // («predates issue — keep open» per sempre). Se la testa dello storico è di solo
-    // verdetto e ogni rossa ancora nello storico è PROVATA di solo verdetto (una rossa mista
-    // o oltre la finestra letta conta come guasto, fail-safe), il thread
-    // `CI Failure:` non descrive un guasto: si chiude `not planned`.
+    // («predates issue — keep open» per sempre). Quando `decideVerdictOnlyThread` prova che
+    // nessun guasto è ancora in corso, il thread `CI Failure:` si chiude `not planned`.
     // Non è una deroga agli hold: quelli proteggono un GUASTO che ritorna, e si
     // applicano solo dopo un verde vero (ramo `recovered`, che resta prioritario).
     // Il guard è sullo STORICO, non su `run`: `main()` passa sempre la run che decide
@@ -2906,7 +3033,7 @@ export function decideFailureIssueClose({ issue, run, history, l7RecoveryProof, 
  *
  * Contratto per chi legge il file: il campo da confrontare è `action`. `reason` è un
  * codice stabile solo per `keep` (`run-not-resolvable`, `green-predates-issue`,
- * `still-red`) e per `close-not-planned` (`verdict-only-thread`); per gli hold e per
+ * `still-red`) e per `close-not-planned` (`verdict-only-thread`, `retired-workflow`); per gli hold e per
  * `close` è testo per umani, con numeri che cambiano.
  */
 export function verdictRecord(issue, verdict, repo = REPO) {
@@ -2952,6 +3079,33 @@ function issueStateIsClosed(number) {
   } catch {
     return false;
   }
+}
+
+/**
+ * Chiude una issue `not planned` col commento dato. Rende `true` se la issue conta come
+ * chiusa in questa passata (in dry-run: se verrebbe chiusa).
+ */
+function closeNotPlanned(number, { what, note }) {
+  if (DRY_RUN) {
+    console.log(`  #${number} WOULD CLOSE (not planned) — ${what}`);
+    return true;
+  }
+  if (isFailureReportingDisabled()) {
+    // Lo stesso interruttore che ferma `resolveGithubIssueByNumber` sugli altri rami.
+    console.log(`  #${number} ENABLE_FAILURE_REPORT=false — skip close (not planned): ${what}`);
+    return false;
+  }
+  const out = gh([
+    'issue', 'close', String(number), '--reason', 'not planned', '--comment', note, ...repoFlag(),
+  ], { allowFailure: true });
+  // Post-condizione, come `resolveGithubIssueByNumber`: un `gh` che esce 0 senza chiudere
+  // non conta come chiusura.
+  if (out === null || !issueStateIsClosed(number)) {
+    console.error(`  #${number} close (not planned) ${out === null ? 'rejected' : 'not confirmed'} — keep open, retry next pass`);
+    return false;
+  }
+  console.log(`  #${number} CLOSED (not planned) — ${what}`);
+  return true;
 }
 
 function notifyHistoryUnavailable(issue, kind, comments) {
@@ -3008,7 +3162,12 @@ function main() {
   if (verdictsOut) fs.rmSync(verdictsOut, { force: true });
   const verdicts = [];
 
-  const issues = listFailureIssues();
+  const retiredRegistry = readRetiredWorkflows();
+  const issues = listFailureIssues(retiredRegistry);
+  // Una lettura sola, e solo se una issue aperta porta il titolo di un workflow ritirato.
+  const repositoryWorkflows = issues.some((it) => retiredWorkflowEntryForTitle(it.title, retiredRegistry))
+    ? readRepositoryWorkflows()
+    : null;
   const maxDays = holdMaxDays();
   const rec = recurrenceOptions();
   console.log(`[close-recovered] ${issues.length} open Workflow/Crawler/CI Failure issue(s)${DRY_RUN ? ' (dry-run)' : ''}, one-success close; diagnostics: ${rec.maxRecurrences} fallimenti in ${rec.windowHours}h / ${rec.minGreenStreak} verdi consecutivi / valvola ${(rec.maxFailureRate * 100).toFixed(1)}%, structural TTL ${maxDays}d`);
@@ -3032,6 +3191,25 @@ function main() {
   };
 
   for (const it of issues) {
+    const retired = decideRetiredWorkflowClose({ issue: it, registry: retiredRegistry, workflows: repositoryWorkflows });
+    if (retired?.action === 'close-not-planned') {
+      verdicts.push(verdictRecord(it, retired));
+      const what = `retired workflow ${retired.entry.path}`;
+      if (closeNotPlanned(it.number, { what, note: retiredWorkflowNote(retired.entry) })) closed++;
+      else kept++;
+      continue;
+    }
+    if (retired) {
+      // Un titolo `Workflow|CI Failure:` prosegue nel percorso ordinario, dove un verde
+      // vero lo chiude ancora.
+      console.warn(`::warning::[close-recovered] #${it.number} ${retired.entry.path} è nel registro dei ritirati ma non si chiude: ${retired.reason}`);
+      if (it.retiredOnly) {
+        verdicts.push(verdictRecord(it, retired));
+        kept++;
+        continue;
+      }
+    }
+
     if (corpusEvidenceUnavailableForIssue(it)) {
       // Il corpus e' sospeso e i crawler girano su Cloud Run: la prova di recupero viene dai dati del SITO.
       const target = crawlerSiteEvidenceTarget(it);
@@ -3325,29 +3503,9 @@ function main() {
       const headUrl = headRepo ? `https://github.com/${headRepo}/actions/runs/${headRun.databaseId}` : undefined;
       const entry = verdict.verdictThread.entry;
       const what = `verdict-only thread: run ${headRun.databaseId} is red only at '${entry.verdict}', signal owned by '${entry.owner}…'`;
-      if (DRY_RUN) {
-        console.log(`  #${it.number} WOULD CLOSE (not planned) — ${what}`);
-      } else if (isFailureReportingDisabled()) {
-        // Lo stesso interruttore che ferma `resolveGithubIssueByNumber` sugli altri rami.
-        console.log(`  #${it.number} ENABLE_FAILURE_REPORT=false — skip close (not planned): ${what}`);
-        kept++;
-        continue;
-      } else {
-        const out = gh([
-          'issue', 'close', String(it.number), '--reason', 'not planned',
-          '--comment', verdictOnlyThreadNote({ workflow: it.workflow, entry, runUrl: headUrl }),
-          ...repoFlag(),
-        ], { allowFailure: true });
-        // Post-condizione, come `resolveGithubIssueByNumber`: un `gh` che esce 0 senza chiudere
-        // non conta come chiusura.
-        if (out === null || !issueStateIsClosed(it.number)) {
-          console.error(`  #${it.number} close (not planned) ${out === null ? 'rejected' : 'not confirmed'} — keep open, retry next pass`);
-          kept++;
-          continue;
-        }
-        console.log(`  #${it.number} CLOSED (not planned) — ${what}`);
-      }
-      closed++;
+      const note = verdictOnlyThreadNote({ workflow: it.workflow, entry, runUrl: headUrl });
+      if (closeNotPlanned(it.number, { what, note })) closed++;
+      else kept++;
       continue;
     }
 

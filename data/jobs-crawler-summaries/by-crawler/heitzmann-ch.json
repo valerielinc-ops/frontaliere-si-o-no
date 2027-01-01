@@ -1,7 +1,7 @@
 {
   "key": "heitzmann-ch",
   "label": "Heitzmann AG",
-  "generatedAt": "2026-12-30T10:36:03.026Z",
+  "generatedAt": "2027-01-01T10:44:02.348Z",
   "total": 5,
   "discovered": 6,
   "parsed": 6,
@@ -12,7 +12,7 @@
       "https://www.heitzmann.ch/offene-stellen/"
     ],
     "phase": "detail",
-    "pages": 12,
+    "pages": 11,
     "httpStatuses": [
       {
         "status": 200,
@@ -71,17 +71,17 @@
   "detailCandidates": 6,
   "detailGone": 0,
   "detailRejected": 0,
-  "resurrectedJobs": 1,
+  "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 1,
   "updatedCount": 0,
   "removedCount": 1,
   "unchangedCount": 4,
-  "durationMs": 24776,
-  "avgDurationMs": 24776,
+  "durationMs": 22915,
+  "avgDurationMs": 22915,
   "durationHistory": [
-    24776
+    22915
   ],
   "newJobs": [
     {
@@ -96,7 +96,7 @@
       "url": "https://www.heitzmann.ch/offene-stellen/servicetechnikerin-berner-oberland",
       "source": "Heitzmann AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T10:35:51.038Z",
+      "crawledAt": "2027-01-01T10:43:51.095Z",
       "addressLocality": "Schachen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -119,7 +119,7 @@
       "salaryMax": 109500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T10:35:51.038Z",
+      "validThrough": "2027-01-31T10:43:51.095Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:41:33.879Z",
       "_qualityScore": 88,
@@ -145,7 +145,7 @@
       "url": "https://www.heitzmann.ch/offene-stellen/servicetechnikerin-fuer-holzheizungen",
       "source": "Heitzmann AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-28T23:15:17.360Z",
+      "crawledAt": "2026-12-31T10:44:22.885Z",
       "addressLocality": "Schachen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -168,7 +168,7 @@
       "salaryMax": 109500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T23:15:17.360Z",
+      "validThrough": "2027-01-30T10:44:22.885Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -192,7 +192,7 @@
       "url": "https://www.heitzmann.ch/offene-stellen/lehrstelle-logistikerin-efz",
       "source": "Heitzmann AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T10:35:51.039Z",
+      "crawledAt": "2027-01-01T10:43:51.096Z",
       "addressLocality": "Schachen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -215,7 +215,7 @@
       "salaryMax": 17400,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T10:35:51.039Z",
+      "validThrough": "2027-01-31T10:43:51.096Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -237,7 +237,7 @@
       "url": "https://www.heitzmann.ch/offene-stellen/technischer-sachbearbeiterin-verkauf",
       "source": "Heitzmann AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T10:35:51.037Z",
+      "crawledAt": "2027-01-01T10:43:51.094Z",
       "addressLocality": "Schachen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -260,7 +260,7 @@
       "salaryMax": 109500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T10:35:51.037Z",
+      "validThrough": "2027-01-31T10:43:51.094Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -282,7 +282,7 @@
       "url": "https://www.heitzmann.ch/offene-stellen/technischer-support-kundendienst-second-level",
       "source": "Heitzmann AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T10:35:51.035Z",
+      "crawledAt": "2027-01-01T10:43:51.093Z",
       "addressLocality": "Schachen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -305,7 +305,7 @@
       "salaryMax": 109500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T10:35:51.035Z",
+      "validThrough": "2027-01-31T10:43:51.093Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -327,7 +327,7 @@
       "url": "https://www.heitzmann.ch/offene-stellen/technischer-innendienst-industrieanlagen",
       "source": "Heitzmann AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-30T10:35:51.034Z",
+      "crawledAt": "2027-01-01T10:43:51.092Z",
       "addressLocality": "Schachen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -350,7 +350,7 @@
       "salaryMax": 80500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T10:35:51.034Z",
+      "validThrough": "2027-01-31T10:43:51.092Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 99,
       "_qualityBreakdown": {
@@ -361,5 +361,5 @@
       }
     }
   ],
-  "codeCommit": "58a0d05a56bdceb1d6d3bcd9f2dbcd46fd7303c6"
+  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
 }

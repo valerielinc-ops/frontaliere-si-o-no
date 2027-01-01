@@ -4,8 +4,10 @@ import { ArrowUpRight, Check, FileText, Loader2, Shield, X } from 'lucide-react'
 import { useLocale, useTranslation } from '@/services/i18n';
 import { getApplicationConciergePath } from '@/services/router';
 import { useApplicationContactsPromise } from '@/services/applicationContactsPromise';
+import AssistedApplicationJobSummary from '@/components/community/AssistedApplicationJobSummary';
 import { AssistedApplicationLegalLinks } from '@/components/community/AssistedApplicationLegalLinks';
 import { PasteLinkOfferLine } from '@/components/community/PasteLinkLine';
+import { AssistedPostingClosedLink, POSTING_CLOSED_MESSAGE_KEY } from '@/components/community/AssistedPostingClosedLink';
 import { AssistedApplicationActionSlotContext } from '@/components/community/assistedApplicationActionSlot';
 import { useApplicationOfferAdClearance } from '@/components/community/useApplicationOfferAdClearance';
 import { useApplicationOfferBackdropDismiss } from '@/components/community/useApplicationOfferBackdropDismiss';
@@ -47,6 +49,8 @@ export interface AssistedApplicationOfferProps {
   /** Put the payment form on the promoted offer surface. */
   unifiedCheckout?: boolean;
   paymentWidget?: ReactNode;
+  /** `paymentWidget` is only a button in the bottom bar (sign-in first): no form fills the payment column. */
+  paymentInBar?: boolean;
   /** The amount of the order already open for this offer; today's price until there is one. */
   orderAmountCents?: number;
   /** The same for the card registration of that order («pay once it is sent»). */
@@ -89,6 +93,7 @@ export default function AssistedApplicationOffer({
   priceExperimentReady = true,
   unifiedCheckout = false,
   paymentWidget = null,
+  paymentInBar = false,
   paymentOptions,
   orderAmountCents,
   orderLaterAmountCents,
@@ -223,6 +228,24 @@ export default function AssistedApplicationOffer({
     (checkoutLink || paymentRegion)?.focus();
   }, [hasPaymentWidget, twoOptions, unifiedCheckout]);
 
+  // Under the payment error: try again, or the open ads when the employer closed this one.
+  const retryOrOpenAds = error && error === t(POSTING_CLOSED_MESSAGE_KEY) ? (
+    <AssistedPostingClosedLink
+      message={error}
+      className="inline-flex min-h-[44px] w-full items-center justify-center rounded-stripe bg-accent px-4 py-2 text-center text-sm font-semibold text-on-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+    />
+  ) : (
+    <button
+      type="button"
+      onClick={() => { void onChoosePaid(); }}
+      disabled={paidLoading}
+      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-stripe bg-accent px-4 py-2 text-sm font-semibold text-on-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+    >
+      {paidLoading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
+      {t('jobBoard.assisted.checkoutRetry')}
+    </button>
+  );
+
   const closeButton = (
     <button
       ref={closeButtonRef}
@@ -311,34 +334,9 @@ export default function AssistedApplicationOffer({
     </p>
   ) : null;
 
-  // Shared by the classic grid and the two-option layout. On a phone the two-option layout keeps to the place
-  // and the pay (the contract and the description come back from `md`).
+  // Shared by the classic grid and the two-option layout.
   const jobDetailsContent = jobDetails ? (
-    <>
-              <h3 className="font-display text-base font-semibold leading-tight text-heading sm:text-lg">{jobTitle}</h3>
-              <p className={'mt-1 text-xs font-medium text-subtle sm:text-sm' + (twoOptions ? ' hidden md:block' : '')}>{companyName}</p>
-              {twoOptions && (
-                // On a phone: title, company and place on two lines, the prices stay in view.
-                <p className="mt-0.5 break-words text-xs font-medium text-subtle md:hidden" data-testid="assisted-application-job-summary">
-                  {[companyName, jobDetails.location].filter(Boolean).join(' · ')}
-                </p>
-              )}
-              <dl className={'mt-3 grid grid-cols-2 gap-x-3 gap-y-2' + (twoOptions ? ' hidden md:grid' : '')}>
-                {([
-                  ['jobBoard.assisted.jobLocation', jobDetails.location],
-                  ['jobBoard.assisted.jobSalary', jobDetails.salary],
-                  ['jobBoard.assisted.jobContract', jobDetails.contract],
-                ] as const).map(([labelKey, value]) => (
-                  <div key={labelKey} className={'min-w-0' + (twoOptions && labelKey === 'jobBoard.assisted.jobContract' ? ' hidden md:block' : '')}>
-                    <dt className="text-xs font-medium text-subtle">{t(labelKey)}</dt>
-                    <dd className="mt-0.5 break-words text-xs font-semibold leading-snug text-body">{value || t('jobBoard.assisted.jobNotListed')}</dd>
-                  </div>
-                ))}
-              </dl>
-              {jobDetails.description && (
-                <p className={'mt-3 line-clamp-3 text-xs leading-relaxed text-body' + (twoOptions ? ' hidden md:block' : '')}>{jobDetails.description}</p>
-              )}
-    </>
+    <AssistedApplicationJobSummary jobTitle={jobTitle} companyName={companyName} details={jobDetails} shortOnPhone={twoOptions} />
   ) : null;
 
   const paymentChoice = twoOptions && paymentOptions ? (
@@ -348,13 +346,23 @@ export default function AssistedApplicationOffer({
   // «Incolla link»: out of the way of the payment, so never while a payment form is on screen or a checkout is starting.
   const showPasteLinkLine = !paymentWidget && !paidLoading;
 
+  // Next to the steps while a payment form fills the other column; under the prices when nothing does.
+  const benefitsSection = (
+    <>
+      <div className="order-5 min-w-0" data-testid="assisted-application-supporting-benefits">{benefitsPanel}</div>
+      <p className="order-7 text-xs leading-snug text-subtle">{t('jobBoard.assisted.noResponseGuarantee')}</p>
+    </>
+  );
+
   const twoOptionsBody = (
-    <div className="flex min-w-0 flex-col gap-3 pb-2 md:grid md:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)] md:items-stretch md:gap-6" data-testid="assisted-application-two-options">
-      {/* On a phone both columns dissolve into one stack, ordered with `order`; from `md` they are two columns. */}
-      <div className="contents md:flex md:min-w-0 md:flex-col md:gap-3">
+    <div className="flex min-w-0 flex-col gap-3 pb-2 md:grid md:pb-1 md:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)] md:items-stretch md:gap-6" data-testid="assisted-application-two-options">
+      {/* On a phone both columns dissolve into one stack, ordered with `order`; from `md` they are two columns.
+          The left one is as tall as the dialog and stays put while a long payment form scrolls next to it. */}
+      <div className="contents md:block md:min-w-0">
+      <div className="contents md:sticky md:top-0 md:flex md:min-h-[min(100%,calc(100dvh_-_3rem_-_var(--offer-ad-inset,0px)))] md:flex-col md:gap-3" data-testid="assisted-application-offer-aside">
         {jobDetails && (
           <section
-            className={'order-1 min-w-0 rounded-stripe border border-edge bg-surface p-3 sm:p-4'}
+            className="order-1 min-w-0 rounded-stripe border border-edge bg-surface p-3 sm:p-4 md:flex md:grow md:flex-col md:justify-center"
             aria-label={t('jobBoard.assisted.jobDetails')}
             data-testid="assisted-application-job-details"
             data-job-panel-style={layoutVariant}
@@ -362,10 +370,22 @@ export default function AssistedApplicationOffer({
             {jobDetailsContent}
           </section>
         )}
-        <div className="order-4 min-w-0" data-testid="assisted-application-supporting-benefits">{benefitsPanel}</div>
-        <p id="assisted-application-offer-description" className="order-5 text-sm leading-relaxed text-body">
-          {t(copyKey('body'))}
-        </p>
+        <div
+          id="assisted-application-offer-description"
+          className="order-4 min-w-0 rounded-stripe border border-accent/20 bg-accent-subtle/35 p-3 sm:p-4 md:flex md:grow md:flex-col md:justify-center"
+          data-testid="assisted-application-service-steps"
+        >
+          <h3 className="font-display text-sm font-semibold text-heading lg:text-base">{t('jobBoard.assisted.service.title')}</h3>
+          <ul className="mt-2 space-y-1.5 lg:mt-3 lg:space-y-2.5">
+            {(['prepare', 'approve', 'send'] as const).map((step) => (
+              <li key={step} className="flex items-start gap-2 text-sm leading-snug text-body lg:text-base lg:leading-snug">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-success" aria-hidden="true" />
+                {t(`jobBoard.assisted.service.${step}`)}
+              </li>
+            ))}
+          </ul>
+        </div>
+        {!paymentInBar && benefitsSection}
         <a
           href={conciergeHref}
           className="order-6 flex min-h-[44px] items-center justify-center gap-2 rounded-stripe border border-accent/20 bg-accent-subtle/35 px-3 py-1.5 text-center text-xs font-semibold leading-snug text-accent transition-colors hover:bg-accent-subtle/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 md:order-8"
@@ -373,7 +393,14 @@ export default function AssistedApplicationOffer({
           {t('jobBoard.concierge.offerLink')}
           <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
         </a>
-        <p className="order-7 text-xs leading-snug text-subtle md:mt-auto">{t('jobBoard.assisted.noResponseGuarantee')}</p>
+        <details className="order-9 border-t border-edge pt-2 text-xs leading-snug text-muted md:border-t-0 md:pt-0">
+          <summary className="cursor-pointer font-medium">{t('common.disclaimer')}</summary>
+          <p className="mt-1" data-testid="assisted-application-charge-failed-rule">{t('jobBoard.assisted.payLater.chargeFailed')}</p>
+          <p className="mt-1">
+            {t('jobBoard.assisted.disclaimer')} <AssistedApplicationLegalLinks />
+          </p>
+        </details>
+      </div>
       </div>
       <div className="contents md:flex md:min-w-0 md:flex-col md:gap-3">
         <header className="relative min-w-0 pr-11">
@@ -385,6 +412,10 @@ export default function AssistedApplicationOffer({
           >
             {t(copyKey('title'))}
           </h2>
+          {/* On a phone what is being bought comes before the prices; from `md` the steps are next to them. */}
+          <p className="-mr-11 mt-1 text-xs font-medium leading-snug text-body md:hidden" data-testid="assisted-application-service-pitch">
+            {t('jobBoard.assisted.service.pitch')}
+          </p>
           {closeButton}
         </header>
         {paymentChoice}
@@ -393,7 +424,7 @@ export default function AssistedApplicationOffer({
           role="region"
           aria-label={t('jobBoard.assisted.paymentMethods')}
           tabIndex={-1}
-          className="order-3 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+          className="order-3 min-w-0 empty:-mt-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
           data-testid="assisted-application-unified-payment"
         >
           {paymentWidget ? (
@@ -401,15 +432,7 @@ export default function AssistedApplicationOffer({
           ) : (error ? (
             <div className="space-y-2 rounded-stripe border border-danger/20 bg-danger-subtle px-3 py-3">
               <p role="alert" aria-live="assertive" className="text-sm leading-relaxed text-danger">{error}</p>
-              <button
-                type="button"
-                onClick={() => { void onChoosePaid(); }}
-                disabled={paidLoading}
-                className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-stripe bg-accent px-4 py-2 text-sm font-semibold text-on-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                {paidLoading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-                {t('jobBoard.assisted.checkoutRetry')}
-              </button>
+              {retryOrOpenAds}
             </div>
           ) : (
             <p role="status" aria-live="polite" className="flex min-h-12 items-center justify-center gap-2 rounded-stripe border border-edge bg-surface-alt px-3 py-3 text-sm text-subtle">
@@ -418,8 +441,9 @@ export default function AssistedApplicationOffer({
             </p>
           ))}
         </div>
+        {paymentInBar && benefitsSection}
         <div
-          className="sticky bottom-0 z-10 order-8 -mx-4 border-t border-edge bg-surface px-4 pb-[calc(env(safe-area-inset-bottom,0px)+0.375rem)] pt-2 sm:-mx-5 sm:px-5 md:mx-0 md:mt-auto md:px-0 md:pb-1.5 [@media(max-height:480px)]:static"
+          className="sticky bottom-0 z-10 order-8 -mx-4 border-t border-edge bg-surface px-4 pb-[calc(env(safe-area-inset-bottom,0px)+0.375rem)] pt-2 sm:-mx-5 sm:px-5 md:mx-0 md:mt-auto md:px-0 md:pb-0 [@media(max-height:480px)]:static"
           data-testid="assisted-application-offer-actions"
         >
           <p className="text-center text-[13px] leading-tight text-body sm:text-sm" data-testid="assisted-application-today">
@@ -440,12 +464,6 @@ export default function AssistedApplicationOffer({
           </button>
         </div>
       </div>
-      <details className="order-9 border-t border-edge pt-2 text-xs leading-snug text-muted md:col-span-2">
-        <summary className="cursor-pointer font-medium">{t('common.disclaimer')}</summary>
-        <p className="mt-1">
-          {t('jobBoard.assisted.disclaimer')} <AssistedApplicationLegalLinks />
-        </p>
-      </details>
       {showPasteLinkLine && <PasteLinkOfferLine price={pasteLinkPrice} className="order-10 md:col-span-2" />}
     </div>
   );
@@ -548,15 +566,7 @@ export default function AssistedApplicationOffer({
                 {paymentWidget || (error ? (
                   <div className="space-y-2 rounded-stripe border border-danger/20 bg-danger-subtle px-3 py-3">
                     <p role="alert" aria-live="assertive" className="text-sm leading-relaxed text-danger">{error}</p>
-                    <button
-                      type="button"
-                      onClick={() => { void onChoosePaid(); }}
-                      disabled={paidLoading}
-                      className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-stripe bg-accent px-4 py-2 text-sm font-semibold text-on-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
-                    >
-                      {paidLoading && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
-                      {t('jobBoard.assisted.checkoutRetry')}
-                    </button>
+                    {retryOrOpenAds}
                   </div>
                 ) : (
                   <p role="status" aria-live="polite" className="flex min-h-12 items-center justify-center gap-2 rounded-stripe border border-edge bg-surface-alt px-3 py-3 text-sm text-subtle">
@@ -571,7 +581,12 @@ export default function AssistedApplicationOffer({
               className="sticky bottom-0 z-10 -mx-4 space-y-1.5 border-t border-edge bg-surface px-4 pb-1.5 pt-1.5 sm:-mx-5 sm:px-5 md:-mx-6 md:px-6"
               data-testid="assisted-application-offer-actions"
             >
-              {!unifiedCheckout && error && <p role="alert" aria-live="assertive" className="text-sm leading-relaxed text-danger">{error}</p>}
+              {!unifiedCheckout && error && (
+                <p role="alert" aria-live="assertive" className="text-sm leading-relaxed text-danger">
+                  {error}
+                  <AssistedPostingClosedLink message={error} />
+                </p>
+              )}
               {pricePresentation}
               <p className="text-center text-xs font-medium leading-tight text-subtle">{t('jobBoard.assisted.priceNote')}</p>
               {unifiedCheckout && (

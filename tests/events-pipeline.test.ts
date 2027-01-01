@@ -7,7 +7,7 @@
  * dataset / turn main red (AGENTS.md: data-refresh = same gate as a PR).
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -43,8 +43,9 @@ import {
 import { mergeEventsIntoSlice } from '../scripts/lib/crawl-checkpoint.mjs';
 import { eventDateIssues, isValidEventIsoDate } from '../scripts/lib/events-date-quality.mjs';
 import { assertEventDataGitSize, serializeEventsDataset } from '../scripts/lib/event-data-json.mjs';
+import { loadEventsDataset } from '../scripts/lib/events-utils.mjs';
 import { mergeRefreshContent } from '../scripts/ci/open-data-refresh-merge.mjs';
-import { pruneFailedImageRefs } from '../scripts/push-mirrored-event-images-cdn.mjs';
+import { datasetFilesToPrune, pruneFailedImageRefs } from '../scripts/push-mirrored-event-images-cdn.mjs';
 import { eventLd, zurichOffset } from '../build-plugins/eventsSeoPagesPlugin';
 import { CANTON_CODES } from '../services/cantonList';
 import { SKIP_LIVE_DATA } from './helpers/live-data';
@@ -554,7 +555,7 @@ describe('eventLd — schema.org/Event completeness gate', () => {
     expect(ld.endDate).toBeUndefined();
   });
 
-  it('single-day timed event normalizes the source end date to the start timestamp', () => {
+  it('single-day timed event without an end time carries no end date before its own start', () => {
     const ld = eventLd(
       {
         id: 'tio-agenda:3b',
@@ -574,7 +575,8 @@ describe('eventLd — schema.org/Event completeness gate', () => {
       'it',
     ) as Record<string, any>;
     expect(ld.startDate).toBe('2026-11-15T12:00:00+01:00');
-    expect(ld.endDate).toBe('2026-11-15');
+    // `2026-11-15` alone reads as midnight, twelve hours before the start.
+    expect(ld.endDate).toBeUndefined();
   });
 
   it('multi-day event keeps a distinct later endDate', () => {
@@ -965,7 +967,7 @@ describe('assembled dataset integrity (data/events.json)', () => {
   it.skipIf(SKIP_LIVE_DATA)('every committed event has the required base shape and ISO dates', () => {
     const file = path.join(REPO_ROOT, 'data', 'events.json');
     if (!existsSync(file)) return; // dataset is CI-generated; absent locally is fine
-    const ds = JSON.parse(readFileSync(file, 'utf-8'));
+    const ds = loadEventsDataset(file, { normalizeStartTimes: false });
     expect(Array.isArray(ds.events)).toBe(true);
     for (const e of ds.events) {
       expect(typeof e.id).toBe('string');
@@ -1041,6 +1043,33 @@ describe('pruneFailedImageRefs (#6163 — dataset e manifest si potano insieme)'
     }
     // I campi di testa (sourceKey, schemaVersion) sopravvivono alla riscrittura.
     expect(JSON.parse(readFileSync(slice, 'utf8')).sourceKey).toBe('tio-agenda');
+  });
+
+  it('pota anche le parti dell’archivio, dove stanno gli eventi quando events.json è un indice', () => {
+    const event = { id: 'tio-agenda:1', title: 'ko', imageUrl: '/images/events/tio-agenda-1.webp' };
+    mkdirSync(path.join(dir, 'by-source'));
+    mkdirSync(path.join(dir, 'events-parti'));
+    const slice = write('by-source/tio-agenda.json', { sourceKey: 'tio-agenda', events: [event] });
+    const part = write('events-parti/attuali-tio-agenda.json', { schemaVersion: 1, events: [event] });
+    const index = write('events.json', {
+      schemaVersion: 1,
+      totalEvents: 1,
+      parts: [{ path: 'events-parti/attuali-tio-agenda.json', count: 1, order: [0] }],
+    });
+    const files = datasetFilesToPrune({
+      sliceDir: path.join(dir, 'by-source'),
+      partsDir: path.join(dir, 'events-parti'),
+      datasets: [index],
+    });
+    expect(files).toEqual([slice, part, index]);
+
+    const cleaned = pruneFailedImageRefs(['tio-agenda-1.webp'], files);
+
+    expect(cleaned.map(({ file }) => file)).toEqual([slice, part]);
+    const { imageUrl: _removed, ...withoutImage } = event;
+    // Una riga compatta per evento, come la scrive l'assemblaggio.
+    expect(readFileSync(part, 'utf8')).toContain(`\n    ${JSON.stringify(withoutImage)}\n`);
+    expect(loadEventsDataset(index, { normalizeStartTimes: false }).events).toEqual([withoutImage]);
   });
 
   it('l’estensione fa parte del confronto: stesso id, estensione diversa, non si tocca', () => {

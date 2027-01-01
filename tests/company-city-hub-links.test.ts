@@ -23,6 +23,7 @@ import {
   companyCityLinksForCompany,
   companyCityLinksForJobs,
   companyCityRawLocation,
+  employerCitySlugForJob,
   isEmittedCompanyCityHub,
   releaseCompanyCityPlan,
   renderCompanyCityLinks,
@@ -141,6 +142,30 @@ describe('ogni hub emesso è linkato da una pagina madre', () => {
   });
 });
 
+describe('link «azienda» dalla pagina annuncio', () => {
+  const thin: Job[] = [
+    { company: 'Decathlon', location: 'Marin-Epagnier', canton: 'NE' },
+    { company: 'Decathlon', location: 'Marin-Epagnier (NE)', canton: 'NE' },
+    { company: 'Due Sedi SA', location: 'Neuchâtel', canton: 'NE' },
+    { company: 'Due Sedi SA', location: 'Le Locle', canton: 'NE' },
+  ];
+  const cityOf = (jobs: Job[], job: Job) => employerCitySlugForJob(buildCompanyCityPlan(jobs, deps), job, deps);
+
+  it('con due annunci nella stessa località punta alla pagina indicizzabile, non al ponte noindex del cantone', () => {
+    expect(cityOf(thin, thin[0])).toBe('marin-epagnier');
+    expect(cityOf(thin, thin[1])).toBe('marin-epagnier');
+  });
+
+  it('resta sulla pagina del cantone quando è indicizzabile o quando la località è sotto soglia', () => {
+    expect(cityOf([...thin, { company: 'Decathlon', location: 'Boudry', canton: 'NE' }], thin[0])).toBe('');
+    expect(cityOf(thin, thin[2])).toBe('');
+    expect(cityOf([], thin[0])).toBe('');
+    const senzaCitta = JOBS.find((j) => j.company === 'Senza Città')!;
+    expect(cityOf(JOBS, senzaCitta)).toBe('');
+    expect(cityOf(JOBS, JOBS.find((j) => j.canton === 'TI')!)).toBe('');
+  });
+});
+
 describe('renderCompanyCityLinks', () => {
   const plan = buildCompanyCityPlan(JOBS, deps);
   const links = companyCityLinksForCompany(plan, 'ZH', 'coop-genossenschaft');
@@ -192,6 +217,14 @@ describe('cablaggio in jobsSeoPagesPlugin', () => {
     expect(plan).toBeLessThan(at('/* ── Per-canton city hubs (Phase 3.1)'));
     expect(plan).toBeLessThan(at('/* ── Per-canton company hubs (Phase 3.3)'));
     expect(plan).toBeLessThan(at('/* ── Per-canton company × city hubs (Phase 3.4)'));
+  });
+
+  it('la pagina annuncio legge il piano già costruito e lo mette nell\'impronta di riuso', () => {
+    const loop = at('for (let activeJobIndex = 0; activeJobIndex < activeJobsToRender.length; activeJobIndex++) {');
+    expect(at('const companyCityPlan = buildCompanyCityPlan(validJobs, companyCityDeps);')).toBeLessThan(loop);
+    expect(at('employerCitySlugForJob(companyCityPlan, job, companyCityDeps)')).toBeGreaterThan(loop);
+    expect(src).toContain('...(employerCityHubPath ? { employerCityHubPath } : {}),');
+    expect(src).toContain('const cPath = employerCityHubPath || withSlash(');
   });
 
   it('l\'emettitore usa il piano e lo stesso builder di path dei link', () => {

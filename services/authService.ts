@@ -13,6 +13,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { hasActiveSlot } from '@/services/popupQueue';
 import { reportCaughtError } from '@/services/errorReporter';
 import { t } from '@/services/i18n';
+import { clearAllTextDrafts } from '@/services/textDrafts';
 import { isNewsletterAutologinInFlight, parseNewsletterAutologin } from './newsletterAutologinSignal';
 import { resilientImport } from '@/services/resilientImport';
 import { isJobBoardSectionPathname } from '../scripts/lib/jobBoardSections.mjs';
@@ -554,6 +555,8 @@ export async function signOut(): Promise<void> {
  if (!authInstance || !_authModule) return;
  await _authModule.signOut(authInstance);
  mirrorAuthSessionMarker(null);
+ // What was being written in a form of this account must not wait for the next person on this browser.
+ clearAllTextDrafts();
  const { Analytics } = await import('@/services/analytics');
  Analytics.trackUIInteraction('auth', 'general', 'logout', 'success');
  if (typeof window !== 'undefined') {

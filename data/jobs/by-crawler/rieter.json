@@ -1,7 +1,7 @@
 {
   "crawlerKey": "rieter",
-  "assembledAt": "2026-12-29T21:10:24.451Z",
-  "runId": "179857807029976301",
+  "assembledAt": "2026-12-31T21:10:11.458Z",
+  "runId": "179875087229979181",
   "jobs": [
     {
       "id": "rieter-d5d603ae8f49",
@@ -34,7 +34,7 @@
       "url": "https://live.solique.ch/rieter/en/jobs/Senior-Finance-Business-Partner-mfd---4113948",
       "source": "Rieter Dedicated Parser (Solique)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-29T21:10:09.975Z",
+      "crawledAt": "2026-12-31T21:09:58.891Z",
       "addressLocality": "Wädenswil",
       "addressRegion": "Zürich",
       "streetAddress": "Wädenswil",
@@ -79,7 +79,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T21:10:09.975Z",
+      "validThrough": "2027-03-19T21:09:58.891Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -113,7 +113,7 @@
       "url": "https://live.solique.ch/rieter/en/jobs/SAP-Senior-Consultant-Service-and-Repair-CS-100-wmd---4114892",
       "source": "Rieter Dedicated Parser (Solique)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-29T21:10:09.514Z",
+      "crawledAt": "2026-12-31T21:09:58.487Z",
       "addressLocality": "Winterthur",
       "addressRegion": "Zürich",
       "streetAddress": "Klosterstrasse 20",
@@ -181,7 +181,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T21:10:09.514Z",
+      "validThrough": "2027-01-30T21:09:58.487Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -215,7 +215,7 @@
       "url": "https://live.solique.ch/rieter/en/jobs/Operativer-Mitarbeiter-H%C3%A4rterei-im-3-Schichtberieb--4118978",
       "source": "Rieter Dedicated Parser (Solique)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-29T21:10:09.117Z",
+      "crawledAt": "2026-12-31T21:09:58.074Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "Zürich",
       "streetAddress": "Obermattstrasse 65",
@@ -282,7 +282,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-28T21:10:09.117Z",
+      "validThrough": "2027-03-28T21:09:58.074Z",
       "validThroughSource": "last-observed-window"
     }
   ]

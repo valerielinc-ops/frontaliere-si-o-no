@@ -1,31 +1,30 @@
 {
   "key": "scudo",
   "label": "SCuDo – Servizio cure a domicilio del Luganese",
-  "generatedAt": "2026-12-30T09:14:04.470Z",
-  "total": 4,
-  "discovered": 4,
-  "parsed": 4,
+  "generatedAt": "2027-01-01T10:19:07.059Z",
+  "total": 0,
+  "discovered": 0,
+  "parsed": 0,
   "lastFetchOutcome": null,
   "fetchReceipt": null,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "written": 4,
+  "written": 0,
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
-  "authoritativeEmptySnapshot": false,
+  "authoritativeEmptySnapshot": true,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 0,
-  "unchangedCount": 4,
-  "durationMs": 11717,
-  "avgDurationMs": 11717,
+  "removedCount": 4,
+  "unchangedCount": 0,
+  "durationMs": 1644,
+  "avgDurationMs": 1644,
   "durationHistory": [
-    11717
+    1644
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "removedJobs": [
     {
       "id": "scudo-operatori-assistenti-di-cura-socio-sanitari-acss",
       "externalId": "operatori-assistenti-di-cura-socio-sanitari-acss",
@@ -36,7 +35,7 @@
       "companyDomain": "scudo.ch",
       "source": "SCuDo – Servizio cure a domicilio del Luganese (scudo.ch)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-30T09:14:00.142Z",
+      "crawledAt": "2026-12-31T21:13:31.995Z",
       "title": "Operatori Assistenti di Cura Socio Sanitari ACSS",
       "url": "https://www.scudo.ch/lavora-con-noi/operatori-assistenti-di-cura-socio-sanitari-acss/",
       "applyUrl": "https://www.scudo.ch/lavora-con-noi/concorso/",
@@ -67,7 +66,7 @@
       "salaryMax": 87500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-29T09:14:00.142Z",
+      "validThrough": "2027-03-29T21:13:31.995Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -87,7 +86,7 @@
       "companyDomain": "scudo.ch",
       "source": "SCuDo – Servizio cure a domicilio del Luganese (scudo.ch)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-30T09:13:58.580Z",
+      "crawledAt": "2026-12-31T21:13:30.483Z",
       "title": "Operatori Socio Sanitari OSS",
       "needsRetranslation": false,
       "url": "https://www.scudo.ch/lavora-con-noi/operatori-socio-sanitari-oss/",
@@ -119,7 +118,7 @@
       "salaryMax": 87500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-29T09:13:58.580Z",
+      "validThrough": "2027-03-29T21:13:30.483Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -139,7 +138,7 @@
       "companyDomain": "scudo.ch",
       "source": "SCuDo – Servizio cure a domicilio del Luganese (scudo.ch)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-30T09:13:57.133Z",
+      "crawledAt": "2026-12-31T21:13:28.986Z",
       "title": "Infermieri e infermiere con specializzazioni DAS e MAS",
       "needsRetranslation": true,
       "url": "https://www.scudo.ch/lavora-con-noi/infermieri-e-infermiere-con-specializzazioni-das-e-mas/",
@@ -171,7 +170,7 @@
       "salaryMax": 87500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-29T09:13:57.133Z",
+      "validThrough": "2027-03-29T21:13:28.986Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -191,7 +190,7 @@
       "companyDomain": "scudo.ch",
       "source": "SCuDo – Servizio cure a domicilio del Luganese (scudo.ch)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-30T09:13:55.646Z",
+      "crawledAt": "2026-12-31T21:13:27.595Z",
       "title": "Infermieri formazione base SSSCI o SUPSI",
       "needsRetranslation": false,
       "url": "https://www.scudo.ch/lavora-con-noi/infermieri-formazione-base-sssci-o-supsi/",
@@ -223,7 +222,7 @@
       "salaryMax": 87500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-29T09:13:55.646Z",
+      "validThrough": "2027-03-29T21:13:27.595Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -234,5 +233,6 @@
       }
     }
   ],
-  "codeCommit": "58a0d05a56bdceb1d6d3bcd9f2dbcd46fd7303c6"
+  "unchangedJobs": [],
+  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
 }

@@ -3,6 +3,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import os from 'node:os';
 import path from 'node:path';
 import { assemble } from '../scripts/assemble-events-dataset.mjs';
+import { loadEventsDataset } from '../scripts/lib/events-utils.mjs';
 import {
   EVENT_DESCRIPTION_PROMPT_VERSION,
   EVENT_DESCRIPTION_REWRITE_MODEL,
@@ -20,7 +21,8 @@ describe('event description assembly boundary', () => {
       const sourceEvent = {
         id: 'guidle:rewritten',
         title: 'Mostra civica',
-        startDate: '2026-10-12',
+        // Inside the public window, so the public copy carries both events.
+        startDate: new Date(Date.now() + 10 * 86_400_000).toISOString().slice(0, 10),
         venue: 'Museo civico',
         comune: 'Lugano',
         canton: 'TI',
@@ -74,7 +76,10 @@ describe('event description assembly boundary', () => {
       expect(byId.get(pendingEvent.id)?.sourceDescriptionHash).toBe(pendingHash);
       const publicPath = path.join(root, 'public', 'data', 'events.json');
       const before = readFileSync(datasetPath, 'utf8');
-      expect(readFileSync(publicPath, 'utf8')).toBe(before);
+      const partPath = path.join(root, 'data', JSON.parse(before).parts[0].path);
+      const partBefore = readFileSync(partPath, 'utf8');
+      const publicBefore = readFileSync(publicPath, 'utf8');
+      expect(JSON.parse(publicBefore).events).toEqual(loadEventsDataset(datasetPath, { normalizeStartTimes: false }).events);
       const byteLength = Buffer.byteLength;
       const measure = vi.spyOn(Buffer, 'byteLength').mockImplementation((value, encoding) => (
         typeof value === 'string' && value.startsWith('{\n  "schemaVersion"') && value.includes('"totalEvents"')
@@ -87,8 +92,10 @@ describe('event description assembly boundary', () => {
         measure.mockRestore();
       }
       expect(readFileSync(datasetPath, 'utf8')).toBe(before);
-      expect(readFileSync(publicPath, 'utf8')).toBe(before);
-      const publicDataset = JSON.parse(before);
+      expect(readFileSync(partPath, 'utf8')).toBe(partBefore);
+      expect(readFileSync(publicPath, 'utf8')).toBe(publicBefore);
+      const publicDataset = JSON.parse(publicBefore);
+      expect(publicDataset.events).toHaveLength(2);
       expect(publicDataset.events.find((event: any) => event.id === pendingEvent.id)?.description).toBeUndefined();
     } finally {
       rmSync(root, { recursive: true, force: true });

@@ -396,7 +396,8 @@ describe('fill extension: patterns', () => {
   });
 
   it('uses the runner’s own patterns', () => {
-    const { F } = page('');
+    const { F, window } = page('');
+    const controls = (window as any).AssistedApplyControls;
     for (const [name, pattern] of Object.entries({ NEXT_RE, SUBMIT_RE, CONFIRM_RE, REFUSED_RE, APPLY_RE, APPLY_LATER_RE, NOT_ADVANCE_RE, COOKIE_REJECT_RE, COOKIE_CUSTOMIZE_RE, COOKIE_MANAGE_CONSENT_RE })) {
       expect(`${name}: ${F[name].source}/${F[name].flags}`).toBe(`${name}: ${pattern.source}/${pattern.flags}`);
     }
@@ -408,8 +409,11 @@ describe('fill extension: patterns', () => {
     expect(F.SUBMIT_RE.test('Candidati per questa offerta')).toBe(true);
     expect(F.SUBMIT_RE.test('Auf diese Stelle bewerben')).toBe(true);
     expect(F.SUBMIT_RE.test('Für diese Stelle bewerben')).toBe(true);
+    expect(F.SUBMIT_RE.test('Bewirb dich jetzt für diese Stelle')).toBe(true);
     expect(F.SUBMIT_RE.test('Apply for this position')).toBe(true);
     expect(F.SUBMIT_RE.test('Candidati con Indeed')).toBe(false);
+    expect(controls.isNonCvDocumentLabel('workReferences')).toBe(true);
+    expect(controls.isNonCvDocumentLabel('diplomasAndCertificates')).toBe(true);
     expect(F.CONFIRM_RE.test('Hai inviato con successo la tua candidatura per questa posizione.')).toBe(true);
     expect(F.CONFIRM_RE.test('You have successfully submitted your application.')).toBe(true);
     expect(F.CONFIRM_RE.test('Du hast deine Bewerbung erfolgreich gesendet.')).toBe(true);

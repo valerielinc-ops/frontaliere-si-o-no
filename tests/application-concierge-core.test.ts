@@ -393,6 +393,17 @@ describe('application concierge candidate API', () => {
     expect([...mocks.files].some((path) => path.startsWith('assisted-application-uploads/child-1/'))).toBe(true);
   });
 
+  it('refuses a phone number too long to be one instead of erasing the saved one', async () => {
+    const save = (applicantPhone: string) => handleApplicationConcierge({
+      method: 'POST',
+      body: { serviceId: 'service-1', action: 'saveProfile', applicantName: 'Candidate Example', applicantEmail: 'candidate@example.test', applicantPhone },
+      get: () => 'Bearer candidate-token',
+    });
+    expect((await save('+41 79 000 00 00')).status).toBe(200);
+    expect(await save(`+41 79 000 00 00 ${'oppure la sera '.repeat(6)}`)).toMatchObject({ status: 400, body: { ok: false, error: 'invalid_candidate_details' } });
+    expect(mocks.documents.get('application_concierge_services/service-1')).toMatchObject({ applicantPhone: '+41 79 000 00 00' });
+  });
+
   it('stores the two legal facts with the upload answers and copies them to every child application (owner decision 2026-11-10)', async () => {
     const facts = { workPermit: 'permit_g', passport: 'eu_efta', nationality: 'Italiana', criminalRecord: 'no', debtRecord: 'yes' };
     const saved = await handleApplicationConcierge({

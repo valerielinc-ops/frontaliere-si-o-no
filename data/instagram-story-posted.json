@@ -140,6 +140,36 @@
       "queueId": "article-2026-12-29",
       "via": "playwright-robot",
       "robotEvidence": "active_stories +1"
+    },
+    {
+      "id": "job-2026-12-30",
+      "kind": "story",
+      "sourceKind": "job",
+      "day": "2026-12-30",
+      "ts": "2026-12-31T10:42:13.182Z",
+      "queueId": "job-2026-12-30",
+      "via": "playwright-robot",
+      "robotEvidence": "active_stories +1"
+    },
+    {
+      "id": "article-2026-12-30",
+      "kind": "story",
+      "sourceKind": "article",
+      "day": "2026-12-30",
+      "ts": "2026-12-31T17:46:59.403Z",
+      "queueId": "article-2026-12-30",
+      "via": "playwright-robot",
+      "robotEvidence": "active_stories +1"
+    },
+    {
+      "id": "job-2026-12-31",
+      "kind": "story",
+      "sourceKind": "job",
+      "day": "2026-12-31",
+      "ts": "2027-01-01T10:40:13.853Z",
+      "queueId": "job-2026-12-31",
+      "via": "playwright-robot",
+      "robotEvidence": "active_stories +1"
     }
   ]
 }

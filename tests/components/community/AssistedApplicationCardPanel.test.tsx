@@ -27,6 +27,7 @@ vi.mock('@/services/firebase', () => firebaseMocks);
 
 import AssistedApplicationCardPanel from '@/components/community/AssistedApplicationCardPanel';
 import { AssistedApplicationActionSlotContext } from '@/components/community/assistedApplicationActionSlot';
+import { loadSumUpPaymentWidgetResources } from '@/services/sumUpPaymentWidgetResources';
 
 type MountOptions = {
   id: string;
@@ -249,6 +250,122 @@ describe('AssistedApplicationCardPanel', () => {
     expect(newButton).toBeDisabled();
     expect(props.onResponse).toHaveBeenCalledTimes(1);
     expect(submit).toHaveBeenCalledTimes(1);
+  });
+
+  // SumUp draws the wallet buttons inside its form: a wallet payment is seen only through the widget's answers.
+  describe('wallet payments', () => {
+    const noAttempt = expect.objectContaining({ noPaymentAttempt: true });
+
+    it('offers Google Pay next to our own pay button, and never on the card registration', async () => {
+      // The form does not wait for the merchant key: here it has arrived already, as when the offer opens.
+      await vi.waitFor(async () => expect((await loadSumUpPaymentWidgetResources()).googlePay).toBeDefined());
+      const { rerender, props } = renderPanel();
+      await formOnScreen();
+      expect(mount.mock.calls[0][0]).toMatchObject({
+        showSubmitButton: false,
+        googlePay: { merchantId: 'merchant-test', merchantName: 'Frontaliere Ticino' },
+      });
+
+      rerender(<AssistedApplicationCardPanel {...props} option="on_submission" checkoutId="checkout-setup" />);
+      await settle();
+      expect(mount.mock.calls[1][0]).toMatchObject({ checkoutId: 'checkout-setup', implicitCardConsent: true });
+      expect(mount.mock.calls[1][0]).not.toHaveProperty('googlePay');
+    });
+
+    it('tells the caller that nothing was sent when the wallet sheet is closed, and the button works at once', async () => {
+      const onSubmitStart = vi.fn(async () => true);
+      const { props } = renderPanel({ onSubmitStart });
+      await formOnScreen();
+      const button = screen.getByTestId('assisted-application-card-submit');
+
+      act(() => mount.mock.calls[0][0].onResponse('invalid', { error_code: 'PAYMENT_CANCELLED' }));
+      act(() => mount.mock.calls[0][0].onResponse('invalid', { error_code: 'PAYMENT_CANCELLED' }));
+
+      expect(props.onResponse).toHaveBeenCalledTimes(2);
+      expect(props.onResponse).toHaveBeenLastCalledWith('invalid', expect.anything(), noAttempt);
+      expect(screen.getByTestId('assisted-application-card-error')).toHaveTextContent('jobBoard.assisted.card.errorCancelled');
+      expect(button).toBeEnabled();
+      await act(async () => {
+        fireEvent.click(button);
+        await Promise.resolve();
+      });
+      expect(onSubmitStart).toHaveBeenCalledTimes(1);
+      expect(submit).toHaveBeenCalledTimes(1);
+    });
+
+    // The default `renderPanel` caller keeps no lock of its own, like the paste-link page.
+    it.each(['sent', 'auth-screen', 'success', 'fail', 'error'])('locks our button on a wallet %s and keeps it locked on a late invalid', async (type) => {
+      const { props } = renderPanel({ onCheckPayment: vi.fn() });
+      await formOnScreen();
+      const button = screen.getByTestId('assisted-application-card-submit');
+
+      act(() => mount.mock.calls[0][0].onResponse(type, {}));
+      expect(button).toBeDisabled();
+      act(() => mount.mock.calls[0][0].onResponse('invalid', { error_code: 'PAYMENT_CANCELLED' }));
+
+      expect(props.onResponse).toHaveBeenLastCalledWith('invalid', expect.anything(), expect.not.objectContaining({ noPaymentAttempt: true }));
+      expect(button).toBeDisabled();
+      expect(screen.getByTestId('assisted-application-card-check-payment')).toBeInTheDocument();
+      // A click queued before the button was disabled.
+      (button as HTMLButtonElement).disabled = false;
+      fireEvent.click(button);
+      expect(props.onSubmitStart).not.toHaveBeenCalled();
+      expect(submit).not.toHaveBeenCalled();
+    });
+
+    it('asks for a status check when a sent wallet payment has no answer within a minute', async () => {
+      const { props } = renderPanel({ onCheckPayment: vi.fn() });
+      await formOnScreen();
+      vi.useFakeTimers();
+      act(() => mount.mock.calls[0][0].onResponse('sent', {}));
+      act(() => vi.advanceTimersByTime(59_999));
+      expect(props.onResponse).not.toHaveBeenCalledWith('timeout', expect.anything(), expect.anything());
+      act(() => vi.advanceTimersByTime(1));
+
+      expect(props.onResponse).toHaveBeenCalledWith('timeout', { reason: 'no_response' }, {
+        checkoutId: 'checkout-now', option: 'now', widgetResetKey: 0,
+      });
+      expect(screen.getByTestId('assisted-application-card-submit')).toBeDisabled();
+      expect(screen.getByTestId('assisted-application-card-check-payment')).toBeInTheDocument();
+      act(() => mount.mock.calls[0][0].onResponse('sent', {}));
+      act(() => vi.advanceTimersByTime(120_000));
+      expect(vi.mocked(props.onResponse).mock.calls.filter(([name]) => name === 'timeout')).toHaveLength(1);
+    });
+
+    it('after a refused card, a closed wallet keeps the retry open and a sent wallet payment ends it', async () => {
+      const onSubmitStart = vi.fn(async () => true);
+      const { props, rerender } = renderPanel({ onSubmitStart });
+      await formOnScreen();
+      const button = screen.getByTestId('assisted-application-card-submit');
+      await act(async () => {
+        fireEvent.click(button);
+        await Promise.resolve();
+      });
+      act(() => mount.mock.calls[0][0].onResponse('invalid', {}));
+      // The caller keeps the order locked after a recorded marker; only this panel may retry.
+      rerender(<AssistedApplicationCardPanel {...props} paymentCheckStatus="pending" busy />);
+      act(() => mount.mock.calls[0][0].onResponse('invalid', { error_code: 'PAYMENT_CANCELLED' }));
+      expect(button).toBeEnabled();
+      expect(props.onResponse).not.toHaveBeenCalledWith('invalid', expect.anything(), noAttempt);
+
+      act(() => mount.mock.calls[0][0].onResponse('sent', {}));
+      expect(button).toBeDisabled();
+      fireEvent.click(button);
+      act(() => mount.mock.calls[0][0].onResponse('invalid', { error_code: 'PAYMENT_CANCELLED' }));
+      expect(button).toBeDisabled();
+      expect(submit).toHaveBeenCalledTimes(1);
+      expect(onSubmitStart).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not unlock a panel mounted on an order that is already locked', async () => {
+      const { props } = renderPanel({ paymentCheckStatus: 'pending', busy: true, onCheckPayment: vi.fn() });
+      await formOnScreen();
+      act(() => mount.mock.calls[0][0].onResponse('invalid', { error_code: 'PAYMENT_CANCELLED' }));
+
+      expect(props.onResponse).toHaveBeenCalledWith('invalid', expect.anything(), expect.not.objectContaining({ noPaymentAttempt: true }));
+      expect(screen.getByTestId('assisted-application-card-submit')).toBeDisabled();
+      expect(screen.getByTestId('assisted-application-card-check-payment')).toBeInTheDocument();
+    });
   });
 
   it('registers a card at 0 €: no Google Pay, no «save for future payments» switch, the authorization text', async () => {

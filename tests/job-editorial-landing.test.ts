@@ -90,7 +90,7 @@ describe('jobEditorialLanding', () => {
     expect(model.sections.cities[0]).toMatchObject({
       name: 'Lugano',
       count: 2,
-      href: 'https://frontaliereticino.ch/cerca-lavoro-ticino/ricerca-lugano/',
+      href: 'https://frontaliereticino.ch/cerca-lavoro-ticino/lugano/',
     });
     expect(model.internalLinks).toEqual(
       expect.arrayContaining([
@@ -125,7 +125,7 @@ describe('jobEditorialLanding', () => {
     expect(model.sections.last3Days.label).toBe('Jobs der letzten 3 Tage');
     expect(model.sections.partTime.label).toBe('Teilzeitjobs im Tessin');
     expect(model.sections.cityHubLabel).toBe('Nach Stadt suchen');
-    expect(model.sections.cities[0].href).toBe('https://frontaliereticino.ch/de/jobs-im-tessin/suche-chiasso/');
+    expect(model.sections.cities[0].href).toBe('https://frontaliereticino.ch/de/jobs-im-tessin/chiasso/');
   });
 
   it('shares lightweight location slugs with the emitted page models in every locale', () => {
@@ -1061,5 +1061,52 @@ describe('jobEditorialLanding', () => {
     const carePartition = partitionCareClusters(nursing);
     expect(countJobCareVariantMatches(nursing, 'clinics', 'BASILEA')).toBe(basileaClinics.totalJobs);
     expect(countJobCareVariantMatches(nursing, 'clinics', 'BASILEA', carePartition)).toBe(basileaClinics.totalJobs);
+  });
+
+  it('links the care variants of the canton of the page, and only those with a page', () => {
+    const now = '2026-05-15T10:00:00.000+02:00';
+    const jobs = [
+      job({ slug: 'ag-1', title: 'Infermiere clinica Aarau', location: 'Aarau', canton: 'AG', category: 'health', description: 'Clinica', postedDate: '2026-05-15' }),
+      job({ slug: 'ag-2', title: 'OSS casa anziani Baden', location: 'Baden', canton: 'AG', category: 'health', description: 'Casa anziani', postedDate: '2026-05-14' }),
+      job({ slug: 'ti-1', title: 'Infermiere clinica Lugano', location: 'Lugano', canton: 'TI', category: 'health', description: 'Clinica', postedDate: '2026-05-14' }),
+      job({ slug: 'ti-2', title: 'Educatore sociale Lugano', location: 'Lugano', canton: 'TI', category: 'health', description: 'Educatore', postedDate: '2026-05-14' }),
+    ];
+    const sections = {
+      AG: { it: 'cerca-lavoro-argovia', en: 'find-jobs-aargau', de: 'jobs-im-aargau', fr: 'trouver-emploi-argovie' },
+      TI: { it: 'cerca-lavoro-ticino', en: 'find-jobs-ticino', de: 'jobs-im-tessin', fr: 'trouver-emploi-tessin' },
+    } as const;
+    const partition = partitionCareClusters(jobs);
+    const keys = ['clinics', 'careHomes', 'oss', 'educators'] as const;
+    for (const canton of ['AG', 'TI'] as const) {
+      for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+        const localePrefix = locale === 'it' ? '' : `/${locale}`;
+        const base = `https://frontaliereticino.ch${localePrefix}/${sections[canton][locale]}`;
+        const common = {
+          jobs, locale, now, canton, localePrefix,
+          localizedSlug: (j: Record<string, unknown>) => String(j.slug),
+          baseUrl: 'https://frontaliereticino.ch',
+          sectionSlug: sections[canton][locale],
+        };
+        // The build emits a variant page exactly when the canton has a match for it.
+        const emitted = keys.filter((key) => countJobCareVariantMatches(jobs, key, canton, partition) > 0);
+        const variantPage = (clusterKey: (typeof keys)[number]) => {
+          const page = buildJobCareVariantLandingModel({ ...common, clusterKey, partition });
+          return { key: clusterKey, href: `${base}/${page.slug}/`, label: page.heading, count: page.totalJobs };
+        };
+        const byKey = (a: { key: string }, b: { key: string }) => a.key.localeCompare(b.key);
+        const expected = emitted.map(variantPage).sort(byKey);
+        for (const shared of [undefined, partition]) {
+          const hub = buildJobNursesHubLandingModel({ ...common, partition: shared });
+          expect([...hub.variants].sort(byKey)).toEqual(expected);
+          const clinics = buildJobCareVariantLandingModel({ ...common, clusterKey: 'clinics', partition: shared });
+          expect([...clinics.siblingLinks].sort(byKey)).toEqual(expected.filter((link) => link.key !== 'clinics'));
+          if (canton === 'AG') {
+            expect(emitted).not.toContain('educators');
+            const shown = [...hub.variants, ...clinics.siblingLinks].map((link) => `${link.label} ${new URL(link.href).pathname}`);
+            expect(shown.filter((text) => /ticino|tessin/i.test(text))).toEqual([]);
+          }
+        }
+      }
+    }
   });
 });

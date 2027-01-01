@@ -648,6 +648,23 @@ describe('createGitMergeRefReader — merge ref con HEAD verificata', () => {
     expect(fetchCall.env.GIT_CONFIG_VALUE_0).toContain(Buffer.from('x-access-token:tok').toString('base64'));
   });
 
+  it('accetta il numero come testo, la forma in cui il gate nativo lo riceve da process.argv', () => {
+    const { git, calls } = fakeGit(`${merge} ${base} ${head}`);
+    const read = createGitMergeRefReader({ token: 't', git: git as never });
+    expect(read({ ...request, number: '18860' })).toEqual(['a.ts', 'b/c.ts']);
+    expect(calls.find((call) => call.args[0] === 'fetch')!.args.join(' ')).toContain('+refs/pull/18860/merge:');
+    for (const number of ['', '0', '-1', '12a', '1.5', ' 7', null, undefined]) {
+      expect(createGitMergeRefReader({ token: 't', git: git as never, log: () => {} })({ ...request, number } as never)).toBeNull();
+    }
+  });
+
+  it('un elenco non leggibile dice perche, senza il token', () => {
+    const lines: string[] = [];
+    const git = () => { throw Object.assign(new Error('Command failed'), { stderr: 'fatal: rifiutato\ncon segreto-finto' }); };
+    expect(createGitMergeRefReader({ token: 'segreto-finto', git: git as never, log: (line) => lines.push(line) })(request)).toBeNull();
+    expect(lines).toEqual(['merge ref della PR 18860 non utilizzabile: fatal: rifiutato con ***']);
+  });
+
   it('secondo genitore diverso dalla HEAD (merge ref stantio): null', () => {
     const { git } = fakeGit(`${merge} ${base} ${'d'.repeat(40)}`);
     expect(createGitMergeRefReader({ token: 't', git: git as never })(request)).toBeNull();

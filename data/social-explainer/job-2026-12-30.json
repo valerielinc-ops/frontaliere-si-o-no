@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "kind": "job",
+  "slotDay": "2026-12-30",
+  "builtAt": "2026-12-31T08:33:19.083Z",
+  "script": {
+    "version": 1,
+    "id": "job-2026-12-30",
+    "kind": "job",
+    "day": "2026-12-30",
+    "sourceUrl": "https://frontaliereticino.ch/cerca-lavoro-ticino/venditore-venditrice-m-w-d-40-lidl-svizzera-lugano-b7oanw/",
+    "sourceLabel": "frontaliereticino.ch · offerte di lavoro",
+    "scenes": [
+      {
+        "type": "hook",
+        "say": "Quali offerte di lavoro sono più viste ieri? Ecco la classifica delle offerte.",
+        "show": {
+          "kicker": "LAVORO IN SVIZZERA",
+          "title": "Quali offerte di lavoro sono più viste ieri?"
+        }
+      },
+      {
+        "type": "ranking",
+        "say": "Il conto alla rovescia, dal quinto posto. Quinto: barista, a Balerna. Quarto: Venditore o Venditrice con responsabilità, a Minusio. Terzo: personale, a Lugano. Secondo: impiegato d'amministrazione, a Pazzallo. Primo: Venditore o Venditrice, a Lugano.",
+        "show": {
+          "title": "Le più viste di ieri",
+          "items": [
+            {
+              "rank": 1,
+              "title": "Venditore o Venditrice",
+              "subtitle": "Lidl Svizzera · Lugano"
+            },
+            {
+              "rank": 2,
+              "title": "Impiegato d'amministrazione",
+              "subtitle": "Senevita Casa Ticino · Pazzallo"
+            },
+            {
+              "rank": 3,
+              "title": "Personale",
+              "subtitle": "Città di Lugano - Divisione"
+            },
+            {
+              "rank": 4,
+              "title": "Venditore o Venditrice",
+              "subtitle": "Lidl Svizzera · Minusio"
+            },
+            {
+              "rank": 5,
+              "title": "Barista",
+              "subtitle": "Bistrot Bar Breggia · Balerna"
+            }
+          ]
+        }
+      },
+      {
+        "type": "document",
+        "say": "In cima c'è questo annuncio. Al primo posto, Lidl Svizzera, a Lugano: cerca un Venditore o Venditrice. È il più visto ieri. Guarda bene i requisiti prima di candidarti.",
+        "show": {
+          "title": "Venditore o Venditrice",
+          "lines": [
+            "Lidl Svizzera",
+            "a Lugano"
+          ],
+          "stamp": "1° posto"
+        }
+      },
+      {
+        "type": "number",
+        "say": "Il primo posto ha avuto 69 visite ieri.",
+        "show": {
+          "label": "Visite ieri al primo posto",
+          "value": 69,
+          "unit": "visite"
+        }
+      },
+      {
+        "type": "follow",
+        "say": "Salvalo e segui il profilo per le nuove offerte di lavoro.",
+        "show": {
+          "text": "Ogni giorno le offerte più viste"
+        }
+      },
+      {
+        "type": "recap",
+        "say": "In breve, ecco il podio da ricordare.",
+        "show": {
+          "title": "Il podio",
+          "rows": [
+            {
+              "badge": "1",
+              "text": "Venditore o Venditrice"
+            },
+            {
+              "badge": "2",
+              "text": "Impiegato d'amministrazione"
+            },
+            {
+              "badge": "3",
+              "text": "Personale"
+            }
+          ]
+        }
+      },
+      {
+        "type": "outro",
+        "say": "Mandalo a chi cerca lavoro. Trovi le offerte sul sito. Il link è in bio.",
+        "show": {
+          "question": "Mandalo a chi cerca lavoro",
+          "cta": "Tutte le offerte: link in bio"
+        }
+      }
+    ],
+    "searchKeyword": "Quali offerte di lavoro sono più viste ieri?",
+    "searchKeywordSource": "domanda",
+    "hookFamily": "classifica",
+    "hashtags": [
+      "#frontalieri",
+      "#ticino",
+      "#offertedilavoro"
+    ],
+    "summary": "Le 5 offerte di lavoro più viste ieri."
+  },
+  "ledgerItems": [
+    {
+      "id": "venditore-venditrice-m-w-d-40-lidl-svizzera-lugano-b7oanw",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/venditore-venditrice-m-w-d-40-lidl-svizzera-lugano-b7oanw/",
+      "views": 69
+    },
+    {
+      "id": "impiegato-d-amministrazione-senevita-casa-ticino-pazzallo-86a222c8",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/impiegato-d-amministrazione-senevita-casa-ticino-pazzallo-86a222c8/",
+      "views": 48
+    },
+    {
+      "id": "annuncio-di-lavoro-per-l-assunzione-di-personale-presso-l-amministrazione-comunale-della",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/annuncio-di-lavoro-per-l-assunzione-di-personale-presso-l-amministrazione-comunale-della/",
+      "views": 46
+    },
+    {
+      "id": "venditore-venditrice-con-responsabilita-del-turno-m-w-d-60-80-lidl-svizzera-minusio-wp80ua",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/venditore-venditrice-con-responsabilita-del-turno-m-w-d-60-80-lidl-svizzera-minusio-wp80ua/",
+      "views": 41
+    },
+    {
+      "id": "barista-bistrot-bar-breggia-balerna-098e613a",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/barista-bistrot-bar-breggia-balerna-098e613a/",
+      "views": 39
+    }
+  ],
+  "lines": [
+    "1. Venditore o Venditrice — Lidl Svizzera",
+    "2. Impiegato d'amministrazione — Senevita Casa Ticino",
+    "3. Personale — Città di Lugano - Divisione",
+    "4. Venditore o Venditrice — Lidl Svizzera",
+    "5. Barista — Bistrot Bar Breggia"
+  ],
+  "video": {
+    "bytes": 11698463,
+    "sha256": "f5bc98e37ea86d5a62e2591b42cbc0ea33780f8fbcd97de38e96f29bf36ac8e3",
+    "durationMs": 48466,
+    "width": 1080,
+    "height": 1920
+  },
+  "trace": {
+    "kitVersion": "2.0.0+e173d959",
+    "voiceId": "cedar",
+    "voiceDirection": "openai-realtime-direction-1/naturale",
+    "hookMotif": "jobs",
+    "hookType": "titolo",
+    "qaOutcome": "ok · 17/17 superati",
+    "aiDisclosureInVideo": false,
+    "searchKeyword": "Quali offerte di lavoro sono più viste ieri?",
+    "searchKeywordSource": "domanda",
+    "hookFamily": "classifica",
+    "theme": "attuale",
+    "voiceProvider": "openai-realtime"
+  },
+  "story": true,
+  "aiDisclosureInVideo": false,
+  "urls": {
+    "instagram": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/instagram/job-2026-12-30.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/instagram/job-2026-12-30-0.jpg"
+    },
+    "tiktok": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/tiktok/job-2026-12-30.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/tiktok/job-2026-12-30-0.jpg"
+    }
+  }
+}

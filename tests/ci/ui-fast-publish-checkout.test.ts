@@ -82,7 +82,7 @@ describe('checkouts of ui-fast-publish.yml', () => {
   it('the release job can load its scripts', () => {
     // Part of the checkout, to copy less: a script that needed more would fail here.
     const files = checkedOut(rulesOf('release'))
-      .filter((file) => !file.includes('/') || /^(?:build-plugins|infra|packages\/articles\/engine|scripts|services)\//.test(file));
+      .filter((file) => !file.includes('/') || /^(?:build-plugins|data|infra|packages\/articles\/engine|scripts|services)\//.test(file));
     expect(loadScripts('release', files, { dependencies: true })).toContain('scripts/publish-versioned-cdn-assets.mjs');
   }, 120_000);
 

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "tg-110083",
+      "sourceKey": "TG",
+      "sourceRecordId": "110083",
+      "canton": "Turgovia",
+      "platePrefix": "TG",
+      "plateNumber": "51200",
+      "normalizedPlate": "TG51200",
+      "listingType": "auction",
+      "vehicleType": "motorcycle",
+      "auctionStatus": "closed",
+      "currentBidChf": 500,
+      "bidCount": 1,
+      "endsAt": "2026-12-30T18:00:00.000Z",
+      "closedAt": "2026-12-30T18:00:00.000Z",
+      "officialAuctionUrl": "https://auktion.tg.ch/de/",
+      "officialDetailUrl": "https://auktion.tg.ch/de/auction/110083",
+      "sourceFetchedAt": "2026-12-29T15:04:53.024Z",
+      "lastVerifiedAt": "2026-12-29T15:04:53.024Z",
+      "firstSeenAt": "2026-12-16T06:00:23.025Z",
+      "lastSeenAt": "2026-12-29T15:04:53.024Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "12372748a533"
+    }
+  ]
+}

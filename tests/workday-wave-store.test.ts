@@ -259,10 +259,10 @@ describe('store fresco letto dal piano', () => {
 });
 
 describe('tutti i Workday giornalieri', () => {
-  it('i 38 membri Workday del registro sono dovuti ogni giorno alle 21:00Z (gruppo chiuso alle 22:00Z, 4 h o 8 h dopo l\'avvio, anche in backoff 429 con lo store)', async () => {
+  it('i 40 membri Workday del registro sono dovuti ogni giorno alle 21:00Z (gruppo chiuso alle 22:00Z, 4 h o 8 h dopo l\'avvio, anche in backoff 429 con lo store)', async () => {
     const { loadResidentialMembers } = await import('../scripts/residential/members.mjs');
     const workday = (loadResidentialMembers() as Array<{ member: string; family?: string }>).filter((entry) => entry.family === 'workday').map((entry) => entry.member);
-    expect(workday).toHaveLength(38);
+    expect(workday).toHaveLength(40);
     const { GROUP_IDS } = await import('../scripts/ci/crawler-group-launcher.mjs');
     const wave = new Date('2026-12-18T21:00:00Z');
     const tiers = JSON.parse(fs.readFileSync(new URL('../scripts/ci/crawler-wave-tiers.json', import.meta.url), 'utf8'));
@@ -393,7 +393,7 @@ describe('store fresco per i membri della famiglia http', () => {
   it('i membri http del registro stanno nei gruppi 10, 11, 12, 15, 18, 20 e 21 (slug del lanciatore, non nome della slice)', async () => {
     const { loadResidentialMembers } = await import('../scripts/residential/members.mjs');
     const http = (loadResidentialMembers() as Array<{ member: string; family: string }>).filter((member) => member.family === 'http').map((member) => member.member);
-    expect(http.sort()).toEqual(['axa-svizzera', 'blatters-hotel', 'ffs-officine-ferrovie-federali', 'grace-la-margna', 'ksml', 'stadtspital-zuerich', 'stellenpartner', 'stellentreff', 'vereinaklosters', 'ville-de-geneve']);
+    expect(http.sort()).toEqual(['axa-svizzera', 'blatters-hotel', 'ffs-officine-ferrovie-federali', 'gasthofschuetzen-ch', 'grace-la-margna', 'ksml', 'stadtspital-zuerich', 'stellenpartner', 'stellentreff', 'vereinaklosters', 'ville-de-geneve']);
     const slugs = (group: string) => loadGroupPlan(group).members.map((member: { slug: string }) => member.slug);
     expect(slugs('10')).toContain('stellentreff');
     expect(slugs('11')).toContain('stellenpartner');
