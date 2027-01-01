@@ -140,21 +140,31 @@ function restPullFacts(number, ghFn, repo) {
  * Il token passa per `GIT_CONFIG_*` dell'ambiente del figlio, mai negli
  * argomenti. Fail-closed: il merge ref deve avere ESATTAMENTE due genitori e il
  * secondo deve essere la HEAD valutata; un merge ref stantio (la PR ha avuto un
- * push, o la base si e' mossa) o un errore qualunque rendono `null`.
+ * push, o la base si e' mossa) o un errore qualunque rendono `null`, e il
+ * motivo va su stderr: un `null` muto ha nascosto per sei settimane che il gate
+ * nativo passa il numero come testo (`process.argv`) e che questa fonte non
+ * partiva mai (#24368).
  *
- * @param {{ token?: string, git?: (args: string[], options: {cwd: string, env: object}) => string }} [options]
- * @returns {(request: {number: number, repo: string, headSha: string}) => string[]|null}
+ * @param {{ token?: string, git?: (args: string[], options: {cwd: string, env: object}) => string, log?: (line: string) => void }} [options]
+ * @returns {(request: {number: number|string, repo: string, headSha: string}) => string[]|null}
  */
 export function createGitMergeRefReader({
   token = process.env.GH_TOKEN || process.env.GITHUB_TOKEN || '',
   git = (args, options) => execFileSync('git', args, {
     ...options, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'],
   }),
+  log = (line) => console.error(line),
 } = {}) {
-  return ({ number, repo, headSha }) => {
-    if (!Number.isSafeInteger(number) || number <= 0
+  return ({ number: rawNumber, repo, headSha }) => {
+    const number = /^[1-9]\d*$/u.test(String(rawNumber ?? '')) ? Number(rawNumber) : NaN;
+    const unreadable = (reason) => {
+      const text = String(reason || 'errore sconosciuto').replace(/\s+/gu, ' ').trim();
+      log(`merge ref della PR ${String(rawNumber ?? '?').slice(0, 12)} non utilizzabile: ${(token ? text.replaceAll(token, '***') : text).slice(0, 240)}`);
+      return null;
+    };
+    if (!Number.isSafeInteger(number)
       || !/^[\w.-]+\/[\w.-]+$/u.test(String(repo || ''))
-      || !/^[0-9a-f]{40}$/iu.test(String(headSha || ''))) return null;
+      || !/^[0-9a-f]{40}$/iu.test(String(headSha || ''))) return unreadable('richiesta malformata');
     const dir = mkdtempSync(join(tmpdir(), 'pr-files-'));
     try {
       const env = {
@@ -174,13 +184,13 @@ export function createGitMergeRefReader({
       const ref = `refs/remotes/pr-files/${number}`;
       run(['fetch', '--no-tags', '--depth=2', '--filter=blob:none', 'origin', `+refs/pull/${number}/merge:${ref}`]);
       const words = String(run(['rev-list', '--parents', '-n', '1', ref])).trim().split(/\s+/u);
-      if (words.length !== 3) return null; // merge + 2 genitori
+      if (words.length !== 3) return unreadable('non e\' un merge con due genitori');
       const [merge, base, head] = words;
-      if (head.toLowerCase() !== String(headSha).toLowerCase()) return null; // merge ref stantio
+      if (head.toLowerCase() !== String(headSha).toLowerCase()) return unreadable('merge ref stantio, HEAD diversa');
       const out = String(run(['diff', '--name-only', '--no-renames', '-z', base, merge]));
       return out.split('\0').filter(Boolean);
-    } catch {
-      return null;
+    } catch (error) {
+      return unreadable(error?.stderr || error?.message);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
