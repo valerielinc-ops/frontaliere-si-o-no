@@ -13,26 +13,18 @@
     "https://www.supsi.ch/lavora-con-noi"
   ],
   "notes": "Dedicated SUPSI crawler seeds from lavora-con-noi (including pagination via POST) and canonicalizes job URLs under supsi.ch.",
-  "updatedAt": "2026-12-31T22:48:32.186Z",
+  "updatedAt": "2027-01-01T10:50:00.409Z",
   "seedDetailUrls": [
-    "https://www.supsi.ch/bando26_4001",
     "https://www.supsi.ch/bando26_4017",
     "https://www.supsi.ch/bando26_4018",
     "https://www.supsi.ch/bando26_2020",
     "https://www.supsi.ch/bando26_3005",
     "https://www.supsi.ch/bando26_1019",
     "https://www.supsi.ch/bando26_5050",
-    "https://www.supsi.ch/stagista-52-settimane-supsi-26_9001-"
+    "https://www.supsi.ch/stagista-52-settimane-supsi-26_9001-",
+    "https://www.supsi.ch/bando26_2017"
   ],
   "seedMetaByUrl": {
-    "https://www.supsi.ch/bando26_4001": {
-      "location": "Ticino",
-      "canton": "TI",
-      "country": "CH",
-      "company": "SUPSI / DTI",
-      "companyDomain": "supsi.ch",
-      "expiresAt": "2026-12-31"
-    },
     "https://www.supsi.ch/bando26_4017": {
       "location": "Servizio Prima infanzia",
       "canton": "TI",
@@ -95,6 +87,15 @@
       "companyDomain": "supsi.ch",
       "contract": "Part-time",
       "expiresAt": "2027-01-10"
+    },
+    "https://www.supsi.ch/bando26_2017": {
+      "location": "Manno",
+      "canton": "TI",
+      "country": "CH",
+      "company": "SUPSI / DTI",
+      "companyDomain": "supsi.ch",
+      "contract": "Part-time",
+      "expiresAt": "2027-01-17"
     }
   }
 }
