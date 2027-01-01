@@ -21,6 +21,8 @@ import { reportCaughtError } from '@/services/errorReporter';
 import { CREATE_CONSULTING_CHECKOUT_URL } from '@/services/functionsBase';
 import { getFirestore, doc, getDoc, updateDoc, serverTimestamp } from 'firebase/firestore';
 import { getApp } from '@/services/firebase';
+import { textDraftScope } from '@/services/textDrafts';
+import { useTextDraft } from '@/hooks/useTextDraft';
 
 interface ConsultingTier {
   id: 'base' | 'premium';
@@ -103,6 +105,14 @@ const ConsultingPage: React.FC = () => {
   });
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'submitting' | 'error'>('idle');
   const [submitError, setSubmitError] = useState('');
+  // A paid customer's description: kept in this browser until it is saved, for this session only. Not the phone.
+  const intakeDraft = useTextDraft(sessionId ? textDraftScope('consulting', sessionId) : null, {
+    topic: intake.topic, description: intake.description,
+    preferredDateStart: intake.preferredDateStart, preferredDateEnd: intake.preferredDateEnd,
+  }, (stored) => setIntake((prev) => {
+    const keep = (key: 'topic' | 'description' | 'preferredDateStart' | 'preferredDateEnd') => prev[key] || (typeof stored[key] === 'string' ? stored[key] as string : '');
+    return { ...prev, topic: keep('topic'), description: keep('description'), preferredDateStart: keep('preferredDateStart'), preferredDateEnd: keep('preferredDateEnd') };
+  }));
 
   useEffect(() => {
     Analytics.trackPageView('/consulenza/', 'Consulting Page');
@@ -205,6 +215,7 @@ const ConsultingPage: React.FC = () => {
         detailsSubmittedAt: serverTimestamp(),
       });
       setOrder((prev) => (prev ? { ...prev, detailsSubmitted: true } : prev));
+      intakeDraft.clear();
       Analytics.trackUIInteraction('consulting', 'intake', 'submit', 'success');
     } catch (error) {
       setSubmitStatus('error');

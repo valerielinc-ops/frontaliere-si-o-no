@@ -3,6 +3,7 @@ import { Send, Bug, Lightbulb, Github, CheckCircle, Clock, Sparkles, Loader2, Me
 import { Analytics } from '../../services/analytics';
 import { reportCaughtError } from '@/services/errorReporter';
 import { useTranslation } from '@/services/i18n';
+import { useTextDraft } from '@/hooks/useTextDraft';
 import { redactPersonalData } from '@/services/privacy/redactPii';
 import recaptchaService from '../../services/recaptchaService';
 
@@ -21,6 +22,7 @@ export const FeedbackSection: React.FC = () => {
  const { t } = useTranslation();
  const [items, setItems] = useState<FeedbackItem[]>([]);
  const [loading, setLoading] = useState(true);
+ const [ownDescription, setOwnDescription] = useState('');
  const [isOptimizing, setIsOptimizing] = useState(false);
  const [isSubmitting, setIsSubmitting] = useState(false);
  const [submitError, setSubmitError] = useState<string | null>(null);
@@ -114,6 +116,15 @@ export const FeedbackSection: React.FC = () => {
  fetchIssues();
  }, []);
 
+ // What is being reported stays in this browser until it is sent.
+ const draft = useTextDraft('feedback', { title: formData.title, description: formData.description }, (stored) => {
+ setFormData(prev => ({
+ ...prev,
+ title: prev.title || (typeof stored.title === 'string' ? stored.title : ''),
+ description: prev.description || (typeof stored.description === 'string' ? stored.description : ''),
+ }));
+ });
+
  const handleOptimize = async () => {
  if (!formData.description) return;
  setIsOptimizing(true);
@@ -146,6 +157,8 @@ export const FeedbackSection: React.FC = () => {
  // the fallback is to leave the field usable, not to put the personal data
  // back in it.
  const optimizedText = (data?.ok && data.text) ? data.text : safeDescription;
+ // The person's own words stay one tap away: the rewriting may drop what matters to them.
+ setOwnDescription(formData.description);
  setFormData(prev => ({ ...prev, description: optimizedText }));
  } catch (e) {
  reportCaughtError(e, 'feedback.aiOptimize');
@@ -203,6 +216,8 @@ export const FeedbackSection: React.FC = () => {
  setItems(prev => [newItem, ...prev]);
  Analytics.trackFeedback('submit', formData.type === 'BUG' ? 'bug' : 'feature');
  setFormData({ title: '', description: '', type: 'BUG' });
+ setOwnDescription('');
+ draft.clear();
  alert(t('feedback.submitSuccess'));
  } else {
  throw new Error(result.error || 'Errore invio');
@@ -271,6 +286,7 @@ export const FeedbackSection: React.FC = () => {
  value={formData.description}
  onChange={e => setFormData(prev => ({...prev, description: e.target.value}))}
  rows={5}
+ disabled={isOptimizing}
  className="w-full bg-surface-alt border border-edge px-4 py-3 rounded-2xl outline-none focus-visible:ring-4 focus-visible:ring-accent-subtle focus-visible:border-accent transition-[color,background-color,border-color,box-shadow] text-sm resize-none"
  placeholder={t('feedback.detailsPlaceholder')}
  />
@@ -284,6 +300,15 @@ export const FeedbackSection: React.FC = () => {
  AI Help
  </button>
  </div>
+ {ownDescription && ownDescription !== formData.description && (
+ <button
+ type="button"
+ onClick={() => { setFormData(prev => ({ ...prev, description: ownDescription })); setOwnDescription(''); }}
+ className="inline-flex min-h-[44px] items-center text-sm font-semibold text-link hover:underline"
+ >
+ {t('feedback.undoRewrite')}
+ </button>
+ )}
  
  {submitError && (
  <div className="p-3 bg-danger-subtle border border-danger-border rounded-xl text-sm text-danger flex items-center gap-2">
