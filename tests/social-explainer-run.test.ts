@@ -393,6 +393,25 @@ describe('taglio lungo domenicale', () => {
       expect(world.manifests.get('article-2026-12-16')).toMatchObject({ script: second, meaning: { modelCalls: 4 }, story: true });
     });
 
+    it('retries a duration miss when the only other blocker is card motion', async () => {
+      const world = standardWorld();
+      world.generate.mockResolvedValueOnce(JSON.stringify(world.draft)).mockResolvedValueOnce(JSON.stringify(world.condensed));
+      world.buildExplainer.mockRejectedValueOnce(Object.assign(new Error('controlli bloccanti falliti'), {
+        qa: { checks: [
+          { name: 'durata', ok: false, advisory: false, value: 63.1 },
+          { name: 'card: movimento e riempimento', ok: false, advisory: false, maxStaticSec: 3.27 },
+        ] },
+      }));
+
+      const result = await run(world, standard);
+
+      expect(result.results[0]).toMatchObject({ status: 'queued' });
+      expect(world.buildExplainer).toHaveBeenCalledTimes(2);
+      const [first, second] = world.buildExplainer.mock.calls.map(([script]) => script);
+      expect(scriptWordCount(second)).toBeLessThan(scriptWordCount(first));
+      expect(world.manifests.get('article-2026-12-16')).toMatchObject({ script: second, story: true });
+    });
+
     it('stops without a video when the second take is still too long, or the rewrite does not pass', async () => {
       const still = standardWorld();
       still.generate.mockResolvedValueOnce(JSON.stringify(still.draft)).mockResolvedValueOnce(JSON.stringify(still.condensed));
