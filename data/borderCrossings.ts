@@ -769,6 +769,13 @@ export const borderCrossings: BorderCrossing[] = [
  sourceUrl: 'https://www.comune.cannobio.vb.it/webcam.asp',
  refreshIntervalMs: 60000,
  },
+  {
+   label: 'Lago Maggiore – Lakeview Cannobio (verso Brissago)',
+   imageUrl: 'https://lakeview.eu/cannobio-webcam/',
+   sourceName: 'Lakeview Cannobio Camping Resort',
+   sourceUrl: 'https://lakeview.eu/cannobio-webcam/',
+   embedAllowed: false,
+  },
  ],
  },
  {

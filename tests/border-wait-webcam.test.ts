@@ -88,6 +88,24 @@ describe('webcam rendering — conditional display', () => {
       expect(html, `locale ${locale}`).toContain(expected);
     }
   });
+
+  it('Piaggio Valmara shows the Lakeview webcam as a linked secondary source', () => {
+    const crossing = borderCrossings.find((candidate) => candidate.name === 'Piaggio Valmara (Cannobio-Brissago)');
+    expect(crossing?.webcams).toHaveLength(2);
+    expect(crossing?.webcams?.[1]).toMatchObject({
+      label: 'Lago Maggiore – Lakeview Cannobio (verso Brissago)',
+      imageUrl: 'https://lakeview.eu/cannobio-webcam/',
+      sourceName: 'Lakeview Cannobio Camping Resort',
+      sourceUrl: 'https://lakeview.eu/cannobio-webcam/',
+      embedAllowed: false,
+    });
+
+    const html = pages[buildOggiPath('it', 'piaggio-valmara')];
+    expect(html).toContain('Lakeview Cannobio Camping Resort');
+    expect(html).toContain('Apri la webcam ufficiale esterna: Lago Maggiore – Lakeview Cannobio (verso Brissago)');
+    expect(html).toContain('https://lakeview.eu/cannobio-webcam/');
+    expect(html).not.toContain('data-webcam-base-url="https://lakeview.eu/cannobio-webcam/"');
+  });
 });
 
 describe('webcam rendering — attribution + accessibility', () => {

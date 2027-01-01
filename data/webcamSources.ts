@@ -107,6 +107,13 @@ export const WEBCAM_SOURCES: WebcamSource[] = [
   status: 'active',
  },
  {
+  id: 'lakeview-cannobio',
+  entityName: 'Lakeview Cannobio Camping Resort',
+  officialUrl: 'https://lakeview.eu/cannobio-webcam/',
+  accessMethod: 'external-link',
+  status: 'active',
+ },
+ {
   id: 'distretto-turistico-laghi',
   entityName: 'Distretto Turistico dei Laghi (webcamdtl.it)',
   officialUrl: 'https://www.distrettolaghi.it/it/webcam',
