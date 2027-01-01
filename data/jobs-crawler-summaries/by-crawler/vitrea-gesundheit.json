@@ -1,7 +1,7 @@
 {
   "key": "vitrea-gesundheit",
   "label": "Vitrea Gesundheit",
-  "generatedAt": "2027-01-01T10:48:26.649Z",
+  "generatedAt": "2027-01-01T23:04:42.217Z",
   "total": 10,
   "discovered": null,
   "parsed": 10,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 10,
-  "durationMs": 28152,
-  "avgDurationMs": 28152,
+  "durationMs": 20682,
+  "avgDurationMs": 20682,
   "durationHistory": [
-    28152
+    20682
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
       "url": "https://vamed-ag-ch.onlyfy.jobs/de/job/s0pcauomkl4rwuxttk4ej48fhqqdx2r",
       "source": "Vitrea Gesundheit Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:48:06.960Z",
+      "crawledAt": "2027-01-01T23:04:30.344Z",
       "addressLocality": "Dussnang",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -62,7 +62,7 @@
       "salarySource": "estimated",
       "streetAddress": "Dussnang",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:48:06.960Z",
+      "validThrough": "2027-03-15T23:04:30.344Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -85,7 +85,7 @@
       "url": "https://vamed-ag-ch.onlyfy.jobs/de/job/hv8ypak26ofafvjzzans360lost6bim",
       "source": "Vitrea Gesundheit Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:48:06.132Z",
+      "crawledAt": "2027-01-01T23:04:29.576Z",
       "addressLocality": "Tschugg",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -108,7 +108,7 @@
       "salarySource": "estimated",
       "streetAddress": "Tschugg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T10:48:06.132Z",
+      "validThrough": "2027-03-19T23:04:29.576Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -130,7 +130,7 @@
       "url": "https://vamed-ag-ch.onlyfy.jobs/de/job/yhysya7ff10oomkh2u5e11r6sdstwg5",
       "source": "Vitrea Gesundheit Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:48:05.386Z",
+      "crawledAt": "2027-01-01T23:04:28.754Z",
       "addressLocality": "Zihlschlacht-Sitterdorf",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -153,7 +153,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zihlschlacht-Sitterdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T10:48:05.386Z",
+      "validThrough": "2027-02-15T23:04:28.754Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -175,7 +175,7 @@
       "url": "https://vamed-ag-ch.onlyfy.jobs/de/job/cnptgo4qurv07y4muj1sfkda4p3qra8",
       "source": "Vitrea Gesundheit Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:48:04.662Z",
+      "crawledAt": "2027-01-01T23:04:28.028Z",
       "addressLocality": "Dussnang",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -198,7 +198,7 @@
       "salarySource": "estimated",
       "streetAddress": "Dussnang",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T10:48:04.662Z",
+      "validThrough": "2027-03-19T23:04:28.028Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -220,7 +220,7 @@
       "url": "https://vamed-ag-ch.onlyfy.jobs/de/job/lcajedfrydbkwbzwp6q8n54uan1okro",
       "source": "Vitrea Gesundheit Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:48:03.849Z",
+      "crawledAt": "2027-01-01T23:04:27.210Z",
       "addressLocality": "Zihlschlacht-Sitterdorf",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -243,7 +243,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zihlschlacht-Sitterdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T10:48:03.849Z",
+      "validThrough": "2027-03-19T23:04:27.210Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -266,7 +266,7 @@
       "url": "https://vamed-ag-ch.onlyfy.jobs/de/job/8n9ti52qmt6djetf8sbeph32exu8pj1",
       "source": "Vitrea Gesundheit Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:48:03.044Z",
+      "crawledAt": "2027-01-01T23:04:26.468Z",
       "addressLocality": "Zihlschlacht-Sitterdorf",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -289,7 +289,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zihlschlacht-Sitterdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T10:48:03.044Z",
+      "validThrough": "2027-03-23T23:04:26.468Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -311,7 +311,7 @@
       "url": "https://vamed-ag-ch.onlyfy.jobs/de/job/fokfaiyr2bd4qhnj4uebt8f564rqqr4",
       "source": "Vitrea Gesundheit Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:48:02.211Z",
+      "crawledAt": "2027-01-01T23:04:25.714Z",
       "addressLocality": "Tschugg",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -334,7 +334,7 @@
       "salarySource": "estimated",
       "streetAddress": "Tschugg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T10:48:02.211Z",
+      "validThrough": "2027-03-22T23:04:25.714Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -356,7 +356,7 @@
       "url": "https://vamed-ag-ch.onlyfy.jobs/de/job/7fucdjp7605ic6xi6wk5yn527vbbrr9",
       "source": "Vitrea Gesundheit Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:48:01.450Z",
+      "crawledAt": "2027-01-01T23:04:24.869Z",
       "addressLocality": "Dussnang",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -379,7 +379,7 @@
       "salarySource": "estimated",
       "streetAddress": "Dussnang",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T10:48:01.450Z",
+      "validThrough": "2027-03-23T23:04:24.869Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -402,7 +402,7 @@
       "url": "https://vamed-ag-ch.onlyfy.jobs/de/job/trhj8q55oj6xast4mh3i750yjetgnlb",
       "source": "Vitrea Gesundheit Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:48:00.589Z",
+      "crawledAt": "2027-01-01T23:04:24.053Z",
       "addressLocality": "Seewis im Prättigau",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -425,7 +425,7 @@
       "salarySource": "estimated",
       "streetAddress": "Seewis im Prättigau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-31T10:48:00.589Z",
+      "validThrough": "2027-03-30T23:04:24.053Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -448,7 +448,7 @@
       "url": "https://vamed-ag-ch.onlyfy.jobs/de/job/6yy5vw64pmvwm152kzxkbtukwd169sr",
       "source": "Vitrea Gesundheit Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:47:59.786Z",
+      "crawledAt": "2027-01-01T23:04:23.244Z",
       "addressLocality": "Seewis im Prättigau",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -471,7 +471,7 @@
       "salarySource": "estimated",
       "streetAddress": "Seewis im Prättigau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-31T10:47:59.786Z",
+      "validThrough": "2027-03-30T23:04:23.244Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -482,5 +482,5 @@
       }
     }
   ],
-  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
+  "codeCommit": "9e63e8cd6e8d12673a4acef020eb7768ec3e5628"
 }
