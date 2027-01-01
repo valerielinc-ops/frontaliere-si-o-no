@@ -34,6 +34,16 @@ describe('Artificialy cross-source identity quarantine', () => {
     });
   });
 
+  it('keeps language aliases of the same city quarantined', () => {
+    const existing = [linkedinJob('Geneva')];
+    const discovered = [jazzHrJob('Genève')];
+
+    expect(selectArtificialySourceUpserts(existing, discovered)).toEqual({
+      items: [],
+      quarantined: 1,
+    });
+  });
+
   it('does not use an absent or country-only location to disambiguate', () => {
     const existing = [linkedinJob('Lugano')];
 

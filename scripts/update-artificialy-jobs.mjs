@@ -18,6 +18,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { extractStableJobId } from './lib/job-match-key.mjs';
+import { canonicalCrawlerLocationKey } from './lib/crawler-location-equivalence.mjs';
 import {
   printPublishedJobUrls,
   writeJobsSummary,
@@ -447,16 +448,8 @@ function jobMatchKey(job = {}) {
     : extractStableJobId(job.url) || String(job.slug || '').trim().toLowerCase();
 }
 
-const GENERIC_ARTIFICIALY_LOCATION_KEYS = new Set([
-  'ch', 'schweiz', 'swiss', 'switzerland', 'suisse', 'svizzera',
-]);
-
 function artificialyLocationKey(job = {}) {
-  const city = String(job.location || '').split(',')[0].trim();
-  const key = normalizeKey(city);
-  return key && !GENERIC_ARTIFICIALY_LOCATION_KEYS.has(key)
-    ? key
-    : null;
+  return canonicalCrawlerLocationKey(String(job.location || '')) || null;
 }
 
 /** Matching role names flag ambiguity across sources. They never move identity or history. */
