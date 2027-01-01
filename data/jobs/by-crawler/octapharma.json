@@ -1,7 +1,7 @@
 {
   "crawlerKey": "octapharma",
-  "assembledAt": "2026-12-31T09:03:21.316Z",
-  "runId": "179870767229978461",
+  "assembledAt": "2027-01-01T09:04:24.067Z",
+  "runId": "179879407229979901",
   "jobs": [
     {
       "id": "octapharma-effa920e96b5",
@@ -34,7 +34,7 @@
       "url": "https://careers.octapharma.com/job/Lachen-Group-Senior-Manager-IT-Sales%2C-Marketing-&-Communications-Applications/1454562433/",
       "source": "Octapharma Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-31T09:03:10.802Z",
+      "crawledAt": "2027-01-01T09:04:13.231Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -80,7 +80,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T09:03:10.802Z",
+      "validThrough": "2027-02-03T09:04:13.231Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -114,7 +114,7 @@
       "url": "https://careers.octapharma.com/job/Lachen-Group-Senior-Manager-Data-&-AI/1456437433/",
       "source": "Octapharma Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-31T09:03:10.395Z",
+      "crawledAt": "2027-01-01T09:04:12.804Z",
       "addressLocality": "Lachen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -157,7 +157,7 @@
       },
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:03:10.395Z",
+      "validThrough": "2027-02-09T09:04:12.804Z",
       "validThroughSource": "last-observed-window"
     }
   ]
