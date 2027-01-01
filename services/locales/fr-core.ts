@@ -2440,6 +2440,7 @@ const frCore: Record<string, string> = {
  'forum.submitAnswer': 'Répondre',
  'forum.backToList': 'Retour aux questions',
  'forum.loading': 'Chargement des questions...',
+ 'forum.sendError': 'La publication n’a pas abouti. Votre texte est toujours là : vérifiez votre connexion et réessayez.',
  'forum.loadError': 'Erreur lors du chargement des questions',
  'forum.retry': 'Réessayer',
  'forum.empty': 'Aucune question pour le moment',

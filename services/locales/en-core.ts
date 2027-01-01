@@ -2463,6 +2463,7 @@ const enCore: Record<string, string> = {
  'forum.submitAnswer': 'Reply',
  'forum.backToList': 'Back to questions',
  'forum.loading': 'Loading questions...',
+ 'forum.sendError': 'We could not publish it. Your text is still here: check your connection and try again.',
  'forum.loadError': 'Error loading questions',
  'forum.retry': 'Retry',
  'forum.empty': 'No questions yet',

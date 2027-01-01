@@ -2466,6 +2466,7 @@ const deCore: Record<string, string> = {
  'forum.submitAnswer': 'Antworten',
  'forum.backToList': 'Zurück zu den Fragen',
  'forum.loading': 'Fragen werden geladen...',
+ 'forum.sendError': 'Die Veröffentlichung hat nicht geklappt. Dein Text ist noch da: Prüfe die Verbindung und versuche es erneut.',
  'forum.loadError': 'Fehler beim Laden der Fragen',
  'forum.retry': 'Erneut versuchen',
  'forum.empty': 'Noch keine Fragen',

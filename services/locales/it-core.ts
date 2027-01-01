@@ -2524,6 +2524,7 @@ const translations: Record<string, string> = {
  'forum.submitAnswer': 'Rispondi',
  'forum.backToList': 'Torna alle domande',
  'forum.loading': 'Caricamento domande...',
+ 'forum.sendError': 'Non siamo riusciti a pubblicare. Il tuo testo è ancora qui: controlla la connessione e riprova.',
  'forum.loadError': 'Errore nel caricamento delle domande',
  'forum.retry': 'Riprova',
  'forum.empty': 'Nessuna domanda ancora',
