@@ -22,9 +22,11 @@ permissions:
 jobs:
   snapshot:
     runs-on: ubuntu-latest
-    # 80 = 10 (snapshot+delta+pairs) + 30 (AI enrichment cap)
-    # + 20 (new address lookups) + 15 (address retries) + 5 buffer
-    timeout-minutes: 80
+    # 125 = 20 checkout + 10 preparazione dataset e snapshot + 30 arricchimento AI
+    # + 20 commit e push snapshot (rigenerazione da ~7 min, fetch e retry)
+    # + 20 ricerca nuovi indirizzi + 15 retry indirizzi
+    # + 10 setup, verifica e commit della cache, e margine.
+    timeout-minutes: 125
     steps:
       - uses: actions/checkout@v7
         with:

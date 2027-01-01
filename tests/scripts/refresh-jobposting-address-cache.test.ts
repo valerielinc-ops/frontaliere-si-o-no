@@ -1,4 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { spawnSync } from 'node:child_process';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import {
   buildQuery,
   cacheJobPostalCodeMap,
@@ -35,6 +39,53 @@ function zefixBinding({
 }
 
 describe('Zefix LINDAS JobPosting address refresh', () => {
+  it('esce con 0 quando il retry non trova un indirizzo', () => {
+    const root = mkdtempSync(join(tmpdir(), 'jobposting-retry-'));
+    const repo = resolve(import.meta.dirname, '../..');
+    const script = 'scripts/refresh-jobposting-address-cache.mjs';
+    const cache = join(root, 'cache.json');
+    const key = 'test company ag|zurich|ZH';
+    try {
+      mkdirSync(join(root, 'scripts'));
+      mkdirSync(join(root, 'data'));
+      copyFileSync(join(repo, script), join(root, script));
+      symlinkSync(join(repo, 'scripts/lib'), join(root, 'scripts/lib'));
+      const localities = 'data/swiss-locality-postal-codes.json';
+      symlinkSync(join(repo, localities), join(root, localities));
+      writeFileSync(join(root, 'data/jobs.json'), JSON.stringify([
+        { company: 'Test Company AG', city: 'Zürich', canton: 'ZH', postalCode: '8001' },
+      ]));
+      writeFileSync(cache, JSON.stringify({
+        version: 1,
+        entries: {
+          [key]: {
+            status: 'not-found',
+            companyName: 'Test Company AG',
+            addressLocality: 'Zürich',
+            addressRegion: 'ZH',
+            checkedAt: new Date(Date.now() - 60_000).toISOString(),
+          },
+        },
+      }));
+      const mock = join(root, 'fetch.mjs');
+      writeFileSync(mock, 'globalThis.fetch = async () => Response.json({ results: { bindings: [] } });\n');
+      const result = spawnSync(process.execPath, [
+        '--import', mock, join(root, script), '--retry-unmatched-cache', '--limit=100',
+      ], {
+        encoding: 'utf8',
+        env: { ...process.env, TMPDIR: root, JOBPOSTING_ADDRESS_CACHE_PATH: cache },
+      });
+      expect(result.status, result.stderr).toBe(0);
+      expect(JSON.parse(result.stdout)).toMatchObject({ searchedCompanies: 1, notFound: 1, failedBatches: 0 });
+      expect(JSON.parse(readFileSync(cache, 'utf8')).entries[key]).toMatchObject({
+        status: 'not-found',
+        jobPostalCode: '8001',
+      });
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+    }
+  });
+
   it('queries exact locality and canton literals without scanning or normalizing graph strings', () => {
     const query = buildQuery([{ locality: 'Zurich', region: 'ZH' }]);
 

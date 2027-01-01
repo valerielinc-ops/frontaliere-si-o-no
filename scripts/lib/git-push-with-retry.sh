@@ -59,6 +59,7 @@
 #   - --regenerate-after-rebase opts in to rerunning --regenerate-cmd after a
 #     successful conflict-free rebase too. The generated commit is amended only
 #     when regeneration stages a changed result.
+#     Dopo un rebase pulito, la rigenerazione ha un budget di tempo cumulativo.
 #
 # Caller contract:
 #   - Caller must have already configured `git config user.email/user.name`,
@@ -95,6 +96,9 @@ MAIN_PUSH_GUARD_SCRIPT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/main-push-
 # test bench; production keeps the declared defaults.
 GIT_PUSH_WITH_RETRY_FETCH_TIMEOUT_SECONDS="${GIT_PUSH_WITH_RETRY_FETCH_TIMEOUT_SECONDS:-300}"
 GIT_PUSH_WITH_RETRY_PUSH_TIMEOUT_SECONDS="${GIT_PUSH_WITH_RETRY_PUSH_TIMEOUT_SECONDS:-180}"
+# Cinque minuti lasciano spazio alle rigenerazioni rapide ed evitano di
+# ripetere quella dello snapshot (#19849), più lenta dei commit dei crawler.
+GIT_PUSH_WITH_RETRY_CLEAN_REGEN_BUDGET_SECONDS="${GIT_PUSH_WITH_RETRY_CLEAN_REGEN_BUDGET_SECONDS:-300}"
 
 run_bounded() {
   local seconds="$1" label="$2"
@@ -399,6 +403,8 @@ apply_stashed_wip_for_resolver() {
 # than the interval between concurrent crawler commits to main, so even an
 # exit-0 hook would turn every push into a guaranteed-loss race.
 attempt=1
+clean_regen_seconds=0
+generated_base=""
 # Actions checkouts are shallow. A complete pack with no delta-window search
 # keeps generated-data pushes bounded instead of making Git walk history that
 # is not present locally (issue #10319).
@@ -685,6 +691,7 @@ until push_head; do
         restore_stashed_wip || exit 1
       fi
       run_regenerate_with_retry
+      generated_base="$(git rev-parse "origin/${BRANCH}")"
       # Commit only if the regen command produced staged changes; otherwise
       # there is nothing left to push (a no-op rebase outcome is fine).
       if ! git diff --cached --quiet; then
@@ -706,8 +713,19 @@ until push_head; do
       exit 1
     fi
   elif [ -n "$REGENERATE_AFTER_REBASE" ]; then
+    if [ "$clean_regen_seconds" -gt "$GIT_PUSH_WITH_RETRY_CLEAN_REGEN_BUDGET_SECONDS" ]; then
+      commits_behind="$(git rev-list --count "${generated_base}..origin/${BRANCH}")"
+      echo "::warning::Rigenerazione dopo rebase puliti: ${clean_regen_seconds} s cumulati. Riprovo il push con dati calcolati sulla base di ${commits_behind} commit prima."
+      repair_compat_manifest_before_push || exit 1
+      attempt=$((attempt + 1))
+      continue
+    fi
     echo "Rebase succeeded cleanly; regenerating data on top of new base via: $REGENERATE_CMD"
+    regen_started_at="$(date +%s)"
     run_regenerate_with_retry
+    regen_finished_at="$(date +%s)"
+    clean_regen_seconds=$((clean_regen_seconds + regen_finished_at - regen_started_at))
+    generated_base="$(git rev-parse "origin/${BRANCH}")"
     if ! git diff --cached --quiet; then
       git commit --amend --no-edit
     else
