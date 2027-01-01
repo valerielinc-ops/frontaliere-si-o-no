@@ -992,6 +992,26 @@ describe('pharmacy enrichment', () => {
     expect(record.vatNumber).toBe('12345678901');
   });
 
+  it.each([
+    ['la riga nomina un altro gestore', '<p>Gestore Beta SRL, P.IVA 12345678901</p>', undefined],
+    ['il gestore sta nella riga precedente', '<p>Gestore: Beta SRL</p><p>P.IVA 12345678901</p>', undefined],
+    ['il gestore sta dopo un a capo', '<p>Gestore Beta<br>P.IVA 12345678901</p>', undefined],
+    ['la riga nomina la farmacia e poi un terzo', '<p>Farmacia Alfa SRL, gestore Beta, P.IVA 12345678901</p>', undefined],
+    ['un testo libero separa il titolo dal numero', '<p>Sito a cura di Mario Esempio</p><p>P.IVA 12345678901</p>', undefined],
+    ['la riga nomina la stessa società', '<p>Gestore Beta</p><p>Farmacia Alfa S.r.l., Via Alfa 1, P.IVA 12345678901</p>', '12345678901'],
+    ['due numeri attribuiti alla stessa società', '<p>P.IVA 12345678901</p><p>Farmacia Alfa SRL, P.IVA 10987654321</p>', undefined],
+    ['un secondo titolo invita a iscriversi', '<p>P.IVA 12345678901</p><h1>Iscriviti ora</h1><p>Editore Beta SRL, P.IVA 10987654321</p>', '12345678901'],
+    ['solo recapiti seguono il titolo', '<div><span>Sede legale:</span> Via Alfa 1, 00000 Esempi</div><div><span>P.IVA:</span> 12345678901</div>', '12345678901'],
+  ])('lega la partita IVA alla società del titolo: %s', async (_label, rows, expected) => {
+    const alfa = { ...pharmacy, name: 'Farmacia Alfa SRL', address: 'Via Alfa 1', city: 'Esempi' };
+    const source = { id: 'pagina', pharmacyId: alfa.id, kind: 'html', url: 'https://farmacia.example/', label: 'Pagina', sourceType: 'pharmacy', fields: ['vatNumber'], status: 'active' };
+    const result = await enrichPharmacyRecords([alfa], localConfig({ sources: [source] }), {
+      checkedAt,
+      fetchDocument: async () => `<main><h1>Farmacia Alfa SRL</h1>${rows}<p>Via Alfa 1, 00000 Esempi</p></main>`,
+    });
+    expect(result.records[alfa.id]?.vatNumber).toBe(expected);
+  });
+
   it('usa il nome ufficiale di Casciago per il titolo dopo il cambio societario', () => {
     const renamed = { ...pharmacy, name: 'LAFARMACIA.CASCIAGO SRL' };
     expect(pharmacyNameForSeo(renamed.name)).toBe('LAFARMACIA.CASCIAGO');

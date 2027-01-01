@@ -94,6 +94,58 @@ function sameLegalEntity(left, right) {
 
 const VAT_PATTERN = /\b(?:p\.?\s*iva|partita\s+iva|vat)\s*[:#-]?\s*((?:\d[ ./-]*){10}\d)(?!\d)/gi;
 
+const LEGAL_FORM = /\b(?:srls?|sas|snc|spa|sapa|scarl|sagl|sarl|sa|ag|gmbh|ltd|llc|inc)\b/;
+// Righe di recapito o di registro che possono stare fra il nome della società e la sua partita IVA.
+const ENTITY_DETAIL_ROW = /^(?:sede(?: legale| operativa)?|indirizzo|via|viale|piazza|piazzale|corso|largo|strada|vicolo|contrada|cap|c\.?\s*f\b|codice fiscale|(?:n\.?\s*)?rea|telefono|tel|e-?mail|pec|\d)/;
+
+function isEntityDetailRow(value) {
+  const row = normalize(value).replace(/^[^a-z0-9]+/, '');
+  return !row || (ENTITY_DETAIL_ROW.test(row) && !LEGAL_FORM.test(legalEntityKey(row)));
+}
+
+/** Testo del contenuto diviso nelle righe che la pagina mostra. */
+function blockRows(content) {
+  const rows = [];
+  const walk = (node, owner) => {
+    for (const child of node.childNodes) {
+      if (child.nodeType === 3) {
+        const last = rows.at(-1);
+        if (last?.owner === owner) last.value += child.textContent;
+        else if (text(child.textContent)) rows.push({ owner, value: child.textContent });
+      } else if (child.nodeType === 1) {
+        if (child.tagName === 'BR') owner = {};
+        else if (/^(?:A|ABBR|B|EM|I|SMALL|SPAN|STRONG)$/.test(child.tagName)) walk(child, owner);
+        else { walk(child, child); owner = {}; }
+      }
+    }
+  };
+  walk(content, content);
+  return rows.map(({ owner, value }) => ({ heading: owner?.tagName === 'H1', value: text(value) }));
+}
+
+/**
+ * Le partite IVA che la pagina attribuisce alla società del titolo: la riga
+ * che contiene il numero nomina quella società, oppure dal titolo la separano
+ * soltanto recapiti e dati di registro. Un altro nome in mezzo ferma la lettura.
+ */
+function vatNumbersOfHeading(content, headingName) {
+  const rows = blockRows(content);
+  const headingIndex = rows.findIndex((row) => row.heading && sameLegalEntity(row.value, headingName));
+  const numbers = new Set();
+  rows.forEach((row, index) => {
+    for (const match of row.value.matchAll(VAT_PATTERN)) {
+      const parts = row.value.slice(0, match.index).split(/[,;|–—]| - /).filter((part) => /[a-z0-9]/i.test(part));
+      // Il nome della società può contenere virgole: vale il gruppo iniziale che lo ricompone.
+      const nameEnd = parts.findIndex((_part, last) => sameLegalEntity(parts.slice(0, last + 1).join(' '), headingName));
+      if (!parts.slice(nameEnd + 1).every(isEntityDetailRow)) continue;
+      const followsHeading = headingIndex >= 0 && index > headingIndex
+        && rows.slice(headingIndex + 1, index).every((between) => isEntityDetailRow(between.value));
+      if (nameEnd >= 0 || followsHeading) numbers.add(vatNumber(match[1]));
+    }
+  });
+  return numbers;
+}
+
 function digits(value) {
   return text(value).replace(/\D/g, '');
 }
@@ -694,12 +746,14 @@ function extractHtmlFacts(html, pharmacy, source) {
 
   let legalEntityName;
   if (wanted.has('vatNumber')) {
-    const headings = [...document.querySelectorAll('h1')];
-    if (headings.length === 1 && sameLegalEntity(headings[0].textContent, pharmacy.name)) {
+    // Altri titoli della pagina (un invito a iscriversi) non identificano la società.
+    const headings = [...document.querySelectorAll('h1')]
+      .filter((heading) => sameLegalEntity(heading.textContent, pharmacy.name));
+    if (headings.length === 1) {
       // La partita IVA del gestore del sito può comparire nel piè di pagina.
       const content = (headings[0].closest('main,article') || document.body).cloneNode(true);
       content.querySelectorAll('footer,nav,aside,script,style,template').forEach((node) => node.remove());
-      const values = new Set([...text(content.textContent).matchAll(VAT_PATTERN)].map((match) => vatNumber(match[1])));
+      const values = vatNumbersOfHeading(content, headings[0].textContent);
       if (values.size === 1) {
         legalEntityName = text(headings[0].textContent);
         [facts.vatNumber] = values;
