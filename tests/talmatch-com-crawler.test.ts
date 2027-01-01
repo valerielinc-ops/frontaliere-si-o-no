@@ -127,3 +127,26 @@ describe('Talmatch GmbH crawler parser', () => {
     });
   });
 });
+
+it.each([
+  ['Bazenheid', { location: 'Bazenheid', canton: 'SG', postalCode: '9602' }],
+  ['Schweiz (1x pro Monat in Paris)', null],
+  ['Mehrer Standorte schweizweit', null],
+])('risolve il valore prima di Arbeitsort: %s', async (location, expected) => {
+  const { extractRuntimeDetailFields } = await import('../scripts/lib/prospector/detail-extract.mjs');
+  const { resolveDetailOrListingSwissGeography } = await import('../scripts/lib/prospector/location-evidence.mjs');
+  const title = 'Senior HR Business Partner';
+  const html = `<main><h1>${title}</h1><div class="d-flex flex-column">
+    <div class="text-gray-100 fw-bold fs-3 mb-2">${location}</div>
+    <div class="fw-semibold text-gray-100">Arbeitsort</div>
+    </div><div><div>80-100%</div><div>Pensum</div></div>
+    <script type="application/ld+json">${JSON.stringify({
+      '@type': 'JobPosting', title, jobLocation: { address: { addressRegion: location } },
+    })}</script></main>`;
+  const detail = extractRuntimeDetailFields({}, html,
+    'https://recruiting.talmatch.com/jobs/hr-business-partner-in', { recordTitle: title });
+  const decision = resolveDetailOrListingSwissGeography(detail);
+  expect(detail.workplaceLabels).toEqual([location]);
+  if (expected) expect(decision.geography).toMatchObject(expected);
+  else expect(decision.geography).toBeNull();
+});

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /** Offerte svizzere dal portale SuccessFactors di MediaMarkt. */
-import { slugify } from './crawler-template.mjs';
+import { createCrawlerDetailSnapshotFailure, slugify } from './crawler-template.mjs';
 import { fetchHtml } from './hospital-custom-html-helpers.mjs';
 import { readAttr, scanMarkupStartTags } from './html-attr.mjs';
 import { parseCsbSearchResults, parseCsbDetailPage } from './successfactors-shared-job-parser-common.mjs';
@@ -104,7 +104,7 @@ export function parseMediamarktListing(html) {
     throw new Error('MediaMarkt: conteggio dei risultati assente o ambiguo');
   }
   const [first, last, total] = range.slice(1).map(Number);
-  const rows = parseCsbSearchResults(html);
+  const rows = parseCsbSearchResults(html, { includeUntitled: true });
   if (first < 1 || last < first || last > total || rows.length !== last - first + 1) {
     throw new Error('MediaMarkt: pagina risultati incompleta');
   }
@@ -114,8 +114,9 @@ export function parseMediamarktListing(html) {
 export async function fetchAllMediamarktJobs({
   existingJobs = [],
   fetchPage = fetchHtml,
-  detailDelayMs = 250,
+  detailDelayMs = 1000,
 } = {}) {
+  const waitBetweenRequests = () => new Promise((resolve) => setTimeout(resolve, detailDelayMs));
   const seenIds = new Set();
   const records = [];
   let offset = 0;
@@ -123,6 +124,7 @@ export async function fetchAllMediamarktJobs({
   for (let page = 0; page < 50 && (total === undefined || offset < total); page += 1) {
     const url = new URL(CAREER_URL);
     if (offset) url.searchParams.set('startrow', String(offset));
+    if (page > 0 && detailDelayMs > 0) await waitBetweenRequests();
     const listing = parseMediamarktListing(await fetchPage(url.href));
     total ??= listing.total;
     if (listing.first !== offset + 1 || listing.total !== total) {
@@ -138,10 +140,9 @@ export async function fetchAllMediamarktJobs({
   if (offset !== total || records.length === 0) throw new Error('MediaMarkt: ricerca CH incompleta');
 
   const jobs = [];
+  let rejected = 0;
   for (const { title, relUrl, jobId } of records) {
-    if (jobs.length && detailDelayMs > 0) {
-      await new Promise((resolve) => setTimeout(resolve, detailDelayMs));
-    }
+    if (detailDelayMs > 0) await waitBetweenRequests();
     const url = new URL(relUrl, CAREER_ORIGIN).href;
     const html = await fetchPage(url);
     const posting = scanMarkupStartTags(html).some(({ raw }) =>
@@ -157,9 +158,16 @@ export async function fetchAllMediamarktJobs({
     const postalPlace = postalCode && resolveSwissPostalCodePlace(postalCode);
     const canton = postalPlace?.canton || (location && inferSwissTargetCanton(location));
     const description = detail?.descriptionText || '';
-    if (!posting || looksLikeAntiBotChallenge(html) || !location || !canton
-      || !meetsSourceBodyFloor(description)) {
-      throw new Error(`MediaMarkt: scheda ${jobId} incompleta`);
+    if (looksLikeAntiBotChallenge(html)) throw new Error(`MediaMarkt: accesso bloccato alla scheda ${jobId}`);
+    const missing = [
+      ...(title.length < 3 ? ['titolo'] : []),
+      ...(!location || !canton ? ['sede'] : []),
+      ...(!posting || !meetsSourceBodyFloor(description) ? ['corpo'] : []),
+    ];
+    if (missing.length) {
+      console.warn(`MediaMarkt: scheda ${jobId}, campi mancanti: ${missing.join(', ')}`);
+      rejected += 1;
+      continue;
     }
 
     const sourceLang = localeToLang(detail.language);
@@ -201,7 +209,19 @@ export async function fetchAllMediamarktJobs({
       requirementsByLocale: { [sourceLang]: [] },
     });
   }
-  const currentIds = new Set(jobs.map(({ id }) => id));
+  const detailDrop = { candidates: records.length, gone: 0, rejected };
+  if (rejected / records.length > 0.20) {
+    throw createCrawlerDetailSnapshotFailure(
+      `MediaMarkt: schede incomplete ${rejected}/${records.length}, oltre il 20%`, records.length, rejected,
+    );
+  }
+  const partialDetails = rejected ? {
+    fetchOutcome: 'source_extraction_failed',
+    incompleteDetailSnapshot: true,
+    discoveredCount: records.length,
+    detailDrop,
+  } : {};
+  const currentIds = new Set(records.map(({ jobId }) => `mediamarkt-${jobId}`));
   const retiredSourceProof = existingJobs.flatMap((job) => {
     if (job.companyKey !== MEDIAMARKT_KEY || !isTrustedDomain(job.url)) return [];
     const { hostname, pathname } = new URL(job.url);
@@ -210,5 +230,8 @@ export async function fetchAllMediamarktJobs({
     if (!sourceId || currentIds.has(`mediamarkt-${sourceId}`)) return [];
     return [{ job, definitive: true, reason: 'Ricerca MediaMarkt CH completa: offerta assente' }];
   });
-  return Object.assign(jobs, { retiredSourceProof });
+  return Object.assign(jobs, {
+    retiredSourceProof: rejected ? [] : retiredSourceProof,
+    ...partialDetails,
+  });
 }

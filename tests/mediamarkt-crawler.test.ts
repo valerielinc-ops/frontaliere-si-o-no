@@ -148,7 +148,9 @@ describe('MediaMarkt SuccessFactors', () => {
   </div>`;
 
   it('segue startrow, filtra il marchio e usa CAP e località dalla scheda', async () => {
+    const requestTimes: number[] = [];
     const fetchPage = vi.fn(async (url: string) => {
+      requestTimes.push(Date.now());
       const parsed = new URL(url);
       if (parsed.pathname !== '/search/') return detail;
       expect(parsed.searchParams.get('locationsearch')).toBe('CH');
@@ -156,7 +158,17 @@ describe('MediaMarkt SuccessFactors', () => {
         ? page(2, 2, 2, row('MediaMarktCH', '1467585233'))
         : page(1, 1, 2, row('AltroMarchio', '123'));
     });
-    const jobs = await fetchAllMediamarktJobs({ fetchPage, detailDelayMs: 0 });
+    vi.useFakeTimers();
+    const jobs = await (async () => {
+      try {
+        const result = fetchAllMediamarktJobs({ fetchPage });
+        await vi.runAllTimersAsync();
+        return await result;
+      } finally {
+        vi.useRealTimers();
+      }
+    })();
+    expect(requestTimes.slice(1).map((time, index) => time - requestTimes[index])).toEqual([1000, 1000]);
     expect(fetchPage.mock.calls[1][0]).toContain('startrow=1');
     expect(jobs).toHaveLength(1);
     expect(jobs[0]).toMatchObject({
@@ -176,6 +188,24 @@ describe('MediaMarkt SuccessFactors', () => {
   it('rifiuta l’intero snapshot quando una scheda non ha il corpo', async () => {
     const fetchPage = async (url: string) => url.includes('/search/')
       ? page(1, 1, 1, row('MediaMarktCH', '123')) : '<html></html>';
-    await expect(fetchAllMediamarktJobs({ fetchPage })).rejects.toThrow(/scheda 123 incompleta/);
+    await expect(fetchAllMediamarktJobs({ fetchPage })).rejects.toThrow(/schede incomplete 1\/1/);
   });
+});
+
+it('pubblica quattro schede e conserva quella incompleta tramite la pipeline parziale', async () => {
+  const ids = [1, 2, 3, 4, 5];
+  const url = 'https://careers.mediamarktsaturn.com/MediaMarktCH/job/Basel/1/';
+  const previous = { id: 'mediamarkt-1', companyKey: 'mediamarkt', url };
+  const body = 'Wir beraten Kunden und dokumentieren Reparaturen mit unserer Werkstatt. '.repeat(8);
+  const fetchPage = async (target: string) => target.includes('/search/')
+    ? `<table id="searchresults" aria-label="Results 1 to 5 of 5">${ids.map(id =>
+      `<tr><td><a href="/MediaMarktCH/job/Basel/${id}/">Techniker Basel</a></td></tr>`).join('')}</table>`
+    : target === url ? '<html></html>' : `<div itemtype="https://schema.org/JobPosting">
+        <meta itemprop="streetAddress" content="Basel, CH, 4053"><div itemprop="description">${body}</div></div>`;
+  const jobs = await fetchAllMediamarktJobs({ existingJobs: [previous], fetchPage, detailDelayMs: 0 });
+  expect(jobs).toHaveLength(4);
+  expect(jobs).toMatchObject({ incompleteDetailSnapshot: true, fetchOutcome: 'source_extraction_failed', retiredSourceProof: [] });
+  const { mergePreserveLocaleData } = await import('../scripts/lib/dedicated-crawler-common.mjs');
+  const merged = mergePreserveLocaleData([previous], jobs, { retainMissingJobs: true, preserveUnobservedOnIncompleteDetail: true });
+  expect(merged).toContainEqual(previous);
 });

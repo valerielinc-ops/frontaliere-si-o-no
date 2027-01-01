@@ -27,6 +27,7 @@ runStandardCrawlerPipeline({
   isCompanyJob: isAverecuraJob,
   isTrustedDomain,
   defaultSourceLang: 'de',
+  preserveExistingOnIncompleteDetail: true,
 }).catch((err) => {
   console.error(`❌ averecura crawler failed: ${err?.message || err}`);
   process.exit(1);

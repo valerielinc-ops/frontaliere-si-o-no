@@ -12,7 +12,7 @@
  */
 import { createHash } from 'node:crypto';
 import { canonicalizeJobUrl, detectLang } from './dedicated-crawler-common.mjs';
-import { slugify } from './crawler-template.mjs';
+import { createCrawlerDetailSnapshotFailure, slugify } from './crawler-template.mjs';
 import { htmlToTextLines } from './html-to-text-lines.mjs';
 import { mergeSourcePostingDates } from './source-posting-date.mjs';
 import { withPublicReader } from './public-employer-source.mjs';
@@ -252,14 +252,23 @@ export async function fetchAllAverecuraJobs(options = {}) {
   console.log(`  📋 averecura listings found: ${listings.length}`);
 
   const jobs = [];
+  let rejected = 0;
   for (const listing of listings) {
     const title = normalizeSpace(listing.posting.title || '');
-    if (!title || title.length < 3) throw new Error(`averecura: titolo mancante per ${listing.id}`);
+    if (!title || title.length < 3) {
+      console.warn(`averecura: scheda ${listing.id}, campo mancante: titolo`);
+      rejected += 1;
+      continue;
+    }
 
     const geography = postingGeography(listing.posting);
     // Required structured-data geography must come from the vacancy source.
     // Missing, foreign or non-specific values are not replaced with an HQ.
-    if (!geography) throw new Error(`averecura: sede non verificabile per ${listing.id}`);
+    if (!geography) {
+      console.warn(`averecura: scheda ${listing.id}, campo mancante: sede`);
+      rejected += 1;
+      continue;
+    }
     const {
       location,
       canton,
@@ -270,7 +279,11 @@ export async function fetchAllAverecuraJobs(options = {}) {
       streetAddress,
     } = geography;
     const descriptionText = htmlToTextLines(String(listing.posting.description || ''));
-    if (!descriptionText) throw new Error(`averecura: descrizione mancante per ${listing.id}`);
+    if (!descriptionText) {
+      console.warn(`averecura: scheda ${listing.id}, campo mancante: corpo`);
+      rejected += 1;
+      continue;
+    }
     const publicUrl = listing.url;
     const rawEmploymentType = sourceText(listing.posting.employmentType);
     const employmentToken = rawEmploymentType.toUpperCase().replace(/[\s-]+/g, '_');
@@ -331,10 +344,23 @@ export async function fetchAllAverecuraJobs(options = {}) {
   }
 
   console.log(`\n📋 Total averecura jobs discovered: ${jobs.length}`);
+  const detailDrop = { candidates: listings.length, gone: 0, rejected };
+  if (rejected / listings.length > 0.20) {
+    throw createCrawlerDetailSnapshotFailure(
+      `averecura: schede incomplete ${rejected}/${listings.length}, oltre il 20%`, listings.length, rejected,
+    );
+  }
+  const partialDetails = rejected ? {
+    fetchOutcome: 'source_extraction_failed',
+    incompleteDetailSnapshot: true,
+    discoveredCount: listings.length,
+    detailDrop,
+  } : {};
   return Object.assign(jobs, {
     discoveredCount: listings.length,
     fetchOutcome: 'ok',
-    retiredSourceProof: (options.existingJobs || []).flatMap((job) => (
+    ...partialDetails,
+    retiredSourceProof: rejected ? [] : (options.existingJobs || []).flatMap((job) => (
       isAverecuraJob(job) && isLegacyAverecuraUrl(job.url)
         ? [{ job, definitive: true, reason: 'Tenant Refline ritirato, feed Softgarden ufficiale verificato' }]
         : []

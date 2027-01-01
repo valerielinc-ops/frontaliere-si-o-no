@@ -243,3 +243,29 @@ describe('averecura crawler parser', () => {
     });
   });
 });
+
+it.each([1, 2])('gestisce %i schede incomplete su cinque', async (rejected) => {
+  const { mergePreserveLocaleData } = await import('../scripts/lib/dedicated-crawler-common.mjs');
+  const original = SAMPLE_FEED.dataFeedElement[0].item;
+  const dataFeedElement = Array.from({ length: 5 }, (_, index) => ({ item: {
+    ...original,
+    '@id': `https://jobs.averecura.ch/jobs/${10000 + index}/role/`,
+    title: index >= rejected ? original.title : '',
+  } }));
+  const read = async () => ({ body: JSON.stringify({ numberOfItems: 5, dataFeedElement }) });
+  const url = 'https://jobs.averecura.ch/jobs/10000/role';
+  const { createHash } = await import('node:crypto');
+  const id = `averecura-${createHash('sha1').update(url).digest('hex').slice(0, 12)}`;
+  const previous = { id, url, companyKey: 'averecura' };
+  const result = fetchAllAverecuraJobs({ read, existingJobs: [previous] });
+  if (rejected > 1) {
+    await expect(result).rejects.toThrow(/schede incomplete 2\/5/);
+    return;
+  }
+  const jobs = await result;
+  expect(jobs).toHaveLength(4);
+  expect(jobs).toMatchObject({ incompleteDetailSnapshot: true, fetchOutcome: 'source_extraction_failed', retiredSourceProof: [] });
+  expect(mergePreserveLocaleData([previous], jobs, {
+    retainMissingJobs: true, preserveUnobservedOnIncompleteDetail: true,
+  })).toContainEqual(previous);
+});
