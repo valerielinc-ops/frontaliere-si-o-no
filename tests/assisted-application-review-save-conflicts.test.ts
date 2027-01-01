@@ -285,7 +285,7 @@ describe('review page save: contract and concurrency', () => {
     const second = await handleAssistedApplicationReview({ method: 'POST', body: {
       t: reviewToken(), action: 'answers', answers: { ...(wholeForm ? tabB.answers : {}), notice_period: '3 mesi' },
       answerQuestionSnapshots: tabB.answerQuestionSnapshots, answerRevisions: tabB.answerRevisions,
-    } }, { ...deps(), checkAnswers: slowCheck });
+    } }, { ...deps(), checkAnswers: slowCheck } as any);
     expect(second).toMatchObject({ status: 200, body: { ok: true } });
     const flow = store.read(FLOW);
     expect(flow.answers).toMatchObject({ portal_record_entry: 'Nein', salary_expectation: 'CHF 100000', notice_period: '3 mesi' });
