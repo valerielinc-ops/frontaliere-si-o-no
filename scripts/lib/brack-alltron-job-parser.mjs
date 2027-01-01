@@ -13,7 +13,7 @@ import { normalizeCantonCode } from './target-swiss-locations.mjs';
 
 export const BRACK_ALLTRON_KEY = 'brack-alltron';
 export const BRACK_ALLTRON_COMPANY_NAME = 'Brack.Alltron AG';
-export const BRACK_ALLTRON_COMPANY_DOMAIN = 'brack.ch';
+export const BRACK_ALLTRON_COMPANY_DOMAIN = 'www.brack.ch';
 
 const BOARD_URL = 'https://brackalltron.ch/jobs/_list';
 const RECRUITEE_ORIGIN = 'https://brackalltronag.recruitee.com';

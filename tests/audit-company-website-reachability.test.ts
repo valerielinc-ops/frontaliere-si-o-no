@@ -1,15 +1,47 @@
 import { describe, expect, it, vi } from 'vitest';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import {
   auditCompanyWebsiteReachability,
   buildCompanyWebsiteTargets,
   probePublishedWebsite,
+  reportUnreachableCompanyWebsites,
 } from '../scripts/audit-company-website-reachability.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 
 describe('company website reachability audit', () => {
+  it('stampa una riga per host irraggiungibile e la aggiunge al riepilogo', async () => {
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'company-audit-'));
+    const summary = path.join(directory, 'summary.md');
+    fs.writeFileSync(summary, 'Esito precedente\n');
+    const log = vi.spyOn(console, 'log').mockImplementation(() => {});
+    try {
+      const report = await auditCompanyWebsiteReachability([
+        { key: 'alfa', website: 'https://gone.example/' },
+        { key: 'beta', website: 'https://www.gone.example/' },
+        { key: 'viva', website: 'https://live.example/' },
+        { key: 'errore', website: 'https://error.example/' },
+      ], {
+        probeImpl: async (url) => {
+          if (url.includes('gone.example')) return { reachable: false, status: 503 };
+          if (url.includes('error.example')) return { reachable: false, scanError: true };
+          return { reachable: true };
+        },
+      });
+      await reportUnreachableCompanyWebsites(report.results, summary);
+      const line = 'Irraggiungibile · alfa, beta · https://gone.example/ · http-503';
+      expect(log.mock.calls).toEqual([[line]]);
+      expect(fs.readFileSync(summary, 'utf8')).toBe(
+        `Esito precedente\n\n### Siti aziendali irraggiungibili\n\n    ${line}\n`,
+      );
+    } finally {
+      log.mockRestore();
+      fs.rmSync(directory, { recursive: true, force: true });
+    }
+  });
+
   it('deduplicates apex/www records and reuses a verified resolver target', () => {
     const targets = buildCompanyWebsiteTargets([
       { key: 'alpha-one', name: 'Alpha One', website: 'https://www.alpha.ch/careers' },

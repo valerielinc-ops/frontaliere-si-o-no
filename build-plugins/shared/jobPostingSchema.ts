@@ -1,3 +1,4 @@
+import { correctedCrawlerCompanyWebsite, crawlerCompanyWebsites } from '../../scripts/lib/crawler-company-websites.mjs';
 import { resolveRolloutSchemaPostingDate } from '../../scripts/lib/job-posting-date-rollout.mjs';
 /**
  * Canonical `JobPosting` structured-data builder.
@@ -654,7 +655,8 @@ export function employerWebsite(raw: unknown): string | undefined {
   let host: string;
   try { host = new URL(url).hostname.toLowerCase().replace(/^www\./, ''); } catch { return undefined; }
   if (host === new URL(CANONICAL_ORIGIN).hostname || isAtsHost(host) || isKnownAggregatorDomain(host)) return undefined;
-  return url;
+  const corrected = correctedCrawlerCompanyWebsite(host);
+  return corrected === undefined ? url : corrected ?? undefined;
 }
 
 /**
@@ -684,7 +686,10 @@ export function buildCompanyOrganization(
   const fallbackUrl = String(opts.fallbackUrl || '').trim();
   const identityUrl = profileUrl || (fallbackUrl ? (fallbackUrl.endsWith('/') ? fallbackUrl : `${fallbackUrl}/`) : '');
 
-  const sameAs = employerWebsite(job.companyWebsite) ?? employerWebsite(job.companyDomain);
+  const verifiedWebsite = crawlerCompanyWebsites.get(String(job.companyKey || ''));
+  const sameAs = verifiedWebsite
+    ? employerWebsite(verifiedWebsite.website)
+    : employerWebsite(job.companyWebsite) ?? employerWebsite(job.companyDomain);
   const rawLogo = job.companyLogoUrl && String(job.companyLogoUrl).trim().length > 0
     ? String(job.companyLogoUrl).trim()
     : undefined;

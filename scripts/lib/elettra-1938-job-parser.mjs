@@ -32,7 +32,7 @@ import { getCompanyDefaults } from './crawler-location-config.mjs';
 
 export const ELETTRA_1938_KEY = 'elettra-1938';
 export const ELETTRA_1938_COMPANY_NAME = 'Elettra 1938';
-export const ELETTRA_1938_COMPANY_DOMAIN = 'elettra1938.ch';
+export const ELETTRA_1938_COMPANY_DOMAIN = '';
 
 // elettra1938.ch is dead (NXDOMAIN). Elettra 1938 recruits through the shared
 // Gruppo Horien / FIAMM Components InRecruiting portal alongside sibling

@@ -6,11 +6,12 @@ import { realpathSync } from 'node:fs';
  *
  * The crawler deliberately publishes a bare HTTPS origin when the resolver
  * has no single verified apex/www winner. This audit probes exactly that
- * published origin, with the verified resolver target substituted when one is
- * available, and fails when the measured unreachable-host count exceeds the
+ * published URL for explicitly verified websites. For other records it uses
+ * the verified resolver origin or the apex fallback. It fails when the count exceeds the
  * committed baseline.
  */
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { crawlerCompanyWebsites } from './lib/crawler-company-websites.mjs';
+import { appendFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createSpecUrlPolicy, HEAD_FALLBACK_STATUSES } from './lib/prospector/public-fetch-policy.mjs';
@@ -81,8 +82,7 @@ function resolverTarget(domain, rawTarget) {
 
 /**
  * Build one probe target per published host. Apex/www records are one host
- * identity for this gate because the generator publishes the resolver winner
- * or the bare apex fallback for both forms.
+ * identity for this gate. The verified URL can include a required path.
  *
  * @param {Array<Record<string, unknown>>} companies
  * @param {Record<string, string|null>} [resolvedDomains]
@@ -107,9 +107,12 @@ export function buildCompanyWebsiteTargets(companies, resolvedDomains = {}) {
     }
 
     const domain = published.domain;
-    const resolvedTarget = hasOwn(resolvedDomains, domain)
-      ? resolverTarget(domain, resolvedDomains[domain])
-      : { targetUrl: published.targetUrl };
+    const verifiedWebsite = crawlerCompanyWebsites.get(label)?.website;
+    const resolvedTarget = verifiedWebsite === rawWebsite
+      ? { targetUrl: verifiedWebsite }
+      : hasOwn(resolvedDomains, domain)
+        ? resolverTarget(domain, resolvedDomains[domain])
+        : { targetUrl: published.targetUrl };
     const existing = targetsByDomain.get(domain);
     if (existing) {
       existing.companies.push(label);
@@ -382,7 +385,7 @@ export async function auditCompanyWebsiteReachability(companies, {
     }
   });
   const parsedBaseline = parseReachabilityBaseline(baseline);
-  const unreachable = results.filter((result) => !result?.reachable && !result?.scanError);
+  const unreachable = results.filter(isUnreachableHost);
   const unverified = results.filter((result) => result?.reachable && result?.verified === false);
   const scanErrors = results.filter((result) => result?.scanError || result?.reason === 'probe-error');
   const report = {
@@ -403,6 +406,28 @@ export async function auditCompanyWebsiteReachability(companies, {
     results,
   };
   return report;
+}
+
+function isUnreachableHost(result) {
+  return !result?.reachable && !result?.scanError;
+}
+
+export async function reportUnreachableCompanyWebsites(results, summaryPath = process.env.GITHUB_STEP_SUMMARY) {
+  const lines = results.filter(isUnreachableHost).map((result) => {
+    const url = result.targetUrl || result.sourceUrls.join(', ');
+    const reason = result.error && result.reason === 'probe-error'
+      ? `${result.reason} (${result.error})`
+      : result.reason;
+    return `Irraggiungibile · ${result.companies.join(', ')} · ${url} · ${reason}`
+      .replace(/[\x00-\x1f\x7f\u2028\u2029]/g, ' ');
+  });
+  for (const line of lines) console.log(line);
+  if (summaryPath && lines.length) {
+    const details = lines.map((line) => `    ${line}`).join('\n');
+    // Un problema del riepilogo non cambia il verdetto dell’audit.
+    await appendFile(summaryPath, `\n### Siti aziendali irraggiungibili\n\n${details}\n`)
+      .catch((error) => console.warn(`Riepilogo GitHub non scritto: ${error.message}`));
+  }
 }
 
 function parseArgs(argv) {
@@ -467,6 +492,7 @@ export async function runCompanyWebsiteReachabilityAudit(argv = process.argv.sli
   }
   console.log(`Company websites: ${report.publishedWebsites} published · ${report.auditedHosts} hosts audited`);
   console.log(`Reachable: ${report.reachableHosts} · verified: ${report.verifiedHosts} · unverified: ${report.unverifiedHosts} · unreachable: ${report.unreachableHosts} · scan-errors: ${report.scanErrors} · baseline: ${report.baseline.maxUnreachable}`);
+  await reportUnreachableCompanyWebsites(report.results);
   if (!report.reliable) {
     console.error(`Company website reachability audit could not verify ${report.scanErrors} host(s) because the public-fetch policy rejected the probe`);
     process.exitCode = 2;

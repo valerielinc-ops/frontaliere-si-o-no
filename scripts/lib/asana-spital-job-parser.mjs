@@ -30,7 +30,7 @@ import { createProspectiveChParser } from './prospective-ch-job-parser-common.mj
 
 export const ASANA_SPITAL_KEY = 'asana-spital';
 export const ASANA_SPITAL_COMPANY_NAME = 'asana Spital AG (Menziken / Leuggern)';
-export const ASANA_SPITAL_COMPANY_DOMAIN = 'asana-gruppe.ch';
+export const ASANA_SPITAL_COMPANY_DOMAIN = '';
 
 const parser = createProspectiveChParser({
   companyKey: ASANA_SPITAL_KEY,
@@ -43,12 +43,12 @@ const parser = createProspectiveChParser({
   defaultPostalCode: '5737',
   publicCareerUrl: 'https://www.spitalmenziken.ch/karriere',
   defaultSourceLang: 'de',
+  legacyCorporateHosts: ['asana-gruppe.ch'],
   extraTrustedHosts: [
     'spitalmenziken.ch',
     'jobs.spitalmenziken.ch',
     'spitalleuggern.ch',
     'jobs.spitalleuggern.ch',
-    'asana-gruppe.ch',
   ],
   // Listing payload = 24-36 % of the rendered vacancy (audit 2026-09-29):
   // the "Abteilungsbeschrieb" and the "Was Dich erwartet" benefit blocks exist only on the directlink page.
