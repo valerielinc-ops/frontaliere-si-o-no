@@ -1,9 +1,9 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   MEDIAMARKT_KEY,
   MEDIAMARKT_COMPANY_NAME,
   fetchAllMediamarktJobs,
-  htmlToMarkdown,
+  parseMediamarktListing,
   isMediamarktJob,
   isTrustedDomain,
 } from '../scripts/lib/mediamarkt-job-parser.mjs';
@@ -136,133 +136,46 @@ describe('MediaMarkt crawler parser', () => {
   });
 });
 
-describe('fetchAllMediamarktJobs (MediaMarkt Azure Search)', () => {
-  beforeEach(() => {
-    process.env.JOBS_CRAWLER_RETRY_BASE_MS = '0';
-  });
+describe('MediaMarkt SuccessFactors', () => {
+  const row = (brand: string, id: string) =>
+    `<tr><td><a href="/${brand}/job/Basel-Smartbar-4053/${id}/">Mitarbeiter*in Smartbar</a></td></tr>`;
+  const page = (first: number, last: number, total: number, rows: string) =>
+    `<table id="searchresults" aria-label="Search results for CH. Results ${first} to ${last} of ${total}">${rows}</table>`;
+  const detail = `<div itemscope itemtype="http://schema.org/JobPosting">
+    <meta itemprop="streetAddress" content="Basel, CH, 4053">
+    <meta itemprop="datePosted" content="${recentSourceDate()}">
+    <span itemprop="description" xml:lang="de-CH"><p>${'Wir beraten Kunden an der Smartbar, prüfen Geräte und dokumentieren Reparaturen. Das Team organisiert Ersatzteile und stimmt Termine mit der Werkstatt ab. '.repeat(4)}</p></span>
+  </div>`;
 
-  afterEach(() => {
-    vi.restoreAllMocks();
-    delete process.env.JOBS_CRAWLER_RETRY_BASE_MS;
-  });
-
-  function apiRecord(over = {}) {
-    return {
-      jobId: '100208-de_CH',
-      language: 'de_CH',
-      defaultLocale: 'de_CH',
-      title: 'Logistikmitarbeiter*in 100%',
-      businessArea: 'Store - Logistics',
-      careerLevel: 'fino a 10 anni di esperienza',
-      employmentType: 'Full Time',
-      datePosted: recentSourceDate(),
-      link: 'https://careers.mediamarktsaturn.com/job-invite/100208/?locale=de_CH',
-      description: '<div><h2>Deine Mission</h2><ul><li>Warenannahme und Warenausgabe organisieren</li><li>Die Verkaufsfläche ordentlich halten</li></ul><h2>Dein Match mit uns</h2><p>Du arbeitest zuverlässig im Team und hast Freude am Umgang mit Menschen.</p></div>',
-      addresses: [{
-        street: 'Feldstrasse 30',
-        city: 'Gümligen',
-        country: 'CHE',
-        postalCode: '3073',
-        isPrimary: true,
-      }],
-      legalEntity: 'Media Markt Muri Bern',
-      ...over,
-    };
-  }
-
-  function mockSearch(records: unknown[]) {
-    vi.spyOn(globalThis, 'fetch').mockResolvedValue({
-      ok: true,
-      status: 200,
-      json: async () => ({ '@odata.count': records.length, value: records }),
-    } as unknown as Response);
-  }
-
-  it('converts the SPA API record into a source-backed Swiss job', async () => {
-    const postedAt = recentSourceDate();
-    mockSearch([apiRecord({ datePosted: postedAt })]);
-
-    const jobs = await fetchAllMediamarktJobs();
+  it('segue startrow, filtra il marchio e usa CAP e località dalla scheda', async () => {
+    const fetchPage = vi.fn(async (url: string) => {
+      const parsed = new URL(url);
+      if (parsed.pathname !== '/search/') return detail;
+      expect(parsed.searchParams.get('locationsearch')).toBe('CH');
+      return parsed.searchParams.has('startrow')
+        ? page(2, 2, 2, row('MediaMarktCH', '1467585233'))
+        : page(1, 1, 2, row('AltroMarchio', '123'));
+    });
+    const jobs = await fetchAllMediamarktJobs({ fetchPage, detailDelayMs: 0 });
+    expect(fetchPage.mock.calls[1][0]).toContain('startrow=1');
     expect(jobs).toHaveLength(1);
     expect(jobs[0]).toMatchObject({
-      id: 'mediamarkt-100208',
-      title: 'Logistikmitarbeiter*in 100%',
-      sourceLang: 'de',
-      location: 'Gümligen',
-      canton: 'BE',
-      postalCode: '3073',
-      streetAddress: 'Feldstrasse 30',
-      addressCountry: 'CH',
-      employmentType: 'FULL_TIME',
-      contract: 'full-time',
-      category: 'Logistica',
-      sector: 'Commercio al dettaglio / Elettronica',
-      datePosted: postedAt,
+      id: 'mediamarkt-1467585233', canton: 'BS', postalCode: '4053',
+      addressLocality: 'Basel', addressCountry: 'CH', sourceLang: 'de',
+      description: expect.stringContaining('Smartbar'),
       postingDateSource: 'reported',
     });
-    expect(jobs[0].description).toContain('## Deine Mission');
-    expect(jobs[0].description).toMatch(/(^|\n)- /);
-    expect(jobs[0].descriptionByLocale.de).toBe(jobs[0].description);
+    expect(jobs[0]).not.toHaveProperty('streetAddress');
   });
 
-  it('keeps the source location when the API lists a foreign address first', async () => {
-    mockSearch([apiRecord({
-      jobId: '100209-de_CH',
-      addresses: [
-        { city: 'Ingolstadt', country: 'DE', isPrimary: true },
-        { city: 'Zürich', country: 'CHE', postalCode: '8045' },
-      ],
-    })]);
-
-    const jobs = await fetchAllMediamarktJobs();
-    expect(jobs).toHaveLength(1);
-    expect(jobs[0]).toMatchObject({ location: 'Zürich', canton: 'ZH', postalCode: '8045' });
+  it('rifiuta un conteggio assente o incompatibile con le righe', () => {
+    expect(() => parseMediamarktListing(page(1, 2, 2, row('MediaMarktCH', '123')))).toThrow(/incompleta/);
+    expect(() => parseMediamarktListing(row('MediaMarktCH', '123'))).toThrow(/conteggio/);
   });
 
-  it('resolves the canton from the official Swiss postal directory', async () => {
-    mockSearch([apiRecord({
-      jobId: '100211-de_CH',
-      addresses: [{ city: '', name: 'Media Markt Brig', country: 'CHE', postalCode: '3902', isPrimary: true }],
-    })]);
-
-    const jobs = await fetchAllMediamarktJobs();
-    expect(jobs).toHaveLength(1);
-    expect(jobs[0]).toMatchObject({ location: 'Glis', canton: 'VS', postalCode: '3902' });
-  });
-
-  it('deduplicates locale variants by the stable internal job ID', async () => {
-    mockSearch([
-      apiRecord(),
-      apiRecord({ jobId: '100208-it_IT', language: 'it_IT', title: 'Addetto alla logistica 100%' }),
-    ]);
-
-    const jobs = await fetchAllMediamarktJobs();
-    expect(jobs).toHaveLength(1);
-    expect(jobs[0].id).toBe('mediamarkt-100208');
-    expect(jobs[0].sourceLang).toBe('de');
-  });
-
-  it('does not publish a record without a resolvable Swiss locality', async () => {
-    mockSearch([apiRecord({
-      jobId: '100210-de_CH',
-      addresses: [{ city: 'Unknownville', country: 'CHE', postalCode: '' }],
-    })]);
-
-    await expect(fetchAllMediamarktJobs()).resolves.toEqual([]);
-  });
-
-  it('preserves headings and list structure from the source description', () => {
-    expect(htmlToMarkdown('<h2>Aufgaben</h2><ul><li>Erster Punkt</li><li>Zweiter Punkt</li></ul>'))
-      .toBe('## Aufgaben\n\n- Erster Punkt\n- Zweiter Punkt');
-  });
-
-  it('propagates an API failure instead of treating it as an empty listing', async () => {
-    vi.spyOn(globalThis, 'fetch').mockResolvedValue({
-      ok: false,
-      status: 503,
-      json: async () => ({}),
-    } as unknown as Response);
-
-    await expect(fetchAllMediamarktJobs()).rejects.toThrow(/MediaMarkt search API/);
+  it('rifiuta l’intero snapshot quando una scheda non ha il corpo', async () => {
+    const fetchPage = async (url: string) => url.includes('/search/')
+      ? page(1, 1, 1, row('MediaMarktCH', '123')) : '<html></html>';
+    await expect(fetchAllMediamarktJobs({ fetchPage })).rejects.toThrow(/scheda 123 incompleta/);
   });
 });

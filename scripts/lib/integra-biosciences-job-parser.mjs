@@ -51,6 +51,7 @@ import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify, stripHtml, normalizeSpace } from './crawler-template.mjs';
 import {  inferSwissTargetCanton, inferAnyCanton  } from './target-swiss-locations.mjs';
 import { looksLikeAntiBotChallenge } from './jina-proxy.mjs';
+import { createAntiBotFetcher } from './antibot-fetch.mjs';
 import { robotsEnforced } from './robots-policy.mjs';
 import { createPoliteClient } from './ticino-comuni-polite-client.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
@@ -218,7 +219,7 @@ function createDirectHtmlFetcher() {
 
       if ([401, 403, 429].includes(response.status)
           || looksLikeAntiBotChallenge(await response.clone().text())) {
-        throw new Error('INTEGRA robots.txt request was blocked');
+        throw Object.assign(new Error('INTEGRA robots.txt request was blocked'), { sourceBlocked: true });
       }
       return response;
     },
@@ -232,7 +233,7 @@ function createDirectHtmlFetcher() {
     const response = await client.fetch(target.href);
     if (!response.ok) {
       await response.body?.cancel();
-      throw new Error(`HTTP ${response.status}`);
+      throw Object.assign(new Error(`HTTP ${response.status}`), { status: response.status });
     }
     return response.text();
   };
@@ -242,7 +243,7 @@ async function readSourceHtml(fetchPage, label) {
   try {
     const html = await fetchPage();
     if (typeof html !== 'string' || !html.trim()) throw new Error('empty response body');
-    if (looksLikeAntiBotChallenge(html)) throw new Error('anti-bot challenge');
+    if (looksLikeAntiBotChallenge(html)) throw Object.assign(new Error('anti-bot challenge'), { sourceBlocked: true });
     return html;
   } catch (error) {
     throw new Error(`INTEGRA ${label} read failed: ${error.message}`, { cause: error });
@@ -574,12 +575,35 @@ export async function fetchAllIntegraBiosciencesJobs({
   fetchListing,
   fetchDetail,
 } = {}) {
+  const fetchDirect = createDirectHtmlFetcher();
+  let browser;
+  const readWithBrowserRescue = async (url, label) => {
+    try {
+      return await readSourceHtml(() => fetchDirect(url), label);
+    } catch (cause) {
+      // Il browser è limitato alle fonti ufficiali e applica robots.txt.
+      const failure = cause.cause;
+      if (!failure?.sourceBlocked && ![403, 429].includes(failure?.status)) throw cause;
+      const target = new URL(url);
+      if (target.protocol !== 'https:' || target.username || target.password
+        || !isTrustedDomain(target.href)) throw cause;
+      browser ??= createAntiBotFetcher({ step: 'browser' });
+      return await browser.fetchHtml(target.href);
+    }
+  };
+  try {
+    return await collectIntegraBiosciencesJobs(
+      fetchListing ?? (() => readWithBrowserRescue(CAREER_URL, 'listing')),
+      fetchDetail ?? ((url) => readWithBrowserRescue(url, 'detail')),
+    );
+  } finally {
+    await browser?.close();
+  }
+}
+
+async function collectIntegraBiosciencesJobs(readListing, readDetail) {
   console.log(`🔍 Fetching INTEGRA Biosciences jobs`);
   console.log(`   Source: ${CAREER_URL}`);
-
-  const fetchDirect = createDirectHtmlFetcher();
-  const readListing = fetchListing ?? (() => fetchDirect(CAREER_URL));
-  const readDetail = fetchDetail ?? fetchDirect;
   let listingHtml;
   try {
     listingHtml = await readSourceHtml(readListing, 'listing');

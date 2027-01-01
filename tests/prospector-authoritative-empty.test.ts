@@ -391,3 +391,49 @@ describe('prospector source-backed empty listing contract', () => {
     expect(error.specFetchReceipt.pages).toBeGreaterThanOrEqual(21);
   });
 });
+
+
+describe('seed di un singolo annuncio', () => {
+  beforeEach(() => clearPoliteFetchStateForTests());
+
+  const single = (host: string, seedIsVacancy?: boolean) => ({
+    ...spec(''),
+    companyHost: host,
+    seedUrls: [`https://${host}/job/123/`],
+    ...(seedIsVacancy ? { seedIsVacancy } : {}),
+  });
+
+  it.each([
+    ['apply.refline.ch', 'Das Inserat ist nicht mehr publiziert'],
+    ['link.ostendis.com', 'diese Publikation nicht vorhanden oder wurde vom Auftraggeber zurückgezogen'],
+  ])('riconosce il ritiro su %s solo per un seed esplicito', async (host, marker) => {
+    const source = runtime(`<p>${marker}</p>`);
+    const retired = await runSpecInProduction(single(host, true), source);
+    expect(isAuthoritativeEmptySnapshot(retired)).toBe(true);
+    expect(retired).toHaveProperty('authoritativeEmptyEvidence', expect.stringContaining(marker));
+    expect(isAuthoritativeEmptySnapshot(await runSpecInProduction(single(host), source))).toBe(false);
+  });
+
+  it.each([404, 410])('accetta HTTP %i sul seed esplicito', async (status) => {
+    const source = {
+      ...runtime(),
+      fetchImpl: async (input: string | URL | Request) => String(input).endsWith('/robots.txt')
+        ? response(String(input), '')
+        : { ...response(String(input), 'Offerta rimossa'), status, ok: false },
+    };
+    const retired = await runSpecInProduction(single('employer.example', true), source);
+    expect(isAuthoritativeEmptySnapshot(retired)).toBe(true);
+    expect(retired).toHaveProperty('authoritativeEmptyEvidence', expect.stringContaining(`HTTP ${status}`));
+    await expect(runSpecInProduction(single('employer.example'), source)).rejects.toThrow(`HTTP ${status}`);
+  });
+
+  it.each([403, 503])('mantiene HTTP %i come guasto', async (status) => {
+    const source = {
+      ...runtime(),
+      fetchImpl: async (input: string | URL | Request) => String(input).endsWith('/robots.txt')
+        ? response(String(input), '')
+        : { ...response(String(input), ''), status, ok: false },
+    };
+    await expect(runSpecInProduction(single('employer.example', true), source)).rejects.toThrow();
+  });
+});

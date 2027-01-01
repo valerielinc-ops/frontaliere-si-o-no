@@ -21,5 +21,6 @@ runStandardCrawlerPipeline({
   isCompanyJob: isProSenectuteTiJob,
   isTrustedDomain,
   defaultSourceLang: 'it',
+  allowAuthoritativeEmptySnapshot: true,
   prepareExistingJobs: (jobs) => dropFabricatedDescriptions(jobs, PROSENECTUTE_TI_FABRICATED_DESCRIPTION_RE, PROSENECTUTE_TI_COMPANY_NAME),
 }).catch((err) => { console.error(`❌ Pro Senectute TI crawler failed: ${err?.message || err}`); process.exit(1); });

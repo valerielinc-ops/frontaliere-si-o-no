@@ -93,6 +93,7 @@ function careerLinksFromPage(body, baseUrl) {
  * @property {string} [verifiedEmployerDomain] Domain verified during TRACE; it is the only origin eligible for the employer-site location proof
  * @property {string} platform            registrable domain of the ATS, '' when self-hosted
  * @property {'jsonld'|'microdata'|'template'|'known-template'|'free-text'} mode
+ * @property {boolean} [seedIsVacancy] Il seed coincide con il singolo JobPosting della pagina
  * @property {string[]} seedUrls
  * @property {'rss'} [listingFormat] Official RSS listing with job details on the feed origin
  * @property {string[]} [transportFallbackSeedUrls] Listing seeds tried only after a primary seed fails without receiving an HTTP response
@@ -707,6 +708,10 @@ export async function synthesizeSpec(candidate, runtime = {}) {
     platform: candidate.platform || inferredPlatform,
     mode: /** @type {'jsonld'|'microdata'|'template'|'known-template'|'free-text'} */ (via),
     seedUrls: [res.url],
+    ...(vacancies.length === 1 && vacancies[0].via === 'jsonld'
+      && vacancies[0].urlExplicit === true
+      && normalizedHttpUrl(vacancies[0].url) === normalizedHttpUrl(res.url)
+      ? { seedIsVacancy: true } : {}),
     detailTemplate: via === FREE_TEXT_MODE
       ? undefined
       : familyDetailTemplate || commonUrlTemplate(vacancies.map((v) => v.url)) || undefined,

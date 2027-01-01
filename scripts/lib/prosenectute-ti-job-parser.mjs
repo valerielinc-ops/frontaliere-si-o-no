@@ -29,6 +29,9 @@ import { sourcePostingDateFields } from './source-posting-date.mjs';
  * Healthcare titles (Infermieri, Op. socio-assistenziali, Educatori) are
  * exactly the high-demand profiles for frontaliere readers.
  */
+import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
+import { readAttr, scanMarkupTags } from './html-attr.mjs';
+import { textOf } from './prospector/extract.mjs';
 import { createHash } from 'node:crypto';
 import { slugify } from './crawler-template.mjs';
 import {
@@ -111,6 +114,27 @@ export function parseProSenectuteListing(html) {
   return out;
 }
 
+function isRecognizedEmptyListing(html) {
+  const content = html.replace(/<!--[\s\S]*?-->|<(script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/giu, '');
+  const title = /<h1\b[^>]*>([\s\S]*?)<\/h1\s*>/iu.exec(content);
+  const paragraph = /<p\b[^>]*>([\s\S]*?)<\/p\s*>/giu;
+  if (textOf(title?.[1] || '') !== 'Offerte di lavoro'
+    || ![...content.matchAll(paragraph)].some(([, body]) =>
+      textOf(body).includes('I presenti concorsi restano aperti anche in assenza di un effettivo fabbisogno di personale'))) {
+    return false;
+  }
+  const links = scanMarkupTags(content, 'a');
+  return !links.some(({ raw, end, closing }, index) => {
+    if (closing) return false;
+    const href = decodeEntities(readAttr(raw, 'href'));
+    let decodedHref = href;
+    try { decodedHref = decodeURIComponent(href); } catch {}
+    if (!/\.pdf(?:[?#]|$)/iu.test(decodedHref)) return false;
+    const text = textOf(content.slice(end, links[index + 1]?.start));
+    return /concorso/iu.test(decodedHref) || /concorso/iu.test(decodeEntities(text));
+  });
+}
+
 /**
  * Description fields of one concorso: the text of its PDF, in its own
  * language. The crawler used to wrap it in lines of its own (the title, a
@@ -139,10 +163,14 @@ export async function fetchAllProSenectuteTiJobs() {
   const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 30000;
   console.log(`🤝 Fetching ${PROSENECTUTE_TI_COMPANY_NAME} jobs`);
   console.log(`   Source: ${LISTING_URL}\n`);
-  const html = await fetchHtml(LISTING_URL);
+  const { status, body: html } = await fetchHtml(LISTING_URL, { includeStatus: true });
   const items = parseProSenectuteListing(html);
   console.log(`  ✓ ${items.length} concorsi trovati`);
-  if (!items.length) return [];
+  if (!items.length) {
+    return status === 200 && isRecognizedEmptyListing(html)
+      ? markAuthoritativeEmptySnapshot([], 'Pagina Offerte di lavoro riconosciuta, senza PDF di concorso.')
+      : [];
+  }
 
   const jobs = [];
   for (const it of items) {

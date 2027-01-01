@@ -362,3 +362,23 @@ describe('Prospector synthesis transient source failures', () => {
     expect(attempted).toHaveLength(5);
   });
 });
+
+it.each([
+  ['https://employer.example/job/123/', true],
+  ['https://employer.example/job/456/', false],
+  [undefined, false],
+])('imposta seedIsVacancy solo con URL esplicito coincidente (%s)', async (url, expected) => {
+  const seed = 'https://employer.example/job/123/';
+  politeFetch.mockResolvedValue({
+    ok: true, status: 200, url: seed,
+    body: `<script type="application/ld+json">${JSON.stringify({
+      '@type': 'JobPosting',
+      title: 'Tecnico di manutenzione',
+      description: 'Cerchiamo una persona esperta per la manutenzione di impianti industriali e la collaborazione con il nostro team tecnico.',
+      url,
+    })}</script>`,
+  });
+  const { spec } = await synthesizeSpec({ careersUrl: seed, domain: 'employer.example', name: 'Employer' });
+  expect(spec).not.toBeNull();
+  expect(spec?.seedIsVacancy === true).toBe(expected);
+});

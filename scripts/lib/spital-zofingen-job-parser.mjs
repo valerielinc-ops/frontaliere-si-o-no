@@ -17,6 +17,7 @@
  */
 import { identifiedPostingPublication } from './identified-posting-publication.mjs';
 import { sourcePostingDateFields, withLegacyPostingDay } from './source-posting-date.mjs';
+import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify } from './crawler-template.mjs';
@@ -132,20 +133,29 @@ function listingTotalFromChips(html = '') {
 /**
  * The live board is a complete source-membership snapshot only when its active
  * “Alle N” filter count matches every unique detail URL in its single jobsList.
+ * Per lo zero serve anche il messaggio esplicito della bacheca.
  * A missing/ambiguous count, container, malformed link, duplicate URL, or
  * pagination/listing mismatch leaves the ordinary shrink guard in charge.
  */
 function inspectSpitalZofingenListing(html = '') {
   const source = String(html || '');
+  const pageDetailUrls = parseSpitalZofingenListing(source);
+  const total = listingTotalFromChips(source);
+  const sourceText = jobPostingDescriptionText(source).replace(/\s+/gu, ' ').trim();
+  if (total === 0
+    && pageDetailUrls.length === 0
+    && /\bZurzeit\s+haben\s+wir\s+keine\s+offenen\s+Stellen\.?/iu.test(sourceText)) {
+    return { detailUrls: pageDetailUrls, complete: true, total: 0 };
+  }
+
   const jobsLists = classedElementBlocks(source, 'div', 'jobsList');
   if (jobsLists.length !== 1 || !jobsLists[0].complete) {
-    return { detailUrls: parseSpitalZofingenListing(source), complete: false };
+    return { detailUrls: pageDetailUrls, complete: false };
   }
 
   const listingHtml = jobsLists[0].html;
   const detailUrls = parseSpitalZofingenListing(listingHtml);
-  const total = listingTotalFromChips(source);
-  if (total === null) return { detailUrls, complete: false };
+  if (total === null || total === 0) return { detailUrls, complete: false };
 
   const jobAnchors = scanMarkupStartTags(listingHtml, 'a').filter(({ raw }) => (
     readAttr(raw, 'class').split(/\s+/u).includes('job')
@@ -225,10 +235,20 @@ export async function fetchAllSpitalZofingenJobs({ existingJobs = [] } = {}) {
   const listing = inspectSpitalZofingenListing(listingHtml);
   const detailUrls = listing.detailUrls;
   console.log(`  ✓ ${detailUrls.length} jobs from board listing`);
-  if (!detailUrls.length) return [];
   const retiredSourceProof = listing.complete
     ? retiredSpitalZofingenSourceProof(existingJobs, detailUrls)
     : [];
+  if (!detailUrls.length) {
+    if (!listing.complete || listing.total !== 0) return [];
+    console.log('  🧾 La bacheca ufficiale conferma zero posti aperti.');
+    return attachRetiredSourceProof(
+      markAuthoritativeEmptySnapshot(
+        [],
+        'Bacheca ufficiale: Alle 0 e Zurzeit haben wir keine offenen Stellen.',
+      ),
+      retiredSourceProof,
+    );
+  }
 
   const jobs = [];
   for (const url of detailUrls) {
