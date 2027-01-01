@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "arizonapool-ch-cf21f275ef1b",
-      "slug": "tecnico-a-di-piscine-80-bis-100-arizona-pool-ag-laufen-bl",
+      "slug": "tecnico-a-di-piscine-80-bis-100-arizona-pool-ag-laufen",
       "slugByLocale": {
-        "it": "tecnico-a-di-piscine-80-bis-100-arizona-pool-ag-laufen-bl",
-        "en": "swimming-pool-technician-80-to-100-arizona-pool-ag-laufen-bl",
-        "de": "schwimmbadtechniker-in-80-bis-100-laufen-bl-arizonapool-ch-ch",
-        "fr": "technicien-ne-de-piscine-80-a-100-arizona-pool-ag-laufen-bl"
+        "de": "schwimmbadtechniker-in-80-bis-100-arizona-pool-ag-laufen",
+        "it": "tecnico-a-di-piscine-80-bis-100-arizona-pool-ag-laufen",
+        "en": "swimming-pool-technician-80-to-100-arizona-pool-ag-laufen",
+        "fr": "technicien-ne-de-piscine-80-a-100-arizona-pool-ag-laufen"
       },
       "company": "Arizona Pool AG",
       "companyKey": "arizonapool-ch",
@@ -54,28 +54,36 @@
       "applyUrl": "https://www.arizonapool.ch/karriere",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "schwimmbadtechniker-in-80-bis-100-arizona-pool-ag-laufen",
-        "schwimmbadtechniker-in-80-bis-100-laufen-bl-arizonapool-ch-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "schwimmbadtechniker-in-80-bis-100-laufen-bl-arizonapool-ch-ch",
-          "schwimmbadtechniker-in-80-bis-100-arizona-pool-ag-laufen"
+          "schwimmbadtechniker-in-80-bis-100-arizona-pool-ag-laufen",
+          "tecnico-a-di-piscine-80-bis-100-arizona-pool-ag-laufen-bl"
         ],
         "en": [
+          "tecnico-a-di-piscine-80-bis-100-arizona-pool-ag-laufen-bl",
           "schwimmbadtechniker-in-80-bis-100-laufen-bl-arizonapool-ch-ch",
-          "schwimmbadtechniker-in-80-bis-100-arizona-pool-ag-laufen"
-        ],
-        "de": [
-          "schwimmbadtechniker-in-80-bis-100-arizona-pool-ag-laufen"
+          "schwimmbadtechniker-in-80-bis-100-arizona-pool-ag-laufen",
+          "swimming-pool-technician-80-to-100-arizona-pool-ag-laufen-bl"
         ],
         "fr": [
+          "tecnico-a-di-piscine-80-bis-100-arizona-pool-ag-laufen-bl",
           "schwimmbadtechniker-in-80-bis-100-laufen-bl-arizonapool-ch-ch",
-          "schwimmbadtechniker-in-80-bis-100-arizona-pool-ag-laufen"
+          "schwimmbadtechniker-in-80-bis-100-arizona-pool-ag-laufen",
+          "technicien-ne-de-piscine-80-a-100-arizona-pool-ag-laufen-bl"
+        ],
+        "de": [
+          "tecnico-a-di-piscine-80-bis-100-arizona-pool-ag-laufen-bl",
+          "schwimmbadtechniker-in-80-bis-100-laufen-bl-arizonapool-ch-ch"
         ]
       },
-      "firstSeenAt": "2026-12-31T22:29:02.045Z",
+      "previousSlugs": [
+        "tecnico-a-di-piscine-80-bis-100-arizona-pool-ag-laufen-bl",
+        "schwimmbadtechniker-in-80-bis-100-arizona-pool-ag-laufen",
+        "schwimmbadtechniker-in-80-bis-100-laufen-bl-arizonapool-ch-ch",
+        "swimming-pool-technician-80-to-100-arizona-pool-ag-laufen-bl",
+        "technicien-ne-de-piscine-80-a-100-arizona-pool-ag-laufen-bl"
+      ],
       "salaryMin": 70000,
       "salaryMax": 102500,
       "salarySource": "estimated",
@@ -91,7 +99,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T10:27:28.930Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-31T22:29:02.045Z"
     }
   ]
 }

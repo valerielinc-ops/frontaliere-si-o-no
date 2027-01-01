@@ -27797,12 +27797,12 @@
     },
     {
       "id": "stellentreff-e3e81213fddf",
-      "slug": "pittore-pittrice-con-mansioni-varie-stellentreff-ag-appenzell-appenzell-innerrhoden",
+      "slug": "pittore-pittrice-con-mansioni-varie-stellentreff-ag-appenzell",
       "slugByLocale": {
-        "it": "pittore-pittrice-con-mansioni-varie-stellentreff-ag-appenzell-appenzell-innerrhoden",
-        "en": "painter-with-varied-assignments-stellentreff-ag-appenzell-appenzell-innerrhoden",
         "de": "maler-in-mit-vielseitigen-einsatzen-appenzell-appenzell-innerrhoden-stellentreff-ch",
-        "fr": "peintre-avec-des-missions-variees-stellentreff-ag-appenzell-appenzell-innerrhoden"
+        "it": "pittore-pittrice-con-mansioni-varie-stellentreff-ag-appenzell",
+        "en": "painter-with-varied-assignments-stellentreff-ag-appenzell",
+        "fr": "peintre-avec-des-missions-variees-stellentreff-ag-appenzell"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -27844,21 +27844,6 @@
       "applyUrl": "https://www.stellentreff.ch/stellen/maler-in-appenzell-dauerstelle-124531/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "it": [
-          "maler-in-mit-vielseitigen-einsatzen-appenzell-appenzell-innerrhoden-stellentreff-ch"
-        ],
-        "en": [
-          "maler-in-mit-vielseitigen-einsatzen-appenzell-appenzell-innerrhoden-stellentreff-ch"
-        ],
-        "fr": [
-          "maler-in-mit-vielseitigen-einsatzen-appenzell-appenzell-innerrhoden-stellentreff-ch"
-        ]
-      },
-      "previousSlugs": [
-        "maler-in-mit-vielseitigen-einsatzen-appenzell-appenzell-innerrhoden-stellentreff-ch"
-      ],
-      "firstSeenAt": "2026-12-31T21:12:13.989Z",
       "salaryMin": 67000,
       "salaryMax": 100500,
       "salarySource": "estimated",
@@ -27877,7 +27862,33 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-31T09:10:03.318Z",
       "validThroughSource": "last-observed-window",
-      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
+      "firstSeenAt": "2026-12-31T21:12:13.989Z",
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "maler-in-mit-vielseitigen-einsatzen-appenzell-appenzell-innerrhoden-stellentreff-ch",
+          "pittore-pittrice-con-mansioni-varie-stellentreff-ag-appenzell-appenzell-innerrhoden"
+        ],
+        "en": [
+          "pittore-pittrice-con-mansioni-varie-stellentreff-ag-appenzell-appenzell-innerrhoden",
+          "maler-in-mit-vielseitigen-einsatzen-appenzell-appenzell-innerrhoden-stellentreff-ch",
+          "painter-with-varied-assignments-stellentreff-ag-appenzell-appenzell-innerrhoden"
+        ],
+        "fr": [
+          "pittore-pittrice-con-mansioni-varie-stellentreff-ag-appenzell-appenzell-innerrhoden",
+          "maler-in-mit-vielseitigen-einsatzen-appenzell-appenzell-innerrhoden-stellentreff-ch",
+          "peintre-avec-des-missions-variees-stellentreff-ag-appenzell-appenzell-innerrhoden"
+        ],
+        "de": [
+          "pittore-pittrice-con-mansioni-varie-stellentreff-ag-appenzell-appenzell-innerrhoden"
+        ]
+      },
+      "previousSlugs": [
+        "maler-in-mit-vielseitigen-einsatzen-appenzell-appenzell-innerrhoden-stellentreff-ch",
+        "pittore-pittrice-con-mansioni-varie-stellentreff-ag-appenzell-appenzell-innerrhoden",
+        "painter-with-varied-assignments-stellentreff-ag-appenzell-appenzell-innerrhoden",
+        "peintre-avec-des-missions-variees-stellentreff-ag-appenzell-appenzell-innerrhoden"
+      ]
     },
     {
       "id": "stellentreff-87abef8a8c0b",
@@ -54776,11 +54787,11 @@
     },
     {
       "id": "stellentreff-60e17675f16e",
-      "slug": "pittore-pittrice-per-impermeabilizzazioni-stellentreff-ag-dielsdorf-zurich",
+      "slug": "pittore-pittrice-per-impermeabilizzazioni-stellentreff-ag-dielsdorf",
       "slugByLocale": {
-        "it": "pittore-pittrice-per-impermeabilizzazioni-stellentreff-ag-dielsdorf-zurich",
-        "en": "painter-for-waterproofing-stellentreff-ag-dielsdorf-zurich",
         "de": "maler-in-fur-abdichtungen-dielsdorf-zurich-stellentreff-ch",
+        "it": "pittore-pittrice-per-impermeabilizzazioni-stellentreff-ag-dielsdorf",
+        "en": "painter-for-waterproofing-stellentreff-ag-dielsdorf-zurich",
         "fr": "peintre-pour-travaux-d-etancheite-stellentreff-ag-dielsdorf-zurich"
       },
       "company": "Stellentreff AG",
@@ -54823,28 +54834,32 @@
       "applyUrl": "https://www.stellentreff.ch/stellen/maler-in-dielsdorf-temporaer-124436/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "maler-in-per-abdichtungen-stellentreff-ag-dielsdorf",
-        "maler-in-fur-abdichtungen-dielsdorf-zurich-stellentreff-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "maler-in-fur-abdichtungen-dielsdorf-zurich-stellentreff-ch",
-          "maler-in-per-abdichtungen-stellentreff-ag-dielsdorf"
+          "maler-in-per-abdichtungen-stellentreff-ag-dielsdorf",
+          "pittore-pittrice-per-impermeabilizzazioni-stellentreff-ag-dielsdorf-zurich"
         ],
         "en": [
+          "pittore-pittrice-per-impermeabilizzazioni-stellentreff-ag-dielsdorf-zurich",
+          "maler-in-per-abdichtungen-stellentreff-ag-dielsdorf",
+          "maler-in-fur-abdichtungen-dielsdorf-zurich-stellentreff-ch"
+        ],
+        "fr": [
+          "pittore-pittrice-per-impermeabilizzazioni-stellentreff-ag-dielsdorf-zurich",
           "maler-in-per-abdichtungen-stellentreff-ag-dielsdorf",
           "maler-in-fur-abdichtungen-dielsdorf-zurich-stellentreff-ch"
         ],
         "de": [
+          "pittore-pittrice-per-impermeabilizzazioni-stellentreff-ag-dielsdorf-zurich",
           "maler-in-per-abdichtungen-stellentreff-ag-dielsdorf"
-        ],
-        "fr": [
-          "maler-in-per-abdichtungen-stellentreff-ag-dielsdorf",
-          "maler-in-fur-abdichtungen-dielsdorf-zurich-stellentreff-ch"
         ]
       },
-      "firstSeenAt": "2026-12-31T21:12:13.960Z",
+      "previousSlugs": [
+        "pittore-pittrice-per-impermeabilizzazioni-stellentreff-ag-dielsdorf-zurich",
+        "maler-in-per-abdichtungen-stellentreff-ag-dielsdorf",
+        "maler-in-fur-abdichtungen-dielsdorf-zurich-stellentreff-ch"
+      ],
       "salaryMin": 76000,
       "salaryMax": 113500,
       "salarySource": "estimated",
@@ -54863,6 +54878,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-31T09:10:03.290Z",
       "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-31T21:12:13.960Z",
       "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
@@ -56317,11 +56333,11 @@
     },
     {
       "id": "stellentreff-4dc1c98578e6",
-      "slug": "pittore-pittrice-operaio-a-ausiliario-a-per-nuove-costruzioni-e-ristrutturazioni-stellentreff-ag-sursee-luzern",
+      "slug": "pittore-pittrice-operaio-a-ausiliario-a-per-nuove-costruzioni-e-ristrutturazioni-stellentreff-ag-sursee",
       "slugByLocale": {
-        "it": "pittore-pittrice-operaio-a-ausiliario-a-per-nuove-costruzioni-e-ristrutturazioni-stellentreff-ag-sursee-luzern",
-        "en": "painter-assistant-for-new-construction-and-renovations-stellentreff-ag-sursee-luzern",
         "de": "maler-in-hilfsarbeiter-in-fur-neubau-und-renovationen-sursee-luzern-stellentreff-ch",
+        "it": "pittore-pittrice-operaio-a-ausiliario-a-per-nuove-costruzioni-e-ristrutturazioni-stellentreff-ag-sursee",
+        "en": "painter-assistant-for-new-construction-and-renovations-stellentreff-ag-sursee-luzern",
         "fr": "peintre-ouvrier-ouvriere-auxiliaire-pour-constructions-neuves-et-renovations-stellentreff-ag-sursee-luzern"
       },
       "company": "Stellentreff AG",
@@ -56364,28 +56380,32 @@
       "applyUrl": "https://www.stellentreff.ch/stellen/maler-in-hilfsarbeiter-in-sursee-temporaer-124513/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "maler-in-hilfsarbeiter-in-per-neubau-e-renovationen-stellentreff-ag-sursee",
-        "maler-in-hilfsarbeiter-in-fur-neubau-und-renovationen-sursee-luzern-stellentreff-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "maler-in-hilfsarbeiter-in-fur-neubau-und-renovationen-sursee-luzern-stellentreff-ch",
-          "maler-in-hilfsarbeiter-in-per-neubau-e-renovationen-stellentreff-ag-sursee"
+          "maler-in-hilfsarbeiter-in-per-neubau-e-renovationen-stellentreff-ag-sursee",
+          "pittore-pittrice-operaio-a-ausiliario-a-per-nuove-costruzioni-e-ristrutturazioni-stellentreff-ag-sursee-luzern"
         ],
         "en": [
+          "pittore-pittrice-operaio-a-ausiliario-a-per-nuove-costruzioni-e-ristrutturazioni-stellentreff-ag-sursee-luzern",
+          "maler-in-hilfsarbeiter-in-per-neubau-e-renovationen-stellentreff-ag-sursee",
+          "maler-in-hilfsarbeiter-in-fur-neubau-und-renovationen-sursee-luzern-stellentreff-ch"
+        ],
+        "fr": [
+          "pittore-pittrice-operaio-a-ausiliario-a-per-nuove-costruzioni-e-ristrutturazioni-stellentreff-ag-sursee-luzern",
           "maler-in-hilfsarbeiter-in-per-neubau-e-renovationen-stellentreff-ag-sursee",
           "maler-in-hilfsarbeiter-in-fur-neubau-und-renovationen-sursee-luzern-stellentreff-ch"
         ],
         "de": [
+          "pittore-pittrice-operaio-a-ausiliario-a-per-nuove-costruzioni-e-ristrutturazioni-stellentreff-ag-sursee-luzern",
           "maler-in-hilfsarbeiter-in-per-neubau-e-renovationen-stellentreff-ag-sursee"
-        ],
-        "fr": [
-          "maler-in-hilfsarbeiter-in-per-neubau-e-renovationen-stellentreff-ag-sursee",
-          "maler-in-hilfsarbeiter-in-fur-neubau-und-renovationen-sursee-luzern-stellentreff-ch"
         ]
       },
-      "firstSeenAt": "2026-12-31T21:12:13.959Z",
+      "previousSlugs": [
+        "pittore-pittrice-operaio-a-ausiliario-a-per-nuove-costruzioni-e-ristrutturazioni-stellentreff-ag-sursee-luzern",
+        "maler-in-hilfsarbeiter-in-per-neubau-e-renovationen-stellentreff-ag-sursee",
+        "maler-in-hilfsarbeiter-in-fur-neubau-und-renovationen-sursee-luzern-stellentreff-ch"
+      ],
       "salaryMin": 72000,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -56418,6 +56438,7 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-31T09:10:03.289Z",
       "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-31T21:12:13.959Z",
       "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
@@ -62134,11 +62155,11 @@
     },
     {
       "id": "stellentreff-245cc1656b61",
-      "slug": "pittore-pittrice-per-lavori-di-pittura-vari-stellentreff-ag-sursee-luzern",
+      "slug": "pittore-pittrice-per-lavori-di-pittura-vari-stellentreff-ag-sursee",
       "slugByLocale": {
-        "it": "pittore-pittrice-per-lavori-di-pittura-vari-stellentreff-ag-sursee-luzern",
-        "en": "painter-for-a-variety-of-painting-work-stellentreff-ag-sursee-luzern",
         "de": "maler-in-fur-vielseitige-malerarbeiten-sursee-luzern-stellentreff-ch",
+        "it": "pittore-pittrice-per-lavori-di-pittura-vari-stellentreff-ag-sursee",
+        "en": "painter-for-a-variety-of-painting-work-stellentreff-ag-sursee-luzern",
         "fr": "peintre-pour-travaux-de-peinture-varies-stellentreff-ag-sursee-luzern"
       },
       "company": "Stellentreff AG",
@@ -62181,28 +62202,32 @@
       "applyUrl": "https://www.stellentreff.ch/stellen/maler-in-sursee-temporaer-124429/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "maler-in-per-vielseitige-malerarbeiten-stellentreff-ag-sursee",
-        "maler-in-fur-vielseitige-malerarbeiten-sursee-luzern-stellentreff-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "maler-in-fur-vielseitige-malerarbeiten-sursee-luzern-stellentreff-ch",
-          "maler-in-per-vielseitige-malerarbeiten-stellentreff-ag-sursee"
+          "maler-in-per-vielseitige-malerarbeiten-stellentreff-ag-sursee",
+          "pittore-pittrice-per-lavori-di-pittura-vari-stellentreff-ag-sursee-luzern"
         ],
         "en": [
+          "pittore-pittrice-per-lavori-di-pittura-vari-stellentreff-ag-sursee-luzern",
+          "maler-in-per-vielseitige-malerarbeiten-stellentreff-ag-sursee",
+          "maler-in-fur-vielseitige-malerarbeiten-sursee-luzern-stellentreff-ch"
+        ],
+        "fr": [
+          "pittore-pittrice-per-lavori-di-pittura-vari-stellentreff-ag-sursee-luzern",
           "maler-in-per-vielseitige-malerarbeiten-stellentreff-ag-sursee",
           "maler-in-fur-vielseitige-malerarbeiten-sursee-luzern-stellentreff-ch"
         ],
         "de": [
+          "pittore-pittrice-per-lavori-di-pittura-vari-stellentreff-ag-sursee-luzern",
           "maler-in-per-vielseitige-malerarbeiten-stellentreff-ag-sursee"
-        ],
-        "fr": [
-          "maler-in-per-vielseitige-malerarbeiten-stellentreff-ag-sursee",
-          "maler-in-fur-vielseitige-malerarbeiten-sursee-luzern-stellentreff-ch"
         ]
       },
-      "firstSeenAt": "2026-12-31T21:12:13.951Z",
+      "previousSlugs": [
+        "pittore-pittrice-per-lavori-di-pittura-vari-stellentreff-ag-sursee-luzern",
+        "maler-in-per-vielseitige-malerarbeiten-stellentreff-ag-sursee",
+        "maler-in-fur-vielseitige-malerarbeiten-sursee-luzern-stellentreff-ch"
+      ],
       "salaryMin": 72000,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -62235,6 +62260,7 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-31T09:10:03.284Z",
       "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-31T21:12:13.951Z",
       "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
@@ -65103,12 +65129,12 @@
     },
     {
       "id": "stellentreff-677716ab0ec5",
-      "slug": "addetto-a-pratico-a-alle-impermeabilizzazioni-eba-per-lavori-di-impermeabilizzazione-stellentreff-ag-bulach-zurich",
+      "slug": "addetto-a-pratico-a-alle-impermeabilizzazioni-eba-per-lavori-di-impermeabilizzazione-stellentreff-ag-bulach",
       "slugByLocale": {
-        "it": "addetto-a-pratico-a-alle-impermeabilizzazioni-eba-per-lavori-di-impermeabilizzazione-stellentreff-ag-bulach-zurich",
-        "en": "waterproofing-worker-eba-for-waterproofing-stellentreff-ag-bulach-zurich",
         "de": "abdichtungspraktiker-in-eba-fur-abdichtungen-bulach-zurich-stellentreff-ch",
-        "fr": "praticien-ne-en-etancheite-afp-pour-travaux-d-etancheite-stellentreff-ag-bulach-zurich"
+        "it": "addetto-a-pratico-a-alle-impermeabilizzazioni-eba-per-lavori-di-impermeabilizzazione-stellentreff-ag-bulach",
+        "en": "waterproofing-worker-eba-for-waterproofing-stellentreff-ag-bulach",
+        "fr": "praticien-ne-en-etancheite-afp-pour-travaux-d-etancheite-stellentreff-ag-bulach"
       },
       "company": "Stellentreff AG",
       "companyKey": "stellentreff",
@@ -65150,28 +65176,36 @@
       "applyUrl": "https://www.stellentreff.ch/stellen/abdichtungspraktiker-in-eba-buelach-temporaer-124434/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "abdichtungspraktiker-in-afp-per-abdichtungen-stellentreff-ag-bulach",
-        "abdichtungspraktiker-in-eba-fur-abdichtungen-bulach-zurich-stellentreff-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "abdichtungspraktiker-in-eba-fur-abdichtungen-bulach-zurich-stellentreff-ch",
-          "abdichtungspraktiker-in-afp-per-abdichtungen-stellentreff-ag-bulach"
+          "abdichtungspraktiker-in-afp-per-abdichtungen-stellentreff-ag-bulach",
+          "addetto-a-pratico-a-alle-impermeabilizzazioni-eba-per-lavori-di-impermeabilizzazione-stellentreff-ag-bulach-zurich"
         ],
         "en": [
+          "addetto-a-pratico-a-alle-impermeabilizzazioni-eba-per-lavori-di-impermeabilizzazione-stellentreff-ag-bulach-zurich",
           "abdichtungspraktiker-in-afp-per-abdichtungen-stellentreff-ag-bulach",
-          "abdichtungspraktiker-in-eba-fur-abdichtungen-bulach-zurich-stellentreff-ch"
-        ],
-        "de": [
-          "abdichtungspraktiker-in-afp-per-abdichtungen-stellentreff-ag-bulach"
+          "abdichtungspraktiker-in-eba-fur-abdichtungen-bulach-zurich-stellentreff-ch",
+          "waterproofing-worker-eba-for-waterproofing-stellentreff-ag-bulach-zurich"
         ],
         "fr": [
+          "addetto-a-pratico-a-alle-impermeabilizzazioni-eba-per-lavori-di-impermeabilizzazione-stellentreff-ag-bulach-zurich",
           "abdichtungspraktiker-in-afp-per-abdichtungen-stellentreff-ag-bulach",
-          "abdichtungspraktiker-in-eba-fur-abdichtungen-bulach-zurich-stellentreff-ch"
+          "abdichtungspraktiker-in-eba-fur-abdichtungen-bulach-zurich-stellentreff-ch",
+          "praticien-ne-en-etancheite-afp-pour-travaux-d-etancheite-stellentreff-ag-bulach-zurich"
+        ],
+        "de": [
+          "addetto-a-pratico-a-alle-impermeabilizzazioni-eba-per-lavori-di-impermeabilizzazione-stellentreff-ag-bulach-zurich",
+          "abdichtungspraktiker-in-afp-per-abdichtungen-stellentreff-ag-bulach"
         ]
       },
-      "firstSeenAt": "2026-12-31T21:12:13.936Z",
+      "previousSlugs": [
+        "addetto-a-pratico-a-alle-impermeabilizzazioni-eba-per-lavori-di-impermeabilizzazione-stellentreff-ag-bulach-zurich",
+        "abdichtungspraktiker-in-afp-per-abdichtungen-stellentreff-ag-bulach",
+        "abdichtungspraktiker-in-eba-fur-abdichtungen-bulach-zurich-stellentreff-ch",
+        "waterproofing-worker-eba-for-waterproofing-stellentreff-ag-bulach-zurich",
+        "praticien-ne-en-etancheite-afp-pour-travaux-d-etancheite-stellentreff-ag-bulach-zurich"
+      ],
       "salaryMin": 76000,
       "salaryMax": 113500,
       "salarySource": "estimated",
@@ -65190,6 +65224,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-31T09:10:03.277Z",
       "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-31T21:12:13.936Z",
       "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {

@@ -7,7 +7,7 @@
       "id": "haeny-com-efa346f39617",
       "slug": "servicetechniker-m-w-d-hany-ag-jona",
       "slugByLocale": {
-        "de": "servicetechniker-m-w-d-jona-haeny-com-ch",
+        "de": "wartungsdiensttechniker-m-w-d-hany-ag-jona",
         "it": "servicetechniker-m-w-d-hany-ag-jona",
         "en": "servicetechniker-m-w-d-hany-ag-jona",
         "fr": "servicetechniker-m-w-d-hany-ag-jona"
@@ -56,7 +56,21 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
+      "previousSlugs": [
+        "einkaufer-m-w-d-jona-haeny-com-ch",
+        "wartungsdiensttechniker-m-w-d-jona-haeny-com-ch",
+        "servicetechniker-m-w-d-jona-haeny-com-ch",
+        "servizio-di-manutenzione-tecnico-m-f-d-hany-ag-jona",
+        "maintenance-service-technician-m-f-d-hany-ag-jona",
+        "technicien-de-maintenance-h-f-d-hany-ag-jona",
+        "wartungsdiensttechniker-m-w-d-hany-ag-jona",
+        "verkaufsingenieur-im-aussendienst-m-w-d-jona-haeny-com-ch",
+        "ingegnere-di-vendita-nel-campo-m-f-d-hany-ag-jona",
+        "sales-engineer-in-the-field-m-f-d-hany-ag-jona",
+        "verkaufsingenieur-im-aussendienst-m-w-d-hany-ag-jona",
+        "ingenieur-commercial-dans-le-domaine-h-f-d-hany-ag-jona",
+        "technischer-innendienst-application-engineer-m-w-d-jona-haeny-com-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "einkaufer-m-w-d-jona-haeny-com-ch",
@@ -88,11 +102,11 @@
           "einkaufer-m-w-d-jona-haeny-com-ch",
           "wartungsdiensttechniker-m-w-d-jona-haeny-com-ch",
           "servizio-di-manutenzione-tecnico-m-f-d-hany-ag-jona",
-          "wartungsdiensttechniker-m-w-d-hany-ag-jona",
           "verkaufsingenieur-im-aussendienst-m-w-d-jona-haeny-com-ch",
           "ingegnere-di-vendita-nel-campo-m-f-d-hany-ag-jona",
           "verkaufsingenieur-im-aussendienst-m-w-d-hany-ag-jona",
-          "technischer-innendienst-application-engineer-m-w-d-jona-haeny-com-ch"
+          "technischer-innendienst-application-engineer-m-w-d-jona-haeny-com-ch",
+          "servicetechniker-m-w-d-jona-haeny-com-ch"
         ],
         "fr": [
           "einkaufer-m-w-d-jona-haeny-com-ch",
@@ -108,21 +122,6 @@
           "wartungsdiensttechniker-m-w-d-hany-ag-jona"
         ]
       },
-      "previousSlugs": [
-        "einkaufer-m-w-d-jona-haeny-com-ch",
-        "wartungsdiensttechniker-m-w-d-jona-haeny-com-ch",
-        "servicetechniker-m-w-d-jona-haeny-com-ch",
-        "servizio-di-manutenzione-tecnico-m-f-d-hany-ag-jona",
-        "maintenance-service-technician-m-f-d-hany-ag-jona",
-        "technicien-de-maintenance-h-f-d-hany-ag-jona",
-        "wartungsdiensttechniker-m-w-d-hany-ag-jona",
-        "verkaufsingenieur-im-aussendienst-m-w-d-jona-haeny-com-ch",
-        "ingegnere-di-vendita-nel-campo-m-f-d-hany-ag-jona",
-        "sales-engineer-in-the-field-m-f-d-hany-ag-jona",
-        "verkaufsingenieur-im-aussendienst-m-w-d-hany-ag-jona",
-        "ingenieur-commercial-dans-le-domaine-h-f-d-hany-ag-jona",
-        "technischer-innendienst-application-engineer-m-w-d-jona-haeny-com-ch"
-      ],
       "salaryMin": 65000,
       "salaryMax": 95000,
       "salarySource": "estimated",
@@ -139,7 +138,8 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T10:52:35.444Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-28T10:26:27.751Z"
+      "firstSeenAt": "2026-12-28T10:26:27.751Z",
+      "needsRetranslation": true
     }
   ]
 }

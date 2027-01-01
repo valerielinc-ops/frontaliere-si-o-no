@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "gasthofschuetzen-ch-008d5252f38c",
-      "slug": "koch-kochin-100-im-waldhaus-gehren-gasthof-zum-schutzen-aarau",
+      "slug": "chef-100-nel-waldhaus-gehren-gasthof-zum-schutzen-aarau",
       "slugByLocale": {
-        "it": "koch-kochin-100-im-waldhaus-gehren-gasthof-zum-schutzen-aarau",
+        "de": "koch-kochin-100-im-waldhaus-gehren-gasthof-zum-schutzen-aarau",
+        "it": "chef-100-nel-waldhaus-gehren-gasthof-zum-schutzen-aarau",
         "en": "koch-kochin-100-im-waldhaus-gehren-gasthof-zum-schutzen-aarau",
-        "de": "koch-kochin-100-im-waldhaus-gehren-aarau-gasthofschuetzen-ch-ch",
-        "fr": "koch-kochin-100-im-waldhaus-gehren-gasthof-zum-schutzen-aarau"
+        "fr": "chef-100-dans-le-waldhaus-gehren-gasthof-zum-schutzen-aarau"
       },
       "company": "Gasthof zum Schützen",
       "companyKey": "gasthofschuetzen-ch",
@@ -54,21 +54,25 @@
       "applyUrl": "https://www.hotelcareer.ch/jobs/gasthof-zum-sch%c3%bctzen-ag-75678/koch-k%c3%b6chin-100-im-waldhaus-gehren-3936751?rltr=comp",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "koch-kochin-100-im-waldhaus-gehren-aarau-gasthofschuetzen-ch-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
-          "koch-kochin-100-im-waldhaus-gehren-aarau-gasthofschuetzen-ch-ch"
+          "koch-kochin-100-im-waldhaus-gehren-aarau-gasthofschuetzen-ch-ch",
+          "koch-kochin-100-im-waldhaus-gehren-gasthof-zum-schutzen-aarau"
         ],
         "en": [
           "koch-kochin-100-im-waldhaus-gehren-aarau-gasthofschuetzen-ch-ch"
         ],
         "fr": [
+          "koch-kochin-100-im-waldhaus-gehren-aarau-gasthofschuetzen-ch-ch",
+          "koch-kochin-100-im-waldhaus-gehren-gasthof-zum-schutzen-aarau"
+        ],
+        "de": [
           "koch-kochin-100-im-waldhaus-gehren-aarau-gasthofschuetzen-ch-ch"
         ]
       },
-      "firstSeenAt": "2026-12-31T21:13:21.686Z",
+      "previousSlugs": [
+        "koch-kochin-100-im-waldhaus-gehren-aarau-gasthofschuetzen-ch-ch"
+      ],
       "salaryMin": 68500,
       "salaryMax": 85500,
       "salarySource": "estimated",
@@ -84,15 +88,16 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T09:11:08.547Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-31T21:13:21.686Z"
     },
     {
       "id": "gasthofschuetzen-ch-95b8c7845d9f",
       "slug": "capo-partita-in-cucina-gasthof-zum-schutzen-aarau",
       "slugByLocale": {
+        "de": "chef-de-partie-gasthof-zum-schutzen-aarau",
         "it": "capo-partita-in-cucina-gasthof-zum-schutzen-aarau",
         "en": "section-chef-chef-de-partie-gasthof-zum-schutzen-aarau",
-        "de": "chef-de-partie-aarau-gasthofschuetzen-ch-ch",
         "fr": "chef-de-partie-en-cuisine-gasthof-zum-schutzen-aarau"
       },
       "company": "Gasthof zum Schützen",
@@ -137,9 +142,6 @@
       "applyUrl": "https://www.hotelcareer.ch/jobs/gasthof-zum-sch%c3%bctzen-ag-75678/chef-de-partie-3995560?rltr=comp",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "chef-de-partie-aarau-gasthofschuetzen-ch-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "chef-de-partie-aarau-gasthofschuetzen-ch-ch"
@@ -149,9 +151,14 @@
         ],
         "fr": [
           "chef-de-partie-aarau-gasthofschuetzen-ch-ch"
+        ],
+        "de": [
+          "chef-de-partie-aarau-gasthofschuetzen-ch-ch"
         ]
       },
-      "firstSeenAt": "2026-12-31T21:13:21.684Z",
+      "previousSlugs": [
+        "chef-de-partie-aarau-gasthofschuetzen-ch-ch"
+      ],
       "salaryMin": 68500,
       "salaryMax": 85500,
       "salarySource": "estimated",
@@ -167,7 +174,8 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-10T09:11:08.545Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-31T21:13:21.684Z"
     }
   ]
 }
