@@ -1,7 +1,7 @@
 {
   "crawlerKey": "spitex-zuerich",
-  "assembledAt": "2026-12-31T23:08:37.932Z",
-  "runId": "179875087229979181",
+  "assembledAt": "2027-01-01T23:09:19.345Z",
+  "runId": "179883726829980621",
   "jobs": [
     {
       "id": "spitex-zuerich-9bcfae89e904",
@@ -35,7 +35,7 @@
       "url": "https://spitex-zuerich.onlyfy.jobs/de/job/nynx0x50jck8ymsizisnbynw0pr33uf",
       "source": "Spitex Zürich Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T23:08:27.288Z",
+      "crawledAt": "2027-01-01T23:08:58.643Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -87,7 +87,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T23:08:27.288Z",
+      "validThrough": "2027-01-31T23:08:58.643Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://spitex-zuerich.onlyfy.jobs/de/job/n3ypwiwc2nzn8r2qevxy4iib18t1d7i",
       "source": "Spitex Zürich Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T23:08:26.759Z",
+      "crawledAt": "2027-01-01T23:08:58.147Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -195,7 +195,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T23:08:26.759Z",
+      "validThrough": "2027-01-31T23:08:58.147Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -230,7 +230,7 @@
       "url": "https://spitex-zuerich.onlyfy.jobs/de/job/ypv2le9p78ygmhn2pogybj1gphgx2ls",
       "source": "Spitex Zürich Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T23:08:26.228Z",
+      "crawledAt": "2027-01-01T23:08:57.635Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -305,14 +305,14 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T23:08:26.228Z",
+      "validThrough": "2027-01-31T23:08:57.635Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "spitex-zuerich-460f5e5c7f49",
-      "slug": "dipl-pflegefachfrau-mann-con-fallfuhrung-somatik-80-100-a-spitex-zurich",
+      "slug": "infermiere-a-dipl-con-gestione-casi-cure-somatiche-80-100-a-spitex-zurich",
       "slugByLocale": {
-        "it": "dipl-pflegefachfrau-mann-con-fallfuhrung-somatik-80-100-a-spitex-zurich",
+        "it": "infermiere-a-dipl-con-gestione-casi-cure-somatiche-80-100-a-spitex-zurich",
         "en": "dipl-pflegefachfrau-mann-con-fallfuhrung-somatik-80-100-a-spitex-zurich",
         "de": "dipl-pflegefachfrau-mann-mit-fallfuhrung-somatik-80-100-a-spitex-zuerich-zurich",
         "fr": "dipl-pflegefachfrau-mann-con-fallfuhrung-somatik-80-100-a-spitex-zurich"
@@ -340,7 +340,7 @@
       "url": "https://spitex-zuerich.onlyfy.jobs/de/job/cjo4ai0y4m3ynl7pxfi0qinbgdwkm1e",
       "source": "Spitex Zürich Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T23:08:25.688Z",
+      "crawledAt": "2027-01-01T23:08:57.168Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -389,14 +389,16 @@
         "dipl-pflegefachfrau-mann-mit-fallfuhrung-somatik-80-100-a-spitex-zuerich-zurich",
         "dipl-professionista-infermieristico-con-gestione-case-somatic-80-100-a-spitex-zurich-zurich",
         "dipl-nursing-professional-with-case-management-somatic-80-100-a-spitex-zurich-zurich",
-        "dipl-professionnel-infirmier-avec-gestion-de-cas-somatic-80-100-a-spitex-zurich-zurich"
+        "dipl-professionnel-infirmier-avec-gestion-de-cas-somatic-80-100-a-spitex-zurich-zurich",
+        "dipl-pflegefachfrau-mann-con-fallfuhrung-somatik-80-100-a-spitex-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-mann-mit-fallfuhrung-somatik-80-100-a-spitex-zuerich-zurich",
           "dipl-professionista-infermieristico-con-gestione-case-somatic-80-100-a-spitex-zurich-zurich",
           "dipl-nursing-professional-with-case-management-somatic-80-100-a-spitex-zurich-zurich",
-          "dipl-professionnel-infirmier-avec-gestion-de-cas-somatic-80-100-a-spitex-zurich-zurich"
+          "dipl-professionnel-infirmier-avec-gestion-de-cas-somatic-80-100-a-spitex-zurich-zurich",
+          "dipl-pflegefachfrau-mann-con-fallfuhrung-somatik-80-100-a-spitex-zurich"
         ],
         "en": [
           "dipl-professionista-infermieristico-con-gestione-case-somatic-80-100-a-spitex-zurich-zurich",
@@ -406,7 +408,8 @@
         "de": [
           "dipl-professionista-infermieristico-con-gestione-case-somatic-80-100-a-spitex-zurich-zurich",
           "dipl-nursing-professional-with-case-management-somatic-80-100-a-spitex-zurich-zurich",
-          "dipl-professionnel-infirmier-avec-gestion-de-cas-somatic-80-100-a-spitex-zurich-zurich"
+          "dipl-professionnel-infirmier-avec-gestion-de-cas-somatic-80-100-a-spitex-zurich-zurich",
+          "dipl-pflegefachfrau-mann-con-fallfuhrung-somatik-80-100-a-spitex-zurich"
         ],
         "fr": [
           "dipl-professionista-infermieristico-con-gestione-case-somatic-80-100-a-spitex-zurich-zurich",
@@ -430,7 +433,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T23:08:25.688Z",
+      "validThrough": "2027-01-31T23:08:57.168Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -465,7 +468,7 @@
       "url": "https://spitex-zuerich.onlyfy.jobs/de/job/raf7zjamaxb9h69k0xelp9hln24y3mw",
       "source": "Spitex Zürich Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T23:08:25.085Z",
+      "crawledAt": "2027-01-01T23:08:56.684Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -534,7 +537,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T23:08:25.085Z",
+      "validThrough": "2027-02-21T23:08:56.684Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -569,7 +572,7 @@
       "url": "https://spitex-zuerich.onlyfy.jobs/de/job/ui3t7tv680e4hueff634rq8p897izdc",
       "source": "Spitex Zürich Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T23:08:24.489Z",
+      "crawledAt": "2027-01-01T23:08:56.180Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -612,7 +615,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T23:08:24.489Z",
+      "validThrough": "2027-01-31T23:08:56.180Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -647,7 +650,7 @@
       "url": "https://spitex-zuerich.onlyfy.jobs/de/job/p1no41kulbncwyryplov5l6cf6ycser",
       "source": "Spitex Zürich Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T23:08:23.893Z",
+      "crawledAt": "2027-01-01T23:08:55.697Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -690,7 +693,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:08:23.893Z",
+      "validThrough": "2027-03-18T23:08:55.697Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -725,7 +728,7 @@
       "url": "https://spitex-zuerich.onlyfy.jobs/de/job/db46h8akpw2cdgcfa13ao9nyuq2ba1w",
       "source": "Spitex Zürich Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T23:08:23.216Z",
+      "crawledAt": "2027-01-01T23:08:55.194Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -774,7 +777,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T23:08:23.216Z",
+      "validThrough": "2027-02-17T23:08:55.194Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -808,7 +811,7 @@
       "url": "https://spitex-zuerich.onlyfy.jobs/de/job/gkg9vgh841aq52klr4y05onannuxryw",
       "source": "Spitex Zürich Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T23:08:22.679Z",
+      "crawledAt": "2027-01-01T23:08:54.668Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -855,7 +858,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T23:08:22.679Z",
+      "validThrough": "2027-02-24T23:08:54.668Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -890,7 +893,7 @@
       "url": "https://spitex-zuerich.onlyfy.jobs/de/job/43jag5jtai5x0utbf4ywxr8l5payjlq",
       "source": "Spitex Zürich Dedicated Parser (softgarden onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T23:08:22.087Z",
+      "crawledAt": "2027-01-01T23:08:54.111Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -945,7 +948,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T23:08:22.087Z",
+      "validThrough": "2027-01-31T23:08:54.111Z",
       "validThroughSource": "last-observed-window"
     }
   ]
