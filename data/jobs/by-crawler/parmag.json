@@ -1,7 +1,7 @@
 {
   "crawlerKey": "parmag",
-  "assembledAt": "2027-01-01T09:14:04.507Z",
-  "runId": "179879407229979901",
+  "assembledAt": "2027-01-01T21:14:50.351Z",
+  "runId": "179883726829980621",
   "jobs": [
     {
       "id": "parmag-d2899436b83e",
@@ -34,7 +34,7 @@
       "url": "https://parmag.ch/stellen/327?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T09:13:53.393Z",
+      "crawledAt": "2027-01-01T21:14:39.985Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T09:13:53.393Z",
+      "validThrough": "2027-01-31T21:14:39.985Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://parmag.ch/stellen/322?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T09:13:53.393Z",
+      "crawledAt": "2027-01-01T21:14:39.985Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -173,7 +173,7 @@
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T09:13:53.393Z",
+      "validThrough": "2027-01-31T21:14:39.985Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -207,7 +207,7 @@
       "url": "https://parmag.ch/stellen/317?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T09:13:53.393Z",
+      "crawledAt": "2027-01-01T21:14:39.985Z",
       "addressLocality": "Bern oder Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -267,7 +267,7 @@
       "postalCode": "8001",
       "streetAddress": "Bern oder Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T09:13:53.393Z",
+      "validThrough": "2027-01-31T21:14:39.985Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -301,7 +301,7 @@
       "url": "https://parmag.ch/stellen/311?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T09:13:53.393Z",
+      "crawledAt": "2027-01-01T21:14:39.985Z",
       "addressLocality": "Region Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -357,7 +357,7 @@
       "postalCode": "3001",
       "streetAddress": "Region Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T09:13:53.393Z",
+      "validThrough": "2027-01-31T21:14:39.985Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -391,7 +391,7 @@
       "url": "https://parmag.ch/stellen/303?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T09:13:53.393Z",
+      "crawledAt": "2027-01-01T21:14:39.985Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -447,7 +447,87 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T09:13:53.393Z",
+      "validThrough": "2027-01-31T21:14:39.985Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "parmag-43009ec898df",
+      "slug": "application-ingegnere-m-w-d-ref-1278-parmag-ag-bern-oder-zurich",
+      "slugByLocale": {
+        "it": "application-ingegnere-m-w-d-ref-1278-parmag-ag-bern-oder-zurich",
+        "en": "application-engineer-m-w-d-ref-1278-bern-oder-zurich-parmag-ch",
+        "de": "application-engineer-m-w-d-ref-1278-bern-oder-zurich-parmag-ch",
+        "fr": "application-ingenieur-m-w-d-ref-1278-parmag-ag-bern-oder-zurich"
+      },
+      "company": "ParMag AG",
+      "companyKey": "parmag",
+      "companyDomain": "parmag.ch",
+      "title": "Application Engineer (m/w/d), Ref. 1278",
+      "titleByLocale": {
+        "it": "Application Ingegnere (m/w/d), Ref. 1278",
+        "en": "Application Engineer (m/f/d), Ref. 1278",
+        "de": "Application Engineer (m/w/d), Ref. 1278",
+        "fr": "Application Ingénieur (m/w/d), Ref. 1278"
+      },
+      "description": "• Du bist erfahren in der Entwicklung von Web-Systemen und begeisterst dich für die neusten IT-Trends?\n• Unsere Kundin ist in der digitalen Entwicklung und Betrieb von Plattformen tätig und sucht ein neues Teammitglied.\n• Ihre Herausforderung:\nDu entwickelst gemeinsam mit einem motivierten Team spannende Webanwendungen oder Webseiten für die Kunden. Dabei erarbeitest du das Software Design und verbesserst bestehende Anwendungen, um qualitativ hochwertige Ergebnisse zu erreichen. Du entwickelst die Lösungen unter andrem in Kotlin, Scala und JavaScript.\nIhre Kompetenz:\nNach deiner IT-Ausbildung/IT-Studium hst du bereits einige Jahre Erfahrung in der Entwicklung von Web-Systemen auf Basis der JVM gesammelt und besitzt gute Kenntnisse der Webtechnologien wie HTTP, REST, HTML5, JavaScript & Co. Du begeisterst dich für Best-Practices in der Softwareentwicklung und bringst eine agile Denkweise mit. Von Vorteil sind Kenntnisse von Spring Boot, relationalen Datenbanksystemen und Container-Technologien. Auch wünschenswert wären Continuous Integration, Continuous Delivery und DevOps.\nUnser Angebot:\n• Reizt dich diese spannende und abwechslungsreiche Aufgabe? Dann freue ich mich sehr über deine Bewerbung.\n• Sende mir noch heute deine Unterlagen (CV, Zeugnisse, Diplome) an patrick.brayenovitch@parmag.ch . Ich freue mich auf dich!",
+      "descriptionByLocale": {
+        "it": "• Sei esperto nello sviluppo di sistemi web e entusiasta delle ultime tendenze IT?\n• Il nostro cliente è attivo nello sviluppo digitale e nel funzionamento di piattaforme e sta cercando un nuovo membro del team.\n• La tua sfida:\nInsieme a un team motivato, svilupperai interessanti applicazioni web o siti web per i clienti. Sviluppi la progettazione del software e migliora le applicazioni esistenti per ottenere risultati di alta qualità. Sviluppi le soluzioni tra gli altri in Kotlin, Scala e JavaScript.\nLa vostra competenza:\nDopo la tua formazione IT / studi IT, hai già guadagnato alcuni anni di esperienza nello sviluppo di sistemi web basati su JVM e avere una buona conoscenza delle tecnologie web come HTTP, REST, HTML5, JavaScript & Co. Sei appassionato di migliori pratiche nello sviluppo del software e portare una mentalità agile. La conoscenza del boot primaverile, dei sistemi di database relazionali e delle tecnologie dei container è vantaggiosa. Anche desiderabile sarebbe Integrazione continua, Consegna continua e DevOps.\nLa nostra offerta:\n• È questo compito emozionante e vario che vi attrae? Sono molto felice della sua applicazione.\n• Inviami i tuoi documenti (CV, certificati, diplomi) oggi a patrick.brayenovitch@parmag.ch . Non vedo l'ora di vederti!",
+        "en": "• Are you experienced in the development of web systems and enthusiastic about the latest IT trends?\n• Our customer is active in the digital development and operation of platforms and is looking for a new team member.\n• Your challenge:\nTogether with a motivated team, you will develop exciting web applications or websites for customers. You develop the software design and improve existing applications to achieve high-quality results. You develop the solutions among others in Kotlin, Scala and JavaScript.\nYour competence:\nAfter your IT training / IT studies, you have already gained some years of experience in the development of web systems based on JVM and have good knowledge of web technologies such as HTTP, REST, HTML5, JavaScript & Co. You are passionate about best practices in software development and bring an agile mindset. Knowledge of spring boot, relational database systems and container technologies is advantageous. Also desirable would be Continuous Integration, Continuous Delivery and DevOps.\nOur offer:\n• Is this exciting and varied task appealing to you? I am very happy about your application.\n• Send me your documents (CV, certificates, diplomas) today to patrick.brayenovitch@parmag.ch . I look forward to seeing you!",
+        "de": "• Du bist erfahren in der Entwicklung von Web-Systemen und begeisterst dich für die neusten IT-Trends?\n• Unsere Kundin ist in der digitalen Entwicklung und Betrieb von Plattformen tätig und sucht ein neues Teammitglied.\n• Ihre Herausforderung:\nDu entwickelst gemeinsam mit einem motivierten Team spannende Webanwendungen oder Webseiten für die Kunden. Dabei erarbeitest du das Software Design und verbesserst bestehende Anwendungen, um qualitativ hochwertige Ergebnisse zu erreichen. Du entwickelst die Lösungen unter andrem in Kotlin, Scala und JavaScript.\nIhre Kompetenz:\nNach deiner IT-Ausbildung/IT-Studium hst du bereits einige Jahre Erfahrung in der Entwicklung von Web-Systemen auf Basis der JVM gesammelt und besitzt gute Kenntnisse der Webtechnologien wie HTTP, REST, HTML5, JavaScript & Co. Du begeisterst dich für Best-Practices in der Softwareentwicklung und bringst eine agile Denkweise mit. Von Vorteil sind Kenntnisse von Spring Boot, relationalen Datenbanksystemen und Container-Technologien. Auch wünschenswert wären Continuous Integration, Continuous Delivery und DevOps.\nUnser Angebot:\n• Reizt dich diese spannende und abwechslungsreiche Aufgabe? Dann freue ich mich sehr über deine Bewerbung.\n• Sende mir noch heute deine Unterlagen (CV, Zeugnisse, Diplome) an patrick.brayenovitch@parmag.ch . Ich freue mich auf dich!",
+        "fr": "• Avez-vous de l'expérience dans le développement de systèmes web et enthousiastes au sujet des dernières tendances informatiques?\n• Notre client est actif dans le développement et le fonctionnement numériques des plateformes et cherche un nouveau membre de l'équipe.\n• Votre défi :\nAvec une équipe motivée, vous développerez des applications Web passionnantes ou des sites Web pour les clients. Vous développez la conception du logiciel et améliorez les applications existantes pour obtenir des résultats de haute qualité. Vous développez les solutions entre autres en Kotlin, Scala et JavaScript.\nVotre compétence :\nAprès votre formation informatique / études informatiques, vous avez déjà acquis quelques années d'expérience dans le développement de systèmes web basés sur JVM et avez une bonne connaissance des technologies web telles que HTTP, REST, HTML5, JavaScript & Co. Vous êtes passionné par les meilleures pratiques dans le développement de logiciels et apporter un état d'esprit agile. La connaissance des systèmes de démarrage à ressort, des bases de données relationnelles et des technologies des conteneurs est avantageuse. Il serait également souhaitable de procéder à une intégration continue, à une prestation continue et à des DevOps.\nNotre offre :\n• Cette tâche passionnante et variée vous plaît - elle? Je suis très heureux de votre candidature.\n• Envoyez-moi vos documents (CV, certificats, diplômes) aujourd'hui à patrick.brayenovitch@parmag.ch . J'ai hâte de vous voir !"
+      },
+      "location": "Bern oder Zürich",
+      "canton": "ZH",
+      "url": "https://parmag.ch/stellen/360?view=joblisting",
+      "source": "ParMag AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2027-01-01T21:14:39.984Z",
+      "addressLocality": "Bern oder Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Ingegneria",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://parmag.ch/stellen/360?view=joblisting",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "application-engineer-m-w-d-ref-1278-bern-oder-zurich-parmag-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "application-engineer-m-w-d-ref-1278-bern-oder-zurich-parmag-ch"
+        ],
+        "fr": [
+          "application-engineer-m-w-d-ref-1278-bern-oder-zurich-parmag-ch"
+        ]
+      },
+      "firstSeenAt": "2026-09-23T23:38:58.308Z",
+      "salaryMin": 79000,
+      "salaryMax": 116000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 79000,
+          "maxValue": 116000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "8001",
+      "streetAddress": "Bern oder Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-31T21:14:39.984Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -481,7 +561,7 @@
       "url": "https://parmag.ch/stellen/356?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T09:13:53.392Z",
+      "crawledAt": "2027-01-01T21:14:39.984Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -524,7 +604,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T09:13:53.392Z",
+      "validThrough": "2027-01-31T21:14:39.984Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -558,7 +638,7 @@
       "url": "https://parmag.ch/stellen/355?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T09:13:53.392Z",
+      "crawledAt": "2027-01-01T21:14:39.984Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -601,7 +681,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T09:13:53.392Z",
+      "validThrough": "2027-01-31T21:14:39.984Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -635,7 +715,7 @@
       "url": "https://parmag.ch/stellen/353?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T09:13:53.392Z",
+      "crawledAt": "2027-01-01T21:14:39.984Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -684,7 +764,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T09:13:53.392Z",
+      "validThrough": "2027-01-31T21:14:39.984Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -718,7 +798,7 @@
       "url": "https://parmag.ch/stellen/352?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T09:13:53.392Z",
+      "crawledAt": "2027-01-01T21:14:39.984Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -779,7 +859,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T09:13:53.392Z",
+      "validThrough": "2027-01-31T21:14:39.984Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -813,7 +893,7 @@
       "url": "https://parmag.ch/stellen/345?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T09:13:53.392Z",
+      "crawledAt": "2027-01-01T21:14:39.984Z",
       "addressLocality": "Region Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -859,7 +939,92 @@
       "postalCode": "3001",
       "streetAddress": "Region Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T09:13:53.392Z",
+      "validThrough": "2027-01-31T21:14:39.984Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "parmag-23f56667392e",
+      "slug": "ict-system-specialista-m-w-d-ref-1288-parmag-ag-region-bern",
+      "slugByLocale": {
+        "it": "ict-system-specialista-m-w-d-ref-1288-parmag-ag-region-bern",
+        "en": "quality-it-systems-specialist-m-f-d-ref-1288-parmag-ag-region-bern",
+        "de": "ict-system-specialist-m-w-d-ref-1288-region-bern-parmag-ch",
+        "fr": "ict-system-specialiste-m-w-d-ref-1288-parmag-ag-region-bern"
+      },
+      "company": "ParMag AG",
+      "companyKey": "parmag",
+      "companyDomain": "parmag.ch",
+      "title": "ICT System Specialist (m/w/d), Ref. 1288",
+      "titleByLocale": {
+        "it": "ICT System Specialista (m/w/d), Ref. 1288",
+        "en": "Quality IT Systems Specialist (m/f/d), Ref. 1288",
+        "de": "ICT System Specialist (m/w/d), Ref. 1288",
+        "fr": "ICT System Spécialiste (m/w/d), Ref. 1288"
+      },
+      "description": "• Du bist eine erfahrene Person im IT-Servicemanagement? Dann lies weiter, es wird spannend...\n• Unsere Partnerin ist ein Dienstleistungsunternehmen im Sicherheitsbereich und auf der Suche nach einem neuen Teammitglied\n• Ihre Herausforderung:\nDu konzipierst und verbesserst kontinuierlich die ITSM-Landschaft für einen störungsfreien Betrieb und eine hohe Anwenderzufriedenheit. Weiter stellst du den Betrieb, Wartung, Lifecycle, Troubleshooting, sowie Monitoring von IT-Systemen in einem spannenden Umfeld sicher. Du lernst und betreibst die neusten IT-Technologien, wie Containervirtualisierung und Hyperconverged Infrastructure und implementiert Proesse und Workflow auf den Digitalisierungsplattform ServiceNow. Die Projektleitung oder Mitarbeit von spannenden Projekten, einschliesslich Planung, Umsetzung und Überwachung runden das spannende Aufgabengebiet ab.\nIhre Kompetenz:\nNach deiner abgeschlossenen Ausbildung als Informatiker/in EFZ kannst du einige Jahre Berufserfahrung im genannten Bereich sammeln. Du bist erfahren mit ITIL oder anderen Service-Management-Frameworks. Weiter kennst du dich bestens aus in der Systemadministration und Netzwerktechnik und sprichst neben Deutsch auch Englisch, Französisch von Vorteil.\nUnser Angebot:\n• Reizt dich diese spannende Aufgabe? Dann freue ich mich sehr über deine Bewerbung.\n• Sende noch heute deine Unterlagen (CV, Zeugnisse, Diplome) an patrick.brayenovitch@parmag.ch . Ich freue mich auf dich!",
+      "descriptionByLocale": {
+        "it": "• Sei una persona esperta nella gestione dei servizi IT? Continua a leggere, sarà emozionante...\n• Il nostro partner è una società di servizi di sicurezza e alla ricerca di un nuovo membro del team\n• La tua sfida:\nProgettare e migliorare continuamente il paesaggio ITSM per un funzionamento senza problemi e un'elevata soddisfazione degli utenti. Inoltre, si garantisce il funzionamento, la manutenzione, il ciclo di vita, la risoluzione dei problemi e il monitoraggio dei sistemi IT in un ambiente emozionante. Imparerai e gestirai le ultime tecnologie IT, come la virtualizzazione dei container e l'infrastruttura iperconvergente, e implementerai Proesse e flusso di lavoro sulla piattaforma di digitalizzazione ServiceNow. La gestione del progetto o la cooperazione di progetti entusiasmanti, tra cui la pianificazione, l'implementazione e il monitoraggio completano l'emozionante area di attività.\nLa vostra competenza:\nDopo aver completato la vostra formazione come scienziato del computer, è possibile ottenere diversi anni di esperienza professionale nel campo menzionato. Sei esperto con ITIL o altri framework di gestione dei servizi. Inoltre, sei ben diversificato nell'amministrazione di sistema e nella tecnologia di rete e parli inglese e francese oltre al tedesco.\nLa nostra offerta:\n• È questo compito emozionante che ti attrae? Sono molto felice della sua applicazione.\n• Invia i tuoi documenti (CV, certificati, diplomi) a patrick.brayenovitch@parmag.ch oggi. Non vedo l'ora di vederti!",
+        "en": "• Are you an experienced person in IT service management? Read on, it will be exciting...\n• Our partner is a security services company and looking for a new team member\n• Your challenge:\nYou will continuously design and improve the ITSM landscape for trouble-free operation and high user satisfaction. Furthermore, you ensure the operation, maintenance, lifecycle, troubleshooting and monitoring of IT systems in an exciting environment. You will learn and operate the latest IT technologies, such as container virtualization and hyperconverged infrastructure, and implement Proesse and workflow on the digitization platform ServiceNow. The project management or cooperation of exciting projects, including planning, implementation and monitoring round off the exciting task area.\nYour competence:\nAfter completing your training as a computer scientist, you can gain several years of professional experience in the mentioned field. You are experienced with ITIL or other service management frameworks. Furthermore, you are well-versed in system administration and network technology and speak English and French besides German.\nOur offer:\n• Is this exciting task appealing to you? I am very happy about your application.\n• Send your documents (CV, certificates, diplomas) to patrick.brayenovitch@parmag.ch today. I look forward to seeing you!",
+        "de": "• Du bist eine erfahrene Person im IT-Servicemanagement? Dann lies weiter, es wird spannend...\n• Unsere Partnerin ist ein Dienstleistungsunternehmen im Sicherheitsbereich und auf der Suche nach einem neuen Teammitglied\n• Ihre Herausforderung:\nDu konzipierst und verbesserst kontinuierlich die ITSM-Landschaft für einen störungsfreien Betrieb und eine hohe Anwenderzufriedenheit. Weiter stellst du den Betrieb, Wartung, Lifecycle, Troubleshooting, sowie Monitoring von IT-Systemen in einem spannenden Umfeld sicher. Du lernst und betreibst die neusten IT-Technologien, wie Containervirtualisierung und Hyperconverged Infrastructure und implementiert Proesse und Workflow auf den Digitalisierungsplattform ServiceNow. Die Projektleitung oder Mitarbeit von spannenden Projekten, einschliesslich Planung, Umsetzung und Überwachung runden das spannende Aufgabengebiet ab.\nIhre Kompetenz:\nNach deiner abgeschlossenen Ausbildung als Informatiker/in EFZ kannst du einige Jahre Berufserfahrung im genannten Bereich sammeln. Du bist erfahren mit ITIL oder anderen Service-Management-Frameworks. Weiter kennst du dich bestens aus in der Systemadministration und Netzwerktechnik und sprichst neben Deutsch auch Englisch, Französisch von Vorteil.\nUnser Angebot:\n• Reizt dich diese spannende Aufgabe? Dann freue ich mich sehr über deine Bewerbung.\n• Sende noch heute deine Unterlagen (CV, Zeugnisse, Diplome) an patrick.brayenovitch@parmag.ch . Ich freue mich auf dich!",
+        "fr": "• Êtes-vous une personne expérimentée dans la gestion des services de TI? Lisez, ce sera excitant...\n• Notre partenaire est une entreprise de services de sécurité et cherche un nouveau membre de l'équipe\n• Votre défi :\nVous concevrez et améliorerez en permanence le paysage ITSM pour un fonctionnement sans problème et une grande satisfaction des utilisateurs. De plus, vous assurez le fonctionnement, la maintenance, le cycle de vie, le dépannage et la surveillance des systèmes informatiques dans un environnement passionnant. Vous apprendrez et utiliserez les dernières technologies informatiques, telles que la virtualisation des conteneurs et l'infrastructure hyperconvergée, et mettre en œuvre Proesse et workflow sur la plateforme de numérisation ServiceNow. La gestion de projet ou la coopération de projets passionnants, y compris la planification, la mise en oeuvre et le suivi, complètent le domaine de travail passionnant.\nVotre compétence :\nAprès avoir terminé votre formation en informatique, vous pouvez acquérir plusieurs années d'expérience professionnelle dans le domaine mentionné. Vous avez de l'expérience avec ITIL ou d'autres cadres de gestion de services. En outre, vous êtes bien au fait de l'administration du système et de la technologie de réseau et parlez anglais et français en plus de l'allemand.\nNotre offre :\n• Cette tâche passionnante vous plaît-elle ? Je suis très heureux de votre candidature.\n• Envoyez vos documents (CV, certificats, diplômes) à patrick.brayenovitch@parmag.ch aujourd'hui. J'ai hâte de vous voir !"
+      },
+      "location": "Region Bern",
+      "canton": "BE",
+      "url": "https://parmag.ch/stellen/370?view=joblisting",
+      "source": "ParMag AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2027-01-01T21:14:39.983Z",
+      "addressLocality": "Region Bern",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "tech",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://parmag.ch/stellen/370?view=joblisting",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "ict-system-specialist-m-w-d-ref-1288-region-bern-parmag-ch",
+        "ict-system-specialist-m-w-d-ref-1288-parmag-ag-region-bern"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "ict-system-specialist-m-w-d-ref-1288-region-bern-parmag-ch"
+        ],
+        "en": [
+          "ict-system-specialist-m-w-d-ref-1288-parmag-ag-region-bern",
+          "ict-system-specialist-m-w-d-ref-1288-region-bern-parmag-ch"
+        ],
+        "fr": [
+          "ict-system-specialist-m-w-d-ref-1288-region-bern-parmag-ch"
+        ]
+      },
+      "firstSeenAt": "2026-09-23T23:38:58.306Z",
+      "salaryMin": 87500,
+      "salaryMax": 151000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 87500,
+          "maxValue": 151000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "3001",
+      "streetAddress": "Region Bern",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-31T21:14:39.983Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -893,7 +1058,7 @@
       "url": "https://parmag.ch/stellen/365?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T09:13:53.391Z",
+      "crawledAt": "2027-01-01T21:14:39.983Z",
       "addressLocality": "Region Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -948,42 +1113,42 @@
       "postalCode": "8001",
       "streetAddress": "Region Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T09:13:53.391Z",
+      "validThrough": "2027-01-31T21:14:39.983Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "parmag-43009ec898df",
-      "slug": "application-ingegnere-m-w-d-ref-1278-parmag-ag-bern-oder-zurich",
+      "id": "parmag-4d45c49d418c",
+      "slug": "fullstack-software-ingegnere-net-m-w-d-ref-1295-parmag-ag-stadt-zurich",
       "slugByLocale": {
-        "it": "application-ingegnere-m-w-d-ref-1278-parmag-ag-bern-oder-zurich",
-        "en": "application-engineer-m-w-d-ref-1278-bern-oder-zurich-parmag-ch",
-        "de": "application-engineer-m-w-d-ref-1278-bern-oder-zurich-parmag-ch",
-        "fr": "application-ingenieur-m-w-d-ref-1278-parmag-ag-bern-oder-zurich"
+        "it": "fullstack-software-ingegnere-net-m-w-d-ref-1295-parmag-ag-stadt-zurich",
+        "en": "fullstack-software-engineer-net-m-w-d-ref-1295-parmag-ag-stadt-zurich",
+        "de": "fullstack-software-engineer-net-m-w-d-ref-1295-stadt-zurich-parmag-ch",
+        "fr": "fullstack-software-ingenieur-net-m-w-d-ref-1295-parmag-ag-stadt-zurich"
       },
       "company": "ParMag AG",
       "companyKey": "parmag",
       "companyDomain": "parmag.ch",
-      "title": "Application Engineer (m/w/d), Ref. 1278",
+      "title": "Fullstack Software Engineer .NET (m/w/d), Ref. 1295",
       "titleByLocale": {
-        "it": "Application Ingegnere (m/w/d), Ref. 1278",
-        "en": "Application Engineer (m/f/d), Ref. 1278",
-        "de": "Application Engineer (m/w/d), Ref. 1278",
-        "fr": "Application Ingénieur (m/w/d), Ref. 1278"
+        "it": "Fullstack Software Ingegnere .NET (m/w/d), Ref. 1295",
+        "en": "Fullstack Software Engineer.NET (m/f/d), Ref. 1295",
+        "de": "Fullstack Software Engineer .NET (m/w/d), Ref. 1295",
+        "fr": "Fullstack Software Ingénieur .NET (m/w/d), Ref. 1295"
       },
-      "description": "• Du bist erfahren in der Entwicklung von Web-Systemen und begeisterst dich für die neusten IT-Trends?\n• Unsere Kundin ist in der digitalen Entwicklung und Betrieb von Plattformen tätig und sucht ein neues Teammitglied.\n• Ihre Herausforderung:\nDu entwickelst gemeinsam mit einem motivierten Team spannende Webanwendungen oder Webseiten für die Kunden. Dabei erarbeitest du das Software Design und verbesserst bestehende Anwendungen, um qualitativ hochwertige Ergebnisse zu erreichen. Du entwickelst die Lösungen unter andrem in Kotlin, Scala und JavaScript.\nIhre Kompetenz:\nNach deiner IT-Ausbildung/IT-Studium hst du bereits einige Jahre Erfahrung in der Entwicklung von Web-Systemen auf Basis der JVM gesammelt und besitzt gute Kenntnisse der Webtechnologien wie HTTP, REST, HTML5, JavaScript & Co. Du begeisterst dich für Best-Practices in der Softwareentwicklung und bringst eine agile Denkweise mit. Von Vorteil sind Kenntnisse von Spring Boot, relationalen Datenbanksystemen und Container-Technologien. Auch wünschenswert wären Continuous Integration, Continuous Delivery und DevOps.\nUnser Angebot:\n• Reizt dich diese spannende und abwechslungsreiche Aufgabe? Dann freue ich mich sehr über deine Bewerbung.\n• Sende mir noch heute deine Unterlagen (CV, Zeugnisse, Diplome) an patrick.brayenovitch@parmag.ch . Ich freue mich auf dich!",
+      "description": "• Bist du erfahren in der .NET-Softwareentwicklung? Kennst du dich aus mit Angular und Typescript? Dann habe ich hier deine neue Herausforderung.\n• Unsere Kundin, eine Zürcher Unternehmung im Bereich Elektrizität ist auf der Suche nach einem neuen Teammitglied.\n• Ihre Herausforderung:\nDu entwickelst cloudbasierte Softwarelösungen (Azure) für interne Geschäftsprozesse. Im Fokus steht dabei die Produktentwicklung (Front-/Back-End oder Schnittstellen) zur Integration in die bestehenden System- und Datenlandschaft. Du setzt agil die Userstories um und übernimmst Verantwortung für die Entwicklungskette von der Konzipierung bis zum Testen/Produktivsetzung. Dabei bist im DevOps Bereich und unterstützt den 3rd Level Support.\nIhre Kompetenz:\nDu hast eine Lehre in der Applikationsentwicklung abgeschlossen und dich allenfalls zum Bachelor weitergebildet. Du hast praktische Berufserfahrung in der Entwicklung von Softwareprodukten auf der Azure Cloud Umgebung, idealerweise mit C#. Python ist ein Plus. Weiter verfügst du über Front-End Erfahrung und kennst dich aus mit Angular und Typescript, allenfalls auch in React.\nUnser Angebot:\n• Freust du dich auf eine agiles Team mit viel Gestaltungsfreiraum? Dann nichts wie los, ich freue mich auf deine Bewerbung.\n• Sende mir noch heute deine gesamten Unterlagen inkl. CV, Zeugnisse und Diplome an patrick.brayenovitch@parmag.ch .",
       "descriptionByLocale": {
-        "it": "• Sei esperto nello sviluppo di sistemi web e entusiasta delle ultime tendenze IT?\n• Il nostro cliente è attivo nello sviluppo digitale e nel funzionamento di piattaforme e sta cercando un nuovo membro del team.\n• La tua sfida:\nInsieme a un team motivato, svilupperai interessanti applicazioni web o siti web per i clienti. Sviluppi la progettazione del software e migliora le applicazioni esistenti per ottenere risultati di alta qualità. Sviluppi le soluzioni tra gli altri in Kotlin, Scala e JavaScript.\nLa vostra competenza:\nDopo la tua formazione IT / studi IT, hai già guadagnato alcuni anni di esperienza nello sviluppo di sistemi web basati su JVM e avere una buona conoscenza delle tecnologie web come HTTP, REST, HTML5, JavaScript & Co. Sei appassionato di migliori pratiche nello sviluppo del software e portare una mentalità agile. La conoscenza del boot primaverile, dei sistemi di database relazionali e delle tecnologie dei container è vantaggiosa. Anche desiderabile sarebbe Integrazione continua, Consegna continua e DevOps.\nLa nostra offerta:\n• È questo compito emozionante e vario che vi attrae? Sono molto felice della sua applicazione.\n• Inviami i tuoi documenti (CV, certificati, diplomi) oggi a patrick.brayenovitch@parmag.ch . Non vedo l'ora di vederti!",
-        "en": "• Are you experienced in the development of web systems and enthusiastic about the latest IT trends?\n• Our customer is active in the digital development and operation of platforms and is looking for a new team member.\n• Your challenge:\nTogether with a motivated team, you will develop exciting web applications or websites for customers. You develop the software design and improve existing applications to achieve high-quality results. You develop the solutions among others in Kotlin, Scala and JavaScript.\nYour competence:\nAfter your IT training / IT studies, you have already gained some years of experience in the development of web systems based on JVM and have good knowledge of web technologies such as HTTP, REST, HTML5, JavaScript & Co. You are passionate about best practices in software development and bring an agile mindset. Knowledge of spring boot, relational database systems and container technologies is advantageous. Also desirable would be Continuous Integration, Continuous Delivery and DevOps.\nOur offer:\n• Is this exciting and varied task appealing to you? I am very happy about your application.\n• Send me your documents (CV, certificates, diplomas) today to patrick.brayenovitch@parmag.ch . I look forward to seeing you!",
-        "de": "• Du bist erfahren in der Entwicklung von Web-Systemen und begeisterst dich für die neusten IT-Trends?\n• Unsere Kundin ist in der digitalen Entwicklung und Betrieb von Plattformen tätig und sucht ein neues Teammitglied.\n• Ihre Herausforderung:\nDu entwickelst gemeinsam mit einem motivierten Team spannende Webanwendungen oder Webseiten für die Kunden. Dabei erarbeitest du das Software Design und verbesserst bestehende Anwendungen, um qualitativ hochwertige Ergebnisse zu erreichen. Du entwickelst die Lösungen unter andrem in Kotlin, Scala und JavaScript.\nIhre Kompetenz:\nNach deiner IT-Ausbildung/IT-Studium hst du bereits einige Jahre Erfahrung in der Entwicklung von Web-Systemen auf Basis der JVM gesammelt und besitzt gute Kenntnisse der Webtechnologien wie HTTP, REST, HTML5, JavaScript & Co. Du begeisterst dich für Best-Practices in der Softwareentwicklung und bringst eine agile Denkweise mit. Von Vorteil sind Kenntnisse von Spring Boot, relationalen Datenbanksystemen und Container-Technologien. Auch wünschenswert wären Continuous Integration, Continuous Delivery und DevOps.\nUnser Angebot:\n• Reizt dich diese spannende und abwechslungsreiche Aufgabe? Dann freue ich mich sehr über deine Bewerbung.\n• Sende mir noch heute deine Unterlagen (CV, Zeugnisse, Diplome) an patrick.brayenovitch@parmag.ch . Ich freue mich auf dich!",
-        "fr": "• Avez-vous de l'expérience dans le développement de systèmes web et enthousiastes au sujet des dernières tendances informatiques?\n• Notre client est actif dans le développement et le fonctionnement numériques des plateformes et cherche un nouveau membre de l'équipe.\n• Votre défi :\nAvec une équipe motivée, vous développerez des applications Web passionnantes ou des sites Web pour les clients. Vous développez la conception du logiciel et améliorez les applications existantes pour obtenir des résultats de haute qualité. Vous développez les solutions entre autres en Kotlin, Scala et JavaScript.\nVotre compétence :\nAprès votre formation informatique / études informatiques, vous avez déjà acquis quelques années d'expérience dans le développement de systèmes web basés sur JVM et avez une bonne connaissance des technologies web telles que HTTP, REST, HTML5, JavaScript & Co. Vous êtes passionné par les meilleures pratiques dans le développement de logiciels et apporter un état d'esprit agile. La connaissance des systèmes de démarrage à ressort, des bases de données relationnelles et des technologies des conteneurs est avantageuse. Il serait également souhaitable de procéder à une intégration continue, à une prestation continue et à des DevOps.\nNotre offre :\n• Cette tâche passionnante et variée vous plaît - elle? Je suis très heureux de votre candidature.\n• Envoyez-moi vos documents (CV, certificats, diplômes) aujourd'hui à patrick.brayenovitch@parmag.ch . J'ai hâte de vous voir !"
+        "it": "• Sei esperto nello sviluppo di software .NET? Conosci Angular e Typescript? Ho la tua nuova sfida qui.\n• Il nostro cliente, azienda di Zurigo nel campo dell'elettricità, sta cercando un nuovo membro del team.\n• La tua sfida:\nSviluppa soluzioni software basate su cloud (Azure) per i processi aziendali interni. Il focus è sullo sviluppo del prodotto (front-/back-end o interfacce) per l'integrazione nel sistema esistente e nel panorama dei dati. Attuate agilemente le storie degli utenti e assumete la responsabilità della catena di sviluppo dal concepimento al collaudo/produzione. Siete nell'area DevOps e supporta il supporto al terzo livello.\nLa vostra competenza:\nHai completato un apprendistato nello sviluppo delle applicazioni e al meglio ti sei addestrato come Bachelor. Hai esperienza di lavoro pratica nello sviluppo di prodotti software sull'ambiente cloud Azure, idealmente con C#. Python è un plus. Inoltre, hai esperienza di front-end e familiarità con Angular e Typescript, al meglio anche in React.\nLa nostra offerta:\n• Sei impaziente di un team agile con un sacco di libertà di progettazione? Allora niente di simile, non vedo l'ora della sua applicazione.\n• Mandami tutti i documenti oggi. CV, certificati e diplomi a patrick.brayenovitch@parmag.ch .",
+        "en": "• Are you experienced in .NET software development? Do you know Angular and Typescript? I have your new challenge here.\n• Our customer, a Zurich company in the field of electricity, is looking for a new team member.\n• Your challenge:\nYou develop cloud-based software solutions (Azure) for internal business processes. The focus is on product development (front-/back-end or interfaces) for integration into the existing system and data landscape. You agilely implement the user stories and take responsibility for the development chain from conception to testing/production. You are in the DevOps area and supports 3rd level support.\nYour competence:\nYou have completed an apprenticeship in application development and at best have trained yourself as a Bachelor. You have practical work experience developing software products on the Azure cloud environment, ideally with C#. Python is a plus. Furthermore, you have front-end experience and are familiar with Angular and Typescript, at best also in React.\nOur offer:\n• Are you looking forward to an agile team with a lot of design freedom? Then nothing like it, I look forward to your application.\n• Send me all your documents today. CV, certificates and diplomas to patrick.brayenovitch@parmag.ch .",
+        "de": "• Bist du erfahren in der .NET-Softwareentwicklung? Kennst du dich aus mit Angular und Typescript? Dann habe ich hier deine neue Herausforderung.\n• Unsere Kundin, eine Zürcher Unternehmung im Bereich Elektrizität ist auf der Suche nach einem neuen Teammitglied.\n• Ihre Herausforderung:\nDu entwickelst cloudbasierte Softwarelösungen (Azure) für interne Geschäftsprozesse. Im Fokus steht dabei die Produktentwicklung (Front-/Back-End oder Schnittstellen) zur Integration in die bestehenden System- und Datenlandschaft. Du setzt agil die Userstories um und übernimmst Verantwortung für die Entwicklungskette von der Konzipierung bis zum Testen/Produktivsetzung. Dabei bist im DevOps Bereich und unterstützt den 3rd Level Support.\nIhre Kompetenz:\nDu hast eine Lehre in der Applikationsentwicklung abgeschlossen und dich allenfalls zum Bachelor weitergebildet. Du hast praktische Berufserfahrung in der Entwicklung von Softwareprodukten auf der Azure Cloud Umgebung, idealerweise mit C#. Python ist ein Plus. Weiter verfügst du über Front-End Erfahrung und kennst dich aus mit Angular und Typescript, allenfalls auch in React.\nUnser Angebot:\n• Freust du dich auf eine agiles Team mit viel Gestaltungsfreiraum? Dann nichts wie los, ich freue mich auf deine Bewerbung.\n• Sende mir noch heute deine gesamten Unterlagen inkl. CV, Zeugnisse und Diplome an patrick.brayenovitch@parmag.ch .",
+        "fr": "• Êtes-vous expérimenté dans le développement de logiciels .NET? Connaissez-vous Angulaire et Typescript ? J'ai votre nouveau défi ici.\n• Notre client, une entreprise de Zurich dans le domaine de l'électricité, est à la recherche d'un nouveau membre de l'équipe.\n• Votre défi :\nVous développez des solutions logicielles basées sur le cloud (Azure) pour les processus internes. L'accent est mis sur le développement de produits (avant/arrière-fin ou interfaces) en vue de leur intégration dans le système et le paysage de données existants. Vous implémentez avec agilité les histoires des utilisateurs et prenez la responsabilité de la chaîne de développement de la conception à l'essai/production. Vous êtes dans la zone DevOps et supporte le support de 3ème niveau.\nVotre compétence :\nVous avez terminé un apprentissage en développement d'applications et au mieux vous êtes formé comme un baccalauréat. Vous avez une expérience de travail pratique développant des produits logiciels sur l'environnement cloud Azure, idéalement avec C#. Python est un plus. De plus, vous avez une expérience de front-end et êtes familier avec Angulaire et Typescript, au mieux aussi dans React.\nNotre offre :\n• Êtes-vous impatient d'une équipe agile avec beaucoup de liberté de conception? Alors rien de tel, j'attends avec impatience votre candidature.\n• Envoyez-moi tous vos documents aujourd'hui. CV, certificats et diplômes à patrick.brayenovitch@parmag.ch ."
       },
-      "location": "Bern oder Zürich",
+      "location": "Stadt Zürich",
       "canton": "ZH",
-      "url": "https://parmag.ch/stellen/360?view=joblisting",
+      "url": "https://parmag.ch/stellen/377?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T09:13:53.391Z",
-      "addressLocality": "Bern oder Zürich",
+      "crawledAt": "2027-01-01T21:14:39.982Z",
+      "addressLocality": "Stadt Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
@@ -997,21 +1162,31 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "applyUrl": "https://parmag.ch/stellen/360?view=joblisting",
+      "applyUrl": "https://parmag.ch/stellen/377?view=joblisting",
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "application-engineer-m-w-d-ref-1278-bern-oder-zurich-parmag-ch"
+        "parmag-ag-stadt-zurich-parmag-ch",
+        "fullstack-software-engineer-net-m-w-d-ref-1295-stadt-zurich-parmag-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "application-engineer-m-w-d-ref-1278-bern-oder-zurich-parmag-ch"
+          "parmag-ag-stadt-zurich-parmag-ch",
+          "fullstack-software-engineer-net-m-w-d-ref-1295-stadt-zurich-parmag-ch"
+        ],
+        "en": [
+          "parmag-ag-stadt-zurich-parmag-ch",
+          "fullstack-software-engineer-net-m-w-d-ref-1295-stadt-zurich-parmag-ch"
+        ],
+        "de": [
+          "parmag-ag-stadt-zurich-parmag-ch"
         ],
         "fr": [
-          "application-engineer-m-w-d-ref-1278-bern-oder-zurich-parmag-ch"
+          "parmag-ag-stadt-zurich-parmag-ch",
+          "fullstack-software-engineer-net-m-w-d-ref-1295-stadt-zurich-parmag-ch"
         ]
       },
-      "firstSeenAt": "2026-09-23T23:38:58.308Z",
+      "firstSeenAt": "2026-09-21T15:58:24.803Z",
       "salaryMin": 79000,
       "salaryMax": 116000,
       "salarySource": "estimated",
@@ -1026,9 +1201,9 @@
         }
       },
       "postalCode": "8001",
-      "streetAddress": "Bern oder Zürich",
+      "streetAddress": "Stadt Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T09:13:53.391Z",
+      "validThrough": "2027-01-31T21:14:39.982Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1062,7 +1237,7 @@
       "url": "https://parmag.ch/stellen/373?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T09:13:53.390Z",
+      "crawledAt": "2027-01-01T21:14:39.982Z",
       "addressLocality": "Zürich oder Bern",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1108,7 +1283,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich oder Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T09:13:53.390Z",
+      "validThrough": "2027-01-31T21:14:39.982Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1142,7 +1317,7 @@
       "url": "https://parmag.ch/stellen/371?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T09:13:53.390Z",
+      "crawledAt": "2027-01-01T21:14:39.982Z",
       "addressLocality": "Zürich oder Bern",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1202,46 +1377,46 @@
       "postalCode": "8001",
       "streetAddress": "Zürich oder Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T09:13:53.390Z",
+      "validThrough": "2027-01-31T21:14:39.982Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "parmag-23f56667392e",
-      "slug": "ict-system-specialista-m-w-d-ref-1288-parmag-ag-region-bern",
+      "id": "parmag-221b51c9536f",
+      "slug": "consulenza-clienti-inbound-m-f-d-parmag-ag-bern",
       "slugByLocale": {
-        "it": "ict-system-specialista-m-w-d-ref-1288-parmag-ag-region-bern",
-        "en": "quality-it-systems-specialist-m-f-d-ref-1288-parmag-ag-region-bern",
-        "de": "ict-system-specialist-m-w-d-ref-1288-region-bern-parmag-ch",
-        "fr": "ict-system-specialiste-m-w-d-ref-1288-parmag-ag-region-bern"
+        "it": "consulenza-clienti-inbound-m-f-d-parmag-ag-bern",
+        "en": "customer-advising-inbound-m-f-d-parmag-ag-bern",
+        "de": "kundenberatende-inbound-m-w-d-bern-parmag-ch",
+        "fr": "conseil-du-client-entree-h-f-d-parmag-ag-bern"
       },
       "company": "ParMag AG",
       "companyKey": "parmag",
       "companyDomain": "parmag.ch",
-      "title": "ICT System Specialist (m/w/d), Ref. 1288",
+      "title": "Kundenberatende (Inbound) (m/w/d)",
       "titleByLocale": {
-        "it": "ICT System Specialista (m/w/d), Ref. 1288",
-        "en": "Quality IT Systems Specialist (m/f/d), Ref. 1288",
-        "de": "ICT System Specialist (m/w/d), Ref. 1288",
-        "fr": "ICT System Spécialiste (m/w/d), Ref. 1288"
+        "it": "Consulenza clienti (Inbound) (m/f/d)",
+        "en": "Customer Advising (Inbound) (m/f/d)",
+        "de": "Kundenberatende (Inbound) (m/w/d)",
+        "fr": "Conseil du client (entrée) (h/f/d)"
       },
-      "description": "• Du bist eine erfahrene Person im IT-Servicemanagement? Dann lies weiter, es wird spannend...\n• Unsere Partnerin ist ein Dienstleistungsunternehmen im Sicherheitsbereich und auf der Suche nach einem neuen Teammitglied\n• Ihre Herausforderung:\nDu konzipierst und verbesserst kontinuierlich die ITSM-Landschaft für einen störungsfreien Betrieb und eine hohe Anwenderzufriedenheit. Weiter stellst du den Betrieb, Wartung, Lifecycle, Troubleshooting, sowie Monitoring von IT-Systemen in einem spannenden Umfeld sicher. Du lernst und betreibst die neusten IT-Technologien, wie Containervirtualisierung und Hyperconverged Infrastructure und implementiert Proesse und Workflow auf den Digitalisierungsplattform ServiceNow. Die Projektleitung oder Mitarbeit von spannenden Projekten, einschliesslich Planung, Umsetzung und Überwachung runden das spannende Aufgabengebiet ab.\nIhre Kompetenz:\nNach deiner abgeschlossenen Ausbildung als Informatiker/in EFZ kannst du einige Jahre Berufserfahrung im genannten Bereich sammeln. Du bist erfahren mit ITIL oder anderen Service-Management-Frameworks. Weiter kennst du dich bestens aus in der Systemadministration und Netzwerktechnik und sprichst neben Deutsch auch Englisch, Französisch von Vorteil.\nUnser Angebot:\n• Reizt dich diese spannende Aufgabe? Dann freue ich mich sehr über deine Bewerbung.\n• Sende noch heute deine Unterlagen (CV, Zeugnisse, Diplome) an patrick.brayenovitch@parmag.ch . Ich freue mich auf dich!",
+      "description": "Liebst du Kunden? Und gibt es nichts Schöneres für dich wie Kunden zu helfen, Fragen zu beantworten und Lösungen zu finden?\nFür eine renomierte Krankenkasse mit neuem Kundencenter in Bern suchen wir dich!\nIhre Herausforderung:\n- Beantwortung und Lösungsfindung bei telefonischen und schriftlichen Kundenanfragen\n- Administrative Pflege des Kundendossiers\n- Unterstützung des Verkaufsteams beim Abschluss von neuen Policen\nIhre Kompetenz:\n- Abgeschlossene Kaufmännische Ausbildung\n- Erfahrung im telefonischen Kundenkontakt\n- Selbstständige, verantwortungsvolle Arbeitsweise\n- Offenes, fröhliches und kommunikatives Wesen\nUnser Angebot:\n- Bei uns arbeitest du in einem engagierten Team, in dem Zusammenarbeit grossgeschrieben wird und du mit deinem Einsatz wirklich etwas bewirkst.\n- Dich erwartet eine verantwortungsvolle und sinnstiftende Aufgabe im direkten Austausch mit unseren Kundinnen und Kunden.\n- Dabei findest du passende Lösungen, berätst kompetent und baust persönliche, vertrauensvolle Beziehungen auf.",
       "descriptionByLocale": {
-        "it": "• Sei una persona esperta nella gestione dei servizi IT? Continua a leggere, sarà emozionante...\n• Il nostro partner è una società di servizi di sicurezza e alla ricerca di un nuovo membro del team\n• La tua sfida:\nProgettare e migliorare continuamente il paesaggio ITSM per un funzionamento senza problemi e un'elevata soddisfazione degli utenti. Inoltre, si garantisce il funzionamento, la manutenzione, il ciclo di vita, la risoluzione dei problemi e il monitoraggio dei sistemi IT in un ambiente emozionante. Imparerai e gestirai le ultime tecnologie IT, come la virtualizzazione dei container e l'infrastruttura iperconvergente, e implementerai Proesse e flusso di lavoro sulla piattaforma di digitalizzazione ServiceNow. La gestione del progetto o la cooperazione di progetti entusiasmanti, tra cui la pianificazione, l'implementazione e il monitoraggio completano l'emozionante area di attività.\nLa vostra competenza:\nDopo aver completato la vostra formazione come scienziato del computer, è possibile ottenere diversi anni di esperienza professionale nel campo menzionato. Sei esperto con ITIL o altri framework di gestione dei servizi. Inoltre, sei ben diversificato nell'amministrazione di sistema e nella tecnologia di rete e parli inglese e francese oltre al tedesco.\nLa nostra offerta:\n• È questo compito emozionante che ti attrae? Sono molto felice della sua applicazione.\n• Invia i tuoi documenti (CV, certificati, diplomi) a patrick.brayenovitch@parmag.ch oggi. Non vedo l'ora di vederti!",
-        "en": "• Are you an experienced person in IT service management? Read on, it will be exciting...\n• Our partner is a security services company and looking for a new team member\n• Your challenge:\nYou will continuously design and improve the ITSM landscape for trouble-free operation and high user satisfaction. Furthermore, you ensure the operation, maintenance, lifecycle, troubleshooting and monitoring of IT systems in an exciting environment. You will learn and operate the latest IT technologies, such as container virtualization and hyperconverged infrastructure, and implement Proesse and workflow on the digitization platform ServiceNow. The project management or cooperation of exciting projects, including planning, implementation and monitoring round off the exciting task area.\nYour competence:\nAfter completing your training as a computer scientist, you can gain several years of professional experience in the mentioned field. You are experienced with ITIL or other service management frameworks. Furthermore, you are well-versed in system administration and network technology and speak English and French besides German.\nOur offer:\n• Is this exciting task appealing to you? I am very happy about your application.\n• Send your documents (CV, certificates, diplomas) to patrick.brayenovitch@parmag.ch today. I look forward to seeing you!",
-        "de": "• Du bist eine erfahrene Person im IT-Servicemanagement? Dann lies weiter, es wird spannend...\n• Unsere Partnerin ist ein Dienstleistungsunternehmen im Sicherheitsbereich und auf der Suche nach einem neuen Teammitglied\n• Ihre Herausforderung:\nDu konzipierst und verbesserst kontinuierlich die ITSM-Landschaft für einen störungsfreien Betrieb und eine hohe Anwenderzufriedenheit. Weiter stellst du den Betrieb, Wartung, Lifecycle, Troubleshooting, sowie Monitoring von IT-Systemen in einem spannenden Umfeld sicher. Du lernst und betreibst die neusten IT-Technologien, wie Containervirtualisierung und Hyperconverged Infrastructure und implementiert Proesse und Workflow auf den Digitalisierungsplattform ServiceNow. Die Projektleitung oder Mitarbeit von spannenden Projekten, einschliesslich Planung, Umsetzung und Überwachung runden das spannende Aufgabengebiet ab.\nIhre Kompetenz:\nNach deiner abgeschlossenen Ausbildung als Informatiker/in EFZ kannst du einige Jahre Berufserfahrung im genannten Bereich sammeln. Du bist erfahren mit ITIL oder anderen Service-Management-Frameworks. Weiter kennst du dich bestens aus in der Systemadministration und Netzwerktechnik und sprichst neben Deutsch auch Englisch, Französisch von Vorteil.\nUnser Angebot:\n• Reizt dich diese spannende Aufgabe? Dann freue ich mich sehr über deine Bewerbung.\n• Sende noch heute deine Unterlagen (CV, Zeugnisse, Diplome) an patrick.brayenovitch@parmag.ch . Ich freue mich auf dich!",
-        "fr": "• Êtes-vous une personne expérimentée dans la gestion des services de TI? Lisez, ce sera excitant...\n• Notre partenaire est une entreprise de services de sécurité et cherche un nouveau membre de l'équipe\n• Votre défi :\nVous concevrez et améliorerez en permanence le paysage ITSM pour un fonctionnement sans problème et une grande satisfaction des utilisateurs. De plus, vous assurez le fonctionnement, la maintenance, le cycle de vie, le dépannage et la surveillance des systèmes informatiques dans un environnement passionnant. Vous apprendrez et utiliserez les dernières technologies informatiques, telles que la virtualisation des conteneurs et l'infrastructure hyperconvergée, et mettre en œuvre Proesse et workflow sur la plateforme de numérisation ServiceNow. La gestion de projet ou la coopération de projets passionnants, y compris la planification, la mise en oeuvre et le suivi, complètent le domaine de travail passionnant.\nVotre compétence :\nAprès avoir terminé votre formation en informatique, vous pouvez acquérir plusieurs années d'expérience professionnelle dans le domaine mentionné. Vous avez de l'expérience avec ITIL ou d'autres cadres de gestion de services. En outre, vous êtes bien au fait de l'administration du système et de la technologie de réseau et parlez anglais et français en plus de l'allemand.\nNotre offre :\n• Cette tâche passionnante vous plaît-elle ? Je suis très heureux de votre candidature.\n• Envoyez vos documents (CV, certificats, diplômes) à patrick.brayenovitch@parmag.ch aujourd'hui. J'ai hâte de vous voir !"
+        "it": "Ami i clienti? E non c'è niente di meglio per voi che aiutare i clienti a rispondere alle domande e trovare soluzioni?\nPer una rinomata compagnia di assicurazione sanitaria con un nuovo centro clienti a Berna, ti stiamo cercando!\nLa tua sfida:\n- Rispondere e trovare soluzioni per richieste telefoniche e scritte dei clienti\n- Manutenzione amministrativa del dossier cliente\n- Sostenere il team di vendita alla conclusione di nuove politiche\nLa vostra competenza:\n- Formazione professionale completata\n- Esperienza nel contatto telefonico\n- Pratiche di lavoro autonome e responsabili\n- Natura aperta, allegra e comunicativa\nLa nostra offerta:\n- Con noi, si lavora in un team dedicato, dove la cooperazione è importante e si fa davvero qualcosa con il vostro impegno.\n- Si può aspettare un compito responsabile e significativo in scambio diretto con i nostri clienti.\n- Troverete soluzioni adeguate, consigliare con competenza e costruire relazioni personali e fiduciose.",
+        "en": "Do you love customers? And is there nothing better for you than helping customers answer questions and find solutions?\nFor a renowned health insurance company with a new customer center in Bern, we are looking for you!\nYour challenge:\n- Answering and finding solutions for telephone and written customer inquiries\n- Administrative maintenance of the customer dossier\n- Supporting the sales team in concluding new policies\nYour competence:\n- Commercial training completed\n- Experience in telephone customer contact\n- Self-employed, responsible working practices\n- Open, cheerful and communicative nature\nOur offer:\n- With us, you work in a dedicated team, where cooperation is important and you really do something with your commitment.\n- You can expect a responsible and meaningful task in direct exchange with our customers.\n- You will find suitable solutions, advise competently and build up personal, trusting relationships.",
+        "de": "Liebst du Kunden? Und gibt es nichts Schöneres für dich wie Kunden zu helfen, Fragen zu beantworten und Lösungen zu finden?\nFür eine renomierte Krankenkasse mit neuem Kundencenter in Bern suchen wir dich!\nIhre Herausforderung:\n- Beantwortung und Lösungsfindung bei telefonischen und schriftlichen Kundenanfragen\n- Administrative Pflege des Kundendossiers\n- Unterstützung des Verkaufsteams beim Abschluss von neuen Policen\nIhre Kompetenz:\n- Abgeschlossene Kaufmännische Ausbildung\n- Erfahrung im telefonischen Kundenkontakt\n- Selbstständige, verantwortungsvolle Arbeitsweise\n- Offenes, fröhliches und kommunikatives Wesen\nUnser Angebot:\n- Bei uns arbeitest du in einem engagierten Team, in dem Zusammenarbeit grossgeschrieben wird und du mit deinem Einsatz wirklich etwas bewirkst.\n- Dich erwartet eine verantwortungsvolle und sinnstiftende Aufgabe im direkten Austausch mit unseren Kundinnen und Kunden.\n- Dabei findest du passende Lösungen, berätst kompetent und baust persönliche, vertrauensvolle Beziehungen auf.",
+        "fr": "Vous aimez les clients ? Et n'y a-t-il rien de mieux pour vous que d'aider les clients à répondre aux questions et à trouver des solutions?\nPour une compagnie d'assurance-maladie renommée avec un nouveau centre client à Berne, nous vous recherchons!\nVotre défi :\n- Réponse et recherche de solutions pour les demandes téléphoniques et écrites des clients\n- Entretien administratif du dossier client\n- Soutenir l'équipe commerciale dans la conclusion de nouvelles politiques\nVotre compétence :\n- Formation commerciale terminée\n- Expérience du contact téléphonique avec le client\n- Travailleurs indépendants, pratiques de travail responsables\n- Nature ouverte, joyeuse et communicative\nNotre offre :\n- Avec nous, vous travaillez dans une équipe dévouée, où la coopération est importante et vous faites vraiment quelque chose avec votre engagement.\n- Vous pouvez vous attendre à une tâche responsable et significative en échange direct avec nos clients.\n- Vous trouverez des solutions appropriées, des conseils compétents et établirez des relations personnelles et de confiance."
       },
-      "location": "Region Bern",
+      "location": "Bern",
       "canton": "BE",
-      "url": "https://parmag.ch/stellen/370?view=joblisting",
+      "url": "https://parmag.ch/stellen/385?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T09:13:53.390Z",
-      "addressLocality": "Region Bern",
+      "crawledAt": "2027-01-01T21:14:39.981Z",
+      "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "tech",
+      "category": "Altro",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -1251,43 +1426,41 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "applyUrl": "https://parmag.ch/stellen/370?view=joblisting",
+      "applyUrl": "https://parmag.ch/stellen/385?view=joblisting",
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "ict-system-specialist-m-w-d-ref-1288-region-bern-parmag-ch",
-        "ict-system-specialist-m-w-d-ref-1288-parmag-ag-region-bern"
+        "kundenberatende-inbound-m-w-d-bern-parmag-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "ict-system-specialist-m-w-d-ref-1288-region-bern-parmag-ch"
+          "kundenberatende-inbound-m-w-d-bern-parmag-ch"
         ],
         "en": [
-          "ict-system-specialist-m-w-d-ref-1288-parmag-ag-region-bern",
-          "ict-system-specialist-m-w-d-ref-1288-region-bern-parmag-ch"
+          "kundenberatende-inbound-m-w-d-bern-parmag-ch"
         ],
         "fr": [
-          "ict-system-specialist-m-w-d-ref-1288-region-bern-parmag-ch"
+          "kundenberatende-inbound-m-w-d-bern-parmag-ch"
         ]
       },
-      "firstSeenAt": "2026-09-23T23:38:58.306Z",
-      "salaryMin": 87500,
-      "salaryMax": 151000,
+      "firstSeenAt": "2026-09-23T23:38:58.301Z",
+      "salaryMin": 70500,
+      "salaryMax": 105500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 87500,
-          "maxValue": 151000,
+          "minValue": 70500,
+          "maxValue": 105500,
           "unitText": "YEAR"
         }
       },
-      "postalCode": "3001",
-      "streetAddress": "Region Bern",
+      "postalCode": "3004",
+      "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T09:13:53.390Z",
+      "validThrough": "2027-01-31T21:14:39.981Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1321,7 +1494,7 @@
       "url": "https://parmag.ch/stellen/384?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T09:13:53.389Z",
+      "crawledAt": "2027-01-01T21:14:39.981Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1370,97 +1543,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T09:13:53.389Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "parmag-4d45c49d418c",
-      "slug": "fullstack-software-ingegnere-net-m-w-d-ref-1295-parmag-ag-stadt-zurich",
-      "slugByLocale": {
-        "it": "fullstack-software-ingegnere-net-m-w-d-ref-1295-parmag-ag-stadt-zurich",
-        "en": "fullstack-software-engineer-net-m-w-d-ref-1295-parmag-ag-stadt-zurich",
-        "de": "fullstack-software-engineer-net-m-w-d-ref-1295-stadt-zurich-parmag-ch",
-        "fr": "fullstack-software-ingenieur-net-m-w-d-ref-1295-parmag-ag-stadt-zurich"
-      },
-      "company": "ParMag AG",
-      "companyKey": "parmag",
-      "companyDomain": "parmag.ch",
-      "title": "Fullstack Software Engineer .NET (m/w/d), Ref. 1295",
-      "titleByLocale": {
-        "it": "Fullstack Software Ingegnere .NET (m/w/d), Ref. 1295",
-        "en": "Fullstack Software Engineer.NET (m/f/d), Ref. 1295",
-        "de": "Fullstack Software Engineer .NET (m/w/d), Ref. 1295",
-        "fr": "Fullstack Software Ingénieur .NET (m/w/d), Ref. 1295"
-      },
-      "description": "• Bist du erfahren in der .NET-Softwareentwicklung? Kennst du dich aus mit Angular und Typescript? Dann habe ich hier deine neue Herausforderung.\n• Unsere Kundin, eine Zürcher Unternehmung im Bereich Elektrizität ist auf der Suche nach einem neuen Teammitglied.\n• Ihre Herausforderung:\nDu entwickelst cloudbasierte Softwarelösungen (Azure) für interne Geschäftsprozesse. Im Fokus steht dabei die Produktentwicklung (Front-/Back-End oder Schnittstellen) zur Integration in die bestehenden System- und Datenlandschaft. Du setzt agil die Userstories um und übernimmst Verantwortung für die Entwicklungskette von der Konzipierung bis zum Testen/Produktivsetzung. Dabei bist im DevOps Bereich und unterstützt den 3rd Level Support.\nIhre Kompetenz:\nDu hast eine Lehre in der Applikationsentwicklung abgeschlossen und dich allenfalls zum Bachelor weitergebildet. Du hast praktische Berufserfahrung in der Entwicklung von Softwareprodukten auf der Azure Cloud Umgebung, idealerweise mit C#. Python ist ein Plus. Weiter verfügst du über Front-End Erfahrung und kennst dich aus mit Angular und Typescript, allenfalls auch in React.\nUnser Angebot:\n• Freust du dich auf eine agiles Team mit viel Gestaltungsfreiraum? Dann nichts wie los, ich freue mich auf deine Bewerbung.\n• Sende mir noch heute deine gesamten Unterlagen inkl. CV, Zeugnisse und Diplome an patrick.brayenovitch@parmag.ch .",
-      "descriptionByLocale": {
-        "it": "• Sei esperto nello sviluppo di software .NET? Conosci Angular e Typescript? Ho la tua nuova sfida qui.\n• Il nostro cliente, azienda di Zurigo nel campo dell'elettricità, sta cercando un nuovo membro del team.\n• La tua sfida:\nSviluppa soluzioni software basate su cloud (Azure) per i processi aziendali interni. Il focus è sullo sviluppo del prodotto (front-/back-end o interfacce) per l'integrazione nel sistema esistente e nel panorama dei dati. Attuate agilemente le storie degli utenti e assumete la responsabilità della catena di sviluppo dal concepimento al collaudo/produzione. Siete nell'area DevOps e supporta il supporto al terzo livello.\nLa vostra competenza:\nHai completato un apprendistato nello sviluppo delle applicazioni e al meglio ti sei addestrato come Bachelor. Hai esperienza di lavoro pratica nello sviluppo di prodotti software sull'ambiente cloud Azure, idealmente con C#. Python è un plus. Inoltre, hai esperienza di front-end e familiarità con Angular e Typescript, al meglio anche in React.\nLa nostra offerta:\n• Sei impaziente di un team agile con un sacco di libertà di progettazione? Allora niente di simile, non vedo l'ora della sua applicazione.\n• Mandami tutti i documenti oggi. CV, certificati e diplomi a patrick.brayenovitch@parmag.ch .",
-        "en": "• Are you experienced in .NET software development? Do you know Angular and Typescript? I have your new challenge here.\n• Our customer, a Zurich company in the field of electricity, is looking for a new team member.\n• Your challenge:\nYou develop cloud-based software solutions (Azure) for internal business processes. The focus is on product development (front-/back-end or interfaces) for integration into the existing system and data landscape. You agilely implement the user stories and take responsibility for the development chain from conception to testing/production. You are in the DevOps area and supports 3rd level support.\nYour competence:\nYou have completed an apprenticeship in application development and at best have trained yourself as a Bachelor. You have practical work experience developing software products on the Azure cloud environment, ideally with C#. Python is a plus. Furthermore, you have front-end experience and are familiar with Angular and Typescript, at best also in React.\nOur offer:\n• Are you looking forward to an agile team with a lot of design freedom? Then nothing like it, I look forward to your application.\n• Send me all your documents today. CV, certificates and diplomas to patrick.brayenovitch@parmag.ch .",
-        "de": "• Bist du erfahren in der .NET-Softwareentwicklung? Kennst du dich aus mit Angular und Typescript? Dann habe ich hier deine neue Herausforderung.\n• Unsere Kundin, eine Zürcher Unternehmung im Bereich Elektrizität ist auf der Suche nach einem neuen Teammitglied.\n• Ihre Herausforderung:\nDu entwickelst cloudbasierte Softwarelösungen (Azure) für interne Geschäftsprozesse. Im Fokus steht dabei die Produktentwicklung (Front-/Back-End oder Schnittstellen) zur Integration in die bestehenden System- und Datenlandschaft. Du setzt agil die Userstories um und übernimmst Verantwortung für die Entwicklungskette von der Konzipierung bis zum Testen/Produktivsetzung. Dabei bist im DevOps Bereich und unterstützt den 3rd Level Support.\nIhre Kompetenz:\nDu hast eine Lehre in der Applikationsentwicklung abgeschlossen und dich allenfalls zum Bachelor weitergebildet. Du hast praktische Berufserfahrung in der Entwicklung von Softwareprodukten auf der Azure Cloud Umgebung, idealerweise mit C#. Python ist ein Plus. Weiter verfügst du über Front-End Erfahrung und kennst dich aus mit Angular und Typescript, allenfalls auch in React.\nUnser Angebot:\n• Freust du dich auf eine agiles Team mit viel Gestaltungsfreiraum? Dann nichts wie los, ich freue mich auf deine Bewerbung.\n• Sende mir noch heute deine gesamten Unterlagen inkl. CV, Zeugnisse und Diplome an patrick.brayenovitch@parmag.ch .",
-        "fr": "• Êtes-vous expérimenté dans le développement de logiciels .NET? Connaissez-vous Angulaire et Typescript ? J'ai votre nouveau défi ici.\n• Notre client, une entreprise de Zurich dans le domaine de l'électricité, est à la recherche d'un nouveau membre de l'équipe.\n• Votre défi :\nVous développez des solutions logicielles basées sur le cloud (Azure) pour les processus internes. L'accent est mis sur le développement de produits (avant/arrière-fin ou interfaces) en vue de leur intégration dans le système et le paysage de données existants. Vous implémentez avec agilité les histoires des utilisateurs et prenez la responsabilité de la chaîne de développement de la conception à l'essai/production. Vous êtes dans la zone DevOps et supporte le support de 3ème niveau.\nVotre compétence :\nVous avez terminé un apprentissage en développement d'applications et au mieux vous êtes formé comme un baccalauréat. Vous avez une expérience de travail pratique développant des produits logiciels sur l'environnement cloud Azure, idéalement avec C#. Python est un plus. De plus, vous avez une expérience de front-end et êtes familier avec Angulaire et Typescript, au mieux aussi dans React.\nNotre offre :\n• Êtes-vous impatient d'une équipe agile avec beaucoup de liberté de conception? Alors rien de tel, j'attends avec impatience votre candidature.\n• Envoyez-moi tous vos documents aujourd'hui. CV, certificats et diplômes à patrick.brayenovitch@parmag.ch ."
-      },
-      "location": "Stadt Zürich",
-      "canton": "ZH",
-      "url": "https://parmag.ch/stellen/377?view=joblisting",
-      "source": "ParMag AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2027-01-01T09:13:53.389Z",
-      "addressLocality": "Stadt Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ingegneria",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://parmag.ch/stellen/377?view=joblisting",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "parmag-ag-stadt-zurich-parmag-ch",
-        "fullstack-software-engineer-net-m-w-d-ref-1295-stadt-zurich-parmag-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "parmag-ag-stadt-zurich-parmag-ch",
-          "fullstack-software-engineer-net-m-w-d-ref-1295-stadt-zurich-parmag-ch"
-        ],
-        "en": [
-          "parmag-ag-stadt-zurich-parmag-ch",
-          "fullstack-software-engineer-net-m-w-d-ref-1295-stadt-zurich-parmag-ch"
-        ],
-        "de": [
-          "parmag-ag-stadt-zurich-parmag-ch"
-        ],
-        "fr": [
-          "parmag-ag-stadt-zurich-parmag-ch",
-          "fullstack-software-engineer-net-m-w-d-ref-1295-stadt-zurich-parmag-ch"
-        ]
-      },
-      "firstSeenAt": "2026-09-21T15:58:24.803Z",
-      "salaryMin": 79000,
-      "salaryMax": 116000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 116000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8001",
-      "streetAddress": "Stadt Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T09:13:53.389Z",
+      "validThrough": "2027-01-31T21:14:39.981Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1494,7 +1577,7 @@
       "url": "https://parmag.ch/stellen/386?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T09:13:53.388Z",
+      "crawledAt": "2027-01-01T21:14:39.980Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1549,90 +1632,7 @@
       },
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T09:13:53.388Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "parmag-221b51c9536f",
-      "slug": "consulenza-clienti-inbound-m-f-d-parmag-ag-bern",
-      "slugByLocale": {
-        "it": "consulenza-clienti-inbound-m-f-d-parmag-ag-bern",
-        "en": "customer-advising-inbound-m-f-d-parmag-ag-bern",
-        "de": "kundenberatende-inbound-m-w-d-bern-parmag-ch",
-        "fr": "conseil-du-client-entree-h-f-d-parmag-ag-bern"
-      },
-      "company": "ParMag AG",
-      "companyKey": "parmag",
-      "companyDomain": "parmag.ch",
-      "title": "Kundenberatende (Inbound) (m/w/d)",
-      "titleByLocale": {
-        "it": "Consulenza clienti (Inbound) (m/f/d)",
-        "en": "Customer Advising (Inbound) (m/f/d)",
-        "de": "Kundenberatende (Inbound) (m/w/d)",
-        "fr": "Conseil du client (entrée) (h/f/d)"
-      },
-      "description": "Liebst du Kunden? Und gibt es nichts Schöneres für dich wie Kunden zu helfen, Fragen zu beantworten und Lösungen zu finden?\nFür eine renomierte Krankenkasse mit neuem Kundencenter in Bern suchen wir dich!\nIhre Herausforderung:\n- Beantwortung und Lösungsfindung bei telefonischen und schriftlichen Kundenanfragen\n- Administrative Pflege des Kundendossiers\n- Unterstützung des Verkaufsteams beim Abschluss von neuen Policen\nIhre Kompetenz:\n- Abgeschlossene Kaufmännische Ausbildung\n- Erfahrung im telefonischen Kundenkontakt\n- Selbstständige, verantwortungsvolle Arbeitsweise\n- Offenes, fröhliches und kommunikatives Wesen\nUnser Angebot:\n- Bei uns arbeitest du in einem engagierten Team, in dem Zusammenarbeit grossgeschrieben wird und du mit deinem Einsatz wirklich etwas bewirkst.\n- Dich erwartet eine verantwortungsvolle und sinnstiftende Aufgabe im direkten Austausch mit unseren Kundinnen und Kunden.\n- Dabei findest du passende Lösungen, berätst kompetent und baust persönliche, vertrauensvolle Beziehungen auf.",
-      "descriptionByLocale": {
-        "it": "Ami i clienti? E non c'è niente di meglio per voi che aiutare i clienti a rispondere alle domande e trovare soluzioni?\nPer una rinomata compagnia di assicurazione sanitaria con un nuovo centro clienti a Berna, ti stiamo cercando!\nLa tua sfida:\n- Rispondere e trovare soluzioni per richieste telefoniche e scritte dei clienti\n- Manutenzione amministrativa del dossier cliente\n- Sostenere il team di vendita alla conclusione di nuove politiche\nLa vostra competenza:\n- Formazione professionale completata\n- Esperienza nel contatto telefonico\n- Pratiche di lavoro autonome e responsabili\n- Natura aperta, allegra e comunicativa\nLa nostra offerta:\n- Con noi, si lavora in un team dedicato, dove la cooperazione è importante e si fa davvero qualcosa con il vostro impegno.\n- Si può aspettare un compito responsabile e significativo in scambio diretto con i nostri clienti.\n- Troverete soluzioni adeguate, consigliare con competenza e costruire relazioni personali e fiduciose.",
-        "en": "Do you love customers? And is there nothing better for you than helping customers answer questions and find solutions?\nFor a renowned health insurance company with a new customer center in Bern, we are looking for you!\nYour challenge:\n- Answering and finding solutions for telephone and written customer inquiries\n- Administrative maintenance of the customer dossier\n- Supporting the sales team in concluding new policies\nYour competence:\n- Commercial training completed\n- Experience in telephone customer contact\n- Self-employed, responsible working practices\n- Open, cheerful and communicative nature\nOur offer:\n- With us, you work in a dedicated team, where cooperation is important and you really do something with your commitment.\n- You can expect a responsible and meaningful task in direct exchange with our customers.\n- You will find suitable solutions, advise competently and build up personal, trusting relationships.",
-        "de": "Liebst du Kunden? Und gibt es nichts Schöneres für dich wie Kunden zu helfen, Fragen zu beantworten und Lösungen zu finden?\nFür eine renomierte Krankenkasse mit neuem Kundencenter in Bern suchen wir dich!\nIhre Herausforderung:\n- Beantwortung und Lösungsfindung bei telefonischen und schriftlichen Kundenanfragen\n- Administrative Pflege des Kundendossiers\n- Unterstützung des Verkaufsteams beim Abschluss von neuen Policen\nIhre Kompetenz:\n- Abgeschlossene Kaufmännische Ausbildung\n- Erfahrung im telefonischen Kundenkontakt\n- Selbstständige, verantwortungsvolle Arbeitsweise\n- Offenes, fröhliches und kommunikatives Wesen\nUnser Angebot:\n- Bei uns arbeitest du in einem engagierten Team, in dem Zusammenarbeit grossgeschrieben wird und du mit deinem Einsatz wirklich etwas bewirkst.\n- Dich erwartet eine verantwortungsvolle und sinnstiftende Aufgabe im direkten Austausch mit unseren Kundinnen und Kunden.\n- Dabei findest du passende Lösungen, berätst kompetent und baust persönliche, vertrauensvolle Beziehungen auf.",
-        "fr": "Vous aimez les clients ? Et n'y a-t-il rien de mieux pour vous que d'aider les clients à répondre aux questions et à trouver des solutions?\nPour une compagnie d'assurance-maladie renommée avec un nouveau centre client à Berne, nous vous recherchons!\nVotre défi :\n- Réponse et recherche de solutions pour les demandes téléphoniques et écrites des clients\n- Entretien administratif du dossier client\n- Soutenir l'équipe commerciale dans la conclusion de nouvelles politiques\nVotre compétence :\n- Formation commerciale terminée\n- Expérience du contact téléphonique avec le client\n- Travailleurs indépendants, pratiques de travail responsables\n- Nature ouverte, joyeuse et communicative\nNotre offre :\n- Avec nous, vous travaillez dans une équipe dévouée, où la coopération est importante et vous faites vraiment quelque chose avec votre engagement.\n- Vous pouvez vous attendre à une tâche responsable et significative en échange direct avec nos clients.\n- Vous trouverez des solutions appropriées, des conseils compétents et établirez des relations personnelles et de confiance."
-      },
-      "location": "Bern",
-      "canton": "BE",
-      "url": "https://parmag.ch/stellen/385?view=joblisting",
-      "source": "ParMag AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2027-01-01T09:13:53.388Z",
-      "addressLocality": "Bern",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Altro",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://parmag.ch/stellen/385?view=joblisting",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "kundenberatende-inbound-m-w-d-bern-parmag-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "kundenberatende-inbound-m-w-d-bern-parmag-ch"
-        ],
-        "en": [
-          "kundenberatende-inbound-m-w-d-bern-parmag-ch"
-        ],
-        "fr": [
-          "kundenberatende-inbound-m-w-d-bern-parmag-ch"
-        ]
-      },
-      "firstSeenAt": "2026-09-23T23:38:58.301Z",
-      "salaryMin": 70500,
-      "salaryMax": 105500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 70500,
-          "maxValue": 105500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "3004",
-      "streetAddress": "Bern",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T09:13:53.388Z",
+      "validThrough": "2027-01-31T21:14:39.980Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1666,7 +1666,7 @@
       "url": "https://parmag.ch/stellen/387?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T09:13:53.386Z",
+      "crawledAt": "2027-01-01T21:14:39.979Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1722,7 +1722,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T09:13:53.386Z",
+      "validThrough": "2027-01-31T21:14:39.979Z",
       "validThroughSource": "last-observed-window"
     }
   ]

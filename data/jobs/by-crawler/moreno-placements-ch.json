@@ -1,8 +1,347 @@
 {
   "crawlerKey": "moreno-placements-ch",
-  "assembledAt": "2027-01-01T09:22:00.948Z",
-  "runId": "179879407229979901",
+  "assembledAt": "2027-01-01T21:24:19.903Z",
+  "runId": "179883726829980621",
   "jobs": [
+    {
+      "id": "moreno-placements-ch-c50d16b89dea",
+      "slug": "falegname-m-f-moreno-placements-ch-yverdon-les-bains",
+      "slugByLocale": {
+        "it": "falegname-m-f-moreno-placements-ch-yverdon-les-bains",
+        "en": "joiner-m-f-moreno-placements-ch-yverdon-les-bains",
+        "de": "schreiner-m-w-moreno-placements-ch-yverdon-les-bains",
+        "fr": "menuisier-menuisiere-yverdon-les-bains-vd-moreno-placements-ch-ch"
+      },
+      "company": "moreno-placements.ch",
+      "companyKey": "moreno-placements-ch",
+      "companyDomain": "moreno-placements.ch",
+      "title": "Menuisier/Menuisière",
+      "titleByLocale": {
+        "it": "Falegname (M/F)",
+        "en": "Joiner (M/F)",
+        "de": "Schreiner (m/w)",
+        "fr": "Menuisier/Menuisière"
+      },
+      "description": "Description\nVous appréciez autant le travail en atelier que la pose sur chantier ? Cette opportunité en menuiserie associe fabrication et agencements.\nPour l’un de nos clients, nous recherchons un/e menuisier/menuisière\nResponsabilités\n- Lire les plans\n- Utiliser les machines portative\n- Utiliser les machines conventionnelle en atelier\n- Effectuer la pose sur chantier\n- Réaliser les travaux d’atelier\n- Agencement de cuisines / dressings\n- Assurer la pose de fenêtres / portes\n- Menuiserie générale\nVotre profil\n- CFC de menuisier/ menuisière ou titre jugé équivalent\n- Expérience en tant que menuisier/menuisière ébéniste\n- Expérience en Suisse un plus\n- Personne ouverte d’esprit, autonome, flexible avec un très bon sens relationnel\n- Permis de conduire et véhiculé",
+      "descriptionByLocale": {
+        "it": "Descrizione\nTi piace il lavoro nel laboratorio tanto quanto la posa sul posto? Questa opportunità in falegnameria combina la fabbricazione e le modalità.\nPer uno dei nostri clienti, stiamo cercando un falegname/carpentiere\nresponsabilità\n- Leggi i piani\n- Utilizzare macchine portatili\n- Utilizzare macchine convenzionali in officina\n- Fare l'installazione sul sito\n- Lavoro di laboratorio di conduzione\n- Disposizioni della cucina / spogliatoi\n- Assicurare l'installazione di finestre / porte\n- Carpenteria generale\nIl tuo profilo\n- Carpenter/carpenter CFC o equivalente\n- Esperienza come falegname / cabinetmaker\n- Esperienza in Svizzera un plus\n- Persona aperta, autonoma, flessibile con un buon senso relazionale\n- Patente e veicolo del conducente",
+        "en": "Description\nDo you like the work in the workshop as much as the laying on site? This opportunity in carpentry combines manufacture and arrangements.\nFor one of our customers, we are looking for a carpenter/carpenter\nResponsibilities\n- Read the plans\n- Use portable machines\n- Use conventional machines in workshop\n- Doing the installation on site\n- Conduct workshop work\n- Kitchen arrangements / dressing rooms\n- Ensure installation of windows / doors\n- General carpentry\nYour profile\n- Carpenter/carpenter CFC or equivalent\n- Experience as a carpenter / cabinetmaker\n- Experience in Switzerland a plus\n- Open minded person, autonomous, flexible with a very good relational sense\n- Driver's licence and vehicle",
+        "de": "Beschreibung\nGefällt Ihnen die Arbeit im Workshop genauso gut wie die Verlegung vor Ort? Diese Möglichkeit in der Schreinerei kombiniert Herstellung und Anordnungen.\nFür einen unserer Kunden suchen wir einen Schreiner / Schreiner\nZuständigkeiten\n- Lesen Sie die Pläne\n- Tragbare Maschinen verwenden\n- Verwenden Sie konventionelle Maschinen in der Werkstatt\n- Durchführung der Installation vor Ort\n- Durchführung von Werkstattarbeiten\n- Küchenanordnungen / Ankleideräume\n- Sicherstellen der Installation von Fenstern / Türen\n- Allgemeine Tischlerei\nDein Profil\n- Carpenter/Carpenter CFC oder gleichwertig\n- Erfahrung als Schreiner / Tischler\n- Erfahrungen in der Schweiz ein Plus\n- Aufgeschlossene Person, autonom, flexibel mit einem sehr guten Beziehungssinn\n- Führerschein und Fahrzeug",
+        "fr": "Description\nVous appréciez autant le travail en atelier que la pose sur chantier ? Cette opportunité en menuiserie associe fabrication et agencements.\nPour l’un de nos clients, nous recherchons un/e menuisier/menuisière\nResponsabilités\n- Lire les plans\n- Utiliser les machines portative\n- Utiliser les machines conventionnelle en atelier\n- Effectuer la pose sur chantier\n- Réaliser les travaux d’atelier\n- Agencement de cuisines / dressings\n- Assurer la pose de fenêtres / portes\n- Menuiserie générale\nVotre profil\n- CFC de menuisier/ menuisière ou titre jugé équivalent\n- Expérience en tant que menuisier/menuisière ébéniste\n- Expérience en Suisse un plus\n- Personne ouverte d’esprit, autonome, flexible avec un très bon sens relationnel\n- Permis de conduire et véhiculé"
+      },
+      "location": "Yverdon-Les-Bains, VD",
+      "canton": "VD",
+      "url": "https://moreno-placements.ch/emploi/menuisier-menuisiere-yverdon-les-bains-3686.html",
+      "source": "moreno-placements.ch Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2027-01-01T21:24:09.195Z",
+      "addressLocality": "Yverdon-Les-Bains",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1400",
+      "streetAddress": "Yverdon-Les-Bains",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-24",
+      "postedDate": "2026-12-24",
+      "postingDateSource": "reported",
+      "applyUrl": "https://moreno-placements.ch/emploi/menuisier-menuisiere-yverdon-les-bains-3686.html",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "menuisier-menuisiere-yverdon-les-bains-vd-moreno-placements-ch-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "menuisier-menuisiere-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        ],
+        "en": [
+          "menuisier-menuisiere-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        ],
+        "de": [
+          "menuisier-menuisiere-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-30T21:23:16.676Z",
+      "salaryMin": 69000,
+      "salaryMax": 101000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 69000,
+          "maxValue": 101000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-24T21:24:09.195Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "moreno-placements-ch-f10aa8df1afe",
+      "slug": "muratore-m-f-moreno-placements-ch-yverdon-les-bains",
+      "slugByLocale": {
+        "it": "muratore-m-f-moreno-placements-ch-yverdon-les-bains",
+        "en": "bricklayer-m-f-moreno-placements-ch-yverdon-les-bains",
+        "de": "maurer-m-w-moreno-placements-ch-yverdon-les-bains",
+        "fr": "macon-maconne-yverdon-les-bains-vd-moreno-placements-ch-ch"
+      },
+      "company": "moreno-placements.ch",
+      "companyKey": "moreno-placements-ch",
+      "companyDomain": "moreno-placements.ch",
+      "title": "Maçon / Maçonne",
+      "titleByLocale": {
+        "it": "Muratore (M/F)",
+        "en": "Bricklayer (M/F)",
+        "de": "Maurer (m/w)",
+        "fr": "Maçon / Maçonne"
+      },
+      "description": "Description\nVous souhaitez participer à des travaux de maçonnerie ? Cette fonction associe coffrage, béton, ferraillage et finitions.\nPour l’un de nos clients, nous recherchons une/e maçon/maçonne\nResponsabilités\n- Assurer la fabrication et le montage de coffrages (bois/métal)\n- Manutention et mise en place du béton frais\n- Mise en place du ferraillage pour le béton armé\n- Construction des murs, façades et cloisons\n- Poser des enrobés et de chapes\n- Rhabillage, finitions\nVotre profil\n- CFC ou d'un AFP de maçon/maçonne ou une bonne expérience dans le domaine\n- Personne autonome et responsable\n- Être capable de travailler seul ou en équipe\n- Permis de conduire B\n- Véhiculé, un plus",
+      "descriptionByLocale": {
+        "it": "Descrizione\nVolete partecipare al lavoro di muratura? Questa funzione combina formwork, cemento, ringhiera e finitura.\nPer uno dei nostri clienti, stiamo cercando un muratore/mason\nresponsabilità\n- Assicurare la fabbricazione e il montaggio di casseforme (legno/metal)\n- Gestione e installazione di calcestruzzo fresco\n- Rivestimento per cemento armato\n- Costruzione di pareti, facciate e partizioni\n- Posa di cappotti e chapes\n- Vestito, finitura\nIl tuo profilo\n- SWC o una massoneria SFA o una buona esperienza nel campo\n- Dipendenti e responsabili\n- Essere in grado di lavorare da solo o come squadra\n- Patente di guida B\n- Vehicule, un plus",
+        "en": "Description\nWould you like to participate in masonry work? This function combines formwork, concrete, railing and finishing.\nFor one of our clients, we are looking for a mason/mason\nResponsibilities\n- Ensure the manufacture and assembly of formwork (wood/metal)\n- Handling and installation of fresh concrete\n- Placing of railing for reinforced concrete\n- Construction of walls, facades and partitions\n- Laying of coats and chapes\n- Dressing, finishing\nYour profile\n- SWC or a masonry/masonry SFA or good experience in the field\n- Self-employed and responsible\n- Being able to work alone or as a team\n- Driving licence B\n- Vehicule, a plus",
+        "de": "Beschreibung\nMöchten Sie an Mauerwerksarbeiten teilnehmen? Diese Funktion kombiniert Schalung, Beton, Geländer und Finishing.\nFür einen unserer Kunden suchen wir einen Maurer / Maurer\nZuständigkeiten\n- Herstellung und Montage von Schalungen (Holz/Metall)\n- Handhabung und Installation von frischem Beton\n- Anordnung von Geländern für Stahlbeton\n- Bau von Wänden, Fassaden und Trennwänden\n- Verlegen von Mänteln\n- Dressing, Finishing\nDein Profil\n- SWC oder ein Mauerwerk / Mauerwerk SFA oder gute Erfahrung im Feld\n- Selbständig und verantwortlich\n- Allein oder als Team arbeiten können\n- Führerschein B\n- Vehicule, a plus",
+        "fr": "Description\nVous souhaitez participer à des travaux de maçonnerie ? Cette fonction associe coffrage, béton, ferraillage et finitions.\nPour l’un de nos clients, nous recherchons une/e maçon/maçonne\nResponsabilités\n- Assurer la fabrication et le montage de coffrages (bois/métal)\n- Manutention et mise en place du béton frais\n- Mise en place du ferraillage pour le béton armé\n- Construction des murs, façades et cloisons\n- Poser des enrobés et de chapes\n- Rhabillage, finitions\nVotre profil\n- CFC ou d'un AFP de maçon/maçonne ou une bonne expérience dans le domaine\n- Personne autonome et responsable\n- Être capable de travailler seul ou en équipe\n- Permis de conduire B\n- Véhiculé, un plus"
+      },
+      "location": "Yverdon-les-Bains, VD",
+      "canton": "VD",
+      "url": "https://moreno-placements.ch/emploi/macon-maconne-yverdon-les-bains-3687.html",
+      "source": "moreno-placements.ch Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2027-01-01T21:24:09.195Z",
+      "addressLocality": "Yverdon-les-Bains",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1400",
+      "streetAddress": "Yverdon-les-Bains",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-24",
+      "postedDate": "2026-12-24",
+      "postingDateSource": "reported",
+      "applyUrl": "https://moreno-placements.ch/emploi/macon-maconne-yverdon-les-bains-3687.html",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "macon-maconne-yverdon-les-bains-vd-moreno-placements-ch-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "macon-maconne-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        ],
+        "en": [
+          "macon-maconne-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        ],
+        "de": [
+          "macon-maconne-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-30T21:23:16.677Z",
+      "salaryMin": 69000,
+      "salaryMax": 101000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 69000,
+          "maxValue": 101000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-24T21:24:09.195Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "moreno-placements-ch-eddd4478c331",
+      "slug": "cfc-o-elettricista-elettrico-installazione-moreno-placements-ch-fribourg",
+      "slugByLocale": {
+        "it": "cfc-o-elettricista-elettrico-installazione-moreno-placements-ch-fribourg",
+        "en": "cfc-or-electrician-electrician-installation-moreno-placements-ch-fribourg-fr",
+        "de": "cfc-oder-elektriker-elektriker-installation-moreno-placements-ch-fribourg-fr",
+        "fr": "installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-fribourg-fr-moreno-placements-ch"
+      },
+      "company": "moreno-placements.ch",
+      "companyKey": "moreno-placements-ch",
+      "companyDomain": "moreno-placements.ch",
+      "title": "Installateur/trice CFC ou Electricien/ne de Montage CFC",
+      "titleByLocale": {
+        "it": "CFC o Elettricista/Elettrico Installazione",
+        "en": "CFC or Electrician/Electrician Installation",
+        "de": "CFC oder Elektriker/Elektriker Installation",
+        "fr": "Installateur/trice CFC ou Electricien/ne de Montage CFC"
+      },
+      "description": "Description\nVous souhaitez intervenir dans le bâtiment et l’industrie ? Cette opportunité s’adresse aux installateurs, monteurs-électriciens ou électriciens de montage.\nResponsabilités\n- Intervenir dans les départements du bâtiment et de l’industrie comme installateur/monteur-électricien ou électricien de montage auprès de l’un de nos clients\nVotre profil\n- CFC d'installateur électricien ou CFC d’électricien de Montage INDISPENSABLE\n- Personne polyvalente et autonome\n- Personne motivée et dynamique\n- Un sens prononcé des responsabilités\n- Très bonnes connaissances sur les remises en conformités (OIBT) un atout\n- Apte à établir des petits devis et métrés un atout\n- Expérience dans les travaux d'installations électriques et de télécommunications\n- Désireux de partager son intérêt pour les technologies de communications\n- Respect des directives de sécurité\n- Autonomie, flexibilité, sens de l'organisation et des responsabilités\n- Permis de conduire un atout\n- Bonne présentation et à l’aise dans les contacts\n- Autonomie, flexibilité, sens de l'organisation et des responsabilités\n- Bonne présentation et à l'aise dans les contacts",
+      "descriptionByLocale": {
+        "it": "Descrizione\nVuoi intervenire nella costruzione e nell'industria? Questa opportunità è per installatori, elettricisti o elettricisti di montaggio.\nresponsabilità\n- Intervening nei reparti dell'edilizia e dell'industria come installatore/elettrico o elettricista di montaggio con uno dei nostri clienti\nIl tuo profilo\n- CFC di installazione elettrica o CFC di montaggio elettrico INDEPENSABLE\n- Persona multiuso e autonoma\n- Persona motivata e dinamica\n- Un chiaro senso di responsabilità\n- Ottima conoscenza della conformità (ITTO) un bene\n- Capacità di preparare piccole citazioni e metri un bene\n- Esperienza nelle opere elettriche e delle telecomunicazioni\n- Desirio di condividere gli interessi delle tecnologie di comunicazione\n- Rispetto delle direttive di sicurezza\n- Autonomia, flessibilità, senso di organizzazione e responsabilità\n- Guidare un asset\n- Buona presentazione e confortevole in contatti\n- Autonomia, flessibilità, senso di organizzazione e responsabilità\n- Buona presentazione e confortevole in contatti",
+        "en": "Description\nDo you want to intervene in construction and industry? This opportunity is for installers, electricians or assembly electricians.\nResponsibilities\n- Intervening in the building and industry departments as an installer/electrician or assembly electrician with one of our customers\nYour profile\n- Electrician Installer CFCs or INDEPENSABLE Electrician Mounting CFCs\n- Multipurpose and autonomous person\n- Motivated and dynamic person\n- A clear sense of responsibility\n- Very good knowledge of compliance (ITTO) an asset\n- Ability to prepare small quotes and metres an asset\n- Experience in electrical and telecommunications works\n- Desirous of sharing interest in communications technologies\n- Compliance with safety directives\n- Autonomy, flexibility, sense of organization and responsibility\n- Driving an asset\n- Good presentation and comfortable in contacts\n- Autonomy, flexibility, sense of organization and responsibility\n- Good presentation and comfortable in contacts",
+        "de": "Beschreibung\nMöchten Sie in Bau und Industrie eingreifen? Diese Möglichkeit ist für Installateure, Elektriker oder Montage Elektriker.\nZuständigkeiten\n- Eingriff in die Gebäude- und Industrieabteilungen als Installateur/Elektriker oder Montageelektriker bei einem unserer Kunden\nDein Profil\n- FCKW für Elektriker oder INDEPENSABLE Elektriker, die FCKW montieren\n- Mehrzweck- und autonome Person\n- Motivierte und dynamische Person\n- Ein klares Verantwortungsbewusstsein\n- Sehr gute Kenntnisse der Compliance (ITTO) ein Asset\n- Fähigkeit, kleine Kurse und Meter ein Asset vorzubereiten\n- Erfahrung in Elektro- und Telekommunikationsarbeiten\n- Wunsch nach gemeinsamem Interesse an Kommunikationstechnologien\n- Einhaltung von Sicherheitsanweisungen\n- Autonomie, Flexibilität, Organisationssinn und Verantwortung\n- Führen eines Vermögenswertes\n- Gute Präsentation und Komfort in Kontakten\n- Autonomie, Flexibilität, Organisationssinn und Verantwortung\n- Gute Präsentation und Komfort in Kontakten",
+        "fr": "Description\nVous souhaitez intervenir dans le bâtiment et l’industrie ? Cette opportunité s’adresse aux installateurs, monteurs-électriciens ou électriciens de montage.\nResponsabilités\n- Intervenir dans les départements du bâtiment et de l’industrie comme installateur/monteur-électricien ou électricien de montage auprès de l’un de nos clients\nVotre profil\n- CFC d'installateur électricien ou CFC d’électricien de Montage INDISPENSABLE\n- Personne polyvalente et autonome\n- Personne motivée et dynamique\n- Un sens prononcé des responsabilités\n- Très bonnes connaissances sur les remises en conformités (OIBT) un atout\n- Apte à établir des petits devis et métrés un atout\n- Expérience dans les travaux d'installations électriques et de télécommunications\n- Désireux de partager son intérêt pour les technologies de communications\n- Respect des directives de sécurité\n- Autonomie, flexibilité, sens de l'organisation et des responsabilités\n- Permis de conduire un atout\n- Bonne présentation et à l’aise dans les contacts\n- Autonomie, flexibilité, sens de l'organisation et des responsabilités\n- Bonne présentation et à l'aise dans les contacts"
+      },
+      "location": "Fribourg, FR",
+      "canton": "FR",
+      "url": "https://moreno-placements.ch/emploi/installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-fribourg-2854.html",
+      "source": "moreno-placements.ch Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2027-01-01T21:24:09.194Z",
+      "addressLocality": "Fribourg",
+      "addressRegion": "FR",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1700",
+      "streetAddress": "Fribourg",
+      "category": "Tecnica",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-24",
+      "postedDate": "2026-12-24",
+      "postingDateSource": "reported",
+      "applyUrl": "https://moreno-placements.ch/emploi/installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-fribourg-2854.html",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-fribourg-fr-moreno-placements-ch",
+        "cfc-o-elettricista-elettrico-installazione-moreno-placements-ch-fribourg-fr"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-fribourg-fr-moreno-placements-ch",
+          "cfc-o-elettricista-elettrico-installazione-moreno-placements-ch-fribourg-fr"
+        ],
+        "en": [
+          "cfc-o-elettricista-elettrico-installazione-moreno-placements-ch-fribourg-fr",
+          "installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-fribourg-fr-moreno-placements-ch"
+        ],
+        "de": [
+          "cfc-o-elettricista-elettrico-installazione-moreno-placements-ch-fribourg-fr",
+          "installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-fribourg-fr-moreno-placements-ch"
+        ],
+        "fr": [
+          "cfc-o-elettricista-elettrico-installazione-moreno-placements-ch-fribourg-fr"
+        ]
+      },
+      "firstSeenAt": "2026-12-30T21:23:16.675Z",
+      "salaryMin": 73500,
+      "salaryMax": 107500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 73500,
+          "maxValue": 107500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-24T21:24:09.194Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "moreno-placements-ch-23d50f3f0f85",
+      "slug": "pianificatore-elettricista-afc-m-f-moreno-placements-ch-fribourg",
+      "slugByLocale": {
+        "it": "pianificatore-elettricista-afc-m-f-moreno-placements-ch-fribourg",
+        "en": "electrical-planner-cfc-m-f-moreno-placements-ch-fribourg",
+        "de": "elektroplaner-efz-m-w-moreno-placements-ch-fribourg",
+        "fr": "planificateur-trice-electricien-ne-cfc-fribourg-fr-moreno-placements-ch-ch"
+      },
+      "company": "moreno-placements.ch",
+      "companyKey": "moreno-placements-ch",
+      "companyDomain": "moreno-placements.ch",
+      "title": "Planificateur/trice-Electricien/ne CFC",
+      "titleByLocale": {
+        "it": "Pianificatore elettricista AFC (M/F)",
+        "en": "Electrical planner CFC (M/F)",
+        "de": "Elektroplaner EFZ (m/w)",
+        "fr": "Planificateur/trice-Electricien/ne CFC"
+      },
+      "description": "Description\nVous souhaitez concevoir et suivre des installations de sécurité du bâtiment ? Cette fonction de planification électrique associe plans, coordination technique et gestion de budgets.\nPour l’un de nos clients, nous recherchons un planificateur-électricien.\nResponsabilités\n- Assurer la réalisation de concept d’installations dans le domaine de l’éclairage de secours et autres systèmes de sécurité du bâtiment\n- Assurer la réalisation de plans et schémas\n- Établissement d’appels d’offre et de cahiers de soumission\n- Suivi de chantier\n- Coordination technique\n- Assurer la gestion des budgets du projet\nVotre profil\n- CFC Planificateur-électricien ou formation jugée équivalente*\n- Maîtrise des outils informatiques usuels dans le domaine (Autocad, WinProgitel)\n- Bonne expérience de la construction\n- Capacité d’anticipation\n- Capacité à travailler de manière indépendante\n- Capacité à s’intégrer et à travailler en équipe\n- Sérieux, engagé et facilité de contact\n- Maîtrise des outils bureautiques usuels (MS-Word, MS-Excel)\n- Personne autonome et appliquée",
+      "descriptionByLocale": {
+        "it": "Descrizione\nVuoi progettare e monitorare le strutture di sicurezza della costruzione? Questa funzione di pianificazione elettrica combina pianificazione, coordinamento tecnico e gestione del bilancio.\nPer uno dei nostri clienti, stiamo cercando un pianificatore elettrico.\nresponsabilità\n- Assicurare la progettazione di illuminazione di emergenza e altri sistemi di sicurezza per l'edilizia\n- Assicurare l'attuazione di piani e piani\n- Istituzione di gare e di libri teneri\n- Monitoraggio del sito\n- Coordinamento tecnico\n- Gestione dei budget del progetto\nIl tuo profilo\n- SVEC Electric Planner o Training ritenuto equivalente*\n- Mastery di strumenti informatici comuni nel campo (Autocad, WinProgitel)\n- Buona esperienza di costruzione\n- Capacità di anticipazione\n- Capacità di lavorare in modo indipendente\n- Capacità di integrare e lavorare come team\n- Serious, impegnato e facile da contattare\n- Mastery di strumenti di ufficio comuni (MS-Word, MS-Excel)\n- Lavoratori autonomi e applicati",
+        "en": "Description\nWant to design and monitor building security facilities? This electrical planning function combines planning, technical coordination and budget management.\nFor one of our customers, we're looking for an electric planner.\nResponsibilities\n- Ensure design of emergency lighting and other building safety systems\n- Ensure implementation of plans and plans\n- Establishment of tenders and tender books\n- Site monitoring\n- Technical coordination\n- Manage project budgets\nYour profile\n- SWC Electric Planner or Training deemed equivalent*\n- Mastery of common computer tools in the field (Autocad, WinProgitel)\n- Good construction experience\n- Anticipation capacity\n- Ability to work independently\n- Ability to integrate and work as a team\n- Serious, committed and easy to contact\n- Mastery of common office tools (MS-Word, MS-Excel)\n- Self-employed and applied",
+        "de": "Beschreibung\nMöchten Sie Gebäudesicherheitseinrichtungen entwerfen und überwachen? Diese elektrische Planungsfunktion kombiniert Planung, technische Koordination und Budgetmanagement.\nFür einen unserer Kunden suchen wir einen Elektroplaner.\nZuständigkeiten\n- Design von Notbeleuchtung und anderen Gebäudesicherheitssystemen sicherstellen\n- Gewährleistung der Umsetzung der Pläne und Pläne\n- Erstellung der Angebote und Ausschreibungsbücher\n- Standortüberwachung\n- Technische Koordinierung\n- Projektbudgets verwalten\nDein Profil\n- SWC Electric Planner oder Training gilt als gleichwertig*\n- Beherrschung der gängigen Computer-Tools im Feld (Autocad, WinProgitel)\n- Gute Bauerfahrung\n- Vorausschätzungskapazität\n- Fähigkeit, selbstständig zu arbeiten\n- Fähigkeit zur Integration und Arbeit als Team\n- Seriös, engagiert und einfach zu kontaktieren\n- Beherrschung von gängigen Office-Tools (MS-Word, MS-Excel)\n- Selbständig und angewandt",
+        "fr": "Description\nVous souhaitez concevoir et suivre des installations de sécurité du bâtiment ? Cette fonction de planification électrique associe plans, coordination technique et gestion de budgets.\nPour l’un de nos clients, nous recherchons un planificateur-électricien.\nResponsabilités\n- Assurer la réalisation de concept d’installations dans le domaine de l’éclairage de secours et autres systèmes de sécurité du bâtiment\n- Assurer la réalisation de plans et schémas\n- Établissement d’appels d’offre et de cahiers de soumission\n- Suivi de chantier\n- Coordination technique\n- Assurer la gestion des budgets du projet\nVotre profil\n- CFC Planificateur-électricien ou formation jugée équivalente*\n- Maîtrise des outils informatiques usuels dans le domaine (Autocad, WinProgitel)\n- Bonne expérience de la construction\n- Capacité d’anticipation\n- Capacité à travailler de manière indépendante\n- Capacité à s’intégrer et à travailler en équipe\n- Sérieux, engagé et facilité de contact\n- Maîtrise des outils bureautiques usuels (MS-Word, MS-Excel)\n- Personne autonome et appliquée"
+      },
+      "location": "Fribourg, FR",
+      "canton": "FR",
+      "url": "https://moreno-placements.ch/emploi/planificateur-trice-electricien-ne-cfc-fribourg-2855.html",
+      "source": "moreno-placements.ch Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2027-01-01T21:24:09.194Z",
+      "addressLocality": "Fribourg",
+      "addressRegion": "FR",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1700",
+      "streetAddress": "Fribourg",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-24",
+      "postedDate": "2026-12-24",
+      "postingDateSource": "reported",
+      "applyUrl": "https://moreno-placements.ch/emploi/planificateur-trice-electricien-ne-cfc-fribourg-2855.html",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "planificateur-trice-electricien-ne-cfc-fribourg-fr-moreno-placements-ch-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "planificateur-trice-electricien-ne-cfc-fribourg-fr-moreno-placements-ch-ch"
+        ],
+        "en": [
+          "planificateur-trice-electricien-ne-cfc-fribourg-fr-moreno-placements-ch-ch"
+        ],
+        "de": [
+          "planificateur-trice-electricien-ne-cfc-fribourg-fr-moreno-placements-ch-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-30T21:23:16.675Z",
+      "salaryMin": 73500,
+      "salaryMax": 107500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 73500,
+          "maxValue": 107500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-24T21:24:09.194Z",
+      "validThroughSource": "last-observed-window"
+    },
     {
       "id": "moreno-placements-ch-2366cab8b65e",
       "slug": "carpentiere-in-legno-m-f-moreno-placements-ch-lausanne",
@@ -34,7 +373,7 @@
       "url": "https://moreno-placements.ch/emploi/charpentier-charpentiere-lausanne-2957.html",
       "source": "moreno-placements.ch Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:21:49.685Z",
+      "crawledAt": "2027-01-01T21:24:09.194Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -83,7 +422,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T09:21:49.685Z",
+      "validThrough": "2027-03-24T21:24:09.194Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +456,7 @@
       "url": "https://moreno-placements.ch/emploi/charpentier-charpentiere-yverdon-les-bains-3685.html",
       "source": "moreno-placements.ch Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:21:49.685Z",
+      "crawledAt": "2027-01-01T21:24:09.194Z",
       "addressLocality": "Yverdon-Les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -174,183 +513,17 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T09:21:49.685Z",
+      "validThrough": "2027-03-24T21:24:09.194Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "moreno-placements-ch-c50d16b89dea",
-      "slug": "falegname-m-f-moreno-placements-ch-yverdon-les-bains",
+      "id": "moreno-placements-ch-3d9c66ef73bc",
+      "slug": "pianificatore-elettricista-afc-m-f-moreno-placements-ch-bulle",
       "slugByLocale": {
-        "it": "falegname-m-f-moreno-placements-ch-yverdon-les-bains",
-        "en": "joiner-m-f-moreno-placements-ch-yverdon-les-bains",
-        "de": "schreiner-m-w-moreno-placements-ch-yverdon-les-bains",
-        "fr": "menuisier-menuisiere-yverdon-les-bains-vd-moreno-placements-ch-ch"
-      },
-      "company": "moreno-placements.ch",
-      "companyKey": "moreno-placements-ch",
-      "companyDomain": "moreno-placements.ch",
-      "title": "Menuisier/Menuisière",
-      "titleByLocale": {
-        "it": "Falegname (M/F)",
-        "en": "Joiner (M/F)",
-        "de": "Schreiner (m/w)",
-        "fr": "Menuisier/Menuisière"
-      },
-      "description": "Description\nVous appréciez autant le travail en atelier que la pose sur chantier ? Cette opportunité en menuiserie associe fabrication et agencements.\nPour l’un de nos clients, nous recherchons un/e menuisier/menuisière\nResponsabilités\n- Lire les plans\n- Utiliser les machines portative\n- Utiliser les machines conventionnelle en atelier\n- Effectuer la pose sur chantier\n- Réaliser les travaux d’atelier\n- Agencement de cuisines / dressings\n- Assurer la pose de fenêtres / portes\n- Menuiserie générale\nVotre profil\n- CFC de menuisier/ menuisière ou titre jugé équivalent\n- Expérience en tant que menuisier/menuisière ébéniste\n- Expérience en Suisse un plus\n- Personne ouverte d’esprit, autonome, flexible avec un très bon sens relationnel\n- Permis de conduire et véhiculé",
-      "descriptionByLocale": {
-        "it": "Descrizione\nTi piace il lavoro nel laboratorio tanto quanto la posa sul posto? Questa opportunità in falegnameria combina la fabbricazione e le modalità.\nPer uno dei nostri clienti, stiamo cercando un falegname/carpentiere\nresponsabilità\n- Leggi i piani\n- Utilizzare macchine portatili\n- Utilizzare macchine convenzionali in officina\n- Fare l'installazione sul sito\n- Lavoro di laboratorio di conduzione\n- Disposizioni della cucina / spogliatoi\n- Assicurare l'installazione di finestre / porte\n- Carpenteria generale\nIl tuo profilo\n- Carpenter/carpenter CFC o equivalente\n- Esperienza come falegname / cabinetmaker\n- Esperienza in Svizzera un plus\n- Persona aperta, autonoma, flessibile con un buon senso relazionale\n- Patente e veicolo del conducente",
-        "en": "Description\nDo you like the work in the workshop as much as the laying on site? This opportunity in carpentry combines manufacture and arrangements.\nFor one of our customers, we are looking for a carpenter/carpenter\nResponsibilities\n- Read the plans\n- Use portable machines\n- Use conventional machines in workshop\n- Doing the installation on site\n- Conduct workshop work\n- Kitchen arrangements / dressing rooms\n- Ensure installation of windows / doors\n- General carpentry\nYour profile\n- Carpenter/carpenter CFC or equivalent\n- Experience as a carpenter / cabinetmaker\n- Experience in Switzerland a plus\n- Open minded person, autonomous, flexible with a very good relational sense\n- Driver's licence and vehicle",
-        "de": "Beschreibung\nGefällt Ihnen die Arbeit im Workshop genauso gut wie die Verlegung vor Ort? Diese Möglichkeit in der Schreinerei kombiniert Herstellung und Anordnungen.\nFür einen unserer Kunden suchen wir einen Schreiner / Schreiner\nZuständigkeiten\n- Lesen Sie die Pläne\n- Tragbare Maschinen verwenden\n- Verwenden Sie konventionelle Maschinen in der Werkstatt\n- Durchführung der Installation vor Ort\n- Durchführung von Werkstattarbeiten\n- Küchenanordnungen / Ankleideräume\n- Sicherstellen der Installation von Fenstern / Türen\n- Allgemeine Tischlerei\nDein Profil\n- Carpenter/Carpenter CFC oder gleichwertig\n- Erfahrung als Schreiner / Tischler\n- Erfahrungen in der Schweiz ein Plus\n- Aufgeschlossene Person, autonom, flexibel mit einem sehr guten Beziehungssinn\n- Führerschein und Fahrzeug",
-        "fr": "Description\nVous appréciez autant le travail en atelier que la pose sur chantier ? Cette opportunité en menuiserie associe fabrication et agencements.\nPour l’un de nos clients, nous recherchons un/e menuisier/menuisière\nResponsabilités\n- Lire les plans\n- Utiliser les machines portative\n- Utiliser les machines conventionnelle en atelier\n- Effectuer la pose sur chantier\n- Réaliser les travaux d’atelier\n- Agencement de cuisines / dressings\n- Assurer la pose de fenêtres / portes\n- Menuiserie générale\nVotre profil\n- CFC de menuisier/ menuisière ou titre jugé équivalent\n- Expérience en tant que menuisier/menuisière ébéniste\n- Expérience en Suisse un plus\n- Personne ouverte d’esprit, autonome, flexible avec un très bon sens relationnel\n- Permis de conduire et véhiculé"
-      },
-      "location": "Yverdon-Les-Bains, VD",
-      "canton": "VD",
-      "url": "https://moreno-placements.ch/emploi/menuisier-menuisiere-yverdon-les-bains-3686.html",
-      "source": "moreno-placements.ch Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:21:49.685Z",
-      "addressLocality": "Yverdon-Les-Bains",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1400",
-      "streetAddress": "Yverdon-Les-Bains",
-      "category": "engineering",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-24",
-      "postedDate": "2026-12-24",
-      "postingDateSource": "reported",
-      "applyUrl": "https://moreno-placements.ch/emploi/menuisier-menuisiere-yverdon-les-bains-3686.html",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "menuisier-menuisiere-yverdon-les-bains-vd-moreno-placements-ch-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "menuisier-menuisiere-yverdon-les-bains-vd-moreno-placements-ch-ch"
-        ],
-        "en": [
-          "menuisier-menuisiere-yverdon-les-bains-vd-moreno-placements-ch-ch"
-        ],
-        "de": [
-          "menuisier-menuisiere-yverdon-les-bains-vd-moreno-placements-ch-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-30T21:23:16.676Z",
-      "salaryMin": 69000,
-      "salaryMax": 101000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69000,
-          "maxValue": 101000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T09:21:49.685Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "moreno-placements-ch-f10aa8df1afe",
-      "slug": "muratore-m-f-moreno-placements-ch-yverdon-les-bains",
-      "slugByLocale": {
-        "it": "muratore-m-f-moreno-placements-ch-yverdon-les-bains",
-        "en": "bricklayer-m-f-moreno-placements-ch-yverdon-les-bains",
-        "de": "maurer-m-w-moreno-placements-ch-yverdon-les-bains",
-        "fr": "macon-maconne-yverdon-les-bains-vd-moreno-placements-ch-ch"
-      },
-      "company": "moreno-placements.ch",
-      "companyKey": "moreno-placements-ch",
-      "companyDomain": "moreno-placements.ch",
-      "title": "Maçon / Maçonne",
-      "titleByLocale": {
-        "it": "Muratore (M/F)",
-        "en": "Bricklayer (M/F)",
-        "de": "Maurer (m/w)",
-        "fr": "Maçon / Maçonne"
-      },
-      "description": "Description\nVous souhaitez participer à des travaux de maçonnerie ? Cette fonction associe coffrage, béton, ferraillage et finitions.\nPour l’un de nos clients, nous recherchons une/e maçon/maçonne\nResponsabilités\n- Assurer la fabrication et le montage de coffrages (bois/métal)\n- Manutention et mise en place du béton frais\n- Mise en place du ferraillage pour le béton armé\n- Construction des murs, façades et cloisons\n- Poser des enrobés et de chapes\n- Rhabillage, finitions\nVotre profil\n- CFC ou d'un AFP de maçon/maçonne ou une bonne expérience dans le domaine\n- Personne autonome et responsable\n- Être capable de travailler seul ou en équipe\n- Permis de conduire B\n- Véhiculé, un plus",
-      "descriptionByLocale": {
-        "it": "Descrizione\nVolete partecipare al lavoro di muratura? Questa funzione combina formwork, cemento, ringhiera e finitura.\nPer uno dei nostri clienti, stiamo cercando un muratore/mason\nresponsabilità\n- Assicurare la fabbricazione e il montaggio di casseforme (legno/metal)\n- Gestione e installazione di calcestruzzo fresco\n- Rivestimento per cemento armato\n- Costruzione di pareti, facciate e partizioni\n- Posa di cappotti e chapes\n- Vestito, finitura\nIl tuo profilo\n- SWC o una massoneria SFA o una buona esperienza nel campo\n- Dipendenti e responsabili\n- Essere in grado di lavorare da solo o come squadra\n- Patente di guida B\n- Vehicule, un plus",
-        "en": "Description\nWould you like to participate in masonry work? This function combines formwork, concrete, railing and finishing.\nFor one of our clients, we are looking for a mason/mason\nResponsibilities\n- Ensure the manufacture and assembly of formwork (wood/metal)\n- Handling and installation of fresh concrete\n- Placing of railing for reinforced concrete\n- Construction of walls, facades and partitions\n- Laying of coats and chapes\n- Dressing, finishing\nYour profile\n- SWC or a masonry/masonry SFA or good experience in the field\n- Self-employed and responsible\n- Being able to work alone or as a team\n- Driving licence B\n- Vehicule, a plus",
-        "de": "Beschreibung\nMöchten Sie an Mauerwerksarbeiten teilnehmen? Diese Funktion kombiniert Schalung, Beton, Geländer und Finishing.\nFür einen unserer Kunden suchen wir einen Maurer / Maurer\nZuständigkeiten\n- Herstellung und Montage von Schalungen (Holz/Metall)\n- Handhabung und Installation von frischem Beton\n- Anordnung von Geländern für Stahlbeton\n- Bau von Wänden, Fassaden und Trennwänden\n- Verlegen von Mänteln\n- Dressing, Finishing\nDein Profil\n- SWC oder ein Mauerwerk / Mauerwerk SFA oder gute Erfahrung im Feld\n- Selbständig und verantwortlich\n- Allein oder als Team arbeiten können\n- Führerschein B\n- Vehicule, a plus",
-        "fr": "Description\nVous souhaitez participer à des travaux de maçonnerie ? Cette fonction associe coffrage, béton, ferraillage et finitions.\nPour l’un de nos clients, nous recherchons une/e maçon/maçonne\nResponsabilités\n- Assurer la fabrication et le montage de coffrages (bois/métal)\n- Manutention et mise en place du béton frais\n- Mise en place du ferraillage pour le béton armé\n- Construction des murs, façades et cloisons\n- Poser des enrobés et de chapes\n- Rhabillage, finitions\nVotre profil\n- CFC ou d'un AFP de maçon/maçonne ou une bonne expérience dans le domaine\n- Personne autonome et responsable\n- Être capable de travailler seul ou en équipe\n- Permis de conduire B\n- Véhiculé, un plus"
-      },
-      "location": "Yverdon-les-Bains, VD",
-      "canton": "VD",
-      "url": "https://moreno-placements.ch/emploi/macon-maconne-yverdon-les-bains-3687.html",
-      "source": "moreno-placements.ch Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:21:49.685Z",
-      "addressLocality": "Yverdon-les-Bains",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1400",
-      "streetAddress": "Yverdon-les-Bains",
-      "category": "engineering",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-24",
-      "postedDate": "2026-12-24",
-      "postingDateSource": "reported",
-      "applyUrl": "https://moreno-placements.ch/emploi/macon-maconne-yverdon-les-bains-3687.html",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "macon-maconne-yverdon-les-bains-vd-moreno-placements-ch-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "macon-maconne-yverdon-les-bains-vd-moreno-placements-ch-ch"
-        ],
-        "en": [
-          "macon-maconne-yverdon-les-bains-vd-moreno-placements-ch-ch"
-        ],
-        "de": [
-          "macon-maconne-yverdon-les-bains-vd-moreno-placements-ch-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-30T21:23:16.677Z",
-      "salaryMin": 69000,
-      "salaryMax": 101000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69000,
-          "maxValue": 101000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T09:21:49.685Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "moreno-placements-ch-23d50f3f0f85",
-      "slug": "pianificatore-elettricista-afc-m-f-moreno-placements-ch-fribourg",
-      "slugByLocale": {
-        "it": "pianificatore-elettricista-afc-m-f-moreno-placements-ch-fribourg",
-        "en": "electrical-planner-cfc-m-f-moreno-placements-ch-fribourg",
-        "de": "elektroplaner-efz-m-w-moreno-placements-ch-fribourg",
-        "fr": "planificateur-trice-electricien-ne-cfc-fribourg-fr-moreno-placements-ch-ch"
+        "it": "pianificatore-elettricista-afc-m-f-moreno-placements-ch-bulle",
+        "en": "electrical-planner-cfc-m-f-moreno-placements-ch-bulle",
+        "de": "elektroplaner-efz-m-w-moreno-placements-ch-bulle",
+        "fr": "planificateur-trice-electricien-ne-cfc-bulle-fr-moreno-placements-ch-ch"
       },
       "company": "moreno-placements.ch",
       "companyKey": "moreno-placements-ch",
@@ -369,12 +542,95 @@
         "de": "Beschreibung\nMöchten Sie Gebäudesicherheitseinrichtungen entwerfen und überwachen? Diese elektrische Planungsfunktion kombiniert Planung, technische Koordination und Budgetmanagement.\nFür einen unserer Kunden suchen wir einen Elektroplaner.\nZuständigkeiten\n- Design von Notbeleuchtung und anderen Gebäudesicherheitssystemen sicherstellen\n- Gewährleistung der Umsetzung der Pläne und Pläne\n- Erstellung der Angebote und Ausschreibungsbücher\n- Standortüberwachung\n- Technische Koordinierung\n- Projektbudgets verwalten\nDein Profil\n- SWC Electric Planner oder Training gilt als gleichwertig*\n- Beherrschung der gängigen Computer-Tools im Feld (Autocad, WinProgitel)\n- Gute Bauerfahrung\n- Vorausschätzungskapazität\n- Fähigkeit, selbstständig zu arbeiten\n- Fähigkeit zur Integration und Arbeit als Team\n- Seriös, engagiert und einfach zu kontaktieren\n- Beherrschung von gängigen Office-Tools (MS-Word, MS-Excel)\n- Selbständig und angewandt",
         "fr": "Description\nVous souhaitez concevoir et suivre des installations de sécurité du bâtiment ? Cette fonction de planification électrique associe plans, coordination technique et gestion de budgets.\nPour l’un de nos clients, nous recherchons un planificateur-électricien.\nResponsabilités\n- Assurer la réalisation de concept d’installations dans le domaine de l’éclairage de secours et autres systèmes de sécurité du bâtiment\n- Assurer la réalisation de plans et schémas\n- Établissement d’appels d’offre et de cahiers de soumission\n- Suivi de chantier\n- Coordination technique\n- Assurer la gestion des budgets du projet\nVotre profil\n- CFC Planificateur-électricien ou formation jugée équivalente*\n- Maîtrise des outils informatiques usuels dans le domaine (Autocad, WinProgitel)\n- Bonne expérience de la construction\n- Capacité d’anticipation\n- Capacité à travailler de manière indépendante\n- Capacité à s’intégrer et à travailler en équipe\n- Sérieux, engagé et facilité de contact\n- Maîtrise des outils bureautiques usuels (MS-Word, MS-Excel)\n- Personne autonome et appliquée"
       },
-      "location": "Fribourg, FR",
+      "location": "Bulle, FR",
       "canton": "FR",
-      "url": "https://moreno-placements.ch/emploi/planificateur-trice-electricien-ne-cfc-fribourg-2855.html",
+      "url": "https://moreno-placements.ch/emploi/planificateur-trice-electricien-ne-cfc-bulle-2851.html",
       "source": "moreno-placements.ch Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:21:49.684Z",
+      "crawledAt": "2027-01-01T21:24:09.193Z",
+      "addressLocality": "Bulle",
+      "addressRegion": "FR",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1630",
+      "streetAddress": "Bulle",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-24",
+      "postedDate": "2026-12-24",
+      "postingDateSource": "reported",
+      "applyUrl": "https://moreno-placements.ch/emploi/planificateur-trice-electricien-ne-cfc-bulle-2851.html",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "planificateur-trice-electricien-ne-cfc-bulle-fr-moreno-placements-ch-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "planificateur-trice-electricien-ne-cfc-bulle-fr-moreno-placements-ch-ch"
+        ],
+        "en": [
+          "planificateur-trice-electricien-ne-cfc-bulle-fr-moreno-placements-ch-ch"
+        ],
+        "de": [
+          "planificateur-trice-electricien-ne-cfc-bulle-fr-moreno-placements-ch-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-30T21:23:16.675Z",
+      "salaryMin": 73500,
+      "salaryMax": 107500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 73500,
+          "maxValue": 107500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-24T21:24:09.193Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "moreno-placements-ch-cc015f5cb62d",
+      "slug": "mounter-montatore-fotovoltaico-moreno-placements-ch-fribourg-fr",
+      "slugByLocale": {
+        "it": "mounter-montatore-fotovoltaico-moreno-placements-ch-fribourg-fr",
+        "en": "mounter-pv-mounter-moreno-placements-ch-fribourg-fr",
+        "de": "halterung-pv-halterung-moreno-placements-ch-fribourg-fr",
+        "fr": "monteur-monteuse-photovoltaique-fribourg-fr-moreno-placements-ch-ch"
+      },
+      "company": "moreno-placements.ch",
+      "companyKey": "moreno-placements-ch",
+      "companyDomain": "moreno-placements.ch",
+      "title": "Monteur / Monteuse photovoltaïque",
+      "titleByLocale": {
+        "it": "Mounter / montatore fotovoltaico",
+        "en": "Mounter / PV Mounter",
+        "de": "Halterung/PV Halterung",
+        "fr": "Monteur / Monteuse photovoltaïque"
+      },
+      "description": "Description\nNous recherchons pour l'un de nos clients un/e monteur / Monteuse photovoltaïque\nResponsabilités\n- Préparer le chantier (toits plats ou en pente)\n- Réception et préparation du matériel\n- Monter les structures et panneaux\n- Assurer le tirage de câbles et raccordements des installations photovoltaïques côté AC et DC selon plans et schémas\n- Savoir procéder aux raccordements\n- Travailler en collaboration avec différents professionnels\n- Veiller au respect des règles de sécurité et la réglementation\nVotre profil\n- Expérience dans le domaine de la pose de panneaux photovoltaïque\n- Habilité manuelle, sens pratique développé et pas sujet au vertige\n- Personne motivée et dynamique - Un sens prononcé des responsabilités\n- Particulièrement sensible aux règles de sécurité - Permis de conduire un atout\n- Personne organisée\n- Bonne présentation et à l'aise dans les contacts",
+      "descriptionByLocale": {
+        "it": "Descrizione\nStiamo cercando uno dei nostri clienti per assemblare / assemblare\nresponsabilità\n- Preparare il sito di costruzione (tetti gonfiati o inclinati)\n- Ricezione e preparazione di attrezzature\n- Strutture di montaggio e pannelli\n- Assicurare il disegno di cavi e connessioni di impianti fotovoltaici lato AC e DC secondo piani e diagrammi\n- Sapere come fare connessioni\n- Lavorare in collaborazione con diversi professionisti\n- Assicurare la sicurezza e la conformità alle normative\nIl tuo profilo\n- Esperienza nell'installazione di pannelli fotovoltaici\n- Capacità manuale, senso pratico sviluppato e non soggetto a vertigini\n- Persona motivata e dinamica - Un chiaro senso di responsabilità\n- Particolarmente sensibile alle regole di sicurezza - Permettere di guidare un asset\n- Persona organizzata\n- Buona presentazione e confortevole in contatti",
+        "en": "Description\nWe are looking for one of our customers to assemble / assembler\nResponsibilities\n- Prepare the construction site (flat or sloping roofs)\n- Receiving and preparing equipment\n- Mount structures and panels\n- Ensure the drawing of cables and connections of photovoltaic installations side AC and DC according to plans and diagrams\n- Know how to make connections\n- Working in collaboration with different professionals\n- Ensure safety and regulatory compliance\nYour profile\n- Experience in installing photovoltaic panels\n- Manual ability, practical sense developed and not subject to dizziness\n- Motivated and dynamic person - A clear sense of responsibility\n- Particularly sensitive to safety rules - Permit to drive an asset\n- Organized person\n- Good presentation and comfortable in contacts",
+        "de": "Beschreibung\nWir suchen einen unserer Kunden zum Montieren / Assembler\nZuständigkeiten\n- Baustelle vorbereiten (flach oder geneigte Dächer)\n- Empfangs- und Vorbereitungseinrichtungen\n- Montagevorrichtungen und -platten\n- Stellen Sie sicher, dass die Kabel und Anschlüsse von Photovoltaikanlagen neben Wechselstrom und Gleichstrom nach Plänen und Diagrammen gezeichnet werden\n- Wissen, wie man Verbindungen herstellt\n- Arbeiten in Zusammenarbeit mit verschiedenen Fachleuten\n- Gewährleistung der Sicherheit und Einhaltung gesetzlicher Vorschriften\nDein Profil\n- Erfahrung in der Installation von Photovoltaik-Panels\n- Manuelle Fähigkeit, praktischer Sinn entwickelt und nicht schwindelerregend\n- Motivierte und dynamische Person - Ein klares Verantwortungsbewusstsein\n- Besonders empfindlich gegenüber Sicherheitsregeln - Erlaubnis zum Führen eines Vermögenswerts\n- Organisierte Person\n- Gute Präsentation und Komfort in Kontakten",
+        "fr": "Description\nNous recherchons pour l'un de nos clients un/e monteur / Monteuse photovoltaïque\nResponsabilités\n- Préparer le chantier (toits plats ou en pente)\n- Réception et préparation du matériel\n- Monter les structures et panneaux\n- Assurer le tirage de câbles et raccordements des installations photovoltaïques côté AC et DC selon plans et schémas\n- Savoir procéder aux raccordements\n- Travailler en collaboration avec différents professionnels\n- Veiller au respect des règles de sécurité et la réglementation\nVotre profil\n- Expérience dans le domaine de la pose de panneaux photovoltaïque\n- Habilité manuelle, sens pratique développé et pas sujet au vertige\n- Personne motivée et dynamique - Un sens prononcé des responsabilités\n- Particulièrement sensible aux règles de sécurité - Permis de conduire un atout\n- Personne organisée\n- Bonne présentation et à l'aise dans les contacts"
+      },
+      "location": "Fribourg, FR",
+      "canton": "FR",
+      "url": "https://moreno-placements.ch/emploi/monteur-monteuse-photovoltaique-fribourg-3855.html",
+      "source": "moreno-placements.ch Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2027-01-01T21:24:09.192Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -388,27 +644,27 @@
       "sector": "Altro",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-12-24",
-      "postedDate": "2026-12-24",
+      "datePosted": "2026-12-25",
+      "postedDate": "2026-12-25",
       "postingDateSource": "reported",
-      "applyUrl": "https://moreno-placements.ch/emploi/planificateur-trice-electricien-ne-cfc-fribourg-2855.html",
+      "applyUrl": "https://moreno-placements.ch/emploi/monteur-monteuse-photovoltaique-fribourg-3855.html",
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "planificateur-trice-electricien-ne-cfc-fribourg-fr-moreno-placements-ch-ch"
+        "monteur-monteuse-photovoltaique-fribourg-fr-moreno-placements-ch-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "planificateur-trice-electricien-ne-cfc-fribourg-fr-moreno-placements-ch-ch"
+          "monteur-monteuse-photovoltaique-fribourg-fr-moreno-placements-ch-ch"
         ],
         "en": [
-          "planificateur-trice-electricien-ne-cfc-fribourg-fr-moreno-placements-ch-ch"
+          "monteur-monteuse-photovoltaique-fribourg-fr-moreno-placements-ch-ch"
         ],
         "de": [
-          "planificateur-trice-electricien-ne-cfc-fribourg-fr-moreno-placements-ch-ch"
+          "monteur-monteuse-photovoltaique-fribourg-fr-moreno-placements-ch-ch"
         ]
       },
-      "firstSeenAt": "2026-12-30T21:23:16.675Z",
+      "firstSeenAt": "2026-12-31T09:22:55.903Z",
       "salaryMin": 73500,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -423,97 +679,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T09:21:49.684Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "moreno-placements-ch-eddd4478c331",
-      "slug": "cfc-o-elettricista-elettrico-installazione-moreno-placements-ch-fribourg",
-      "slugByLocale": {
-        "it": "cfc-o-elettricista-elettrico-installazione-moreno-placements-ch-fribourg",
-        "en": "cfc-or-electrician-electrician-installation-moreno-placements-ch-fribourg-fr",
-        "de": "cfc-oder-elektriker-elektriker-installation-moreno-placements-ch-fribourg-fr",
-        "fr": "installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-fribourg-fr-moreno-placements-ch"
-      },
-      "company": "moreno-placements.ch",
-      "companyKey": "moreno-placements-ch",
-      "companyDomain": "moreno-placements.ch",
-      "title": "Installateur/trice CFC ou Electricien/ne de Montage CFC",
-      "titleByLocale": {
-        "it": "CFC o Elettricista/Elettrico Installazione",
-        "en": "CFC or Electrician/Electrician Installation",
-        "de": "CFC oder Elektriker/Elektriker Installation",
-        "fr": "Installateur/trice CFC ou Electricien/ne de Montage CFC"
-      },
-      "description": "Description\nVous souhaitez intervenir dans le bâtiment et l’industrie ? Cette opportunité s’adresse aux installateurs, monteurs-électriciens ou électriciens de montage.\nResponsabilités\n- Intervenir dans les départements du bâtiment et de l’industrie comme installateur/monteur-électricien ou électricien de montage auprès de l’un de nos clients\nVotre profil\n- CFC d'installateur électricien ou CFC d’électricien de Montage INDISPENSABLE\n- Personne polyvalente et autonome\n- Personne motivée et dynamique\n- Un sens prononcé des responsabilités\n- Très bonnes connaissances sur les remises en conformités (OIBT) un atout\n- Apte à établir des petits devis et métrés un atout\n- Expérience dans les travaux d'installations électriques et de télécommunications\n- Désireux de partager son intérêt pour les technologies de communications\n- Respect des directives de sécurité\n- Autonomie, flexibilité, sens de l'organisation et des responsabilités\n- Permis de conduire un atout\n- Bonne présentation et à l’aise dans les contacts\n- Autonomie, flexibilité, sens de l'organisation et des responsabilités\n- Bonne présentation et à l'aise dans les contacts",
-      "descriptionByLocale": {
-        "it": "Descrizione\nVuoi intervenire nella costruzione e nell'industria? Questa opportunità è per installatori, elettricisti o elettricisti di montaggio.\nresponsabilità\n- Intervening nei reparti dell'edilizia e dell'industria come installatore/elettrico o elettricista di montaggio con uno dei nostri clienti\nIl tuo profilo\n- CFC di installazione elettrica o CFC di montaggio elettrico INDEPENSABLE\n- Persona multiuso e autonoma\n- Persona motivata e dinamica\n- Un chiaro senso di responsabilità\n- Ottima conoscenza della conformità (ITTO) un bene\n- Capacità di preparare piccole citazioni e metri un bene\n- Esperienza nelle opere elettriche e delle telecomunicazioni\n- Desirio di condividere gli interessi delle tecnologie di comunicazione\n- Rispetto delle direttive di sicurezza\n- Autonomia, flessibilità, senso di organizzazione e responsabilità\n- Guidare un asset\n- Buona presentazione e confortevole in contatti\n- Autonomia, flessibilità, senso di organizzazione e responsabilità\n- Buona presentazione e confortevole in contatti",
-        "en": "Description\nDo you want to intervene in construction and industry? This opportunity is for installers, electricians or assembly electricians.\nResponsibilities\n- Intervening in the building and industry departments as an installer/electrician or assembly electrician with one of our customers\nYour profile\n- Electrician Installer CFCs or INDEPENSABLE Electrician Mounting CFCs\n- Multipurpose and autonomous person\n- Motivated and dynamic person\n- A clear sense of responsibility\n- Very good knowledge of compliance (ITTO) an asset\n- Ability to prepare small quotes and metres an asset\n- Experience in electrical and telecommunications works\n- Desirous of sharing interest in communications technologies\n- Compliance with safety directives\n- Autonomy, flexibility, sense of organization and responsibility\n- Driving an asset\n- Good presentation and comfortable in contacts\n- Autonomy, flexibility, sense of organization and responsibility\n- Good presentation and comfortable in contacts",
-        "de": "Beschreibung\nMöchten Sie in Bau und Industrie eingreifen? Diese Möglichkeit ist für Installateure, Elektriker oder Montage Elektriker.\nZuständigkeiten\n- Eingriff in die Gebäude- und Industrieabteilungen als Installateur/Elektriker oder Montageelektriker bei einem unserer Kunden\nDein Profil\n- FCKW für Elektriker oder INDEPENSABLE Elektriker, die FCKW montieren\n- Mehrzweck- und autonome Person\n- Motivierte und dynamische Person\n- Ein klares Verantwortungsbewusstsein\n- Sehr gute Kenntnisse der Compliance (ITTO) ein Asset\n- Fähigkeit, kleine Kurse und Meter ein Asset vorzubereiten\n- Erfahrung in Elektro- und Telekommunikationsarbeiten\n- Wunsch nach gemeinsamem Interesse an Kommunikationstechnologien\n- Einhaltung von Sicherheitsanweisungen\n- Autonomie, Flexibilität, Organisationssinn und Verantwortung\n- Führen eines Vermögenswertes\n- Gute Präsentation und Komfort in Kontakten\n- Autonomie, Flexibilität, Organisationssinn und Verantwortung\n- Gute Präsentation und Komfort in Kontakten",
-        "fr": "Description\nVous souhaitez intervenir dans le bâtiment et l’industrie ? Cette opportunité s’adresse aux installateurs, monteurs-électriciens ou électriciens de montage.\nResponsabilités\n- Intervenir dans les départements du bâtiment et de l’industrie comme installateur/monteur-électricien ou électricien de montage auprès de l’un de nos clients\nVotre profil\n- CFC d'installateur électricien ou CFC d’électricien de Montage INDISPENSABLE\n- Personne polyvalente et autonome\n- Personne motivée et dynamique\n- Un sens prononcé des responsabilités\n- Très bonnes connaissances sur les remises en conformités (OIBT) un atout\n- Apte à établir des petits devis et métrés un atout\n- Expérience dans les travaux d'installations électriques et de télécommunications\n- Désireux de partager son intérêt pour les technologies de communications\n- Respect des directives de sécurité\n- Autonomie, flexibilité, sens de l'organisation et des responsabilités\n- Permis de conduire un atout\n- Bonne présentation et à l’aise dans les contacts\n- Autonomie, flexibilité, sens de l'organisation et des responsabilités\n- Bonne présentation et à l'aise dans les contacts"
-      },
-      "location": "Fribourg, FR",
-      "canton": "FR",
-      "url": "https://moreno-placements.ch/emploi/installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-fribourg-2854.html",
-      "source": "moreno-placements.ch Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:21:49.683Z",
-      "addressLocality": "Fribourg",
-      "addressRegion": "FR",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1700",
-      "streetAddress": "Fribourg",
-      "category": "Tecnica",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-24",
-      "postedDate": "2026-12-24",
-      "postingDateSource": "reported",
-      "applyUrl": "https://moreno-placements.ch/emploi/installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-fribourg-2854.html",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-fribourg-fr-moreno-placements-ch",
-        "cfc-o-elettricista-elettrico-installazione-moreno-placements-ch-fribourg-fr"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-fribourg-fr-moreno-placements-ch",
-          "cfc-o-elettricista-elettrico-installazione-moreno-placements-ch-fribourg-fr"
-        ],
-        "en": [
-          "cfc-o-elettricista-elettrico-installazione-moreno-placements-ch-fribourg-fr",
-          "installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-fribourg-fr-moreno-placements-ch"
-        ],
-        "de": [
-          "cfc-o-elettricista-elettrico-installazione-moreno-placements-ch-fribourg-fr",
-          "installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-fribourg-fr-moreno-placements-ch"
-        ],
-        "fr": [
-          "cfc-o-elettricista-elettrico-installazione-moreno-placements-ch-fribourg-fr"
-        ]
-      },
-      "firstSeenAt": "2026-12-30T21:23:16.675Z",
-      "salaryMin": 73500,
-      "salaryMax": 107500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 107500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T09:21:49.683Z",
+      "validThrough": "2027-03-25T21:24:09.192Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -547,7 +713,7 @@
       "url": "https://moreno-placements.ch/emploi/monteur-monteuse-en-ventilation-yverdon-les-bains-3856.html",
       "source": "moreno-placements.ch Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:21:49.682Z",
+      "crawledAt": "2027-01-01T21:24:09.192Z",
       "addressLocality": "Yverdon-les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -596,7 +762,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T09:21:49.682Z",
+      "validThrough": "2027-03-25T21:24:09.192Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -630,7 +796,7 @@
       "url": "https://moreno-placements.ch/emploi/electricien-de-reseau-electricienne-de-reseau-cfc-ou-equivalent-vallorbe-1684.html",
       "source": "moreno-placements.ch Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:21:49.682Z",
+      "crawledAt": "2027-01-01T21:24:09.192Z",
       "addressLocality": "Vallorbe",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -690,7 +856,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T09:21:49.682Z",
+      "validThrough": "2027-03-24T21:24:09.192Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -724,7 +890,7 @@
       "url": "https://moreno-placements.ch/emploi/installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-chatel-saint-denis-2846.html",
       "source": "moreno-placements.ch Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:21:49.682Z",
+      "crawledAt": "2027-01-01T21:24:09.192Z",
       "addressLocality": "Châtel-Saint-Denis",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -780,7 +946,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T09:21:49.682Z",
+      "validThrough": "2027-03-24T21:24:09.192Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -814,7 +980,7 @@
       "url": "https://moreno-placements.ch/emploi/planificateur-trice-electricien-ne-cfc-chatel-saint-denis-2847.html",
       "source": "moreno-placements.ch Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:21:49.682Z",
+      "crawledAt": "2027-01-01T21:24:09.192Z",
       "addressLocality": "Châtel-Saint-Denis",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -863,7 +1029,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T09:21:49.682Z",
+      "validThrough": "2027-03-24T21:24:09.192Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -897,7 +1063,7 @@
       "url": "https://moreno-placements.ch/emploi/installateur-trice-cfc-ou-electricien-ne-de-montage-cfc-bulle-2850.html",
       "source": "moreno-placements.ch Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:21:49.682Z",
+      "crawledAt": "2027-01-01T21:24:09.192Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -953,90 +1119,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T09:21:49.682Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "moreno-placements-ch-3d9c66ef73bc",
-      "slug": "pianificatore-elettricista-afc-m-f-moreno-placements-ch-bulle",
-      "slugByLocale": {
-        "it": "pianificatore-elettricista-afc-m-f-moreno-placements-ch-bulle",
-        "en": "electrical-planner-cfc-m-f-moreno-placements-ch-bulle",
-        "de": "elektroplaner-efz-m-w-moreno-placements-ch-bulle",
-        "fr": "planificateur-trice-electricien-ne-cfc-bulle-fr-moreno-placements-ch-ch"
-      },
-      "company": "moreno-placements.ch",
-      "companyKey": "moreno-placements-ch",
-      "companyDomain": "moreno-placements.ch",
-      "title": "Planificateur/trice-Electricien/ne CFC",
-      "titleByLocale": {
-        "it": "Pianificatore elettricista AFC (M/F)",
-        "en": "Electrical planner CFC (M/F)",
-        "de": "Elektroplaner EFZ (m/w)",
-        "fr": "Planificateur/trice-Electricien/ne CFC"
-      },
-      "description": "Description\nVous souhaitez concevoir et suivre des installations de sécurité du bâtiment ? Cette fonction de planification électrique associe plans, coordination technique et gestion de budgets.\nPour l’un de nos clients, nous recherchons un planificateur-électricien.\nResponsabilités\n- Assurer la réalisation de concept d’installations dans le domaine de l’éclairage de secours et autres systèmes de sécurité du bâtiment\n- Assurer la réalisation de plans et schémas\n- Établissement d’appels d’offre et de cahiers de soumission\n- Suivi de chantier\n- Coordination technique\n- Assurer la gestion des budgets du projet\nVotre profil\n- CFC Planificateur-électricien ou formation jugée équivalente*\n- Maîtrise des outils informatiques usuels dans le domaine (Autocad, WinProgitel)\n- Bonne expérience de la construction\n- Capacité d’anticipation\n- Capacité à travailler de manière indépendante\n- Capacité à s’intégrer et à travailler en équipe\n- Sérieux, engagé et facilité de contact\n- Maîtrise des outils bureautiques usuels (MS-Word, MS-Excel)\n- Personne autonome et appliquée",
-      "descriptionByLocale": {
-        "it": "Descrizione\nVuoi progettare e monitorare le strutture di sicurezza della costruzione? Questa funzione di pianificazione elettrica combina pianificazione, coordinamento tecnico e gestione del bilancio.\nPer uno dei nostri clienti, stiamo cercando un pianificatore elettrico.\nresponsabilità\n- Assicurare la progettazione di illuminazione di emergenza e altri sistemi di sicurezza per l'edilizia\n- Assicurare l'attuazione di piani e piani\n- Istituzione di gare e di libri teneri\n- Monitoraggio del sito\n- Coordinamento tecnico\n- Gestione dei budget del progetto\nIl tuo profilo\n- SVEC Electric Planner o Training ritenuto equivalente*\n- Mastery di strumenti informatici comuni nel campo (Autocad, WinProgitel)\n- Buona esperienza di costruzione\n- Capacità di anticipazione\n- Capacità di lavorare in modo indipendente\n- Capacità di integrare e lavorare come team\n- Serious, impegnato e facile da contattare\n- Mastery di strumenti di ufficio comuni (MS-Word, MS-Excel)\n- Lavoratori autonomi e applicati",
-        "en": "Description\nWant to design and monitor building security facilities? This electrical planning function combines planning, technical coordination and budget management.\nFor one of our customers, we're looking for an electric planner.\nResponsibilities\n- Ensure design of emergency lighting and other building safety systems\n- Ensure implementation of plans and plans\n- Establishment of tenders and tender books\n- Site monitoring\n- Technical coordination\n- Manage project budgets\nYour profile\n- SWC Electric Planner or Training deemed equivalent*\n- Mastery of common computer tools in the field (Autocad, WinProgitel)\n- Good construction experience\n- Anticipation capacity\n- Ability to work independently\n- Ability to integrate and work as a team\n- Serious, committed and easy to contact\n- Mastery of common office tools (MS-Word, MS-Excel)\n- Self-employed and applied",
-        "de": "Beschreibung\nMöchten Sie Gebäudesicherheitseinrichtungen entwerfen und überwachen? Diese elektrische Planungsfunktion kombiniert Planung, technische Koordination und Budgetmanagement.\nFür einen unserer Kunden suchen wir einen Elektroplaner.\nZuständigkeiten\n- Design von Notbeleuchtung und anderen Gebäudesicherheitssystemen sicherstellen\n- Gewährleistung der Umsetzung der Pläne und Pläne\n- Erstellung der Angebote und Ausschreibungsbücher\n- Standortüberwachung\n- Technische Koordinierung\n- Projektbudgets verwalten\nDein Profil\n- SWC Electric Planner oder Training gilt als gleichwertig*\n- Beherrschung der gängigen Computer-Tools im Feld (Autocad, WinProgitel)\n- Gute Bauerfahrung\n- Vorausschätzungskapazität\n- Fähigkeit, selbstständig zu arbeiten\n- Fähigkeit zur Integration und Arbeit als Team\n- Seriös, engagiert und einfach zu kontaktieren\n- Beherrschung von gängigen Office-Tools (MS-Word, MS-Excel)\n- Selbständig und angewandt",
-        "fr": "Description\nVous souhaitez concevoir et suivre des installations de sécurité du bâtiment ? Cette fonction de planification électrique associe plans, coordination technique et gestion de budgets.\nPour l’un de nos clients, nous recherchons un planificateur-électricien.\nResponsabilités\n- Assurer la réalisation de concept d’installations dans le domaine de l’éclairage de secours et autres systèmes de sécurité du bâtiment\n- Assurer la réalisation de plans et schémas\n- Établissement d’appels d’offre et de cahiers de soumission\n- Suivi de chantier\n- Coordination technique\n- Assurer la gestion des budgets du projet\nVotre profil\n- CFC Planificateur-électricien ou formation jugée équivalente*\n- Maîtrise des outils informatiques usuels dans le domaine (Autocad, WinProgitel)\n- Bonne expérience de la construction\n- Capacité d’anticipation\n- Capacité à travailler de manière indépendante\n- Capacité à s’intégrer et à travailler en équipe\n- Sérieux, engagé et facilité de contact\n- Maîtrise des outils bureautiques usuels (MS-Word, MS-Excel)\n- Personne autonome et appliquée"
-      },
-      "location": "Bulle, FR",
-      "canton": "FR",
-      "url": "https://moreno-placements.ch/emploi/planificateur-trice-electricien-ne-cfc-bulle-2851.html",
-      "source": "moreno-placements.ch Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:21:49.682Z",
-      "addressLocality": "Bulle",
-      "addressRegion": "FR",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1630",
-      "streetAddress": "Bulle",
-      "category": "engineering",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-24",
-      "postedDate": "2026-12-24",
-      "postingDateSource": "reported",
-      "applyUrl": "https://moreno-placements.ch/emploi/planificateur-trice-electricien-ne-cfc-bulle-2851.html",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "planificateur-trice-electricien-ne-cfc-bulle-fr-moreno-placements-ch-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "planificateur-trice-electricien-ne-cfc-bulle-fr-moreno-placements-ch-ch"
-        ],
-        "en": [
-          "planificateur-trice-electricien-ne-cfc-bulle-fr-moreno-placements-ch-ch"
-        ],
-        "de": [
-          "planificateur-trice-electricien-ne-cfc-bulle-fr-moreno-placements-ch-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-30T21:23:16.675Z",
-      "salaryMin": 73500,
-      "salaryMax": 107500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 107500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T09:21:49.682Z",
+      "validThrough": "2027-03-24T21:24:09.192Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1070,7 +1153,7 @@
       "url": "https://moreno-placements.ch/emploi/monteur-monteuse-photovoltaique-yverdon-les-bains-3853.html",
       "source": "moreno-placements.ch Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:21:49.681Z",
+      "crawledAt": "2027-01-01T21:24:09.191Z",
       "addressLocality": "Yverdon-les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1119,7 +1202,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T09:21:49.681Z",
+      "validThrough": "2027-03-25T21:24:09.191Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1153,7 +1236,7 @@
       "url": "https://moreno-placements.ch/emploi/monteur-monteuse-photovoltaique-payerne-3854.html",
       "source": "moreno-placements.ch Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:21:49.681Z",
+      "crawledAt": "2027-01-01T21:24:09.191Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1202,339 +1285,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T09:21:49.681Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "moreno-placements-ch-cc015f5cb62d",
-      "slug": "mounter-montatore-fotovoltaico-moreno-placements-ch-fribourg-fr",
-      "slugByLocale": {
-        "it": "mounter-montatore-fotovoltaico-moreno-placements-ch-fribourg-fr",
-        "en": "mounter-pv-mounter-moreno-placements-ch-fribourg-fr",
-        "de": "halterung-pv-halterung-moreno-placements-ch-fribourg-fr",
-        "fr": "monteur-monteuse-photovoltaique-fribourg-fr-moreno-placements-ch-ch"
-      },
-      "company": "moreno-placements.ch",
-      "companyKey": "moreno-placements-ch",
-      "companyDomain": "moreno-placements.ch",
-      "title": "Monteur / Monteuse photovoltaïque",
-      "titleByLocale": {
-        "it": "Mounter / montatore fotovoltaico",
-        "en": "Mounter / PV Mounter",
-        "de": "Halterung/PV Halterung",
-        "fr": "Monteur / Monteuse photovoltaïque"
-      },
-      "description": "Description\nNous recherchons pour l'un de nos clients un/e monteur / Monteuse photovoltaïque\nResponsabilités\n- Préparer le chantier (toits plats ou en pente)\n- Réception et préparation du matériel\n- Monter les structures et panneaux\n- Assurer le tirage de câbles et raccordements des installations photovoltaïques côté AC et DC selon plans et schémas\n- Savoir procéder aux raccordements\n- Travailler en collaboration avec différents professionnels\n- Veiller au respect des règles de sécurité et la réglementation\nVotre profil\n- Expérience dans le domaine de la pose de panneaux photovoltaïque\n- Habilité manuelle, sens pratique développé et pas sujet au vertige\n- Personne motivée et dynamique - Un sens prononcé des responsabilités\n- Particulièrement sensible aux règles de sécurité - Permis de conduire un atout\n- Personne organisée\n- Bonne présentation et à l'aise dans les contacts",
-      "descriptionByLocale": {
-        "it": "Descrizione\nStiamo cercando uno dei nostri clienti per assemblare / assemblare\nresponsabilità\n- Preparare il sito di costruzione (tetti gonfiati o inclinati)\n- Ricezione e preparazione di attrezzature\n- Strutture di montaggio e pannelli\n- Assicurare il disegno di cavi e connessioni di impianti fotovoltaici lato AC e DC secondo piani e diagrammi\n- Sapere come fare connessioni\n- Lavorare in collaborazione con diversi professionisti\n- Assicurare la sicurezza e la conformità alle normative\nIl tuo profilo\n- Esperienza nell'installazione di pannelli fotovoltaici\n- Capacità manuale, senso pratico sviluppato e non soggetto a vertigini\n- Persona motivata e dinamica - Un chiaro senso di responsabilità\n- Particolarmente sensibile alle regole di sicurezza - Permettere di guidare un asset\n- Persona organizzata\n- Buona presentazione e confortevole in contatti",
-        "en": "Description\nWe are looking for one of our customers to assemble / assembler\nResponsibilities\n- Prepare the construction site (flat or sloping roofs)\n- Receiving and preparing equipment\n- Mount structures and panels\n- Ensure the drawing of cables and connections of photovoltaic installations side AC and DC according to plans and diagrams\n- Know how to make connections\n- Working in collaboration with different professionals\n- Ensure safety and regulatory compliance\nYour profile\n- Experience in installing photovoltaic panels\n- Manual ability, practical sense developed and not subject to dizziness\n- Motivated and dynamic person - A clear sense of responsibility\n- Particularly sensitive to safety rules - Permit to drive an asset\n- Organized person\n- Good presentation and comfortable in contacts",
-        "de": "Beschreibung\nWir suchen einen unserer Kunden zum Montieren / Assembler\nZuständigkeiten\n- Baustelle vorbereiten (flach oder geneigte Dächer)\n- Empfangs- und Vorbereitungseinrichtungen\n- Montagevorrichtungen und -platten\n- Stellen Sie sicher, dass die Kabel und Anschlüsse von Photovoltaikanlagen neben Wechselstrom und Gleichstrom nach Plänen und Diagrammen gezeichnet werden\n- Wissen, wie man Verbindungen herstellt\n- Arbeiten in Zusammenarbeit mit verschiedenen Fachleuten\n- Gewährleistung der Sicherheit und Einhaltung gesetzlicher Vorschriften\nDein Profil\n- Erfahrung in der Installation von Photovoltaik-Panels\n- Manuelle Fähigkeit, praktischer Sinn entwickelt und nicht schwindelerregend\n- Motivierte und dynamische Person - Ein klares Verantwortungsbewusstsein\n- Besonders empfindlich gegenüber Sicherheitsregeln - Erlaubnis zum Führen eines Vermögenswerts\n- Organisierte Person\n- Gute Präsentation und Komfort in Kontakten",
-        "fr": "Description\nNous recherchons pour l'un de nos clients un/e monteur / Monteuse photovoltaïque\nResponsabilités\n- Préparer le chantier (toits plats ou en pente)\n- Réception et préparation du matériel\n- Monter les structures et panneaux\n- Assurer le tirage de câbles et raccordements des installations photovoltaïques côté AC et DC selon plans et schémas\n- Savoir procéder aux raccordements\n- Travailler en collaboration avec différents professionnels\n- Veiller au respect des règles de sécurité et la réglementation\nVotre profil\n- Expérience dans le domaine de la pose de panneaux photovoltaïque\n- Habilité manuelle, sens pratique développé et pas sujet au vertige\n- Personne motivée et dynamique - Un sens prononcé des responsabilités\n- Particulièrement sensible aux règles de sécurité - Permis de conduire un atout\n- Personne organisée\n- Bonne présentation et à l'aise dans les contacts"
-      },
-      "location": "Fribourg, FR",
-      "canton": "FR",
-      "url": "https://moreno-placements.ch/emploi/monteur-monteuse-photovoltaique-fribourg-3855.html",
-      "source": "moreno-placements.ch Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:21:49.681Z",
-      "addressLocality": "Fribourg",
-      "addressRegion": "FR",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1700",
-      "streetAddress": "Fribourg",
-      "category": "engineering",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-25",
-      "postedDate": "2026-12-25",
-      "postingDateSource": "reported",
-      "applyUrl": "https://moreno-placements.ch/emploi/monteur-monteuse-photovoltaique-fribourg-3855.html",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "monteur-monteuse-photovoltaique-fribourg-fr-moreno-placements-ch-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "monteur-monteuse-photovoltaique-fribourg-fr-moreno-placements-ch-ch"
-        ],
-        "en": [
-          "monteur-monteuse-photovoltaique-fribourg-fr-moreno-placements-ch-ch"
-        ],
-        "de": [
-          "monteur-monteuse-photovoltaique-fribourg-fr-moreno-placements-ch-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-31T09:22:55.903Z",
-      "salaryMin": 73500,
-      "salaryMax": 107500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 107500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T09:21:49.681Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "moreno-placements-ch-56a48a428688",
-      "slug": "aiuto-di-copertura-moreno-placements-ch-fribourg-fr",
-      "slugByLocale": {
-        "it": "aiuto-di-copertura-moreno-placements-ch-fribourg-fr",
-        "en": "covering-aid-moreno-placements-ch-fribourg-fr",
-        "de": "deckung-der-beihilfe-moreno-placements-ch-fribourg-fr",
-        "fr": "aide-couvreur-couvreuse-fribourg-fr-moreno-placements-ch-ch"
-      },
-      "company": "moreno-placements.ch",
-      "companyKey": "moreno-placements-ch",
-      "companyDomain": "moreno-placements.ch",
-      "title": "Aide couvreur / couvreuse",
-      "titleByLocale": {
-        "it": "Aiuto di copertura",
-        "en": "Covering aid",
-        "de": "Deckung der Beihilfe",
-        "fr": "Aide couvreur / couvreuse"
-      },
-      "description": "Description\nNous recherchons pour l'un de nos clients un/e aide couvreur/ couvreuse\nResponsabilités\n- Assurer la pose de tuile (tuiles en terre cuite, plaques métalliques, en ardoise, etc.)\n- Dépose de tuile (tuiles en terre cuite, plaques métalliques, en ardoise, etc.)\n- Manutention\n- Lattage, contre lattage.\n- Installer les couches d’isolation et les raccorder selon les instructions\n- Respecter les prescriptions de sécurité et de santé au travail\n- Participer aux travaux de finition (raccords, joints)\nVotre profil\n- Minimum 2 ans d’expérience dans le domaine\n- Expérience souhaitée en Suisse\n- Personne autonome et polyvalente et n'ayant pas le vertige\n- Permis de conduire et véhiculé, un plus",
-      "descriptionByLocale": {
-        "it": "Descrizione\nCerchiamo un copricapo per uno dei nostri clienti\nresponsabilità\n- Assicurare l'installazione di piastrelle (terrazzo piastrelle, piastre metalliche, ardesia, ecc.)\n- Posa di piastrelle (cotta piastrelle, piastre metalliche, ardesia, ecc.)\n- Manipolazione\n- Rilassati, contro il taglio.\n- Installare strati di isolamento e collegarli secondo le istruzioni\n- Complessivamente i requisiti di sicurezza e salute sul lavoro\n- Partecipazione a lavori di finitura (congiunti, giunti)\nIl tuo profilo\n- Esperienza minima di 2 anni nel campo\n- Esperienza desiderata in Svizzera\n- Persona indipendente e versatile senza vertigini\n- Patente e veicolo del conducente, un plus",
-        "en": "Description\nWe are looking for a coverr/coverer for one of our clients\nResponsibilities\n- Ensure tile installation (terrace tiles, metal plates, slate, etc.)\n- Laying of tiles (cotta tiles, metal plates, slate, etc.)\n- Handling\n- Latting, against latting.\n- Install insulation layers and connect them according to instructions\n- Comply with occupational safety and health requirements\n- Participate in finishing work (joints, joints)\nYour profile\n- Minimum 2 years experience in the field\n- Desired experience in Switzerland\n- Independent and versatile person with no dizziness\n- Driver's licence and vehicle, a plus",
-        "de": "Beschreibung\nWir suchen einen Coverer/Coverer für einen unserer Kunden\nZuständigkeiten\n- Installation von Fliesen (Terrassenfliesen, Metallplatten, Schiefer usw.)\n- Verlegen von Fliesen (Baumwollfliesen, Metallplatten, Schiefer usw.)\n- Handhabung\n- Latting, gegen Latting.\n- Isolierschichten installieren und gemäß den Anweisungen verbinden\n- Einhaltung der Arbeitssicherheits- und Gesundheitsanforderungen\n- Beteiligen Sie sich an Abschlussarbeiten (Gelenke, Gelenke)\nDein Profil\n- Mindestens 2 Jahre Erfahrung auf dem Gebiet\n- Gewünschte Erfahrung in der Schweiz\n- Unabhängige und vielseitige Person ohne Schwindel\n- Führerschein und Fahrzeug, ein Plus",
-        "fr": "Description\nNous recherchons pour l'un de nos clients un/e aide couvreur/ couvreuse\nResponsabilités\n- Assurer la pose de tuile (tuiles en terre cuite, plaques métalliques, en ardoise, etc.)\n- Dépose de tuile (tuiles en terre cuite, plaques métalliques, en ardoise, etc.)\n- Manutention\n- Lattage, contre lattage.\n- Installer les couches d’isolation et les raccorder selon les instructions\n- Respecter les prescriptions de sécurité et de santé au travail\n- Participer aux travaux de finition (raccords, joints)\nVotre profil\n- Minimum 2 ans d’expérience dans le domaine\n- Expérience souhaitée en Suisse\n- Personne autonome et polyvalente et n'ayant pas le vertige\n- Permis de conduire et véhiculé, un plus"
-      },
-      "location": "Fribourg, FR",
-      "canton": "FR",
-      "url": "https://moreno-placements.ch/emploi/aide-couvreur-couvreuse-fribourg-3849.html",
-      "source": "moreno-placements.ch Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:21:49.679Z",
-      "addressLocality": "Fribourg",
-      "addressRegion": "FR",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1700",
-      "streetAddress": "Fribourg",
-      "category": "engineering",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-25",
-      "postedDate": "2026-12-25",
-      "postingDateSource": "reported",
-      "applyUrl": "https://moreno-placements.ch/emploi/aide-couvreur-couvreuse-fribourg-3849.html",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "aide-couvreur-couvreuse-fribourg-fr-moreno-placements-ch-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "aide-couvreur-couvreuse-fribourg-fr-moreno-placements-ch-ch"
-        ],
-        "en": [
-          "aide-couvreur-couvreuse-fribourg-fr-moreno-placements-ch-ch"
-        ],
-        "de": [
-          "aide-couvreur-couvreuse-fribourg-fr-moreno-placements-ch-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-31T09:22:55.901Z",
-      "salaryMin": 73500,
-      "salaryMax": 107500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 107500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T09:21:49.679Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "moreno-placements-ch-ad14d2458a55",
-      "slug": "governatore-moreno-placements-ch-yverdon-les-bains-vd",
-      "slugByLocale": {
-        "it": "governatore-moreno-placements-ch-yverdon-les-bains-vd",
-        "en": "cabinetist-moreno-placements-ch-yverdon-les-bains-vd",
-        "de": "kabinettist-moreno-placements-ch-yverdon-les-bains-vd",
-        "fr": "ebeniste-yverdon-les-bains-vd-moreno-placements-ch-ch"
-      },
-      "company": "moreno-placements.ch",
-      "companyKey": "moreno-placements-ch",
-      "companyDomain": "moreno-placements.ch",
-      "title": "Ebéniste",
-      "titleByLocale": {
-        "it": "Governatore",
-        "en": "Cabinetist",
-        "de": "Kabinettist",
-        "fr": "Ebéniste"
-      },
-      "description": "Description\nNous recherchons pour l'un de nos clients un/e ébéniste\nResponsabilités\n- Travailler principalement en atelier\n- Plaquage, usinage, assemblage, encollage\n- Lire les plans et prise de mesures\n- Réaliser les travaux de finition, vernis, laques\nVotre profil\n- Être au bénéfice d’un AFP ou d’un CFC d’Ébéniste ou bonne expérience dans le domaine\n- Maitrise des machines d’atelier (CNC un plus)\n- Permis de conduire B et véhiculé, un plus\n- Personne autonome",
-      "descriptionByLocale": {
-        "it": "Descrizione\nStiamo cercando un cabinetmaker per uno dei nostri clienti\nresponsabilità\n- Lavorare principalmente nei laboratori\n- Placcatura, lavorazione, montaggio, incollaggio\n- Leggi piani e azioni\n- Eseguire lavori di finitura, vernice, lacca\nIl tuo profilo\n- Per beneficiare di un AFP o un Cabinet CFC o una buona esperienza nel campo\n- Macchine da laboratorio (CNC uno più)\n- Patente di guida B e trasportato, un plus\n- Lavoratori autonomi",
-        "en": "Description\nWe are looking for a cabinetmaker for one of our clients\nResponsibilities\n- Working mainly in workshops\n- Placing, machining, assembly, bonding\n- Read plans and actions\n- Perform finishing work, varnish, lacquer\nYour profile\n- To benefit from an AFP or a Cabinet CFC or good experience in the field\n- Workshop machines (CNC one plus)\n- Driver's licence B and carried, a plus\n- Self-employed",
-        "de": "Beschreibung\nWir suchen einen Tischler für einen unserer Kunden\nZuständigkeiten\n- Arbeiten hauptsächlich in Workshops\n- Platzieren, Bearbeiten, Zusammenbauen, Kleben\n- Lesen Sie Pläne und Aktionen\n- Veredelungsarbeiten, Lack, Lack\nDein Profil\n- Um von einem AFP oder einem Kabinett CFC oder gute Erfahrung auf dem Gebiet profitieren\n- Werkstattmaschinen (CNC one plus)\n- Führerschein B und getragen, a plus\n- Selbständig",
-        "fr": "Description\nNous recherchons pour l'un de nos clients un/e ébéniste\nResponsabilités\n- Travailler principalement en atelier\n- Plaquage, usinage, assemblage, encollage\n- Lire les plans et prise de mesures\n- Réaliser les travaux de finition, vernis, laques\nVotre profil\n- Être au bénéfice d’un AFP ou d’un CFC d’Ébéniste ou bonne expérience dans le domaine\n- Maitrise des machines d’atelier (CNC un plus)\n- Permis de conduire B et véhiculé, un plus\n- Personne autonome"
-      },
-      "location": "Yverdon-les-Bains, VD",
-      "canton": "VD",
-      "url": "https://moreno-placements.ch/emploi/ebeniste-yverdon-les-bains-3850.html",
-      "source": "moreno-placements.ch Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:21:49.679Z",
-      "addressLocality": "Yverdon-les-Bains",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1400",
-      "streetAddress": "Yverdon-les-Bains",
-      "category": "engineering",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-25",
-      "postedDate": "2026-12-25",
-      "postingDateSource": "reported",
-      "applyUrl": "https://moreno-placements.ch/emploi/ebeniste-yverdon-les-bains-3850.html",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "ebeniste-yverdon-les-bains-vd-moreno-placements-ch-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "ebeniste-yverdon-les-bains-vd-moreno-placements-ch-ch"
-        ],
-        "en": [
-          "ebeniste-yverdon-les-bains-vd-moreno-placements-ch-ch"
-        ],
-        "de": [
-          "ebeniste-yverdon-les-bains-vd-moreno-placements-ch-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-31T09:22:55.901Z",
-      "salaryMin": 69000,
-      "salaryMax": 101000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69000,
-          "maxValue": 101000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T09:21:49.679Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "moreno-placements-ch-93d4a69207be",
-      "slug": "governatore-moreno-placements-ch-payerne-vd",
-      "slugByLocale": {
-        "it": "governatore-moreno-placements-ch-payerne-vd",
-        "en": "cabinetist-moreno-placements-ch-payerne-vd",
-        "de": "kabinettist-moreno-placements-ch-payerne-vd",
-        "fr": "ebeniste-payerne-vd-moreno-placements-ch-ch"
-      },
-      "company": "moreno-placements.ch",
-      "companyKey": "moreno-placements-ch",
-      "companyDomain": "moreno-placements.ch",
-      "title": "Ebéniste",
-      "titleByLocale": {
-        "it": "Governatore",
-        "en": "Cabinetist",
-        "de": "Kabinettist",
-        "fr": "Ebéniste"
-      },
-      "description": "Description\nNous recherchons pour l'un de nos clients un/e ébéniste\nResponsabilités\n- Travailler principalement en atelier\n- Plaquage, usinage, assemblage, encollage\n- Lire les plans et prise de mesures\n- Réaliser les travaux de finition, vernis, laques\nVotre profil\n- Être au bénéfice d’un AFP ou d’un CFC d’Ébéniste ou bonne expérience dans le domaine\n- Maitrise des machines d’atelier (CNC un plus)\n- Permis de conduire B et véhiculé, un plus\n- Personne autonome",
-      "descriptionByLocale": {
-        "it": "Descrizione\nStiamo cercando un cabinetmaker per uno dei nostri clienti\nresponsabilità\n- Lavorare principalmente nei laboratori\n- Placcatura, lavorazione, montaggio, incollaggio\n- Leggi piani e azioni\n- Eseguire lavori di finitura, vernice, lacca\nIl tuo profilo\n- Per beneficiare di un AFP o un Cabinet CFC o una buona esperienza nel campo\n- Macchine da laboratorio (CNC uno più)\n- Patente di guida B e trasportato, un plus\n- Lavoratori autonomi",
-        "en": "Description\nWe are looking for a cabinetmaker for one of our clients\nResponsibilities\n- Working mainly in workshops\n- Placing, machining, assembly, bonding\n- Read plans and actions\n- Perform finishing work, varnish, lacquer\nYour profile\n- To benefit from an AFP or a Cabinet CFC or good experience in the field\n- Workshop machines (CNC one plus)\n- Driver's licence B and carried, a plus\n- Self-employed",
-        "de": "Beschreibung\nWir suchen einen Tischler für einen unserer Kunden\nZuständigkeiten\n- Arbeiten hauptsächlich in Workshops\n- Platzieren, Bearbeiten, Zusammenbauen, Kleben\n- Lesen Sie Pläne und Aktionen\n- Veredelungsarbeiten, Lack, Lack\nDein Profil\n- Um von einem AFP oder einem Kabinett CFC oder gute Erfahrung auf dem Gebiet profitieren\n- Werkstattmaschinen (CNC one plus)\n- Führerschein B und getragen, a plus\n- Selbständig",
-        "fr": "Description\nNous recherchons pour l'un de nos clients un/e ébéniste\nResponsabilités\n- Travailler principalement en atelier\n- Plaquage, usinage, assemblage, encollage\n- Lire les plans et prise de mesures\n- Réaliser les travaux de finition, vernis, laques\nVotre profil\n- Être au bénéfice d’un AFP ou d’un CFC d’Ébéniste ou bonne expérience dans le domaine\n- Maitrise des machines d’atelier (CNC un plus)\n- Permis de conduire B et véhiculé, un plus\n- Personne autonome"
-      },
-      "location": "Payerne, VD",
-      "canton": "VD",
-      "url": "https://moreno-placements.ch/emploi/ebeniste-payerne-3851.html",
-      "source": "moreno-placements.ch Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:21:49.679Z",
-      "addressLocality": "Payerne",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1530",
-      "streetAddress": "Payerne",
-      "category": "engineering",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-25",
-      "postedDate": "2026-12-25",
-      "postingDateSource": "reported",
-      "applyUrl": "https://moreno-placements.ch/emploi/ebeniste-payerne-3851.html",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "ebeniste-payerne-vd-moreno-placements-ch-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "ebeniste-payerne-vd-moreno-placements-ch-ch"
-        ],
-        "en": [
-          "ebeniste-payerne-vd-moreno-placements-ch-ch"
-        ],
-        "de": [
-          "ebeniste-payerne-vd-moreno-placements-ch-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-31T09:22:55.901Z",
-      "salaryMin": 69000,
-      "salaryMax": 101000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69000,
-          "maxValue": 101000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T09:21:49.679Z",
+      "validThrough": "2027-03-25T21:24:09.191Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1568,7 +1319,7 @@
       "url": "https://moreno-placements.ch/emploi/ebeniste-fribourg-3852.html",
       "source": "moreno-placements.ch Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:21:49.679Z",
+      "crawledAt": "2027-01-01T21:24:09.190Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -1617,256 +1368,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T09:21:49.679Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "moreno-placements-ch-120ab83d8b64",
-      "slug": "asbestos-sanitizer-moreno-placements-ch-vernier-ge",
-      "slugByLocale": {
-        "it": "asbestos-sanitizer-moreno-placements-ch-vernier-ge",
-        "en": "asbestos-sanitizer-moreno-placements-ch-vernier",
-        "de": "asbestdesinfektionsmittel-moreno-placements-ch-vernier-ge",
-        "fr": "assainisseur-en-amiante-assainisseuse-en-amiante-vernier-ge-moreno-placements-ch-ch"
-      },
-      "company": "moreno-placements.ch",
-      "companyKey": "moreno-placements-ch",
-      "companyDomain": "moreno-placements.ch",
-      "title": "Assainisseur en amiante / Assainisseuse en amiante",
-      "titleByLocale": {
-        "it": "Asbestos sanitizer",
-        "en": "Asbestos sanitizer",
-        "de": "Asbestdesinfektionsmittel",
-        "fr": "Assainisseur en amiante / Assainisseuse en amiante"
-      },
-      "description": "Description\nVous souhaitez participer à des travaux d’assainissement en amiante ? Cette fonction couvre préparation du site, confinement et retrait.\nPour l’un de nos clients, nous recherchons un/e assainisseur en amiante / assainisseuse en amiante\nResponsabilités\n- Retirer des matériaux contenant de l'amiante\n- Préparer le site à traiter\n- Utiliser des matériaux particuliers en appliquant les règles de sécurité\n- Mettre en œuvre différentes techniques de confinement et de retrait d'amiante friables.\nVotre profil\n- Bonnes connaissances des mesures de sécurité SUVA\n- Bonne condition physique\n- Tolérance du port du masque\n- Permis de conduire et véhicule un plus\n- Vous bénéficiez d'une expérience dans l'amiante en Suisse",
-      "descriptionByLocale": {
-        "it": "Descrizione\nVolete partecipare alla bonifica dell'amianto? Questa funzione copre la preparazione del sito, il contenimento e la rimozione.\nPer uno dei nostri clienti, stiamo cercando un asbestos sanitizer / asbestos sanitizer\nresponsabilità\n- Rimuovere i materiali contenenti amianto\n- Preparare il sito da trattare\n- Utilizzare materiali specifici applicando regole di sicurezza\n- Implementare tecniche diverse per il contenimento e la rimozione di amianto friabile.\nIl tuo profilo\n- Buona conoscenza delle misure di sicurezza SUVA\n- Buone condizioni fisiche\n- Tolleranza di indossare maschera\n- Patente di guida e veicolo uno plus\n- Approfittate di un'esperienza nell'amianto in Svizzera",
-        "en": "Description\nWould you like to participate in asbestos remediation? This function covers site preparation, containment and removal.\nFor one of our customers, we are looking for an asbestos sanitizer / asbestos sanitizer\nResponsibilities\n- Remove asbestos-containing materials\n- Prepare the site to be treated\n- Use specific materials by applying safety rules\n- Implement different techniques for containment and removal of friable asbestos.\nYour profile\n- Good knowledge of SUVA security measures\n- Good physical condition\n- Tolerance of wearing mask\n- Driving licence and vehicle one plus\n- You benefit from an experience in asbestos in Switzerland",
-        "de": "Beschreibung\nMöchten Sie an der Asbestsanierung teilnehmen? Diese Funktion umfasst die Vorbereitung, Eindämmung und Entfernung des Standorts.\nFür einen unserer Kunden suchen wir einen Asbestdesinfektionsmittel / Asbestdesinfektionsmittel\nZuständigkeiten\n- Asbesthaltige Materialien entfernen\n- Bereiten Sie die Website zu behandeln\n- Verwenden Sie bestimmte Materialien, indem Sie Sicherheitsregeln anwenden\n- Implementieren Sie verschiedene Techniken zur Eindämmung und Entfernung von bröckeligem Asbest.\nDein Profil\n- Gute Kenntnisse der SUVA Sicherheitsmaßnahmen\n- Gute körperliche Verfassung\n- Toleranz beim Tragen einer Maske\n- Führerschein und Fahrzeug eins plus\n- Sie profitieren von einer Erfahrung in Asbest in der Schweiz",
-        "fr": "Description\nVous souhaitez participer à des travaux d’assainissement en amiante ? Cette fonction couvre préparation du site, confinement et retrait.\nPour l’un de nos clients, nous recherchons un/e assainisseur en amiante / assainisseuse en amiante\nResponsabilités\n- Retirer des matériaux contenant de l'amiante\n- Préparer le site à traiter\n- Utiliser des matériaux particuliers en appliquant les règles de sécurité\n- Mettre en œuvre différentes techniques de confinement et de retrait d'amiante friables.\nVotre profil\n- Bonnes connaissances des mesures de sécurité SUVA\n- Bonne condition physique\n- Tolérance du port du masque\n- Permis de conduire et véhicule un plus\n- Vous bénéficiez d'une expérience dans l'amiante en Suisse"
-      },
-      "location": "Vernier, GE",
-      "canton": "GE",
-      "url": "https://moreno-placements.ch/emploi/assainisseur-en-amiante-assainisseuse-en-amiante-vernier-3497.html",
-      "source": "moreno-placements.ch Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:21:49.678Z",
-      "addressLocality": "Vernier",
-      "addressRegion": "GE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1214",
-      "streetAddress": "Vernier",
-      "category": "engineering",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-25",
-      "postedDate": "2026-12-25",
-      "postingDateSource": "reported",
-      "applyUrl": "https://moreno-placements.ch/emploi/assainisseur-en-amiante-assainisseuse-en-amiante-vernier-3497.html",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "assainisseur-en-amiante-assainisseuse-en-amiante-vernier-ge-moreno-placements-ch-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "assainisseur-en-amiante-assainisseuse-en-amiante-vernier-ge-moreno-placements-ch-ch"
-        ],
-        "en": [
-          "assainisseur-en-amiante-assainisseuse-en-amiante-vernier-ge-moreno-placements-ch-ch"
-        ],
-        "de": [
-          "assainisseur-en-amiante-assainisseuse-en-amiante-vernier-ge-moreno-placements-ch-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-31T09:22:55.899Z",
-      "salaryMin": 69000,
-      "salaryMax": 101000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69000,
-          "maxValue": 101000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T09:21:49.678Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "moreno-placements-ch-7121729b4ca7",
-      "slug": "asbestos-sanitizer-moreno-placements-ch-lausanne-vd",
-      "slugByLocale": {
-        "it": "asbestos-sanitizer-moreno-placements-ch-lausanne-vd",
-        "en": "asbestos-sanitizer-moreno-placements-ch-lausanne",
-        "de": "asbestdesinfektionsmittel-moreno-placements-ch-lausanne-vd",
-        "fr": "assainisseur-en-amiante-assainisseuse-en-amiante-lausanne-vd-moreno-placements-ch-ch"
-      },
-      "company": "moreno-placements.ch",
-      "companyKey": "moreno-placements-ch",
-      "companyDomain": "moreno-placements.ch",
-      "title": "Assainisseur en amiante / Assainisseuse en amiante",
-      "titleByLocale": {
-        "it": "Asbestos sanitizer",
-        "en": "Asbestos sanitizer",
-        "de": "Asbestdesinfektionsmittel",
-        "fr": "Assainisseur en amiante / Assainisseuse en amiante"
-      },
-      "description": "Description\nVous souhaitez participer à des travaux d’assainissement en amiante ? Cette fonction couvre préparation du site, confinement et retrait.\nPour l’un de nos clients, nous recherchons un/e assainisseur en amiante / assainisseuse en amiante\nResponsabilités\n- Retirer des matériaux contenant de l'amiante\n- Préparer le site à traiter\n- Utiliser des matériaux particuliers en appliquant les règles de sécurité\n- Mettre en œuvre différentes techniques de confinement et de retrait d'amiante friables.\nVotre profil\n- Bonnes connaissances des mesures de sécurité SUVA\n- Bonne condition physique\n- Tolérance du port du masque\n- Permis de conduire et véhicule un plus\n- Vous bénéficiez d'une expérience dans l'amiante en Suisse",
-      "descriptionByLocale": {
-        "it": "Descrizione\nVolete partecipare alla bonifica dell'amianto? Questa funzione copre la preparazione del sito, il contenimento e la rimozione.\nPer uno dei nostri clienti, stiamo cercando un asbestos sanitizer / asbestos sanitizer\nresponsabilità\n- Rimuovere i materiali contenenti amianto\n- Preparare il sito da trattare\n- Utilizzare materiali specifici applicando regole di sicurezza\n- Implementare tecniche diverse per il contenimento e la rimozione di amianto friabile.\nIl tuo profilo\n- Buona conoscenza delle misure di sicurezza SUVA\n- Buone condizioni fisiche\n- Tolleranza di indossare maschera\n- Patente di guida e veicolo uno plus\n- Approfittate di un'esperienza nell'amianto in Svizzera",
-        "en": "Description\nWould you like to participate in asbestos remediation? This function covers site preparation, containment and removal.\nFor one of our customers, we are looking for an asbestos sanitizer / asbestos sanitizer\nResponsibilities\n- Remove asbestos-containing materials\n- Prepare the site to be treated\n- Use specific materials by applying safety rules\n- Implement different techniques for containment and removal of friable asbestos.\nYour profile\n- Good knowledge of SUVA security measures\n- Good physical condition\n- Tolerance of wearing mask\n- Driving licence and vehicle one plus\n- You benefit from an experience in asbestos in Switzerland",
-        "de": "Beschreibung\nMöchten Sie an der Asbestsanierung teilnehmen? Diese Funktion umfasst die Vorbereitung, Eindämmung und Entfernung des Standorts.\nFür einen unserer Kunden suchen wir einen Asbestdesinfektionsmittel / Asbestdesinfektionsmittel\nZuständigkeiten\n- Asbesthaltige Materialien entfernen\n- Bereiten Sie die Website zu behandeln\n- Verwenden Sie bestimmte Materialien, indem Sie Sicherheitsregeln anwenden\n- Implementieren Sie verschiedene Techniken zur Eindämmung und Entfernung von bröckeligem Asbest.\nDein Profil\n- Gute Kenntnisse der SUVA Sicherheitsmaßnahmen\n- Gute körperliche Verfassung\n- Toleranz beim Tragen einer Maske\n- Führerschein und Fahrzeug eins plus\n- Sie profitieren von einer Erfahrung in Asbest in der Schweiz",
-        "fr": "Description\nVous souhaitez participer à des travaux d’assainissement en amiante ? Cette fonction couvre préparation du site, confinement et retrait.\nPour l’un de nos clients, nous recherchons un/e assainisseur en amiante / assainisseuse en amiante\nResponsabilités\n- Retirer des matériaux contenant de l'amiante\n- Préparer le site à traiter\n- Utiliser des matériaux particuliers en appliquant les règles de sécurité\n- Mettre en œuvre différentes techniques de confinement et de retrait d'amiante friables.\nVotre profil\n- Bonnes connaissances des mesures de sécurité SUVA\n- Bonne condition physique\n- Tolérance du port du masque\n- Permis de conduire et véhicule un plus\n- Vous bénéficiez d'une expérience dans l'amiante en Suisse"
-      },
-      "location": "Lausanne, VD",
-      "canton": "VD",
-      "url": "https://moreno-placements.ch/emploi/assainisseur-en-amiante-assainisseuse-en-amiante-lausanne-3502.html",
-      "source": "moreno-placements.ch Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:21:49.678Z",
-      "addressLocality": "Lausanne",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1003",
-      "streetAddress": "Lausanne",
-      "category": "engineering",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-25",
-      "postedDate": "2026-12-25",
-      "postingDateSource": "reported",
-      "applyUrl": "https://moreno-placements.ch/emploi/assainisseur-en-amiante-assainisseuse-en-amiante-lausanne-3502.html",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "assainisseur-en-amiante-assainisseuse-en-amiante-lausanne-vd-moreno-placements-ch-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "assainisseur-en-amiante-assainisseuse-en-amiante-lausanne-vd-moreno-placements-ch-ch"
-        ],
-        "en": [
-          "assainisseur-en-amiante-assainisseuse-en-amiante-lausanne-vd-moreno-placements-ch-ch"
-        ],
-        "de": [
-          "assainisseur-en-amiante-assainisseuse-en-amiante-lausanne-vd-moreno-placements-ch-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-31T09:22:55.900Z",
-      "salaryMin": 69000,
-      "salaryMax": 101000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69000,
-          "maxValue": 101000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T09:21:49.678Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "moreno-placements-ch-2715d2f4a422",
-      "slug": "aiuto-di-copertura-moreno-placements-ch-yverdon-les-bains-vd",
-      "slugByLocale": {
-        "it": "aiuto-di-copertura-moreno-placements-ch-yverdon-les-bains-vd",
-        "en": "covering-aid-moreno-placements-ch-yverdon-les-bains-vd",
-        "de": "deckung-der-beihilfe-moreno-placements-ch-yverdon-les-bains-vd",
-        "fr": "aide-couvreur-couvreuse-yverdon-les-bains-vd-moreno-placements-ch-ch"
-      },
-      "company": "moreno-placements.ch",
-      "companyKey": "moreno-placements-ch",
-      "companyDomain": "moreno-placements.ch",
-      "title": "Aide couvreur / couvreuse",
-      "titleByLocale": {
-        "it": "Aiuto di copertura",
-        "en": "Covering aid",
-        "de": "Deckung der Beihilfe",
-        "fr": "Aide couvreur / couvreuse"
-      },
-      "description": "Description\nNous recherchons pour l'un de nos clients un/e aide couvreur/ couvreuse\nResponsabilités\n- Assurer la pose de tuile (tuiles en terre cuite, plaques métalliques, en ardoise, etc.)\n- Dépose de tuile (tuiles en terre cuite, plaques métalliques, en ardoise, etc.)\n- Manutention\n- Lattage, contre lattage.\n- Installer les couches d’isolation et les raccorder selon les instructions\n- Respecter les prescriptions de sécurité et de santé au travail\n- Participer aux travaux de finition (raccords, joints)\nVotre profil\n- Minimum 2 ans d’expérience dans le domaine\n- Expérience souhaitée en Suisse\n- Personne autonome et polyvalente et n'ayant pas le vertige\n- Permis de conduire et véhiculé, un plus",
-      "descriptionByLocale": {
-        "it": "Descrizione\nCerchiamo un copricapo per uno dei nostri clienti\nresponsabilità\n- Assicurare l'installazione di piastrelle (terrazzo piastrelle, piastre metalliche, ardesia, ecc.)\n- Posa di piastrelle (cotta piastrelle, piastre metalliche, ardesia, ecc.)\n- Manipolazione\n- Rilassati, contro il taglio.\n- Installare strati di isolamento e collegarli secondo le istruzioni\n- Complessivamente i requisiti di sicurezza e salute sul lavoro\n- Partecipazione a lavori di finitura (congiunti, giunti)\nIl tuo profilo\n- Esperienza minima di 2 anni nel campo\n- Esperienza desiderata in Svizzera\n- Persona indipendente e versatile senza vertigini\n- Patente e veicolo del conducente, un plus",
-        "en": "Description\nWe are looking for a coverr/coverer for one of our clients\nResponsibilities\n- Ensure tile installation (terrace tiles, metal plates, slate, etc.)\n- Laying of tiles (cotta tiles, metal plates, slate, etc.)\n- Handling\n- Latting, against latting.\n- Install insulation layers and connect them according to instructions\n- Comply with occupational safety and health requirements\n- Participate in finishing work (joints, joints)\nYour profile\n- Minimum 2 years experience in the field\n- Desired experience in Switzerland\n- Independent and versatile person with no dizziness\n- Driver's licence and vehicle, a plus",
-        "de": "Beschreibung\nWir suchen einen Coverer/Coverer für einen unserer Kunden\nZuständigkeiten\n- Installation von Fliesen (Terrassenfliesen, Metallplatten, Schiefer usw.)\n- Verlegen von Fliesen (Baumwollfliesen, Metallplatten, Schiefer usw.)\n- Handhabung\n- Latting, gegen Latting.\n- Isolierschichten installieren und gemäß den Anweisungen verbinden\n- Einhaltung der Arbeitssicherheits- und Gesundheitsanforderungen\n- Beteiligen Sie sich an Abschlussarbeiten (Gelenke, Gelenke)\nDein Profil\n- Mindestens 2 Jahre Erfahrung auf dem Gebiet\n- Gewünschte Erfahrung in der Schweiz\n- Unabhängige und vielseitige Person ohne Schwindel\n- Führerschein und Fahrzeug, ein Plus",
-        "fr": "Description\nNous recherchons pour l'un de nos clients un/e aide couvreur/ couvreuse\nResponsabilités\n- Assurer la pose de tuile (tuiles en terre cuite, plaques métalliques, en ardoise, etc.)\n- Dépose de tuile (tuiles en terre cuite, plaques métalliques, en ardoise, etc.)\n- Manutention\n- Lattage, contre lattage.\n- Installer les couches d’isolation et les raccorder selon les instructions\n- Respecter les prescriptions de sécurité et de santé au travail\n- Participer aux travaux de finition (raccords, joints)\nVotre profil\n- Minimum 2 ans d’expérience dans le domaine\n- Expérience souhaitée en Suisse\n- Personne autonome et polyvalente et n'ayant pas le vertige\n- Permis de conduire et véhiculé, un plus"
-      },
-      "location": "Yverdon-les-Bains, VD",
-      "canton": "VD",
-      "url": "https://moreno-placements.ch/emploi/aide-couvreur-couvreuse-yverdon-les-bains-3847.html",
-      "source": "moreno-placements.ch Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:21:49.678Z",
-      "addressLocality": "Yverdon-les-Bains",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1400",
-      "streetAddress": "Yverdon-les-Bains",
-      "category": "engineering",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-25",
-      "postedDate": "2026-12-25",
-      "postingDateSource": "reported",
-      "applyUrl": "https://moreno-placements.ch/emploi/aide-couvreur-couvreuse-yverdon-les-bains-3847.html",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "aide-couvreur-couvreuse-yverdon-les-bains-vd-moreno-placements-ch-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "aide-couvreur-couvreuse-yverdon-les-bains-vd-moreno-placements-ch-ch"
-        ],
-        "en": [
-          "aide-couvreur-couvreuse-yverdon-les-bains-vd-moreno-placements-ch-ch"
-        ],
-        "de": [
-          "aide-couvreur-couvreuse-yverdon-les-bains-vd-moreno-placements-ch-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-31T09:22:55.900Z",
-      "salaryMin": 69000,
-      "salaryMax": 101000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69000,
-          "maxValue": 101000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T09:21:49.678Z",
+      "validThrough": "2027-03-25T21:24:09.190Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1900,7 +1402,7 @@
       "url": "https://moreno-placements.ch/emploi/aide-couvreur-couvreuse-payerne-3848.html",
       "source": "moreno-placements.ch Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:21:49.678Z",
+      "crawledAt": "2027-01-01T21:24:09.189Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1949,7 +1451,505 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T09:21:49.678Z",
+      "validThrough": "2027-03-25T21:24:09.189Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "moreno-placements-ch-56a48a428688",
+      "slug": "aiuto-di-copertura-moreno-placements-ch-fribourg-fr",
+      "slugByLocale": {
+        "it": "aiuto-di-copertura-moreno-placements-ch-fribourg-fr",
+        "en": "covering-aid-moreno-placements-ch-fribourg-fr",
+        "de": "deckung-der-beihilfe-moreno-placements-ch-fribourg-fr",
+        "fr": "aide-couvreur-couvreuse-fribourg-fr-moreno-placements-ch-ch"
+      },
+      "company": "moreno-placements.ch",
+      "companyKey": "moreno-placements-ch",
+      "companyDomain": "moreno-placements.ch",
+      "title": "Aide couvreur / couvreuse",
+      "titleByLocale": {
+        "it": "Aiuto di copertura",
+        "en": "Covering aid",
+        "de": "Deckung der Beihilfe",
+        "fr": "Aide couvreur / couvreuse"
+      },
+      "description": "Description\nNous recherchons pour l'un de nos clients un/e aide couvreur/ couvreuse\nResponsabilités\n- Assurer la pose de tuile (tuiles en terre cuite, plaques métalliques, en ardoise, etc.)\n- Dépose de tuile (tuiles en terre cuite, plaques métalliques, en ardoise, etc.)\n- Manutention\n- Lattage, contre lattage.\n- Installer les couches d’isolation et les raccorder selon les instructions\n- Respecter les prescriptions de sécurité et de santé au travail\n- Participer aux travaux de finition (raccords, joints)\nVotre profil\n- Minimum 2 ans d’expérience dans le domaine\n- Expérience souhaitée en Suisse\n- Personne autonome et polyvalente et n'ayant pas le vertige\n- Permis de conduire et véhiculé, un plus",
+      "descriptionByLocale": {
+        "it": "Descrizione\nCerchiamo un copricapo per uno dei nostri clienti\nresponsabilità\n- Assicurare l'installazione di piastrelle (terrazzo piastrelle, piastre metalliche, ardesia, ecc.)\n- Posa di piastrelle (cotta piastrelle, piastre metalliche, ardesia, ecc.)\n- Manipolazione\n- Rilassati, contro il taglio.\n- Installare strati di isolamento e collegarli secondo le istruzioni\n- Complessivamente i requisiti di sicurezza e salute sul lavoro\n- Partecipazione a lavori di finitura (congiunti, giunti)\nIl tuo profilo\n- Esperienza minima di 2 anni nel campo\n- Esperienza desiderata in Svizzera\n- Persona indipendente e versatile senza vertigini\n- Patente e veicolo del conducente, un plus",
+        "en": "Description\nWe are looking for a coverr/coverer for one of our clients\nResponsibilities\n- Ensure tile installation (terrace tiles, metal plates, slate, etc.)\n- Laying of tiles (cotta tiles, metal plates, slate, etc.)\n- Handling\n- Latting, against latting.\n- Install insulation layers and connect them according to instructions\n- Comply with occupational safety and health requirements\n- Participate in finishing work (joints, joints)\nYour profile\n- Minimum 2 years experience in the field\n- Desired experience in Switzerland\n- Independent and versatile person with no dizziness\n- Driver's licence and vehicle, a plus",
+        "de": "Beschreibung\nWir suchen einen Coverer/Coverer für einen unserer Kunden\nZuständigkeiten\n- Installation von Fliesen (Terrassenfliesen, Metallplatten, Schiefer usw.)\n- Verlegen von Fliesen (Baumwollfliesen, Metallplatten, Schiefer usw.)\n- Handhabung\n- Latting, gegen Latting.\n- Isolierschichten installieren und gemäß den Anweisungen verbinden\n- Einhaltung der Arbeitssicherheits- und Gesundheitsanforderungen\n- Beteiligen Sie sich an Abschlussarbeiten (Gelenke, Gelenke)\nDein Profil\n- Mindestens 2 Jahre Erfahrung auf dem Gebiet\n- Gewünschte Erfahrung in der Schweiz\n- Unabhängige und vielseitige Person ohne Schwindel\n- Führerschein und Fahrzeug, ein Plus",
+        "fr": "Description\nNous recherchons pour l'un de nos clients un/e aide couvreur/ couvreuse\nResponsabilités\n- Assurer la pose de tuile (tuiles en terre cuite, plaques métalliques, en ardoise, etc.)\n- Dépose de tuile (tuiles en terre cuite, plaques métalliques, en ardoise, etc.)\n- Manutention\n- Lattage, contre lattage.\n- Installer les couches d’isolation et les raccorder selon les instructions\n- Respecter les prescriptions de sécurité et de santé au travail\n- Participer aux travaux de finition (raccords, joints)\nVotre profil\n- Minimum 2 ans d’expérience dans le domaine\n- Expérience souhaitée en Suisse\n- Personne autonome et polyvalente et n'ayant pas le vertige\n- Permis de conduire et véhiculé, un plus"
+      },
+      "location": "Fribourg, FR",
+      "canton": "FR",
+      "url": "https://moreno-placements.ch/emploi/aide-couvreur-couvreuse-fribourg-3849.html",
+      "source": "moreno-placements.ch Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2027-01-01T21:24:09.189Z",
+      "addressLocality": "Fribourg",
+      "addressRegion": "FR",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1700",
+      "streetAddress": "Fribourg",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-25",
+      "postedDate": "2026-12-25",
+      "postingDateSource": "reported",
+      "applyUrl": "https://moreno-placements.ch/emploi/aide-couvreur-couvreuse-fribourg-3849.html",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "aide-couvreur-couvreuse-fribourg-fr-moreno-placements-ch-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "aide-couvreur-couvreuse-fribourg-fr-moreno-placements-ch-ch"
+        ],
+        "en": [
+          "aide-couvreur-couvreuse-fribourg-fr-moreno-placements-ch-ch"
+        ],
+        "de": [
+          "aide-couvreur-couvreuse-fribourg-fr-moreno-placements-ch-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-31T09:22:55.901Z",
+      "salaryMin": 73500,
+      "salaryMax": 107500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 73500,
+          "maxValue": 107500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-25T21:24:09.189Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "moreno-placements-ch-ad14d2458a55",
+      "slug": "governatore-moreno-placements-ch-yverdon-les-bains-vd",
+      "slugByLocale": {
+        "it": "governatore-moreno-placements-ch-yverdon-les-bains-vd",
+        "en": "cabinetist-moreno-placements-ch-yverdon-les-bains-vd",
+        "de": "kabinettist-moreno-placements-ch-yverdon-les-bains-vd",
+        "fr": "ebeniste-yverdon-les-bains-vd-moreno-placements-ch-ch"
+      },
+      "company": "moreno-placements.ch",
+      "companyKey": "moreno-placements-ch",
+      "companyDomain": "moreno-placements.ch",
+      "title": "Ebéniste",
+      "titleByLocale": {
+        "it": "Governatore",
+        "en": "Cabinetist",
+        "de": "Kabinettist",
+        "fr": "Ebéniste"
+      },
+      "description": "Description\nNous recherchons pour l'un de nos clients un/e ébéniste\nResponsabilités\n- Travailler principalement en atelier\n- Plaquage, usinage, assemblage, encollage\n- Lire les plans et prise de mesures\n- Réaliser les travaux de finition, vernis, laques\nVotre profil\n- Être au bénéfice d’un AFP ou d’un CFC d’Ébéniste ou bonne expérience dans le domaine\n- Maitrise des machines d’atelier (CNC un plus)\n- Permis de conduire B et véhiculé, un plus\n- Personne autonome",
+      "descriptionByLocale": {
+        "it": "Descrizione\nStiamo cercando un cabinetmaker per uno dei nostri clienti\nresponsabilità\n- Lavorare principalmente nei laboratori\n- Placcatura, lavorazione, montaggio, incollaggio\n- Leggi piani e azioni\n- Eseguire lavori di finitura, vernice, lacca\nIl tuo profilo\n- Per beneficiare di un AFP o un Cabinet CFC o una buona esperienza nel campo\n- Macchine da laboratorio (CNC uno più)\n- Patente di guida B e trasportato, un plus\n- Lavoratori autonomi",
+        "en": "Description\nWe are looking for a cabinetmaker for one of our clients\nResponsibilities\n- Working mainly in workshops\n- Placing, machining, assembly, bonding\n- Read plans and actions\n- Perform finishing work, varnish, lacquer\nYour profile\n- To benefit from an AFP or a Cabinet CFC or good experience in the field\n- Workshop machines (CNC one plus)\n- Driver's licence B and carried, a plus\n- Self-employed",
+        "de": "Beschreibung\nWir suchen einen Tischler für einen unserer Kunden\nZuständigkeiten\n- Arbeiten hauptsächlich in Workshops\n- Platzieren, Bearbeiten, Zusammenbauen, Kleben\n- Lesen Sie Pläne und Aktionen\n- Veredelungsarbeiten, Lack, Lack\nDein Profil\n- Um von einem AFP oder einem Kabinett CFC oder gute Erfahrung auf dem Gebiet profitieren\n- Werkstattmaschinen (CNC one plus)\n- Führerschein B und getragen, a plus\n- Selbständig",
+        "fr": "Description\nNous recherchons pour l'un de nos clients un/e ébéniste\nResponsabilités\n- Travailler principalement en atelier\n- Plaquage, usinage, assemblage, encollage\n- Lire les plans et prise de mesures\n- Réaliser les travaux de finition, vernis, laques\nVotre profil\n- Être au bénéfice d’un AFP ou d’un CFC d’Ébéniste ou bonne expérience dans le domaine\n- Maitrise des machines d’atelier (CNC un plus)\n- Permis de conduire B et véhiculé, un plus\n- Personne autonome"
+      },
+      "location": "Yverdon-les-Bains, VD",
+      "canton": "VD",
+      "url": "https://moreno-placements.ch/emploi/ebeniste-yverdon-les-bains-3850.html",
+      "source": "moreno-placements.ch Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2027-01-01T21:24:09.189Z",
+      "addressLocality": "Yverdon-les-Bains",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1400",
+      "streetAddress": "Yverdon-les-Bains",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-25",
+      "postedDate": "2026-12-25",
+      "postingDateSource": "reported",
+      "applyUrl": "https://moreno-placements.ch/emploi/ebeniste-yverdon-les-bains-3850.html",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "ebeniste-yverdon-les-bains-vd-moreno-placements-ch-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "ebeniste-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        ],
+        "en": [
+          "ebeniste-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        ],
+        "de": [
+          "ebeniste-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-31T09:22:55.901Z",
+      "salaryMin": 69000,
+      "salaryMax": 101000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 69000,
+          "maxValue": 101000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-25T21:24:09.189Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "moreno-placements-ch-93d4a69207be",
+      "slug": "governatore-moreno-placements-ch-payerne-vd",
+      "slugByLocale": {
+        "it": "governatore-moreno-placements-ch-payerne-vd",
+        "en": "cabinetist-moreno-placements-ch-payerne-vd",
+        "de": "kabinettist-moreno-placements-ch-payerne-vd",
+        "fr": "ebeniste-payerne-vd-moreno-placements-ch-ch"
+      },
+      "company": "moreno-placements.ch",
+      "companyKey": "moreno-placements-ch",
+      "companyDomain": "moreno-placements.ch",
+      "title": "Ebéniste",
+      "titleByLocale": {
+        "it": "Governatore",
+        "en": "Cabinetist",
+        "de": "Kabinettist",
+        "fr": "Ebéniste"
+      },
+      "description": "Description\nNous recherchons pour l'un de nos clients un/e ébéniste\nResponsabilités\n- Travailler principalement en atelier\n- Plaquage, usinage, assemblage, encollage\n- Lire les plans et prise de mesures\n- Réaliser les travaux de finition, vernis, laques\nVotre profil\n- Être au bénéfice d’un AFP ou d’un CFC d’Ébéniste ou bonne expérience dans le domaine\n- Maitrise des machines d’atelier (CNC un plus)\n- Permis de conduire B et véhiculé, un plus\n- Personne autonome",
+      "descriptionByLocale": {
+        "it": "Descrizione\nStiamo cercando un cabinetmaker per uno dei nostri clienti\nresponsabilità\n- Lavorare principalmente nei laboratori\n- Placcatura, lavorazione, montaggio, incollaggio\n- Leggi piani e azioni\n- Eseguire lavori di finitura, vernice, lacca\nIl tuo profilo\n- Per beneficiare di un AFP o un Cabinet CFC o una buona esperienza nel campo\n- Macchine da laboratorio (CNC uno più)\n- Patente di guida B e trasportato, un plus\n- Lavoratori autonomi",
+        "en": "Description\nWe are looking for a cabinetmaker for one of our clients\nResponsibilities\n- Working mainly in workshops\n- Placing, machining, assembly, bonding\n- Read plans and actions\n- Perform finishing work, varnish, lacquer\nYour profile\n- To benefit from an AFP or a Cabinet CFC or good experience in the field\n- Workshop machines (CNC one plus)\n- Driver's licence B and carried, a plus\n- Self-employed",
+        "de": "Beschreibung\nWir suchen einen Tischler für einen unserer Kunden\nZuständigkeiten\n- Arbeiten hauptsächlich in Workshops\n- Platzieren, Bearbeiten, Zusammenbauen, Kleben\n- Lesen Sie Pläne und Aktionen\n- Veredelungsarbeiten, Lack, Lack\nDein Profil\n- Um von einem AFP oder einem Kabinett CFC oder gute Erfahrung auf dem Gebiet profitieren\n- Werkstattmaschinen (CNC one plus)\n- Führerschein B und getragen, a plus\n- Selbständig",
+        "fr": "Description\nNous recherchons pour l'un de nos clients un/e ébéniste\nResponsabilités\n- Travailler principalement en atelier\n- Plaquage, usinage, assemblage, encollage\n- Lire les plans et prise de mesures\n- Réaliser les travaux de finition, vernis, laques\nVotre profil\n- Être au bénéfice d’un AFP ou d’un CFC d’Ébéniste ou bonne expérience dans le domaine\n- Maitrise des machines d’atelier (CNC un plus)\n- Permis de conduire B et véhiculé, un plus\n- Personne autonome"
+      },
+      "location": "Payerne, VD",
+      "canton": "VD",
+      "url": "https://moreno-placements.ch/emploi/ebeniste-payerne-3851.html",
+      "source": "moreno-placements.ch Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2027-01-01T21:24:09.189Z",
+      "addressLocality": "Payerne",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1530",
+      "streetAddress": "Payerne",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-25",
+      "postedDate": "2026-12-25",
+      "postingDateSource": "reported",
+      "applyUrl": "https://moreno-placements.ch/emploi/ebeniste-payerne-3851.html",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "ebeniste-payerne-vd-moreno-placements-ch-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "ebeniste-payerne-vd-moreno-placements-ch-ch"
+        ],
+        "en": [
+          "ebeniste-payerne-vd-moreno-placements-ch-ch"
+        ],
+        "de": [
+          "ebeniste-payerne-vd-moreno-placements-ch-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-31T09:22:55.901Z",
+      "salaryMin": 69000,
+      "salaryMax": 101000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 69000,
+          "maxValue": 101000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-25T21:24:09.189Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "moreno-placements-ch-120ab83d8b64",
+      "slug": "asbestos-sanitizer-moreno-placements-ch-vernier-ge",
+      "slugByLocale": {
+        "it": "asbestos-sanitizer-moreno-placements-ch-vernier-ge",
+        "en": "asbestos-sanitizer-moreno-placements-ch-vernier",
+        "de": "asbestdesinfektionsmittel-moreno-placements-ch-vernier-ge",
+        "fr": "assainisseur-en-amiante-assainisseuse-en-amiante-vernier-ge-moreno-placements-ch-ch"
+      },
+      "company": "moreno-placements.ch",
+      "companyKey": "moreno-placements-ch",
+      "companyDomain": "moreno-placements.ch",
+      "title": "Assainisseur en amiante / Assainisseuse en amiante",
+      "titleByLocale": {
+        "it": "Asbestos sanitizer",
+        "en": "Asbestos sanitizer",
+        "de": "Asbestdesinfektionsmittel",
+        "fr": "Assainisseur en amiante / Assainisseuse en amiante"
+      },
+      "description": "Description\nVous souhaitez participer à des travaux d’assainissement en amiante ? Cette fonction couvre préparation du site, confinement et retrait.\nPour l’un de nos clients, nous recherchons un/e assainisseur en amiante / assainisseuse en amiante\nResponsabilités\n- Retirer des matériaux contenant de l'amiante\n- Préparer le site à traiter\n- Utiliser des matériaux particuliers en appliquant les règles de sécurité\n- Mettre en œuvre différentes techniques de confinement et de retrait d'amiante friables.\nVotre profil\n- Bonnes connaissances des mesures de sécurité SUVA\n- Bonne condition physique\n- Tolérance du port du masque\n- Permis de conduire et véhicule un plus\n- Vous bénéficiez d'une expérience dans l'amiante en Suisse",
+      "descriptionByLocale": {
+        "it": "Descrizione\nVolete partecipare alla bonifica dell'amianto? Questa funzione copre la preparazione del sito, il contenimento e la rimozione.\nPer uno dei nostri clienti, stiamo cercando un asbestos sanitizer / asbestos sanitizer\nresponsabilità\n- Rimuovere i materiali contenenti amianto\n- Preparare il sito da trattare\n- Utilizzare materiali specifici applicando regole di sicurezza\n- Implementare tecniche diverse per il contenimento e la rimozione di amianto friabile.\nIl tuo profilo\n- Buona conoscenza delle misure di sicurezza SUVA\n- Buone condizioni fisiche\n- Tolleranza di indossare maschera\n- Patente di guida e veicolo uno plus\n- Approfittate di un'esperienza nell'amianto in Svizzera",
+        "en": "Description\nWould you like to participate in asbestos remediation? This function covers site preparation, containment and removal.\nFor one of our customers, we are looking for an asbestos sanitizer / asbestos sanitizer\nResponsibilities\n- Remove asbestos-containing materials\n- Prepare the site to be treated\n- Use specific materials by applying safety rules\n- Implement different techniques for containment and removal of friable asbestos.\nYour profile\n- Good knowledge of SUVA security measures\n- Good physical condition\n- Tolerance of wearing mask\n- Driving licence and vehicle one plus\n- You benefit from an experience in asbestos in Switzerland",
+        "de": "Beschreibung\nMöchten Sie an der Asbestsanierung teilnehmen? Diese Funktion umfasst die Vorbereitung, Eindämmung und Entfernung des Standorts.\nFür einen unserer Kunden suchen wir einen Asbestdesinfektionsmittel / Asbestdesinfektionsmittel\nZuständigkeiten\n- Asbesthaltige Materialien entfernen\n- Bereiten Sie die Website zu behandeln\n- Verwenden Sie bestimmte Materialien, indem Sie Sicherheitsregeln anwenden\n- Implementieren Sie verschiedene Techniken zur Eindämmung und Entfernung von bröckeligem Asbest.\nDein Profil\n- Gute Kenntnisse der SUVA Sicherheitsmaßnahmen\n- Gute körperliche Verfassung\n- Toleranz beim Tragen einer Maske\n- Führerschein und Fahrzeug eins plus\n- Sie profitieren von einer Erfahrung in Asbest in der Schweiz",
+        "fr": "Description\nVous souhaitez participer à des travaux d’assainissement en amiante ? Cette fonction couvre préparation du site, confinement et retrait.\nPour l’un de nos clients, nous recherchons un/e assainisseur en amiante / assainisseuse en amiante\nResponsabilités\n- Retirer des matériaux contenant de l'amiante\n- Préparer le site à traiter\n- Utiliser des matériaux particuliers en appliquant les règles de sécurité\n- Mettre en œuvre différentes techniques de confinement et de retrait d'amiante friables.\nVotre profil\n- Bonnes connaissances des mesures de sécurité SUVA\n- Bonne condition physique\n- Tolérance du port du masque\n- Permis de conduire et véhicule un plus\n- Vous bénéficiez d'une expérience dans l'amiante en Suisse"
+      },
+      "location": "Vernier, GE",
+      "canton": "GE",
+      "url": "https://moreno-placements.ch/emploi/assainisseur-en-amiante-assainisseuse-en-amiante-vernier-3497.html",
+      "source": "moreno-placements.ch Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2027-01-01T21:24:09.188Z",
+      "addressLocality": "Vernier",
+      "addressRegion": "GE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1214",
+      "streetAddress": "Vernier",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-25",
+      "postedDate": "2026-12-25",
+      "postingDateSource": "reported",
+      "applyUrl": "https://moreno-placements.ch/emploi/assainisseur-en-amiante-assainisseuse-en-amiante-vernier-3497.html",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "assainisseur-en-amiante-assainisseuse-en-amiante-vernier-ge-moreno-placements-ch-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "assainisseur-en-amiante-assainisseuse-en-amiante-vernier-ge-moreno-placements-ch-ch"
+        ],
+        "en": [
+          "assainisseur-en-amiante-assainisseuse-en-amiante-vernier-ge-moreno-placements-ch-ch"
+        ],
+        "de": [
+          "assainisseur-en-amiante-assainisseuse-en-amiante-vernier-ge-moreno-placements-ch-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-31T09:22:55.899Z",
+      "salaryMin": 69000,
+      "salaryMax": 101000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 69000,
+          "maxValue": 101000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-25T21:24:09.188Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "moreno-placements-ch-7121729b4ca7",
+      "slug": "asbestos-sanitizer-moreno-placements-ch-lausanne-vd",
+      "slugByLocale": {
+        "it": "asbestos-sanitizer-moreno-placements-ch-lausanne-vd",
+        "en": "asbestos-sanitizer-moreno-placements-ch-lausanne",
+        "de": "asbestdesinfektionsmittel-moreno-placements-ch-lausanne-vd",
+        "fr": "assainisseur-en-amiante-assainisseuse-en-amiante-lausanne-vd-moreno-placements-ch-ch"
+      },
+      "company": "moreno-placements.ch",
+      "companyKey": "moreno-placements-ch",
+      "companyDomain": "moreno-placements.ch",
+      "title": "Assainisseur en amiante / Assainisseuse en amiante",
+      "titleByLocale": {
+        "it": "Asbestos sanitizer",
+        "en": "Asbestos sanitizer",
+        "de": "Asbestdesinfektionsmittel",
+        "fr": "Assainisseur en amiante / Assainisseuse en amiante"
+      },
+      "description": "Description\nVous souhaitez participer à des travaux d’assainissement en amiante ? Cette fonction couvre préparation du site, confinement et retrait.\nPour l’un de nos clients, nous recherchons un/e assainisseur en amiante / assainisseuse en amiante\nResponsabilités\n- Retirer des matériaux contenant de l'amiante\n- Préparer le site à traiter\n- Utiliser des matériaux particuliers en appliquant les règles de sécurité\n- Mettre en œuvre différentes techniques de confinement et de retrait d'amiante friables.\nVotre profil\n- Bonnes connaissances des mesures de sécurité SUVA\n- Bonne condition physique\n- Tolérance du port du masque\n- Permis de conduire et véhicule un plus\n- Vous bénéficiez d'une expérience dans l'amiante en Suisse",
+      "descriptionByLocale": {
+        "it": "Descrizione\nVolete partecipare alla bonifica dell'amianto? Questa funzione copre la preparazione del sito, il contenimento e la rimozione.\nPer uno dei nostri clienti, stiamo cercando un asbestos sanitizer / asbestos sanitizer\nresponsabilità\n- Rimuovere i materiali contenenti amianto\n- Preparare il sito da trattare\n- Utilizzare materiali specifici applicando regole di sicurezza\n- Implementare tecniche diverse per il contenimento e la rimozione di amianto friabile.\nIl tuo profilo\n- Buona conoscenza delle misure di sicurezza SUVA\n- Buone condizioni fisiche\n- Tolleranza di indossare maschera\n- Patente di guida e veicolo uno plus\n- Approfittate di un'esperienza nell'amianto in Svizzera",
+        "en": "Description\nWould you like to participate in asbestos remediation? This function covers site preparation, containment and removal.\nFor one of our customers, we are looking for an asbestos sanitizer / asbestos sanitizer\nResponsibilities\n- Remove asbestos-containing materials\n- Prepare the site to be treated\n- Use specific materials by applying safety rules\n- Implement different techniques for containment and removal of friable asbestos.\nYour profile\n- Good knowledge of SUVA security measures\n- Good physical condition\n- Tolerance of wearing mask\n- Driving licence and vehicle one plus\n- You benefit from an experience in asbestos in Switzerland",
+        "de": "Beschreibung\nMöchten Sie an der Asbestsanierung teilnehmen? Diese Funktion umfasst die Vorbereitung, Eindämmung und Entfernung des Standorts.\nFür einen unserer Kunden suchen wir einen Asbestdesinfektionsmittel / Asbestdesinfektionsmittel\nZuständigkeiten\n- Asbesthaltige Materialien entfernen\n- Bereiten Sie die Website zu behandeln\n- Verwenden Sie bestimmte Materialien, indem Sie Sicherheitsregeln anwenden\n- Implementieren Sie verschiedene Techniken zur Eindämmung und Entfernung von bröckeligem Asbest.\nDein Profil\n- Gute Kenntnisse der SUVA Sicherheitsmaßnahmen\n- Gute körperliche Verfassung\n- Toleranz beim Tragen einer Maske\n- Führerschein und Fahrzeug eins plus\n- Sie profitieren von einer Erfahrung in Asbest in der Schweiz",
+        "fr": "Description\nVous souhaitez participer à des travaux d’assainissement en amiante ? Cette fonction couvre préparation du site, confinement et retrait.\nPour l’un de nos clients, nous recherchons un/e assainisseur en amiante / assainisseuse en amiante\nResponsabilités\n- Retirer des matériaux contenant de l'amiante\n- Préparer le site à traiter\n- Utiliser des matériaux particuliers en appliquant les règles de sécurité\n- Mettre en œuvre différentes techniques de confinement et de retrait d'amiante friables.\nVotre profil\n- Bonnes connaissances des mesures de sécurité SUVA\n- Bonne condition physique\n- Tolérance du port du masque\n- Permis de conduire et véhicule un plus\n- Vous bénéficiez d'une expérience dans l'amiante en Suisse"
+      },
+      "location": "Lausanne, VD",
+      "canton": "VD",
+      "url": "https://moreno-placements.ch/emploi/assainisseur-en-amiante-assainisseuse-en-amiante-lausanne-3502.html",
+      "source": "moreno-placements.ch Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2027-01-01T21:24:09.188Z",
+      "addressLocality": "Lausanne",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1003",
+      "streetAddress": "Lausanne",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-25",
+      "postedDate": "2026-12-25",
+      "postingDateSource": "reported",
+      "applyUrl": "https://moreno-placements.ch/emploi/assainisseur-en-amiante-assainisseuse-en-amiante-lausanne-3502.html",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "assainisseur-en-amiante-assainisseuse-en-amiante-lausanne-vd-moreno-placements-ch-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "assainisseur-en-amiante-assainisseuse-en-amiante-lausanne-vd-moreno-placements-ch-ch"
+        ],
+        "en": [
+          "assainisseur-en-amiante-assainisseuse-en-amiante-lausanne-vd-moreno-placements-ch-ch"
+        ],
+        "de": [
+          "assainisseur-en-amiante-assainisseuse-en-amiante-lausanne-vd-moreno-placements-ch-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-31T09:22:55.900Z",
+      "salaryMin": 69000,
+      "salaryMax": 101000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 69000,
+          "maxValue": 101000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-25T21:24:09.188Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "moreno-placements-ch-2715d2f4a422",
+      "slug": "aiuto-di-copertura-moreno-placements-ch-yverdon-les-bains-vd",
+      "slugByLocale": {
+        "it": "aiuto-di-copertura-moreno-placements-ch-yverdon-les-bains-vd",
+        "en": "covering-aid-moreno-placements-ch-yverdon-les-bains-vd",
+        "de": "deckung-der-beihilfe-moreno-placements-ch-yverdon-les-bains-vd",
+        "fr": "aide-couvreur-couvreuse-yverdon-les-bains-vd-moreno-placements-ch-ch"
+      },
+      "company": "moreno-placements.ch",
+      "companyKey": "moreno-placements-ch",
+      "companyDomain": "moreno-placements.ch",
+      "title": "Aide couvreur / couvreuse",
+      "titleByLocale": {
+        "it": "Aiuto di copertura",
+        "en": "Covering aid",
+        "de": "Deckung der Beihilfe",
+        "fr": "Aide couvreur / couvreuse"
+      },
+      "description": "Description\nNous recherchons pour l'un de nos clients un/e aide couvreur/ couvreuse\nResponsabilités\n- Assurer la pose de tuile (tuiles en terre cuite, plaques métalliques, en ardoise, etc.)\n- Dépose de tuile (tuiles en terre cuite, plaques métalliques, en ardoise, etc.)\n- Manutention\n- Lattage, contre lattage.\n- Installer les couches d’isolation et les raccorder selon les instructions\n- Respecter les prescriptions de sécurité et de santé au travail\n- Participer aux travaux de finition (raccords, joints)\nVotre profil\n- Minimum 2 ans d’expérience dans le domaine\n- Expérience souhaitée en Suisse\n- Personne autonome et polyvalente et n'ayant pas le vertige\n- Permis de conduire et véhiculé, un plus",
+      "descriptionByLocale": {
+        "it": "Descrizione\nCerchiamo un copricapo per uno dei nostri clienti\nresponsabilità\n- Assicurare l'installazione di piastrelle (terrazzo piastrelle, piastre metalliche, ardesia, ecc.)\n- Posa di piastrelle (cotta piastrelle, piastre metalliche, ardesia, ecc.)\n- Manipolazione\n- Rilassati, contro il taglio.\n- Installare strati di isolamento e collegarli secondo le istruzioni\n- Complessivamente i requisiti di sicurezza e salute sul lavoro\n- Partecipazione a lavori di finitura (congiunti, giunti)\nIl tuo profilo\n- Esperienza minima di 2 anni nel campo\n- Esperienza desiderata in Svizzera\n- Persona indipendente e versatile senza vertigini\n- Patente e veicolo del conducente, un plus",
+        "en": "Description\nWe are looking for a coverr/coverer for one of our clients\nResponsibilities\n- Ensure tile installation (terrace tiles, metal plates, slate, etc.)\n- Laying of tiles (cotta tiles, metal plates, slate, etc.)\n- Handling\n- Latting, against latting.\n- Install insulation layers and connect them according to instructions\n- Comply with occupational safety and health requirements\n- Participate in finishing work (joints, joints)\nYour profile\n- Minimum 2 years experience in the field\n- Desired experience in Switzerland\n- Independent and versatile person with no dizziness\n- Driver's licence and vehicle, a plus",
+        "de": "Beschreibung\nWir suchen einen Coverer/Coverer für einen unserer Kunden\nZuständigkeiten\n- Installation von Fliesen (Terrassenfliesen, Metallplatten, Schiefer usw.)\n- Verlegen von Fliesen (Baumwollfliesen, Metallplatten, Schiefer usw.)\n- Handhabung\n- Latting, gegen Latting.\n- Isolierschichten installieren und gemäß den Anweisungen verbinden\n- Einhaltung der Arbeitssicherheits- und Gesundheitsanforderungen\n- Beteiligen Sie sich an Abschlussarbeiten (Gelenke, Gelenke)\nDein Profil\n- Mindestens 2 Jahre Erfahrung auf dem Gebiet\n- Gewünschte Erfahrung in der Schweiz\n- Unabhängige und vielseitige Person ohne Schwindel\n- Führerschein und Fahrzeug, ein Plus",
+        "fr": "Description\nNous recherchons pour l'un de nos clients un/e aide couvreur/ couvreuse\nResponsabilités\n- Assurer la pose de tuile (tuiles en terre cuite, plaques métalliques, en ardoise, etc.)\n- Dépose de tuile (tuiles en terre cuite, plaques métalliques, en ardoise, etc.)\n- Manutention\n- Lattage, contre lattage.\n- Installer les couches d’isolation et les raccorder selon les instructions\n- Respecter les prescriptions de sécurité et de santé au travail\n- Participer aux travaux de finition (raccords, joints)\nVotre profil\n- Minimum 2 ans d’expérience dans le domaine\n- Expérience souhaitée en Suisse\n- Personne autonome et polyvalente et n'ayant pas le vertige\n- Permis de conduire et véhiculé, un plus"
+      },
+      "location": "Yverdon-les-Bains, VD",
+      "canton": "VD",
+      "url": "https://moreno-placements.ch/emploi/aide-couvreur-couvreuse-yverdon-les-bains-3847.html",
+      "source": "moreno-placements.ch Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2027-01-01T21:24:09.188Z",
+      "addressLocality": "Yverdon-les-Bains",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1400",
+      "streetAddress": "Yverdon-les-Bains",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-25",
+      "postedDate": "2026-12-25",
+      "postingDateSource": "reported",
+      "applyUrl": "https://moreno-placements.ch/emploi/aide-couvreur-couvreuse-yverdon-les-bains-3847.html",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "aide-couvreur-couvreuse-yverdon-les-bains-vd-moreno-placements-ch-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "aide-couvreur-couvreuse-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        ],
+        "en": [
+          "aide-couvreur-couvreuse-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        ],
+        "de": [
+          "aide-couvreur-couvreuse-yverdon-les-bains-vd-moreno-placements-ch-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-31T09:22:55.900Z",
+      "salaryMin": 69000,
+      "salaryMax": 101000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 69000,
+          "maxValue": 101000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-25T21:24:09.188Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1983,7 +1983,7 @@
       "url": "https://moreno-placements.ch/emploi/carrossier-peintre-carrossiere-peintre-vevey-3139.html",
       "source": "moreno-placements.ch Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:21:49.677Z",
+      "crawledAt": "2027-01-01T21:24:09.187Z",
       "addressLocality": "Vevey",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2032,7 +2032,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T09:21:49.677Z",
+      "validThrough": "2027-03-25T21:24:09.187Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2066,7 +2066,7 @@
       "url": "https://moreno-placements.ch/emploi/projeteur-en-installations-de-ventilation-projeteuse-en-installations-de-ventilation-lausanne-3141.html",
       "source": "moreno-placements.ch Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:21:49.677Z",
+      "crawledAt": "2027-01-01T21:24:09.187Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2115,7 +2115,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T09:21:49.677Z",
+      "validThrough": "2027-03-25T21:24:09.187Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2149,7 +2149,7 @@
       "url": "https://moreno-placements.ch/emploi/installateur-sanitaire-installatrice-sanitaire-cfc-canton-de-vaud--2037.html",
       "source": "moreno-placements.ch Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:21:49.676Z",
+      "crawledAt": "2027-01-01T21:24:09.186Z",
       "addressLocality": "Canton de Vaud",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2198,7 +2198,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T09:21:49.676Z",
+      "validThrough": "2027-03-25T21:24:09.186Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2232,7 +2232,7 @@
       "url": "https://moreno-placements.ch/emploi/monteur-en-chauffage-cfc-yverdon-2039.html",
       "source": "moreno-placements.ch Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:21:49.676Z",
+      "crawledAt": "2027-01-01T21:24:09.186Z",
       "addressLocality": "Yverdon",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2281,41 +2281,41 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T09:21:49.676Z",
+      "validThrough": "2027-03-25T21:24:09.186Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "moreno-placements-ch-668487ae2472",
       "slug": "installatore-solar-installer-cfc-moreno-placements-ch-vaud-valais-geneve-vd",
       "slugByLocale": {
-        "fr": "installatrice-installateur-solaire-cfc-vaud-valais-geneve-vd-moreno-placements-ch-ch",
         "it": "installatore-solar-installer-cfc-moreno-placements-ch-vaud-valais-geneve-vd",
         "en": "installer-solar-installer-cfc-moreno-placements-ch-vaud-valais-geneve-vd",
-        "de": "installateur-solarinstallateur-cfc-moreno-placements-ch-vaud-valais-geneve-vd"
+        "de": "installateur-solarinstallateur-cfc-moreno-placements-ch-vaud-valais-geneve-vd",
+        "fr": "installatrice-installateur-solaire-cfc-vaud-valais-geneve-vd-moreno-placements-ch-ch"
       },
       "company": "moreno-placements.ch",
       "companyKey": "moreno-placements-ch",
       "companyDomain": "moreno-placements.ch",
       "title": "Installatrice / Installateur solaire CFC",
       "titleByLocale": {
-        "fr": "Installatrice / Installateur solaire CFC",
         "it": "Installatore / Solar Installer CFC",
         "en": "Installer / Solar Installer CFC",
-        "de": "Installateur/Solarinstallateur CFC"
+        "de": "Installateur/Solarinstallateur CFC",
+        "fr": "Installatrice / Installateur solaire CFC"
       },
       "description": "Description\nVous recherchez un engagement fixe dans les installations solaires ? Cette opportunité couvre les systèmes photovoltaïques sur toitures et façades.\nPour l’un de nos clients, nous recherchons pour un engagement fixe, une installatrice / un installateur solaire CFC.\nResponsabilités\n- Assurer l’installation de systèmes photovoltaïques sur toitures et façades.\n- Poser les structures de fixation et des panneaux solaires.\n- Raccorder électriquement les installations conformément aux normes en vigueur.\n- Mettre en service et contrôler les installations.\n- Veiller au respect des règles de sécurité et des prescriptions techniques.\n- Collaborer avec les équipes techniques et les chefs de projet.\n- Mobile dans la région Vaud–Valais–Genève.\nVotre profil\n- Titulaire de l'autorisation selon l'article 14 OIBT.\n- Expérience dans l'installation de systèmes photovoltaïques (un atout).\n- Bonnes connaissances des installations électriques.\n- À l'aise pour le travail en hauteur.\n- Esprit d'équipe, autonomie et sens des responsabilités.\n- Permis de conduire catégorie B.\n- Bon sens de la communication et aisance dans les contacts.\nNous offrons\n- Un poste stable dans une entreprise en pleine croissance.\n- Un véhicule personnel.\n- Un travail varié et innovant.\n- Une rémunération attractive.",
       "descriptionByLocale": {
-        "fr": "Description\nVous recherchez un engagement fixe dans les installations solaires ? Cette opportunité couvre les systèmes photovoltaïques sur toitures et façades.\nPour l’un de nos clients, nous recherchons pour un engagement fixe, une installatrice / un installateur solaire CFC.\nResponsabilités\n- Assurer l’installation de systèmes photovoltaïques sur toitures et façades.\n- Poser les structures de fixation et des panneaux solaires.\n- Raccorder électriquement les installations conformément aux normes en vigueur.\n- Mettre en service et contrôler les installations.\n- Veiller au respect des règles de sécurité et des prescriptions techniques.\n- Collaborer avec les équipes techniques et les chefs de projet.\n- Mobile dans la région Vaud–Valais–Genève.\nVotre profil\n- Titulaire de l'autorisation selon l'article 14 OIBT.\n- Expérience dans l'installation de systèmes photovoltaïques (un atout).\n- Bonnes connaissances des installations électriques.\n- À l'aise pour le travail en hauteur.\n- Esprit d'équipe, autonomie et sens des responsabilités.\n- Permis de conduire catégorie B.\n- Bon sens de la communication et aisance dans les contacts.\nNous offrons\n- Un poste stable dans une entreprise en pleine croissance.\n- Un véhicule personnel.\n- Un travail varié et innovant.\n- Une rémunération attractive.",
         "it": "Descrizione\nAlla ricerca di un impegno fisso negli impianti solari? Questa opportunità copre impianti fotovoltaici su tetti e facciate.\nPer uno dei nostri clienti, stiamo cercando un impegno fisso, un installatore/installatore solare CFC.\nresponsabilità\n- Assicurare l'installazione di impianti fotovoltaici su tetti e facciate.\n- Strutture di fissaggio e pannelli solari.\n- Ricollegamento elettrico degli impianti secondo gli standard attuali.\n- Mettere in funzione e le strutture di controllo.\n- Garantire il rispetto dei requisiti tecnici e di sicurezza.\n- Lavora con team tecnici e responsabili del progetto.\n- Mobile nella regione Vaud-Valais-Geneva.\nIl tuo profilo\n- Titolare dell'autorizzazione dell'articolo 14 ITTO.\n- Esperienza nell'installazione di impianti fotovoltaici (un bene).\n- Buona conoscenza delle installazioni elettriche.\n- Confortevole per il lavoro alto.\n- Spirito di squadra, autonomia e senso di responsabilità.\n- Patente di guida categoria B.\n- Buon senso di comunicazione e facilità in contatti.\nOffriamo\n- Una posizione stabile in una società in crescita.\n- Un veicolo personale.\n- Un lavoro vario e innovativo.\n- Retribuzione attraente.",
         "en": "Description\nLooking for a fixed commitment in solar installations? This opportunity covers photovoltaic systems on roofs and facades.\nFor one of our customers, we are looking for a fixed commitment, an installer/solar installer CFC.\nResponsibilities\n- Ensure the installation of photovoltaic systems on roofs and facades.\n- Lay fixing structures and solar panels.\n- Electrically reconnect installations in accordance with current standards.\n- Put in operation and control facilities.\n- Ensure compliance with safety and technical requirements.\n- Work with technical teams and project leaders.\n- Mobile in the Vaud–Valais–Geneva region.\nYour profile\n- Holder of the Article 14 ITTO authorisation.\n- Experience in installing photovoltaic systems (an asset).\n- Good knowledge of electrical installations.\n- Comfortable for high work.\n- Team spirit, autonomy and sense of responsibility.\n- Driver's licence category B.\n- Good sense of communication and ease in contacts.\nWe offer\n- A stable position in a growing company.\n- A personal vehicle.\n- A varied and innovative work.\n- Attractive remuneration.",
-        "de": "Beschreibung\nSie suchen ein festes Engagement bei Solaranlagen? Diese Möglichkeit umfasst Photovoltaikanlagen auf Dächern und Fassaden.\nFür einen unserer Kunden suchen wir eine feste Verpflichtung, einen Installateur / Solarinstallateur CFC.\nZuständigkeiten\n- Gewährleistung der Installation von Photovoltaikanlagen auf Dächern und Fassaden.\n- Befestigungsvorrichtungen und Sonnenkollektoren.\n- Elektrische Wiederverbindung von Anlagen nach aktuellen Standards.\n- Einrichtung von Betriebs- und Kontrolleinrichtungen.\n- Gewährleistung der Einhaltung der Sicherheits- und technischen Anforderungen.\n- Arbeiten Sie mit technischen Teams und Projektleitern zusammen.\n- Mobil in der Region Waadt-Valais-Genf.\nDein Profil\n- Inhaber der ITTO-Zulassung nach Artikel 14.\n- Erfahrung in der Installation von Photovoltaikanlagen (ein Asset).\n- Gute Kenntnisse der elektrischen Anlagen.\n- Komfortabel für hohe Arbeit.\n- Teamgeist, Autonomie und Verantwortungsbewusstsein.\n- Führerschein der Klasse B.\n- Guter Sinn für Kommunikation und Leichtigkeit in Kontakten.\nWir bieten\n- Eine stabile Position in einem wachsenden Unternehmen.\n- Ein persönliches Fahrzeug.\n- Eine abwechslungsreiche und innovative Arbeit.\n- Attraktive Vergütung."
+        "de": "Beschreibung\nSie suchen ein festes Engagement bei Solaranlagen? Diese Möglichkeit umfasst Photovoltaikanlagen auf Dächern und Fassaden.\nFür einen unserer Kunden suchen wir eine feste Verpflichtung, einen Installateur / Solarinstallateur CFC.\nZuständigkeiten\n- Gewährleistung der Installation von Photovoltaikanlagen auf Dächern und Fassaden.\n- Befestigungsvorrichtungen und Sonnenkollektoren.\n- Elektrische Wiederverbindung von Anlagen nach aktuellen Standards.\n- Einrichtung von Betriebs- und Kontrolleinrichtungen.\n- Gewährleistung der Einhaltung der Sicherheits- und technischen Anforderungen.\n- Arbeiten Sie mit technischen Teams und Projektleitern zusammen.\n- Mobil in der Region Waadt-Valais-Genf.\nDein Profil\n- Inhaber der ITTO-Zulassung nach Artikel 14.\n- Erfahrung in der Installation von Photovoltaikanlagen (ein Asset).\n- Gute Kenntnisse der elektrischen Anlagen.\n- Komfortabel für hohe Arbeit.\n- Teamgeist, Autonomie und Verantwortungsbewusstsein.\n- Führerschein der Klasse B.\n- Guter Sinn für Kommunikation und Leichtigkeit in Kontakten.\nWir bieten\n- Eine stabile Position in einem wachsenden Unternehmen.\n- Ein persönliches Fahrzeug.\n- Eine abwechslungsreiche und innovative Arbeit.\n- Attraktive Vergütung.",
+        "fr": "Description\nVous recherchez un engagement fixe dans les installations solaires ? Cette opportunité couvre les systèmes photovoltaïques sur toitures et façades.\nPour l’un de nos clients, nous recherchons pour un engagement fixe, une installatrice / un installateur solaire CFC.\nResponsabilités\n- Assurer l’installation de systèmes photovoltaïques sur toitures et façades.\n- Poser les structures de fixation et des panneaux solaires.\n- Raccorder électriquement les installations conformément aux normes en vigueur.\n- Mettre en service et contrôler les installations.\n- Veiller au respect des règles de sécurité et des prescriptions techniques.\n- Collaborer avec les équipes techniques et les chefs de projet.\n- Mobile dans la région Vaud–Valais–Genève.\nVotre profil\n- Titulaire de l'autorisation selon l'article 14 OIBT.\n- Expérience dans l'installation de systèmes photovoltaïques (un atout).\n- Bonnes connaissances des installations électriques.\n- À l'aise pour le travail en hauteur.\n- Esprit d'équipe, autonomie et sens des responsabilités.\n- Permis de conduire catégorie B.\n- Bon sens de la communication et aisance dans les contacts.\nNous offrons\n- Un poste stable dans une entreprise en pleine croissance.\n- Un véhicule personnel.\n- Un travail varié et innovant.\n- Une rémunération attractive."
       },
       "location": "Vaud–Valais–Genève, VD",
       "canton": "VD",
       "url": "https://moreno-placements.ch/emploi/installatrice-installateur-solaire-cfc-vaud-valais-geneve-3819.html",
       "source": "moreno-placements.ch Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:21:49.675Z",
+      "crawledAt": "2027-01-01T21:24:09.185Z",
       "addressLocality": "Vaud–Valais–Genève",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2334,9 +2334,22 @@
       "postingDateSource": "reported",
       "applyUrl": "https://moreno-placements.ch/emploi/installatrice-installateur-solaire-cfc-vaud-valais-geneve-3819.html",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "it": [
+          "installatrice-installateur-solaire-cfc-vaud-valais-geneve-vd-moreno-placements-ch-ch"
+        ],
+        "en": [
+          "installatrice-installateur-solaire-cfc-vaud-valais-geneve-vd-moreno-placements-ch-ch"
+        ],
+        "de": [
+          "installatrice-installateur-solaire-cfc-vaud-valais-geneve-vd-moreno-placements-ch-ch"
+        ]
       },
+      "previousSlugs": [
+        "installatrice-installateur-solaire-cfc-vaud-valais-geneve-vd-moreno-placements-ch-ch"
+      ],
+      "firstSeenAt": "2027-01-01T09:21:49.675Z",
       "salaryMin": 69000,
       "salaryMax": 101000,
       "salarySource": "estimated",
@@ -2351,20 +2364,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-26T09:21:49.675Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T09:21:49.675Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "installatrice-installateur-solaire-cfc-vaud-valais-geneve-vd-moreno-placements-ch-ch"
-        ],
-        "en": [
-          "installatrice-installateur-solaire-cfc-vaud-valais-geneve-vd-moreno-placements-ch-ch"
-        ],
-        "de": [
-          "installatrice-installateur-solaire-cfc-vaud-valais-geneve-vd-moreno-placements-ch-ch"
-        ]
-      }
+      "validThrough": "2027-03-26T21:24:09.185Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "moreno-placements-ch-e75caf913653",
