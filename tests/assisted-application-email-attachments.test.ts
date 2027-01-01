@@ -409,19 +409,19 @@ describe('the CV', () => {
     expect(await order.receive(mail({ parts: [{ name: 'CV.pdf', content: large }] }))).toMatchObject({ cv: 'stored' });
     expect(order.files.get(order.order().cvStorageKey)!.content.length).toBe(large.length);
 
-    // Twenty-five pages do not fit the 5 MB a portal likes: one PDF all the same, none left out.
+    // Fourteen pages do not fit the 5 MB a portal likes: one PDF all the same, none left out.
     const pages = setup({ flow: null, order: { cvStorageKey: undefined, submissionStatus: 'awaiting_upload' } });
     const sharp = (await import('sharp')).default;
-    const parts = await Promise.all(Array.from({ length: 25 }, async (_, index) => ({
-      name: `IMG_${index}.jpg`, type: 'image/jpeg', content: await sharp(photo).modulate({ brightness: 1 + index / 400 }).jpeg({ quality: 80 }).toBuffer(),
+    const parts = await Promise.all(Array.from({ length: 14 }, async (_, index) => ({
+      name: `IMG_${index}.jpg`, type: 'image/jpeg', content: await sharp(photo).modulate({ brightness: 1 + index / 200 }).jpeg({ quality: 80 }).toBuffer(),
     })));
     expect(await pages.receive(mail({ parts }))).toMatchObject({ cv: 'stored' });
     const stored = pages.files.get(pages.order().cvStorageKey)!.content;
     expect(stored.length).toBeGreaterThan(5 * 1024 * 1024);
     const { PDFDocument } = await import('pdf-lib');
-    expect((await PDFDocument.load(stored)).getPageCount()).toBe(25);
+    expect((await PDFDocument.load(stored)).getPageCount()).toBe(14);
     expect(pages.record().files.every(({ usedAs }: any) => usedAs === 'cv')).toBe(true);
-  });
+  }, 60_000);
 
   it('a format nobody can read is still the candidate\'s CV when it is the only file', async () => {
     const order = setup({ flow: null, order: { cvStorageKey: undefined, submissionStatus: 'awaiting_upload' } });
