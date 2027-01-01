@@ -250,7 +250,8 @@ export async function createAnswer(data: {
  authorName: string;
  authorPhoto: string | null;
 }): Promise<string> {
- const [db, f] = await Promise.all([getDb(), fs()]);
+ const db = await getDb();
+ const f = await fs();
  const ref = await f.addDoc(f.collection(db, 'forum_answers'), {
  ...data,
  upvotes: 0,
@@ -259,12 +260,17 @@ export async function createAnswer(data: {
  createdAt: f.serverTimestamp(),
  });
 
- // Increment answer count on question
+ // Increment answer count on question. The answer is published by now: a count that fails must not read as a
+ // failed answer, or the person sends it twice.
+ try {
  const qRef = f.doc(db, 'forum_questions', data.questionId);
  await f.updateDoc(qRef, {
  answerCount: f.increment(1),
  updatedAt: f.serverTimestamp(),
  });
+ } catch (error) {
+ console.warn('Failed to update the answer count:', error);
+ }
 
  return ref.id;
 }

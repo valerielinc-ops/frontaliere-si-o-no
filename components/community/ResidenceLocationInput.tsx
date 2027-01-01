@@ -1,5 +1,6 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import Autocomplete from '@/components/shared/Autocomplete';
+import TextLimitHint from '@/components/shared/TextLimitHint';
 import { useLocale, useTranslation } from '@/services/i18n';
 import { formatResidenceLocation, loadResidenceLocalities, parseResidenceLocation, residenceCountries } from '@/services/residenceLocalities';
 
@@ -51,6 +52,8 @@ export default function ResidenceLocationInput({ value, onChange, countryCode, d
   };
   const hint = status === 'loading' ? 'residenceLoading' : status === 'error' ? 'residenceUnavailable'
     : country ? 'residenceManual' : 'residenceChooseCountry';
+  // The whole location, country included, is refused past 120 characters (applicationConciergeCore.js,
+  // assistedApplicationCandidateEdits.js): the field counts, it never cuts.
   const countrySuffixLength = formatResidenceLocation('x', country, locale).length - 1;
   const maxTownLength = Math.max(1, 120 - countrySuffixLength);
   const control = 'mt-1 min-h-11 w-full rounded-xl border border-edge bg-surface px-3 py-2.5 text-base text-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
@@ -64,8 +67,9 @@ export default function ResidenceLocationInput({ value, onChange, countryCode, d
     </div>
     <div>
       <label htmlFor={`${id}-town`} className="block text-sm font-medium text-body">{label || t('jobBoard.concierge.location')}</label>
-      <Autocomplete id={`${id}-town`} value={town} onChange={next => { setTown(next); emit(next, country); }} suggestions={suggestions} disabled={disabled} invalid={Boolean(error)}
-        autoComplete="address-level2" maxLength={maxTownLength} describedBy={`${id}-hint`} className={control} />
+      <Autocomplete id={`${id}-town`} value={town} onChange={next => { setTown(next); emit(next, country); }} suggestions={suggestions} disabled={disabled} invalid={Boolean(error) || town.trim().length > maxTownLength}
+        autoComplete="address-level2" describedBy={`${id}-hint`} className={control} />
+      <TextLimitHint length={town.trim().length} max={maxTownLength} />
       <p id={`${id}-hint`} role={error ? "alert" : "status"} className={`mt-2 text-sm leading-relaxed ${error ? "text-danger" : "text-subtle"}`}>{error || t(`jobBoard.concierge.${hint}`)}</p>
       <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer" className="mt-1 inline-block text-sm text-link underline underline-offset-2">{t('jobBoard.concierge.residenceSource')}</a>
     </div>

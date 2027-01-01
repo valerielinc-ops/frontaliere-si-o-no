@@ -26,6 +26,7 @@ import { appliedPositionQuestion, candidateOnlyCategory, experienceQuestionKind 
 import { JOB_SCOPE_MARKERS } from './assistedApplicationAnswerEvidence.js';
 import { APPLICATION_INTENT_ACCOUNT_TOMBSTONES_COLLECTION } from './applicationIntentPrivacy.js';
 import { validateAnswer } from './lib/answerRules.js';
+import { SENSITIVE_CONTEXT } from './lib/sensitiveQuestion.js';
 import { isUnknownAnswer } from './lib/unknownAnswer.js';
 
 export const ANSWER_MEMORY_RC_KEY = 'ASSISTED_APPLICATION_ANSWER_MEMORY';
@@ -57,7 +58,6 @@ const fold = (value) => String(value ?? '').normalize('NFD').replace(/[̀-ͯ]/g,
 const POSTING_SCOPE = /\b(?:posting|job ad\w*|vacancy|annuncio|offerta di lavoro|inserat\w*|stellenanzeige\w*|stellenausschreibung\w*|stellenangebot\w*|annonce|offre d emploi|motivation\w*|motivazion\w*|motivier\w*|cover letter|lettera di presentazione|lettre de motivation|anschreiben|why (?:do you want|are you interested|did you apply)|perche (?:vuoi|desideri|ti interessa|ti sei candidat\w*)|warum (?:moechten|wollen|interessier\w*|haben sie sich)|pourquoi (?:voulez|souhaitez|vous interess\w*|avez vous postul\w*))\b/;
 // Money, notice and dates change with every posting; the platform's own rules answer them.
 const POSTING_FACTS = /\b(?:salary|salar\w*|gehalt\w*|lohn\w*|verdienst\w*|stipendio|retribuzione|compenso|ral|pretese|pretention\w*|remuneration|notice period|preavvis\w*|kundigungsfrist|preavis|availability|disponibilit\w*|verfugbar\w*|disponibilite|start date|data di inizio|eintritt\w*|date d entree|workload|pensum|percentuale lavorativa)\b/;
-const SENSITIVE_CONTEXT = /\b(?:salute|gesundheit\w*|sante|health|disabil\w*|behinder\w*|handicap\w*|religi\w*|konfession\w*|ethni\w*|etni\w*|politic\w*|politisch\w*|gewerkschaft\w*|sindacat\w*|syndicat\w*|union membership|sexual\w*|sessual\w*|pregnan\w*|schwanger\w*|gravidanz\w*|grossesse|criminal\w*|vorstraf\w*|casellario|casier|condann\w*|verurteil\w*|permesso|work permit|bewilligung\w*|permis de travail|nazionalita|nationality|staatsangehorigkeit|nationalite|passaporto|passport|reisepass|passeport)\b/;
 // The candidate's own contact and identity data: the typed ledger and the profile hold them, a free-text memory does not.
 const PERSONAL_DATA = /\b(?:telefon\w*|phone|handy|mobile|cellulare|e mail|email|mail|indirizz\w*|address|adresse|strasse|via|cap|postal|plz|citta|city|stadt|ville|nome|cognome|name|vorname|nachname|prenom|nascita|birth\w*|geburt\w*|naissance|iban|linkedin|sito web|website|url|link)\b/;
 // A place or a country: an answer about «Lugano» does not fit another posting. Swiss and border places the

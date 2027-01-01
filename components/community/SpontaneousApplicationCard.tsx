@@ -1,5 +1,7 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { ArrowUpRight, Building2, MapPin } from 'lucide-react';
+import TextLimitHint from '@/components/shared/TextLimitHint';
+import { DESIRED_AREA_MAX_LENGTH, DESIRED_ROLE_MAX_LENGTH } from '@/functions/src/lib/spontaneousApplication.js';
 import { useTranslation } from '@/services/i18n';
 import {
   isSpontaneousChannelListing,
@@ -33,6 +35,7 @@ export default function SpontaneousApplicationCard({ channel, offerAvailable: bo
   const [role, setRole] = useState(initialChoice?.desiredRole ?? '');
   const [area, setArea] = useState(initialChoice?.desiredArea ?? '');
   const [showError, setShowError] = useState(false);
+  const [showAreaError, setShowAreaError] = useState(false);
   const roleId = useId();
   const areaId = useId();
   const errorId = useId();
@@ -46,6 +49,12 @@ export default function SpontaneousApplicationCard({ channel, offerAvailable: bo
     }
     setShowError(false);
     const desiredArea = normalizeDesiredArea(area);
+    // Written but not usable (a link, an address): said, never left out of the application in silence.
+    if (area.trim() && !desiredArea) {
+      setShowAreaError(true);
+      return;
+    }
+    if (role.trim().length > DESIRED_ROLE_MAX_LENGTH || area.trim().length > DESIRED_AREA_MAX_LENGTH) return;
     const choice = { desiredRole, ...(desiredArea ? { desiredArea } : {}) };
     if (boardPath) {
       storeSpontaneousBoardDraft(channel.id, choice);
@@ -94,7 +103,6 @@ export default function SpontaneousApplicationCard({ channel, offerAvailable: bo
               id={roleId}
               type="text"
               value={role}
-              maxLength={80}
               required
               autoComplete="off"
               placeholder={t('jobBoard.spontaneous.rolePlaceholder')}
@@ -103,6 +111,7 @@ export default function SpontaneousApplicationCard({ channel, offerAvailable: bo
               onChange={(event) => { setRole(event.target.value); if (showError) setShowError(false); }}
               className={`mt-1 ${inputClass}`}
             />
+            <TextLimitHint length={role.trim().length} max={DESIRED_ROLE_MAX_LENGTH} />
             {showError && <p id={errorId} role="alert" className="mt-1 text-sm text-danger">{t('jobBoard.spontaneous.roleRequired')}</p>}
           </div>
           <div>
@@ -111,11 +120,14 @@ export default function SpontaneousApplicationCard({ channel, offerAvailable: bo
               id={areaId}
               type="text"
               value={area}
-              maxLength={60}
               autoComplete="off"
-              onChange={(event) => setArea(event.target.value)}
+              aria-invalid={showAreaError || undefined}
+              aria-describedby={showAreaError ? `${errorId}-area` : undefined}
+              onChange={(event) => { setArea(event.target.value); setShowAreaError(false); }}
               className={`mt-1 ${inputClass}`}
             />
+            <TextLimitHint length={area.trim().length} max={DESIRED_AREA_MAX_LENGTH} />
+            {showAreaError && <p id={`${errorId}-area`} role="alert" className="mt-1 text-sm text-danger">{t('jobBoard.spontaneous.areaInvalid')}</p>}
           </div>
           <button
             type="submit"

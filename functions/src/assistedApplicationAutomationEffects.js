@@ -88,6 +88,8 @@ export function automationEmailKey(effect, flow) {
   if (effect.kind === 'candidate_action_needed') return `auto_candidate_action_${(flow?.history || []).length}`;
   // One per wait for the candidate's answers (a wait may come back in the same round, at the portal).
   if (effect.kind === 'candidate_questions_reminder') return `auto_candidate_questions_reminder_${effect.since}_n${effect.nudge}`;
+  // One per rejected version: the round it is about, not the next one the flow has already moved to.
+  if (effect.kind === 'owner_candidate_feedback') return `auto_owner_candidate_feedback_r${Number(effect.feedbackRound) || round}`;
   if (effect.kind === 'owner_candidate_silent') return `auto_owner_candidate_silent_${effect.since}`;
   // One per flow: the ad closed while the candidate was awaited.
   if (effect.kind === 'owner_posting_expired') return `auto_owner_posting_expired_${effect.since}`;
@@ -97,6 +99,12 @@ export function automationEmailKey(effect, flow) {
     return `auto_${effect.kind}`;
   }
   return `auto_${effect.kind}_r${round}${effect.held ? '_held' : ''}`;
+}
+
+/** What the candidate wrote when they sent back the version of `round`. */
+function candidateFeedbackOf(flow, round) {
+  const items = (Array.isArray(flow?.feedback) ? flow.feedback : []).filter((item) => Number(item?.round) === Number(round));
+  return String(items.at(-1)?.text || '');
 }
 
 async function sendAutomationEmail({ db, orderId, effect, flow, nowMs, deps }) {
@@ -167,6 +175,11 @@ async function sendAutomationEmail({ db, orderId, effect, flow, nowMs, deps }) {
         candidateEmail: customerEmailFor(order),
         days: effect.days,
         nudges: effect.nudges,
+        // The candidate's own words, read here so that no effect or log carries them.
+        ...(effect.kind === 'owner_candidate_feedback' ? {
+          feedback: candidateFeedbackOf(flow, effect.feedbackRound), feedbackRound: effect.feedbackRound,
+          regenerating: flow.state === 'regenerating',
+        } : {}),
         // The owner copy follows the accepted terms; concierge child refunds still go through the parent service.
         noRefundAfterStartConsent: hasNoRefundAfterStartConsent(order),
         conciergeChild: order?.billingMode === 'application_concierge',

@@ -10,6 +10,7 @@ vi.mock('../functions/src/remoteConfigSecrets.js', () => ({
 
 const { handleAssistedApplicationReview, minDateFor, sendReviewResponse } = await import('../functions/src/assistedApplicationReview.js');
 const { permitOptions } = await import('../functions/src/lib/permitStatus.js');
+const { letterText, parseLetterText } = await import('../functions/src/assistedApplicationAiDraftCore.js');
 const { mintReviewToken } = await import('../functions/src/assistedApplicationReviewToken.js');
 const { CANDIDATE_REVIEW_MS } = await import('../functions/src/assistedApplicationFlow.js');
 const { MAX_FIT_GAPS, fitNoticeOf, fitNoticeWording } = await import('../functions/src/assistedApplicationFitNotice.js');
@@ -829,6 +830,15 @@ describe('candidate review API', () => {
     expect(await edit({ coverLetterText: letter, fields: { phone: 'chiamami' } })).toMatchObject({
       status: 400,
       body: { error: 'invalid_edits', fields: { phone: 'Un numero di telefono, per esempio +41 91 123 45 67.' } },
+    });
+    expect(saved).toEqual([]);
+
+    // One long paragraph is kept to its last word; past the limit the letter is refused, never shortened.
+    const long = `Gentili Signori,\n\n${'Ho assistito 20 persone al giorno in reparto per sei anni. '.repeat(70)}Ultima parola: girasole.\n\nCordiali saluti`;
+    expect(parseLetterText(long).paragraphs.join('')).toContain('girasole');
+    expect(letterText(parseLetterText(long))).toBe(long);
+    expect(await edit({ coverLetterText: `${long}${' Ancora una frase sul reparto.'.repeat(150)}` })).toMatchObject({
+      status: 400, body: { error: 'invalid_edits', fields: { coverLetterText: expect.any(String) } },
     });
     expect(saved).toEqual([]);
 

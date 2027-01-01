@@ -20,6 +20,7 @@ import {
 } from 'firebase/firestore';
 import { getApp } from '@/services/firebase';
 import { ToolTitle } from '@/components/shared/StaticPageFrame';
+import { useTextDraft } from '@/hooks/useTextDraft';
 
 interface ContactFormData {
  name: string;
@@ -58,6 +59,14 @@ const ContactPage: React.FC<ContactPageProps> = ({ prefill, onPrefillConsumed })
  });
  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
  const [errorMessage, setErrorMessage] = useState('');
+ const [draftRestored, setDraftRestored] = useState(false);
+ // The message stays in this browser until it is sent: a reload or a lost connection does not cost it.
+ const draft = useTextDraft('contact', { topic: form.message.trim() ? form.topic : '', message: form.message }, (stored) => {
+ const message = typeof stored.message === 'string' ? stored.message : '';
+ if (!message || form.message) return;
+ setForm(prev => ({ ...prev, message, topic: prev.topic || (TOPICS.some(topic => topic === stored.topic) ? String(stored.topic) : '') }));
+ setDraftRestored(true);
+ });
 
  // Apply prefill when navigating from another page
  useEffect(() => {
@@ -122,6 +131,8 @@ const ContactPage: React.FC<ContactPageProps> = ({ prefill, onPrefillConsumed })
  window.open(`mailto:${PUBLIC_CONTACT_EMAIL}?subject=${subject}&body=${body}`, '_self');
 
  setStatus('success');
+ draft.clear();
+ setDraftRestored(false);
  Analytics.trackUIInteraction('contact', 'form', 'submit', 'success');
  setForm({ name: '', email: '', topic: '', message: '' });
  } catch (error) {
@@ -262,6 +273,7 @@ const ContactPage: React.FC<ContactPageProps> = ({ prefill, onPrefillConsumed })
  <p className="mt-1 text-xs text-muted">
  {t('contact.messageHint')}
  </p>
+ {draftRestored && <p role="status" className="mt-1 text-xs text-subtle">{t('textDraft.restored')}</p>}
  </div>
 
  {/* Error message */}
