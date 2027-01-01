@@ -58,7 +58,10 @@ describe('a language a question names only to leave it out is not the one it ask
   it('still reads the level of the language a question asks', () => {
     expect(answer('Qual è il tuo livello di italiano?', ITALIAN_ENGLISH)).toMatch(/^madrelingua$/i);
     expect(answer('Livello di inglese', ITALIAN_ENGLISH)).toBe('B2');
-    expect(askedLanguageCodes('Do you speak German in addition to English?')).toEqual(['de', 'en']);
+    expect(askedLanguageCodes('What level of German do you speak besides Italian?')).toEqual(['de']);
+    expect(answer('Che livello di tedesco hai oltre all’italiano?', ITALIAN_GERMAN)).toBe('B1');
+    expect(languageLevelCode('Welches Niveau haben Sie in Deutsch neben Italienisch?')).toBe('de');
+    expect(askedLanguageCodes('Do you speak German in addition to English?')).toEqual(['de']);
     expect(askedLanguageCodes('Il tuo inglese è oltre il livello B2?')).toEqual(['en']);
   });
 
@@ -74,9 +77,12 @@ describe('a language a question names only to leave it out is not the one it ask
 
   it('does not judge a requirement on the language it leaves out', () => {
     const quote = 'Conoscenza di un’altra lingua nazionale oltre all’italiano, livello C1';
-    const requirements = { requirements: [{ requirement: 'Altra lingua nazionale', importance: 'must_have', basis: 'stated', quote }], languageRequirements: [] };
+    const requirements = { requirements: [{ requirement: 'Altra lingua nazionale', importance: 'critical', basis: 'stated', quote }], languageRequirements: [] };
     const match = { verdict: 'good', matches: [{ index: 0, status: 'met', evidence: 'Tedesco C1' }], questions: [] };
     const result = conciergeProposalEligibility(requirements, match, { profile: profileOf([['Tedesco', 'C1'], ['Italiano', 'B1']]) });
     expect(result.gaps).toEqual([]);
+    // Both are wanted here: German alone does not settle it.
+    const both = [{ ...requirements.requirements[0], quote: 'Conoscenza del tedesco oltre all’italiano, livello C1' }];
+    expect(conciergeProposalEligibility({ requirements: both, languageRequirements: [] }, match, { profile: profileOf([['Tedesco', 'C1'], ['Italiano', 'B1']]) }).status).not.toBe('compatible');
   });
 });

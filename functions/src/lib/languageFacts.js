@@ -114,12 +114,12 @@ export function excludedLanguageCodes(question) {
   return [...new Set([...text.matchAll(LANGUAGE_EXCLUSION_RE)].flatMap((match) => languageCodesIn(match[0])))];
 }
 
-/** The languages a question asks about: none when the only ones it names are left out. */
+/** The languages a question asks about: the ones it names, without those it leaves out. */
 export function askedLanguageCodes(question) {
   const codes = languageCodesIn(question);
   if (!codes.length) return codes;
   const excluded = excludedLanguageCodes(question);
-  return codes.every((code) => excluded.includes(code)) ? [] : codes;
+  return codes.filter((code) => !excluded.includes(code));
 }
 
 /**
