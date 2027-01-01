@@ -1,7 +1,7 @@
 {
   "key": "habisreutinger-swiss",
   "label": "Habisreutinger Gebäudehülle GmbH",
-  "generatedAt": "2026-12-31T23:08:29.430Z",
+  "generatedAt": "2027-01-01T10:48:17.934Z",
   "total": 2,
   "discovered": 4,
   "parsed": 2,
@@ -68,10 +68,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 19235,
-  "avgDurationMs": 19235,
+  "durationMs": 25406,
+  "avgDurationMs": 25406,
   "durationHistory": [
-    19235
+    25406
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -89,7 +89,7 @@
       "url": "https://www.habisreutinger.swiss/jobs/bauleiter-baufuehrer-m-w-d",
       "source": "Habisreutinger Gebäudehülle GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T23:08:18.879Z",
+      "crawledAt": "2027-01-01T10:48:00.897Z",
       "addressLocality": "Huttwil",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -112,7 +112,7 @@
       "salaryMax": 141000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-30T23:08:18.879Z",
+      "validThrough": "2027-03-31T10:48:00.897Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 87,
       "_qualityBreakdown": {
@@ -134,7 +134,7 @@
       "url": "https://www.habisreutinger.swiss/jobs/dachdecker-efz-m-w-d",
       "source": "Habisreutinger Gebäudehülle GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T23:08:18.877Z",
+      "crawledAt": "2027-01-01T10:48:00.894Z",
       "addressLocality": "Huttwil",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -157,7 +157,7 @@
       "salaryMax": 107500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-30T23:08:18.877Z",
+      "validThrough": "2027-03-31T10:48:00.894Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 87,
       "_qualityBreakdown": {
@@ -168,5 +168,5 @@
       }
     }
   ],
-  "codeCommit": "c0ae3b4eeb00e8f613302afb9d80430bb4c679af"
+  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
 }
