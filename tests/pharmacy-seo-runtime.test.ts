@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { normalizeShellTitle } from '../build-plugins/shared/titleSuffix';
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import ticino from '../data/pharmacies-ticino-complete.json';
 import dutiesJson from '../data/pharmacy-duties-ticino.json';
@@ -189,7 +190,7 @@ describe('pharmacy SEO after SPA navigation', () => {
 
     await seo.updateMetaTags('pharmacy');
 
-    expect(document.title).toBe(buildPharmacyTitle(pharmacy, BORDER_PHARMACIES));
+    expect(document.title).toBe(normalizeShellTitle(buildPharmacyTitle(pharmacy, BORDER_PHARMACIES, route.locale)));
     expect(document.querySelector('meta[name="robots"]')?.getAttribute('content')).toBe('index,follow');
     expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(`https://frontaliereticino.ch${path}`);
 
@@ -295,7 +296,7 @@ describe('pharmacy SEO after SPA navigation', () => {
     await seo.updateMetaTags('pharmacy');
 
     expect(document.documentElement.lang).toBe('en');
-    expect(document.title).toBe(buildPharmacyTitle(pharmacy, BORDER_PHARMACIES));
+    expect(document.title).toBe(normalizeShellTitle(buildPharmacyTitle(pharmacy, BORDER_PHARMACIES, route.locale)));
     expect(document.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(`https://frontaliereticino.ch${path}`);
   });
 
@@ -319,9 +320,31 @@ describe('pharmacy SEO after SPA navigation', () => {
         citySlug: pharmacyCitySlug(pharmacy.city),
         pharmacySlug: pharmacy.slug,
       });
-      expect(metadata.title).toBe(buildPharmacyTitle(pharmacy, BORDER_PHARMACIES));
+      expect(metadata.title).toBe(normalizeShellTitle(buildPharmacyTitle(pharmacy, BORDER_PHARMACIES)));
       expect(metadata.ogTitle).toBe(metadata.title);
     }
+  });
+
+  it.each([
+    ['it', ': orari'],
+    ['en', ': opening hours'],
+    ['de', ': Öffnungszeiten'],
+    ['fr', ': horaires'],
+  ] as const)('allinea il titolo statico e SPA e mantiene titoli univoci in %s', async (locale, suffix) => {
+    const titles = BORDER_PHARMACIES.map((pharmacy) => buildPharmacyTitle(pharmacy, BORDER_PHARMACIES, locale));
+    expect(new Set(titles).size).toBe(BORDER_PHARMACIES.length);
+    const pharmacy = BORDER_PHARMACIES[titles.findIndex((title) => title.endsWith(suffix))];
+    expect(pharmacy?.openingHours?.length).toBeGreaterThan(0);
+    const descriptor = pharmacyPageDescriptors().find((row) => row.pharmacy?.id === pharmacy.id)!;
+    const page = buildPharmacyDirectoryPage(descriptor, locale, '');
+    const staticTitle = new DOMParser().parseFromString(page.html, 'text/html').title;
+    setLocale(locale);
+    window.history.replaceState({}, '', page.path);
+    await seo.updateMetaTags('pharmacy');
+
+    expect(staticTitle).toContain(suffix);
+    expect(document.title).toBe(staticTitle);
+    expect(document.querySelector('meta[name="description"]')?.getAttribute('content')).not.toContain(suffix);
   });
 
   it('keeps a stale weekly route noindex during the actual metadata update', async () => {

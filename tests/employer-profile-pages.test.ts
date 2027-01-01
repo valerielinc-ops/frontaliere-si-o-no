@@ -12,7 +12,7 @@ import { EMPLOYER_PROFILE_NOINDEX_MARKER } from '../build-plugins/shared/employe
 import { filterEmployerProfileJobLinks } from '../build-plugins/shared/employerProfileJobLinks';
 import { resolveSearchConsoleCompatTarget } from '../build-plugins/searchConsoleCompat';
 import { canonicalCompanyProfileSlug } from '../build-plugins/shared/companyProfileSlug.mjs';
-import { TITLE_MAX_CHARS } from '../build-plugins/shared/titleSuffix';
+import { normalizeShellTitle, TITLE_MAX_CHARS } from '../build-plugins/shared/titleSuffix';
 import { releaseJobsJson } from '../build-plugins/shared/loadJobsJson';
 import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
 import { employerProfilesFlushed, setJobSitemapAllowlist } from '../build-plugins/shared/buildSignals';
@@ -524,7 +524,8 @@ describe('employerProfilePagesPlugin', () => {
     const slug = 'eoc-ente-ospedaliero-cantonale';
     const locales = ['it', 'en', 'de', 'fr'] as const;
     const route = (locale: typeof locales[number]) => `${locale === 'it' ? '' : `/${locale}`}/aziende/${slug}/`;
-    const titles = ['rete e carriere', 'network and careers', 'Spitäler und Karriere', 'réseau et carrières'];
+    const titles = ["Lavorare all'EOC: offerte di lavoro e stipendi stimati", "Jobs at EOC: openings and estimated salaries", "EOC: offene Stellen und geschätzte Löhne", "EOC : offres d'emploi et salaires estimés"];
+    const salaries = ['stipendi stimati', 'estimated salaries', 'geschätzten Löhnen', 'salaires estimés'];
     const locationsLabels = ['Sedi con annunci', 'Sites with active listings', 'Standorte mit offenen Stellen', 'Sites avec des annonces actives'];
 
     for (const [index, locale] of locales.entries()) {
@@ -534,9 +535,12 @@ describe('employerProfilePagesPlugin', () => {
       const headline = html.match(/<h1[^>]*>(.*?)<\/h1>/)?.[1];
       const description = html.match(/<meta name=description content="([^"]*)">/)?.[1];
 
-      expect(title).toContain(titles[index]);
+      // The shell adds the brand only where the whole title still fits.
+      expect(title).toBe(normalizeShellTitle(titles[index]));
+      expect(title!.length).toBeLessThanOrEqual(TITLE_MAX_CHARS);
       expect(headline).toMatch(/^EOC – /);
       expect(description).toContain('Ente Ospedaliero Cantonale');
+      expect(description).toContain(salaries[index]);
       expect(description).not.toMatch(/\b6\b/);
       expect(html).toContain(locationsLabels[index]);
       expect(html).toContain('Locarno');
@@ -605,7 +609,7 @@ describe('employerProfilePagesPlugin', () => {
       await plugin.closeBundle();
       const html = fs.readFileSync(path.join(fixtureRoot, 'dist', urlPath, 'index.html'), 'utf8');
       const title = html.match(/<title>(.*?)<\/title>/)?.[1];
-      expect(title).toContain(row.attested ? 'rete e carriere' : 'offerte di lavoro');
+      expect(title).toContain(row.attested ? 'stipendi stimati' : 'offerte di lavoro');
       expect(html).toContain(latest.title);
       expect(html).toMatch(new RegExp(`rel=["']?canonical["']? href=["']?${BASE_URL}${urlPath}`));
 
@@ -649,7 +653,7 @@ describe('employerProfilePagesPlugin', () => {
       expect(html).toContain('Annuncio Job-Room 11');
       expect(html).not.toContain('Annuncio Job-Room 10');
       // The board key does not cost the page its EOC identity.
-      expect(html.match(/<title>(.*?)<\/title>/)?.[1]).toContain('rete e carriere');
+      expect(html.match(/<title>(.*?)<\/title>/)?.[1]).toContain('stipendi stimati');
       expect(fs.existsSync(path.join(fixtureRoot, 'dist/aziende/ente-ospedaliero-cantonale-eoc/index.html'))).toBe(false);
     } finally {
       fs.rmSync(fixtureRoot, { recursive: true, force: true });
@@ -1125,6 +1129,10 @@ describe('employerProfilePagesPlugin', () => {
         .find((script) => script['@type'] === 'ItemList');
       expect(filteredItemList.numberOfItems).toBe(3);
       expect(filteredItemList.itemListElement).toHaveLength(3);
+
+      const eocWithoutJobs = read('aziende/eoc-ente-ospedaliero-cantonale/index.html');
+      expect(eocWithoutJobs.match(/<title>(.*?)<\/title>/)?.[1]).toContain('rete e carriere');
+      expect(eocWithoutJobs).not.toContain('stipendi stimati');
 
       const italian = read('aziende/english-only-co/index.html');
       expect(italian).toContain('English Only Co ha attualmente 0 posizioni aperte');
