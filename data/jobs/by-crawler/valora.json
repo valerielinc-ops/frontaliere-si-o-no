@@ -17,7 +17,7 @@
       "companyDomain": "valora.com",
       "title": "Agenturpartnerin / Agenturpartner Kanton Graubünden",
       "titleByLocale": {
-        "it": "Partner di agenzia / Partner di agenzia Canton Grigioni",
+        "it": "Partner di agenzia Canton Grigioni",
         "en": "Agency Partner Canton of Graubünden",
         "de": "Agenturpartnerin / Agenturpartner Kanton Graubünden",
         "fr": "Agence Partenaire Canton des Grisons"
@@ -604,7 +604,7 @@
       "companyDomain": "valora.com",
       "title": "Agenturpartnerin / Agenturpartner Region Oberwallis",
       "titleByLocale": {
-        "it": "Partner d'agenzia / Partner d'agenzia regione dell'Alto Vallese",
+        "it": "Partner d'agenzia regione dell'Alto Vallese",
         "en": "Agency Partner Region Oberwallis",
         "de": "Agenturpartnerin / Agenturpartner Region Oberwallis",
         "fr": "Agence Partenaire Région Oberwallis"
@@ -856,7 +856,7 @@
       "companyDomain": "valora.com",
       "title": "Agenturpartnerin / Agenturpartner Imboden",
       "titleByLocale": {
-        "it": "Partner d'agenzia / Partner d'agenzia Imboden",
+        "it": "Partner d'agenzia Imboden",
         "en": "Agency Partner Imboden",
         "de": "Agenturpartnerin / Agenturpartner Imboden",
         "fr": "Partenaire de l'Agence Imboden"
@@ -1781,10 +1781,9 @@
           "compliance-officer-legal-counsel-w-m-d-valora-muttenz"
         ]
       },
-      "needsRetranslation": true,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 4160,
-      "retranslationAttempts": 28,
+      "retranslationAttempts": 29,
       "firstSeenAt": "2026-11-05T09:18:22.526Z",
       "salaryMin": 62500,
       "salaryMax": 93500,
@@ -1801,7 +1800,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-02T10:48:01.062Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "valora-fbd5c8e06a8f",
@@ -3255,9 +3255,9 @@
       "title": "Verkäuferin/Verkäuferin avec 20 Std.",
       "titleByLocale": {
         "de": "Verkäuferin/Verkäuferin avec 20 Std.",
-        "it": "Venditrice/Venditrice con 20 ore.",
-        "en": "Saleswoman/Saleswoman with 20 hrs.",
-        "fr": "Vendeuse/vendeuse avec 20 h."
+        "it": "Venditrice con 20 ore.",
+        "en": "Saleswoman with 20 hrs.",
+        "fr": "Vendeuse avec 20 h."
       },
       "description": "Ist verkaufen Deine Leidenschaft? Dann haben wir die perfekte Gelegenheit für Dich. Für unseren avec in Wangen an der Aare suchen wir ab sofort Verstärkung für 20 Stunden/Woche im Stundenlohn. Dafür bist Du verantwortlich\n• Freundliche und professionelle Beratung und Verkauf im Bereich Food und Non-Food\n• Warenbewirtschaftung und Umsetzung der Verkaufsförderungsmassnahmen\n• Kassiertätigkeit und Abwicklung von Bestellungen\n• Attraktive Warenpräsentation und Sicherstellung eines sauberen und ordentlichen Arbeitsplatzes\n• Einhaltung und Umsetzung der gesetzlichen Standards im Verkauf Das zeichnet Dich aus\n• Zuverlässig, flexibel, motiviert und belastbar\n• Berufserfahrung im Detailhandel oder ähnlichem Bereich (Hotellerie oder Gastronomie)\n• Begeisterungsfähig und serviceorientiert\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n• Teamplayer mit schneller Auffassungsgabe Das bieten wir Dir\n• Teil des führenden Foodvenience-Anbieters und Glücksbringer für unsere Kundschaft zu sein\n• Weiterentwicklungsmöglichkeiten und spannende Online-Trainings auf unserer Valora Academy\n• Ein dynamisches Umfeld\n• Flexible Schichtmodelle\n• Attraktiver Abendzuschlag (20:00–23:00 Uhr) ergänzend zu Nacht-, Sonn- und Feiertagszuschlägen\n• Einen Mitarbeiterrabatt mit dem Du in unseren Stores nach Herzenslust Shoppen kannst",
       "descriptionByLocale": {
@@ -3294,7 +3294,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 77500,
       "salaryMax": 121000,
       "salarySource": "estimated",

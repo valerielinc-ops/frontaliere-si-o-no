@@ -67953,7 +67953,6 @@
         ]
       },
       "firstSeenAt": "2026-11-14T10:02:09.110Z",
-      "needsRetranslation": true,
       "salaryMin": 80000,
       "salaryMax": 90000,
       "salarySource": "reported",
@@ -68356,7 +68355,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "techniker-gebaudeautomation-mit-perspektive-zum-projektleiter-m-w-80-100-luzern-lu"
@@ -68598,7 +68596,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "leiter-prozess-und-verfahrenstechnik-m-w-100-sissach-bl-yellowshark-ch"
@@ -68678,7 +68675,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-verkaufsinnendienst-m-w-menziken-ag-yellowshark-ch"
@@ -68835,7 +68831,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "konstrukteur-als-produkteentwicklung-m-w-100-baden-ag-yellowshark-ch"
@@ -69894,8 +69889,8 @@
       "slug": "m-f-yellowshark-ag-zurich-5d77a2a4be",
       "slugByLocale": {
         "it": "m-f-yellowshark-ag-zurich-5d77a2a4be",
-        "en": "plattenleger-m-w-zurich-zh-yellowshark-ch",
-        "de": "plattenleger-m-w-zurich-zh-yellowshark-ch",
+        "en": "plattenleger-m-w-zurich-zh-yellowshark-ch-bgtjxf",
+        "de": "plattenleger-m-w-zurich-zh-yellowshark-ch-bgtjxf",
         "fr": "h-f-yellowshark-ag-zurich"
       },
       "company": "yellowshark AG",
@@ -69949,9 +69944,13 @@
           "m-f-yellowshark-ag-zurich"
         ],
         "en": [
-          "m-f-yellowshark-ag-zurich"
+          "m-f-yellowshark-ag-zurich",
+          "plattenleger-m-w-zurich-zh-yellowshark-ch"
         ],
         "fr": [
+          "plattenleger-m-w-zurich-zh-yellowshark-ch"
+        ],
+        "de": [
           "plattenleger-m-w-zurich-zh-yellowshark-ch"
         ]
       },
@@ -70342,7 +70341,7 @@
       "slugByLocale": {
         "it": "installatore-sanitario-riscaldamento-m-f-yellowshark-ag-sarnen-ow",
         "en": "sanitary-heating-installer-m-f-yellowshark-ag-sarnen-ow",
-        "de": "sanitar-heizungsmonteur-m-w-sarnen-ow-yellowshark-ch",
+        "de": "sanitar-heizungsmonteur-m-w-sarnen-ow-yellowshark-ch-bgtmug",
         "fr": "installation-sanitaire-chauffage-h-f-yellowshark-ag-sarnen-ow"
       },
       "company": "yellowshark AG",
@@ -70397,8 +70396,7 @@
         "sanitary-heating-installer-m-f-yellowshark-ag-sarnen-ow-027408",
         "installation-sanitaire-chauffage-h-f-yellowshark-ag-sarnen-ow-f4fc9e",
         "installation-sanitaire-chauffage-h-f-yellowshark-ag-sarnen",
-        "installation-sanitaire-chauffage-h-f-yellowshark-ag-sarnen-ow-027408",
-        "sanitar-heizungsmonteur-m-w-sarnen-ow-yellowshark-ch-bgtmug"
+        "installation-sanitaire-chauffage-h-f-yellowshark-ag-sarnen-ow-027408"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -70415,7 +70413,7 @@
           "sanitary-heating-installer-m-f-yellowshark-ag-sarnen-ow-027408"
         ],
         "de": [
-          "sanitar-heizungsmonteur-m-w-sarnen-ow-yellowshark-ch-bgtmug"
+          "sanitar-heizungsmonteur-m-w-sarnen-ow-yellowshark-ch"
         ],
         "fr": [
           "sanitar-heizungsmonteur-m-w-sarnen-ow-yellowshark-ch",
@@ -71366,7 +71364,7 @@
       "slugByLocale": {
         "it": "gartner-neuanlagen-m-w-yellowshark-ag-zug-84de97136d",
         "en": "gardeners-new-m-f-yellowshark-ag-zug-zg",
-        "de": "gartner-neuanlagen-m-w-zug-zg-yellowshark-ch",
+        "de": "gartner-neuanlagen-m-w-zug-zg-yellowshark-ch-bhx8um",
         "fr": "jardiniers-nouveau-h-f-yellowshark-ag-zug-zg"
       },
       "company": "yellowshark AG",
@@ -71424,7 +71422,8 @@
           "gartner-neuanlagen-m-w-zug-zg-yellowshark-ch"
         ],
         "de": [
-          "giardini-nuovi-m-f-yellowshark-ag-zug-zg"
+          "giardini-nuovi-m-f-yellowshark-ag-zug-zg",
+          "gartner-neuanlagen-m-w-zug-zg-yellowshark-ch"
         ],
         "fr": [
           "giardini-nuovi-m-f-yellowshark-ag-zug-zg",
