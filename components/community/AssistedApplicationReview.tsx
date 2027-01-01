@@ -31,7 +31,14 @@ import type { DocumentCheck } from '@/services/assistedApplicationDocumentCheck'
 import { localizedQuestionWarning } from '@/services/assistedApplicationQuestionLocalization';
 import { useAssistedApplicationDocumentRechecks } from '@/services/useAssistedApplicationDocumentRechecks';
 import { REPLAY_PRIVATE_ATTRS, REPLAY_PRIVATE_CLASS } from '@/services/replayPrivacy';
-import { answerMessage, validateAnswer } from '@/functions/src/lib/answerRules.js';
+import { answerMaxLength, answerMessage, validateAnswer } from '@/functions/src/lib/answerRules.js';
+import TextLimitHint from '@/components/shared/TextLimitHint';
+import { UnsavedTexts } from '@/components/community/UnsavedTexts';
+import { useTextDraft } from '@/hooks/useTextDraft';
+import {
+  answersAfterLoad, editedKeys, editLeftovers, editValuesOf, keptAnswerFor, rebaseEdits, restoreReviewDraft, reviewDraftFields,
+  reviewDraftScope, splitCvLines, unsavedAnswerIds, writtenAnswer, type CvLineDraft, type LeftoverText, type ReviewEdits, type WrittenAnswers,
+} from '@/services/assistedApplicationReviewDrafts';
 import {
   fetchReview,
   downloadPostalPacket,
@@ -62,6 +69,8 @@ const CV_CHOICE_LABELS = {
 const WAITING_STATES = new Set(['drafting', 'regenerating', 'owner_review', 'submitting']);
 // Actions whose outcome is the page's new state, shown at the top.
 const STATE_ACTIONS = new Set<ReviewAction>(['approve', 'reject', 'withdraw', 'confirm_submitted', 'followup_send', 'followup_skip']);
+// As the server accepts it (functions/src/assistedApplicationWithdrawal.js, withdrawal_reason_too_long).
+const MAX_WITHDRAWAL_REASON = 1000;
 const INTL: Record<string, string> = { it: 'it-CH', de: 'de-CH', fr: 'fr-CH', en: 'en-GB' };
 
 function localeForAfterSend(value: string): Locale {
@@ -116,19 +125,30 @@ function CopyButton({ value, label }: { value: string; label: string }) {
   );
 }
 
+/** Why an earlier save refused this text, as long as the field still holds it. */
+function keptMessage(review: ReviewPayload, id: string, value: string | undefined): string {
+  const kept = keptAnswerFor(review, id);
+  return kept && kept.text.trim() === String(value || '').trim() ? kept.message : '';
+}
+
 /** The label of where a prefilled answer comes from: the CV, a rule of the platform, or the engine's principle. */
 function answerProvenanceKey(question: ReviewQuestion): string | null {
   if (question.answerProvenance === 'platform_decision') return question.answerDecisionPrinciple ? `decision.${question.answerDecisionPrinciple}` : 'platform_rule';
   return question.answerProvenance || null;
 }
 
-function QuestionField({ question, value, onChange, disabled, error, locale, savedAnswer }: {
+/** What the server counts: the answer with its spaces collapsed (answerRules.js), the other texts trimmed. */
+const answerLength = (value: string) => value.replace(/\s+/g, ' ').trim().length;
+
+function QuestionField({ question, value, onChange, disabled, error, locale, savedAnswer, savedElsewhere }: {
   question: ReviewQuestion;
   value: string;
   onChange: (value: string) => void;
   disabled: boolean;
   locale: string;
   savedAnswer?: boolean;
+  /** Saved meanwhile from another tab or device, with another text than the one being written here. */
+  savedElsewhere?: string;
   error?: string;
 }) {
   const { t } = useTranslation();
@@ -193,7 +213,6 @@ function QuestionField({ question, value, onChange, disabled, error, locale, sav
           value={value}
           onChange={(event) => onChange(event.target.value)}
           disabled={disabled}
-          maxLength={question.validation?.maxLength || 500}
           className={`${inputClass} resize-y`}
           aria-invalid={error ? true : undefined}
         />
@@ -207,11 +226,12 @@ function QuestionField({ question, value, onChange, disabled, error, locale, sav
           value={value}
           onChange={(event) => onChange(event.target.value)}
           disabled={disabled}
-          maxLength={question.validation?.maxLength || 500}
           className={question.type === 'date' ? dateClass : inputClass}
           aria-invalid={error ? true : undefined}
         />
       )}
+      {(question.type === 'text' || question.type === 'number') && <TextLimitHint length={answerLength(value)} max={answerMaxLength(question)} />}
+      {savedElsewhere && <span role="status" className="mt-1 block text-xs font-normal text-warning">{t('jobBoard.assisted.review.savedElsewhere', { answer: savedElsewhere })}</span>}
       {question.answerFromMemory && showingSuggestion && (
         <span role="note" className="mt-1 block text-xs font-normal text-subtle" data-answer-provenance="memory">
           {t('jobBoard.assisted.review.answerFromMemory', { date: formatSavedDate(question.answerFromMemory.savedAt, locale) })}
@@ -241,9 +261,12 @@ function QuestionField({ question, value, onChange, disabled, error, locale, sav
   );
 }
 
-type EditDraft = { coverLetterText: string; emailSubject: string; emailBody: string; fields: Record<string, string> };
-
 const TEXT_FIELDS = new Set(['motivationShort', 'whyCompany']);
+
+/** Fields shown to the candidate: an e-mail application uses the letter header and what the tailored CV prints. */
+const shownFieldsOf = (review: ReviewPayload): ReviewFormField[] => (
+  (review.formAnswers || []).filter((field) => (review.job.channel === 'email' ? field.inLetter || field.inCv : true))
+);
 
 function EditField({ field, value, onChange, disabled, error }: {
   field: ReviewFormField;
@@ -273,7 +296,6 @@ function EditField({ field, value, onChange, disabled, error }: {
     value,
     onChange: (event: { target: { value: string } }) => onChange(event.target.value),
     disabled,
-    maxLength: field.validation?.maxLength || 200,
     placeholder: field.validation?.example || undefined,
     className: inputClass,
     'aria-invalid': error ? true : undefined,
@@ -288,13 +310,19 @@ function EditField({ field, value, onChange, disabled, error }: {
           {field.options.map((option) => <option key={option} value={option}>{option}</option>)}
         </select>
       ) : TEXT_FIELDS.has(field.key) ? <textarea rows={3} {...common} /> : <input type={field.key === 'phone' ? 'tel' : 'text'} {...common} />}
+      {!field.options?.length && <TextLimitHint length={value.trim().length} max={field.validation?.maxLength || 200} />}
       {field.key === 'workPermit' && <span className="mt-1 block text-xs font-normal text-subtle">{t('jobBoard.assisted.review.permitRule')}</span>}
       {error && <span className="mt-1 block text-xs font-normal text-danger" role="alert">{error}</span>}
     </label>
   );
 }
 
+/** Another link is another application: nothing of what was written for the first one is carried over. */
 export default function AssistedApplicationReview({ token }: { token: string }) {
+  return <ReviewPage key={token} token={token} />;
+}
+
+function ReviewPage({ token }: { token: string }) {
   const { t, locale, revision: translationRevision } = useTranslation();
   const [data, setData] = useState<ReviewPayload | null>(null);
   const [afterSendEnabled, setAfterSendEnabled] = useState(false);
@@ -303,6 +331,7 @@ export default function AssistedApplicationReview({ token }: { token: string }) 
   const [error, setError] = useState<string | null>(null);
   // What the server refused on save, per question id.
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
+  const [cvLineErrors, setCvLineErrors] = useState<Record<string, string>>({});
   // Fields the candidate touched: their rule is checked as they type.
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const [busy, setBusy] = useState<string | null>(null);
@@ -310,6 +339,11 @@ export default function AssistedApplicationReview({ token }: { token: string }) 
   // Sensitive scans for a paper application remain File objects in this page's memory.
   const [postalLocalFiles, setPostalLocalFiles] = useState<Record<string, File[]>>({});
   const [answers, setAnswers] = useState<Record<string, string>>({});
+  // The answers the candidate typed in and has not saved: a new payload never replaces them.
+  const [written, setWritten] = useState<WrittenAnswers>({});
+  const [cvLines, setCvLines] = useState<Record<string, CvLineDraft>>({});
+  // Texts whose field is gone or holds a newer saved version: listed to copy, never dropped.
+  const [leftovers, setLeftovers] = useState<LeftoverText[]>([]);
   const [feedback, setFeedback] = useState('');
   const [showFeedback, setShowFeedback] = useState(false);
   const [confirmWithdrawal, setConfirmWithdrawal] = useState(false);
@@ -318,13 +352,22 @@ export default function AssistedApplicationReview({ token }: { token: string }) 
   const [followup, setFollowup] = useState<FollowupPayload | null>(null);
   // The candidate's own changes to the letter, the e-mail and the fields.
   const [editing, setEditing] = useState(false);
-  const [edits, setEdits] = useState<EditDraft>({ coverLetterText: '', emailSubject: '', emailBody: '', fields: {} });
+  // Kept when the form is closed with unsaved changes: «Modifica» opens it where they were.
+  const [edits, setEdits] = useState<ReviewEdits | null>(null);
   const [editTouched, setEditTouched] = useState<Record<string, boolean>>({});
   const [editServerErrors, setEditServerErrors] = useState<Record<string, string>>({});
 
   const currentToken = useRef(token);
   currentToken.current = token;
   const loadedToken = useRef<string | null>(null);
+  // The first answer of the server, whatever it is: only then is it known where an interrupted visit's texts go.
+  const [firstReading, setFirstReading] = useState(false);
+  // What is being written, for a reading that ends after the last key.
+  const writing = useRef({ answers, written, edits });
+  writing.current = { answers, written, edits };
+  const addLeftovers = useCallback((items: LeftoverText[]) => {
+    if (items.length) setLeftovers((current) => [...current.filter((item) => !items.some((added) => added.key === item.key)), ...items]);
+  }, []);
   const load = useCallback(async (): Promise<ReviewPayload | null> => {
     try {
       const payload = await fetchReview(token);
@@ -338,20 +381,24 @@ export default function AssistedApplicationReview({ token }: { token: string }) 
       loadedToken.current = token;
       setData(review);
       // Drafted values stay local to the form; only an explicit save writes them as answers.
-      const dismissedAnswerSuggestions = new Set(review.dismissedAnswerSuggestionIds || []);
-      const proposed = Object.fromEntries((review.questions || [])
-        .filter((question) => (question.suggestedAnswer || question.suggested)
-          && !dismissedAnswerSuggestions.has(question.id)
-          && !String(review.answers?.[question.id] || '').trim())
-        .map((question) => [question.id, String(question.suggestedAnswer || question.suggested || '')]));
-      setAnswers({ ...(review.answers || {}), ...proposed });
+      const next = answersAfterLoad({ review, answers: writing.current.answers, written: writing.current.written });
+      setAnswers(next.answers);
+      setWritten(next.written);
+      addLeftovers(next.leftovers);
+      if (writing.current.edits) {
+        const rebased = rebaseEdits(writing.current.edits, review, shownFieldsOf(review));
+        setEdits(rebased.edits);
+        addLeftovers(rebased.leftovers);
+      }
       setError(null);
       return review;
     } catch (reason) {
       if (currentToken.current === token) setError(reason instanceof ReviewRequestError ? reason.code : 'network');
       return null;
+    } finally {
+      if (currentToken.current === token) setFirstReading(true);
     }
-  }, [token]);
+  }, [token, addLeftovers]);
 
   useEffect(() => { void load(); }, [load]);
 
@@ -425,8 +472,8 @@ export default function AssistedApplicationReview({ token }: { token: string }) 
     if (!confirmWithdrawal) return undefined;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape' && !busy) {
+        // The reason stays as written: Escape closes the question, it does not answer it.
         setConfirmWithdrawal(false);
-        setWithdrawalReason('');
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -439,10 +486,16 @@ export default function AssistedApplicationReview({ token }: { token: string }) 
     setBusy(action);
     setError(null);
     setFieldErrors({});
+    setCvLineErrors({});
     setEditServerErrors({});
     try {
       await sendReviewAction(token, action, extra);
       setDone(action);
+      // Saved: what this action carried is no longer a draft. The reading below shows it as the server holds it.
+      if (action === 'answers') { writing.current.written = {}; setWritten({}); }
+      if (action === 'edit') { writing.current.edits = null; setEdits(null); setEditing(false); }
+      if (action === 'cv_lines') setCvLines({});
+      if (action === 'reject') { setFeedback(''); setShowFeedback(false); }
       if (action === 'withdraw') {
         setConfirmWithdrawal(false);
         setWithdrawalReason('');
@@ -455,31 +508,15 @@ export default function AssistedApplicationReview({ token }: { token: string }) 
       return true;
     } catch (reason) {
       const code = reason instanceof ReviewRequestError ? reason.code : 'network';
-      // Saved from another tab meanwhile and nothing of this action was kept: show
-      // what is there now, then say why (load clears the error it finds). An open
-      // edit form still holds the values it was opened with: close it, so that a
-      // second save cannot send them back over the other tab's change.
-      if (code === 'changed_meanwhile' || code === 'withdrawal_unavailable') {
-        const draftAnswers = action === 'answers'
-          ? Object.fromEntries(Object.entries(answers).filter(([id, value]) => String(value ?? '') !== String(data?.answers?.[id] ?? '')))
-          : {};
-        const oldSnapshots = data?.answerQuestionSnapshots || {};
-        const latest = await load();
-        if (action === 'answers' && latest && Object.keys(draftAnswers).length) {
-          // Keep only unsaved answers whose exact question contract is still shown.
-          // A changed question stays at the server's current value for the candidate to review.
-          const currentQuestionIds = new Set(latest.questions.map((question) => question.id));
-          const retainedDraft = Object.fromEntries(Object.entries(draftAnswers).filter(([id]) =>
-            currentQuestionIds.has(id) && oldSnapshots[id] && oldSnapshots[id] === latest.answerQuestionSnapshots?.[id]
-          ));
-          if (Object.keys(retainedDraft).length) setAnswers((current) => ({ ...current, ...retainedDraft }));
-        }
-        if (action === 'edit') setEditing(false);
-      }
+      // Saved from another tab meanwhile and nothing of this action was kept: show what is there now, then say
+      // why (load clears the error it finds). What the candidate was writing stays: answers and edits are put
+      // back on top of the new payload, and a text both sides changed is listed apart (UnsavedTexts).
+      if (code === 'changed_meanwhile' || code === 'withdrawal_unavailable' || code === 'no_valid_answers') await load();
       setError(code);
       if (reason instanceof ReviewRequestError) {
-        // An edit's field keys may share a name with a question id (availability).
+        // An edit's field keys or a CV line may share a name with a question id (availability).
         if (action === 'edit') setEditServerErrors(reason.fields || {});
+        else if (action === 'cv_lines') setCvLineErrors(reason.fields || {});
         else setFieldErrors(reason.fields || {});
       }
       return false;
@@ -517,14 +554,14 @@ export default function AssistedApplicationReview({ token }: { token: string }) 
   }, [data, answers, locale]);
 
   const saveAnswers = () => {
-    if (Object.keys(clientErrors).length) {
-      setTouched(Object.fromEntries(Object.keys(clientErrors).map((id) => [id, true])));
-      return;
-    }
+    if (Object.keys(clientErrors).length) setTouched(Object.fromEntries(Object.keys(clientErrors).map((id) => [id, true])));
+    // Sent even with an answer this page already sees as wrong: the server refuses the save with the same words
+    // and keeps what was written, so it is there on another device and for whoever helps the candidate.
     // The stored answers this page loaded: an answer saved meanwhile from another tab that this page
     // did not touch stays as it is, one both changed is the conflict the page reloads for.
     void run('answers', { answers, answerQuestionSnapshots: data?.answerQuestionSnapshots || {},
-      answerRevisions: data?.answerRevisions || {} });
+      answerRevisions: data?.answerRevisions || {}, answersWritten: Object.keys(written),
+      keptAnswersShown: (data?.keptAnswers || []).filter((kept) => kept.matched).map((kept) => kept.id) });
   };
 
   // The documents the posting requires besides the CV and the letter: the file
@@ -558,30 +595,27 @@ export default function AssistedApplicationReview({ token }: { token: string }) 
     setPacketDownloadError(null);
   };
 
-  // Fields shown to the candidate: an e-mail application uses the letter header and what the tailored CV prints.
-  const shownFields = useMemo(
-    () => (data?.formAnswers || []).filter((field) => (data?.job.channel === 'email' ? field.inLetter || field.inCv : true)),
-    [data],
-  );
+  const shownFields = useMemo(() => (data ? shownFieldsOf(data) : []), [data]);
 
   const startEditing = () => {
     if (!data) return;
-    setEdits({
-      coverLetterText: data.coverLetter?.text || '',
-      emailSubject: data.applicationEmail?.subject || '',
-      emailBody: data.applicationEmail?.body || '',
-      fields: Object.fromEntries(shownFields.filter((field) => field.editable).map((field) => [field.key, field.value])),
-    });
+    const values = editValuesOf(data, shownFields);
+    setEdits((current) => current || { values, base: values, snapshot: data.editSnapshot || '' });
     setEditTouched({});
     setEditServerErrors({});
     setDone(null);
     setEditing(true);
   };
+  const discardEdits = () => {
+    setEdits(null);
+    setEditing(false);
+    setEditServerErrors({});
+  };
 
   // The same checks the server runs (assistedApplicationCandidateEdits.js).
   const editErrors = useMemo(() => {
     const errors: Record<string, string> = {};
-    if (!editing || !data) return errors;
+    if (!editing || !data || !edits) return errors;
     const limits = data.editLimits;
     const checkText = (key: 'coverLetterText' | 'emailSubject' | 'emailBody', value: string) => {
       const limit = limits?.[key];
@@ -589,14 +623,14 @@ export default function AssistedApplicationReview({ token }: { token: string }) 
       if (limit && length < limit.min) errors[key] = t('jobBoard.assisted.review.textTooShort');
       else if (limit && length > limit.max) errors[key] = t('jobBoard.assisted.review.textTooLong');
     };
-    checkText('coverLetterText', edits.coverLetterText);
+    checkText('coverLetterText', edits.values.coverLetterText || '');
     if (data.applicationEmail) {
-      checkText('emailSubject', edits.emailSubject);
-      checkText('emailBody', edits.emailBody);
+      checkText('emailSubject', edits.values.emailSubject || '');
+      checkText('emailBody', edits.values.emailBody || '');
     }
     for (const field of shownFields) {
-      if (!field.editable || !(field.key in edits.fields)) continue;
-      const value = edits.fields[field.key].trim();
+      if (!field.editable || !(field.key in edits.values)) continue;
+      const value = edits.values[field.key].trim();
       if (!value) {
         if (field.required) errors[field.key] = t('jobBoard.assisted.review.fieldRequired');
         continue;
@@ -621,20 +655,71 @@ export default function AssistedApplicationReview({ token }: { token: string }) 
       setEditTouched(Object.fromEntries(Object.keys(editErrors).map((key) => [key, true])));
       return;
     }
-    const saved = await run('edit', {
-      coverLetterText: edits.coverLetterText,
-      ...(data?.applicationEmail ? { emailSubject: edits.emailSubject, emailBody: edits.emailBody } : {}),
-      fields: edits.fields,
-      editSnapshot: data?.editSnapshot || '',
+    if (!edits) return;
+    const { coverLetterText, emailSubject, emailBody, ...fields } = edits.values;
+    await run('edit', {
+      coverLetterText,
+      ...(data?.applicationEmail ? { emailSubject, emailBody } : {}),
+      fields,
+      // The version these edits were made on, not the one read since: a change saved elsewhere is never undone.
+      editSnapshot: edits.snapshot,
     });
-    if (saved) setEditing(false);
   };
 
-  const changeEdit = (key: string, value: string, field = false) => {
-    setEdits((current) => (field ? { ...current, fields: { ...current.fields, [key]: value } } : { ...current, [key]: value }));
+  const changeEdit = (key: string, value: string) => {
+    setEdits((current) => (current ? { ...current, values: { ...current.values, [key]: value } } : current));
     setEditTouched((current) => ({ ...current, [key]: true }));
     setEditServerErrors((current) => ({ ...current, [key]: '' }));
   };
+
+  // What an interrupted visit left in this browser (services/textDrafts.ts), put back where it belongs.
+  const draftScope = useMemo(() => reviewDraftScope(token), [token]);
+  useTextDraft(firstReading && !followup ? draftScope : null,
+    reviewDraftFields({ answers, written, edits, cvLines, feedback, withdrawalReason, leftovers }),
+    (stored) => {
+      const restored = restoreReviewDraft(stored, data, shownFields, { answers, written });
+      setAnswers(restored.answers);
+      setWritten(restored.written);
+      setEdits(restored.edits);
+      setCvLines(restored.cvLines);
+      addLeftovers(restored.leftovers);
+      setWithdrawalReason(restored.withdrawalReason);
+      setFeedback(restored.feedback);
+      if (restored.feedback) setShowFeedback(true);
+    });
+
+  const answering = Boolean(data && data.can.answer && data.questions.length);
+  const reviewing = Boolean(data && data.state === 'candidate_review' && !data.stale);
+  const editable = Boolean(data?.can.edit && data.ready && data.coverLetter);
+  const unsavedAnswers = unsavedAnswerIds(data, answers, written);
+  const unsavedEdits = editedKeys(edits);
+  const { current: cvLineDrafts, leftovers: cvLineLeftovers } = useMemo(() => splitCvLines(data, cvLines), [data, cvLines]);
+  // Everything written here that no form on the page shows now.
+  const unsavedTexts: LeftoverText[] = [
+    ...(answering ? [] : unsavedAnswers.filter((id) => (answers[id] || '').trim())
+      .map((id) => ({ key: `answer:${id}`, label: written[id].question, text: answers[id] }))),
+    ...(editable ? [] : editLeftovers(edits)),
+    ...cvLineLeftovers,
+    ...(feedback.trim() && !(reviewing && data?.can.reject) ? [{ key: 'feedback', labelKey: 'jobBoard.assisted.review.feedbackLabel', text: feedback }] : []),
+    ...(withdrawalReason.trim() && !(data?.can.withdraw && !data.stale) ? [{ key: 'withdrawalReason', labelKey: 'jobBoard.assisted.review.withdrawReasonLabel', text: withdrawalReason }] : []),
+    ...leftovers,
+    // Held by the server: refused or left behind by an earlier save, for a question no longer asked.
+    ...(data?.keptAnswers || []).filter((kept) => !kept.matched).map((kept) => ({ key: `kept:${kept.id}`, label: kept.question, text: kept.text, fixed: true })),
+  ];
+  const dismissUnsaved = (key: string) => {
+    if (key === 'feedback') setFeedback('');
+    else if (key === 'withdrawalReason') setWithdrawalReason('');
+    else if (key.startsWith('answer:')) setWritten(({ [key.slice('answer:'.length)]: _gone, ...rest }) => rest);
+    else if (key.startsWith('cv:')) setCvLines(({ [key.slice('cv:'.length)]: _gone, ...rest }) => rest);
+    else {
+      setLeftovers((current) => current.filter((item) => item.key !== key));
+      if (editLeftovers(edits).some((item) => item.key === key)) setEdits(null);
+    }
+  };
+  // An approval sends what is saved: with a text still to save it waits for the candidate to decide.
+  const unsavedForApproval = reviewing && !editing
+    && Boolean((answering && unsavedAnswers.length) || (editable && unsavedEdits.length) || Object.keys(cvLineDrafts).length);
+  const feedbackMax = data?.feedbackMaxChars || 2000;
 
   const openRequired = useMemo(
     () => (data?.questions || []).filter((question) => question.required && !String(answers[question.id] || '').trim()),
@@ -728,6 +813,8 @@ export default function AssistedApplicationReview({ token }: { token: string }) 
             {t('jobBoard.assisted.review.stale')}
           </div>
         )}
+
+        {firstReading && <UnsavedTexts items={unsavedTexts} onDismiss={dismissUnsaved} />}
 
         {data && (!data.stale || data.preparingNext) && WAITING_STATES.has(data.state) && (
           // A waiting state is saved work in a queue, not a request in flight:
@@ -874,13 +961,15 @@ export default function AssistedApplicationReview({ token }: { token: string }) 
                   locale={pageLocale}
                   value={answers[question.id] || ''}
                   savedAnswer={Boolean(String(data.answers?.[question.id] || '').trim())}
+                  savedElsewhere={written[question.id]?.savedElsewhere}
                   onChange={(value) => {
+                    setWritten((current) => (current[question.id] ? current : { ...current, [question.id]: writtenAnswer(question, data) }));
                     setAnswers((current) => ({ ...current, [question.id]: value }));
                     setTouched((current) => ({ ...current, [question.id]: true }));
                     setFieldErrors((current) => ({ ...current, [question.id]: '' }));
                   }}
                   disabled={Boolean(busy)}
-                  error={fieldErrors[question.id] || (touched[question.id] ? clientErrors[question.id] : '')}
+                  error={fieldErrors[question.id] || (touched[question.id] ? clientErrors[question.id] : '') || keptMessage(data, question.id, answers[question.id])}
                 />
               )}
             />
@@ -888,7 +977,8 @@ export default function AssistedApplicationReview({ token }: { token: string }) 
               {busy === 'answers' && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
               {busy === 'answers' ? t('jobBoard.assisted.review.checkingAnswers') : t('jobBoard.assisted.review.saveAnswers')}
             </button>
-            {done === 'answers' && (openRequired.length
+            {unsavedAnswers.length > 0 && !busy && <p className="text-xs text-warning" role="status">{t('jobBoard.assisted.review.answersUnsaved')}</p>}
+            {done === 'answers' && !unsavedAnswers.length && (openRequired.length
               ? <p className="text-xs text-warning" role="status">{t('jobBoard.assisted.review.answersStillOpen')}</p>
               : <p className="text-xs text-success" role="status">{t('jobBoard.assisted.review.answersSaved')}</p>)}
           </form>
@@ -948,21 +1038,34 @@ export default function AssistedApplicationReview({ token }: { token: string }) 
               </div>
             </div>
             {(data.word?.letter || data.word?.cv) && !editing && <p className="text-xs text-subtle">{t('jobBoard.assisted.review.wordCopyNote')}</p>}
-            {done === 'edit' && !editing && <p className="text-xs text-success" role="status">{t('jobBoard.assisted.review.editsSaved')}</p>}
-            {editing ? (
+            {done === 'edit' && !editing && !unsavedEdits.length && <p className="text-xs text-success" role="status">{t('jobBoard.assisted.review.editsSaved')}</p>}
+            {!editing && editable && unsavedEdits.length > 0 && (
+              <div className="space-y-2 rounded-xl border border-warning-border bg-warning-subtle/60 p-4 text-sm text-body" role="status">
+                <p>{t('jobBoard.assisted.review.editsParked')}</p>
+                <div className="flex flex-wrap gap-2">
+                  <button type="button" onClick={startEditing} disabled={Boolean(busy)} className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-accent px-4 text-sm font-semibold text-accent hover:bg-accent-subtle disabled:opacity-60">
+                    {t('jobBoard.assisted.review.editsResume')}
+                  </button>
+                  <button type="button" onClick={discardEdits} disabled={Boolean(busy)} className="inline-flex min-h-[44px] items-center rounded-lg px-4 text-sm font-semibold text-subtle hover:text-link disabled:opacity-60">
+                    {t('jobBoard.assisted.review.editsDiscard')}
+                  </button>
+                </div>
+              </div>
+            )}
+            {editing && edits ? (
               <form className="space-y-4 rounded-xl border border-accent-border bg-accent-subtle/30 p-4" onSubmit={(event) => { event.preventDefault(); void saveEdits(); }}>
                 <p className="text-sm text-body">{t(data.applicationEmail ? 'jobBoard.assisted.review.editIntroEmail' : 'jobBoard.assisted.review.editIntro')}</p>
                 <label className="block text-sm font-medium text-body">
                   {t('jobBoard.assisted.review.letterLabel')}
                   <textarea
-                    value={edits.coverLetterText}
+                    value={edits.values.coverLetterText || ''}
                     onChange={(event) => changeEdit('coverLetterText', event.target.value)}
                     rows={14}
-                    maxLength={data.editLimits?.coverLetterText.max || 8000}
                     disabled={Boolean(busy)}
                     className="mt-1 block w-full min-w-0 max-w-full rounded-lg border border-edge bg-surface px-3 py-2 text-sm leading-relaxed text-heading"
                     aria-invalid={editError('coverLetterText') ? true : undefined}
                   />
+                  <TextLimitHint length={(edits.values.coverLetterText || '').trim().length} max={data.editLimits?.coverLetterText.max || 8000} />
                   {editError('coverLetterText') && <span className="mt-1 block text-xs font-normal text-danger" role="alert">{editError('coverLetterText')}</span>}
                 </label>
                 {data.applicationEmail && (
@@ -971,26 +1074,26 @@ export default function AssistedApplicationReview({ token }: { token: string }) 
                       {t('jobBoard.assisted.review.emailSubjectLabel')}
                       <input
                         type="text"
-                        value={edits.emailSubject}
+                        value={edits.values.emailSubject || ''}
                         onChange={(event) => changeEdit('emailSubject', event.target.value)}
-                        maxLength={data.editLimits?.emailSubject.max || 250}
                         disabled={Boolean(busy)}
                         className="mt-1 block w-full min-w-0 max-w-full rounded-lg border border-edge bg-surface px-3 py-2 text-sm text-heading"
                         aria-invalid={editError('emailSubject') ? true : undefined}
                       />
+                      <TextLimitHint length={(edits.values.emailSubject || '').trim().length} max={data.editLimits?.emailSubject.max || 250} />
                       {editError('emailSubject') && <span className="mt-1 block text-xs font-normal text-danger" role="alert">{editError('emailSubject')}</span>}
                     </label>
                     <label className="block text-sm font-medium text-body">
                       {t('jobBoard.assisted.review.emailBodyLabel')}
                       <textarea
-                        value={edits.emailBody}
+                        value={edits.values.emailBody || ''}
                         onChange={(event) => changeEdit('emailBody', event.target.value)}
                         rows={10}
-                        maxLength={data.editLimits?.emailBody.max || 4000}
                         disabled={Boolean(busy)}
                         className="mt-1 block w-full min-w-0 max-w-full rounded-lg border border-edge bg-surface px-3 py-2 text-sm leading-relaxed text-heading"
                         aria-invalid={editError('emailBody') ? true : undefined}
                       />
+                      <TextLimitHint length={(edits.values.emailBody || '').trim().length} max={data.editLimits?.emailBody.max || 4000} />
                       {editError('emailBody') && <span className="mt-1 block text-xs font-normal text-danger" role="alert">{editError('emailBody')}</span>}
                     </label>
                   </div>
@@ -1002,8 +1105,8 @@ export default function AssistedApplicationReview({ token }: { token: string }) 
                       <EditField
                         key={field.key}
                         field={field}
-                        value={edits.fields[field.key] ?? field.value}
-                        onChange={(value) => changeEdit(field.key, value, true)}
+                        value={edits.values[field.key] ?? field.value}
+                        onChange={(value) => changeEdit(field.key, value)}
                         disabled={Boolean(busy)}
                         error={editError(field.key)}
                       />
@@ -1015,7 +1118,7 @@ export default function AssistedApplicationReview({ token }: { token: string }) 
                     {busy === 'edit' && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
                     {t('jobBoard.assisted.review.saveEdits')}
                   </button>
-                  <button type="button" onClick={() => { setEditing(false); setEditServerErrors({}); }} disabled={Boolean(busy)} className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-edge px-4 text-sm font-semibold text-subtle hover:border-accent hover:text-link disabled:opacity-60">
+                  <button type="button" onClick={() => { if (unsavedEdits.length) { setEditing(false); setEditServerErrors({}); } else discardEdits(); }} disabled={Boolean(busy)} className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-edge px-4 text-sm font-semibold text-subtle hover:border-accent hover:text-link disabled:opacity-60">
                     {t('jobBoard.assisted.review.cancelEdits')}
                   </button>
                 </div>
@@ -1099,7 +1202,13 @@ export default function AssistedApplicationReview({ token }: { token: string }) 
                 {data.can.reviewCvLines && data.tailoredCv.changes && (
                   <AssistedApplicationCvChanges
                     changes={data.tailoredCv.changes}
+                    drafts={cvLineDrafts}
+                    errors={cvLineErrors}
                     disabled={Boolean(busy) || data.tailoredCv.choice === 'original'}
+                    onDraft={(id, draft) => {
+                      setCvLines((current) => ({ ...current, [id]: draft }));
+                      setCvLineErrors((current) => ({ ...current, [id]: '' }));
+                    }}
                     onSave={(choices) => run('cv_lines', { choices })}
                   />
                 )}
@@ -1262,13 +1371,14 @@ export default function AssistedApplicationReview({ token }: { token: string }) 
             <button
               type="button"
               onClick={() => { void run('approve'); }}
-              disabled={Boolean(busy) || !data.can.approve || (Boolean(data.postalSubmission) && !postalPacketReady) || editing}
+              disabled={Boolean(busy) || !data.can.approve || (Boolean(data.postalSubmission) && !postalPacketReady) || editing || unsavedForApproval}
               className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 text-sm font-semibold text-on-accent hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-50"
             >
               {busy === 'approve' ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Send className="h-4 w-4" aria-hidden="true" />}
               {t(data.postalSubmission ? 'jobBoard.assisted.review.approvePostal' : 'jobBoard.assisted.review.approve')}
             </button>
             {editing && <p className="text-xs text-subtle">{t('jobBoard.assisted.review.finishEditing')}</p>}
+            {unsavedForApproval && <p className="text-xs text-warning" role="status">{t('jobBoard.assisted.review.unsavedBeforeApproval')}</p>}
             {!showFeedback ? (
               <button type="button" onClick={() => setShowFeedback(true)} disabled={!data.can.reject} className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg border border-edge px-4 text-sm font-semibold text-subtle hover:border-accent hover:text-link">
                 <MessageSquare className="h-4 w-4" aria-hidden="true" /> {t('jobBoard.assisted.review.requestChanges')}
@@ -1277,10 +1387,12 @@ export default function AssistedApplicationReview({ token }: { token: string }) 
               <form className="space-y-2" onSubmit={(event) => { event.preventDefault(); void run('reject', { feedback }); }}>
                 <label className="block text-sm font-medium text-body">
                   {t('jobBoard.assisted.review.feedbackLabel')}
-                  <textarea value={feedback} onChange={(event) => setFeedback(event.target.value)} rows={4} maxLength={2000} className="mt-1 block w-full min-w-0 max-w-full rounded-lg border border-edge bg-surface px-3 py-2 text-sm text-heading" />
+                  <textarea value={feedback} onChange={(event) => setFeedback(event.target.value)} rows={4} className="mt-1 block w-full min-w-0 max-w-full rounded-lg border border-edge bg-surface px-3 py-2 text-sm text-heading" />
                 </label>
+                <TextLimitHint length={feedback.trim().length} max={feedbackMax} />
+                <p className="text-xs text-subtle">{t('jobBoard.assisted.review.feedbackHelp')}</p>
                 <p className="text-xs text-subtle">{t('jobBoard.assisted.review.roundsLeft', { count: String(data.roundsLeft) })}</p>
-                <button type="submit" disabled={Boolean(busy) || feedback.trim().length < 5} className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-accent px-4 text-sm font-semibold text-accent disabled:opacity-60">
+                <button type="submit" disabled={Boolean(busy) || feedback.trim().length < 5 || feedback.trim().length > feedbackMax} className="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-accent px-4 text-sm font-semibold text-accent disabled:opacity-60">
                   {busy === 'reject' && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
                   {t('jobBoard.assisted.review.sendFeedback')}
                 </button>
@@ -1295,7 +1407,6 @@ export default function AssistedApplicationReview({ token }: { token: string }) 
             disabled={Boolean(busy)}
             onClick={() => {
               setError(null);
-              setWithdrawalReason('');
               setConfirmWithdrawal(true);
             }}
             className="inline-flex min-h-[44px] items-center rounded-lg px-2 text-sm font-semibold text-danger hover:bg-danger-subtle disabled:opacity-60"
@@ -1326,10 +1437,7 @@ export default function AssistedApplicationReview({ token }: { token: string }) 
                   <button
                     type="button"
                     disabled={Boolean(busy)}
-                    onClick={() => {
-                      setConfirmWithdrawal(false);
-                      setWithdrawalReason('');
-                    }}
+                    onClick={() => setConfirmWithdrawal(false)}
                     className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-muted hover:bg-surface-alt hover:text-heading disabled:opacity-60"
                     aria-label={t('jobBoard.assisted.review.withdrawCancel')}
                   >
@@ -1341,7 +1449,7 @@ export default function AssistedApplicationReview({ token }: { token: string }) 
                   onSubmit={(event) => {
                     event.preventDefault();
                     const reason = withdrawalReason.trim();
-                    if (reason.length < 3) return;
+                    if (reason.length < 3 || reason.length > MAX_WITHDRAWAL_REASON) return;
                     void run('withdraw', { withdrawalReason: reason });
                   }}
                 >
@@ -1354,18 +1462,18 @@ export default function AssistedApplicationReview({ token }: { token: string }) 
                       placeholder={t('jobBoard.assisted.review.withdrawReasonPlaceholder')}
                       rows={4}
                       minLength={3}
-                      maxLength={1000}
                       required
                       autoFocus
                       className="mt-2 block w-full min-w-0 rounded-lg border border-edge bg-surface px-3 py-2.5 text-sm font-normal text-heading outline-none focus:border-accent focus:ring-2 focus:ring-accent/30"
                     />
                   </label>
+                  <TextLimitHint length={withdrawalReason.trim().length} max={MAX_WITHDRAWAL_REASON} />
                   <p className="text-xs leading-relaxed text-subtle">{t('jobBoard.assisted.review.withdrawReasonHelp')}</p>
                   {errorText && <p className="text-sm text-danger" role="alert">{errorText}</p>}
                   <div className="flex flex-wrap gap-2">
                     <button
                       type="submit"
-                      disabled={Boolean(busy) || withdrawalReason.trim().length < 3}
+                      disabled={Boolean(busy) || withdrawalReason.trim().length < 3 || withdrawalReason.trim().length > MAX_WITHDRAWAL_REASON}
                       className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg border border-danger-border bg-danger-subtle px-4 text-sm font-semibold text-danger disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       {busy === 'withdraw' && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />}
@@ -1374,10 +1482,7 @@ export default function AssistedApplicationReview({ token }: { token: string }) 
                     <button
                       type="button"
                       disabled={Boolean(busy)}
-                      onClick={() => {
-                        setConfirmWithdrawal(false);
-                        setWithdrawalReason('');
-                      }}
+                      onClick={() => setConfirmWithdrawal(false)}
                       className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-edge px-4 text-sm font-semibold text-body disabled:opacity-60"
                     >
                       {t('jobBoard.assisted.review.withdrawCancel')}

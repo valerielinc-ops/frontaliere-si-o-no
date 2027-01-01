@@ -59,7 +59,8 @@ describe('the candidate\'s three rounds are the drafts they were shown', () => {
     // Their first rejection asks for a new version: before, the round number sent it to the owner as the third.
     let rejected = transition(flow, { type: 'candidate_reject', feedback: 'più breve' }, { draft: { ...clean, round: 3 }, nowMs: T0 + 6 });
     expect(rejected.flow).toMatchObject({ state: 'regenerating', round: 4 });
-    expect(rejected.effects).toEqual([{ type: 'dispatch', mode: 'draft', reason: 'candidate_feedback' }]);
+    expect(rejected.effects).toEqual([{ type: 'dispatch', mode: 'draft', reason: 'candidate_feedback' },
+      { type: 'email', kind: 'owner_candidate_feedback', feedbackRound: 3 }]);
     flow = rejected.flow;
     for (const round of [4, 5]) {
       step({ type: 'draft_ready' }, { ...clean, round }, T0 + 10 * round);
@@ -70,7 +71,8 @@ describe('the candidate\'s three rounds are the drafts they were shown', () => {
     expect(flow.shownRounds).toEqual([3, 4, 5]);
     expect(flow.shownRounds).toHaveLength(MAX_REVIEW_ROUNDS);
     expect(rejected.flow).toMatchObject({ state: 'owner_takeover', heldBy: ['max_rounds'] });
-    expect(rejected.effects).toEqual([{ type: 'email', kind: 'owner_takeover', reason: 'max_rounds' }]);
+    expect(rejected.effects).toEqual([{ type: 'email', kind: 'owner_takeover', reason: 'max_rounds' },
+      { type: 'email', kind: 'owner_candidate_feedback', feedbackRound: 5 }]);
   });
 
   it('does not charge the candidate for automatic fact repairs before their first review', () => {

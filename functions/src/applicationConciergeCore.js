@@ -392,7 +392,10 @@ function assertProfileInput(body) {
   const name = boundedString(body.applicantName, 200);
   const email = boundedString(body.applicantEmail, 320).toLowerCase();
   const phone = optionalString(body.applicantPhone, 80);
-  if (!name || !EMAIL_RE.test(email)) throw new ApplicationConciergeError('invalid_candidate_details', 400);
+  // A number too long to be one is refused like the other fields: it used to erase the saved one without a word.
+  if (!name || !EMAIL_RE.test(email) || (!phone && String(body.applicantPhone ?? '').trim())) {
+    throw new ApplicationConciergeError('invalid_candidate_details', 400);
+  }
   return { name, email, phone };
 }
 

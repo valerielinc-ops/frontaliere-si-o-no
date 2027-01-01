@@ -10740,6 +10740,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
    : activeCheckoutRedirect ? assistedCheckoutContinueJsx
    : !activeSumUpPayment && assistedCheckoutError ? null
    : <div className="min-w-0">{assistedApplicationCardPanelJsx}</div>,
+  paymentInBar: Boolean(assistedSignInJsx) && !sumUpPaymentDismissed,
  };
 
  const assistedApplicationOfferJsx = activeSumUpPayment && !sumUpPaymentDismissed && !unifiedAssistedCheckout && !boardFallbackSingleScreen && !(boardSingleScreen && rewardedApplicationJob) ? (
@@ -10782,6 +10783,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
     ) : unifiedAssistedCheckout && activeSumUpPayment ? (
      assistedApplicationCardPanelJsx
     ) : unifiedAssistedCheckout ? assistedCheckoutContinueJsx : null}
+    paymentInBar={boardFallbackSingleScreen ? boardCheckoutPaymentProps.paymentInBar : unifiedAssistedCheckout && Boolean(assistedSignInJsx)}
     jobDetails={assistedApplicationJobDetails(assistedApplicationJob)}
     onChooseExternal={handleAssistedExternal}
     onChoosePaid={boardFallbackSingleScreen ? retryUnifiedCheckout : handleAssistedPaid}

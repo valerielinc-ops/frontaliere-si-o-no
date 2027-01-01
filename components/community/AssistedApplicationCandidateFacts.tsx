@@ -1,3 +1,4 @@
+import TextLimitHint from '@/components/shared/TextLimitHint';
 import { useTranslation } from '@/services/i18n';
 // permitLabels.js, not permitStatus.js: the browser bundle must not carry its lookbehind regexes.
 import { PERMIT_STATUSES, permitOptions } from '@/functions/src/lib/permitLabels.js';
@@ -25,10 +26,19 @@ export const CANDIDATE_NOTICE_PERIODS = ['immediate', '1_month', '2_months', '3_
 /** The answers of the two legal facts, as stored (sanitizeCandidateFacts, firestore.rules). */
 export const CANDIDATE_LEGAL_ANSWERS = ['no', 'yes'] as const;
 
+/** As stored (sanitizeCandidateFacts, firestore.rules). The fields count, they never cut. */
+const MAX_NATIONALITY = 80;
+const MAX_SALARY = 40;
+
 const legalAnswer = (value: unknown) => (CANDIDATE_LEGAL_ANSWERS as readonly string[]).includes(String(value || ''));
 
+/** A text longer than what can be stored: saving would lose the rest of it. */
+export const candidateFactsTooLong = (facts: CandidateFacts) => String(facts.nationality || '').trim().length > MAX_NATIONALITY
+  || String(facts.salaryExpectation || '').trim().length > MAX_SALARY;
+
 export function candidateFactsComplete(facts: CandidateFacts) {
-  return PERMIT_STATUSES.includes(String(facts.workPermit || ''))
+  return !candidateFactsTooLong(facts)
+    && PERMIT_STATUSES.includes(String(facts.workPermit || ''))
     && (CANDIDATE_PASSPORTS as readonly string[]).includes(String(facts.passport || ''))
     && String(facts.nationality || '').trim().length > 0
     && legalAnswer(facts.criminalRecord)
@@ -37,11 +47,11 @@ export function candidateFactsComplete(facts: CandidateFacts) {
 
 export function cleanCandidateFacts(facts: CandidateFacts): CandidateFacts {
   const notice = String(facts.noticePeriod || '');
-  const salary = String(facts.salaryExpectation || '').trim().slice(0, 40);
+  const salary = String(facts.salaryExpectation || '').trim();
   return {
     workPermit: String(facts.workPermit || ''),
     passport: String(facts.passport || ''),
-    nationality: String(facts.nationality || '').trim().slice(0, 80),
+    nationality: String(facts.nationality || '').trim(),
     criminalRecord: String(facts.criminalRecord || ''),
     debtRecord: String(facts.debtRecord || ''),
     ...((CANDIDATE_NOTICE_PERIODS as readonly string[]).includes(notice) ? { noticePeriod: notice } : {}),
@@ -95,7 +105,8 @@ export function AssistedApplicationCandidateFacts({ value, onChange, locale, dis
         </label>
         <label className="text-sm font-medium text-body">
           {t('jobBoard.assisted.nationality')}
-          <input value={value.nationality || ''} onChange={(event) => onChange({ ...value, nationality: event.target.value })} placeholder={t('jobBoard.assisted.nationalityPlaceholder')} className={fieldClass} autoComplete="off" maxLength={80} required />
+          <input value={value.nationality || ''} onChange={(event) => onChange({ ...value, nationality: event.target.value })} placeholder={t('jobBoard.assisted.nationalityPlaceholder')} className={fieldClass} autoComplete="off" required />
+          <TextLimitHint length={String(value.nationality || '').trim().length} max={MAX_NATIONALITY} />
         </label>
       </div>
       <p className="text-xs text-subtle">{t('jobBoard.assisted.legalRecordsHint')}</p>
@@ -120,7 +131,8 @@ export function AssistedApplicationCandidateFacts({ value, onChange, locale, dis
         </label>
         <label className="text-sm font-medium text-body">
           {t('jobBoard.assisted.salaryExpectation')}
-          <input value={value.salaryExpectation || ''} onChange={(event) => onChange({ ...value, salaryExpectation: event.target.value })} placeholder={t('jobBoard.assisted.salaryExpectationPlaceholder')} className={fieldClass} autoComplete="off" maxLength={40} />
+          <input value={value.salaryExpectation || ''} onChange={(event) => onChange({ ...value, salaryExpectation: event.target.value })} placeholder={t('jobBoard.assisted.salaryExpectationPlaceholder')} className={fieldClass} autoComplete="off" />
+          <TextLimitHint length={String(value.salaryExpectation || '').trim().length} max={MAX_SALARY} />
         </label>
       </div>
     </fieldset>

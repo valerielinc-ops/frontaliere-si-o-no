@@ -49,6 +49,8 @@ export interface AssistedApplicationOfferProps {
   /** Put the payment form on the promoted offer surface. */
   unifiedCheckout?: boolean;
   paymentWidget?: ReactNode;
+  /** `paymentWidget` is only a button in the bottom bar (sign-in first): no form fills the payment column. */
+  paymentInBar?: boolean;
   /** The amount of the order already open for this offer; today's price until there is one. */
   orderAmountCents?: number;
   /** The same for the card registration of that order («pay once it is sent»). */
@@ -91,6 +93,7 @@ export default function AssistedApplicationOffer({
   priceExperimentReady = true,
   unifiedCheckout = false,
   paymentWidget = null,
+  paymentInBar = false,
   paymentOptions,
   orderAmountCents,
   orderLaterAmountCents,
@@ -343,6 +346,14 @@ export default function AssistedApplicationOffer({
   // «Incolla link»: out of the way of the payment, so never while a payment form is on screen or a checkout is starting.
   const showPasteLinkLine = !paymentWidget && !paidLoading;
 
+  // Next to the steps while a payment form fills the other column; under the prices when nothing does.
+  const benefitsSection = (
+    <>
+      <div className="order-5 min-w-0" data-testid="assisted-application-supporting-benefits">{benefitsPanel}</div>
+      <p className="order-7 text-xs leading-snug text-subtle">{t('jobBoard.assisted.noResponseGuarantee')}</p>
+    </>
+  );
+
   const twoOptionsBody = (
     <div className="flex min-w-0 flex-col gap-3 pb-2 md:grid md:pb-1 md:grid-cols-[minmax(0,0.94fr)_minmax(0,1.06fr)] md:items-stretch md:gap-6" data-testid="assisted-application-two-options">
       {/* On a phone both columns dissolve into one stack, ordered with `order`; from `md` they are two columns.
@@ -374,7 +385,7 @@ export default function AssistedApplicationOffer({
             ))}
           </ul>
         </div>
-        <div className="order-5 min-w-0" data-testid="assisted-application-supporting-benefits">{benefitsPanel}</div>
+        {!paymentInBar && benefitsSection}
         <a
           href={conciergeHref}
           className="order-6 flex min-h-[44px] items-center justify-center gap-2 rounded-stripe border border-accent/20 bg-accent-subtle/35 px-3 py-1.5 text-center text-xs font-semibold leading-snug text-accent transition-colors hover:bg-accent-subtle/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 md:order-8"
@@ -382,7 +393,6 @@ export default function AssistedApplicationOffer({
           {t('jobBoard.concierge.offerLink')}
           <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
         </a>
-        <p className="order-7 text-xs leading-snug text-subtle md:mt-auto">{t('jobBoard.assisted.noResponseGuarantee')}</p>
         <details className="order-9 border-t border-edge pt-2 text-xs leading-snug text-muted md:border-t-0 md:pt-0">
           <summary className="cursor-pointer font-medium">{t('common.disclaimer')}</summary>
           <p className="mt-1" data-testid="assisted-application-charge-failed-rule">{t('jobBoard.assisted.payLater.chargeFailed')}</p>
@@ -414,7 +424,7 @@ export default function AssistedApplicationOffer({
           role="region"
           aria-label={t('jobBoard.assisted.paymentMethods')}
           tabIndex={-1}
-          className="order-3 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
+          className="order-3 min-w-0 empty:-mt-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2"
           data-testid="assisted-application-unified-payment"
         >
           {paymentWidget ? (
@@ -431,6 +441,7 @@ export default function AssistedApplicationOffer({
             </p>
           ))}
         </div>
+        {paymentInBar && benefitsSection}
         <div
           className="sticky bottom-0 z-10 order-8 -mx-4 border-t border-edge bg-surface px-4 pb-[calc(env(safe-area-inset-bottom,0px)+0.375rem)] pt-2 sm:-mx-5 sm:px-5 md:mx-0 md:mt-auto md:px-0 md:pb-0 [@media(max-height:480px)]:static"
           data-testid="assisted-application-offer-actions"

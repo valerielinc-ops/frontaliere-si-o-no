@@ -103,6 +103,8 @@ export interface ReviewQuestion {
   group?: 'only_you' | 'all' | 'prepared';
   /** The answer is kept in the candidate's profile and offered again on their next applications. */
   savesToProfile?: boolean;
+  /** The answer may be health, criminal-record or document data: an unsaved one never rests in the browser. */
+  sensitive?: boolean;
   /** Earliest accepted date (YYYY-MM-DD) for a start-date question, else null. */
   minDate?: string | null;
   /** Proposed start date shown in the empty field (saved only by the candidate). */
@@ -198,6 +200,18 @@ export interface ReviewCompanyContact {
 /** `searching`: the search is running; `done`: the people found, possibly none. Absent when the page shows nothing. */
 export type ReviewCompanyContacts = { status: 'searching' } | { status: 'done'; contacts: ReviewCompanyContact[]; searchedAt: number | null };
 
+/** Written by the candidate and not saved as an answer (functions/src/assistedApplicationKeptAnswers.js): shown as written. */
+export interface ReviewKeptAnswer {
+  id: string;
+  text: string;
+  /** The question it answered. */
+  question: string;
+  /** Why it was refused, in the candidate's language ('' when another answer refused the save). */
+  message: string;
+  /** The page still asks that question: the text goes back into its field. */
+  matched: boolean;
+}
+
 export interface ReviewPayload {
   ok: true;
   employerResponse?: EmployerResponse | null;
@@ -269,6 +283,8 @@ export interface ReviewPayload {
   answers: Record<string, string>;
   /** CV answer suggestions the candidate explicitly cleared in this draft round. */
   dismissedAnswerSuggestionIds?: string[];
+  /** What the candidate wrote and an earlier save could not take. */
+  keptAnswers?: ReviewKeptAnswer[];
   /** Opaque version of the exact question payload shown; contains no answer values. */
   answerQuestionSnapshots?: Record<string, string>;
   /** Opaque revision (keyed HMAC) of each shown answer as stored when the page loaded. */
@@ -277,6 +293,8 @@ export interface ReviewPayload {
   documents?: ReviewDocument[];
   documentLimits?: { maxBytes: number; maxFiles: number };
   feedback: Array<{ round: number; text: string }>;
+  /** Longest request for changes accepted. */
+  feedbackMaxChars?: number;
   /** The tailored ATS CV, sent unless the candidate chooses their original. */
   tailoredCv: {
     url: string | null;
@@ -409,8 +427,13 @@ export async function sendReviewAction(
     editSnapshot?: string;
     answerQuestionSnapshots?: Record<string, string>;
     answerRevisions?: Record<string, string>;
+    /** The ids the candidate typed in: a refused save keeps their text on the server, never our own proposals. */
+    answersWritten?: string[];
+    /** The ids whose kept text the page shows: a save settles them. */
+    keptAnswersShown?: string[];
+    choices?: Record<string, ReviewCvLineChoice>;
   } = {},
-): Promise<{ ok: true; state: string }> {
+): Promise<{ ok: true; state: string; unmatched?: string[] }> {
   const isUpload = action === 'document_upload' || action === 'photo_upload';
   const delays = isUpload ? UPLOAD_RETRY_DELAYS_MS : [];
   const body = JSON.stringify({ t: token, action, ...(isUpload ? { uploadId: crypto.randomUUID() } : {}), ...extra });

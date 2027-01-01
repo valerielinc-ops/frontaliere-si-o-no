@@ -284,6 +284,12 @@ describe('handleConsultingDetailsSubmitted', () => {
     expect(emails[1].payload.html).toContain('cs_test_consulting_1');
   });
 
+  it('keeps the lines of the description as the customer wrote them', async () => {
+    const { handleConsultingDetailsSubmitted } = await load();
+    await handleConsultingDetailsSubmitted({ ...paidOrder, detailsSubmitted: false }, { ...paidOrder, description: 'Prima domanda\nSeconda <domanda>' });
+    expect(sendEmailCascadeMock.mock.calls[0][0][1].payload.html).toContain('Prima domanda<br>Seconda &lt;domanda&gt;');
+  });
+
   it('propagates a send failure as a structured error', async () => {
     sendEmailCascadeMock.mockImplementation(async () => ({ sent: [], failed: [{ error: 'quota_exceeded' }] }));
     const { handleConsultingDetailsSubmitted } = await load();

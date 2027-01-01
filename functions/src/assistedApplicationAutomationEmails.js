@@ -894,8 +894,22 @@ export function buildCandidateAutomationEmail(kind, vars) {
   };
 }
 
+// A text that says the page or a file did not work, in the four languages of the site. It only changes how the
+// e-mail is headed: every text reaches the owner, recognised or not.
+const TECHNICAL_HELP_RE = new RegExp([
+  '(?<!\\p{L})(?:allegar|caricar|caricament)|non (?:riesc|funzion|carica|si (?:apre|carica))|aiut(?:o|atemi|arm)(?!\\p{L})',
+  '(?<!\\p{L})upload|(?:can(?:not|[’\']t)|unable to|how (?:do|can) I) (?:attach|add|send|open|save)|(?:does|do|did)(?:n[’\']t| not) work|(?<!\\p{L})help(?!\\p{L})',
+  'hoch(?:zu)?lad|hochgeladen|anhängen|funktioniert nicht|geht nicht|(?<!\\p{L})hilfe(?!\\p{L})',
+  'télécharg|télévers|joindre|(?:marche|fonctionne) pas|(?<!\\p{L})aide(?!\\p{L})',
+].join('|'), 'iu');
+
+/** The candidate says they are stuck (a file, the page, an error) instead of asking for other words. */
+export function asksForTechnicalHelp(text) {
+  return TECHNICAL_HELP_RE.test(String(text || '').normalize('NFC'));
+}
+
 /**
- * @param {'owner_review'|'owner_takeover'|'owner_candidate_silent'|'owner_posting_expired'|'owner_documents_left'} kind
+ * @param {'owner_review'|'owner_takeover'|'owner_candidate_silent'|'owner_candidate_feedback'|'owner_posting_expired'|'owner_documents_left'} kind
  * @param {{job:string, company:string, orderId:string, deadlineAt?:number, flags?:string[], reason?:string,
  *   verdict?:string, summary?:string, channel?:string, candidateEmail?:string, days?:number, nudges?:number,
  *   portalAutoRetryAt?:number, noRefundAfterStartConsent?:boolean, refundEndsAtStart?:boolean,
@@ -964,6 +978,20 @@ export function buildOwnerAutomationEmail(kind, vars) {
     html.push(brandParagraph(esc(lead)));
     text.push(lead);
     // The address in the HTML too: the lead points to it (review of #10803).
+    const email = clean(vars.candidateEmail, 200);
+    if (email) html.push(brandParagraph(`Candidato: <a href="mailto:${esc(email)}">${esc(email)}</a>`));
+  } else if (kind === 'owner_candidate_feedback') {
+    const help = asksForTechnicalHelp(vars.feedback);
+    subject = help
+      ? `[Candidatura] Il candidato chiede aiuto: ${job} — ${company}`
+      : `[Candidatura] Il candidato ha chiesto modifiche: ${job} — ${company}`;
+    hero = help ? 'Il candidato chiede aiuto' : 'Il candidato ha chiesto modifiche';
+    const lead = `Ha rimandato indietro la versione ${Number(vars.feedbackRound) || 1} e ha scritto il testo qui sotto.${vars.regenerating ? ' La nuova versione è già in preparazione.' : ''}`;
+    const next = help
+      ? 'Sembra un problema con la pagina o con un file, che una nuova versione non risolve: rispondi alla persona.'
+      : 'Se descrive un problema con la pagina o con un file, una nuova versione non lo risolve: rispondi alla persona.';
+    html.push(brandParagraph(esc(lead)), brandInfoCard('Che cosa ha scritto', esc(vars.feedback || '—').replace(/\n/g, '<br>')), brandParagraph(esc(next)));
+    text.push(lead, String(vars.feedback || '—'), next);
     const email = clean(vars.candidateEmail, 200);
     if (email) html.push(brandParagraph(`Candidato: <a href="mailto:${esc(email)}">${esc(email)}</a>`));
   } else if (kind === 'owner_posting_expired') {

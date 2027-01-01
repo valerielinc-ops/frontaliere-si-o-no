@@ -11,9 +11,8 @@ const Autocomplete: React.FC<{
   placeholder?: string;
   className?: string;
   autoComplete?: string;
-  maxLength?: number;
   describedBy?: string;
-}> = ({ id, value, onChange, suggestions, disabled, invalid, placeholder, className, autoComplete, maxLength, describedBy }) => {
+}> = ({ id, value, onChange, suggestions, disabled, invalid, placeholder, className, autoComplete, describedBy }) => {
   const [open, setOpen] = useState(false);
   const [filtered, setFiltered] = useState<string[]>([]);
   const [highlightIdx, setHighlightIdx] = useState(-1);
@@ -63,7 +62,6 @@ const Autocomplete: React.FC<{
         disabled={disabled}
         placeholder={placeholder}
         autoComplete={autoComplete}
-        maxLength={maxLength}
         aria-describedby={describedBy}
         aria-invalid={invalid || undefined}
         className={className}

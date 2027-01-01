@@ -19,6 +19,10 @@ import ResidenceLocationInput from '@/components/community/ResidenceLocationInpu
 import { AssistedApplicationLegalLinks } from '@/components/community/AssistedApplicationLegalLinks';
 import PasteLinkCallout from '@/components/community/PasteLinkCallout';
 import { AssistedApplicationCandidateFacts, candidateFactsComplete, cleanCandidateFacts, type CandidateFacts } from '@/components/community/AssistedApplicationCandidateFacts';
+import TextLimitHint from '@/components/shared/TextLimitHint';
+import { useTextDraft } from '@/hooks/useTextDraft';
+import { textDraftScope } from '@/services/textDrafts';
+import { asksForSensitiveData } from '@/functions/src/lib/sensitiveQuestion.js';
 import {
   openApplicationConciergeChildReview,
   acceptApplicationConciergeProposal,
@@ -769,7 +773,10 @@ export default function ApplicationConciergePortal({
     setMessage(null);
     try {
       await saveProfile();
-      setMessage(t('jobBoard.concierge.profileSaved'));
+      // The permit, the nationality and the statements are saved together or not at all: «saved» must not cover them.
+      const factsLeft = Object.values(facts).some((value) => String(value || '').trim()) && !candidateFactsComplete(facts);
+      setMessage(factsLeft ? null : t('jobBoard.concierge.profileSaved'));
+      if (factsLeft) setError('candidate_facts_incomplete');
     } catch (saveError) {
       setError(errorKey(saveError));
     } finally {
@@ -844,10 +851,15 @@ export default function ApplicationConciergePortal({
   const recordInterest = async (
     proposal: ApplicationConciergeProposal,
     answers: Array<{ questionId: string; answer: string }>,
-  ) => {
-    if (!serviceId || busy) return;
+  ): Promise<boolean> => {
+    if (!serviceId || busy || previewService) return false;
     const user = await ensureUser();
-    if (!user) return;
+    if (!user) {
+      // The session ended while they were writing: say so, the answers stay in their fields.
+      onRequireAuth?.();
+      setError('auth_required');
+      return false;
+    }
     setBusy(`interest:${proposal.proposalId}`);
     setError(null);
     setMessage(null);
@@ -855,8 +867,10 @@ export default function ApplicationConciergePortal({
       const updated = await submitApplicationConciergeProposalInterest(user, serviceId, proposal.proposalId, answers);
       setService(updated);
       setMessage(t('jobBoard.concierge.interestRecorded'));
+      return true;
     } catch (interestError) {
       setError(errorKey(interestError));
+      return false;
     } finally {
       setBusy(null);
     }
@@ -1391,10 +1405,14 @@ function Notice({ icon, text, tone = 'info' }: { icon: ReactNode; text: string; 
   return <div role="status" className={`flex items-start gap-2 rounded-xl border p-3 text-sm ${styles[tone]}`}>{icon}<span>{text}</span></div>;
 }
 
+/** As the server accepts it (functions/src/applicationConciergeCore.js, candidateAnswerInput). */
+const MAX_PROPOSAL_ANSWER = 500;
+
 function ProposalCard({ proposal, serviceId, locale, disabled, canAccept, busy, onDecision, onInterest, t }: {
   proposal: ApplicationConciergeProposal; serviceId: string; locale: 'it' | 'en' | 'de' | 'fr'; disabled: boolean; canAccept: boolean; busy: string | null;
   onDecision: (proposal: ApplicationConciergeProposal, decision: 'accept' | 'decline', declineReason?: string) => void;
-  onInterest: (proposal: ApplicationConciergeProposal, answers: Array<{ questionId: string; answer: string }>) => void;
+  /** Resolves to true once the answers are saved. */
+  onInterest: (proposal: ApplicationConciergeProposal, answers: Array<{ questionId: string; answer: string }>) => Promise<boolean>;
   t: (key: string, params?: Record<string, string>) => string;
 }) {
   const proposed = proposal.status === 'proposed';
@@ -1404,6 +1422,12 @@ function ProposalCard({ proposal, serviceId, locale, disabled, canAccept, busy, 
   const needsCandidateFacts = (proposed || preProposalCheck) && proposal.eligibilityStatus === 'clarification_required' && requiredQuestions.length > 0;
   const eligibilityConfirmed = proposal.eligibilityStatus === 'compatible';
   const [answers, setAnswers] = useState<Record<string, string>>({});
+  // What is being answered stays in this browser until it is saved, except where the question asks for sensitive data.
+  const answerDraft = useTextDraft(needsCandidateFacts ? textDraftScope('proposal', serviceId, proposal.proposalId) : null,
+    Object.fromEntries(requiredQuestions.filter(question => !asksForSensitiveData(question)).map(question => [question.id, answers[question.id] || ''])),
+    stored => setAnswers(current => ({ ...Object.fromEntries(Object.entries(stored).filter(([id, text]) => typeof text === 'string'
+      && requiredQuestions.some(question => question.id === id))) as Record<string, string>, ...current })));
+  const answerTooLong = requiredQuestions.some(question => String(answers[question.id] || '').trim().length > MAX_PROPOSAL_ANSWER);
   const [declineReason, setDeclineReason] = useState('');
   const [jobHref, setJobHref] = useState<string | null>(null);
   const [jobLinkError, setJobLinkError] = useState(false);
@@ -1455,16 +1479,18 @@ function ProposalCard({ proposal, serviceId, locale, disabled, canAccept, busy, 
     </div>
     {needsCandidateFacts && <form className="mt-4 space-y-3 rounded-lg border border-info-border bg-info-subtle/50 p-3" onSubmit={(event) => {
       event.preventDefault();
-      onInterest(proposal, requiredQuestions.map(question => ({ questionId: question.id, answer: answers[question.id] || '' })));
+      void onInterest(proposal, requiredQuestions.map(question => ({ questionId: question.id, answer: answers[question.id] || '' })))
+        .then(saved => { if (saved) answerDraft.clear(); });
     }}>
       <div><p className="text-sm font-semibold text-heading">{t('jobBoard.concierge.clarificationTitle')}</p><p className="mt-1 text-xs leading-5 text-body">{t('jobBoard.concierge.interestOnly')}</p></div>
       {requiredQuestions.map(question => <label key={question.id} className="block text-xs font-semibold text-body">
         {question.question}
         {question.why && <span className="mt-1 block font-normal leading-5 text-subtle">{question.why}</span>}
         <textarea value={answers[question.id] || ''} onChange={event => setAnswers(current => ({ ...current, [question.id]: event.target.value }))}
-          maxLength={500} required rows={2} disabled={disabled} className="mt-1 w-full rounded-lg border border-edge bg-surface px-3 py-2 text-sm font-normal text-heading" />
+          required rows={2} disabled={disabled} className="mt-1 w-full rounded-lg border border-edge bg-surface px-3 py-2 text-sm font-normal text-heading" />
+        <TextLimitHint length={String(answers[question.id] || '').trim().length} max={MAX_PROPOSAL_ANSWER} />
       </label>)}
-      <button type="submit" disabled={disabled || requiredQuestions.some(question => !String(answers[question.id] || '').trim())}
+      <button type="submit" disabled={disabled || answerTooLong || requiredQuestions.some(question => !String(answers[question.id] || '').trim())}
         className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-accent px-3 py-2 text-xs font-bold text-on-accent disabled:cursor-not-allowed disabled:opacity-50">
         {busy === `interest:${proposal.proposalId}` && <Loader2 size={14} className="animate-spin" aria-hidden="true" />}
         {t(proposal.candidateInterestRecorded ? 'jobBoard.concierge.updateInterestAnswers' : 'jobBoard.concierge.recordInterest')}

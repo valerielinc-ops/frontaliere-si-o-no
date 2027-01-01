@@ -211,4 +211,28 @@ describe('FeatureSurvey submission', () => {
     fireEvent.click(screen.getByText('survey.feature.submit'));
     expect(captureMock).not.toHaveBeenCalledWith('feature_survey_response', expect.anything());
   });
+
+  it('counts a text that is too long instead of cutting it, and sends it whole once shortened', async () => {
+    sessionStorage.setItem('feature_survey_pageviews', '1');
+    await act(async () => {
+      render(<FeatureSurvey />);
+    });
+    await act(async () => {
+      vi.advanceTimersByTime(25_000);
+    });
+
+    fireEvent.click(screen.getByText('survey.feature.option.other'));
+    const field = screen.getByPlaceholderText('survey.feature.otherPlaceholder') as HTMLTextAreaElement;
+    fireEvent.change(field, { target: { value: 'x'.repeat(300) } });
+    expect(field.value).toHaveLength(300);
+    expect(document.querySelector('[data-text-limit="over"]')).not.toBeNull();
+    expect(screen.getByText('survey.feature.submit').closest('button')).toBeDisabled();
+    fireEvent.click(screen.getByText('survey.feature.submit'));
+    expect(captureMock.mock.calls.some(([name]) => name === 'feature_survey_response')).toBe(false);
+
+    fireEvent.change(field, { target: { value: 'x'.repeat(280) } });
+    fireEvent.click(screen.getByText('survey.feature.submit'));
+    const sent = captureMock.mock.calls.find(([name]) => name === 'feature_survey_response');
+    expect(sent![1].detail).toHaveLength(280);
+  });
 });

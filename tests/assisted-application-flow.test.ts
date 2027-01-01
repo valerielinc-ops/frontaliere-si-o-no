@@ -892,13 +892,23 @@ describe('approval flow', () => {
     for (let round = 1; round < MAX_REVIEW_ROUNDS; round += 1) {
       const step = transition(flow, { type: 'candidate_reject', feedback: `troppo formale ${round}` }, { draft: cleanDraft, nowMs: T0 });
       expect(step.flow).toMatchObject({ state: 'regenerating', round: round + 1, deadlineAt: null });
-      expect(step.effects).toEqual([{ type: 'dispatch', mode: 'draft', reason: 'candidate_feedback' }]);
+      // The new draft leaves, and the owner reads the words too: some candidates use this field to ask for help.
+      expect(step.effects).toEqual([{ type: 'dispatch', mode: 'draft', reason: 'candidate_feedback' },
+        { type: 'email', kind: 'owner_candidate_feedback', feedbackRound: round }]);
       flow = transition(step.flow, { type: 'draft_ready' }, { draft: cleanDraft, nowMs: T0 }).flow;
     }
     const last = transition(flow, { type: 'candidate_reject', feedback: 'no' }, { draft: cleanDraft, nowMs: T0 });
     expect(last.flow).toMatchObject({ state: 'owner_takeover', heldBy: ['max_rounds'] });
     expect(last.flow.feedback.map((item: any) => item.round)).toEqual([1, 2, 3]);
-    expect(last.effects).toEqual([{ type: 'email', kind: 'owner_takeover', reason: 'max_rounds' }]);
+    expect(last.effects).toEqual([{ type: 'email', kind: 'owner_takeover', reason: 'max_rounds' },
+      { type: 'email', kind: 'owner_candidate_feedback', feedbackRound: 3 }]);
+  });
+
+  it('keeps the whole text of a rejection', () => {
+    const long = `Inizio. ${'parola '.repeat(600)}Fine.`;
+    const step = transition({ state: 'candidate_review', round: 1 }, { type: 'candidate_reject', feedback: long }, { draft: cleanDraft, nowMs: T0 });
+    expect(long.length).toBeGreaterThan(4000);
+    expect(step.flow.feedback[0].text).toBe(long);
   });
 
   it('pauses a submission that needs the candidate and resumes after the answers', () => {

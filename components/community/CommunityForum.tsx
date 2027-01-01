@@ -23,6 +23,9 @@ import {
 } from 'lucide-react';
 import { TELEGRAM_CHANNEL_URL, isTelegramChannelConfigured } from '@/services/telegramChannel';
 import { ToolTitle } from '@/components/shared/StaticPageFrame';
+import TextLimitHint from '@/components/shared/TextLimitHint';
+import { useTextDraft } from '@/hooks/useTextDraft';
+import { textDraftScope, type TextDraft } from '@/services/textDrafts';
 
 // ─── Category Config ─────────────────────────────────────────
 
@@ -62,6 +65,69 @@ function timeAgo(date: Date | null): string {
  return date.toLocaleDateString('it-IT', { day: 'numeric', month: 'short' });
 }
 
+// ─── What is being written ───────────────────────────────────
+
+const MAX_TITLE = 200;
+
+const storedText = (stored: TextDraft, key: string) => (typeof stored[key] === 'string' ? stored[key] as string : '');
+
+/** Firestore keeps a write waiting for the network instead of refusing it: offline it is a failure to show. */
+function requireConnection(): void {
+ if (typeof navigator !== 'undefined' && navigator.onLine === false) throw new Error('offline');
+}
+
+/** One per question (its id is the key): the words written for one question never end up under another. */
+const AnswerForm: React.FC<{ questionId: string; onSend: (body: string) => Promise<boolean> }> = ({ questionId, onSend }) => {
+ const { t } = useTranslation();
+ const [body, setBody] = useState('');
+ const [status, setStatus] = useState<'idle' | 'sending' | 'error'>('idle');
+ const [restored, setRestored] = useState(false);
+ const draft = useTextDraft(textDraftScope('forum-answer', questionId), { body }, (stored) => {
+ if (!storedText(stored, 'body')) return;
+ setBody(storedText(stored, 'body'));
+ setRestored(true);
+ });
+
+ const send = async () => {
+ if (!body.trim() || status === 'sending') return;
+ setStatus('sending');
+ if (!await onSend(body.trim())) {
+ setStatus('error');
+ return;
+ }
+ draft.clear();
+ setBody('');
+ setRestored(false);
+ setStatus('idle');
+ };
+
+ return (
+ <div className="bg-surface rounded-xl border border-edge p-4">
+ <textarea
+ value={body}
+ onChange={(e) => setBody(e.target.value)}
+ disabled={status === 'sending'}
+ placeholder={t('forum.answerPlaceholder') || 'Scrivi la tua risposta...'}
+ aria-label={t('forum.answerPlaceholder') || 'Scrivi la tua risposta'}
+ spellCheck={true}
+ className="w-full px-3 py-2 rounded-lg bg-surface-alt border border-edge text-sm min-h-[80px] resize-y"
+ />
+ {restored && <p role="status" className="mt-1 text-xs text-subtle">{t('textDraft.restored')}</p>}
+ {status === 'error' && <p role="alert" className="mt-1 text-sm text-danger">{t('forum.sendError')}</p>}
+ <div className="flex justify-end mt-2">
+ <button
+ onClick={() => { void send(); }}
+ disabled={status === 'sending' || !body.trim()}
+ className="flex items-center gap-1.5 px-4 py-2 bg-info-strong text-on-accent rounded-lg text-sm font-bold hover:bg-info-strong-hover disabled:opacity-50 transition-colors"
+ >
+ {status === 'sending' ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
+ {t('forum.submitAnswer') || 'Rispondi'}
+ </button>
+ </div>
+ </div>
+ );
+};
+
 // ─── Component ───────────────────────────────────────────────
 
 const CommunityForum: React.FC = () => {
@@ -87,10 +153,21 @@ const CommunityForum: React.FC = () => {
  const [newCategory, setNewCategory] = useState<ForumCategory>('generale');
  const [newTags, setNewTags] = useState('');
  const [submitting, setSubmitting] = useState(false);
-
- // New answer
- const [newAnswer, setNewAnswer] = useState('');
- const [submittingAnswer, setSubmittingAnswer] = useState(false);
+ const [sendFailed, setSendFailed] = useState(false);
+ const [questionRestored, setQuestionRestored] = useState(false);
+ // The question stays in this browser until it is published. `open`: a form closed with «Annulla» stays closed.
+ const questionDraft = useTextDraft('forum-question', {
+ title: newTitle, body: newBody, tags: newTags,
+ open: showNewForm && (newTitle || newBody) ? 'yes' : '',
+ }, (stored) => {
+ if (!storedText(stored, 'title') && !storedText(stored, 'body')) return;
+ setNewTitle(prev => prev || storedText(stored, 'title'));
+ setNewBody(prev => prev || storedText(stored, 'body'));
+ setNewTags(prev => prev || storedText(stored, 'tags'));
+ setQuestionRestored(true);
+ if (stored.open === 'yes') setShowNewForm(true);
+ });
+ const titleTooLong = newTitle.trim().length > MAX_TITLE;
 
  // ─── Load questions ──────────────────────────────────────
 
@@ -135,9 +212,11 @@ const CommunityForum: React.FC = () => {
  // ─── Create question ─────────────────────────────────────
 
  const handleCreateQuestion = useCallback(async () => {
- if (!user || !newTitle.trim() || !newBody.trim()) return;
+ if (!user || !newTitle.trim() || !newBody.trim() || titleTooLong) return;
  setSubmitting(true);
+ setSendFailed(false);
  try {
+ requireConnection();
  await createQuestion({
  title: newTitle.trim(),
  body: newBody.trim(),
@@ -147,6 +226,8 @@ const CommunityForum: React.FC = () => {
  category: newCategory,
  tags: newTags.split(',').map(t => t.trim()).filter(Boolean),
  });
+ questionDraft.clear();
+ setQuestionRestored(false);
  setNewTitle('');
  setNewBody('');
  setNewTags('');
@@ -157,39 +238,43 @@ const CommunityForum: React.FC = () => {
  } catch (e) {
  console.warn('Failed to create question:', e);
  reportCaughtError(e, 'forum.createQuestion');
+ setSendFailed(true);
  } finally {
  setSubmitting(false);
  }
- }, [user, newTitle, newBody, newCategory, newTags, loadQuestions]);
+ }, [user, newTitle, newBody, newCategory, newTags, titleTooLong, questionDraft.clear, loadQuestions]);
 
  // ─── Create answer ───────────────────────────────────────
 
- const handleCreateAnswer = useCallback(async () => {
- if (!user || !selectedQuestion || !newAnswer.trim()) return;
- setSubmittingAnswer(true);
+ const handleCreateAnswer = useCallback(async (body: string): Promise<boolean> => {
+ if (!user || !selectedQuestion) return false;
  try {
+ requireConnection();
  await createAnswer({
  questionId: selectedQuestion.id,
- body: newAnswer.trim(),
+ body,
  authorId: user.uid,
  authorName: getUserDisplayName(user),
  authorPhoto: getUserPhotoURL(user, user?.uid),
  });
- setNewAnswer('');
- // Reload answers
- const ans = await getAnswers(selectedQuestion.id);
- setAnswers(ans);
+ } catch (e) {
+ console.warn('Failed to create answer:', e);
+ reportCaughtError(e, 'forum.createAnswer');
+ return false;
+ }
+ // Published: a reading that fails from here on is not a failed answer, and must not invite to send it twice.
+ try {
+ setAnswers(await getAnswers(selectedQuestion.id));
+ } catch (e) {
+ console.warn('Failed to load answers:', e);
+ reportCaughtError(e, 'forum.loadAnswers');
+ }
  // Update answer count locally
  setSelectedQuestion(prev => prev ? { ...prev, answerCount: prev.answerCount + 1 } : null);
  unlockAchievement('forum_first_answer');
  Analytics.trackUIInteraction('forum', 'answer', 'create', selectedQuestion.id);
- } catch (e) {
- console.warn('Failed to create answer:', e);
- reportCaughtError(e, 'forum.createAnswer');
- } finally {
- setSubmittingAnswer(false);
- }
- }, [user, selectedQuestion, newAnswer]);
+ return true;
+ }, [user, selectedQuestion]);
 
  // ─── Upvote ──────────────────────────────────────────────
 
@@ -363,26 +448,7 @@ const CommunityForum: React.FC = () => {
 
  {/* New answer form */}
  {user ? (
- <div className="bg-surface rounded-xl border border-edge p-4">
- <textarea
- value={newAnswer}
- onChange={(e) => setNewAnswer(e.target.value)}
- placeholder={t('forum.answerPlaceholder') || 'Scrivi la tua risposta...'}
- aria-label={t('forum.answerPlaceholder') || 'Scrivi la tua risposta'}
- spellCheck={true}
- className="w-full px-3 py-2 rounded-lg bg-surface-alt border border-edge text-sm min-h-[80px] resize-y"
- />
- <div className="flex justify-end mt-2">
- <button
- onClick={handleCreateAnswer}
- disabled={submittingAnswer || !newAnswer.trim()}
- className="flex items-center gap-1.5 px-4 py-2 bg-info-strong text-on-accent rounded-lg text-sm font-bold hover:bg-info-strong-hover disabled:opacity-50 transition-colors"
- >
- {submittingAnswer ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
- {t('forum.submitAnswer') || 'Rispondi'}
- </button>
- </div>
- </div>
+ <AnswerForm key={selectedQuestion.id} questionId={selectedQuestion.id} onSend={handleCreateAnswer} />
  ) : (
  <div className="bg-surface-alt/50 rounded-xl p-4 text-center">
  <button onClick={() => { void signIn(); }} className="flex items-center gap-2 mx-auto px-4 py-2 min-h-[44px] bg-info-strong text-on-accent rounded-lg text-sm font-bold hover:bg-info-strong-hover transition-colors">
@@ -499,12 +565,15 @@ const CommunityForum: React.FC = () => {
  onChange={(e) => setNewTitle(e.target.value)}
  placeholder={t('forum.titlePlaceholder') || 'Titolo della domanda...'}
  aria-label={t('forum.titlePlaceholder') || 'Titolo della domanda'}
+ disabled={submitting}
+ aria-invalid={titleTooLong || undefined}
  className="w-full px-4 py-2.5 rounded-lg bg-surface-alt border border-edge text-sm font-bold"
- maxLength={200}
  />
+ <TextLimitHint length={newTitle.trim().length} max={MAX_TITLE} />
  <textarea
  value={newBody}
  onChange={(e) => setNewBody(e.target.value)}
+ disabled={submitting}
  placeholder={t('forum.bodyPlaceholder') || 'Descrivi la tua domanda in dettaglio...'}
  aria-label={t('forum.bodyPlaceholder') || 'Descrivi la tua domanda in dettaglio'}
  spellCheck={true}
@@ -536,6 +605,8 @@ const CommunityForum: React.FC = () => {
  />
  </div>
  </div>
+ {questionRestored && <p role="status" className="text-xs text-subtle">{t('textDraft.restored')}</p>}
+ {sendFailed && <p role="alert" className="text-sm text-danger">{t('forum.sendError')}</p>}
  <div className="flex justify-end gap-2">
  <button
  onClick={() => setShowNewForm(false)}
@@ -545,7 +616,7 @@ const CommunityForum: React.FC = () => {
  </button>
  <button
  onClick={handleCreateQuestion}
- disabled={submitting || !newTitle.trim() || !newBody.trim()}
+ disabled={submitting || titleTooLong || !newTitle.trim() || !newBody.trim()}
  className="flex items-center gap-1.5 px-4 py-2 bg-accent-strong text-on-accent rounded-lg text-sm font-bold hover:bg-accent-strong-hover disabled:opacity-50 transition-colors"
  >
  {submitting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Send className="w-3.5 h-3.5" />}
