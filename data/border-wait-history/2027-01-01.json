@@ -77,7 +77,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -295,7 +307,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -345,7 +369,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -829,7 +865,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -879,7 +927,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -1019,7 +1079,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 5,
+        "avg": 5,
+        "max": 5,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -1069,7 +1141,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -1119,7 +1203,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 2,
+        "avg": 2,
+        "max": 2,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -1169,7 +1265,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -1295,7 +1403,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -1345,7 +1465,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -1371,7 +1503,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -1397,7 +1541,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -1575,7 +1731,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -1625,7 +1793,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -1791,7 +1971,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -2265,7 +2457,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -2291,7 +2495,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -2343,7 +2559,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -2369,7 +2597,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -2421,7 +2661,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -2447,7 +2699,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -2473,7 +2737,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -2499,7 +2775,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -2525,7 +2813,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -2717,7 +3017,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -2881,7 +3193,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -2907,7 +3231,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -3035,7 +3371,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -3061,7 +3409,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -3087,7 +3447,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -3163,7 +3535,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -3239,7 +3623,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -3495,7 +3891,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -3609,7 +4017,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -3659,7 +4079,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -3709,7 +4141,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -3953,7 +4397,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -4081,7 +4537,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -4157,7 +4625,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -4351,7 +4831,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -4583,7 +5075,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,
@@ -4685,7 +5189,19 @@
       null,
       null,
       null,
-      null,
+      {
+        "min": 0,
+        "avg": 0,
+        "max": 0,
+        "samples": 1,
+        "waitQuality": "live",
+        "providerSamples": {
+          "tomtom": 1
+        },
+        "approachProviderSamples": {
+          "tomtom": 1
+        }
+      },
       null,
       null,
       null,

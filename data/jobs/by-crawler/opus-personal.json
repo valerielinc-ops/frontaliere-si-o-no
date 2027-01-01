@@ -4867,9 +4867,9 @@
     },
     {
       "id": "opus-personal-6739c2d199b3",
-      "slug": "hochbauzeichner-cfc-m-w-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
+      "slug": "disegnatore-edile-afc-m-f-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
       "slugByLocale": {
-        "it": "hochbauzeichner-cfc-m-w-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
+        "it": "disegnatore-edile-afc-m-f-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
         "en": "drawer-efz-m-f-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
         "de": "hochbauzeichner-efz-m-w-nw-nidwalden-opus-personal-ch",
         "fr": "tiroir-efz-h-f-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden"
@@ -4917,6 +4917,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "hochbauzeichner-cfc-m-w-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
         "disegno-edilizio-efz-m-f-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
         "building-drawings-efz-m-f-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
         "dessins-de-construction-efz-h-f-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
@@ -4925,15 +4926,21 @@
       "previousSlugsByLocale": {
         "it": [
           "disegno-edilizio-efz-m-f-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
-          "hochbauzeichner-efz-m-w-nw-nidwalden-opus-personal-ch"
+          "hochbauzeichner-efz-m-w-nw-nidwalden-opus-personal-ch",
+          "hochbauzeichner-cfc-m-w-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden"
         ],
         "en": [
+          "hochbauzeichner-cfc-m-w-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
           "building-drawings-efz-m-f-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
           "hochbauzeichner-efz-m-w-nw-nidwalden-opus-personal-ch"
         ],
         "fr": [
+          "hochbauzeichner-cfc-m-w-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
           "dessins-de-construction-efz-h-f-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
           "hochbauzeichner-efz-m-w-nw-nidwalden-opus-personal-ch"
+        ],
+        "de": [
+          "hochbauzeichner-cfc-m-w-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden"
         ]
       },
       "firstSeenAt": "2026-10-14T09:35:35.423Z",
@@ -10193,9 +10200,9 @@
     },
     {
       "id": "opus-personal-0fc21ec0db63",
-      "slug": "polier-vorarbeiter-genio-civile-m-w-d-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
+      "slug": "capocantiere-caposquadra-lavori-di-genio-civile-m-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
       "slugByLocale": {
-        "it": "polier-vorarbeiter-genio-civile-m-w-d-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
+        "it": "capocantiere-caposquadra-lavori-di-genio-civile-m-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
         "en": "polish-foremen-civil-engineering-m-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
         "de": "polier-vorarbeiter-tiefbau-m-w-ur-uri-opus-personal-ch",
         "fr": "genie-civil-polonais-foremen-h-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri"
@@ -10250,7 +10257,8 @@
       "previousSlugsByLocale": {
         "it": [
           "caposquadra-caposquadra-di-ingegneria-civile-m-f-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",
-          "polier-vorarbeiter-tiefbau-m-w-ur-uri-opus-personal-ch"
+          "polier-vorarbeiter-tiefbau-m-w-ur-uri-opus-personal-ch",
+          "polier-vorarbeiter-genio-civile-m-w-d-opus-personal-ag-zweigniederlassung-altdorf-ur-uri"
         ],
         "en": [
           "polier-vorarbeiter-genio-civile-m-w-d-opus-personal-ag-zweigniederlassung-altdorf-ur-uri",

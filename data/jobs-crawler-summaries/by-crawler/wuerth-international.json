@@ -1,7 +1,7 @@
 {
   "key": "wuerth-international",
   "label": "Würth International",
-  "generatedAt": "2026-12-31T22:45:52.780Z",
+  "generatedAt": "2027-01-01T11:02:48.770Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 12887,
-  "avgDurationMs": 12887,
+  "durationMs": 10251,
+  "avgDurationMs": 10251,
   "durationHistory": [
-    12887
+    10251
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -54,14 +54,14 @@
       "applyUrl": "https://www.wurth-international.com/wurth-international-group/Karriere/Job-Portal/Job-details_17728.php",
       "source": "Wuerth International Dedicated Parser (HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:45:40.001Z",
+      "crawledAt": "2027-01-01T11:02:38.554Z",
       "firstSeenAt": "2026-12-21T23:22:02.566Z",
       "salaryMin": 80500,
       "salaryMax": 171500,
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T22:45:40.001Z",
+      "validThrough": "2027-01-31T11:02:38.554Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -72,5 +72,5 @@
       }
     }
   ],
-  "codeCommit": "c0ae3b4eeb00e8f613302afb9d80430bb4c679af"
+  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
 }

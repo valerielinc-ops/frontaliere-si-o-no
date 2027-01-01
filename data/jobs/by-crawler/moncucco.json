@@ -1,7 +1,7 @@
 {
   "crawlerKey": "moncucco",
-  "assembledAt": "2026-12-31T11:00:05.688Z",
-  "runId": "179870767229978461",
+  "assembledAt": "2027-01-01T11:06:48.518Z",
+  "runId": "179879407229979901",
   "jobs": [
     {
       "id": "moncucco-def4c5041a59",
@@ -49,7 +49,7 @@
       "applyUrl": "https://www.moncucco.ch/specialista_diagnostica_neurofisiologica_tecnico_neurofisiopatologia2.php5",
       "source": "Gruppo Ospedaliero Moncucco Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-31T11:00:02.855Z",
+      "crawledAt": "2027-01-01T11:06:45.345Z",
       "previousSlugs": [
         "specialista-in-diagnostica-neurofisiologica-tecnico-di-neurofisiopatologia-lugano-moncucco"
       ],
@@ -92,7 +92,7 @@
       },
       "streetAddress": "Via Soldino 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-28T11:00:02.855Z",
+      "validThrough": "2027-03-28T11:06:45.345Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -141,7 +141,23 @@
       "applyUrl": "https://www.moncucco.ch/medici_pronto_soccorso_interessati_completare_formazione_medicina_demergenza_urgenza_intraospedaliera.php5",
       "source": "Gruppo Ospedaliero Moncucco Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-31T11:00:02.701Z",
+      "crawledAt": "2027-01-01T11:06:45.214Z",
+      "previousSlugs": [
+        "erste-hilfe-arzte-die-an-einer-ausbildung-in-notfallmedizin-und-intraospedalem-notfall-interessiert-sind-gruppo",
+        "first-aid-doctors-interested-in-completing-training-in-emergency-medicine-and-intraospedal-emergency-gruppo-ospedaliero",
+        "medecins-de-premiers-secours-interesses-a-suivre-une-formation-en-medecine-d-urgence-et-en-urgence-intra-ospedie-gruppo"
+      ],
+      "previousSlugsByLocale": {
+        "en": [
+          "first-aid-doctors-interested-in-completing-training-in-emergency-medicine-and-intraospedal-emergency-gruppo-ospedaliero"
+        ],
+        "de": [
+          "erste-hilfe-arzte-die-an-einer-ausbildung-in-notfallmedizin-und-intraospedalem-notfall-interessiert-sind-gruppo"
+        ],
+        "fr": [
+          "medecins-de-premiers-secours-interesses-a-suivre-une-formation-en-medecine-d-urgence-et-en-urgence-intra-ospedie-gruppo"
+        ]
+      },
       "firstSeenAt": "2026-10-19T21:14:20.071Z",
       "salaryMin": 69500,
       "salaryMax": 99000,
@@ -170,24 +186,8 @@
       },
       "streetAddress": "Via Soldino 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-30T11:00:02.701Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugsByLocale": {
-        "de": [
-          "erste-hilfe-arzte-die-an-einer-ausbildung-in-notfallmedizin-und-intraospedalem-notfall-interessiert-sind-gruppo"
-        ],
-        "en": [
-          "first-aid-doctors-interested-in-completing-training-in-emergency-medicine-and-intraospedal-emergency-gruppo-ospedaliero"
-        ],
-        "fr": [
-          "medecins-de-premiers-secours-interesses-a-suivre-une-formation-en-medecine-d-urgence-et-en-urgence-intra-ospedie-gruppo"
-        ]
-      },
-      "previousSlugs": [
-        "erste-hilfe-arzte-die-an-einer-ausbildung-in-notfallmedizin-und-intraospedalem-notfall-interessiert-sind-gruppo",
-        "first-aid-doctors-interested-in-completing-training-in-emergency-medicine-and-intraospedal-emergency-gruppo-ospedaliero",
-        "medecins-de-premiers-secours-interesses-a-suivre-une-formation-en-medecine-d-urgence-et-en-urgence-intra-ospedie-gruppo"
-      ]
+      "validThrough": "2027-01-31T11:06:45.214Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

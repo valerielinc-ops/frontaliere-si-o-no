@@ -58,8 +58,9 @@ export interface AssistedApplicationCardWidgetContext {
   directPayment?: boolean;
 }
 
-// Height of the compact SumUp form (~297 px plus the frame): the page does not jump when it appears.
-const OPTION_HEIGHT_CLASS = 'min-h-[340px]';
+// Height of the compact SumUp form with its frame: the page does not jump when it appears. From `lg` the form is
+// a row shorter (see `.sumup-compact` in index.css).
+const OPTION_HEIGHT_CLASS = 'min-h-[340px] lg:min-h-[260px]';
 
 /**
  * One card form at a time, with our own pay button: «Paga 3,99 €» for the immediate payment,
@@ -324,7 +325,7 @@ export default function AssistedApplicationCardPanel({
   const reusingConfirmedInvalidMarker = confirmedMarkerContextKeyRef.current === widgetContextKey
     && invalidRetryContextKeyRef.current === widgetContextKey;
   const waiting = submitting || (!reusingConfirmedInvalidMarker && (busy || paymentCheckRequired || paymentCheckStatus !== 'idle'));
-  const heading = t(registering ? 'jobBoard.assisted.card.registerTitle' : 'jobBoard.assisted.card.payTitle');
+  const heading = t(registering ? 'jobBoard.assisted.card.registerTitle' : 'jobBoard.assisted.paymentMethods');
 
   const ctaLabel = registering
     ? t('jobBoard.assisted.card.registerCta')
@@ -397,7 +398,7 @@ export default function AssistedApplicationCardPanel({
     if (formOption !== option || !checkoutId) return null;
     const id = checkoutId;
     const formRegistering = formOption === 'on_submission';
-    const formHeading = t(formRegistering ? 'jobBoard.assisted.card.registerTitle' : 'jobBoard.assisted.card.payTitle');
+    const formHeading = t(formRegistering ? 'jobBoard.assisted.card.registerTitle' : 'jobBoard.assisted.paymentMethods');
     return (
       <div
         key={formOption}
@@ -422,7 +423,7 @@ export default function AssistedApplicationCardPanel({
           onClose={onClose}
           busy={waiting}
           footer={(
-            <div className="mt-3">
+            <div className={'mt-3' + (actionSlot ? ' md:mt-0' : '')}>
               {message && !actionSlot && (
                 <div
                   role="alert"

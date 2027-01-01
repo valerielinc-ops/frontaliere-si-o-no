@@ -249,31 +249,32 @@
     },
     "slugByLocale": {
       "it": "msat-process-expert-mammalian-upstream-largescale-m-f-d-lonza-visp",
-      "en": "msat-process-expert-mammalian-upstream-large-scale-m-f-d-lonza-ch",
-      "de": "msat-prozessexperte-saugetiere-im-vorgelagerten-gro-ma-stab-m-w-d-lonza-visp",
-      "fr": "msat-expert-en-processus-mammalien-en-amont-grande-echelle-h-f-d-lonza-visp"
+      "en": "msat-process-expert-mammalian-upstream-large-scale-m-f-d-lonza-ch-688d7b3c",
+      "de": "msat-prozessexperte-saugetiere-im-vorgelagerten-gro-ma-stab-m-w-d-lonza-visp-09fd2b6e",
+      "fr": "msat-expert-en-processus-mammalien-en-amont-grande-echelle-h-f-d-lonza-visp-048062be"
     },
     "sector": "Farmaceutica / Biotecnologia",
     "expiredAt": "2026-12-31T22:45:19.541Z",
     "previousSlugs": [
+      "msat-process-expert-mammalian-upstream-large-scale-m-f-d-lonza-ch-688d7b3c",
       "msat-process-expert-mammalian-upstream-large-scale-m-f-d-lonza-ch",
-      "msat-process-expert-mammalian-upstream-large-scale-m-f-d-lonza-ch-688d7b3c"
+      "msat-prozessexperte-saugetiere-im-vorgelagerten-gro-ma-stab-m-w-d-lonza-visp",
+      "msat-expert-en-processus-mammalien-en-amont-grande-echelle-h-f-d-lonza-visp"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "msat-process-expert-mammalian-upstream-large-scale-m-f-d-lonza-ch",
-        "msat-process-expert-mammalian-upstream-large-scale-m-f-d-lonza-ch-688d7b3c"
+        "msat-process-expert-mammalian-upstream-large-scale-m-f-d-lonza-ch-688d7b3c",
+        "msat-process-expert-mammalian-upstream-large-scale-m-f-d-lonza-ch"
       ],
       "de": [
+        "msat-process-expert-mammalian-upstream-large-scale-m-f-d-lonza-ch-688d7b3c",
         "msat-process-expert-mammalian-upstream-large-scale-m-f-d-lonza-ch",
-        "msat-process-expert-mammalian-upstream-large-scale-m-f-d-lonza-ch-688d7b3c"
+        "msat-prozessexperte-saugetiere-im-vorgelagerten-gro-ma-stab-m-w-d-lonza-visp"
       ],
       "fr": [
+        "msat-process-expert-mammalian-upstream-large-scale-m-f-d-lonza-ch-688d7b3c",
         "msat-process-expert-mammalian-upstream-large-scale-m-f-d-lonza-ch",
-        "msat-process-expert-mammalian-upstream-large-scale-m-f-d-lonza-ch-688d7b3c"
-      ],
-      "en": [
-        "msat-process-expert-mammalian-upstream-large-scale-m-f-d-lonza-ch-688d7b3c"
+        "msat-expert-en-processus-mammalien-en-amont-grande-echelle-h-f-d-lonza-visp"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -284,10 +285,12 @@
         "msat-process-expert-mammalian-upstream-large-scale-m-f-d-lonza-ch-688d7b3c": "VS"
       },
       "de": {
-        "msat-process-expert-mammalian-upstream-large-scale-m-f-d-lonza-ch-688d7b3c": "VS"
+        "msat-process-expert-mammalian-upstream-large-scale-m-f-d-lonza-ch-688d7b3c": "VS",
+        "msat-prozessexperte-saugetiere-im-vorgelagerten-gro-ma-stab-m-w-d-lonza-visp-09fd2b6e": "VS"
       },
       "fr": {
-        "msat-process-expert-mammalian-upstream-large-scale-m-f-d-lonza-ch-688d7b3c": "VS"
+        "msat-process-expert-mammalian-upstream-large-scale-m-f-d-lonza-ch-688d7b3c": "VS",
+        "msat-expert-en-processus-mammalien-en-amont-grande-echelle-h-f-d-lonza-visp-048062be": "VS"
       }
     },
     "postalCode": "3930",

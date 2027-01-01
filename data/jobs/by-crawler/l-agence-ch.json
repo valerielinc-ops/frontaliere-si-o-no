@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "l-agence-ch-1669e660e161",
-      "slug": "falegname-per-lavori-d-officina-afc-o-con-esperienza-l-agence-sa-monthey-vs",
+      "slug": "falegname-per-lavori-d-officina-afc-o-con-esperienza-l-agence-sa-monthey",
       "slugByLocale": {
-        "it": "falegname-per-lavori-d-officina-afc-o-con-esperienza-l-agence-sa-monthey-vs",
-        "en": "carpenter-for-cfc-workshop-work-or-with-experience-l-agence-sa-monthey-vs",
-        "de": "carpenter-fur-cfc-werkstattarbeit-oder-mit-erfahrung-l-agence-sa-monthey-vs",
-        "fr": "menuisier-pour-travaux-d-atelier-cfc-ou-avec-experience-monthey-vs-l-agence-ch-ch"
+        "fr": "menuisier-pour-travaux-d-atelier-cfc-ou-avec-experience-monthey-vs-l-agence-ch-ch",
+        "it": "falegname-per-lavori-d-officina-afc-o-con-esperienza-l-agence-sa-monthey",
+        "en": "carpenter-for-cfc-workshop-work-or-with-experience-l-agence-sa-monthey",
+        "de": "carpenter-fur-cfc-werkstattarbeit-oder-mit-erfahrung-l-agence-sa-monthey"
       },
       "company": "L-Agence SA",
       "companyKey": "l-agence-ch",
@@ -54,21 +54,6 @@
       "applyUrl": "https://l-agence.ch/emplois/menuisier-pour-travaux-d-atelier-cfc-ou-avec-experience-monthey-sw-0027",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "it": [
-          "menuisier-pour-travaux-d-atelier-cfc-ou-avec-experience-monthey-vs-l-agence-ch-ch"
-        ],
-        "en": [
-          "menuisier-pour-travaux-d-atelier-cfc-ou-avec-experience-monthey-vs-l-agence-ch-ch"
-        ],
-        "de": [
-          "menuisier-pour-travaux-d-atelier-cfc-ou-avec-experience-monthey-vs-l-agence-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "menuisier-pour-travaux-d-atelier-cfc-ou-avec-experience-monthey-vs-l-agence-ch-ch"
-      ],
-      "firstSeenAt": "2026-12-31T22:03:03.975Z",
       "salaryMin": 69000,
       "salaryMax": 101000,
       "salarySource": "estimated",
@@ -98,16 +83,42 @@
       },
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-09T10:05:56.492Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-31T22:03:03.975Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "menuisier-pour-travaux-d-atelier-cfc-ou-avec-experience-monthey-vs-l-agence-ch-ch",
+          "falegname-per-lavori-d-officina-afc-o-con-esperienza-l-agence-sa-monthey-vs"
+        ],
+        "en": [
+          "falegname-per-lavori-d-officina-afc-o-con-esperienza-l-agence-sa-monthey-vs",
+          "menuisier-pour-travaux-d-atelier-cfc-ou-avec-experience-monthey-vs-l-agence-ch-ch",
+          "carpenter-for-cfc-workshop-work-or-with-experience-l-agence-sa-monthey-vs"
+        ],
+        "de": [
+          "falegname-per-lavori-d-officina-afc-o-con-esperienza-l-agence-sa-monthey-vs",
+          "menuisier-pour-travaux-d-atelier-cfc-ou-avec-experience-monthey-vs-l-agence-ch-ch",
+          "carpenter-fur-cfc-werkstattarbeit-oder-mit-erfahrung-l-agence-sa-monthey-vs"
+        ],
+        "fr": [
+          "falegname-per-lavori-d-officina-afc-o-con-esperienza-l-agence-sa-monthey-vs"
+        ]
+      },
+      "previousSlugs": [
+        "menuisier-pour-travaux-d-atelier-cfc-ou-avec-experience-monthey-vs-l-agence-ch-ch",
+        "falegname-per-lavori-d-officina-afc-o-con-esperienza-l-agence-sa-monthey-vs",
+        "carpenter-for-cfc-workshop-work-or-with-experience-l-agence-sa-monthey-vs",
+        "carpenter-fur-cfc-werkstattarbeit-oder-mit-erfahrung-l-agence-sa-monthey-vs"
+      ]
     },
     {
       "id": "l-agence-ch-475a3f426b54",
-      "slug": "produttore-di-metallo-cfc-o-con-esperienza-l-agence-sa-aigle-vd",
+      "slug": "produttore-di-metallo-cfc-o-con-esperienza-l-agence-sa-aigle",
       "slugByLocale": {
-        "it": "produttore-di-metallo-cfc-o-con-esperienza-l-agence-sa-aigle-vd",
-        "en": "metal-constructor-cfc-or-with-experience-l-agence-sa-aigle-vd",
-        "de": "metallkonstruktor-cfc-oder-mit-erfahrung-l-agence-sa-aigle-vd",
-        "fr": "constructeur-metallique-cfc-ou-avec-experience-aigle-vd-l-agence-ch-ch"
+        "fr": "constructeur-metallique-cfc-ou-avec-experience-aigle-vd-l-agence-ch-ch",
+        "it": "produttore-di-metallo-cfc-o-con-esperienza-l-agence-sa-aigle",
+        "en": "metal-constructor-cfc-or-with-experience-l-agence-sa-aigle",
+        "de": "metallkonstruktor-cfc-oder-mit-erfahrung-l-agence-sa-aigle"
       },
       "company": "L-Agence SA",
       "companyKey": "l-agence-ch",
@@ -151,21 +162,6 @@
       "applyUrl": "https://l-agence.ch/emplois/constructeur-metallique-cfc-ou-avec-experience-aigle-sw-0030",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "it": [
-          "constructeur-metallique-cfc-ou-avec-experience-aigle-vd-l-agence-ch-ch"
-        ],
-        "en": [
-          "constructeur-metallique-cfc-ou-avec-experience-aigle-vd-l-agence-ch-ch"
-        ],
-        "de": [
-          "constructeur-metallique-cfc-ou-avec-experience-aigle-vd-l-agence-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "constructeur-metallique-cfc-ou-avec-experience-aigle-vd-l-agence-ch-ch"
-      ],
-      "firstSeenAt": "2026-12-31T22:03:03.973Z",
       "salaryMin": 69000,
       "salaryMax": 101000,
       "salarySource": "estimated",
@@ -181,16 +177,42 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T10:05:56.491Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-31T22:03:03.973Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "constructeur-metallique-cfc-ou-avec-experience-aigle-vd-l-agence-ch-ch",
+          "produttore-di-metallo-cfc-o-con-esperienza-l-agence-sa-aigle-vd"
+        ],
+        "en": [
+          "produttore-di-metallo-cfc-o-con-esperienza-l-agence-sa-aigle-vd",
+          "constructeur-metallique-cfc-ou-avec-experience-aigle-vd-l-agence-ch-ch",
+          "metal-constructor-cfc-or-with-experience-l-agence-sa-aigle-vd"
+        ],
+        "de": [
+          "produttore-di-metallo-cfc-o-con-esperienza-l-agence-sa-aigle-vd",
+          "constructeur-metallique-cfc-ou-avec-experience-aigle-vd-l-agence-ch-ch",
+          "metallkonstruktor-cfc-oder-mit-erfahrung-l-agence-sa-aigle-vd"
+        ],
+        "fr": [
+          "produttore-di-metallo-cfc-o-con-esperienza-l-agence-sa-aigle-vd"
+        ]
+      },
+      "previousSlugs": [
+        "constructeur-metallique-cfc-ou-avec-experience-aigle-vd-l-agence-ch-ch",
+        "produttore-di-metallo-cfc-o-con-esperienza-l-agence-sa-aigle-vd",
+        "metal-constructor-cfc-or-with-experience-l-agence-sa-aigle-vd",
+        "metallkonstruktor-cfc-oder-mit-erfahrung-l-agence-sa-aigle-vd"
+      ]
     },
     {
       "id": "l-agence-ch-b5fc671bff5b",
-      "slug": "cfc-automatico-o-con-esperienza-l-agence-sa-aigle-vd",
+      "slug": "cfc-automatico-o-con-esperienza-l-agence-sa-aigle",
       "slugByLocale": {
-        "it": "cfc-automatico-o-con-esperienza-l-agence-sa-aigle-vd",
-        "en": "automaticien-cfc-ou-avec-experience-aigle-vd-l-agence-ch-ch",
-        "de": "automatische-fckw-oder-mit-erfahrung-l-agence-sa-aigle-vd",
-        "fr": "automaticien-cfc-ou-avec-experience-aigle-vd-l-agence-ch-ch"
+        "fr": "automaticien-cfc-ou-avec-experience-aigle-vd-l-agence-ch-ch",
+        "it": "cfc-automatico-o-con-esperienza-l-agence-sa-aigle",
+        "en": "automatic-cfc-or-with-experience-l-agence-sa-aigle",
+        "de": "automatische-fckw-oder-mit-erfahrung-l-agence-sa-aigle"
       },
       "company": "L-Agence SA",
       "companyKey": "l-agence-ch",
@@ -234,18 +256,6 @@
       "applyUrl": "https://l-agence.ch/emplois/automaticien-cfc-ou-avec-experience-aigle-sw-0029",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "it": [
-          "automaticien-cfc-ou-avec-experience-aigle-vd-l-agence-ch-ch"
-        ],
-        "de": [
-          "automaticien-cfc-ou-avec-experience-aigle-vd-l-agence-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "automaticien-cfc-ou-avec-experience-aigle-vd-l-agence-ch-ch"
-      ],
-      "firstSeenAt": "2026-12-31T22:03:03.974Z",
       "salaryMin": 69000,
       "salaryMax": 101000,
       "salarySource": "estimated",
@@ -261,16 +271,40 @@
       },
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T10:05:56.491Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-31T22:03:03.974Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "automaticien-cfc-ou-avec-experience-aigle-vd-l-agence-ch-ch",
+          "cfc-automatico-o-con-esperienza-l-agence-sa-aigle-vd"
+        ],
+        "de": [
+          "cfc-automatico-o-con-esperienza-l-agence-sa-aigle-vd",
+          "automaticien-cfc-ou-avec-experience-aigle-vd-l-agence-ch-ch",
+          "automatische-fckw-oder-mit-erfahrung-l-agence-sa-aigle-vd"
+        ],
+        "en": [
+          "cfc-automatico-o-con-esperienza-l-agence-sa-aigle-vd",
+          "automaticien-cfc-ou-avec-experience-aigle-vd-l-agence-ch-ch"
+        ],
+        "fr": [
+          "cfc-automatico-o-con-esperienza-l-agence-sa-aigle-vd"
+        ]
+      },
+      "previousSlugs": [
+        "automaticien-cfc-ou-avec-experience-aigle-vd-l-agence-ch-ch",
+        "cfc-automatico-o-con-esperienza-l-agence-sa-aigle-vd",
+        "automatische-fckw-oder-mit-erfahrung-l-agence-sa-aigle-vd"
+      ]
     },
     {
       "id": "l-agence-ch-dea18c20b1fe",
-      "slug": "assistente-amministrativo-a-l-agence-sa-monthey-vs",
+      "slug": "assistente-amministrativo-a-l-agence-sa-monthey",
       "slugByLocale": {
-        "it": "assistente-amministrativo-a-l-agence-sa-monthey-vs",
-        "en": "administrative-assistant-l-agence-sa-monthey-vs",
-        "de": "assistent-e-administratif-ve-l-agence-sa-monthey-vs",
-        "fr": "assistant-e-administratif-ve-monthey-vs-l-agence-ch-ch"
+        "fr": "assistant-e-administratif-ve-monthey-vs-l-agence-ch-ch",
+        "it": "assistente-amministrativo-a-l-agence-sa-monthey",
+        "en": "administrative-assistant-l-agence-sa-monthey",
+        "de": "assistent-e-administratif-ve-l-agence-sa-monthey"
       },
       "company": "L-Agence SA",
       "companyKey": "l-agence-ch",
@@ -314,21 +348,6 @@
       "applyUrl": "https://l-agence.ch/emplois/assistant-e-administratif-ve-monthey-sw-0028",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "it": [
-          "assistant-e-administratif-ve-monthey-vs-l-agence-ch-ch"
-        ],
-        "en": [
-          "assistant-e-administratif-ve-monthey-vs-l-agence-ch-ch"
-        ],
-        "de": [
-          "assistant-e-administratif-ve-monthey-vs-l-agence-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "assistant-e-administratif-ve-monthey-vs-l-agence-ch-ch"
-      ],
-      "firstSeenAt": "2026-12-31T22:03:03.975Z",
       "salaryMin": 61000,
       "salaryMax": 91000,
       "salarySource": "estimated",
@@ -358,7 +377,33 @@
       },
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-09T10:05:56.491Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-31T22:03:03.975Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-e-administratif-ve-monthey-vs-l-agence-ch-ch",
+          "assistente-amministrativo-a-l-agence-sa-monthey-vs"
+        ],
+        "en": [
+          "assistente-amministrativo-a-l-agence-sa-monthey-vs",
+          "assistant-e-administratif-ve-monthey-vs-l-agence-ch-ch",
+          "administrative-assistant-l-agence-sa-monthey-vs"
+        ],
+        "de": [
+          "assistente-amministrativo-a-l-agence-sa-monthey-vs",
+          "assistant-e-administratif-ve-monthey-vs-l-agence-ch-ch",
+          "assistent-e-administratif-ve-l-agence-sa-monthey-vs"
+        ],
+        "fr": [
+          "assistente-amministrativo-a-l-agence-sa-monthey-vs"
+        ]
+      },
+      "previousSlugs": [
+        "assistant-e-administratif-ve-monthey-vs-l-agence-ch-ch",
+        "assistente-amministrativo-a-l-agence-sa-monthey-vs",
+        "administrative-assistant-l-agence-sa-monthey-vs",
+        "assistent-e-administratif-ve-l-agence-sa-monthey-vs"
+      ]
     },
     {
       "id": "l-agence-ch-b08627e3ac95",

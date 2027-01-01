@@ -255577,11 +255577,11 @@
     },
     {
       "id": "fachkraft-69bebf1ad240",
-      "slug": "pittore-trice-per-fantastici-lavori-in-interni-ed-esterni-fachkraft-ch-gmbh-kulm-aargau",
+      "slug": "pittore-trice-per-fantastici-lavori-in-interni-ed-esterni-fachkraft-ch-gmbh-kulm",
       "slugByLocale": {
-        "it": "pittore-trice-per-fantastici-lavori-in-interni-ed-esterni-fachkraft-ch-gmbh-kulm-aargau",
-        "en": "painter-for-great-work-indoors-and-outdoors-fachkraft-ch-gmbh-kulm-aargau",
         "de": "maler-in-fur-tolle-arbeiten-im-innen-und-aussenbereich-fachkraft-ch-gmbh-kulm",
+        "it": "pittore-trice-per-fantastici-lavori-in-interni-ed-esterni-fachkraft-ch-gmbh-kulm",
+        "en": "painter-for-great-work-indoors-and-outdoors-fachkraft-ch-gmbh-kulm-aargau",
         "fr": "peintre-pour-de-superbes-travaux-a-l-interieur-et-a-l-exterieur-fachkraft-ch-gmbh-kulm-aargau"
       },
       "company": "fachkraft.ch GmbH",
@@ -255630,29 +255630,33 @@
         "codeRevision": "ee319471ff22b270",
         "fetchedAt": "2027-01-01T10:28:33.856Z"
       },
-      "previousSlugs": [
-        "maler-in-per-tolle-arbeiten-im-innen-e-aussenbereich-fachkraft-ch-gmbh-kulm",
-        "maler-in-fur-tolle-arbeiten-im-innen-und-aussenbereich-kulm-aargau-fachkraft-ch"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "maler-in-fur-tolle-arbeiten-im-innen-und-aussenbereich-kulm-aargau-fachkraft-ch",
-          "maler-in-per-tolle-arbeiten-im-innen-e-aussenbereich-fachkraft-ch-gmbh-kulm"
+          "maler-in-per-tolle-arbeiten-im-innen-e-aussenbereich-fachkraft-ch-gmbh-kulm",
+          "pittore-trice-per-fantastici-lavori-in-interni-ed-esterni-fachkraft-ch-gmbh-kulm-aargau"
         ],
-        "en": [
+        "de": [
+          "pittore-trice-per-fantastici-lavori-in-interni-ed-esterni-fachkraft-ch-gmbh-kulm-aargau",
           "maler-in-per-tolle-arbeiten-im-innen-e-aussenbereich-fachkraft-ch-gmbh-kulm",
           "maler-in-fur-tolle-arbeiten-im-innen-und-aussenbereich-kulm-aargau-fachkraft-ch"
         ],
-        "de": [
+        "en": [
+          "pittore-trice-per-fantastici-lavori-in-interni-ed-esterni-fachkraft-ch-gmbh-kulm-aargau",
           "maler-in-per-tolle-arbeiten-im-innen-e-aussenbereich-fachkraft-ch-gmbh-kulm",
           "maler-in-fur-tolle-arbeiten-im-innen-und-aussenbereich-kulm-aargau-fachkraft-ch"
         ],
         "fr": [
+          "pittore-trice-per-fantastici-lavori-in-interni-ed-esterni-fachkraft-ch-gmbh-kulm-aargau",
           "maler-in-per-tolle-arbeiten-im-innen-e-aussenbereich-fachkraft-ch-gmbh-kulm",
           "maler-in-fur-tolle-arbeiten-im-innen-und-aussenbereich-kulm-aargau-fachkraft-ch"
         ]
       },
-      "firstSeenAt": "2026-12-24T10:43:16.179Z",
+      "previousSlugs": [
+        "pittore-trice-per-fantastici-lavori-in-interni-ed-esterni-fachkraft-ch-gmbh-kulm-aargau",
+        "maler-in-per-tolle-arbeiten-im-innen-e-aussenbereich-fachkraft-ch-gmbh-kulm",
+        "maler-in-fur-tolle-arbeiten-im-innen-und-aussenbereich-kulm-aargau-fachkraft-ch"
+      ],
       "salaryMin": 62500,
       "salaryMax": 93500,
       "salarySource": "estimated",
@@ -255671,6 +255675,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-24T10:32:41.584Z",
       "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-24T10:43:16.179Z",
       "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {

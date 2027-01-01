@@ -89,11 +89,12 @@ import {
   MAX_PORTAL_PHOTO_BYTES,
   documentFileId,
   documentsView,
+  documentFilePatch,
   documentFilesOf,
   openRequiredDocuments,
   photoFileAccepted,
   photoFilesOf,
-  requiredDocumentsOf,
+  requiredDocumentById,
   requiredDocumentsFor,
   sanitizeClientCheck,
 } from './assistedApplicationExtraDocuments.js';
@@ -317,7 +318,7 @@ function postalPacketChecklist({ draft, flow, orderId, locale }) {
     const given = flow?.documents?.[document.id] || {};
     const exemption = (document.exemptions || []).includes(given.exemption) ? given.exemption : '';
     const files = document.kind === 'photo'
-      ? photoFilesOf(flow, orderId, document) : documentFilesOf(flow, orderId, document.id);
+      ? photoFilesOf(flow, orderId, document) : documentFilesOf(flow, orderId, document);
     const status = exemption ? 'exempt'
       : document.localOnly ? 'local'
         : document.delivery === 'service' || files.length ? 'included' : 'missing';
@@ -930,11 +931,12 @@ function uploadedBytes(body, tooLarge) {
  * (owner rule of 2027-01-01: kept as it is, with a notice at most; its real
  * type from its bytes, the browser's verdict recorded as given), or a file removed. Nothing
  * else: a required document is given, or the application waits
- * (assistedApplicationExtraDocuments.js).
+ * (assistedApplicationExtraDocuments.js). A requirement that stands for several
+ * entries of the posting keeps each file under the id it was given for.
  */
 async function saveDocumentChange({ db, bucket, orderId, flow, requested, action, body, nowMs }) {
   const flowRef = flowRefFor(db, orderId);
-  const filesOf = (current) => documentFilesOf(current, orderId, requested.id);
+  const filesOf = (current) => documentFilesOf(current, orderId, requested);
   const canStoreFile = !requested.localOnly
     && requested.delivery !== 'service'
     && (requested.delivery !== 'offline' || flow?.postalSubmission?.enabled === true);
@@ -971,8 +973,8 @@ async function saveDocumentChange({ db, bucket, orderId, flow, requested, action
       repeated = alreadyGiven((await transaction.get(flowRef)).data() || {});
       if (repeated) return false;
       const current = (await transaction.get(flowRef)).data() || {};
-      const files = filesOf(current);
-      if (files.length >= MAX_FILES_PER_DOCUMENT) return false;
+      if (filesOf(current).length >= MAX_FILES_PER_DOCUMENT) return false;
+      const files = documentFilesOf(current, orderId, requested.id);
       transaction.set(flowRef, { documents: { [requested.id]: { files: [...files, file], exemption: null } }, updatedAt: nowMs }, { merge: true });
       return true;
     });
@@ -989,10 +991,9 @@ async function saveDocumentChange({ db, bucket, orderId, flow, requested, action
     let removed = null;
     await db.runTransaction(async (transaction) => {
       const current = (await transaction.get(flowRef)).data() || {};
-      const files = filesOf(current);
-      removed = files.find((file) => documentFileId(file.key) === fileId) || null;
+      removed = filesOf(current).find((file) => documentFileId(file.key) === fileId) || null;
       if (!removed) return;
-      transaction.set(flowRef, { documents: { [requested.id]: { files: files.filter((file) => file !== removed) } }, updatedAt: nowMs }, { merge: true });
+      transaction.set(flowRef, { documents: documentFilePatch(current, orderId, requested, removed.key), updatedAt: nowMs }, { merge: true });
     });
     if (!removed) throw new ReviewError('invalid_file');
     if (bucket) await bucket.file(removed.key).delete().catch(() => {});
@@ -1092,7 +1093,7 @@ export async function handleAssistedApplicationReview(req, deps) {
       const documentFiles = flow?.postalSubmission?.enabled === true
         ? requiredDocumentsFor(draft, reviewFlow).filter((document) => !document.localOnly)
           .flatMap((document) => document.kind === 'photo'
-            ? photoFilesOf(flow, orderId, document) : documentFilesOf(flow, orderId, document.id))
+            ? photoFilesOf(flow, orderId, document) : documentFilesOf(flow, orderId, document))
         : [];
       const [coverLetterUrl, tailoredCvUrl, inPlaceCvUrl, originalCvUrl, ...documentAndKeptUrls] = await Promise.all([
         sign(draft?.coverLetterPdfKey),
@@ -1224,7 +1225,7 @@ export async function handleAssistedApplicationReview(req, deps) {
     }
     if (DOCUMENT_ACTIONS.has(action)) {
       if (!DOCUMENT_STATES.has(flow.state)) throw new ReviewError('not_allowed', 409);
-      const requested = requiredDocumentsFor(draft, flow).find((item) => item.id === String(body.documentId || ''));
+      const requested = requiredDocumentById(draft, flow, body.documentId);
       if (!requested) throw new ReviewError('invalid_document');
       await saveDocumentChange({ db: deps.db, bucket: deps.bucket, orderId, flow, requested, action, body, nowMs });
       // The holds are evaluated again: the last document given starts the 12 h clock,
