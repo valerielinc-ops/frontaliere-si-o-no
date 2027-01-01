@@ -251,6 +251,20 @@ describe('AssistedApplicationOffer, two ways to pay', () => {
     expect(aside).toHaveClass('contents', 'md:sticky');
   });
 
+  it('puts the benefits under the prices when the payment is only a button in the bar', () => {
+    renderOffer();
+    const benefits = () => screen.getByTestId('assisted-application-supporting-benefits');
+    expect(screen.getByTestId('assisted-application-offer-aside')).toContainElement(benefits());
+    cleanup();
+
+    renderOffer({ paymentInBar: true });
+    expect(screen.getByTestId('assisted-application-offer-aside')).not.toContainElement(benefits());
+    expect(screen.getByTestId('assisted-application-payment-options').compareDocumentPosition(benefits()))
+      .toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    // Same place as before in the single stack of a phone.
+    expect(benefits()).toHaveClass('order-5');
+  });
+
   it('on a phone sums up company, place, pay and contract on two lines and keeps the prices', () => {
     renderOffer();
 
