@@ -8,6 +8,7 @@ import type { EmployerResponse } from './assistedApplicationEmployerResponse';
 
 import { ASSISTED_APPLICATION_REVIEW_URL } from './functionsBase';
 import { mergeLocalPostalDocuments, type LocalPostalDocument } from './assistedApplicationPostalPacket';
+import { MAX_UPLOAD_BYTES } from './uploadedFile';
 
 export type ReviewAction = 'approve' | 'reject' | 'withdraw' | 'answers' | 'confirm_submitted' | 'cv_choice' | 'edit' | 'followup_send' | 'followup_skip'
   | 'document_upload' | 'document_remove' | 'document_recheck' | 'document_set_prepared' | 'document_set_exemption' | 'photo_upload' | 'photo_remove' | 'cv_lines';
@@ -60,6 +61,8 @@ export interface ReviewDocument {
     uploadedAt: number | null;
     clientCheck: { verdict: 'match' | 'mismatch' | 'looks_like_cv' | 'unreadable' | 'unknown'; matched: string; version?: number };
     url: string | null;
+    /** False for a saved photo that the portal's own field would refuse. */
+    portalReady?: boolean;
   }>;
 }
 
@@ -100,6 +103,8 @@ export interface ReviewQuestion {
   group?: 'only_you' | 'all' | 'prepared';
   /** The answer is kept in the candidate's profile and offered again on their next applications. */
   savesToProfile?: boolean;
+  /** The answer may be health, criminal-record or document data: an unsaved one never rests in the browser. */
+  sensitive?: boolean;
   /** Earliest accepted date (YYYY-MM-DD) for a start-date question, else null. */
   minDate?: string | null;
   /** Proposed start date shown in the empty field (saved only by the candidate). */
@@ -195,6 +200,18 @@ export interface ReviewCompanyContact {
 /** `searching`: the search is running; `done`: the people found, possibly none. Absent when the page shows nothing. */
 export type ReviewCompanyContacts = { status: 'searching' } | { status: 'done'; contacts: ReviewCompanyContact[]; searchedAt: number | null };
 
+/** Written by the candidate and not saved as an answer (functions/src/assistedApplicationKeptAnswers.js): shown as written. */
+export interface ReviewKeptAnswer {
+  id: string;
+  text: string;
+  /** The question it answered. */
+  question: string;
+  /** Why it was refused, in the candidate's language ('' when another answer refused the save). */
+  message: string;
+  /** The page still asks that question: the text goes back into its field. */
+  matched: boolean;
+}
+
 export interface ReviewPayload {
   ok: true;
   employerResponse?: EmployerResponse | null;
@@ -237,6 +254,8 @@ export interface ReviewPayload {
   postalPacket?: {
     ready: boolean;
     unsupportedFiles: string[];
+    /** Saved files that cannot be pages of the packet: the candidate prints them apart. */
+    separateFiles?: string[];
     missingDocuments: string[];
     localDocuments: Array<{ id: string; label: string; required: boolean }>;
     missingSizes: boolean;
@@ -264,6 +283,8 @@ export interface ReviewPayload {
   answers: Record<string, string>;
   /** CV answer suggestions the candidate explicitly cleared in this draft round. */
   dismissedAnswerSuggestionIds?: string[];
+  /** What the candidate wrote and an earlier save could not take. */
+  keptAnswers?: ReviewKeptAnswer[];
   /** Opaque version of the exact question payload shown; contains no answer values. */
   answerQuestionSnapshots?: Record<string, string>;
   /** Opaque revision (keyed HMAC) of each shown answer as stored when the page loaded. */
@@ -272,6 +293,8 @@ export interface ReviewPayload {
   documents?: ReviewDocument[];
   documentLimits?: { maxBytes: number; maxFiles: number };
   feedback: Array<{ round: number; text: string }>;
+  /** Longest request for changes accepted. */
+  feedbackMaxChars?: number;
   /** The tailored ATS CV, sent unless the candidate chooses their original. */
   tailoredCv: {
     url: string | null;
@@ -376,6 +399,16 @@ export async function downloadPostalPacket(
   window.setTimeout(() => URL.revokeObjectURL(href), 30_000);
 }
 
+// A file is long to send and a phone's connection drops: the same request goes again, twice at most.
+const UPLOAD_RETRY_DELAYS_MS = [1_500, 5_000];
+const isPassing = (error: unknown) => !(error instanceof ReviewRequestError)
+  || /^(?:http_50[0234]|storage_unavailable)$/.test(error.code);
+
+/**
+ * Sends one action of the review page. An upload that fails on the way is tried again by itself, with the same
+ * `uploadId`: the server stores a file once even when only its answer was lost (saveDocumentChange in
+ * functions/src/assistedApplicationReview.js).
+ */
 export async function sendReviewAction(
   token: string,
   action: ReviewAction,
@@ -394,13 +427,30 @@ export async function sendReviewAction(
     editSnapshot?: string;
     answerQuestionSnapshots?: Record<string, string>;
     answerRevisions?: Record<string, string>;
+    /** The ids the candidate typed in: a refused save keeps their text on the server, never our own proposals. */
+    answersWritten?: string[];
+    /** The ids whose kept text the page shows: a save settles them. */
+    keptAnswersShown?: string[];
+    choices?: Record<string, ReviewCvLineChoice>;
   } = {},
-): Promise<{ ok: true; state: string }> {
-  return parse(await fetch(ASSISTED_APPLICATION_REVIEW_URL, {
+): Promise<{ ok: true; state: string; unmatched?: string[] }> {
+  const isUpload = action === 'document_upload' || action === 'photo_upload';
+  const delays = isUpload ? UPLOAD_RETRY_DELAYS_MS : [];
+  const body = JSON.stringify({ t: token, action, ...(isUpload ? { uploadId: crypto.randomUUID() } : {}), ...extra });
+  const send = async () => parse(await fetch(ASSISTED_APPLICATION_REVIEW_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ t: token, action, ...extra }),
+    body,
   }));
+  for (const delay of delays) {
+    try {
+      return await send();
+    } catch (error) {
+      if (!isPassing(error)) throw error;
+      await new Promise((resolve) => { setTimeout(resolve, delay); });
+    }
+  }
+  return send();
 }
 
 /** Versioned metadata only. The file is read and classified entirely in the browser. */
@@ -421,7 +471,7 @@ export async function recheckReviewDocument(
   if (!context || typeof context.label !== 'string' || typeof context.kind !== 'string'
     || !Array.isArray(context.keywords) || !context.keywords.every((word: unknown) => typeof word === 'string')) throw new Error('invalid_check');
   const checkedDocument: CheckedDocument = { label: context.label, kind: context.kind, keywords: context.keywords };
-  if (descriptor.size !== file.size || descriptor.size > 10 * 1024 * 1024) throw new Error('invalid_file');
+  if (descriptor.size !== file.size || descriptor.size > MAX_UPLOAD_BYTES) throw new Error('invalid_file');
   const response = await fetch(descriptor.url, { signal, credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer' });
   if (!response.ok) throw new Error('file_unavailable');
   const declared = Number(response.headers.get('content-length'));

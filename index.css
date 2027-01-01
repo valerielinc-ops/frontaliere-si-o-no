@@ -3424,3 +3424,15 @@ main.seo-static-content .fuel-map-ssr-description {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
   column-gap: 10px !important;
 }
+/* Several payment methods: the frame has its own title already, and the rows sit closer. */
+.sumup-compact [data-sumup-id="choose_payment_method_title"] { display: none !important; }
+.sumup-compact [data-sumup-id="payment_option"] { margin: 0 0 8px !important; }
+/* Next to the left column there is room for name and number on one row: the form is a row shorter. */
+@media (min-width: 1024px) {
+  .sumup-compact div:has(> [data-sumup-id="hostedfield--cardholder_name"]) {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+    column-gap: 10px !important;
+  }
+  .sumup-compact div:has(> [data-sumup-id="hostedfield--cardholder_name"]) > :nth-child(n + 3) { grid-column: 1 / -1; }
+}

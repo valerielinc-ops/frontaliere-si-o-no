@@ -12,10 +12,11 @@ import {
   uploadCandidateProfileCv,
 } from '@/services/candidateJobProfile';
 import { computeCvMatch, type CvMatchResult } from '../../services/cvmatch';
+import UploadProblemNotice, { type FailedUpload } from '@/components/shared/UploadProblemNotice';
+import { MAX_UPLOAD_BYTES, problemOfError } from '@/services/uploadedFile';
 
 const SKILLS_STORAGE_PREFIX = 'frontaliere_job_affinity_skills';
 const MAX_SKILLS_LENGTH = 1000;
-const MAX_CV_FILE_BYTES = 5 * 1024 * 1024;
 const ANONYMOUS_PROFILE_KEY = 'anonymous';
 
 export interface JobCvFitMatcherProps {
@@ -66,11 +67,6 @@ function mergeSkills(...groups: string[][]): string[] {
     .slice(0, 40);
 }
 
-function supportedCvFile(file: File): 'too-large' | 'unsupported' | null {
-  if (file.size <= 0 || file.size > MAX_CV_FILE_BYTES) return 'too-large';
-  return /\.(?:pdf|docx?)$/i.test(file.name) ? null : 'unsupported';
-}
-
 export const JobCvFitMatcher: React.FC<JobCvFitMatcherProps> = ({
   requirements = [],
   preferredSkills = [],
@@ -90,6 +86,7 @@ export const JobCvFitMatcher: React.FC<JobCvFitMatcherProps> = ({
   const [isRemovingCv, setIsRemovingCv] = useState(false);
   const [confirmRemoveCv, setConfirmRemoveCv] = useState(false);
   const [cvError, setCvError] = useState('');
+  const [cvProblem, setCvProblem] = useState<FailedUpload | null>(null);
   const [cvStatus, setCvStatus] = useState('');
   const [cvStatusTone, setCvStatusTone] = useState<'success' | 'warning'>('success');
   const [skillsSaveError, setSkillsSaveError] = useState(false);
@@ -190,20 +187,13 @@ export const JobCvFitMatcher: React.FC<JobCvFitMatcherProps> = ({
     },
   ].filter((group) => group.skills.length > 0);
 
-  const handleCvUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    event.target.value = '';
+  const handleCvUpload = async (file: File | undefined) => {
     if (!file) return;
     if (!userId) {
       onRequireAuth?.();
       return;
     }
-    const validation = supportedCvFile(file);
-    if (validation) {
-      setCvError(t(validation === 'too-large' ? 'jobBoard.affinity.cvFileTooLarge' : 'jobBoard.affinity.cvUnsupportedType'));
-      return;
-    }
-
+    setCvProblem(null);
     setCvError('');
     setCvStatus('');
     setIsUploadingCv(true);
@@ -219,8 +209,8 @@ export const JobCvFitMatcher: React.FC<JobCvFitMatcherProps> = ({
         setCandidateSkillsText(nextSkills.join(', '));
         setIsEditing(true);
       }
-    } catch {
-      setCvError(t('jobBoard.affinity.cvUploadFailed'));
+    } catch (uploadError) {
+      setCvProblem({ file, problem: problemOfError(uploadError) });
     } finally {
       setIsUploadingCv(false);
     }
@@ -424,18 +414,22 @@ export const JobCvFitMatcher: React.FC<JobCvFitMatcherProps> = ({
             <input
               id="job-affinity-cv-file"
               type="file"
-              accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
               className="sr-only"
               disabled={isUploadingCv || isLoadingProfileSkills}
-              onChange={(event) => { void handleCvUpload(event); }}
+              onChange={(event) => {
+                const file = event.target.files?.[0];
+                event.target.value = '';
+                void handleCvUpload(file);
+              }}
               aria-label={t('jobBoard.affinity.uploadCv')}
             />
           )}
         </div>
 
-        <p className="text-xs leading-relaxed text-subtle">{t('jobBoard.affinity.cvPrivacy')}</p>
+        <p className="text-xs leading-relaxed text-subtle">{t('upload.anyFormat', { mb: MAX_UPLOAD_BYTES / (1024 * 1024) })} {t('jobBoard.affinity.cvPrivacy')}</p>
         {cvStatus && <p role="status" aria-live="polite" className={`text-sm ${cvStatusTone === 'success' ? 'text-success' : 'text-warning'}`}>{cvStatus}</p>}
         {cvError && <p role="alert" className="text-sm text-danger">{cvError}</p>}
+        <UploadProblemNotice failed={cvProblem} onRetry={(file) => { void handleCvUpload(file); }} disabled={isUploadingCv} />
 
         {cvOwnedByCandidate && !confirmRemoveCv && (
           <button

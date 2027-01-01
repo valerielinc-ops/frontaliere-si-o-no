@@ -1,6 +1,7 @@
 import { getAuth } from 'firebase-admin/auth';
 import { ASSISTED_APPLICATIONS_COLLECTION, hasAssistedApplicationConsent, isAssistedApplicationOrderActive } from './assistedApplicationConstants.js';
 import { isAssistedApplicationCvKey } from './assistedApplicationCvCheck.js';
+import { cleanExtension, opensInBrowser } from './lib/uploadedFileType.js';
 
 const SIGNED_URL_TTL_MS = 10 * 60 * 1000;
 
@@ -50,6 +51,8 @@ export async function handleGetAssistedApplicationCvUrl(req, deps) {
   const [url] = await file.getSignedUrl({
     action: 'read',
     expires: Date.now() + SIGNED_URL_TTL_MS,
+    // What is neither a PDF nor a picture is downloaded, never opened as a page.
+    ...(opensInBrowser(cleanExtension(key)) ? {} : { responseDisposition: 'attachment', responseType: 'application/octet-stream' }),
   });
   return { status: 200, body: { ok: true, url } };
 }

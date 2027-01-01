@@ -10,6 +10,7 @@ vi.mock('../functions/src/remoteConfigSecrets.js', () => ({
 
 const { handleAssistedApplicationReview, minDateFor, sendReviewResponse } = await import('../functions/src/assistedApplicationReview.js');
 const { permitOptions } = await import('../functions/src/lib/permitStatus.js');
+const { letterText, parseLetterText } = await import('../functions/src/assistedApplicationAiDraftCore.js');
 const { mintReviewToken } = await import('../functions/src/assistedApplicationReviewToken.js');
 const { CANDIDATE_REVIEW_MS } = await import('../functions/src/assistedApplicationFlow.js');
 const { MAX_FIT_GAPS, fitNoticeOf, fitNoticeWording } = await import('../functions/src/assistedApplicationFitNotice.js');
@@ -608,7 +609,7 @@ describe('candidate review API', () => {
       const page = await handleAssistedApplicationReview({ method: 'GET', query: { t: token() } }, deps());
       expect(page.body).toMatchObject({
         documents: [{ id: 'reports', label: 'Bulletins scolaires', required: true, quote: 'Vos bulletins', files: [] }, { id: 'eva', files: [] }],
-        documentLimits: { maxBytes: 10 * 1024 * 1024, maxFiles: 5 },
+        documentLimits: { maxBytes: 20 * 1024 * 1024, maxFiles: 15 },
         can: { approve: false, uploadDocuments: true },
       });
       expect((await post({ action: 'approve' })).body).toMatchObject({ error: 'questions_open' });
@@ -634,47 +635,115 @@ describe('candidate review API', () => {
       expect((await post({ action: 'approve' })).body).toMatchObject({ state: 'submitting' });
     });
 
-    it('accepts a photo or a scan, refuses another type, a file too large and a sixth file', async () => {
-      expect(await upload('reports', PNG)).toMatchObject({ status: 200 });
-      expect([...saved.keys()][0]).toMatch(/\.png$/);
-      expect(await upload('reports', Buffer.from('MZ not a document'))).toMatchObject({ status: 400, body: { error: 'file_type_not_allowed' } });
-      expect(await upload('reports', Buffer.alloc(10 * 1024 * 1024 + 1, 0x25))).toMatchObject({ status: 413, body: { error: 'file_too_large' } });
-      expect(await upload('nope', PDF)).toMatchObject({ status: 400, body: { error: 'invalid_document' } });
-      for (let i = 0; i < 4; i += 1) await upload('reports', PDF);
-      expect(await upload('reports', PDF)).toMatchObject({ status: 409, body: { error: 'too_many_files' } });
-      expect(store.read(`${BASE}/automation/flow`).documents.reports.files).toHaveLength(5);
-      // An unknown browser verdict is recorded as "could not check", never trusted.
-      await post({ action: 'document_remove', documentId: 'reports', fileId: store.read(`${BASE}/automation/flow`).documents.reports.files[4].key.split('/').pop() });
-      await upload('reports', PDF, { clientCheck: { verdict: 'trust_me' } });
-      expect(store.read(`${BASE}/automation/flow`).documents.reports.files.at(-1).clientCheck).toEqual({ verdict: 'unreadable', matched: '' });
+    const filesGiven = (id = 'reports') => store.read(`${BASE}/automation/flow`).documents?.[id]?.files ?? [];
+
+    it('keeps a photo, a scan and every other format as it is, and says what was not read', async () => {
+      const ZIP = [0x50, 0x4b, 0x03, 0x04];
+      const files: Array<[string, Buffer, string]> = [
+        ['pagella.png', PNG, 'png'],
+        ['IMG_0001.HEIC', Buffer.concat([Buffer.from([0, 0, 0, 0x18]), Buffer.from('ftypheic'), Buffer.alloc(12)]), 'heic'],
+        ['pagina.webp', Buffer.concat([Buffer.from('RIFF'), Buffer.alloc(4), Buffer.from('WEBPVP8 ')]), 'webp'],
+        ['lettera.odt', Buffer.concat([Buffer.from(ZIP), Buffer.from('mimetypeapplication/vnd.oasis.opendocument.text')]), 'odt'],
+        ['nota.rtf', Buffer.from('{\\rtf1 testo}'), 'rtf'],
+        ['nota.txt', Buffer.from('Attestato di frequenza'), 'txt'],
+        ['tesi.pages', Buffer.concat([Buffer.from(ZIP), Buffer.from('Index/Document.iwa')]), 'pages'],
+        ['protetto.pdf', Buffer.from('%PDF-1.7\n1 0 obj << /Encrypt 2 0 R >>'), 'pdf'],
+        ['senza estensione', Buffer.from([1, 2, 3, 4, 5, 6, 7, 8, 9]), 'bin'],
+      ];
+      for (const [fileName, content] of files) expect(await upload('reports', content, { fileName, clientCheck: { verdict: 'unreadable' } })).toMatchObject({ status: 200 });
+      expect(filesGiven().map((file: any) => [file.name, file.detectedType])).toEqual(files.map(([name, , type]) => [name, type]));
+      // The very bytes the person gave.
+      expect([...saved.values()].map(({ content }) => content)).toEqual(files.map(([, content]) => content));
+      // Every one is counted as given, and shown on the page.
+      expect(store.read(`${BASE}/automation/flow`).heldBy).not.toContain('document:reports');
+      const page = await handleAssistedApplicationReview({ method: 'GET', query: { t: token() } }, deps());
+      expect(page.body.documents[0].files).toHaveLength(files.length);
     });
 
-    it('checks a required photo against the portal accept list and byte limit before storing it', async () => {
+    it('stores what a browser must not open as a download, never as HTML or SVG', async () => {
+      await upload('reports', Buffer.from('<html><script>alert(1)</script></html>'), { fileName: 'pagina.html' });
+      await upload('reports', Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"/>'), { fileName: 'logo.svg' });
+      await upload('reports', Buffer.from('echo ciao'), { fileName: 'script.sh' });
+      await upload('reports', PDF);
+      expect([...saved.values()].map(({ options }) => [options.contentType, options.contentDisposition])).toEqual([
+        ['application/octet-stream', 'attachment'], ['application/octet-stream', 'attachment'], ['application/octet-stream', 'attachment'], ['application/pdf', undefined],
+      ]);
+      expect([...saved.keys()].map((key) => key.split('.').pop())).toEqual(['html', 'svg', 'bin', 'pdf']);
+    });
+
+    it('refuses only an empty file, a program and a file over the limit, each with its own reason in four languages', async () => {
+      expect(await upload('reports', Buffer.alloc(0))).toMatchObject({ status: 400, body: { error: 'file_empty' } });
+      for (const head of ['MZ not a document', '\x7fELF', '#!/bin/sh']) {
+        expect(await upload('reports', Buffer.from(head, 'latin1'), { fileName: 'certificato.pdf' })).toMatchObject({ status: 400, body: { error: 'file_is_program' } });
+      }
+      expect(await upload('reports', Buffer.alloc(20 * 1024 * 1024 + 1, 0x25))).toMatchObject({ status: 413, body: { error: 'file_too_large', maxBytes: 20 * 1024 * 1024 } });
+      expect(saved.size).toBe(0);
+      // At the limit it is kept: the old limit was half of it.
+      expect(await upload('reports', Buffer.concat([PDF, Buffer.alloc(20 * 1024 * 1024 - PDF.length)]))).toMatchObject({ status: 200 });
+      for (const code of ['file_empty', 'file_is_program', 'file_too_large', 'too_many_files']) {
+        for (const strings of [itCore, enCore, deCore, frCore]) expect(String(strings[`jobBoard.assisted.review.error.${code}`] || '').trim()).not.toBe('');
+      }
+    });
+
+    it('counts the files of a document, and trusts no verdict it does not know', async () => {
+      expect(await upload('nope', PDF)).toMatchObject({ status: 400, body: { error: 'invalid_document' } });
+      for (let i = 0; i < 15; i += 1) expect(await upload('reports', PDF)).toMatchObject({ status: 200 });
+      expect(await upload('reports', PDF)).toMatchObject({ status: 409, body: { error: 'too_many_files' } });
+      expect(filesGiven()).toHaveLength(15);
+      // An unknown browser verdict is recorded as "could not check", never trusted.
+      await post({ action: 'document_remove', documentId: 'reports', fileId: filesGiven()[14].key.split('/').pop() });
+      await upload('reports', PDF, { clientCheck: { verdict: 'trust_me' } });
+      expect(filesGiven().at(-1).clientCheck).toEqual({ verdict: 'unreadable', matched: '' });
+    });
+
+    it('stores a file once when the page sends it again after a lost answer', async () => {
+      const uploadId = '0d9f6a52-7b1e-4c55-9a39-1f2e3d4c5b6a';
+      expect(await upload('reports', PDF, { uploadId })).toMatchObject({ status: 200 });
+      expect(await upload('reports', PDF, { uploadId })).toMatchObject({ status: 200 });
+      expect(filesGiven()).toHaveLength(1);
+      expect(saved.size).toBe(1);
+      // The same file chosen twice on purpose is two uploads.
+      await upload('reports', PDF, { uploadId: '5b6a0d9f-7b1e-4c55-9a39-1f2e3d4c6a52' });
+      expect(filesGiven()).toHaveLength(2);
+    });
+
+    const askForPhoto = async (limits: Record<string, unknown>) => {
       await store.db.collection('assisted_applications').doc(ORDER).collection('ai_drafts').doc('current').set(draft({
-        questions: [],
-        requiredDocuments: [{
-          id: 'portal_photo', label: 'Foto', kind: 'photo', required: true,
-          accept: 'image/jpeg', maxBytes: JPEG_2X2.length - 1,
-        }],
+        questions: [], requiredDocuments: [{ id: 'portal_photo', label: 'Foto', kind: 'photo', required: true, ...limits }],
       }));
       await store.db.collection('assisted_applications').doc(ORDER).collection('automation').doc('flow')
         .set({ state: 'candidate_review', heldBy: ['document:portal_photo'], heldSince: T0 }, { merge: true });
+    };
 
-      expect(await upload('portal_photo', PNG)).toMatchObject({ status: 415, body: { error: 'file_type_not_allowed' } });
-      expect(await upload('portal_photo', JPEG_2X2, { fileName: 'photo.jpg' }))
-        .toMatchObject({ status: 413, body: { error: 'file_too_large', maxBytes: JPEG_2X2.length - 1 } });
-      expect(saved.size).toBe(0);
-      expect(store.read(`${BASE}/automation/flow`).documents?.portal_photo?.files ?? []).toEqual([]);
+    it('brings a required photo within the portal accept list and byte limit instead of refusing it', async () => {
+      await askForPhoto({ accept: 'image/jpeg', maxBytes: 200 * 1024 });
+      const { default: sharp } = await import('sharp');
+      // Noise does not compress: a PNG of several MB, as a screenshot or a phone photo can be.
+      const big = await sharp({ create: { width: 1400, height: 1800, channels: 3, background: '#888', noise: { type: 'gaussian', mean: 128, sigma: 40 } } }).png().toBuffer();
+      expect(big.length).toBeGreaterThan(2 * 1024 * 1024);
+      expect(await upload('portal_photo', big, { fileName: 'ritratto.png' })).toMatchObject({ status: 200 });
+      const [stored] = [...saved.values()];
+      expect(stored.options.contentType).toBe('image/jpeg');
+      expect(stored.content.length).toBeLessThanOrEqual(200 * 1024);
+      expect(filesGiven('portal_photo')[0]).toMatchObject({ detectedType: 'jpg', size: stored.content.length });
+      expect(store.read(`${BASE}/automation/flow`).heldBy).toEqual([]);
+    }, 60_000);
+
+    it('keeps a photo it cannot convert, and keeps asking for one the portal takes', async () => {
+      await askForPhoto({ accept: 'image/jpeg', maxBytes: 200 * 1024 });
+      expect(await upload('portal_photo', PNG, { fileName: 'ritratto.png' })).toMatchObject({ status: 200 });
+      expect(filesGiven('portal_photo')).toHaveLength(1);
+      expect(store.read(`${BASE}/automation/flow`).heldBy).toEqual(['document:portal_photo']);
+      const page = await handleAssistedApplicationReview({ method: 'GET', query: { t: token() } }, deps());
+      expect(page.body.documents[0].files[0]).toMatchObject({ name: 'ritratto.png', portalReady: false });
     });
 
     // A cut JPG would print half grey inside the grouped PDF of the documents (lib/dossier.mjs).
-    it('refuses a JPG cut on the way, as the photo is, and says so in the four languages', async () => {
-      expect(await upload('reports', JPEG_2X2.subarray(0, JPEG_2X2.length - 2), { fileName: 'scan.jpg' })).toMatchObject({ status: 400, body: { error: 'file_unreadable' } });
-      expect(saved.size).toBe(0);
-      expect(store.read(`${BASE}/automation/flow`).documents?.reports?.files ?? []).toEqual([]);
+    it('keeps a JPG cut on the way, without vouching for it', async () => {
+      expect(await upload('reports', JPEG_2X2.subarray(0, JPEG_2X2.length - 2), { fileName: 'scan.jpg' })).toMatchObject({ status: 200 });
+      expect(filesGiven()[0]).toMatchObject({ detectedType: 'jpg', clientCheck: { verdict: 'unreadable' } });
       expect(await upload('reports', JPEG_2X2, { fileName: 'scan.jpg' })).toMatchObject({ status: 200 });
-      expect([...saved.keys()][0]).toMatch(/\.jpg$/);
-      for (const strings of [itCore, enCore, deCore, frCore]) expect(String(strings['jobBoard.assisted.review.error.file_unreadable'] || '').trim()).not.toBe('');
+      expect(filesGiven()[1]).toMatchObject({ detectedType: 'jpg', clientCheck: { verdict: 'match' } });
     });
 
     it('removes a file, and a waiver an older flow recorded lifts nothing', async () => {
@@ -829,6 +898,15 @@ describe('candidate review API', () => {
     expect(await edit({ coverLetterText: letter, fields: { phone: 'chiamami' } })).toMatchObject({
       status: 400,
       body: { error: 'invalid_edits', fields: { phone: 'Un numero di telefono, per esempio +41 91 123 45 67.' } },
+    });
+    expect(saved).toEqual([]);
+
+    // One long paragraph is kept to its last word; past the limit the letter is refused, never shortened.
+    const long = `Gentili Signori,\n\n${'Ho assistito 20 persone al giorno in reparto per sei anni. '.repeat(70)}Ultima parola: girasole.\n\nCordiali saluti`;
+    expect(parseLetterText(long).paragraphs.join('')).toContain('girasole');
+    expect(letterText(parseLetterText(long))).toBe(long);
+    expect(await edit({ coverLetterText: `${long}${' Ancora una frase sul reparto.'.repeat(150)}` })).toMatchObject({
+      status: 400, body: { error: 'invalid_edits', fields: { coverLetterText: expect.any(String) } },
     });
     expect(saved).toEqual([]);
 

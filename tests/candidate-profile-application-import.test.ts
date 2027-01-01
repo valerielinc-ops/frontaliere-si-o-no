@@ -90,11 +90,15 @@ it('keeps one private copy across retries and leaves extracted data and the orde
     status: 'ready', base64: bytes.toString('base64'),
   });
   const replacement = { ...input, fileId: 'test-replacement-file', fileName: 'new.pdf' };
-  await expect(saveCandidateProfileFile({ ...replacement, fileName: 'new.docx' })).resolves.toEqual({ status: 'invalid_file' });
-  await expect(saveCandidateProfileFile(replacement)).resolves.toEqual({ status: 'saved' });
+  // Only an empty file and a program are turned down (owner rule of 2027-01-01); the bytes name the file, not its extension.
+  for (const refused of [Buffer.alloc(0), Buffer.from('MZ\u0090')]) {
+    const refusing = { file: () => ({ getMetadata: async () => [{ size: refused.length }], download: async () => [refused] }) };
+    await expect(saveCandidateProfileFile({ ...replacement, bucket: refusing })).resolves.toEqual({ status: 'invalid_file' });
+  }
+  await expect(saveCandidateProfileFile({ ...replacement, fileName: 'new.docx' })).resolves.toEqual({ status: 'saved' });
   expect(records.get(`user_cv_profiles/${uid}`)).toMatchObject({
     profile: profile.profile,
-    savedCv: { storageKey: `candidate-cv-profiles/${uid}/test-replacement-file`, sourceType: 'candidate_profile' },
+    savedCv: { storageKey: `candidate-cv-profiles/${uid}/test-replacement-file`, fileName: 'CV.pdf', sourceType: 'candidate_profile' },
   });
   await expect(downloadImportedProfileCv(input)).resolves.toMatchObject({ status: 'ready' });
   await expect(deleteImportedProfileCv(input)).resolves.toEqual({ deleted: true });

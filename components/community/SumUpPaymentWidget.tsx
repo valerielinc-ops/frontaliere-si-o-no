@@ -82,9 +82,9 @@ export interface SumUpPaymentWidgetProps {
 }
 
 // Heights SumUp's form took on a phone when measured (17-12-2026): the skeleton holds the same height so the
-// page does not jump when the form appears (594 px up to 389 px of width, 496 px above; 300 px compact).
+// page does not jump when the form appears (594 px up to 389 px of width, 496 px above; 300 px compact, 208 px compact from `lg`).
 const OWN_SUBMIT_FORM_HEIGHT_CLASS = 'min-h-[594px] min-[390px]:min-h-[496px]';
-const COMPACT_FORM_HEIGHT_CLASS = 'min-h-[300px]';
+const COMPACT_FORM_HEIGHT_CLASS = 'min-h-[300px] lg:min-h-[208px]';
 
 export function SumUpPaymentSheet({
   title,

@@ -26,6 +26,7 @@
 
 import { normalizeText } from './assistedApplicationAts.js';
 import { entryData, readZip, writeZip } from './lib/zipArchive.js';
+import { cleanExtension, sentFileExtension } from './lib/uploadedFileType.js';
 
 export const INPLACE_KEY = 'ASSISTED_APPLICATION_DOCX_INPLACE';
 export const DOCX_CONTENT_TYPE = 'application/vnd.openxmlformats-officedocument.wordprocessingml.document';
@@ -50,14 +51,12 @@ export function cvChoiceOf(draft, flow) {
   return flow?.cvChoice === 'inplace' && inPlaceReady(draft) ? 'inplace' : 'tailored';
 }
 
-const CV_EXTENSIONS = new Set(['pdf', 'docx', 'doc']);
-
 /**
  * The CV that leaves (submit.mjs chooseCv), as the owner's fill kit hands it and the candidate keeps it
  * after the sending: their own Word file with the adapted lines when they chose it and it is ready, the
  * tailored PDF unless they chose their original, otherwise their upload, named by the type of its bytes
  * (the order's CV check, the type the runner detects) before its key's extension.
- * @returns {{cv:'inplace'|'tailored'|'original', key:string, extension:'pdf'|'docx'|'doc'}}
+ * @returns {{cv:'inplace'|'tailored'|'original', key:string, extension:string}}
  */
 export function cvToSend(draft, flow, order = {}) {
   const tailored = draft?.tailoredCv;
@@ -66,8 +65,7 @@ export function cvToSend(draft, flow, order = {}) {
   if (tailored?.status === 'ready' && tailored.pdfKey && choice !== 'original') return { cv: 'tailored', key: tailored.pdfKey, extension: 'pdf' };
   const key = String(order?.cvStorageKey || '');
   const checked = order?.cvFileCheck?.key === key ? order.cvFileCheck.detectedType : '';
-  const named = (/\.([a-z0-9]{2,5})$/i.exec(key)?.[1] || '').toLowerCase();
-  return { cv: 'original', key, extension: [checked, named].find((type) => CV_EXTENSIONS.has(type)) || 'pdf' };
+  return { cv: 'original', key, extension: checked || cleanExtension(key) ? sentFileExtension(checked, key) : 'pdf' };
 }
 
 /** The switch (Remote Config through the runner's environment): 'on' or 'off', off by default. */

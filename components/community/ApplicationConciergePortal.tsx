@@ -19,6 +19,10 @@ import ResidenceLocationInput from '@/components/community/ResidenceLocationInpu
 import { AssistedApplicationLegalLinks } from '@/components/community/AssistedApplicationLegalLinks';
 import PasteLinkCallout from '@/components/community/PasteLinkCallout';
 import { AssistedApplicationCandidateFacts, candidateFactsComplete, cleanCandidateFacts, type CandidateFacts } from '@/components/community/AssistedApplicationCandidateFacts';
+import TextLimitHint from '@/components/shared/TextLimitHint';
+import { useTextDraft } from '@/hooks/useTextDraft';
+import { textDraftScope } from '@/services/textDrafts';
+import { asksForSensitiveData } from '@/functions/src/lib/sensitiveQuestion.js';
 import {
   openApplicationConciergeChildReview,
   acceptApplicationConciergeProposal,
@@ -36,10 +40,11 @@ import {
   type ApplicationConciergeService,
   getCandidateVisibleConciergeClarificationTasks,
 } from '@/services/applicationConciergeService';
+import UploadProblemNotice, { type FailedUpload } from '@/components/shared/UploadProblemNotice';
+import { MAX_UPLOAD_BYTES, prepareUpload, safeUploadName, sendToStorage } from '@/services/uploadedFile';
 
 const ChildApplicationReview = lazy(() => import('@/components/community/AssistedApplicationReview'));
 
-const MAX_CV_BYTES = 5 * 1024 * 1024;
 const APPLICATION_CONCIERGE_PRICE_EUR_CENTS = 3999;
 const POLL_MS = 3500;
 // Completed services can receive new proposals or employer updates later.
@@ -78,19 +83,6 @@ export interface ApplicationConciergePortalProps {
   authUser?: any | null;
   authLoading?: boolean;
   onRequireAuth?: () => void;
-}
-
-function fileTypeFor(file: File): string | null {
-  const extension = file.name.toLowerCase().split('.').pop() || '';
-  return {
-    pdf: 'application/pdf',
-    doc: 'application/msword',
-    docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-  }[extension] || null;
-}
-
-function safeFileName(name: string): string {
-  return name.replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 100) || 'cv.pdf';
 }
 
 function randomToken(): string {
@@ -204,6 +196,7 @@ export default function ApplicationConciergePortal({
   const [sumUpPaymentError, setSumUpPaymentError] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+  const [cvProblem, setCvProblem] = useState<FailedUpload | null>(null);
   const [candidateLanguageRows, setCandidateLanguageRows] = useState<Array<{ languageCode: string; level: CandidateLanguageLevel }>>(
     () => (previewService?.candidateLanguageFacts?.languages || []).map(item => ({ languageCode: item.languageCode, level: item.level })),
   );
@@ -780,7 +773,10 @@ export default function ApplicationConciergePortal({
     setMessage(null);
     try {
       await saveProfile();
-      setMessage(t('jobBoard.concierge.profileSaved'));
+      // The permit, the nationality and the statements are saved together or not at all: «saved» must not cover them.
+      const factsLeft = Object.values(facts).some((value) => String(value || '').trim()) && !candidateFactsComplete(facts);
+      setMessage(factsLeft ? null : t('jobBoard.concierge.profileSaved'));
+      if (factsLeft) setError('candidate_facts_incomplete');
     } catch (saveError) {
       setError(errorKey(saveError));
     } finally {
@@ -788,32 +784,39 @@ export default function ApplicationConciergePortal({
     }
   };
 
-  const handleCvChange = async (file: File | undefined) => {
-    if (!file || !serviceId) return;
+  const handleCvChange = async (chosen: File | undefined) => {
+    if (!chosen || !serviceId || busy) return;
     if (!candidateFactsComplete(facts)) {
       setError('candidate_facts_required');
-      return;
-    }
-    const contentType = fileTypeFor(file);
-    if (!contentType || file.size >= MAX_CV_BYTES) {
-      setError('invalid_cv_file');
+      // The file is kept here while the candidate fills them in.
+      setCvProblem({ file: chosen, problem: 'notReady' });
       return;
     }
     setBusy('cv');
     setError(null);
     setMessage(null);
+    setCvProblem(null);
     try {
+      const { file, problem } = await prepareUpload(chosen);
+      if (problem) {
+        setCvProblem({ file: chosen, problem });
+        return;
+      }
       const user = await ensureUser();
       if (!user) throw new Error('auth_required');
       await saveProfile();
-      const [{ getApp }, storageModule] = await Promise.all([import('@/services/firebase'), import('firebase/storage')]);
-      const storage = storageModule.getStorage(await getApp());
-      const path = `application-concierge-uploads/${serviceId}/${Date.now()}-${randomToken()}-${safeFileName(file.name)}`;
-      const uploaded = await storageModule.uploadBytes(storageModule.ref(storage, path), file, { contentType });
-      const fullPath = uploaded.metadata.fullPath || path;
-      await saveProfile({ cvStorageKey: fullPath, cvFileName: safeFileName(file.name) });
+      const fileName = safeUploadName(file.name, 'cv');
+      const fullPath = await sendToStorage(`application-concierge-uploads/${serviceId}/${Date.now()}-${randomToken()}-${fileName}`, file)
+        .catch(() => null);
+      if (!fullPath) {
+        setCvProblem({ file: chosen, problem: 'failed' });
+        return;
+      }
+      await saveProfile({ cvStorageKey: fullPath, cvFileName: fileName });
       setMessage(t('jobBoard.concierge.cvUploaded'));
     } catch (uploadError) {
+      // The file is still here: once the reason below is solved, one tap sends it again.
+      setCvProblem({ file: chosen, problem: 'failed' });
       setError(errorKey(uploadError));
     } finally {
       setBusy(null);
@@ -848,10 +851,15 @@ export default function ApplicationConciergePortal({
   const recordInterest = async (
     proposal: ApplicationConciergeProposal,
     answers: Array<{ questionId: string; answer: string }>,
-  ) => {
-    if (!serviceId || busy) return;
+  ): Promise<boolean> => {
+    if (!serviceId || busy || previewService) return false;
     const user = await ensureUser();
-    if (!user) return;
+    if (!user) {
+      // The session ended while they were writing: say so, the answers stay in their fields.
+      onRequireAuth?.();
+      setError('auth_required');
+      return false;
+    }
     setBusy(`interest:${proposal.proposalId}`);
     setError(null);
     setMessage(null);
@@ -859,8 +867,10 @@ export default function ApplicationConciergePortal({
       const updated = await submitApplicationConciergeProposalInterest(user, serviceId, proposal.proposalId, answers);
       setService(updated);
       setMessage(t('jobBoard.concierge.interestRecorded'));
+      return true;
     } catch (interestError) {
       setError(errorKey(interestError));
+      return false;
     } finally {
       setBusy(null);
     }
@@ -1251,9 +1261,10 @@ export default function ApplicationConciergePortal({
                 <div className="mt-5 rounded-xl border border-dashed border-edge p-4">
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div><p className="text-sm font-semibold text-body">{service.hasCv ? <span className="inline-flex items-center gap-2 text-success"><CheckCircle2 size={16} aria-hidden="true" />{t('jobBoard.concierge.cvReady')}</span> : t('jobBoard.concierge.cvTitle')}</p>{service.cvFileName && <p className="mt-1 text-xs text-muted">{service.cvFileName}</p>}</div>
-                    <label className={`inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold ${service.hasConsent ? 'bg-accent text-on-accent hover:bg-accent-strong' : 'bg-surface-raised text-muted'}`}><UploadCloud size={16} aria-hidden="true" />{busy === 'cv' ? t('jobBoard.concierge.uploading') : t('jobBoard.concierge.upload')}<input type="file" accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" className="sr-only" disabled={!service.hasConsent || busy !== null || expired} onChange={(event) => { void handleCvChange(event.target.files?.[0]); event.currentTarget.value = ''; }} /></label>
+                    <label className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl px-3 py-2 text-sm font-semibold ${service.hasConsent ? 'bg-accent text-on-accent hover:bg-accent-strong' : 'bg-surface-raised text-muted'}`}><UploadCloud size={16} aria-hidden="true" />{busy === 'cv' ? t('jobBoard.concierge.uploading') : t('jobBoard.concierge.upload')}<input type="file" className="sr-only" disabled={!service.hasConsent || busy !== null || expired} onChange={(event) => { void handleCvChange(event.target.files?.[0]); event.currentTarget.value = ''; }} /></label>
                   </div>
-                  {!service.hasConsent && <p className="mt-2 text-xs leading-5 text-subtle">{t('jobBoard.concierge.consentUploadHint')}</p>}
+                  <p className="mt-2 text-xs leading-5 text-subtle">{t(service.hasConsent ? 'upload.anyFormat' : 'jobBoard.concierge.consentUploadHint', { mb: MAX_UPLOAD_BYTES / (1024 * 1024) })}</p>
+                  <UploadProblemNotice failed={cvProblem} onRetry={(file) => { void handleCvChange(file); }} disabled={busy !== null || expired} />
                   {service.cvProfileStatus === 'needs_review' && <p className="mt-2 text-xs leading-5 text-warning">{t('jobBoard.concierge.cvNeedsReview')}</p>}
                 </div>
 
@@ -1394,10 +1405,14 @@ function Notice({ icon, text, tone = 'info' }: { icon: ReactNode; text: string; 
   return <div role="status" className={`flex items-start gap-2 rounded-xl border p-3 text-sm ${styles[tone]}`}>{icon}<span>{text}</span></div>;
 }
 
+/** As the server accepts it (functions/src/applicationConciergeCore.js, candidateAnswerInput). */
+const MAX_PROPOSAL_ANSWER = 500;
+
 function ProposalCard({ proposal, serviceId, locale, disabled, canAccept, busy, onDecision, onInterest, t }: {
   proposal: ApplicationConciergeProposal; serviceId: string; locale: 'it' | 'en' | 'de' | 'fr'; disabled: boolean; canAccept: boolean; busy: string | null;
   onDecision: (proposal: ApplicationConciergeProposal, decision: 'accept' | 'decline', declineReason?: string) => void;
-  onInterest: (proposal: ApplicationConciergeProposal, answers: Array<{ questionId: string; answer: string }>) => void;
+  /** Resolves to true once the answers are saved. */
+  onInterest: (proposal: ApplicationConciergeProposal, answers: Array<{ questionId: string; answer: string }>) => Promise<boolean>;
   t: (key: string, params?: Record<string, string>) => string;
 }) {
   const proposed = proposal.status === 'proposed';
@@ -1407,6 +1422,12 @@ function ProposalCard({ proposal, serviceId, locale, disabled, canAccept, busy, 
   const needsCandidateFacts = (proposed || preProposalCheck) && proposal.eligibilityStatus === 'clarification_required' && requiredQuestions.length > 0;
   const eligibilityConfirmed = proposal.eligibilityStatus === 'compatible';
   const [answers, setAnswers] = useState<Record<string, string>>({});
+  // What is being answered stays in this browser until it is saved, except where the question asks for sensitive data.
+  const answerDraft = useTextDraft(needsCandidateFacts ? textDraftScope('proposal', serviceId, proposal.proposalId) : null,
+    Object.fromEntries(requiredQuestions.filter(question => !asksForSensitiveData(question)).map(question => [question.id, answers[question.id] || ''])),
+    stored => setAnswers(current => ({ ...Object.fromEntries(Object.entries(stored).filter(([id, text]) => typeof text === 'string'
+      && requiredQuestions.some(question => question.id === id))) as Record<string, string>, ...current })));
+  const answerTooLong = requiredQuestions.some(question => String(answers[question.id] || '').trim().length > MAX_PROPOSAL_ANSWER);
   const [declineReason, setDeclineReason] = useState('');
   const [jobHref, setJobHref] = useState<string | null>(null);
   const [jobLinkError, setJobLinkError] = useState(false);
@@ -1458,16 +1479,18 @@ function ProposalCard({ proposal, serviceId, locale, disabled, canAccept, busy, 
     </div>
     {needsCandidateFacts && <form className="mt-4 space-y-3 rounded-lg border border-info-border bg-info-subtle/50 p-3" onSubmit={(event) => {
       event.preventDefault();
-      onInterest(proposal, requiredQuestions.map(question => ({ questionId: question.id, answer: answers[question.id] || '' })));
+      void onInterest(proposal, requiredQuestions.map(question => ({ questionId: question.id, answer: answers[question.id] || '' })))
+        .then(saved => { if (saved) answerDraft.clear(); });
     }}>
       <div><p className="text-sm font-semibold text-heading">{t('jobBoard.concierge.clarificationTitle')}</p><p className="mt-1 text-xs leading-5 text-body">{t('jobBoard.concierge.interestOnly')}</p></div>
       {requiredQuestions.map(question => <label key={question.id} className="block text-xs font-semibold text-body">
         {question.question}
         {question.why && <span className="mt-1 block font-normal leading-5 text-subtle">{question.why}</span>}
         <textarea value={answers[question.id] || ''} onChange={event => setAnswers(current => ({ ...current, [question.id]: event.target.value }))}
-          maxLength={500} required rows={2} disabled={disabled} className="mt-1 w-full rounded-lg border border-edge bg-surface px-3 py-2 text-sm font-normal text-heading" />
+          required rows={2} disabled={disabled} className="mt-1 w-full rounded-lg border border-edge bg-surface px-3 py-2 text-sm font-normal text-heading" />
+        <TextLimitHint length={String(answers[question.id] || '').trim().length} max={MAX_PROPOSAL_ANSWER} />
       </label>)}
-      <button type="submit" disabled={disabled || requiredQuestions.some(question => !String(answers[question.id] || '').trim())}
+      <button type="submit" disabled={disabled || answerTooLong || requiredQuestions.some(question => !String(answers[question.id] || '').trim())}
         className="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-accent px-3 py-2 text-xs font-bold text-on-accent disabled:cursor-not-allowed disabled:opacity-50">
         {busy === `interest:${proposal.proposalId}` && <Loader2 size={14} className="animate-spin" aria-hidden="true" />}
         {t(proposal.candidateInterestRecorded ? 'jobBoard.concierge.updateInterestAnswers' : 'jobBoard.concierge.recordInterest')}

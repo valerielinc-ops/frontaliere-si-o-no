@@ -97,7 +97,7 @@ export default function AssistedApplicationPaymentChoice({
     const checked = selectedOption === option;
     return (
       <label
-        className={'flex min-h-[44px] items-start gap-3 rounded-stripe border px-3 py-3 transition-colors focus-within:ring-2 focus-within:ring-accent focus-within:ring-offset-2 '
+        className={'flex min-h-[44px] items-start gap-3 rounded-stripe border px-3 py-3 transition-colors md:py-2.5 focus-within:ring-2 focus-within:ring-accent focus-within:ring-offset-2 '
           + (optionDisabled
             ? 'cursor-not-allowed border-edge bg-surface-alt opacity-70'
             : checked

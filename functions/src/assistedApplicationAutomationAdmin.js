@@ -23,6 +23,8 @@ import { isPlausibleEmail } from './assistedApplicationAiJob.js';
 import { candidateWithEdits, factSourcesNow, formAnswersWithEdits, questionsForCandidate } from './assistedApplicationCandidateEdits.js';
 import { withRegisteredCandidateEmail } from './assistedApplicationDocumentIdentity.js';
 import { CvCommitError, saveAnswersWithCv } from './assistedApplicationCvCommit.js';
+import { keptAnswersForOwner } from './assistedApplicationKeptAnswers.js';
+import { MAX_ANSWER_CHARS } from './lib/answerRules.js';
 import { answerContractRequiredDetails } from './assistedApplicationAnswerConfirmation.js';
 import { answerConfirmationSnapshotsFor, loadRunnerAnswerContext, orderQuestionAnswerContext, resolveAnswerCommunicationLocale } from './assistedApplicationAnswerEvidence.js';
 import { isAssistedApplicationCvKey } from './assistedApplicationCvCheck.js';
@@ -108,7 +110,8 @@ const MAX_SENT_FILES = 2 + MAX_REQUIRED_DOCUMENTS * MAX_FILES_PER_DOCUMENT;
 async function sentView(sent, sign) {
   if (!sent || typeof sent !== 'object') return null;
   const files = (Array.isArray(sent.files) ? sent.files : []).filter((file) => SENT_KINDS.has(file?.kind)).slice(0, MAX_SENT_FILES);
-  const [letterUrl, ...urls] = await Promise.all([sign(sent.letterKey), ...files.map((file) => sign(file.key))]);
+  const notSent = (Array.isArray(sent.notSent) ? sent.notSent : []).filter((file) => file?.kind === 'document').slice(0, MAX_SENT_FILES);
+  const [letterUrl, ...urls] = await Promise.all([sign(sent.letterKey), ...[...files, ...notSent].map((file) => sign(file.key))]);
   return {
     at: Number(sent.at) || null,
     channel: String(sent.channel || ''),
@@ -125,6 +128,8 @@ async function sentView(sent, sign) {
     confirmedBy: sent.confirmedBy === 'owner' || sent.confirmedBy === 'acknowledgement' ? sent.confirmedBy : null,
     letterUrl: letterUrl || null,
     files: files.map((file, index) => ({ kind: file.kind, name: String(file.name || ''), url: urls[index] || null })),
+    // Given by the candidate, and the portal had no field for them.
+    notSent: notSent.map((file, index) => ({ name: String(file.name || ''), url: urls[files.length + index] || null })),
   };
 }
 
@@ -249,6 +254,8 @@ export async function loadAutomationForAdmin(db, orderId, { signUrl } = {}) {
       withdrawnReason: flow.withdrawnReason || null,
       withdrawalEvidence: flow.withdrawalEvidence || null,
       feedback: flow.feedback || [],
+      // What the candidate wrote and the page could not save as an answer, as written (assistedApplicationKeptAnswers.js).
+      keptAnswers: keptAnswersForOwner(flow),
       answers: candidateState.answers,
       platformAnswers,
       requestedDocumentsOverride: flow.requestedDocumentsOverride === true,
@@ -689,7 +696,12 @@ export async function handleAutomationAdminAction(db, raw, adminEmail, deps) {
       const draft = draftSnapshot.exists ? draftSnapshot.data() || null : null;
       const answers = {};
       for (const [id, value] of Object.entries(raw.answers && typeof raw.answers === 'object' ? raw.answers : {})) {
-        if (/^[a-z0-9_]{1,60}$/.test(id)) answers[id] = clean(value, 500);
+        if (!/^[a-z0-9_]{1,60}$/.test(id)) continue;
+        answers[id] = clean(value, Infinity);
+        // Often the candidate's own words copied from a message: refused when too long, never cut without a word.
+        if (answers[id].length > MAX_ANSWER_CHARS && !(draft?.questions || []).some((question) => question?.id === id && question.options?.includes(answers[id]))) {
+          throw new AutomationAdminError('answer_too_long', 400, { questionId: id, maxChars: MAX_ANSWER_CHARS });
+        }
       }
       const order = await withRegisteredCandidateEmail(orderSnapshot.data() || {});
       const communicationLocale = await resolveAnswerCommunicationLocale({ db, order }) || 'it';
@@ -714,6 +726,7 @@ export async function handleAutomationAdminAction(db, raw, adminEmail, deps) {
         await saveAnswersWithCv({
           db, bucket: deps.bucket, orderId, order, flow, draft, answers, answerQuestionSnapshots: suppliedSnapshots,
           answerSnapshotQuestions: visibleQuestions, nowMs, answerActor: 'owner', communicationLocale, requireAnswerContracts: deps.requireAnswerContracts === true,
+          keptAnswers: { drop: Object.keys(answers) },
         });
       } catch (error) {
         if (error instanceof CvCommitError) throw new AutomationAdminError(error.code, error.status, error.details);
@@ -982,7 +995,7 @@ async function fillKitFor(db, orderId, deps, { confirmNotReceived = false, nowMs
   // The requested documents the candidate gave, each file a signed link too.
   const extra = await Promise.all(extraDocumentsToSend(draft, flow, orderId).map(async (document) => ({
     ...document,
-    files: (await Promise.all(document.files.map(async (file) => ({ url: await sign(file.key), detectedType: file.detectedType })))).filter((file) => file.url),
+    files: (await Promise.all(document.files.map(async (file) => ({ url: await sign(file.key), detectedType: file.detectedType, name: file.name })))).filter((file) => file.url),
   })));
   return buildFillKit({
     orderId,

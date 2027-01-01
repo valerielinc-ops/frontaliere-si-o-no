@@ -1,7 +1,7 @@
 {
   "crawlerKey": "kanton-luzern",
-  "assembledAt": "2026-12-31T22:47:14.301Z",
-  "runId": "179875087229979181",
+  "assembledAt": "2027-01-01T10:53:52.376Z",
+  "runId": "179879407229979901",
   "jobs": [
     {
       "id": "kanton-luzern-6203",
@@ -19,7 +19,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:47:01.513Z",
+      "crawledAt": "2027-01-01T10:53:38.106Z",
       "title": "System Engineer on-Premises Plattform (a)",
       "titleByLocale": {
         "it": "System Ingegnere on-Premises Plattform (a)",
@@ -75,7 +75,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-30T22:47:01.513Z",
+      "validThrough": "2027-01-31T10:53:38.106Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -164,7 +164,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-25T22:46:59.470Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2027-01-01T10:53:38.129Z"
     },
     {
       "id": "kanton-luzern-6332",
@@ -250,7 +252,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T22:46:57.973Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2027-01-01T10:53:38.129Z"
     },
     {
       "id": "kanton-luzern-6549",
@@ -268,7 +272,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:56.471Z",
+      "crawledAt": "2027-01-01T10:53:36.603Z",
       "title": "Gerichtsschreiber/in (a)",
       "titleByLocale": {
         "it": "Cancelliere del tribunale (a)",
@@ -337,7 +341,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T22:46:56.471Z",
+      "validThrough": "2027-03-02T10:53:36.603Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -356,7 +360,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:54.969Z",
+      "crawledAt": "2027-01-01T10:53:35.107Z",
       "title": "Sozialpädagogin / Sozialpädagoge (a)",
       "titleByLocale": {
         "it": "Pedagoga sociale (a)",
@@ -425,7 +429,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T22:46:54.969Z",
+      "validThrough": "2027-03-02T10:53:35.107Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -444,7 +448,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:53.482Z",
+      "crawledAt": "2027-01-01T10:53:33.608Z",
       "title": "Spezialist/in Finanzen (a)",
       "titleByLocale": {
         "it": "Specialista Finanziario (a)",
@@ -514,7 +518,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T22:46:53.482Z",
+      "validThrough": "2027-03-02T10:53:33.608Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -533,7 +537,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:51.968Z",
+      "crawledAt": "2027-01-01T10:53:32.131Z",
       "title": "Projektleiter/in Wasserbau und Naturgefahren (a)",
       "titleByLocale": {
         "it": "Project Manager Ingegneria Idraulica e Rischi Naturali (a)",
@@ -609,7 +613,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T22:46:51.968Z",
+      "validThrough": "2027-03-03T10:53:32.131Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -628,7 +632,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:50.951Z",
+      "crawledAt": "2027-01-01T10:53:31.492Z",
       "title": "Geschäftsführer/in Dienststelle Asyl- und Flüchtlingswesen (a)",
       "titleByLocale": {
         "it": "Direttore Generale dell'Ufficio per i Servizi per l'Asilo e i Rifugiati (a)",
@@ -705,7 +709,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T22:46:50.951Z",
+      "validThrough": "2027-03-04T10:53:31.492Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -724,7 +728,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:48.982Z",
+      "crawledAt": "2027-01-01T10:53:29.100Z",
       "title": "Chemielaborant/in Analytik und Koordination (a)",
       "titleByLocale": {
         "it": "Analisi e coordinamento del tecnico di laboratorio chimico (a)",
@@ -801,7 +805,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:46:48.982Z",
+      "validThrough": "2027-03-07T10:53:29.100Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -820,7 +824,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:47.472Z",
+      "crawledAt": "2027-01-01T10:53:27.603Z",
       "title": "Forstwart/in EFZ (a)",
       "titleByLocale": {
         "it": "Forester EFZ (a)",
@@ -883,7 +887,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:46:47.472Z",
+      "validThrough": "2027-03-07T10:53:27.603Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -902,7 +906,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:45.976Z",
+      "crawledAt": "2027-01-01T10:53:26.103Z",
       "title": "Klassenassistent/in Sonderschulung - Zyklus 3 (a)",
       "titleByLocale": {
         "it": "Addestramento Speciale per Assistenti di Classe - Ciclo 3 (a)",
@@ -971,7 +975,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:46:45.976Z",
+      "validThrough": "2027-03-07T10:53:26.103Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -990,7 +994,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:44.472Z",
+      "crawledAt": "2027-01-01T10:53:24.604Z",
       "title": "Koch/Köchin Justizvollzug mit agogischen Aufgaben (a)",
       "titleByLocale": {
         "it": "Cuoca donna nei Servizi Penitenzionali con Compiti Agogici (a)",
@@ -1060,7 +1064,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:46:44.472Z",
+      "validThrough": "2027-03-07T10:53:24.604Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1079,7 +1083,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:42.969Z",
+      "crawledAt": "2027-01-01T10:53:23.106Z",
       "title": "Kommissionssekretär/in Justiz und Sicherheit (a)",
       "titleByLocale": {
         "it": "Segretario della Commissione Giustizia e Sicurezza (a)",
@@ -1156,7 +1160,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:46:42.969Z",
+      "validThrough": "2027-03-07T10:53:23.106Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1175,7 +1179,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:41.471Z",
+      "crawledAt": "2027-01-01T10:53:21.603Z",
       "title": "Sozialpädagogin / Sozialpädagoge oder Fachperson Betreuung Wohngruppe Erwachsene (a)",
       "titleByLocale": {
         "it": "Pedagogia sociale o specialista in assistenza residenziale per adulti (a)",
@@ -1252,7 +1256,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:46:41.471Z",
+      "validThrough": "2027-03-07T10:53:21.603Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1271,7 +1275,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:39.968Z",
+      "crawledAt": "2027-01-01T10:53:20.927Z",
       "title": "Mitarbeiter Aufsicht & Betreuung – Justizvollzug",
       "titleByLocale": {
         "it": "Supervisione e Supporto del Personale – Struttura Penitenziaria",
@@ -1348,7 +1352,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T22:46:39.968Z",
+      "validThrough": "2027-03-09T10:53:20.927Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1367,7 +1371,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:38.471Z",
+      "crawledAt": "2027-01-01T10:53:18.603Z",
       "title": "Fachperson Ernährung - Fourchette verte Ama terra (a)",
       "titleByLocale": {
         "it": "Specialista di nutrizione - Fourchette verte Ama terra (a)",
@@ -1437,7 +1441,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T22:46:38.471Z",
+      "validThrough": "2027-03-10T10:53:18.603Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1456,7 +1460,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:36.968Z",
+      "crawledAt": "2027-01-01T10:53:17.104Z",
       "title": "Pflegefachperson HF im Justizvollzug (a)",
       "titleByLocale": {
         "it": "Infermiera in prigione (a)",
@@ -1525,7 +1529,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T22:46:36.968Z",
+      "validThrough": "2027-03-11T10:53:17.104Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1544,7 +1548,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:35.468Z",
+      "crawledAt": "2027-01-01T10:53:15.604Z",
       "title": "Radargerätebedienerin / Radargerätebediener (a)",
       "titleByLocale": {
         "it": "Operatore radar (a)",
@@ -1613,7 +1617,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T22:46:35.468Z",
+      "validThrough": "2027-03-11T10:53:15.604Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1703,7 +1707,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-11T22:46:33.974Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2027-01-01T10:53:38.129Z"
     },
     {
       "id": "kanton-luzern-6583",
@@ -1721,7 +1727,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:32.468Z",
+      "crawledAt": "2027-01-01T10:53:14.102Z",
       "title": "Fachbearbeiter/in landwirtschaftliche Baugesuche und Betriebsformen (a)",
       "titleByLocale": {
         "it": "Ufficiale Specialista per le Applicazioni Edilizie Agricole e Tipi di Operazioni (a)",
@@ -1798,7 +1804,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T22:46:32.468Z",
+      "validThrough": "2027-03-14T10:53:14.102Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1817,7 +1823,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:31.466Z",
+      "crawledAt": "2027-01-01T10:53:12.602Z",
       "title": "Naturwissenschaftler/in Grundwasser & Wasserversorgung (a)",
       "titleByLocale": {
         "it": "Natural Scientist Acqua sotterranea e approvvigionamento idrico (a)",
@@ -1886,7 +1892,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:46:31.466Z",
+      "validThrough": "2027-03-15T10:53:12.602Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1905,7 +1911,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:29.472Z",
+      "crawledAt": "2027-01-01T10:53:11.405Z",
       "title": "Praktikant/in Separative Sonderschule (a)",
       "titleByLocale": {
         "it": "Stagista presso la Scuola Speciale Separativa (a)",
@@ -1975,7 +1981,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T22:46:29.472Z",
+      "validThrough": "2027-03-16T10:53:11.405Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1994,7 +2000,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:27.973Z",
+      "crawledAt": "2027-01-01T10:53:09.605Z",
       "title": "Leiterin / Leiter Dienststelle Justizvollzug (a)",
       "titleByLocale": {
         "it": "Capo Dipartimento (a)",
@@ -2071,7 +2077,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T22:46:27.973Z",
+      "validThrough": "2027-03-17T10:53:09.605Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2090,7 +2096,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:26.474Z",
+      "crawledAt": "2027-01-01T10:53:08.107Z",
       "title": "Sozialarbeiter/in mit Projekt- und Leitungsverantwortung (a) – Fachstelle alternative Vollzugsformen (BAP)",
       "titleByLocale": {
         "it": "Assistente Sociale con Responsabilità di Progetto e Management (a) – Ufficio Specializzato per Moduli di Esecuzione Alternativi (BAP)",
@@ -2167,7 +2173,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T22:46:26.474Z",
+      "validThrough": "2027-03-17T10:53:08.107Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2186,7 +2192,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:24.969Z",
+      "crawledAt": "2027-01-01T10:53:06.603Z",
       "title": "Fachmann/Fachfrau Betriebsunterhalt / Hauswart/in (a)",
       "titleByLocale": {
         "it": "Specialista di manutenzione / custode (a)",
@@ -2256,7 +2262,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:46:24.969Z",
+      "validThrough": "2027-03-18T10:53:06.603Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2275,7 +2281,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:23.475Z",
+      "crawledAt": "2027-01-01T10:53:05.105Z",
       "title": "Fachspezialist/in Datenschutz (a)",
       "titleByLocale": {
         "it": "Specialista in Protezione dei Dati (a)",
@@ -2345,7 +2351,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:46:23.475Z",
+      "validThrough": "2027-03-18T10:53:05.105Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2364,7 +2370,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:21.973Z",
+      "crawledAt": "2027-01-01T10:53:03.603Z",
       "title": "Gerichtsschreiber/in Kantonsgericht im Zivil- und Strafrecht (a)",
       "titleByLocale": {
         "it": "Assistente giudiziario presso il Tribunale Cantonale in diritto civile e penale (a)",
@@ -2441,7 +2447,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:46:21.973Z",
+      "validThrough": "2027-03-18T10:53:03.603Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2460,7 +2466,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:21.376Z",
+      "crawledAt": "2027-01-01T10:53:02.103Z",
       "title": "Information Security Officer (a)",
       "titleByLocale": {
         "it": "Responsabile della sicurezza dell'informazione (a)",
@@ -2527,7 +2533,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:46:21.376Z",
+      "validThrough": "2027-03-18T10:53:02.103Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2546,7 +2552,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:18.973Z",
+      "crawledAt": "2027-01-01T10:53:01.369Z",
       "title": "Juristische Mitarbeiterin / Juristischer Mitarbeiter (a)",
       "titleByLocale": {
         "it": "Assistente legale (a)",
@@ -2622,7 +2628,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:46:18.973Z",
+      "validThrough": "2027-03-18T10:53:01.369Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2641,7 +2647,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:17.472Z",
+      "crawledAt": "2027-01-01T10:52:59.105Z",
       "title": "Lageanalystin / Lageanalyst BREL mit Ausrichtung Bevölkerungsschutzrelevante Lage (a)",
       "titleByLocale": {
         "it": "Analista della situazione BREL con particolare attenzione alla situazione rilevante per la protezione civile (a)",
@@ -2711,7 +2717,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:46:17.472Z",
+      "validThrough": "2027-03-18T10:52:59.105Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2730,7 +2736,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:15.971Z",
+      "crawledAt": "2027-01-01T10:52:57.603Z",
       "title": "Controller/in mit Buchhaltungsaufgaben (a)",
       "titleByLocale": {
         "it": "Controllore con compiti contabili (a)",
@@ -2800,7 +2806,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:46:15.971Z",
+      "validThrough": "2027-03-21T10:52:57.603Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2819,7 +2825,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:14.471Z",
+      "crawledAt": "2027-01-01T10:52:56.103Z",
       "title": "Gerichtsschreiber/in Kantonsgericht im Sozialversicherungsrecht (a)",
       "titleByLocale": {
         "it": "Cancelliere giudiziario presso il Tribunale Cantonale in Diritto della Sicurezza Sociale (a)",
@@ -2889,7 +2895,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:46:14.471Z",
+      "validThrough": "2027-03-21T10:52:56.103Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2908,7 +2914,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:12.969Z",
+      "crawledAt": "2027-01-01T10:52:54.605Z",
       "title": "Geschäftsführer/in Dienststelle Gesundheit und Sport (a)",
       "titleByLocale": {
         "it": "Direttore Generale del Dipartimento Salute e Sport (a)",
@@ -2985,7 +2991,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:46:12.969Z",
+      "validThrough": "2027-03-21T10:52:54.605Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3004,7 +3010,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:11.570Z",
+      "crawledAt": "2027-01-01T10:52:53.103Z",
       "title": "Juristische Mitarbeiterin / Juristischer Mitarbeiter (a)",
       "titleByLocale": {
         "it": "Assistente legale (a)",
@@ -3080,7 +3086,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:46:11.570Z",
+      "validThrough": "2027-03-21T10:52:53.103Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3099,7 +3105,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:09.968Z",
+      "crawledAt": "2027-01-01T10:52:51.603Z",
       "title": "M365 Product Owner (a)",
       "titleByLocale": {
         "it": "Proprietario del prodotto M365 (a)",
@@ -3166,7 +3172,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:46:09.968Z",
+      "validThrough": "2027-03-21T10:52:51.603Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3185,7 +3191,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:08.462Z",
+      "crawledAt": "2027-01-01T10:52:51.373Z",
       "title": "Mitarbeiter/in Bildung und Vermittlung Museum Luzern (a)",
       "titleByLocale": {
         "it": "Membro dello staff Museo dell'Istruzione e della Mediazione di Lucerna (a)",
@@ -3262,7 +3268,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:46:08.462Z",
+      "validThrough": "2027-03-21T10:52:51.373Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3281,7 +3287,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:06.969Z",
+      "crawledAt": "2027-01-01T10:52:48.611Z",
       "title": "People & Transformation Lead (a)",
       "titleByLocale": {
         "it": "Responsabile Persone e Trasformazione (a)",
@@ -3348,7 +3354,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:46:06.969Z",
+      "validThrough": "2027-03-21T10:52:48.611Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3367,7 +3373,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:05.468Z",
+      "crawledAt": "2027-01-01T10:52:47.142Z",
       "title": "Praktikant/in Portfoliomanagement Immobilien (a)",
       "titleByLocale": {
         "it": "Tirocinante in Gestione del Portafoglio Immobiliare (a)",
@@ -3437,7 +3443,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:46:05.468Z",
+      "validThrough": "2027-03-21T10:52:47.142Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3456,7 +3462,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:03.972Z",
+      "crawledAt": "2027-01-01T10:52:45.602Z",
       "title": "Praktikant/in und/oder Zivildienstleistende (a) Heilpädagogische Schule Willisau",
       "titleByLocale": {
         "it": "Tirocinante e/o volontario nel servizio civile (a) Scuola di Educazione Speciale Willisau",
@@ -3533,7 +3539,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:46:03.972Z",
+      "validThrough": "2027-03-21T10:52:45.602Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3552,7 +3558,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:02.475Z",
+      "crawledAt": "2027-01-01T10:52:44.105Z",
       "title": "Sachbearbeiter/in Zentrale Dienste (a)",
       "titleByLocale": {
         "it": "Servizi centrali per impieghieri (a)",
@@ -3622,7 +3628,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:46:02.475Z",
+      "validThrough": "2027-03-21T10:52:44.105Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3641,7 +3647,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:01.382Z",
+      "crawledAt": "2027-01-01T10:52:42.605Z",
       "title": "Senior ICT-Kundenberater/In (a)",
       "titleByLocale": {
         "it": "Consulente Senior ICT Customer (a)",
@@ -3710,7 +3716,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:46:01.382Z",
+      "validThrough": "2027-03-21T10:52:42.605Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3729,7 +3735,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:45:59.474Z",
+      "crawledAt": "2027-01-01T10:52:41.374Z",
       "title": "Senior IT Service Manager/in (a)",
       "titleByLocale": {
         "it": "Senior IT Service Manager (a)",
@@ -3784,7 +3790,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:45:59.474Z",
+      "validThrough": "2027-03-21T10:52:41.374Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3803,7 +3809,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:45:57.973Z",
+      "crawledAt": "2027-01-01T10:52:39.612Z",
       "title": "Strategic IT Product Manager (a) BKD",
       "titleByLocale": {
         "it": "Responsabile prodotto strategico IT (a) BKD",
@@ -3870,7 +3876,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:45:57.973Z",
+      "validThrough": "2027-03-21T10:52:39.612Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3889,7 +3895,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:45:56.473Z",
+      "crawledAt": "2027-01-01T10:52:38.115Z",
       "title": "Assistent/in Chemie, Natur und Technik (a)",
       "titleByLocale": {
         "it": "Assistente in Chimica, Natura e Tecnologia (a)",
@@ -3965,7 +3971,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T22:45:56.473Z",
+      "validThrough": "2027-03-22T10:52:38.115Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3984,7 +3990,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:45:54.968Z",
+      "crawledAt": "2027-01-01T10:52:36.608Z",
       "title": "Co-Prorektor/in mit Fachbereichsleitung Produktionstechnik (a)",
       "titleByLocale": {
         "it": "Co-Vice-Rettore con Responsabile della Tecnologia di Produzione (a)",
@@ -4054,7 +4060,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T22:45:54.968Z",
+      "validThrough": "2027-03-22T10:52:36.608Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4073,7 +4079,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:45:53.472Z",
+      "crawledAt": "2027-01-01T10:52:35.106Z",
       "title": "Senior Projektleiter/in Digitalisierung (a)",
       "titleByLocale": {
         "it": "Senior Project Manager Digitalizzazione (a)",
@@ -4149,7 +4155,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T22:45:53.472Z",
+      "validThrough": "2027-03-22T10:52:35.106Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4168,7 +4174,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:45:51.971Z",
+      "crawledAt": "2027-01-01T10:52:33.608Z",
       "title": "Sozialarbeiterin/Sozialarbeiter Asyl- und Flüchtlingswesen (a)",
       "titleByLocale": {
         "it": "Affari per assistenti sociali in materia di asilo e rifugiati (a)",
@@ -4245,7 +4251,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T22:45:51.971Z",
+      "validThrough": "2027-03-22T10:52:33.608Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4264,7 +4270,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:45:50.930Z",
+      "crawledAt": "2027-01-01T10:52:32.108Z",
       "title": "Applikationsverantwortliche/r (a)",
       "titleByLocale": {
         "it": "Responsabile domanda/r (a)",
@@ -4334,7 +4340,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:45:50.930Z",
+      "validThrough": "2027-03-23T10:52:32.108Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4353,7 +4359,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:45:48.972Z",
+      "crawledAt": "2027-01-01T10:52:31.401Z",
       "title": "Assistenz der Abteilungsleitung (a)",
       "titleByLocale": {
         "it": "Assistenza alla gestione dei servizi (a)",
@@ -4423,7 +4429,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:45:48.972Z",
+      "validThrough": "2027-03-23T10:52:31.401Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4442,7 +4448,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:45:47.468Z",
+      "crawledAt": "2027-01-01T10:52:29.107Z",
       "title": "Digital Workplace Product Manager – Microsoft 365 (a)",
       "titleByLocale": {
         "it": "Responsabile prodotto ambiente di lavoro digitale – Microsoft 365 (a)",
@@ -4511,7 +4517,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:45:47.468Z",
+      "validThrough": "2027-03-23T10:52:29.107Z",
       "validThroughSource": "last-observed-window",
       "needsRetranslation": true
     },
@@ -4531,7 +4537,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:45:45.968Z",
+      "crawledAt": "2027-01-01T10:52:27.603Z",
       "title": "HR Generalist/in (a)",
       "titleByLocale": {
         "it": "HR Generalist (a)",
@@ -4594,7 +4600,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:45:45.968Z",
+      "validThrough": "2027-03-23T10:52:27.603Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4613,7 +4619,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:45:44.497Z",
+      "crawledAt": "2027-01-01T10:52:26.103Z",
       "title": "Praktikant/in Sozialpädagogik (a) Atelier Bereich Erwachsene",
       "titleByLocale": {
         "it": "Tirocinante in Pedagogia Sociale (a) Studio nel Settore Adulti",
@@ -4683,7 +4689,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:45:44.497Z",
+      "validThrough": "2027-03-23T10:52:26.103Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4702,7 +4708,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:45:43.021Z",
+      "crawledAt": "2027-01-01T10:52:24.612Z",
       "title": "Product Manager eGovernment (a)",
       "titleByLocale": {
         "it": "Responsabile prodotto eGovernment (a)",
@@ -4769,7 +4775,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:45:43.021Z",
+      "validThrough": "2027-03-23T10:52:24.612Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4788,7 +4794,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:45:41.488Z",
+      "crawledAt": "2027-01-01T10:52:23.124Z",
       "title": "Senior DevOps Engineer Experience Technologies (a)",
       "titleByLocale": {
         "it": "Senior DevOps Ingegnere Experience Technologies (a)",
@@ -4846,7 +4852,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:45:41.488Z",
+      "validThrough": "2027-03-23T10:52:23.124Z",
       "validThroughSource": "last-observed-window",
       "needsRetranslation": true
     },
@@ -4866,7 +4872,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:45:40.005Z",
+      "crawledAt": "2027-01-01T10:52:21.609Z",
       "title": "Senior Plattform Engineer (a) – DevOps Engineer für Microsoft Power Plattform",
       "titleByLocale": {
         "it": "Senior Plattform Ingegnere (a) – DevOps Ingegnere per Microsoft Power Plattform",
@@ -4929,7 +4935,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:45:40.005Z",
+      "validThrough": "2027-03-23T10:52:21.609Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4948,7 +4954,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:45:38.486Z",
+      "crawledAt": "2027-01-01T10:52:21.383Z",
       "title": "Abteilungsleiter/in Luft, Lärm und Strahlen - Mitglied der Geschäftsleitung (a)",
       "titleByLocale": {
         "it": "Capo Dipartimento Aria, Rumore e Radiazioni - Membro del Consiglio Direttivo (a)",
@@ -5025,7 +5031,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:45:38.486Z",
+      "validThrough": "2027-03-07T10:52:21.383Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5044,7 +5050,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:45:37.004Z",
+      "crawledAt": "2027-01-01T10:52:18.623Z",
       "title": "Stellvertretende Kanzleileitung mit Teamführungsverantwortung (a)",
       "titleByLocale": {
         "it": "Vice Capo dello Studio Legale con Responsabilità di Leadership del Team (a)",
@@ -5114,7 +5120,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-23T22:45:37.004Z",
+      "validThrough": "2027-02-23T10:52:18.623Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5133,7 +5139,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:45:35.477Z",
+      "crawledAt": "2027-01-01T10:52:17.396Z",
       "title": "Praktikant/in Betreuung Justizvollzug (a)",
       "titleByLocale": {
         "it": "Tirocinante nell’assistenza in ambito penitenziario (a)",
@@ -5203,7 +5209,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-28T22:45:35.477Z",
+      "validThrough": "2027-03-28T10:52:17.396Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5222,7 +5228,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:45:33.993Z",
+      "crawledAt": "2027-01-01T10:52:15.609Z",
       "title": "Sachbearbeiter/in Schuladministration (a)",
       "titleByLocale": {
         "it": "Addetto/a all’amministrazione scolastica (a)",
@@ -5292,7 +5298,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-28T22:45:33.993Z",
+      "validThrough": "2027-03-28T10:52:15.609Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5311,7 +5317,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:45:32.494Z",
+      "crawledAt": "2027-01-01T10:52:14.108Z",
       "title": "Mitarbeiter/in Tierhaltung (a) im Stundenlohn",
       "titleByLocale": {
         "it": "Collaboratore/trice nella cura degli animali (a) con retribuzione oraria",
@@ -5380,7 +5386,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-30T22:45:32.494Z",
+      "validThrough": "2027-03-30T10:52:14.108Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5399,7 +5405,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:45:31.479Z",
+      "crawledAt": "2027-01-01T10:52:12.682Z",
       "title": "Pflegefachperson, Fachperson Betreuung oder Sozialpädagogik (a) Tagesstruktur Kinder & Jugendliche",
       "titleByLocale": {
         "it": "Professionista infermieristico/a, operatore/trice socio-assistenziale o pedagogista sociale (a) struttura diurna per bambini e adolescenti",
@@ -5469,7 +5475,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-30T22:45:31.479Z",
+      "validThrough": "2027-03-30T10:52:12.682Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5488,7 +5494,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:45:29.647Z",
+      "crawledAt": "2027-01-01T10:52:11.495Z",
       "title": "Leiter/in Hauswirtschaft & Services (a)",
       "titleByLocale": {
         "it": "Capo del Dipartimento di Pulizie e Servizi (a)",
@@ -5569,281 +5575,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T22:45:29.647Z",
+      "validThrough": "2027-03-01T10:52:11.495Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "kanton-luzern-6366",
-      "externalId": "6366",
-      "slug": "assistente-giudiziario-presso-il-tribunale-cantonale-2-divisione-nel-campo-del-diritto-penale-a-kanton-luzern-134f371a",
-      "slugByLocale": {
-        "it": "assistente-giudiziario-presso-il-tribunale-cantonale-2-divisione-nel-campo-del-diritto-penale-a-kanton-luzern-134f371a",
-        "en": "court-clerk-at-the-cantonal-court-2nd-division-in-the-field-of-criminal-law-a-kanton-luzern-luzern-134f371a",
-        "de": "gerichtsschreiber-in-am-kantonsgericht-2-abteilung-im-bereich-strafrecht-a-kanton-luzern-134f371a",
-        "fr": "greffier-judiciaire-au-tribunal-cantonal-2e-division-dans-le-domaine-du-droit-penal-a-kanton-luzern-luzern-134f371a"
-      },
-      "slugDisambiguator": "134f371a",
-      "company": "Kanton Luzern",
-      "companyKey": "kanton-luzern",
-      "companyDomain": "lu.ch",
-      "source": "Kanton Luzern (stellen.lu.ch)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:52:26.010Z",
-      "title": "Gerichtsschreiber/in am Kantonsgericht, 2. Abteilung, im Bereich Strafrecht (a)",
-      "titleByLocale": {
-        "it": "Assistente giudiziario presso il Tribunale Cantonale, 2ª divisione, nel campo del diritto penale (a)",
-        "en": "Court clerk at the Cantonal Court, 2nd division, in the field of criminal law (a)",
-        "de": "Gerichtsschreiber/in am Kantonsgericht, 2. Abteilung, im Bereich Strafrecht (a)",
-        "fr": "Greffier judiciaire au Tribunal cantonal, 2e division, dans le domaine du droit pénal (a)"
-      },
-      "description": "Arbeiten beim Kanton Luzern heisst, die Zukunft mitzugestalten - die des Kantons, seiner Einwohnerinnen und Einwohner und nicht zuletzt die eigene. Zur ausgezeichneten Lebensqualität in unserem Kanton leisten täglich mehr als 7'000 Mitarbeiterinnen und Mitarbeiter in 200 verschiedenen Berufen ihren Beitrag.\n\nDas Kantonsgericht ist die oberste gerichtliche Behörde des Kantons Luzern. Die 2. Abteilung ist hauptsächlich für die Beurteilung von Verfahren im Bereich des Strafrechts und Streitfälle im Familienrecht zuständig.\n\nDas «a» im Stellentitel steht für «alle». Der Kanton Luzern steht für Diversität und Vielfalt.\n\nGerichtsschreiber/in am Kantonsgericht, 2. Abteilung, im Bereich Strafrecht (a)\n\n80% - 100% | Luzern | Eintritt ab 1. Januar 2027 oder nach Vereinbarung\n\nDie 2. Abteilung des Kantonsgerichts Luzern befasst sich mit anspruchsvollen Verfahren im Strafrecht, insbesondere mit Berufungen, Revisionen und Fragen des Strafvollzugs. Es erwarten Sie ein kollegiales, wertschätzendes Team, eine enge Zusammenarbeit mit den Richterpersonen, ein abwechslungsreiches juristisches Arbeitsumfeld und attraktive Entwicklungsmöglichkeiten. Ein umfassendes Onboarding sowie die Begleitung durch eine Mentorin oder einen Mentor erleichtern Ihnen den Einstieg in Ihre neue Funktion\n\nIhre Aufgaben\n\n• In enger Zusammenarbeit mit den Richterpersonen unterstützen Sie die Entscheidfindung und Prozessleitung und bereiten fundierte Entscheidungsgrundlagen vor.\n\n• Selbstständig verfassen Sie Urteils- und Entscheidentwürfe im Strafrecht und tragen damit zu präzisen und nachvollziehbaren gerichtlichen Entscheidungen bei.\n\n• Sie analysieren anspruchsvolle rechtliche Fragestellungen, strukturieren komplexe Sachverhalte und entwickeln klare sowie überzeugende Lösungsansätze.\n\n• Sie nehmen an Gerichtsverhandlungen und internen Urteilsberatungen teil und führen dabei das Protokoll.\n\n• Im Austausch mit Richterpersonen und dem Team bringen Sie sich aktiv ein und leisten einen wichtigen Beitrag zur Qualität der Rechtsprechung.\n\nIhr Profil\n\n• Ein abgeschlossenes juristisches Studium sowie das Anwaltspatent bilden die Grundlage Ihrer Qualifikation.\n\n• Idealerweise bringen Sie Erfahrung im Strafrecht mit, beispielsweise durch Tätigkeiten bei einem Gericht, in der Verwaltung oder in einer Anwaltskanzlei.\n\n• Sie arbeiten präzise, selbstständig und zuverlässig und behalten auch bei anspruchsvollen Sachverhalten den Überblick.\n\n• Sie verfügen über einen sehr guten schriftlichen Ausdruck und die Fähigkeit, komplexe rechtliche Zusammenhänge klar und verständlich darzustellen.\n\n• Sie schätzen die enge Zusammenarbeit mit Richterpersonen und Kolleginnen und Kollegen, bringen sich konstruktiv ins Team ein und kommunizieren sicher und adressatengerecht.\n\nGerichte\n Kantonsgericht\nDr. iur. Chris Lehner\nPräsident strafrechtliche Kammer\n\nhttps://gerichte.lu.ch",
-      "descriptionByLocale": {
-        "it": "Lavorare al Canton Lucerna significa plasmare il futuro - quello del cantone, dei suoi abitanti e, ultimo ma non meno importante, del proprio. Ogni giorno più di 7.000 dipendenti in 200 professioni diverse contribuiscono all'eccellente qualità della vita nel nostro cantone.\n\nLa Corte cantonale è la più alta autorità giudiziaria del Cantone di Lucerna. La 2a Divisione è principalmente responsabile della valutazione dei procedimenti penali e delle controversie di diritto familiare.\n\nLa “a” nel titolo del lavoro sta per “tutti”. Il Cantone di Lucerna è sinonimo di diversità e diversità.\n\nCorte di giustizia presso la Corte cantonale, 2a Divisione, in materia di diritto penale (a)\n\n80% - 100% | Lucerna | Ingresso dal 1° gennaio 2027 o d'accordo\n\nLa 2a sezione della Corte cantonale di Lucerna si occupa di procedure esigenti in diritto penale, in particolare di ricorsi, revisioni e questioni carcerarie. Puoi aspettarti un team collegiale e apprezzato, una stretta collaborazione con i giudici, un ambiente di lavoro legale vario e interessanti opportunità di sviluppo. La completa onboarding e il supporto di un mentore rendono più facile per voi entrare nel vostro nuovo ruolo\n\nI loro compiti\n\n• In stretta collaborazione con i giudici, supporta il processo decisionale e la gestione dei processi e prepara una base ben fondata per il processo decisionale.\n\n• L'utente elabora autonomamente giudizi e decisioni in diritto penale e contribuisce così a decisioni giudiziarie precise e comprensibili.\n\n• Essi analizzano questioni legali difficili, strutturano problemi complessi e sviluppano soluzioni chiare e convincenti.\n\n• Essi partecipano alle audizioni giudiziarie e alle consultazioni di giudizio interno e tengono i minuti.\n\n• In cambio con i giudici e il team, sei attivamente coinvolto e dare un importante contributo alla qualità della giurisdizione.\n\nIl tuo profilo\n\n• Una laurea legale completata e il brevetto dell'avvocato forma la base della vostra qualifica.\n\n• Idealmente, si avrà esperienza in diritto penale, per esempio lavorando in un tribunale, in amministrazione o in uno studio legale.\n\n• Funzionano con precisione, in modo indipendente e affidabile e tengono una panoramica anche in situazioni difficili.\n\n• Hanno una buona espressione scritta e la capacità di presentare contesti legali complessi in modo chiaro e comprensibile.\n\n• Apprezzano la stretta collaborazione con giudici e colleghi, contribuiscono costruttivamente al team e comunicano in modo sicuro e appropriato.\n\nCorti\nCorte cantonale\nDottor Iur. Chris Lehner\nPresidente\n\nhttps://gerichte.lu.ch",
-        "en": "Working at the Canton of Lucerne means shaping the future - that of the canton, its inhabitants and, last but not least, its own. Every day more than 7,000 employees in 200 different professions contribute to the excellent quality of life in our canton.\n\nThe Cantonal Court is the highest judicial authority of the Canton of Lucerne. The 2nd Division is mainly responsible for assessing criminal law proceedings and family law disputes.\n\nThe “a” in the job title stands for “all”. The Canton of Lucerne stands for diversity and diversity.\n\nCourt clerk at the Cantonal Court, 2nd Division, in the field of criminal law (a)\n\n80% - 100% | Lucerne | Admission from January 1, 2027 or by agreement\n\nThe 2nd section of the Cantonal Court of Lucerne deals with demanding procedures in criminal law, in particular with appeals, revisions and prison issues. You can expect a collegial, appreciative team, close cooperation with the judges, a varied legal working environment and attractive development opportunities. Comprehensive onboarding and the support of a mentor make it easier for you to enter your new role\n\nTheir tasks\n\n• In close cooperation with the judges, you support decision-making and process management and prepare well-founded basis for decision-making.\n\n• You independently draft judgments and decisions in criminal law and thus contribute to precise and comprehensible judicial decisions.\n\n• They analyse challenging legal issues, structure complex issues and develop clear and convincing solutions.\n\n• They take part in court hearings and internal judgment consultations and keep the minutes.\n\n• In exchange with judges and the team, you are actively involved and make an important contribution to the quality of jurisdiction.\n\nYour profile\n\n• A completed legal degree and the attorney's patent form the basis of your qualification.\n\n• Ideally, you will have experience in criminal law, for example by working in a court, in administration or in a law firm.\n\n• They work precisely, independently and reliably and keep an overview even in demanding situations.\n\n• They have very good written expression and the ability to present complex legal contexts clearly and comprehensibly.\n\n• They appreciate the close cooperation with judges and colleagues, contribute constructively to the team and communicate safely and appropriately.\n\nCourts\nCantonal Court\nDr iur. Chris Lehner\nPresident Criminal Chamber\n\nhttps://gerichte.lu.ch",
-        "de": "Arbeiten beim Kanton Luzern heisst, die Zukunft mitzugestalten - die des Kantons, seiner Einwohnerinnen und Einwohner und nicht zuletzt die eigene. Zur ausgezeichneten Lebensqualität in unserem Kanton leisten täglich mehr als 7'000 Mitarbeiterinnen und Mitarbeiter in 200 verschiedenen Berufen ihren Beitrag.\n\nDas Kantonsgericht ist die oberste gerichtliche Behörde des Kantons Luzern. Die 2. Abteilung ist hauptsächlich für die Beurteilung von Verfahren im Bereich des Strafrechts und Streitfälle im Familienrecht zuständig.\n\nDas «a» im Stellentitel steht für «alle». Der Kanton Luzern steht für Diversität und Vielfalt.\n\nGerichtsschreiber/in am Kantonsgericht, 2. Abteilung, im Bereich Strafrecht (a)\n\n80% - 100% | Luzern | Eintritt ab 1. Januar 2027 oder nach Vereinbarung\n\nDie 2. Abteilung des Kantonsgerichts Luzern befasst sich mit anspruchsvollen Verfahren im Strafrecht, insbesondere mit Berufungen, Revisionen und Fragen des Strafvollzugs. Es erwarten Sie ein kollegiales, wertschätzendes Team, eine enge Zusammenarbeit mit den Richterpersonen, ein abwechslungsreiches juristisches Arbeitsumfeld und attraktive Entwicklungsmöglichkeiten. Ein umfassendes Onboarding sowie die Begleitung durch eine Mentorin oder einen Mentor erleichtern Ihnen den Einstieg in Ihre neue Funktion\n\nIhre Aufgaben\n\n• In enger Zusammenarbeit mit den Richterpersonen unterstützen Sie die Entscheidfindung und Prozessleitung und bereiten fundierte Entscheidungsgrundlagen vor.\n\n• Selbstständig verfassen Sie Urteils- und Entscheidentwürfe im Strafrecht und tragen damit zu präzisen und nachvollziehbaren gerichtlichen Entscheidungen bei.\n\n• Sie analysieren anspruchsvolle rechtliche Fragestellungen, strukturieren komplexe Sachverhalte und entwickeln klare sowie überzeugende Lösungsansätze.\n\n• Sie nehmen an Gerichtsverhandlungen und internen Urteilsberatungen teil und führen dabei das Protokoll.\n\n• Im Austausch mit Richterpersonen und dem Team bringen Sie sich aktiv ein und leisten einen wichtigen Beitrag zur Qualität der Rechtsprechung.\n\nIhr Profil\n\n• Ein abgeschlossenes juristisches Studium sowie das Anwaltspatent bilden die Grundlage Ihrer Qualifikation.\n\n• Idealerweise bringen Sie Erfahrung im Strafrecht mit, beispielsweise durch Tätigkeiten bei einem Gericht, in der Verwaltung oder in einer Anwaltskanzlei.\n\n• Sie arbeiten präzise, selbstständig und zuverlässig und behalten auch bei anspruchsvollen Sachverhalten den Überblick.\n\n• Sie verfügen über einen sehr guten schriftlichen Ausdruck und die Fähigkeit, komplexe rechtliche Zusammenhänge klar und verständlich darzustellen.\n\n• Sie schätzen die enge Zusammenarbeit mit Richterpersonen und Kolleginnen und Kollegen, bringen sich konstruktiv ins Team ein und kommunizieren sicher und adressatengerecht.\n\nGerichte\nKantonsgericht\nDr. iur. Chris Lehner\nPräsident strafrechtliche Kammer\n\nhttps://gerichte.lu.ch",
-        "fr": "Travailler au canton de Lucerne, c'est façonner l'avenir - celui du canton, de ses habitants et, enfin, du sien. Chaque jour, plus de 7 000 employés dans 200 professions différentes contribuent à l'excellente qualité de vie dans notre canton.\n\nLa Cour cantonale est la plus haute autorité judiciaire du canton de Lucerne. La 2e Division est principalement chargée d'évaluer les procédures pénales et les litiges relatifs au droit de la famille.\n\nLe titre de l'emploi signifie \"all\". Le canton de Lucerne représente la diversité et la diversité.\n\nGreffier à la Cour cantonale, 2e division, dans le domaine du droit pénal a)\n\n80 % - 100 % de Lucerne Admission à partir du 1er janvier 2027 ou par accord\n\nLa deuxième section de la Cour cantonale de Lucerne traite des procédures exigeantes en droit pénal, en particulier des recours, des révisions et des questions pénitentiaires. Vous pouvez vous attendre à une équipe collégiale et reconnaissante, une collaboration étroite avec les juges, un environnement de travail juridique varié et des possibilités de développement attrayantes. L'embarquement complet et le soutien d'un mentor vous facilitent l'accès à votre nouveau rôle\n\nLeurs tâches\n\n• En étroite collaboration avec les juges, vous soutenez la prise de décisions et la gestion des processus et préparez une base solide pour la prise de décisions.\n\n• Vous rédigez indépendamment des jugements et des décisions en droit pénal et contribuez ainsi à des décisions judiciaires précises et compréhensibles.\n\n• Ils analysent les questions juridiques difficiles, structurent les questions complexes et élaborent des solutions claires et convaincantes.\n\n• Ils participent aux audiences et aux consultations internes et tiennent le procès-verbal.\n\n• En échange avec les juges et l'équipe, vous participez activement et apportez une contribution importante à la qualité des compétences.\n\nVotre profil\n\n• Un diplôme juridique complété et le brevet de l'avocat forment la base de votre qualification.\n\n• Idéalement, vous aurez de l'expérience en droit pénal, par exemple en travaillant dans un tribunal, en administration ou dans un cabinet d'avocats.\n\n• Ils travaillent avec précision, indépendance et fiabilité et gardent une vue d'ensemble même dans des situations exigeantes.\n\n• Ils ont une très bonne expression écrite et la capacité de présenter des contextes juridiques complexes de façon claire et compréhensible.\n\n• Ils apprécient l'étroite collaboration avec les juges et les collègues, contribuent de manière constructive à l'équipe et communiquent de façon sûre et appropriée.\n\nTribunaux\nTribunal cantonal\nDocteur Iur. Chris Lehner\nPrésident de la Chambre pénale\n\nhttps://gerichte.lu.ch"
-      },
-      "needsRetranslation": false,
-      "url": "https://apply.refline.ch/891537/6366/pub/5",
-      "applyUrl": "https://apply.refline.ch/891537/6366/pub/5",
-      "location": "Luzern",
-      "canton": "LU",
-      "addressLocality": "Luzern",
-      "addressRegion": "LU",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6003",
-      "streetAddress": "Hirschengraben 16",
-      "pensumMin": 80,
-      "pensumMax": 100,
-      "pensum": "80 - 100%",
-      "employmentType": "FULL_TIME",
-      "contract": "full-time",
-      "category": "Amministrazione Pubblica",
-      "sector": "Amministrazione Pubblica",
-      "experienceLevel": "mid",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-30",
-      "postedDate": "2026-11-30",
-      "postingDateSource": "reported",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "gerichtsschreiber-in-am-kantonsgericht-2-abteilung-im-bereich-strafrecht-a-kanton-luzern-134f371a"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "gerichtsschreiber-in-am-kantonsgericht-2-abteilung-im-bereich-strafrecht-a-kanton-luzern-134f371a"
-        ],
-        "en": [
-          "gerichtsschreiber-in-am-kantonsgericht-2-abteilung-im-bereich-strafrecht-a-kanton-luzern-134f371a"
-        ],
-        "fr": [
-          "gerichtsschreiber-in-am-kantonsgericht-2-abteilung-im-bereich-strafrecht-a-kanton-luzern-134f371a"
-        ]
-      },
-      "firstSeenAt": "2026-12-23T21:44:53.206Z",
-      "salaryMin": 76000,
-      "salaryMax": 122500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 76000,
-          "maxValue": 122500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-28T22:52:26.010Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-31T11:10:08.184Z"
-    },
-    {
-      "id": "kanton-luzern-6527",
-      "externalId": "6527",
-      "slug": "impiegato-per-il-recupero-crediti-a-kanton-luzern-luzern-5cb41a62",
-      "slugByLocale": {
-        "it": "impiegato-per-il-recupero-crediti-a-kanton-luzern-luzern-5cb41a62",
-        "en": "debt-collection-clerk-a-kanton-luzern-luzern-5cb41a62",
-        "de": "sachbearbeiter-in-inkasso-a-kanton-luzern-luzern-5cb41a62",
-        "fr": "commis-au-recouvrement-de-creances-a-kanton-luzern-luzern-5cb41a62"
-      },
-      "slugDisambiguator": "5cb41a62",
-      "company": "Kanton Luzern",
-      "companyKey": "kanton-luzern",
-      "companyDomain": "lu.ch",
-      "source": "Kanton Luzern (stellen.lu.ch)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:52:24.504Z",
-      "title": "Sachbearbeiter/in Inkasso (a)",
-      "titleByLocale": {
-        "it": "Impiegato per il recupero crediti (a)",
-        "en": "Debt Collection Clerk (a)",
-        "de": "Sachbearbeiter/in Inkasso (a)",
-        "fr": "Commis au recouvrement de créances (a)"
-      },
-      "description": "Arbeiten beim Kanton Luzern heisst, die Zukunft mitzugestalten - die des Kantons, seiner Einwohnerinnen und Einwohner und nicht zuletzt die eigene. Zur ausgezeichneten Lebensqualität in unserem Kanton leisten täglich mehr als 7'000 Mitarbeiterinnen und Mitarbeiter in 200 verschiedenen Berufen ihren Beitrag.\n\nAm Kantonsgericht ist Massarbeit gefragt. Wir Mitarbeitenden bereiten Gerichtsverhandlungen und Urteile vor. Wir unterstützen die Kantonsrichterinnen und -richter in ihrer Tätigkeit: juristisch, technisch, organisatorisch und administrativ. Als Mitarbeitende des obersten kantonalen Gerichts haben wir eine besondere Verantwortung. Dank Fachwissen und präziser Arbeit leisten wir einen entscheidenden Beitrag zur Qualität unserer Urteile.\n\nDas «a» im Stellentitel steht für «alle». Der Kanton Luzern steht für Diversität und Vielfalt.\n\nSachbearbeiter/in Inkasso (a)\n\n40% | Luzern | per 01.02.2027 oder nach Vereinbarung\n\nDas Finanz- und Rechnungswesen des Kantonsgerichts stellt die finanziellen Abläufe der unterstellten Gerichte und Abteilungen sicher. Im Schwerpunkt Inkasso bist du für die Bewirtschaftung offener Forderungen und die Begleitung von Betreibungsverfahren zuständig und leistest damit einen wichtigen Beitrag zu einer korrekten Finanzverwaltung.\n\nDeine Aufgaben\n\n• Die Debitoren- und Kassenbewirtschaftung gestaltest du eigenverantwortlich und kümmerst dich dabei um die Fakturierung, Teilzahlungsvereinbarungen sowie das gesamte Mahn- und Betreibungswesen.\n\n• Bei Betreibungsverfahren begleitest du sämtliche Schritte von der Einleitung bis zum Folgeverlustschein. Dazu verarbeitest du Zahlungsbefehle, erstellst Forderungseingaben und prüfst Pfändungsurkunden.\n\n• Für eine korrekte Buchführung verbuchst du Entscheide und Urteile aus dem Zivil-, Straf- und Verwaltungsrecht.\n\n• Ein professioneller und freundlicher Austausch ist dir wichtig. Deshalb pflegst du den Kontakt mit den Betreibungsämtern und beantwortest allgemeine Anfragen telefonisch und persönlich am Schalter.\n\n• Auch bei administrativen Aufgaben für die Kanzlei bringst du dich bei Bedarf ein und nutzt deine Erfahrung, um Abläufe zu verbessern und die Digitalisierung voranzutreiben.\n\nDein Profil\n\n• Eine kaufmännische Ausbildung und Berufserfahrung im Finanz- und Rechnungswesen bilden deine fachliche Grundlage. Idealerweise bringst du auch Erfahrung in der Debitorenbewirtschaftung mit.\n\n• Zahlenaffinität und Freude an buchhalterischen Zusammenhängen zeichnen dich ebenso aus wie dein Interesse an digitalen Lösungen.\n\n• Eine strukturierte, sorgfältige und qualitätsbewusste Arbeitsweise hilft dir, auch bei komplexen Aufgaben den Überblick zu behalten.\n\n• Flexibilität und Freude an bereichsübergreifenden Tätigkeiten ermöglichen es dir, dich schnell auf wechselnde Anforderungen einzustellen.\n\n• Im Umgang mit unterschiedlichen Anspruchsgruppen überzeugst du durch deine Dienstleistungsorientierung, dein professionelles Auftreten und deine Freude an der Zusammenarbeit.\n\nKantonsgericht\n Controlling Gerichtswesen",
-      "descriptionByLocale": {
-        "it": "Lavorare al Canton Lucerna significa plasmare il futuro - quello del cantone, dei suoi abitanti e, ultimo ma non meno importante, del proprio. Ogni giorno più di 7.000 dipendenti in 200 professioni diverse contribuiscono all'eccellente qualità della vita nel nostro cantone.\n\nIl lavoro di massa è richiesto presso la Corte cantonale. Noi dipendenti prepariamo udienze e giudizi. Sosteniamo i giudici cantonali nel loro lavoro: legalmente, tecnicamente, organizzativa e amministrativa. Come dipendenti della Corte cantonale suprema, abbiamo una responsabilità speciale. Grazie alla competenza e al lavoro preciso, forniamo un contributo decisivo alla qualità dei nostri giudizi.\n\nLa “a” nel titolo del lavoro sta per “tutti”. Il Cantone di Lucerna è sinonimo di diversità e diversità.\n\nPersona in carica (a)\n\n40% | Lucerna | a partire dal 01.02.2027 o da accordo\n\nIl sistema finanziario e contabile della Corte cantonale assicura i processi finanziari dei tribunali e dei dipartimenti subordinati. Con un focus sulla raccolta del debito, si è responsabili per la gestione dei crediti aperti e l'accompagnamento delle procedure di recupero e quindi dare un contributo importante alla corretta gestione finanziaria.\n\nI tuoi compiti\n\n• Lei è responsabile per il debitore e la gestione dei contanti e prendersi cura degli accordi di fatturazione, pagamento parziale, così come l'intero sistema di annullamento e funzionamento.\n\n• Nelle procedure operative, si accompagnano tutte le fasi dall'introduzione al successivo certificato di perdita. Con questo scopo, elabori ordini di pagamento, crei reclami e controlli documenti allegati.\n\n• Per una corretta contabilità, prenoti decisioni e giudizi dal diritto civile, penale e amministrativo.\n\n• Uno scambio professionale e amichevole è importante per voi. Pertanto, si mantiene il contatto con gli uffici di gestione e rispondere richieste generali per telefono e personalmente al contatore.\n\n• Contribuisci anche a compiti amministrativi per lo studio legale se necessario e utilizzi la tua esperienza per migliorare i processi e far avanzare la digitalizzazione.\n\nIl tuo profilo\n\n• Un'educazione commerciale e un'esperienza professionale nella finanza e nella contabilità la vostra base professionale. Idealmente, hai anche esperienza nella gestione del debito.\n\n• L'affinità e il godimento dei contesti contabili vi caratterizzano così come il vostro interesse per le soluzioni digitali.\n\n• Un modo di lavoro strutturato, attento e di qualità-cosciente ti aiuta a tenere traccia di compiti complessi.\n\n• Flessibilità e godimento delle attività cross-divisionali consentono di adattarsi rapidamente alle mutevoli esigenze.\n\n• Quando si tratta di diversi stakeholder, si convince attraverso il vostro orientamento di servizio, il vostro aspetto professionale e il vostro piacere di lavorare insieme.\n\nCorte cantonale\nControllo della magistratura",
-        "en": "Working at the Canton of Lucerne means shaping the future - that of the canton, its inhabitants and, last but not least, its own. Every day more than 7,000 employees in 200 different professions contribute to the excellent quality of life in our canton.\n\nMass work is required at the Cantonal Court. We employees prepare court hearings and judgments. We support the cantonal judges in their work: legally, technically, organizationally and administratively. As employees of the Supreme Cantonal Court, we have a special responsibility. Thanks to expertise and precise work, we make a decisive contribution to the quality of our judgments.\n\nThe “a” in the job title stands for “all”. The Canton of Lucerne stands for diversity and diversity.\n\nPerson in charge (a)\n\n40% | Lucerne | as of 01.02.2027 or by agreement\n\nThe finance and accounting system of the Cantonal Court ensures the financial processes of the subordinate courts and departments. With a focus on debt collection, you are responsible for the management of open receivables and the accompaniment of recovery procedures and thus make an important contribution to proper financial management.\n\nYour tasks\n\n• You are responsible for the debtor and cash management and take care of the billing, partial payment agreements as well as the entire dunning and operation system.\n\n• In operation procedures, you accompany all steps from the introduction to the subsequent loss certificate. For this purpose, you process payment orders, create claims and check attachment documents.\n\n• For correct accounting, you book decisions and judgments from civil, criminal and administrative law.\n\n• A professional and friendly exchange is important to you. Therefore, you maintain contact with the management offices and answer general inquiries by phone and personally at the counter.\n\n• You also contribute to administrative tasks for the law firm if necessary and use your experience to improve processes and drive digitalization forward.\n\nYour profile\n\n• A commercial education and professional experience in finance and accounting form your professional basis. Ideally, you also have experience in debt management.\n\n• Number affinity and enjoyment of accounting contexts characterize you as well as your interest in digital solutions.\n\n• A structured, careful and quality-conscious way of working helps you to keep track of complex tasks.\n\n• Flexibility and enjoyment of cross-divisional activities allow you to adapt quickly to changing requirements.\n\n• When dealing with different stakeholders, you convince through your service orientation, your professional appearance and your pleasure in working together.\n\nCantonal Court\nControlling Judiciary",
-        "de": "Arbeiten beim Kanton Luzern heisst, die Zukunft mitzugestalten - die des Kantons, seiner Einwohnerinnen und Einwohner und nicht zuletzt die eigene. Zur ausgezeichneten Lebensqualität in unserem Kanton leisten täglich mehr als 7'000 Mitarbeiterinnen und Mitarbeiter in 200 verschiedenen Berufen ihren Beitrag.\n\nAm Kantonsgericht ist Massarbeit gefragt. Wir Mitarbeitenden bereiten Gerichtsverhandlungen und Urteile vor. Wir unterstützen die Kantonsrichterinnen und -richter in ihrer Tätigkeit: juristisch, technisch, organisatorisch und administrativ. Als Mitarbeitende des obersten kantonalen Gerichts haben wir eine besondere Verantwortung. Dank Fachwissen und präziser Arbeit leisten wir einen entscheidenden Beitrag zur Qualität unserer Urteile.\n\nDas «a» im Stellentitel steht für «alle». Der Kanton Luzern steht für Diversität und Vielfalt.\n\nSachbearbeiter/in Inkasso (a)\n\n40% | Luzern | per 01.02.2027 oder nach Vereinbarung\n\nDas Finanz- und Rechnungswesen des Kantonsgerichts stellt die finanziellen Abläufe der unterstellten Gerichte und Abteilungen sicher. Im Schwerpunkt Inkasso bist du für die Bewirtschaftung offener Forderungen und die Begleitung von Betreibungsverfahren zuständig und leistest damit einen wichtigen Beitrag zu einer korrekten Finanzverwaltung.\n\nDeine Aufgaben\n\n• Die Debitoren- und Kassenbewirtschaftung gestaltest du eigenverantwortlich und kümmerst dich dabei um die Fakturierung, Teilzahlungsvereinbarungen sowie das gesamte Mahn- und Betreibungswesen.\n\n• Bei Betreibungsverfahren begleitest du sämtliche Schritte von der Einleitung bis zum Folgeverlustschein. Dazu verarbeitest du Zahlungsbefehle, erstellst Forderungseingaben und prüfst Pfändungsurkunden.\n\n• Für eine korrekte Buchführung verbuchst du Entscheide und Urteile aus dem Zivil-, Straf- und Verwaltungsrecht.\n\n• Ein professioneller und freundlicher Austausch ist dir wichtig. Deshalb pflegst du den Kontakt mit den Betreibungsämtern und beantwortest allgemeine Anfragen telefonisch und persönlich am Schalter.\n\n• Auch bei administrativen Aufgaben für die Kanzlei bringst du dich bei Bedarf ein und nutzt deine Erfahrung, um Abläufe zu verbessern und die Digitalisierung voranzutreiben.\n\nDein Profil\n\n• Eine kaufmännische Ausbildung und Berufserfahrung im Finanz- und Rechnungswesen bilden deine fachliche Grundlage. Idealerweise bringst du auch Erfahrung in der Debitorenbewirtschaftung mit.\n\n• Zahlenaffinität und Freude an buchhalterischen Zusammenhängen zeichnen dich ebenso aus wie dein Interesse an digitalen Lösungen.\n\n• Eine strukturierte, sorgfältige und qualitätsbewusste Arbeitsweise hilft dir, auch bei komplexen Aufgaben den Überblick zu behalten.\n\n• Flexibilität und Freude an bereichsübergreifenden Tätigkeiten ermöglichen es dir, dich schnell auf wechselnde Anforderungen einzustellen.\n\n• Im Umgang mit unterschiedlichen Anspruchsgruppen überzeugst du durch deine Dienstleistungsorientierung, dein professionelles Auftreten und deine Freude an der Zusammenarbeit.\n\nKantonsgericht\nControlling Gerichtswesen",
-        "fr": "Travailler au canton de Lucerne, c'est façonner l'avenir - celui du canton, de ses habitants et, enfin, du sien. Chaque jour, plus de 7 000 employés dans 200 professions différentes contribuent à l'excellente qualité de vie dans notre canton.\n\nUn travail de masse est nécessaire au tribunal cantonal. Nos employés préparent les audiences et les jugements. Nous soutenons les juges cantonaux dans leur travail : juridique, technique, organisationnel et administratif. En tant qu'employés de la Cour suprême cantonale, nous avons une responsabilité particulière. Grâce à l'expertise et au travail précis, nous apportons une contribution décisive à la qualité de nos jugements.\n\nLe titre de l'emploi signifie \"all\". Le canton de Lucerne représente la diversité et la diversité.\n\nResponsable a)\n\n40 % de Lucerne au 01.02.2027 ou par accord\n\nLe système financier et comptable de la Cour cantonale assure les procédures financières des juridictions et départements subordonnés. En mettant l'accent sur le recouvrement des créances, vous êtes responsable de la gestion des créances ouvertes et de l'accompagnement des procédures de recouvrement et ainsi apporter une contribution importante à la bonne gestion financière.\n\nVos tâches\n\n• Vous êtes responsable du débiteur et de la gestion de trésorerie et vous occupez de la facturation, des accords de paiement partiel ainsi que de l'ensemble du système de dunning et d'exploitation.\n\n• Dans les procédures d'exploitation, vous accompagnez toutes les étapes de l'introduction au certificat de perte subséquent. À cette fin, vous traitez les ordres de paiement, créez des réclamations et vérifiez les pièces jointes.\n\n• Pour une comptabilité correcte, vous réservez les décisions et les jugements de droit civil, pénal et administratif.\n\n• Un échange professionnel et amical est important pour vous. Par conséquent, vous maintenez le contact avec les bureaux de gestion et répondez aux demandes générales par téléphone et personnellement au comptoir.\n\n• Vous contribuez également aux tâches administratives du cabinet d'avocats si nécessaire et utilisez votre expérience pour améliorer les processus et faire avancer la numérisation.\n\nVotre profil\n\n• Une formation commerciale et une expérience professionnelle en finance et en comptabilité forment votre base professionnelle. Idéalement, vous avez également de l'expérience en gestion de la dette.\n\n• L'affinité numérique et la jouissance des contextes comptables vous caractérisent ainsi que votre intérêt pour les solutions numériques.\n\n• Une façon de travailler structurée, prudente et soucieuse de la qualité vous aide à suivre les tâches complexes.\n\n• La flexibilité et la jouissance des activités interdivisionnelles vous permettent de vous adapter rapidement aux exigences changeantes.\n\n• Lorsque vous traitez avec différents intervenants, vous convainquez par votre orientation de service, votre apparence professionnelle et votre plaisir à travailler ensemble.\n\nTribunal cantonal\nContrôle du pouvoir judiciaire"
-      },
-      "needsRetranslation": false,
-      "url": "https://apply.refline.ch/891537/6527/pub/1",
-      "applyUrl": "https://apply.refline.ch/891537/6527/pub/1",
-      "location": "Luzern",
-      "canton": "LU",
-      "addressLocality": "Luzern",
-      "addressRegion": "LU",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6003",
-      "streetAddress": "Hirschengraben 16",
-      "pensumMin": 40,
-      "pensumMax": 40,
-      "pensum": "40%",
-      "employmentType": "PART_TIME",
-      "contract": "part-time",
-      "category": "Amministrazione Pubblica",
-      "sector": "Amministrazione Pubblica",
-      "experienceLevel": "mid",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-30",
-      "postedDate": "2026-11-30",
-      "postingDateSource": "reported",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "sachbearbeiter-in-inkasso-a-kanton-luzern-luzern-5cb41a62"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "sachbearbeiter-in-inkasso-a-kanton-luzern-luzern-5cb41a62"
-        ],
-        "en": [
-          "sachbearbeiter-in-inkasso-a-kanton-luzern-luzern-5cb41a62"
-        ],
-        "fr": [
-          "sachbearbeiter-in-inkasso-a-kanton-luzern-luzern-5cb41a62"
-        ]
-      },
-      "firstSeenAt": "2026-12-23T21:44:50.199Z",
-      "salaryMin": 76000,
-      "salaryMax": 122500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 76000,
-          "maxValue": 122500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-28T22:52:24.504Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-31T11:10:08.184Z"
-    },
-    {
-      "id": "kanton-luzern-6530",
-      "externalId": "6530",
-      "slug": "infermiera-hf-fh-dipartimento-di-gestione-della-salute-a-kanton-luzern-hohenrain-a9d31a9d",
-      "slugByLocale": {
-        "it": "infermiera-hf-fh-dipartimento-di-gestione-della-salute-a-kanton-luzern-hohenrain-a9d31a9d",
-        "en": "dipl-nurse-hf-fh-department-of-health-management-a-kanton-luzern-hohenrain-a9d31a9d",
-        "de": "dipl-pflegefachperson-hf-fh-fachbereich-gesundheitsmanagement-a-kanton-luzern-hohenrain-a9d31a9d",
-        "fr": "dipl-infirmiere-hf-fh-departement-de-gestion-de-la-sante-a-kanton-luzern-hohenrain-a9d31a9d"
-      },
-      "slugDisambiguator": "a9d31a9d",
-      "company": "Kanton Luzern",
-      "companyKey": "kanton-luzern",
-      "companyDomain": "lu.ch",
-      "source": "Kanton Luzern (stellen.lu.ch)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-30T22:52:21.502Z",
-      "title": "Dipl. Pflegefachperson HF/FH – Fachbereich Gesundheitsmanagement (a)",
-      "titleByLocale": {
-        "it": "Infermiera HF/FH – Dipartimento di Gestione della Salute (a)",
-        "en": "Dipl. Nurse HF/FH – Department of Health Management (a)",
-        "de": "Dipl. Pflegefachperson HF/FH – Fachbereich Gesundheitsmanagement (a)",
-        "fr": "Dipl. Infirmière HF/FH – Département de gestion de la santé (a)"
-      },
-      "description": "Arbeiten beim Kanton Luzern heisst, die Zukunft mitzugestalten - die des Kantons, seiner Einwohnerinnen und Einwohner und nicht zuletzt die eigene. Zur ausgezeichneten Lebensqualität in unserem Kanton leisten täglich mehr als 7'000 Mitarbeiterinnen und Mitarbeiter in 200 verschiedenen Berufen ihren Beitrag.\n\nDas Heilpädagogische Zentrum Hohenrain ist ein Kompetenzzentrum für die Schulung, Förderung und Betreuung von rund 200 Kindern und Jugendlichen in den Bereichen kognitive Entwicklung und Sprachentwicklung in Unterricht, Sozialpädagogik und Therapie von der Basisstufe bis zum Alter von 18 Jahren. Rund 300 Mitarbeitende aus unterschiedlichen Berufen in den Bereichen Unterricht, Sozialpädagogik, Therapie, Betreuung, Hauswirtschaft, Technischer Dienst und Verwaltung leisten dazu ihren Beitrag.\n\nDas «a» im Stellentitel steht für «alle». Der Kanton Luzern steht für Diversität und Vielfalt.\n\nDipl. Pflegefachperson HF/FH – Fachbereich Gesundheitsmanagement (a)\n\n40% | Hohenrain | per 01.03.2027\n\nAm Heilpädagogischen Zentrum Hohenrain begleiten und fördern wir Kinder und Jugendliche mit einer kognitiven oder sprachlichen Beeinträchtigung.\nZur Verstärkung unseres Fachbereichs Gesundheitsmanagement suchen wir eine engagierte Pflegefachperson. Gemeinsam mit der Fachbereichsleitung und einer weiteren Pflegefachperson unterstützt du die gesundheitliche Versorgung unserer Schüler und Schülerinnen im Schul- und Internatsalltag.\nDeine Tätigkeit verbindet Medikamentenmanagement, pflegerisch-medizinische Beratung, Schulung und Befähigung, Gesundheitsförderung sowie die Notfallversorgung.\n\nDeine Aufgaben\n\n• Du übernimmst Aufgaben im Medikamentenmanagement, holst ärztliche Verordnungen ein, bewirtschaftest das Medikamentenlager und richtest Medikamente gemäss den individuellen Medikationsplänen.\n\n• Du begleitest die Umsetzung des Medikamentenkonzepts und wirkst bei dessen Evaluation sowie Weiterentwicklung mit.\n\n• Du berätst, unterstützt und befähigst Mitarbeitende sowie Schülerinnen und Schüler bei pflegerisch-medizinischen Fragestellungen und führst bedarfsgerechte Schulungen durch.\n\n• Du stellst gemeinsam mit dem Team die medizinisch-pflegerische Notfallversorgung sicher, beurteilst akute gesundheitliche Situationen und leitest bei Bedarf die notwendigen Massnahmen ein.\n\n• Du arbeitest interprofessionell mit verschiedenen Fachpersonen zusammen und gestaltest die Weiterentwicklung des Fachbereichs Gesundheitsmanagement aktiv mit.\n\nDein Profil\n\n• Du verfügst über eine Ausbildung als dipl. Pflegefachfrau/-mann HF/FH sowie mehrjährige Berufserfahrung, idealerweise im pädiatrischen Bereich.\n\n• Du bringst fundierte Kenntnisse im Medikamentenmanagement mit und setzt diese sicher und verantwortungsbewusst im Berufsalltag um.\n\n• Du schätzt die interdisziplinäre Zusammenarbeit mit Lehrpersonen, Sozialpädagoginnen und Sozialpädagogen, Eltern sowie medizinischen und therapeutischen Fachpersonen.\n\n• Du arbeitest selbstständig, strukturiert und verantwortungsbewusst, beurteilst gesundheitliche Situationen sicher und handelst auch in anspruchsvollen Situationen kompetent.\n\n• Du begegnest Kindern und Jugendlichen mit Beeinträchtigung mit Wertschätzung und Einfühlungsvermögen und verfügst über sehr gute Deutschkenntnisse sowie gute MS-Office-Anwenderkenntnisse.\n\n• Du hast die Möglichkeit zur Weiterbildung als Schulzahnpflegeinstruktor/in und zur Ausübung dieser Funktion innerhalb unserer Institution.\n\n• Du profitierst von familienfreundlichen Arbeitszeiten während der offiziellen Schulzeit des Kantons Luzern sowie von arbeitsfreien Schulferien dank entsprechender Vorholzeit.\n\nBildungs- und Kulturdepartement\n Heilpädagogisches Zentrum Hohenrain\n\nhttps://volksschulbildung.lu.ch/syst_schulen/ss_hpz_hohenrain",
-      "descriptionByLocale": {
-        "it": "Lavorare al Canton Lucerna significa plasmare il futuro - quello del cantone, dei suoi abitanti e, ultimo ma non meno importante, del proprio. Ogni giorno più di 7.000 dipendenti in 200 professioni diverse contribuiscono all'eccellente qualità della vita nel nostro cantone.\n\nL'Hohenrain Healing Education Center è un centro di competenza per la formazione, la promozione e la cura di circa 200 bambini e adolescenti nei settori dello sviluppo cognitivo e dello sviluppo linguistico nell'insegnamento, nell'educazione sociale e nella terapia dal livello di base fino all'età di 18 anni. Circa 300 dipendenti di diverse professioni nel campo dell'insegnamento, della pedagogia sociale, della terapia, della cura, della pulizia, del servizio tecnico e dell'amministrazione danno il loro contributo.\n\nLa “a” nel titolo del lavoro sta per “tutti”. Il Cantone di Lucerna è sinonimo di diversità e diversità.\n\nInfermiera HF/FH – Dipartimento di Gestione della Salute (a)\n\n40% | Hohenrain | a partire dal 01.03.2027\n\nAl Healing Pedagogical Center Hohenrain accompagniamo e sosteniamo bambini e adolescenti con un danno cognitivo o linguistico.\nPer rafforzare il nostro dipartimento di gestione della salute, stiamo cercando un'infermiera dedicata. Insieme con la gestione del dipartimento e un'altra infermiera, supporta l'assistenza sanitaria dei nostri studenti nella scuola e la routine di imbarco.\nLa vostra attività combina la gestione dei farmaci, la consulenza medica infermieristica, la formazione e la qualificazione, la promozione della salute e l'assistenza di emergenza.\n\nI tuoi compiti\n\n• Si assume le attività di gestione dei farmaci, ottenere le prescrizioni mediche, gestire il magazzino farmaci e impostare farmaci secondo i piani di farmaci individuali.\n\n• Si accompagna l'attuazione del concetto di droga e partecipare alla sua valutazione e ulteriore sviluppo.\n\n• Si consiglia, supporta e abilita i dipendenti e gli studenti con problemi medici di cura e svolgere formazione basata sulle esigenze.\n\n• Insieme al team, si assicurerà assistenza medica di emergenza, valutare situazioni di salute acute e avviare le misure necessarie, se necessario.\n\n• Lavorate in modo interprofessionale con diversi specialisti e formate attivamente l'ulteriore sviluppo del Dipartimento di Gestione della Salute.\n\nIl tuo profilo\n\n• Hai un'educazione come dipl. Specialista infermieristico HF/FH e diversi anni di esperienza professionale, idealmente nel settore pediatrico.\n\n• Porti una conoscenza approfondita della gestione dei farmaci e lo implementi in modo sicuro e responsabile nel lavoro quotidiano.\n\n• Apprezzi la collaborazione interdisciplinare con insegnanti, educatori sociali, genitori e specialisti medici e terapeutici.\n\n• Si lavora in modo indipendente, strutturato e responsabile, valutare le situazioni di salute in modo sicuro e agire in modo competente anche in situazioni difficili.\n\n• Incontrerai bambini e adolescenti con apprezzamento ed empatia e avrai una conoscenza molto buona del tedesco, così come le buone abilità utente di MS-Office.\n\n• Hai l'opportunità di ulteriori corsi di formazione come istruttore di cure dentistiche e di esercitare questa funzione all'interno della nostra istituzione.\n\n• Approfittate dell'orario di lavoro a misura di famiglia durante le ore scolastiche ufficiali del Canton Lucerna e delle vacanze scolastiche gratuite grazie al corrispondente tempo di pre-cooking.\n\nDipartimento di Educazione e Cultura\nHealing Education Centre Hohenrain\n\nhttps://public education.lu.ch/syst schulen/ss",
-        "en": "Working at the Canton of Lucerne means shaping the future - that of the canton, its inhabitants and, last but not least, its own. Every day more than 7,000 employees in 200 different professions contribute to the excellent quality of life in our canton.\n\nThe Hohenrain Healing Education Center is a competence center for the training, promotion and care of around 200 children and adolescents in the areas of cognitive development and language development in teaching, social education and therapy from the basic level up to the age of 18. Around 300 employees from different professions in the fields of teaching, social pedagogy, therapy, care, housekeeping, technical service and administration make their contribution.\n\nThe “a” in the job title stands for “all”. The Canton of Lucerne stands for diversity and diversity.\n\nDipl. Nurse HF/FH – Department of Health Management (a)\n\n40% | Hohenrain | as of 01.03.2027\n\nAt the Healing Pedagogical Center Hohenrain we accompany and support children and adolescents with a cognitive or language impairment.\nTo strengthen our health management department, we are looking for a dedicated nurse. Together with the department management and another nurse, you support the health care of our students in school and boarding routine.\nYour activity combines medication management, nursing-medical advice, training and qualification, health promotion and emergency care.\n\nYour tasks\n\n• You take on medication management tasks, obtain medical prescriptions, manage the medication warehouse and set up medications according to the individual medication plans.\n\n• You accompany the implementation of the drug concept and participate in its evaluation and further development.\n\n• You advise, support and empower employees and students with nursing-medical issues and carry out needs-based training.\n\n• Together with the team, you will ensure emergency medical care, assess acute health situations and initiate the necessary measures if necessary.\n\n• You work interprofessionally with different specialists and actively shape the further development of the Department of Health Management.\n\nYour profile\n\n• You have an education as a dipl. Nursing specialist HF/FH as well as several years of professional experience, ideally in the pediatric sector.\n\n• You bring in-depth knowledge of medication management and implement it safely and responsibly in everyday work.\n\n• You appreciate the interdisciplinary cooperation with teachers, social educators, parents and medical and therapeutic specialists.\n\n• You work independently, structured and responsible, assess health situations safely and act competently even in demanding situations.\n\n• You will meet children and adolescents with appreciation and empathy and have very good knowledge of German as well as good MS-Office user skills.\n\n• You have the opportunity for further training as a school dental care instructor and to exercise this function within our institution.\n\n• You benefit from family-friendly working hours during the official school hours of the Canton of Lucerne as well as from work-free school holidays thanks to corresponding pre-cooking time.\n\nDepartment of Education and Culture\nHealing Education Centre Hohenrain\n\nhttps://public education.lu.ch/syst schulen/ss hpz hohenrain",
-        "de": "Arbeiten beim Kanton Luzern heisst, die Zukunft mitzugestalten - die des Kantons, seiner Einwohnerinnen und Einwohner und nicht zuletzt die eigene. Zur ausgezeichneten Lebensqualität in unserem Kanton leisten täglich mehr als 7'000 Mitarbeiterinnen und Mitarbeiter in 200 verschiedenen Berufen ihren Beitrag.\n\nDas Heilpädagogische Zentrum Hohenrain ist ein Kompetenzzentrum für die Schulung, Förderung und Betreuung von rund 200 Kindern und Jugendlichen in den Bereichen kognitive Entwicklung und Sprachentwicklung in Unterricht, Sozialpädagogik und Therapie von der Basisstufe bis zum Alter von 18 Jahren. Rund 300 Mitarbeitende aus unterschiedlichen Berufen in den Bereichen Unterricht, Sozialpädagogik, Therapie, Betreuung, Hauswirtschaft, Technischer Dienst und Verwaltung leisten dazu ihren Beitrag.\n\nDas «a» im Stellentitel steht für «alle». Der Kanton Luzern steht für Diversität und Vielfalt.\n\nDipl. Pflegefachperson HF/FH – Fachbereich Gesundheitsmanagement (a)\n\n40% | Hohenrain | per 01.03.2027\n\nAm Heilpädagogischen Zentrum Hohenrain begleiten und fördern wir Kinder und Jugendliche mit einer kognitiven oder sprachlichen Beeinträchtigung.\nZur Verstärkung unseres Fachbereichs Gesundheitsmanagement suchen wir eine engagierte Pflegefachperson. Gemeinsam mit der Fachbereichsleitung und einer weiteren Pflegefachperson unterstützt du die gesundheitliche Versorgung unserer Schüler und Schülerinnen im Schul- und Internatsalltag.\nDeine Tätigkeit verbindet Medikamentenmanagement, pflegerisch-medizinische Beratung, Schulung und Befähigung, Gesundheitsförderung sowie die Notfallversorgung.\n\nDeine Aufgaben\n\n• Du übernimmst Aufgaben im Medikamentenmanagement, holst ärztliche Verordnungen ein, bewirtschaftest das Medikamentenlager und richtest Medikamente gemäss den individuellen Medikationsplänen.\n\n• Du begleitest die Umsetzung des Medikamentenkonzepts und wirkst bei dessen Evaluation sowie Weiterentwicklung mit.\n\n• Du berätst, unterstützt und befähigst Mitarbeitende sowie Schülerinnen und Schüler bei pflegerisch-medizinischen Fragestellungen und führst bedarfsgerechte Schulungen durch.\n\n• Du stellst gemeinsam mit dem Team die medizinisch-pflegerische Notfallversorgung sicher, beurteilst akute gesundheitliche Situationen und leitest bei Bedarf die notwendigen Massnahmen ein.\n\n• Du arbeitest interprofessionell mit verschiedenen Fachpersonen zusammen und gestaltest die Weiterentwicklung des Fachbereichs Gesundheitsmanagement aktiv mit.\n\nDein Profil\n\n• Du verfügst über eine Ausbildung als dipl. Pflegefachfrau/-mann HF/FH sowie mehrjährige Berufserfahrung, idealerweise im pädiatrischen Bereich.\n\n• Du bringst fundierte Kenntnisse im Medikamentenmanagement mit und setzt diese sicher und verantwortungsbewusst im Berufsalltag um.\n\n• Du schätzt die interdisziplinäre Zusammenarbeit mit Lehrpersonen, Sozialpädagoginnen und Sozialpädagogen, Eltern sowie medizinischen und therapeutischen Fachpersonen.\n\n• Du arbeitest selbstständig, strukturiert und verantwortungsbewusst, beurteilst gesundheitliche Situationen sicher und handelst auch in anspruchsvollen Situationen kompetent.\n\n• Du begegnest Kindern und Jugendlichen mit Beeinträchtigung mit Wertschätzung und Einfühlungsvermögen und verfügst über sehr gute Deutschkenntnisse sowie gute MS-Office-Anwenderkenntnisse.\n\n• Du hast die Möglichkeit zur Weiterbildung als Schulzahnpflegeinstruktor/in und zur Ausübung dieser Funktion innerhalb unserer Institution.\n\n• Du profitierst von familienfreundlichen Arbeitszeiten während der offiziellen Schulzeit des Kantons Luzern sowie von arbeitsfreien Schulferien dank entsprechender Vorholzeit.\n\nBildungs- und Kulturdepartement\nHeilpädagogisches Zentrum Hohenrain\n\nhttps://volksschulbildung.lu.ch/syst_schulen/ss_hpz_hohenrain",
-        "fr": "Travailler au canton de Lucerne, c'est façonner l'avenir - celui du canton, de ses habitants et, enfin, du sien. Chaque jour, plus de 7 000 employés dans 200 professions différentes contribuent à l'excellente qualité de vie dans notre canton.\n\nLe Hohenrain Healing Education Center est un centre de compétences pour la formation, la promotion et la prise en charge d'environ 200 enfants et adolescents dans les domaines du développement cognitif et du développement linguistique dans l'enseignement, l'éducation sociale et la thérapie de base jusqu'à l'âge de 18 ans. Environ 300 employés de différentes professions dans les domaines de l'enseignement, de la pédagogie sociale, de la thérapie, des soins, de l'entretien ménager, du service technique et de l'administration apportent leur contribution.\n\nLe titre de l'emploi signifie \"all\". Le canton de Lucerne représente la diversité et la diversité.\n\nDipl. Infirmière HF/FH – Département de gestion de la santé (a)\n\n40 % de Hohenrain au 01.03.2027\n\nAu Centre pédagogique de guérison Hohenrain, nous accompagnons et soutenons les enfants et les adolescents ayant une déficience cognitive ou linguistique.\nPour renforcer notre service de gestion de la santé, nous cherchons une infirmière dévouée. Avec la direction du département et une autre infirmière, vous soutenez les soins de santé de nos élèves à l'école et au pensionnat.\nVotre activité combine la gestion des médicaments, les conseils infirmiers et médicaux, la formation et la qualification, la promotion de la santé et les soins d'urgence.\n\nVos tâches\n\n• Vous assumez les tâches de gestion des médicaments, vous obtenez des ordonnances médicales, vous gérez l'entrepôt de médicaments et vous installez des médicaments selon les plans de médicaments individuels.\n\n• Vous accompagnez la mise en oeuvre du concept de médicament et participez à son évaluation et à son développement.\n\n• Vous conseillez, aidez et responsabilisez les employés et les étudiants en matière de soins infirmiers-médicaux et suivez une formation axée sur les besoins.\n\n• Avec l'équipe, vous assurerez des soins médicaux d'urgence, évaluerez les situations de santé aiguë et prendrez les mesures nécessaires si nécessaire.\n\n• Vous travaillez de manière interprofessionnelle avec différents spécialistes et façonnez activement le développement du Département de la gestion de la santé.\n\nVotre profil\n\n• Vous avez une éducation en tant que dipl. Spécialiste des soins infirmiers HF/FH ainsi que plusieurs années d'expérience professionnelle, idéalement dans le secteur pédiatrique.\n\n• Vous apportez une connaissance approfondie de la gestion des médicaments et la mettez en œuvre de façon sûre et responsable dans le travail quotidien.\n\n• Vous appréciez la coopération interdisciplinaire avec les enseignants, les éducateurs sociaux, les parents et les spécialistes médicaux et thérapeutiques.\n\n• Vous travaillez de façon indépendante, structurée et responsable, évaluez les situations de santé en toute sécurité et agissez avec compétence même dans des situations exigeantes.\n\n• Vous rencontrerez des enfants et des adolescents avec reconnaissance et empathie et vous aurez une très bonne connaissance de l'allemand ainsi que de bonnes compétences utilisateur MS-Office.\n\n• Vous avez la possibilité de poursuivre votre formation comme instructeur en soins dentaires et d'exercer cette fonction au sein de notre institution.\n\n• Vous bénéficiez d'heures de travail favorables à la famille pendant les heures d'école officielles du canton de Lucerne ainsi que de vacances scolaires sans travail grâce à la période de précuisson correspondante.\n\nMinistère de l ' éducation et de la culture\nCentre d'éducation à la guérison Hohenrain\n\nhttps://public education.lu.ch/syst schulen/ss hpz hohenrain"
-      },
-      "needsRetranslation": false,
-      "url": "https://apply.refline.ch/891537/6530/pub/1",
-      "applyUrl": "https://apply.refline.ch/891537/6530/pub/1",
-      "location": "Hohenrain",
-      "canton": "LU",
-      "addressLocality": "Hohenrain",
-      "addressRegion": "LU",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6276",
-      "streetAddress": "Dorfstrasse 19",
-      "pensumMin": 40,
-      "pensumMax": 40,
-      "pensum": "40%",
-      "employmentType": "PART_TIME",
-      "contract": "part-time",
-      "category": "Amministrazione Pubblica",
-      "sector": "Amministrazione Pubblica",
-      "experienceLevel": "mid",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-01",
-      "postedDate": "2026-12-01",
-      "postingDateSource": "reported",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "dipl-pflegefachperson-hf-fh-fachbereich-gesundheitsmanagement-a-kanton-luzern-hohenrain-a9d31a9d"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "dipl-pflegefachperson-hf-fh-fachbereich-gesundheitsmanagement-a-kanton-luzern-hohenrain-a9d31a9d"
-        ],
-        "en": [
-          "dipl-pflegefachperson-hf-fh-fachbereich-gesundheitsmanagement-a-kanton-luzern-hohenrain-a9d31a9d"
-        ],
-        "fr": [
-          "dipl-pflegefachperson-hf-fh-fachbereich-gesundheitsmanagement-a-kanton-luzern-hohenrain-a9d31a9d"
-        ]
-      },
-      "firstSeenAt": "2026-12-23T21:44:47.199Z",
-      "salaryMin": 76000,
-      "salaryMax": 122500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 76000,
-          "maxValue": 122500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T22:52:21.502Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-31T11:10:08.184Z"
     }
   ]
 }

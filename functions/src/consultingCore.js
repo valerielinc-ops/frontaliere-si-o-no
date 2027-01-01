@@ -170,7 +170,7 @@ export async function handleConsultingDetailsSubmitted(before, after) {
     `<p><strong>Cliente:</strong> ${esc(after.contactName)} (${esc(customerEmail)})</p>` +
     `<p><strong>Telefono:</strong> ${esc(after.contactPhone || 'non fornito')}</p>` +
     `<p><strong>Argomento:</strong> ${esc(after.topic)}</p>` +
-    `<p><strong>Descrizione:</strong><br>${esc(after.description)}</p>` +
+    `<p><strong>Descrizione:</strong><br>${esc(after.description).replace(/\r?\n/g, '<br>')}</p>` +
     `<p><strong>Periodo preferito:</strong> ${esc(after.preferredDateStart)} — ${esc(after.preferredDateEnd)}</p>` +
     `<p><strong>Fascia oraria:</strong> ${esc((after.preferredTimeWindow || []).join(', '))}</p>` +
     `<p><strong>Stripe session:</strong> ${esc(after.stripeSessionId)}</p>`;

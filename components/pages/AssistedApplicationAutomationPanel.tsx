@@ -11,6 +11,7 @@ import {
 } from '@/services/assistedApplicationAdminService';
 import { LEGACY_RENDERER_NOTE } from '@/services/assistedApplicationPdfRendererStatus';
 import { sentSummaryIt } from '@/services/assistedApplicationSentRecord';
+import { prepareUpload } from '@/services/uploadedFile';
 import { normalizeExternalJobDetailUrl } from '@/services/jobApplicationDestination';
 import { useAdminConfirm } from '@/components/admin/ui/AdminConfirmDialog';
 import { isCaptchaPortalHold, portalRetryDueAt } from '../../functions/src/assistedApplicationPortalRetryPolicy.js';
@@ -71,6 +72,8 @@ const HELD_LABELS: Record<string, string> = {
   legitimacy: 'annuncio sospetto (Block G)',
   max_rounds: '3 rifiuti del candidato',
   draft_failed: 'bozza non generata',
+  document_not_accepted: 'il portale non accetta un documento: convertilo o completala tu',
+  attachments_too_large: 'allegati troppo pesanti per l’email del datore: riducili o completala tu',
   // Owner decision 2026-11-11: the automatic refund holds only for an order under the Terms before that day.
   posting_closed: 'annuncio chiuso (rimborso automatico solo con i Termini precedenti)',
   portal_needs_candidate: 'il portale richiede il candidato',
@@ -556,7 +559,8 @@ export default function AssistedApplicationAutomationPanel({
     if (!file || busy) return;
     setBusy('uploadCv');
     try {
-      await uploadAssistedApplicationCv(user, order.orderId, file);
+      // A photo taken with an iPhone or a very large one becomes a JPG here; everything else goes as it is.
+      await uploadAssistedApplicationCv(user, order.orderId, (await prepareUpload(file)).file);
       await onChanged({ ok: true, text: 'CV caricato: il controllo del file avvia l’automazione (se attiva).' });
     } catch (error) {
       await onChanged({ ok: false, text: error instanceof Error ? error.message : 'Caricamento non riuscito.' });
@@ -587,10 +591,10 @@ export default function AssistedApplicationAutomationPanel({
       </summary>
       <div className="mt-4 space-y-4">
       {canUpload && (
-        <label className={`${secondary} cursor-pointer`}>
+        <label className={`${secondary} min-h-[44px] cursor-pointer`} title="Qualunque formato, fino a 20 MB">
           {busy === 'uploadCv' ? <Loader2 size={14} className="animate-spin" aria-hidden="true" /> : <UploadCloud size={14} aria-hidden="true" />}
           {order.hasCv ? 'Sostituisci CV (ricevuto via email)' : 'Carica CV ricevuto via email'}
-          <input type="file" accept=".pdf,.doc,.docx" className="sr-only" disabled={Boolean(busy)} onChange={(event) => { void upload(event.target.files?.[0]); }} />
+          <input type="file" className="sr-only" disabled={Boolean(busy)} onChange={(event) => { const file = event.target.files?.[0]; event.target.value = ''; void upload(file); }} />
         </label>
       )}
 
@@ -670,6 +674,17 @@ export default function AssistedApplicationAutomationPanel({
                   {draft.sent.packaging === 'single' && draft.sent.letterUrl && (
                     <> · <a className="text-link hover:underline" href={draft.sent.letterUrl} target="_blank" rel="noreferrer">lettera da sola</a></>
                   )}
+                </p>
+              )}
+              {(draft.sent.notSent?.length ?? 0) > 0 && (
+                <p className="mt-1 text-warning">
+                  <strong>Non caricati, il portale non aveva un campo adatto:</strong>{' '}
+                  {draft.sent.notSent?.map((file, index) => (
+                    <span key={`left-${index}`}>
+                      {index > 0 ? ' · ' : ''}
+                      {file.url ? <a className="text-link hover:underline" href={file.url} target="_blank" rel="noreferrer">{file.name}</a> : file.name}
+                    </span>
+                  ))}
                 </p>
               )}
             </div>

@@ -296,9 +296,11 @@ export async function checkMergedPdf(pdf, { expectedPages, letter = null } = {})
   }
 }
 
+// A file that leaves converted (sendable-files.mjs) is not the one in Storage: submit.mjs keeps the copy too.
+const convertedCopy = (file) => (file.convertedFrom ? { convertedFrom: file.convertedFrom, type: file.type } : {});
 const partsOf = (files) => files.map((file) => ({ buffer: file.buffer, type: file.type || typeOf(file.fileName) }));
 // PDFs and JPGs go in as they are: together over the limit, the merged file would be too, so nothing is
-// merged (8 documents × 5 files × 10 MB may be uploaded). A PNG is re-encoded: counted after the merge.
+// merged (16 documents × 15 files × 20 MB may be uploaded). A PNG is re-encoded: counted after the merge.
 const copiedBytes = (parts) => parts.reduce((sum, part) => sum + (part.type === 'png' ? 0 : part.buffer.length), 0);
 const titled = (labels, language, name) => `${labels[language] || labels.it}${name ? ` – ${name}` : ''}`;
 
@@ -336,6 +338,16 @@ export async function groupDocuments({ language, stem, name = '', files, nowMs =
 }
 
 /**
+ * The files of one document as one PDF, for a form field that takes a single file (portal/upload-files.mjs),
+ * or why not. A signed PDF is not merged here either.
+ */
+export async function mergeDocument({ files, title = '', maxBytes, nowMs = Date.now(), check = checkMergedPdf }) {
+  const parts = partsOf(files);
+  if (parts.some((part) => part.type === 'pdf' && isSignedPdf(part.buffer))) return { ok: false, reason: 'document_signed' };
+  return mergeChecked(parts, { limits: { pages: Infinity, bytes: maxBytes }, title, author: '', nowMs, check });
+}
+
+/**
  * An e-mail application's attachments in the order they leave, and why so: the CV, the letter, then the
  * requested documents (one PDF when two files or more), or one PDF of all when the ad or the switch asks
  * and it can be built. A signed PDF is set apart first and leaves as it is, after the merged file
@@ -349,7 +361,7 @@ export async function packageAttachments({ language, name, stem, cv, letter, ext
   const files = extras.flatMap((document) => document.files);
   const signed = files.filter((file) => (file.type || typeOf(file.fileName)) === 'pdf' && isSignedPdf(file.buffer));
   const mergeable = files.filter((file) => !signed.includes(file));
-  const asDocument = (file) => ({ kind: 'document', name: file.fileName, buffer: file.buffer, key: file.key || null });
+  const asDocument = (file) => ({ kind: 'document', name: file.fileName, buffer: file.buffer, key: file.key || null, ...convertedCopy(file) });
   const common = { ad: ad.instruction, adCue: ad.cue };
   let reason = decision.reason;
   if (decision.want === 'single') {
@@ -361,7 +373,7 @@ export async function packageAttachments({ language, name, stem, cv, letter, ext
     reason = dossier.reason;
   }
   const attachments = [
-    { kind: 'cv', name: cv.name, buffer: cv.buffer, key: cv.key || null },
+    { kind: 'cv', name: cv.name, buffer: cv.buffer, key: cv.key || null, ...convertedCopy(cv) },
     { kind: 'letter', name: letter.name, buffer: letter.buffer, key: letter.key || null },
   ];
   let grouped = null;

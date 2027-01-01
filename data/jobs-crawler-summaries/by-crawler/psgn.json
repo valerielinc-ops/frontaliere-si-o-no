@@ -1,7 +1,7 @@
 {
   "key": "psgn",
   "label": "Psychiatrie St.Gallen",
-  "generatedAt": "2026-12-31T22:40:50.551Z",
+  "generatedAt": "2027-01-01T11:06:05.900Z",
   "total": 10,
   "discovered": null,
   "parsed": 10,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 10,
-  "durationMs": 20797,
-  "avgDurationMs": 20797,
+  "durationMs": 17064,
+  "avgDurationMs": 17064,
   "durationHistory": [
-    20797
+    17064
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
       "url": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/fachspezialistin-fachspezialist-digitale-transformation-und-prozesse/f93aa631-2857-4128-861a-2742acc0a6e5",
       "source": "Psychiatrie St.Gallen Dedicated Parser (Prospective careercenter HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:40:32.839Z",
+      "crawledAt": "2027-01-01T11:05:52.299Z",
       "addressLocality": "Pfäfers",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -62,7 +62,7 @@
       "salarySource": "estimated",
       "streetAddress": "Pfäfers",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T22:40:32.839Z",
+      "validThrough": "2027-03-29T11:05:52.299Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -85,7 +85,7 @@
       "url": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/mitarbeiterin-mitarbeiter-patientenhotellerie/4d7927c6-a8f2-497b-be47-12d683893144",
       "source": "Psychiatrie St.Gallen Dedicated Parser (Prospective careercenter HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:40:32.454Z",
+      "crawledAt": "2027-01-01T11:05:51.905Z",
       "addressLocality": "Wil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -108,7 +108,7 @@
       "salarySource": "estimated",
       "streetAddress": "Wil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T22:40:32.454Z",
+      "validThrough": "2027-03-29T11:05:51.905Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -131,7 +131,7 @@
       "url": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/oberaerztin-oberarzt/986f2f97-9adf-486e-afd7-639d100a08df",
       "source": "Psychiatrie St.Gallen Dedicated Parser (Prospective careercenter HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:40:32.074Z",
+      "crawledAt": "2027-01-01T11:05:51.515Z",
       "addressLocality": "Pfäfers",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -154,7 +154,7 @@
       "salarySource": "estimated",
       "streetAddress": "Pfäfers",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T22:40:32.074Z",
+      "validThrough": "2027-03-29T11:05:51.515Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -177,7 +177,7 @@
       "url": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/oberaerztin-oberarzt/44fe08c4-84e2-4006-94e2-f89c76148aba",
       "source": "Psychiatrie St.Gallen Dedicated Parser (Prospective careercenter HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:40:31.658Z",
+      "crawledAt": "2027-01-01T11:05:51.082Z",
       "addressLocality": "Pfäfers",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -200,7 +200,7 @@
       "salarySource": "estimated",
       "streetAddress": "Pfäfers",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T22:40:31.658Z",
+      "validThrough": "2027-01-31T11:05:51.082Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -223,7 +223,7 @@
       "url": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/leitung-sekretariat/db80b81b-c8c7-4da6-b7e0-7de1549029ed",
       "source": "Psychiatrie St.Gallen Dedicated Parser (Prospective careercenter HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:40:31.228Z",
+      "crawledAt": "2027-01-01T11:05:50.673Z",
       "addressLocality": "Wil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -246,7 +246,7 @@
       "salarySource": "estimated",
       "streetAddress": "Wil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T22:40:31.228Z",
+      "validThrough": "2027-03-29T11:05:50.673Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -269,7 +269,7 @@
       "url": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/oberaerztin-oberarzt-mbf/f9c2adfc-b5ec-43e9-80c8-1488cea84508",
       "source": "Psychiatrie St.Gallen Dedicated Parser (Prospective careercenter HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:40:30.816Z",
+      "crawledAt": "2027-01-01T11:05:50.222Z",
       "addressLocality": "Pfäfers",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -292,7 +292,7 @@
       "salarySource": "estimated",
       "streetAddress": "Pfäfers",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T22:40:30.816Z",
+      "validThrough": "2027-01-31T11:05:50.222Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -315,7 +315,7 @@
       "url": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/oberaerztin-oberarzt/829b74de-d01b-4cd2-9cd5-b27e8f75e3a0",
       "source": "Psychiatrie St.Gallen Dedicated Parser (Prospective careercenter HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:40:30.403Z",
+      "crawledAt": "2027-01-01T11:05:49.754Z",
       "addressLocality": "Pfäfers",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -338,7 +338,7 @@
       "salarySource": "estimated",
       "streetAddress": "Pfäfers",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T22:40:30.403Z",
+      "validThrough": "2027-01-31T11:05:49.754Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -361,7 +361,7 @@
       "url": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/oberaerztin-oberarzt/a8a3066b-b6fc-4495-843d-39b6d01fb0c9",
       "source": "Psychiatrie St.Gallen Dedicated Parser (Prospective careercenter HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:40:29.966Z",
+      "crawledAt": "2027-01-01T11:05:49.338Z",
       "addressLocality": "Pfäfers",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -384,7 +384,7 @@
       "salarySource": "estimated",
       "streetAddress": "Pfäfers",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T22:40:29.966Z",
+      "validThrough": "2027-03-29T11:05:49.338Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -407,7 +407,7 @@
       "url": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/dipl-pflegefachperson-hf-fh/63e1f705-83cd-4c2c-983e-d4dfddffbdb1",
       "source": "Psychiatrie St.Gallen Dedicated Parser (Prospective careercenter HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:40:29.535Z",
+      "crawledAt": "2027-01-01T11:05:48.908Z",
       "addressLocality": "Pfäfers",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -430,7 +430,7 @@
       "salarySource": "estimated",
       "streetAddress": "Pfäfers",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T22:40:29.535Z",
+      "validThrough": "2027-01-31T11:05:48.908Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -452,7 +452,7 @@
       "url": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/oberaerztin-oberarzt-i-v/460badb3-b9d0-49ad-8b17-404b44093a57",
       "source": "Psychiatrie St.Gallen Dedicated Parser (Prospective careercenter HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:40:29.119Z",
+      "crawledAt": "2027-01-01T11:05:48.502Z",
       "addressLocality": "Pfäfers",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -475,7 +475,7 @@
       "salarySource": "estimated",
       "streetAddress": "Pfäfers",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-30T22:40:29.119Z",
+      "validThrough": "2027-03-30T11:05:48.502Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -486,5 +486,5 @@
       }
     }
   ],
-  "codeCommit": "c0ae3b4eeb00e8f613302afb9d80430bb4c679af"
+  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
 }

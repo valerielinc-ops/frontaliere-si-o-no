@@ -120,6 +120,20 @@ describe('automation e-mails', () => {
     expect(buildCandidateAutomationEmail('candidate_questions_reminder', { ...base, locale: 'it' }).text).not.toContain('automaticamente così');
   });
 
+  // Owner rule of 2027-01-01: a file the candidate gave is never left out without a word.
+  it('tells the owner which applications left without a file the form had no place for', () => {
+    const vars = { job: 'Infermiera', company: 'Ospedale', orderId: 'o' };
+    const one = buildOwnerAutomationEmail('owner_documents_left', { ...vars, count: 1 } as any);
+    expect(one.subject).toBe('[Candidatura] Documenti da mandare a parte: Infermiera — Ospedale');
+    expect(one.text).toContain('Un documento del candidato non è stato caricato');
+    expect(buildOwnerAutomationEmail('owner_documents_left', { ...vars, count: 3 } as any).text).toContain('3 file del candidato non sono stati caricati');
+    for (const [reason, words] of [['cv_unreadable:heic', /salvato/], ['document_not_accepted', /formato|portale/], ['attachments_too_large', /MB|email|allegat/i]] as const) {
+      const takeover = buildOwnerAutomationEmail('owner_takeover', { ...vars, reason });
+      expect(takeover.text, reason).toMatch(words);
+      expect(takeover.text, reason).not.toMatch(/undefined/);
+    }
+  });
+
   it('tells Valerie when a candidate has not answered for days', () => {
     const silent = buildOwnerAutomationEmail('owner_candidate_silent', { job: 'Infermiera', company: 'Ospedale', orderId: 'o', days: 5, nudges: 2, candidateEmail: 'candidate@example.com' });
     expect(silent.subject).toBe('[Candidatura] Il candidato non risponde: Infermiera — Ospedale');

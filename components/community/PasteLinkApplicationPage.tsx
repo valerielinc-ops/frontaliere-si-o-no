@@ -636,7 +636,7 @@ export default function PasteLinkApplicationPage({
               </a>
             ) : (
               <AssistedApplicationActionSlotContext.Provider value={actionSlot}>
-                <Suspense fallback={<div className="min-h-[340px] rounded-stripe border border-edge bg-surface-alt" aria-busy="true" />}>
+                <Suspense fallback={<div className="min-h-[340px] rounded-stripe border border-edge bg-surface-alt lg:min-h-[260px]" aria-busy="true" />}>
                   <AssistedApplicationCardPanel
                     option="now"
                     checkoutId={payment?.checkoutId ?? null}

@@ -58,7 +58,7 @@ describe('assisted application CV type check', () => {
     const renamed = await checkAssistedApplicationCv({
       orderId: 'o1', key: 'assisted-application-uploads/o1/2-cv.pdf', db, bucket: fakeBucket([0x4d, 0x5a]),
     });
-    expect(renamed.verdict).toBe('type_mismatch');
+    expect(renamed.verdict).toBe('program');
 
     const missing = await checkAssistedApplicationCv({
       orderId: 'o1', key: 'assisted-application-uploads/o1/3-cv.pdf', db, bucket: fakeBucket(null),
@@ -69,5 +69,29 @@ describe('assisted application CV type check', () => {
       orderId: 'o1', key: 'cv-uploads/job/cv.pdf', db, bucket: fakeBucket([0x25]),
     });
     expect(outside.verdict).toBe('invalid_key');
+  });
+
+  // Owner rule of 2027-01-01: whatever the person chose as their CV is kept.
+  it.each([
+    ['a photo', [0xff, 0xd8, 0xff, 0xe0], 'cv.jpg', 'jpg'],
+    ['an iPhone photo', [0, 0, 0, 24, ...Buffer.from('ftypheic')], 'cv.heic', 'heic'],
+    ['a LibreOffice text', [0x50, 0x4b, 0x03, 0x04, ...Buffer.from('mimetypeapplication/vnd.oasis.opendocument.text')], 'cv.odt', 'odt'],
+    ['bytes nobody recognises', [1, 2, 3, 4], 'cv', 'bin'],
+  ])('accepts %s', async (_, bytes, name, detectedType) => {
+    const db = fakeDb();
+    const check = await checkAssistedApplicationCv({
+      orderId: 'o1', key: `assisted-application-uploads/o1/1-${name}`, db, bucket: fakeBucket(bytes as number[]),
+    });
+    expect(check).toMatchObject({ verdict: 'ok', detectedType });
+  });
+
+  it('tells an empty file from a missing one', async () => {
+    const empty = await checkAssistedApplicationCv({
+      orderId: 'o1', key: 'assisted-application-uploads/o1/1-cv.pdf', db: fakeDb(), bucket: fakeBucket([]),
+    });
+    expect(empty.verdict).toBe('empty');
+    const range = { file: () => ({ download: async () => { throw Object.assign(new Error('range'), { code: 416 }); } }) };
+    const ranged = await checkAssistedApplicationCv({ orderId: 'o1', key: 'assisted-application-uploads/o1/1-cv.pdf', db: fakeDb(), bucket: range as any });
+    expect(ranged.verdict).toBe('empty');
   });
 });

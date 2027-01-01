@@ -998,7 +998,8 @@ export function transition(flow, event, { order = {}, draft = null, answers = {}
         }
         break;
       }
-      next.draftFailureKind = null;
+      // The candidate is asked for another version of the CV (assistedApplicationNotifications.js).
+      next.draftFailureKind = /^cv_unreadable(?::|$)/.test(String(event.error || '')) ? 'cv_unreadable' : null;
       // A transient failure gets another run first; the owner takes over only
       // after the last attempt, or for an error another run will not fix.
       const retry = transientRetry(flow, event, 'draft');
@@ -1524,13 +1525,17 @@ export function transition(flow, event, { order = {}, draft = null, answers = {}
       break;
     case 'candidate_reject': {
       if (state !== 'candidate_review') return ignore('not_candidate_review');
-      const feedback = String(event.feedback || '').trim().slice(0, 2000);
+      // Whole: the endpoint refuses a text over its limit and says so (assistedApplicationReview.js), nothing is cut here.
+      const feedback = String(event.feedback || '').trim();
       next.feedback = [...current.feedback, { round: current.round, at: nowMs, text: feedback }];
+      // The owner reads it too (1 January 2027): candidates use this field to say they are stuck (a file that does
+      // not upload), and a new draft alone does not answer them. The words are read from the flow when the e-mail is built.
+      const ownerNotice = { type: 'email', kind: 'owner_candidate_feedback', feedbackRound: current.round };
       // The third draft the candidate was shown, whatever its number (roundsShown).
       if (current.shownRounds.length >= MAX_REVIEW_ROUNDS) {
         next.state = 'owner_takeover';
         next.heldBy = ['max_rounds'];
-        effects = [{ type: 'email', kind: 'owner_takeover', reason: 'max_rounds' }];
+        effects = [{ type: 'email', kind: 'owner_takeover', reason: 'max_rounds' }, ownerNotice];
         break;
       }
       next.state = 'regenerating';
@@ -1538,14 +1543,15 @@ export function transition(flow, event, { order = {}, draft = null, answers = {}
       next.deadlineAt = null;
       next.reminderAt = null;
       next.heldBy = [];
-      effects = [{ type: 'dispatch', mode: 'draft', reason: 'candidate_feedback' }];
+      effects = [{ type: 'dispatch', mode: 'draft', reason: 'candidate_feedback' }, ownerNotice];
       break;
     }
     case 'submit_succeeded':
       if (state !== 'submitting') return ignore('not_submitting');
       next.factRepairAttempts = 0;
       next.state = 'submitted';
-      effects = [{ type: 'mark_submitted' }];
+      // Sent, but the form had no place for a file the candidate gave: the owner sends it, it is never left unsaid.
+      effects = [{ type: 'mark_submitted' }, ...(event.documentsLeft > 0 ? [{ type: 'email', kind: 'owner_documents_left', count: event.documentsLeft }] : [])];
       break;
     case 'submit_acknowledged':
       // career-ops apply.md: an application is sent on the success page OR

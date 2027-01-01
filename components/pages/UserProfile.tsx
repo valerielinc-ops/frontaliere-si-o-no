@@ -21,6 +21,8 @@ import AvgRentValue from '@/components/shared/AvgRentValue';
 import IrpefAddizionaleValue from '@/components/shared/IrpefAddizionaleValue';
 import { reportCaughtError } from '@/services/errorReporter';
 import { authorizeApplicationProfileImport, deleteCandidateApplicationProfileData, deleteImportedCandidateCv, downloadImportedCandidateCv, editCandidateProfileAnswer, updateCandidateProposalEmail, uploadCandidateProfileCv } from '@/services/candidateJobProfile';
+import UploadProblemNotice, { type FailedUpload } from '@/components/shared/UploadProblemNotice';
+import { MAX_UPLOAD_BYTES, problemOfError } from '@/services/uploadedFile';
 import { loadUserCvProfile, loadUserProfile as loadPrivateUserProfile, loadUserProfileWithStatus, saveUserProfile, type UserCvProfileRecord } from '@/services/profileFirestore';
 import { hasLegacyStoredUserProfile, loadLegacyStoredUserProfileForImport, loadStoredUserProfile, removeLegacyStoredUserProfileAfterImport, saveStoredUserProfile, userLocationCacheKey, userProfileStorageKey, userWeatherCacheKey } from '@/services/userProfileStorage';
 import UserProfileCvSection from '@/components/pages/UserProfileCvSection';
@@ -473,6 +475,7 @@ const UserProfile: React.FC = () => {
  const [conciergeService, setConciergeService] = useState<ApplicationConciergeService | null>(null);
  const [profileImportBusy, setProfileImportBusy] = useState(false);
  const [profileImportError, setProfileImportError] = useState(false);
+ const [profileFileProblem, setProfileFileProblem] = useState<FailedUpload | null>(null);
  const runProfileImportAction = async (action: 'authorize' | 'download' | 'delete' | 'enableEmail' | 'disableEmail' | 'replace' | 'deleteProfile', file?: File) => {
    if (!user?.uid) return;
    const uid = user.uid;
@@ -480,6 +483,7 @@ const UserProfile: React.FC = () => {
    if (action === 'deleteProfile' && !window.confirm(t('profile.cv.import.deleteProfileConfirm'))) return;
    setProfileImportBusy(true);
    setProfileImportError(false);
+   setProfileFileProblem(null);
    try {
      if (action === 'authorize') await authorizeApplicationProfileImport(uid);
      if (action === 'download') await downloadImportedCandidateCv(uid);
@@ -492,8 +496,9 @@ const UserProfile: React.FC = () => {
        if (result.enabled !== enabled) throw new Error('candidate_proposal_email_unavailable');
      }
      if (action !== 'download') setCvProfile(await loadUserCvProfile(uid));
-   } catch {
-     setProfileImportError(true);
+   } catch (error) {
+     if (action === 'replace' && file) setProfileFileProblem({ file, problem: problemOfError(error) });
+     else setProfileImportError(true);
    } finally {
      setProfileImportBusy(false);
    }
@@ -1852,14 +1857,16 @@ const UserProfile: React.FC = () => {
    )}
    {!cvProfile?.cvDocument && <label className="block space-y-1 text-sm text-body">
      <span>{t(cvProfile?.savedCv ? 'profile.cv.import.replaceFile' : 'profile.cv.import.addFile')}</span>
-     <input type="file" disabled={profileImportBusy || cvProfile?.profileDeletionPending} accept=".pdf,.doc,.docx"
-       className="block max-w-full rounded-md border border-edge p-2"
+     <input type="file" disabled={profileImportBusy || cvProfile?.profileDeletionPending}
+       className="block min-h-[44px] max-w-full rounded-md border border-edge p-2"
        onChange={event => {
          const file = event.currentTarget.files?.[0];
          event.currentTarget.value = '';
          if (file) void runProfileImportAction('replace', file);
        }} />
+     <span className="block text-xs text-subtle">{t('upload.anyFormat', { mb: MAX_UPLOAD_BYTES / (1024 * 1024) })}</span>
    </label>}
+   <UploadProblemNotice failed={profileFileProblem} onRetry={file => void runProfileImportAction('replace', file)} disabled={profileImportBusy} />
    {Object.entries(confirmedAnswers).map(([key, record]) => (
      <div key={key} className="text-sm text-body">
        <p className="font-semibold">{record.question.question}</p>

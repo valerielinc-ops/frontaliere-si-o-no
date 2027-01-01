@@ -32,6 +32,22 @@ const cleanDraft = {
   questions: [],
 };
 
+describe('files of the candidate the form had no field for', () => {
+  it('tells the owner once the application has left, and only then', () => {
+    const flow = { state: 'submitting', round: 1, dispatch: { mode: 'submit', round: 1, requestedAt: T0, attempts: 1 } };
+    const sent = (extra = {}) => transition(flow, { type: 'submit_succeeded', receiptId: 'a'.repeat(40), ...extra }, { draft: cleanDraft, nowMs: T0 });
+    expect(sent({ documentsLeft: 2 })).toMatchObject({ flow: { state: 'submitted' }, effects: [{ type: 'mark_submitted' }, { type: 'email', kind: 'owner_documents_left', count: 2 }] });
+    expect(sent().effects).toEqual([{ type: 'mark_submitted' }]);
+  });
+
+  it('marks a draft stopped by an unreadable CV, and clears the mark with any other failure', () => {
+    const drafting = { state: 'drafting', round: 1, dispatch: { mode: 'draft', round: 1, requestedAt: T0, attempts: 1 } };
+    const failed = (error: string, flow: any = drafting) => transition(flow, { type: 'draft_failed', error }, { draft: null, nowMs: T0 }).flow;
+    expect(failed('cv_unreadable:xlsx')).toMatchObject({ state: 'owner_takeover', draftFailureKind: 'cv_unreadable' });
+    expect(failed('cv_unavailable:not_found', { ...drafting, draftFailureKind: 'cv_unreadable' }).draftFailureKind).toBeNull();
+  });
+});
+
 describe('paper-only applications and unread postings', () => {
   const draft = { ...cleanDraft, round: 1, submissionMethod: { method: 'postal' } };
   const flow = { state: 'candidate_review', round: 1, deadlineAt: T0 };
@@ -876,13 +892,23 @@ describe('approval flow', () => {
     for (let round = 1; round < MAX_REVIEW_ROUNDS; round += 1) {
       const step = transition(flow, { type: 'candidate_reject', feedback: `troppo formale ${round}` }, { draft: cleanDraft, nowMs: T0 });
       expect(step.flow).toMatchObject({ state: 'regenerating', round: round + 1, deadlineAt: null });
-      expect(step.effects).toEqual([{ type: 'dispatch', mode: 'draft', reason: 'candidate_feedback' }]);
+      // The new draft leaves, and the owner reads the words too: some candidates use this field to ask for help.
+      expect(step.effects).toEqual([{ type: 'dispatch', mode: 'draft', reason: 'candidate_feedback' },
+        { type: 'email', kind: 'owner_candidate_feedback', feedbackRound: round }]);
       flow = transition(step.flow, { type: 'draft_ready' }, { draft: cleanDraft, nowMs: T0 }).flow;
     }
     const last = transition(flow, { type: 'candidate_reject', feedback: 'no' }, { draft: cleanDraft, nowMs: T0 });
     expect(last.flow).toMatchObject({ state: 'owner_takeover', heldBy: ['max_rounds'] });
     expect(last.flow.feedback.map((item: any) => item.round)).toEqual([1, 2, 3]);
-    expect(last.effects).toEqual([{ type: 'email', kind: 'owner_takeover', reason: 'max_rounds' }]);
+    expect(last.effects).toEqual([{ type: 'email', kind: 'owner_takeover', reason: 'max_rounds' },
+      { type: 'email', kind: 'owner_candidate_feedback', feedbackRound: 3 }]);
+  });
+
+  it('keeps the whole text of a rejection', () => {
+    const long = `Inizio. ${'parola '.repeat(600)}Fine.`;
+    const step = transition({ state: 'candidate_review', round: 1 }, { type: 'candidate_reject', feedback: long }, { draft: cleanDraft, nowMs: T0 });
+    expect(long.length).toBeGreaterThan(4000);
+    expect(step.flow.feedback[0].text).toBe(long);
   });
 
   it('pauses a submission that needs the candidate and resumes after the answers', () => {

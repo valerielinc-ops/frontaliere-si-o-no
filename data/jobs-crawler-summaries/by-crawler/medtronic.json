@@ -1,7 +1,7 @@
 {
   "key": "medtronic",
   "label": "Medtronic",
-  "generatedAt": "2026-12-31T22:52:07.652Z",
+  "generatedAt": "2027-01-01T11:07:09.578Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -15,66 +15,16 @@
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 18110,
-  "avgDurationMs": 18110,
+  "durationMs": 11021,
+  "avgDurationMs": 11021,
   "durationHistory": [
-    18110
+    11021
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "medtronic-95eade33e8d1",
-      "slug": "environmental-health-and-safety-ingegnere-medtronic-lausanne",
-      "company": "Medtronic",
-      "companyKey": "medtronic",
-      "companyDomain": "medtronic.com",
-      "title": "Environmental, Health, and Safety Engineer",
-      "needsRetranslation": false,
-      "location": "Lausanne",
-      "canton": "VD",
-      "url": "https://medtronic.wd1.myworkdayjobs.com/en-US/MedtronicCareers/job/Lausanne-Vaud-Switzerland/EHS-Engineer_R78969",
-      "source": "Medtronic Dedicated Parser (Workday)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-21T22:46:33.138Z",
-      "addressLocality": "Lausanne",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ingegneria",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Medtech / Dispositivi medici",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-14",
-      "postedDate": "2026-10-14",
-      "postingDateSource": "reported",
-      "applyUrl": "https://medtronic.wd1.myworkdayjobs.com/en-US/MedtronicCareers/job/Lausanne-Vaud-Switzerland/EHS-Engineer_R78969",
-      "jobReqId": "R78969",
-      "firstSeenAt": "2026-10-14T21:13:21.639Z",
-      "salaryMin": 69000,
-      "salaryMax": 101000,
-      "salarySource": "estimated",
-      "postalCode": "1003",
-      "streetAddress": "Lausanne",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-20T22:46:33.138Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-30T22:46:56.561Z",
-      "_qualityScore": 95,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 20,
-        "translation": 25,
-        "completeness": 25
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "id": "medtronic-1f5a66d00623",
@@ -89,7 +39,7 @@
       "url": "https://medtronic.wd1.myworkdayjobs.com/en-US/MedtronicCareers/job/Lausanne-Vaud-Switzerland/Sales---Marketing-Manager-Peripheral-Vascular-Health---Alpine--m-f-d-_R81989-1",
       "source": "Medtronic Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-31T22:51:49.711Z",
+      "crawledAt": "2027-01-01T11:06:58.859Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -113,7 +63,7 @@
       "postalCode": "1003",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T22:51:49.711Z",
+      "validThrough": "2027-02-23T11:06:58.859Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -124,5 +74,5 @@
       }
     }
   ],
-  "codeCommit": "c0ae3b4eeb00e8f613302afb9d80430bb4c679af"
+  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
 }

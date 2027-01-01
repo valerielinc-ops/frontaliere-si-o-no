@@ -1,10 +1,10 @@
 {
   "key": "neoproconseils",
   "label": "NEO Pro conseils SA",
-  "generatedAt": "2026-12-31T22:37:16.407Z",
+  "generatedAt": "2027-01-01T10:50:39.546Z",
   "total": 4,
-  "discovered": 4,
-  "parsed": 4,
+  "discovered": 3,
+  "parsed": 3,
   "lastFetchOutcome": null,
   "fetchReceipt": {
     "specKey": "neoproconseils",
@@ -12,15 +12,11 @@
       "https://neoproconseils.ch/emplois/"
     ],
     "phase": "detail",
-    "pages": 5,
+    "pages": 4,
     "httpStatuses": [
       {
         "status": 200,
         "url": "https://neoproconseils.ch/emplois/"
-      },
-      {
-        "status": 200,
-        "url": "https://neoproconseils.ch/emplois/employe-e-de-commerce-ref-75139/"
       },
       {
         "status": 200,
@@ -44,7 +40,7 @@
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
   "written": 4,
-  "detailCandidates": 4,
+  "detailCandidates": 3,
   "detailGone": 0,
   "detailRejected": 0,
   "resurrectedJobs": 0,
@@ -54,10 +50,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 4,
-  "durationMs": 15248,
-  "avgDurationMs": 15248,
+  "durationMs": 20216,
+  "avgDurationMs": 20216,
   "durationHistory": [
-    15248
+    20216
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -75,7 +71,7 @@
       "url": "https://neoproconseils.ch/emplois/macon-genie-civil-h-f-ref-75114/",
       "source": "NEO Pro conseils SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-31T22:37:05.765Z",
+      "crawledAt": "2027-01-01T10:50:23.801Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -98,7 +94,7 @@
       "salarySource": "estimated",
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T22:37:05.765Z",
+      "validThrough": "2027-01-31T10:50:23.801Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -120,7 +116,7 @@
       "url": "https://neoproconseils.ch/emplois/macon-coffreur-h-f-ref-75128/",
       "source": "NEO Pro conseils SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-31T22:37:05.764Z",
+      "crawledAt": "2027-01-01T10:50:23.799Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -143,7 +139,7 @@
       "salarySource": "estimated",
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T22:37:05.764Z",
+      "validThrough": "2027-01-31T10:50:23.799Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -165,7 +161,7 @@
       "url": "https://neoproconseils.ch/emplois/electricien-du-batiment-h-f-ref-75131/",
       "source": "NEO Pro conseils SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-31T22:37:05.763Z",
+      "crawledAt": "2027-01-01T10:50:23.795Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -188,7 +184,7 @@
       "salarySource": "estimated",
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T22:37:05.763Z",
+      "validThrough": "2027-01-31T10:50:23.795Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -210,7 +206,7 @@
       "url": "https://neoproconseils.ch/emplois/employe-e-de-commerce-ref-75139/",
       "source": "NEO Pro conseils SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-31T22:37:05.762Z",
+      "crawledAt": "2026-12-31T10:47:09.094Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -233,8 +229,10 @@
       "salarySource": "estimated",
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T22:37:05.762Z",
+      "validThrough": "2027-02-17T10:47:09.094Z",
       "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2027-01-01T10:50:23.810Z",
       "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -244,5 +242,5 @@
       }
     }
   ],
-  "codeCommit": "c0ae3b4eeb00e8f613302afb9d80430bb4c679af"
+  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
 }

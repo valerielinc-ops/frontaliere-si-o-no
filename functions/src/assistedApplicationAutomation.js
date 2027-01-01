@@ -122,7 +122,6 @@ const CLOSED_ORDER_IGNORED_EVENTS = new Set([
   'repair_facts', 'posting_closure_recorded', 'candidate_stale_archive',
 ]);
 const STARTABLE_STATUSES = new Set(['awaiting_upload', 'ready_for_manual_submission', 'in_progress']);
-const SUPPORTED_CV_TYPES = new Set(['pdf', 'docx', 'doc']);
 const PORTAL_NETWORK_FAILURE_KINDS = new Set(['access_blocked', 'chrome_error', 'connection_failure', 'navigation_unavailable']);
 
 function portalNetworkFailureOf(value) {
@@ -285,7 +284,7 @@ export async function isAutomationEnabledFor(orderId, read = null) {
   return flag.all || flag.orders.has(String(orderId || ''));
 }
 
-/** The order's CV passed the magic-byte check for its current key. */
+/** The order's CV passed the file check for its current key. Any format starts: the runner converts what it must. */
 export function isCvReady(order) {
   const check = order?.cvFileCheck;
   return Boolean(order?.cvStorageKey && check && check.key === order.cvStorageKey && check.verdict === 'ok');
@@ -297,7 +296,6 @@ export function automationEligibility(order, orderId) {
   if (order.refundStatus === 'pending') return { eligible: false, reason: 'refund_in_progress' };
   if (!isAssistedApplicationCvKey(orderId, order.cvStorageKey)) return { eligible: false, reason: 'cv_missing' };
   if (!isCvReady(order)) return { eligible: false, reason: 'cv_not_verified' };
-  if (!SUPPORTED_CV_TYPES.has(order.cvFileCheck.detectedType)) return { eligible: false, reason: 'cv_format_unsupported' };
   return { eligible: true, reason: null };
 }
 
@@ -455,10 +453,15 @@ export async function scheduleDispatchRecovery({ db, orderId, nowMs = Date.now()
   });
 }
 
+/** Stopped because nothing could be read in the candidate's CV: the file stays, and they can give another version. */
+const waitsForAnotherCv = (flow) => flow?.state === 'owner_takeover' && flow.draftFailureKind === 'cv_unreadable';
+
 function mirrorFields(flow) {
   return {
     automationState: flow.state,
     automationDueAt: computeDueAt(flow),
+    // Read by the order page and by firestore.rules (a second CV is taken only while this is on).
+    automationNeedsCv: waitsForAnotherCv(flow),
     candidateStaleArchivedAt: flow.candidateStaleArchivedAt || null,
     automationUpdatedAt: FieldValue.serverTimestamp(),
   };
@@ -988,7 +991,9 @@ export async function startAutomation({ db, orderId, runEffect, nowMs = Date.now
     // A live flow is never restarted; a finished takeover can be restarted by the owner.
     // A withdrawn flow is restartable only after the explicit owner-only CV replacement
     // operation has written its pending marker and reset the paid order to in_progress.
-    if (existing && !((reason === 'owner_request' && existing.state === 'owner_takeover') || withdrawalReopen)) return;
+    // So is one that stopped on a CV nobody could read, when another CV arrives.
+    const anotherCv = reason === 'cv_verified' && waitsForAnotherCv(existing);
+    if (existing && !((reason === 'owner_request' && existing.state === 'owner_takeover') || anotherCv || withdrawalReopen)) return;
     if (!automationEligibility(order, orderId).eligible) return;
     const orderContext = orderQuestionAnswerContext({ orderId, order, flow: existing || {}, draft, nowMs });
     const round = withdrawalReopen ? Math.max(1, Number(existing.round) || 1) + 1 : 1;
@@ -1561,6 +1566,8 @@ export async function handleRunnerEvent({ db, orderId, eventRef, data, runEffect
     ...(candidateRequestTelemetryOf(data.candidateRequestTelemetry)
       ? { candidateRequestTelemetry: candidateRequestTelemetryOf(data.candidateRequestTelemetry) } : {}),
     ...(type === 'submit_succeeded' ? { receiptId: String(data.receiptId) } : {}),
+    // Files of the candidate the portal had no field for (a count: the names stay in the draft's record).
+    ...(type === 'submit_succeeded' && Number(data.documentsLeft) > 0 ? { documentsLeft: Math.min(999, Math.floor(Number(data.documentsLeft))) } : {}),
   };
   const result = await applyAutomationEvent({
     db,

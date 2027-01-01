@@ -7,6 +7,7 @@
  */
 
 import { FUNCTIONS_BASE } from './functionsBase';
+import { MAX_UPLOAD_BYTES } from './uploadedFile';
 import type { AssistedApplicationVariant } from './assistedApplicationExperiment';
 import { ASSISTED_APPLICATION_ADMIN_STATUSES as SHARED_ASSISTED_APPLICATION_ADMIN_STATUSES } from '@/functions/src/assistedApplicationConstants.js';
 
@@ -129,6 +130,8 @@ export interface AutomationSentView {
   confirmedBy?: 'owner' | 'acknowledgement' | null;
   letterUrl: string | null;
   files: Array<{ kind: 'letter' | 'cv' | 'dossier' | 'documents' | 'document'; name: string; url: string | null }>;
+  /** The candidate's files the portal had no field for. */
+  notSent?: Array<{ name: string; url: string | null }>;
 }
 
 export interface AssistedApplicationAutomationView {
@@ -430,7 +433,8 @@ function errorMessage(error: unknown, status: number): string {
     charge_not_held: 'L’addebito non è più trattenuto: ricarica la coda.',
     charge_not_releasable: 'Questo trattenimento non si risolve con «Addebita»: controlla l’ordine e il provider.',
     no_duplicate_payment: 'Per questo ordine non risulta un pagamento doppio.',
-    invalid_cv_file: 'Il file non è un PDF, DOC o DOCX valido (max 5 MB).',
+    invalid_cv_file: 'Il file è vuoto oppure è un programma: scegli il CV del candidato.',
+    cv_file_too_large: 'Il file supera i 20 MB che si possono caricare in una volta: salvalo in qualità più bassa e riprova.',
     reopen_request_conflict: 'La richiesta di riapertura usa un CV diverso da quello già registrato; verifica il file prima di riprovare.',
     reopen_in_progress: 'La sostituzione del CV è già in corso; attendi il controllo del file prima di riprovare.',
     reopen_unavailable: 'Questa candidatura non può essere riaperta in sicurezza.',
@@ -677,7 +681,8 @@ export async function uploadAssistedApplicationCv(
   orderId: string,
   file: File,
 ): Promise<void> {
-  if (file.size > 5 * 1024 * 1024) throw new Error(errorMessage('invalid_cv_file', 400));
+  if (!file.size) throw new Error(errorMessage('invalid_cv_file', 400));
+  if (file.size > MAX_UPLOAD_BYTES) throw new Error(errorMessage('cv_file_too_large', 413));
   await requestAdmin(user, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

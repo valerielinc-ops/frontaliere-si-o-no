@@ -8,7 +8,8 @@ import {
 } from './applicationConciergeConstants.js';
 import { FieldValue } from 'firebase-admin/firestore';
 import { generateServerText } from './geminiGenerate.js';
-import { detectCvFileType, ASSISTED_APPLICATION_STORAGE_BUCKET } from './assistedApplicationCvCheck.js';
+import { ASSISTED_APPLICATION_STORAGE_BUCKET } from './assistedApplicationCvCheck.js';
+import { classifyUploadedFile, refusedUpload } from './lib/uploadedFileType.js';
 import { extractCvText, MAX_CV_SOURCE_BYTES } from './assistedApplicationAiDocuments.js';
 import { readCandidateProposalCvEvidence } from './candidateCvProfile.js';
 import { fetchJobPosting } from './assistedApplicationAiJob.js';
@@ -301,7 +302,7 @@ export async function prepareConciergeEligibility({ db, serviceRef, service, pro
   if (!Number.isSafeInteger(size) || size < 0 || size > MAX_CV_SOURCE_BYTES) throw new Error('eligibility_cv_too_large');
   const [bytes] = await beforeCancellation(() => file.download(), signal);
   const cvHash = eligibilityHash(bytes);
-  const type = detectCvFileType(bytes.subarray(0, 8));
+  const type = refusedUpload(bytes) ? null : classifyUploadedFile(bytes, service.cvStorageKey);
   const cvText = type ? await beforeCancellation(() => extractCvText(bytes, type, { signal }), signal) : '';
   if (cvText.length < 80 || cvText.length > 60_000) throw new Error('eligibility_cv_unreadable');
   const cache = serviceRef.collection('eligibility');
