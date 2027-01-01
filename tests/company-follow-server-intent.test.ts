@@ -22,7 +22,7 @@ import {
   companyFollowBlockReason,
   fulfillCompanyFollowIntents,
 } from '../functions/src/companyFollowIntents.js';
-import { companyFollowGroupKey, handleSubscriptionManagement, normalizeCompanyAlertKey } from '../functions/src/newsletterSubscriptionManagement.js';
+import { handleSubscriptionManagement, normalizeCompanyAlertKey } from '../functions/src/newsletterSubscriptionManagement.js';
 import {
   companyKeyFromFollowPage,
   pageLocale,
@@ -226,13 +226,13 @@ describe('one alert, identical to the browser one', () => {
     expect(db.sub[`newsletter_subscribers/${EMAIL}/company_follow_intents`].i1).toMatchObject({ status: 'fulfilled', alert_id: 'existing' });
   });
 
-  it('treats a follow group as ONE follow (coop ≡ coop-genossenschaft, #11709)', async () => {
+  it('treats two names of an employer as ONE follow (coop ≡ coop-genossenschaft, #11709)', async () => {
     const db = createDb({
       subscribers: { [EMAIL]: confirmed },
       alerts: { genossenschaft: { specificCompanyKey: 'coop-genossenschaft', active: true, userId: UID } },
       intents: { i1: intent({ company_key: 'coop', company: 'Coop' }) },
     });
-    const outcome = await run(db, { groupKey: companyFollowGroupKey });
+    const outcome = await run(db);
     expect(outcome).toMatchObject({ created: 0, existing: 1 });
     expect(Object.keys(db.sub[`job_alert_subscribers/${EMAIL}/alerts`])).toEqual(['genossenschaft']);
 
@@ -243,7 +243,7 @@ describe('one alert, identical to the browser one', () => {
         b: intent({ company_key: 'coop-genossenschaft', created_at: minutesAgo(5) }),
       },
     });
-    expect((await run(twoMembers, { groupKey: companyFollowGroupKey })).created).toBe(1);
+    expect((await run(twoMembers)).created).toBe(1);
     expect(Object.values(twoMembers.sub[`job_alert_subscribers/${EMAIL}/alerts`])).toHaveLength(1);
   });
 

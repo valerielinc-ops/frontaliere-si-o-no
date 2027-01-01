@@ -296,7 +296,8 @@ describe('the slug the card shows is the slug the follow writes', () => {
     // written; these are the shapes worth keeping in CI, without making the
     // suite depend on a 447 KB generated file.
     const realSlugs = [
-      'coop-genossenschaft',
+      'coop-pronto-ag',
+      // `coop-genossenschaft` left this list when it became an alias of `coop`.
       // `zurich-insurance-sede-ticino` was sampled here until 2026-10-05, when
       // the crawler's label became «Zurich Insurance» and the old slug was
       // declared an alias of it (brandCanonicalMap): the profile slug is now

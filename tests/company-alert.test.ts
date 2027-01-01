@@ -145,6 +145,7 @@ describe('one company-slug normalisation (#5012, Non-Negotiable #6)', () => {
     ['raiffeisen-schweiz', 'Raiffeisen'],
     ['lonza-ag', 'Lonza'],
     ['pwc-schweiz', 'PwC Switzerland'],
+    ['coop-genossenschaft', 'Coop'],
   ])('matches a follow saved as %s before the employer pages were joined', (storedKey, company) => {
     // The stored key is never rewritten: the sender folds it when it matches.
     const profile = buildAlertProfile({ specificCompanyKey: storedKey });
@@ -576,9 +577,9 @@ describe('subscribeCompanyAlert persists the immediate cadence (#5012 phase 2)',
     expect(addDocMock).not.toHaveBeenCalled();
   });
 
-  it('a follow group keeps one follow: following Coop returns the existing Coop Genossenschaft alert', async () => {
+  it('an employer keeps one follow: following Coop returns the existing Coop Genossenschaft alert', async () => {
     // Owner decision 2026-10-05: «chi segue coop segue entrambi». A second pin
-    // on the other member would mail the same jobs from two alerts.
+    // under the other name would mail the same jobs from two alerts.
     const legacy = {
       userId: 'user-1',
       email: 'foo@example.com',

@@ -104,6 +104,12 @@ describe('one employer, one identity', () => {
     expect(reversed.map((job) => [job.company, job.companyKey])).toEqual(canonical.map((job) => [job.company, job.companyKey]));
   });
 
+  it('takes the employer\'s own name even when most ads carry the alias', () => {
+    const coop = [...ads(3, 'Coop Genossenschaft', 'coop-ticino'), ad('Coop', 'coop-ticino'), ad('Coop City', 'coop-ticino')];
+    const names = canonicalEmployerInventory({ jobs: coop, routeOwners: new Map() }).jobs.map((job) => job.company);
+    expect(names).toEqual(['Coop', 'Coop', 'Coop', 'Coop', 'Coop City']);
+  });
+
   it('reads the past weeks with the same identities', () => {
     const [bank, commune, group] = canonicalSnapshotRows([
       { employer: 'Cornèr Banca SA', employerKey: 'seco-jobroom' },

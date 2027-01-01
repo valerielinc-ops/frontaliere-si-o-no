@@ -46,7 +46,7 @@ import {
   fulfillCompanyFollowIntents,
   toMillis,
 } from '../functions/src/companyFollowIntents.js';
-import { companyFollowGroupKey, normalizeCompanyAlertKey } from '../functions/src/newsletterSubscriptionManagement.js';
+import { normalizeCompanyAlertKey } from '../functions/src/newsletterSubscriptionManagement.js';
 import { hasConfirmationProof } from '../functions/src/lib/subscriberConsent.js';
 import { getFirestoreDb } from './lib/firestore-admin.mjs';
 
@@ -113,13 +113,12 @@ export function companyKeyFromFollowPage({ sourcePage, jobCompany, normalizeKey 
 export function planSubscriberBackfill({
   subscriber, events, alerts, hasAuthUser,
   normalizeKey = normalizeCompanyAlertKey,
-  groupKey = companyFollowGroupKey,
 }) {
   const plan = { eligible: false, follows: [], unresolved: 0, wouldCreate: [], alreadyHas: [] };
   const followEvents = (events || []).filter((e) => FOLLOW_EVENT_CTAS.has(String(e?.source_cta || '')));
   if (followEvents.length === 0) return { ...plan, reason: 'no_follow_event' };
 
-  // One follow per follow group (coop + coop-genossenschaft are ONE follow).
+  // One follow per employer: an alias and its canonical name share the key.
   const byKey = new Map();
   for (const event of followEvents) {
     const resolved = companyKeyFromFollowPage({
@@ -129,9 +128,9 @@ export function planSubscriberBackfill({
     });
     if (!resolved) { plan.unresolved += 1; continue; }
     const clickedMs = toMillis(event.timestamp) ?? toMillis(event.occurred_at);
-    const previous = byKey.get(groupKey(resolved.key));
+    const previous = byKey.get(resolved.key);
     if (!previous || (clickedMs ?? 0) > (previous.clickedMs ?? 0)) {
-      byKey.set(groupKey(resolved.key), {
+      byKey.set(resolved.key, {
         ...resolved,
         clickedMs,
         sourcePage: String(event.source_page || '').slice(0, 500) || null,
@@ -148,10 +147,10 @@ export function planSubscriberBackfill({
   if (plan.follows.length === 0) return { ...plan, reason: 'unresolved_company' };
   if (!hasAuthUser) return { ...plan, reason: 'no_auth_user' };
 
-  const groupsWithAlert = new Set((alerts || [])
-    .map((a) => a?.specificCompanyKey).filter(Boolean).map((k) => groupKey(String(k))));
+  const employersWithAlert = new Set((alerts || [])
+    .map((a) => a?.specificCompanyKey).filter(Boolean).map((k) => normalizeKey(String(k))));
   for (const follow of plan.follows) {
-    if (groupsWithAlert.has(groupKey(follow.key))) plan.alreadyHas.push(follow.key);
+    if (employersWithAlert.has(follow.key)) plan.alreadyHas.push(follow.key);
     else plan.wouldCreate.push(follow.key);
   }
   if (plan.wouldCreate.length === 0) return { ...plan, reason: 'already_has_alert' };
@@ -244,7 +243,6 @@ export async function runBackfill({
         email,
         uid,
         normalizeKey: normalizeCompanyAlertKey,
-        groupKey: companyFollowGroupKey,
         via: 'backfill',
         ttlMs: Number.POSITIVE_INFINITY,
         skipIfAnyAlertForKey: true,

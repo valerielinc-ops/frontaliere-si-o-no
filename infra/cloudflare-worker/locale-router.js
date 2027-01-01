@@ -1503,7 +1503,8 @@ async function recoverOrphanQueryAlias(url, origin, originIsLive = false) {
 // brand matcher: Denner profile history, the KSSG → HOCH brand map, and soH's
 // official organization name, and the entity-scoped Migros HQ crawler attest
 // these exact same-entity replacements. EOC, Cornèr and the employers after them
-// were read a second time on Job-Room under the legal name.
+// were read a second time on Job-Room under the legal name. Coop's own crawler
+// names the cooperative both ways.
 const EMPLOYER_PROFILE_ALIAS_SLUGS = {
   'denner-sa': 'denner',
   'denner-ag': 'denner',
@@ -1512,6 +1513,7 @@ const EMPLOYER_PROFILE_ALIAS_SLUGS = {
   'migros-genossenschafts-bund': 'migros-hq-zurich',
   'ente-ospedaliero-cantonale-eoc': 'eoc-ente-ospedaliero-cantonale',
   'corner-banca-sa': 'corner-banca',
+  'coop-genossenschaft': 'coop',
   yellowshark: 'yellowshark-ag',
   'pemsa-sa': 'pemsa',
   'lonza-group': 'lonza',
@@ -1547,11 +1549,30 @@ const EMPLOYER_PROFILE_ALIAS_SLUGS = {
 const EMPLOYER_CANTON_HUB_RE =
   /^(\/cerca-lavoro-[a-z-]+\/azienda-|\/en\/find-jobs-[a-z-]+\/company-|\/de\/jobs-i[mn]-[a-z-]+\/unternehmen-|\/fr\/trouver-emploi-[a-z-]+\/entreprise-)([a-z0-9]+(?:-[a-z0-9]+)*)\/$/;
 
+// The employer's page for one city of a canton: `<alias>-<city>` → `<canonical>-<city>`.
+// The name that stays may itself start with an alias (`helvetia-versicherungen`).
+function employerCityAlias(slug) {
+  for (let cut = slug.lastIndexOf('-'); cut > 0; cut = slug.lastIndexOf('-', cut - 1)) {
+    const alias = slug.slice(0, cut);
+    if (!Object.prototype.hasOwnProperty.call(EMPLOYER_PROFILE_ALIAS_SLUGS, alias)) continue;
+    const canonical = EMPLOYER_PROFILE_ALIAS_SLUGS[alias];
+    const alreadyCanonical = canonical.startsWith(`${alias}-`) && `${slug}-`.startsWith(`${canonical}-`);
+    return alreadyCanonical ? null : `${canonical}${slug.slice(cut)}`;
+  }
+  return null;
+}
+
 async function recoverEmployerProfileAlias(url, origin) {
   const from = url.pathname.replace(/\/+$/, '') + '/';
   const match = from.match(/^((?:\/(?:en|de|fr))?\/aziende\/)([a-z0-9]+(?:-[a-z0-9]+)*)\/$/)
     || from.match(EMPLOYER_CANTON_HUB_RE);
-  if (!match || !Object.prototype.hasOwnProperty.call(EMPLOYER_PROFILE_ALIAS_SLUGS, match[2])) return null;
+  if (!match) return null;
+  if (!Object.prototype.hasOwnProperty.call(EMPLOYER_PROFILE_ALIAS_SLUGS, match[2])) {
+    const citySlug = match[1].endsWith('/aziende/') ? null : employerCityAlias(match[2]);
+    // `<alias>-…` can also be another employer: only a page that exists moves the address.
+    if (!citySlug || !(await redirectTargetIsLive(`${match[1]}${citySlug}/`, origin))) return null;
+    return employerAliasRedirect(`${match[1]}${citySlug}/`, url);
+  }
   if (Object.prototype.hasOwnProperty.call(EDGE_LEGACY_STUB_REDIRECTS, from)) return null;
   const target = `${match[1]}${EMPLOYER_PROFILE_ALIAS_SLUGS[match[2]]}/`;
   if (lookupRetired(target) !== undefined) return null;
@@ -1559,6 +1580,10 @@ async function recoverEmployerProfileAlias(url, origin) {
   const availability = await redirectTargetAvailability(target, origin, probe);
   if (availability === 'unavailable') return aliasVerificationUnavailable(url, 'employer-profile-target', probe);
   if (availability !== 'live') return null;
+  return employerAliasRedirect(target, url);
+}
+
+function employerAliasRedirect(target, url) {
   return new Response(null, { status: 301, headers: { Location: target + url.search, 'Cache-Control': RETIRED_MOVED_CACHE_CONTROL } });
 }
 

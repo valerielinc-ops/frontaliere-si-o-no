@@ -60,7 +60,8 @@ import { JobDetailBreadcrumbs } from '@/components/community/JobDetailBreadcrumb
 import { openJobAlertForm, requestJobAlertOpen } from '@/services/jobAlertOpenSignal';
 import { JobCvFitMatcher } from '@/components/community/JobCvFitMatcher';
 import { DOWNLOAD_BILINGUAL_CV_URL } from '@/services/functionsBase';
-import { baseCompanySlug, rawCompanySlug } from '@/build-plugins/shared/companyProfileSlug.mjs';
+import { canonicalCompanyProfileSlug, rawCompanySlug } from '@/build-plugins/shared/companyProfileSlug.mjs';
+import { isBrandAlias, resolveBrandCanonical } from '@/build-plugins/shared/brandCanonicalMap.mjs';
 import { firstParsableMs } from '@/build-plugins/shared/firstParsableDate';
 import { parseJsonResponse } from '@/services/jsonResponseParser';
 const JobAlertForm = lazyRetry(() => import('@/components/community/JobAlertForm'));
@@ -2066,7 +2067,9 @@ function readCanonicalLocaleContent(job: JobListing, locale: Locale, description
 // or a CompanyAlert silently never matches. They now delegate \u2014 the local names are kept
 // only because this file references them in several places.
 const slugifyCompany = rawCompanySlug;
-const canonicalCompanyRouteSlug = baseCompanySlug;
+// Declared aliases fold here as in the static hubs: the page of an employer lists the
+// ads published under each of its names, before and after the board takes over.
+const canonicalCompanyRouteSlug = canonicalCompanyProfileSlug;
 
 export function getJobBoardCompanyRoutePrefix(locale: Locale): string {
  switch (locale) {
@@ -2150,6 +2153,25 @@ export function parseCompanySlugFilter(initialJobSlug?: string, activeJobs?: Job
  if (activeJobs?.some(j => matchesRouteSlug(j, initialJobSlug))) return null;
  const slug = initialJobSlug.slice(hit.length).trim();
  return slug || null;
+}
+
+/** Employer listed by a company address: a declared alias opens the page of its canonical name. */
+export function employerOfCompanySlugFilter(initialJobSlug?: string, activeJobs?: JobListing[]): string | null {
+ const slug = parseCompanySlugFilter(initialJobSlug, activeJobs);
+ return slug && (resolveBrandCanonical(slug) ?? slug);
+}
+
+const companyFilterKeys = new Map<string, string>();
+
+/** One option per employer in the company filter: a declared alias shares the key of its canonical name. */
+export function companyFilterKey(company: string): string {
+ const name = company.toLowerCase();
+ let key = companyFilterKeys.get(name);
+ if (key === undefined) {
+ key = resolveBrandCanonical(rawCompanySlug(name)) ?? name;
+ companyFilterKeys.set(name, key);
+ }
+ return key;
 }
 
 /**
@@ -4236,7 +4258,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
 
  const companySlugFilter = useMemo(() => {
   if (isBridgePage) return null;
-  const filter = parseCompanySlugFilter(initialJobSlug, jobs);
+  const filter = employerOfCompanySlugFilter(initialJobSlug, jobs);
   if (!filter) return null;
   // If the build plugin seeded expired data specifically for this slug, the URL is
   // an expired job page — not a company filter page. This catches expired jobs whose
@@ -4589,8 +4611,9 @@ const JobBoard: React.FC<JobBoardProps> = ({
  const uniqueCompanies = useMemo(() => {
  const map = new Map<string, string>();
  for (const job of jobs) {
- const key = job.company.toLowerCase();
- if (!map.has(key)) map.set(key, job.company);
+ const key = companyFilterKey(job.company);
+ const shown = map.get(key);
+ if (shown === undefined || (shown !== job.company && isBrandAlias(rawCompanySlug(shown)) && !isBrandAlias(rawCompanySlug(job.company)))) map.set(key, job.company);
  }
  return Array.from(map.values()).sort((a, b) => a.localeCompare(b));
  }, [jobs]);
@@ -5893,7 +5916,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  }
  if (deferredSelectedCategory !== 'all' && job.category !== deferredSelectedCategory) return false;
  if (deferredSelectedContract !== 'all' && job.contract !== deferredSelectedContract) return false;
- if (deferredSelectedCompany !== 'all' && job.company.toLowerCase() !== deferredSelectedCompany) return false;
+ if (deferredSelectedCompany !== 'all' && companyFilterKey(job.company) !== companyFilterKey(deferredSelectedCompany)) return false;
  if (deferredSelectedLocation !== 'all' && normalizeLocalityKey(job.addressLocality || '') !== deferredSelectedLocation) return false;
  if (deferredSelectedSector !== 'all' && jobSectorFamily(job.sector) !== jobSectorFamily(deferredSelectedSector)) return false;
  if (!isJobWithinDateRange(job, cutoff)) return false;
@@ -6910,6 +6933,11 @@ const JobBoard: React.FC<JobBoardProps> = ({
  const companyFollowJob = useMemo(() => {
  if (!companySlugFilter) return null;
  const pools = [filteredJobs, employerBrandJobs, sortedJobs];
+ // An ad under the name of the page first: the heading takes its name from this job.
+ for (const pool of pools) {
+ const match = pool.find((job) => slugifyCompany(job.company) === companySlugFilter);
+ if (match) return match;
+ }
  for (const pool of pools) {
  const match = pool.find((job) => companyRouteSlugCandidates(job.company, job.companyKey).has(companySlugFilter));
  if (match) return match;

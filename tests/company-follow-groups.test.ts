@@ -1,23 +1,15 @@
 /**
- * Company follow groups — «chi segue coop segue entrambi» (owner, 2026-10-05).
+ * Following an employer published under two names — «chi segue coop segue
+ * entrambi» (owner, 2026-10-05), one employer since 2027-01-01.
  *
- * The Coop crawler publishes the same employer as «Coop» and «Coop
- * Genossenschaft», two canonical profile slugs. A company alert pinned to one
- * of them used to match about half of Coop's jobs. These tests pin every point
- * where a follow is matched, deduplicated or looked up to the ONE group module
- * (build-plugins/shared/companyFollowGroups.mjs).
+ * The Coop crawler writes «Coop» on half of its ads and «Coop Genossenschaft»
+ * on the other half. The second name is now a declared alias of the first
+ * (build-plugins/shared/brandCanonicalMap.mjs), but follows saved before keep
+ * the key `coop-genossenschaft`: these tests pin every point where a follow is
+ * matched, deduplicated or looked up.
  */
-import { readFileSync } from 'node:fs';
-import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import {
-  COMPANY_FOLLOW_GROUPS,
-  companyFollowGroupKey,
-  companyFollowGroupMembers,
-  sameCompanyFollowGroup,
-} from '../build-plugins/shared/companyFollowGroups.mjs';
 import { canonicalCompanyProfileSlug } from '../build-plugins/shared/companyProfileSlug.mjs';
-import { isBrandAlias, resolveBrandCanonical } from '../build-plugins/shared/brandCanonicalMap.mjs';
 import { buildAlertProfile, scoreJobForAlert } from '@/services/jobAlertMatching.mjs';
 import { buildRecipientSections } from '../scripts/send-company-alerts.mjs';
 import { findCompanyAlertForKey } from '@/services/jobAlertService';
@@ -50,33 +42,13 @@ const pinProfile = (slug: string) => buildAlertProfile(
   {},
 );
 
-describe('the group module', () => {
-  it('declares Coop as one group, keyed on `coop`', () => {
-    expect(companyFollowGroupKey('coop-genossenschaft')).toBe('coop');
-    expect(companyFollowGroupKey('coop')).toBe('coop');
-    expect(companyFollowGroupMembers('coop-genossenschaft')).toEqual(['coop', 'coop-genossenschaft']);
-    expect(sameCompanyFollowGroup('coop', 'coop-genossenschaft')).toBe(true);
-  });
-
-  it('leaves every other slug alone, including the other Coop formats', () => {
-    for (const slug of ['coop-city', 'coop-ristorante', 'coop-pronto-ag', 'migros', 'lidl']) {
-      expect(companyFollowGroupKey(slug)).toBe(slug);
-      expect(companyFollowGroupMembers(slug)).toEqual([slug]);
-      expect(sameCompanyFollowGroup(slug, 'coop')).toBe(false);
+describe('one employer, two display names', () => {
+  it('gives both names the same page, and leaves the other Coop formats alone', () => {
+    for (const name of ['Coop', 'Coop Genossenschaft', 'coop-genossenschaft']) {
+      expect(canonicalCompanyProfileSlug(name, 'coop-ticino')).toBe('coop');
     }
-    expect(sameCompanyFollowGroup('', '')).toBe(false);
-  });
-
-  it('members are the slugs the crawler display names really resolve to, and not brand aliases', () => {
-    // If a member stopped being a canonical profile slug (a brandCanonicalMap
-    // alias, a renamed display name) the group would silently stop matching.
-    expect(canonicalCompanyProfileSlug('Coop', 'coop-ticino')).toBe('coop');
-    expect(canonicalCompanyProfileSlug('Coop Genossenschaft', 'coop-ticino')).toBe('coop-genossenschaft');
-    for (const group of COMPANY_FOLLOW_GROUPS) {
-      for (const member of group) {
-        expect(isBrandAlias(member), `${member} is a brand alias`).toBe(false);
-        expect(resolveBrandCanonical(member) ?? member).toBe(member);
-      }
+    for (const [name, slug] of [['Coop City', 'coop-city'], ['Coop Ristorante', 'coop-ristorante'], ['Coop Pronto AG', 'coop-pronto-ag']]) {
+      expect(canonicalCompanyProfileSlug(name, 'coop-ticino')).toBe(slug);
     }
   });
 });
@@ -158,7 +130,7 @@ describe('immediate sender: one recipient never gets the same job twice', () => 
   });
 });
 
-describe('one follow per group on the site', () => {
+describe('one follow per employer on the site', () => {
   const rows = [
     { id: 'r-city', specificCompanyKey: 'coop-city', active: true },
     { id: 'r-gen', specificCompanyKey: 'coop-genossenschaft', active: true },
@@ -176,23 +148,11 @@ describe('one follow per group on the site', () => {
     expect(findCompanyAlertForKey(rows, 'migros')).toBeNull();
   });
 
-  it('never suggests the other member of a followed group', () => {
-    const counts = { coop: 800, 'coop-genossenschaft': 780, 'coop-city': 70, migros: 300 };
+  it('never suggests an employer followed under its former name', () => {
+    const counts = { coop: 1580, 'coop-city': 70, migros: 300 };
     const slugs = rankEmployerSuggestions(counts, ['coop'], { limit: 10, minActiveJobs: 1 }).map((s) => s.slug);
-    expect(slugs).not.toContain('coop-genossenschaft');
     expect(slugs).not.toContain('coop');
     expect(slugs).toContain('migros');
-  });
-});
-
-describe('Cloud Functions mirror of the groups (bundle cannot import outside functions/)', () => {
-  it('maps exactly the same members to the same group key', () => {
-    const cf = readFileSync(path.resolve(__dirname, '../functions/src/newsletterSubscriptionManagement.js'), 'utf-8');
-    const block = /const COMPANY_FOLLOW_GROUP_KEY = Object\.freeze\(\{[\s\S]*?\n\}\);/.exec(cf)?.[0] || '';
-    expect(block).toBeTruthy();
-    // eslint-disable-next-line no-new-func
-    const mirror = new Function(`${block}; return COMPANY_FOLLOW_GROUP_KEY;`)() as Record<string, string>;
-    const source = Object.fromEntries(COMPANY_FOLLOW_GROUPS.flatMap((group) => group.map((m) => [m, group[0]])));
-    expect(mirror).toEqual(source);
+    expect(rankEmployerSuggestions(counts, ['coop-genossenschaft'], { limit: 10, minActiveJobs: 1 }).map((row) => row.slug)).not.toContain('coop');
   });
 });

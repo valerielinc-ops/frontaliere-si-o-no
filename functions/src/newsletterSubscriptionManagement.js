@@ -176,7 +176,6 @@ async function fulfillFollowIntentsOnClick(db, normalizedEmail, uid, via) {
    email: normalizedEmail,
    uid,
    normalizeKey: normalizeCompanyAlertKey,
-   groupKey: companyFollowGroupKey,
    via,
   });
  } catch (err) {
@@ -494,6 +493,7 @@ const BRAND_ALIAS_TO_CANONICAL = Object.freeze({
  'zurich-insurance-sede-ticino': 'zurich-insurance',
  'ente-ospedaliero-cantonale-eoc': 'eoc-ente-ospedaliero-cantonale',
  'corner-banca-sa': 'corner-banca',
+ 'coop-genossenschaft': 'coop',
  yellowshark: 'yellowshark-ag',
  'pemsa-sa': 'pemsa',
  'lonza-group': 'lonza',
@@ -524,20 +524,6 @@ const BRAND_ALIAS_TO_CANONICAL = Object.freeze({
  'bucherer-sa': 'bucherer',
  'honegger-sa': 'honegger-ag',
 });
-
-// Deployment-boundary mirror of build-plugins/shared/companyFollowGroups.mjs
-// (member slug → group key), parity-tested by tests/company-alert.test.ts.
-// Following one member follows the whole group, so a second pin on another
-// member of the same group returns the existing follow instead of a duplicate.
-const COMPANY_FOLLOW_GROUP_KEY = Object.freeze({
- coop: 'coop',
- 'coop-genossenschaft': 'coop',
-});
-
-export function companyFollowGroupKey(slug) {
- const s = String(slug || '');
- return COMPANY_FOLLOW_GROUP_KEY[s] || s;
-}
 
 export function normalizeCompanyAlertKey(value) {
  const norm = (x) => String(x || '')
@@ -1692,21 +1678,20 @@ export async function handleSubscriptionManagement({ action, email, token, local
     json: { success: true, alert: serializeAlertDoc(existingDoc.id, existingDoc.data() || {}) },
    };
   }
-  // Same follow group, different member (`coop` vs `coop-genossenschaft`):
-  // one follow per group, like services/jobAlertService.ts createAlert.
+  // The same employer saved under a former name (`coop-genossenschaft` for
+  // `coop`): one follow per employer, like services/jobAlertService.ts createAlert.
   if (companyPin) {
-   let groupFollow = null;
+   let aliasFollow = null;
    existing.forEach((d) => {
     const data = d.data() || {};
-    if (groupFollow || data.active === false || !data.specificCompanyKey) return;
-    const stored = normalizeCompanyAlertKey(data.specificCompanyKey);
-    if (stored !== companyPin && companyFollowGroupKey(stored) === companyFollowGroupKey(companyPin)) groupFollow = d;
+    if (aliasFollow || data.active === false || !data.specificCompanyKey) return;
+    if (data.specificCompanyKey !== companyPin && normalizeCompanyAlertKey(data.specificCompanyKey) === companyPin) aliasFollow = d;
    });
-   if (groupFollow) {
+   if (aliasFollow) {
     await clearCompanyFollowFollowupPending(db, normalizedEmail);
     return {
      status: 200,
-     json: { success: true, alert: serializeAlertDoc(groupFollow.id, groupFollow.data() || {}) },
+     json: { success: true, alert: serializeAlertDoc(aliasFollow.id, aliasFollow.data() || {}) },
     };
    }
   }
