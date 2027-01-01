@@ -24,7 +24,6 @@ runStandardCrawlerPipeline({
   isCompanyJob: isConcordiaJob,
   isTrustedDomain,
   defaultSourceLang: 'de',
-  allowAuthoritativeEmptySnapshot: true,
 }).catch((err) => {
   console.error(`❌ Concordia crawler failed: ${err?.message || err}`);
   process.exit(1);

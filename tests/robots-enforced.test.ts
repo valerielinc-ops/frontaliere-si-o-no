@@ -178,8 +178,18 @@ describe('INTEGRA direct reads', () => {
     vi.stubEnv('CRAWLER_RESPECT_ROBOTS', '0');
     const urls: string[] = [];
     vi.stubGlobal('fetch', async (input: unknown) => { urls.push(String(input)); return new Response('', { status: 403 }); });
-    await expect(fetchAllIntegraBiosciencesJobs()).rejects.toMatchObject({ specListingFailure: true });
+    // Il ripiego sul browser resta finto: un test non apre Chromium né la rete.
+    const browserReads: string[] = [];
+    const close = vi.fn(async () => {});
+    const createBrowserFetcher = () => ({
+      fetchHtml: async (url: string) => { browserReads.push(url); return null; },
+      close,
+    });
+    await expect(fetchAllIntegraBiosciencesJobs({ createBrowserFetcher })).rejects.toMatchObject({ specListingFailure: true });
     expect(urls.length).toBeGreaterThan(0);
+    expect(browserReads).toEqual(['https://www.integra-biosciences.com/global/en/careers/open-positions']);
+    expect(close).toHaveBeenCalledOnce();
+    expect(robotsReads(browserReads)).toEqual([]);
     expect(robotsReads(urls)).toEqual([]);
   });
 });

@@ -133,9 +133,9 @@ describe('Concordia crawler parser', () => {
       expect(fetchPage).not.toHaveBeenCalled();
     });
 
-    it('enables parser-stamped authoritative empty snapshots in the standard runner', () => {
+    it('leaves the parser stamp to the standard pipeline default', () => {
       const runner = readFileSync(new URL('../scripts/update-concordia-jobs.mjs', import.meta.url), 'utf8');
-      expect(runner).toMatch(/allowAuthoritativeEmptySnapshot:\s*true/u);
+      expect(runner).not.toContain('allowAuthoritativeEmptySnapshot');
     });
 
     it.each([

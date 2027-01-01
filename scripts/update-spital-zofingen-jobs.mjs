@@ -24,7 +24,6 @@ runStandardCrawlerPipeline({
   isCompanyJob: isSpitalZofingenJob,
   isTrustedDomain,
   defaultSourceLang: 'de',
-  allowAuthoritativeEmptySnapshot: true,
 }).catch((err) => {
   console.error(`❌ Spital Zofingen crawler failed: ${err?.message || err}`);
   process.exit(1);

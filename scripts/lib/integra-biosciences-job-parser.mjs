@@ -574,6 +574,7 @@ export function parseDetailLocation(html = '') {
 export async function fetchAllIntegraBiosciencesJobs({
   fetchListing,
   fetchDetail,
+  createBrowserFetcher = createAntiBotFetcher,
 } = {}) {
   const fetchDirect = createDirectHtmlFetcher();
   let browser;
@@ -587,7 +588,7 @@ export async function fetchAllIntegraBiosciencesJobs({
       const target = new URL(url);
       if (target.protocol !== 'https:' || target.username || target.password
         || !isTrustedDomain(target.href)) throw cause;
-      browser ??= createAntiBotFetcher({ step: 'browser' });
+      browser ??= createBrowserFetcher({ step: 'browser' });
       return await browser.fetchHtml(target.href);
     }
   };

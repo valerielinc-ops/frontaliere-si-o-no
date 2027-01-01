@@ -45,8 +45,8 @@ describe('Spital Zofingen proven empty board', () => {
     expect(jobs.retiredSourceProof).toBeUndefined();
   });
 
-  it('opts the standard runner into parser-stamped authoritative empty snapshots', () => {
+  it('leaves the parser stamp to the standard pipeline default', () => {
     const runner = readFileSync(new URL('../scripts/update-spital-zofingen-jobs.mjs', import.meta.url), 'utf8');
-    expect(runner).toMatch(/allowAuthoritativeEmptySnapshot:\s*true/u);
+    expect(runner).not.toContain('allowAuthoritativeEmptySnapshot');
   });
 });
