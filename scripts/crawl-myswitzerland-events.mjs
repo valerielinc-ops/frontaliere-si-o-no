@@ -91,7 +91,7 @@ import {
   saveGeocodeCache,
   enrichEventsWithGeoComune,
   reverseGeocodeCacheKey,
-  hasConfidentPrice,
+  hasStructuredPrice,
   hasParsedPrice,
   withEventPriceSource,
 } from './lib/events-utils.mjs';
@@ -132,6 +132,7 @@ import {
   extractEventPeopleFromTitle,
   extractEventOfferMetadata,
   extractStructuredEventPrice,
+  eventTariffPrice,
   parseEventPriceText,
   firstEventImageUrl,
   firstEventImageUrlFromHtml,
@@ -674,7 +675,7 @@ export function humanizeCategory(rawType) {
 
 /**
  * Price from JSON-LD `isAccessibleForFree`/`offers` (structured, reliable), or
- * else the localized detail table (tariff text, recorded but not reliable).
+ * else the localized detail table (tariff text, used when no structured field says it).
  */
 export function extractPrice(ld, detailHtml, detailUrl) {
   const structured = extractStructuredEventPrice(ld, detailUrl || SITE_ORIGIN, SOURCE.key);
@@ -682,8 +683,8 @@ export function extractPrice(ld, detailHtml, detailUrl) {
   const offerMetadata = extractEventOfferMetadata(ld?.offers, detailUrl || SITE_ORIGIN) || {};
   const tablePrice = extractDetailTableValue(detailHtml, ['Prezzo', 'Preis', 'Price', 'Prix']);
   if (tablePrice) {
-    const price = parseEventPriceText(tablePrice);
-    if (hasParsedPrice(price)) return withEventPriceSource({ ...price, ...offerMetadata }, SOURCE.key, 'detail-table');
+    const price = eventTariffPrice(tablePrice, SOURCE.key, 'detail-table');
+    if (hasParsedPrice(price)) return { ...price, ...offerMetadata };
   }
   return undefined;
 }
@@ -758,7 +759,6 @@ export async function recoverExistingBookingPrices(existingEvents, records, {
       const price = typeof venueMatcher === 'function'
         ? await fetchFn(event, event.price.url, { venueMatcher })
         : await fetchFn(event, event.price.url);
-      // A third-party ticketing page is not a MySwitzerland field: recorded, not reliable.
       if (hasParsedPrice(price)) {
         updates.push({ ...event, price: { ...event.price, ...withEventPriceSource(price, SOURCE.key, 'booking-page') } });
       }
@@ -804,8 +804,8 @@ export function applyKnownPriceBackfills(freshEvents, ...backfillGroups) {
     const backfill = backfills.get(event?.id);
     // A fresh price is kept unless it is text and the backfill holds a
     // structured value: the structured field comes first (owner, 2026-10-04).
-    const freshPriceWins = hasConfidentPrice(event?.price)
-      || (hasParsedPrice(event?.price) && !hasConfidentPrice(backfill?.price));
+    const freshPriceWins = hasStructuredPrice(event?.price)
+      || (hasParsedPrice(event?.price) && !hasStructuredPrice(backfill?.price));
     if (!backfill || freshPriceWins || !backfill?.price || typeof backfill.price !== 'object'
       || !Object.keys(backfill.price).length
       || !event?.startDate || !backfill.startDate || event.startDate !== backfill.startDate
@@ -1074,7 +1074,7 @@ export function mapEventRecord(objectID, perLocaleHits, enrichment = {}) {
       offerMetadata: detailOfferMetadata,
     })),
   ];
-  const selectedPriceCandidate = priceCandidates.find(({ price: candidate }) => hasConfidentPrice(candidate))
+  const selectedPriceCandidate = priceCandidates.find(({ price: candidate }) => hasStructuredPrice(candidate))
     || priceCandidates.find(({ price: candidate }) => hasParsedPrice(candidate));
   const selectedPrice = selectedPriceCandidate?.price;
   const selectedOfferMetadata = selectedPriceCandidate?.offerMetadata
@@ -1198,7 +1198,7 @@ export async function fetchDetailEnrichment(perLocaleHits, {
 
     if (!enrichment.detailAddress && candidateAddress) enrichment.detailAddress = candidateAddress;
     if ((!enrichment.detailPrice || (enrichment.detailPrice.amount === null && candidatePrice?.amount !== null)
-      || (!hasConfidentPrice(enrichment.detailPrice) && hasConfidentPrice(candidatePrice))) && candidatePrice) {
+      || (!hasStructuredPrice(enrichment.detailPrice) && hasStructuredPrice(candidatePrice))) && candidatePrice) {
       enrichment.detailPrice = candidatePrice;
     }
     if (!enrichment.detailContactName && candidateContactName) enrichment.detailContactName = candidateContactName;

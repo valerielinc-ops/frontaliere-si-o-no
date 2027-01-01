@@ -12,7 +12,6 @@ import {
   summarizeOccurrences,
   extractAddress,
   extractCategory,
-  exactChfPrice,
   extractPrice,
   parsePriceText,
   extractGeoAndCanton,
@@ -35,6 +34,7 @@ import {
   planGuidleDiscoveries,
   swissPlaceOfNewGuidleEvent,
 } from '../scripts/crawl-guidle-events.mjs';
+import { eventTariffPrice, exactChfPrice } from '../scripts/lib/event-metadata.mjs';
 import { applyDetailFailureReuse } from '../scripts/lib/detail-failure-reuse-policy.mjs';
 
 describe('targeted Guidle catalog refresh', () => {
@@ -210,6 +210,42 @@ describe('Guidle known-event refresh', () => {
     const seen = Object.fromEntries(codes.map((code) => [code, code === 'CHANGED' ? '2026-12-01' : '2026-12-20']));
     const plan = planGuidleVisits(catalog, known, archive, seen);
     expect(plan.map((visit) => visit.code)).toEqual(['CHANGED', 'AGEING1', 'SERIES1', 'SINGLE1']);
+  });
+
+  it('reads again, before the other unchanged events, the prices of the earlier reader', async () => {
+    const before = '2026-12-28T12:00:00.000Z';
+    const old = { amount: 2, currency: 'CHF', isFree: false, priceSource: 'guidle', priceField: 'price-accordion' };
+    const event = (code: string, price?: object) => ({
+      ...makeCurrentEvent(code, dayOffset(6)), crawledAt: before, endTime: '20:00', price,
+    });
+    const known = [
+      { ...event('REPEAT1'), endTime: undefined, recurring: true, endDate: dayOffset(40) },
+      event('OLDTEXT', old),
+      event('NEWTEXT', { ...old, amount: 42, priceField: 'price-accordion-tariff' }),
+      event('UNKNOWN', { amount: null, currency: 'CHF', isFree: false }),
+      event('BOOKING', { ...old, priceField: 'booking-page' }),
+    ];
+    const codes = known.map((entry) => entry.id.split(':')[1]);
+    const catalogo = codes.map((code) => ({ code, pathSuffix: `/events/x_${code}`, locale: 'it', lastmod: '2026-12-20' }));
+    const archivio = {
+      generatedAt: new Date().toISOString(),
+      events: known.map(({ id }) => ({ id, descriptionRewriteValidated: true, description: 'Testo riscritto inventato e completo.' })),
+    };
+    const visti = Object.fromEntries(codes.map((code) => [code, '2026-12-20']));
+    expect(planGuidleVisits(catalogo, known, archivio, visti).map((visit) => visit.code)).toEqual(['OLDTEXT', 'REPEAT1']);
+
+    // Whatever the page says now, the same old price is not asked for again.
+    const reread = async (page: { status: number, price?: object }) => (await collectGuidleRefreshBatch({
+      sitemapComplete: true, catalogo, nostri: [known[1]], archivio, visti,
+      fetchLocale: async (_path: string, locale: string) => (page.status === 200
+        ? { status: 200, undated: false, data: { ...makeLocaleData(locale, dayOffset(6)), price: page.price } }
+        : { status: page.status, undated: false, data: null }),
+      crawledAt: new Date().toISOString(),
+    })).updatedEvents[0];
+    const tariff = { ...old, amount: 42.75, priceField: 'price-accordion-tariff' };
+    expect((await reread({ status: 200, price: tariff })).price).toEqual(tariff);
+    expect((await reread({ status: 200 })).price).toBeUndefined();
+    expect((await reread({ status: 404 })).price).toBeUndefined();
   });
 
   it('keeps the text fields of an unchanged event read for its schedule', async () => {
@@ -1163,7 +1199,7 @@ describe('parsePriceText', () => {
 
 // Provenance stamps (owner decision 2026-10-04): the accordion is tariff text,
 // the JSON-LD Offer is Guidle's structured field.
-const PRICE_ACCORDION = { priceSource: 'guidle', priceField: 'price-accordion' };
+const PRICE_ACCORDION = { priceSource: 'guidle', priceField: 'price-accordion-tariff' };
 const OFFER_PRICE = { priceSource: 'guidle', priceField: 'offers.price' };
 
 function buildDetailHtml({
@@ -1257,16 +1293,61 @@ describe('a price text that is one CHF price', () => {
     const exact = { amount: 20, currency: 'CHF', isFree: false, priceSource: 'guidle', priceField: 'price-accordion-exact' };
     const priceOf = (value: string) => extractPrice(new JSDOM(buildDetailHtml({ priceValue: value })).window.document, 'de');
     expect(priceOf('<p>Eintritt: CHF 20.–</p>')).toEqual(exact);
-    expect(priceOf('<p>CHF 20.– / CHF 15.–</p>')).toEqual({ ...exact, amount: 15, priceField: 'price-accordion' });
+    expect(priceOf('<p>CHF 20.– / CHF 15.–</p>')).toEqual({ ...exact, amount: 15, priceField: 'price-accordion-tariff' });
     const startDate = new Date(Date.now() + 9 * 86_400_000).toISOString().slice(0, 10);
     const locale = (price?: object) => ({ url: 'https://www.guidle.com/it/eventi/serata_AAAAAAA', title: 'Serata delle lanterne', startDate, endDate: startDate, price });
     const mapped = (it: object | undefined, de: object | undefined) => mapGuidleEvent('AAAAAAA', { it: locale(it), de: locale(de) })?.event.price;
     expect(mapped(exact, exact)).toEqual(exact);
     expect(mapped(exact, undefined)).toEqual(exact);
-    expect(mapped(exact, { ...exact, amount: 15, priceField: 'price-accordion' })).toEqual({ ...exact, priceField: 'price-accordion' });
-    expect(mapped(exact, { ...exact, amount: 25 })).toEqual({ ...exact, priceField: 'price-accordion' });
+    const tariff = { ...exact, priceField: 'price-accordion-tariff' };
+    expect(mapped(exact, { ...tariff, amount: 15 })).toEqual({ ...tariff, amount: 15 });
+    expect(mapped(exact, { ...exact, amount: 25 })).toEqual(tariff);
+    const free = { ...tariff, amount: 0, isFree: true };
+    expect(mapped(free, free)).toEqual(free);
+    expect(mapped(free, { ...tariff, amount: 25 })).toEqual({ ...tariff, amount: 25 });
+    expect(mapped(tariff, { ...tariff, currency: 'EUR' })).toEqual({ amount: null, currency: 'CHF', isFree: false });
     const offer = { ...exact, amount: 25, ...OFFER_PRICE };
     expect(mapped(exact, offer)).toEqual(offer);
+  });
+});
+
+// Real tariff boxes of guidle.com (2027-01-01), without names.
+describe('the lowest price of a tariff box', () => {
+  const read = (markup: string) => {
+    const price = eventTariffPrice(markup, 'guidle', 'price-accordion');
+    if (price?.amount == null) return 'unknown';
+    return price.isFree ? 'free' : `${price.priceField.endsWith('-exact') ? '' : 'from '}${price.currency} ${price.amount}`;
+  };
+
+  it.each([
+    ['the number of a category is not a price', '<p>1. Kat: 113,75 CHF<br>2. Kat: 98,75 CHF<br>3. Kat: 42,75 CHF</p>', 'from CHF 42.75'],
+    ['one line per item', '<ul><li>Sitzplatz: 74,80 CHF</li><li>Stehplatz: 54,20 CHF</li></ul>', 'from CHF 54.2'],
+    ['a list without spaces', 'CHF 30/20/10', 'from CHF 10'],
+    ['a list to the cent', '<p>CHF 12.00 / 10.00 / 6.00</p>', 'from CHF 6'],
+    ['hours after a slash', 'CHF 15/3h', 'from CHF 15'],
+    ['a child rate of zero', '<p>Erwachsene CHF 30.00</p><p>Student CHF 25.00</p><p>Kultur GA CHF 0.00</p>', 'from CHF 25'],
+    ['children free', '<p>CHF 18.00 / 15.00</p><p>Bis 18 Jahre: Eintritt frei</p>', 'from CHF 15'],
+    ['a supplement', 'CHF 16.00/19.00 (Erwachsene plus CHF 5.00)', 'from CHF 16'],
+    ['a discount', 'CHF 40, mit Ausweis CHF 5 Rabatt', 'from CHF 40'],
+    ['parking', 'Eintritt CHF 20, Parkplatz: CHF 5', 'from CHF 20'],
+    ['euro', '28.00€ - 46.00€', 'from EUR 28'],
+    ['one price', '<p>Eintritt: CHF 15.–</p>', 'CHF 15'],
+    ['free', '<p>Eintritt frei</p>', 'free'],
+    ['free, with a collection', 'Ingresso libero, offerta libera', 'free'],
+  ])('%s', (_label, markup, expected) => {
+    expect(read(markup)).toBe(expected);
+  });
+
+  it.each([
+    ['a range that starts at zero', '<p>de CHF 0.- à CHF 30.-</p>'],
+    ['a free minimum', '<p>minimum price: Free</p><p>maximum price: CHF 40</p>'],
+    ['a lower amount without its currency', '<p>CHF 30.00, 40.00, 50.00 | erm. 20.00</p>'],
+    ['free admission, and a meal to pay', '<p>Eintritt frei</p><p>Essen CHF 25</p>'],
+    ['a suggested contribution', '<p>Empfohlene Kollekte: CHF 15.-</p>'],
+    ['a suggested tariff', '<p>Tarif suggéré: CHF 40</p>'],
+    ['on request', '<p>auf Anfrage</p>'],
+  ])('gives no amount for %s', (_label, markup) => {
+    expect(read(markup)).toBe('unknown');
   });
 });
 

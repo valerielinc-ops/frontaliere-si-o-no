@@ -1,5 +1,5 @@
 import { getCantonLabel } from '../../services/cantonList.ts';
-import { cleanEventText, parsePriceText, withEventPriceSource } from './events-utils.mjs';
+import { cleanEventText, hasParsedPrice, parsePriceText, withEventPriceSource } from './events-utils.mjs';
 import { normalizeSchemaOrgDateTime, normalizeSchemaOrgItemAvailability } from './schema-org-values.mjs';
 import { scanMarkupStartTags } from './html-attr.mjs';
 import { hasContactDetails } from './event-people-evidence.mjs';
@@ -108,7 +108,9 @@ export function eventOfferPriceAmount(value) {
 
 const TARIFF_NUMBER = String.raw`(?:\d{1,3}(?:['’\u00a0\u202f ]\d{3})+|\d+)(?:[.,]\d{1,2})?`;
 const TARIFF_AMOUNT = String.raw`${TARIFF_NUMBER}(?:[.,][-–—]{1,2})?`;
-const TARIFF_RANGE = String.raw`${TARIFF_AMOUNT}(?:\s*[-–—]\s*${TARIFF_AMOUNT})?`;
+// "30/20/10" and "45.00 / 35.00" are one tariff per audience; "15/3h" is not.
+const TARIFF_LIST = String.raw`(?:${TARIFF_NUMBER}(?:\/${TARIFF_NUMBER})+|\d+[.,]\d{2}(?:\s*[/,]\s+\d+[.,]\d{2})+)(?![\p{N}/]|[.,]\d|\s*(?:h|std|stunden|min|ore|heures?|hours?|pers|jahre|anni|ans|years?|x|mal|volte|fois)(?!\p{L}))`;
+const TARIFF_RANGE = String.raw`(?:${TARIFF_LIST}|${TARIFF_AMOUNT}(?:\s*[-–—]\s*${TARIFF_AMOUNT})?)`;
 const TARIFF_CURRENCY = String.raw`(?:CHF|EUR|€|S?Fr\.|francs?|franchi|franken)(?!\p{L})`;
 const TARIFF_MONEY_RE = new RegExp(
   String.raw`(?<![\p{L}\p{N}.,'’+\-–—])(?:(?<prefix>${TARIFF_CURRENCY})\s*¤?\s*(?<after>${TARIFF_RANGE})|(?<before>${TARIFF_RANGE})\s*(?<suffix>${TARIFF_CURRENCY}))(?![\p{N}'’]|[.,]\d)`,
@@ -124,7 +126,40 @@ const BARE_TARIFF_RE = new RegExp(
   'iu',
 );
 
-/** Parse an admission tariff without treating categories, quantities or contact numbers as prices. */
+// "Eintritt frei, Essen CHF 25": the amount pays for something else than the
+// admission. A condition before or after it ("Kinder: Eintritt frei", "free
+// admission for children", "frei bis 16 Jahre") makes the free part partial.
+const FREE_ADMISSION_RE = /(?<![\p{L}\p{N}])(?:(?:eintritt|einlass|zutritt)\s*(?::|ist)?\s*(?:frei|gratis|kostenlos)|(?:freier|gratis|kostenloser)\s+(?:eintritt|einlass|zutritt)|(?:entr[ée]e|acc[èe]s)\s*:?\s*(?:libre|gratuite?|gratis)|(?:entrata|ingresso|accesso)\s*:?\s*(?:liber[oa]|gratuit[oa]|gratis)|(?:evento|manifestazione|partecipazione)\s+(?:è\s+)?(?:completamente\s+)?gratuit[oa]|free\s+(?:admission|entry|entrance)|(?:admission|entry|entrance)\s*(?::|is)?\s*free)(?!\p{L})/iu;
+const TARIFF_AUDIENCE_RE = /(?<!\p{L})(?:kind(?:er)?|jugendliche?|sch[üu]ler|student(?:en|innen|i|esse)?|lehrlinge|mitglieder|begleitperson(?:en)?|enfants?|jeunes?|[ée]tudiants?|[ée]l[èe]ves?|membres?|bambin[io]|ragazz[io]|soci|children|kids|child|students?|members?|jahren?|ans|anni|years?|(?:unter|bis|jusqu['’][àa]|fino\s+a[i]?|under|below|up\s+to|moins\s+de)\s+\d{1,2}(?![.\d])|(?:mit|avec|con|with)\s+(?:\S+\s+)?\S*(?:legi|ausweis|pass|abo|abbonamento|carte|tessera|card)|(?:f[üu]r|pour|per|for)(?!\s+(?:alle|tous|toutes|tutti|all|everyone)(?!\p{L})))(?!\p{L})/iu;
+
+/** Whether the text says that the admission is free for everybody. */
+function saysFreeAdmission(tariff) {
+  return tariff.split(/[\n;|•]|,\s|\.\s/u).some((clause) => FREE_ADMISSION_RE.test(clause) && !TARIFF_AUDIENCE_RE.test(clause));
+}
+
+/** Whether a description says that the admission is free for everybody and names no amount. */
+export function statesFreeAdmission(text) {
+  return typeof text === 'string' && saysFreeAdmission(text) && text.search(TARIFF_MONEY_RE) < 0;
+}
+
+// "30.00, 40.00 | erm. 20.00": an amount to the cent without its own currency.
+// Opening hours look the same, so they are left out only when they say so.
+const BARE_CENTS_RE = /(?<![\p{L}\p{N}.,:'’/+\-–—])(?<!(?:um|ab|at|alle|ore|[àa]|d[èe]s|dalle|t[üu]r[öo]ffnung|beginn|start)\s*:?\s*)(\d{1,4}[.,]\d{2})(?![\p{N}.,/]|\s*(?:uhr|h|ore|heures?|[-–—]\s*\d)(?!\p{L}))/giu;
+
+// An amount for something else than the admission, named right before or after it.
+const OTHER_AMOUNT_BEFORE_RE = /(?<!\p{L})(?:plus|zzgl\.?|zuz[üu]glich|zuschlag|aufpreis|pi[ùu]|suppl[ée]mento?|en\s+sus|extra|parkplatz|parkgeb[üu]hr|parken|parking|parcheggio|depot|kaution|caution|deposito|cauzione|rabatt|sconto|rabais|r[ée]duction\s+de|discount)\s*(?:von|di|de|of|à|da)?\s*[:(]?\s*$/iu;
+const OTHER_AMOUNT_AFTER_RE = /^\s*(?:(?:de|di)\s+)?(?:rabatt|erm[äa]ssigung|verg[üu]nstigung|sconto|di\s+sconto|rabais|r[ée]duction|discount|off|zuschlag|aufpreis|supplemento?|depot|kaution)(?!\p{L})/iu;
+// A suggested contribution is not a price anybody has to pay.
+const VOLUNTARY_RE = /(?<!\p{L})(?:kollekte|collecte|colletta|offerta\s+(?:libera|consapevole)|chapeau|freiwillig\p{L}*|spende\p{L}*|donation|prix\s+libre|pay\s+what|(?:tarif|prix|prezzo|contribut(?:ion|o))\s+(?:sugg[ée]r\p{L}*|consigliat[oa]|recommand[ée]e?|conseill[ée]e?)|(?:suggested|recommended)\s+(?:price|contribution)|empfohlene[rn]?\s+(?:preis|beitrag)|richtpreis)(?!\p{L})/iu;
+// Guidle's own template: «minimum price: Free / maximum price: CHF 40».
+const FREE_MINIMUM_RE = /(?:minimum\s+price|mindestpreis|prix\s+minimum|prezzo\s+minimo)\s*:\s*(?:free|gratis|kostenlos|gratuit\p{L}?)(?!\p{L})/iu;
+
+/**
+ * Parse an admission tariff without treating categories, quantities or contact
+ * numbers as prices. The result is the lowest admission price of the text. It is
+ * free only when nothing in the text costs money, and unknown when a lower price
+ * than the one found may be there.
+ */
 export function parseEventPriceText(value) {
   if (typeof value !== 'string') return undefined;
   const tariff = value
@@ -132,7 +167,10 @@ export function parseEventPriceText(value) {
     .replace(/(?<![\p{L}\p{N}])(?:ab|under|below|over|from|(?:a partire )?da[il]?|fino a|d[èe]s|[àa] partir de|jusqu['’][àa])\s*\d+(?:\s*[-–]\s*\d+)?\s*(?:jahren?|years?|anni|ans)\b/giu, ' ')
     .replace(/\bgratuita\b/gi, 'gratuito');
   const amountFromText = text => Number.parseFloat(text.replace(/['’\s]/g, '').replace(',', '.'));
-  const money = [...tariff.matchAll(TARIFF_MONEY_RE)].map(({ groups }) => ({
+  const money = [...tariff.matchAll(TARIFF_MONEY_RE)].filter(({ 0: written, index }) => (
+    !OTHER_AMOUNT_BEFORE_RE.test(tariff.slice(Math.max(0, index - 40), index))
+    && !OTHER_AMOUNT_AFTER_RE.test(tariff.slice(index + written.length))
+  )).map(({ groups }) => ({
     amount: Math.min(...[...(groups.after || groups.before).matchAll(new RegExp(TARIFF_NUMBER, 'gu'))]
       .map(match => amountFromText(match[0]))),
     currency: /EUR|€/iu.test(groups.prefix || groups.suffix) ? 'EUR' : 'CHF',
@@ -149,8 +187,15 @@ export function parseEventPriceText(value) {
   if (currencies.size > 1) return unknown;
   if (money.length) {
     // Different currencies are not comparable without an exchange rate.
-    const cheapest = money.reduce((best, candidate) => candidate.amount < best.amount ? candidate : best);
-    return { ...cheapest, isFree: cheapest.amount === 0 };
+    const paid = money.filter(({ amount }) => amount > 0);
+    if (!paid.length) return { ...money[0], isFree: true };
+    const cheapest = paid.reduce((best, candidate) => candidate.amount < best.amount ? candidate : best);
+    // "CHF 0.- à CHF 30.-" is neither free nor from CHF 30.
+    if (paid.length < money.length && !TARIFF_AUDIENCE_RE.test(tariff)) return unknown;
+    if (saysFreeAdmission(tariff) || VOLUNTARY_RE.test(tariff) || FREE_MINIMUM_RE.test(tariff)) return unknown;
+    const unread = tariff.replace(TARIFF_MONEY_RE, ' ').replace(SWISS_MARKED_TARIFF_RE, ' ');
+    if ([...unread.matchAll(BARE_CENTS_RE)].some((match) => amountFromText(match[1]) < cheapest.amount)) return unknown;
+    return { ...cheapest, isFree: false };
   }
   // A currency marker with an invalid amount must not fall through to the
   // legacy numeric parser (e.g. a partial match inside "CHF 1,000").
@@ -171,6 +216,61 @@ export function parseEventPriceText(value) {
     return parsePriceText(tariff.replace(/['’\u00a0\u202f]/g, '').replace(/(?<=\d) (?=\d)/g, ''));
   }
   return parsePriceText(tariff);
+}
+
+const CHF_AMOUNT = String.raw`((?:[1-9]\d{0,2}(?:['’]\d{3})+|[1-9]\d{0,3})(?:[.,]\d{2})?)(?:[.,][–—-]{1,2})?`;
+const EXACT_PRICE_RE = new RegExp(
+  String.raw`^(?:(?:Eintritt|Eintrittspreis|Entrata|Ingresso|Entrée|Entry|Admission|Preis|Prezzo|Prix|Price)\s*:?\s*)?`
+    + String.raw`(?:CHF\s*${CHF_AMOUNT}|${CHF_AMOUNT}\s*CHF)$`,
+  'iu',
+);
+
+/**
+ * The amount of a text that is one price and nothing else: one number, CHF
+ * written out, at most a neutral label before it. A second number, "from", an
+ * age group, a discount or any other word leaves the text to the parser.
+ */
+export function exactChfPrice(value) {
+  const match = EXACT_PRICE_RE.exec(cleanEventText(value));
+  return match ? Number((match[1] || match[2]).replace(/['’]/gu, '').replace(',', '.')) : undefined;
+}
+
+/**
+ * OpenAgenda `conditions` (free text by language) → the price it says, or
+ * undefined. The texts are translations of one: the French one, the language of
+ * the three agendas, comes first.
+ */
+export function openAgendaConditionsPrice(event) {
+  const conditions = event?.conditions;
+  const texts = typeof conditions === 'string' ? [conditions] : conditions && typeof conditions === 'object'
+    ? [conditions.fr, ...Object.values(conditions)] : [];
+  return texts.filter((text) => typeof text === 'string' && text.trim())
+    .map((text) => eventTariffPrice(text, 'openagenda', 'conditions'))
+    .find(hasParsedPrice);
+}
+
+/** Text of a tariff box, one line per block: two lines never run into one number. */
+function tariffLines(html) {
+  return String(html ?? '')
+    .split(/<br\b[^>]*>|<\/?(?:p|div|li|ul|ol|tr|td|th|table|tbody|h[1-6]|dt|dd|dl|section)\b[^>]*>|[\r\n]+/iu)
+    .map((line) => cleanEventText(line))
+    .filter(Boolean)
+    .join('\n');
+}
+
+/**
+ * The price an organizer wrote as text, stamped with the field it comes from:
+ * `<field>-exact` when the text is one CHF price and nothing else, otherwise
+ * `<field>-tariff`, the lowest price of the text (shown as «from CHF X», or as
+ * free). A text without a readable price gives `{ amount: null }`, unstamped.
+ *
+ * @param {string} markup the tariff box, HTML or plain text
+ */
+export function eventTariffPrice(markup, priceSource, field) {
+  const amount = exactChfPrice(markup);
+  if (amount) return withEventPriceSource({ amount, currency: 'CHF', isFree: false }, priceSource, `${field}-exact`);
+  const price = parseEventPriceText(tariffLines(markup));
+  return hasParsedPrice(price) ? withEventPriceSource(price, priceSource, `${field}-tariff`) : price;
 }
 
 function normalizedOfferField(field, value, baseUrl) {

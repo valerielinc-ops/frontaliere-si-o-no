@@ -125,7 +125,7 @@ import {
   cleanEventText,
   hasConfidentPrice,
   hasParsedPrice,
-  withEventPriceSource,
+  hasStructuredPrice,
 } from './lib/events-utils.mjs';
 import { loadGenericCursor, saveGenericCursor, mergeEventsIntoSlice } from './lib/crawl-checkpoint.mjs';
 import { cantonAtPoint } from './lib/swiss-canton-geo.mjs';
@@ -142,7 +142,7 @@ import { DETAIL_FAILURE_RATIO_THRESHOLD, isDetailFailureWithinGrace } from './li
 import {
   extractEventOfferMetadata,
   extractStructuredEventPrice,
-  parseEventPriceText,
+  eventTariffPrice,
   extractEventPeopleFromText,
   extractEventPeopleFromTitle,
   firstEventImageUrl,
@@ -454,37 +454,14 @@ export function extractCategory(doc, locale) {
   return value || undefined;
 }
 
-const CHF_AMOUNT = String.raw`((?:[1-9]\d{0,2}(?:['’]\d{3})+|[1-9]\d{0,3})(?:[.,]\d{2})?)(?:[.,][–—-]{1,2})?`;
-const EXACT_PRICE_RE = new RegExp(
-  String.raw`^(?:(?:Eintritt|Eintrittspreis|Entrata|Ingresso|Entrée|Entry|Admission|Preis|Prezzo|Prix|Price)\s*:?\s*)?`
-    + String.raw`(?:CHF\s*${CHF_AMOUNT}|${CHF_AMOUNT}\s*CHF)$`,
-  'iu',
-);
-
-/**
- * The amount of a text that is one price and nothing else: one number, CHF
- * written out, at most a neutral label before it. A second number, "from", an
- * age group, a discount or any other word leaves the text to the parser.
- */
-export function exactChfPrice(value) {
-  const match = EXACT_PRICE_RE.exec(cleanText(value));
-  return match ? Number((match[1] || match[2]).replace(/['’]/gu, '').replace(',', '.')) : undefined;
-}
-
 /**
  * Price from the "Preis"/"Prezzo"/… accordion, or undefined when absent. The
- * accordion is organizer-written tariff text, so a parsed value is stamped
- * `priceField: 'price-accordion'`: recorded, never reliable on its own. A text
- * that is a single CHF price (`exactChfPrice`) is stamped `price-accordion-exact`.
+ * accordion is organizer-written tariff text: `price-accordion-exact` when it is
+ * one CHF price, else `price-accordion-tariff`, the lowest price it says.
  */
 export function extractPrice(doc, locale) {
   const acc = findAccordion(doc, PRICE_LABELS[locale]);
-  if (!acc) return undefined;
-  // From the markup, where two lines do not run into one number.
-  const amount = exactChfPrice(acc.innerHTML);
-  if (amount) return withEventPriceSource({ amount, currency: 'CHF', isFree: false }, SOURCE.key, 'price-accordion-exact');
-  const price = parseEventPriceText(text(acc));
-  return hasParsedPrice(price) ? withEventPriceSource(price, SOURCE.key, 'price-accordion') : price;
+  return acc ? eventTariffPrice(acc.innerHTML, SOURCE.key, 'price-accordion') : undefined;
 }
 
 /**
@@ -713,16 +690,23 @@ export function mapDetailPageToLocaleData(html, locale, baseUrl) {
 }
 
 /**
- * The reliable price among the language versions of a page, else the one of the
- * primary version. A text that is one price in a language and says something
- * else in another is not exact any more.
+ * The price of a page read in several languages: the structured one, else the one
+ * of the tariff texts when they agree. Languages that say different amounts are
+ * translations of one text, so the lowest is the minimum; a free admission that
+ * another language does not confirm is not one.
  */
 function priceAcrossLocales(prices, primaryPrice) {
-  const isExact = (price) => price.priceField === 'price-accordion-exact';
-  const price = prices.find((entry) => hasConfidentPrice(entry) && !isExact(entry)) || prices.find(hasConfidentPrice) || primaryPrice;
-  return price && isExact(price) && prices.some((entry) => !isExact(entry) || entry.amount !== price.amount)
-    ? { ...price, priceField: 'price-accordion' }
-    : price;
+  const structured = prices.find(hasStructuredPrice);
+  if (structured) return structured;
+  const texts = prices.filter(hasConfidentPrice);
+  if (!texts.length) return primaryPrice;
+  const paid = texts.filter((price) => !price.isFree);
+  if (!paid.length) return texts[0];
+  if (new Set(paid.map((price) => price.currency)).size > 1) return { amount: null, currency: 'CHF', isFree: false };
+  const lowest = paid.reduce((best, price) => (price.amount < best.amount ? price : best));
+  return texts.every((price) => price.priceField === lowest.priceField && price.amount === lowest.amount)
+    ? lowest
+    : { ...lowest, priceField: 'price-accordion-tariff' };
 }
 
 /**
@@ -1006,11 +990,17 @@ function needsScheduleRead(event, today) {
   return event.recurring === true && readOn <= staleOn && event.occurrenceDates?.at(-1) !== event.endDate;
 }
 
+/** A tariff text read before 2027-01-01, by the reader that could take a category number for the price. */
+function needsPriceRead(event) {
+  return event.price?.priceSource === SOURCE.key && event.price.priceField === 'price-accordion' && hasParsedPrice(event.price);
+}
+
 /**
  * Plan a deterministic, known-event-only refresh. The full archive envelope
  * supplies `generatedAt`, so the future-event test does not read the clock.
- * Events the source did not change come last, repeated ones first, and only
- * when their page may hold schedule facts the row lacks.
+ * Events the source did not change come last, and only when their page may hold
+ * facts the row lacks: first the ones with a price to read again, then the
+ * repeated ones.
  */
 export function planGuidleVisits(catalogo, nostri, archivio, visti) {
   const archiveDate = typeof archivio?.generatedAt === 'string'
@@ -1049,7 +1039,7 @@ export function planGuidleVisits(catalogo, nostri, archivio, visti) {
     if (!locale) continue;
     const lastmod = normalizedLastmod(entry.lastmod);
     if (lastmod && Object.prototype.hasOwnProperty.call(seen, entry.code) && seen[entry.code] === lastmod) {
-      if (needsScheduleRead(existing, archiveDate)) {
+      if (needsPriceRead(existing) || needsScheduleRead(existing, archiveDate)) {
         schedule.push({ ...entry, locale, existing, needsDescription: false, scheduleOnly: true });
       }
       continue;
@@ -1065,7 +1055,8 @@ export function planGuidleVisits(catalogo, nostri, archivio, visti) {
     || left.code.localeCompare(right.code);
   noDescription.sort(bySoonestDate);
   changed.sort(bySoonestDate);
-  schedule.sort((left, right) => Number(right.existing.recurring === true) - Number(left.existing.recurring === true)
+  schedule.sort((left, right) => Number(needsPriceRead(right.existing)) - Number(needsPriceRead(left.existing))
+    || Number(right.existing.recurring === true) - Number(left.existing.recurring === true)
     || bySoonestDate(left, right));
   return [...noDescription, ...changed, ...schedule];
 }
@@ -1261,7 +1252,8 @@ export function mergeKnownGuidleEvent(existing, mapped, crawledAt) {
     category: existing.category || fresh.category,
     venue: fresh.venue || existing.venue,
     canton: resolved.canton || existing.canton || '',
-    price: fresh.price || existing.price,
+    // A price read by the earlier reader does not survive a page that shows none.
+    price: fresh.price || (needsPriceRead(existing) ? undefined : existing.price),
     address: fresh.address || existing.address,
     geo: fresh.geo || existing.geo,
     recurring: typeof fresh.recurring === 'boolean' ? fresh.recurring : existing.recurring,
@@ -1475,7 +1467,10 @@ export async function collectGuidleRefreshBatch({
       nextSeen[visit.code] = normalizedLastmod(visit.lastmod);
       // Read for its schedule alone: the day of this reading is what keeps the
       // same missing page from being asked again on every run.
-      if (visit.scheduleOnly) batch.updatedEvents.push({ ...visit.existing, crawledAt });
+      if (visit.scheduleOnly) {
+        const { price, ...row } = visit.existing;
+        batch.updatedEvents.push({ ...row, ...(price && !needsPriceRead(visit.existing) ? { price } : {}), crawledAt });
+      }
     }
   }
   batch.visitedChanged = JSON.stringify(nextSeen) !== JSON.stringify(initialSeen);
