@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import {
   FISBA_KEY,
   FISBA_COMPANY_NAME,
@@ -6,6 +6,12 @@ import {
   isTrustedDomain,
 } from '../scripts/lib/fisba-job-parser.mjs';
 import { slugify } from '../scripts/lib/crawler-template.mjs';
+
+const { makeRescue } = vi.hoisted(() => ({ makeRescue: vi.fn() }));
+vi.mock('../scripts/lib/antibot-fetch.mjs', async (load) => ({
+  ...(await load<typeof import('../scripts/lib/antibot-fetch.mjs')>()),
+  antiBotFetchImplForSpec: makeRescue,
+}));
 
 describe('FISBA AG crawler parser', () => {
   // ── Constants ──
@@ -126,4 +132,27 @@ describe('FISBA AG crawler parser', () => {
       expect(validJob.slug).toMatch(/^[a-z0-9][a-z0-9-]*[a-z0-9]$/);
     });
   });
+});
+
+it('usa il gradino browser dal file di spec in risposta a un blocco', async () => {
+  const { runSpecInProduction, loadSpec } = await import('../scripts/lib/prospector/spec-crawler.mjs');
+  const spec = loadSpec(FISBA_KEY);
+  const browser = vi.fn(async () => '<html><body>Current vacancies</body></html>');
+  const close = vi.fn(async () => {});
+  makeRescue.mockReturnValue(Object.assign(browser, { close }));
+  const fetchImpl = async (url: string) => new Response(
+    url.endsWith('/robots.txt') ? '' : 'Blocked',
+    { status: url.endsWith('/robots.txt') ? 200 : 403 },
+  );
+
+  await runSpecInProduction(spec, {
+    fetchImpl,
+    lookupImpl: async () => [{ address: '93.184.216.34', family: 4 }],
+    retries: 0,
+    hostDelayMs: 0,
+    sleepImpl: async () => {},
+  });
+  expect(makeRescue).toHaveBeenCalledWith(expect.objectContaining({ antiBot: { step: 'browser' } }));
+  expect(browser).toHaveBeenCalledWith(spec.seedUrls[0], expect.anything());
+  expect(close).toHaveBeenCalledTimes(1);
 });

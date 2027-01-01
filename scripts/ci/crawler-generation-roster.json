@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "groupCount": 25,
-  "crawlerCount": 823,
+  "crawlerCount": 822,
   "groups": {
     "10": [
       "atec-personal",
@@ -263,7 +263,6 @@
       "aldi-suisse",
       "alvad",
       "asile-des-aveugles",
-      "averecura-holding-ag",
       "badrutts-palace",
       "baronie",
       "barry-callebaut",
@@ -938,7 +937,6 @@
     "avaloq": "data/jobs/by-crawler/avaloq.json",
     "avantgarten-ch": "data/jobs/by-crawler/avantgarten-ch.json",
     "averecura": "data/jobs/by-crawler/averecura.json",
-    "averecura-holding-ag": "data/jobs/by-crawler/averecura-holding-ag.json",
     "axa-svizzera": "data/jobs/by-crawler/axa-svizzera.json",
     "axpo-group": "data/jobs/by-crawler/axpo-group.json",
     "az-systems-ch": "data/jobs/by-crawler/az-systems-ch.json",
@@ -1702,5 +1700,5 @@
     "zurich-insurance-sede-ticino": "data/jobs/by-crawler/zurich-insurance-sede-ticino.json",
     "zurzach-care": "data/jobs/by-crawler/zurzach-care.json"
   },
-  "digest": "sha256:95f0034985f3046f833c4cb3a2fff4bdb60c79a551ba18b8b31998b47a969b7d"
+  "digest": "sha256:32e0e2503c85f6c93453cef5f4e1f64b06ada256285506523309a47a2a9e93a6"
 }

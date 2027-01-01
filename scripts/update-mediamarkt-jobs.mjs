@@ -27,6 +27,7 @@ runStandardCrawlerPipeline({
   isCompanyJob: isMediamarktJob,
   isTrustedDomain,
   defaultSourceLang: 'de',
+  preserveExistingOnIncompleteDetail: true,
 }).catch((err) => {
   console.error(`❌ MediaMarkt crawler failed: ${err?.message || err}`);
   process.exit(1);

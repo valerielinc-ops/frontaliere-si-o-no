@@ -132,7 +132,7 @@ function detectCategoryForSf(title = '', fallbackCategory = 'Sanità / Ospedali'
  * We don't rely on column order — we extract the link + each cell's text and
  * use heuristics to identify the location cell and date cell.
  */
-export function parseCsbSearchResults(html) {
+export function parseCsbSearchResults(html, { includeUntitled = false } = {}) {
   if (!html || typeof html !== 'string') return [];
   const out = [];
   const seen = new Set();
@@ -151,7 +151,7 @@ export function parseCsbSearchResults(html) {
     seen.add(jobId);
 
     const title = decodeEntities(normalizeSpace(stripHtml(linkMatch[3])));
-    if (!title || title.length < 3) continue;
+    if (title.length < 3 && !includeUntitled) continue;
     // A row link's anchor text can be the SF cookie-consent / search widget
     // rather than a posting title on some CSB skins — discard the row.
     if (isSuccessFactorsWidgetText(title)) continue;

@@ -18,6 +18,7 @@ import { sourcePostingDateFields, mergeSourcePostingDates } from '../source-post
  * the listing without knowing anything about the vendor. It degrades honestly:
  * a page with no repeated template yields nothing rather than yielding noise.
  */
+import { officialLocalityPostalCode, resolveUnqualifiedSwissLocalityCanton } from '../swiss-locality-directory.mjs';
 import { createHash } from 'node:crypto';
 import { normalizeHost, safeDecodePath } from './registrable.mjs';
 import { decodeEntities } from './entities.mjs';
@@ -1401,6 +1402,21 @@ export function extractDetailFields(html = '', pageUrl = '', opts = {}) {
   const hasResolvedLocation = locationCandidates.some((candidate) => (
     Boolean(evaluateSourceBackedSwissGeography([candidate]).geography)
   ));
+  if (workplaceLabels.length === 1) {
+    const addressLocality = workplaceLabels[0];
+    // Alcune schede ripetono la località in addressRegion anziché indicare il cantone.
+    const misplacedLocalities = locationCandidates.filter((candidate) =>
+      !candidate.addressCountry && !candidate.addressLocality && !candidate.postalCode
+      && candidate.addressRegion?.toLowerCase() === addressLocality.toLowerCase()
+      && candidate.location?.toLowerCase() === addressLocality.toLowerCase());
+    if (misplacedLocalities.length && misplacedLocalities.length === locationCandidates.length) {
+      const addressRegion = resolveUnqualifiedSwissLocalityCanton(addressLocality);
+      const postalCode = addressRegion && officialLocalityPostalCode(addressLocality, addressRegion);
+      if (postalCode) locationCandidates.splice(0, locationCandidates.length, {
+        location: addressLocality, addressLocality, addressRegion, postalCode, addressCountry: 'CH',
+      });
+    }
+  }
   if (!hasExplicitForeignLocation && !hasResolvedLocation && renderedJobLocationFields.length === 1) {
     const renderedCandidate = { location: renderedJobLocationFields[0] };
     if (evaluateSourceBackedSwissGeography([renderedCandidate]).geography) {
@@ -1785,6 +1801,20 @@ export function renderedWorkplaceLabelValues(html = '', title = '', pageUrl = ''
       : labelText.replace(WORKPLACE_LABEL_RX, '').trim();
     if (inline) {
       add(inline);
+      continue;
+    }
+    // Nella scheda metadati il valore in grassetto precede l'etichetta.
+    const labelClasses = readAttr(opening.raw, 'class').split(/\s+/u);
+    const previous = labelClasses.includes('fw-semibold') && index.openings.findLast((candidate) => {
+      if (candidate.name !== 'div' || candidate.index >= opening.index || inChrome(candidate)) return false;
+      const previousBounds = index.boundsByStart.get(candidate.index);
+      if (!previousBounds || previousBounds.end > opening.index
+        || source.slice(previousBounds.end, opening.index).trim()) return false;
+      const classes = readAttr(candidate.raw, 'class').split(/\s+/u);
+      return classes.includes('fw-bold') && classes.includes('fs-3') && classes.includes('mb-2');
+    });
+    if (previous) {
+      add(source.slice(previous.end, index.boundsByStart.get(previous.index).contentEnd));
       continue;
     }
     const next = index.openings.find((candidate) => candidate.index >= bounds.end

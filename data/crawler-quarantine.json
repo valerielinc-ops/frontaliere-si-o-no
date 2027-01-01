@@ -73,6 +73,12 @@
       "issue": 17537,
       "homeGroup": 24,
       "reason": "La spec ha un solo seed Ostendis. Il seed risponde HTTP 200 ma il corpo dichiara che la pubblicazione e' stata ritirata; non esiste una listing URL alternativa verificata. Il ritiro evita di trattare il no-jobs-parsed come un crawler rotto e conserva la slice storica."
+    },
+    "averecura-holding-ag": {
+      "retiredAt": "2027-01-01T20:47:51.999Z",
+      "issue": 24409,
+      "homeGroup": 17,
+      "reason": "Il tenant Refline è spento. La bacheca Softgarden di gruppo è coperta dal crawler averecura."
     }
   }
 }

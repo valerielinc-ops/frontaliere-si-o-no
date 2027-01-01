@@ -9,6 +9,7 @@
   ],
   "detailTemplate": "/en/jobs/*",
   "detailEnrichment": true,
+  "antiBot": { "step": "browser" },
   "detailFetchWorkers": 4,
   "sampleVacancyCount": 4,
   "sampleTitles": [

@@ -904,6 +904,13 @@ export async function fetchRuntimePage(url, urlPolicy, runtime, request = {}) {
       throw error;
     }
   }
+  if (request.vacancySeed === true
+    && !result.policyBlocked && !result.blockedByRobots
+    && (result.status === 404 || result.status === 410)
+    && (result.url || url) === url
+    && !looksLikeAntiBotChallenge(result.body)) {
+    return notifyPageFetched({ ...result, retiredVacancySeed: true });
+  }
   let wafProxyExhausted = false;
   const directChallenge = result.ok && looksLikeAntiBotChallenge(result.body);
   const connectionLevelFailure = isConnectionLevelFetchResult(result);
@@ -2212,6 +2219,20 @@ function isSameListingPageUrl(left, right) {
   }
 }
 
+function retiredVacancySeedText(seed, page) {
+  const host = new URL(seed).hostname;
+  if (new URL(page.url || seed).hostname !== host || !page.ok
+    || looksLikeAntiBotChallenge(page.body)) return '';
+  const markers = {
+    'apply.refline.ch': 'Das Inserat ist nicht mehr publiziert',
+    'app.reflinejobs.io': 'Das Inserat ist nicht mehr publiziert',
+    'link.ostendis.com': 'diese Publikation nicht vorhanden oder wurde vom Auftraggeber zurückgezogen',
+  };
+  const marker = Object.hasOwn(markers, host) ? markers[host] : '';
+  return marker && matchesConfiguredAuthoritativeEmptyText({ authoritativeEmptyText: marker }, page.body)
+    ? marker : '';
+}
+
 /**
  * Listing rows a spec yields, before any detail-page enrichment.
  *
@@ -2345,6 +2366,8 @@ export async function collectSpecListingRows(spec, runtime, validateUrl) {
       .filter(Boolean),
   )];
 
+  const singleVacancySeed = spec.seedIsVacancy === true && spec.seedUrls?.length === 1
+    && !listingEndpoint && !spec.pagination;
   for (const seed of spec.seedUrls || []) {
     if (listingEndpoint) {
       if (endpointConsumed) continue;
@@ -2419,7 +2442,9 @@ export async function collectSpecListingRows(spec, runtime, validateUrl) {
     for (let candidateIndex = 0; candidateIndex < seedCandidates.length; candidateIndex += 1) {
       const candidate = seedCandidates[candidateIndex];
       try {
-        page = await fetchRuntimePage(candidate, validateUrl, runtime);
+        page = await fetchRuntimePage(candidate, validateUrl, runtime, {
+          vacancySeed: singleVacancySeed && candidate === seed,
+        });
         effectiveSeed = candidate;
         break;
       } catch (err) {
@@ -2441,6 +2466,15 @@ export async function collectSpecListingRows(spec, runtime, validateUrl) {
       throw markSpecListingFailure(new Error(
         `[prospector:${spec.companyKey}] listing seed did not produce a page`,
       ));
+    }
+    if (singleVacancySeed && effectiveSeed === seed) {
+      const marker = retiredVacancySeedText(seed, page);
+      const withdrawal = page.retiredVacancySeed ? `HTTP ${page.status}` : marker;
+      if (withdrawal) {
+        observedListingPageCount += 1;
+        authoritativeEmptySources.push(`${seed} (${withdrawal})`);
+        continue;
+      }
     }
     let html = page.body;
     if (!html) continue;
@@ -2594,7 +2628,10 @@ export async function collectSpecListingRows(spec, runtime, validateUrl) {
     observedListingPageCount += 1;
     if (!looksLikeAntiBotChallenge(html)
       && matchesConfiguredAuthoritativeEmptyText(spec, html)) {
-      authoritativeEmptySources.push(effectiveSeedUrl);
+      const markers = [spec.authoritativeEmptyText,
+        ...(Array.isArray(spec.authoritativeEmptyTexts) ? spec.authoritativeEmptyTexts : []),
+      ].filter(Boolean);
+      authoritativeEmptySources.push(`${effectiveSeedUrl} (${markers.join(' | ')})`);
     }
     await addListingCandidates(candidates, umantisListingEvidence);
 
@@ -2920,11 +2957,7 @@ export async function collectSpecListingRows(spec, runtime, validateUrl) {
     && authoritativeEmptySources.length === seedCount
     && safeExistingOutcome;
   if (sourceAuthoritativeEmpty) {
-    const configuredEmptyMarkers = [
-      spec.authoritativeEmptyText,
-      ...(Array.isArray(spec.authoritativeEmptyTexts) ? spec.authoritativeEmptyTexts : []),
-    ].map((value) => String(value || '').replace(/\s+/g, ' ').trim()).filter(Boolean);
-    const evidence = `${spec.companyName || spec.companyKey} listing page(s) matched one of the configured source-empty marker(s) "${configuredEmptyMarkers.join(' | ')}" at ${authoritativeEmptySources.join(', ')}`;
+    const evidence = `${spec.companyName || spec.companyKey}: vuoto confermato da ${authoritativeEmptySources.join(', ')}`;
     copySpecFetchMetadata(rows, {
       fetchOutcome: 'ok',
       ...(rows.length === 0

@@ -1,16 +1,12 @@
 #!/usr/bin/env node
-/**
- * MediaMarkt Switzerland job parser.
- *
- * The public MediaMarkt career page is a SuccessFactors Career Site Builder
- * SPA. Its HTML contains the shell only; the page loads the actual postings
- * from the public Azure Search index below. Querying that same source keeps
- * descriptions, addresses, publication dates and job IDs authoritative
- * without requiring a headless browser in the scheduled crawler.
- */
-import { createHash } from 'node:crypto';
-import { sourcePostingDateFields } from './source-posting-date.mjs';
-import { slugify, stripHtml } from './crawler-template.mjs';
+/** Offerte svizzere dal portale SuccessFactors di MediaMarkt. */
+import { createCrawlerDetailSnapshotFailure, slugify } from './crawler-template.mjs';
+import { fetchHtml } from './hospital-custom-html-helpers.mjs';
+import { readAttr, scanMarkupStartTags } from './html-attr.mjs';
+import { parseCsbSearchResults, parseCsbDetailPage } from './successfactors-shared-job-parser-common.mjs';
+import { looksLikeAntiBotChallenge } from './jina-proxy.mjs';
+import { successFactorsPostingDateFields } from './ats-clients/successfactors-client.mjs';
+import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { resolveSwissPostalCodePlace } from './swiss-locality-directory.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 
@@ -21,15 +17,9 @@ export const MEDIAMARKT_COMPANY_NAME = 'MediaMarkt';
 export const MEDIAMARKT_COMPANY_DOMAIN = 'mediamarkt.ch';
 
 const CAREER_HOST = 'careers.mediamarktsaturn.com';
-const CAREER_URL = 'https://careers.mediamarktsaturn.com/MediaMarktCH/?locale=de_CH&currentPage=1&pageSize=100&addresses%2Fcountry=CHE&orderBy=datePosted&isDesc=true';
-const SEARCH_API_URL = 'https://searchui.search.windows.net/indexes/mms-prod/docs/search?api-version=2020-06-30';
-// Publishable browser key: the MediaMarkt SPA ships this value in its public
-// client bundle. It is a query key, not a credential for private data.
-const SEARCH_API_KEY = '6BBD74F1CBD41E5B0232FB05C5B78ED9';
-const SEARCH_PAGE_SIZE = 100;
-const SEARCH_FILTER = "addresses/any(jt: jt/country eq 'CHE') and language eq 'de_CH'";
-const SEARCH_FIELDS = 'jobId,title,description';
-const RETRYABLE_STATUS = new Set([408, 425, 429, 500, 502, 503, 504]);
+const CAREER_ORIGIN = `https://${CAREER_HOST}`;
+const CAREER_URL = `${CAREER_ORIGIN}/search/?locationsearch=CH&locale=de_CH`;
+const JOB_PATH = /^\/MediaMarktCH\/job\/[^/]+\/(\d+)\/$/u;
 const SECTOR = 'Commercio al dettaglio / Elettronica';
 
 /* ── Helpers ───────────────────────────────────────────────── */
@@ -45,28 +35,6 @@ function normalizeSpace(value = '') {
 function localeToLang(locale = '') {
   const lang = String(locale || '').slice(0, 2).toLowerCase();
   return ['de', 'fr', 'it', 'en'].includes(lang) ? lang : 'de';
-}
-
-/**
- * Preserve headings and list items from the source HTML. The API's
- * `description` field contains the authored vacancy body, not just a teaser.
- */
-export function htmlToMarkdown(html = '') {
-  let value = String(html || '');
-  value = value.replace(/<\s*(h[1-6])[^>]*>([\s\S]*?)<\/\s*\1\s*>/gi,
-    (_match, _tag, inner) => `\n\n## ${stripHtml(inner).trim()}\n`);
-  value = value.replace(/<\s*li[^>]*>([\s\S]*?)<\/\s*li\s*>/gi,
-    (_match, inner) => `\n- ${stripHtml(inner).trim()}`);
-  value = value.replace(/<\s*\/?\s*(p|div|ul|ol|section|article)[^>]*>/gi, '\n');
-  value = value.replace(/<\s*br\s*\/?>/gi, '\n');
-  value = stripHtml(value)
-    .replace(/&#13;/g, '')
-    .replace(/\u00a0/g, ' ')
-    .replace(/[ \t]+\n/g, '\n')
-    .replace(/\n{3,}/g, '\n\n')
-    .replace(/[ \t]{2,}/g, ' ')
-    .trim();
-  return value;
 }
 
 function detectCategory(title = '', businessArea = '') {
@@ -95,21 +63,6 @@ function detectEmploymentType(value = '') {
   if (/\b(part[ -]?time|teilzeit|tempo parziale|temps partiel)/.test(t)) return 'PART_TIME';
   if (/\b(full[ -]?time|vollzeit|tempo pieno|temps plein)/.test(t)) return 'FULL_TIME';
   return 'OTHER';
-}
-
-function isSwissAddress(address = {}) {
-  const country = normalize(address.country || address.countryCode || '');
-  return country === 'ch' || country === 'che'
-    || /^(schweiz|switzerland|suisse|svizzera)$/.test(country);
-}
-
-function primarySwissAddress(record = {}) {
-  const addresses = Array.isArray(record.addresses) ? record.addresses : [];
-  return addresses.find((address) => address?.isPrimary && isSwissAddress(address))
-    || addresses.find(isSwissAddress)
-    || addresses.find((address) => address?.isPrimary)
-    || addresses[0]
-    || {};
 }
 
 /* ── Company matchers ──────────────────────────────────────── */
@@ -142,161 +95,143 @@ export function isTrustedDomain(rawUrl = '') {
   }
 }
 
-/* ── MediaMarkt Azure Search client ────────────────────────── */
+export function parseMediamarktListing(html) {
+  const resultTables = scanMarkupStartTags(html, 'table').filter(({ raw }) =>
+    readAttr(raw, 'id') === 'searchresults');
+  const label = resultTables.length === 1 ? readAttr(resultTables[0].raw, 'aria-label') : '';
+  const range = /\bResults\s+(\d+)\s+to\s+(\d+)\s+of\s+(\d+)$/iu.exec(label);
+  if (!range || looksLikeAntiBotChallenge(html)) {
+    throw new Error('MediaMarkt: conteggio dei risultati assente o ambiguo');
+  }
+  const [first, last, total] = range.slice(1).map(Number);
+  const rows = parseCsbSearchResults(html, { includeUntitled: true });
+  if (first < 1 || last < first || last > total || rows.length !== last - first + 1) {
+    throw new Error('MediaMarkt: pagina risultati incompleta');
+  }
+  return { first, last, total, rows };
+}
 
-async function callSearchApi(body, { retries = 3 } = {}) {
-  const timeoutMs = Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20_000;
-  let lastError;
-
-  for (let attempt = 0; attempt <= retries; attempt += 1) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
-    try {
-      const response = await fetch(SEARCH_API_URL, {
-        method: 'POST',
-        headers: {
-          Accept: 'application/json',
-          'Content-Type': 'application/json;charset=UTF-8',
-          'api-key': SEARCH_API_KEY,
-          Referer: CAREER_URL,
-          'User-Agent': process.env.JOBS_CRAWLER_USER_AGENT
-            || 'Mozilla/5.0 (compatible; FrontaliereTicinoBot/1.0; +https://frontaliereticino.ch/)',
-        },
-        body: JSON.stringify(body),
-        signal: controller.signal,
-      });
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status} from MediaMarkt search API`);
-      }
-      const data = await response.json();
-      if (!Array.isArray(data?.value)) {
-        throw new Error('MediaMarkt search API returned no value array');
-      }
-      return data;
-    } catch (error) {
-      lastError = error;
-      const status = Number(error?.message?.match(/HTTP (\d+)/)?.[1] || 0);
-      if (attempt >= retries || (status && !RETRYABLE_STATUS.has(status))) throw error;
-      const baseMs = Number(process.env.JOBS_CRAWLER_RETRY_BASE_MS ?? 1000);
-      await new Promise((resolve) => setTimeout(resolve, baseMs * 2 ** attempt));
-    } finally {
-      clearTimeout(timer);
+export async function fetchAllMediamarktJobs({
+  existingJobs = [],
+  fetchPage = fetchHtml,
+  detailDelayMs = 1000,
+} = {}) {
+  const waitBetweenRequests = () => new Promise((resolve) => setTimeout(resolve, detailDelayMs));
+  const seenIds = new Set();
+  const records = [];
+  let offset = 0;
+  let total;
+  for (let page = 0; page < 50 && (total === undefined || offset < total); page += 1) {
+    const url = new URL(CAREER_URL);
+    if (offset) url.searchParams.set('startrow', String(offset));
+    if (page > 0 && detailDelayMs > 0) await waitBetweenRequests();
+    const listing = parseMediamarktListing(await fetchPage(url.href));
+    total ??= listing.total;
+    if (listing.first !== offset + 1 || listing.total !== total) {
+      throw new Error('MediaMarkt: paginazione incoerente');
+    }
+    offset = listing.last;
+    for (const record of listing.rows) {
+      if (seenIds.has(record.jobId)) throw new Error('MediaMarkt: offerta ripetuta nella ricerca');
+      seenIds.add(record.jobId);
+      if (JOB_PATH.test(record.relUrl)) records.push(record);
     }
   }
-
-  throw lastError;
-}
-
-async function fetchSwissRecords() {
-  const records = [];
-  let skip = 0;
-  let total = Infinity;
-
-  for (let page = 0; page < 50 && skip < total; page += 1) {
-    const data = await callSearchApi({
-      count: true,
-      filter: `${SEARCH_FILTER} and datePosted lt ${new Date().toISOString()}`,
-      orderby: 'datePosted desc',
-      search: '*',
-      searchFields: SEARCH_FIELDS,
-      skip,
-      top: SEARCH_PAGE_SIZE,
-    });
-    if (page === 0) total = Number(data?.['@odata.count'] ?? 0);
-    const pageRecords = data.value;
-    if (pageRecords.length === 0) break;
-    records.push(...pageRecords);
-    skip += pageRecords.length;
-    if (records.length >= total) break;
-  }
-  return records;
-}
-
-/* ── Public parser ─────────────────────────────────────────── */
-
-export async function fetchAllMediamarktJobs() {
-  console.log('🔍 Fetching MediaMarkt Switzerland jobs');
-  console.log(`   Source: MediaMarkt Azure Search (${CAREER_HOST})\n`);
-
-  const records = await fetchSwissRecords();
-  console.log(`  📋 Swiss job records returned: ${records.length}`);
+  if (offset !== total || records.length === 0) throw new Error('MediaMarkt: ricerca CH incompleta');
 
   const jobs = [];
-  const seenIds = new Set();
-  for (const record of records) {
-    const internalId = String(record?.jobId || '').split('-')[0].trim();
-    const title = normalizeSpace(record?.title || '');
-    if (!internalId || seenIds.has(internalId) || title.length < 3) continue;
-
-    const address = primarySwissAddress(record);
-    const sourceCity = normalizeSpace(address.city || '');
-    const postalCode = normalizeSpace(address.postalCode || address.zipCode || address.zip || '');
-    const postalPlace = resolveSwissPostalCodePlace(postalCode);
-    const location = normalizeSpace(sourceCity || postalPlace?.locality || address.name || '');
-    const canton = postalPlace?.canton || inferSwissTargetCanton(`${location} ${postalCode}`.trim());
-    if (!location || !canton) {
-      console.warn(`  ⚠️ Skipping MediaMarkt job without a Swiss canton: ${title} (${location || 'unknown'})`);
+  let rejected = 0;
+  for (const { title, relUrl, jobId } of records) {
+    if (detailDelayMs > 0) await waitBetweenRequests();
+    const url = new URL(relUrl, CAREER_ORIGIN).href;
+    const html = await fetchPage(url);
+    const posting = scanMarkupStartTags(html).some(({ raw }) =>
+      /^https?:\/\/schema\.org\/JobPosting$/u.test(readAttr(raw, ['itemtype']) || ''));
+    const detail = parseCsbDetailPage(html);
+    const streetField = scanMarkupStartTags(html, 'meta').find(({ raw }) =>
+      readAttr(raw, ['itemprop']) === 'streetAddress');
+    const composite = /^([^,]+),\s*CH,\s*(\d{4})$/u.exec(
+      normalizeSpace(streetField && readAttr(streetField.raw, ['content'])),
+    );
+    const location = composite?.[1].trim();
+    const postalCode = composite?.[2];
+    const postalPlace = postalCode && resolveSwissPostalCodePlace(postalCode);
+    const canton = postalPlace?.canton || (location && inferSwissTargetCanton(location));
+    const description = detail?.descriptionText || '';
+    if (looksLikeAntiBotChallenge(html)) throw new Error(`MediaMarkt: accesso bloccato alla scheda ${jobId}`);
+    const missing = [
+      ...(title.length < 3 ? ['titolo'] : []),
+      ...(!location || !canton ? ['sede'] : []),
+      ...(!posting || !meetsSourceBodyFloor(description) ? ['corpo'] : []),
+    ];
+    if (missing.length) {
+      console.warn(`MediaMarkt: scheda ${jobId}, campi mancanti: ${missing.join(', ')}`);
+      rejected += 1;
       continue;
     }
 
-    const description = htmlToMarkdown(record?.description || '');
-    if (description.length < 30) continue;
-
-    const publicUrl = /^https?:\/\//i.test(String(record?.link || ''))
-      ? String(record.link)
-      : `https://${CAREER_HOST}/job-invite/${encodeURIComponent(internalId)}/?locale=de_CH`;
-    if (!isTrustedDomain(publicUrl)) continue;
-    seenIds.add(internalId);
-
-    const sourceLang = localeToLang(record?.language || record?.defaultLocale || 'de_CH');
+    const sourceLang = localeToLang(detail.language);
     const jobSlug = slugify(`${title} mediamarkt ${location} ch`);
-    const urlHash = createHash('sha1').update(publicUrl).digest('hex').slice(0, 12);
-    const descriptionByLocale = { [sourceLang]: description };
-    const titleByLocale = { [sourceLang]: title };
-    const employmentType = detectEmploymentType(record?.employmentType || title);
-    const postingDates = sourcePostingDateFields(record?.datePosted);
-
+    const employmentType = detectEmploymentType(title);
     jobs.push({
-      id: `mediamarkt-${internalId || urlHash}`,
+      id: `mediamarkt-${jobId}`,
       slug: jobSlug,
       slugByLocale: { [sourceLang]: jobSlug },
       company: MEDIAMARKT_COMPANY_NAME,
       companyKey: MEDIAMARKT_KEY,
       companyDomain: MEDIAMARKT_COMPANY_DOMAIN,
       title,
-      titleByLocale,
+      titleByLocale: { [sourceLang]: title },
       description,
-      descriptionByLocale,
+      descriptionByLocale: { [sourceLang]: description },
       location,
       canton,
-      url: publicUrl,
-      source: 'MediaMarkt Dedicated Parser',
+      url,
+      source: 'MediaMarkt SuccessFactors',
       sourceLang,
       crawledAt: new Date().toISOString(),
       addressLocality: location,
-      postalCode: postalCode || undefined,
-      streetAddress: normalizeSpace(address.street || address.streetAddress || ''),
+      postalCode,
       addressRegion: canton,
       addressCountry: 'CH',
       country: 'CH',
-      category: detectCategory(title, record?.businessArea || record?.category || ''),
-      department: normalizeSpace(record?.businessArea || ''),
-      contract: employmentType === 'PART_TIME'
-        ? 'part-time'
-        : employmentType === 'FULL_TIME' ? 'full-time' : 'other',
+      category: detectCategory(title),
       employmentType,
-      experienceLevel: detectExperienceLevel(title, record?.careerLevel || ''),
+      contract: employmentType === 'PART_TIME' ? 'part-time'
+        : employmentType === 'FULL_TIME' ? 'full-time' : 'other',
+      experienceLevel: detectExperienceLevel(title),
       sector: SECTOR,
       currency: 'CHF',
       featured: false,
-      ...postingDates,
-      applyUrl: publicUrl,
-      legalEntity: normalizeSpace(record?.legalEntity || '') || undefined,
+      ...successFactorsPostingDateFields(detail.postedDate),
+      applyUrl: url,
       requirements: [],
       requirementsByLocale: { [sourceLang]: [] },
     });
   }
-
-  console.log(`\n📋 Total MediaMarkt (CH) jobs discovered: ${jobs.length}`);
-  return jobs;
+  const detailDrop = { candidates: records.length, gone: 0, rejected };
+  if (rejected / records.length > 0.20) {
+    throw createCrawlerDetailSnapshotFailure(
+      `MediaMarkt: schede incomplete ${rejected}/${records.length}, oltre il 20%`, records.length, rejected,
+    );
+  }
+  const partialDetails = rejected ? {
+    fetchOutcome: 'source_extraction_failed',
+    incompleteDetailSnapshot: true,
+    discoveredCount: records.length,
+    detailDrop,
+  } : {};
+  const currentIds = new Set(records.map(({ jobId }) => `mediamarkt-${jobId}`));
+  const retiredSourceProof = existingJobs.flatMap((job) => {
+    if (job.companyKey !== MEDIAMARKT_KEY || !isTrustedDomain(job.url)) return [];
+    const { hostname, pathname } = new URL(job.url);
+    if (hostname !== CAREER_HOST) return [];
+    const sourceId = (JOB_PATH.exec(pathname) || /^\/job-invite\/(\d+)\/$/u.exec(pathname))?.[1];
+    if (!sourceId || currentIds.has(`mediamarkt-${sourceId}`)) return [];
+    return [{ job, definitive: true, reason: 'Ricerca MediaMarkt CH completa: offerta assente' }];
+  });
+  return Object.assign(jobs, {
+    retiredSourceProof: rejected ? [] : retiredSourceProof,
+    ...partialDetails,
+  });
 }
