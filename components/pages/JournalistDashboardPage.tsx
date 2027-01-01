@@ -76,6 +76,7 @@ import type {
 import { searchImageCatalog, listAllCatalogImages, type CatalogImageCandidate } from '@/services/journalistImageCatalog';
 import { cdnBlogImage } from '@/services/seo/blogImageCdn';
 import { extractArticleBodyFromFile, DOC_LEGACY_UNSUPPORTED } from '@/services/articleDocumentImport';
+import { problemOfError, uploadProblemText } from '@/services/uploadedFile';
 
 type ViewMode = 'list' | 'article';
 
@@ -353,7 +354,8 @@ function JournalistDashboardPage(): React.ReactElement {
       setSaveMsg({ ok: true, text: t('journalistDashboard.editor.imageSaved') });
     } catch (err) {
       reportCaughtError(err, 'journalistDashboard.imageUpload');
-      setSaveMsg({ ok: false, text: t('journalistDashboard.editor.imageError') });
+      const problem = problemOfError(err);
+      setSaveMsg({ ok: false, text: problem === 'failed' ? t('journalistDashboard.editor.imageError') : uploadProblemText(t, problem, file.name) });
     } finally {
       setUploadingImage(false);
     }
@@ -894,7 +896,6 @@ function JournalistDashboardPage(): React.ReactElement {
                 <input
                   ref={documentInputRef}
                   type="file"
-                  accept=".docx,.doc,.md,.markdown,.txt,.pdf"
                   className="hidden"
                   onChange={(e) => {
                     const file = e.target.files?.[0];
@@ -949,6 +950,7 @@ function JournalistDashboardPage(): React.ReactElement {
                     disabled={uploadingImage}
                     onChange={(e) => {
                       const file = e.target.files?.[0];
+                      e.target.value = '';
                       if (file) void handleImageUpload(file);
                     }}
                     className="block text-sm text-subtle file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-sm file:font-semibold file:bg-accent-subtle file:text-link hover:file:bg-accent-subtle/80"

@@ -19,7 +19,7 @@ const WHY: Record<string, string> = {
 };
 const DOCUMENTS_WHY: Record<string, string> = {
   ad_separate: 'lo chiede l’annuncio',
-  document_not_mergeable: 'c’è un file Word',
+  document_not_mergeable: 'c’è un file Word o di un altro formato',
   encrypted_or_broken: 'un file è protetto o illeggibile',
   bytes: 'insieme oltre 3 MB',
   check_failed: 'il file unito non ha superato il controllo',

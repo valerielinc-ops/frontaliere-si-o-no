@@ -20,6 +20,10 @@ import { reportCaughtError } from '@/services/errorReporter';
 import { getApp } from '@/services/firebase';
 import { useAuth, getAuthEmail, getUserDisplayName } from '@/services/authService';
 import { trackPublisherApplyClick } from '@/services/publisherAnalyticsService';
+import UploadProblemNotice, { type FailedUpload } from '@/components/shared/UploadProblemNotice';
+import { MAX_UPLOAD_BYTES, prepareUpload, safeUploadName, sendToStorage } from '@/services/uploadedFile';
+import { useTextDraft } from '@/hooks/useTextDraft';
+import { textDraftScope } from '@/services/textDrafts';
 
 interface PublisherApplyFormProps {
   jobId: string;
@@ -41,12 +45,20 @@ const PublisherApplyForm: React.FC<PublisherApplyFormProps> = ({ jobId, publishe
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [draftRestored, setDraftRestored] = useState(false);
+  // The message stays in this browser until it is sent. Not the name, the address or the CV: the next person on
+  // this device must not find them.
+  const draft = useTextDraft(textDraftScope('publisher-apply', jobId), { message }, (stored) => {
+    if (typeof stored.message !== 'string' || !stored.message || message) return;
+    setMessage(stored.message);
+    setDraftRestored(true);
+  });
   const [cvUrl, setCvUrl] = useState('');
   const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   // CV file upload (optional, either-or with the manual URL field above).
   const [cvUploading, setCvUploading] = useState(false);
-  const [cvUploadError, setCvUploadError] = useState(false);
+  const [cvProblem, setCvProblem] = useState<FailedUpload | null>(null);
   // Storage object path of an uploaded CV (e.g. `cv-uploads/<jobId>/…`). Kept
   // separate from the pasted-link `cvUrl` field: at submit we prefer the upload.
   // The forward Cloud Function signs this path into a time-limited read URL —
@@ -106,42 +118,28 @@ const PublisherApplyForm: React.FC<PublisherApplyFormProps> = ({ jobId, publishe
     }
   }, [user]);
 
-  // Validate type/size, upload to Firebase Storage, then set cvUrl to the
-  // download URL so the existing applications-doc write carries it through.
-  const handleCvFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    const okType =
-      file.type === 'application/pdf' ||
-      /\.(pdf|docx?)$/i.test(file.name) ||
-      /^application\/(pdf|msword|vnd\.openxmlformats-officedocument\.wordprocessingml\.document)$/.test(file.type);
-    const okSize = file.size < 5 * 1024 * 1024; // align with storage.rules (rejects exactly 5 MB)
-    if (!okType || !okSize) {
-      setCvUploadError(true);
-      return;
-    }
-    setCvUploadError(false);
+  // Upload the CV to Firebase Storage, whatever its format, and keep its path
+  // for the applications-doc write. A file that did not get through stays named
+  // on the page, with a button to try again without choosing it a second time.
+  const handleCvFile = async (chosen: File | undefined) => {
+    if (!chosen || cvUploading) return;
+    setCvProblem(null);
     setCvUploading(true);
     try {
-      const { getStorage, ref, uploadBytes } = await import('firebase/storage');
-      const storage = getStorage(await getApp());
-      const safeName = file.name.replace(/[^\w.\-]+/g, '_').slice(-100);
-      const path = `cv-uploads/${jobId}/${Date.now()}-${safeName}`;
-      // Reliable content-type: fall back to the extension when the browser
-      // reports none, so the upload still satisfies the storage.rules
-      // `application/.*|text/.*` content-type guard.
-      const contentType =
-        file.type || (/\.pdf$/i.test(file.name) ? 'application/pdf' : 'application/octet-stream');
-      const snap = await uploadBytes(ref(storage, path), file, { contentType });
+      const { file, problem } = await prepareUpload(chosen);
+      if (problem) {
+        setCvProblem({ file: chosen, problem });
+        return;
+      }
       // Store the object path, NOT a download URL: storage.rules denies client
       // reads, so getDownloadURL() would 403 (the old bug that failed every
       // upload). The forward Cloud Function signs this path server-side.
-      setCvPath(snap.ref.fullPath);
+      setCvPath(await sendToStorage(`cv-uploads/${jobId}/${Date.now()}-${safeUploadName(file.name, 'cv')}`, file));
       setCvFileName(file.name);
       // Keep any pasted link intact: `cvPath || cvUrl.trim()` at submit already
       // prefers the upload, and "Rimuovi" should restore the text field as typed.
     } catch (error) {
-      setCvUploadError(true);
+      setCvProblem({ file: chosen, problem: 'failed' });
       reportCaughtError(error, 'publisherApply.cvUpload');
     } finally {
       setCvUploading(false);
@@ -153,8 +151,9 @@ const PublisherApplyForm: React.FC<PublisherApplyFormProps> = ({ jobId, publishe
     setCvFileName('');
   };
 
+  // Not while the CV is on its way: the application would leave without it.
   const valid =
-    name.trim() && validateEmailStrict(email).valid && consent && jobId && publisherUid;
+    !cvUploading && name.trim() && validateEmailStrict(email).valid && consent && jobId && publisherUid;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -195,6 +194,7 @@ const PublisherApplyForm: React.FC<PublisherApplyFormProps> = ({ jobId, publishe
       // applicants too (session-debounced: no double-count with the page CTAs).
       void trackPublisherApplyClick(jobId, { eventId: application.id });
       setStatus('success');
+      draft.clear();
     } catch (error) {
       setStatus('error');
       Analytics.trackUIInteraction('publisher', 'apply', 'submit', 'error');
@@ -257,7 +257,7 @@ const PublisherApplyForm: React.FC<PublisherApplyFormProps> = ({ jobId, publishe
               <button
                 type="button"
                 onClick={clearUploadedCv}
-                className="text-xs text-subtle hover:text-danger underline underline-offset-2"
+                className="inline-flex min-h-[44px] items-center text-xs text-subtle hover:text-danger underline underline-offset-2"
               >
                 {t('publisherApply.cvRemove')}
               </button>
@@ -267,8 +267,11 @@ const PublisherApplyForm: React.FC<PublisherApplyFormProps> = ({ jobId, publishe
               <input
                 id="apply-cv-file"
                 type="file"
-                accept=".pdf,.doc,.docx,application/pdf"
-                onChange={e => { void handleCvFile(e); }}
+                onChange={e => {
+                  const file = e.target.files?.[0];
+                  e.target.value = '';
+                  void handleCvFile(file);
+                }}
                 disabled={cvUploading}
                 className="block text-sm text-body file:mr-3 file:rounded-xl file:border file:border-edge file:bg-surface file:px-3 file:py-1.5 file:text-sm file:font-medium file:text-link hover:file:bg-surface-alt file:cursor-pointer disabled:opacity-60"
               />
@@ -280,15 +283,16 @@ const PublisherApplyForm: React.FC<PublisherApplyFormProps> = ({ jobId, publishe
               )}
             </label>
           )}
-          <p className="mt-1 text-xs text-muted">{t('publisherApply.cvUpload')}</p>
-          {cvUploadError && (
-            <p className="mt-1 text-xs text-danger">{t('publisherApply.cvError')}</p>
-          )}
+          <p className="mt-1 text-xs text-muted">{t('publisherApply.cvUpload', { mb: MAX_UPLOAD_BYTES / (1024 * 1024) })}</p>
+          <UploadProblemNotice failed={cvProblem} onRetry={(file) => { void handleCvFile(file); }} disabled={cvUploading}>
+            <p className="mt-1">{t('publisherApply.cvError')}</p>
+          </UploadProblemNotice>
         </div>
       </div>
       <div>
         <label htmlFor="apply-message" className={labelClass}>{t('publisherApply.message')}</label>
         <textarea id="apply-message" rows={4} value={message} onChange={e => setMessage(e.target.value)} className={`${inputClass} resize-y min-h-[100px]`} />
+        {draftRestored && <p role="status" className="mt-1 text-xs text-subtle">{t('textDraft.restored')}</p>}
       </div>
       <label className="flex items-start gap-2 text-sm text-body cursor-pointer">
         <input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} className="mt-1 flex-shrink-0" />

@@ -12,6 +12,7 @@
 import type { Firestore } from 'firebase/firestore';
 import type { FirebaseStorage } from 'firebase/storage';
 import type { JournalistArticle, JournalistArticleLocaleContent, JournalistArticleCategory } from '@/services/journalistTypes';
+import { prepareUpload, uploadContentType, UploadProblemError } from '@/services/uploadedFile';
 
 let _db: Firestore | null = null;
 let _storage: FirebaseStorage | null = null;
@@ -138,12 +139,14 @@ export async function getArticle(id: string): Promise<JournalistArticle | null> 
 }
 
 /** Uploads (or replaces) the hero image for a draft and returns its download URL. Caller still needs to persist it via saveDraft(). */
-export async function uploadArticleImage(uid: string, articleId: string, file: File): Promise<string> {
+export async function uploadArticleImage(uid: string, articleId: string, chosen: File): Promise<string> {
+  const { file, problem } = await prepareUpload(chosen);
+  if (problem) throw new UploadProblemError(problem);
   const { ref, uploadBytes, getDownloadURL } = await import('firebase/storage');
   const store = await storage();
   const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
   const path = `journalist-uploads/${uid}/${articleId}/image.${ext}`;
   const fileRef = ref(store, path);
-  await uploadBytes(fileRef, file, { contentType: file.type || 'image/jpeg' });
+  await uploadBytes(fileRef, file, { contentType: uploadContentType(file) });
   return getDownloadURL(fileRef);
 }

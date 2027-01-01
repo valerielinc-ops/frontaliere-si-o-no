@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "groupCount": 25,
-  "crawlerCount": 819,
+  "crawlerCount": 823,
   "groups": {
     "10": [
       "atec-personal",
@@ -149,6 +149,7 @@
       "recruitingapp-2677",
       "sophia-genetics",
       "staubli",
+      "stecher-consulting-com",
       "ubp",
       "uroviva",
       "vistoria-ch-2",
@@ -174,6 +175,7 @@
       "fondation-soins-lausanne",
       "ksow",
       "lalive",
+      "leselfes-com",
       "leukerbad-clinic",
       "lhm-luzerner-hohenklinik-montana",
       "medacta-international",
@@ -273,6 +275,7 @@
       "evam-vaud",
       "gim-architekten",
       "holmes-place",
+      "hotelheiden-ch",
       "imerys",
       "implenia",
       "kidston-ch",
@@ -308,6 +311,7 @@
       "etat-de-vaud",
       "etavis",
       "flexsis-ch",
+      "flexsis-ch-8",
       "h2r-ch",
       "hofweissbad",
       "huber-suhner",
@@ -1142,6 +1146,7 @@
     "flexsis-ch": "data/jobs/by-crawler/flexsis-ch.json",
     "flexsis-ch-6": "data/jobs/by-crawler/flexsis-ch-6.json",
     "flexsis-ch-7": "data/jobs/by-crawler/flexsis-ch-7.json",
+    "flexsis-ch-8": "data/jobs/by-crawler/flexsis-ch-8.json",
     "flury-stiftung": "data/jobs/by-crawler/flury-stiftung.json",
     "fmi": "data/jobs/by-crawler/fmi.json",
     "fnz": "data/jobs/by-crawler/fnz.json",
@@ -1228,6 +1233,7 @@
     "hopital-la-tour": "data/jobs/by-crawler/hopital-la-tour.json",
     "hornbach": "data/jobs/by-crawler/hornbach.json",
     "hospice-general": "data/jobs/by-crawler/hospice-general.json",
+    "hotelheiden-ch": "data/jobs/by-crawler/hotelheiden-ch.json",
     "hoval": "data/jobs/by-crawler/hoval.json",
     "hpjob-ch": "data/jobs/by-crawler/hpjob-ch.json",
     "hrc": "data/jobs/by-crawler/hrc.json",
@@ -1325,6 +1331,7 @@
     "lastminute-com": "data/jobs/by-crawler/lastminute-com.json",
     "le-team": "data/jobs/by-crawler/le-team.json",
     "lemco-precision-com": "data/jobs/by-crawler/lemco-precision-com.json",
+    "leselfes-com": "data/jobs/by-crawler/leselfes-com.json",
     "leukerbad-clinic": "data/jobs/by-crawler/leukerbad-clinic.json",
     "lhm-luzerner-hohenklinik-montana": "data/jobs/by-crawler/lhm-luzerner-hohenklinik-montana.json",
     "lidl-svizzera": "data/jobs/by-crawler/lidl-svizzera.json",
@@ -1578,6 +1585,7 @@
     "stadt-zug": "data/jobs/by-crawler/stadt-zug.json",
     "stadtspital-zuerich": "data/jobs/by-crawler/stadtspital-zuerich.json",
     "staubli": "data/jobs/by-crawler/staubli.json",
+    "stecher-consulting-com": "data/jobs/by-crawler/stecher-consulting-com.json",
     "stellen-profis-ch": "data/jobs/by-crawler/stellen-profis-ch.json",
     "stellenpartner": "data/jobs/by-crawler/stellenpartner.json",
     "stellentreff": "data/jobs/by-crawler/stellentreff.json",
@@ -1694,5 +1702,5 @@
     "zurich-insurance-sede-ticino": "data/jobs/by-crawler/zurich-insurance-sede-ticino.json",
     "zurzach-care": "data/jobs/by-crawler/zurzach-care.json"
   },
-  "digest": "sha256:a1052d5c1f59d0583e5f892c85dde070133afb054b57ad80dbc91ae92724abbd"
+  "digest": "sha256:95f0034985f3046f833c4cb3a2fff4bdb60c79a551ba18b8b31998b47a969b7d"
 }

@@ -43,7 +43,8 @@ import { buildSendStats, SEND_STATS_MAX_AGE_DAYS, SEND_STATS_WINDOWS_DAYS } from
 import { handleDecisionStats } from './assistedApplicationDecisionStats.js';
 import { ASSISTED_APPLICATION_STORAGE_BUCKET } from './assistedApplicationCvCheck.js';
 import { readAssistedSiteJobUrl } from './assistedApplicationJobCard.js';
-import { MAX_CV_IMAGE_INPUT_BYTES, normalizeUploadedCvBuffer } from './lib/imageCvToPdf.js';
+import { normalizeUploadedCvBuffer } from './lib/imageCvToPdf.js';
+import { MAX_UPLOAD_BASE64_CHARS, MAX_UPLOAD_BYTES, classifyUploadedFile, detectRasterImage, refusedUpload, uploadMetadata } from './lib/uploadedFileType.js';
 import {
   ASSISTED_APPLICATIONS_COLLECTION,
   ASSISTED_APPLICATION_ADMIN_STATUSES,
@@ -1080,12 +1081,6 @@ async function handleRefund(db, raw, adminEmail) {
 }
 
 const STORAGE_BUCKET = ASSISTED_APPLICATION_STORAGE_BUCKET;
-const MAX_CV_BYTES = 5 * 1024 * 1024;
-const CV_CONTENT_TYPES = {
-  pdf: 'application/pdf',
-  doc: 'application/msword',
-  docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-};
 const OWNER_UPLOAD_STATUSES = new Set(['awaiting_upload', 'ready_for_manual_submission', 'in_progress', 'blocked']);
 const REOPEN_REQUEST_ID_RE = /^[A-Za-z0-9_-]{8,100}$/;
 const MAX_REOPEN_REASON_CHARS = 500;
@@ -1112,25 +1107,22 @@ function collectStorageKeys(orderId, value, keys = new Set()) {
   return keys;
 }
 
+/** The CV the owner gives for the candidate: any format (a picture becomes a PDF page), refused only when empty or a program. */
 async function cvContentFrom(raw) {
   const content = String(raw.contentBase64 || '').trim();
-  const maxEncodedChars = Math.ceil(MAX_CV_IMAGE_INPUT_BYTES / 3) * 4 + 8;
-  if (!content || content.length > maxEncodedChars
-    || !/^[A-Za-z0-9+/]+={0,2}$/u.test(content) || content.length % 4 === 1) {
+  if (content.length > MAX_UPLOAD_BASE64_CHARS) throw new AssistedApplicationAdminError('cv_file_too_large', 413);
+  if (!content || !/^[A-Za-z0-9+/]+={0,2}$/u.test(content) || content.length % 4 === 1) {
     throw new AssistedApplicationAdminError('invalid_input', 400);
   }
   const decoded = Buffer.from(content, 'base64');
-  const normalized = await normalizeUploadedCvBuffer(decoded, {
-    maxDocumentBytes: MAX_CV_BYTES,
-    maxImageInputBytes: MAX_CV_IMAGE_INPUT_BYTES,
-  });
-  if (!normalized) {
-    throw new AssistedApplicationAdminError('invalid_cv_file', 400);
-  }
+  if (refusedUpload(decoded)) throw new AssistedApplicationAdminError('invalid_cv_file', 400);
+  if (decoded.length > MAX_UPLOAD_BYTES) throw new AssistedApplicationAdminError('cv_file_too_large', 413);
+  const converted = detectRasterImage(decoded)
+    ? await normalizeUploadedCvBuffer(decoded, { maxImageInputBytes: MAX_UPLOAD_BYTES }) : null;
   return {
-    buffer: normalized.buffer,
-    type: normalized.type,
-    convertedFrom: normalized.convertedFrom || null,
+    buffer: converted?.buffer || decoded,
+    type: converted?.type || classifyUploadedFile(decoded, raw.fileName),
+    convertedFrom: converted?.convertedFrom || null,
     sha256: createHash('sha256').update(decoded).digest('hex'),
   };
 }
@@ -1220,7 +1212,7 @@ async function handleOwnerCvReplacementAfterWithdrawal(db, raw, adminEmail) {
   const stem = fileName.replace(/\.[A-Za-z0-9]{1,5}$/u, '').replace(/[^A-Za-z0-9_-]+/gu, '-').slice(0, 60) || 'cv';
   const key = `assisted-application-uploads/${orderId}/reopen-${marker.requestId}-${content.sha256.slice(0, 16)}-${stem}.${content.type}`;
   const bucket = getStorage().bucket(STORAGE_BUCKET);
-  await bucket.file(key).save(content.buffer, { contentType: CV_CONTENT_TYPES[content.type], resumable: false });
+  await bucket.file(key).save(content.buffer, { ...uploadMetadata(content.type), resumable: false });
 
   let committed = false;
   let idempotent = false;
@@ -1306,16 +1298,15 @@ async function handleOwnerCvReplacementAfterWithdrawal(db, raw, adminEmail) {
 
 /**
  * The CV arrived as an e-mail attachment: the owner uploads it for the
- * customer. Same folder, same magic-byte types and size cap as the customer
- * upload (storage.rules); the order-trigger then runs the usual type check,
- * which is what starts the automated flow.
+ * customer. Same folder, formats and size cap as the customer upload
+ * (storage.rules); the order-trigger then runs the usual type check, which is
+ * what starts the automated flow. The file the customer gave stays in the
+ * order's folder until the retention deletes it.
  */
 async function handleOwnerCvUpload(db, raw, adminEmail) {
   const orderId = boundedString(raw.orderId, 200);
   if (!orderId) throw new AssistedApplicationAdminError('invalid_input', 400);
-  const content = String(raw.contentBase64 || '');
-  const normalized = await cvContentFrom({ contentBase64: content });
-  const { buffer, type } = normalized;
+  const { buffer, type } = await cvContentFrom(raw);
   const stem = boundedString(raw.fileName, 120).replace(/\.[A-Za-z0-9]{1,5}$/, '').replace(/[^A-Za-z0-9_-]+/g, '-').slice(0, 60) || 'cv';
   const key = `assisted-application-uploads/${orderId}/${Date.now()}-${randomUUID()}-${stem}.${type}`;
   const orderRef = db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(orderId);
@@ -1325,7 +1316,7 @@ async function handleOwnerCvUpload(db, raw, adminEmail) {
   if (!canStartAssistedApplicationWork(current)) throw new AssistedApplicationAdminError('payment_not_confirmed', 409);
   if (!OWNER_UPLOAD_STATUSES.has(statusFor(current))) throw new AssistedApplicationAdminError('invalid_transition', 409);
   const bucket = getStorage().bucket(STORAGE_BUCKET);
-  await bucket.file(key).save(buffer, { contentType: CV_CONTENT_TYPES[type], resumable: false });
+  await bucket.file(key).save(buffer, { ...uploadMetadata(type), resumable: false });
   const fromStatus = statusFor(current);
   const timestamp = FieldValue.serverTimestamp();
   await db.runTransaction(async (transaction) => {
@@ -1348,10 +1339,6 @@ async function handleOwnerCvUpload(db, raw, adminEmail) {
       }));
     }
   });
-  const previous = current.cvStorageKey;
-  if (previous && previous !== key && isAssistedApplicationStorageKey(orderId, previous)) {
-    await bucket.file(previous).delete({ ignoreNotFound: true }).catch(() => {});
-  }
   return { status: 200, body: { ok: true, orderId, detectedType: type } };
 }
 

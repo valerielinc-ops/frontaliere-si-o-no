@@ -129,15 +129,27 @@ describe('replacement of the CV from Profile', () => {
     await screen.findByText('CV_aggiornato.pdf');
   });
 
-  it('rejects an unsupported file without uploading or replacing the existing CV', async () => {
+  // Owner rule of 2027-01-01: any format is kept; only an empty file and a program are refused, with their reason.
+  it.each([['note.txt', 'text/plain'], ['IMG_0001.HEIC', ''], ['cv.odt', 'application/vnd.oasis.opendocument.text']])('keeps a CV in any format: %s', async (name, type) => {
     render(<TestProfilePage />);
     await screen.findByText('CV_precedente.pdf');
+    const input = screen.getByLabelText(itVita['profile.cv.upload.inputLabel']);
+    expect(input.hasAttribute('accept')).toBe(false);
+    fireEvent.change(input, { target: { files: [new File(['contenuto'], name, { type })] } });
+    await screen.findByText(name);
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(mocks.uploadBytes).toHaveBeenCalledOnce();
+  });
 
-    fireEvent.change(screen.getByLabelText(itVita['profile.cv.upload.inputLabel']), {
-      target: { files: [new File(['not a CV'], 'note.txt', { type: 'text/plain' })] },
-    });
-
-    expect((await screen.findByRole('alert')).textContent).toBe(itVita['profile.cv.upload.invalidType']);
+  it.each([['programma.exe', 'MZ', 'upload.problem.program'], ['vuoto.pdf', '', 'upload.problem.empty']])('refuses %s without uploading or replacing the existing CV', async (name, content, key) => {
+    render(<TestProfilePage />);
+    await screen.findByText('CV_precedente.pdf');
+    fireEvent.change(screen.getByLabelText(itVita['profile.cv.upload.inputLabel']), { target: { files: [new File([content], name)] } });
+    const alert = await screen.findByRole('alert');
+    expect(alert.textContent).toContain(key);
+    expect(alert.textContent).toContain(itVita['profile.cv.upload.failed']);
+    // Trying the same file again would not help.
+    expect(alert.querySelector('button')).toBeNull();
     expect(screen.getByText('CV_precedente.pdf')).toBeTruthy();
     expect(mocks.uploadBytes).not.toHaveBeenCalled();
     expect(persistedProfile.cvDocument?.fileName).toBe('CV_precedente.pdf');
@@ -151,7 +163,9 @@ describe('replacement of the CV from Profile', () => {
 
     await user.upload(screen.getByLabelText(itVita['profile.cv.upload.inputLabel']), syntheticPdf());
 
-    expect((await screen.findByRole('alert')).textContent).toBe(itVita['profile.cv.upload.failed']);
+    const alert = await screen.findByRole('alert');
+    expect(alert.textContent).toContain(itVita['profile.cv.upload.failed']);
+    expect(alert.querySelector('button')).toBeEnabled();
     expect(screen.getByText('CV_precedente.pdf')).toBeTruthy();
     expect(persistedProfile.cvDocument?.fileName).toBe('CV_precedente.pdf');
     expect(mocks.httpsCallable.mock.calls.map((call) => call[1])).toEqual([

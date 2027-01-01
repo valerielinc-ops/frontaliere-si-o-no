@@ -14,6 +14,7 @@ import { PLAN_REUSE_DOC_ID } from './assistedApplicationPlanReuse.js';
 import { ASSISTED_APPLICATION_STORAGE_BUCKET } from './assistedApplicationCvCheck.js';
 import { SUBMISSION_DOC_ID } from './assistedApplicationSubmissionGuard.js';
 import { CONTACTS_DOC_ID } from './applicationContactsStore.js';
+import { RECEIVED_FILES_DOC_ID } from './assistedApplicationReceivedFiles.js';
 import { chargeIsOpen, closeUnsentCharge, purgePaymentSecrets } from './assistedApplicationSubmissionCharge.js';
 
 export const ASSISTED_APPLICATION_RETENTION_DAYS = 90;
@@ -37,7 +38,8 @@ function retentionAnchor(order) {
   if (order?.submissionStatus === 'ready_for_manual_submission' && order.submittedAt != null) {
     return order.submittedAt;
   }
-  return order?.cvUploadedAt ?? order?.cvReuseOrphanAt ?? null;
+  // An order that only received files by e-mail, never a CV, counts from the last of them.
+  return order?.cvUploadedAt ?? order?.cvReuseOrphanAt ?? order?.emailFilesReceivedAt ?? null;
 }
 
 /**
@@ -126,7 +128,7 @@ async function purgeAutomationData(bucket, orderRef, orderId, db, order, nowMs) 
     await bucket.deleteFiles({ prefix: `${ASSISTED_STORAGE_PREFIX}${orderId}/` });
   }
   if (typeof orderRef?.collection !== 'function') return;
-  for (const [collection, id] of [['ai_drafts', 'current'], ['automation', 'flow'], ['automation', SUBMISSION_DOC_ID], ['automation', 'portal_verification'], ['automation', 'intake'], ['automation', PORTAL_ACCOUNTS_DOC_ID], ['automation', FOLLOWUP_DOC_ID], ['automation', PLAN_REUSE_DOC_ID], ['automation', CONTACTS_DOC_ID]]) {
+  for (const [collection, id] of [['ai_drafts', 'current'], ['automation', 'flow'], ['automation', SUBMISSION_DOC_ID], ['automation', 'portal_verification'], ['automation', 'intake'], ['automation', PORTAL_ACCOUNTS_DOC_ID], ['automation', FOLLOWUP_DOC_ID], ['automation', PLAN_REUSE_DOC_ID], ['automation', CONTACTS_DOC_ID], ['automation', RECEIVED_FILES_DOC_ID]]) {
     await orderRef.collection(collection).doc(id).delete();
   }
   for (const name of ['automation_events', 'inbox', 'email_events', 'candidate_replies']) {
@@ -158,11 +160,12 @@ export async function purgeExpiredAssistedApplicationFiles(
   const cutoffMillis = nowMs - retentionDays * 86400000;
   const cutoff = Timestamp.fromMillis(cutoffMillis);
   const collection = firestore.collection(ASSISTED_APPLICATIONS_COLLECTION);
-  const [submittedDocs, refundedDocs, uploadedDocs, orphanedDocs] = await Promise.all([
+  const [submittedDocs, refundedDocs, uploadedDocs, orphanedDocs, emailedDocs] = await Promise.all([
     candidateDocs(collection, 'submittedAt', cutoff),
     candidateDocs(collection, 'refundedAt', cutoff),
     candidateDocs(collection, 'cvUploadedAt', cutoff),
     candidateDocs(collection, 'cvReuseOrphanAt', cutoff),
+    candidateDocs(collection, 'emailFilesReceivedAt', cutoff),
   ]);
 
   const candidates = new Map();
@@ -171,6 +174,7 @@ export async function purgeExpiredAssistedApplicationFiles(
     ...refundedDocs,
     ...uploadedDocs,
     ...orphanedDocs,
+    ...emailedDocs,
   ]) {
     candidates.set(snapshot.id, snapshot);
   }
@@ -232,6 +236,7 @@ export async function purgeExpiredAssistedApplicationFiles(
         cvStorageKey: null,
         cvUploadedAt: null,
         cvReuseOrphanAt: null,
+        emailFilesReceivedAt: null,
         coverLetterStorageKey: null,
         automationDueAt: null,
         followupDueAt: null,

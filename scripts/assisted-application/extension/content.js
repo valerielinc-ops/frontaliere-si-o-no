@@ -19,7 +19,9 @@
   const state = { kit: null, busy: false, stopped: false, done: false, sawForm: false, sawFinal: false, submittedRetryAt: 0, reportAttempt: 0, advances: 0, lastAdvance: '', lastAdvanceAt: 0, started: '',
     // Portal account (registration, sign-in, link or code): see accountTick().
     account: null, accountAt: 0, accountRetryAt: 0, accountError: '', accountStep: '', accountHost: '',
-    verifyCheckAt: 0, verifyStartedAt: 0, usedMessage: '', codeSentAt: 0, signInClaimed: false, told: new Set() };
+    verifyCheckAt: 0, verifyStartedAt: 0, usedMessage: '', codeSentAt: 0, signInClaimed: false, told: new Set(),
+    // Files of the candidate a field did not take: shown until the send, also on the next pages.
+    filesLeft: [] };
   const attempts = new WeakMap();
   const uploaded = new Set();
   const files = {};
@@ -52,6 +54,13 @@
     const bytes = Uint8Array.from(atob(response.base64), (char) => char.charCodeAt(0));
     files[which] = new File([bytes], response.fileName, { type: response.contentType || 'application/pdf' });
     return files[which];
+  }
+
+  async function noteFilesLeft(labels = []) {
+    const fresh = labels.filter((label) => !state.filesLeft.includes(label));
+    if (!fresh.length) return;
+    state.filesLeft.push(...fresh);
+    await send({ type: 'mark', filesLeft: state.filesLeft });
   }
 
   // ---- The status box (top frame only, in its own shadow root) --------------
@@ -322,7 +331,7 @@
         }
         state.done = true;
         clearInterval(ticker);
-        show('Candidatura inviata ✓ — la coda è aggiornata.', 'ok');
+        show(`Candidatura inviata ✓ — la coda è aggiornata.${state.filesLeft.length ? ' Questi file non sono entrati nel modulo:' : ''}`, 'ok', state.filesLeft);
         return;
       }
       if (page.kind === 'refused') {
@@ -363,6 +372,7 @@
         return;
       }
       const result = await F.fillPage(document, state.kit, { getFile, getFiles, attempts, uploaded });
+      await noteFilesLeft(result.filesLeft);
       if (result.entries && !state.sawForm) {
         state.sawForm = true;
         await send({ type: 'mark', sawForm: true });
@@ -378,7 +388,8 @@
         }
         highlight(after.final);
         watchSend(after.final);
-        show(`Tutto compilato. Premi «${F.textOf(after.final)}» (evidenziato) per inviare.`, 'ok');
+        show(`Tutto compilato. ${state.filesLeft.length ? 'Il modulo non ha preso tutti i file: se puoi, allega tu quelli qui sotto. Poi p' : 'P'}remi «${F.textOf(after.final)}» (evidenziato) per inviare.`,
+          state.filesLeft.length ? 'warn' : 'ok', state.filesLeft);
         await report('ready');
         return;
       }
@@ -424,6 +435,7 @@
     state.kit = entry.kit;
     state.sawForm = Boolean(entry.sawForm);
     state.sawFinal = Boolean(entry.sawFinal);
+    state.filesLeft = Array.isArray(entry.filesLeft) ? entry.filesLeft : [];
     state.accountStep = entry.accountStep || '';
     state.accountHost = entry.accountHost || '';
     if (box) box.querySelector('.job').textContent = [entry.kit.job?.title, entry.kit.job?.company].filter(Boolean).join(' — ');

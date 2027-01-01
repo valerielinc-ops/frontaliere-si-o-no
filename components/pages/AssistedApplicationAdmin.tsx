@@ -266,7 +266,7 @@ function CvLink({ order }: { order: AssistedApplicationAdminOrder }) {
   }
   if (!order.cvUrl) {
     const reason = order.cvFileCheck && order.cvFileCheck !== 'ok'
-      ? 'il file caricato non è un PDF/DOC/DOCX valido'
+      ? ({ program: 'il file caricato è un programma', empty: 'il file caricato è vuoto', type_mismatch: 'il file caricato non è un PDF, DOC o DOCX (controllo precedente al 2027)' } as Record<string, string>)[order.cvFileCheck] || 'il file non si trova'
       : `verifica antivirus: ${order.cvScanStatus || 'non disponibile'}`;
     return <span className="mt-1 block text-xs text-danger">CV non apribile: {reason}. Chiedilo via email.</span>;
   }

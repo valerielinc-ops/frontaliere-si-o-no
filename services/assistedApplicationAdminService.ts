@@ -6,8 +6,11 @@
  * is returned as a short-lived signed URL, never as a raw Storage object path.
  */
 
+import { MAX_ANSWER_CHARS } from '@/functions/src/lib/answerRules.js';
 import { FUNCTIONS_BASE } from './functionsBase';
+import { MAX_UPLOAD_BYTES } from './uploadedFile';
 import type { AssistedApplicationVariant } from './assistedApplicationExperiment';
+import type { OwnerReceivedFiles } from './assistedApplicationReceivedFiles';
 import { ASSISTED_APPLICATION_ADMIN_STATUSES as SHARED_ASSISTED_APPLICATION_ADMIN_STATUSES } from '@/functions/src/assistedApplicationConstants.js';
 
 export const ASSISTED_APPLICATION_ADMIN_ENDPOINT =
@@ -29,6 +32,18 @@ export interface AutomationRequirementView {
   importance: 'critical' | 'high' | 'meaningful' | 'preferred';
   basis: 'stated' | 'inferred';
   quote: string;
+}
+
+/** Written by the candidate and not saved as an answer (functions/src/assistedApplicationKeptAnswers.js): as written. */
+export interface AutomationKeptAnswerView {
+  id: string;
+  text: string;
+  question: string;
+  reason: 'invalid' | 'waiting' | 'unmatched' | '';
+  /** Why it was refused, in the candidate's language. */
+  message: string;
+  round: number;
+  at: number | null;
 }
 
 export interface AutomationQuestionView {
@@ -129,10 +144,14 @@ export interface AutomationSentView {
   confirmedBy?: 'owner' | 'acknowledgement' | null;
   letterUrl: string | null;
   files: Array<{ kind: 'letter' | 'cv' | 'dossier' | 'documents' | 'document'; name: string; url: string | null }>;
+  /** The candidate's files the portal had no field for. */
+  notSent?: Array<{ name: string; url: string | null }>;
 }
 
 export interface AssistedApplicationAutomationView {
   candidateAlias?: string | null;
+  /** Files the candidate sent by e-mail: what became of each, and those that did not arrive. */
+  receivedFiles?: OwnerReceivedFiles | null;
   /** Newest ten employer messages plus pending owner reviews. */
   inbox?: Array<{ messageId: string; receivedAt: number | null; from: string; subject: string; category: string; summaryIt: string; interviewWhen: string; forwarded: string | null; forwardedReason?: string | null; ownerReviewRequired?: boolean; ownerReviewStatus?: string | null }>;
   /** Mail on the candidate's own address that two or more of their orders could own: waits for the owner to assign it. */
@@ -175,6 +194,7 @@ export interface AssistedApplicationAutomationView {
     withdrawalEvidence?: { kind: string; source: string; at: number } | null;
     feedback: Array<{ round: number; at: number; text: string }>;
     answers: Record<string, string>;
+    keptAnswers?: AutomationKeptAnswerView[];
     /** The platform's answers the review page proposes (a rule, the CV, the decision engine): not the owner's. */
     platformAnswers?: Record<string, { value: string; provenance: 'cv_evidence' | 'cv_plausible' | 'platform_decision' | 'platform_rule' | null; principle?: string }>;
     requestedDocumentsOverride?: boolean;
@@ -407,7 +427,7 @@ interface AdminRequestInit extends Omit<RequestInit, 'headers'> {
   headers?: Record<string, string>;
 }
 
-function errorMessage(error: unknown, status: number): string {
+function errorMessage(error: unknown, status: number, details: Record<string, unknown> = {}): string {
   const code = typeof error === 'string' ? error : '';
   const messages: Record<string, string> = {
     not_admin: 'Accesso negato: questo account non è autorizzato alla coda candidature.',
@@ -430,12 +450,14 @@ function errorMessage(error: unknown, status: number): string {
     charge_not_held: 'L’addebito non è più trattenuto: ricarica la coda.',
     charge_not_releasable: 'Questo trattenimento non si risolve con «Addebita»: controlla l’ordine e il provider.',
     no_duplicate_payment: 'Per questo ordine non risulta un pagamento doppio.',
-    invalid_cv_file: 'Il file non è un PDF, DOC o DOCX valido (max 5 MB).',
+    invalid_cv_file: 'Il file è vuoto oppure è un programma: scegli il CV del candidato.',
+    cv_file_too_large: 'Il file supera i 20 MB che si possono caricare in una volta: salvalo in qualità più bassa e riprova.',
     reopen_request_conflict: 'La richiesta di riapertura usa un CV diverso da quello già registrato; verifica il file prima di riprovare.',
     reopen_in_progress: 'La sostituzione del CV è già in corso; attendi il controllo del file prima di riprovare.',
     reopen_unavailable: 'Questa candidatura non può essere riaperta in sicurezza.',
     concierge_reopen_not_supported: 'Le candidature del servizio concierge seguono un percorso diverso e non possono essere riaperte qui.',
     draft_not_ready: 'La bozza AI non è ancora pronta.',
+    answer_too_long: `Una risposta supera i ${Number(details.maxChars) || MAX_ANSWER_CHARS} caratteri accettati: nessuna risposta è stata salvata o tagliata. Accorcia quella con il contatore in rosso e salva di nuovo.`,
     changed_meanwhile: 'Il candidato ha cambiato la bozza nel frattempo: ricarica e ripeti la modifica.',
     draft_submitted: 'La candidatura è già stata inviata: la bozza non si può più modificare.',
     not_owner_review: 'L’automazione non è in attesa della tua revisione.',
@@ -474,7 +496,7 @@ async function requestAdmin(
   });
   const data = await response.json().catch(() => ({}));
   // The code travels with the message: the queue reacts to some (submission_unconfirmed).
-  if (!response.ok || !data.ok) throw Object.assign(new Error(errorMessage(data.error, response.status)), { code: String(data.error || '') });
+  if (!response.ok || !data.ok) throw Object.assign(new Error(errorMessage(data.error, response.status, data)), { code: String(data.error || '') });
   return data as Record<string, unknown>;
 }
 
@@ -677,7 +699,8 @@ export async function uploadAssistedApplicationCv(
   orderId: string,
   file: File,
 ): Promise<void> {
-  if (file.size > 5 * 1024 * 1024) throw new Error(errorMessage('invalid_cv_file', 400));
+  if (!file.size) throw new Error(errorMessage('invalid_cv_file', 400));
+  if (file.size > MAX_UPLOAD_BYTES) throw new Error(errorMessage('cv_file_too_large', 413));
   await requestAdmin(user, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

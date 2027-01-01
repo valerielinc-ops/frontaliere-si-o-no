@@ -14,10 +14,11 @@
  */
 
 import { inflateRawSync } from 'node:zlib';
+import { MAX_UPLOAD_BYTES } from './lib/uploadedFileType.js';
 
 const MAX_CV_TEXT_CHARS = 40_000;
 const MAX_DOCX_XML_BYTES = 8 * 1024 * 1024;
-export const MAX_CV_SOURCE_BYTES = 12 * 1024 * 1024;
+export const MAX_CV_SOURCE_BYTES = MAX_UPLOAD_BYTES;
 export const MAX_CV_PDF_PAGES = 80;
 export const MAX_CV_PDF_TEXT_ITEMS = 50_000;
 const MAX_CV_PDF_RAW_TEXT_CHARS = MAX_CV_TEXT_CHARS * 4;

@@ -316,6 +316,89 @@ describe('assisted application consent and CV upload flow', () => {
     expect(fileInput).toBeDisabled();
   });
 
+  // Owner rule of 2027-01-01: every file is taken and kept, and the page says which one is not with us and why.
+  const readyForCv = async (overrides: Record<string, unknown> = {}) => {
+    orderData = paidOrder({ consentVersion: 'assisted-application-v2', consentedAt: { seconds: 1 }, ...overrides });
+    const view = render(<AssistedApplicationUpload orderId={ORDER_ID} />);
+    await screen.findByRole('button', { name: itCore['jobBoard.assisted.fileCta'] });
+    const input = view.container.querySelector<HTMLInputElement>('#assisted-application-cv-input')!;
+    return { input, choose: (file: File) => fireEvent.change(input, { target: { files: [file] } }) };
+  };
+
+  it.each([
+    ['IMG_0001.HEIC', '', 'image/heic'],
+    ['cv.odt', 'application/vnd.oasis.opendocument.text', 'application/vnd.oasis.opendocument.text'],
+    ['cv.pages', '', 'application/octet-stream'],
+    ['curriculum', '', 'application/octet-stream'],
+  ])('takes a CV in any format: %s', async (name, type, contentType) => {
+    const { input, choose } = await readyForCv();
+    // No filter in the picker: a file greyed out is a file refused without a word.
+    expect(input.hasAttribute('accept')).toBe(false);
+    choose(new File(['contenuto'], name, { type }));
+    await waitFor(() => expect(mocks.uploadBytes).toHaveBeenCalledOnce());
+    expect(mocks.uploadBytes.mock.calls[0][2]).toEqual({ contentType });
+    expect(mocks.updateDoc).toHaveBeenLastCalledWith(expect.anything(), expect.objectContaining({ cvFileName: name }));
+    expect(await screen.findByText(name)).toBeTruthy();
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
+  it('takes a CV of 12 MB, and says what to do with one over the limit', async () => {
+    const { choose } = await readyForCv();
+    const sized = (name: string, mb: number) => {
+      const file = new File(['%PDF-1.7'], name, { type: 'application/pdf' });
+      Object.defineProperty(file, 'size', { value: mb * 1024 * 1024 });
+      return file;
+    };
+    choose(sized('enorme.pdf', 21));
+    expect((await screen.findByRole('alert')).textContent).toContain(itCore['upload.problem.tooLarge'].replace('{name}', 'enorme.pdf').replace('{mb}', '20'));
+    expect(mocks.uploadBytes).not.toHaveBeenCalled();
+    choose(sized('cv.pdf', 12));
+    await waitFor(() => expect(mocks.uploadBytes).toHaveBeenCalledOnce());
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
+  it.each([
+    ['cv.exe', 'MZ\u0090', 'upload.problem.program'],
+    ['cv.pdf', '', 'upload.problem.empty'],
+  ])('refuses only a program and an empty file, by name: %s', async (name, content, key) => {
+    const { choose } = await readyForCv();
+    choose(new File([content], name, { type: 'application/pdf' }));
+    const alert = await screen.findByRole('alert');
+    expect(alert.textContent).toBe(itCore[key].replace('{name}', name));
+    expect(mocks.uploadBytes).not.toHaveBeenCalled();
+    expect(screen.getByRole('button', { name: itCore['jobBoard.assisted.fileCta'] })).toBeEnabled();
+  });
+
+  it('keeps the chosen file when the connection drops: one tap tries again', async () => {
+    const { choose } = await readyForCv();
+    mocks.uploadBytes.mockRejectedValueOnce(new Error('storage/retry-limit-exceeded'));
+    const file = new File(['pdf data'], 'cv.pdf', { type: 'application/pdf' });
+    choose(file);
+    expect((await screen.findByRole('alert')).textContent).toContain(itCore['upload.problem.failed'].replace('{name}', 'cv.pdf'));
+    await userEvent.setup().click(screen.getByRole('button', { name: itCore['upload.retryFile'].replace('{name}', 'cv.pdf') }));
+    await waitFor(() => expect(mocks.uploadBytes).toHaveBeenCalledTimes(2));
+    expect(mocks.uploadBytes.mock.calls[1][1]).toBe(file);
+    await waitFor(() => expect(screen.queryByRole('alert')).toBeNull());
+  });
+
+  it('says the unreadable CV is saved, takes another version and touches nothing else of the order', async () => {
+    orderData = paidOrder({
+      submissionStatus: 'in_progress', automationState: 'owner_takeover', automationNeedsCv: true, candidateFacts: null,
+      consentVersion: 'assisted-application-v2', consentedAt: { seconds: 1 }, cvStorageKey: `assisted-application-uploads/${ORDER_ID}/1-foto.jpg`, cvFileName: 'foto.jpg',
+    });
+    const { container } = render(<AssistedApplicationUpload orderId={ORDER_ID} />);
+    const notice = within(await screen.findByTestId('assisted-application-cv-unreadable'));
+    const title = notice.getByText(itCore['jobBoard.assisted.cvUnreadable.title']);
+    expect(title.textContent).toMatch(/salvato/);
+    expect(title.closest('[role="status"]')).not.toBeNull();
+    expect(notice.getByRole('button', { name: itCore['jobBoard.assisted.cvUnreadable.cta'] })).toBeEnabled();
+    fireEvent.change(container.querySelector('#assisted-application-cv-input')!, { target: { files: [new File(['pdf data'], 'cv-nuovo.pdf', { type: 'application/pdf' })] } });
+    await waitFor(() => expect(mocks.updateDoc).toHaveBeenCalledOnce());
+    expect(Object.keys(mocks.updateDoc.mock.calls[0][1]).sort()).toEqual(['cvFileName', 'cvStorageKey', 'cvUploadedAt', 'updatedAt']);
+    expect(await screen.findByText(itCore['jobBoard.assisted.cvUnreadable.replaced'])).toBeTruthy();
+    expect(screen.queryByTestId('assisted-application-cv-unreadable')).toBeNull();
+  });
+
   it('asks permit, passport and nationality before the CV and stores them with it', async () => {
     orderData = paidOrder({ consentVersion: 'assisted-application-v2', consentedAt: { seconds: 1 }, candidateFacts: null });
     const user = userEvent.setup();
@@ -327,6 +410,9 @@ describe('assisted application consent and CV upload flow', () => {
     fireEvent.change(fileInput, { target: { files: [cv()] } });
     expect(await screen.findByText(itCore['jobBoard.assisted.candidateFactsRequired'])).toBeTruthy();
     expect(mocks.uploadBytes).not.toHaveBeenCalled();
+    // The chosen file waits on the page: it is not lost while the facts are filled in.
+    expect(screen.getByText(itCore['upload.problem.notReady'].replace('{name}', 'cv.pdf'))).toBeTruthy();
+    expect(screen.getByRole('button', { name: itCore['upload.retryFile'].replace('{name}', 'cv.pdf') })).toBeEnabled();
 
     await user.selectOptions(screen.getByLabelText(itCore['jobBoard.assisted.workPermit']), 'permit_g');
     await user.selectOptions(screen.getByLabelText(itCore['jobBoard.assisted.passport']), 'eu_efta');
@@ -343,6 +429,46 @@ describe('assisted application consent and CV upload flow', () => {
       cvStorageKey: `assisted-application-uploads/${ORDER_ID}/cv.pdf`,
       candidateFacts: { workPermit: 'permit_g', passport: 'eu_efta', nationality: 'Italiana', criminalRecord: 'no', debtRecord: 'yes' },
     }));
+  });
+
+  it('says that a text is too long, not that it is missing, and never calls saved what is not', async () => {
+    orderData = paidOrder({ consentVersion: 'assisted-application-v2', consentedAt: { seconds: 1 } });
+    render(<AssistedApplicationUpload orderId={ORDER_ID} />);
+    const salary = await screen.findByLabelText(new RegExp(`^${itCore['jobBoard.assisted.salaryExpectation'].replace(/[()]/g, '\\$&')}`));
+    const long = 'tra 70 e 80 mila franchi, da discutere con la tredicesima';
+    fireEvent.change(salary, { target: { value: long } });
+    fireEvent.click(screen.getByRole('button', { name: itCore['jobBoard.assisted.saveData'] }));
+    expect(await screen.findByText(itCore['jobBoard.assisted.candidateFactsTooLong'])).toBeTruthy();
+    expect(screen.queryByText(itCore['jobBoard.assisted.dataSaved'])).toBeNull();
+    expect(mocks.updateDoc.mock.calls.at(-1)![1]).not.toHaveProperty('candidateFacts');
+
+    const file = new File(['contenuto'], 'cv.pdf', { type: 'application/pdf' });
+    fireEvent.change(document.querySelector('input[type="file"]')!, { target: { files: [file] } });
+    await screen.findByRole('button', { name: itCore['upload.retryFile'].replace('{name}', 'cv.pdf') });
+    expect(screen.getByText(itCore['jobBoard.assisted.candidateFactsTooLong'])).toBeTruthy();
+    expect(screen.queryByText(itCore['jobBoard.assisted.candidateFactsRequired'])).toBeNull();
+    expect(mocks.uploadBytes).not.toHaveBeenCalled();
+
+    fireEvent.change(salary, { target: { value: "80'000 CHF" } });
+    fireEvent.click(screen.getByRole('button', { name: itCore['jobBoard.assisted.saveData'] }));
+    expect(await screen.findByText(itCore['jobBoard.assisted.dataSaved'])).toBeTruthy();
+    expect(mocks.updateDoc.mock.calls.at(-1)![1]).toMatchObject({ candidateFacts: { salaryExpectation: "80'000 CHF" } });
+  });
+
+  it('sends with the application what was changed after the CV was given', async () => {
+    orderData = paidOrder({ consentVersion: 'assisted-application-v2', consentedAt: { seconds: 1 }, cvStorageKey: 'private/cv.pdf' });
+    render(<AssistedApplicationUpload orderId={ORDER_ID} />);
+    const nationality = await screen.findByLabelText(new RegExp(`^${itCore['jobBoard.assisted.nationality']}`));
+    fireEvent.change(nationality, { target: { value: 'x'.repeat(81) } });
+    fireEvent.click(screen.getByRole('button', { name: itCore['jobBoard.assisted.submit'] }));
+    expect(await screen.findByText(itCore['jobBoard.assisted.candidateFactsTooLong'])).toBeTruthy();
+    expect(mocks.updateDoc).not.toHaveBeenCalled();
+    fireEvent.change(nationality, { target: { value: 'Italiana e svizzera' } });
+    fireEvent.click(screen.getByRole('button', { name: itCore['jobBoard.assisted.submit'] }));
+    await waitFor(() => expect(mocks.updateDoc).toHaveBeenCalledOnce());
+    expect(mocks.updateDoc.mock.calls[0][1]).toMatchObject({
+      submissionStatus: 'ready_for_manual_submission', candidateFacts: { workPermit: 'permit_g', nationality: 'Italiana e svizzera' },
+    });
   });
 
   it('keeps the optional links closed, flags a wrong one on its row and stores only the good ones with the CV', async () => {

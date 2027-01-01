@@ -219,8 +219,8 @@ describe('functions/index.js: room for Typst and the host of the check', () => {
 
   // The owner's edit of the letter compiles it with Typst: an out-of-memory kill cannot fall back.
   it('gives the owner endpoint the memory and the time of the candidate review endpoint', () => {
-    expect(options('manageAssistedApplicationAdmin')).toMatch(/memory: '512MiB'/);
-    expect(options('manageAssistedApplicationAdmin')).toMatch(/timeoutSeconds: 60\b/);
+    expect(options('manageAssistedApplicationAdmin')).toMatch(/memory: '1GiB'/);
+    expect(options('manageAssistedApplicationAdmin')).toMatch(/timeoutSeconds: 300\b/);
     const room = (name: string) => [options(name).match(/memory: '([^']+)'/)?.[1], options(name).match(/timeoutSeconds: (\d+)/)?.[1]];
     expect(room('manageAssistedApplicationAdmin')).toEqual(room('assistedApplicationReview'));
   });

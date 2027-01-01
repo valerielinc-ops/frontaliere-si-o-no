@@ -1,0 +1,27 @@
+{
+  "companyKey": "real-garant-versicherung-ag",
+  "companyName": "Real Garant Versicherung AG",
+  "companyHost": "real-garant-versicherung-ag.jobs.personio.de",
+  "verifiedEmployerDomain": "realgarant.com",
+  "platform": "personio.de",
+  "mode": "template",
+  "seedUrls": [
+    "https://real-garant-versicherung-ag.jobs.personio.de/"
+  ],
+  "detailTemplate": "/job/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 9,
+  "sampleTitles": [
+    "Serviceberater/Kfz-Mechaniker (w/m/d) – Büro statt Werkstatt <path d=\"M10.0005 3.",
+    "Serviceberater/Kfz-Mechatroniker (m/w/d) - Garantieabwicklung und Schadenmanagement <svg aria-hidden=\"true\" class=\"page_jobMetaIcon__kiDYs\" width=\"20\" height=\"2",
+    "Tax Specialist (m/w/d) <path d=\"M10.0005 3.5752C12.7755 3.57541 15.0249 5.82549 1",
+    "Duales Studium BWL-International Business (m/w/d) Start September 2027 <path d=\"M",
+    "Werkstudium in der Schadensbearbeitung (m/w/d) <path d=\"M10.0005 3.5752C12.7755 3"
+  ],
+  "canton": "BL",
+  "sourceLang": "en",
+  "learnedAt": "2027-01-01T14:39:18.034Z",
+  "candidateKey": "real-garant-versicherung@muttenz"
+}

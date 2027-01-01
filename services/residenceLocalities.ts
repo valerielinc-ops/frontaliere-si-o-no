@@ -1,5 +1,11 @@
 import manifest from '@/data/residence-localities/manifest.json';
 
+/**
+ * The longest residence an application takes, country included (applicationConciergeCore.js,
+ * assistedApplicationCandidateEdits.js). The fields count, they never cut.
+ */
+export const MAX_RESIDENCE_LENGTH = 120;
+
 const countries = manifest.countries as Record<string, string>;
 const catalogues = import.meta.glob<string[]>('../data/residence-localities/[A-Z][A-Z].json', { import: 'default' });
 const cache = new Map<string, Promise<string[]>>();

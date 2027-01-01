@@ -22,6 +22,7 @@ const CANDIDATE_EMAIL_LABELS: Array<[RegExp, (match: RegExpMatchArray) => string
   [/^customer_intro$/, () => 'Benvenuto'],
   [/^customer_materials_received$/, () => 'CV ricevuto'],
   [/^customer_materials_reminder$/, () => 'Promemoria 48 h'],
+  [/^customer_cv_unreadable(?:_\d)?$/, () => 'CV da rimandare leggibile'],
   [/^customer_submitted$/, () => 'Conferma invio'],
   [/^customer_charged$/, () => 'Ricevuta dell’addebito'],
   [/^customer_charge_declined_1$/, () => 'Primo addebito rifiutato'],

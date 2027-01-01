@@ -5,15 +5,15 @@ import {
   APPLICATION_CONCIERGE_CONSENT_VERSIONS, APPLICATION_CONCIERGE_SERVICES_COLLECTION,
   acceptedPositionsCount, serviceIsActive, servicePositionLimit, timestampMillis,
 } from './applicationConciergeConstants.js';
+import { MAX_UPLOAD_BYTES, storableContentType } from './lib/uploadedFileType.js';
 import { uploadOwnedArtifact, ownedArtifactGeneration, deleteOwnedArtifactGeneration } from './lib/ownedGcsArtifact.js';
 import { conciergeMatchingRuntimeRef, mergeConciergeMatchingRuntime } from './applicationConciergeRuntime.js';
 
-export const CONCIERGE_MAX_CV_BYTES = 5 * 1024 * 1024;
+export const CONCIERGE_MAX_CV_BYTES = MAX_UPLOAD_BYTES;
 const COLLECTION = 'pending_material_copies';
 const REQUESTS = 'material_copy_requests';
 const OPERATION_MS = 60_000; // An operation lease, never a data-retention period.
 const CLEANUP_PAGE_SIZE = 50;
-const TYPES = new Set(['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document']);
 const ID = value => typeof value === 'string' && /^[A-Za-z0-9_-]{1,200}$/.test(value);
 const hash = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 const fail = code => Object.assign(new Error(code), { code });
@@ -178,7 +178,7 @@ export function conciergeMaterialCopy({ db, bucket, serviceId, sourceServiceId =
       }
       const sourceGeneration = String(metadata.generation || '');
       if (!/^\d+$/.test(sourceGeneration) || !Number.isSafeInteger(Number(metadata.size)) || Number(metadata.size) <= 0
-        || Number(metadata.size) > CONCIERGE_MAX_CV_BYTES || !TYPES.has(String(metadata.contentType).toLowerCase())) throw fail('material_copy_source_invalid');
+        || Number(metadata.size) > CONCIERGE_MAX_CV_BYTES) throw fail('material_copy_source_invalid');
       const pinned = await db.runTransaction(async tx => {
         const marker = (await tx.get(refs.marker)).data();
         const request = (await tx.get(refs.request)).data();
@@ -210,7 +210,7 @@ export function conciergeMaterialCopy({ db, bucket, serviceId, sourceServiceId =
       try {
         uploadStarted = true;
         const upload = await uploadOwnedArtifact({ bucket, key: record.key, buffer, writeId: record.writeId,
-          options: { contentType: String(metadata.contentType).toLowerCase(), metadata: { metadata: { materialCopySha256: sourceSha256 } } }, acknowledged,
+          options: { contentType: storableContentType(metadata.contentType), metadata: { metadata: { materialCopySha256: sourceSha256 } } }, acknowledged,
           recoverAcknowledgedWrite: false });
         generation = upload?.generation;
       } catch (error) {

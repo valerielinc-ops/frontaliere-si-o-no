@@ -23,7 +23,7 @@ import { isPlausibleEmail } from './assistedApplicationAiJob.js';
 import { candidateWithEdits, factSourcesNow, formAnswersWithEdits, questionsForCandidate } from './assistedApplicationCandidateEdits.js';
 import { withRegisteredCandidateEmail } from './assistedApplicationDocumentIdentity.js';
 import { CvCommitError, saveAnswersWithCv } from './assistedApplicationCvCommit.js';
-import { keptAnswersForOwner } from './assistedApplicationKeptAnswers.js';
+import { keptAnswersForOwner, keptAnswersSettledBy } from './assistedApplicationKeptAnswers.js';
 import { MAX_ANSWER_CHARS } from './lib/answerRules.js';
 import { answerContractRequiredDetails } from './assistedApplicationAnswerConfirmation.js';
 import { answerConfirmationSnapshotsFor, loadRunnerAnswerContext, orderQuestionAnswerContext, resolveAnswerCommunicationLocale } from './assistedApplicationAnswerEvidence.js';
@@ -58,6 +58,7 @@ import { assignUnmatchedMessage, unmatchedForAdmin } from './assistedApplication
 import { sanitizeRunnerDoctor } from './assistedApplicationSwissRunner.js';
 import { recordManualSend } from './assistedApplicationSendLimits.js';
 import { sendWaitDueAt } from './assistedApplicationSendWait.js';
+import { receivedFilesForOwner } from './assistedApplicationReceivedFiles.js';
 
 export const AUTOMATION_ADMIN_ACTIONS = new Set([
   'automationStart',
@@ -109,7 +110,8 @@ const MAX_SENT_FILES = 2 + MAX_REQUIRED_DOCUMENTS * MAX_FILES_PER_DOCUMENT;
 async function sentView(sent, sign) {
   if (!sent || typeof sent !== 'object') return null;
   const files = (Array.isArray(sent.files) ? sent.files : []).filter((file) => SENT_KINDS.has(file?.kind)).slice(0, MAX_SENT_FILES);
-  const [letterUrl, ...urls] = await Promise.all([sign(sent.letterKey), ...files.map((file) => sign(file.key))]);
+  const notSent = (Array.isArray(sent.notSent) ? sent.notSent : []).filter((file) => file?.kind === 'document').slice(0, MAX_SENT_FILES);
+  const [letterUrl, ...urls] = await Promise.all([sign(sent.letterKey), ...[...files, ...notSent].map((file) => sign(file.key))]);
   return {
     at: Number(sent.at) || null,
     channel: String(sent.channel || ''),
@@ -126,6 +128,8 @@ async function sentView(sent, sign) {
     confirmedBy: sent.confirmedBy === 'owner' || sent.confirmedBy === 'acknowledgement' ? sent.confirmedBy : null,
     letterUrl: letterUrl || null,
     files: files.map((file, index) => ({ kind: file.kind, name: String(file.name || ''), url: urls[index] || null })),
+    // Given by the candidate, and the portal had no field for them.
+    notSent: notSent.map((file, index) => ({ name: String(file.name || ''), url: urls[files.length + index] || null })),
   };
 }
 
@@ -185,7 +189,8 @@ export async function loadAutomationForAdmin(db, orderId, { signUrl } = {}) {
       ownerReviewRequired: item.ownerReviewRequired === true,
       ownerReviewStatus: item.ownerReviewStatus || null,
     }));
-  if (!flow && !draft && !inbox.length && !accounts.length && !followup && !orderSnapshot.data()?.candidateAlias?.address) return null;
+  if (!flow && !draft && !inbox.length && !accounts.length && !followup && !orderSnapshot.data()?.candidateAlias?.address
+    && !orderSnapshot.data()?.emailFilesReceivedAt) return null;
   // One signature per key and load: the CV that left is usually the tailored CV signed here already.
   const signatures = new Map();
   const signed = (key) => {
@@ -222,6 +227,8 @@ export async function loadAutomationForAdmin(db, orderId, { signUrl } = {}) {
     candidateAlias: orderSnapshot.data()?.candidateAlias?.address || null,
     accounts,
     followup,
+    // Every file the candidate sent by e-mail and what became of it, and those that did not arrive.
+    receivedFiles: await receivedFilesForOwner({ db, orderId, order, draft, flow, signUrl: signed }),
     interviewPrep: interviewPrep ? { status: interviewPrep.status || 'preparing', sentAt: interviewPrep.sentAt || null, questions: interviewPrep.questions || 0, stories: interviewPrep.stories || 0 } : null,
     flow: flow ? {
       state: flow.state || null,
@@ -719,7 +726,7 @@ export async function handleAutomationAdminAction(db, raw, adminEmail, deps) {
         await saveAnswersWithCv({
           db, bucket: deps.bucket, orderId, order, flow, draft, answers, answerQuestionSnapshots: suppliedSnapshots,
           answerSnapshotQuestions: visibleQuestions, nowMs, answerActor: 'owner', communicationLocale, requireAnswerContracts: deps.requireAnswerContracts === true,
-          keptAnswers: { drop: Object.keys(answers) },
+          keptAnswers: { drop: keptAnswersSettledBy(flow, answers) },
         });
       } catch (error) {
         if (error instanceof CvCommitError) throw new AutomationAdminError(error.code, error.status, error.details);
@@ -988,7 +995,7 @@ async function fillKitFor(db, orderId, deps, { confirmNotReceived = false, nowMs
   // The requested documents the candidate gave, each file a signed link too.
   const extra = await Promise.all(extraDocumentsToSend(draft, flow, orderId).map(async (document) => ({
     ...document,
-    files: (await Promise.all(document.files.map(async (file) => ({ url: await sign(file.key), detectedType: file.detectedType })))).filter((file) => file.url),
+    files: (await Promise.all(document.files.map(async (file) => ({ url: await sign(file.key), detectedType: file.detectedType, name: file.name })))).filter((file) => file.url),
   })));
   return buildFillKit({
     orderId,

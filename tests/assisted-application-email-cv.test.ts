@@ -152,7 +152,7 @@ describe('CV by e-mail reply', () => {
     expect(database.read(replyPath)).toMatchObject({ status: 'received', cv: 'stored', attempts: 0, text: 'Ciao Valerie, ho il permesso G e sono disponibile dal 1° novembre.' });
   });
 
-  it('deletes its file when a retried transaction finds a CV uploaded meanwhile', async () => {
+  it('keeps its file apart when a retried transaction finds a CV uploaded meanwhile', async () => {
     const database = store();
     const bucket = fakeBucket();
     // First attempt: no CV yet, but the commit loses to an upload from the order page; Firestore retries.
@@ -166,22 +166,27 @@ describe('CV by e-mail reply', () => {
     };
     const result = await handleAssistedApplicationEmailCv(request(rawMessage()), { db: contended, bucket, secret: SECRET });
     // The CV loses to the page's; the reply's text is still read for its facts.
-    expect(result.body).toEqual({ ok: true, matched: true, cv: 'already_present', reply: 'queued' });
-    expect(bucket.files.size).toBe(0);
+    expect(result.body).toEqual({ ok: true, matched: true, cv: 'already_present', reply: 'queued', files: { kept: 1, assigned: 0, missed: 0 } });
     expect(database.read(`assisted_applications/${ORDER}`)).toMatchObject({ cvStorageKey: `assisted-application-uploads/${ORDER}/page.pdf` });
+    // One copy, and the record of the received files names it (owner rule of 2027-01-01: a document is never lost).
+    const { files: [received] } = database.read(`${BASE}/automation/received_files`) as any;
+    expect(received).toMatchObject({ name: 'CV María.pdf', looksLikeCv: true });
+    expect(received.usedAs).toBeUndefined();
+    expect([...bucket.files.keys()]).toEqual([received.key]);
   });
 
   it('never replaces an existing CV, but still reads the reply of an order that has one (case 8BhQom09)', async () => {
     const withCv = store({ cvStorageKey: `assisted-application-uploads/${ORDER}/old.pdf` });
     const bucket = fakeBucket();
     expect((await handleAssistedApplicationEmailCv(request(rawMessage()), { db: withCv.db, bucket, secret: SECRET })).body)
-      .toEqual({ ok: true, matched: true, cv: 'already_present', reply: 'queued' });
-    expect(bucket.files.size).toBe(0);
+      .toEqual({ ok: true, matched: true, cv: 'already_present', reply: 'queued', files: { kept: 1, assigned: 0, missed: 0 } });
     expect(withCv.read(BASE)).toMatchObject({ cvStorageKey: `assisted-application-uploads/${ORDER}/old.pdf` });
+    // The new one is kept among the received files: assisted-application-email-attachments.test.ts.
+    expect([...bucket.files.keys()]).toEqual([expect.stringMatching(new RegExp(`^assisted-application-uploads/${ORDER}/mail-[0-9a-f]{40}\\.pdf$`))]);
     expect(withCv.list(`${BASE}/candidate_replies/`)).toHaveLength(1);
   });
 
-  it('ignores forged senders; a non-CV file is not stored but the text is read', async () => {
+  it('ignores forged senders; a program is not stored but the text is read', async () => {
     const forged = rawMessage({ auth: 'mx.cloudflare.net; dkim=fail; spf=fail' });
     const forgedStore = store();
     expect((await handleAssistedApplicationEmailCv(request(forged), { db: forgedStore.db, bucket: fakeBucket(), secret: SECRET })).body)
@@ -190,7 +195,7 @@ describe('CV by e-mail reply', () => {
     const exe = rawMessage({ attachment: Buffer.from('MZ\u0090\u0000binary'), filenameHeader: 'filename="cv.exe"' });
     const bucket = fakeBucket();
     expect((await handleAssistedApplicationEmailCv(request(exe), { db: store().db, bucket, secret: SECRET })).body)
-      .toEqual({ ok: true, matched: true, cv: 'none', reply: 'queued' });
+      .toEqual({ ok: true, matched: true, cv: 'none', reply: 'queued', files: { kept: 0, assigned: 0, missed: 1 } });
     expect(bucket.files.size).toBe(0);
   });
 

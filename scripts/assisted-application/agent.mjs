@@ -17,7 +17,7 @@ import { currentPortalCodeVersion } from './lib/portal-code-version.mjs';
 
 import { appendFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
-import { ASSISTED_APPLICATION_STORAGE_BUCKET, detectCvFileType } from '../../functions/src/assistedApplicationCvCheck.js';
+import { ASSISTED_APPLICATION_STORAGE_BUCKET } from '../../functions/src/assistedApplicationCvCheck.js';
 import { ASSISTED_APPLICATION_ORDER_ID_RE } from '../../functions/src/assistedApplicationConstants.js';
 import { aliasLocalPart } from '../../functions/src/assistedApplicationAlias.js';
 import { getFirestoreDb } from '../lib/firestore-admin.mjs';
@@ -52,6 +52,7 @@ import { boundRunnerEvent, questionDetailsForEvent } from './lib/question-detail
 import { compactApplicationContract, mergeApplicationContracts } from './lib/portal/application-contract.mjs';
 import { aliasPropagationWait } from './lib/alias-readiness.mjs';
 import { shouldDownloadOriginalCv } from './lib/cv-download-policy.mjs';
+import { readableCv } from './lib/sendable-files.mjs';
 
 const BUCKET = ASSISTED_APPLICATION_STORAGE_BUCKET;
 // dry_run: the submission without the final click, for the owner's tests.
@@ -239,14 +240,22 @@ async function main() {
 
   let cvBuffer;
   let cvType;
+  let cvConvertedFrom = null;
+  // A photo, an ODT or an RTF is read and sent as the PDF made of it. What no converter opens stays on the order
+  // and the person is asked for another version (`cv_unreadable`, assistedApplicationFlow.js).
   const loadOriginalCv = async () => {
+    const failed = mode === 'draft' ? 'draft_failed' : 'submit_failed';
     try {
-      [cvBuffer] = await bucket.file(order.cvStorageKey).download();
-      cvType = detectCvFileType(cvBuffer.subarray(0, 8));
-      if (!cvType) throw new Error('cv_type_unknown');
+      const [stored] = await bucket.file(order.cvStorageKey).download();
+      const cv = await readableCv(stored, order.cvStorageKey);
+      if (!cv.type) {
+        await report({ type: failed, error: `cv_unreadable:${cv.sourceType}` });
+        return false;
+      }
+      ({ buffer: cvBuffer, type: cvType, convertedFrom: cvConvertedFrom } = cv);
       return true;
     } catch (error) {
-      await report({ type: mode === 'draft' ? 'draft_failed' : 'submit_failed', error: `cv_unavailable:${safeErrorCode(error)}` });
+      await report({ type: failed, error: `cv_unavailable:${safeErrorCode(error)}` });
       return false;
     }
   };
@@ -334,7 +343,7 @@ async function main() {
       log: (line) => console.log(`[assisted-application] ${line}`),
     }) : null;
     const event = await submitApplication({
-      order, orderId, flow: executionFlow, draft: submitDraft, cvBuffer, cvType, bucket, runKey, sendCascade: sendEmailCascade,
+      order, orderId, flow: executionFlow, draft: submitDraft, cvBuffer, cvType, cvConvertedFrom, bucket, runKey, sendCascade: sendEmailCascade,
       portalStopRecovery: submissionSnapshot.data()?.portalStopRecovery,
       planReuse,
       dryRun,

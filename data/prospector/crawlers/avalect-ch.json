@@ -1,0 +1,24 @@
+{
+  "companyKey": "avalect-ch",
+  "companyName": "Avalect GmbH",
+  "companyHost": "avalect.ch",
+  "verifiedEmployerDomain": "avalect.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.avalect.ch/dienstleistung/personal/beratung/"
+  ],
+  "detailTemplate": "/jobs/offene-stellen/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Health Care & Medtech",
+    "Finanzen / HR / Administration"
+  ],
+  "canton": "ZG",
+  "sourceLang": "de",
+  "learnedAt": "2027-01-01T14:52:57.924Z",
+  "candidateKey": "avalect"
+}
