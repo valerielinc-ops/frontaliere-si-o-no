@@ -176,8 +176,15 @@ describe('traffic scheduler Cloud dispatch', () => {
   it('uses a complete blobless checkout for the non-thin history push', () => {
     const workflow = readFileSync(`${root}/.github/workflows/traffic-scheduler.yml`, 'utf8');
     const checkout = workflow.match(/- name: Checkout[\s\S]*?- name: Setup Node\.js/u)?.[0] ?? '';
+    const retry = workflow.match(/- name: Retry Checkout[\s\S]*?- name: Setup Node\.js/u)?.[0] ?? '';
 
     expect(checkout).toContain('fetch-depth: 0');
     expect(checkout).toContain('filter: blob:none');
+    expect(checkout).toContain('continue-on-error: true');
+    expect(retry).toContain("if: steps.checkout.outcome == 'failure'");
+    expect(retry).toContain('uses: actions/checkout@v7');
+    expect(retry).toContain('fetch-depth: 0');
+    expect(retry).toContain('filter: blob:none');
+    expect(retry).not.toContain('continue-on-error');
   });
 });

@@ -55,13 +55,24 @@ jobs:
 
     steps:
       - name: Checkout
+        id: checkout
         uses: actions/checkout@v7
+        # A one-off connection loss while fetching a promised blob should not
+        # discard this collection slot. The retry below is still fail-closed.
+        continue-on-error: true
         with:
           # The shared main-push helper deliberately uses a complete non-thin
           # pack for shallow Actions checkouts. This writer also commits the
           # rolling border-wait history; keeping the commit graph complete
           # prevents that pack from stalling in the push tail after the live
           # Firestore snapshot has already been collected.
+          fetch-depth: 0
+          filter: blob:none
+
+      - name: Retry Checkout after a transient fetch failure
+        if: steps.checkout.outcome == 'failure'
+        uses: actions/checkout@v7
+        with:
           fetch-depth: 0
           filter: blob:none
 
