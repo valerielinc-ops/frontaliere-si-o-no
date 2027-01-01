@@ -40,6 +40,7 @@ import {
 } from './lib/facebook-links.mjs';
 import { isGeneratedSocialCopyMode, loadSocialCopyPack, releaseUnpublishedSocialCopyAssignmentBestEffort, selectSocialCopyForPublish, socialCopyLedgerFields, socialCopyTrackingContent } from './lib/social-copy-pack.mjs';
 import { withoutPrivateEvents } from './lib/private-event-sources.mjs';
+import { withoutSportsDays } from './lib/sports-days.mjs';
 import {
   markSocialPublishReservationPublished,
   releaseSocialPublishReservation,
@@ -333,7 +334,7 @@ export async function run(opts = {}) {
   // Eventfrog AGB §17(6): its content may only announce the event on our own
   // page, never feed a social post — even if a record ever reached this file.
   const loaded = loadEventsDataset(path.join(repoRoot, 'data', 'events.json'));
-  const dataset = { ...loaded, events: withoutPrivateEvents(loaded.events) };
+  const dataset = { ...loaded, events: withoutSportsDays(withoutPrivateEvents(loaded.events)) };
   const todayIso = opts.todayIso || isoDay(new Date());
   const upcoming = upcomingEvents(dataset.events, todayIso);
   if (upcoming.length === 0) {

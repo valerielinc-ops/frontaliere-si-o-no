@@ -472,6 +472,20 @@ jobs:
         timeout-minutes: 10
         run: node scripts/crawl-classicascona-events.mjs
 
+      # Sports calendar of guidle (owner decision, 2027-01-01): matches grouped by
+      # sport, hall and day, facts only, no descriptions to rewrite. Last of the
+      # crawls: it reads the same host as the guidle step above, and a slow day
+      # must not take time from the other sources. About 15,000 match pages,
+      # Ticino first, read over the first days; same isolation contract.
+      - name: Crawl guidle.com sports calendar (nationwide)
+        id: crawl-guidle-sport
+        if: ${{ !inputs.myswitzerland_ids && !inputs.guidle_ids && !inputs.tio_ids }}
+        continue-on-error: true
+        timeout-minutes: 50
+        env:
+          GUIDLE_SPORT_CRAWL_BUDGET_MS: 2400000
+        run: node scripts/crawl-guidle-sport.mjs
+
       - name: Merge private event-description source backlog
         id: merge-descriptions
         if: always() && inputs.dry_run != true && inputs.dry_run != 'true'
@@ -609,6 +623,7 @@ jobs:
             --path data/events/checkpoints/ \
             --path data/events/by-source/guidle.json \
             --path data/events/by-source/myswitzerland.json \
+            --optional-path data/events/by-source/guidle-sport.json \
             --path data/events-translation-cache.json \
             --path data/events-geocode-cache.json \
             --branch "$EVENTS_REFRESH_BRANCH" \
@@ -726,7 +741,7 @@ jobs:
             --path data/events-image-manifest.json
             --path data/events/checkpoints/
           )
-          for source in ge-agenda openagenda fr-agenda nw-agenda ow-agenda lu-stadt-agenda chur-agenda herisau-agenda schwyz-agenda classicascona; do
+          for source in ge-agenda openagenda fr-agenda nw-agenda ow-agenda lu-stadt-agenda chur-agenda herisau-agenda schwyz-agenda classicascona guidle-sport; do
             if [ -f "data/events/by-source/${source}.json" ]; then
               paths+=(--path "data/events/by-source/${source}.json")
             fi
@@ -775,6 +790,16 @@ jobs:
         run: |
           if [ "${{ steps.crawl-classicascona.outcome }}" = "failure" ]; then
             echo "::error::Crawl classicAscona concerts (TI, organizer JSON-LD) failed this run — previous classicascona slice kept, the other sources were published via continue-on-error; this needs investigation."
+            exit 1
+          fi
+
+      - name: Surface guidle sports calendar crawl failures (continue-on-error must not hide them)
+        # Twin of the steps above for "Crawl guidle.com sports calendar": what the
+        # run read before the source refused it is published, and the job fails.
+        if: always()
+        run: |
+          if [ "${{ steps.crawl-guidle-sport.outcome }}" = "failure" ]; then
+            echo "::error::Crawl guidle.com sports calendar failed this run — the other sources were published via continue-on-error; this needs investigation."
             exit 1
           fi
 
@@ -845,6 +870,7 @@ jobs:
           - Crawl herisau.ch agenda (AR): ${{ steps.crawl-herisau.outcome }}
           - Crawl gemeindeschwyz.ch agenda (SZ): ${{ steps.crawl-schwyz.outcome }}
           - Crawl classicAscona concerts (TI): ${{ steps.crawl-classicascona.outcome }}
+          - Crawl guidle.com sports calendar: ${{ steps.crawl-guidle-sport.outcome }}
           - Assemble events dataset: ${{ steps.assemble.outcome }}
           - Refresh weekend-digest article: ${{ steps.digest.outcome }}
           - Gate (vitest): ${{ steps.gate.outcome }}

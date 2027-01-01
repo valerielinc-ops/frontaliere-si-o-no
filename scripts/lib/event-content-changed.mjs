@@ -6,7 +6,7 @@
  */
 const CONTENT_FIELDS = [
   'title', 'titleByLocale', 'description', 'descriptionByLocale', 'startDate', 'endDate',
-  'startTime', 'endTime', 'everyDay', 'venue', 'comune', 'canton', 'price',
+  'startTime', 'endTime', 'everyDay', 'venue', 'comune', 'canton', 'price', 'fixtures',
 ];
 /** A repeated event lists at most its next ten days. */
 const LISTED_DATES = 10;

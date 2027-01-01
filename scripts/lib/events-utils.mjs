@@ -97,6 +97,14 @@ export const EVENT_SOURCES = {
     homepage: 'https://www.guidle.com/de',
     canton: null,
   },
+  // The same portal's sports calendar: one event per sport, hall and day, with
+  // its matches (scripts/lib/guidle-sport.mjs). Facts only, no texts, no images.
+  'guidle-sport': {
+    key: 'guidle-sport',
+    label: 'Guidle',
+    homepage: 'https://www.guidle.com/de',
+    canton: null,
+  },
   myswitzerland: {
     key: 'myswitzerland',
     label: 'MySwitzerland',
