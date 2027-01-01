@@ -187,6 +187,8 @@ const translations: Record<string, string> = {
  'profile.save': 'Salva',
  'profile.saved': 'Salvato!',
  'profile.saving': 'Salvataggio...',
+ 'profile.saveFailed': "Le ultime modifiche non sono ancora salvate nel profilo. Sono ancora in questa pagina: controlla la connessione e tocca Riprova prima di chiuderla.",
+ 'profile.residenceNotSaved': "Questo luogo non è ancora salvato nel profilo perché è troppo lungo: accorcialo e lo salviamo subito. Il testo resta qui.",
  'profile.savedSuccess': 'Profilo aggiornato con successo',
  'profile.cancel': 'Annulla',
  'profile.logout': 'Esci',

@@ -180,6 +180,8 @@ const deVita: Record<string, string> = {
  'profile.save': 'Speichern',
  'profile.saved': 'Gespeichert!',
  'profile.saving': 'Speichern...',
+ 'profile.saveFailed': "Deine letzten Änderungen sind noch nicht im Profil gespeichert. Sie stehen noch auf dieser Seite: Prüfe deine Verbindung und tippe auf „Erneut versuchen“, bevor du die Seite schließt.",
+ 'profile.residenceNotSaved': "Dieser Ort ist noch nicht im Profil gespeichert, weil er zu lang ist: Kürze ihn, dann speichern wir ihn sofort. Der Text bleibt hier.",
  'profile.savedSuccess': 'Profil erfolgreich aktualisiert',
  'profile.cancel': 'Abbrechen',
  'profile.logout': 'Abmelden',

@@ -187,6 +187,7 @@ import {
 } from './src/assistedApplicationInbound.js';
 import { ensureOrderAlias } from './src/assistedApplicationAlias.js';
 import { codexStructured } from './src/lib/codexStructured.js';
+import { candidateSkillsProblem, distinctSkills } from './src/lib/candidateSkills.js';
 import { checkAnswersWithAi } from './src/assistedApplicationAnswerCheck.js';
 import {
   ASSISTED_APPLICATION_ANSWER_AI_RC_KEY,
@@ -3662,17 +3663,10 @@ export const saveCandidateJobProfileSkills = onCall(
     const userId = request.auth?.uid;
     if (!userId) throw new HttpsError('unauthenticated', 'Sign in is required.');
     const input = request.data?.skills;
-    if (!Array.isArray(input) || input.length > 40) throw new HttpsError('invalid-argument', 'invalid_candidate_skills');
-    const skills = [];
-    const seen = new Set();
-    for (const value of input) {
-      if (typeof value !== 'string') throw new HttpsError('invalid-argument', 'invalid_candidate_skill');
-      const skill = value.replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 100);
-      const key = skill.toLocaleLowerCase();
-      if (!skill || seen.has(key)) continue;
-      seen.add(key);
-      skills.push(skill);
-    }
+    if (!Array.isArray(input) || !input.every((value) => typeof value === 'string')) throw new HttpsError('invalid-argument', 'invalid_candidate_skills');
+    const skills = distinctSkills(input);
+    // Refused whole, never cut: the page keeps the text and says why (functions/src/lib/candidateSkills.js).
+    if (candidateSkillsProblem(skills)) throw new HttpsError('invalid-argument', 'invalid_candidate_skills');
     await getAdminDb().collection('candidate_job_profiles').doc(userId).set({
       userId,
       skills,

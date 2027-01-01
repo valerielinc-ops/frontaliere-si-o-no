@@ -2,7 +2,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import Autocomplete from '@/components/shared/Autocomplete';
 import TextLimitHint from '@/components/shared/TextLimitHint';
 import { useLocale, useTranslation } from '@/services/i18n';
-import { formatResidenceLocation, loadResidenceLocalities, parseResidenceLocation, residenceCountries } from '@/services/residenceLocalities';
+import { formatResidenceLocation, loadResidenceLocalities, MAX_RESIDENCE_LENGTH, parseResidenceLocation, residenceCountries } from '@/services/residenceLocalities';
 
 /** Preserve the existing location contract while making country provenance explicit. */
 export default function ResidenceLocationInput({ value, onChange, countryCode, disabled = false, error, label }: { value: string; onChange: (value: string, countryCode?: string) => void; countryCode?: string; disabled?: boolean; error?: string; label?: string }) {
@@ -52,10 +52,8 @@ export default function ResidenceLocationInput({ value, onChange, countryCode, d
   };
   const hint = status === 'loading' ? 'residenceLoading' : status === 'error' ? 'residenceUnavailable'
     : country ? 'residenceManual' : 'residenceChooseCountry';
-  // The whole location, country included, is refused past 120 characters (applicationConciergeCore.js,
-  // assistedApplicationCandidateEdits.js): the field counts, it never cuts.
   const countrySuffixLength = formatResidenceLocation('x', country, locale).length - 1;
-  const maxTownLength = Math.max(1, 120 - countrySuffixLength);
+  const maxTownLength = Math.max(1, MAX_RESIDENCE_LENGTH - countrySuffixLength);
   const control = 'mt-1 min-h-11 w-full rounded-xl border border-edge bg-surface px-3 py-2.5 text-base text-heading focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
   return <div className="min-w-0 space-y-3">
     <div>

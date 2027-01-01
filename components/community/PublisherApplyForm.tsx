@@ -22,6 +22,8 @@ import { useAuth, getAuthEmail, getUserDisplayName } from '@/services/authServic
 import { trackPublisherApplyClick } from '@/services/publisherAnalyticsService';
 import UploadProblemNotice, { type FailedUpload } from '@/components/shared/UploadProblemNotice';
 import { MAX_UPLOAD_BYTES, prepareUpload, safeUploadName, sendToStorage } from '@/services/uploadedFile';
+import { useTextDraft } from '@/hooks/useTextDraft';
+import { textDraftScope } from '@/services/textDrafts';
 
 interface PublisherApplyFormProps {
   jobId: string;
@@ -43,6 +45,14 @@ const PublisherApplyForm: React.FC<PublisherApplyFormProps> = ({ jobId, publishe
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [draftRestored, setDraftRestored] = useState(false);
+  // The message stays in this browser until it is sent. Not the name, the address or the CV: the next person on
+  // this device must not find them.
+  const draft = useTextDraft(textDraftScope('publisher-apply', jobId), { message }, (stored) => {
+    if (typeof stored.message !== 'string' || !stored.message || message) return;
+    setMessage(stored.message);
+    setDraftRestored(true);
+  });
   const [cvUrl, setCvUrl] = useState('');
   const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
@@ -184,6 +194,7 @@ const PublisherApplyForm: React.FC<PublisherApplyFormProps> = ({ jobId, publishe
       // applicants too (session-debounced: no double-count with the page CTAs).
       void trackPublisherApplyClick(jobId, { eventId: application.id });
       setStatus('success');
+      draft.clear();
     } catch (error) {
       setStatus('error');
       Analytics.trackUIInteraction('publisher', 'apply', 'submit', 'error');
@@ -281,6 +292,7 @@ const PublisherApplyForm: React.FC<PublisherApplyFormProps> = ({ jobId, publishe
       <div>
         <label htmlFor="apply-message" className={labelClass}>{t('publisherApply.message')}</label>
         <textarea id="apply-message" rows={4} value={message} onChange={e => setMessage(e.target.value)} className={`${inputClass} resize-y min-h-[100px]`} />
+        {draftRestored && <p role="status" className="mt-1 text-xs text-subtle">{t('textDraft.restored')}</p>}
       </div>
       <label className="flex items-start gap-2 text-sm text-body cursor-pointer">
         <input type="checkbox" checked={consent} onChange={e => setConsent(e.target.checked)} className="mt-1 flex-shrink-0" />

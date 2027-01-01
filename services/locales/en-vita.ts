@@ -180,6 +180,8 @@ const enVita: Record<string, string> = {
  'profile.save': 'Save',
  'profile.saved': 'Saved!',
  'profile.saving': 'Saving...',
+ 'profile.saveFailed': "Your latest changes are not saved to your profile yet. They are still on this page: check your connection and tap Try again before closing it.",
+ 'profile.residenceNotSaved': "This place is not saved to your profile yet because it is too long: shorten it and we save it right away. The text stays here.",
  'profile.savedSuccess': 'Profile updated successfully',
  'profile.cancel': 'Cancel',
  'profile.logout': 'Sign out',
