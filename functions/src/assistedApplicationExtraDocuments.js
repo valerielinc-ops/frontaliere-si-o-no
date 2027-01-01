@@ -11,6 +11,9 @@
  *     owner-curated list that the candidate sees in the review interface.
  *   flow.documents           uploaded or prepared material from the review page:
  *     { [id]: { preparedAt, files: [{ key, name, size, detectedType, uploadedAt, clientCheck }] } }
+ *   absorbedIds             the ids of the generic entries a requirement stands for besides its own
+ *     (groupGenericDocuments): read from the draft every time, stored only in the owner's curated list.
+ *   formRequired            general certificates the live form asks for by a mandatory field of its own.
  *   localOnly                files held in browser memory for a postal packet; no file data is stored here.
  *
  * A required document is uploaded or the application waits (owner decision
@@ -26,7 +29,7 @@
 
 import { safeFileStem } from './assistedApplicationAiDraftCore.js';
 import { DOCUMENT_KINDS } from './assistedApplicationConstants.js';
-import { isDegreeCertificateRequirement, isPhotoRequirement } from './lib/assistedApplicationDocumentKind.js';
+import { genericDocumentFamily, isDegreeCertificateRequirement, isPhotoRequirement } from './lib/assistedApplicationDocumentKind.js';
 import { detectCvFileType, isAssistedApplicationCvKey } from './assistedApplicationCvCheck.js';
 
 export { DOCUMENT_KINDS };
@@ -79,6 +82,47 @@ export function documentFileId(key) {
   return String(key || '').split('/').pop();
 }
 
+/** Every id a requirement answers to: its own first, then the generic entries it stands for. */
+export function documentIdsOf(document) {
+  if (typeof document === 'string') return [document];
+  return [document?.id, ...(Array.isArray(document?.absorbedIds) ? document.absorbedIds : [])].filter(Boolean).map(String);
+}
+
+/** The requirement an id names, also the id of an entry it stands for (an older page, hold or runner event). */
+export function requiredDocumentById(draft, flow, id) {
+  return requiredDocumentsFor(draft, flow).find((document) => documentIdsOf(document).includes(String(id || ''))) || null;
+}
+
+/** The holds as the current draft names them: `document:certificati` is the hold of the group it belongs to. */
+export function currentDocumentHolds(holds, draft, flow) {
+  const list = (Array.isArray(holds) ? holds : []).map(String);
+  if (!list.some((hold) => hold.startsWith('document:'))) return [...new Set(list)];
+  const owners = new Map(requiredDocumentsFor(draft, flow)
+    .flatMap((document) => documentIdsOf(document).map((id) => [`document:${id}`, `document:${document.id}`])));
+  return [...new Set(list.map((hold) => owners.get(hold) || hold))];
+}
+
+/**
+ * Whether a hold names a document that groupGenericDocuments reads differently from the draft: an entry of a
+ * group, or general certificates that became optional. Such a hold may date from before the grouping.
+ */
+export function holdsTouchedByGrouping(holds, draft, flow) {
+  if (flow?.requestedDocumentsOverride === true) return false;
+  const held = (Array.isArray(holds) ? holds : []).map(String).filter((hold) => hold.startsWith('document:'));
+  if (!held.length) return false;
+  const asWritten = new Map(requiredDocumentsOf(draft).map((document) => [document.id, document]));
+  return requiredDocumentsFor(draft, flow)
+    .filter((document) => document.absorbedIds || document.required !== asWritten.get(document.id)?.required)
+    .some((document) => documentIdsOf(document).some((id) => held.includes(`document:${id}`)));
+}
+
+/** What the candidate gave under every id of a requirement, each file once. */
+function givenFilesOf(documents, document) {
+  const files = documentIdsOf(document)
+    .flatMap((id) => (Array.isArray(documents?.[id]?.files) ? documents[id].files : []));
+  return files.filter((file, index) => !file?.key || files.findIndex((other) => other?.key === file.key) === index);
+}
+
 /**
  * The review page's view of the requested documents: what the posting asks
  * and what the candidate gave (names and browser verdicts).
@@ -90,7 +134,7 @@ export function documentsView(draft, flow, fileUrls = {}) {
       ...document,
       files: flow?.postalSubmission?.enabled === true && document.localOnly
         ? []
-        : (Array.isArray(given.files) ? given.files : []).map((file) => ({
+        : givenFilesOf(flow?.documents, document).map((file) => ({
         id: documentFileId(file.key),
         name: text(file.name, 120),
         url: fileUrls[documentFileId(file.key)] || null,
@@ -136,6 +180,8 @@ export function requiredDocumentsOf(draft) {
     const instructions = text(item.instructions, 500);
     const delivery = item.delivery === 'offline' ? 'offline'
       : item.delivery === 'service' && id === 'curriculum_vitae' ? 'service' : null;
+    const absorbedIds = [...new Set((Array.isArray(item.absorbedIds) ? item.absorbedIds : []).map(docId))]
+      .filter((other) => other && other !== id).slice(0, MAX_REQUIRED_DOCUMENTS);
     const exemptions = [...new Set((Array.isArray(item.exemptions) ? item.exemptions : [])
       .filter((reason) => ['municipal_resident', 'municipal_employee'].includes(reason)))].slice(0, 2);
     out.push({
@@ -161,15 +207,76 @@ export function requiredDocumentsOf(draft) {
       ...(instructions ? { instructions } : {}),
       ...(delivery ? { delivery } : {}),
       ...(exemptions.length ? { exemptions } : {}),
+      ...(absorbedIds.length ? { absorbedIds } : {}),
+      ...(item.formRequired === true ? { formRequired: true } : {}),
     });
     if (out.length >= MAX_REQUIRED_DOCUMENTS) break;
   }
-  return out;
+  // An entry listed on its own answers for itself.
+  return out.map((document) => {
+    if (!document.absorbedIds) return document;
+    const { absorbedIds, ...own } = document;
+    const free = absorbedIds.filter((id) => !seen.has(id));
+    return free.length ? { ...own, absorbedIds: free } : own;
+  });
 }
 
-/** The operator's list replaces extracted requirements for this order only. */
+/** The same passage of the posting: one quote, or one that contains the other. */
+function samePassage(left, right) {
+  const [a, b] = [left, right].map((quote) => ` ${String(quote || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `);
+  return a.trim() !== '' && b.trim() !== '' && (a.includes(b) || b.includes(a));
+}
+
+/**
+ * A posting's open list is one request, not one per word (a real order of 2026-12: «dossier completi (curriculum
+ * vitae, attestati, certificati, ecc.)» became two mandatory documents, and a candidate with one language
+ * certificate could never complete the second). Entries of one passage that only name certificates in general
+ * (genericDocumentFamily) are read as one requirement: any file given under any of their ids fulfils it.
+ *
+ * Diplomas named in general stay a requirement of their own, because they are a title the employer wants to see;
+ * the general certificates next to them become optional, so that whoever has only the diploma is not held, and
+ * nothing leaves without it (unless the live form has a mandatory field for them: then they stay required). Everything with a name of its own (work references, a given school's diploma, a
+ * test, school reports, an extract of a register) is never touched.
+ *
+ * Done when the draft is read, never when it is written: orders already open are covered, and the draft keeps
+ * what the posting says word by word.
+ */
+export function groupGenericDocuments(documents) {
+  const out = [];
+  const diplomas = documents.filter((document) => genericDocumentFamily(document.label, document.kind) === 'diploma');
+  for (const document of documents) {
+    if (genericDocumentFamily(document.label, document.kind) !== 'certificate' || document.delivery || document.localOnly) {
+      out.push({ document, quotes: null });
+      continue;
+    }
+    const group = out.find((entry) => entry.quotes?.some((quote) => samePassage(quote, document.quote)));
+    if (!group) {
+      out.push({ document, quotes: [document.quote] });
+      continue;
+    }
+    group.quotes.push(document.quote);
+    group.document = {
+      ...group.document,
+      label: text(`${group.document.label}, ${document.label}`, 160),
+      kind: 'certificate',
+      keywords: [...new Set([...group.document.keywords, ...document.keywords])].slice(0, 12),
+      required: group.document.required || document.required,
+      ...(group.document.formRequired || document.formRequired ? { formRequired: true } : {}),
+      absorbedIds: [...(group.document.absorbedIds || []), document.id],
+    };
+  }
+  return out.map(({ document, quotes }) => (document.required && !document.formRequired && quotes
+    && diplomas.some((diploma) => diploma.required && quotes.some((quote) => samePassage(quote, diploma.quote)))
+    ? { ...document, required: false } : document));
+}
+
+/**
+ * What the candidate is asked for. The operator's list replaces the extracted requirements for this order only,
+ * and is read as written: two entries there are two documents.
+ */
 export function requiredDocumentsFor(draft, flow) {
-  if (flow?.requestedDocumentsOverride !== true) return requiredDocumentsOf(draft);
+  if (flow?.requestedDocumentsOverride !== true) return groupGenericDocuments(requiredDocumentsOf(draft));
   return requiredDocumentsOf({ ...(draft || {}), requiredDocuments: flow.requestedDocuments });
 }
 
@@ -231,6 +338,7 @@ export function mergeRequiredDocuments(...sources) {
         continue;
       }
       existing.document.required = existing.document.required || document.required;
+      if (document.required && genericDocumentFamily(document.label, document.kind) === 'certificate') existing.document.formRequired = true;
       if (!existing.document.quote && document.quote) existing.document.quote = document.quote;
       if (document.kind === 'photo') {
         if (!existing.document.accept && document.accept) existing.document.accept = document.accept;
@@ -260,8 +368,8 @@ export function openRequiredDocuments(draft, documents = {}, flow = null) {
       }
       if (document.delivery === 'offline') return !Number(given?.preparedAt);
       if (document.delivery === 'service') return false;
+      if (document.kind !== 'photo') return givenFilesOf(documents, document).length === 0;
       const files = Array.isArray(given?.files) ? given.files : [];
-      if (document.kind !== 'photo') return files.length === 0;
       const sharedPhotoFiles = Array.isArray(documents?.photo?.files) ? documents.photo.files : [];
       const profilePhoto = flow?.photo && typeof flow.photo === 'object' ? [{
         key: flow.photo.key,
@@ -275,8 +383,17 @@ export function openRequiredDocuments(draft, documents = {}, flow = null) {
     .map((document) => document.id);
 }
 
-/** The files the candidate gave for one document, kept only inside the order's folder. */
-export function documentFilesOf(flow, orderId, id) {
+/**
+ * The files the candidate gave for one document, kept only inside the order's folder. With a requirement that
+ * stands for several entries (absorbedIds), those of each of them; with an id, those stored under that id.
+ */
+export function documentFilesOf(flow, orderId, document) {
+  const ids = documentIdsOf(document);
+  const files = ids.flatMap((id) => storedFilesOf(flow, orderId, id));
+  return ids.length < 2 ? files : files.filter((file, index) => files.findIndex((other) => other.key === file.key) === index);
+}
+
+function storedFilesOf(flow, orderId, id) {
   const files = flow?.documents?.[id]?.files;
   const prefix = `assisted-application-uploads/${orderId}/doc-${String(id || '').slice(0, 30)}-`;
   const orderPrefix = `assisted-application-uploads/${orderId}/`;
@@ -295,6 +412,17 @@ export function documentFilesOf(flow, orderId, id) {
         && DOCUMENT_TYPES.includes(file?.detectedType);
     })
     .slice(0, MAX_FILES_PER_DOCUMENT);
+}
+
+/**
+ * The `documents` patch that changes one stored file, or takes it away (no `change`), under the ids it is stored
+ * under: a file never moves from the entry it was given for to another one of its group.
+ */
+export function documentFilePatch(flow, orderId, document, key, change = null) {
+  return Object.fromEntries(documentIdsOf(document)
+    .map((id) => [id, storedFilesOf(flow, orderId, id)])
+    .filter(([, files]) => files.some((file) => file.key === key))
+    .map(([id, files]) => [id, { files: files.flatMap((file) => (file.key !== key ? [file] : change ? [change(file)] : [])) }]));
 }
 
 /** Only candidate images that satisfy a photo field's live constraints. */
@@ -316,29 +444,43 @@ export function photoFilesOf(flow, orderId, document) {
 }
 
 /**
+ * The files of a document as they leave: one given under two entries of the same group (to lift both holds) is
+ * the same paper, and leaves once.
+ */
+export function documentFilesToSend(flow, orderId, document) {
+  if (document?.kind === 'photo') return photoFilesOf(flow, orderId, document);
+  const files = documentFilesOf(flow, orderId, document);
+  if (!document?.absorbedIds?.length) return files;
+  const slotOf = (file) => documentIdsOf(document).find((id) => (flow?.documents?.[id]?.files || []).some((item) => item?.key === file.key));
+  return files.filter((file, index) => !files.slice(0, index).some((other) => file.name && other.name === file.name
+    && Number(other.size) > 0 && Number(other.size) === Number(file.size) && other.detectedType === file.detectedType
+    && slotOf(other) !== slotOf(file)));
+}
+
+/**
  * What leaves with the application besides the CV and the letter: every
  * requested document the candidate gave files for, with its form slot.
  * @returns {Array<{id:string, slot:string, label:string, kind:string, keywords:string[], files:Array<{key:string, name:string, detectedType:string}>}>}
  */
 export function extraDocumentsToSend(draft, flow, orderId) {
+  // A group keeps its first entry's slot, and the others' slots stay empty: no later document changes slot.
   let nextExtraSlot = 0;
   let photoSlotAssigned = false;
+  const slots = new Map();
+  const listed = flow?.requestedDocumentsOverride === true ? requiredDocumentsFor(draft, flow) : requiredDocumentsOf(draft);
+  for (const document of listed) {
+    if (document.kind === 'photo' && !photoSlotAssigned) {
+      photoSlotAssigned = true;
+      slots.set(document.id, 'photo');
+    } else {
+      nextExtraSlot += 1;
+      slots.set(document.id, `extra_${nextExtraSlot}`);
+    }
+  }
   return requiredDocumentsFor(draft, flow)
-    .map((document) => {
-      let slot;
-      if (document.kind === 'photo' && !photoSlotAssigned) {
-        photoSlotAssigned = true;
-        slot = 'photo';
-      } else {
-        nextExtraSlot += 1;
-        slot = `extra_${nextExtraSlot}`;
-      }
-      let files = documentFilesOf(flow, orderId, document.id);
-      if (document.kind === 'photo') files = photoFilesOf(flow, orderId, document);
-      return { ...document, slot, files };
-    })
+    .map((document) => ({ ...document, slot: slots.get(document.id), files: documentFilesToSend(flow, orderId, document) }))
     .filter((document) => document.files.length > 0)
-    .map(({ quote, required, ...document }) => document);
+    .map(({ quote, required, absorbedIds, formRequired, ...document }) => document);
 }
 
 /**
@@ -353,12 +495,12 @@ export function enclosedDocumentLabels(draft, flow, orderId) {
       .filter((document) => {
         const given = flow?.documents?.[document.id] || {};
         if (given.exemption && (document.exemptions || []).includes(given.exemption)) return false;
-        return document.required || given.preparedAt || (Array.isArray(given.files) && given.files.length > 0);
+        return document.required || given.preparedAt || givenFilesOf(flow?.documents, document).length > 0;
       })
       .map((document) => document.label);
   }
   if (flow) return extraDocumentsToSend(draft, flow, orderId).map((document) => document.label);
-  return requiredDocumentsOf(draft).filter((document) => document.required).map((document) => document.label);
+  return requiredDocumentsFor(draft, null).filter((document) => document.required).map((document) => document.label);
 }
 
 /** "Bulletins_scolaires_2_Mario_Rossi.pdf": the document's label, its number when it has several files, the candidate. */

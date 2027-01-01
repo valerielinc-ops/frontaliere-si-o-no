@@ -2,7 +2,7 @@
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 import { DOCUMENT_CHECK_VERSION } from './lib/assistedApplicationDocumentCheckVersion.js';
 import { hasAssistedApplicationConsent, isAssistedApplicationOrderActive } from './assistedApplicationConstants.js';
-import { CLIENT_CHECK_VERDICTS, MAX_DOCUMENT_BYTES, documentFileId, documentFilesOf, requiredDocumentsFor, sanitizeClientCheck } from './assistedApplicationExtraDocuments.js';
+import { CLIENT_CHECK_VERDICTS, MAX_DOCUMENT_BYTES, documentFileId, documentFilePatch, documentFilesOf, requiredDocumentById, sanitizeClientCheck } from './assistedApplicationExtraDocuments.js';
 import { retentionPurgeDueAt, talentPoolConsentActive } from './assistedApplicationRetention.js';
 
 export class DocumentRecheckError extends Error {
@@ -28,12 +28,12 @@ function sourceOf({ order, flow, draft }, claims, documentId, fileId, nowMs) {
   if ((claims.consentBound && flow.state !== 'submitted') || ['withdrawn', 'refunded', 'cancelled'].includes(flow.state)) fail('not_allowed', 403);
   // Paper-application scans are assembled for printing without document-content rechecks.
   if (flow.postalSubmission?.enabled === true) fail('not_allowed', 403);
-  const document = requiredDocumentsFor(draft, flow).find(item => item.id === documentId);
-  const files = document ? documentFilesOf(flow, claims.orderId, documentId) : [];
+  const document = requiredDocumentById(draft, flow, documentId);
+  const files = document ? documentFilesOf(flow, claims.orderId, document) : [];
   const file = files.find(item => documentFileId(item.key) === fileId);
   if (!file) fail('invalid_file', 404);
   const contextSha256 = digest(JSON.stringify({ document, key: file.key, size: file.size, uploadedAt: file.uploadedAt, detectedType: file.detectedType }));
-  return { document, file, files, contextSha256 };
+  return { flow, document, file, contextSha256 };
 }
 
 function verifyDescriptor(value, secret, nowMs) {
@@ -102,8 +102,8 @@ export async function recheckStoredDocument({ db, bucket, claims, documentId, fi
     const [currentMetadata] = await object.getMetadata();
     if (String(currentMetadata.generation) !== generation || currentMetadata.md5Hash !== md5Hash || Number(currentMetadata.size) !== size) fail('file_changed');
     if (Number(current.file.clientCheck?.version || 0) > DOCUMENT_CHECK_VERSION) fail('check_version_changed');
-    transaction.set(flowRef, { documents: { [documentId]: { files: current.files.map(file => file === current.file
-      ? { ...file, clientCheck, documentCheckProof: proof } : file) } } }, { merge: true });
+    transaction.set(flowRef, { documents: documentFilePatch(current.flow, claims.orderId, current.document, current.file.key,
+      file => ({ ...file, clientCheck, documentCheckProof: proof })) }, { merge: true });
     return { state: 'checked', clientCheck };
   });
 }

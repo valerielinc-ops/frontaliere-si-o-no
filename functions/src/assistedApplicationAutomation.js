@@ -1183,6 +1183,7 @@ export async function sweepStaleCandidateOrders({ db, runEffect, nowMs = Date.no
       .get(),
   ]);
   let flowArchived = 0;
+  let regrouped = 0;
   let cvArchived = 0;
   let failed = 0;
   const effectRunner = typeof runEffect === 'function' ? runEffect : async () => ({ ok: true });
@@ -1199,6 +1200,12 @@ export async function sweepStaleCandidateOrders({ db, runEffect, nowMs = Date.no
         nowMs,
       });
       if (result.ok) flowArchived += 1;
+      // The read above found a hold the draft no longer asks for (assistedApplicationFlow.js): released now, at
+      // the first sweep, not at the reminder that may be a week away. No extra query, and one tick per order.
+      if (result.ignored === 'holds_regrouped') {
+        const ticked = await applyAutomationEvent({ db, orderId: doc.id, event: { type: 'tick' }, actor: 'document-grouping', runEffect: effectRunner, nowMs });
+        if (ticked.ok) regrouped += 1;
+      }
     } catch (error) {
       failed += 1;
       console.error('[assistedApplicationAutomation] stale candidate flow archive failed', doc.id, error instanceof Error ? error.message : String(error));
@@ -1225,7 +1232,7 @@ export async function sweepStaleCandidateOrders({ db, runEffect, nowMs = Date.no
     }
   }
 
-  return { flowArchived, cvArchived, total: flowArchived + cvArchived, failed };
+  return { flowArchived, cvArchived, regrouped, total: flowArchived + cvArchived, failed };
 }
 
 /**
@@ -1264,6 +1271,10 @@ export async function runAutomationSweep({ db, runEffect, nowMs = Date.now(), po
   try {
     const stale = await sweepStaleCandidateOrders({ db, runEffect, nowMs });
     if (stale.total) summary.staleArchived = stale.total;
+    if (stale.regrouped) {
+      summary.documentsRegrouped = stale.regrouped;
+      summary.ticks += stale.regrouped;
+    }
     if (stale.failed) summary.failed += stale.failed;
   } catch (error) {
     summary.failed += 1;
