@@ -4008,11 +4008,12 @@ export const sweepAssistedApplicationAutomation = onSchedule(
   },
 );
 
-// Fase 2: the customer's reply to valerie@ — the CV it carries and the facts it
+// Fase 2: the customer's reply to valerie@ — the files it carries and the facts it
 // states — handed over raw by the Cloudflare Email Worker (x-stop-secret gate,
-// as outreachStopReply).
+// as outreachStopReply). 1GiB and 300 s: a message of up to 25 MB is read whole,
+// its photos may become a PDF, and the last document given may restart the flow.
 export const assistedApplicationEmailCv = onRequest(
-  { region: 'europe-west6', memory: '512MiB', timeoutSeconds: 60, cors: false },
+  { region: 'europe-west6', memory: '1GiB', timeoutSeconds: 300, cors: false },
   async (req, res) => {
     try {
       const { newsletterSecret } = await getNewsletterSecrets();
@@ -4021,9 +4022,10 @@ export const assistedApplicationEmailCv = onRequest(
         bucket: getAssistedApplicationStorage().bucket(ASSISTED_APPLICATION_STORAGE_BUCKET),
         secret: newsletterSecret,
         isEnabled: (orderId) => isAutomationEnabledFor(orderId),
+        runEffect: (context) => runAutomationEffect(context),
       });
-      // Outcome codes only, never the sender or the order: the dropped replies are visible too.
-      console.log('[assistedApplicationEmailCv]', JSON.stringify({ matched: Boolean(body.matched), reason: body.reason || null, cv: body.cv || null, reply: body.reply || null }));
+      // Outcome codes and counts only, never the sender, the order or a file's name: the dropped replies are visible too.
+      console.log('[assistedApplicationEmailCv]', JSON.stringify({ matched: Boolean(body.matched), reason: body.reason || null, cv: body.cv || null, reply: body.reply || null, files: body.files || null }));
       res.status(status).json(body);
     } catch (error) {
       console.error('[assistedApplicationEmailCv]', error instanceof Error ? error.message : String(error));

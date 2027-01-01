@@ -96,7 +96,8 @@ export function automationEmailKey(effect, flow) {
     || effect.kind === 'candidate_posting_withdrawn' || WAIT_EXPIRED_EMAILS.has(effect.kind)) {
     return `auto_${effect.kind}`;
   }
-  return `auto_${effect.kind}_r${round}${effect.held ? '_held' : ''}`;
+  // `mail`: the review can start because of a file the candidate e-mailed, also in a round announced before.
+  return `auto_${effect.kind}_r${round}${effect.held ? '_held' : ''}${effect.mail ? `_mail${effect.mail}` : ''}`;
 }
 
 async function sendAutomationEmail({ db, orderId, effect, flow, nowMs, deps }) {

@@ -15,8 +15,11 @@
 import { decode as decodeNamedEntities } from 'html-entities';
 import { EMAIL_RE } from './emailValidation.js';
 
-const MAX_PARTS = 40;
+// A phone mails every photo as a part of its own: the cap bounds the work, it must not cut a real message.
+const MAX_PARTS = 120;
 const MAX_DEPTH = 4;
+// A message forwarded as an attachment, and one forwarded inside it.
+const MAX_NESTED_MESSAGES = 2;
 const MAX_HTML_LINKS_TO_APPEND = 20;
 const MAX_HTML_LINK_LENGTH = 2048;
 
@@ -217,8 +220,11 @@ function appendHtmlOnlyLinks(plainText, html) {
   return `${original.trimEnd()}${original.trim() ? '\n\n' : ''}${lines.join('\n')}`;
 }
 
-function collectParts(headerText, body, depth, out) {
-  if (out.length >= MAX_PARTS) return;
+function collectParts(headerText, body, depth, out, limits) {
+  if (out.length >= MAX_PARTS) {
+    limits.incomplete = true;
+    return;
+  }
   const headers = parseHeaders(headerText);
   const contentType = header(headers, 'content-type') || 'text/plain';
   const boundary = parameter(contentType, 'boundary');
@@ -228,10 +234,11 @@ function collectParts(headerText, body, depth, out) {
     for (const section of sections) {
       if (section.startsWith('--')) break;
       const { headerText: partHeaders, body: partBody } = splitHeaderBody(section.replace(/^\r?\n/, ''));
-      collectParts(partHeaders, partBody.replace(/\r?\n$/, ''), depth + 1, out);
+      collectParts(partHeaders, partBody.replace(/\r?\n$/, ''), depth + 1, out, limits);
     }
     return;
   }
+  if (/^multipart\//i.test(contentType) && depth) limits.incomplete = true;
   const disposition = header(headers, 'content-disposition');
   const contentDisposition = disposition.split(';')[0].trim().toLowerCase();
   const contentId = header(headers, 'content-id').replace(/^<|>$/g, '').trim();
@@ -254,16 +261,46 @@ const looksLikeHtmlBody = (value) => {
     && /<\/(?:p|div|table|tr|td|a|html|body|span|strong|b|i)\s*>|<img\b[^>]*\bsrc\s*=/i.test(text);
 };
 
+const publicPart = ({ filename, contentType, contentDisposition, contentId, content }) => ({
+  filename,
+  contentType,
+  ...(contentDisposition ? { contentDisposition } : {}),
+  ...(contentId ? { contentId } : {}),
+  content,
+});
+
+/**
+ * Every part that is a file, not only the named ones: a PDF or a photo sent without a name, and the files
+ * inside a message forwarded as an attachment (the message itself when it carries none).
+ */
+function filesAmong(parts, nested) {
+  const files = [];
+  for (const part of parts) {
+    if (part.contentType === 'message/rfc822') {
+      const inner = nested < MAX_NESTED_MESSAGES ? parseMimeMessage(part.content, nested + 1).files : [];
+      if (inner.length) files.push(...inner);
+      else files.push({ ...publicPart(part), filename: part.filename || 'message.eml' });
+    } else if (part.isAttachment || !/^(?:text|multipart|message)\//.test(part.contentType)) {
+      files.push(publicPart(part));
+    }
+  }
+  return files;
+}
+
 /**
  * @param {Buffer|string} raw RFC 5322 message
- * @returns {{headers:Array<[string,string]>, from:string, replyTo:string, subject:string, text:string,
- *   attachments:Array<{filename:string, contentType:string, contentDisposition?:string, contentId?:string, content:Buffer}>}}
+ * @returns {{headers:Array<[string,string]>, from:string, replyTo:string, subject:string, text:string, html:string,
+ *   attachments:Array<{filename:string, contentType:string, contentDisposition?:string, contentId?:string, content:Buffer}>,
+ *   files:Array<{filename:string, contentType:string, contentDisposition?:string, contentId?:string, content:Buffer}>,
+ *   incomplete:boolean}} `files`: the attachments, plus the unnamed files and those of a forwarded message;
+ *   `incomplete`: the message has more parts than were read
  */
-export function parseMimeMessage(raw) {
+export function parseMimeMessage(raw, nested = 0) {
   const { headerText, body } = splitHeaderBody(raw);
   const headers = parseHeaders(headerText);
   const parts = [];
-  collectParts(headerText, body, 0, parts);
+  const limits = { incomplete: false };
+  collectParts(headerText, body, 0, parts, limits);
   const textPart = parts.find((part) => !part.isAttachment && part.contentType === 'text/plain');
   const htmlPart = parts.find((part) => !part.isAttachment && part.contentType === 'text/html');
   let text = '';
@@ -289,13 +326,10 @@ export function parseMimeMessage(raw) {
     replyTo: replyToHeaders.length === 1 ? decodeEncodedWords(replyToHeaders[0][1]) : '',
     subject: decodeEncodedWords(header(headers, 'subject')),
     text,
-    attachments: parts.filter((part) => part.isAttachment).map(({ filename, contentType, contentDisposition, contentId, content }) => ({
-      filename,
-      contentType,
-      ...(contentDisposition ? { contentDisposition } : {}),
-      ...(contentId ? { contentId } : {}),
-      content,
-    })),
+    html: htmlText,
+    attachments: parts.filter((part) => part.isAttachment).map(publicPart),
+    files: filesAmong(parts, nested),
+    incomplete: limits.incomplete,
   };
 }
 

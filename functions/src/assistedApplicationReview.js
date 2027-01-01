@@ -58,6 +58,7 @@ import { answerMemoryProposals, loadAnswerMemory, rememberFreeAnswers } from './
 import { answerRevision, answerRevisionsFor, answerRevisionText, candidateEditFlow, candidateEditSnapshot, candidateReviewFlow, candidateVisibleAnswers, sameCandidateEditSnapshot } from './assistedApplicationEditSnapshot.js';
 import { ORDER_QUESTION_ANSWER_EVIDENCE_VERSION } from './assistedApplicationCandidateEdits.js';
 import { followupRefFor } from './assistedApplicationFollowup.js';
+import { changeReceivedFile, RECEIVED_FILE_ACTIONS, receivedFilesForCandidate } from './assistedApplicationReceivedFiles.js';
 import { fitNoticeOf } from './assistedApplicationFitNotice.js';
 import { companyContactsFor } from './applicationContactsStore.js';
 import { readAssistedPublicJob } from './assistedApplicationJobCard.js';
@@ -906,7 +907,7 @@ async function savePhotoChange({ db, bucket, orderId, order, flow, draft, action
  * (assistedApplicationExtraDocuments.js). A requirement that stands for several
  * entries of the posting keeps each file under the id it was given for.
  */
-async function saveDocumentChange({ db, bucket, orderId, flow, requested, action, body, nowMs }) {
+export async function saveDocumentChange({ db, bucket, orderId, flow, requested, action, body, nowMs }) {
   const flowRef = flowRefFor(db, orderId);
   const filesOf = (current) => documentFilesOf(current, orderId, requested);
   const canStoreFile = !requested.localOnly
@@ -1114,6 +1115,8 @@ export async function handleAssistedApplicationReview(req, deps) {
         // apart from a technical write, which never touches these values.
         answerRevisions: answerRevisionsFor({ secret: authorization.reviewSecret, orderId, round: Number(flow?.round) || 1,
           ids: (payload.questions || []).map((question) => question.id), answers: visibleAnswers }),
+        // The files sent by e-mail that nobody gave a purpose yet, and those that did not arrive.
+        receivedFiles: await receivedFilesForCandidate({ db: deps.db, orderId, order, draft, flow: reviewFlow, signUrl: sign }),
         employerResponse: employerResponseView(employerResponse),
         employerResponseTimeline: employerResponseTimelineView(employerResponseTimeline),
         // «Chi contattare in azienda»: people named on public pages, once the application is confirmed sent.
@@ -1124,7 +1127,7 @@ export async function handleAssistedApplicationReview(req, deps) {
 
     const body = req.body && typeof req.body === 'object' ? req.body : {};
     const action = String(body.action || '');
-    if (!ACTIONS.has(action) && !FOLLOWUP_ACTIONS.has(action)) throw new ReviewError('invalid_action');
+    if (!ACTIONS.has(action) && !FOLLOWUP_ACTIONS.has(action) && !RECEIVED_FILE_ACTIONS.has(action)) throw new ReviewError('invalid_action');
     const claims = await authorize(String(body.t || ''), { ...deps, nowMs });
     const { orderId, round, kind } = claims;
     // A follow-up link acts only on its follow-up, a review link only on the review.
@@ -1192,6 +1195,17 @@ export async function handleAssistedApplicationReview(req, deps) {
       if (flow.state !== 'candidate_review' || draft?.tailoredCv?.status !== 'ready' || !draft.tailoredCv.cv) throw new ReviewError('not_allowed', 409);
       const photo = await savePhotoChange({ db: deps.db, bucket: deps.bucket, orderId, order, flow, draft, action, body, nowMs });
       return { status: 200, body: { ok: true, state: flow.state, photo } };
+    }
+    if (RECEIVED_FILE_ACTIONS.has(action)) {
+      if (!DOCUMENT_STATES.has(flow.state)) throw new ReviewError('not_allowed', 409);
+      // A file the candidate sent by e-mail: given to a document through the same upload as below, or not needed.
+      const refused = await changeReceivedFile({ db: deps.db, bucket: deps.bucket, orderId, flow, draft, action, body, saveDocument: saveDocumentChange, nowMs });
+      if (refused) throw new ReviewError(refused, 409);
+      if (action === 'received_file_remove') return { status: 200, body: { ok: true, state: flow.state } };
+      const given = await applyAutomationEvent({
+        db: deps.db, orderId, event: { type: 'candidate_answers' }, actor: 'candidate', runEffect: deps.runEffect, nowMs,
+      });
+      return { status: 200, body: { ok: true, state: given.flow?.state || flow.state } };
     }
     if (DOCUMENT_ACTIONS.has(action)) {
       if (!DOCUMENT_STATES.has(flow.state)) throw new ReviewError('not_allowed', 409);

@@ -56,6 +56,7 @@ import { assignUnmatchedMessage, unmatchedForAdmin } from './assistedApplication
 import { sanitizeRunnerDoctor } from './assistedApplicationSwissRunner.js';
 import { recordManualSend } from './assistedApplicationSendLimits.js';
 import { sendWaitDueAt } from './assistedApplicationSendWait.js';
+import { receivedFilesForOwner } from './assistedApplicationReceivedFiles.js';
 
 export const AUTOMATION_ADMIN_ACTIONS = new Set([
   'automationStart',
@@ -183,7 +184,8 @@ export async function loadAutomationForAdmin(db, orderId, { signUrl } = {}) {
       ownerReviewRequired: item.ownerReviewRequired === true,
       ownerReviewStatus: item.ownerReviewStatus || null,
     }));
-  if (!flow && !draft && !inbox.length && !accounts.length && !followup && !orderSnapshot.data()?.candidateAlias?.address) return null;
+  if (!flow && !draft && !inbox.length && !accounts.length && !followup && !orderSnapshot.data()?.candidateAlias?.address
+    && !orderSnapshot.data()?.emailFilesReceivedAt) return null;
   // One signature per key and load: the CV that left is usually the tailored CV signed here already.
   const signatures = new Map();
   const signed = (key) => {
@@ -220,6 +222,8 @@ export async function loadAutomationForAdmin(db, orderId, { signUrl } = {}) {
     candidateAlias: orderSnapshot.data()?.candidateAlias?.address || null,
     accounts,
     followup,
+    // Every file the candidate sent by e-mail and what became of it, and those that did not arrive.
+    receivedFiles: await receivedFilesForOwner({ db, orderId, order, draft, flow, signUrl: signed }),
     interviewPrep: interviewPrep ? { status: interviewPrep.status || 'preparing', sentAt: interviewPrep.sentAt || null, questions: interviewPrep.questions || 0, stories: interviewPrep.stories || 0 } : null,
     flow: flow ? {
       state: flow.state || null,
