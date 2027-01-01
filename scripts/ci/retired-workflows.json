@@ -1,5 +1,5 @@
 {
-  "description": "Workflow ritirati: il loro lavoro si fa altrove. close-recovered-failure-issues.mjs chiude `not planned` le issue elencate in issueTitles (titolo esatto) e scan-unreported-failures.mjs ignora le loro run rosse, SOLO se l'API riporta il workflow disattivato o assente. Una voce si aggiunge dopo aver verificato chi fa oggi quel lavoro. Un workflow spento senza sostituto non si registra: send-daily-brief.yml è un blocco del proprietario; rerender-article-hubs.yml è spento ma nessuno rigenera le pagine /argomenti/ (ferme all'8-12-2026); compact-article-shard-history.yml è spento ma i bundle degli shard articoli su GCS non li compatta nessuno.",
+  "description": "Workflow ritirati: il loro lavoro si fa altrove. close-recovered-failure-issues.mjs chiude `not planned` le issue elencate in issueTitles (titolo esatto) e scan-unreported-failures.mjs ignora le loro run rosse, SOLO se l'API riporta il workflow disattivato o assente. Una voce si aggiunge dopo aver verificato chi fa oggi quel lavoro. Un workflow spento senza sostituto non si registra: send-daily-brief.yml è un blocco del proprietario.",
   "workflows": [
     {
       "name": "Sync crawler workflows to the corpus repo",
@@ -61,6 +61,38 @@
       "issueTitles": [
         "CI Failure: Fast Publish Article (near-instant single-article shard push)",
         "Workflow Failure: Fast Publish Article (near-instant single-article shard push)"
+      ]
+    },
+    {
+      "name": "Rerender Article Hubs",
+      "path": ".github/workflows/rerender-article-hubs.yml",
+      "reason": "Rigenerava gli argomenti degli articoli passando dagli shard GitHub.",
+      "replacement": "Il passo `topic-hubs` del corpus rigenera gli argomenti per sezione dopo la pubblicazione dell’API.",
+      "issueTitles": [
+        "CI Failure: Rerender Article Hubs",
+        "Workflow Failure: Rerender Article Hubs",
+        "rerender-article-hubs (frontaliere) failed",
+        "rerender-article-hubs (svizzera) failed"
+      ]
+    },
+    {
+      "name": "Compact article shard history",
+      "path": ".github/workflows/compact-article-shard-history.yml",
+      "reason": "Compattava gli shard degli articoli su GitHub. Gli shard sono ora su GCS.",
+      "replacement": "Il backup notturno del corpus compatta gli otto shard con `runner/steps/maintenance.sh`.",
+      "issueTitles": [
+        "CI Failure: Compact article shard history",
+        "Workflow Failure: Compact article shard history"
+      ]
+    },
+    {
+      "name": "crawler-quarantine-review",
+      "path": ".github/workflows/crawler-quarantine-review.yml",
+      "reason": "Leggeva le ondate del gruppo di quarantena dalla storia di GitHub Actions, dove i crawler non girano più dal 15 dicembre 2026.",
+      "replacement": "Il controllo quotidiano della salute dei crawler (`data/crawler-health.json`) apre e chiude una issue per ogni crawler in errore, compreso l'unico in quarantena. Il ritiro di un crawler resta una decisione del proprietario.",
+      "issueTitles": [
+        "CI Failure: crawler-quarantine-review",
+        "Workflow Failure: crawler-quarantine-review"
       ]
     }
   ]

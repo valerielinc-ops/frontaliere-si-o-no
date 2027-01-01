@@ -74,6 +74,7 @@ import {
 import { ARTICLES_API_BASE as API_BASE } from './lib/articles-api-base.mjs';
 import { EXTERNALLY_SERVED_SECTIONS } from './lib/externally-served-paths.mjs';
 import { ARTICLE_HUB_CARD_LIMIT } from '../packages/articles/engine/shared/articleHubCardBudget.mjs';
+import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 
 const SITE_ORIGIN = process.env.SITE_ORIGIN ?? 'https://frontaliereticino.ch';
 const HUB_LANDINGS_FETCH_TIMEOUT_MS = (() => {
@@ -105,14 +106,57 @@ const SECTION_API = {
   articolifrontaliere: {
     articles: 'articles.json',
     slugKey: 'blog',
+    counter: 'articles',
     topicsSitemap: 'sitemap-topics-frontaliere.xml',
   },
   articolisvizzera: {
     articles: 'swiss-articles.json',
     slugKey: 'swiss',
+    counter: 'swissArticles',
     topicsSitemap: 'sitemap-topics-svizzera.xml',
   },
 };
+
+const TOPIC_INDEX = {
+  it: { segment: 'argomenti', label: 'Articoli' },
+  en: { segment: 'topics', label: 'Articles' },
+  de: { segment: 'themen', label: 'Artikel' },
+  fr: { segment: 'sujets', label: 'Articles' },
+};
+
+/**
+ * Articles published inside the window. An empty date is a real state: the
+ * corpus leaves it blank when a historical date cannot be verified. Any other
+ * value that does not parse, or names a day that does not exist, is a broken
+ * API and throws.
+ */
+export function recentArticleCount(articles, cutoff, now) {
+  return articles.filter(({ id, date }) => {
+    if (!date) return false;
+    const published = Date.parse(date);
+    // `Date.parse` turns 31 November into 1 December: the calendar day must survive a round trip.
+    const day = /^\d{4}-\d{2}-\d{2}/.exec(date)?.[0];
+    if (!Number.isFinite(published) || !day || new Date(Date.parse(day)).toISOString().slice(0, 10) !== day) {
+      throw new Error(`data illeggibile per l'articolo ${id}: ${date}`);
+    }
+    return published >= cutoff && published <= now;
+  }).length;
+}
+
+export function topicIndexCountProblem(html, locale, total, recent) {
+  const label = TOPIC_INDEX[locale].label;
+  const pattern = new RegExp(
+    `<div class=(?:"s-tlbl"|'s-tlbl'|s-tlbl)>\\s*${label}\\s*</div>\\s*<div class=(?:"s-tval"|'s-tval'|s-tval)>\\s*(\\d+)\\s*</div>`,
+    'g',
+  );
+  const counters = [...html.matchAll(pattern)];
+  if (counters.length !== 1) return 'contatore degli articoli assente o ambiguo';
+  const count = Number(counters[0][1]);
+  if (Math.abs(total - count) > recent) {
+    return `indice: ${count}, API: ${total}, pubblicati nelle ultime 48 ore: ${recent}`;
+  }
+  return null;
+}
 
 function fetchHub(url, init = {}) {
   return fetch(url, {
@@ -146,6 +190,10 @@ async function main() {
     process.exit(1);
   }
 
+  const manifest = await getJson(`${API_BASE}/manifest.json`);
+  const recentBySection = new Map();
+  const now = Date.now();
+  const cutoff = now - 48 * 60 * 60 * 1000;
   const slugs = await getJson(`${API_BASE}/slugs.json`);
   /** section -> newest published article id, by date desc. */
   const newestBySection = new Map();
@@ -158,6 +206,11 @@ async function main() {
       process.exit(1);
     }
     const articles = await getJson(`${API_BASE}/${api.articles}`);
+    if (!Array.isArray(articles) || articles.length !== manifest.counts?.[api.counter]) {
+      throw new Error(`${api.articles}: il conteggio non corrisponde al manifest`);
+    }
+    const recent = recentArticleCount(articles, cutoff, now);
+    recentBySection.set(section, { total: articles.length, recent });
     const newest = [...articles].sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
     if (!newest) {
       console.error(`::error::${api.articles} is empty`);
@@ -195,6 +248,16 @@ async function main() {
   for (const route of routes) {
     const url = `${SITE_ORIGIN}${route.prefix}/`;
     const label = `${route.section}/${route.locale}`;
+    const topicUrl = `${url}${TOPIC_INDEX[route.locale].segment}/`;
+    try {
+      const { total, recent } = recentBySection.get(route.section);
+      const problem = topicIndexCountProblem(await getText(topicUrl), route.locale, total, recent);
+      if (problem) throw new Error(problem);
+      lines.push(`ok   ${label} ${topicUrl} — conteggio entro il margine di 48 ore`);
+    } catch (err) {
+      lines.push(`FAIL ${label} ${topicUrl} — ${err.message}`);
+      failed++;
+    }
     let html;
     try {
       const res = await fetchHub(url, { headers: { 'User-Agent': 'check-article-hub-landings' } });
@@ -308,16 +371,18 @@ async function main() {
     );
   }
 
-  // Two pages per route since #5270: the landing and its /tutti/ archive.
-  const probed = routes.length * 2;
+  // Landing, archivio e indice degli argomenti per ogni lingua.
+  const probed = routes.length * 3;
   if (failed > 0) {
     console.error(`::error::${failed} of ${probed} article-hub pages are degraded`);
     process.exit(1);
   }
-  console.log(`[hub-landings] all ${probed} pages healthy (${routes.length} landings + archives)`);
+  console.log(`[hub-landings] all ${probed} pages healthy (${routes.length} percorsi per tipo)`);
 }
 
-main().catch((err) => {
-  console.error(`::error::${err.stack ?? err.message}`);
-  process.exit(1);
-});
+if (isInvokedDirectly(import.meta.url)) {
+  main().catch((err) => {
+    console.error(`::error::${err.stack ?? err.message}`);
+    process.exitCode = 1;
+  });
+}
