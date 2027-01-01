@@ -46,7 +46,7 @@ import { ensureOrderAlias } from './assistedApplicationAlias.js';
 import { factCheckTokens, roundWasSent, transition } from './assistedApplicationFlow.js';
 import { buildFillKit } from './assistedApplicationFillKit.js';
 import { ExtensionAccountError, accountVerificationFor, markExtensionAccountVerified, prepareExtensionAccount } from './assistedApplicationExtensionAccount.js';
-import { MAX_FILES_PER_DOCUMENT, MAX_REQUIRED_DOCUMENTS, documentFilesOf, extraDocumentsToSend, requiredDocumentsFor, requiredDocumentsOf } from './assistedApplicationExtraDocuments.js';
+import { MAX_FILES_PER_DOCUMENT, MAX_REQUIRED_DOCUMENTS, documentFilesOf, documentIdsOf, extraDocumentsToSend, requiredDocumentsFor, requiredDocumentsOf } from './assistedApplicationExtraDocuments.js';
 import { submissionGuard, submissionRefFor } from './assistedApplicationSubmissionGuard.js';
 import { decryptJson, runKeyFrom } from './lib/evidenceCrypto.js';
 import { followupRefFor } from './assistedApplicationFollowup.js';
@@ -269,7 +269,10 @@ export async function loadAutomationForAdmin(db, orderId, { signUrl } = {}) {
       channel: draft.channel || null,
       submissionMethod: draft.submissionMethod || null,
       postalSubmissionProposal: draft.postalSubmissionProposal || null,
-      uploadedDocumentIds: Object.keys(flow?.documents || {}).filter((id) => documentFilesOf(flow, orderId, id).length > 0),
+      uploadedDocumentIds: [...new Set([
+        ...Object.keys(flow?.documents || {}).filter((id) => documentFilesOf(flow, orderId, id).length > 0),
+        ...requiredDocumentsFor(draft, flow).filter((document) => documentFilesOf(flow, orderId, document).length > 0).map(({ id }) => id),
+      ])],
       portalContract: portalApplicationContractView(draft.portalContract, { includeEndpoints: true }),
       verdict: draft.verdict || null,
       summaryIt: draft.summaryIt || '',
@@ -383,14 +386,26 @@ function normalizedPostalSubmission(raw) {
   return { enabled: true, recipient, address, deadline, envelopeMarking, instructions, officialFormUrl };
 }
 
+/**
+ * The owner saves a list shown with its general entries grouped (groupGenericDocuments): an entry that stood for
+ * several of the posting's keeps standing for them, so the files given under their ids stay with it. Entries the
+ * owner listed on their own answer for themselves (requiredDocumentsOf).
+ */
+function keepingGroups(requestedDocuments, previous) {
+  const absorbed = new Map(previous.map((document) => [document.id, document.absorbedIds || []]));
+  return requiredDocumentsOf({ requiredDocuments: requestedDocuments.map((document) => (absorbed.get(document.id)?.length
+    ? { ...document, absorbedIds: absorbed.get(document.id) } : document)) });
+}
+
 function postalPackageTransitionPatch({ requestedDocuments, postalSubmission }) {
   return ({ flow, draft }) => {
-    const retainedDocuments = requestedDocuments.map((document) => ({ ...document }));
-    const requestedIndexes = new Map(retainedDocuments.map((document, index) => [document.id, index]));
     if (!draft || draft.status !== 'ready') throw new AutomationAdminError('draft_not_ready', 409);
     if (flow.state !== 'candidate_review') throw new AutomationAdminError('postal_submission_closed', 409);
     const previous = requiredDocumentsFor(draft, flow);
-    const previousById = new Map(previous.map((document) => [document.id, document]));
+    const retainedDocuments = keepingGroups(requestedDocuments, previous);
+    const indexedById = (documents) => documents.flatMap((document, index) => documentIdsOf(document).map((id) => [id, index]));
+    const requestedIndexes = new Map(indexedById(retainedDocuments));
+    const previousById = new Map(indexedById(previous).map(([id, index]) => [id, previous[index]]));
     // An active candidate may already have uploaded files. The paper packet
     // setup must keep every such slot and its delivery mode so the files stay
     // visible in the protected page and available to the PDF builder.
@@ -458,8 +473,8 @@ async function saveCandidateRequests(db, orderId, raw, { nowMs }) {
   if (!draftSnapshot.exists || draft.status !== 'ready') throw new AutomationAdminError('draft_not_ready', 409);
   // Requests are configured before the candidate review email is released.
   if (flow.state !== 'owner_review') throw new AutomationAdminError('document_requests_closed', 409);
-  const requestedDocuments = normalizedRequestedDocuments(raw.documents);
   const previous = requiredDocumentsFor(draft, flow);
+  const requestedDocuments = keepingGroups(normalizedRequestedDocuments(raw.documents), previous);
   const nextById = new Map(requestedDocuments.map((item) => [item.id, item]));
   const removedIds = previous
     .filter((item) => {
@@ -467,7 +482,9 @@ async function saveCandidateRequests(db, orderId, raw, { nowMs }) {
       return !replacement || (replacement.delivery ?? 'upload') !== (item.delivery ?? 'upload')
         || Boolean(replacement.localOnly) !== Boolean(item.localOnly);
     })
-    .map((item) => item.id);
+    .flatMap((item) => documentIdsOf(item))
+    // An entry of a group the owner now lists on its own keeps its files.
+    .filter((id) => !nextById.has(id) || previous.some((item) => item.id === id));
   const removedKeys = removedIds.flatMap((id) => documentFilesOf(flow, orderId, id).map((file) => file.key));
   const removedDocumentState = Object.fromEntries(removedIds.map((id) => [id, null]));
   await flowRefFor(db, orderId).set({

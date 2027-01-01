@@ -67,3 +67,38 @@ export function isPhotoRequirement(label, kind = null) {
     'foto de perfil', 'fotos de perfil', 'fotografia de perfil', 'foto carnet', 'foto de carnet',
   ].some(phrase => padded.includes(` ${phrase} `));
 }
+
+// Bare plurals of a posting's open list («attestati, certificati, ecc.»): they name no document in particular.
+// A singular («il diploma») or any further word («certificati di lavoro», «diploma SUPSI») names one, and is not here.
+const GENERIC_CERTIFICATE_WORDS = new Set([
+  'attestati', 'attestazioni', 'certificati', 'certificazioni',
+  'zertifikate', 'zertifikaten', 'bescheinigungen', 'nachweise', 'nachweisen', 'zeugnisse', 'zeugnissen',
+  'attestations', 'certificats', 'certifications', 'certificates',
+]);
+const GENERIC_DIPLOMA_WORDS = new Set(['diplomi', 'diplome', 'diplomen', 'diplomes', 'diplomas']);
+// Words around them that still name nothing.
+const GENERIC_LABEL_FILLERS = new Set([
+  'e', 'ed', 'o', 'i', 'gli', 'le', 'di', 'dei', 'degli', 'delle', 'tuoi', 'vostri', 'suoi', 'vari', 'eventuali', 'altri', 'altre', 'relativi', 'copia', 'copie', 'ecc',
+  'und', 'oder', 'sowie', 'die', 'der', 'ihre', 'deine', 'weitere', 'sonstige', 'allfallige', 'entsprechende', 'kopie', 'kopien', 'von', 'usw',
+  'et', 'ou', 'les', 'des', 'de', 'vos', 'tes', 'autres', 'divers', 'eventuels', 'copies',
+  'and', 'or', 'the', 'of', 'your', 'any', 'other', 'relevant', 'copy', 'etc',
+]);
+
+/**
+ * The family of a requested document its posting names only in general: 'certificate' (attestati, certificati,
+ * Zertifikate, attestations…), 'diploma' (diplomi, Diplome, diplômes), or null for a document of its own.
+ * The kind read with the label can only take it out of the family: «Zeugnisse» read as work references or school
+ * reports are not certificates, and count as such only when they were read as certificates.
+ */
+export function genericDocumentFamily(label, kind = null) {
+  const words = normalizeLabel(label).split(' ').filter(word => word && !GENERIC_LABEL_FILLERS.has(word));
+  if (!words.length) return null;
+  // «Diplôme» is the French singular, «Diplome» the German plural.
+  if (words.includes('diplome') && /\u00f4/i.test(String(label).normalize('NFC'))) return null;
+  if (words.every(word => GENERIC_DIPLOMA_WORDS.has(word))) {
+    return ['diploma', 'certificate', 'other'].includes(kind) ? 'diploma' : null;
+  }
+  if (!words.every(word => GENERIC_CERTIFICATE_WORDS.has(word) || GENERIC_DIPLOMA_WORDS.has(word))) return null;
+  if (kind === 'certificate') return 'certificate';
+  return kind === 'other' && !words.some(word => word.startsWith('zeugnis')) ? 'certificate' : null;
+}
