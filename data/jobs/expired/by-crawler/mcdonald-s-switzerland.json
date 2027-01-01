@@ -6782,7 +6782,69 @@
     "streetAddress": "RUE SAINT-LAURENT 20",
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
-    "sourceIdentity": "url:https://jobs.mcdonalds.ch/fr-ch/coordinateur-coordinatrice-de-quart/job/p8-317402-2"
+    "sourceIdentity": "url:https://jobs.mcdonalds.ch/fr-ch/coordinateur-coordinatrice-de-quart/job/p8-317402-2",
+    "previousSlugsByLocale": {
+      "it": [
+        "coordinatore-coordinatore-del-trimestre-mcdonald-s-switzerland-lausanne",
+        "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-lausanne-p8-319870-2"
+      ],
+      "en": [
+        "coordinator-quarter-coordinator-mcdonald-s-switzerland-lausanne",
+        "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-lausanne-p8-317402-2"
+      ],
+      "de": [
+        "koordinator-viertelkoordinator-mcdonald-s-switzerland-lausanne",
+        "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-lausanne-p8-319870-2"
+      ],
+      "fr": [
+        "coordinateur-coordinatrice-de-quart-mcdonald-s-switzerland-lausanne",
+        "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-lausanne-p8-317402-2"
+      ]
+    },
+    "previousSlugCantonByLocale": {
+      "it": {
+        "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-lausanne-p8-319870-2": "VD"
+      },
+      "en": {
+        "coordinator-quarter-coordinator-mcdonald-s-switzerland-lausanne": "VD",
+        "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-lausanne-p8-317402-2": "VD"
+      },
+      "de": {
+        "koordinator-viertelkoordinator-mcdonald-s-switzerland-lausanne": "VD",
+        "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-lausanne-p8-319870-2": "VD"
+      },
+      "fr": {
+        "coordinateur-coordinatrice-de-quart-mcdonald-s-switzerland-lausanne": "VD",
+        "coordinateur-coordinatrice-de-quart-mcdonalds-switzerland-lausanne-p8-317402-2": "VD"
+      }
+    },
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "coordinatore-coordinatore-del-trimestre-mcdonald-s-switzerland-lausanne",
+        "path": "/cerca-lavoro-ticino/coordinatore-coordinatore-del-trimestre-mcdonald-s-switzerland-lausanne",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "coordinatore-coordinatore-del-trimestre-mcdonald-s-switzerland-lausanne",
+        "path": "/en/find-jobs-vaud/coordinatore-coordinatore-del-trimestre-mcdonald-s-switzerland-lausanne",
+        "canton": "VD"
+      },
+      {
+        "locale": "de",
+        "slug": "coordinatore-coordinatore-del-trimestre-mcdonald-s-switzerland-lausanne",
+        "path": "/de/jobs-in-der-waadt/coordinatore-coordinatore-del-trimestre-mcdonald-s-switzerland-lausanne",
+        "canton": "VD"
+      },
+      {
+        "locale": "fr",
+        "slug": "coordinatore-coordinatore-del-trimestre-mcdonald-s-switzerland-lausanne",
+        "path": "/fr/trouver-emploi-vaud/coordinatore-coordinatore-del-trimestre-mcdonald-s-switzerland-lausanne",
+        "canton": "VD"
+      }
+    ],
+    "id": "mcdonald-s-switzerland-9d729049e998"
   },
   {
     "slug": "crew-mcdonalds-switzerland-olten-p8-318769-6",
@@ -7379,7 +7441,61 @@
     "streetAddress": "PLACE DE LA GARE 8",
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
-    "sourceIdentity": "url:https://jobs.mcdonalds.ch/fr-ch/crew/job/p8-317382-1"
+    "sourceIdentity": "url:https://jobs.mcdonalds.ch/fr-ch/crew/job/p8-317382-1",
+    "previousSlugsByLocale": {
+      "it": [
+        "equipaggio-mcdonald-s-switzerland-chatel-st-denis"
+      ],
+      "en": [
+        "crew-mcdonalds-switzerland-chatel-st-denis-p8-317382-1"
+      ],
+      "de": [
+        "besatzung-mcdonald-s-switzerland-chatel-st-denis"
+      ],
+      "fr": [
+        "crew-mcdonald-s-switzerland-chatel-st-denis",
+        "crew-mcdonalds-switzerland-chatel-st-denis-p8-317382-1"
+      ]
+    },
+    "previousSlugCantonByLocale": {
+      "en": {
+        "crew-mcdonalds-switzerland-chatel-st-denis-p8-317382-1": "FR"
+      },
+      "de": {
+        "besatzung-mcdonald-s-switzerland-chatel-st-denis": "FR"
+      },
+      "fr": {
+        "crew-mcdonald-s-switzerland-chatel-st-denis": "FR",
+        "crew-mcdonalds-switzerland-chatel-st-denis-p8-317382-1": "FR"
+      }
+    },
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "equipaggio-mcdonald-s-switzerland-chatel-st-denis",
+        "path": "/cerca-lavoro-ticino/equipaggio-mcdonald-s-switzerland-chatel-st-denis",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "equipaggio-mcdonald-s-switzerland-chatel-st-denis",
+        "path": "/en/find-jobs-fribourg/equipaggio-mcdonald-s-switzerland-chatel-st-denis",
+        "canton": "FR"
+      },
+      {
+        "locale": "de",
+        "slug": "equipaggio-mcdonald-s-switzerland-chatel-st-denis",
+        "path": "/de/jobs-in-freiburg/equipaggio-mcdonald-s-switzerland-chatel-st-denis",
+        "canton": "FR"
+      },
+      {
+        "locale": "fr",
+        "slug": "equipaggio-mcdonald-s-switzerland-chatel-st-denis",
+        "path": "/fr/trouver-emploi-fribourg/equipaggio-mcdonald-s-switzerland-chatel-st-denis",
+        "canton": "FR"
+      }
+    ],
+    "id": "mcdonald-s-switzerland-d05b472a297c"
   },
   {
     "slug": "crew-mcdonalds-switzerland-oftringen-p8-318430-2",

@@ -1,7 +1,7 @@
 {
   "key": "postauto",
   "label": "PostAuto AG",
-  "generatedAt": "2027-01-01T10:32:46.439Z",
+  "generatedAt": "2027-01-01T22:30:17.670Z",
   "total": 9,
   "discovered": 8,
   "parsed": 8,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 9,
-  "durationMs": 24481,
-  "avgDurationMs": 24481,
+  "durationMs": 25048,
+  "avgDurationMs": 25048,
   "durationHistory": [
-    24481
+    25048
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://job.post.ch/default/job/Responsable-d'%C3%A9quipe-Personnel-de-conduite/75605-fr_FR",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:32:33.332Z",
+      "crawledAt": "2027-01-01T22:30:04.663Z",
       "addressLocality": "Aubonne",
       "addressRegion": "VD",
       "streetAddress": "Aubonne",
@@ -85,7 +85,7 @@
       "url": "https://job.post.ch/default/job/Sicherheitsspezialistin-%C3%96ffentlicher-Verkehr/75095-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:32:32.896Z",
+      "crawledAt": "2027-01-01T22:30:04.270Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "streetAddress": "Wallisellen",
@@ -132,7 +132,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Fahrerin/75339-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:32:32.497Z",
+      "crawledAt": "2027-01-01T22:30:03.845Z",
       "addressLocality": "Reichenburg",
       "addressRegion": "SZ",
       "streetAddress": "Reichenburg",
@@ -179,7 +179,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Fahrerin/75555-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:32:32.112Z",
+      "crawledAt": "2027-01-01T22:30:03.381Z",
       "addressLocality": "Brig",
       "addressRegion": "VS",
       "streetAddress": "Brig",
@@ -226,7 +226,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Fahrerin/75569-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:32:31.741Z",
+      "crawledAt": "2027-01-01T22:30:02.907Z",
       "addressLocality": "Laax GR",
       "addressRegion": "GR",
       "streetAddress": "Laax GR",
@@ -272,7 +272,7 @@
       "url": "https://job.post.ch/default/job/Fachspezialistin-F%C3%BChrungssupport-und-Qualit%C3%A4tsmanagement/75572-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:32:31.344Z",
+      "crawledAt": "2027-01-01T22:30:02.544Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "streetAddress": "Wallisellen",
@@ -319,7 +319,7 @@
       "url": "https://job.post.ch/default/job/Mitarbeiterin-Kundenservice-%C3%B6ffentlicher-Verkehr/75304-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:32:30.956Z",
+      "crawledAt": "2027-01-01T22:30:02.100Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "streetAddress": "Wankdorfallee 4",
@@ -366,7 +366,7 @@
       "url": "https://job.post.ch/default/job/Mitarbeiterin-Kundenservice-%C3%B6ffentlicher-Verkehr/75344-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:32:30.575Z",
+      "crawledAt": "2027-01-01T22:30:01.742Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "streetAddress": "Wankdorfallee 4",
@@ -451,5 +451,5 @@
       }
     }
   ],
-  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
+  "codeCommit": "9e63e8cd6e8d12673a4acef020eb7768ec3e5628"
 }

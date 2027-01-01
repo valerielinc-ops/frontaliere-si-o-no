@@ -1,7 +1,7 @@
 {
   "key": "elektriker-elektromonteur-jobs-ch",
   "label": "elektriker-elektromonteur-jobs",
-  "generatedAt": "2027-01-01T10:35:27.765Z",
+  "generatedAt": "2027-01-01T22:32:44.722Z",
   "total": 3,
   "discovered": 3,
   "parsed": 3,
@@ -50,10 +50,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 13299,
-  "avgDurationMs": 13299,
+  "durationMs": 14879,
+  "avgDurationMs": 14879,
   "durationHistory": [
-    13299
+    14879
   ],
   "newJobs": [
     {
@@ -68,7 +68,7 @@
       "url": "https://www.pks-personal.ch/stellen/hr-generalistin-80-100-ihr-einstieg-in-die-hr-digitalisierung/basel/hrm/91824262",
       "source": "elektriker-elektromonteur-jobs Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:35:16.746Z",
+      "crawledAt": "2027-01-01T22:32:32.181Z",
       "addressLocality": "Binningen",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -91,9 +91,9 @@
       "salaryMax": 93500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-04-01T10:35:16.746Z",
+      "validThrough": "2027-04-01T22:32:32.181Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T10:35:16.746Z",
+      "firstSeenAt": "2027-01-01T22:32:32.181Z",
       "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -114,7 +114,7 @@
       "url": "https://www.pks-personal.ch/stellen/hr-business-partner-80-90-m-w-d/basel/hrm/557f54ba",
       "source": "elektriker-elektromonteur-jobs Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:35:16.745Z",
+      "crawledAt": "2027-01-01T22:32:32.180Z",
       "addressLocality": "Binningen",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -137,9 +137,9 @@
       "salaryMax": 84200,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-04-01T10:35:16.745Z",
+      "validThrough": "2027-04-01T22:32:32.180Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T10:35:16.745Z",
+      "firstSeenAt": "2027-01-01T22:32:32.180Z",
       "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -160,7 +160,7 @@
       "url": "https://www.pks-personal.ch/stellen/payroll-specialist-schweiz-80-100-de-fr/basel/hrm/b7f28e8c",
       "source": "elektriker-elektromonteur-jobs Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:35:16.744Z",
+      "crawledAt": "2027-01-01T22:32:32.179Z",
       "addressLocality": "Binningen",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -183,9 +183,9 @@
       "salaryMax": 93500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-04-01T10:35:16.744Z",
+      "validThrough": "2027-04-01T22:32:32.179Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T10:35:16.744Z",
+      "firstSeenAt": "2027-01-01T22:32:32.179Z",
       "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -198,5 +198,5 @@
   "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "6375860a79d3fe63405cc1821b0e4894ad887a71"
+  "codeCommit": "9e63e8cd6e8d12673a4acef020eb7768ec3e5628"
 }
