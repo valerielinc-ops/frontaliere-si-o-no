@@ -76,9 +76,11 @@ export function summarizeGitHubModelsVerification(results, bareRoster) {
 //   2026-09-22  2 (nvidia, omniroute — RC non caricato: no_key 100 su 105)
 //   2026-09-24  2 (nvidia, omniroute — 402 su mistral/hf/cerebras/sambanova,
 //                  catalogo GitHub Models non JSON, corsia Codex senza broker)
-// Sotto 3 corsie la catena di produzione non ha piu' ridondanza fra provider
-// indipendenti: e' il crollo, non una giornata con un provider giu'.
-export const MIN_HEALTHY_PROVIDER_LANES = 3;
+//   2026-12-31  1 (codex_cli, run 52982543111)
+// Minimo 1 per decisione del proprietario del 2027-01-01 (#11884): la produzione
+// usa Codex e non si tengono altri provider di riserva, quindi il vecchio minimo
+// di 3 era rosso ogni giorno. Resta un crollo quando non risponde nessuno.
+export const MIN_HEALTHY_PROVIDER_LANES = 1;
 
 const RETIRED_STATUSES = new Set(['http_404', 'http_410']);
 

@@ -588,8 +588,12 @@ export const RECOVERY_REQUIRED_JOBS = Object.freeze({
   'Issue fix (Codex Luna Max → PR)': Object.freeze([
     'fix',
   ]),
+  // Names as the Jobs API reports them: `<caller job id> / <name or id of the called job>`.
+  // #16956 (2026-11-04) replaced `validate-dist-postbuild` with the fast gate and this
+  // list kept the old name, so every green publish was discarded as unproven and #9246
+  // could not close. tests/close-recovered-history.test.ts resolves them from the YAML.
   'Publish to GitHub Pages (deploy + validate)': Object.freeze([
-    'validate-dist / validate-dist-postbuild',
+    'validate-dist / Validate sitemap and shard receipts',
     'validate-live / validate-live',
   ]),
   // L4 can finish green when path filters skip its export, audit, and evidence

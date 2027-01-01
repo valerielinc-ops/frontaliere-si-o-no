@@ -75,12 +75,32 @@ describe('AI fleet health (crollo della flotta, run 35995800618)', () => {
   ];
 
   it('segnala il crollo quando meno di MIN_HEALTHY_PROVIDER_LANES provider passano', () => {
-    const health = summarizeAiFleetHealth(collapsed, getProvider);
+    const silent = collapsed.map((row) => (row.status === 'pass' ? { ...row, status: 'error' } : row));
+    const health = summarizeAiFleetHealth(silent, getProvider);
     expect(health.collapsed).toBe(true);
-    expect(health.healthyLanes).toEqual(['nvidia', 'omniroute']);
+    expect(health.healthyLanes).toEqual([]);
     expect(health.minHealthyLanes).toBe(MIN_HEALTHY_PROVIDER_LANES);
-    expect(health.passCount).toBe(3);
+    expect(health.passCount).toBe(0);
     expect(health.modelCount).toBe(collapsed.length);
+    expect(summarizeAiFleetHealth([], getProvider).collapsed).toBe(true);
+  });
+
+  it('la sola corsia Codex basta (decisione del proprietario 2027-01-01, run 52982543111)', () => {
+    expect(MIN_HEALTHY_PROVIDER_LANES).toBe(1);
+    const health = summarizeAiFleetHealth([
+      { model: 'codex-cli/gpt-6-luna', status: 'pass' },
+      { model: 'nvidia/qwen/qwen4-35b-a3b', status: 'error' },
+      { model: 'omniroute/auto', status: 'http_402' },
+    ], getProvider);
+    expect(health.healthyLanes).toEqual(['codex_cli']);
+    expect(health.collapsed).toBe(false);
+  });
+
+  it('con un minimo esplicito conta le corsie, non i modelli che passano', () => {
+    const health = summarizeAiFleetHealth(collapsed, getProvider, { minHealthyLanes: 3 });
+    expect(health.healthyLanes).toEqual(['nvidia', 'omniroute']);
+    expect(health.passCount).toBe(3);
+    expect(health.collapsed).toBe(true);
   });
 
   it('rende visibili le cause esterne senza contarle come corsie sane', () => {
@@ -109,7 +129,7 @@ describe('AI fleet health (crollo della flotta, run 35995800618)', () => {
       { model: 'mistral/b-latest', status: 'pass' },
       { model: 'mistral/c-latest', status: 'pass' },
       { model: 'omniroute/auto', status: 'pass' },
-    ], getProvider);
+    ], getProvider, { minHealthyLanes: 3 });
     expect(health.healthyLanes).toEqual(['mistral', 'omniroute']);
     expect(health.collapsed).toBe(true);
   });
