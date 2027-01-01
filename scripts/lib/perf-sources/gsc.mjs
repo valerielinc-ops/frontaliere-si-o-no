@@ -60,6 +60,65 @@ async function gscQuery(token, body, fetchImpl = fetch) {
 }
 
 /**
+ * One entry per pathname from GSC `page` rows (`{ url, clicks, impressions,
+ * ctr, position }`). Search Console reports the variants of a page as separate
+ * rows: keeping the last one replaced a page's 716 impressions with the 12 of
+ * its «jump to» link (205 pages and 581 clicks over 14 days, 2027-01-01).
+ *
+ *   - `…/page/#section` is shown inside the result of `…/page/`: same
+ *     impression, different click. Clicks add up; impressions and position stay
+ *     those of the page (of the most shown section when the page has no row).
+ *   - a different scheme, host or query string is a result of its own:
+ *     impressions and clicks add up, position is weighted by impressions.
+ *   - the same URL returned by two requests counts once.
+ */
+export function mergeGscPageRows(rows) {
+  const byUrl = new Map();
+  for (const row of rows) byUrl.set(row.url, row);
+  const byDocument = new Map();
+  for (const row of byUrl.values()) {
+    let url;
+    try {
+      url = new URL(row.url);
+    } catch {
+      continue;
+    }
+    const isSection = url.hash !== '';
+    url.hash = '';
+    const clicks = row.clicks || 0;
+    const shown = { isSection, impressions: row.impressions || 0, position: row.position ?? null, ctr: row.ctr ?? null };
+    const seen = byDocument.get(url.href);
+    if (!seen) {
+      byDocument.set(url.href, { pathname: url.pathname, clicks, rows: 1, ...shown });
+      continue;
+    }
+    const replaces = seen.isSection && (!isSection || shown.impressions > seen.impressions);
+    Object.assign(seen, { clicks: seen.clicks + clicks, rows: seen.rows + 1 }, replaces ? shown : {});
+  }
+  const perPath = new Map();
+  for (const doc of byDocument.values()) {
+    const seen = perPath.get(doc.pathname);
+    if (!seen) {
+      perPath.set(doc.pathname, { ...doc });
+      continue;
+    }
+    const impressions = seen.impressions + doc.impressions;
+    if (doc.position !== null && impressions > 0) {
+      seen.position = seen.position === null
+        ? doc.position
+        : (seen.position * seen.impressions + doc.position * doc.impressions) / impressions;
+    }
+    Object.assign(seen, { clicks: seen.clicks + doc.clicks, impressions, rows: seen.rows + doc.rows });
+  }
+  return new Map([...perPath].map(([pathname, { clicks, impressions, ctr, position, rows: merged }]) => [pathname, {
+    clicks,
+    impressions,
+    ctr: merged === 1 ? ctr : (impressions > 0 ? clicks / impressions : null),
+    position,
+  }]));
+}
+
+/**
  * Fetch per-page metrics for pages whose path contains `pathContains`
  * (default `/articoli-frontaliere/`, the original single-family use case),
  * last `windowDays`. Returns
@@ -113,7 +172,7 @@ export async function fetchGscByPage({
   const expressions = pageUrlEquals
     ? [pageUrlEquals]
     : pathContains === null ? [null] : Array.isArray(pathContains) ? pathContains : [pathContains];
-  const perPath = new Map();
+  const collected = [];
   let totalRows = 0;
   for (const expression of expressions) {
     // `rowLimit` alone caps a Search Analytics response at 25 000 rows with no
@@ -153,29 +212,14 @@ export async function fetchGscByPage({
       for (const r of pageRows) {
         const page = r.keys?.[0] || '';
         if (pageUrlEquals && page !== pageUrlEquals) continue;
-        let pathname;
-        try {
-          pathname = new URL(page).pathname;
-        } catch {
-          continue;
-        }
-        // `set()` (not skip-if-present): if the same page ever matches two
-        // aliases it's the same page/date-range row either way, last write
-        // is a no-op in practice, never a double count in `totalRows`'s
-        // caller-facing `perPath.size`.
-        perPath.set(pathname, {
-          clicks: r.clicks || 0,
-          impressions: r.impressions || 0,
-          ctr: r.ctr ?? null,
-          position: r.position ?? null,
-        });
+        collected.push({ url: page, clicks: r.clicks, impressions: r.impressions, ctr: r.ctr, position: r.position });
       }
       if (pageRows.length < ROW_LIMIT) { exhausted = true; break; }
       startRow += pageRows.length;
     }
     if (!exhausted) throw new Error(`gsc response incomplete: cap of ${MAX_PAGES * ROW_LIMIT} rows reached for ${expression ?? 'all pages'}`);
   }
-  return { rows: totalRows, perPath, coverage: { complete: true, returnedRows: totalRows } };
+  return { rows: totalRows, perPath: mergeGscPageRows(collected), coverage: { complete: true, returnedRows: totalRows } };
 }
 
 /**

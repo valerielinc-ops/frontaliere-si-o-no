@@ -17,6 +17,7 @@ import {
   ORPHAN_MIN_POS,
   SITE_DOMAIN,
 } from './constants.mjs';
+import { mergeGscPageRows } from '../perf-sources/gsc.mjs';
 
 const SCOPES = ['https://www.googleapis.com/auth/webmasters.readonly'];
 const MAX_PAGES = 10;
@@ -196,6 +197,7 @@ export async function fetchGscQueries({
   // pages are invisible to the "has-traffic" gate and risk being thinned
   // despite confirmed Google interest. Threshold at 1 impression so any
   // page Google has shown is protected.
+  const pageRows = [];
   try {
     let startRow = 0;
     while (true) {
@@ -212,16 +214,8 @@ export async function fetchGscQueries({
       );
       const rows = data.rows || [];
       for (const r of rows) {
-        const path = pathFromGscPage(r.keys?.[0] || '');
-        if (!path) continue;
-        const imp = r.impressions || 0;
-        if (imp < 1) continue;
-        // Store impressions as a compact number (key presence is what the
-        // filter checks; the count aids diagnostics/tuning).
-        pages[path] = imp;
-        // Kept apart because that filter reads `pages` values as numbers. Ranks
-        // the links of the canton job hubs (build-plugins/shared/hubDemandLinks.ts).
-        if (r.clicks >= 1) pageClicks[path] = r.clicks;
+        const page = r.keys?.[0] || '';
+        pageRows.push({ url: page.startsWith('/') ? `https://${SITE_DOMAIN}${page}` : page, clicks: r.clicks, impressions: r.impressions });
       }
       if (rows.length < rowLimit) break;
       startRow += rowLimit;
@@ -229,6 +223,15 @@ export async function fetchGscQueries({
     }
   } catch (err) {
     errors.push(`pass3 (page): ${err && err.message ? err.message : String(err)}`);
+  }
+  for (const [path, row] of mergeGscPageRows(pageRows)) {
+    if (row.impressions < 1) continue;
+    // Store impressions as a compact number (key presence is what the
+    // filter checks; the count aids diagnostics/tuning).
+    pages[path] = row.impressions;
+    // Kept apart because that filter reads `pages` values as numbers. Ranks
+    // the links of the canton job hubs (build-plugins/shared/hubDemandLinks.ts).
+    if (row.clicks >= 1) pageClicks[path] = row.clicks;
   }
 
   const queries = {};
