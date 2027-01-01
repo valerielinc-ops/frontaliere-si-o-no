@@ -93,6 +93,7 @@ import {
   handleConsultingOrderPaid,
   runConsultingPaidNoticeSweep,
 } from './src/consultingCore.js';
+import { handleContactSubmission } from './src/contactSubmissionsCore.js';
 import { handleCheckAssistedApplicationFit, handleCreateAssistedApplicationCheckout } from './src/assistedApplicationCheckout.js';
 import { handlePreviewExternalPosting } from './src/assistedApplicationExternalPreview.js';
 import { handleListMyAssistedApplications } from './src/assistedApplicationCandidateStatus.js';
@@ -2865,6 +2866,22 @@ export const recordApplicationIntent = onRequest(
       );
       res.status(500).json({ ok: false, error: 'internal_error' });
     }
+  },
+);
+
+// A message from the contact page reaches a person from here, whatever mail app the visitor has (or has not).
+export const notifyContactSubmission = onDocumentCreated(
+  { region: 'europe-west6', memory: '256MiB', retry: true, document: 'contact_submissions/{submissionId}' },
+  async (event) => {
+    // Retried until the providers answer, for one day.
+    if (Date.now() - Date.parse(event.time) > 24 * 60 * 60 * 1000) {
+      console.error('[notifyContactSubmission] given up after a day', event.params.submissionId);
+      return;
+    }
+    const result = await handleContactSubmission(event.params.submissionId, { db: getAdminDb() });
+    if (result.skipped === 'daily_cap') console.error('[notifyContactSubmission] daily cap reached, message stored only', event.params.submissionId);
+    if (result.skipped === 'unconfirmed') console.error('[notifyContactSubmission] no provider confirmed the delivery, message stored', event.params.submissionId);
+    if (!result.ok) throw new Error(`contact_notice_failed:${result.error}`);
   },
 );
 

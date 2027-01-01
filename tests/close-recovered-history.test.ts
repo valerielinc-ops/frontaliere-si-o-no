@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { parse } from 'yaml';
 import {
   HISTORY_NOT_EVALUABLE_MARKER,
   assessBranchRecovery,
@@ -65,22 +67,42 @@ describe('close-recovered history reads', () => {
   it('requires real validate-dist and validate-live jobs before treating the publish wrapper as recovered', () => {
     const workflow = 'Publish to GitHub Pages (deploy + validate)';
     expect(RECOVERY_REQUIRED_JOBS[workflow]).toEqual([
-      'validate-dist / validate-dist-postbuild',
+      'validate-dist / Validate sitemap and shard receipts',
       'validate-live / validate-live',
     ]);
     expect(hasRequiredRecoveryJobs(workflow, {
       jobs: [
         { name: 'Resolve per-locale publish plan', conclusion: 'success' },
-        { name: 'validate-dist / validate-dist-postbuild', conclusion: 'skipped' },
+        { name: 'validate-dist / Validate sitemap and shard receipts', conclusion: 'skipped' },
         { name: 'validate-live / validate-live', conclusion: 'skipped' },
       ],
     })).toBe(false);
     expect(hasRequiredRecoveryJobs(workflow, {
       jobs: [
-        { name: 'validate-dist / validate-dist-postbuild', conclusion: 'success' },
+        { name: 'validate-dist / Validate sitemap and shard receipts', conclusion: 'success' },
         { name: 'validate-live / validate-live', conclusion: 'success' },
       ],
     })).toBe(true);
+  });
+
+  it('names publish jobs that the workflows still define, as the Jobs API reports them', () => {
+    const load = (file: string) => parse(readFileSync(`.github/workflows/${file}`, 'utf8'));
+    const publisher = load('deploy-publish.yml');
+    const reported = new Set<string>();
+    for (const [callerId, caller] of Object.entries<any>(publisher.jobs)) {
+      const called = /^\.\/\.github\/workflows\/(.+)$/.exec(caller.uses ?? '')?.[1];
+      if (!called) {
+        reported.add(caller.name ?? callerId);
+        continue;
+      }
+      for (const [jobId, job] of Object.entries<any>(load(called).jobs)) {
+        reported.add(`${caller.name ?? callerId} / ${job.name ?? jobId}`);
+      }
+    }
+
+    for (const required of RECOVERY_REQUIRED_JOBS[publisher.name]) {
+      expect([...reported], `job richiesto come prova ma assente dai workflow: ${required}`).toContain(required);
+    }
   });
 
   it('drops skip-only green wrappers and lets the preceding real failure decide', () => {
@@ -96,7 +118,7 @@ describe('close-recovered history reads', () => {
       reads.push(databaseId);
       return {
         jobs: [
-          { name: 'validate-dist / validate-dist-postbuild', conclusion: 'skipped' },
+          { name: 'validate-dist / Validate sitemap and shard receipts', conclusion: 'skipped' },
           { name: 'validate-live / validate-live', conclusion: 'skipped' },
         ],
       };
@@ -119,11 +141,11 @@ describe('close-recovered history reads', () => {
       return {
         jobs: databaseId === 29
           ? [
-              { name: 'validate-dist / validate-dist-postbuild', conclusion: 'skipped' },
+              { name: 'validate-dist / Validate sitemap and shard receipts', conclusion: 'skipped' },
               { name: 'validate-live / validate-live', conclusion: 'skipped' },
             ]
           : [
-              { name: 'validate-dist / validate-dist-postbuild', conclusion: 'success' },
+              { name: 'validate-dist / Validate sitemap and shard receipts', conclusion: 'success' },
               { name: 'validate-live / validate-live', conclusion: 'success' },
             ],
       };
@@ -150,7 +172,7 @@ describe('close-recovered history reads', () => {
     const success = run(37880634143, '2026-10-09T03:44:14Z', 'success');
     const jobs = {
       jobs: [
-        { name: 'validate-dist / validate-dist-postbuild', conclusion: 'success' },
+        { name: 'validate-dist / Validate sitemap and shard receipts', conclusion: 'success' },
         { name: 'validate-live / validate-live', conclusion: 'success' },
       ],
     };
@@ -169,7 +191,7 @@ describe('close-recovered history reads', () => {
     const wrapper = run(38057823907, '2026-10-06T19:30:00Z', 'success');
     const evidence = assessProvenBranchRecovery(workflow, [wrapper], () => ({
       jobs: [
-        { name: 'validate-dist / validate-dist-postbuild', conclusion: 'skipped' },
+        { name: 'validate-dist / Validate sitemap and shard receipts', conclusion: 'skipped' },
         { name: 'validate-live / validate-live', conclusion: 'skipped' },
       ],
     }), {

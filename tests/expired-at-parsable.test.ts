@@ -310,7 +310,9 @@ describe('audit-expired-at-parsable — the gate on a corrupt archive', () => {
       expect(convergence).toContain('sweepExpiredArchiveSlices');
       expect(convergence).toContain('apply: false');
       expect(convergence).toContain('filesChanged !== 0');
-      expect(convergence).toContain('crossSliceDuplicatesAfter !== 0');
+      // Historical overlaps are reported, not refused (owner decision 2027-01-01, #17631).
+      expect(convergence).toContain('crossSliceDuplicatesProven: report.crossSliceDuplicatesProven');
+      expect(convergence).not.toContain('crossSliceDuplicatesAfter !== 0');
     }
   });
 });

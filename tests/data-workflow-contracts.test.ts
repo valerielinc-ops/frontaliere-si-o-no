@@ -69,4 +69,18 @@ describe('scheduled data workflow contracts (#8500, #8485)', () => {
     expect(reconcileWorkflow).toContain('git-commit-data.sh --slice-only');
     expect(reconcileWorkflow).toContain("SKIP_AI_TRANSLATION: '1'");
   });
+
+  it('#17631 verifies convergence and reports the overlaps instead of requiring zero', () => {
+    const verifyStart = reconcileWorkflow.indexOf('- name: Verify persisted expired archive convergence');
+    const nextStart = reconcileWorkflow.indexOf('- name: Record self-driven deploy handoff if data changed');
+    expect(verifyStart).toBeGreaterThanOrEqual(0);
+    expect(nextStart).toBeGreaterThan(verifyStart);
+    const verify = reconcileWorkflow.slice(verifyStart, nextStart);
+    expect(verify).toContain('if (report.filesChanged !== 0) {');
+    expect(verify).toContain('crossSliceDuplicatesProven: report.crossSliceDuplicatesProven');
+    expect(verify).not.toMatch(/crossSliceDuplicatesAfter !== 0/);
+    // The archive does not fit Node's default heap, neither here nor in the sweep.
+    expect(reconcileWorkflow.slice(0, reconcileWorkflow.indexOf('steps:')))
+      .toContain("NODE_OPTIONS: '--max-old-space-size=8192'");
+  });
 });

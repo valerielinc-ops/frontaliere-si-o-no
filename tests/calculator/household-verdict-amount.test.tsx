@@ -93,7 +93,8 @@ describe('nucleo familiare e altro genitore', () => {
       // Prudente: meno dell'importo svizzero (ritenuta massima tolta) e mai sopra il caso CH.
       expect(itResident.familyAllowance).toBeGreaterThan(0.6 * inItaly.chResident.familyAllowance);
       expect(itResident.familyAllowance).toBeLessThan(inItaly.chResident.familyAllowance);
-      expect(itResident.netIncomeAnnual).toBeLessThanOrEqual(inSwitzerland.itResident.netIncomeAnnual);
+      // Coi valori 2027 i due netti possono coincidere: mezzo centesimo copre la somma in virgola mobile.
+      expect(itResident.netIncomeAnnual).toBeLessThanOrEqual(inSwitzerland.itResident.netIncomeAnnual + 0.005);
       expect(inSwitzerland.itResident.netIncomeAnnual - itResident.netIncomeAnnual).toBeLessThan(600);
       // Le righe tornano col netto, e la busta svizzera non contiene l'assegno.
       const rows = itResident.breakdown.filter((item) => item.label !== 'calc.netAnnualIncome' && item.label !== 'calc.grossIncome');
