@@ -3559,28 +3559,49 @@
     "sector": "Altro",
     "expiredAt": "2026-12-04T09:46:20.381Z",
     "previousSlugs": [
-      "sachbearbeiter-in-zahlungsverkehr-50-100-region-zurich-asanti-ch-ch"
+      "sachbearbeiter-in-zahlungsverkehr-50-100-region-zurich-asanti-ch-ch",
+      "addetto-ai-pagamenti-50-100-asanti-ag-8000-zurich",
+      "sachbearbeiter-in-zahlungsverkehr-50-100-8000-zurich-asanti-ch-ch",
+      "payment-clerk-50-100-asanti-ag-8000-zurich",
+      "caissier-de-paiement-50-100-asanti-ag-8000-zurich"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "sachbearbeiter-in-zahlungsverkehr-50-100-region-zurich-asanti-ch-ch"
+        "sachbearbeiter-in-zahlungsverkehr-50-100-region-zurich-asanti-ch-ch",
+        "addetto-ai-pagamenti-50-100-asanti-ag-8000-zurich",
+        "sachbearbeiter-in-zahlungsverkehr-50-100-8000-zurich-asanti-ch-ch"
       ],
       "en": [
-        "sachbearbeiter-in-zahlungsverkehr-50-100-region-zurich-asanti-ch-ch"
+        "sachbearbeiter-in-zahlungsverkehr-50-100-region-zurich-asanti-ch-ch",
+        "payment-clerk-50-100-asanti-ag-8000-zurich",
+        "sachbearbeiter-in-zahlungsverkehr-50-100-8000-zurich-asanti-ch-ch"
       ],
       "fr": [
-        "sachbearbeiter-in-zahlungsverkehr-50-100-region-zurich-asanti-ch-ch"
+        "sachbearbeiter-in-zahlungsverkehr-50-100-region-zurich-asanti-ch-ch",
+        "caissier-de-paiement-50-100-asanti-ag-8000-zurich",
+        "sachbearbeiter-in-zahlungsverkehr-50-100-8000-zurich-asanti-ch-ch"
+      ],
+      "de": [
+        "sachbearbeiter-in-zahlungsverkehr-50-100-8000-zurich-asanti-ch-ch"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "sachbearbeiter-in-zahlungsverkehr-50-100-region-zurich-asanti-ch-ch": "ZH"
+        "sachbearbeiter-in-zahlungsverkehr-50-100-region-zurich-asanti-ch-ch": "ZH",
+        "sachbearbeiter-in-zahlungsverkehr-50-100-8000-zurich-asanti-ch-ch": "ZH"
       },
       "en": {
-        "sachbearbeiter-in-zahlungsverkehr-50-100-region-zurich-asanti-ch-ch": "ZH"
+        "sachbearbeiter-in-zahlungsverkehr-50-100-region-zurich-asanti-ch-ch": "ZH",
+        "payment-clerk-50-100-asanti-ag-8000-zurich": "ZH",
+        "sachbearbeiter-in-zahlungsverkehr-50-100-8000-zurich-asanti-ch-ch": "ZH"
       },
       "fr": {
-        "sachbearbeiter-in-zahlungsverkehr-50-100-region-zurich-asanti-ch-ch": "ZH"
+        "sachbearbeiter-in-zahlungsverkehr-50-100-region-zurich-asanti-ch-ch": "ZH",
+        "caissier-de-paiement-50-100-asanti-ag-8000-zurich": "ZH",
+        "sachbearbeiter-in-zahlungsverkehr-50-100-8000-zurich-asanti-ch-ch": "ZH"
+      },
+      "de": {
+        "sachbearbeiter-in-zahlungsverkehr-50-100-8000-zurich-asanti-ch-ch": "ZH"
       }
     },
     "postalCode": "8001",
@@ -3590,7 +3611,33 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://asanti.ch/job/sachbearbeiterin-zahlungsverkehr-50-100",
-    "firstSeenAt": "2026-12-02T15:27:36.579Z"
+    "firstSeenAt": "2026-12-02T15:27:36.579Z",
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "addetto-ai-pagamenti-50-100-asanti-ag-8000-zurich",
+        "path": "/cerca-lavoro-ticino/addetto-ai-pagamenti-50-100-asanti-ag-8000-zurich",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "addetto-ai-pagamenti-50-100-asanti-ag-8000-zurich",
+        "path": "/en/find-jobs-zurich/addetto-ai-pagamenti-50-100-asanti-ag-8000-zurich",
+        "canton": "ZH"
+      },
+      {
+        "locale": "de",
+        "slug": "addetto-ai-pagamenti-50-100-asanti-ag-8000-zurich",
+        "path": "/de/jobs-in-zurich/addetto-ai-pagamenti-50-100-asanti-ag-8000-zurich",
+        "canton": "ZH"
+      },
+      {
+        "locale": "fr",
+        "slug": "addetto-ai-pagamenti-50-100-asanti-ag-8000-zurich",
+        "path": "/fr/trouver-emploi-zurich/addetto-ai-pagamenti-50-100-asanti-ag-8000-zurich",
+        "canton": "ZH"
+      }
+    ]
   },
   {
     "id": "asanti-ch-fc0922708d91",
