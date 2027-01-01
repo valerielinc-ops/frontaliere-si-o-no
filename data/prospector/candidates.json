@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2027-01-01T15:29:49.451Z",
+  "updatedAt": "2027-01-01T15:32:07.835Z",
   "candidates": {
     "2225": {
       "key": "2225",
@@ -702740,12 +702740,12 @@
     },
     "gasthof-zum-schutzen@aarau": {
       "key": "gasthof-zum-schutzen@aarau",
-      "status": "awaiting_first_crawl",
+      "status": "production",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T08:25:27.645Z",
-      "updatedAt": "2026-12-30T16:02:32.661Z",
+      "updatedAt": "2027-01-01T15:32:07.732Z",
       "name": "Gasthof zum Schützen",
       "city": "Aarau",
       "zip": "5000",
@@ -703135,11 +703135,11 @@
       "promotionPr": "23688",
       "promotionBranch": "prospector/promote-2026-12-27",
       "promotedAt": "2026-12-27T23:21:12Z",
-      "firstCrawlerOutputStatus": "missing",
-      "firstCrawlerOutputAttention": true,
+      "firstCrawlerOutputStatus": "published",
+      "firstCrawlerOutputAttention": false,
       "firstCrawlerOutputReason": null,
-      "firstCrawlerOutputAt": null,
-      "firstCrawlerJobCount": 0,
+      "firstCrawlerOutputAt": "2027-01-01T09:11:21.303Z",
+      "firstCrawlerJobCount": 2,
       "firstCrawlerOutputAttentionAt": "2026-12-30T16:02:32.629Z"
     },
     "gasthof-zur-fennern.ch": {
@@ -1030541,12 +1030541,12 @@
     },
     "l-agence@monthey": {
       "key": "l-agence@monthey",
-      "status": "promoting",
+      "status": "production",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-28T15:34:03.578Z",
-      "updatedAt": "2026-12-31T15:07:03.691Z",
+      "updatedAt": "2027-01-01T15:32:07.733Z",
       "name": "L-Agence SA",
       "city": "Monthey",
       "zip": "1870",
@@ -1030947,7 +1030947,13 @@
       ],
       "sourceAdapterVersion": "generic-runner-v1",
       "promotionPr": "24316",
-      "promotionBranch": "prospector/promote-2026-12-31"
+      "promotionBranch": "prospector/promote-2026-12-31",
+      "promotedAt": "2026-12-31T15:48:51Z",
+      "firstCrawlerOutputStatus": "published",
+      "firstCrawlerOutputAttention": false,
+      "firstCrawlerOutputReason": null,
+      "firstCrawlerOutputAt": "2027-01-01T10:06:06.687Z",
+      "firstCrawlerJobCount": 6
     },
     "l-altro.ch": {
       "key": "l-altro.ch",
@@ -1645924,7 +1645930,7 @@
         "web"
       ],
       "firstSeenAt": "2026-10-19T21:46:32.730Z",
-      "updatedAt": "2026-12-30T16:02:32.662Z",
+      "updatedAt": "2027-01-01T15:32:07.733Z",
       "name": "sintio",
       "domain": "sintio.ch",
       "careersUrl": "https://join.com/companies/sintio/16868238-technische-r-verkaufsberater-in-und-projektleiter-in-e-mobility",
@@ -1646145,7 +1646151,7 @@
       "firstCrawlerOutputStatus": "empty",
       "firstCrawlerOutputAttention": true,
       "firstCrawlerOutputReason": null,
-      "firstCrawlerOutputAt": "2026-12-30T11:01:40.921Z",
+      "firstCrawlerOutputAt": "2026-12-31T22:57:41.646Z",
       "firstCrawlerJobCount": 0,
       "firstCrawlerOutputAttentionAt": "2026-11-04T13:55:58.168Z"
     },
@@ -1994534,12 +1994540,12 @@
     },
     "flexsis@montagny-pres-yverdon": {
       "key": "flexsis@montagny-pres-yverdon",
-      "status": "promoting",
+      "status": "production",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-10-20T22:14:01.390Z",
-      "updatedAt": "2026-12-31T15:07:03.692Z",
+      "updatedAt": "2027-01-01T15:32:07.733Z",
       "name": "Flexsis SA",
       "secoEmployerName": "Flexsis SA",
       "city": "Montagny-près-Yverdon",
@@ -1994821,7 +1994827,13 @@
       ],
       "sourceAdapterVersion": "generic-runner-v1",
       "promotionPr": "24316",
-      "promotionBranch": "prospector/promote-2026-12-31"
+      "promotionBranch": "prospector/promote-2026-12-31",
+      "promotedAt": "2026-12-31T15:48:51Z",
+      "firstCrawlerOutputStatus": "published",
+      "firstCrawlerOutputAttention": false,
+      "firstCrawlerOutputReason": null,
+      "firstCrawlerOutputAt": "2027-01-01T10:30:56.602Z",
+      "firstCrawlerJobCount": 1
     },
     "quincaillerie-walpen@sion": {
       "key": "quincaillerie-walpen@sion",
@@ -2712426,12 +2712438,12 @@
     },
     "arizona-pool@laufen": {
       "key": "arizona-pool@laufen",
-      "status": "promoting",
+      "status": "production",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-12-16T14:34:57.613Z",
-      "updatedAt": "2026-12-31T15:07:03.692Z",
+      "updatedAt": "2027-01-01T15:32:07.734Z",
       "name": "Arizona Pool AG",
       "secoEmployerName": "Arizona Pool AG",
       "secoEmployerClassification": "direct",
@@ -2712732,7 +2712744,13 @@
       ],
       "sourceAdapterVersion": "generic-runner-v1",
       "promotionPr": "24316",
-      "promotionBranch": "prospector/promote-2026-12-31"
+      "promotionBranch": "prospector/promote-2026-12-31",
+      "promotedAt": "2026-12-31T15:48:51Z",
+      "firstCrawlerOutputStatus": "published",
+      "firstCrawlerOutputAttention": false,
+      "firstCrawlerOutputReason": null,
+      "firstCrawlerOutputAt": "2027-01-01T10:27:44.253Z",
+      "firstCrawlerJobCount": 1
     },
     "adobe-research@basel": {
       "key": "adobe-research@basel",
@@ -2811555,13 +2811573,13 @@
     },
     "infra-haustechnik@adliswil": {
       "key": "infra-haustechnik@adliswil",
-      "status": "promoting",
+      "status": "production",
       "sources": [
         "seco",
         "osm"
       ],
       "firstSeenAt": "2026-12-30T10:58:10.448Z",
-      "updatedAt": "2026-12-31T15:07:03.692Z",
+      "updatedAt": "2027-01-01T15:32:07.734Z",
       "name": "Infra Haustechnik GmbH",
       "secoEmployerName": "Infra Haustechnik GmbH",
       "secoEmployerClassification": "direct",
@@ -2811855,7 +2811873,13 @@
         "craft": "hvac"
       },
       "promotionPr": "24316",
-      "promotionBranch": "prospector/promote-2026-12-31"
+      "promotionBranch": "prospector/promote-2026-12-31",
+      "promotedAt": "2026-12-31T15:48:51Z",
+      "firstCrawlerOutputStatus": "published",
+      "firstCrawlerOutputAttention": false,
+      "firstCrawlerOutputReason": null,
+      "firstCrawlerOutputAt": "2027-01-01T10:54:11.010Z",
+      "firstCrawlerJobCount": 1
     },
     "excis@zug": {
       "key": "excis@zug",
