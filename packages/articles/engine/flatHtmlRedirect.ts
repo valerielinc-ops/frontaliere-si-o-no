@@ -296,7 +296,7 @@ function maskInactiveMarkup(html = '', options: { maskRcdata?: boolean } = {}) {
  */
 export function extractOgTags(indexHtml: string): string {
   const tags: string[] = [];
-  const metaRx = /<meta\b[^>]*\/?>/gi;
+  const metaRx = /<meta(?=[\t\n\f\r />])/gi;
   const attrRx = /([^\s=/>]+)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
   let match: RegExpExecArray | null;
   // RCDATA is rendered as text, so a literal `<meta>` inside the page title
@@ -307,7 +307,10 @@ export function extractOgTags(indexHtml: string): string {
   // turned the ~300k flat bridges of a locale shard into hours of build.
   const activeMarkup = maskInactiveMarkup(indexHtml, { maskRcdata: true });
   while ((match = metaRx.exec(activeMarkup))) {
-    const tag = match[0];
+    const end = findTagEnd(activeMarkup, match.index);
+    if (end < 0) break;
+    const tag = activeMarkup.slice(match.index, end + 1);
+    metaRx.lastIndex = end + 1;
     attrRx.lastIndex = 0;
     const attrs: Record<string, string> = {};
     let attrMatch: RegExpExecArray | null;

@@ -18,6 +18,7 @@ import {
   standaloneLinkGroups,
 } from '../build-plugins/standalonePageLinksPlugin';
 import { parsePath } from '../services/router';
+import { VIDEO_INDEX_PATH } from '../build-plugins/videoPageShell';
 
 const LOCALES = ['it', 'en', 'de', 'fr'] as const;
 const ORIGIN = 'https://frontaliereticino.ch';
@@ -87,8 +88,17 @@ describe('standalone page links', () => {
     expect(html).not.toContain('href="/salari/"');
     expect(html).not.toContain('href="/dogana/"');
     expect(html).not.toContain('href="/pensioni/"');
-    // A heading without links is not printed.
-    expect(html.match(/<h3/g)).toHaveLength(1);
+    // A heading without links is not printed: only the topics and the video section have one.
+    expect(html.match(/<h3/g)).toHaveLength(2);
+  });
+
+  it('links the video section, published outside the build, from the Italian site map only', () => {
+    for (const locale of LOCALES) {
+      const [target] = standaloneLinkGroups(locale)[0].paths;
+      write(target, page(target, 'Tema'));
+      expect(patchSiteMapPage(distDir, locale)).toBe('inserted');
+      expect(siteMap(locale).split(`href="${VIDEO_INDEX_PATH}"`).length - 1, locale).toBe(locale === 'it' ? 1 : 0);
+    }
   });
 
   it('reports a site map that was not emitted and writes nothing without targets', () => {

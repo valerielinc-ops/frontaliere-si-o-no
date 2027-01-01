@@ -23,6 +23,10 @@
  * whose part-time, nursing, care and «no experience» pages were linked in
  * Italian only.
  *
+ * The Italian site map also links the video section. Its pages are published
+ * outside the build (`scripts/publish-video-pages.mjs`), so they are never in
+ * `dist/` and the label is written here.
+ *
  * Left out on purpose: `emailConfirmed` (the page after a confirmation link)
  * and the paste-a-link application (its entry is behind a feature gate).
  */
@@ -49,6 +53,7 @@ import { cityHubPath } from './shared/jobExploreLinks';
 import { buildCantonSectorHubPath, SECTOR_HUB_KEYS } from './shared/jobSectorPaths';
 import { shouldEmitLocale } from './shared/localeEmitFilter';
 import { SITE_MAP_PAGE_DIR } from './shared/siteMapPageDir';
+import { VIDEO_INDEX_PATH } from './videoPageShell';
 
 type Locale = keyof typeof SITE_MAP_PAGE_DIR;
 
@@ -138,6 +143,14 @@ export function hubListingPaths(locale: Locale, hub: ListingHub): string[] {
 type PageLabel = (html: string, path: string) => string | null;
 type PatchOutcome = InjectionOutcome | 'missing-file' | 'empty';
 
+const linkItem = (urlPath: string, label: string): string =>
+  `<li class="s-xu5DGK"><a class="s-U9K6Vf" href="${escHtml(urlPath)}">${escHtml(label)}</a></li>`;
+
+const linkSection = (heading: string, items: readonly string[]): string =>
+  items.length > 0 ? `<h3 class="s-ghlfvV">${escHtml(heading)}</h3><ul class="s--Vsbr1">${items.join('')}</ul>` : '';
+
+const VIDEO_SECTION_LINK = linkSection('Video', [linkItem(VIDEO_INDEX_PATH, 'Video per frontalieri in Ticino')]);
+
 const pageFile = (distDir: string, urlPath: string): string => np.join(distDir, urlPath, 'index.html');
 
 /** `<li>` links to the emitted pages of `paths`, labelled by `labelOf`; '' when none can be linked. */
@@ -145,9 +158,9 @@ function linkList(distDir: string, paths: readonly string[], labelOf: PageLabel,
   const items = paths.flatMap((urlPath) => {
     const file = pageFile(distDir, urlPath);
     const label = fs.existsSync(file) ? labelOf(fs.readFileSync(file, 'utf-8'), urlPath) : null;
-    return label ? [`<li class="s-xu5DGK"><a class="s-U9K6Vf" href="${escHtml(urlPath)}">${escHtml(label)}</a></li>`] : [];
+    return label ? [linkItem(urlPath, label)] : [];
   });
-  return items.length > 0 ? `<h3 class="s-ghlfvV">${escHtml(heading)}</h3><ul class="s--Vsbr1">${items.join('')}</ul>` : '';
+  return linkSection(heading, items);
 }
 
 function patchPage(distDir: string, urlPath: string, marker: string, renderLists: (html: string) => string): PatchOutcome {
@@ -164,10 +177,12 @@ function patchPage(distDir: string, urlPath: string, marker: string, renderLists
 
 /** Patch the site map of one locale. Exported for tests. */
 export function patchSiteMapPage(distDir: string, locale: Locale): PatchOutcome {
-  return patchPage(distDir, `/${SITE_MAP_PAGE_DIR[locale]}/`, STANDALONE_LINKS_MARKER, () =>
-    standaloneLinkGroups(locale)
+  return patchPage(distDir, `/${SITE_MAP_PAGE_DIR[locale]}/`, STANDALONE_LINKS_MARKER, () => {
+    const lists = standaloneLinkGroups(locale)
       .map(({ heading, paths }) => linkList(distDir, paths, indexablePageLabel, heading))
-      .join(''));
+      .join('');
+    return lists && locale === 'it' ? `${lists}${VIDEO_SECTION_LINK}` : lists;
+  });
 }
 
 /** Search pages of the Ticino section that `sitemap-jobs*.xml` advertise for `locale`. */
