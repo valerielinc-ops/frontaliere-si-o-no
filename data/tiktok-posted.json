@@ -6030,6 +6030,34 @@
       "queueId": "job-2026-12-31",
       "via": "playwright-robot",
       "robotEvidence": "redirected to /tiktokstudio/content; video-creative=explainer-v1; native-sound=control; captions=absent; ai-label=not-required"
+    },
+    {
+      "id": "neve-autostrade-svizzera",
+      "kind": "article",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/neve-autostrade-svizzera/?utm_source=tiktok&utm_medium=social&utm_campaign=tiktok_daily_article&utm_content=explainer-v1--neve-autostrade-svizzera",
+      "day": "2026-12-31",
+      "views": 8,
+      "creativeId": "explainer-v1",
+      "creativeBaseId": "explainer",
+      "creativeVariant": "explainer-v1",
+      "creativeLabel": "Video explainer con voce",
+      "kitVersion": "2.0.0+e173d959",
+      "voiceId": "cedar",
+      "voiceDirection": "openai-realtime-direction-1/naturale",
+      "hookMotif": "question",
+      "hookType": "titolo",
+      "qaOutcome": "ok · 17/17 superati",
+      "aiDisclosureInVideo": false,
+      "searchKeyword": "2 ore garantiscono strada libera se nevica ancora?",
+      "searchKeywordSource": "domanda",
+      "hookFamily": "mito",
+      "theme": "collage",
+      "creativeObjective": "attention-retention",
+      "creativeFormat": "video",
+      "ts": "2027-01-01T17:55:56.625Z",
+      "queueId": "article-2026-12-31",
+      "via": "playwright-robot",
+      "robotEvidence": "redirected to /tiktokstudio/content; video-creative=explainer-v1; native-sound=control; captions=absent; ai-label=not-required"
     }
   ]
 }
