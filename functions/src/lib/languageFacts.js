@@ -96,6 +96,45 @@ export function languageCodesIn(value) {
     .map(([code]) => code);
 }
 
+// A language a question names only to leave it out: «oltre all’italiano», "besides Italian", «neben Italienisch»,
+// «en plus de l’italien». Read on folded text.
+const LANGUAGE_NAME_SOURCE = LANGUAGE_NAME_LABELS.map((name) => name.replace(/\s+/g, '\\s+')).join('|');
+const EXCLUSION_FILLER_SOURCE = '(?:\\s+(?:a|al|all|alla|allo|ad|il|l|la|lo|le|di|de|del|dell|della|du|d|da|dal|dall|dalla|the|to|for|from|der|die|das|dem|den|zu|zum|zur|von|vom|als|que|your|tua|lingua|langue|language|sprache))*';
+const LANGUAGE_EXCLUSION_RE = new RegExp(`\\b(?:oltre|in\\s+aggiunta|divers[aeio]|eccetto|tranne|salvo|esclus[aeio]|a\\s+parte|besides|other\\s+than|apart\\s+from|aside\\s+from|except|excluding|in\\s+addition\\s+to|beyond|different\\s+from|neben|ausser|zusatzlich|abgesehen|ander\\w*\\s+als|en\\s+plus|outre|hormis|excepte|sauf|en\\s+dehors|autres?\\s+que|differentes?)${EXCLUSION_FILLER_SOURCE}\\s+(?:${LANGUAGE_NAME_SOURCE})(?:(?:\\s+(?:and|or|e|ed|o|und|oder|et|ou))?${EXCLUSION_FILLER_SOURCE}\\s+(?:${LANGUAGE_NAME_SOURCE}))*(?![\\p{L}])`, 'gu');
+const OTHER_LANGUAGE_RE = /\b(?:altr[aeio]|ulterior[ei]|another|other|additional|further|any|weiter\w*|ander\w*|zusatzlich\w*|autres?|supplementaires?|quali|quale|which|what|welche\w*|quelles?|nessun\w*|none)\b/;
+const SPOKEN_LANGUAGE_RE = /\b(?:lingu[ae]|languages?|langues?|\w*sprachen?|idiomas?)\b/;
+const NATIONAL_LANGUAGE_RE = /\b(?:nazional\w*|national\w*|landessprachen?|amtssprachen?|ufficial\w*|official|offiziell\w*|officielles?)\b/;
+// A group of languages the CV's list cannot tell apart from the others.
+const LANGUAGE_GROUP_RE = /\b(?:program\w*|ue|eu|europ\w*|asia\w*|asie|slav\w*|slaw\w*|balcan\w*|balkan\w*|scandinav\w*|skandinav\w*|segni|sign|signes|gebarden\w*|dialett\w*|dialect\w*|dialekt\w*)\b/;
+const SWISS_NATIONAL_LANGUAGES = Object.freeze(['de', 'fr', 'it', 'rm']);
+
+/** The languages a question leaves out («oltre all’italiano»): their level is not what it asks. */
+export function excludedLanguageCodes(question) {
+  const text = fold(question).replace(/\s+/g, ' ');
+  return [...new Set([...text.matchAll(LANGUAGE_EXCLUSION_RE)].flatMap((match) => languageCodesIn(match[0])))];
+}
+
+/** The languages a question asks about: none when the only ones it names are left out. */
+export function askedLanguageCodes(question) {
+  const codes = languageCodesIn(question);
+  if (!codes.length) return codes;
+  const excluded = excludedLanguageCodes(question);
+  return codes.every((code) => excluded.includes(code)) ? [] : codes;
+}
+
+/**
+ * A question on the languages the candidate speaks beside the ones it names («Parli un’altra lingua nazionale oltre
+ * all’italiano?»), or null. `only` lists the languages it accepts when it limits them to the Swiss national ones.
+ * @returns {{excluded:string[], only:readonly string[]|null}|null}
+ */
+export function otherLanguagesAsked(question) {
+  const text = fold(question).replace(/\s+/g, ' ');
+  if (!text || askedLanguageCodes(text).length || !OTHER_LANGUAGE_RE.test(text) || !SPOKEN_LANGUAGE_RE.test(text)
+    || LANGUAGE_GROUP_RE.test(text) || !isLanguageAbilityQuestion(text)) return null;
+  const excluded = excludedLanguageCodes(text);
+  return excluded.length ? { excluded, only: NATIONAL_LANGUAGE_RE.test(text) ? SWISS_NATIONAL_LANGUAGES : null } : null;
+}
+
 /** The language code of a profile entry such as "Deutsch B2" or "de-CH". */
 export function languageCodeOf(value) {
   const text = String(value ?? '').trim();
@@ -217,7 +256,7 @@ export function languageExplicitlyAbsent(profile, question) {
   if (!hasCompleteLanguageList(profile)) return false;
   const text = String(question ?? '');
   if (!isLanguageAbilityQuestion(text)) return false;
-  const requested = languageCodesIn(text);
+  const requested = askedLanguageCodes(text);
   if (requested.length !== 1) return false;
   const listed = new Set(entries.map((item) => languageCodesForEntry(item.language)[0]));
   return !listed.has(requested[0]);

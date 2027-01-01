@@ -67,7 +67,7 @@ import { createRequire } from 'node:module';
 import { addressContextContract } from './lib/addressContextContract.js';
 import { isWorkHistoryContext } from './lib/workHistoryContext.js';
 import { isOngoingPeriod, isoDateOf, parseEndpoint } from './lib/cvPeriod.js';
-import { languageCodesIn } from './lib/languageFacts.js';
+import { askedLanguageCodes, hasCompleteLanguageList, languageCodesIn, otherLanguagesAsked } from './lib/languageFacts.js';
 import { civilStatusCode, civilStatusOption, civilStatusOptions, isCivilStatusField, salutationFor, salutationGenderFromName } from './lib/personalFacts.js';
 import { asksHeldStatus, isNationalityField, isPermitField, isSecondaryNationalityField, nationalityCodes, nationalityLabelOf, nationalityOf, permitLabel, permitOptionCode, permitStatusOf, isCompoundResidenceDisjunction, isResidenceOrPermitCaption } from './lib/permitStatus.js';
 import { phoneCountryCode } from './lib/phoneNormalization.js';
@@ -98,13 +98,15 @@ import { defaultStartDate, zurichToday } from './lib/assistedApplicationQuestion
 // v14 (2026-11-12): passport questions share one fact; verified platform answers plus a foreign permit can
 // establish EU/EFTA, while an explicit candidate blank keeps the passport unknown.
 // v18 (2026-11-28): the From/To dates of a work-experience row of the portal's form, from the CV's periods.
+// v19 (2027-01-01): a language a question names only to leave it out («oltre all'italiano») is not the one it asks;
+// the other languages are read from the CV's list, and «none» only from a complete one.
 // v17 (2026-11-28): the field of study («Major», «Fachrichtung») from the CV's highest title, and a free-text
 // language row («Language») from the CV's strongest language: a text field the CV answers is never asked.
 // v16 (2026-11-27): «Risiedi in Svizzera?» answered from the stated address country, and a residence-or-permit
 // question answered yes only by a held permit (never no from the lack of one): the waits on them are read again.
 // v15 (2026-11-24): deduce birth-year estimate from work experience when education lacks dates (unblocking
 // civil-status deduction), and deduce category B driving licence from own-car evidence or decision.
-export const PLATFORM_DEFAULTS_VERSION = 'platform-defaults-v18';
+export const PLATFORM_DEFAULTS_VERSION = 'platform-defaults-v19';
 
 /** The street names a required street field receives when the CV has none (owner list, 2026-11-09). */
 export const PLATFORM_STREETS = Object.freeze([
@@ -622,6 +624,8 @@ export function platformCandidateFacts({ order = {}, profile = {}, identity = {}
     civilStatusLabel: civilStatus ? civilStatusOptions(language)[CIVIL_STATUS_ORDER.indexOf(civilStatus)] || '' : '',
     civilStatusEstimated: !statedCivil && Boolean(civilStatus),
     languages,
+    // A list of its own in the CV, whole and read entry by entry: only then a language it does not name is not spoken.
+    languagesComplete: profile?.languagesExplicitList === true && profile?.languagesListTruncated !== true && hasCompleteLanguageList(profile),
     salary: resolvedSalary,
     // What the candidate stated in their reply (assistedApplicationCandidateReply.js) wins over the rule.
     startDate: statedStartDate(order, nowMs) || platformStartDate(nowMs),
@@ -1944,7 +1948,8 @@ function classifyPlatformSubject(question) {
     && !SHIFT_NOT_FLEXIBILITY.test(text) && !/\d+\s*%/.test(raw) && isBinary(question)) return 'shift_flexibility';
   if (SUITABILITY.test(text) && APPLIED_FUNCTION.test(text) && !NOT_SUITABILITY.test(text) && isBinary(question)) return 'function_suitability';
   if (isPhysicalFitnessQuestion(question)) return 'physical_fitness';
-  const languages = languageCodesIn(text);
+  if (otherLanguagesAsked(text) && (!optionsOf(question).length || isBinary(question))) return 'other_languages';
+  const languages = askedLanguageCodes(text);
   if (languages.length === 1 && LANGUAGE_LEVEL.test(text)) return `language:${languages[0]}`;
   if (isSwissArmyQuestion(question)) return 'swiss_army_service';
   if (isEducationLevelQuestion(question)) return 'education_level';
@@ -2256,7 +2261,10 @@ function isLanguageRowName(question) {
 // The name of a language in the language the field's caption is written in (a free-text row).
 function languageNameFor(question, code) {
   const caption = label(question);
-  const locale = { language: 'en', lingua: 'it', sprache: 'de', langue: 'fr' }[caption.split(' ')[0]] || 'en';
+  return languageName(code, { language: 'en', lingua: 'it', sprache: 'de', langue: 'fr' }[caption.split(' ')[0]] || 'en');
+}
+
+function languageName(code, locale) {
   try {
     const name = new Intl.DisplayNames([locale], { type: 'language' }).of(code);
     return name && name !== code ? name.charAt(0).toLocaleUpperCase(locale) + name.slice(1) : '';
@@ -2453,6 +2461,27 @@ function criminalRecordValue(question, facts, lang) {
   const wanted = polarity === 'absence' ? options.filter((option) => YES.test(fold(option)))
     : options.filter((option) => NONE_OPTION.test(fold(option)) && !YES.test(fold(option)));
   return wanted.length === 1 ? wanted[0] : '';
+}
+
+const NO_OTHER_LANGUAGE = { it: 'Nessuna', en: 'None', de: 'Keine', fr: 'Aucune' };
+
+/** The languages of the CV beside the ones the question leaves out, each with its level; «none» from a whole list only. */
+function otherLanguagesValue(question, facts, lang) {
+  const asked = otherLanguagesAsked(label(question));
+  if (!asked) return '';
+  const held = rankedLanguages(facts).filter((entry) => !asked.excluded.includes(entry.code)
+    && (!asked.only || asked.only.includes(entry.code)) && entry.rank !== 0);
+  if (isBinary(question)) {
+    if (held.some((entry) => entry.rank < 0 || entry.rank >= 3)) return yesValue(question, lang);
+    return held.length || facts?.languagesComplete === true ? noValue(question, lang) : '';
+  }
+  if (!held.length) return facts?.languagesComplete === true ? NO_OTHER_LANGUAGE[lang] || '' : '';
+  const names = held.map((entry) => {
+    const name = languageName(entry.code, lang);
+    const level = entry.level === 'native' ? { it: 'madrelingua', en: 'native', de: 'Muttersprache', fr: 'langue maternelle' }[lang] : entry.level;
+    return name && level ? `${name} (${level})` : name;
+  });
+  return names.every(Boolean) ? [...new Set(names)].join(', ') : '';
 }
 
 function languageValue(question, code, facts) {
@@ -2675,6 +2704,7 @@ export function platformDefaultAnswer(question, facts = null, { locale } = {}) {
       value = primary ? languageValue(question, primary.code, withLocale) : '';
       break;
     }
+    case 'other_languages': value = otherLanguagesValue(question, known, lang); break;
     case 'first_language': value = firstLanguageValue(question, known); break;
     case 'correspondence_language': value = correspondenceLanguageValue(question, known); break;
     case 'swiss_army_service': value = swissArmyValue(question, known, lang); break;
