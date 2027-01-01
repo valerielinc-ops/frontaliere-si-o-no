@@ -21,6 +21,8 @@ const FROM_EMAIL = 'Frontaliere Ticino <confirmation@frontaliereticino.ch>';
 export const CONTACT_MAILBOX = 'redazione@frontaliereticino.ch';
 export const MAX_NOTICES_PER_DAY = 60;
 const DAY_MS = 24 * 60 * 60 * 1000;
+// Longer than one run of the function can last: a claim older than this belongs to a run that died.
+export const CLAIM_LEASE_MS = 2 * 60 * 1000;
 const EMAIL_RE = /^[^\s@<>,;]+@[^\s@<>,;]+\.[^\s@<>,;]+$/;
 
 const TOPIC_LABELS = {
@@ -57,8 +59,9 @@ export function contactSubmissionEmail(data) {
 }
 
 /**
- * Sends one submission once: the trigger is at-least-once, so `notifiedAt` is claimed in a transaction and given
- * back when the providers fail. The caller throws on `ok: false` to be tried again.
+ * Sends one submission once: the trigger is at-least-once, so a run claims it (`notifyingAt`) in a transaction and
+ * writes `notifiedAt` only after the providers took it. A run that dies in between leaves a claim that expires: the
+ * next try sends. The caller throws on `ok: false` to be tried again.
  * @returns {Promise<{ok:boolean, skipped?:string, error?:string}>}
  */
 export async function handleContactSubmission(submissionId, { db = getAdminDb(), send = sendEmailCascade, prepare = bridgeEmailCascadeCredentialsToEnv, nowMs = Date.now() } = {}) {
@@ -69,15 +72,20 @@ export async function handleContactSubmission(submissionId, { db = getAdminDb(),
     const snapshot = await transaction.get(ref);
     const current = snapshot.exists ? snapshot.data() : null;
     if (!current || current.notifiedAt || typeof current.message !== 'string' || !current.message.trim()) return null;
-    transaction.set(ref, { notifiedAt: nowMs }, { merge: true });
+    if (Number(current.notifyingAt) > nowMs - CLAIM_LEASE_MS) return 'claimed';
+    transaction.set(ref, { notifyingAt: nowMs }, { merge: true });
     return current;
   });
   if (!data) return { ok: true, skipped: 'nothing_to_send' };
-  const release = () => ref.set({ notifiedAt: FieldValue.delete() }, { merge: true });
+  if (data === 'claimed') return { ok: false, error: 'claimed_by_another_run' };
+  const release = () => ref.set({ notifyingAt: FieldValue.delete() }, { merge: true });
   try {
     await prepare();
     const { failed } = await send([{ payload: contactSubmissionEmail(data), recipient: { email: CONTACT_MAILBOX }, meta: {} }]);
-    if (!failed.length) return { ok: true };
+    if (!failed.length) {
+      await ref.set({ notifiedAt: nowMs, notifyingAt: FieldValue.delete() }, { merge: true });
+      return { ok: true };
+    }
     await release();
     return { ok: false, error: `send_failed:${String(failed[0]?.error || 'unknown').slice(0, 120)}` };
   } catch (error) {

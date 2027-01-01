@@ -2,7 +2,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { createMemoryFirestore } from './helpers/memoryFirestore';
 import { PUBLIC_CONTACT_EMAIL } from '@/services/publicContact';
-import { CONTACT_MAILBOX, MAX_NOTICES_PER_DAY, contactSubmissionEmail, handleContactSubmission } from '../functions/src/contactSubmissionsCore.js';
+import { CLAIM_LEASE_MS, CONTACT_MAILBOX, MAX_NOTICES_PER_DAY, contactSubmissionEmail, handleContactSubmission } from '../functions/src/contactSubmissionsCore.js';
 
 const PATH = 'contact_submissions/messaggio-1';
 const NOW = Date.now();
@@ -40,7 +40,22 @@ describe('contact page messages', () => {
     const { store, run } = setup(submission, [{ error: 'timeout' }]);
     expect(await run()).toEqual({ ok: false, error: 'send_failed:timeout' });
     expect(store.read(PATH)).not.toHaveProperty('notifiedAt');
+    expect(store.read(PATH)).not.toHaveProperty('notifyingAt');
     expect(store.read(PATH)?.message).toBe(LONG);
+  });
+
+  it('are sent by the next try when a run died between its claim and the send', async () => {
+    const { store, send, run } = setup({ ...submission, notifyingAt: NOW - CLAIM_LEASE_MS - 1 });
+    expect(await run()).toEqual({ ok: true });
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(store.read(PATH)).toMatchObject({ notifiedAt: NOW });
+    expect(store.read(PATH)).not.toHaveProperty('notifyingAt');
+  });
+
+  it('wait, and are tried again, while another run is sending them', async () => {
+    const { send, run } = setup({ ...submission, notifyingAt: NOW - 1000 });
+    expect(await run()).toEqual({ ok: false, error: 'claimed_by_another_run' });
+    expect(send).not.toHaveBeenCalled();
   });
 
   it('stay stored past the daily cap', async () => {
