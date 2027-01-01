@@ -77,6 +77,12 @@ function pathFromGscPage(value) {
   }
 }
 
+/** A `page` row of Search Console as `mergeGscPageRows` reads it. */
+function gscPageRow(row) {
+  const page = row.keys?.[0] || '';
+  return { url: page.startsWith('/') ? `https://${SITE_DOMAIN}${page}` : page, clicks: row.clicks, impressions: row.impressions };
+}
+
 /**
  * Fetch GSC search analytics aggregated per query, paginated.
  * @param {object} options
@@ -213,10 +219,7 @@ export async function fetchGscQueries({
         fetchImpl,
       );
       const rows = data.rows || [];
-      for (const r of rows) {
-        const page = r.keys?.[0] || '';
-        pageRows.push({ url: page.startsWith('/') ? `https://${SITE_DOMAIN}${page}` : page, clicks: r.clicks, impressions: r.impressions });
-      }
+      pageRows.push(...rows.map(gscPageRow));
       if (rows.length < rowLimit) break;
       startRow += rowLimit;
       if (startRow >= rowLimit * MAX_PAGES) throw new Error(`pagination incomplete: reached ${startRow} row safety cap`);
@@ -309,7 +312,10 @@ export async function fetchGscPageImpressions({
     return { pages: {}, error: reason };
   }
 
-  const pages = {};
+  const pageRows = [];
+  const collected = () => Object.fromEntries([...mergeGscPageRows(pageRows)]
+    .filter(([, row]) => row.impressions >= minImpressions)
+    .map(([path, row]) => [path, row.impressions]));
   try {
     let startRow = 0;
     while (true) {
@@ -325,20 +331,14 @@ export async function fetchGscPageImpressions({
         fetchImpl,
       );
       const rows = data.rows || [];
-      for (const r of rows) {
-        const path = pathFromGscPage(r.keys?.[0] || '');
-        if (!path) continue;
-        const imp = r.impressions || 0;
-        if (imp < minImpressions) continue;
-        pages[path] = imp;
-      }
+      pageRows.push(...rows.map(gscPageRow));
       if (rows.length < rowLimit) break;
       startRow += rowLimit;
       // Same bounded sweep and incomplete-coverage contract as fetchGscQueries.
       if (startRow >= rowLimit * MAX_PAGES) throw new Error(`pagination incomplete: reached ${startRow} row safety cap`);
     }
   } catch (err) {
-    return { pages, error: `page: ${err && err.message ? err.message : String(err)}` };
+    return { pages: collected(), error: `page: ${err && err.message ? err.message : String(err)}` };
   }
-  return { pages };
+  return { pages: collected() };
 }
