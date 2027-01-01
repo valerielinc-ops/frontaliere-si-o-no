@@ -3190,27 +3190,29 @@
     "slugByLocale": {
       "it": "mpa-o-fage-pneumologie-angiologie-a-kantonsspital-baselland-ksbl-liestal",
       "en": "mpa-or-fage-pneumology-angiology-a-kantonsspital-baselland-ksbl-liestal",
-      "de": "mpa-oder-fage-pneumologie-angiologie-a-ksbl-liestal",
-      "fr": "mpa-oder-fage-pneumologie-angiologie-a-ksbl-liestal"
+      "de": "mpa-oder-fage-pneumologie-angiologie-a-ksbl-liestal-ff9adf98",
+      "fr": "mpa-oder-fage-pneumologie-angiologie-a-ksbl-liestal-ff9adf98"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-12-03T21:32:49.087Z",
     "previousSlugs": [
-      "mpa-oder-fage-pneumologie-angiologie-a-ksbl-liestal",
       "mpa-o-fage-pneumologie-angiologie-a-kantonsspital-baselland-ksbl-liestal-64cc3df9",
       "mpa-oder-fage-pneumologie-angiologie-a-ksbl-liestal-b1244043",
-      "mpa-or-fage-pneumology-angiology-a-kantonsspital-baselland-ksbl-liestal-fdcc1f6c"
+      "mpa-or-fage-pneumology-angiology-a-kantonsspital-baselland-ksbl-liestal-fdcc1f6c",
+      "mpa-oder-fage-pneumologie-angiologie-a-ksbl-liestal"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "mpa-oder-fage-pneumologie-angiologie-a-ksbl-liestal",
+        "mpa-oder-fage-pneumologie-angiologie-a-ksbl-liestal-ff9adf98",
         "mpa-o-fage-pneumologie-angiologie-a-kantonsspital-baselland-ksbl-liestal-64cc3df9",
         "mpa-oder-fage-pneumologie-angiologie-a-ksbl-liestal-b1244043",
-        "mpa-or-fage-pneumology-angiology-a-kantonsspital-baselland-ksbl-liestal-fdcc1f6c"
+        "mpa-or-fage-pneumology-angiology-a-kantonsspital-baselland-ksbl-liestal-fdcc1f6c",
+        "mpa-oder-fage-pneumologie-angiologie-a-ksbl-liestal"
       ],
       "en": [
-        "mpa-oder-fage-pneumologie-angiologie-a-ksbl-liestal",
-        "mpa-or-fage-pneumology-angiology-a-kantonsspital-baselland-ksbl-liestal-fdcc1f6c"
+        "mpa-oder-fage-pneumologie-angiologie-a-ksbl-liestal-ff9adf98",
+        "mpa-or-fage-pneumology-angiology-a-kantonsspital-baselland-ksbl-liestal-fdcc1f6c",
+        "mpa-oder-fage-pneumologie-angiologie-a-ksbl-liestal"
       ],
       "de": [
         "mpa-oder-fage-pneumologie-angiologie-a-ksbl-liestal-b1244043"
@@ -3221,20 +3223,22 @@
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "mpa-oder-fage-pneumologie-angiologie-a-ksbl-liestal": "BL",
         "mpa-o-fage-pneumologie-angiologie-a-kantonsspital-baselland-ksbl-liestal-64cc3df9": "BL",
         "mpa-oder-fage-pneumologie-angiologie-a-ksbl-liestal-b1244043": "BL",
-        "mpa-or-fage-pneumology-angiology-a-kantonsspital-baselland-ksbl-liestal-fdcc1f6c": "BL"
+        "mpa-or-fage-pneumology-angiology-a-kantonsspital-baselland-ksbl-liestal-fdcc1f6c": "BL",
+        "mpa-oder-fage-pneumologie-angiologie-a-ksbl-liestal-ff9adf98": "BL"
       },
       "en": {
-        "mpa-oder-fage-pneumologie-angiologie-a-ksbl-liestal": "BL",
-        "mpa-or-fage-pneumology-angiology-a-kantonsspital-baselland-ksbl-liestal-fdcc1f6c": "BL"
+        "mpa-or-fage-pneumology-angiology-a-kantonsspital-baselland-ksbl-liestal-fdcc1f6c": "BL",
+        "mpa-oder-fage-pneumologie-angiologie-a-ksbl-liestal-ff9adf98": "BL"
       },
       "de": {
-        "mpa-oder-fage-pneumologie-angiologie-a-ksbl-liestal-b1244043": "BL"
+        "mpa-oder-fage-pneumologie-angiologie-a-ksbl-liestal-b1244043": "BL",
+        "mpa-oder-fage-pneumologie-angiologie-a-ksbl-liestal-ff9adf98": "BL"
       },
       "fr": {
-        "mpa-oder-fage-pneumologie-angiologie-a-ksbl-liestal-b1244043": "BL"
+        "mpa-oder-fage-pneumologie-angiologie-a-ksbl-liestal-b1244043": "BL",
+        "mpa-oder-fage-pneumologie-angiologie-a-ksbl-liestal-ff9adf98": "BL"
       }
     },
     "postalCode": "4410",
