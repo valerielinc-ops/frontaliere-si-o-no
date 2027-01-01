@@ -105,7 +105,7 @@ export async function runMonitor({ argv = [], env = process.env, now = new Date(
       status: decision.status,
       targetHour: decision.evaluation.targetHour,
       alarms: decision.evaluation.alarms.map((a) => a.signal),
-      checks: decision.evaluation.checks,
+      checks: decision.evaluation.checks.map(({ signal, status }) => ({ signal, status })),
     };
     const json = JSON.stringify(result, null, 2);
     if (out) writeFileSync(out, `${json}\n`);

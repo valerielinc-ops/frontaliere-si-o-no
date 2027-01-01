@@ -586,3 +586,40 @@ describe('revenue-signal-monitor.yml', () => {
     expect(workflow).toMatch(/- name: Report failure to GitHub Issues\n\s+if: failure\(\)/);
   });
 });
+
+describe('base dei festivi IT+CH', () => {
+  function traffic(currentHour: string, current: number, sundays: number, weekdays: number) {
+    const hours: Record<string, Counts> = {};
+    for (let week = 1; week <= 6; week++) {
+      for (const key of windowKeys(currentHour, { from: 4, to: 2 }, week)) {
+        hours[key] = { pageViews: weekdays };
+      }
+    }
+    for (const day of ['20301208', '20301215', '20301222', '20301201']) {
+      for (const hour of ['10', '11', '12']) hours[day + hour] = { pageViews: sundays };
+    }
+    for (const key of windowKeys(currentHour, { from: 4, to: 2 })) hours[key] = { pageViews: current };
+    return { hours, currentHour };
+  }
+
+  it.each(['2030122414', '2030122514'])('confronta %s con le domeniche e rileva lo zero', (currentHour) => {
+    for (const [current, status] of [[200, 'ok'], [0, 'alarm']] as const) {
+      const result = evaluateRevenueSignals(traffic(currentHour, current, 200, 800));
+      expect(result.checks.find(({ signal }) => signal === 'traffic')).toMatchObject({
+        status, baselineWeeks: 3, baselineLabel: 'domeniche',
+      });
+    }
+  });
+
+  it('sostituisce Natale e Capodanno nella base del mercoledì', () => {
+    const currentHour = '2031010814';
+    const input = traffic(currentHour, 800, 200, 800);
+    for (const week of [1, 2]) {
+      for (const key of windowKeys(currentHour, DEFAULT_CONFIG.eventsWindow, week)) input.hours[key] = {};
+    }
+    expect(evaluateRevenueSignals(input).checks.find(({ signal }) => signal === 'traffic')).toMatchObject({
+      status: 'ok', baselineWeeks: 3, baselineLabel: 'stesso giorno, festivi esclusi: 01-01, 25-12',
+    });
+    expect(earliestHourNeeded(currentHour).slice(0, 8)).toBe('20301203');
+  });
+});

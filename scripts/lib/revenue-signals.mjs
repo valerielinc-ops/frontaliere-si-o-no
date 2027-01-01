@@ -6,10 +6,13 @@
  * the same hours on the same weekday 1, 2 and 3 weeks earlier: ratios survive
  * GA4's intraday lag (numerator and denominator arrive together) and weekday
  * matching absorbs the weekend and night shape.
+ * I festivi usano le domeniche e sono esclusi dalle altre basi.
  *
  * The CLI is scripts/monitor-revenue-signals.mjs, the workflow
  * .github/workflows/revenue-signal-monitor.yml.
  */
+
+import { trafficBaseline, TRAFFIC_BASELINE_WEEKS } from './traffic-holidays.mjs';
 
 /** @typedef {{ sessions?: number, pageViews?: number, impressions?: number, revenue?: number, ad_filled?: number, ad_consent_granted?: number, ad_consent_denied?: number }} HourCounts */
 
@@ -24,7 +27,7 @@ export const DEFAULT_CONFIG = Object.freeze({
   // publisherAdImpressions / totalAdRevenue come from the AdSense link and keep
   // growing for ~3 h: read them only on settled hours.
   revenueWindow: { from: 6, to: 4 },
-  baselineWeeks: [1, 2, 3],
+  baselineWeeks: TRAFFIC_BASELINE_WEEKS,
   minBaselineWeeks: 2,
   minPageViews: 200,
   minRevenuePageViews: 300,
@@ -133,7 +136,7 @@ function sumWindow(hours, keys, signal) {
   return { num, den, pageViews, completeHours, expectedHours: keys.length, value: den > 0 ? num / den : null };
 }
 
-function median(values) {
+export function median(values) {
   const s = [...values].sort((a, b) => a - b);
   const mid = Math.floor(s.length / 2);
   return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
@@ -150,8 +153,11 @@ function checkSignal(hours, currentHour, name, config) {
   const minPv = signal.window === 'revenueWindow' ? config.minRevenuePageViews : config.minPageViews;
   const keys = windowKeys(currentHour, win);
   const current = sumWindow(hours, keys, signal);
+  const baselines = keys.map((key) => trafficBaseline(key, config.baselineWeeks));
   const weeks = config.baselineWeeks
-    .map((w) => sumWindow(hours, windowKeys(currentHour, win, w), signal))
+    .map((_, index) => baselines.map((baseline) => baseline.keys[index]))
+    .filter((week) => week.every(Boolean))
+    .map((week) => sumWindow(hours, week, signal))
     .filter((b) => b.completeHours === b.expectedHours && b.value !== null && b.pageViews >= minPv);
   const check = {
     signal: name,
@@ -163,6 +169,7 @@ function checkSignal(hours, currentHour, name, config) {
     expectedHours: current.expectedHours,
     missingHours: keys.filter((key) => !hasHour(hours, key)),
     baselineWeeks: weeks.length,
+    baselineLabel: [...new Set(baselines.map(({ label }) => label))].join(' / '),
   };
   if (current.completeHours === 0) return { ...check, status: 'pending' };
   if (current.completeHours < current.expectedHours) return { ...check, status: 'incomplete' };
