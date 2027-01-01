@@ -5213,12 +5213,12 @@
     },
     {
       "id": "unibe-0d7773e8462f",
-      "slug": "phd-student-in-meteorite-research-40k-k-cosmic-ray-exposure-ages-and-the-constancy-of",
+      "slug": "dottorando-in-ricerca-sui-meteoriti-eta-di-esposizione-ai-raggi-cosmici-40k-k-e-costanza-dei-flussi-di-raggi-cosmici",
       "slugByLocale": {
         "en": "phd-student-in-meteorite-research-40k-k-cosmic-ray-exposure-ages-and-the-constancy-of",
-        "it": "phd-student-in-meteorite-research-40k-k-cosmic-ray-exposure-ages-and-the-constancy-of",
-        "de": "phd-student-in-meteorite-research-40k-k-cosmic-ray-exposure-ages-and-the-constancy-of",
-        "fr": "phd-student-in-meteorite-research-40k-k-cosmic-ray-exposure-ages-and-the-constancy-of"
+        "it": "dottorando-in-ricerca-sui-meteoriti-eta-di-esposizione-ai-raggi-cosmici-40k-k-e-costanza-dei-flussi-di-raggi-cosmici",
+        "de": "doktorand-in-der-meteoritenforschung-40k-k-expositionsalter-durch-kosmische-strahlung-und-die-konstanz-galaktischer",
+        "fr": "doctorant-en-recherche-sur-les-meteorites-ages-d-exposition-aux-rayons-cosmiques-40k-k-et-constance-des-flux-de-rayons"
       },
       "company": "Universität Bern",
       "companyKey": "unibe",
@@ -5280,7 +5280,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-31T21:50:56.240Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T21:50:56.240Z"
+      "firstSeenAt": "2026-12-31T21:50:56.240Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "phd-student-in-meteorite-research-40k-k-cosmic-ray-exposure-ages-and-the-constancy-of"
+        ],
+        "de": [
+          "phd-student-in-meteorite-research-40k-k-cosmic-ray-exposure-ages-and-the-constancy-of"
+        ],
+        "fr": [
+          "phd-student-in-meteorite-research-40k-k-cosmic-ray-exposure-ages-and-the-constancy-of"
+        ]
+      }
     },
     {
       "id": "unibe-aa7497a06f6d",

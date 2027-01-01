@@ -20900,12 +20900,12 @@
     },
     {
       "id": "lonza-d96d23bc46fa",
-      "slug": "senior-process-validation-expert-80-100-m-f-d-lonza-ch",
+      "slug": "esperto-senior-di-convalida-dei-processi-80-100-m-f-d-lonza-visp",
       "slugByLocale": {
         "en": "senior-process-validation-expert-80-100-m-f-d-lonza-ch",
-        "it": "senior-process-validation-expert-80-100-m-f-d-lonza-ch",
-        "de": "senior-process-validation-expert-80-100-m-f-d-lonza-ch",
-        "fr": "senior-process-validation-expert-80-100-m-f-d-lonza-ch"
+        "it": "esperto-senior-di-convalida-dei-processi-80-100-m-f-d-lonza-visp",
+        "de": "senior-experte-fur-prozessvalidierung-80-100-m-w-d-lonza-visp",
+        "fr": "expert-principal-de-validation-de-processus-80-100-h-f-d-lonza-visp"
       },
       "company": "Lonza",
       "companyKey": "lonza",
@@ -20979,7 +20979,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-31T22:43:41.434Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T22:43:41.434Z"
+      "firstSeenAt": "2026-12-31T22:43:41.434Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-process-validation-expert-80-100-m-f-d-lonza-ch"
+        ],
+        "de": [
+          "senior-process-validation-expert-80-100-m-f-d-lonza-ch"
+        ],
+        "fr": [
+          "senior-process-validation-expert-80-100-m-f-d-lonza-ch"
+        ]
+      }
     },
     {
       "id": "lonza-0e74844f0ad7",

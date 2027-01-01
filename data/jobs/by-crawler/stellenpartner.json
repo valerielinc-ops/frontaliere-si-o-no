@@ -91,12 +91,12 @@
     },
     {
       "id": "stellenpartner-a2939aa77afd",
-      "slug": "zimmermann-zimmerin-per-werkstattarbeiten-stellenpartner-ag-bremgarten",
+      "slug": "carpentiere-carpentiera-per-lavori-in-officina-stellenpartner-ag-bremgarten-aargau",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-werkstattarbeiten-bremgarten-aargau-stellenpartner-ch",
-        "it": "zimmermann-zimmerin-per-werkstattarbeiten-stellenpartner-ag-bremgarten",
-        "en": "zimmermann-zimmerin-fur-werkstattarbeiten-bremgarten-aargau-stellenpartner-ch",
-        "fr": "zimmermann-zimmerin-fur-werkstattarbeiten-bremgarten-aargau-stellenpartner-ch"
+        "it": "carpentiere-carpentiera-per-lavori-in-officina-stellenpartner-ag-bremgarten-aargau",
+        "en": "carpenter-for-workshop-work-stellenpartner-ag-bremgarten-aargau",
+        "fr": "charpentier-charpentiere-pour-travaux-en-atelier-stellenpartner-ag-bremgarten-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -142,10 +142,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "zimmermann-zimmerin-fur-werkstattarbeiten-bremgarten-aargau-stellenpartner-ch",
+          "zimmermann-zimmerin-per-werkstattarbeiten-stellenpartner-ag-bremgarten"
+        ],
+        "en": [
+          "zimmermann-zimmerin-per-werkstattarbeiten-stellenpartner-ag-bremgarten",
           "zimmermann-zimmerin-fur-werkstattarbeiten-bremgarten-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "zimmermann-zimmerin-per-werkstattarbeiten-stellenpartner-ag-bremgarten",
+          "zimmermann-zimmerin-fur-werkstattarbeiten-bremgarten-aargau-stellenpartner-ch"
+        ],
+        "de": [
+          "zimmermann-zimmerin-per-werkstattarbeiten-stellenpartner-ag-bremgarten"
         ]
       },
       "previousSlugs": [
+        "zimmermann-zimmerin-per-werkstattarbeiten-stellenpartner-ag-bremgarten",
         "zimmermann-zimmerin-fur-werkstattarbeiten-bremgarten-aargau-stellenpartner-ch"
       ],
       "salaryMin": 70000,
@@ -167,7 +180,7 @@
       "validThrough": "2027-03-16T22:33:15.795Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.795Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-34d6bf08c7bf",
@@ -519,12 +532,12 @@
     },
     {
       "id": "stellenpartner-2596a2f5dc15",
-      "slug": "zimmermann-zimmerin-per-holzbau-e-innenausbau-stellenpartner-ag-bremgarten",
+      "slug": "carpentiere-carpentiera-per-costruzioni-in-legno-e-allestimenti-interni-stellenpartner-ag-bremgarten-aargau",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-holzbau-und-innenausbau-bremgarten-aargau-stellenpartner-ch",
-        "it": "zimmermann-zimmerin-per-holzbau-e-innenausbau-stellenpartner-ag-bremgarten",
-        "en": "zimmermann-zimmerin-fur-holzbau-und-innenausbau-bremgarten-aargau-stellenpartner-ch",
-        "fr": "zimmermann-zimmerin-fur-holzbau-und-innenausbau-bremgarten-aargau-stellenpartner-ch"
+        "it": "carpentiere-carpentiera-per-costruzioni-in-legno-e-allestimenti-interni-stellenpartner-ag-bremgarten-aargau",
+        "en": "carpenter-for-timber-construction-and-interior-finishing-stellenpartner-ag-bremgarten-aargau",
+        "fr": "charpentier-charpentiere-en-construction-bois-et-amenagement-interieur-stellenpartner-ag-bremgarten-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -570,10 +583,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "zimmermann-zimmerin-fur-holzbau-und-innenausbau-bremgarten-aargau-stellenpartner-ch",
+          "zimmermann-zimmerin-per-holzbau-e-innenausbau-stellenpartner-ag-bremgarten"
+        ],
+        "en": [
+          "zimmermann-zimmerin-per-holzbau-e-innenausbau-stellenpartner-ag-bremgarten",
           "zimmermann-zimmerin-fur-holzbau-und-innenausbau-bremgarten-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "zimmermann-zimmerin-per-holzbau-e-innenausbau-stellenpartner-ag-bremgarten",
+          "zimmermann-zimmerin-fur-holzbau-und-innenausbau-bremgarten-aargau-stellenpartner-ch"
+        ],
+        "de": [
+          "zimmermann-zimmerin-per-holzbau-e-innenausbau-stellenpartner-ag-bremgarten"
         ]
       },
       "previousSlugs": [
+        "zimmermann-zimmerin-per-holzbau-e-innenausbau-stellenpartner-ag-bremgarten",
         "zimmermann-zimmerin-fur-holzbau-und-innenausbau-bremgarten-aargau-stellenpartner-ch"
       ],
       "salaryMin": 70000,
@@ -595,16 +621,16 @@
       "validThrough": "2027-03-16T22:33:15.794Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.794Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-0bf1802b5e28",
-      "slug": "zimmermann-zimmerin-per-holzbau-e-innenausbau-stellenpartner-ag-brugg",
+      "slug": "carpentiere-carpentiera-per-costruzioni-in-legno-e-allestimenti-interni-stellenpartner-ag-brugg-aargau",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-holzbau-und-innenausbau-brugg-aargau-stellenpartner-ch",
-        "it": "zimmermann-zimmerin-per-holzbau-e-innenausbau-stellenpartner-ag-brugg",
-        "en": "zimmermann-zimmerin-fur-holzbau-und-innenausbau-brugg-aargau-stellenpartner-ch",
-        "fr": "zimmermann-zimmerin-fur-holzbau-und-innenausbau-brugg-aargau-stellenpartner-ch"
+        "it": "carpentiere-carpentiera-per-costruzioni-in-legno-e-allestimenti-interni-stellenpartner-ag-brugg-aargau",
+        "en": "carpenter-for-timber-construction-and-interior-finishing-stellenpartner-ag-brugg-aargau",
+        "fr": "charpentier-charpentiere-en-construction-bois-et-amenagement-interieur-stellenpartner-ag-brugg-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -650,10 +676,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "zimmermann-zimmerin-fur-holzbau-und-innenausbau-brugg-aargau-stellenpartner-ch",
+          "zimmermann-zimmerin-per-holzbau-e-innenausbau-stellenpartner-ag-brugg"
+        ],
+        "en": [
+          "zimmermann-zimmerin-per-holzbau-e-innenausbau-stellenpartner-ag-brugg",
           "zimmermann-zimmerin-fur-holzbau-und-innenausbau-brugg-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "zimmermann-zimmerin-per-holzbau-e-innenausbau-stellenpartner-ag-brugg",
+          "zimmermann-zimmerin-fur-holzbau-und-innenausbau-brugg-aargau-stellenpartner-ch"
+        ],
+        "de": [
+          "zimmermann-zimmerin-per-holzbau-e-innenausbau-stellenpartner-ag-brugg"
         ]
       },
       "previousSlugs": [
+        "zimmermann-zimmerin-per-holzbau-e-innenausbau-stellenpartner-ag-brugg",
         "zimmermann-zimmerin-fur-holzbau-und-innenausbau-brugg-aargau-stellenpartner-ch"
       ],
       "salaryMin": 70000,
@@ -675,7 +714,7 @@
       "validThrough": "2027-03-16T22:33:15.794Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.794Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-d60e2524932d",
@@ -1883,12 +1922,12 @@
     },
     {
       "id": "stellenpartner-38278bebdd95",
-      "slug": "zimmermann-zimmerin-per-umbauten-e-renovierungen-stellenpartner-ag-gossau",
+      "slug": "carpentiere-carpentiera-per-modifiche-strutturali-e-ristrutturazioni-stellenpartner-ag-gossau-st-gallen",
       "slugByLocale": {
         "de": "zimmermann-zimmerin-fur-umbauten-und-renovierungen-gossau-st-gallen-stellenpartner-ch",
-        "it": "zimmermann-zimmerin-per-umbauten-e-renovierungen-stellenpartner-ag-gossau",
-        "en": "zimmermann-zimmerin-fur-umbauten-und-renovierungen-gossau-st-gallen-stellenpartner-ch",
-        "fr": "zimmermann-zimmerin-fur-umbauten-und-renovierungen-gossau-st-gallen-stellenpartner-ch"
+        "it": "carpentiere-carpentiera-per-modifiche-strutturali-e-ristrutturazioni-stellenpartner-ag-gossau-st-gallen",
+        "en": "carpenter-for-remodeling-and-renovations-stellenpartner-ag-gossau-st-gallen",
+        "fr": "charpentier-charpentiere-pour-les-transformations-et-les-renovations-stellenpartner-ag-gossau-st-gallen"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -1934,10 +1973,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "zimmermann-zimmerin-fur-umbauten-und-renovierungen-gossau-st-gallen-stellenpartner-ch",
+          "zimmermann-zimmerin-per-umbauten-e-renovierungen-stellenpartner-ag-gossau"
+        ],
+        "en": [
+          "zimmermann-zimmerin-per-umbauten-e-renovierungen-stellenpartner-ag-gossau",
           "zimmermann-zimmerin-fur-umbauten-und-renovierungen-gossau-st-gallen-stellenpartner-ch"
+        ],
+        "fr": [
+          "zimmermann-zimmerin-per-umbauten-e-renovierungen-stellenpartner-ag-gossau",
+          "zimmermann-zimmerin-fur-umbauten-und-renovierungen-gossau-st-gallen-stellenpartner-ch"
+        ],
+        "de": [
+          "zimmermann-zimmerin-per-umbauten-e-renovierungen-stellenpartner-ag-gossau"
         ]
       },
       "previousSlugs": [
+        "zimmermann-zimmerin-per-umbauten-e-renovierungen-stellenpartner-ag-gossau",
         "zimmermann-zimmerin-fur-umbauten-und-renovierungen-gossau-st-gallen-stellenpartner-ch"
       ],
       "salaryMin": 65000,
@@ -1959,7 +2011,7 @@
       "validThrough": "2027-03-07T22:33:15.794Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.794Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-aade08a0b0e1",
@@ -3349,12 +3401,12 @@
     },
     {
       "id": "stellenpartner-28ab2dd98e75",
-      "slug": "schreiner-in-per-montage-e-innenausbau-stellenpartner-ag-baden",
+      "slug": "falegname-per-montaggio-e-allestimento-d-interni-stellenpartner-ag-baden-aargau",
       "slugByLocale": {
         "de": "schreiner-in-fur-montage-und-innenausbau-baden-aargau-stellenpartner-ch",
-        "it": "schreiner-in-per-montage-e-innenausbau-stellenpartner-ag-baden",
-        "en": "schreiner-in-fur-montage-und-innenausbau-baden-aargau-stellenpartner-ch",
-        "fr": "schreiner-in-fur-montage-und-innenausbau-baden-aargau-stellenpartner-ch"
+        "it": "falegname-per-montaggio-e-allestimento-d-interni-stellenpartner-ag-baden-aargau",
+        "en": "carpenter-for-installation-and-interior-finishing-stellenpartner-ag-baden-aargau",
+        "fr": "menuisier-ere-pour-le-montage-et-l-amenagement-interieur-stellenpartner-ag-baden-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -3400,10 +3452,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "schreiner-in-fur-montage-und-innenausbau-baden-aargau-stellenpartner-ch",
+          "schreiner-in-per-montage-e-innenausbau-stellenpartner-ag-baden"
+        ],
+        "en": [
+          "schreiner-in-per-montage-e-innenausbau-stellenpartner-ag-baden",
           "schreiner-in-fur-montage-und-innenausbau-baden-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "schreiner-in-per-montage-e-innenausbau-stellenpartner-ag-baden",
+          "schreiner-in-fur-montage-und-innenausbau-baden-aargau-stellenpartner-ch"
+        ],
+        "de": [
+          "schreiner-in-per-montage-e-innenausbau-stellenpartner-ag-baden"
         ]
       },
       "previousSlugs": [
+        "schreiner-in-per-montage-e-innenausbau-stellenpartner-ag-baden",
         "schreiner-in-fur-montage-und-innenausbau-baden-aargau-stellenpartner-ch"
       ],
       "salaryMin": 70000,
@@ -3425,7 +3490,7 @@
       "validThrough": "2027-03-22T22:33:15.792Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-06T09:32:00.751Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-e5551a9c3206",
@@ -7669,12 +7734,12 @@
     },
     {
       "id": "stellenpartner-d46e91409bda",
-      "slug": "sanitarinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-bremgarten",
+      "slug": "installatore-trice-sanitario-a-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-bremgarten-aargau",
       "slugByLocale": {
         "de": "sanitarinstallateur-in-fur-neu-und-umbauten-bremgarten-aargau-stellenpartner-ch",
-        "it": "sanitarinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-bremgarten",
-        "en": "sanitarinstallateur-in-fur-neu-und-umbauten-bremgarten-aargau-stellenpartner-ch",
-        "fr": "sanitarinstallateur-in-fur-neu-und-umbauten-bremgarten-aargau-stellenpartner-ch"
+        "it": "installatore-trice-sanitario-a-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-bremgarten-aargau",
+        "en": "plumbing-installer-for-new-builds-and-renovations-stellenpartner-ag-bremgarten-aargau",
+        "fr": "installateur-trice-sanitaire-pour-constructions-neuves-et-transformations-stellenpartner-ag-bremgarten-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -7720,10 +7785,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "sanitarinstallateur-in-fur-neu-und-umbauten-bremgarten-aargau-stellenpartner-ch",
+          "sanitarinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-bremgarten"
+        ],
+        "en": [
+          "sanitarinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-bremgarten",
           "sanitarinstallateur-in-fur-neu-und-umbauten-bremgarten-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "sanitarinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-bremgarten",
+          "sanitarinstallateur-in-fur-neu-und-umbauten-bremgarten-aargau-stellenpartner-ch"
+        ],
+        "de": [
+          "sanitarinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-bremgarten"
         ]
       },
       "previousSlugs": [
+        "sanitarinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-bremgarten",
         "sanitarinstallateur-in-fur-neu-und-umbauten-bremgarten-aargau-stellenpartner-ch"
       ],
       "salaryMin": 70000,
@@ -7745,16 +7823,16 @@
       "validThrough": "2027-03-16T22:33:15.789Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-08T13:58:12.457Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-b96468e878e7",
-      "slug": "sanitarinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-laufenburg",
+      "slug": "installatore-trice-sanitario-a-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-laufenburg-aargau",
       "slugByLocale": {
         "de": "sanitarinstallateur-in-fur-neu-und-umbauten-laufenburg-aargau-stellenpartner-ch",
-        "it": "sanitarinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-laufenburg",
-        "en": "sanitarinstallateur-in-fur-neu-und-umbauten-laufenburg-aargau-stellenpartner-ch",
-        "fr": "sanitarinstallateur-in-fur-neu-und-umbauten-laufenburg-aargau-stellenpartner-ch"
+        "it": "installatore-trice-sanitario-a-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-laufenburg-aargau",
+        "en": "plumbing-installer-for-new-builds-and-renovations-stellenpartner-ag-laufenburg-aargau",
+        "fr": "installateur-trice-sanitaire-pour-constructions-neuves-et-transformations-stellenpartner-ag-laufenburg-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -7799,6 +7877,7 @@
         "de": []
       },
       "previousSlugs": [
+        "sanitarinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-laufenburg",
         "idraulico-a-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-laufenburg-aargau",
         "plumbing-installer-for-new-construction-and-renovations-stellenpartner-ag-laufenburg-aargau",
         "installateur-sanitaire-installatrice-sanitaire-pour-constructions-neuves-et-transformations-stellenpartner-ag-laufenburg",
@@ -7807,17 +7886,23 @@
       "previousSlugsByLocale": {
         "it": [
           "idraulico-a-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-laufenburg-aargau",
-          "sanitarinstallateur-in-fur-neu-und-umbauten-laufenburg-aargau-stellenpartner-ch"
+          "sanitarinstallateur-in-fur-neu-und-umbauten-laufenburg-aargau-stellenpartner-ch",
+          "sanitarinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-laufenburg"
         ],
         "en": [
+          "sanitarinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-laufenburg",
           "idraulico-a-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-laufenburg-aargau",
-          "plumbing-installer-for-new-construction-and-renovations-stellenpartner-ag-laufenburg-aargau"
+          "plumbing-installer-for-new-construction-and-renovations-stellenpartner-ag-laufenburg-aargau",
+          "sanitarinstallateur-in-fur-neu-und-umbauten-laufenburg-aargau-stellenpartner-ch"
         ],
         "fr": [
+          "sanitarinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-laufenburg",
           "idraulico-a-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-laufenburg-aargau",
-          "installateur-sanitaire-installatrice-sanitaire-pour-constructions-neuves-et-transformations-stellenpartner-ag-laufenburg"
+          "installateur-sanitaire-installatrice-sanitaire-pour-constructions-neuves-et-transformations-stellenpartner-ag-laufenburg",
+          "sanitarinstallateur-in-fur-neu-und-umbauten-laufenburg-aargau-stellenpartner-ch"
         ],
         "de": [
+          "sanitarinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-laufenburg",
           "idraulico-a-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-laufenburg-aargau"
         ]
       },
@@ -7930,12 +8015,12 @@
     },
     {
       "id": "stellenpartner-750891332a12",
-      "slug": "sanitarinstallateur-in-per-neubau-e-umbauten-stellenpartner-ag-brugg",
+      "slug": "installatore-installatrice-di-impianti-sanitari-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-brugg-aargau",
       "slugByLocale": {
         "de": "sanitarinstallateur-in-fur-neubau-und-umbauten-brugg-aargau-stellenpartner-ch",
-        "it": "sanitarinstallateur-in-per-neubau-e-umbauten-stellenpartner-ag-brugg",
-        "en": "sanitarinstallateur-in-fur-neubau-und-umbauten-brugg-aargau-stellenpartner-ch",
-        "fr": "sanitarinstallateur-in-fur-neubau-und-umbauten-brugg-aargau-stellenpartner-ch"
+        "it": "installatore-installatrice-di-impianti-sanitari-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-brugg-aargau",
+        "en": "plumbing-installer-for-new-construction-and-renovations-stellenpartner-ag-brugg-aargau",
+        "fr": "installateur-installatrice-sanitaire-pour-constructions-neuves-et-transformations-stellenpartner-ag-brugg-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -7981,10 +8066,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "sanitarinstallateur-in-fur-neubau-und-umbauten-brugg-aargau-stellenpartner-ch",
+          "sanitarinstallateur-in-per-neubau-e-umbauten-stellenpartner-ag-brugg"
+        ],
+        "en": [
+          "sanitarinstallateur-in-per-neubau-e-umbauten-stellenpartner-ag-brugg",
           "sanitarinstallateur-in-fur-neubau-und-umbauten-brugg-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "sanitarinstallateur-in-per-neubau-e-umbauten-stellenpartner-ag-brugg",
+          "sanitarinstallateur-in-fur-neubau-und-umbauten-brugg-aargau-stellenpartner-ch"
+        ],
+        "de": [
+          "sanitarinstallateur-in-per-neubau-e-umbauten-stellenpartner-ag-brugg"
         ]
       },
       "previousSlugs": [
+        "sanitarinstallateur-in-per-neubau-e-umbauten-stellenpartner-ag-brugg",
         "sanitarinstallateur-in-fur-neubau-und-umbauten-brugg-aargau-stellenpartner-ch"
       ],
       "salaryMin": 70000,
@@ -8006,7 +8104,7 @@
       "validThrough": "2027-03-16T22:33:15.789Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.789Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-36cfa22549d7",
@@ -8096,12 +8194,12 @@
     },
     {
       "id": "stellenpartner-5073a70f36d5",
-      "slug": "sanitarinstallateur-in-per-projektleitung-e-kundebetreuung-stellenpartner-ag-bremgarten",
+      "slug": "installatore-installatrice-di-impianti-sanitari-per-la-gestione-dei-progetti-e-l-assistenza-clienti-stellenpartner-ag",
       "slugByLocale": {
         "de": "sanitarinstallateur-in-fur-projektleitung-und-kundebetreuung-stellenpartner-ag-bremgarten",
-        "it": "sanitarinstallateur-in-per-projektleitung-e-kundebetreuung-stellenpartner-ag-bremgarten",
-        "en": "sanitarinstallateur-in-fur-projektleitung-und-kundebetreuung-stellenpartner-ag-bremgarten",
-        "fr": "sanitarinstallateur-in-fur-projektleitung-und-kundebetreuung-stellenpartner-ag-bremgarten"
+        "it": "installatore-installatrice-di-impianti-sanitari-per-la-gestione-dei-progetti-e-l-assistenza-clienti-stellenpartner-ag",
+        "en": "plumbing-installer-for-project-management-and-customer-support-stellenpartner-ag-bremgarten-aargau",
+        "fr": "installateur-installatrice-sanitaire-pour-la-gestion-de-projet-et-le-suivi-de-clientele-stellenpartner-ag-bremgarten"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -8147,19 +8245,26 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "sanitarinstallateur-in-fur-projektleitung-und-kundebetreuung-bremgarten-aargau"
+          "sanitarinstallateur-in-fur-projektleitung-und-kundebetreuung-bremgarten-aargau",
+          "sanitarinstallateur-in-per-projektleitung-e-kundebetreuung-stellenpartner-ag-bremgarten"
         ],
         "en": [
-          "sanitarinstallateur-in-fur-projektleitung-und-kundebetreuung-bremgarten-aargau"
+          "sanitarinstallateur-in-per-projektleitung-e-kundebetreuung-stellenpartner-ag-bremgarten",
+          "sanitarinstallateur-in-fur-projektleitung-und-kundebetreuung-bremgarten-aargau",
+          "sanitarinstallateur-in-fur-projektleitung-und-kundebetreuung-stellenpartner-ag-bremgarten"
         ],
         "de": [
+          "sanitarinstallateur-in-per-projektleitung-e-kundebetreuung-stellenpartner-ag-bremgarten",
           "sanitarinstallateur-in-fur-projektleitung-und-kundebetreuung-bremgarten-aargau"
         ],
         "fr": [
-          "sanitarinstallateur-in-fur-projektleitung-und-kundebetreuung-bremgarten-aargau"
+          "sanitarinstallateur-in-per-projektleitung-e-kundebetreuung-stellenpartner-ag-bremgarten",
+          "sanitarinstallateur-in-fur-projektleitung-und-kundebetreuung-bremgarten-aargau",
+          "sanitarinstallateur-in-fur-projektleitung-und-kundebetreuung-stellenpartner-ag-bremgarten"
         ]
       },
       "previousSlugs": [
+        "sanitarinstallateur-in-per-projektleitung-e-kundebetreuung-stellenpartner-ag-bremgarten",
         "sanitarinstallateur-in-fur-projektleitung-und-kundebetreuung-bremgarten-aargau"
       ],
       "salaryMin": 70000,
@@ -8181,7 +8286,7 @@
       "validThrough": "2027-03-16T22:33:15.789Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.789Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-de342205656a",
@@ -8271,12 +8376,12 @@
     },
     {
       "id": "stellenpartner-f51b4a44f7cb",
-      "slug": "sanitarinstallateur-in-per-rohrleitungsbau-stellenpartner-ag-brugg",
+      "slug": "installatore-installatrice-di-impianti-sanitari-per-la-posa-di-tubazioni-stellenpartner-ag-brugg-aargau",
       "slugByLocale": {
         "de": "sanitarinstallateur-in-fur-rohrleitungsbau-brugg-aargau-stellenpartner-ch",
-        "it": "sanitarinstallateur-in-per-rohrleitungsbau-stellenpartner-ag-brugg",
-        "en": "sanitarinstallateur-in-fur-rohrleitungsbau-brugg-aargau-stellenpartner-ch",
-        "fr": "sanitarinstallateur-in-fur-rohrleitungsbau-brugg-aargau-stellenpartner-ch"
+        "it": "installatore-installatrice-di-impianti-sanitari-per-la-posa-di-tubazioni-stellenpartner-ag-brugg-aargau",
+        "en": "plumbing-installer-for-pipeline-construction-stellenpartner-ag-brugg-aargau",
+        "fr": "installateur-installatrice-sanitaire-pour-la-construction-de-canalisations-stellenpartner-ag-brugg-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -8322,10 +8427,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "sanitarinstallateur-in-fur-rohrleitungsbau-brugg-aargau-stellenpartner-ch",
+          "sanitarinstallateur-in-per-rohrleitungsbau-stellenpartner-ag-brugg"
+        ],
+        "en": [
+          "sanitarinstallateur-in-per-rohrleitungsbau-stellenpartner-ag-brugg",
           "sanitarinstallateur-in-fur-rohrleitungsbau-brugg-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "sanitarinstallateur-in-per-rohrleitungsbau-stellenpartner-ag-brugg",
+          "sanitarinstallateur-in-fur-rohrleitungsbau-brugg-aargau-stellenpartner-ch"
+        ],
+        "de": [
+          "sanitarinstallateur-in-per-rohrleitungsbau-stellenpartner-ag-brugg"
         ]
       },
       "previousSlugs": [
+        "sanitarinstallateur-in-per-rohrleitungsbau-stellenpartner-ag-brugg",
         "sanitarinstallateur-in-fur-rohrleitungsbau-brugg-aargau-stellenpartner-ch"
       ],
       "salaryMin": 70000,
@@ -8347,7 +8465,7 @@
       "validThrough": "2027-03-16T22:33:15.789Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.789Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-a7e04b17a7fe",
@@ -8437,12 +8555,12 @@
     },
     {
       "id": "stellenpartner-a48992b5f3d7",
-      "slug": "sanitarinstallateur-in-per-sanitarinstallationen-stellenpartner-ag-brugg",
+      "slug": "installatore-installatrice-di-impianti-sanitari-per-installazioni-sanitarie-stellenpartner-ag-brugg-aargau",
       "slugByLocale": {
         "de": "sanitarinstallateur-in-fur-sanitarinstallationen-brugg-aargau-stellenpartner-ch",
-        "it": "sanitarinstallateur-in-per-sanitarinstallationen-stellenpartner-ag-brugg",
-        "en": "sanitarinstallateur-in-fur-sanitarinstallationen-brugg-aargau-stellenpartner-ch",
-        "fr": "sanitarinstallateur-in-fur-sanitarinstallationen-brugg-aargau-stellenpartner-ch"
+        "it": "installatore-installatrice-di-impianti-sanitari-per-installazioni-sanitarie-stellenpartner-ag-brugg-aargau",
+        "en": "plumbing-installer-for-plumbing-installations-stellenpartner-ag-brugg-aargau",
+        "fr": "installateur-installatrice-sanitaire-pour-les-installations-sanitaires-stellenpartner-ag-brugg-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -8488,10 +8606,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "sanitarinstallateur-in-fur-sanitarinstallationen-brugg-aargau-stellenpartner-ch",
+          "sanitarinstallateur-in-per-sanitarinstallationen-stellenpartner-ag-brugg"
+        ],
+        "en": [
+          "sanitarinstallateur-in-per-sanitarinstallationen-stellenpartner-ag-brugg",
           "sanitarinstallateur-in-fur-sanitarinstallationen-brugg-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "sanitarinstallateur-in-per-sanitarinstallationen-stellenpartner-ag-brugg",
+          "sanitarinstallateur-in-fur-sanitarinstallationen-brugg-aargau-stellenpartner-ch"
+        ],
+        "de": [
+          "sanitarinstallateur-in-per-sanitarinstallationen-stellenpartner-ag-brugg"
         ]
       },
       "previousSlugs": [
+        "sanitarinstallateur-in-per-sanitarinstallationen-stellenpartner-ag-brugg",
         "sanitarinstallateur-in-fur-sanitarinstallationen-brugg-aargau-stellenpartner-ch"
       ],
       "salaryMin": 70000,
@@ -8513,7 +8644,7 @@
       "validThrough": "2027-03-16T22:33:15.789Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.789Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-866c660ed351",
@@ -9383,12 +9514,12 @@
     },
     {
       "id": "stellenpartner-3bc88a418215",
-      "slug": "produktionsmechaniker-in-per-laseranlage-stellenpartner-ag-gossau",
+      "slug": "meccanico-a-di-produzione-per-impianto-laser-stellenpartner-ag-gossau-st-gallen",
       "slugByLocale": {
         "de": "produktionsmechaniker-in-fur-laseranlage-gossau-st-gallen-stellenpartner-ch",
-        "it": "produktionsmechaniker-in-per-laseranlage-stellenpartner-ag-gossau",
-        "en": "produktionsmechaniker-in-fur-laseranlage-gossau-st-gallen-stellenpartner-ch",
-        "fr": "produktionsmechaniker-in-fur-laseranlage-gossau-st-gallen-stellenpartner-ch"
+        "it": "meccanico-a-di-produzione-per-impianto-laser-stellenpartner-ag-gossau-st-gallen",
+        "en": "production-mechanic-for-laser-system-stellenpartner-ag-gossau-st-gallen",
+        "fr": "mecanicien-ne-de-production-pour-installation-laser-stellenpartner-ag-gossau-st-gallen"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -9434,10 +9565,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "produktionsmechaniker-in-fur-laseranlage-gossau-st-gallen-stellenpartner-ch",
+          "produktionsmechaniker-in-per-laseranlage-stellenpartner-ag-gossau"
+        ],
+        "en": [
+          "produktionsmechaniker-in-per-laseranlage-stellenpartner-ag-gossau",
           "produktionsmechaniker-in-fur-laseranlage-gossau-st-gallen-stellenpartner-ch"
+        ],
+        "fr": [
+          "produktionsmechaniker-in-per-laseranlage-stellenpartner-ag-gossau",
+          "produktionsmechaniker-in-fur-laseranlage-gossau-st-gallen-stellenpartner-ch"
+        ],
+        "de": [
+          "produktionsmechaniker-in-per-laseranlage-stellenpartner-ag-gossau"
         ]
       },
       "previousSlugs": [
+        "produktionsmechaniker-in-per-laseranlage-stellenpartner-ag-gossau",
         "produktionsmechaniker-in-fur-laseranlage-gossau-st-gallen-stellenpartner-ch"
       ],
       "salaryMin": 65000,
@@ -9459,7 +9603,7 @@
       "validThrough": "2027-03-03T22:33:15.788Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.788Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-3f228a343743",
@@ -9719,12 +9863,12 @@
     },
     {
       "id": "stellenpartner-2091041de58a",
-      "slug": "polymechaniker-in-per-schleifautomaten-e-cnc-anlagen-stellenpartner-ag-schwyz",
+      "slug": "polimeccanico-a-per-rettificatrici-automatiche-e-impianti-cnc-stellenpartner-ag-schwyz-schwyz",
       "slugByLocale": {
         "de": "polymechaniker-in-fur-schleifautomaten-und-cnc-anlagen-schwyz-schwyz-stellenpartner-ch",
-        "it": "polymechaniker-in-per-schleifautomaten-e-cnc-anlagen-stellenpartner-ag-schwyz",
-        "en": "polymechaniker-in-fur-schleifautomaten-und-cnc-anlagen-schwyz-schwyz-stellenpartner-ch",
-        "fr": "polymechaniker-in-fur-schleifautomaten-und-cnc-anlagen-schwyz-schwyz-stellenpartner-ch"
+        "it": "polimeccanico-a-per-rettificatrici-automatiche-e-impianti-cnc-stellenpartner-ag-schwyz-schwyz",
+        "en": "polymechanic-for-grinding-machines-and-cnc-systems-stellenpartner-ag-schwyz-schwyz",
+        "fr": "polymecanicien-ne-pour-machines-a-rectifier-automatiques-et-installations-cnc-stellenpartner-ag-schwyz-schwyz"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -9770,10 +9914,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "polymechaniker-in-fur-schleifautomaten-und-cnc-anlagen-schwyz-schwyz-stellenpartner-ch",
+          "polymechaniker-in-per-schleifautomaten-e-cnc-anlagen-stellenpartner-ag-schwyz"
+        ],
+        "en": [
+          "polymechaniker-in-per-schleifautomaten-e-cnc-anlagen-stellenpartner-ag-schwyz",
           "polymechaniker-in-fur-schleifautomaten-und-cnc-anlagen-schwyz-schwyz-stellenpartner-ch"
+        ],
+        "fr": [
+          "polymechaniker-in-per-schleifautomaten-e-cnc-anlagen-stellenpartner-ag-schwyz",
+          "polymechaniker-in-fur-schleifautomaten-und-cnc-anlagen-schwyz-schwyz-stellenpartner-ch"
+        ],
+        "de": [
+          "polymechaniker-in-per-schleifautomaten-e-cnc-anlagen-stellenpartner-ag-schwyz"
         ]
       },
       "previousSlugs": [
+        "polymechaniker-in-per-schleifautomaten-e-cnc-anlagen-stellenpartner-ag-schwyz",
         "polymechaniker-in-fur-schleifautomaten-und-cnc-anlagen-schwyz-schwyz-stellenpartner-ch"
       ],
       "salaryMin": 75000,
@@ -9795,7 +9952,7 @@
       "validThrough": "2027-03-21T22:33:15.787Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.787Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-e0ef7475b395",
@@ -9975,12 +10132,12 @@
     },
     {
       "id": "stellenpartner-59105053b40e",
-      "slug": "produktionsmechaniker-in-cnc-fertigung-con-siemens-o-fanuc-stellenpartner-ag-brugg",
+      "slug": "meccanico-a-di-produzione-lavorazione-cnc-con-siemens-o-fanuc-stellenpartner-ag-brugg-aargau",
       "slugByLocale": {
         "de": "produktionsmechaniker-in-cnc-fertigung-mit-siemens-oder-fanuc-brugg-aargau-stellenpartner",
-        "it": "produktionsmechaniker-in-cnc-fertigung-con-siemens-o-fanuc-stellenpartner-ag-brugg",
-        "en": "produktionsmechaniker-in-cnc-fertigung-mit-siemens-oder-fanuc-brugg-aargau-stellenpartner",
-        "fr": "produktionsmechaniker-in-cnc-fertigung-mit-siemens-oder-fanuc-brugg-aargau-stellenpartner"
+        "it": "meccanico-a-di-produzione-lavorazione-cnc-con-siemens-o-fanuc-stellenpartner-ag-brugg-aargau",
+        "en": "production-mechanic-cnc-manufacturing-with-siemens-or-fanuc-stellenpartner-ag-brugg-aargau",
+        "fr": "mecanicien-ne-de-production-fabrication-cnc-avec-siemens-ou-fanuc-stellenpartner-ag-brugg-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -10026,10 +10183,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "produktionsmechaniker-in-cnc-fertigung-mit-siemens-oder-fanuc-brugg-aargau-stellenpartner",
+          "produktionsmechaniker-in-cnc-fertigung-con-siemens-o-fanuc-stellenpartner-ag-brugg"
+        ],
+        "en": [
+          "produktionsmechaniker-in-cnc-fertigung-con-siemens-o-fanuc-stellenpartner-ag-brugg",
           "produktionsmechaniker-in-cnc-fertigung-mit-siemens-oder-fanuc-brugg-aargau-stellenpartner"
+        ],
+        "fr": [
+          "produktionsmechaniker-in-cnc-fertigung-con-siemens-o-fanuc-stellenpartner-ag-brugg",
+          "produktionsmechaniker-in-cnc-fertigung-mit-siemens-oder-fanuc-brugg-aargau-stellenpartner"
+        ],
+        "de": [
+          "produktionsmechaniker-in-cnc-fertigung-con-siemens-o-fanuc-stellenpartner-ag-brugg"
         ]
       },
       "previousSlugs": [
+        "produktionsmechaniker-in-cnc-fertigung-con-siemens-o-fanuc-stellenpartner-ag-brugg",
         "produktionsmechaniker-in-cnc-fertigung-mit-siemens-oder-fanuc-brugg-aargau-stellenpartner"
       ],
       "salaryMin": 70000,
@@ -10051,16 +10221,16 @@
       "validThrough": "2027-03-15T22:33:15.787Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.787Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-019304598df4",
-      "slug": "produktionsmechaniker-in-instandhaltung-per-blechbearbeitung-stellenpartner-ag-bremgarten",
+      "slug": "meccanico-a-di-produzione-manutenzione-per-la-lavorazione-della-lamiera-stellenpartner-ag-bremgarten-aargau",
       "slugByLocale": {
         "de": "produktionsmechaniker-in-instandhaltung-fur-blechbearbeitung-stellenpartner-ag-bremgarten",
-        "it": "produktionsmechaniker-in-instandhaltung-per-blechbearbeitung-stellenpartner-ag-bremgarten",
-        "en": "produktionsmechaniker-in-instandhaltung-fur-blechbearbeitung-stellenpartner-ag-bremgarten",
-        "fr": "produktionsmechaniker-in-instandhaltung-fur-blechbearbeitung-stellenpartner-ag-bremgarten"
+        "it": "meccanico-a-di-produzione-manutenzione-per-la-lavorazione-della-lamiera-stellenpartner-ag-bremgarten-aargau",
+        "en": "production-mechanic-maintenance-for-sheet-metal-processing-stellenpartner-ag-bremgarten-aargau",
+        "fr": "mecanicien-ne-de-production-maintenance-pour-le-traitement-de-la-tole-stellenpartner-ag-bremgarten-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -10106,19 +10276,26 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "produktionsmechaniker-in-instandhaltung-fur-blechbearbeitung-bremgarten-aargau"
+          "produktionsmechaniker-in-instandhaltung-fur-blechbearbeitung-bremgarten-aargau",
+          "produktionsmechaniker-in-instandhaltung-per-blechbearbeitung-stellenpartner-ag-bremgarten"
         ],
         "en": [
-          "produktionsmechaniker-in-instandhaltung-fur-blechbearbeitung-bremgarten-aargau"
+          "produktionsmechaniker-in-instandhaltung-per-blechbearbeitung-stellenpartner-ag-bremgarten",
+          "produktionsmechaniker-in-instandhaltung-fur-blechbearbeitung-bremgarten-aargau",
+          "produktionsmechaniker-in-instandhaltung-fur-blechbearbeitung-stellenpartner-ag-bremgarten"
         ],
         "de": [
+          "produktionsmechaniker-in-instandhaltung-per-blechbearbeitung-stellenpartner-ag-bremgarten",
           "produktionsmechaniker-in-instandhaltung-fur-blechbearbeitung-bremgarten-aargau"
         ],
         "fr": [
-          "produktionsmechaniker-in-instandhaltung-fur-blechbearbeitung-bremgarten-aargau"
+          "produktionsmechaniker-in-instandhaltung-per-blechbearbeitung-stellenpartner-ag-bremgarten",
+          "produktionsmechaniker-in-instandhaltung-fur-blechbearbeitung-bremgarten-aargau",
+          "produktionsmechaniker-in-instandhaltung-fur-blechbearbeitung-stellenpartner-ag-bremgarten"
         ]
       },
       "previousSlugs": [
+        "produktionsmechaniker-in-instandhaltung-per-blechbearbeitung-stellenpartner-ag-bremgarten",
         "produktionsmechaniker-in-instandhaltung-fur-blechbearbeitung-bremgarten-aargau"
       ],
       "salaryMin": 70000,
@@ -10140,7 +10317,7 @@
       "validThrough": "2027-03-07T22:33:15.787Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.787Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-01a140dd0838",
@@ -10490,12 +10667,12 @@
     },
     {
       "id": "stellenpartner-442277640e5f",
-      "slug": "polymechaniker-in-per-metalldruckmaschinen-e-prototypenfertigung-stellenpartner-ag-bremgarten",
+      "slug": "meccanico-a-polivalente-per-macchine-di-tornitura-in-lastra-e-produzione-di-prototipi-stellenpartner-ag-bremgarten",
       "slugByLocale": {
         "de": "polymechaniker-in-fur-metalldruckmaschinen-und-prototypenfertigung-stellenpartner-ag-bremgarten",
-        "it": "polymechaniker-in-per-metalldruckmaschinen-e-prototypenfertigung-stellenpartner-ag-bremgarten",
-        "en": "polymechaniker-in-fur-metalldruckmaschinen-und-prototypenfertigung-stellenpartner-ag-bremgarten",
-        "fr": "polymechaniker-in-fur-metalldruckmaschinen-und-prototypenfertigung-stellenpartner-ag-bremgarten"
+        "it": "meccanico-a-polivalente-per-macchine-di-tornitura-in-lastra-e-produzione-di-prototipi-stellenpartner-ag-bremgarten",
+        "en": "polymechanic-for-metal-spinning-machines-and-prototype-production-stellenpartner-ag-bremgarten-aargau",
+        "fr": "polymecanicien-ne-pour-machines-a-repousser-les-metaux-et-fabrication-de-prototypes-stellenpartner-ag-bremgarten-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -10558,7 +10735,26 @@
       "validThrough": "2027-02-03T22:33:15.787Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.787Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "polymechaniker-in-per-metalldruckmaschinen-e-prototypenfertigung-stellenpartner-ag-bremgarten"
+        ],
+        "en": [
+          "polymechaniker-in-per-metalldruckmaschinen-e-prototypenfertigung-stellenpartner-ag-bremgarten",
+          "polymechaniker-in-fur-metalldruckmaschinen-und-prototypenfertigung-stellenpartner-ag-bremgarten"
+        ],
+        "fr": [
+          "polymechaniker-in-per-metalldruckmaschinen-e-prototypenfertigung-stellenpartner-ag-bremgarten",
+          "polymechaniker-in-fur-metalldruckmaschinen-und-prototypenfertigung-stellenpartner-ag-bremgarten"
+        ],
+        "de": [
+          "polymechaniker-in-per-metalldruckmaschinen-e-prototypenfertigung-stellenpartner-ag-bremgarten"
+        ]
+      },
+      "previousSlugs": [
+        "polymechaniker-in-per-metalldruckmaschinen-e-prototypenfertigung-stellenpartner-ag-bremgarten"
+      ]
     },
     {
       "id": "stellenpartner-abde1f5565fa",
@@ -11774,12 +11970,12 @@
     },
     {
       "id": "stellenpartner-436f0ef4c6a5",
-      "slug": "polymechaniker-in-tecnico-a-di-servizio-per-internationale-einsatze-stellenpartner-ag-bremgarten",
+      "slug": "polimeccanico-a-tecnico-a-di-assistenza-per-interventi-internazionali-stellenpartner-ag-bremgarten-aargau",
       "slugByLocale": {
         "de": "polymechaniker-in-servicetechniker-in-fur-internationale-einsatze-stellenpartner-ag-bremgarten",
-        "it": "polymechaniker-in-tecnico-a-di-servizio-per-internationale-einsatze-stellenpartner-ag-bremgarten",
-        "en": "polymechaniker-in-servicetechniker-in-fur-internationale-einsatze-stellenpartner-ag-bremgarten",
-        "fr": "polymechaniker-in-servicetechniker-in-fur-internationale-einsatze-stellenpartner-ag-bremgarten"
+        "it": "polimeccanico-a-tecnico-a-di-assistenza-per-interventi-internazionali-stellenpartner-ag-bremgarten-aargau",
+        "en": "polymechanic-service-technician-for-international-assignments-stellenpartner-ag-bremgarten-aargau",
+        "fr": "polymecanicien-ne-technicien-ne-de-service-pour-missions-internationales-stellenpartner-ag-bremgarten-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -11841,7 +12037,26 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-07T22:33:15.786Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T22:33:15.786Z"
+      "firstSeenAt": "2026-12-31T22:33:15.786Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "polymechaniker-in-tecnico-a-di-servizio-per-internationale-einsatze-stellenpartner-ag-bremgarten"
+        ],
+        "en": [
+          "polymechaniker-in-tecnico-a-di-servizio-per-internationale-einsatze-stellenpartner-ag-bremgarten",
+          "polymechaniker-in-servicetechniker-in-fur-internationale-einsatze-stellenpartner-ag-bremgarten"
+        ],
+        "fr": [
+          "polymechaniker-in-tecnico-a-di-servizio-per-internationale-einsatze-stellenpartner-ag-bremgarten",
+          "polymechaniker-in-servicetechniker-in-fur-internationale-einsatze-stellenpartner-ag-bremgarten"
+        ],
+        "de": [
+          "polymechaniker-in-tecnico-a-di-servizio-per-internationale-einsatze-stellenpartner-ag-bremgarten"
+        ]
+      },
+      "previousSlugs": [
+        "polymechaniker-in-tecnico-a-di-servizio-per-internationale-einsatze-stellenpartner-ag-bremgarten"
+      ]
     },
     {
       "id": "stellenpartner-eb66b29e6878",
@@ -13676,12 +13891,12 @@
     },
     {
       "id": "stellenpartner-33bd22b36fb8",
-      "slug": "polymechaniker-in-cnc-fertigung-per-prazisionsteile-stellenpartner-ag-bremgarten",
+      "slug": "polimeccanico-a-produzione-cnc-per-componenti-di-precisione-stellenpartner-ag-bremgarten-aargau",
       "slugByLocale": {
         "de": "polymechaniker-in-cnc-fertigung-fur-prazisionsteile-bremgarten-aargau-stellenpartner-ch",
-        "it": "polymechaniker-in-cnc-fertigung-per-prazisionsteile-stellenpartner-ag-bremgarten",
-        "en": "polymechaniker-in-cnc-fertigung-fur-prazisionsteile-bremgarten-aargau-stellenpartner-ch",
-        "fr": "polymechaniker-in-cnc-fertigung-fur-prazisionsteile-bremgarten-aargau-stellenpartner-ch"
+        "it": "polimeccanico-a-produzione-cnc-per-componenti-di-precisione-stellenpartner-ag-bremgarten-aargau",
+        "en": "polymechanic-cnc-manufacturing-for-precision-parts-stellenpartner-ag-bremgarten-aargau",
+        "fr": "polymecanicien-ne-fabrication-cnc-pour-pieces-de-precision-stellenpartner-ag-bremgarten-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -13727,10 +13942,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "polymechaniker-in-cnc-fertigung-fur-prazisionsteile-bremgarten-aargau-stellenpartner-ch",
+          "polymechaniker-in-cnc-fertigung-per-prazisionsteile-stellenpartner-ag-bremgarten"
+        ],
+        "en": [
+          "polymechaniker-in-cnc-fertigung-per-prazisionsteile-stellenpartner-ag-bremgarten",
           "polymechaniker-in-cnc-fertigung-fur-prazisionsteile-bremgarten-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "polymechaniker-in-cnc-fertigung-per-prazisionsteile-stellenpartner-ag-bremgarten",
+          "polymechaniker-in-cnc-fertigung-fur-prazisionsteile-bremgarten-aargau-stellenpartner-ch"
+        ],
+        "de": [
+          "polymechaniker-in-cnc-fertigung-per-prazisionsteile-stellenpartner-ag-bremgarten"
         ]
       },
       "previousSlugs": [
+        "polymechaniker-in-cnc-fertigung-per-prazisionsteile-stellenpartner-ag-bremgarten",
         "polymechaniker-in-cnc-fertigung-fur-prazisionsteile-bremgarten-aargau-stellenpartner-ch"
       ],
       "salaryMin": 70000,
@@ -13752,7 +13980,7 @@
       "validThrough": "2027-02-28T22:33:15.784Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.784Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-61172afac5bf",
@@ -15138,12 +15366,12 @@
     },
     {
       "id": "stellenpartner-6ffb6ada9373",
-      "slug": "polymechaniker-in-cnc-fertigung-per-anspruchsvolle-kleinserien-stellenpartner-ag-bremgarten",
+      "slug": "polimeccanico-a-lavorazione-cnc-per-piccole-serie-complesse-stellenpartner-ag-bremgarten-aargau",
       "slugByLocale": {
         "de": "polymechaniker-in-cnc-fertigung-fur-anspruchsvolle-kleinserien-stellenpartner-ag-bremgarten",
-        "it": "polymechaniker-in-cnc-fertigung-per-anspruchsvolle-kleinserien-stellenpartner-ag-bremgarten",
-        "en": "polymechaniker-in-cnc-fertigung-fur-anspruchsvolle-kleinserien-bremgarten-aargau",
-        "fr": "polymechaniker-in-cnc-fertigung-fur-anspruchsvolle-kleinserien-bremgarten-aargau"
+        "it": "polimeccanico-a-lavorazione-cnc-per-piccole-serie-complesse-stellenpartner-ag-bremgarten-aargau",
+        "en": "polymechanic-cnc-manufacturing-for-demanding-small-batch-production-stellenpartner-ag-bremgarten-aargau",
+        "fr": "polymecanicien-ne-fabrication-cnc-pour-petites-series-exigeantes-stellenpartner-ag-bremgarten-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -15189,13 +15417,24 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "polymechaniker-in-cnc-fertigung-fur-anspruchsvolle-kleinserien-bremgarten-aargau"
+          "polymechaniker-in-cnc-fertigung-fur-anspruchsvolle-kleinserien-bremgarten-aargau",
+          "polymechaniker-in-cnc-fertigung-per-anspruchsvolle-kleinserien-stellenpartner-ag-bremgarten"
         ],
         "de": [
+          "polymechaniker-in-cnc-fertigung-per-anspruchsvolle-kleinserien-stellenpartner-ag-bremgarten",
+          "polymechaniker-in-cnc-fertigung-fur-anspruchsvolle-kleinserien-bremgarten-aargau"
+        ],
+        "en": [
+          "polymechaniker-in-cnc-fertigung-per-anspruchsvolle-kleinserien-stellenpartner-ag-bremgarten",
+          "polymechaniker-in-cnc-fertigung-fur-anspruchsvolle-kleinserien-bremgarten-aargau"
+        ],
+        "fr": [
+          "polymechaniker-in-cnc-fertigung-per-anspruchsvolle-kleinserien-stellenpartner-ag-bremgarten",
           "polymechaniker-in-cnc-fertigung-fur-anspruchsvolle-kleinserien-bremgarten-aargau"
         ]
       },
       "previousSlugs": [
+        "polymechaniker-in-cnc-fertigung-per-anspruchsvolle-kleinserien-stellenpartner-ag-bremgarten",
         "polymechaniker-in-cnc-fertigung-fur-anspruchsvolle-kleinserien-bremgarten-aargau"
       ],
       "salaryMin": 70000,
@@ -15217,16 +15456,16 @@
       "validThrough": "2027-03-10T22:33:15.783Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.783Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-6c7c977709ab",
-      "slug": "polymechaniker-in-cnc-fertigung-per-okuma-dreh-frascenter-stellenpartner-ag-st-gallen",
+      "slug": "polimeccanico-a-lavorazione-cnc-per-centro-di-tornitura-fresatura-okuma-stellenpartner-ag-st-gallen-st-gallen",
       "slugByLocale": {
         "de": "polymechaniker-in-cnc-fertigung-fur-okuma-dreh-frascenter-st-gallen-st-gallen",
-        "it": "polymechaniker-in-cnc-fertigung-per-okuma-dreh-frascenter-stellenpartner-ag-st-gallen",
-        "en": "polymechaniker-in-cnc-fertigung-fur-okuma-dreh-frascenter-st-gallen-st-gallen",
-        "fr": "polymechaniker-in-cnc-fertigung-fur-okuma-dreh-frascenter-st-gallen-st-gallen"
+        "it": "polimeccanico-a-lavorazione-cnc-per-centro-di-tornitura-fresatura-okuma-stellenpartner-ag-st-gallen-st-gallen",
+        "en": "polymechanic-cnc-manufacturing-for-okuma-turning-milling-centers-stellenpartner-ag-st-gallen-st-gallen",
+        "fr": "polymecanicien-ne-fabrication-cnc-pour-centre-de-tournage-fraisage-okuma-stellenpartner-ag-st-gallen-st-gallen"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -15272,10 +15511,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "polymechaniker-in-cnc-fertigung-fur-okuma-dreh-frascenter-st-gallen-st-gallen",
+          "polymechaniker-in-cnc-fertigung-per-okuma-dreh-frascenter-stellenpartner-ag-st-gallen"
+        ],
+        "en": [
+          "polymechaniker-in-cnc-fertigung-per-okuma-dreh-frascenter-stellenpartner-ag-st-gallen",
           "polymechaniker-in-cnc-fertigung-fur-okuma-dreh-frascenter-st-gallen-st-gallen"
+        ],
+        "fr": [
+          "polymechaniker-in-cnc-fertigung-per-okuma-dreh-frascenter-stellenpartner-ag-st-gallen",
+          "polymechaniker-in-cnc-fertigung-fur-okuma-dreh-frascenter-st-gallen-st-gallen"
+        ],
+        "de": [
+          "polymechaniker-in-cnc-fertigung-per-okuma-dreh-frascenter-stellenpartner-ag-st-gallen"
         ]
       },
       "previousSlugs": [
+        "polymechaniker-in-cnc-fertigung-per-okuma-dreh-frascenter-stellenpartner-ag-st-gallen",
         "polymechaniker-in-cnc-fertigung-fur-okuma-dreh-frascenter-st-gallen-st-gallen"
       ],
       "salaryMin": 65000,
@@ -15297,16 +15549,16 @@
       "validThrough": "2027-03-09T22:33:15.783Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.783Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-dcaea32c4564",
-      "slug": "polymechaniker-in-cnc-fertigung-per-drehen-e-frasen-stellenpartner-ag-brugg",
+      "slug": "polimeccanico-a-produzione-cnc-per-tornitura-e-fresatura-stellenpartner-ag-brugg-aargau",
       "slugByLocale": {
         "de": "polymechaniker-in-cnc-fertigung-fur-drehen-und-frasen-brugg-aargau-stellenpartner-ch",
-        "it": "polymechaniker-in-cnc-fertigung-per-drehen-e-frasen-stellenpartner-ag-brugg",
-        "en": "polymechaniker-in-cnc-fertigung-fur-drehen-und-frasen-brugg-aargau-stellenpartner-ch",
-        "fr": "polymechaniker-in-cnc-fertigung-fur-drehen-und-frasen-brugg-aargau-stellenpartner-ch"
+        "it": "polimeccanico-a-produzione-cnc-per-tornitura-e-fresatura-stellenpartner-ag-brugg-aargau",
+        "en": "polymechanic-cnc-manufacturing-for-turning-and-milling-stellenpartner-ag-brugg-aargau",
+        "fr": "polymecanicien-ne-fabrication-cnc-pour-le-tournage-et-le-fraisage-stellenpartner-ag-brugg-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -15352,10 +15604,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "polymechaniker-in-cnc-fertigung-fur-drehen-und-frasen-brugg-aargau-stellenpartner-ch",
+          "polymechaniker-in-cnc-fertigung-per-drehen-e-frasen-stellenpartner-ag-brugg"
+        ],
+        "en": [
+          "polymechaniker-in-cnc-fertigung-per-drehen-e-frasen-stellenpartner-ag-brugg",
           "polymechaniker-in-cnc-fertigung-fur-drehen-und-frasen-brugg-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "polymechaniker-in-cnc-fertigung-per-drehen-e-frasen-stellenpartner-ag-brugg",
+          "polymechaniker-in-cnc-fertigung-fur-drehen-und-frasen-brugg-aargau-stellenpartner-ch"
+        ],
+        "de": [
+          "polymechaniker-in-cnc-fertigung-per-drehen-e-frasen-stellenpartner-ag-brugg"
         ]
       },
       "previousSlugs": [
+        "polymechaniker-in-cnc-fertigung-per-drehen-e-frasen-stellenpartner-ag-brugg",
         "polymechaniker-in-cnc-fertigung-fur-drehen-und-frasen-brugg-aargau-stellenpartner-ch"
       ],
       "salaryMin": 70000,
@@ -15377,7 +15642,7 @@
       "validThrough": "2027-03-04T22:33:15.783Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.783Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-67fff92db9a0",
@@ -15553,12 +15818,12 @@
     },
     {
       "id": "stellenpartner-889c98d27dbd",
-      "slug": "polymechaniker-in-cnc-fertigung-per-3-e-4-achs-frasen-stellenpartner-ag-bremgarten",
+      "slug": "polimeccanico-a-produzione-cnc-per-fresatura-a-3-e-4-assi-stellenpartner-ag-bremgarten-aargau",
       "slugByLocale": {
         "de": "polymechaniker-in-cnc-fertigung-fur-3-und-4-achs-frasen-bremgarten-aargau-stellenpartner",
-        "it": "polymechaniker-in-cnc-fertigung-per-3-e-4-achs-frasen-stellenpartner-ag-bremgarten",
-        "en": "polymechaniker-in-cnc-fertigung-fur-3-und-4-achs-frasen-bremgarten-aargau-stellenpartner",
-        "fr": "polymechaniker-in-cnc-fertigung-fur-3-und-4-achs-frasen-bremgarten-aargau-stellenpartner"
+        "it": "polimeccanico-a-produzione-cnc-per-fresatura-a-3-e-4-assi-stellenpartner-ag-bremgarten-aargau",
+        "en": "polymechanic-cnc-manufacturing-for-3-and-4-axis-milling-stellenpartner-ag-bremgarten-aargau",
+        "fr": "polymecanicien-ne-fabrication-cnc-pour-fraisage-3-et-4-axes-stellenpartner-ag-bremgarten-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -15604,10 +15869,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "polymechaniker-in-cnc-fertigung-fur-3-und-4-achs-frasen-bremgarten-aargau-stellenpartner",
+          "polymechaniker-in-cnc-fertigung-per-3-e-4-achs-frasen-stellenpartner-ag-bremgarten"
+        ],
+        "en": [
+          "polymechaniker-in-cnc-fertigung-per-3-e-4-achs-frasen-stellenpartner-ag-bremgarten",
           "polymechaniker-in-cnc-fertigung-fur-3-und-4-achs-frasen-bremgarten-aargau-stellenpartner"
+        ],
+        "fr": [
+          "polymechaniker-in-cnc-fertigung-per-3-e-4-achs-frasen-stellenpartner-ag-bremgarten",
+          "polymechaniker-in-cnc-fertigung-fur-3-und-4-achs-frasen-bremgarten-aargau-stellenpartner"
+        ],
+        "de": [
+          "polymechaniker-in-cnc-fertigung-per-3-e-4-achs-frasen-stellenpartner-ag-bremgarten"
         ]
       },
       "previousSlugs": [
+        "polymechaniker-in-cnc-fertigung-per-3-e-4-achs-frasen-stellenpartner-ag-bremgarten",
         "polymechaniker-in-cnc-fertigung-fur-3-und-4-achs-frasen-bremgarten-aargau-stellenpartner"
       ],
       "salaryMin": 70000,
@@ -15629,7 +15907,7 @@
       "validThrough": "2027-03-02T22:33:15.783Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.783Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-2e37a5fc7742",
@@ -16772,12 +17050,12 @@
     },
     {
       "id": "stellenpartner-77c23e6dc283",
-      "slug": "montage-elektriker-in-per-neubauten-e-gewerbebauten-stellenpartner-ag-bremgarten",
+      "slug": "elettricista-installatore-trice-per-nuove-costruzioni-ed-edifici-commerciali-stellenpartner-ag-bremgarten-aargau",
       "slugByLocale": {
         "de": "montage-elektriker-in-fur-neubauten-und-gewerbebauten-bremgarten-aargau-stellenpartner-ch",
-        "it": "montage-elektriker-in-per-neubauten-e-gewerbebauten-stellenpartner-ag-bremgarten",
-        "en": "montage-elektriker-in-fur-neubauten-und-gewerbebauten-bremgarten-aargau-stellenpartner-ch",
-        "fr": "montage-elektriker-in-fur-neubauten-und-gewerbebauten-bremgarten-aargau-stellenpartner-ch"
+        "it": "elettricista-installatore-trice-per-nuove-costruzioni-ed-edifici-commerciali-stellenpartner-ag-bremgarten-aargau",
+        "en": "installation-electrician-for-new-builds-and-commercial-buildings-stellenpartner-ag-bremgarten-aargau",
+        "fr": "electricien-ne-de-montage-pour-constructions-neuves-et-batiments-commerciaux-stellenpartner-ag-bremgarten-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -16823,10 +17101,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "montage-elektriker-in-fur-neubauten-und-gewerbebauten-bremgarten-aargau-stellenpartner-ch",
+          "montage-elektriker-in-per-neubauten-e-gewerbebauten-stellenpartner-ag-bremgarten"
+        ],
+        "en": [
+          "montage-elektriker-in-per-neubauten-e-gewerbebauten-stellenpartner-ag-bremgarten",
           "montage-elektriker-in-fur-neubauten-und-gewerbebauten-bremgarten-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "montage-elektriker-in-per-neubauten-e-gewerbebauten-stellenpartner-ag-bremgarten",
+          "montage-elektriker-in-fur-neubauten-und-gewerbebauten-bremgarten-aargau-stellenpartner-ch"
+        ],
+        "de": [
+          "montage-elektriker-in-per-neubauten-e-gewerbebauten-stellenpartner-ag-bremgarten"
         ]
       },
       "previousSlugs": [
+        "montage-elektriker-in-per-neubauten-e-gewerbebauten-stellenpartner-ag-bremgarten",
         "montage-elektriker-in-fur-neubauten-und-gewerbebauten-bremgarten-aargau-stellenpartner-ch"
       ],
       "salaryMin": 70000,
@@ -16848,7 +17139,7 @@
       "validThrough": "2027-03-10T22:33:15.782Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.782Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-9f69cb5adb40",
@@ -17728,12 +18019,12 @@
     },
     {
       "id": "stellenpartner-9445cd13e9ba",
-      "slug": "montage-elektriker-in-per-neu-e-umbauprojekte-stellenpartner-ag-bremgarten",
+      "slug": "elettricista-installatore-trice-per-progetti-di-nuova-costruzione-e-ristrutturazione-stellenpartner-ag-bremgarten-aargau",
       "slugByLocale": {
         "de": "montage-elektriker-in-fur-neu-und-umbauprojekte-bremgarten-aargau-stellenpartner-ch",
-        "it": "montage-elektriker-in-per-neu-e-umbauprojekte-stellenpartner-ag-bremgarten",
-        "en": "montage-elektriker-in-fur-neu-und-umbauprojekte-bremgarten-aargau-stellenpartner-ch",
-        "fr": "montage-elektriker-in-fur-neu-und-umbauprojekte-bremgarten-aargau-stellenpartner-ch"
+        "it": "elettricista-installatore-trice-per-progetti-di-nuova-costruzione-e-ristrutturazione-stellenpartner-ag-bremgarten-aargau",
+        "en": "installation-electrician-for-new-build-and-renovation-projects-stellenpartner-ag-bremgarten-aargau",
+        "fr": "electricien-ne-de-montage-pour-projets-de-construction-neuve-et-de-renovation-stellenpartner-ag-bremgarten-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -17779,10 +18070,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "montage-elektriker-in-fur-neu-und-umbauprojekte-bremgarten-aargau-stellenpartner-ch",
+          "montage-elektriker-in-per-neu-e-umbauprojekte-stellenpartner-ag-bremgarten"
+        ],
+        "en": [
+          "montage-elektriker-in-per-neu-e-umbauprojekte-stellenpartner-ag-bremgarten",
           "montage-elektriker-in-fur-neu-und-umbauprojekte-bremgarten-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "montage-elektriker-in-per-neu-e-umbauprojekte-stellenpartner-ag-bremgarten",
+          "montage-elektriker-in-fur-neu-und-umbauprojekte-bremgarten-aargau-stellenpartner-ch"
+        ],
+        "de": [
+          "montage-elektriker-in-per-neu-e-umbauprojekte-stellenpartner-ag-bremgarten"
         ]
       },
       "previousSlugs": [
+        "montage-elektriker-in-per-neu-e-umbauprojekte-stellenpartner-ag-bremgarten",
         "montage-elektriker-in-fur-neu-und-umbauprojekte-bremgarten-aargau-stellenpartner-ch"
       ],
       "salaryMin": 70000,
@@ -17804,7 +18108,7 @@
       "validThrough": "2027-03-15T22:33:15.781Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.781Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-798f378a2634",
@@ -18330,12 +18634,12 @@
     },
     {
       "id": "stellenpartner-5ce13d7dd108",
-      "slug": "metallbaupraktiker-in-per-cnc-abkantpresse-stellenpartner-ag-gossau",
+      "slug": "operatore-trice-di-carpenteria-metallica-per-pressa-piegatrice-cnc-stellenpartner-ag-gossau-st-gallen",
       "slugByLocale": {
         "de": "metallbaupraktiker-in-fur-cnc-abkantpresse-gossau-st-gallen-stellenpartner-ch",
-        "it": "metallbaupraktiker-in-per-cnc-abkantpresse-stellenpartner-ag-gossau",
-        "en": "metallbaupraktiker-in-fur-cnc-abkantpresse-gossau-st-gallen-stellenpartner-ch",
-        "fr": "metallbaupraktiker-in-fur-cnc-abkantpresse-gossau-st-gallen-stellenpartner-ch"
+        "it": "operatore-trice-di-carpenteria-metallica-per-pressa-piegatrice-cnc-stellenpartner-ag-gossau-st-gallen",
+        "en": "metalworking-assistant-for-cnc-press-brake-stellenpartner-ag-gossau-st-gallen",
+        "fr": "praticien-ne-en-construction-metallique-pour-presse-plieuse-cnc-stellenpartner-ag-gossau-st-gallen"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -18381,10 +18685,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "metallbaupraktiker-in-fur-cnc-abkantpresse-gossau-st-gallen-stellenpartner-ch",
+          "metallbaupraktiker-in-per-cnc-abkantpresse-stellenpartner-ag-gossau"
+        ],
+        "en": [
+          "metallbaupraktiker-in-per-cnc-abkantpresse-stellenpartner-ag-gossau",
           "metallbaupraktiker-in-fur-cnc-abkantpresse-gossau-st-gallen-stellenpartner-ch"
+        ],
+        "fr": [
+          "metallbaupraktiker-in-per-cnc-abkantpresse-stellenpartner-ag-gossau",
+          "metallbaupraktiker-in-fur-cnc-abkantpresse-gossau-st-gallen-stellenpartner-ch"
+        ],
+        "de": [
+          "metallbaupraktiker-in-per-cnc-abkantpresse-stellenpartner-ag-gossau"
         ]
       },
       "previousSlugs": [
+        "metallbaupraktiker-in-per-cnc-abkantpresse-stellenpartner-ag-gossau",
         "metallbaupraktiker-in-fur-cnc-abkantpresse-gossau-st-gallen-stellenpartner-ch"
       ],
       "salaryMin": 65000,
@@ -18406,16 +18723,16 @@
       "validThrough": "2027-03-03T22:33:15.781Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.781Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-59785f884539",
-      "slug": "metallbauer-in-per-werkstatt-e-montage-stellenpartner-ag-bremgarten",
+      "slug": "carpentiere-a-metallico-a-per-officina-e-montaggio-stellenpartner-ag-bremgarten-aargau",
       "slugByLocale": {
         "de": "metallbauer-in-fur-werkstatt-und-montage-bremgarten-aargau-stellenpartner-ch",
-        "it": "metallbauer-in-per-werkstatt-e-montage-stellenpartner-ag-bremgarten",
-        "en": "metallbauer-in-fur-werkstatt-und-montage-bremgarten-aargau-stellenpartner-ch",
-        "fr": "metallbauer-in-fur-werkstatt-und-montage-bremgarten-aargau-stellenpartner-ch"
+        "it": "carpentiere-a-metallico-a-per-officina-e-montaggio-stellenpartner-ag-bremgarten-aargau",
+        "en": "metalworker-for-workshop-and-installation-stellenpartner-ag-bremgarten-aargau",
+        "fr": "constructeur-trice-metallique-pour-atelier-et-montage-stellenpartner-ag-bremgarten-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -18461,10 +18778,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "metallbauer-in-fur-werkstatt-und-montage-bremgarten-aargau-stellenpartner-ch",
+          "metallbauer-in-per-werkstatt-e-montage-stellenpartner-ag-bremgarten"
+        ],
+        "en": [
+          "metallbauer-in-per-werkstatt-e-montage-stellenpartner-ag-bremgarten",
           "metallbauer-in-fur-werkstatt-und-montage-bremgarten-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "metallbauer-in-per-werkstatt-e-montage-stellenpartner-ag-bremgarten",
+          "metallbauer-in-fur-werkstatt-und-montage-bremgarten-aargau-stellenpartner-ch"
+        ],
+        "de": [
+          "metallbauer-in-per-werkstatt-e-montage-stellenpartner-ag-bremgarten"
         ]
       },
       "previousSlugs": [
+        "metallbauer-in-per-werkstatt-e-montage-stellenpartner-ag-bremgarten",
         "metallbauer-in-fur-werkstatt-und-montage-bremgarten-aargau-stellenpartner-ch"
       ],
       "salaryMin": 70000,
@@ -18486,7 +18816,7 @@
       "validThrough": "2027-03-22T22:33:15.780Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.780Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-a640fe88f73b",
@@ -19618,12 +19948,12 @@
     },
     {
       "id": "stellenpartner-464776a13f3c",
-      "slug": "malerpraktiker-in-per-neubauten-e-renovationen-stellenpartner-ag-zurich",
+      "slug": "aiuto-imbianchino-a-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-zurich-zurich",
       "slugByLocale": {
         "de": "malerpraktiker-in-fur-neubauten-und-renovationen-zurich-zurich-stellenpartner-ch",
-        "it": "malerpraktiker-in-per-neubauten-e-renovationen-stellenpartner-ag-zurich",
-        "en": "malerpraktiker-in-fur-neubauten-und-renovationen-zurich-zurich-stellenpartner-ch",
-        "fr": "malerpraktiker-in-fur-neubauten-und-renovationen-zurich-zurich-stellenpartner-ch"
+        "it": "aiuto-imbianchino-a-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-zurich-zurich",
+        "en": "painter-s-assistant-for-new-builds-and-renovations-stellenpartner-ag-zurich-zurich",
+        "fr": "praticien-ne-en-peinture-pour-constructions-neuves-et-renovations-stellenpartner-ag-zurich-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -19669,10 +19999,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "malerpraktiker-in-fur-neubauten-und-renovationen-zurich-zurich-stellenpartner-ch",
+          "malerpraktiker-in-per-neubauten-e-renovationen-stellenpartner-ag-zurich"
+        ],
+        "en": [
+          "malerpraktiker-in-per-neubauten-e-renovationen-stellenpartner-ag-zurich",
           "malerpraktiker-in-fur-neubauten-und-renovationen-zurich-zurich-stellenpartner-ch"
+        ],
+        "fr": [
+          "malerpraktiker-in-per-neubauten-e-renovationen-stellenpartner-ag-zurich",
+          "malerpraktiker-in-fur-neubauten-und-renovationen-zurich-zurich-stellenpartner-ch"
+        ],
+        "de": [
+          "malerpraktiker-in-per-neubauten-e-renovationen-stellenpartner-ag-zurich"
         ]
       },
       "previousSlugs": [
+        "malerpraktiker-in-per-neubauten-e-renovationen-stellenpartner-ag-zurich",
         "malerpraktiker-in-fur-neubauten-und-renovationen-zurich-zurich-stellenpartner-ch"
       ],
       "salaryMin": 79000,
@@ -19694,16 +20037,16 @@
       "validThrough": "2027-03-22T22:33:15.779Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.779Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-e3476c42e293",
-      "slug": "maurer-in-per-neu-e-umbauten-stellenpartner-ag-winterthur",
+      "slug": "muratore-trice-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-winterthur-zurich",
       "slugByLocale": {
         "de": "maurer-in-fur-neu-und-umbauten-winterthur-zurich-stellenpartner-ch",
-        "it": "maurer-in-per-neu-e-umbauten-stellenpartner-ag-winterthur",
-        "en": "maurer-in-fur-neu-und-umbauten-winterthur-zurich-stellenpartner-ch",
-        "fr": "maurer-in-fur-neu-und-umbauten-winterthur-zurich-stellenpartner-ch"
+        "it": "muratore-trice-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-winterthur-zurich",
+        "en": "bricklayer-for-new-builds-and-renovations-stellenpartner-ag-winterthur-zurich",
+        "fr": "macon-ne-pour-constructions-neuves-et-transformations-stellenpartner-ag-winterthur-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -19749,10 +20092,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "maurer-in-fur-neu-und-umbauten-winterthur-zurich-stellenpartner-ch",
+          "maurer-in-per-neu-e-umbauten-stellenpartner-ag-winterthur"
+        ],
+        "en": [
+          "maurer-in-per-neu-e-umbauten-stellenpartner-ag-winterthur",
           "maurer-in-fur-neu-und-umbauten-winterthur-zurich-stellenpartner-ch"
+        ],
+        "fr": [
+          "maurer-in-per-neu-e-umbauten-stellenpartner-ag-winterthur",
+          "maurer-in-fur-neu-und-umbauten-winterthur-zurich-stellenpartner-ch"
+        ],
+        "de": [
+          "maurer-in-per-neu-e-umbauten-stellenpartner-ag-winterthur"
         ]
       },
       "previousSlugs": [
+        "maurer-in-per-neu-e-umbauten-stellenpartner-ag-winterthur",
         "maurer-in-fur-neu-und-umbauten-winterthur-zurich-stellenpartner-ch"
       ],
       "salaryMin": 79000,
@@ -19774,16 +20130,16 @@
       "validThrough": "2027-03-22T22:33:15.779Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-08T13:58:12.366Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-5b00392be380",
-      "slug": "metallbauer-in-responsabile-di-progetto-europaweit-stellenpartner-ag-aarau",
+      "slug": "costruttore-trice-metallico-a-responsabile-di-progetto-in-tutta-europa-stellenpartner-ag-aarau-aargau",
       "slugByLocale": {
         "de": "metallbauer-in-projektleiter-in-europaweit-aarau-aargau-stellenpartner-ch",
-        "it": "metallbauer-in-responsabile-di-progetto-europaweit-stellenpartner-ag-aarau",
-        "en": "metallbauer-in-projektleiter-in-europaweit-aarau-aargau-stellenpartner-ch",
-        "fr": "metallbauer-in-projektleiter-in-europaweit-aarau-aargau-stellenpartner-ch"
+        "it": "costruttore-trice-metallico-a-responsabile-di-progetto-in-tutta-europa-stellenpartner-ag-aarau-aargau",
+        "en": "metalworker-project-manager-throughout-europe-stellenpartner-ag-aarau-aargau",
+        "fr": "constructeur-constructrice-metallique-chef-cheffe-de-projet-dans-toute-l-europe-stellenpartner-ag-aarau-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -19829,10 +20185,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "metallbauer-in-projektleiter-in-europaweit-aarau-aargau-stellenpartner-ch",
+          "metallbauer-in-responsabile-di-progetto-europaweit-stellenpartner-ag-aarau"
+        ],
+        "en": [
+          "metallbauer-in-responsabile-di-progetto-europaweit-stellenpartner-ag-aarau",
           "metallbauer-in-projektleiter-in-europaweit-aarau-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "metallbauer-in-responsabile-di-progetto-europaweit-stellenpartner-ag-aarau",
+          "metallbauer-in-projektleiter-in-europaweit-aarau-aargau-stellenpartner-ch"
+        ],
+        "de": [
+          "metallbauer-in-responsabile-di-progetto-europaweit-stellenpartner-ag-aarau"
         ]
       },
       "previousSlugs": [
+        "metallbauer-in-responsabile-di-progetto-europaweit-stellenpartner-ag-aarau",
         "metallbauer-in-projektleiter-in-europaweit-aarau-aargau-stellenpartner-ch"
       ],
       "salaryMin": 70000,
@@ -20903,12 +21272,12 @@
     },
     {
       "id": "stellenpartner-cb25b21877bd",
-      "slug": "maler-in-per-neu-e-umbauprojekte-stellenpartner-ag-bremgarten",
+      "slug": "pittore-pittrice-per-progetti-di-nuova-costruzione-e-ristrutturazione-stellenpartner-ag-bremgarten-aargau",
       "slugByLocale": {
         "de": "maler-in-fur-neu-und-umbauprojekte-bremgarten-aargau-stellenpartner-ch",
-        "it": "maler-in-per-neu-e-umbauprojekte-stellenpartner-ag-bremgarten",
-        "en": "maler-in-fur-neu-und-umbauprojekte-bremgarten-aargau-stellenpartner-ch",
-        "fr": "maler-in-fur-neu-und-umbauprojekte-bremgarten-aargau-stellenpartner-ch"
+        "it": "pittore-pittrice-per-progetti-di-nuova-costruzione-e-ristrutturazione-stellenpartner-ag-bremgarten-aargau",
+        "en": "painter-for-new-construction-and-renovation-projects-stellenpartner-ag-bremgarten-aargau",
+        "fr": "peintre-pour-projets-de-construction-neuve-et-de-renovation-stellenpartner-ag-bremgarten-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -20954,10 +21323,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-fur-neu-und-umbauprojekte-bremgarten-aargau-stellenpartner-ch",
+          "maler-in-per-neu-e-umbauprojekte-stellenpartner-ag-bremgarten"
+        ],
+        "en": [
+          "maler-in-per-neu-e-umbauprojekte-stellenpartner-ag-bremgarten",
           "maler-in-fur-neu-und-umbauprojekte-bremgarten-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "maler-in-per-neu-e-umbauprojekte-stellenpartner-ag-bremgarten",
+          "maler-in-fur-neu-und-umbauprojekte-bremgarten-aargau-stellenpartner-ch"
+        ],
+        "de": [
+          "maler-in-per-neu-e-umbauprojekte-stellenpartner-ag-bremgarten"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-neu-e-umbauprojekte-stellenpartner-ag-bremgarten",
         "maler-in-fur-neu-und-umbauprojekte-bremgarten-aargau-stellenpartner-ch"
       ],
       "salaryMin": 62500,
@@ -20979,16 +21361,16 @@
       "validThrough": "2027-03-25T22:33:15.778Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.778Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-9c2c7aa65382",
-      "slug": "maler-in-per-neu-e-umbauten-stellenpartner-ag-baden",
+      "slug": "pittore-pittrice-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-baden-aargau",
       "slugByLocale": {
         "de": "maler-in-fur-neu-und-umbauten-baden-aargau-stellenpartner-ch",
-        "it": "maler-in-per-neu-e-umbauten-stellenpartner-ag-baden",
-        "en": "maler-in-fur-neu-und-umbauten-baden-aargau-stellenpartner-ch",
-        "fr": "maler-in-fur-neu-und-umbauten-baden-aargau-stellenpartner-ch"
+        "it": "pittore-pittrice-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-baden-aargau",
+        "en": "painter-for-new-builds-and-renovations-stellenpartner-ag-baden-aargau",
+        "fr": "peintre-pour-constructions-neuves-et-transformations-stellenpartner-ag-baden-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -21034,10 +21416,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-fur-neu-und-umbauten-baden-aargau-stellenpartner-ch",
+          "maler-in-per-neu-e-umbauten-stellenpartner-ag-baden"
+        ],
+        "en": [
+          "maler-in-per-neu-e-umbauten-stellenpartner-ag-baden",
           "maler-in-fur-neu-und-umbauten-baden-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "maler-in-per-neu-e-umbauten-stellenpartner-ag-baden",
+          "maler-in-fur-neu-und-umbauten-baden-aargau-stellenpartner-ch"
+        ],
+        "de": [
+          "maler-in-per-neu-e-umbauten-stellenpartner-ag-baden"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-neu-e-umbauten-stellenpartner-ag-baden",
         "maler-in-fur-neu-und-umbauten-baden-aargau-stellenpartner-ch"
       ],
       "salaryMin": 62500,
@@ -21059,16 +21454,16 @@
       "validThrough": "2027-03-25T22:33:15.778Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.778Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-bf7b43b042a3",
-      "slug": "maler-in-per-privatkunden-e-renovationen-stellenpartner-ag-aarau",
+      "slug": "pittore-pittrice-per-clienti-privati-e-ristrutturazioni-stellenpartner-ag-aarau-aargau",
       "slugByLocale": {
         "de": "maler-in-fur-privatkunden-und-renovationen-aarau-aargau-stellenpartner-ch",
-        "it": "maler-in-per-privatkunden-e-renovationen-stellenpartner-ag-aarau",
-        "en": "maler-in-fur-privatkunden-und-renovationen-aarau-aargau-stellenpartner-ch",
-        "fr": "maler-in-fur-privatkunden-und-renovationen-aarau-aargau-stellenpartner-ch"
+        "it": "pittore-pittrice-per-clienti-privati-e-ristrutturazioni-stellenpartner-ag-aarau-aargau",
+        "en": "painter-for-private-customers-and-renovations-stellenpartner-ag-aarau-aargau",
+        "fr": "peintre-pour-clients-prives-et-renovations-stellenpartner-ag-aarau-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -21114,10 +21509,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-fur-privatkunden-und-renovationen-aarau-aargau-stellenpartner-ch",
+          "maler-in-per-privatkunden-e-renovationen-stellenpartner-ag-aarau"
+        ],
+        "en": [
+          "maler-in-per-privatkunden-e-renovationen-stellenpartner-ag-aarau",
           "maler-in-fur-privatkunden-und-renovationen-aarau-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "maler-in-per-privatkunden-e-renovationen-stellenpartner-ag-aarau",
+          "maler-in-fur-privatkunden-und-renovationen-aarau-aargau-stellenpartner-ch"
+        ],
+        "de": [
+          "maler-in-per-privatkunden-e-renovationen-stellenpartner-ag-aarau"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-privatkunden-e-renovationen-stellenpartner-ag-aarau",
         "maler-in-fur-privatkunden-und-renovationen-aarau-aargau-stellenpartner-ch"
       ],
       "salaryMin": 62500,
@@ -21139,16 +21547,16 @@
       "validThrough": "2027-03-25T22:33:15.778Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.778Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-833f08b55509",
-      "slug": "maler-in-per-privatkunden-e-spritzarbeiten-stellenpartner-ag-aarau",
+      "slug": "pittore-pittrice-per-clienti-privati-e-lavori-di-verniciatura-a-spruzzo-stellenpartner-ag-aarau-aargau",
       "slugByLocale": {
         "de": "maler-in-fur-privatkunden-und-spritzarbeiten-aarau-aargau-stellenpartner-ch",
-        "it": "maler-in-per-privatkunden-e-spritzarbeiten-stellenpartner-ag-aarau",
-        "en": "maler-in-fur-privatkunden-und-spritzarbeiten-aarau-aargau-stellenpartner-ch",
-        "fr": "maler-in-fur-privatkunden-und-spritzarbeiten-aarau-aargau-stellenpartner-ch"
+        "it": "pittore-pittrice-per-clienti-privati-e-lavori-di-verniciatura-a-spruzzo-stellenpartner-ag-aarau-aargau",
+        "en": "painter-for-private-customers-and-spray-painting-work-stellenpartner-ag-aarau-aargau",
+        "fr": "peintre-pour-clientele-privee-et-travaux-de-pulverisation-stellenpartner-ag-aarau-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -21194,10 +21602,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-fur-privatkunden-und-spritzarbeiten-aarau-aargau-stellenpartner-ch",
+          "maler-in-per-privatkunden-e-spritzarbeiten-stellenpartner-ag-aarau"
+        ],
+        "en": [
+          "maler-in-per-privatkunden-e-spritzarbeiten-stellenpartner-ag-aarau",
           "maler-in-fur-privatkunden-und-spritzarbeiten-aarau-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "maler-in-per-privatkunden-e-spritzarbeiten-stellenpartner-ag-aarau",
+          "maler-in-fur-privatkunden-und-spritzarbeiten-aarau-aargau-stellenpartner-ch"
+        ],
+        "de": [
+          "maler-in-per-privatkunden-e-spritzarbeiten-stellenpartner-ag-aarau"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-privatkunden-e-spritzarbeiten-stellenpartner-ag-aarau",
         "maler-in-fur-privatkunden-und-spritzarbeiten-aarau-aargau-stellenpartner-ch"
       ],
       "salaryMin": 62500,
@@ -21219,16 +21640,16 @@
       "validThrough": "2027-03-25T22:33:15.778Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.778Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-387b943a4b67",
-      "slug": "maler-in-per-renovations-e-lackierarbeiten-stellenpartner-ag-baden",
+      "slug": "imbianchino-a-per-lavori-di-ristrutturazione-e-verniciatura-stellenpartner-ag-baden-aargau",
       "slugByLocale": {
         "de": "maler-in-fur-renovations-und-lackierarbeiten-baden-aargau-stellenpartner-ch",
-        "it": "maler-in-per-renovations-e-lackierarbeiten-stellenpartner-ag-baden",
-        "en": "maler-in-fur-renovations-und-lackierarbeiten-baden-aargau-stellenpartner-ch",
-        "fr": "maler-in-fur-renovations-und-lackierarbeiten-baden-aargau-stellenpartner-ch"
+        "it": "imbianchino-a-per-lavori-di-ristrutturazione-e-verniciatura-stellenpartner-ag-baden-aargau",
+        "en": "painter-for-renovation-and-painting-work-stellenpartner-ag-baden-aargau",
+        "fr": "peintre-pour-travaux-de-renovation-et-de-laquage-stellenpartner-ag-baden-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -21274,10 +21695,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-fur-renovations-und-lackierarbeiten-baden-aargau-stellenpartner-ch",
+          "maler-in-per-renovations-e-lackierarbeiten-stellenpartner-ag-baden"
+        ],
+        "en": [
+          "maler-in-per-renovations-e-lackierarbeiten-stellenpartner-ag-baden",
           "maler-in-fur-renovations-und-lackierarbeiten-baden-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "maler-in-per-renovations-e-lackierarbeiten-stellenpartner-ag-baden",
+          "maler-in-fur-renovations-und-lackierarbeiten-baden-aargau-stellenpartner-ch"
+        ],
+        "de": [
+          "maler-in-per-renovations-e-lackierarbeiten-stellenpartner-ag-baden"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-renovations-e-lackierarbeiten-stellenpartner-ag-baden",
         "maler-in-fur-renovations-und-lackierarbeiten-baden-aargau-stellenpartner-ch"
       ],
       "salaryMin": 62500,
@@ -21299,16 +21733,16 @@
       "validThrough": "2027-03-25T22:33:15.778Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.778Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-ea06060970e1",
-      "slug": "maler-in-per-vielseitige-malerarbeiten-stellenpartner-ag-baden",
+      "slug": "pittore-pittrice-per-lavori-di-pittura-vari-stellenpartner-ag-baden-aargau",
       "slugByLocale": {
         "de": "maler-in-fur-vielseitige-malerarbeiten-baden-aargau-stellenpartner-ch",
-        "it": "maler-in-per-vielseitige-malerarbeiten-stellenpartner-ag-baden",
-        "en": "maler-in-fur-vielseitige-malerarbeiten-baden-aargau-stellenpartner-ch",
-        "fr": "maler-in-fur-vielseitige-malerarbeiten-baden-aargau-stellenpartner-ch"
+        "it": "pittore-pittrice-per-lavori-di-pittura-vari-stellenpartner-ag-baden-aargau",
+        "en": "painter-for-a-variety-of-painting-work-stellenpartner-ag-baden-aargau",
+        "fr": "peintre-pour-travaux-de-peinture-varies-stellenpartner-ag-baden-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -21354,10 +21788,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-fur-vielseitige-malerarbeiten-baden-aargau-stellenpartner-ch",
+          "maler-in-per-vielseitige-malerarbeiten-stellenpartner-ag-baden"
+        ],
+        "en": [
+          "maler-in-per-vielseitige-malerarbeiten-stellenpartner-ag-baden",
           "maler-in-fur-vielseitige-malerarbeiten-baden-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "maler-in-per-vielseitige-malerarbeiten-stellenpartner-ag-baden",
+          "maler-in-fur-vielseitige-malerarbeiten-baden-aargau-stellenpartner-ch"
+        ],
+        "de": [
+          "maler-in-per-vielseitige-malerarbeiten-stellenpartner-ag-baden"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-vielseitige-malerarbeiten-stellenpartner-ag-baden",
         "maler-in-fur-vielseitige-malerarbeiten-baden-aargau-stellenpartner-ch"
       ],
       "salaryMin": 62500,
@@ -21379,16 +21826,16 @@
       "validThrough": "2027-03-25T22:33:15.778Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-30T23:51:36.192Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-45bfe2fef663",
-      "slug": "maler-in-per-vielseitige-malerarbeiten-stellenpartner-ag-zofingen",
+      "slug": "pittore-pittrice-per-lavori-di-pittura-vari-stellenpartner-ag-zofingen-aargau",
       "slugByLocale": {
         "de": "maler-in-fur-vielseitige-malerarbeiten-zofingen-aargau-stellenpartner-ch",
-        "it": "maler-in-per-vielseitige-malerarbeiten-stellenpartner-ag-zofingen",
-        "en": "maler-in-fur-vielseitige-malerarbeiten-zofingen-aargau-stellenpartner-ch",
-        "fr": "maler-in-fur-vielseitige-malerarbeiten-zofingen-aargau-stellenpartner-ch"
+        "it": "pittore-pittrice-per-lavori-di-pittura-vari-stellenpartner-ag-zofingen-aargau",
+        "en": "painter-for-a-variety-of-painting-work-stellenpartner-ag-zofingen-aargau",
+        "fr": "peintre-pour-travaux-de-peinture-varies-stellenpartner-ag-zofingen-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -21434,10 +21881,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-fur-vielseitige-malerarbeiten-zofingen-aargau-stellenpartner-ch",
+          "maler-in-per-vielseitige-malerarbeiten-stellenpartner-ag-zofingen"
+        ],
+        "en": [
+          "maler-in-per-vielseitige-malerarbeiten-stellenpartner-ag-zofingen",
           "maler-in-fur-vielseitige-malerarbeiten-zofingen-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "maler-in-per-vielseitige-malerarbeiten-stellenpartner-ag-zofingen",
+          "maler-in-fur-vielseitige-malerarbeiten-zofingen-aargau-stellenpartner-ch"
+        ],
+        "de": [
+          "maler-in-per-vielseitige-malerarbeiten-stellenpartner-ag-zofingen"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-vielseitige-malerarbeiten-stellenpartner-ag-zofingen",
         "maler-in-fur-vielseitige-malerarbeiten-zofingen-aargau-stellenpartner-ch"
       ],
       "salaryMin": 62500,
@@ -21459,16 +21919,16 @@
       "validThrough": "2027-03-25T22:33:15.778Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.778Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-f6683f182c2b",
-      "slug": "maler-in-mit-fuhrerausweis-kategorie-b-muri-ag-aargau-stellenpartner-ch",
+      "slug": "imbianchino-a-con-patente-di-guida-categoria-b-stellenpartner-ag-muri-ag-aargau",
       "slugByLocale": {
         "de": "maler-in-mit-fuhrerausweis-kategorie-b-muri-ag-aargau-stellenpartner-ch",
-        "it": "maler-in-mit-fuhrerausweis-kategorie-b-muri-ag-aargau-stellenpartner-ch",
-        "en": "maler-in-mit-fuhrerausweis-kategorie-b-muri-ag-aargau-stellenpartner-ch",
-        "fr": "maler-in-mit-fuhrerausweis-kategorie-b-muri-ag-aargau-stellenpartner-ch"
+        "it": "imbianchino-a-con-patente-di-guida-categoria-b-stellenpartner-ag-muri-ag-aargau",
+        "en": "painter-with-a-category-b-driver-s-license-stellenpartner-ag-muri-ag-aargau",
+        "fr": "peintre-avec-permis-de-conduire-categorie-b-stellenpartner-ag-muri-ag-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -21531,16 +21991,27 @@
       "validThrough": "2027-03-25T22:33:15.778Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.778Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "maler-in-mit-fuhrerausweis-kategorie-b-muri-ag-aargau-stellenpartner-ch"
+        ],
+        "en": [
+          "maler-in-mit-fuhrerausweis-kategorie-b-muri-ag-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "maler-in-mit-fuhrerausweis-kategorie-b-muri-ag-aargau-stellenpartner-ch"
+        ]
+      }
     },
     {
       "id": "stellenpartner-44da91879d0d",
-      "slug": "maler-in-mit-vielseitigen-farben-brugg-aargau-stellenpartner-ch",
+      "slug": "imbianchino-a-con-competenze-versatili-nella-pittura-stellenpartner-ag-brugg-aargau",
       "slugByLocale": {
         "de": "maler-in-mit-vielseitigen-farben-brugg-aargau-stellenpartner-ch",
-        "it": "maler-in-mit-vielseitigen-farben-brugg-aargau-stellenpartner-ch",
-        "en": "maler-in-mit-vielseitigen-farben-brugg-aargau-stellenpartner-ch",
-        "fr": "maler-in-mit-vielseitigen-farben-brugg-aargau-stellenpartner-ch"
+        "it": "imbianchino-a-con-competenze-versatili-nella-pittura-stellenpartner-ag-brugg-aargau",
+        "en": "painter-with-a-broad-range-of-colors-stellenpartner-ag-brugg-aargau",
+        "fr": "peintre-specialise-dans-une-grande-variete-de-couleurs-stellenpartner-ag-brugg-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -21603,7 +22074,18 @@
       "validThrough": "2027-03-25T22:33:15.778Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.778Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "maler-in-mit-vielseitigen-farben-brugg-aargau-stellenpartner-ch"
+        ],
+        "en": [
+          "maler-in-mit-vielseitigen-farben-brugg-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "maler-in-mit-vielseitigen-farben-brugg-aargau-stellenpartner-ch"
+        ]
+      }
     },
     {
       "id": "stellenpartner-ac329e59bced",
@@ -22291,12 +22773,12 @@
     },
     {
       "id": "stellenpartner-f228429eb932",
-      "slug": "maler-in-per-fassaden-e-renovationsarbeiten-stellenpartner-ag-baden",
+      "slug": "pittore-trice-per-lavori-di-facciata-e-ristrutturazione-stellenpartner-ag-baden-aargau",
       "slugByLocale": {
         "de": "maler-in-fur-fassaden-und-renovationsarbeiten-baden-aargau-stellenpartner-ch",
-        "it": "maler-in-per-fassaden-e-renovationsarbeiten-stellenpartner-ag-baden",
-        "en": "maler-in-fur-fassaden-und-renovationsarbeiten-baden-aargau-stellenpartner-ch",
-        "fr": "maler-in-fur-fassaden-und-renovationsarbeiten-baden-aargau-stellenpartner-ch"
+        "it": "pittore-trice-per-lavori-di-facciata-e-ristrutturazione-stellenpartner-ag-baden-aargau",
+        "en": "painter-for-facade-and-renovation-work-stellenpartner-ag-baden-aargau",
+        "fr": "peintre-pour-travaux-de-facade-et-de-renovation-stellenpartner-ag-baden-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -22342,10 +22824,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-fur-fassaden-und-renovationsarbeiten-baden-aargau-stellenpartner-ch",
+          "maler-in-per-fassaden-e-renovationsarbeiten-stellenpartner-ag-baden"
+        ],
+        "en": [
+          "maler-in-per-fassaden-e-renovationsarbeiten-stellenpartner-ag-baden",
           "maler-in-fur-fassaden-und-renovationsarbeiten-baden-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "maler-in-per-fassaden-e-renovationsarbeiten-stellenpartner-ag-baden",
+          "maler-in-fur-fassaden-und-renovationsarbeiten-baden-aargau-stellenpartner-ch"
+        ],
+        "de": [
+          "maler-in-per-fassaden-e-renovationsarbeiten-stellenpartner-ag-baden"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-fassaden-e-renovationsarbeiten-stellenpartner-ag-baden",
         "maler-in-fur-fassaden-und-renovationsarbeiten-baden-aargau-stellenpartner-ch"
       ],
       "salaryMin": 62500,
@@ -22367,16 +22862,16 @@
       "validThrough": "2027-03-25T22:33:15.777Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.777Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-245cc95343cc",
-      "slug": "maler-in-per-innen-e-fassadenarbeiten-stellenpartner-ag-muri-ag",
+      "slug": "pittore-trice-per-lavori-d-interni-e-di-facciata-stellenpartner-ag-muri-ag-aargau",
       "slugByLocale": {
         "de": "maler-in-fur-innen-und-fassadenarbeiten-muri-ag-aargau-stellenpartner-ch",
-        "it": "maler-in-per-innen-e-fassadenarbeiten-stellenpartner-ag-muri-ag",
-        "en": "maler-in-fur-innen-und-fassadenarbeiten-muri-ag-aargau-stellenpartner-ch",
-        "fr": "maler-in-fur-innen-und-fassadenarbeiten-muri-ag-aargau-stellenpartner-ch"
+        "it": "pittore-trice-per-lavori-d-interni-e-di-facciata-stellenpartner-ag-muri-ag-aargau",
+        "en": "painter-for-interior-and-facade-work-stellenpartner-ag-muri-ag-aargau",
+        "fr": "peintre-pour-travaux-interieurs-et-de-facade-stellenpartner-ag-muri-ag-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -22422,10 +22917,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-fur-innen-und-fassadenarbeiten-muri-ag-aargau-stellenpartner-ch",
+          "maler-in-per-innen-e-fassadenarbeiten-stellenpartner-ag-muri-ag"
+        ],
+        "en": [
+          "maler-in-per-innen-e-fassadenarbeiten-stellenpartner-ag-muri-ag",
           "maler-in-fur-innen-und-fassadenarbeiten-muri-ag-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "maler-in-per-innen-e-fassadenarbeiten-stellenpartner-ag-muri-ag",
+          "maler-in-fur-innen-und-fassadenarbeiten-muri-ag-aargau-stellenpartner-ch"
+        ],
+        "de": [
+          "maler-in-per-innen-e-fassadenarbeiten-stellenpartner-ag-muri-ag"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-innen-e-fassadenarbeiten-stellenpartner-ag-muri-ag",
         "maler-in-fur-innen-und-fassadenarbeiten-muri-ag-aargau-stellenpartner-ch"
       ],
       "salaryMin": 62500,
@@ -22447,16 +22955,16 @@
       "validThrough": "2027-03-25T22:33:15.777Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.777Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-bbb0cb231ea1",
-      "slug": "maler-in-per-innenraume-e-fassaden-stellenpartner-ag-brugg",
+      "slug": "pittore-trice-per-interni-e-facciate-stellenpartner-ag-brugg-aargau",
       "slugByLocale": {
         "de": "maler-in-fur-innenraume-und-fassaden-brugg-aargau-stellenpartner-ch",
-        "it": "maler-in-per-innenraume-e-fassaden-stellenpartner-ag-brugg",
-        "en": "maler-in-fur-innenraume-und-fassaden-brugg-aargau-stellenpartner-ch",
-        "fr": "maler-in-fur-innenraume-und-fassaden-brugg-aargau-stellenpartner-ch"
+        "it": "pittore-trice-per-interni-e-facciate-stellenpartner-ag-brugg-aargau",
+        "en": "painter-for-interiors-and-facades-stellenpartner-ag-brugg-aargau",
+        "fr": "peintre-d-interieurs-et-de-facades-stellenpartner-ag-brugg-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -22502,10 +23010,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-fur-innenraume-und-fassaden-brugg-aargau-stellenpartner-ch",
+          "maler-in-per-innenraume-e-fassaden-stellenpartner-ag-brugg"
+        ],
+        "en": [
+          "maler-in-per-innenraume-e-fassaden-stellenpartner-ag-brugg",
           "maler-in-fur-innenraume-und-fassaden-brugg-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "maler-in-per-innenraume-e-fassaden-stellenpartner-ag-brugg",
+          "maler-in-fur-innenraume-und-fassaden-brugg-aargau-stellenpartner-ch"
+        ],
+        "de": [
+          "maler-in-per-innenraume-e-fassaden-stellenpartner-ag-brugg"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-innenraume-e-fassaden-stellenpartner-ag-brugg",
         "maler-in-fur-innenraume-und-fassaden-brugg-aargau-stellenpartner-ch"
       ],
       "salaryMin": 62500,
@@ -22527,16 +23048,16 @@
       "validThrough": "2027-03-25T22:33:15.777Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.777Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-0c1a0061a0eb",
-      "slug": "maler-in-per-kunden-e-spritzarbeiten-stellenpartner-ag-aarau",
+      "slug": "pittore-trice-per-lavori-presso-i-clienti-e-di-verniciatura-a-spruzzo-stellenpartner-ag-aarau-aargau",
       "slugByLocale": {
         "de": "maler-in-fur-kunden-und-spritzarbeiten-aarau-aargau-stellenpartner-ch",
-        "it": "maler-in-per-kunden-e-spritzarbeiten-stellenpartner-ag-aarau",
-        "en": "maler-in-fur-kunden-und-spritzarbeiten-aarau-aargau-stellenpartner-ch",
-        "fr": "maler-in-fur-kunden-und-spritzarbeiten-aarau-aargau-stellenpartner-ch"
+        "it": "pittore-trice-per-lavori-presso-i-clienti-e-di-verniciatura-a-spruzzo-stellenpartner-ag-aarau-aargau",
+        "en": "painter-for-customer-and-spray-painting-work-stellenpartner-ag-aarau-aargau",
+        "fr": "peintre-pour-travaux-chez-les-clients-et-travaux-au-pistolet-stellenpartner-ag-aarau-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -22582,10 +23103,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-fur-kunden-und-spritzarbeiten-aarau-aargau-stellenpartner-ch",
+          "maler-in-per-kunden-e-spritzarbeiten-stellenpartner-ag-aarau"
+        ],
+        "en": [
+          "maler-in-per-kunden-e-spritzarbeiten-stellenpartner-ag-aarau",
           "maler-in-fur-kunden-und-spritzarbeiten-aarau-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "maler-in-per-kunden-e-spritzarbeiten-stellenpartner-ag-aarau",
+          "maler-in-fur-kunden-und-spritzarbeiten-aarau-aargau-stellenpartner-ch"
+        ],
+        "de": [
+          "maler-in-per-kunden-e-spritzarbeiten-stellenpartner-ag-aarau"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-kunden-e-spritzarbeiten-stellenpartner-ag-aarau",
         "maler-in-fur-kunden-und-spritzarbeiten-aarau-aargau-stellenpartner-ch"
       ],
       "salaryMin": 62500,
@@ -22607,16 +23141,16 @@
       "validThrough": "2027-03-25T22:33:15.777Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.777Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-a3acb3e9c8bb",
-      "slug": "maler-in-per-kundenmalerei-stellenpartner-ag-bulach",
+      "slug": "pittore-pittrice-per-lavori-di-tinteggiatura-per-clienti-stellenpartner-ag-bulach-zurich",
       "slugByLocale": {
         "de": "maler-in-fur-kundenmalerei-bulach-zurich-stellenpartner-ch",
-        "it": "maler-in-per-kundenmalerei-stellenpartner-ag-bulach",
-        "en": "maler-in-fur-kundenmalerei-bulach-zurich-stellenpartner-ch",
-        "fr": "maler-in-fur-kundenmalerei-bulach-zurich-stellenpartner-ch"
+        "it": "pittore-pittrice-per-lavori-di-tinteggiatura-per-clienti-stellenpartner-ag-bulach-zurich",
+        "en": "painter-for-customer-painting-stellenpartner-ag-bulach-zurich",
+        "fr": "peintre-pour-travaux-chez-les-clients-stellenpartner-ag-bulach-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -22662,10 +23196,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-fur-kundenmalerei-bulach-zurich-stellenpartner-ch",
+          "maler-in-per-kundenmalerei-stellenpartner-ag-bulach"
+        ],
+        "en": [
+          "maler-in-per-kundenmalerei-stellenpartner-ag-bulach",
           "maler-in-fur-kundenmalerei-bulach-zurich-stellenpartner-ch"
+        ],
+        "fr": [
+          "maler-in-per-kundenmalerei-stellenpartner-ag-bulach",
+          "maler-in-fur-kundenmalerei-bulach-zurich-stellenpartner-ch"
+        ],
+        "de": [
+          "maler-in-per-kundenmalerei-stellenpartner-ag-bulach"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-kundenmalerei-stellenpartner-ag-bulach",
         "maler-in-fur-kundenmalerei-bulach-zurich-stellenpartner-ch"
       ],
       "salaryMin": 76000,
@@ -22687,16 +23234,16 @@
       "validThrough": "2027-03-25T22:33:15.777Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.777Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-50c6e45d5261",
-      "slug": "maler-in-per-kundenmalerei-e-spritzarbeiten-stellenpartner-ag-dietikon",
+      "slug": "imbianchino-a-per-tinteggiatura-presso-clienti-e-lavori-a-spruzzo-stellenpartner-ag-dietikon-zurich",
       "slugByLocale": {
         "de": "maler-in-fur-kundenmalerei-und-spritzarbeiten-dietikon-zurich-stellenpartner-ch",
-        "it": "maler-in-per-kundenmalerei-e-spritzarbeiten-stellenpartner-ag-dietikon",
-        "en": "maler-in-fur-kundenmalerei-und-spritzarbeiten-dietikon-zurich-stellenpartner-ch",
-        "fr": "maler-in-fur-kundenmalerei-und-spritzarbeiten-dietikon-zurich-stellenpartner-ch"
+        "it": "imbianchino-a-per-tinteggiatura-presso-clienti-e-lavori-a-spruzzo-stellenpartner-ag-dietikon-zurich",
+        "en": "painter-for-customer-painting-and-spray-work-stellenpartner-ag-dietikon-zurich",
+        "fr": "peintre-pour-travaux-de-peinture-chez-les-clients-et-travaux-au-pistolet-stellenpartner-ag-dietikon-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -22742,10 +23289,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "maler-in-fur-kundenmalerei-und-spritzarbeiten-dietikon-zurich-stellenpartner-ch",
+          "maler-in-per-kundenmalerei-e-spritzarbeiten-stellenpartner-ag-dietikon"
+        ],
+        "en": [
+          "maler-in-per-kundenmalerei-e-spritzarbeiten-stellenpartner-ag-dietikon",
           "maler-in-fur-kundenmalerei-und-spritzarbeiten-dietikon-zurich-stellenpartner-ch"
+        ],
+        "fr": [
+          "maler-in-per-kundenmalerei-e-spritzarbeiten-stellenpartner-ag-dietikon",
+          "maler-in-fur-kundenmalerei-und-spritzarbeiten-dietikon-zurich-stellenpartner-ch"
+        ],
+        "de": [
+          "maler-in-per-kundenmalerei-e-spritzarbeiten-stellenpartner-ag-dietikon"
         ]
       },
       "previousSlugs": [
+        "maler-in-per-kundenmalerei-e-spritzarbeiten-stellenpartner-ag-dietikon",
         "maler-in-fur-kundenmalerei-und-spritzarbeiten-dietikon-zurich-stellenpartner-ch"
       ],
       "salaryMin": 76000,
@@ -22767,7 +23327,7 @@
       "validThrough": "2027-03-25T22:33:15.777Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-11T23:27:45.765Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-ee64375bcb5c",
@@ -23461,12 +24021,12 @@
     },
     {
       "id": "stellenpartner-0dc4953c71a2",
-      "slug": "logistiker-in-con-verantwortung-stellenpartner-ag-lenzburg",
+      "slug": "addetto-a-alla-logistica-con-responsabilita-stellenpartner-ag-lenzburg-aargau",
       "slugByLocale": {
         "de": "logistiker-in-mit-verantwortung-lenzburg-aargau-stellenpartner-ch",
-        "it": "logistiker-in-con-verantwortung-stellenpartner-ag-lenzburg",
-        "en": "logistiker-in-mit-verantwortung-lenzburg-aargau-stellenpartner-ch",
-        "fr": "logistiker-in-mit-verantwortung-lenzburg-aargau-stellenpartner-ch"
+        "it": "addetto-a-alla-logistica-con-responsabilita-stellenpartner-ag-lenzburg-aargau",
+        "en": "logistics-specialist-with-responsibility-stellenpartner-ag-lenzburg-aargau",
+        "fr": "logisticien-ne-avec-responsabilites-stellenpartner-ag-lenzburg-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -23512,10 +24072,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "logistiker-in-mit-verantwortung-lenzburg-aargau-stellenpartner-ch",
+          "logistiker-in-con-verantwortung-stellenpartner-ag-lenzburg"
+        ],
+        "en": [
+          "logistiker-in-con-verantwortung-stellenpartner-ag-lenzburg",
           "logistiker-in-mit-verantwortung-lenzburg-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "logistiker-in-con-verantwortung-stellenpartner-ag-lenzburg",
+          "logistiker-in-mit-verantwortung-lenzburg-aargau-stellenpartner-ch"
+        ],
+        "de": [
+          "logistiker-in-con-verantwortung-stellenpartner-ag-lenzburg"
         ]
       },
       "previousSlugs": [
+        "logistiker-in-con-verantwortung-stellenpartner-ag-lenzburg",
         "logistiker-in-mit-verantwortung-lenzburg-aargau-stellenpartner-ch"
       ],
       "salaryMin": 62500,
@@ -23537,7 +24110,7 @@
       "validThrough": "2027-03-22T22:33:15.776Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.776Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-d301a19ec3ec",
@@ -23627,12 +24200,12 @@
     },
     {
       "id": "stellenpartner-1a203a436999",
-      "slug": "kkw-revisionsmitarbeiter-in-per-maschinenpark-e-unterhalt-stellenpartner-ag-brugg",
+      "slug": "addetto-a-alle-revisioni-presso-una-centrale-nucleare-per-il-parco-macchine-e-la-manutenzione-stellenpartner-ag-brugg",
       "slugByLocale": {
         "de": "kkw-revisionsmitarbeiter-in-fur-maschinenpark-und-unterhalt-brugg-aargau-stellenpartner-ch",
-        "it": "kkw-revisionsmitarbeiter-in-per-maschinenpark-e-unterhalt-stellenpartner-ag-brugg",
-        "en": "kkw-revisionsmitarbeiter-in-fur-maschinenpark-und-unterhalt-brugg-aargau-stellenpartner-ch",
-        "fr": "kkw-revisionsmitarbeiter-in-fur-maschinenpark-und-unterhalt-brugg-aargau-stellenpartner-ch"
+        "it": "addetto-a-alle-revisioni-presso-una-centrale-nucleare-per-il-parco-macchine-e-la-manutenzione-stellenpartner-ag-brugg",
+        "en": "nuclear-power-plant-overhaul-worker-for-machinery-and-maintenance-stellenpartner-ag-brugg-aargau",
+        "fr": "collaborateur-trice-de-revision-pour-le-parc-de-machines-et-la-maintenance-d-une-centrale-nucleaire-stellenpartner-ag"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -23678,10 +24251,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "kkw-revisionsmitarbeiter-in-fur-maschinenpark-und-unterhalt-brugg-aargau-stellenpartner-ch",
+          "kkw-revisionsmitarbeiter-in-per-maschinenpark-e-unterhalt-stellenpartner-ag-brugg"
+        ],
+        "en": [
+          "kkw-revisionsmitarbeiter-in-per-maschinenpark-e-unterhalt-stellenpartner-ag-brugg",
           "kkw-revisionsmitarbeiter-in-fur-maschinenpark-und-unterhalt-brugg-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "kkw-revisionsmitarbeiter-in-per-maschinenpark-e-unterhalt-stellenpartner-ag-brugg",
+          "kkw-revisionsmitarbeiter-in-fur-maschinenpark-und-unterhalt-brugg-aargau-stellenpartner-ch"
+        ],
+        "de": [
+          "kkw-revisionsmitarbeiter-in-per-maschinenpark-e-unterhalt-stellenpartner-ag-brugg"
         ]
       },
       "previousSlugs": [
+        "kkw-revisionsmitarbeiter-in-per-maschinenpark-e-unterhalt-stellenpartner-ag-brugg",
         "kkw-revisionsmitarbeiter-in-fur-maschinenpark-und-unterhalt-brugg-aargau-stellenpartner-ch"
       ],
       "salaryMin": 62500,
@@ -23703,7 +24289,7 @@
       "validThrough": "2027-03-17T22:33:15.776Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.776Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-864c9e647cc7",
@@ -25793,12 +26379,12 @@
     },
     {
       "id": "stellenpartner-1272e586d088",
-      "slug": "heizungsinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-bremgarten",
+      "slug": "installatore-trice-di-impianti-di-riscaldamento-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-bremgarten",
       "slugByLocale": {
         "de": "heizungsinstallateur-in-fur-neu-und-umbauten-bremgarten-aargau-stellenpartner-ch",
-        "it": "heizungsinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-bremgarten",
-        "en": "heizungsinstallateur-in-fur-neu-und-umbauten-bremgarten-aargau-stellenpartner-ch",
-        "fr": "heizungsinstallateur-in-fur-neu-und-umbauten-bremgarten-aargau-stellenpartner-ch"
+        "it": "installatore-trice-di-impianti-di-riscaldamento-per-nuove-costruzioni-e-ristrutturazioni-stellenpartner-ag-bremgarten",
+        "en": "heating-installer-for-new-construction-and-renovation-projects-stellenpartner-ag-bremgarten-aargau",
+        "fr": "installateur-installatrice-en-chauffage-pour-constructions-neuves-et-transformations-stellenpartner-ag-bremgarten-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -25844,10 +26430,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "heizungsinstallateur-in-fur-neu-und-umbauten-bremgarten-aargau-stellenpartner-ch",
+          "heizungsinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-bremgarten"
+        ],
+        "en": [
+          "heizungsinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-bremgarten",
           "heizungsinstallateur-in-fur-neu-und-umbauten-bremgarten-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "heizungsinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-bremgarten",
+          "heizungsinstallateur-in-fur-neu-und-umbauten-bremgarten-aargau-stellenpartner-ch"
+        ],
+        "de": [
+          "heizungsinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-bremgarten"
         ]
       },
       "previousSlugs": [
+        "heizungsinstallateur-in-per-neu-e-umbauten-stellenpartner-ag-bremgarten",
         "heizungsinstallateur-in-fur-neu-und-umbauten-bremgarten-aargau-stellenpartner-ch"
       ],
       "salaryMin": 62500,
@@ -25869,7 +26468,7 @@
       "validThrough": "2027-03-16T22:33:15.774Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.774Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-3c6d655252b0",
@@ -26743,12 +27342,12 @@
     },
     {
       "id": "stellenpartner-96e34f945152",
-      "slug": "heizungsinstallateur-in-per-luftungs-e-klimaanlagen-stellenpartner-ag-brugg",
+      "slug": "installatore-trice-di-impianti-di-riscaldamento-per-impianti-di-ventilazione-e-climatizzazione-stellenpartner-ag-brugg",
       "slugByLocale": {
         "de": "heizungsinstallateur-in-fur-luftungs-und-klimaanlagen-brugg-aargau-stellenpartner-ch",
-        "it": "heizungsinstallateur-in-per-luftungs-e-klimaanlagen-stellenpartner-ag-brugg",
-        "en": "heizungsinstallateur-in-fur-luftungs-und-klimaanlagen-brugg-aargau-stellenpartner-ch",
-        "fr": "heizungsinstallateur-in-fur-luftungs-und-klimaanlagen-brugg-aargau-stellenpartner-ch"
+        "it": "installatore-trice-di-impianti-di-riscaldamento-per-impianti-di-ventilazione-e-climatizzazione-stellenpartner-ag-brugg",
+        "en": "heating-installer-for-ventilation-and-air-conditioning-systems-stellenpartner-ag-brugg-aargau",
+        "fr": "installateur-installatrice-en-chauffage-pour-systemes-de-ventilation-et-de-climatisation-stellenpartner-ag-brugg-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -26794,10 +27393,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "heizungsinstallateur-in-fur-luftungs-und-klimaanlagen-brugg-aargau-stellenpartner-ch",
+          "heizungsinstallateur-in-per-luftungs-e-klimaanlagen-stellenpartner-ag-brugg"
+        ],
+        "en": [
+          "heizungsinstallateur-in-per-luftungs-e-klimaanlagen-stellenpartner-ag-brugg",
           "heizungsinstallateur-in-fur-luftungs-und-klimaanlagen-brugg-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "heizungsinstallateur-in-per-luftungs-e-klimaanlagen-stellenpartner-ag-brugg",
+          "heizungsinstallateur-in-fur-luftungs-und-klimaanlagen-brugg-aargau-stellenpartner-ch"
+        ],
+        "de": [
+          "heizungsinstallateur-in-per-luftungs-e-klimaanlagen-stellenpartner-ag-brugg"
         ]
       },
       "previousSlugs": [
+        "heizungsinstallateur-in-per-luftungs-e-klimaanlagen-stellenpartner-ag-brugg",
         "heizungsinstallateur-in-fur-luftungs-und-klimaanlagen-brugg-aargau-stellenpartner-ch"
       ],
       "salaryMin": 62500,
@@ -26819,7 +27431,7 @@
       "validThrough": "2027-03-16T22:33:15.773Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.773Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-d498c45dfd1f",
@@ -30015,12 +30627,12 @@
     },
     {
       "id": "stellenpartner-d9cf44e83f1a",
-      "slug": "gartner-in-afp-per-gartenpflege-e-neuanlagen-stellenpartner-ag-bremgarten",
+      "slug": "giardiniere-a-eba-per-la-cura-dei-giardini-e-nuovi-impianti-stellenpartner-ag-bremgarten-aargau",
       "slugByLocale": {
         "de": "gartner-in-eba-fur-gartenpflege-und-neuanlagen-bremgarten-aargau-stellenpartner-ch",
-        "it": "gartner-in-afp-per-gartenpflege-e-neuanlagen-stellenpartner-ag-bremgarten",
-        "en": "gartner-in-eba-fur-gartenpflege-und-neuanlagen-bremgarten-aargau-stellenpartner-ch",
-        "fr": "gartner-in-eba-fur-gartenpflege-und-neuanlagen-bremgarten-aargau-stellenpartner-ch"
+        "it": "giardiniere-a-eba-per-la-cura-dei-giardini-e-nuovi-impianti-stellenpartner-ag-bremgarten-aargau",
+        "en": "gardener-eba-for-garden-maintenance-and-new-installations-stellenpartner-ag-bremgarten-aargau",
+        "fr": "jardinier-jardiniere-afp-pour-l-entretien-des-jardins-et-les-nouveaux-amenagements-stellenpartner-ag-bremgarten-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -30066,10 +30678,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "gartner-in-eba-fur-gartenpflege-und-neuanlagen-bremgarten-aargau-stellenpartner-ch",
+          "gartner-in-afp-per-gartenpflege-e-neuanlagen-stellenpartner-ag-bremgarten"
+        ],
+        "en": [
+          "gartner-in-afp-per-gartenpflege-e-neuanlagen-stellenpartner-ag-bremgarten",
           "gartner-in-eba-fur-gartenpflege-und-neuanlagen-bremgarten-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "gartner-in-afp-per-gartenpflege-e-neuanlagen-stellenpartner-ag-bremgarten",
+          "gartner-in-eba-fur-gartenpflege-und-neuanlagen-bremgarten-aargau-stellenpartner-ch"
+        ],
+        "de": [
+          "gartner-in-afp-per-gartenpflege-e-neuanlagen-stellenpartner-ag-bremgarten"
         ]
       },
       "previousSlugs": [
+        "gartner-in-afp-per-gartenpflege-e-neuanlagen-stellenpartner-ag-bremgarten",
         "gartner-in-eba-fur-gartenpflege-und-neuanlagen-bremgarten-aargau-stellenpartner-ch"
       ],
       "salaryMin": 62500,
@@ -30091,7 +30716,7 @@
       "validThrough": "2027-02-24T22:33:15.770Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.770Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-ab55ae35a85f",
@@ -30703,12 +31328,12 @@
     },
     {
       "id": "stellenpartner-458d9c7b4661",
-      "slug": "gartner-in-garten-e-landschaftsbau-per-neuanlagen-stellenpartner-ag-muri-ag",
+      "slug": "giardiniere-a-giardinaggio-e-architettura-del-paesaggio-per-nuove-realizzazioni-stellenpartner-ag-muri-ag-aargau",
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-muri-ag-aargau-stellenpartner-ch",
-        "it": "gartner-in-garten-e-landschaftsbau-per-neuanlagen-stellenpartner-ag-muri-ag",
-        "en": "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-muri-ag-aargau-stellenpartner-ch",
-        "fr": "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-muri-ag-aargau-stellenpartner-ch"
+        "it": "giardiniere-a-giardinaggio-e-architettura-del-paesaggio-per-nuove-realizzazioni-stellenpartner-ag-muri-ag-aargau",
+        "en": "gardener-landscaping-and-garden-construction-for-new-projects-stellenpartner-ag-muri-ag-aargau",
+        "fr": "jardinier-ere-paysagiste-pour-de-nouvelles-installations-stellenpartner-ag-muri-ag-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -30753,6 +31378,7 @@
         "de": []
       },
       "previousSlugs": [
+        "gartner-in-garten-e-landschaftsbau-per-neuanlagen-stellenpartner-ag-muri-ag",
         "giardiniere-a-giardinaggio-e-paesaggistica-per-nuove-realizzazioni-stellenpartner-ag-muri-ag-aargau",
         "gardener-horticulture-and-landscaping-for-new-installations-stellenpartner-ag-muri-ag-aargau",
         "horticulteur-horticultrice-jardinage-et-amenagement-paysager-pour-les-nouvelles-plantations-stellenpartner-ag-muri-ag",
@@ -30761,17 +31387,23 @@
       "previousSlugsByLocale": {
         "it": [
           "giardiniere-a-giardinaggio-e-paesaggistica-per-nuove-realizzazioni-stellenpartner-ag-muri-ag-aargau",
-          "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-muri-ag-aargau-stellenpartner-ch"
+          "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-muri-ag-aargau-stellenpartner-ch",
+          "gartner-in-garten-e-landschaftsbau-per-neuanlagen-stellenpartner-ag-muri-ag"
         ],
         "en": [
+          "gartner-in-garten-e-landschaftsbau-per-neuanlagen-stellenpartner-ag-muri-ag",
           "giardiniere-a-giardinaggio-e-paesaggistica-per-nuove-realizzazioni-stellenpartner-ag-muri-ag-aargau",
-          "gardener-horticulture-and-landscaping-for-new-installations-stellenpartner-ag-muri-ag-aargau"
+          "gardener-horticulture-and-landscaping-for-new-installations-stellenpartner-ag-muri-ag-aargau",
+          "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-muri-ag-aargau-stellenpartner-ch"
         ],
         "fr": [
+          "gartner-in-garten-e-landschaftsbau-per-neuanlagen-stellenpartner-ag-muri-ag",
           "giardiniere-a-giardinaggio-e-paesaggistica-per-nuove-realizzazioni-stellenpartner-ag-muri-ag-aargau",
-          "horticulteur-horticultrice-jardinage-et-amenagement-paysager-pour-les-nouvelles-plantations-stellenpartner-ag-muri-ag"
+          "horticulteur-horticultrice-jardinage-et-amenagement-paysager-pour-les-nouvelles-plantations-stellenpartner-ag-muri-ag",
+          "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-muri-ag-aargau-stellenpartner-ch"
         ],
         "de": [
+          "gartner-in-garten-e-landschaftsbau-per-neuanlagen-stellenpartner-ag-muri-ag",
           "giardiniere-a-giardinaggio-e-paesaggistica-per-nuove-realizzazioni-stellenpartner-ag-muri-ag-aargau"
         ]
       },
@@ -30798,12 +31430,12 @@
     },
     {
       "id": "stellenpartner-bdd9aaa1222f",
-      "slug": "gartner-in-garten-e-landschaftsbau-per-neuanlagen-stellenpartner-ag-bremgarten",
+      "slug": "giardiniere-a-giardinaggio-e-architettura-del-paesaggio-per-nuove-realizzazioni-stellenpartner-ag-bremgarten-aargau",
       "slugByLocale": {
         "de": "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-bremgarten-aargau-stellenpartner-ch",
-        "it": "gartner-in-garten-e-landschaftsbau-per-neuanlagen-stellenpartner-ag-bremgarten",
-        "en": "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-bremgarten-aargau-stellenpartner-ch",
-        "fr": "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-bremgarten-aargau-stellenpartner-ch"
+        "it": "giardiniere-a-giardinaggio-e-architettura-del-paesaggio-per-nuove-realizzazioni-stellenpartner-ag-bremgarten-aargau",
+        "en": "gardener-landscaping-and-garden-construction-for-new-projects-stellenpartner-ag-bremgarten-aargau",
+        "fr": "jardinier-ere-paysagiste-pour-de-nouvelles-installations-stellenpartner-ag-bremgarten-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -30849,10 +31481,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-bremgarten-aargau-stellenpartner-ch",
+          "gartner-in-garten-e-landschaftsbau-per-neuanlagen-stellenpartner-ag-bremgarten"
+        ],
+        "en": [
+          "gartner-in-garten-e-landschaftsbau-per-neuanlagen-stellenpartner-ag-bremgarten",
           "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-bremgarten-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "gartner-in-garten-e-landschaftsbau-per-neuanlagen-stellenpartner-ag-bremgarten",
+          "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-bremgarten-aargau-stellenpartner-ch"
+        ],
+        "de": [
+          "gartner-in-garten-e-landschaftsbau-per-neuanlagen-stellenpartner-ag-bremgarten"
         ]
       },
       "previousSlugs": [
+        "gartner-in-garten-e-landschaftsbau-per-neuanlagen-stellenpartner-ag-bremgarten",
         "gartner-in-garten-und-landschaftsbau-fur-neuanlagen-bremgarten-aargau-stellenpartner-ch"
       ],
       "salaryMin": 62500,
@@ -30874,7 +31519,7 @@
       "validThrough": "2027-02-24T22:33:15.769Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.769Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-0d66ff6df4c1",
@@ -31584,12 +32229,12 @@
     },
     {
       "id": "stellenpartner-1c040a318971",
-      "slug": "installatore-trice-elettrico-a-in-per-umbauten-e-storungsbehebung-stellenpartner-ag-bremgarten",
+      "slug": "installatore-trice-elettrico-a-per-ristrutturazioni-e-risoluzione-dei-guasti-stellenpartner-ag-bremgarten-aargau",
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-umbauten-und-storungsbehebung-bremgarten-aargau-stellenpartner",
-        "it": "installatore-trice-elettrico-a-in-per-umbauten-e-storungsbehebung-stellenpartner-ag-bremgarten",
-        "en": "elektroinstallateur-in-fur-umbauten-und-storungsbehebung-bremgarten-aargau-stellenpartner",
-        "fr": "elektroinstallateur-in-fur-umbauten-und-storungsbehebung-bremgarten-aargau-stellenpartner"
+        "it": "installatore-trice-elettrico-a-per-ristrutturazioni-e-risoluzione-dei-guasti-stellenpartner-ag-bremgarten-aargau",
+        "en": "electrician-for-renovations-and-troubleshooting-stellenpartner-ag-bremgarten-aargau",
+        "fr": "installateur-installatrice-electricien-ne-pour-transformations-et-depannage-stellenpartner-ag-bremgarten-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -31635,10 +32280,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-fur-umbauten-und-storungsbehebung-bremgarten-aargau-stellenpartner",
+          "installatore-trice-elettrico-a-in-per-umbauten-e-storungsbehebung-stellenpartner-ag-bremgarten"
+        ],
+        "en": [
+          "installatore-trice-elettrico-a-in-per-umbauten-e-storungsbehebung-stellenpartner-ag-bremgarten",
           "elektroinstallateur-in-fur-umbauten-und-storungsbehebung-bremgarten-aargau-stellenpartner"
+        ],
+        "fr": [
+          "installatore-trice-elettrico-a-in-per-umbauten-e-storungsbehebung-stellenpartner-ag-bremgarten",
+          "elektroinstallateur-in-fur-umbauten-und-storungsbehebung-bremgarten-aargau-stellenpartner"
+        ],
+        "de": [
+          "installatore-trice-elettrico-a-in-per-umbauten-e-storungsbehebung-stellenpartner-ag-bremgarten"
         ]
       },
       "previousSlugs": [
+        "installatore-trice-elettrico-a-in-per-umbauten-e-storungsbehebung-stellenpartner-ag-bremgarten",
         "elektroinstallateur-in-fur-umbauten-und-storungsbehebung-bremgarten-aargau-stellenpartner"
       ],
       "salaryMin": 70000,
@@ -32173,12 +32831,12 @@
     },
     {
       "id": "stellenpartner-63679e5b95bb",
-      "slug": "installatore-trice-elettrico-a-in-con-instandhaltung-e-storungsanalyse-stellenpartner-ag-bremgarten",
+      "slug": "installatore-trice-elettrico-a-con-mansioni-di-manutenzione-e-analisi-dei-guasti-stellenpartner-ag-bremgarten-aargau",
       "slugByLocale": {
         "de": "elektroinstallateur-in-mit-instandhaltung-und-storungsanalyse-stellenpartner-ag-bremgarten",
-        "it": "installatore-trice-elettrico-a-in-con-instandhaltung-e-storungsanalyse-stellenpartner-ag-bremgarten",
-        "en": "elektroinstallateur-in-mit-instandhaltung-und-storungsanalyse-stellenpartner-ag-bremgarten",
-        "fr": "elektroinstallateur-in-mit-instandhaltung-und-storungsanalyse-stellenpartner-ag-bremgarten"
+        "it": "installatore-trice-elettrico-a-con-mansioni-di-manutenzione-e-analisi-dei-guasti-stellenpartner-ag-bremgarten-aargau",
+        "en": "electrician-specializing-in-maintenance-and-fault-analysis-stellenpartner-ag-bremgarten-aargau",
+        "fr": "installateur-installatrice-electricien-ne-pour-la-maintenance-et-l-analyse-des-pannes-stellenpartner-ag-bremgarten"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -32224,19 +32882,26 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "elektroinstallateur-in-mit-instandhaltung-und-storungsanalyse-bremgarten-aargau"
+          "elektroinstallateur-in-mit-instandhaltung-und-storungsanalyse-bremgarten-aargau",
+          "installatore-trice-elettrico-a-in-con-instandhaltung-e-storungsanalyse-stellenpartner-ag-bremgarten"
         ],
         "en": [
-          "elektroinstallateur-in-mit-instandhaltung-und-storungsanalyse-bremgarten-aargau"
+          "installatore-trice-elettrico-a-in-con-instandhaltung-e-storungsanalyse-stellenpartner-ag-bremgarten",
+          "elektroinstallateur-in-mit-instandhaltung-und-storungsanalyse-bremgarten-aargau",
+          "elektroinstallateur-in-mit-instandhaltung-und-storungsanalyse-stellenpartner-ag-bremgarten"
         ],
         "de": [
+          "installatore-trice-elettrico-a-in-con-instandhaltung-e-storungsanalyse-stellenpartner-ag-bremgarten",
           "elektroinstallateur-in-mit-instandhaltung-und-storungsanalyse-bremgarten-aargau"
         ],
         "fr": [
-          "elektroinstallateur-in-mit-instandhaltung-und-storungsanalyse-bremgarten-aargau"
+          "installatore-trice-elettrico-a-in-con-instandhaltung-e-storungsanalyse-stellenpartner-ag-bremgarten",
+          "elektroinstallateur-in-mit-instandhaltung-und-storungsanalyse-bremgarten-aargau",
+          "elektroinstallateur-in-mit-instandhaltung-und-storungsanalyse-stellenpartner-ag-bremgarten"
         ]
       },
       "previousSlugs": [
+        "installatore-trice-elettrico-a-in-con-instandhaltung-e-storungsanalyse-stellenpartner-ag-bremgarten",
         "elektroinstallateur-in-mit-instandhaltung-und-storungsanalyse-bremgarten-aargau"
       ],
       "salaryMin": 70000,
@@ -32696,12 +33361,12 @@
     },
     {
       "id": "stellenpartner-b5c1720a4b41",
-      "slug": "installatore-trice-elettrico-a-in-per-serviceeinsatze-stellenpartner-ag-aarau",
+      "slug": "elettricista-installatore-installatrice-per-interventi-di-assistenza-stellenpartner-ag-aarau-aargau",
       "slugByLocale": {
         "de": "elektroinstallateur-in-fur-serviceeinsatze-aarau-aargau-stellenpartner-ch",
-        "it": "installatore-trice-elettrico-a-in-per-serviceeinsatze-stellenpartner-ag-aarau",
-        "en": "elektroinstallateur-in-fur-serviceeinsatze-aarau-aargau-stellenpartner-ch",
-        "fr": "elektroinstallateur-in-fur-serviceeinsatze-aarau-aargau-stellenpartner-ch"
+        "it": "elettricista-installatore-installatrice-per-interventi-di-assistenza-stellenpartner-ag-aarau-aargau",
+        "en": "electrical-installer-for-service-assignments-stellenpartner-ag-aarau-aargau",
+        "fr": "installateur-rice-electricien-ne-pour-interventions-de-service-stellenpartner-ag-aarau-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -32747,10 +33412,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "elektroinstallateur-in-fur-serviceeinsatze-aarau-aargau-stellenpartner-ch",
+          "installatore-trice-elettrico-a-in-per-serviceeinsatze-stellenpartner-ag-aarau"
+        ],
+        "en": [
+          "installatore-trice-elettrico-a-in-per-serviceeinsatze-stellenpartner-ag-aarau",
           "elektroinstallateur-in-fur-serviceeinsatze-aarau-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "installatore-trice-elettrico-a-in-per-serviceeinsatze-stellenpartner-ag-aarau",
+          "elektroinstallateur-in-fur-serviceeinsatze-aarau-aargau-stellenpartner-ch"
+        ],
+        "de": [
+          "installatore-trice-elettrico-a-in-per-serviceeinsatze-stellenpartner-ag-aarau"
         ]
       },
       "previousSlugs": [
+        "installatore-trice-elettrico-a-in-per-serviceeinsatze-stellenpartner-ag-aarau",
         "elektroinstallateur-in-fur-serviceeinsatze-aarau-aargau-stellenpartner-ch"
       ],
       "salaryMin": 70000,
@@ -39453,12 +40131,12 @@
     },
     {
       "id": "stellenpartner-902e8e629cf4",
-      "slug": "automatiker-in-per-steuer-e-anlagenbau-stellenpartner-ag-bremgarten",
+      "slug": "tecnico-a-di-automazione-per-la-costruzione-di-sistemi-di-controllo-e-impianti-stellenpartner-ag-bremgarten-aargau",
       "slugByLocale": {
         "de": "automatiker-in-fur-steuer-und-anlagenbau-bremgarten-aargau-stellenpartner-ch",
-        "it": "automatiker-in-per-steuer-e-anlagenbau-stellenpartner-ag-bremgarten",
-        "en": "automatiker-in-fur-steuer-und-anlagenbau-bremgarten-aargau-stellenpartner-ch",
-        "fr": "automatiker-in-fur-steuer-und-anlagenbau-bremgarten-aargau-stellenpartner-ch"
+        "it": "tecnico-a-di-automazione-per-la-costruzione-di-sistemi-di-controllo-e-impianti-stellenpartner-ag-bremgarten-aargau",
+        "en": "automation-technician-for-control-and-plant-engineering-stellenpartner-ag-bremgarten-aargau",
+        "fr": "automaticien-ne-en-construction-de-commandes-et-d-installations-stellenpartner-ag-bremgarten-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -39504,10 +40182,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "automatiker-in-fur-steuer-und-anlagenbau-bremgarten-aargau-stellenpartner-ch",
+          "automatiker-in-per-steuer-e-anlagenbau-stellenpartner-ag-bremgarten"
+        ],
+        "en": [
+          "automatiker-in-per-steuer-e-anlagenbau-stellenpartner-ag-bremgarten",
           "automatiker-in-fur-steuer-und-anlagenbau-bremgarten-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "automatiker-in-per-steuer-e-anlagenbau-stellenpartner-ag-bremgarten",
+          "automatiker-in-fur-steuer-und-anlagenbau-bremgarten-aargau-stellenpartner-ch"
+        ],
+        "de": [
+          "automatiker-in-per-steuer-e-anlagenbau-stellenpartner-ag-bremgarten"
         ]
       },
       "previousSlugs": [
+        "automatiker-in-per-steuer-e-anlagenbau-stellenpartner-ag-bremgarten",
         "automatiker-in-fur-steuer-und-anlagenbau-bremgarten-aargau-stellenpartner-ch"
       ],
       "salaryMin": 62500,
@@ -39529,7 +40220,7 @@
       "validThrough": "2027-03-18T22:33:15.762Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.762Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-924a918fd42e",
@@ -39795,12 +40486,12 @@
     },
     {
       "id": "stellenpartner-d9947bdaefc7",
-      "slug": "automatiker-in-per-steuerungsbau-e-pruffeld-stellenpartner-ag-bremgarten",
+      "slug": "tecnico-a-di-automazione-per-la-costruzione-di-sistemi-di-controllo-e-il-banco-prova-stellenpartner-ag-bremgarten-aargau",
       "slugByLocale": {
         "de": "automatiker-in-fur-steuerungsbau-und-pruffeld-bremgarten-aargau-stellenpartner-ch",
-        "it": "automatiker-in-per-steuerungsbau-e-pruffeld-stellenpartner-ag-bremgarten",
-        "en": "automatiker-in-fur-steuerungsbau-und-pruffeld-bremgarten-aargau-stellenpartner-ch",
-        "fr": "automatiker-in-fur-steuerungsbau-und-pruffeld-bremgarten-aargau-stellenpartner-ch"
+        "it": "tecnico-a-di-automazione-per-la-costruzione-di-sistemi-di-controllo-e-il-banco-prova-stellenpartner-ag-bremgarten-aargau",
+        "en": "automation-technician-for-control-systems-construction-and-test-field-stellenpartner-ag-bremgarten-aargau",
+        "fr": "automaticien-ne-en-construction-de-systemes-de-commande-et-bancs-d-essai-stellenpartner-ag-bremgarten-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -39846,10 +40537,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "automatiker-in-fur-steuerungsbau-und-pruffeld-bremgarten-aargau-stellenpartner-ch",
+          "automatiker-in-per-steuerungsbau-e-pruffeld-stellenpartner-ag-bremgarten"
+        ],
+        "en": [
+          "automatiker-in-per-steuerungsbau-e-pruffeld-stellenpartner-ag-bremgarten",
           "automatiker-in-fur-steuerungsbau-und-pruffeld-bremgarten-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "automatiker-in-per-steuerungsbau-e-pruffeld-stellenpartner-ag-bremgarten",
+          "automatiker-in-fur-steuerungsbau-und-pruffeld-bremgarten-aargau-stellenpartner-ch"
+        ],
+        "de": [
+          "automatiker-in-per-steuerungsbau-e-pruffeld-stellenpartner-ag-bremgarten"
         ]
       },
       "previousSlugs": [
+        "automatiker-in-per-steuerungsbau-e-pruffeld-stellenpartner-ag-bremgarten",
         "automatiker-in-fur-steuerungsbau-und-pruffeld-bremgarten-aargau-stellenpartner-ch"
       ],
       "salaryMin": 62500,
@@ -39871,7 +40575,7 @@
       "validThrough": "2027-03-16T22:33:15.762Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.762Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-34306eac1b61",
@@ -42645,12 +43349,12 @@
     },
     {
       "id": "stellenpartner-3d7dfdb2467e",
-      "slug": "anlagen-e-apparatebauer-in-per-rohrleitungsbau-e-schweissarbeiten-stellenpartner-ag-bremgarten",
+      "slug": "costruttore-trice-di-impianti-e-apparecchi-per-la-costruzione-di-condotte-e-lavori-di-saldatura-stellenpartner-ag",
       "slugByLocale": {
         "de": "anlagen-und-apparatebauer-in-fur-rohrleitungsbau-und-schweissarbeiten-stellenpartner-ag-bremgarten",
-        "it": "anlagen-e-apparatebauer-in-per-rohrleitungsbau-e-schweissarbeiten-stellenpartner-ag-bremgarten",
-        "en": "anlagen-und-apparatebauer-in-fur-rohrleitungsbau-und-schweissarbeiten-stellenpartner-ag-bremgarten",
-        "fr": "anlagen-und-apparatebauer-in-fur-rohrleitungsbau-und-schweissarbeiten-stellenpartner-ag-bremgarten"
+        "it": "costruttore-trice-di-impianti-e-apparecchi-per-la-costruzione-di-condotte-e-lavori-di-saldatura-stellenpartner-ag",
+        "en": "plant-and-apparatus-builder-for-pipeline-construction-and-welding-work-stellenpartner-ag-bremgarten-aargau",
+        "fr": "constructeur-trice-d-installations-et-d-appareils-specialisation-en-construction-de-canalisations-et-travaux-de-soudage"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -42713,7 +43417,26 @@
       "validThrough": "2027-03-16T22:33:15.758Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.758Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "anlagen-e-apparatebauer-in-per-rohrleitungsbau-e-schweissarbeiten-stellenpartner-ag-bremgarten"
+        ],
+        "en": [
+          "anlagen-e-apparatebauer-in-per-rohrleitungsbau-e-schweissarbeiten-stellenpartner-ag-bremgarten",
+          "anlagen-und-apparatebauer-in-fur-rohrleitungsbau-und-schweissarbeiten-stellenpartner-ag-bremgarten"
+        ],
+        "fr": [
+          "anlagen-e-apparatebauer-in-per-rohrleitungsbau-e-schweissarbeiten-stellenpartner-ag-bremgarten",
+          "anlagen-und-apparatebauer-in-fur-rohrleitungsbau-und-schweissarbeiten-stellenpartner-ag-bremgarten"
+        ],
+        "de": [
+          "anlagen-e-apparatebauer-in-per-rohrleitungsbau-e-schweissarbeiten-stellenpartner-ag-bremgarten"
+        ]
+      },
+      "previousSlugs": [
+        "anlagen-e-apparatebauer-in-per-rohrleitungsbau-e-schweissarbeiten-stellenpartner-ag-bremgarten"
+      ]
     },
     {
       "id": "stellenpartner-f41d010d3acc",
@@ -42893,12 +43616,12 @@
     },
     {
       "id": "stellenpartner-d400aa6de414",
-      "slug": "anlagen-e-apparatebauer-in-per-feinblechtechnik-stellenpartner-ag-bulach",
+      "slug": "costruttore-trice-di-impianti-e-apparecchi-per-la-lavorazione-della-lamiera-sottile-stellenpartner-ag-bulach-zurich",
       "slugByLocale": {
         "de": "anlagen-und-apparatebauer-in-fur-feinblechtechnik-bulach-zurich-stellenpartner-ch",
-        "it": "anlagen-e-apparatebauer-in-per-feinblechtechnik-stellenpartner-ag-bulach",
-        "en": "anlagen-und-apparatebauer-in-fur-feinblechtechnik-bulach-zurich-stellenpartner-ch",
-        "fr": "anlagen-und-apparatebauer-in-fur-feinblechtechnik-bulach-zurich-stellenpartner-ch"
+        "it": "costruttore-trice-di-impianti-e-apparecchi-per-la-lavorazione-della-lamiera-sottile-stellenpartner-ag-bulach-zurich",
+        "en": "plant-and-apparatus-builder-for-precision-sheet-metal-technology-stellenpartner-ag-bulach-zurich",
+        "fr": "constructeur-trice-d-installations-et-d-appareils-specialisation-en-tolerie-fine-stellenpartner-ag-bulach-zurich"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -42944,10 +43667,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "anlagen-und-apparatebauer-in-fur-feinblechtechnik-bulach-zurich-stellenpartner-ch",
+          "anlagen-e-apparatebauer-in-per-feinblechtechnik-stellenpartner-ag-bulach"
+        ],
+        "en": [
+          "anlagen-e-apparatebauer-in-per-feinblechtechnik-stellenpartner-ag-bulach",
           "anlagen-und-apparatebauer-in-fur-feinblechtechnik-bulach-zurich-stellenpartner-ch"
+        ],
+        "fr": [
+          "anlagen-e-apparatebauer-in-per-feinblechtechnik-stellenpartner-ag-bulach",
+          "anlagen-und-apparatebauer-in-fur-feinblechtechnik-bulach-zurich-stellenpartner-ch"
+        ],
+        "de": [
+          "anlagen-e-apparatebauer-in-per-feinblechtechnik-stellenpartner-ag-bulach"
         ]
       },
       "previousSlugs": [
+        "anlagen-e-apparatebauer-in-per-feinblechtechnik-stellenpartner-ag-bulach",
         "anlagen-und-apparatebauer-in-fur-feinblechtechnik-bulach-zurich-stellenpartner-ch"
       ],
       "salaryMin": 76000,
@@ -42969,7 +43705,7 @@
       "validThrough": "2027-03-29T22:33:15.757Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.757Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-69586b570708",
@@ -43415,12 +44151,12 @@
     },
     {
       "id": "stellenpartner-0f060ff9f584",
-      "slug": "anlagen-e-apparatebauer-in-per-blechverarbeitung-stellenpartner-ag-bremgarten",
+      "slug": "costruttore-trice-di-impianti-e-apparecchi-per-la-lavorazione-della-lamiera-stellenpartner-ag-bremgarten-aargau",
       "slugByLocale": {
         "de": "anlagen-und-apparatebauer-in-fur-blechverarbeitung-bremgarten-aargau-stellenpartner-ch",
-        "it": "anlagen-e-apparatebauer-in-per-blechverarbeitung-stellenpartner-ag-bremgarten",
-        "en": "anlagen-und-apparatebauer-in-fur-blechverarbeitung-bremgarten-aargau-stellenpartner-ch",
-        "fr": "anlagen-und-apparatebauer-in-fur-blechverarbeitung-bremgarten-aargau-stellenpartner-ch"
+        "it": "costruttore-trice-di-impianti-e-apparecchi-per-la-lavorazione-della-lamiera-stellenpartner-ag-bremgarten-aargau",
+        "en": "plant-and-equipment-fabricator-for-sheet-metal-processing-stellenpartner-ag-bremgarten-aargau",
+        "fr": "constructeur-trice-d-installations-et-d-appareils-specialise-e-en-tolerie-stellenpartner-ag-bremgarten-aargau"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -43466,10 +44202,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "anlagen-und-apparatebauer-in-fur-blechverarbeitung-bremgarten-aargau-stellenpartner-ch",
+          "anlagen-e-apparatebauer-in-per-blechverarbeitung-stellenpartner-ag-bremgarten"
+        ],
+        "en": [
+          "anlagen-e-apparatebauer-in-per-blechverarbeitung-stellenpartner-ag-bremgarten",
           "anlagen-und-apparatebauer-in-fur-blechverarbeitung-bremgarten-aargau-stellenpartner-ch"
+        ],
+        "fr": [
+          "anlagen-e-apparatebauer-in-per-blechverarbeitung-stellenpartner-ag-bremgarten",
+          "anlagen-und-apparatebauer-in-fur-blechverarbeitung-bremgarten-aargau-stellenpartner-ch"
+        ],
+        "de": [
+          "anlagen-e-apparatebauer-in-per-blechverarbeitung-stellenpartner-ag-bremgarten"
         ]
       },
       "previousSlugs": [
+        "anlagen-e-apparatebauer-in-per-blechverarbeitung-stellenpartner-ag-bremgarten",
         "anlagen-und-apparatebauer-in-fur-blechverarbeitung-bremgarten-aargau-stellenpartner-ch"
       ],
       "salaryMin": 62500,
@@ -43491,7 +44240,7 @@
       "validThrough": "2027-03-17T22:33:15.756Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-08T13:58:12.200Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-8cbddb8e493f",
@@ -43667,12 +44416,12 @@
     },
     {
       "id": "stellenpartner-123a916d0acf",
-      "slug": "allrounder-in-ausbaugewerbe-per-ruckbau-e-baumaschinen-stellenpartner-ag-zug",
+      "slug": "operaio-a-polivalente-nel-settore-delle-finiture-per-demolizioni-e-macchine-edili-stellenpartner-ag-zug-zug",
       "slugByLocale": {
         "de": "allrounder-in-ausbaugewerbe-fur-ruckbau-und-baumaschinen-zug-zug-stellenpartner-ch",
-        "it": "allrounder-in-ausbaugewerbe-per-ruckbau-e-baumaschinen-stellenpartner-ag-zug",
-        "en": "allrounder-in-ausbaugewerbe-fur-ruckbau-und-baumaschinen-zug-zug-stellenpartner-ch",
-        "fr": "allrounder-in-ausbaugewerbe-fur-ruckbau-und-baumaschinen-zug-zug-stellenpartner-ch"
+        "it": "operaio-a-polivalente-nel-settore-delle-finiture-per-demolizioni-e-macchine-edili-stellenpartner-ag-zug-zug",
+        "en": "all-rounder-in-the-finishing-trades-for-demolition-and-construction-machinery-stellenpartner-ag-zug-zug",
+        "fr": "polyvalent-e-du-secteur-du-second-uvre-pour-la-deconstruction-et-les-machines-de-chantier-stellenpartner-ag-zug-zug"
       },
       "company": "Stellenpartner AG",
       "companyKey": "stellenpartner",
@@ -43718,10 +44467,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "allrounder-in-ausbaugewerbe-fur-ruckbau-und-baumaschinen-zug-zug-stellenpartner-ch",
+          "allrounder-in-ausbaugewerbe-per-ruckbau-e-baumaschinen-stellenpartner-ag-zug"
+        ],
+        "en": [
+          "allrounder-in-ausbaugewerbe-per-ruckbau-e-baumaschinen-stellenpartner-ag-zug",
           "allrounder-in-ausbaugewerbe-fur-ruckbau-und-baumaschinen-zug-zug-stellenpartner-ch"
+        ],
+        "fr": [
+          "allrounder-in-ausbaugewerbe-per-ruckbau-e-baumaschinen-stellenpartner-ag-zug",
+          "allrounder-in-ausbaugewerbe-fur-ruckbau-und-baumaschinen-zug-zug-stellenpartner-ch"
+        ],
+        "de": [
+          "allrounder-in-ausbaugewerbe-per-ruckbau-e-baumaschinen-stellenpartner-ag-zug"
         ]
       },
       "previousSlugs": [
+        "allrounder-in-ausbaugewerbe-per-ruckbau-e-baumaschinen-stellenpartner-ag-zug",
         "allrounder-in-ausbaugewerbe-fur-ruckbau-und-baumaschinen-zug-zug-stellenpartner-ch"
       ],
       "salaryMin": 72000,
@@ -43743,7 +44505,7 @@
       "validThrough": "2027-03-22T22:33:15.755Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-31T22:33:15.755Z",
-      "translationHoldSince": "2026-12-31T22:33:40.743Z"
+      "translationHoldReleasedAt": "2027-01-01T03:03:57.111Z"
     },
     {
       "id": "stellenpartner-482c2f9d7194",

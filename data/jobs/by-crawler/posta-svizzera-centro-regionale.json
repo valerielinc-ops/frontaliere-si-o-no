@@ -15430,12 +15430,12 @@
         "en": "Mail and parcel delivery person, Buochs & Engelberg",
         "fr": "Facteur/Factrice de lettres et colis, Buochs & Engelberg"
       },
-      "slug": "zusteller-in-lettere-e-pacchi-buochs-engelberg-die-schweizerische-post-buochs",
+      "slug": "addetto-a-alla-consegna-di-lettere-e-pacchi-buochs-engelberg-die-schweizerische-post-buochs-engelberg",
       "slugByLocale": {
         "de": "zusteller-in-briefe-und-pakete-buochs-engelberg-post",
-        "it": "zusteller-in-lettere-e-pacchi-buochs-engelberg-die-schweizerische-post-buochs",
-        "en": "zusteller-in-briefe-und-pakete-buochs-engelberg-post",
-        "fr": "zusteller-in-briefe-und-pakete-buochs-engelberg-post"
+        "it": "addetto-a-alla-consegna-di-lettere-e-pacchi-buochs-engelberg-die-schweizerische-post-buochs-engelberg",
+        "en": "mail-and-parcel-delivery-person-buochs-engelberg-die-schweizerische-post-buochs-engelberg",
+        "fr": "facteur-factrice-de-lettres-et-colis-buochs-engelberg-die-schweizerische-post-buochs-engelberg"
       },
       "sourceLang": "de",
       "department": "",
@@ -15457,10 +15457,23 @@
       "id": "posta-svizzera-centro-regionale-f853bfdbae98",
       "previousSlugsByLocale": {
         "it": [
+          "zusteller-in-briefe-und-pakete-buochs-engelberg-post",
+          "zusteller-in-lettere-e-pacchi-buochs-engelberg-die-schweizerische-post-buochs"
+        ],
+        "en": [
+          "zusteller-in-lettere-e-pacchi-buochs-engelberg-die-schweizerische-post-buochs",
           "zusteller-in-briefe-und-pakete-buochs-engelberg-post"
+        ],
+        "fr": [
+          "zusteller-in-lettere-e-pacchi-buochs-engelberg-die-schweizerische-post-buochs",
+          "zusteller-in-briefe-und-pakete-buochs-engelberg-post"
+        ],
+        "de": [
+          "zusteller-in-lettere-e-pacchi-buochs-engelberg-die-schweizerische-post-buochs"
         ]
       },
       "previousSlugs": [
+        "zusteller-in-lettere-e-pacchi-buochs-engelberg-die-schweizerische-post-buochs",
         "zusteller-in-briefe-und-pakete-buochs-engelberg-post"
       ],
       "salaryMin": 72000,
@@ -15507,12 +15520,12 @@
         "en": "Mail and parcel delivery person, Sarnen",
         "fr": "Facteur/Factrice de lettres et colis, Sarnen"
       },
-      "slug": "zusteller-in-lettere-e-pacchi-sarnen-die-schweizerische-post-sarnen",
+      "slug": "addetto-a-alla-consegna-di-lettere-e-pacchi-sarnen-die-schweizerische-post-sarnen",
       "slugByLocale": {
         "de": "zusteller-in-briefe-und-pakete-sarnen-post",
-        "it": "zusteller-in-lettere-e-pacchi-sarnen-die-schweizerische-post-sarnen",
-        "en": "zusteller-in-briefe-und-pakete-sarnen-post",
-        "fr": "zusteller-in-briefe-und-pakete-sarnen-post"
+        "it": "addetto-a-alla-consegna-di-lettere-e-pacchi-sarnen-die-schweizerische-post-sarnen",
+        "en": "mail-and-parcel-delivery-person-sarnen-die-schweizerische-post-sarnen",
+        "fr": "facteur-factrice-de-lettres-et-colis-sarnen-die-schweizerische-post-sarnen"
       },
       "sourceLang": "de",
       "department": "",
@@ -15534,10 +15547,23 @@
       "id": "posta-svizzera-centro-regionale-ef268896e13d",
       "previousSlugsByLocale": {
         "it": [
+          "zusteller-in-briefe-und-pakete-sarnen-post",
+          "zusteller-in-lettere-e-pacchi-sarnen-die-schweizerische-post-sarnen"
+        ],
+        "en": [
+          "zusteller-in-lettere-e-pacchi-sarnen-die-schweizerische-post-sarnen",
           "zusteller-in-briefe-und-pakete-sarnen-post"
+        ],
+        "fr": [
+          "zusteller-in-lettere-e-pacchi-sarnen-die-schweizerische-post-sarnen",
+          "zusteller-in-briefe-und-pakete-sarnen-post"
+        ],
+        "de": [
+          "zusteller-in-lettere-e-pacchi-sarnen-die-schweizerische-post-sarnen"
         ]
       },
       "previousSlugs": [
+        "zusteller-in-lettere-e-pacchi-sarnen-die-schweizerische-post-sarnen",
         "zusteller-in-briefe-und-pakete-sarnen-post"
       ],
       "salaryMin": 72000,

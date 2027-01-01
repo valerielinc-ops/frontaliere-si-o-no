@@ -353,12 +353,12 @@
     },
     {
       "id": "bachem-d42d251884aa",
-      "slug": "accountant-a-60-80-bachem-bubendorf",
+      "slug": "contabile-a-60-80-bachem-ag-bubendorf",
       "slugByLocale": {
         "de": "accountant-a-60-80-bachem-bubendorf",
-        "it": "accountant-a-60-80-bachem-bubendorf",
+        "it": "contabile-a-60-80-bachem-ag-bubendorf",
         "en": "accountant-a-60-80-bachem-bubendorf",
-        "fr": "accountant-a-60-80-bachem-bubendorf"
+        "fr": "comptable-a-60-80-bachem-ag-bubendorf"
       },
       "company": "Bachem AG",
       "companyKey": "bachem",
@@ -432,7 +432,15 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-31T21:37:14.148Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T21:37:14.148Z"
+      "firstSeenAt": "2026-12-31T21:37:14.148Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "accountant-a-60-80-bachem-bubendorf"
+        ],
+        "fr": [
+          "accountant-a-60-80-bachem-bubendorf"
+        ]
+      }
     },
     {
       "id": "bachem-6b204624fa47",
@@ -4564,7 +4572,7 @@
         "en": "senior-controller-finance-business-partner-global-engineering-technics-maintenance-a-100",
         "it": "senior-controller-finance-business-partner-global-engineering-technics-maintenance-a-100",
         "de": "senior-controller-finance-business-partner-global-engineering-technics-maintenance-a-100",
-        "fr": "senior-controller-finance-business-partner-global-engineering-technics-maintenance-a-100"
+        "fr": "controleur-financier-senior-partenaire-financier-global-engineering-technics-maintenance-a-100-bachem-ag-bubendorf"
       },
       "company": "Bachem AG",
       "companyKey": "bachem",
@@ -4638,7 +4646,12 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-31T21:36:57.845Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T21:36:57.845Z"
+      "firstSeenAt": "2026-12-31T21:36:57.845Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "senior-controller-finance-business-partner-global-engineering-technics-maintenance-a-100"
+        ]
+      }
     },
     {
       "id": "bachem-8fdf48587028",

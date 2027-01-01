@@ -44,7 +44,7 @@
       "slugByLocale": {
         "en": "solution-manager-architect-with-avaloq-experience-avaloq-zurich",
         "it": "solution-manager-architect-with-avaloq-experience-avaloq-zurich",
-        "de": "solution-manager-architect-with-avaloq-experience-avaloq-zurich",
+        "de": "solution-manager-architekt-mit-avaloq-experience-avaloq-zurich",
         "fr": "solution-manager-architect-with-avaloq-experience-avaloq-zurich"
       },
       "id": "avaloq-408a659f831d",
@@ -67,7 +67,12 @@
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-28T21:27:38.060Z"
+      "firstSeenAt": "2026-09-28T21:27:38.060Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "solution-manager-architect-with-avaloq-experience-avaloq-zurich"
+        ]
+      }
     },
     {
       "title": "Avaloq Project Manager",

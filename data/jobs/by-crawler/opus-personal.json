@@ -4682,12 +4682,12 @@
     },
     {
       "id": "opus-personal-6f293376884f",
-      "slug": "hochbauzeichner-efz-m-w-ow-obwalden-opus-personal-ch",
+      "slug": "disegnatore-edile-afc-m-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
       "slugByLocale": {
         "de": "hochbauzeichner-efz-m-w-ow-obwalden-opus-personal-ch",
-        "it": "hochbauzeichner-efz-m-w-ow-obwalden-opus-personal-ch",
-        "en": "hochbauzeichner-efz-m-w-ow-obwalden-opus-personal-ch",
-        "fr": "hochbauzeichner-efz-m-w-ow-obwalden-opus-personal-ch"
+        "it": "disegnatore-edile-afc-m-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
+        "en": "drawer-efz-m-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
+        "fr": "tiroir-efz-h-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden"
       },
       "company": "Opus Personal AG, Zweigniederlassung Altdorf",
       "companyKey": "opus-personal",
@@ -4736,26 +4736,25 @@
       "previousSlugs": [
         "hochbauzeichner-cfc-m-w-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
         "disegno-edilizio-efz-m-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
-        "disegnatore-trice-edile-afc-m-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
-        "drawer-efz-m-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
-        "tiroir-efz-h-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden"
+        "disegnatore-trice-edile-afc-m-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden"
       ],
       "previousSlugsByLocale": {
         "it": [
           "disegno-edilizio-efz-m-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
           "disegnatore-trice-edile-afc-m-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
-          "hochbauzeichner-cfc-m-w-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden"
+          "hochbauzeichner-cfc-m-w-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
+          "hochbauzeichner-efz-m-w-ow-obwalden-opus-personal-ch"
         ],
         "en": [
           "hochbauzeichner-cfc-m-w-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
-          "drawer-efz-m-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden"
+          "hochbauzeichner-efz-m-w-ow-obwalden-opus-personal-ch"
         ],
         "de": [
           "hochbauzeichner-cfc-m-w-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden"
         ],
         "fr": [
           "hochbauzeichner-cfc-m-w-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden",
-          "tiroir-efz-h-f-opus-personal-ag-zweigniederlassung-altdorf-ow-obwalden"
+          "hochbauzeichner-efz-m-w-ow-obwalden-opus-personal-ch"
         ]
       },
       "salaryMin": 75000,
@@ -5244,12 +5243,12 @@
     },
     {
       "id": "opus-personal-d04024936583",
-      "slug": "metallbauer-schweisser-m-w-nw-nidwalden-opus-personal-ch",
+      "slug": "lavoratori-saldatori-m-f-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
       "slugByLocale": {
         "de": "metallbauer-schweisser-m-w-nw-nidwalden-opus-personal-ch",
-        "it": "metallbauer-schweisser-m-w-nw-nidwalden-opus-personal-ch",
-        "en": "metallbauer-schweisser-m-w-nw-nidwalden-opus-personal-ch",
-        "fr": "metallbauer-schweisser-m-w-nw-nidwalden-opus-personal-ch"
+        "it": "lavoratori-saldatori-m-f-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
+        "en": "metalworkers-welders-m-f-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
+        "fr": "metaux-soudeurs-h-f-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden"
       },
       "company": "Opus Personal AG, Zweigniederlassung Altdorf",
       "companyKey": "opus-personal",
@@ -5295,20 +5294,15 @@
       "requirementsByLocale": {
         "de": []
       },
-      "previousSlugs": [
-        "lavoratori-saldatori-m-f-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
-        "metalworkers-welders-m-f-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden",
-        "metaux-soudeurs-h-f-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden"
-      ],
       "previousSlugsByLocale": {
         "it": [
-          "lavoratori-saldatori-m-f-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden"
+          "metallbauer-schweisser-m-w-nw-nidwalden-opus-personal-ch"
         ],
         "en": [
-          "metalworkers-welders-m-f-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden"
+          "metallbauer-schweisser-m-w-nw-nidwalden-opus-personal-ch"
         ],
         "fr": [
-          "metaux-soudeurs-h-f-opus-personal-ag-zweigniederlassung-altdorf-nw-nidwalden"
+          "metallbauer-schweisser-m-w-nw-nidwalden-opus-personal-ch"
         ]
       },
       "salaryMin": 75000,

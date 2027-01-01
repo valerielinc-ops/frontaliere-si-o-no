@@ -9,8 +9,8 @@
       "slugByLocale": {
         "de": "if-lehrperson-5-bis-6-klasse-mit-20-28-lektionen-schule-aarwangen-aarwangen-52583",
         "it": "if-lehrperson-5-bis-6-klasse-mit-20-28-lektionen-schule-aarwangen-aarwangen-52583",
-        "en": "if-lehrperson-5-bis-6-klasse-mit-20-28-lektionen-schule-aarwangen-aarwangen-52583",
-        "fr": "if-lehrperson-5-bis-6-klasse-mit-20-28-lektionen-schule-aarwangen-aarwangen-52583"
+        "en": "if-teacher-5th-to-6th-grade-with-20-28-lessons-schule-aarwangen-aarwangen-52583",
+        "fr": "professeur-if-de-5e-a-6e-annee-avec-20-28-lecons-schule-aarwangen-aarwangen-52583"
       },
       "slugDisambiguator": "52583",
       "company": "Schule Aarwangen",
@@ -73,7 +73,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-31T22:49:48.780Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T22:49:48.780Z"
+      "firstSeenAt": "2026-12-31T22:49:48.780Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "if-lehrperson-5-bis-6-klasse-mit-20-28-lektionen-schule-aarwangen-aarwangen-52583"
+        ],
+        "fr": [
+          "if-lehrperson-5-bis-6-klasse-mit-20-28-lektionen-schule-aarwangen-aarwangen-52583"
+        ]
+      }
     },
     {
       "id": "ksml-4e446e3041d8",
@@ -7415,8 +7423,8 @@
       "slugByLocale": {
         "de": "mit-herz-und-freude-unterrichten-teilpensum-3-4-klasse-schule-brenzkofen-brenzikofen-52452",
         "it": "con-herz-e-freude-unterrichten-teilpensum-3-4-klasse-schule-brenzkofen-brenzikofen",
-        "en": "mit-herz-und-freude-unterrichten-teilpensum-3-4-klasse-schule-brenzkofen-brenzikofen-52452",
-        "fr": "mit-herz-und-freude-unterrichten-teilpensum-3-4-klasse-schule-brenzkofen-brenzikofen-52452"
+        "en": "teaching-with-heart-and-joy-partial-board-3-4-category-schule-brenzkofen-brenzikofen-52452",
+        "fr": "enseignement-avec-c-ur-et-joie-tableau-partiel-3-4-categorie-schule-brenzkofen-brenzikofen-52452"
       },
       "slugDisambiguator": "52452",
       "company": "Schule Brenzkofen",
@@ -7465,6 +7473,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mit-herz-und-freude-unterrichten-teilpensum-3-4-klasse-schule-brenzkofen-brenzikofen-52452"
+        ],
+        "en": [
+          "mit-herz-und-freude-unterrichten-teilpensum-3-4-klasse-schule-brenzkofen-brenzikofen-52452"
+        ],
+        "fr": [
           "mit-herz-und-freude-unterrichten-teilpensum-3-4-klasse-schule-brenzkofen-brenzikofen-52452"
         ]
       },

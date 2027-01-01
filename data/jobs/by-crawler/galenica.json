@@ -1970,7 +1970,7 @@
       "slug": "galenica-galenica-assistant-assistante-en-pharmacie-f-h-d-rolle",
       "slugByLocale": {
         "it": "galenica-galenica-assistant-assistante-en-pharmacie-f-h-d-rolle",
-        "en": "galenica-galenica-assistant-assistante-en-pharmacie-f-h-d-rolle",
+        "en": "pharmacy-assistant-m-f-d-galenica-galenica-rolle",
         "de": "galenica-galenica-assistant-assistante-en-pharmacie-f-h-d-rolle",
         "fr": "galenica-galenica-assistant-assistante-en-pharmacie-f-h-d-rolle"
       },
@@ -2003,7 +2003,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-31T23:05:27.752Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T23:05:27.752Z"
+      "firstSeenAt": "2026-12-31T23:05:27.752Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "galenica-galenica-assistant-assistante-en-pharmacie-f-h-d-rolle"
+        ]
+      }
     },
     {
       "title": "Pharma-Assistent / Pharma-Assistentin (w/m/d)",

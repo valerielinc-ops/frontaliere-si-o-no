@@ -10963,10 +10963,10 @@
     },
     {
       "id": "equans-54051eb9d510",
-      "slug": "duale-r-student-in-maschinenbau-bachelor-of-engineering-equans-basel",
+      "slug": "studente-del-corso-duale-ingegneria-meccanica-bachelor-of-engineering-equans-switzerland-basel",
       "slugByLocale": {
         "de": "duale-r-student-in-maschinenbau-bachelor-of-engineering-equans-basel",
-        "it": "duale-r-student-in-maschinenbau-bachelor-of-engineering-equans-basel",
+        "it": "studente-del-corso-duale-ingegneria-meccanica-bachelor-of-engineering-equans-switzerland-basel",
         "en": "duale-r-student-in-maschinenbau-bachelor-of-engineering-equans-basel",
         "fr": "duale-r-student-in-maschinenbau-bachelor-of-engineering-equans-basel"
       },
@@ -11030,7 +11030,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-31T21:45:31.333Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T21:45:31.333Z"
+      "firstSeenAt": "2026-12-31T21:45:31.333Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "duale-r-student-in-maschinenbau-bachelor-of-engineering-equans-basel"
+        ]
+      }
     },
     {
       "id": "equans-3e4cd8877a58",

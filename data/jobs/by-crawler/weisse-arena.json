@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "weisse-arena-7b0ef7bede29",
-      "slug": "collaboratore-trice-wellness-weisse-arena-gruppe-laax",
+      "slug": "addetto-a-al-wellness-weisse-arena-gruppe-laax",
       "slugByLocale": {
         "de": "mitarbeiter-in-wellness-weisse-arena-ch",
-        "it": "collaboratore-trice-wellness-weisse-arena-gruppe-laax",
-        "en": "mitarbeiter-in-wellness-weisse-arena-ch",
-        "fr": "mitarbeiter-in-wellness-weisse-arena-ch"
+        "it": "addetto-a-al-wellness-weisse-arena-gruppe-laax",
+        "en": "associate-wellness-weisse-arena-gruppe-laax",
+        "fr": "collaborateur-trice-wellness-weisse-arena-gruppe-laax"
       },
       "company": "Weisse Arena Gruppe",
       "companyKey": "weisse-arena",
@@ -60,10 +60,23 @@
       "contractLabel": "Saisonanstellung",
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-wellness-weisse-arena-ch",
+          "collaboratore-trice-wellness-weisse-arena-gruppe-laax"
+        ],
+        "en": [
+          "collaboratore-trice-wellness-weisse-arena-gruppe-laax",
           "mitarbeiter-in-wellness-weisse-arena-ch"
+        ],
+        "fr": [
+          "collaboratore-trice-wellness-weisse-arena-gruppe-laax",
+          "mitarbeiter-in-wellness-weisse-arena-ch"
+        ],
+        "de": [
+          "collaboratore-trice-wellness-weisse-arena-gruppe-laax"
         ]
       },
       "previousSlugs": [
+        "collaboratore-trice-wellness-weisse-arena-gruppe-laax",
         "mitarbeiter-in-wellness-weisse-arena-ch"
       ],
       "salaryMin": 63500,

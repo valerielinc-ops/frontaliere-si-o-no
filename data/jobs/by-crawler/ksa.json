@@ -9965,8 +9965,8 @@
       "slugByLocale": {
         "de": "befristete-anstellung-als-pflegehelferin-pflegehelfer-ksa-ch",
         "it": "befristete-anstellung-come-pflegehelferin-pflegehelfer-kantonsspital-aarau-ksa-aarau",
-        "en": "befristete-anstellung-als-pflegehelferin-pflegehelfer-ksa-ch",
-        "fr": "befristete-anstellung-als-pflegehelferin-pflegehelfer-ksa-ch"
+        "en": "temporary-employment-as-a-nursing-assistant-nursing-assistant-kantonsspital-aarau-ksa-aarau",
+        "fr": "emploi-temporaire-comme-assistant-infirmier-assistant-infirmier-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
       "companyKey": "ksa",
@@ -10014,6 +10014,12 @@
       "department": "Kantonsspital Aarau AG",
       "previousSlugsByLocale": {
         "it": [
+          "befristete-anstellung-als-pflegehelferin-pflegehelfer-ksa-ch"
+        ],
+        "en": [
+          "befristete-anstellung-als-pflegehelferin-pflegehelfer-ksa-ch"
+        ],
+        "fr": [
           "befristete-anstellung-als-pflegehelferin-pflegehelfer-ksa-ch"
         ]
       },

@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "l-agence-ch-dea18c20b1fe",
-      "slug": "assistant-e-administratif-ve-monthey-vs-l-agence-ch-ch",
+      "slug": "assistente-amministrativo-a-l-agence-sa-monthey-vs",
       "slugByLocale": {
         "fr": "assistant-e-administratif-ve-monthey-vs-l-agence-ch-ch",
-        "it": "assistant-e-administratif-ve-monthey-vs-l-agence-ch-ch",
-        "en": "assistant-e-administratif-ve-monthey-vs-l-agence-ch-ch",
-        "de": "assistant-e-administratif-ve-monthey-vs-l-agence-ch-ch"
+        "it": "assistente-amministrativo-a-l-agence-sa-monthey-vs",
+        "en": "administrative-assistant-l-agence-sa-monthey-vs",
+        "de": "assistent-e-administratif-ve-l-agence-sa-monthey-vs"
       },
       "company": "L-Agence SA",
       "companyKey": "l-agence-ch",
@@ -86,16 +86,27 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-09T22:03:03.975Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T22:03:03.975Z"
+      "firstSeenAt": "2026-12-31T22:03:03.975Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-e-administratif-ve-monthey-vs-l-agence-ch-ch"
+        ],
+        "en": [
+          "assistant-e-administratif-ve-monthey-vs-l-agence-ch-ch"
+        ],
+        "de": [
+          "assistant-e-administratif-ve-monthey-vs-l-agence-ch-ch"
+        ]
+      }
     },
     {
       "id": "l-agence-ch-1669e660e161",
-      "slug": "menuisier-pour-travaux-d-atelier-cfc-ou-avec-experience-monthey-vs-l-agence-ch-ch",
+      "slug": "falegname-per-lavori-d-officina-afc-o-con-esperienza-l-agence-sa-monthey-vs",
       "slugByLocale": {
         "fr": "menuisier-pour-travaux-d-atelier-cfc-ou-avec-experience-monthey-vs-l-agence-ch-ch",
-        "it": "menuisier-pour-travaux-d-atelier-cfc-ou-avec-experience-monthey-vs-l-agence-ch-ch",
-        "en": "menuisier-pour-travaux-d-atelier-cfc-ou-avec-experience-monthey-vs-l-agence-ch-ch",
-        "de": "menuisier-pour-travaux-d-atelier-cfc-ou-avec-experience-monthey-vs-l-agence-ch-ch"
+        "it": "falegname-per-lavori-d-officina-afc-o-con-esperienza-l-agence-sa-monthey-vs",
+        "en": "carpenter-for-cfc-workshop-work-or-with-experience-l-agence-sa-monthey-vs",
+        "de": "carpenter-fur-cfc-werkstattarbeit-oder-mit-erfahrung-l-agence-sa-monthey-vs"
       },
       "company": "L-Agence SA",
       "companyKey": "l-agence-ch",
@@ -171,16 +182,27 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-09T22:03:03.975Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T22:03:03.975Z"
+      "firstSeenAt": "2026-12-31T22:03:03.975Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "menuisier-pour-travaux-d-atelier-cfc-ou-avec-experience-monthey-vs-l-agence-ch-ch"
+        ],
+        "en": [
+          "menuisier-pour-travaux-d-atelier-cfc-ou-avec-experience-monthey-vs-l-agence-ch-ch"
+        ],
+        "de": [
+          "menuisier-pour-travaux-d-atelier-cfc-ou-avec-experience-monthey-vs-l-agence-ch-ch"
+        ]
+      }
     },
     {
       "id": "l-agence-ch-b5fc671bff5b",
-      "slug": "automaticien-cfc-ou-avec-experience-aigle-vd-l-agence-ch-ch",
+      "slug": "cfc-automatico-o-con-esperienza-l-agence-sa-aigle-vd",
       "slugByLocale": {
         "fr": "automaticien-cfc-ou-avec-experience-aigle-vd-l-agence-ch-ch",
-        "it": "automaticien-cfc-ou-avec-experience-aigle-vd-l-agence-ch-ch",
+        "it": "cfc-automatico-o-con-esperienza-l-agence-sa-aigle-vd",
         "en": "automaticien-cfc-ou-avec-experience-aigle-vd-l-agence-ch-ch",
-        "de": "automaticien-cfc-ou-avec-experience-aigle-vd-l-agence-ch-ch"
+        "de": "automatische-fckw-oder-mit-erfahrung-l-agence-sa-aigle-vd"
       },
       "company": "L-Agence SA",
       "companyKey": "l-agence-ch",
@@ -242,16 +264,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T22:03:03.974Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T22:03:03.974Z"
+      "firstSeenAt": "2026-12-31T22:03:03.974Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "automaticien-cfc-ou-avec-experience-aigle-vd-l-agence-ch-ch"
+        ],
+        "de": [
+          "automaticien-cfc-ou-avec-experience-aigle-vd-l-agence-ch-ch"
+        ]
+      }
     },
     {
       "id": "l-agence-ch-475a3f426b54",
-      "slug": "constructeur-metallique-cfc-ou-avec-experience-aigle-vd-l-agence-ch-ch",
+      "slug": "produttore-di-metallo-cfc-o-con-esperienza-l-agence-sa-aigle-vd",
       "slugByLocale": {
         "fr": "constructeur-metallique-cfc-ou-avec-experience-aigle-vd-l-agence-ch-ch",
-        "it": "constructeur-metallique-cfc-ou-avec-experience-aigle-vd-l-agence-ch-ch",
-        "en": "constructeur-metallique-cfc-ou-avec-experience-aigle-vd-l-agence-ch-ch",
-        "de": "constructeur-metallique-cfc-ou-avec-experience-aigle-vd-l-agence-ch-ch"
+        "it": "produttore-di-metallo-cfc-o-con-esperienza-l-agence-sa-aigle-vd",
+        "en": "metal-constructor-cfc-or-with-experience-l-agence-sa-aigle-vd",
+        "de": "metallkonstruktor-cfc-oder-mit-erfahrung-l-agence-sa-aigle-vd"
       },
       "company": "L-Agence SA",
       "companyKey": "l-agence-ch",
@@ -313,16 +343,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-09T22:03:03.973Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T22:03:03.973Z"
+      "firstSeenAt": "2026-12-31T22:03:03.973Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "constructeur-metallique-cfc-ou-avec-experience-aigle-vd-l-agence-ch-ch"
+        ],
+        "en": [
+          "constructeur-metallique-cfc-ou-avec-experience-aigle-vd-l-agence-ch-ch"
+        ],
+        "de": [
+          "constructeur-metallique-cfc-ou-avec-experience-aigle-vd-l-agence-ch-ch"
+        ]
+      }
     },
     {
       "id": "l-agence-ch-b08627e3ac95",
-      "slug": "regleur-sur-machines-cnc-aigle-vd-l-agence-ch-ch",
+      "slug": "regolatore-macchina-cnc-l-agence-sa-aigle-vd",
       "slugByLocale": {
         "fr": "regleur-sur-machines-cnc-aigle-vd-l-agence-ch-ch",
-        "it": "regleur-sur-machines-cnc-aigle-vd-l-agence-ch-ch",
-        "en": "regleur-sur-machines-cnc-aigle-vd-l-agence-ch-ch",
-        "de": "regleur-sur-machines-cnc-aigle-vd-l-agence-ch-ch"
+        "it": "regolatore-macchina-cnc-l-agence-sa-aigle-vd",
+        "en": "cnc-machine-adjuster-l-agence-sa-aigle-vd",
+        "de": "cnc-maschineneinsteller-l-agence-sa-aigle-vd"
       },
       "company": "L-Agence SA",
       "companyKey": "l-agence-ch",
@@ -384,16 +425,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T22:03:03.972Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T22:03:03.972Z"
+      "firstSeenAt": "2026-12-31T22:03:03.972Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "regleur-sur-machines-cnc-aigle-vd-l-agence-ch-ch"
+        ],
+        "en": [
+          "regleur-sur-machines-cnc-aigle-vd-l-agence-ch-ch"
+        ],
+        "de": [
+          "regleur-sur-machines-cnc-aigle-vd-l-agence-ch-ch"
+        ]
+      }
     },
     {
       "id": "l-agence-ch-4039998c6ce9",
-      "slug": "mecanicien-de-production-operateur-cnc-aigle-vd-l-agence-ch-ch",
+      "slug": "operatore-meccanico-di-produzione-cnc-l-agence-sa-aigle-vd",
       "slugByLocale": {
         "fr": "mecanicien-de-production-operateur-cnc-aigle-vd-l-agence-ch-ch",
-        "it": "mecanicien-de-production-operateur-cnc-aigle-vd-l-agence-ch-ch",
-        "en": "mecanicien-de-production-operateur-cnc-aigle-vd-l-agence-ch-ch",
-        "de": "mecanicien-de-production-operateur-cnc-aigle-vd-l-agence-ch-ch"
+        "it": "operatore-meccanico-di-produzione-cnc-l-agence-sa-aigle-vd",
+        "en": "production-mechanic-cnc-operator-l-agence-sa-aigle-vd",
+        "de": "produktionsmechaniker-cnc-betreiber-l-agence-sa-aigle-vd"
       },
       "company": "L-Agence SA",
       "companyKey": "l-agence-ch",
@@ -455,7 +507,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T22:03:03.971Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T22:03:03.971Z"
+      "firstSeenAt": "2026-12-31T22:03:03.971Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mecanicien-de-production-operateur-cnc-aigle-vd-l-agence-ch-ch"
+        ],
+        "en": [
+          "mecanicien-de-production-operateur-cnc-aigle-vd-l-agence-ch-ch"
+        ],
+        "de": [
+          "mecanicien-de-production-operateur-cnc-aigle-vd-l-agence-ch-ch"
+        ]
+      }
     }
   ]
 }

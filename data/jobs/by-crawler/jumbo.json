@@ -18997,8 +18997,8 @@
       "slugByLocale": {
         "de": "verkaufsberater-in-garden-jumbo-schwyz-qbsuxz",
         "it": "consulente-di-vendita-garden-jumbo-schwyz-5f346d00f7",
-        "en": "verkaufsberater-in-garden-jumbo-schwyz-qbsuxz",
-        "fr": "verkaufsberater-in-garden-jumbo-schwyz-qbsuxz"
+        "en": "sales-advisor-garden-jumbo-schwyz",
+        "fr": "conseiller-ere-de-vente-garden-jumbo-schwyz"
       },
       "company": "JUMBO",
       "companyKey": "jumbo",
@@ -19060,8 +19060,6 @@
       "_enrichedFromDetail": true,
       "previousSlugs": [
         "consulente-di-vendita-garden-jumbo-schwyz",
-        "sales-advisor-garden-jumbo-schwyz",
-        "conseiller-ere-de-vente-garden-jumbo-schwyz",
         "verkaufsberater-in-garden-jumbo-schwyz"
       ],
       "previousSlugsByLocale": {
@@ -19070,12 +19068,12 @@
           "verkaufsberater-in-garden-jumbo-schwyz"
         ],
         "en": [
-          "sales-advisor-garden-jumbo-schwyz",
-          "verkaufsberater-in-garden-jumbo-schwyz"
+          "verkaufsberater-in-garden-jumbo-schwyz",
+          "verkaufsberater-in-garden-jumbo-schwyz-qbsuxz"
         ],
         "fr": [
-          "conseiller-ere-de-vente-garden-jumbo-schwyz",
-          "verkaufsberater-in-garden-jumbo-schwyz"
+          "verkaufsberater-in-garden-jumbo-schwyz",
+          "verkaufsberater-in-garden-jumbo-schwyz-qbsuxz"
         ],
         "de": [
           "verkaufsberater-in-garden-jumbo-schwyz"
@@ -20431,10 +20429,10 @@
     },
     {
       "id": "jumbo-9139df97-29e",
-      "slug": "verkaufsberater-in-do-it-jumbo-schafisheim",
+      "slug": "consulente-alle-vendite-do-it-jumbo-schafisheim",
       "slugByLocale": {
         "de": "verkaufsberater-in-do-it-jumbo-schafisheim",
-        "it": "verkaufsberater-in-do-it-jumbo-schafisheim",
+        "it": "consulente-alle-vendite-do-it-jumbo-schafisheim",
         "en": "verkaufsberater-in-do-it-jumbo-schafisheim",
         "fr": "verkaufsberater-in-do-it-jumbo-schafisheim"
       },
@@ -20512,7 +20510,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-31T21:03:15.053Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T21:03:15.053Z"
+      "firstSeenAt": "2026-12-31T21:03:15.053Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsberater-in-do-it-jumbo-schafisheim"
+        ]
+      }
     },
     {
       "id": "jumbo-5d101be8-d6e",
@@ -20616,10 +20619,10 @@
     },
     {
       "id": "jumbo-3254caf9-19f",
-      "slug": "verkaufer-in-food-jumbo-lyssach",
+      "slug": "addetto-a-alle-vendite-food-jumbo-lyssach",
       "slugByLocale": {
         "de": "verkaufer-in-food-jumbo-lyssach",
-        "it": "verkaufer-in-food-jumbo-lyssach",
+        "it": "addetto-a-alle-vendite-food-jumbo-lyssach",
         "en": "verkaufer-in-food-jumbo-lyssach",
         "fr": "verkaufer-in-food-jumbo-lyssach"
       },
@@ -20697,7 +20700,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-31T21:03:15.048Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T21:03:15.048Z"
+      "firstSeenAt": "2026-12-31T21:03:15.048Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufer-in-food-jumbo-lyssach"
+        ]
+      }
     }
   ]
 }

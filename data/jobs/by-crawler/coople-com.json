@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "coople-com-8b25a5151036",
-      "slug": "servicemitarbeitende-swiss-lounges-flughafen-zurich-kloten-coople-com-ch",
+      "slug": "servizio-swiss-lounges-zurigo-aeroporto-coople-ag-kloten",
       "slugByLocale": {
         "de": "servicemitarbeitende-swiss-lounges-flughafen-zurich-kloten-coople-com-ch",
-        "it": "servicemitarbeitende-swiss-lounges-flughafen-zurich-kloten-coople-com-ch",
-        "en": "servicemitarbeitende-swiss-lounges-flughafen-zurich-kloten-coople-com-ch",
-        "fr": "servicemitarbeitende-swiss-lounges-flughafen-zurich-kloten-coople-com-ch"
+        "it": "servizio-swiss-lounges-zurigo-aeroporto-coople-ag-kloten",
+        "en": "service-staff-swiss-lounges-zurich-airport-coople-ag-kloten",
+        "fr": "personnel-de-service-swiss-lounge-aeroport-de-zurich-coople-ag-kloten"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -72,7 +72,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-31T22:36:21.803Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T22:36:21.803Z"
+      "firstSeenAt": "2026-12-31T22:36:21.803Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "servicemitarbeitende-swiss-lounges-flughafen-zurich-kloten-coople-com-ch"
+        ],
+        "en": [
+          "servicemitarbeitende-swiss-lounges-flughafen-zurich-kloten-coople-com-ch"
+        ],
+        "fr": [
+          "servicemitarbeitende-swiss-lounges-flughafen-zurich-kloten-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-b9df57e77729",
@@ -80,8 +91,8 @@
       "slugByLocale": {
         "de": "pflegeassistent-in-oder-pflegehelfer-in-srk-1-stock-basel-coople-com-ch",
         "it": "pflegeassistent-in-o-pflegehelfer-in-srk-1-stock-coople-ag-basel",
-        "en": "pflegeassistent-in-oder-pflegehelfer-in-srk-1-stock-basel-coople-com-ch",
-        "fr": "pflegeassistent-in-oder-pflegehelfer-in-srk-1-stock-basel-coople-com-ch"
+        "en": "nursing-assistant-or-care-assistant-srk-1st-floor-coople-ag-basel",
+        "fr": "assistant-e-en-soins-ou-aide-soignant-e-crs-1er-etage-coople-ag-basel"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -130,6 +141,12 @@
       "previousSlugsByLocale": {
         "it": [
           "pflegeassistent-in-oder-pflegehelfer-in-srk-1-stock-basel-coople-com-ch"
+        ],
+        "en": [
+          "pflegeassistent-in-oder-pflegehelfer-in-srk-1-stock-basel-coople-com-ch"
+        ],
+        "fr": [
+          "pflegeassistent-in-oder-pflegehelfer-in-srk-1-stock-basel-coople-com-ch"
         ]
       },
       "previousSlugs": [
@@ -155,12 +172,12 @@
     },
     {
       "id": "coople-com-2f119984f457",
-      "slug": "fage-per-medizinische-abteilung-coople-ag-bulach",
+      "slug": "operatore-trice-sociosanitario-a-per-reparto-medico-coople-ag-bulach",
       "slugByLocale": {
         "de": "fage-fur-medizinische-abteilung-bulach-coople-com-ch",
-        "it": "fage-per-medizinische-abteilung-coople-ag-bulach",
-        "en": "fage-fur-medizinische-abteilung-bulach-coople-com-ch",
-        "fr": "fage-fur-medizinische-abteilung-bulach-coople-com-ch"
+        "it": "operatore-trice-sociosanitario-a-per-reparto-medico-coople-ag-bulach",
+        "en": "fage-for-medical-department-coople-ag-bulach",
+        "fr": "fage-pour-service-medical-coople-ag-bulach"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -208,10 +225,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fage-fur-medizinische-abteilung-bulach-coople-com-ch",
+          "fage-per-medizinische-abteilung-coople-ag-bulach"
+        ],
+        "en": [
+          "fage-per-medizinische-abteilung-coople-ag-bulach",
           "fage-fur-medizinische-abteilung-bulach-coople-com-ch"
+        ],
+        "fr": [
+          "fage-per-medizinische-abteilung-coople-ag-bulach",
+          "fage-fur-medizinische-abteilung-bulach-coople-com-ch"
+        ],
+        "de": [
+          "fage-per-medizinische-abteilung-coople-ag-bulach"
         ]
       },
       "previousSlugs": [
+        "fage-per-medizinische-abteilung-coople-ag-bulach",
         "fage-fur-medizinische-abteilung-bulach-coople-com-ch"
       ],
       "salaryMin": 90500,
@@ -319,12 +349,12 @@
     },
     {
       "id": "coople-com-814d2f01d200",
-      "slug": "fachangestellter-r-gesundheit-interdisziplinare-privatabteilung-medizin-chirurgie-e3",
+      "slug": "specialista-salute-interdisciplinare-dipartimento-privato-medicina-chirurgia-e3-coople-ag-bulach",
       "slugByLocale": {
         "de": "fachangestellter-r-gesundheit-interdisziplinare-privatabteilung-medizin-chirurgie-e3",
-        "it": "fachangestellter-r-gesundheit-interdisziplinare-privatabteilung-medizin-chirurgie-e3",
-        "en": "fachangestellter-r-gesundheit-interdisziplinare-privatabteilung-medizin-chirurgie-e3",
-        "fr": "fachangestellter-r-gesundheit-interdisziplinare-privatabteilung-medizin-chirurgie-e3"
+        "it": "specialista-salute-interdisciplinare-dipartimento-privato-medicina-chirurgia-e3-coople-ag-bulach",
+        "en": "specialist-health-interdisciplinary-private-department-medicine-surgery-e3-coople-ag-bulach",
+        "fr": "specialiste-sante-departement-prive-interdisciplinaire-medecine-chirurgie-e3-coople-ag-bulach"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -386,7 +416,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T22:36:21.803Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T22:36:21.803Z"
+      "firstSeenAt": "2026-12-31T22:36:21.803Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachangestellter-r-gesundheit-interdisziplinare-privatabteilung-medizin-chirurgie-e3"
+        ],
+        "en": [
+          "fachangestellter-r-gesundheit-interdisziplinare-privatabteilung-medizin-chirurgie-e3"
+        ],
+        "fr": [
+          "fachangestellter-r-gesundheit-interdisziplinare-privatabteilung-medizin-chirurgie-e3"
+        ]
+      }
     },
     {
       "id": "coople-com-7d5e3f60bad6",
@@ -473,12 +514,12 @@
     },
     {
       "id": "coople-com-9f1c04fd0f70",
-      "slug": "runner-bar-zurich-coople-com-ch",
+      "slug": "corridore-bar-coople-ag-zurich",
       "slugByLocale": {
         "de": "runner-bar-zurich-coople-com-ch",
-        "it": "runner-bar-zurich-coople-com-ch",
+        "it": "corridore-bar-coople-ag-zurich",
         "en": "runner-bar-zurich-coople-com-ch",
-        "fr": "runner-bar-zurich-coople-com-ch"
+        "fr": "coureur-barre-coople-ag-zurich"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -541,16 +582,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-31T22:36:21.802Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T22:36:21.802Z"
+      "firstSeenAt": "2026-12-31T22:36:21.802Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "runner-bar-zurich-coople-com-ch"
+        ],
+        "fr": [
+          "runner-bar-zurich-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-a16386acbdf9",
-      "slug": "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen-784b4bc386",
+      "slug": "assistente-di-cura-o-ausiliario-a-di-cura-srk-coople-ag-munsingen",
       "slugByLocale": {
         "de": "pflegeassistent-in-oder-pflegehelfer-in-srk-munsingen-coople-com-ch",
-        "it": "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen-784b4bc386",
-        "en": "pflegeassistent-in-oder-pflegehelfer-in-srk-munsingen-coople-com-ch",
-        "fr": "pflegeassistent-in-oder-pflegehelfer-in-srk-munsingen-coople-com-ch"
+        "it": "assistente-di-cura-o-ausiliario-a-di-cura-srk-coople-ag-munsingen",
+        "en": "nursing-assistant-or-care-assistant-srk-coople-ag-munsingen",
+        "fr": "assistant-e-en-soins-ou-aide-soignant-e-crs-coople-ag-munsingen"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -599,19 +648,26 @@
       "previousSlugsByLocale": {
         "it": [
           "pflegeassistent-in-oder-pflegehelfer-in-srk-munsingen-coople-com-ch",
-          "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen"
+          "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen",
+          "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen-784b4bc386"
         ],
         "en": [
-          "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen"
+          "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen-784b4bc386",
+          "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen",
+          "pflegeassistent-in-oder-pflegehelfer-in-srk-munsingen-coople-com-ch"
         ],
         "de": [
+          "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen-784b4bc386",
           "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen"
         ],
         "fr": [
-          "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen"
+          "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen-784b4bc386",
+          "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen",
+          "pflegeassistent-in-oder-pflegehelfer-in-srk-munsingen-coople-com-ch"
         ]
       },
       "previousSlugs": [
+        "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen-784b4bc386",
         "pflegeassistent-in-oder-pflegehelfer-in-srk-munsingen-coople-com-ch",
         "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen"
       ],
@@ -635,12 +691,12 @@
     },
     {
       "id": "coople-com-94aa3e62fa51",
-      "slug": "betreuung-asylzentrum-winterthur-coople-com-ch",
+      "slug": "centro-di-accoglienza-coople-ag-winterthur",
       "slugByLocale": {
         "de": "betreuung-asylzentrum-winterthur-coople-com-ch",
-        "it": "betreuung-asylzentrum-winterthur-coople-com-ch",
-        "en": "betreuung-asylzentrum-winterthur-coople-com-ch",
-        "fr": "betreuung-asylzentrum-winterthur-coople-com-ch"
+        "it": "centro-di-accoglienza-coople-ag-winterthur",
+        "en": "assistance-asylum-centre-coople-ag-winterthur",
+        "fr": "centre-d-assistance-pour-l-asile-coople-ag-winterthur"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -702,16 +758,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-31T22:36:21.802Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T22:36:21.802Z"
+      "firstSeenAt": "2026-12-31T22:36:21.802Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "betreuung-asylzentrum-winterthur-coople-com-ch"
+        ],
+        "en": [
+          "betreuung-asylzentrum-winterthur-coople-com-ch"
+        ],
+        "fr": [
+          "betreuung-asylzentrum-winterthur-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-8fdba8ed30ca",
-      "slug": "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen-c97481dc4c",
+      "slug": "assistente-di-cura-o-ausiliario-a-di-cura-srk-coople-ag-munsingen-da9b44",
       "slugByLocale": {
         "de": "pflegeassistent-in-oder-pflegehelfer-in-srk-munsingen-coople-com-ch",
-        "it": "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen-c97481dc4c",
-        "en": "pflegeassistent-in-oder-pflegehelfer-in-srk-munsingen-coople-com-ch-2",
-        "fr": "pflegeassistent-in-oder-pflegehelfer-in-srk-munsingen-coople-com-ch-2"
+        "it": "assistente-di-cura-o-ausiliario-a-di-cura-srk-coople-ag-munsingen-da9b44",
+        "en": "nursing-assistant-or-care-assistant-srk-coople-ag-munsingen-da9b44",
+        "fr": "assistant-e-en-soins-ou-aide-soignant-e-crs-coople-ag-munsingen-da9b44"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -760,20 +827,27 @@
       "previousSlugsByLocale": {
         "it": [
           "pflegeassistent-in-oder-pflegehelfer-in-srk-munsingen-coople-com-ch-2",
-          "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen"
+          "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen",
+          "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen-c97481dc4c"
         ],
         "de": [
+          "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen-c97481dc4c",
           "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen",
           "pflegeassistent-in-oder-pflegehelfer-in-srk-munsingen-coople-com-ch-2"
         ],
         "en": [
-          "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen"
+          "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen-c97481dc4c",
+          "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen",
+          "pflegeassistent-in-oder-pflegehelfer-in-srk-munsingen-coople-com-ch-2"
         ],
         "fr": [
-          "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen"
+          "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen-c97481dc4c",
+          "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen",
+          "pflegeassistent-in-oder-pflegehelfer-in-srk-munsingen-coople-com-ch-2"
         ]
       },
       "previousSlugs": [
+        "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen-c97481dc4c",
         "pflegeassistent-in-oder-pflegehelfer-in-srk-munsingen-coople-com-ch-2",
         "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen"
       ],
@@ -797,12 +871,12 @@
     },
     {
       "id": "coople-com-104cb2ebdeb0",
-      "slug": "express-collaboratore-trice-eingangskasse-coople-ag-laax",
+      "slug": "express-addetto-a-alla-cassa-d-ingresso-coople-ag-laax",
       "slugByLocale": {
         "de": "express-mitarbeiter-in-eingangskasse-laax-coople-com-ch",
-        "it": "express-collaboratore-trice-eingangskasse-coople-ag-laax",
-        "en": "express-mitarbeiter-in-eingangskasse-laax-coople-com-ch",
-        "fr": "express-mitarbeiter-in-eingangskasse-laax-coople-com-ch"
+        "it": "express-addetto-a-alla-cassa-d-ingresso-coople-ag-laax",
+        "en": "express-entrance-cashier-coople-ag-laax",
+        "fr": "employe-e-a-la-caisse-d-entree-express-coople-ag-laax"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -850,10 +924,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "express-mitarbeiter-in-eingangskasse-laax-coople-com-ch",
+          "express-collaboratore-trice-eingangskasse-coople-ag-laax"
+        ],
+        "en": [
+          "express-collaboratore-trice-eingangskasse-coople-ag-laax",
           "express-mitarbeiter-in-eingangskasse-laax-coople-com-ch"
+        ],
+        "fr": [
+          "express-collaboratore-trice-eingangskasse-coople-ag-laax",
+          "express-mitarbeiter-in-eingangskasse-laax-coople-com-ch"
+        ],
+        "de": [
+          "express-collaboratore-trice-eingangskasse-coople-ag-laax"
         ]
       },
       "previousSlugs": [
+        "express-collaboratore-trice-eingangskasse-coople-ag-laax",
         "express-mitarbeiter-in-eingangskasse-laax-coople-com-ch"
       ],
       "salaryMin": 58000,
@@ -876,12 +963,12 @@
     },
     {
       "id": "coople-com-2b6a73ab61d8",
-      "slug": "pflegehelfer-in-srk-nachtdienst-fullinsdorf-coople-com-ch",
+      "slug": "assistente-di-cura-srk-turno-notturno-coople-ag-fullinsdorf",
       "slugByLocale": {
         "de": "pflegehelfer-in-srk-nachtdienst-fullinsdorf-coople-com-ch",
-        "it": "pflegehelfer-in-srk-nachtdienst-fullinsdorf-coople-com-ch",
-        "en": "pflegehelfer-in-srk-nachtdienst-fullinsdorf-coople-com-ch",
-        "fr": "pflegehelfer-in-srk-nachtdienst-fullinsdorf-coople-com-ch"
+        "it": "assistente-di-cura-srk-turno-notturno-coople-ag-fullinsdorf",
+        "en": "nursing-assistant-srk-night-shift-coople-ag-fullinsdorf",
+        "fr": "auxiliaire-de-soins-crs-service-de-nuit-coople-ag-fullinsdorf"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -943,16 +1030,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T22:36:21.802Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T22:36:21.802Z"
+      "firstSeenAt": "2026-12-31T22:36:21.802Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegehelfer-in-srk-nachtdienst-fullinsdorf-coople-com-ch"
+        ],
+        "en": [
+          "pflegehelfer-in-srk-nachtdienst-fullinsdorf-coople-com-ch"
+        ],
+        "fr": [
+          "pflegehelfer-in-srk-nachtdienst-fullinsdorf-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-7c80d59e3091",
-      "slug": "express-barmitarbeiter-in-laax-gr-2-coople-com-ch",
+      "slug": "express-addetto-a-al-bar-coople-ag-laax-gr-2",
       "slugByLocale": {
         "de": "express-barmitarbeiter-in-laax-gr-2-coople-com-ch",
-        "it": "express-barmitarbeiter-in-laax-gr-2-coople-com-ch",
-        "en": "express-barmitarbeiter-in-laax-gr-2-coople-com-ch",
-        "fr": "express-barmitarbeiter-in-laax-gr-2-coople-com-ch"
+        "it": "express-addetto-a-al-bar-coople-ag-laax-gr-2",
+        "en": "express-bar-staff-coople-ag-laax-gr-2",
+        "fr": "employe-e-de-bar-express-coople-ag-laax-gr-2"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1014,16 +1112,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-27T22:36:21.802Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T22:36:21.802Z"
+      "firstSeenAt": "2026-12-31T22:36:21.802Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "express-barmitarbeiter-in-laax-gr-2-coople-com-ch"
+        ],
+        "en": [
+          "express-barmitarbeiter-in-laax-gr-2-coople-com-ch"
+        ],
+        "fr": [
+          "express-barmitarbeiter-in-laax-gr-2-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-e73e8f21a6dc",
-      "slug": "spuler-runner-getranke-e-glaser-coople-ag-munchenstein",
+      "slug": "lavapiatti-runner-bevande-e-bicchieri-coople-ag-munchenstein",
       "slugByLocale": {
         "de": "spuler-runner-getranke-und-glaser-munchenstein-coople-com-ch",
-        "it": "spuler-runner-getranke-e-glaser-coople-ag-munchenstein",
-        "en": "spuler-runner-getranke-und-glaser-munchenstein-coople-com-ch",
-        "fr": "spuler-runner-getranke-und-glaser-munchenstein-coople-com-ch"
+        "it": "lavapiatti-runner-bevande-e-bicchieri-coople-ag-munchenstein",
+        "en": "dishwasher-runner-drinks-and-glasses-coople-ag-munchenstein",
+        "fr": "lave-vaisselle-runner-boissons-et-verres-coople-ag-munchenstein"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1071,10 +1180,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "spuler-runner-getranke-und-glaser-munchenstein-coople-com-ch",
+          "spuler-runner-getranke-e-glaser-coople-ag-munchenstein"
+        ],
+        "en": [
+          "spuler-runner-getranke-e-glaser-coople-ag-munchenstein",
           "spuler-runner-getranke-und-glaser-munchenstein-coople-com-ch"
+        ],
+        "fr": [
+          "spuler-runner-getranke-e-glaser-coople-ag-munchenstein",
+          "spuler-runner-getranke-und-glaser-munchenstein-coople-com-ch"
+        ],
+        "de": [
+          "spuler-runner-getranke-e-glaser-coople-ag-munchenstein"
         ]
       },
       "previousSlugs": [
+        "spuler-runner-getranke-e-glaser-coople-ag-munchenstein",
         "spuler-runner-getranke-und-glaser-munchenstein-coople-com-ch"
       ],
       "salaryMin": 68500,
@@ -1097,12 +1219,12 @@
     },
     {
       "id": "coople-com-cf8fd7a47f23",
-      "slug": "servicemitarbeiter-in-coople-ag-rumlang",
+      "slug": "addetto-a-al-servizio-coople-ag-rumlang",
       "slugByLocale": {
         "de": "servicemitarbeiter-in-rumlang-coople-com-ch",
-        "it": "servicemitarbeiter-in-coople-ag-rumlang",
-        "en": "servicemitarbeiter-in-coople-ag-rumlang",
-        "fr": "servicemitarbeiter-in-coople-ag-rumlang"
+        "it": "addetto-a-al-servizio-coople-ag-rumlang",
+        "en": "service-employee-coople-ag-rumlang",
+        "fr": "employe-e-de-service-coople-ag-rumlang"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1150,16 +1272,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "servicemitarbeiter-in-rumlang-coople-com-ch"
+          "servicemitarbeiter-in-rumlang-coople-com-ch",
+          "servicemitarbeiter-in-coople-ag-rumlang"
         ],
         "en": [
-          "servicemitarbeiter-in-rumlang-coople-com-ch"
+          "servicemitarbeiter-in-rumlang-coople-com-ch",
+          "servicemitarbeiter-in-coople-ag-rumlang"
         ],
         "fr": [
-          "servicemitarbeiter-in-rumlang-coople-com-ch"
+          "servicemitarbeiter-in-rumlang-coople-com-ch",
+          "servicemitarbeiter-in-coople-ag-rumlang"
+        ],
+        "de": [
+          "servicemitarbeiter-in-coople-ag-rumlang"
         ]
       },
       "previousSlugs": [
+        "servicemitarbeiter-in-coople-ag-rumlang",
         "servicemitarbeiter-in-rumlang-coople-com-ch"
       ],
       "salaryMin": 73500,
@@ -1186,8 +1315,8 @@
       "slugByLocale": {
         "de": "service-mitarbeiter-niederglatt-coople-com-ch",
         "it": "service-collaboratore-trice-coople-ag-niederglatt",
-        "en": "service-mitarbeiter-niederglatt-coople-com-ch",
-        "fr": "service-mitarbeiter-niederglatt-coople-com-ch"
+        "en": "service-staff-coople-ag-niederglatt",
+        "fr": "personnel-des-services-coople-ag-niederglatt"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1236,6 +1365,12 @@
       "previousSlugsByLocale": {
         "it": [
           "service-mitarbeiter-niederglatt-coople-com-ch"
+        ],
+        "en": [
+          "service-mitarbeiter-niederglatt-coople-com-ch"
+        ],
+        "fr": [
+          "service-mitarbeiter-niederglatt-coople-com-ch"
         ]
       },
       "previousSlugs": [
@@ -1263,7 +1398,7 @@
       "id": "coople-com-a47edaa1c102",
       "slug": "cameriere-coople-ag-yverdon-les-bains",
       "slugByLocale": {
-        "de": "serveur-yverdon-les-bains-coople-com-ch",
+        "de": "servicemitarbeiter-coople-ag-yverdon-les-bains",
         "it": "cameriere-coople-ag-yverdon-les-bains",
         "en": "waiter-coople-ag-yverdon-les-bains",
         "fr": "serveur-yverdon-les-bains-coople-com-ch"
@@ -1318,6 +1453,9 @@
         ],
         "en": [
           "serveur-yverdon-les-bains-coople-com-ch"
+        ],
+        "de": [
+          "serveur-yverdon-les-bains-coople-com-ch"
         ]
       },
       "previousSlugs": [
@@ -1343,12 +1481,12 @@
     },
     {
       "id": "coople-com-fab7f81c65db",
-      "slug": "express-garderobenmitarbeiter-in-laax-coople-com-ch",
+      "slug": "express-addetto-a-al-guardaroba-coople-ag-laax",
       "slugByLocale": {
         "de": "express-garderobenmitarbeiter-in-laax-coople-com-ch",
-        "it": "express-garderobenmitarbeiter-in-laax-coople-com-ch",
-        "en": "express-garderobenmitarbeiter-in-laax-coople-com-ch",
-        "fr": "express-garderobenmitarbeiter-in-laax-coople-com-ch"
+        "it": "express-addetto-a-al-guardaroba-coople-ag-laax",
+        "en": "express-cloakroom-attendant-coople-ag-laax",
+        "fr": "employe-e-de-vestiaire-express-coople-ag-laax"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1410,16 +1548,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-27T22:36:21.801Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T22:36:21.801Z"
+      "firstSeenAt": "2026-12-31T22:36:21.801Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "express-garderobenmitarbeiter-in-laax-coople-com-ch"
+        ],
+        "en": [
+          "express-garderobenmitarbeiter-in-laax-coople-com-ch"
+        ],
+        "fr": [
+          "express-garderobenmitarbeiter-in-laax-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-341b6dd36ba7",
-      "slug": "service-aushilfe-im-bankett-basel-coople-com-ch",
+      "slug": "servizio-assistenza-al-banchetto-coople-ag-basel",
       "slugByLocale": {
         "de": "service-aushilfe-im-bankett-basel-coople-com-ch",
-        "it": "service-aushilfe-im-bankett-basel-coople-com-ch",
-        "en": "service-aushilfe-im-bankett-basel-coople-com-ch",
-        "fr": "service-aushilfe-im-bankett-basel-coople-com-ch"
+        "it": "servizio-assistenza-al-banchetto-coople-ag-basel",
+        "en": "service-assistance-at-the-banquet-coople-ag-basel",
+        "fr": "assistance-au-banquet-coople-ag-basel"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1481,16 +1630,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-31T22:36:21.800Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T22:36:21.800Z"
+      "firstSeenAt": "2026-12-31T22:36:21.800Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "service-aushilfe-im-bankett-basel-coople-com-ch"
+        ],
+        "en": [
+          "service-aushilfe-im-bankett-basel-coople-com-ch"
+        ],
+        "fr": [
+          "service-aushilfe-im-bankett-basel-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-588ca4522142",
-      "slug": "servicemitarbeiter-silvester-bulach-coople-com-ch",
+      "slug": "dipendenti-di-servizio-anno-nuovo-coople-ag-bulach",
       "slugByLocale": {
         "de": "servicemitarbeiter-silvester-bulach-coople-com-ch",
-        "it": "servicemitarbeiter-silvester-bulach-coople-com-ch",
-        "en": "servicemitarbeiter-silvester-bulach-coople-com-ch",
-        "fr": "servicemitarbeiter-silvester-bulach-coople-com-ch"
+        "it": "dipendenti-di-servizio-anno-nuovo-coople-ag-bulach",
+        "en": "service-employees-new-year-coople-ag-bulach",
+        "fr": "employes-des-services-nouvel-an-coople-ag-bulach"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1552,7 +1712,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T22:36:21.800Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T22:36:21.800Z"
+      "firstSeenAt": "2026-12-31T22:36:21.800Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "servicemitarbeiter-silvester-bulach-coople-com-ch"
+        ],
+        "en": [
+          "servicemitarbeiter-silvester-bulach-coople-com-ch"
+        ],
+        "fr": [
+          "servicemitarbeiter-silvester-bulach-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-b6a68e9c4624",
@@ -1560,8 +1731,8 @@
       "slugByLocale": {
         "de": "express-service-mitarbeiter-in-basel-coople-com-ch",
         "it": "express-service-collaboratore-trice-coople-ag-basel",
-        "en": "express-service-mitarbeiter-in-basel-coople-com-ch",
-        "fr": "express-service-mitarbeiter-in-basel-coople-com-ch"
+        "en": "express-service-employee-coople-ag-basel",
+        "fr": "collaborateur-collaboratrice-du-service-express-coople-ag-basel"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1610,6 +1781,12 @@
       "previousSlugsByLocale": {
         "it": [
           "express-service-mitarbeiter-in-basel-coople-com-ch"
+        ],
+        "en": [
+          "express-service-mitarbeiter-in-basel-coople-com-ch"
+        ],
+        "fr": [
+          "express-service-mitarbeiter-in-basel-coople-com-ch"
         ]
       },
       "previousSlugs": [
@@ -1635,12 +1812,12 @@
     },
     {
       "id": "coople-com-f37c26dc1d9a",
-      "slug": "food-runner-service-sv-kst-28912406-schaffhausen-coople-com-ch",
+      "slug": "esecutore-servizio-sv-kst-28912406-coople-ag-schaffhausen",
       "slugByLocale": {
         "de": "food-runner-service-sv-kst-28912406-schaffhausen-coople-com-ch",
-        "it": "food-runner-service-sv-kst-28912406-schaffhausen-coople-com-ch",
+        "it": "esecutore-servizio-sv-kst-28912406-coople-ag-schaffhausen",
         "en": "food-runner-service-sv-kst-28912406-schaffhausen-coople-com-ch",
-        "fr": "food-runner-service-sv-kst-28912406-schaffhausen-coople-com-ch"
+        "fr": "produits-alimentaires-service-sv-kst-28912406-coople-ag-schaffhausen"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1703,16 +1880,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-31T22:36:21.799Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T22:36:21.799Z"
+      "firstSeenAt": "2026-12-31T22:36:21.799Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "food-runner-service-sv-kst-28912406-schaffhausen-coople-com-ch"
+        ],
+        "fr": [
+          "food-runner-service-sv-kst-28912406-schaffhausen-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-375f6a840d6c",
-      "slug": "service-andermatt-coople-com-ch",
+      "slug": "servizio-coople-ag-andermatt",
       "slugByLocale": {
         "de": "service-andermatt-coople-com-ch",
-        "it": "service-andermatt-coople-com-ch",
+        "it": "servizio-coople-ag-andermatt",
         "en": "service-andermatt-coople-com-ch",
-        "fr": "service-andermatt-coople-com-ch"
+        "fr": "services-coople-ag-andermatt"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1775,16 +1960,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-29T22:36:21.799Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T22:36:21.799Z"
+      "firstSeenAt": "2026-12-31T22:36:21.799Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "service-andermatt-coople-com-ch"
+        ],
+        "fr": [
+          "service-andermatt-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-8c149093097d",
-      "slug": "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch",
+      "slug": "sostenere-il-team-di-assistenza-esistente-coople-ag-egerkingen",
       "slugByLocale": {
         "de": "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch",
-        "it": "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch",
-        "en": "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch",
-        "fr": "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch"
+        "it": "sostenere-il-team-di-assistenza-esistente-coople-ag-egerkingen",
+        "en": "supporting-the-existing-service-team-coople-ag-egerkingen",
+        "fr": "appui-a-l-equipe-de-services-existante-coople-ag-egerkingen"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1846,16 +2039,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T22:36:21.799Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T22:36:21.799Z"
+      "firstSeenAt": "2026-12-31T22:36:21.799Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch"
+        ],
+        "en": [
+          "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch"
+        ],
+        "fr": [
+          "unterstutzung-des-bestehenden-serviceteams-egerkingen-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-f6fce2efa5e7",
-      "slug": "barmitarbeiterin-coople-ag-rumlang",
+      "slug": "dipendente-del-bar-coople-ag-rumlang",
       "slugByLocale": {
         "de": "barmitarbeiterin-rumlang-coople-com-ch",
-        "it": "barmitarbeiterin-coople-ag-rumlang",
-        "en": "barmitarbeiterin-coople-ag-rumlang",
-        "fr": "barmitarbeiterin-coople-ag-rumlang"
+        "it": "dipendente-del-bar-coople-ag-rumlang",
+        "en": "bar-employee-coople-ag-rumlang",
+        "fr": "employe-du-barreau-coople-ag-rumlang"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -1903,16 +2107,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "barmitarbeiterin-rumlang-coople-com-ch"
+          "barmitarbeiterin-rumlang-coople-com-ch",
+          "barmitarbeiterin-coople-ag-rumlang"
         ],
         "en": [
-          "barmitarbeiterin-rumlang-coople-com-ch"
+          "barmitarbeiterin-rumlang-coople-com-ch",
+          "barmitarbeiterin-coople-ag-rumlang"
         ],
         "fr": [
-          "barmitarbeiterin-rumlang-coople-com-ch"
+          "barmitarbeiterin-rumlang-coople-com-ch",
+          "barmitarbeiterin-coople-ag-rumlang"
+        ],
+        "de": [
+          "barmitarbeiterin-coople-ag-rumlang"
         ]
       },
       "previousSlugs": [
+        "barmitarbeiterin-coople-ag-rumlang",
         "barmitarbeiterin-rumlang-coople-com-ch"
       ],
       "salaryMin": 73500,
@@ -1935,12 +2146,12 @@
     },
     {
       "id": "coople-com-3c14cecedd61",
-      "slug": "runner-service-baden-coople-com-ch",
+      "slug": "runner-servizio-coople-ag-baden",
       "slugByLocale": {
         "de": "runner-service-baden-coople-com-ch",
-        "it": "runner-service-baden-coople-com-ch",
+        "it": "runner-servizio-coople-ag-baden",
         "en": "runner-service-baden-coople-com-ch",
-        "fr": "runner-service-baden-coople-com-ch"
+        "fr": "coureur-service-coople-ag-baden"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -2003,16 +2214,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T22:36:21.798Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T22:36:21.798Z"
+      "firstSeenAt": "2026-12-31T22:36:21.798Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "runner-service-baden-coople-com-ch"
+        ],
+        "fr": [
+          "runner-service-baden-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-3cf825b343af",
-      "slug": "21189-konzertbar-mit-kassenverkauf-zurich-coople-com-ch",
+      "slug": "21189-bar-per-concerti-con-vendita-alla-cassa-coople-ag-zurich",
       "slugByLocale": {
         "de": "21189-konzertbar-mit-kassenverkauf-zurich-coople-com-ch",
-        "it": "21189-konzertbar-mit-kassenverkauf-zurich-coople-com-ch",
-        "en": "21189-konzertbar-mit-kassenverkauf-zurich-coople-com-ch",
-        "fr": "21189-konzertbar-mit-kassenverkauf-zurich-coople-com-ch"
+        "it": "21189-bar-per-concerti-con-vendita-alla-cassa-coople-ag-zurich",
+        "en": "21189-concert-bar-with-cash-sale-coople-ag-zurich",
+        "fr": "21189-bar-de-concert-avec-vente-en-especes-coople-ag-zurich"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -2074,16 +2293,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T22:36:21.798Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T22:36:21.798Z"
+      "firstSeenAt": "2026-12-31T22:36:21.798Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "21189-konzertbar-mit-kassenverkauf-zurich-coople-com-ch"
+        ],
+        "en": [
+          "21189-konzertbar-mit-kassenverkauf-zurich-coople-com-ch"
+        ],
+        "fr": [
+          "21189-konzertbar-mit-kassenverkauf-zurich-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-e7b68ea64662",
-      "slug": "bankett-aushilfen-silvester-gala-dinner-engelberg-coople-com-ch",
+      "slug": "banquet-aiutare-la-cena-di-gala-di-capodanno-coople-ag-engelberg",
       "slugByLocale": {
         "de": "bankett-aushilfen-silvester-gala-dinner-engelberg-coople-com-ch",
-        "it": "bankett-aushilfen-silvester-gala-dinner-engelberg-coople-com-ch",
-        "en": "bankett-aushilfen-silvester-gala-dinner-engelberg-coople-com-ch",
-        "fr": "bankett-aushilfen-silvester-gala-dinner-engelberg-coople-com-ch"
+        "it": "banquet-aiutare-la-cena-di-gala-di-capodanno-coople-ag-engelberg",
+        "en": "banquet-helping-new-year-s-eve-gala-dinner-coople-ag-engelberg",
+        "fr": "banquet-pour-le-diner-de-gala-du-nouvel-an-coople-ag-engelberg"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -2145,7 +2375,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-01T22:36:21.796Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T22:36:21.796Z"
+      "firstSeenAt": "2026-12-31T22:36:21.796Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "bankett-aushilfen-silvester-gala-dinner-engelberg-coople-com-ch"
+        ],
+        "en": [
+          "bankett-aushilfen-silvester-gala-dinner-engelberg-coople-com-ch"
+        ],
+        "fr": [
+          "bankett-aushilfen-silvester-gala-dinner-engelberg-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-6438c5a45e63",

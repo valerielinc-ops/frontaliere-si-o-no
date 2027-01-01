@@ -447,12 +447,12 @@
     },
     {
       "id": "sro-7b4ba378ec8e",
-      "slug": "psychologin-psychologen-erwachsenenpsychiatrie-ambulatorium-80-100-sro-langenthal",
+      "slug": "psicologo-psicologo-adulto-psichiatria-ambulatorium-80-100-sro-ag-spital-region-oberaargau-langenthal",
       "slugByLocale": {
         "de": "psychologin-psychologen-erwachsenenpsychiatrie-ambulatorium-80-100-sro-langenthal",
-        "it": "psychologin-psychologen-erwachsenenpsychiatrie-ambulatorium-80-100-sro-langenthal",
-        "en": "psychologin-psychologen-erwachsenenpsychiatrie-ambulatorium-80-100-sro-langenthal",
-        "fr": "psychologin-psychologen-erwachsenenpsychiatrie-ambulatorium-80-100-sro-langenthal"
+        "it": "psicologo-psicologo-adulto-psichiatria-ambulatorium-80-100-sro-ag-spital-region-oberaargau-langenthal",
+        "en": "psychologist-psychologist-adult-psychiatry-ambulatorium-80-100-sro-ag-spital-region-oberaargau-langenthal",
+        "fr": "psychologue-psychologue-psychiatrie-adulte-ambulatoire-80-100-sro-ag-spital-region-oberaargau-langenthal"
       },
       "company": "SRO AG (Spital Region Oberaargau)",
       "companyKey": "sro",
@@ -518,7 +518,18 @@
       "streetAddress": "Langenthal",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-31T21:10:28.798Z"
+      "firstSeenAt": "2026-12-31T21:10:28.798Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "psychologin-psychologen-erwachsenenpsychiatrie-ambulatorium-80-100-sro-langenthal"
+        ],
+        "en": [
+          "psychologin-psychologen-erwachsenenpsychiatrie-ambulatorium-80-100-sro-langenthal"
+        ],
+        "fr": [
+          "psychologin-psychologen-erwachsenenpsychiatrie-ambulatorium-80-100-sro-langenthal"
+        ]
+      }
     },
     {
       "id": "sro-703eb6770274",
@@ -3717,12 +3728,12 @@
     },
     {
       "id": "sro-b310c425f2b3",
-      "slug": "assistenzarztin-assistenzarzt-erwachsenenpsychiatrie-ambulatorium-80-100-sro-langenthal",
+      "slug": "assistente-medico-psichiatria-per-adulti-ambulatorium-80-100-sro-ag-spital-region-oberaargau-langenthal",
       "slugByLocale": {
         "de": "assistenzarztin-assistenzarzt-erwachsenenpsychiatrie-ambulatorium-80-100-sro-langenthal",
-        "it": "assistenzarztin-assistenzarzt-erwachsenenpsychiatrie-ambulatorium-80-100-sro-langenthal",
-        "en": "assistenzarztin-assistenzarzt-erwachsenenpsychiatrie-ambulatorium-80-100-sro-langenthal",
-        "fr": "assistenzarztin-assistenzarzt-erwachsenenpsychiatrie-ambulatorium-80-100-sro-langenthal"
+        "it": "assistente-medico-psichiatria-per-adulti-ambulatorium-80-100-sro-ag-spital-region-oberaargau-langenthal",
+        "en": "assistant-physician-adult-psychiatry-ambulatorium-80-100-sro-ag-spital-region-oberaargau-langenthal",
+        "fr": "medecin-adjoint-psychiatrie-adulte-ambulatoire-80-100-sro-ag-spital-region-oberaargau-langenthal"
       },
       "company": "SRO AG (Spital Region Oberaargau)",
       "companyKey": "sro",
@@ -3788,7 +3799,18 @@
       "streetAddress": "Langenthal",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-31T21:10:13.102Z"
+      "firstSeenAt": "2026-12-31T21:10:13.102Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistenzarztin-assistenzarzt-erwachsenenpsychiatrie-ambulatorium-80-100-sro-langenthal"
+        ],
+        "en": [
+          "assistenzarztin-assistenzarzt-erwachsenenpsychiatrie-ambulatorium-80-100-sro-langenthal"
+        ],
+        "fr": [
+          "assistenzarztin-assistenzarzt-erwachsenenpsychiatrie-ambulatorium-80-100-sro-langenthal"
+        ]
+      }
     },
     {
       "id": "sro-fc38d87a5201",

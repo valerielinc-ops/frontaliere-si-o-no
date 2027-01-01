@@ -14503,12 +14503,12 @@
     },
     {
       "id": "spitex-ch-3786d5bcd1e8",
-      "slug": "assistentin-assistent-gesundheit-soziales-eba-60-80-spitex-ch-bulach",
+      "slug": "assistente-alla-salute-e-alla-socialita-eba-60-80-spitex-region-bulach-bulach",
       "slugByLocale": {
         "de": "assistentin-assistent-gesundheit-soziales-eba-60-80-spitex-ch-bulach",
-        "it": "assistentin-assistent-gesundheit-soziales-eba-60-80-spitex-ch-bulach",
-        "en": "assistentin-assistent-gesundheit-soziales-eba-60-80-spitex-ch-bulach",
-        "fr": "assistentin-assistent-gesundheit-soziales-eba-60-80-spitex-ch-bulach"
+        "it": "assistente-alla-salute-e-alla-socialita-eba-60-80-spitex-region-bulach-bulach",
+        "en": "assistant-health-social-eba-60-80-spitex-region-bulach-bulach",
+        "fr": "assistant-sante-et-social-eba-60-80-spitex-region-bulach-bulach"
       },
       "company": "Spitex Region Bülach",
       "companyKey": "spitex-ch",
@@ -14570,7 +14570,18 @@
       "streetAddress": "Bülach",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-31T22:33:31.874Z"
+      "firstSeenAt": "2026-12-31T22:33:31.874Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistentin-assistent-gesundheit-soziales-eba-60-80-spitex-ch-bulach"
+        ],
+        "en": [
+          "assistentin-assistent-gesundheit-soziales-eba-60-80-spitex-ch-bulach"
+        ],
+        "fr": [
+          "assistentin-assistent-gesundheit-soziales-eba-60-80-spitex-ch-bulach"
+        ]
+      }
     },
     {
       "id": "spitex-ch-3f37d1daee3e",
