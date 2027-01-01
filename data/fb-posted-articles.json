@@ -2,30 +2,6 @@
   "schemaVersion": 1,
   "posted": [
     {
-      "id": "rafforzare-sicurezza-bellinzona-2026",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/rafforzare-sicurezza-bellinzona-2026/",
-      "ts": "2026-05-08T22:50:54.405Z",
-      "seed": true
-    },
-    {
-      "id": "austria-ticino-ambasciatori-2026",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/austria-ticino-ambasciatori-2026/",
-      "ts": "2026-05-08T22:57:34.815Z",
-      "seed": true
-    },
-    {
-      "id": "isa-liquidazione-frontalieri-2026",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/isa-liquidazione-frontalieri-2026/",
-      "ts": "2026-05-08T23:06:12.318Z",
-      "seed": true
-    },
-    {
-      "id": "malattie-renali-campagna-cl3ar-milano",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/malattie-renali-campagna-cl3ar-milano/",
-      "ts": "2026-05-08T23:13:27.473Z",
-      "seed": true
-    },
-    {
       "id": "hantavirus-ginevrino-isolamento-frontalieri",
       "url": "https://frontaliereticino.ch/articoli-frontaliere/hantavirus-ginevrino-isolamento-frontalieri/",
       "ts": "2026-05-08T23:21:50.132Z",
@@ -7881,6 +7857,74 @@
       "copyAngleIntent": "both",
       "copyHook": "Redditi esteri: il riferimento citato aiuta a circoscrivere il dubbio.",
       "copyCta": "Consulta la fonte riportata nella guida."
+    },
+    {
+      "id": "partecipazione-costi-malattia",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/partecipazione-costi-malattia/",
+      "ts": "2027-01-01T02:55:17.847Z",
+      "fbPostId": "951226518080080_122135534835272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-contesto",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "Per il lavoro oltreconfine, separa la regola citata dal caso descritto.",
+      "copyCta": "Leggi il contesto sul lavoro oltreconfine."
+    },
+    {
+      "id": "dichiarazione-sefri-servizi",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/dichiarazione-sefri-servizi/",
+      "ts": "2027-01-01T02:55:26.019Z",
+      "fbPostId": "951226518080080_122135534865272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-contesto",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "Per il lavoro oltreconfine, separa la regola citata dal caso descritto.",
+      "copyCta": "Leggi il contesto sul lavoro oltreconfine."
+    },
+    {
+      "id": "copertura-infortuni-lavoro",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/copertura-infortuni-lavoro/",
+      "ts": "2027-01-01T02:55:33.262Z",
+      "fbPostId": "951226518080080_122135534901272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-contesto",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "Per il lavoro oltreconfine, separa la regola citata dal caso descritto.",
+      "copyCta": "Leggi il contesto sul lavoro oltreconfine."
+    },
+    {
+      "id": "richiesta-riduzione-pigione",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/richiesta-riduzione-pigione/",
+      "ts": "2027-01-01T02:55:41.001Z",
+      "fbPostId": "951226518080080_122135534931272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-domanda",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Sulla mobilità, quale passaggio della guida vuoi verificare?",
+      "copyCta": "Approfondisci la guida alla mobilità."
     }
   ]
 }
