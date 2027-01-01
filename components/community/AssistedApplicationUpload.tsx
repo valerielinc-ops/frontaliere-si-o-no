@@ -14,7 +14,7 @@ import { trackAssistedApplicationCompletionOnce } from '@/services/assistedAppli
 import { trackAssistedApplicationOrderConfirmedOnce } from '@/services/assistedApplicationOrderConfirmationTracking';
 import { hasAssistedApplicationConsent, isAssistedApplicationOrderActive } from '@/functions/src/assistedApplicationConstants.js';
 import { AssistedApplicationCandidateLinks, candidateLinkRows, cleanCandidateLinks, type CandidateLinkRow } from '@/components/community/AssistedApplicationCandidateLinks';
-import { AssistedApplicationCandidateFacts, candidateFactsComplete as factsComplete, cleanCandidateFacts, type CandidateFacts } from '@/components/community/AssistedApplicationCandidateFacts';
+import { AssistedApplicationCandidateFacts, candidateFactsComplete as factsComplete, candidateFactsTooLong, cleanCandidateFacts, type CandidateFacts } from '@/components/community/AssistedApplicationCandidateFacts';
 import { REPLAY_PRIVATE_ATTRS, REPLAY_PRIVATE_CLASS } from '@/services/replayPrivacy';
 import { getAssistedPaymentResponseShape } from '@/services/assistedApplicationResponseShape';
 import { loadUserCvProfile } from '@/services/profileFirestore';
@@ -809,6 +809,9 @@ export default function AssistedApplicationUpload({
   };
 
   const candidateFactsComplete = factsComplete(facts);
+  // What holds the CV back, in the candidate's words: a text past its limit is not «missing».
+  const factsProblem = candidateFactsTooLong(facts) ? 'jobBoard.assisted.candidateFactsTooLong'
+    : candidateFactsComplete ? null : 'jobBoard.assisted.candidateFactsRequired';
   const candidateFacts = () => cleanCandidateFacts(facts);
   // Only when there is something to say (or to take back): an order without links is written as before.
   const candidateLinksPatch = () => {
@@ -841,7 +844,10 @@ export default function AssistedApplicationUpload({
         updatedAt: firestoreModule.serverTimestamp(),
       });
       setOrder((current) => current ? { ...current, applicantName: name.trim(), applicantEmail: email.trim().toLowerCase(), applicantPhone: phone.trim() || null } : current);
-      setDetailsSaved(true);
+      // The permit, the nationality and the statements are saved together or not at all: «saved» must not cover them.
+      const factsLeft = !candidateFactsComplete && Object.values(facts).some((value) => String(value || '').trim());
+      setDetailsSaved(!factsLeft);
+      if (factsLeft) setError(t(candidateFactsTooLong(facts) ? 'jobBoard.assisted.candidateFactsTooLong' : 'jobBoard.concierge.errors.candidate_facts_incomplete'));
     } catch {
       setError(t('jobBoard.assisted.dataSaveError'));
     } finally {
@@ -856,14 +862,11 @@ export default function AssistedApplicationUpload({
     if (!chosen || !consentPersisted || !isAssistedApplicationOrderActive(order)
       || (cvStorageKey && !needsAnotherCv) || uploading || reusingProfileCv) return;
 
-    if (!needsAnotherCv && !candidateFactsComplete) {
-
-      setError(t('jobBoard.assisted.candidateFactsRequired'));
+    if (!needsAnotherCv && factsProblem) {
+      setError(t(factsProblem));
       // The file is kept here while the candidate fills them in.
       setCvProblem({ file: chosen, problem: 'notReady' });
-
       return;
-
     }
 
     setUploading(true);
@@ -912,8 +915,8 @@ export default function AssistedApplicationUpload({
   const handleReuseProfileCv = async () => {
     if (!profileCvFileName || !consentPersisted || !isAssistedApplicationOrderActive(order)
       || !order || !canCompleteIntake(order) || cvStorageKey || reusingProfileCv || uploading) return;
-    if (!candidateFactsComplete) {
-      setError(t('jobBoard.assisted.candidateFactsRequired'));
+    if (factsProblem) {
+      setError(t(factsProblem));
       return;
     }
     const uid = String(authUser?.uid || '').trim();
@@ -989,6 +992,10 @@ export default function AssistedApplicationUpload({
       setError(t('jobBoard.assisted.formError'));
       return;
     }
+    if (candidateFactsTooLong(facts)) {
+      setError(t('jobBoard.assisted.candidateFactsTooLong'));
+      return;
+    }
 
     setSubmitBusy(true);
     setError(null);
@@ -1004,6 +1011,9 @@ export default function AssistedApplicationUpload({
         applicantName: name.trim(),
         applicantEmail: email.trim().toLowerCase(),
         applicantPhone: phone.trim() || null,
+        // Changed after the CV was given and not saved on its own: it leaves with the application too.
+        ...(candidateFactsComplete ? { candidateFacts: candidateFacts() } : {}),
+        ...candidateLinksPatch(),
         cvStorageKey,
         submissionStatus: 'ready_for_manual_submission',
         submittedAt: firestoreModule.serverTimestamp(),
@@ -1286,7 +1296,8 @@ export default function AssistedApplicationUpload({
                                 <button
                                   type="button"
                                   onClick={() => { void handleReuseProfileCv(); }}
-                                  disabled={!consentPersisted || !candidateFactsComplete || consentSaving || uploading || reusingProfileCv || submitBusy}
+                                  disabled={!consentPersisted || Boolean(factsProblem) || consentSaving || uploading || reusingProfileCv || submitBusy}
+                                  aria-describedby={factsProblem ? 'assisted-profile-cv-blocked' : undefined}
                                   className="mt-2 inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-edge bg-surface px-3 py-2 text-sm font-semibold text-accent hover:border-accent disabled:cursor-not-allowed disabled:opacity-50"
                                 >
                                   {reusingProfileCv
@@ -1294,6 +1305,9 @@ export default function AssistedApplicationUpload({
                                     : <FileText className="h-4 w-4" aria-hidden="true" />}
                                   {t(reusingProfileCv ? 'jobBoard.assisted.profileCvReusing' : 'jobBoard.assisted.useProfileCv')}
                                 </button>
+                                {factsProblem && (
+                                  <p id="assisted-profile-cv-blocked" className="mt-2 text-sm leading-relaxed text-warning">{t(factsProblem)}</p>
+                                )}
                                 <p className="mt-2 text-xs leading-relaxed text-subtle">
                                   {t('jobBoard.assisted.profileCvNewHint')}
                                 </p>

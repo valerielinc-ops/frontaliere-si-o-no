@@ -23,7 +23,7 @@ import { isPlausibleEmail } from './assistedApplicationAiJob.js';
 import { candidateWithEdits, factSourcesNow, formAnswersWithEdits, questionsForCandidate } from './assistedApplicationCandidateEdits.js';
 import { withRegisteredCandidateEmail } from './assistedApplicationDocumentIdentity.js';
 import { CvCommitError, saveAnswersWithCv } from './assistedApplicationCvCommit.js';
-import { keptAnswersForOwner } from './assistedApplicationKeptAnswers.js';
+import { keptAnswersForOwner, keptAnswersSettledBy } from './assistedApplicationKeptAnswers.js';
 import { MAX_ANSWER_CHARS } from './lib/answerRules.js';
 import { answerContractRequiredDetails } from './assistedApplicationAnswerConfirmation.js';
 import { answerConfirmationSnapshotsFor, loadRunnerAnswerContext, orderQuestionAnswerContext, resolveAnswerCommunicationLocale } from './assistedApplicationAnswerEvidence.js';
@@ -726,7 +726,7 @@ export async function handleAutomationAdminAction(db, raw, adminEmail, deps) {
         await saveAnswersWithCv({
           db, bucket: deps.bucket, orderId, order, flow, draft, answers, answerQuestionSnapshots: suppliedSnapshots,
           answerSnapshotQuestions: visibleQuestions, nowMs, answerActor: 'owner', communicationLocale, requireAnswerContracts: deps.requireAnswerContracts === true,
-          keptAnswers: { drop: Object.keys(answers) },
+          keptAnswers: { drop: keptAnswersSettledBy(flow, answers) },
         });
       } catch (error) {
         if (error instanceof CvCommitError) throw new AutomationAdminError(error.code, error.status, error.details);

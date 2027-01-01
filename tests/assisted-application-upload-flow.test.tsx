@@ -431,6 +431,46 @@ describe('assisted application consent and CV upload flow', () => {
     }));
   });
 
+  it('says that a text is too long, not that it is missing, and never calls saved what is not', async () => {
+    orderData = paidOrder({ consentVersion: 'assisted-application-v2', consentedAt: { seconds: 1 } });
+    render(<AssistedApplicationUpload orderId={ORDER_ID} />);
+    const salary = await screen.findByLabelText(new RegExp(`^${itCore['jobBoard.assisted.salaryExpectation'].replace(/[()]/g, '\\$&')}`));
+    const long = 'tra 70 e 80 mila franchi, da discutere con la tredicesima';
+    fireEvent.change(salary, { target: { value: long } });
+    fireEvent.click(screen.getByRole('button', { name: itCore['jobBoard.assisted.saveData'] }));
+    expect(await screen.findByText(itCore['jobBoard.assisted.candidateFactsTooLong'])).toBeTruthy();
+    expect(screen.queryByText(itCore['jobBoard.assisted.dataSaved'])).toBeNull();
+    expect(mocks.updateDoc.mock.calls.at(-1)![1]).not.toHaveProperty('candidateFacts');
+
+    const file = new File(['contenuto'], 'cv.pdf', { type: 'application/pdf' });
+    fireEvent.change(document.querySelector('input[type="file"]')!, { target: { files: [file] } });
+    await screen.findByRole('button', { name: itCore['upload.retryFile'].replace('{name}', 'cv.pdf') });
+    expect(screen.getByText(itCore['jobBoard.assisted.candidateFactsTooLong'])).toBeTruthy();
+    expect(screen.queryByText(itCore['jobBoard.assisted.candidateFactsRequired'])).toBeNull();
+    expect(mocks.uploadBytes).not.toHaveBeenCalled();
+
+    fireEvent.change(salary, { target: { value: "80'000 CHF" } });
+    fireEvent.click(screen.getByRole('button', { name: itCore['jobBoard.assisted.saveData'] }));
+    expect(await screen.findByText(itCore['jobBoard.assisted.dataSaved'])).toBeTruthy();
+    expect(mocks.updateDoc.mock.calls.at(-1)![1]).toMatchObject({ candidateFacts: { salaryExpectation: "80'000 CHF" } });
+  });
+
+  it('sends with the application what was changed after the CV was given', async () => {
+    orderData = paidOrder({ consentVersion: 'assisted-application-v2', consentedAt: { seconds: 1 }, cvStorageKey: 'private/cv.pdf' });
+    render(<AssistedApplicationUpload orderId={ORDER_ID} />);
+    const nationality = await screen.findByLabelText(new RegExp(`^${itCore['jobBoard.assisted.nationality']}`));
+    fireEvent.change(nationality, { target: { value: 'x'.repeat(81) } });
+    fireEvent.click(screen.getByRole('button', { name: itCore['jobBoard.assisted.submit'] }));
+    expect(await screen.findByText(itCore['jobBoard.assisted.candidateFactsTooLong'])).toBeTruthy();
+    expect(mocks.updateDoc).not.toHaveBeenCalled();
+    fireEvent.change(nationality, { target: { value: 'Italiana e svizzera' } });
+    fireEvent.click(screen.getByRole('button', { name: itCore['jobBoard.assisted.submit'] }));
+    await waitFor(() => expect(mocks.updateDoc).toHaveBeenCalledOnce());
+    expect(mocks.updateDoc.mock.calls[0][1]).toMatchObject({
+      submissionStatus: 'ready_for_manual_submission', candidateFacts: { workPermit: 'permit_g', nationality: 'Italiana e svizzera' },
+    });
+  });
+
   it('keeps the optional links closed, flags a wrong one on its row and stores only the good ones with the CV', async () => {
     orderData = paidOrder({ consentVersion: 'assisted-application-v2', consentedAt: { seconds: 1 } });
     const user = userEvent.setup();

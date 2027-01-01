@@ -1,4 +1,5 @@
 import type { UserCvProfileRecord } from '@/services/profileFirestore';
+import { distinctSkills } from '@/functions/src/lib/candidateSkills.js';
 import { prepareUpload, sendToStorage, UploadProblemError } from '@/services/uploadedFile';
 
 const skillSaveQueues = new Map<string, Promise<void>>();
@@ -31,7 +32,7 @@ export async function loadCandidateJobSkills(uid: string): Promise<string[] | nu
     if (!snapshot.exists()) return null;
     const values = snapshot.data()?.skills;
     return Array.isArray(values)
-      ? values.filter((value): value is string => typeof value === 'string').map((value) => value.trim()).filter(Boolean).slice(0, 40)
+      ? distinctSkills(values.filter((value): value is string => typeof value === 'string'))
       : null;
   } catch {
     return null;
@@ -113,11 +114,7 @@ export function cvSkillsFromProfile(profile: UserCvProfileRecord | null): string
   const parsed = profile?.profile;
   const skills = Array.isArray(parsed?.skills) ? parsed.skills : [];
   const languages = Array.isArray(parsed?.languages) ? parsed.languages : [];
-  return [...skills, ...languages]
-    .filter((skill): skill is string => typeof skill === 'string' && Boolean(skill.trim()))
-    .map((skill) => skill.trim())
-    .filter((skill, index, list) => list.findIndex((candidate) => candidate.toLocaleLowerCase() === skill.toLocaleLowerCase()) === index)
-    .slice(0, 40);
+  return distinctSkills([...skills, ...languages].filter((skill): skill is string => typeof skill === 'string'));
 }
 
 export function authorizeApplicationProfileImport(uid: string) {

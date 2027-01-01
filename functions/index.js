@@ -187,6 +187,7 @@ import {
 } from './src/assistedApplicationInbound.js';
 import { ensureOrderAlias } from './src/assistedApplicationAlias.js';
 import { codexStructured } from './src/lib/codexStructured.js';
+import { candidateSkillsProblem, distinctSkills } from './src/lib/candidateSkills.js';
 import { checkAnswersWithAi } from './src/assistedApplicationAnswerCheck.js';
 import {
   ASSISTED_APPLICATION_ANSWER_AI_RC_KEY,
@@ -3268,7 +3269,7 @@ export const purgePublisherApplications = onSchedule(
 // from valerie@ (and Valerie an internal notice). Transition-based, so the
 // handler's own `notifications.*` bookkeeping never re-triggers a send.
 export const notifyAssistedApplicationOrder = onDocumentWritten(
-  // 512MiB: a Word CV of up to 20 MB is read whole to tell its real type.
+  // 512MiB: a Word CV of up to 20 MB is read whole to tell its real type, on top of the 190 MB of the bundle.
   { region: 'europe-west6', memory: '512MiB', document: 'assisted_applications/{orderId}' },
   async (event) => {
     const after = event.data?.after;
@@ -3502,8 +3503,8 @@ export const startAssistedApplicationAutomation = onDocumentWritten(
 // in the existing private storage namespace; only a safe profile projection
 // is shared between the two flows.
 export const enrichAssistedApplicationProfile = onDocumentWritten(
-  // 1GiB: the text of a CV of up to 20 MB is read here.
-  { region: 'europe-west6', memory: '1GiB', timeoutSeconds: 120, document: 'assisted_applications/{orderId}' },
+  // 512MiB holds the text of a CV of 20 MB: measured with the whole bundle, about 250 MB at the peak.
+  { region: 'europe-west6', memory: '512MiB', timeoutSeconds: 120, document: 'assisted_applications/{orderId}' },
   async (event) => {
     const after = event.data?.after;
     if (!after?.exists) return;
@@ -3549,7 +3550,7 @@ export const enrichAssistedApplicationProfile = onDocumentWritten(
 // A deployed parser upgrade can refresh the signed-in owner's existing CV
 // projection without re-running concierge matching or changing an application.
 export const refreshCandidateCvProfile = onCall(
-  { region: 'europe-west6', memory: '1GiB', timeoutSeconds: 120 },
+  { region: 'europe-west6', memory: '512MiB', timeoutSeconds: 120 },
   async (request) => {
     const userId = request.auth?.uid;
     if (!userId) throw new HttpsError('unauthenticated', 'Sign in is required.');
@@ -3662,17 +3663,10 @@ export const saveCandidateJobProfileSkills = onCall(
     const userId = request.auth?.uid;
     if (!userId) throw new HttpsError('unauthenticated', 'Sign in is required.');
     const input = request.data?.skills;
-    if (!Array.isArray(input) || input.length > 40) throw new HttpsError('invalid-argument', 'invalid_candidate_skills');
-    const skills = [];
-    const seen = new Set();
-    for (const value of input) {
-      if (typeof value !== 'string') throw new HttpsError('invalid-argument', 'invalid_candidate_skill');
-      const skill = value.replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 100);
-      const key = skill.toLocaleLowerCase();
-      if (!skill || seen.has(key)) continue;
-      seen.add(key);
-      skills.push(skill);
-    }
+    if (!Array.isArray(input) || !input.every((value) => typeof value === 'string')) throw new HttpsError('invalid-argument', 'invalid_candidate_skills');
+    const skills = distinctSkills(input);
+    // Refused whole, never cut: the page keeps the text and says why (functions/src/lib/candidateSkills.js).
+    if (candidateSkillsProblem(skills)) throw new HttpsError('invalid-argument', 'invalid_candidate_skills');
     await getAdminDb().collection('candidate_job_profiles').doc(userId).set({
       userId,
       skills,
@@ -3683,8 +3677,8 @@ export const saveCandidateJobProfileSkills = onCall(
 );
 
 export const importAssistedApplicationCv = onCall(
-  // 512MiB and 120 s: a CV is up to 20 MB (lib/uploadedFileType.js).
-  { region: 'europe-west6', memory: '512MiB', timeoutSeconds: 120 },
+  // 512MiB: a CV of up to 20 MB (lib/uploadedFileType.js) is read whole, on top of the 190 MB of the bundle.
+  { region: 'europe-west6', memory: '512MiB', timeoutSeconds: 60 },
   async (request) => {
     const userId = request.auth?.uid;
     if (!userId) throw new HttpsError('unauthenticated', 'Sign in is required.');
@@ -3733,8 +3727,8 @@ export const editCandidateProfileAnswer = onCall(
 );
 
 export const saveCandidateCvFile = onCall(
-  // 512MiB and 120 s: a CV is up to 20 MB (lib/uploadedFileType.js).
-  { region: 'europe-west6', memory: '512MiB', timeoutSeconds: 120 },
+  // 512MiB: as importAssistedApplicationCv.
+  { region: 'europe-west6', memory: '512MiB', timeoutSeconds: 60 },
   async request => {
     if (!request.auth?.uid) throw new HttpsError('unauthenticated', 'Sign in is required.');
     return saveCandidateProfileFile({
@@ -3745,7 +3739,7 @@ export const saveCandidateCvFile = onCall(
 );
 
 export const downloadCandidateImportedCv = onCall(
-  // 512MiB and 120 s: a CV is up to 20 MB (lib/uploadedFileType.js).
+  // 512MiB and 120 s: a CV of 20 MB leaves as 27 MB of base64 (about 320 MB at the peak), to a phone that may be slow.
   { region: 'europe-west6', memory: '512MiB', timeoutSeconds: 120 },
   async (request) => {
     const userId = request.auth?.uid;

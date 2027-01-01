@@ -180,6 +180,8 @@ const frVita: Record<string, string> = {
  'profile.save': 'Enregistrer',
  'profile.saved': 'Enregistré !',
  'profile.saving': 'Enregistrement...',
+ 'profile.saveFailed': "Vos dernières modifications ne sont pas encore enregistrées dans le profil. Elles sont toujours sur cette page : vérifiez votre connexion et touchez Réessayer avant de la fermer.",
+ 'profile.residenceNotSaved': "Ce lieu n’est pas encore enregistré dans le profil, car il est trop long : raccourcissez-le et nous l’enregistrons aussitôt. Le texte reste ici.",
  'profile.savedSuccess': 'Profil mis à jour avec succès',
  'profile.cancel': 'Annuler',
  'profile.logout': 'Déconnexion',

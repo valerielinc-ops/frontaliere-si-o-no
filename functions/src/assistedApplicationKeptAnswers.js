@@ -97,6 +97,17 @@ export function keptAnswersView(flow, { questions = [], answers = {}, round = 1 
     }));
 }
 
+/**
+ * The kept texts an owner's save settles. The panel sends every answer it shows, also the ones nobody touched:
+ * only an answer that changes here, or that now holds the kept words, takes the place of what was kept.
+ */
+export function keptAnswersSettledBy(flow, answers) {
+  const kept = isMap(flow?.keptAnswers) ? flow.keptAnswers : {};
+  return Object.entries(isMap(answers) ? answers : {})
+    .filter(([id, value]) => comparable(value) !== comparable(flow?.answers?.[id]) || comparable(value) === comparable(kept[id]?.text))
+    .map(([id]) => id);
+}
+
 /** The same for the owner's queue, every round, with the time. */
 export function keptAnswersForOwner(flow) {
   return Object.entries(isMap(flow?.keptAnswers) ? flow.keptAnswers : {})
