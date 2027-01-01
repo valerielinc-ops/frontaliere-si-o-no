@@ -2,10 +2,54 @@ import { describe, it, expect } from 'vitest';
 import {
   AVERECURA_KEY,
   AVERECURA_COMPANY_NAME,
+  AVERECURA_JOB_FEED_URL,
+  fetchAllAverecuraJobs,
   isAverecuraJob,
   isTrustedDomain,
+  parseAverecuraJobFeed,
 } from '../scripts/lib/averecura-job-parser.mjs';
 import { slugify } from '../scripts/lib/crawler-template.mjs';
+
+const SAMPLE_FEED = {
+  numberOfItems: 2,
+  dataFeedElement: [
+    {
+      item: {
+        '@type': 'JobPosting',
+        '@id': 'https://averecura.career.softgarden.de/jobs/12345/nursing-team-lead/',
+        title: 'Nursing Team Lead 80-100%',
+        description: '<p>Fictional fixture description. Coordinate a multidisciplinary care team, support safe daily routines, and develop service quality with colleagues. The role works closely with residents and their families. Applicants bring a relevant nursing qualification, practical leadership experience, clear communication, and a collaborative approach. The position offers structured onboarding, continuing education, and regular exchanges with the management team.</p>',
+        employmentType: 'FULL_TIME',
+        hiringOrganization: { name: 'averecura ag (Rosengarten)' },
+        jobLocation: {
+          address: {
+            streetAddress: 'Bahnhofstrasse 1',
+            postalCode: '8001',
+            addressLocality: 'Zürich',
+            addressRegion: 'Zürich',
+            addressCountry: 'CH',
+          },
+        },
+      },
+    },
+    {
+      item: {
+        '@type': 'JobPosting',
+        '@id': 'https://averecura.career.softgarden.de/jobs/67890/holding-role/',
+        title: 'Holding role',
+        description: 'A separate group company fixture.',
+        hiringOrganization: { name: 'averecura holding ag' },
+        jobLocation: {
+          address: {
+            addressLocality: 'Zürich',
+            addressRegion: 'Zürich',
+            addressCountry: 'CH',
+          },
+        },
+      },
+    },
+  ],
+};
 
 describe('averecura crawler parser', () => {
   // ── Constants ──
@@ -24,8 +68,25 @@ describe('averecura crawler parser', () => {
       expect(isAverecuraJob({ company: 'averecura' })).toBe(true);
     });
 
-    it('matches by the averecura tenant URL', () => {
+    it('matches the retired Refline tenant URL for legacy stored jobs', () => {
       expect(isAverecuraJob({ url: 'https://app.reflinejobs.io/3034/0072/job/123' })).toBe(true);
+    });
+
+    it('uses only source-reviewed operating employer names', () => {
+      expect(isAverecuraJob({ company: 'averecura ag (Rosengarten)' })).toBe(true);
+      expect(isAverecuraJob({ company: 'averecura ag (Haus Wäckerling)' })).toBe(true);
+      expect(isAverecuraJob({ company: 'averecura ag (Unlisted entity)' })).toBe(false);
+    });
+
+    it('does not match holding jobs or conflicting company keys', () => {
+      expect(isAverecuraJob({
+        companyKey: 'averecura-holding-ag',
+        company: 'averecura holding ag',
+        url: 'https://averecura.career.softgarden.de/jobs/67890/holding-role/',
+      })).toBe(false);
+      expect(isAverecuraJob({ companyKey: 'averecura', company: 'averecura holding ag' })).toBe(false);
+      expect(isAverecuraJob({ companyKey: 'another-company', company: 'averecura' })).toBe(false);
+      expect(isAverecuraJob({ url: 'https://averecura.career.softgarden.de/jobs/12345/team-lead/' })).toBe(false);
     });
 
     it('rejects another tenant on the shared Refline domain', () => {
@@ -48,12 +109,14 @@ describe('averecura crawler parser', () => {
 
   // ── isTrustedDomain ──
   describe('isTrustedDomain', () => {
-    it('trusts primary domain', () => {
-      expect(isTrustedDomain('https://app.reflinejobs.io/careers/job-123')).toBe(true);
+    it('trusts valid Softgarden job URLs on the exact company host', () => {
+      expect(isTrustedDomain('https://averecura.career.softgarden.de/jobs/12345/nursing-team-lead/')).toBe(true);
     });
 
-    it('trusts subdomains', () => {
-      expect(isTrustedDomain('https://careers.app.reflinejobs.io/job/456')).toBe(true);
+    it('rejects other Softgarden hosts and non-job routes', () => {
+      expect(isTrustedDomain('https://other.career.softgarden.de/jobs/12345/role/')).toBe(false);
+      expect(isTrustedDomain('https://averecura.career.softgarden.de/jobs/')).toBe(false);
+      expect(isTrustedDomain('https://app.reflinejobs.io/3034/0072/job/123')).toBe(false);
     });
 
     it('rejects other domains', () => {
@@ -63,6 +126,62 @@ describe('averecura crawler parser', () => {
     it('handles invalid URLs', () => {
       expect(isTrustedDomain('')).toBe(false);
       expect(isTrustedDomain('not-a-url')).toBe(false);
+    });
+  });
+
+  describe('Softgarden job feed', () => {
+    it('parses complete first-party items and preserves the employer identity', () => {
+      const jobs = parseAverecuraJobFeed(SAMPLE_FEED);
+      expect(jobs).toHaveLength(2);
+      expect(jobs[0]).toMatchObject({
+        id: '12345',
+        companyName: 'averecura ag (Rosengarten)',
+        employerKind: AVERECURA_KEY,
+      });
+      expect(jobs[1].employerKind).toBe('other');
+    });
+
+    it('fails closed when the feed count proves it was truncated', () => {
+      expect(() => parseAverecuraJobFeed({
+        numberOfItems: 2,
+        dataFeedElement: SAMPLE_FEED.dataFeedElement.slice(0, 1),
+      })).toThrow(/feed incomplete/i);
+    });
+
+    it('fails closed on an untrusted URL or an unreviewed averecura entity', () => {
+      expect(() => parseAverecuraJobFeed({
+        dataFeedElement: [{
+          item: {
+            '@id': 'https://other.example/jobs/12345/role/',
+            hiringOrganization: { name: 'averecura ag (Unlisted entity)' },
+          },
+        }],
+      })).toThrow(/trusted job URL or employer identity/i);
+      expect(() => parseAverecuraJobFeed({
+        dataFeedElement: [{
+          item: {
+            '@id': 'https://averecura.career.softgarden.de/jobs/12345/role/',
+            hiringOrganization: { name: 'averecura ag (Unlisted entity)' },
+          },
+        }],
+      })).toThrow(/unrecognised Softgarden employer identity/i);
+    });
+
+    it('fetches from Softgarden and filters holding vacancies from averecura output', async () => {
+      const read = vi.fn(async (url: string) => {
+        expect(url).toBe(AVERECURA_JOB_FEED_URL);
+        return { body: JSON.stringify(SAMPLE_FEED) };
+      });
+      const jobs = await fetchAllAverecuraJobs({ read });
+      expect(read).toHaveBeenCalledTimes(1);
+      expect(jobs).toHaveLength(1);
+      expect(jobs[0]).toMatchObject({
+        companyKey: 'averecura',
+        url: 'https://averecura.career.softgarden.de/jobs/12345/nursing-team-lead',
+        title: 'Nursing Team Lead 80-100%',
+        canton: 'ZH',
+        employmentType: 'FULL_TIME',
+      });
     });
   });
 
@@ -102,8 +221,8 @@ describe('averecura crawler parser', () => {
       descriptionByLocale: { de: 'A test job description for validation.' },
       location: 'Lugano',
       canton: 'TI',
-      url: 'https://app.reflinejobs.io/jobs/test',
-      source: 'averecura Dedicated Parser',
+      url: 'https://averecura.career.softgarden.de/jobs/12345/test/',
+      source: 'averecura Dedicated Parser (Softgarden)',
       sourceLang: 'de',
       crawledAt: new Date().toISOString(),
     };
