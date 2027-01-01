@@ -1524,6 +1524,7 @@ const frCore: Record<string, string> = {
  'jobBoard.assisted.review.postal.packetSizeUnavailable': "La taille d’un fichier de candidature ne peut pas être vérifiée. Demandez de l’aide avant de confirmer l’envoi postal.",
  'jobBoard.assisted.review.postal.packetDownloadError': "Nous n’avons pas pu créer le PDF unique. Vérifiez que les fichiers sont lisibles et réessayez ; si le problème persiste, contactez l’assistance.",
  'jobBoard.assisted.review.postal.packetMissing': "Complétez ces demandes obligatoires avant de continuer : {documents}.",
+ 'jobBoard.assisted.review.postal.packetSeparate': "Ces fichiers n’entrent pas dans le PDF unique. Ouvrez les originaux, imprimez-les et ajoutez-les à l’enveloppe : {files}. L’index du PDF indique tous les fichiers à imprimer séparément.",
  'jobBoard.assisted.review.postal.postal_packet_too_many_pages': "Le dossier dépasse le nombre maximal de pages. Réduisez les scans et réessayez.",
  'jobBoard.assisted.review.postal.recipient': "Destinataire",
  'jobBoard.assisted.review.postal.deadline': "Échéance",

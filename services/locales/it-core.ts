@@ -1586,6 +1586,7 @@ const translations: Record<string, string> = {
  'jobBoard.assisted.review.postal.packetSizeUnavailable': "Non riusciamo a verificare la dimensione di un file del dossier. Chiedi assistenza prima di confermare la spedizione.",
  'jobBoard.assisted.review.postal.packetDownloadError': "Non siamo riusciti a creare il PDF unico. Controlla che i file siano leggibili e riprova; se il problema continua, contatta l’assistenza.",
  'jobBoard.assisted.review.postal.packetMissing': "Prima di continuare completa queste richieste obbligatorie: {documents}.",
+ 'jobBoard.assisted.review.postal.packetSeparate': "Questi file non entrano nel PDF unico. Apri gli originali, stampali e aggiungili alla busta: {files}. L’indice nel PDF elenca tutti i file da stampare a parte.",
  'jobBoard.assisted.review.postal.postal_packet_too_many_pages': "Il dossier supera il numero massimo di pagine. Riduci le scansioni e riprova.",
  'jobBoard.assisted.review.postal.recipient': "Destinatario",
  'jobBoard.assisted.review.postal.deadline': "Scadenza",
