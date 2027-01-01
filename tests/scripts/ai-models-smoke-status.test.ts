@@ -5,6 +5,7 @@ import { join } from 'node:path';
 
 import {
   MIN_HEALTHY_PROVIDER_LANES,
+  PRODUCTION_PROVIDER_LANE,
   classifyAiModelSmokeFailure,
   summarizeAiFleetHealth,
   summarizeGitHubModelsVerification,
@@ -96,8 +97,19 @@ describe('AI fleet health (crollo della flotta, run 35995800618)', () => {
     expect(health.collapsed).toBe(false);
   });
 
+  it("un altro provider sano non nasconde il fermo di Codex, l'unico usato in produzione", () => {
+    expect(getProvider('codex-cli/gpt-6-luna')).toBe(PRODUCTION_PROVIDER_LANE);
+    const health = summarizeAiFleetHealth([
+      { model: 'codex-cli/gpt-6-luna', status: 'no_key' },
+      { model: 'openrouter/google/gemma-4-31b-it:free', status: 'pass' },
+    ], getProvider);
+    expect(health).toMatchObject({ healthyLanes: ['openrouter'], productionLaneHealthy: false, collapsed: true });
+    // Broker non attivo: lo script non pinga Codex e la corsia manca dai risultati.
+    expect(summarizeAiFleetHealth(collapsed, getProvider)).toMatchObject({ productionLaneHealthy: false, collapsed: true });
+  });
+
   it('con un minimo esplicito conta le corsie, non i modelli che passano', () => {
-    const health = summarizeAiFleetHealth(collapsed, getProvider, { minHealthyLanes: 3 });
+    const health = summarizeAiFleetHealth(collapsed, getProvider, { minHealthyLanes: 3, productionLane: 'nvidia' });
     expect(health.healthyLanes).toEqual(['nvidia', 'omniroute']);
     expect(health.passCount).toBe(3);
     expect(health.collapsed).toBe(true);
@@ -113,6 +125,7 @@ describe('AI fleet health (crollo della flotta, run 35995800618)', () => {
 
   it('non segnala nulla con provider indipendenti sani (run 35091955387, 5 corsie)', () => {
     const health = summarizeAiFleetHealth([
+      { model: 'codex-cli/gpt-6-luna', status: 'pass' },
       { model: 'gemini-3-flash-preview', status: 'pass' },
       { model: 'cohere/command-r-plus-08-2024', status: 'pass' },
       { model: 'omniroute/auto', status: 'pass' },
@@ -120,7 +133,7 @@ describe('AI fleet health (crollo della flotta, run 35995800618)', () => {
       { model: 'mistral/mistral-medium-latest', status: 'http_402' },
     ], getProvider);
     expect(health.collapsed).toBe(false);
-    expect(health.healthyLanes).toEqual(['cohere', 'gemini', 'nvidia', 'omniroute']);
+    expect(health.healthyLanes).toEqual(['codex_cli', 'cohere', 'gemini', 'nvidia', 'omniroute']);
   });
 
   it('molti modelli sullo stesso provider restano UNA corsia', () => {
@@ -129,7 +142,7 @@ describe('AI fleet health (crollo della flotta, run 35995800618)', () => {
       { model: 'mistral/b-latest', status: 'pass' },
       { model: 'mistral/c-latest', status: 'pass' },
       { model: 'omniroute/auto', status: 'pass' },
-    ], getProvider, { minHealthyLanes: 3 });
+    ], getProvider, { minHealthyLanes: 3, productionLane: 'mistral' });
     expect(health.healthyLanes).toEqual(['mistral', 'omniroute']);
     expect(health.collapsed).toBe(true);
   });

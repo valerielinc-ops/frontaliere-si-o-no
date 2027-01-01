@@ -126,8 +126,9 @@ jobs:
 
           # Salute della flotta: il gate Mistral era l'unico a far fallire la run,
           # quindi il crollo dell'intera flotta (4/104 pass il 2026-09-24) restava
-          # verde. Sotto `minHealthyLanes` provider con almeno un pass la run
-          # fallisce: il report qui sotto apre l'issue deduplicata e
+          # verde. Se la corsia di produzione (Codex) non risponde, o sotto
+          # `minHealthyLanes` provider con almeno un pass, la run fallisce: il
+          # report qui sotto apre l'issue deduplicata e
           # close-recovered-failure-issues la chiude alla prima run verde. 402 e
           # no_key sono cause esterne: non si correggono qui, si rendono visibili.
           node -e "
@@ -137,6 +138,7 @@ jobs:
               '## Fleet health',
               '',
               '- corsie sane (provider con >=1 pass): **'+h.healthyLanes.length+'** (minimo '+h.minHealthyLanes+') — '+lanes(h.healthyLanes),
+              '- corsia di produzione ('+h.productionLane+'): '+(h.productionLaneHealthy?'sana':'**NON risponde**'),
               '- modelli pass: '+h.passCount+'/'+h.modelCount,
               '- HTTP 402 (credito/abbonamento, esterno): '+lanes(h.billingLanes),
               '- no_key (chiave assente dal Remote Config, esterno): '+lanes(h.noKeyLanes),
@@ -149,7 +151,7 @@ jobs:
           if node -e "process.exit(require('./.tmp/smoke.json').fleetHealth.collapsed ? 0 : 1)"; then
             node -e "
               const h=require('./.tmp/smoke.json').fleetHealth;
-              console.log('::error title=AI model fleet collapsed::solo '+h.healthyLanes.length+' provider con almeno un pass (minimo '+h.minHealthyLanes+'): '+(h.healthyLanes.join(', ')||'nessuno')+'. 402: '+(h.billingLanes.join(', ')||'-')+'; no_key: '+(h.noKeyLanes.join(', ')||'-')+'; broker Codex '+(h.codexBrokerWired?'attivo':'non attivo')+'.');
+              console.log('::error title=AI model fleet collapsed::corsia di produzione '+h.productionLane+' '+(h.productionLaneHealthy?'sana':'NON risponde')+'; '+h.healthyLanes.length+' provider con almeno un pass (minimo '+h.minHealthyLanes+'): '+(h.healthyLanes.join(', ')||'nessuno')+'. 402: '+(h.billingLanes.join(', ')||'-')+'; no_key: '+(h.noKeyLanes.join(', ')||'-')+'; broker Codex '+(h.codexBrokerWired?'attivo':'non attivo')+'.');
             "
             exit 1
           fi
