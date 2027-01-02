@@ -1,0 +1,27 @@
+{
+  "companyKey": "elmar-eugster-ch",
+  "companyName": "Elmar Eugster AG",
+  "companyHost": "jobs-regional.ch",
+  "verifiedEmployerDomain": "elmar-eugster.ch",
+  "platform": "jobs-regional.ch",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.jobs-regional.ch/de/firma/elmar-eugster-ag"
+  ],
+  "detailTemplate": "/de/job/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 6,
+  "sampleTitles": [
+    "ProjektleiterIn Metallbau ELMAR EUGSTER AG Metallbau und Montagen Salez 60-100% Kennst und magst du die dynamische Welt der Metall- und Stahlbauprojekte? Dann m",
+    "Ausbildung MetallbauerIn EFZ ELMAR EUGSTER AG Metallbau und Montagen Salez 100% Starte jetzt deine Zukunft! Mach eine Lehre als MetallbauerIn. Lehrstelle Job an",
+    "MetallbaukonstrukteurIn EFZ mit Entwicklungsmöglichkeit zum/zur ProjektleiterIn ELMAR EUGSTER AG Metallbau und Montagen Salez 40 - 100% Ist Konstruieren in den",
+    "SpenglerIn im Bereich Hallen- und Fassadenbau ELMAR EUGSTER AG Metallbau und Montagen Salez 40-100% Bist du Profi im Spenglern? Dann melde dich jetzt bei uns. V",
+    "MetallbauerIn ELMAR EUGSTER AG Metallbau und Montagen Salez 40-100% Schlägt dein Herz für den Metall- und Stahlbau? Dann bewirb dich jetzt. Vollzeit Teilzeit Jo"
+  ],
+  "canton": "SG",
+  "sourceLang": "de",
+  "learnedAt": "2027-01-02T11:51:34.593Z",
+  "candidateKey": "elmar-eugster.ch"
+}

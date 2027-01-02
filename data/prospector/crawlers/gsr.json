@@ -1,0 +1,25 @@
+{
+  "companyKey": "gsr",
+  "companyName": "GSR",
+  "companyHost": "recruitingapp-3003.umantis.com",
+  "verifiedEmployerDomain": "gsr.ch",
+  "platform": "umantis.com",
+  "mode": "template",
+  "seedUrls": [
+    "https://recruitingapp-3003.umantis.com/Jobs/All"
+  ],
+  "detailTemplate": "/Vacancies/*/Description/1",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 3,
+  "sampleTitles": [
+    "Fachperson für Ergotherapie für das Autismuszentrum, Pensum 80%",
+    "Fachperson für Logopädie im Autismuszentrum, Pensum ca. 80%",
+    "Fachperson für Heilpädagogische Früherziehung für das Autismuszentrum, Pensum 80%"
+  ],
+  "canton": "BL",
+  "sourceLang": "de",
+  "learnedAt": "2027-01-02T12:03:21.683Z",
+  "candidateKey": "gsr.ch"
+}

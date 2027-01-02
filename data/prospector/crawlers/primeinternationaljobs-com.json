@@ -1,0 +1,27 @@
+{
+  "companyKey": "primeinternationaljobs-com",
+  "companyName": "Prime International Jobs by von Arx",
+  "companyHost": "primeinternationaljobs.com",
+  "verifiedEmployerDomain": "primeinternationaljobs.com",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.primeinternationaljobs.com/jobs-2"
+  ],
+  "detailTemplate": "/jobs-2/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 76,
+  "sampleTitles": [
+    "Jobbeschreibung",
+    "Jobbeschreibung",
+    "Jobbeschreibung",
+    "Jobbeschreibung",
+    "Jobbeschreibung"
+  ],
+  "canton": "TI",
+  "sourceLang": "de",
+  "learnedAt": "2027-01-02T11:48:26.189Z",
+  "candidateKey": "prime-international-jobs-by-von-arx@coira"
+}
