@@ -1,7 +1,7 @@
 {
   "crawlerKey": "forel-klinik",
-  "assembledAt": "2027-01-01T21:58:30.916Z",
-  "runId": "179883726829980621",
+  "assembledAt": "2027-01-02T21:49:44.183Z",
+  "runId": "179892367329982061",
   "jobs": [
     {
       "id": "forel-klinik-8d6d5180b89c",
@@ -34,7 +34,7 @@
       "url": "https://jobs.dualoo.com/portal/w1f713hy/d020ee74-0c6a-4d8b-b280-9aa631999e02/detail?lang=DE",
       "source": "Forel Klinik Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:58:20.752Z",
+      "crawledAt": "2027-01-02T21:49:34.055Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -90,7 +90,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T21:58:20.752Z",
+      "validThrough": "2027-03-23T21:49:34.055Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -125,7 +125,7 @@
       "url": "https://jobs.dualoo.com/portal/w1f713hy/0c4764ff-4c69-417c-a4d4-717850ef1f97/detail?lang=DE",
       "source": "Forel Klinik Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:58:20.416Z",
+      "crawledAt": "2027-01-02T21:49:33.726Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -181,7 +181,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T21:58:20.416Z",
+      "validThrough": "2027-02-01T21:49:33.726Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -216,7 +216,7 @@
       "url": "https://jobs.dualoo.com/portal/w1f713hy/6a2b1556-fc6e-4836-bb0f-3a15adbad05b/detail?lang=DE",
       "source": "Forel Klinik Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:58:20.085Z",
+      "crawledAt": "2027-01-02T21:49:33.394Z",
       "addressLocality": "Ellikon an der Thur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -283,7 +283,7 @@
       },
       "streetAddress": "Islikonerstrasse 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-31T21:58:20.085Z",
+      "validThrough": "2027-02-01T21:49:33.394Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -318,7 +318,7 @@
       "url": "https://jobs.dualoo.com/portal/w1f713hy/b8be6de8-b51a-4ed6-9784-3faec04a74cf/detail?lang=DE",
       "source": "Forel Klinik Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:58:19.751Z",
+      "crawledAt": "2027-01-02T21:49:33.067Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -367,7 +367,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-28T21:58:19.751Z",
+      "validThrough": "2027-03-28T21:49:33.067Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -402,7 +402,7 @@
       "url": "https://jobs.dualoo.com/portal/w1f713hy/e375c196-0287-4d4b-b396-3eb86ae2e3c9/detail?lang=DE",
       "source": "Forel Klinik Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:58:19.411Z",
+      "crawledAt": "2027-01-02T21:49:32.735Z",
       "addressLocality": "Ellikon an der Thur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -448,7 +448,7 @@
       },
       "streetAddress": "Islikonerstrasse 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-31T21:58:19.411Z",
+      "validThrough": "2027-02-01T21:49:32.735Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -482,7 +482,7 @@
       "url": "https://jobs.dualoo.com/portal/w1f713hy/52529712-4906-4d27-9d7b-c1193c734725/detail?lang=DE",
       "source": "Forel Klinik Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:58:19.078Z",
+      "crawledAt": "2027-01-02T21:49:32.401Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -531,7 +531,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T21:58:19.078Z",
+      "validThrough": "2027-03-23T21:49:32.401Z",
       "validThroughSource": "last-observed-window"
     }
   ]
