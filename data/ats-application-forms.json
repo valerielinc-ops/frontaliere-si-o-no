@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2027-01-01T14:02:10.663Z",
+  "updatedAt": "2027-01-02T12:42:22.468Z",
   "snapshots": {
     "teamtailor:mks-pamp-74eaacf6a62f:773e8366508c": {
       "provider": "teamtailor",
@@ -25112,7 +25112,7 @@
         "provider": "workable",
         "sourceUrl": "https://apply.workable.com/debiopharm/j/C796856137/",
         "jobUrl": "https://apply.workable.com/debiopharm/j/C796856137/",
-        "checkedAt": "2026-12-03T05:39:51.085Z",
+        "checkedAt": "2027-01-02T12:42:19.982Z",
         "stage": "",
         "fields": [
           {
@@ -25266,7 +25266,7 @@
       "snapshot": {
         "provider": "ncoreplat",
         "sourceUrl": "https://app.ncoreplat.com/jobposition/820729/junior-accountant-di-cantiere-ch/csc-costruzioni-sa",
-        "checkedAt": "2026-12-03T05:39:51.111Z",
+        "checkedAt": "2027-01-02T12:42:19.997Z",
         "stage": "",
         "fields": [
           {
@@ -25306,13 +25306,13 @@
     "teamtailor:axpo-group-81e0fe9a1d2b:9c0ee9ce43e2": {
       "provider": "teamtailor",
       "jobId": "axpo-group-81e0fe9a1d2b",
-      "jobSlug": "responsabile-geschaftsstelle-elektro-lostorf-m-w-d-ckw-lostorf",
+      "jobSlug": "responsabile-della-sede-elektro-lostorf-m-f-d-ckw-lostorf",
       "jobUrl": "https://ckw.teamtailor.com/jobs/8813394-leiter-in-geschaeftsstelle-elektro-lostorf-w-m-d",
       "snapshot": {
         "provider": "teamtailor",
         "sourceUrl": "https://ckw.teamtailor.com/jobs/8813394-leiter-in-geschaeftsstelle-elektro-lostorf-w-m-d/applications/new",
         "jobUrl": "https://ckw.teamtailor.com/jobs/8813394-leiter-in-geschaeftsstelle-elektro-lostorf-w-m-d",
-        "checkedAt": "2026-12-03T05:39:51.108Z",
+        "checkedAt": "2027-01-02T12:42:19.995Z",
         "stage": "Diese Website verwendet Cookies, um dir das beste Erlebnis bieten zu können.",
         "fields": [
           {
@@ -25439,7 +25439,7 @@
         "provider": "lever",
         "sourceUrl": "https://jobs.lever.co/sonarsource/c496f66e-364d-4978-9a1d-c4b409e55855/apply",
         "jobUrl": "https://jobs.lever.co/sonarsource/c496f66e-364d-4978-9a1d-c4b409e55855",
-        "checkedAt": "2026-12-03T05:39:54.074Z",
+        "checkedAt": "2027-01-02T12:42:20.173Z",
         "stage": "Platform Product Manager",
         "fields": [
           {
@@ -25568,7 +25568,7 @@
         "provider": "recruitee",
         "sourceUrl": "https://tether.recruitee.com/o/technical-product-manager-p2p-core-100-remote-sw/c/new",
         "jobUrl": "https://tether.recruitee.com/o/technical-product-manager-p2p-core-100-remote-sw/c/new",
-        "checkedAt": "2026-12-03T05:39:54.391Z",
+        "checkedAt": "2027-01-02T12:42:19.996Z",
         "stage": "",
         "fields": [
           {
@@ -25602,7 +25602,7 @@
             "kind": "question"
           },
           {
-            "label": "Why are you interested in working at Tether? *Please, note that any submission with unrelated content will be considered incomplete and may be automatically rejected.",
+            "label": "Why are you interested in working at Tether? *Please note that failing to answer this question or uploading a video with unrelated content will be considered an incomplete application and will result in automatic disqualification.",
             "type": "video",
             "required": true,
             "kind": "question"
@@ -25666,13 +25666,13 @@
     "recruitee:tether-6856e457380a:91816633c126": {
       "provider": "recruitee",
       "jobId": "tether-6856e457380a",
-      "jobSlug": "expansion-performance-and-insights-analyst-tether-ch",
+      "jobSlug": "expansion-performance-and-insights-analista-tether-operations-lugano",
       "jobUrl": "https://tether.recruitee.com/o/expansion-performance-and-insights-analyst-5/c/new",
       "snapshot": {
         "provider": "recruitee",
         "sourceUrl": "https://tether.recruitee.com/o/expansion-performance-and-insights-analyst-5/c/new",
         "jobUrl": "https://tether.recruitee.com/o/expansion-performance-and-insights-analyst-5/c/new",
-        "checkedAt": "2026-12-03T05:39:56.455Z",
+        "checkedAt": "2027-01-02T12:42:21.772Z",
         "stage": "",
         "fields": [
           {
@@ -25762,7 +25762,7 @@
         "provider": "teamtailor",
         "sourceUrl": "https://kernkraftwerkleibstadtag.teamtailor.com/jobs/8810892-network-system-engineer-it-ot-m-w-d/applications/new",
         "jobUrl": "https://kernkraftwerkleibstadtag.teamtailor.com/jobs/8810892-network-system-engineer-it-ot-m-w-d",
-        "checkedAt": "2026-12-03T05:39:54.186Z",
+        "checkedAt": "2027-01-02T12:42:21.703Z",
         "stage": "Diese Website verwendet Cookies, um dir das beste Erlebnis bieten zu können.",
         "fields": [
           {
@@ -40836,14 +40836,6 @@
       "attemptCount": 2,
       "outcome": "captured"
     },
-    "ncoreplat:sintetica-1dee0615eb96:0fe92cccb243": {
-      "provider": "ncoreplat",
-      "jobUrl": "https://app.ncoreplat.com/jobposition/792460/regulatory-affairs-specialist-mendrisio-site-ticino-ch/sintetica",
-      "attemptedAt": "2026-12-17T18:21:04.425Z",
-      "nextAttemptAt": "2027-01-16T18:21:04.452Z",
-      "attemptCount": 2,
-      "outcome": "empty"
-    },
     "ncoreplat:sintetica-d948cce11290:25229d9352cf": {
       "provider": "ncoreplat",
       "jobUrl": "https://app.ncoreplat.com/jobposition/808005/cmc-senior-specialist-mendrisio-site-ticino-ch/sintetica",
@@ -42399,57 +42391,57 @@
     "workable:seco-jobroom-c921d91c-642d-4c95-8843-4ae4a8dace37:1eb297dd2197": {
       "provider": "workable",
       "jobUrl": "https://apply.workable.com/debiopharm/j/C796856137",
-      "attemptedAt": "2026-12-03T05:39:51.085Z",
-      "nextAttemptAt": "2027-01-02T05:39:51.337Z",
-      "attemptCount": 1,
+      "attemptedAt": "2027-01-02T12:42:19.982Z",
+      "nextAttemptAt": "2027-02-01T12:42:20.173Z",
+      "attemptCount": 2,
       "outcome": "captured"
     },
     "ncoreplat:company-sja65e:911bc98f902f": {
       "provider": "ncoreplat",
       "jobUrl": "https://app.ncoreplat.com/jobposition/820729/junior-accountant-di-cantiere-ch/csc-costruzioni-sa",
-      "attemptedAt": "2026-12-03T05:39:51.111Z",
-      "nextAttemptAt": "2027-01-02T05:39:54.186Z",
-      "attemptCount": 1,
+      "attemptedAt": "2027-01-02T12:42:19.997Z",
+      "nextAttemptAt": "2027-02-01T12:42:21.772Z",
+      "attemptCount": 2,
       "outcome": "captured"
     },
     "teamtailor:axpo-group-81e0fe9a1d2b:9c0ee9ce43e2": {
       "provider": "teamtailor",
       "jobUrl": "https://ckw.teamtailor.com/jobs/8813394-leiter-in-geschaeftsstelle-elektro-lostorf-w-m-d",
-      "attemptedAt": "2026-12-03T05:39:51.108Z",
-      "nextAttemptAt": "2027-01-02T05:39:54.391Z",
-      "attemptCount": 1,
+      "attemptedAt": "2027-01-02T12:42:19.995Z",
+      "nextAttemptAt": "2027-02-01T12:42:21.884Z",
+      "attemptCount": 2,
       "outcome": "captured"
     },
     "lever:sonarsource-72059ea37058:c017c2b5d8c0": {
       "provider": "lever",
       "jobUrl": "https://jobs.lever.co/sonarsource/c496f66e-364d-4978-9a1d-c4b409e55855",
-      "attemptedAt": "2026-12-03T05:39:54.074Z",
-      "nextAttemptAt": "2027-01-02T05:39:56.333Z",
-      "attemptCount": 1,
+      "attemptedAt": "2027-01-02T12:42:20.173Z",
+      "nextAttemptAt": "2027-02-01T12:42:21.703Z",
+      "attemptCount": 2,
       "outcome": "captured"
     },
     "recruitee:tether-2abf2bc84079:755f9488ab7d": {
       "provider": "recruitee",
       "jobUrl": "https://tether.recruitee.com/o/technical-product-manager-p2p-core-100-remote-sw/c/new",
-      "attemptedAt": "2026-12-03T05:39:54.391Z",
-      "nextAttemptAt": "2027-01-02T05:39:58.449Z",
-      "attemptCount": 1,
+      "attemptedAt": "2027-01-02T12:42:19.996Z",
+      "nextAttemptAt": "2027-02-01T12:42:21.922Z",
+      "attemptCount": 2,
       "outcome": "captured"
     },
     "recruitee:tether-6856e457380a:91816633c126": {
       "provider": "recruitee",
       "jobUrl": "https://tether.recruitee.com/o/expansion-performance-and-insights-analyst-5/c/new",
-      "attemptedAt": "2026-12-03T05:39:56.455Z",
-      "nextAttemptAt": "2027-01-02T05:39:58.449Z",
-      "attemptCount": 1,
+      "attemptedAt": "2027-01-02T12:42:21.772Z",
+      "nextAttemptAt": "2027-02-01T12:42:21.922Z",
+      "attemptCount": 2,
       "outcome": "captured"
     },
     "teamtailor:axpo-group-c34fe4e8bb2b:caec7740cb0c": {
       "provider": "teamtailor",
       "jobUrl": "https://kernkraftwerkleibstadtag.teamtailor.com/jobs/8810892-network-system-engineer-it-ot-m-w-d",
-      "attemptedAt": "2026-12-03T05:39:54.186Z",
-      "nextAttemptAt": "2027-01-02T05:39:59.491Z",
-      "attemptCount": 1,
+      "attemptedAt": "2027-01-02T12:42:21.703Z",
+      "nextAttemptAt": "2027-02-01T12:42:22.465Z",
+      "attemptCount": 2,
       "outcome": "captured"
     },
     "workable:sophia-genetics-3720e1aa6428:de732cdbd805": {

@@ -1,203 +1,6 @@
 [
   {
     "schemaVersion": 3,
-    "runId": "47020029970",
-    "phase": "discovery",
-    "startedAt": "2026-12-03T02:32:30.106Z",
-    "finishedAt": "2026-12-03T03:09:12.732Z",
-    "sources": {
-      "seco": {
-        "attempts": 26,
-        "items": 827,
-        "recordsSeen": 827,
-        "newCandidatesFiled": 72,
-        "outcomes": {
-          "complete": 5,
-          "partial": 21,
-          "unavailable": 0,
-          "malformed": 0
-        },
-        "failureCodes": {
-          "search_window_exceeded": 21
-        },
-        "lastOutcome": "partial",
-        "aggregateOutcome": "partial"
-      },
-      "osm": {
-        "attempts": 3,
-        "items": 6979,
-        "recordsSeen": 6979,
-        "newCandidatesFiled": 40,
-        "outcomes": {
-          "complete": 2,
-          "partial": 1,
-          "unavailable": 0,
-          "malformed": 0
-        },
-        "failureCodes": {
-          "malformed_records": 1
-        },
-        "lastOutcome": "complete",
-        "aggregateOutcome": "partial"
-      },
-      "web": {
-        "attempts": 1,
-        "items": 0,
-        "recordsSeen": 0,
-        "newCandidatesFiled": 0,
-        "outcomes": {
-          "complete": 0,
-          "partial": 0,
-          "unavailable": 1,
-          "malformed": 0
-        },
-        "failureCodes": {
-          "http_503": 1
-        },
-        "lastOutcome": "unavailable",
-        "aggregateOutcome": "unavailable"
-      },
-      "zefix": {
-        "attempts": 1,
-        "items": 69,
-        "recordsSeen": 69,
-        "newCandidatesFiled": 60,
-        "outcomes": {
-          "complete": 1,
-          "partial": 0,
-          "unavailable": 0,
-          "malformed": 0
-        },
-        "failureCodes": {},
-        "lastOutcome": "complete",
-        "aggregateOutcome": "complete"
-      }
-    },
-    "resolvers": {
-      "google_places": {
-        "attempts": 0,
-        "requests": 0,
-        "places": 0,
-        "websites": 0,
-        "verified": 0,
-        "rejected": 0,
-        "outcomes": {
-          "resolved": 0,
-          "no_place": 0,
-          "no_website": 0,
-          "display_name_mismatch": 0,
-          "unverified": 0,
-          "site_unavailable": 0,
-          "budget_exhausted": 0,
-          "api_key_missing": 0,
-          "api_stopped": 0,
-          "unavailable": 0,
-          "not_attempted": 0
-        },
-        "failureCodes": {},
-        "lastOutcome": null
-      }
-    }
-  },
-  {
-    "schemaVersion": 3,
-    "runId": "47020029970",
-    "phase": "trace",
-    "startedAt": "2026-12-03T03:09:13.530Z",
-    "finishedAt": "2026-12-03T04:58:00.497Z",
-    "sources": {
-      "seco": {
-        "attempts": 0,
-        "items": 0,
-        "recordsSeen": 0,
-        "newCandidatesFiled": 0,
-        "outcomes": {
-          "complete": 0,
-          "partial": 0,
-          "unavailable": 0,
-          "malformed": 0
-        },
-        "failureCodes": {},
-        "lastOutcome": null,
-        "aggregateOutcome": null
-      },
-      "osm": {
-        "attempts": 0,
-        "items": 0,
-        "recordsSeen": 0,
-        "newCandidatesFiled": 0,
-        "outcomes": {
-          "complete": 0,
-          "partial": 0,
-          "unavailable": 0,
-          "malformed": 0
-        },
-        "failureCodes": {},
-        "lastOutcome": null,
-        "aggregateOutcome": null
-      },
-      "web": {
-        "attempts": 0,
-        "items": 0,
-        "recordsSeen": 0,
-        "newCandidatesFiled": 0,
-        "outcomes": {
-          "complete": 0,
-          "partial": 0,
-          "unavailable": 0,
-          "malformed": 0
-        },
-        "failureCodes": {},
-        "lastOutcome": null,
-        "aggregateOutcome": null
-      },
-      "zefix": {
-        "attempts": 0,
-        "items": 0,
-        "recordsSeen": 0,
-        "newCandidatesFiled": 0,
-        "outcomes": {
-          "complete": 0,
-          "partial": 0,
-          "unavailable": 0,
-          "malformed": 0
-        },
-        "failureCodes": {},
-        "lastOutcome": null,
-        "aggregateOutcome": null
-      }
-    },
-    "resolvers": {
-      "google_places": {
-        "attempts": 534,
-        "requests": 273,
-        "places": 257,
-        "websites": 237,
-        "verified": 9,
-        "rejected": 183,
-        "outcomes": {
-          "resolved": 9,
-          "no_place": 15,
-          "no_website": 20,
-          "display_name_mismatch": 134,
-          "unverified": 49,
-          "site_unavailable": 45,
-          "budget_exhausted": 261,
-          "api_key_missing": 0,
-          "api_stopped": 0,
-          "unavailable": 1,
-          "not_attempted": 0
-        },
-        "failureCodes": {
-          "transport": 1,
-          "http_403": 4
-        },
-        "lastOutcome": "budget_exhausted"
-      }
-    }
-  },
-  {
-    "schemaVersion": 3,
     "runId": "47266508062",
     "phase": "discovery",
     "startedAt": "2026-12-04T04:28:41.094Z",
@@ -5819,6 +5622,203 @@
           "http_429": 1
         },
         "lastOutcome": "display_name_mismatch"
+      }
+    }
+  },
+  {
+    "schemaVersion": 3,
+    "runId": "53275896609",
+    "phase": "discovery",
+    "startedAt": "2027-01-02T09:08:22.612Z",
+    "finishedAt": "2027-01-02T09:27:07.225Z",
+    "sources": {
+      "seco": {
+        "attempts": 26,
+        "items": 748,
+        "recordsSeen": 748,
+        "newCandidatesFiled": 4,
+        "outcomes": {
+          "complete": 5,
+          "partial": 21,
+          "unavailable": 0,
+          "malformed": 0
+        },
+        "failureCodes": {
+          "search_window_exceeded": 21
+        },
+        "lastOutcome": "partial",
+        "aggregateOutcome": "partial"
+      },
+      "osm": {
+        "attempts": 3,
+        "items": 2757,
+        "recordsSeen": 2757,
+        "newCandidatesFiled": 4,
+        "outcomes": {
+          "complete": 2,
+          "partial": 1,
+          "unavailable": 0,
+          "malformed": 0
+        },
+        "failureCodes": {
+          "malformed_records": 1
+        },
+        "lastOutcome": "complete",
+        "aggregateOutcome": "partial"
+      },
+      "web": {
+        "attempts": 1,
+        "items": 29,
+        "recordsSeen": 29,
+        "newCandidatesFiled": 22,
+        "outcomes": {
+          "complete": 0,
+          "partial": 1,
+          "unavailable": 0,
+          "malformed": 0
+        },
+        "failureCodes": {
+          "http_400": 1
+        },
+        "lastOutcome": "partial",
+        "aggregateOutcome": "partial"
+      },
+      "zefix": {
+        "attempts": 1,
+        "items": 76,
+        "recordsSeen": 76,
+        "newCandidatesFiled": 60,
+        "outcomes": {
+          "complete": 1,
+          "partial": 0,
+          "unavailable": 0,
+          "malformed": 0
+        },
+        "failureCodes": {},
+        "lastOutcome": "complete",
+        "aggregateOutcome": "complete"
+      }
+    },
+    "resolvers": {
+      "google_places": {
+        "attempts": 0,
+        "requests": 0,
+        "places": 0,
+        "websites": 0,
+        "verified": 0,
+        "rejected": 0,
+        "outcomes": {
+          "resolved": 0,
+          "no_place": 0,
+          "no_website": 0,
+          "display_name_mismatch": 0,
+          "unverified": 0,
+          "site_unavailable": 0,
+          "budget_exhausted": 0,
+          "api_key_missing": 0,
+          "api_stopped": 0,
+          "unavailable": 0,
+          "not_attempted": 0
+        },
+        "failureCodes": {},
+        "lastOutcome": null
+      }
+    }
+  },
+  {
+    "schemaVersion": 3,
+    "runId": "53275896609",
+    "phase": "trace",
+    "startedAt": "2027-01-02T09:27:08.993Z",
+    "finishedAt": "2027-01-02T11:24:54.537Z",
+    "sources": {
+      "seco": {
+        "attempts": 0,
+        "items": 0,
+        "recordsSeen": 0,
+        "newCandidatesFiled": 0,
+        "outcomes": {
+          "complete": 0,
+          "partial": 0,
+          "unavailable": 0,
+          "malformed": 0
+        },
+        "failureCodes": {},
+        "lastOutcome": null,
+        "aggregateOutcome": null
+      },
+      "osm": {
+        "attempts": 0,
+        "items": 0,
+        "recordsSeen": 0,
+        "newCandidatesFiled": 0,
+        "outcomes": {
+          "complete": 0,
+          "partial": 0,
+          "unavailable": 0,
+          "malformed": 0
+        },
+        "failureCodes": {},
+        "lastOutcome": null,
+        "aggregateOutcome": null
+      },
+      "web": {
+        "attempts": 0,
+        "items": 0,
+        "recordsSeen": 0,
+        "newCandidatesFiled": 0,
+        "outcomes": {
+          "complete": 0,
+          "partial": 0,
+          "unavailable": 0,
+          "malformed": 0
+        },
+        "failureCodes": {},
+        "lastOutcome": null,
+        "aggregateOutcome": null
+      },
+      "zefix": {
+        "attempts": 0,
+        "items": 0,
+        "recordsSeen": 0,
+        "newCandidatesFiled": 0,
+        "outcomes": {
+          "complete": 0,
+          "partial": 0,
+          "unavailable": 0,
+          "malformed": 0
+        },
+        "failureCodes": {},
+        "lastOutcome": null,
+        "aggregateOutcome": null
+      }
+    },
+    "resolvers": {
+      "google_places": {
+        "attempts": 213,
+        "requests": 213,
+        "places": 206,
+        "websites": 183,
+        "verified": 18,
+        "rejected": 141,
+        "outcomes": {
+          "resolved": 18,
+          "no_place": 7,
+          "no_website": 23,
+          "display_name_mismatch": 78,
+          "unverified": 63,
+          "site_unavailable": 24,
+          "budget_exhausted": 0,
+          "api_key_missing": 0,
+          "api_stopped": 0,
+          "unavailable": 0,
+          "not_attempted": 0
+        },
+        "failureCodes": {
+          "http_403": 2,
+          "http_404": 1
+        },
+        "lastOutcome": "unverified"
       }
     }
   }
