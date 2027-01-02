@@ -251,3 +251,23 @@ it('never leaves another language worse off when a recovered row names one alone
     }
   }
 }, 300_000);
+
+it('rinvia dal Vallese alla stessa offerta scaduta a Berna nelle quattro lingue', async () => {
+  const slugs = byLocale((locale) => slugOf(locale, 'verlegung').replace(/biel$/, 'bern'));
+  const oldPaths = byLocale((locale) => buildCanonicalJobDetailPath(locale, 'VS', slugs[locale]));
+  const newPaths = byLocale((locale) => buildCanonicalJobDetailPath(locale, 'BE', slugs[locale]));
+  const registry = Object.fromEntries(LOCALES.map((locale) => [slugs[locale], { [locale]: oldPaths[locale] }]));
+  const before = await buildSite(registry, [posting(slugs.it, 'ARCHIVIOTEST', slugs, 'Bern', 'VS')]);
+  const mirror = buildCanonicalJobDetailPath('it', 'TI', slugs.it);
+  const after = await buildSite(registry, [{
+    ...posting(slugs.it, 'ARCHIVIOTEST', slugs, 'Bern', 'BE'),
+    routeOwners: [{ locale: 'it', slug: slugs.it, path: mirror, canton: 'TI' }],
+  }]);
+  expect(after.page(mirror)).toContain('ARCHIVIOTEST');
+  for (const locale of LOCALES) {
+    expect(before.page(oldPaths[locale]), oldPaths[locale]).not.toBeNull();
+    expect(after.page(newPaths[locale]), newPaths[locale]).toContain(`${TITLE[locale]} ARCHIVIOTEST`);
+    expect(after.page(oldPaths[locale]), oldPaths[locale]).toBeNull();
+    expect(after.redirect(locale, oldPaths[locale]), oldPaths[locale]).toBe(newPaths[locale]);
+  }
+}, 300_000);

@@ -137,7 +137,8 @@ describe('expired slice overflow', () => {
     expect(source).toContain('if (expiredArchiveOwners.hasRouteClaim(path)) return expiredArchiveOwners.matchesRoute(job, path);');
     expect(source).toContain('&& !expiredArchiveRouteReplacesRegistry(locale, slug, relPath, tracking, nativeJobPrefixByLocaleAndSlug, archiveRoute)');
     expect(source).toContain('archiveOwnedRoutePath({ locale: routeLocale, slug, path: routePath, archive: ejData');
-    expect(source).toContain('if (!sweepTask.pathScoped');
+    expect(source).toContain('if ((!sweepTask.pathScoped || canMoveScopedArchiveRoute)');
+    expect(source).toContain('expiredArchiveOwners.hasOneScopedOwner(expiredRouteOwner, locale, slug)');
     expect(source).toContain('if (expiredArchiveOwners.pathScopedRoutes(slug).length > 0) expiredSlugs.push(slug);');
     expect(source).toContain('expiredRouteOwnedByAnotherArchive(demandLocale, demandPath, ejData)');
     const recency = source.slice(source.indexOf('const _expiredSlugRecency ='), source.indexOf('expiredSlugs.sort('));
@@ -246,6 +247,8 @@ describe('expired slice overflow', () => {
     try {
       owners.add([ag, sg], 1, () => 1, (candidate) => candidate === slug, undefined, (job) => ({ id: job.id }));
       expect(owners.pathScopedRoutes(slug).length).toBeGreaterThan(0);
+      expect(owners.hasOneScopedOwner(ag, 'it', slug)).toBe(false);
+      expect(owners.hasOneScopedOwner(sg, 'it', slug)).toBe(false);
       expect(owners.selectedMetadataFor(slug)).toBeUndefined();
       expect(owners.selectedMetadataCount).toBe(0);
     } finally { overflow.close(); }
@@ -279,6 +282,8 @@ describe('expired slice overflow', () => {
       expect(owners.pathScopedRoutes(targetSlug).map(({ path }) => path).sort()).toEqual([
         canonicalRoutePath('fr', 'AG', targetSlug), canonicalRoutePath('fr', 'SG', targetSlug),
       ].sort());
+      expect(owners.hasOneScopedOwner(ag, 'fr', targetSlug)).toBe(false);
+      expect(owners.hasOneScopedOwner(sg, 'fr', targetSlug)).toBe(false);
       const sourcePlan = owners.selectedMetadataFor<{ identity: number; reference: number; rank: number }>(sourceSlug)!;
       const legacyArchive = primary.get(sourceSlug) ?? overflow.get(sourceSlug)!;
       const readsAfterLegacyLookup = overflow.diskReadCount;
@@ -746,6 +751,8 @@ describe('expired slice overflow', () => {
           [...allLocaleRoutePaths('AG', slug), tiPath].sort(),
         );
         expect(routes.every(({ job, path }) => job === exact && owners.matchesRoute(exact, path))).toBe(true);
+        // Una scheda di rango più basso, con cantone ignoto, non toglie il rinvio.
+        expect(owners.hasOneScopedOwner(exact, 'it', slug)).toBe(true);
       } finally { overflow.close(); }
     }
   });
@@ -788,6 +795,8 @@ describe('expired slice overflow', () => {
         expect(owners.hasRouteClaim(tiPath)).toBe(true);
         expect(owners.matchesRoute(exact, agPath)).toBe(false);
         expect(owners.matchesRoute(exact, tiPath)).toBe(false);
+        expect(owners.hasOneScopedOwner(exact, 'it', slug)).toBe(false);
+        expect(owners.hasOneScopedOwner(exact, 'de', slug)).toBe(true);
         expect(routes.every(({ job, path }) => job === exact && owners.matchesRoute(exact, path))).toBe(true);
         expect(owners.exactClaimStats()).toEqual({ claims: 5, resolved: 3, payloadMissing: 0, ambiguous: 2, unverified: 0 });
       } finally { overflow.close(); }

@@ -16278,6 +16278,8 @@ ${staticAnalyticsHtml}
  // Records read together, before the sweep needs them: one at a time, each of
  // the 241,000 reads of a leg blocked the only render thread for 1.3 ms.
  const EXPIRED_SWEEP_READ_AHEAD = 64;
+
+ let recordedExpiredArchiveEvidence = false;
  for (let expiredSlugIndex = 0; expiredSlugIndex < expiredSweepTasks.length; expiredSlugIndex++) {
  if (expiredSlugIndex % EXPIRED_SWEEP_READ_AHEAD === 0) {
   expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.archiveRead);
@@ -16650,7 +16652,16 @@ ${staticAnalyticsHtml}
  // another one: hand the section to the job-canon map (`expired-route`), so the
  // registry path (404 at the origin, no stub) is 301ed here by the Worker.
  // Decided here, before the shard filter, like the claim itself.
- if (!sweepTask.pathScoped
+ // Una pagina canonica può avere anche specchi storici. Il rinvio è
+ // ammesso solo se il vecchio indirizzo del registro non ha un proprietario esatto.
+ const scopedCanonical = sweepTask.pathScoped && expiredRouteOwner
+  ? resolveExpiredCanonicalRouteForEmission(expiredRouteOwner, locale, slug, expiredRouteSlugClaims)
+  : undefined;
+ const canMoveScopedArchiveRoute = expiredRouteOwner && scopedCanonical?.kind === 'resolved'
+  && scopedCanonical.path === withSlash(relPath)
+  && !expiredArchiveOwners.hasRouteClaim(registryRoute(locale, slug) ?? '')
+  && expiredArchiveOwners.hasOneScopedOwner(expiredRouteOwner, locale, slug);
+ if ((!sweepTask.pathScoped || canMoveScopedArchiveRoute)
      && expiredArchiveRouteReplacesRegistry(locale, slug, relPath, tracking, nativeJobPrefixByLocaleAndSlug, __slArchiveRoute(locale, relPath))
      && expiredRouteWritable(relPath)) {
   expiredRouteLedger.set(expiredRouteLedgerKey(locale, slug), expiredRoutePrefix(relPath));
@@ -17448,6 +17459,7 @@ ${staticAnalyticsHtml}
   if (canRecordOffensiveAliasTarget) recordOffensiveAliasTarget(relPath, slug, ejData);
   if (!expiredRobotsTag.includes('noindex')) expiredIndexableLocales.add(locale);
   if (expiredArchiveOverflowOwned) {
+   recordedExpiredArchiveEvidence = true;
    expiredArchivePublicationEvidence.record({
     locale,
     expectedNoindex: expiredRobotsTag.includes('noindex'),
@@ -17622,7 +17634,7 @@ ${staticAnalyticsHtml}
  await releaseExpiredHtmlCacheChunk();
  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.forcedGc);
  maybeForceJobsSeoHtmlGc();
- if (expiredArchiveOverflowPopulation > 0) {
+ if (expiredArchiveOverflowPopulation > 0 || recordedExpiredArchiveEvidence) {
   // The no-cache chunk path drains in-flight writes but deliberately leaves
   // the collector's sub-threshold buffer queued. The evidence writer reads
   // canary files from dist, so flush that final buffer first; otherwise it
