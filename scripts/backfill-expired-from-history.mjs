@@ -38,6 +38,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
+import { ROUTE_REASONS, ROUTE_SAMPLE_LIMIT } from './lib/backfill-route-evidence.mjs';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { mergeUrlKey } from './lib/job-url-key.mjs';
 import {
@@ -635,97 +636,226 @@ function routeOwnersByKey(records) {
   return owners;
 }
 
+function routeSnapshotRecord(routeKey, holders, isAmbiguousIdentity) {
+  const owners = new Set();
+  const cantons = new Set();
+  const ownerGroups = [];
+  for (const holder of holders) {
+    if (holder.identities.size === 0) owners.add('unknown');
+    else for (const identity of holder.identities) owners.add(identity);
+    ownerGroups.push({
+      identities: [...holder.identities].sort(),
+      proven: [...holder.identities]
+        .filter((identity) => identity.startsWith('id:') || !isAmbiguousIdentity(identity))
+        .sort(),
+      declared: [...declaredSourcePostingIdentities(holder.record)].sort(),
+    });
+    if (holder.canton) cantons.add(holder.canton);
+  }
+  ownerGroups.sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b)));
+  return {
+    routeKey,
+    locale: holders[0]?.locale,
+    slug: holders[0]?.slug,
+    owners: [...owners].sort(),
+    ownerGroups,
+    cantons: [...cantons].sort(),
+    resolved: holders.every((holder) => holder.routeResolved),
+  };
+}
+
 function routeSnapshot(ownersByKey, isAmbiguousIdentity) {
   return [...ownersByKey.entries()]
     .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
-    .map(([routeKey, holders]) => {
-      const owners = new Set();
-      const cantons = new Set();
-      const ownerGroups = [];
-      for (const holder of holders) {
-        if (holder.identities.size === 0) owners.add('unknown');
-        else for (const identity of holder.identities) owners.add(identity);
-        ownerGroups.push({
-          identities: [...holder.identities].sort(),
-          proven: [...holder.identities]
-            .filter((identity) => identity.startsWith('id:') || !isAmbiguousIdentity(identity))
-            .sort(),
-          declared: [...declaredSourcePostingIdentities(holder.record)].sort(),
-        });
-        if (holder.canton) cantons.add(holder.canton);
-      }
-      ownerGroups.sort((a, b) => JSON.stringify(a).localeCompare(JSON.stringify(b)));
-      return {
-        routeKey,
-        locale: holders[0]?.locale,
-        slug: holders[0]?.slug,
-        owners: [...owners].sort(),
-        ownerGroups,
-        cantons: [...cantons].sort(),
-        resolved: holders.every((holder) => holder.routeResolved),
-      };
-    });
+    .map(([routeKey, holders]) => routeSnapshotRecord(routeKey, holders, isAmbiguousIdentity));
 }
 
-function routeOwnershipConflicts(ownersByKey, isAmbiguousIdentity) {
-  const conflicts = [];
+function unresolvedKeyOf({ locale, slug }) {
+  return `unresolved:${JSON.stringify([locale, slug])}`;
+}
+
+export function writeRouteEvidenceJsonl(filePath, {
+  crawlerKey, beforeByKey, candidateByKey, afterByKey, isAmbiguousIdentity, reasons,
+}) {
+  const maps = [beforeByKey, candidateByKey, afterByKey];
+  const totals = Object.fromEntries(ROUTE_REASONS.map((reason) => [reason, 0]));
+  const samples = new Map();
+  let unchanged = 0;
+  const identities = new WeakMap();
+  const ownerFacts = (holder) => {
+    if (!identities.has(holder.record)) {
+      const all = [...routeOwnerIdentities(holder.record)].sort();
+      identities.set(holder.record, {
+        proven: all.filter((id) => id.startsWith('id:') || !isAmbiguousIdentity(id)),
+        declared: [...declaredSourcePostingIdentities(holder.record)].sort(),
+      });
+    }
+    return identities.get(holder.record);
+  };
+  const view = (holder) => ({
+    ...ownerFacts(holder),
+    source: holder.source,
+    locale: holder.locale,
+    routeSlug: holder.slug,
+    resolved: holder.routeResolved,
+    canton: holder.canton || '',
+    identities: [...holder.identities].sort(),
+    slug: holder.identities.size === 0 ? holder.record.slug || '' : '',
+    title: holder.identities.size === 0 ? holder.record.title || '' : '',
+  });
+  const sameHolders = (left, right) => {
+    if (left === right) return true;
+    if (left.length !== right.length) return false;
+    const leftViews = left.map(view);
+    const rightViews = right.map(view);
+    return isDeepStrictEqual(leftViews, rightViews)
+      || isDeepStrictEqual(leftViews.map((holder) => JSON.stringify(holder)).sort(),
+        rightViews.map((holder) => JSON.stringify(holder)).sort());
+  };
+  const visit = (key) => {
+    const matches = ROUTE_REASONS.filter((reason) => reasons[reason]?.has(key));
+    if (matches.length === 0) {
+      const [before, candidate, after] = maps.map((map) => map.get(key) || []);
+      if (sameHolders(before, candidate) && sameHolders(before, after)) {
+        unchanged++;
+        return;
+      }
+      matches.push('changed');
+    }
+    const sampledFor = matches.filter((reason) => ++totals[reason] <= ROUTE_SAMPLE_LIMIT);
+    if (sampledFor.length > 0) samples.set(key, sampledFor);
+  };
+  for (let phase = 0; phase < maps.length; phase++) {
+    for (const key of maps[phase].keys()) {
+      if (!maps.slice(0, phase).some((map) => map.has(key))) visit(key);
+    }
+  }
+
+  // Per una chiave senza cantone servono anche i titolari delle rotte risolte dello stesso slug.
+  const includePeers = [...samples.keys()].some((key) => key.startsWith('unresolved:'));
+  const related = maps.map((map) => {
+    const groups = new Map();
+    if (!includePeers) return groups;
+    for (const [key, holders] of map) {
+      if (key.startsWith('unresolved:')) continue;
+      for (const holder of holders) {
+        const unresolvedKey = unresolvedKeyOf(holder);
+        if (!samples.has(unresolvedKey)) continue;
+        const peers = groups.get(unresolvedKey) || [];
+        peers.push(holder);
+        groups.set(unresolvedKey, peers);
+      }
+    }
+    return groups;
+  });
+  const append = (record) => fs.appendFileSync(filePath, `${JSON.stringify({ crawlerKey, ...record })}\n`, 'utf8');
+  append({ type: 'snapshot-start', schemaVersion: 3, counts: maps.map((map) => map.size) });
+  for (const [routeKey, sampledFor] of samples) {
+    // I gruppi indicano uguaglianza profonda della scheda senza esportarne il contenuto.
+    const phases = maps.map((map) => map.get(routeKey) || []);
+    const records = [];
+    for (const holders of phases) {
+      for (const holder of holders) {
+        if (holder.identities.size === 0
+          && !records.some((record) => isDeepStrictEqual(record, holder.record))) records.push(holder.record);
+      }
+    }
+    const encode = (holder) => {
+      const exact = records.findIndex((record) => isDeepStrictEqual(record, holder.record));
+      return { ...view(holder), exact: exact < 0 ? null : exact };
+    };
+    append({
+      type: 'route-sample', routeKey, sampledFor,
+      phases: phases.map((holders) => holders.map(encode)),
+      peers: related.map((map) => (map.get(routeKey) || []).map(view)),
+    });
+  }
+  append({
+    type: 'snapshot-end', unchanged, samples: samples.size,
+    reasons: Object.fromEntries(ROUTE_REASONS.map((reason) => [
+      reason, { total: totals[reason], truncated: totals[reason] > ROUTE_SAMPLE_LIMIT },
+    ])),
+  });
+}
+
+function addRouteOwnershipConflictKeys(ownersByKey, isAmbiguousIdentity, conflicts) {
   for (const [routeKey, holders] of ownersByKey) {
     if (holders.length < 2) continue;
     for (let left = 0; left < holders.length; left += 1) {
+      let conflicted = false;
       for (let right = left + 1; right < holders.length; right += 1) {
         if (holders[left].routeResolved && holders[right].routeResolved
           && sameProvenRouteOwner(holders[left].record, holders[right].record, isAmbiguousIdentity)) continue;
-        conflicts.push({
-          routeKey,
-          owners: [
-            holders[left].identities.size > 0 ? [...holders[left].identities].sort() : ['unknown'],
-            holders[right].identities.size > 0 ? [...holders[right].identities].sort() : ['unknown'],
-          ],
-          cantons: [holders[left].canton, holders[right].canton],
-          sources: [holders[left].source, holders[right].source],
-        });
+        conflicts.add(routeKey);
+        conflicted = true;
         break;
       }
-      if (conflicts.at(-1)?.routeKey === routeKey) break;
+      if (conflicted) break;
     }
   }
   const byLocaleSlug = new Map();
   for (const holders of ownersByKey.values()) {
     for (const holder of holders) {
       const key = `${holder.locale}:${holder.slug}`;
-      const group = byLocaleSlug.get(key) || { resolved: new Set(), unresolved: new Set() };
-      (holder.routeResolved ? group.resolved : group.unresolved).add(holder);
+      const group = byLocaleSlug.get(key) || { resolved: null, unresolved: null };
+      if (holder.routeResolved) group.resolved ||= holder;
+      else group.unresolved ||= holder;
       byLocaleSlug.set(key, group);
     }
   }
-  const conflictKeys = new Set(conflicts.map((conflict) => conflict.routeKey));
   for (const [localeSlugKey, group] of byLocaleSlug) {
-    if (group.unresolved.size === 0 || group.resolved.size === 0) continue;
+    if (!group.unresolved || !group.resolved) continue;
     const [locale, ...slugParts] = localeSlugKey.split(':');
     const slug = slugParts.join(':');
     const routeKey = `unresolved:${JSON.stringify([locale, slug])}`;
-    if (conflictKeys.has(routeKey)) continue;
-    const unresolved = [...group.unresolved][0];
-    const resolved = [...group.resolved][0];
-    conflicts.push({
-      routeKey,
-      owners: [
-        unresolved.identities.size > 0 ? [...unresolved.identities].sort() : ['unknown'],
-        resolved.identities.size > 0 ? [...resolved.identities].sort() : ['unknown'],
-      ],
-      cantons: [unresolved.canton, resolved.canton],
-      sources: [unresolved.source, resolved.source],
-    });
+    if (conflicts.has(routeKey)) continue;
+    conflicts.add(routeKey);
   }
-  return conflicts;
+}
+
+/**
+ * Who claims each of `routeKeys`, one signature per record. An `unresolved:`
+ * key names a locale and slug whose canton is unknown for some claimant, so it
+ * collects every holder of that locale and slug.
+ */
+function routeClaimants(ownersByKey, routeKeys) {
+  const claimants = new Map([...routeKeys].map((routeKey) => [routeKey, new Set()]));
+  for (const [routeKey, holders] of ownersByKey) {
+    for (const holder of holders) {
+      const signature = JSON.stringify([
+        holder.source,
+        holder.canton || '',
+        holder.identities.size > 0
+          ? [...holder.identities].sort()
+          : [holder.record?.slug || '', holder.record?.title || ''],
+      ]);
+      for (const key of new Set([routeKey, unresolvedKeyOf(holder)])) claimants.get(key)?.add(signature);
+    }
+  }
+  return claimants;
+}
+
+export function conflictsAlreadyOnDisk(routeKeys, { before, after }) {
+  if (routeKeys.size === 0) return new Set();
+  const claimantsBefore = routeClaimants(before, routeKeys);
+  const claimantsAfter = after.map((ownersByKey) => routeClaimants(ownersByKey, routeKeys));
+  return new Set([...routeKeys].filter((routeKey) => {
+    const known = claimantsBefore.get(routeKey);
+    // Uguaglianza, non inclusione: chi sparisce dalla rotta è un proprietario perso.
+    return known.size > 1
+      && claimantsAfter.every((claimants) => claimants.get(routeKey).size === known.size
+        && [...claimants.get(routeKey)].every((claimant) => known.has(claimant)));
+  }));
 }
 
 function routeOwnerChanges(beforeByKey, afterByKey, isAmbiguousIdentity) {
-  const lost = [...beforeByKey.keys()].filter((routeKey) => !afterByKey.has(routeKey)).sort();
-  const added = [...afterByKey.keys()].filter((routeKey) => !beforeByKey.has(routeKey)).sort();
-  const ownerChanged = [];
-  const cantonLost = [];
-  const unresolved = [];
+  const lost = new Set();
+  const added = new Set();
+  const ownerChanged = new Set();
+  const cantonLost = new Set();
+  const unresolved = new Set();
+  for (const routeKey of beforeByKey.keys()) if (!afterByKey.has(routeKey)) lost.add(routeKey);
+  for (const routeKey of afterByKey.keys()) if (!beforeByKey.has(routeKey)) added.add(routeKey);
   const cantonsOf = (holders) => new Set(holders.map((holder) => holder.canton).filter(Boolean));
   const sameUnresolvedOwner = (left, right) => {
     if (left.identities.size > 0 && right.identities.size > 0) {
@@ -738,14 +868,14 @@ function routeOwnerChanges(beforeByKey, afterByKey, isAmbiguousIdentity) {
       if (current.routeResolved) continue;
       const priorHolders = beforeByKey.get(routeKey) || [];
       if (!priorHolders.some((prior) => !prior.routeResolved && sameUnresolvedOwner(prior, current))) {
-        unresolved.push(routeKey);
+        unresolved.add(routeKey);
       }
     }
   }
   for (const [routeKey, priorHolders] of beforeByKey) {
     const currentHolders = afterByKey.get(routeKey);
     if (!currentHolders) {
-      if (cantonsOf(priorHolders).size > 0) cantonLost.push(routeKey);
+      if (cantonsOf(priorHolders).size > 0) cantonLost.add(routeKey);
       continue;
     }
     const hadKnownOwner = priorHolders.some((holder) => holder.identities.size > 0);
@@ -769,10 +899,10 @@ function routeOwnerChanges(beforeByKey, afterByKey, isAmbiguousIdentity) {
         return false;
       });
     if (unknownHolderLost || (hadKnownOwner && everyPriorOwnerLost)) {
-      ownerChanged.push(routeKey);
+      ownerChanged.add(routeKey);
     }
     const currentCantons = cantonsOf(currentHolders);
-    if ([...cantonsOf(priorHolders)].some((canton) => !currentCantons.has(canton))) cantonLost.push(routeKey);
+    if ([...cantonsOf(priorHolders)].some((canton) => !currentCantons.has(canton))) cantonLost.add(routeKey);
   }
   return { lost, added, ownerChanged, cantonLost, unresolved };
 }
@@ -787,6 +917,7 @@ export function processSlice(sliceFile, {
   expiredDir = path.join(rootDir, 'data', 'jobs', 'expired', 'by-crawler'),
   deduplicateHistoryBlobs = true,
   includeRouteSnapshots = Boolean(process.env.BACKFILL_ROUTE_EVIDENCE_PATH),
+  onRouteEvidence = null,
 } = {}) {
   const crawlerKey = path.basename(sliceFile, '.json');
   const currentRel = `data/jobs/by-crawler/${sliceFile}`;
@@ -948,7 +1079,6 @@ export function processSlice(sliceFile, {
     ...currentJobs.map((record) => ({ record, source: 'active' })),
     ...existing.map((record) => ({ record, source: 'expired' })),
   ]);
-
   const bySlug = new Map();
   for (const ej of existing) {
     if (ej?.slug) bySlug.set(archiveEntryKey(ej), ej);
@@ -960,10 +1090,6 @@ export function processSlice(sliceFile, {
   for (const { json } of historicalExpiredByRoute.values()) {
     listingIdentities.addArchiveRow(JSON.parse(json));
   }
-  const routesBefore = includeRouteSnapshots
-    ? routeSnapshot(routeOwnersBefore, listingIdentities.isAmbiguous)
-    : null;
-
   // What the archive serves before this run: none of it may disappear below.
   const routesServedBefore = new Set(routeOwnersByKey(
     existing.map((record) => ({ record, source: 'expired' })),
@@ -1101,6 +1227,9 @@ export function processSlice(sliceFile, {
   // distinction cannot disable safe same-route dedup elsewhere in the slice.
   const archiveCandidates = [...bySlug.values()]
     .sort((a, b) => compareExpiredAt(b.expiredAt, a.expiredAt));
+  const routesBefore = includeRouteSnapshots
+    ? routeSnapshot(routeOwnersBefore, listingIdentities.isAmbiguous)
+    : null;
   // Last boundary before the write: whatever step caused it, a route the
   // archive served on entry and nobody serves now would become a 404. Keep the
   // archive on disk untouched and say which routes were at stake.
@@ -1119,47 +1248,94 @@ export function processSlice(sliceFile, {
     : null;
   const candidateRouteChanges = routeOwnerChanges(routeOwnersBefore, routeOwnersAfter, listingIdentities.isAmbiguous);
   const persistedRouteChanges = routeOwnerChanges(routeOwnersBefore, persistedRouteOwners, listingIdentities.isAmbiguous);
-  const routeChanges = Object.fromEntries(
-    ['lost', 'added', 'ownerChanged', 'cantonLost', 'unresolved'].map((field) => [
-      field,
-      [...new Set([
-        ...candidateRouteChanges[field],
-        ...persistedRouteChanges[field],
-      ])].sort(),
-    ]),
-  );
-  const ownershipConflictsByRoute = new Map();
-  for (const conflict of [
-    ...routeOwnershipConflicts(routeOwnersAfter, listingIdentities.isAmbiguous),
-    ...routeOwnershipConflicts(persistedRouteOwners, listingIdentities.isAmbiguous),
-  ]) {
-    if (!ownershipConflictsByRoute.has(conflict.routeKey)) {
-      ownershipConflictsByRoute.set(conflict.routeKey, conflict);
-    }
+  const routeChanges = {};
+  for (const field of ['lost', 'added', 'ownerChanged', 'cantonLost', 'unresolved']) {
+    routeChanges[field] = new Set(candidateRouteChanges[field]);
+    for (const routeKey of persistedRouteChanges[field]) routeChanges[field].add(routeKey);
   }
-  const ownershipConflicts = [...ownershipConflictsByRoute.values()];
-  const lostDuringCollapse = [...servedAfter].filter((routeKey) => !persistedRouteOwners.has(routeKey));
-  const duplicateArchiveRoutes = duplicateExpiredRouteKeys(archived);
-  const droppedRoutes = [...routesServedBefore].filter((routeKey) => !servedAfter.has(routeKey));
-  const refusedRouteKeys = new Set([
-    ...droppedRoutes,
-    ...lostDuringCollapse,
-    ...duplicateArchiveRoutes,
-    ...routeChanges.lost,
-    ...routeChanges.ownerChanged,
-    ...routeChanges.cantonLost,
-    ...routeChanges.unresolved,
-    ...ownershipConflicts.map((conflict) => conflict.routeKey),
-  ]);
+  const ownershipConflictKeys = new Set();
+  addRouteOwnershipConflictKeys(routeOwnersAfter, listingIdentities.isAmbiguous, ownershipConflictKeys);
+  addRouteOwnershipConflictKeys(persistedRouteOwners, listingIdentities.isAmbiguous, ownershipConflictKeys);
+  const lostDuringCollapse = new Set([...servedAfter].filter((routeKey) => !persistedRouteOwners.has(routeKey)));
+  const duplicateArchiveRoutes = new Set(duplicateExpiredRouteKeys(archived));
+  // Two postings already share these routes on disk. Refusing the slice keeps
+  // the conflict and also drops every job it could recover: on 2027-01-01
+  // a-group, with five such routes, stopped the whole batch. A conflict that
+  // is new, or that gains a claimant, is still refused.
+  const preexistingConflictKeys = conflictsAlreadyOnDisk(
+    new Set([...ownershipConflictKeys, ...duplicateArchiveRoutes]),
+    { before: routeOwnersBefore, after: [routeOwnersAfter, persistedRouteOwners] },
+  );
+  for (const routeKey of preexistingConflictKeys) {
+    ownershipConflictKeys.delete(routeKey);
+    duplicateArchiveRoutes.delete(routeKey);
+  }
+  if (preexistingConflictKeys.size > 0) {
+    console.warn(
+      `::warning::backfill-expired-from-history/${sliceFile}: ${preexistingConflictKeys.size} route(s) already `
+      + `claimed by more than one posting, left as they are: ${[...preexistingConflictKeys].slice(0, 5).join(', ')}`,
+    );
+  }
+  const droppedRoutes = new Set([...routesServedBefore].filter((routeKey) => !servedAfter.has(routeKey)));
+  const refusedRouteKeys = new Set();
+  for (const routeKeys of [
+    droppedRoutes,
+    lostDuringCollapse,
+    duplicateArchiveRoutes,
+    routeChanges.lost,
+    routeChanges.ownerChanged,
+    routeChanges.cantonLost,
+    routeChanges.unresolved,
+    ownershipConflictKeys,
+  ]) {
+    for (const routeKey of routeKeys) refusedRouteKeys.add(routeKey);
+  }
   const historyComplete = MAX_COMMITS <= 0 || discoveredCommits.length <= sliceCommits.length;
+  const nothingToRecover = historyComplete && lostById.size === 0 && added === 0
+    && recoveredFromHistory === 0 && repaired === 0
+    && metadata.enrichedEntries === 0 && activeMetadata.enrichedEntries === 0;
+  if (onRouteEvidence) {
+    onRouteEvidence({
+      crawlerKey,
+      beforeByKey: routeOwnersBefore,
+      candidateByKey: nothingToRecover ? routeOwnersBefore : routeOwnersAfter,
+      afterByKey: nothingToRecover ? routeOwnersBefore : persistedRouteOwners,
+      isAmbiguousIdentity: listingIdentities.isAmbiguous,
+      reasons: nothingToRecover ? {} : {
+        ...routeChanges, ambiguous: ownershipConflictKeys, preexistingAmbiguous: preexistingConflictKeys,
+        duplicateArchive: duplicateArchiveRoutes, collapseLost: lostDuringCollapse,
+      },
+    });
+  }
+  if (nothingToRecover) {
+    console.warn(
+      `::warning::backfill-expired-from-history/${sliceFile}: niente da recuperare `
+      + `(added=0 recovered=0 enriched=0 lostJobs=0 activeEnriched=0; simulazione scartata: `
+      + `lost=${routeChanges.lost.size} ownerChanged=${routeChanges.ownerChanged.size} `
+      + `unresolved=${routeChanges.unresolved.size} ambiguous=${ownershipConflictKeys.size} `
+      + `cantonLost=${routeChanges.cantonLost.size} duplicateArchive=${duplicateArchiveRoutes.size} `
+      + `preexistingAmbiguous=${preexistingConflictKeys.size} routesAdded=${routeChanges.added.size} `
+      + `refused=${refusedRouteKeys.size})`,
+    );
+    return {
+      crawlerKey, scannedCommits: sliceCommits.length, historyCommitCount: discoveredCommits.length,
+      historyComplete, historyBlobCount: rolesByOid.size, historyBlobParseCount,
+      rssBytes: process.memoryUsage().rss, outcome: 'nothing-to-recover',
+      lost: 0, lostJobs: 0, added: 0, recovered: 0, enriched: 0, activeEnriched: 0,
+      routesAdded: 0, ownerChanged: 0, cantonLost: 0, unresolvedRoutes: 0,
+      ambiguousRoutes: 0, preexistingAmbiguousRoutes: 0, duplicateArchiveRoutes: 0,
+      collapseLostRoutes: 0, refusedRoutes: 0,
+      ...(includeRouteSnapshots ? { routesBefore, routesAfter: routesBefore } : {}),
+    };
+  }
   if (refusedRouteKeys.size > 0 || !historyComplete) {
     console.error(
       `::error::backfill-expired-from-history/${sliceFile}: refusing to write the archive, `
-      + `lost=${routeChanges.lost.length} ownerChanged=${routeChanges.ownerChanged.length} `
-      + `cantonLost=${routeChanges.cantonLost.length} `
-      + `unresolved=${routeChanges.unresolved.length} `
-      + `collapseLost=${lostDuringCollapse.length} duplicateArchive=${duplicateArchiveRoutes.length} `
-      + `ambiguous=${ownershipConflicts.length} historyComplete=${historyComplete} `
+      + `lost=${routeChanges.lost.size} ownerChanged=${routeChanges.ownerChanged.size} `
+      + `cantonLost=${routeChanges.cantonLost.size} `
+      + `unresolved=${routeChanges.unresolved.size} `
+      + `collapseLost=${lostDuringCollapse.size} duplicateArchive=${duplicateArchiveRoutes.size} `
+      + `ambiguous=${ownershipConflictKeys.size} historyComplete=${historyComplete} `
       + `routes=${[...refusedRouteKeys].slice(0, 10).join(', ')}`,
     );
     return {
@@ -1170,19 +1346,22 @@ export function processSlice(sliceFile, {
       historyBlobCount: rolesByOid.size,
       historyBlobParseCount,
       rssBytes: process.memoryUsage().rss,
-      lost: routeChanges.lost.length,
+      lost: routeChanges.lost.size,
       lostJobs: lostById.size,
       added: 0,
       recovered: 0,
       enriched: 0,
       activeEnriched: activeMetadata.enrichedEntries,
-      routesAdded: routeChanges.added.length,
-      ownerChanged: routeChanges.ownerChanged.length,
-      cantonLost: routeChanges.cantonLost.length,
-      unresolvedRoutes: routeChanges.unresolved.length,
-      ambiguousRoutes: ownershipConflicts.length,
+      proposed: { added, recovered: recoveredFromHistory, enriched: metadata.enrichedEntries, repaired },
+      routesAdded: routeChanges.added.size,
+      ownerChanged: routeChanges.ownerChanged.size,
+      cantonLost: routeChanges.cantonLost.size,
+      unresolvedRoutes: routeChanges.unresolved.size,
+      ambiguousRoutes: ownershipConflictKeys.size,
+      preexistingAmbiguousRoutes: preexistingConflictKeys.size,
+      duplicateArchiveRoutes: duplicateArchiveRoutes.size,
+      collapseLostRoutes: lostDuringCollapse.size,
       refusedRoutes: refusedRouteKeys.size,
-      ownershipConflicts,
       ...(includeRouteSnapshots ? { routesBefore, routesAfter } : {}),
     };
   }
@@ -1202,17 +1381,20 @@ export function processSlice(sliceFile, {
       historyBlobCount: rolesByOid.size,
       historyBlobParseCount,
       rssBytes: process.memoryUsage().rss,
-      lost: routeChanges.lost.length,
+      lost: routeChanges.lost.size,
       lostJobs: lostById.size,
       added: 0,
       recovered: 0,
       enriched: 0,
       activeEnriched: 0,
-      routesAdded: routeChanges.added.length,
-      ownerChanged: routeChanges.ownerChanged.length,
-      cantonLost: routeChanges.cantonLost.length,
-      unresolvedRoutes: routeChanges.unresolved.length,
-      ambiguousRoutes: ownershipConflicts.length,
+      routesAdded: routeChanges.added.size,
+      ownerChanged: routeChanges.ownerChanged.size,
+      cantonLost: routeChanges.cantonLost.size,
+      unresolvedRoutes: routeChanges.unresolved.size,
+      ambiguousRoutes: ownershipConflictKeys.size,
+      preexistingAmbiguousRoutes: preexistingConflictKeys.size,
+      duplicateArchiveRoutes: duplicateArchiveRoutes.size,
+      collapseLostRoutes: lostDuringCollapse.size,
       refusedRoutes: 0,
       ...(includeRouteSnapshots ? { routesBefore, routesAfter } : {}),
     };
@@ -1236,17 +1418,20 @@ export function processSlice(sliceFile, {
     historyBlobCount: rolesByOid.size,
     historyBlobParseCount,
     rssBytes: process.memoryUsage().rss,
-    lost: routeChanges.lost.length,
+    lost: routeChanges.lost.size,
     lostJobs: lostById.size,
     added: added + recoveredFromHistory,
     recovered: recoveredFromHistory,
     enriched: metadata.enrichedEntries,
     activeEnriched: activeMetadata.enrichedEntries,
-    routesAdded: routeChanges.added.length,
-    ownerChanged: routeChanges.ownerChanged.length,
-    cantonLost: routeChanges.cantonLost.length,
-    unresolvedRoutes: routeChanges.unresolved.length,
-    ambiguousRoutes: ownershipConflicts.length,
+    routesAdded: routeChanges.added.size,
+    ownerChanged: routeChanges.ownerChanged.size,
+    cantonLost: routeChanges.cantonLost.size,
+    unresolvedRoutes: routeChanges.unresolved.size,
+    ambiguousRoutes: ownershipConflictKeys.size,
+    preexistingAmbiguousRoutes: preexistingConflictKeys.size,
+    duplicateArchiveRoutes: duplicateArchiveRoutes.size,
+    collapseLostRoutes: lostDuringCollapse.size,
     refusedRoutes: 0,
     ...(includeRouteSnapshots ? { routesBefore, routesAfter } : {}),
   };
@@ -1314,18 +1499,18 @@ function main() {
   for (const file of files) {
     const crawlerKey = path.basename(file, '.json');
     let result;
+    let routeEvidenceWritten = false;
     try {
-      result = processSlice(file);
+      result = processSlice(file, {
+        includeRouteSnapshots: false,
+        onRouteEvidence: routeEvidencePath ? (evidence) => {
+          writeRouteEvidenceJsonl(routeEvidencePath, evidence);
+          routeEvidenceWritten = true;
+          routeEvidenceRecords += 1;
+        } : null,
+      });
       if (routeEvidencePath) {
-        if (!Array.isArray(result?.routesBefore) || !Array.isArray(result?.routesAfter)) {
-          throw new Error('Route-equivalence evidence was requested but snapshots are missing.');
-        }
-        fs.appendFileSync(routeEvidencePath, `${JSON.stringify({
-          crawlerKey: result.crawlerKey,
-          routesBefore: result.routesBefore,
-          routesAfter: result.routesAfter,
-        })}\n`);
-        routeEvidenceRecords += 1;
+        if (!routeEvidenceWritten) throw new Error('Route-equivalence evidence was requested but snapshots are missing.');
       }
     } catch (error) {
       errors.push({ crawlerKey, error: error instanceof Error ? error.message : String(error) });
@@ -1340,6 +1525,7 @@ function main() {
     const compactResult = { ...result };
     delete compactResult.routesBefore;
     delete compactResult.routesAfter;
+    delete compactResult.ownershipConflicts;
     reports.push(compactResult);
     summary.crawlers++;
     summary.scannedTotal += result.scannedCommits;
@@ -1402,7 +1588,14 @@ function main() {
   console.log(`   Total commits scanned: ${summary.scannedTotal}`);
   console.log(`   Archives left untouched (route loss refused): ${summary.refusedArchives}`);
   console.log(`   Complete workset: ${complete ? 'yes' : 'no'}; elapsed=${report.elapsedSeconds}s; RSS=${report.rssBytes}`);
-  if (!complete) process.exitCode = 1;
+  if (!complete) {
+    // Codice riservato ai rifiuti di ownership con storia completa.
+    const archiveAmbiguous = !routeEvidencePath && missing.length === 0 && reports.length === 1
+      && reports.every((result) => result.historyComplete
+        && result.historyBlobCount === result.historyBlobParseCount
+        && result.ambiguousRoutes > 0);
+    process.exitCode = archiveAmbiguous ? 3 : 1;
+  }
 }
 
 function writeRunReport(report) {

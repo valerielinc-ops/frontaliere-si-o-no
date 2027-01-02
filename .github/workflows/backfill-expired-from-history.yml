@@ -154,6 +154,10 @@ jobs:
             exit "$backfill_status"
           fi
 
+      # Controlli del dry-run
+      # - Storia completa e confronto fra archivio iniziale, candidato e consolidato.
+      # - Totali concordi, nessuna violazione e nessun campione troncato per l’esito verde.
+      # - Al massimo 2.000 esempi integrali per motivo e crawler nell’artefatto.
       - name: Upload dry-run route-equivalence evidence
         if: always() && github.event_name == 'workflow_dispatch' && (inputs.dry_run == true || inputs.dry_run == 'true')
         uses: actions/upload-artifact@v6
@@ -584,6 +588,7 @@ jobs:
           mapfile -t key_list <<< "$keys"
           key_total="${#key_list[@]}"
           continuation_required=0
+          refused_keys=()
           for ((batch_start=0; batch_start<key_total; batch_start+=checkpoint_batch_size)); do
             if [ "$batch_start" -gt 0 ] && [ "$SECONDS" -ge "$run_budget_seconds" ]; then
               echo "⏭️ Backfill run budget reached after the last durable checkpoint; queueing the remaining crawler workset."
@@ -613,7 +618,9 @@ jobs:
               esac
             done
             if [ "${#valid_keys[@]}" -eq 0 ]; then
-              last_completed_key="${batch_keys[batch_size-1]}"
+              if [ "${#refused_keys[@]}" -eq 0 ]; then
+                last_completed_key="${batch_keys[batch_size-1]}"
+              fi
               report_checkpoint_timing 'skipped-invalid-slices'
               continue
             fi
@@ -623,18 +630,50 @@ jobs:
             echo "📦 Prefetching history for crawler batch $((batch_start + 1))-$((batch_start + batch_size))/$key_total"
             CRAWLER_KEYS="$batch_crawler_keys" node scripts/ci/prefetch-history-blobs.mjs
 
+            batch_crawler_keys=''
             for key in "${valid_keys[@]}"; do
               [ -n "$key" ] || continue
               echo "──── Backfilling crawler: $key ────"
-              CRAWLER_KEYS="$key" node scripts/backfill-expired-from-history.mjs
-              last_completed_key="$key"
+              crawler_status=0
+              CRAWLER_KEYS="$key" node scripts/backfill-expired-from-history.mjs || crawler_status=$?
+              case "$crawler_status" in
+                0) ;;
+                3)
+                  refused_keys+=("$key")
+                  echo "::error::Archivio ambiguo per '$key': nessuna scrittura, proseguo con gli altri crawler."
+                  continue
+                  ;;
+                *) exit "$crawler_status" ;;
+              esac
+              batch_crawler_keys="${batch_crawler_keys:+$batch_crawler_keys,}$key"
+              if [ "${#refused_keys[@]}" -eq 0 ]; then
+                last_completed_key="$key"
+              fi
               checkpoint_count=$((checkpoint_count + 1))
             done
-            last_completed_key="${batch_keys[batch_size-1]}"
-            checkpoint
+            # Il cursore resta prima del primo rifiuto per riprovarlo al giro successivo.
+            if [ "${#refused_keys[@]}" -eq 0 ]; then
+              last_completed_key="${batch_keys[batch_size-1]}"
+            fi
+            if [ "$checkpoint_count" -gt 0 ]; then
+              checkpoint
+            fi
           done
 
+          if [ "${#refused_keys[@]}" -gt 0 ]; then
+            echo "::error::Archivi ambigui da riesaminare: ${refused_keys[*]}"
+            if [ "$continuation_required" -eq 0 ]; then
+              exit 3
+            fi
+          fi
+
           if [ "$continuation_required" -eq 1 ]; then
+            continuation_keys="$CRAWLER_KEYS"
+            if [ "${#refused_keys[@]}" -gt 0 ]; then
+              # Il seguito riparte dai crawler non ancora tentati anche con il cursore fermo.
+              printf -v continuation_keys '%s,' "${key_list[@]:batch_start}"
+              continuation_keys="${continuation_keys%,}"
+            fi
             if [ -z "${GITHUB_PAT:-}" ]; then
               echo '::error::GITHUB_PAT is empty; cannot dispatch the next durable backfill run.'
               exit 1
@@ -644,10 +683,13 @@ jobs:
               -f ref=main \
               -f 'inputs[dry_run]=false' \
               -f "inputs[max_commits]=$MAX_COMMITS" \
-              -f "inputs[crawler_keys]=$CRAWLER_KEYS" \
+              -f "inputs[crawler_keys]=$continuation_keys" \
               -f "inputs[history_since]=$HISTORY_SINCE"
             write_continuation_output true
-            echo '✅ Remaining history backfill queued from the durable cursor.'
+            echo '⏭️ Continuazione del backfill accodata.'
+            if [ "${#refused_keys[@]}" -gt 0 ]; then
+              exit 3
+            fi
             exit 0
           fi
 

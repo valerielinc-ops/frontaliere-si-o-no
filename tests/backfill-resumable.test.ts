@@ -50,6 +50,7 @@ function requireCommandSuccess(command: string, args: string[], cwd: string, env
 function runWorkflowHarness(options: {
   crawlerKeys?: string[];
   failCrawler?: string;
+  ambiguousCrawler?: string;
   interruptCrawler?: string;
   // Slice the raw contract rejects whenever it is among the validated keys.
   invalidSlice?: string;
@@ -102,6 +103,7 @@ function runWorkflowHarness(options: {
     '      exit 0',
     '    fi',
     '    if [ -n "${CRAWLER_DELAY_SECONDS:-}" ]; then sleep "$CRAWLER_DELAY_SECONDS"; fi',
+    '    if [ "$CRAWLER_KEYS" = "$AMBIGUOUS_CRAWLER" ]; then exit 3; fi',
     '    if [ "$CRAWLER_KEYS" = "$FAIL_CRAWLER" ]; then',
     '      printf "%s\\n" "crawler:$CRAWLER_KEYS:failed" >> "$EVENT_LOG"',
     '      exit 23',
@@ -206,6 +208,7 @@ function runWorkflowHarness(options: {
       HISTORY_SINCE: 'all',
       BACKFILL_PROGRESS_PATH: progressRelativePath,
       FAIL_CRAWLER: options.failCrawler ?? '',
+      AMBIGUOUS_CRAWLER: options.ambiguousCrawler ?? '',
       INTERRUPT_CRAWLER: options.interruptCrawler ?? '',
       INVALID_SLICE: options.invalidSlice ?? '',
       CRASH_VALIDATION: options.crashValidation?.key ?? '',
@@ -723,6 +726,37 @@ describe('backfill-expired-from-history.yml — durable checkpoints', () => {
     expect(result.events.filter((event) => event.startsWith('push:'))).toEqual(['push:active:alpha']);
     expect(result.progress.split('\t')).toHaveLength(5);
     expect(result.progress.split('\t').slice(0, 3)).toEqual([hashWorkset(['alpha', 'beta']), 'alpha', 'active']);
+  });
+
+  it.each([8, 1])('pubblica il crawler sano dopo un ambiguo (batch da %i)', (checkpointBatchSize) => {
+    const result = runWorkflowHarness({
+      crawlerKeys: ['alpha', 'beta'],
+      ambiguousCrawler: 'alpha',
+      checkpointBatchSize,
+      readFromRemote: ['data/jobs/expired/by-crawler/beta.json'],
+    });
+
+    expect(result.status).toBe(3);
+    expect(result.stdout).toContain("Archivio ambiguo per 'alpha'");
+    expect(result.events).toContain('crawler:beta:complete');
+    expect(result.events).toContain('push:active:-');
+    expect(result.remoteFiles['data/jobs/expired/by-crawler/beta.json']).toBe('beta\n');
+    expect(result.progress.split('\t').slice(1, 3)).toEqual(['-', 'active']);
+  });
+
+  it('accoda solo la coda non tentata se il budget scade dopo un rifiuto ambiguo', () => {
+    const result = runWorkflowHarness({
+      crawlerKeys: ['alpha', 'beta', 'gamma'],
+      ambiguousCrawler: 'alpha',
+      checkpointBatchSize: 1,
+      runBudgetSeconds: 1,
+      crawlerDelaySeconds: 2,
+    });
+
+    expect(result.status).toBe(3);
+    expect(result.events.find((event) => event.startsWith('dispatch:')))
+      .toContain('inputs[crawler_keys]=beta,gamma');
+    expect(result.events).not.toContain('crawler:beta:start');
   });
 
   it.each([8, 1])('skips a slice main already carries broken and recovers the crawlers after it (batches of %i)', (checkpointBatchSize) => {
