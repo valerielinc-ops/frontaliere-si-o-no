@@ -1,4 +1,5 @@
-import { currentPensionContent, PENSION_PARAMETERS_YEAR } from '../services/pensionParameters';
+import { AVS_CONTRIBUTIONS_YEAR, currentPensionContent, PENSION_PARAMETERS_YEAR } from '../services/pensionParameters';
+import { ALLOWANCE_DAILY_MAX_CHF } from '../services/swissParentalAllowance';
 /**
  * Comparisons Hub (AE-7) — static editorial copy × 4 locales.
  *
@@ -24,7 +25,8 @@ const UFAS_PENSION_SHEET_URL: Record<number, string> = {
   2027: 'https://www.bsv.admin.ch/dam/it/sd-web/7b0mzel2zpRw/i_Importi-validi_2027_bf.pdf',
 };
 const currentUfasPensionSheetUrl = UFAS_PENSION_SHEET_URL[PENSION_PARAMETERS_YEAR] ?? 'https://www.bsv.admin.ch/it/previdenza-per-la-vecchiaia';
-const AVS_CONTRIBUTIONS_2026_URL = 'https://www.ahv-iv.ch/Portals/0/Documents/Merkblaetter/Gruppe_2/2.01_i.pdf';
+/** L'opuscolo in vigore: l'indirizzo non cambia da un anno all'altro. */
+const AVS_CONTRIBUTIONS_URL = 'https://www.ahv-iv.ch/p/2.01.i';
 
 export interface ComparisonsHubCopy {
   title: string;
@@ -164,14 +166,14 @@ const IT: ComparisonsHubCopy = {
   tBenefitsColCh: 'Svizzera',
   tBenefitsColIt: 'Italia',
   tBenefitsFooter:
-    `Fonti: [UFAS, importi validi dal 1° gennaio ${PENSION_PARAMETERS_YEAR}](${currentUfasPensionSheetUrl}) per i limiti LPP; [Centro d'informazione AVS/AI, contributi salariali 2.01 — stato al 1° gennaio 2026](${AVS_CONTRIBUTIONS_2026_URL}) per l'AVS/AI/IPG. Il totale AVS/AI/IPG è 10,60%: 5,30% a carico del dipendente e 5,30% del datore. AD: SECO; INPS: inps.it (2026); INAIL: inail.it. Le percentuali LPP variano secondo età, piano della cassa e salario assicurato.`,
+    `Fonti: [UFAS, importi validi dal 1° gennaio ${PENSION_PARAMETERS_YEAR}](${currentUfasPensionSheetUrl}) per i limiti LPP; [Centro d'informazione AVS/AI, contributi salariali 2.01 — stato al 1° gennaio ${AVS_CONTRIBUTIONS_YEAR}](${AVS_CONTRIBUTIONS_URL}) per l'AVS/AI/IPG. Il totale AVS/AI/IPG è 10,60%: 5,30% a carico del dipendente e 5,30% del datore. AD: SECO; INPS: inps.it (2026); INAIL: inail.it. Le percentuali LPP variano secondo età, piano della cassa e salario assicurato.`,
   tBenefitsRows: [
-    { area: 'Pensione 1° pilastro', ch: 'AVS/AI/IPG 10,60% totale: 5,30% a carico del datore e 5,30% del dipendente (stato al 1° gennaio 2026).', it: 'INPS IVS 33% (23,81% datore + 9,19% dipendente). Gestione separata 24-26% per autonomi.' },
+    { area: 'Pensione 1° pilastro', ch: `AVS/AI/IPG 10,60% totale: 5,30% a carico del datore e 5,30% del dipendente (stato al 1° gennaio ${AVS_CONTRIBUTIONS_YEAR}).`, it: 'INPS IVS 33% (23,81% datore + 9,19% dipendente). Gestione separata 24-26% per autonomi.' },
     { area: 'Pensione 2° pilastro', ch: 'LPP obbligatorio per salari >CHF {pension.lppEntry.dot} annui (soglia dal 1° gennaio {pension.year.plain}). Aliquote minime 7–18% secondo l’età; il datore paga almeno la metà.', it: 'TFR obbligatorio ~6,91%; fondi pensione (es. Cometa, Fondapi) facoltativi con contributo datoriale variabile.' },
     { area: 'Disoccupazione', ch: 'AD 2,2% stipendio <CHF 148.200 (metà datore, metà dipendente). Indennità 70-80%, 260-520 giorni.', it: 'NASpI calcolata 75%+25% della retribuzione media, max 24 mesi per soggetti sopra 55 anni. Finanziata via contributo datoriale.' },
     { area: 'Infortunio sul lavoro', ch: 'LAINF 0,75-3,5% (datore). Copertura 80% salario.', it: 'INAIL 0,4-13% (datore) a seconda del rischio. Indennità giornaliera 60-75%.' },
     { area: 'Assegni familiari', ch: 'Assegni cantonali TI: CHF 215 al mese per figlio fino a 16 anni, CHF 268 durante la formazione.', it: 'Assegno unico universale €58-204 al mese per figlio minorenne nel 2026 (ISEE-dipendente), fino a 21 anni per studenti.' },
-    { area: 'Maternità', ch: '14 settimane pagate all\'80% (max CHF 196/giorno) tramite IPG. +2 settimane paternità.', it: '5 mesi obbligatori all\'80% INPS. +10 giorni congedo paternità obbligatorio 2026.' },
+    { area: 'Maternità', ch: `14 settimane pagate all'80% (max CHF ${ALLOWANCE_DAILY_MAX_CHF}/giorno) tramite IPG. +2 settimane paternità.`, it: '5 mesi obbligatori all\'80% INPS. +10 giorni congedo paternità obbligatorio 2026.' },
   ],
 
   tCostCaption: 'Tabella 5 — Costo della vita: Lugano (CH) vs Varese/Como (IT) 2026',
@@ -289,14 +291,14 @@ const EN: ComparisonsHubCopy = {
   tBenefitsColCh: 'Switzerland',
   tBenefitsColIt: 'Italy',
   tBenefitsFooter:
-    `Sources: [UFAS, amounts valid from 1 January ${PENSION_PARAMETERS_YEAR}](${currentUfasPensionSheetUrl}) for LPP limits; [AHV/IV information office, salary contributions 2.01 — status at 1 January 2026](${AVS_CONTRIBUTIONS_2026_URL}) for OASI/DI/IC. Total OASI/DI/IC is 10.60%: 5.30% employee and 5.30% employer. AD: SECO; INPS: inps.it (2026); INAIL: inail.it. LPP rates vary with age, plan and insured salary.`,
+    `Sources: [UFAS, amounts valid from 1 January ${PENSION_PARAMETERS_YEAR}](${currentUfasPensionSheetUrl}) for LPP limits; [AHV/IV information office, salary contributions 2.01 — status at 1 January ${AVS_CONTRIBUTIONS_YEAR}](${AVS_CONTRIBUTIONS_URL}) for OASI/DI/IC. Total OASI/DI/IC is 10.60%: 5.30% employee and 5.30% employer. AD: SECO; INPS: inps.it (2026); INAIL: inail.it. LPP rates vary with age, plan and insured salary.`,
   tBenefitsRows: [
-    { area: '1st pillar pension', ch: 'OASI/DI/IC 10.60% total: 5.30% paid by the employer and 5.30% by the employee (status at 1 January 2026).', it: 'INPS IVS 33% (23.81% employer + 9.19% employee). Separate scheme 24-26% for self-employed.' },
+    { area: '1st pillar pension', ch: `OASI/DI/IC 10.60% total: 5.30% paid by the employer and 5.30% by the employee (status at 1 January ${AVS_CONTRIBUTIONS_YEAR}).`, it: 'INPS IVS 33% (23.81% employer + 9.19% employee). Separate scheme 24-26% for self-employed.' },
     { area: '2nd pillar pension', ch: 'Mandatory LPP/BVG above CHF {pension.lppEntry.comma} annual pay (threshold from 1 January {pension.year.plain}). Minimum savings credits are 7–18% by age; the employer pays at least half.', it: 'TFR mandatory ~6.91%; private pension funds optional with employer match.' },
     { area: 'Unemployment', ch: 'AD 2.2% for salaries <CHF 148,200 (50/50). Benefits 70-80%, 260-520 days.', it: 'NASpI 75%+25% of average salary, up to 24 months for workers over 55. Employer-funded.' },
     { area: 'Workplace accident', ch: 'LAINF 0.75-3.5% (employer). 80% salary coverage.', it: 'INAIL 0.4-13% (employer) risk-dependent. Daily indemnity 60-75%.' },
     { area: 'Family allowance', ch: 'Cantonal TI: CHF 215 a month per child to age 16, CHF 268 during training.', it: 'Universal allowance €58-204 a month per minor child in 2026 (ISEE-dependent), up to age 21 for students.' },
-    { area: 'Maternity', ch: '14 weeks at 80% (max CHF 196/day) via IPG. +2 weeks paternity.', it: '5 months mandatory at 80% INPS. +10 days mandatory paternity leave 2026.' },
+    { area: 'Maternity', ch: `14 weeks at 80% (max CHF ${ALLOWANCE_DAILY_MAX_CHF}/day) via IPG. +2 weeks paternity.`, it: '5 months mandatory at 80% INPS. +10 days mandatory paternity leave 2026.' },
   ],
 
   tCostCaption: 'Table 5 — Cost of living: Lugano (CH) vs Varese/Como (IT) 2026',
@@ -414,14 +416,14 @@ const DE: ComparisonsHubCopy = {
   tBenefitsColCh: 'Schweiz',
   tBenefitsColIt: 'Italien',
   tBenefitsFooter:
-    `Quellen: [BSV, Beträge gültig ab 1. Januar ${PENSION_PARAMETERS_YEAR}](${currentUfasPensionSheetUrl}) für die BVG-Grenzbeträge; [AHV/IV-Informationsstelle, Lohnbeiträge 2.01 — Stand 1. Januar 2026](${AVS_CONTRIBUTIONS_2026_URL}) für AHV/IV/EO. AHV/IV/EO zusammen 10,60%: je 5,30% für Arbeitnehmer und Arbeitgeber. ALV: SECO; INPS: inps.it; INAIL: inail.it. BVG-Sätze richten sich nach Alter, Kassenplan und versichertem Lohn.`,
+    `Quellen: [BSV, Beträge gültig ab 1. Januar ${PENSION_PARAMETERS_YEAR}](${currentUfasPensionSheetUrl}) für die BVG-Grenzbeträge; [AHV/IV-Informationsstelle, Lohnbeiträge 2.01 — Stand 1. Januar ${AVS_CONTRIBUTIONS_YEAR}](${AVS_CONTRIBUTIONS_URL}) für AHV/IV/EO. AHV/IV/EO zusammen 10,60%: je 5,30% für Arbeitnehmer und Arbeitgeber. ALV: SECO; INPS: inps.it; INAIL: inail.it. BVG-Sätze richten sich nach Alter, Kassenplan und versichertem Lohn.`,
   tBenefitsRows: [
-    { area: '1. Säule Rente', ch: 'AHV/IV/EO zusammen 10,60%: je 5,30% Arbeitnehmer und Arbeitgeber (Stand 1. Januar 2026).', it: 'INPS IVS 33% (23,81% AG + 9,19% AN).' },
+    { area: '1. Säule Rente', ch: `AHV/IV/EO zusammen 10,60%: je 5,30% Arbeitnehmer und Arbeitgeber (Stand 1. Januar ${AVS_CONTRIBUTIONS_YEAR}).`, it: 'INPS IVS 33% (23,81% AG + 9,19% AN).' },
     { area: '2. Säule Rente', ch: 'BVG obligatorisch ab CHF {pension.lppEntry.dot} Jahreslohn (Grenze ab 1. Januar {pension.year.plain}). Mindest-Altersgutschriften 7–18% nach Alter; der Arbeitgeber zahlt mindestens die Hälfte.', it: 'TFR ~6,91%; Pensionsfonds freiwillig.' },
     { area: 'Arbeitslosigkeit', ch: 'ALV 2,2% (<CHF 148.200). Leistung 70-80%, 260-520 Tage.', it: 'NASpI 75%+25%, bis 24 Monate für Ü55.' },
     { area: 'Arbeitsunfall', ch: 'UVG 0,75-3,5% (AG). 80% Lohndeckung.', it: 'INAIL 0,4-13% (AG). Tagegeld 60-75%.' },
     { area: 'Familienzulagen', ch: 'TI-kantonal: CHF 215 pro Kind und Monat bis 16, CHF 268 bei Ausbildung.', it: 'Einheitliche Zulage €58-204 pro Monat und minderjähriges Kind im Jahr 2026 (ISEE-abhängig).' },
-    { area: 'Mutterschaft', ch: '14 Wochen zu 80% (max CHF 196/Tag) via EO. +2 Wochen Vaterschaft.', it: '5 Monate obligatorisch 80% INPS. +10 Tage Vaterschaft 2026.' },
+    { area: 'Mutterschaft', ch: `14 Wochen zu 80% (max CHF ${ALLOWANCE_DAILY_MAX_CHF}/Tag) via EO. +2 Wochen Vaterschaft.`, it: '5 Monate obligatorisch 80% INPS. +10 Tage Vaterschaft 2026.' },
   ],
 
   tCostCaption: 'Tabelle 5 — Lebenshaltungskosten: Lugano (CH) vs Varese/Como (IT) 2026',
@@ -539,14 +541,14 @@ const FR: ComparisonsHubCopy = {
   tBenefitsColCh: 'Suisse',
   tBenefitsColIt: 'Italie',
   tBenefitsFooter:
-    `Sources : [OFAS, montants valables dès le 1er janvier ${PENSION_PARAMETERS_YEAR}](${currentUfasPensionSheetUrl}) pour les limites LPP ; [Centre d'information AVS/AI, cotisations salariales 2.01 — état au 1er janvier 2026](${AVS_CONTRIBUTIONS_2026_URL}) pour l'AVS/AI/APG. Le total AVS/AI/APG est de 10,60 % : 5,30 % à la charge du salarié et 5,30 % de l'employeur. AC : SECO ; INPS : inps.it ; INAIL : inail.it. Les taux LPP varient selon l'âge, le plan de la caisse et le salaire assuré.`,
+    `Sources : [OFAS, montants valables dès le 1er janvier ${PENSION_PARAMETERS_YEAR}](${currentUfasPensionSheetUrl}) pour les limites LPP ; [Centre d'information AVS/AI, cotisations salariales 2.01 — état au 1er janvier ${AVS_CONTRIBUTIONS_YEAR}](${AVS_CONTRIBUTIONS_URL}) pour l'AVS/AI/APG. Le total AVS/AI/APG est de 10,60 % : 5,30 % à la charge du salarié et 5,30 % de l'employeur. AC : SECO ; INPS : inps.it ; INAIL : inail.it. Les taux LPP varient selon l'âge, le plan de la caisse et le salaire assuré.`,
   tBenefitsRows: [
-    { area: 'Retraite 1er pilier', ch: 'AVS/AI/APG 10,60 % au total : 5,30 % salarié et 5,30 % employeur (état au 1er janvier 2026).', it: 'INPS IVS 33% (23,81% employeur + 9,19% employé).' },
+    { area: 'Retraite 1er pilier', ch: `AVS/AI/APG 10,60 % au total : 5,30 % salarié et 5,30 % employeur (état au 1er janvier ${AVS_CONTRIBUTIONS_YEAR}).`, it: 'INPS IVS 33% (23,81% employeur + 9,19% employé).' },
     { area: 'Retraite 2e pilier', ch: 'LPP obligatoire au-dessus de CHF {pension.lppEntry.dot} par an (seuil dès le 1er janvier {pension.year.plain}). Bonifications minimales de 7–18% selon l’âge ; l’employeur paie au moins la moitié.', it: 'TFR ~6,91% ; fonds privés facultatifs.' },
     { area: 'Chômage', ch: 'AC 2,2% (<CHF 148.200). Prestation 70-80%, 260-520 jours.', it: 'NASpI 75%+25%, jusqu\'à 24 mois pour 55+.' },
     { area: 'Accident du travail', ch: 'LAA 0,75-3,5% (employeur). Couverture 80%.', it: 'INAIL 0,4-13% (employeur). Indemnité 60-75%.' },
     { area: 'Allocations familiales', ch: 'Cantonal TI : CHF 215 par enfant et par mois jusqu\'à 16 ans, CHF 268 en formation.', it: 'Allocation unique €58-204 par mois et par enfant mineur en 2026 (ISEE).' },
-    { area: 'Maternité', ch: '14 semaines 80% (max CHF 196/jour) via APG. +2 semaines paternité.', it: '5 mois obligatoires 80% INPS. +10 jours paternité 2026.' },
+    { area: 'Maternité', ch: `14 semaines 80% (max CHF ${ALLOWANCE_DAILY_MAX_CHF}/jour) via APG. +2 semaines paternité.`, it: '5 mois obligatoires 80% INPS. +10 jours paternité 2026.' },
   ],
 
   tCostCaption: 'Tableau 5 — Coût de la vie : Lugano (CH) vs Varese/Côme (IT) 2026',

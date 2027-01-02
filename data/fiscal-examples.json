@@ -1,4 +1,5 @@
 {
+  "year": 2027,
   "fx": 1.0841,
   "age": 30,
   "rows": [
@@ -7,64 +8,64 @@
       "grossCHF": 40000,
       "tariff": "R0",
       "sourceTaxCHF": 1480,
-      "netAnnualCHF": 31604,
-      "netAnnualEUR": 34261
+      "netAnnualCHF": 31612,
+      "netAnnualEUR": 34271
     },
     {
       "id": "single-60",
       "grossCHF": 60000,
       "tariff": "R0",
-      "sourceTaxCHF": 4020,
-      "netAnnualCHF": 40062,
-      "netAnnualEUR": 43432
+      "sourceTaxCHF": 4080,
+      "netAnnualCHF": 40056,
+      "netAnnualEUR": 43425
     },
     {
       "id": "single-80",
       "grossCHF": 80000,
       "tariff": "R0",
-      "sourceTaxCHF": 7120,
-      "netAnnualCHF": 49289,
-      "netAnnualEUR": 53434
+      "sourceTaxCHF": 7200,
+      "netAnnualCHF": 49742,
+      "netAnnualEUR": 53925
     },
     {
       "id": "single-100",
       "grossCHF": 100000,
       "tariff": "R0",
-      "sourceTaxCHF": 10400,
-      "netAnnualCHF": 58749,
-      "netAnnualEUR": 63690
+      "sourceTaxCHF": 10500,
+      "netAnnualCHF": 59167,
+      "netAnnualEUR": 64143
     },
     {
       "id": "married-single-income-80",
       "grossCHF": 80000,
       "tariff": "S0",
       "sourceTaxCHF": 3920,
-      "netAnnualCHF": 50179,
-      "netAnnualEUR": 54399
+      "netAnnualCHF": 50649,
+      "netAnnualEUR": 54908
     },
     {
       "id": "married-dual-income-2kids-80",
       "grossCHF": 80000,
       "tariff": "T2",
-      "sourceTaxCHF": 5024,
-      "netAnnualCHF": 54667,
-      "netAnnualEUR": 59265
+      "sourceTaxCHF": 7239,
+      "netAnnualCHF": 54551,
+      "netAnnualEUR": 59138
     },
     {
       "id": "married-single-income-2kids-80",
       "grossCHF": 80000,
       "tariff": "S2",
-      "sourceTaxCHF": 1448,
-      "netAnnualCHF": 55809,
-      "netAnnualEUR": 60502
+      "sourceTaxCHF": 4343,
+      "netAnnualCHF": 55511,
+      "netAnnualEUR": 60179
     },
     {
       "id": "lone-parent-1kid-60",
       "grossCHF": 60000,
       "tariff": "U1",
-      "sourceTaxCHF": 1314,
-      "netAnnualCHF": 43284,
-      "netAnnualEUR": 46925
+      "sourceTaxCHF": 1940,
+      "netAnnualCHF": 43116,
+      "netAnnualEUR": 46742
     }
   ]
 }

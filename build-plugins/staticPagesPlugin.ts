@@ -52,7 +52,7 @@ import {
  LPP_MAX_INSURED_SALARY_CHF,
  PENSION_PARAMETERS_YEAR,
 } from '../services/pensionParameters';
-import { FISCAL_EXAMPLES_FX } from '../services/fiscalExamples2026';
+import { FISCAL_EXAMPLES_FX } from '../services/fiscalExamples';
 import { withCurrentCopyrightNotice } from '../services/seo/copyright';
 import { asyncCssLink, rootShell, ASYNC_CSS_FALLBACK_SCRIPT, HEAD_PREFIX, asyncCssHeadBlock } from './htmlTemplate';
 import { WriteCollector } from './batchWrite';

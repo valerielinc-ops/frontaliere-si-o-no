@@ -3,7 +3,7 @@ import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { DEFAULT_INPUTS } from '@/constants';
-import { buildFiscalExamples2026 } from '@/services/fiscalExamples2026';
+import { buildFiscalExamples } from '@/services/fiscalExamples';
 import { calculateMunicipalityTaxImpact, calculateSeasonalScenario, calculateSimulation } from '@/services/calculationService';
 import { defaultTicinoCalculatorTaxYear, TI_WITHHOLDING_TARIFF_YEAR } from '@/services/ticinoTariffYear';
 import { ticinoTariffCode } from '@/services/withholdingTariffTi';
@@ -152,8 +152,8 @@ describe('testi e cifre dello stesso anno', () => {
     expect(after).toContain('nel 2027, senza coniuge');
   });
 
-  it('le tabelle dichiarate 2026 restano sulla tariffa 2026', () => {
-    const [before, after] = both(() => buildFiscalExamples2026());
+  it('gli esempi restano sull’anno dichiarato, qualunque sia la data', () => {
+    const [before, after] = both(() => [buildFiscalExamples(2026), buildFiscalExamples()]);
     expect(after).toEqual(before);
   });
 

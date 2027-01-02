@@ -7,7 +7,7 @@
  */
 import { DEFAULT_INPUTS } from '../../constants';
 import { calculateSimulation } from '../../services/calculationService';
-import { FISCAL_EXAMPLES_AGE, FISCAL_EXAMPLES_FX } from '../../services/fiscalExamples2026';
+import { FISCAL_EXAMPLES_AGE, FISCAL_EXAMPLES_FX } from '../../services/fiscalExamples';
 import { formatInteger } from '../../services/seo/simulationFaq';
 import { permitComparisonYear } from '../../services/seo/tariffYearTitle';
 import { BUILD_TARIFF_YEAR } from './buildTariffYear';

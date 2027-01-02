@@ -4,7 +4,7 @@ import { DEFAULT_INPUTS } from '../constants';
 import { buildPermitNetRows, PERMIT_GROSS_CHF, renderPermitComparison } from '../build-plugins/comparisons/permitComparison';
 import { permitBreakEvenCopy, PERMIT_PREMIUMS, PERMIT_YEAR } from '../build-plugins/shared/permitBreakEven';
 import { calculateSimulation } from '../services/calculationService';
-import { FISCAL_EXAMPLES_AGE, FISCAL_EXAMPLES_FX } from '../services/fiscalExamples2026';
+import { FISCAL_EXAMPLES_AGE, FISCAL_EXAMPLES_FX } from '../services/fiscalExamples';
 import { summarizeItalianAdultPremiums, type EuHealthPremiums } from '../services/healthPremiumResidency';
 import { getFaqTranslation } from '../services/seo/faq-translations';
 import { formatInteger } from '../services/seo/simulationFaq';
