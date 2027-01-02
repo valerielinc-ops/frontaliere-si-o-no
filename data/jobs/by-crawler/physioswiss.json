@@ -1,7 +1,7 @@
 {
   "crawlerKey": "physioswiss",
-  "assembledAt": "2027-01-02T10:54:48.261Z",
-  "runId": "179888047129981341",
+  "assembledAt": "2027-01-02T22:26:44.228Z",
+  "runId": "179892367329982061",
   "jobs": [
     {
       "id": "physioswiss-1a970738f111",
@@ -34,7 +34,7 @@
       "url": "https://physioswiss.ch/stelleninserate/133666/recherche-remplacant-physio-cabinet-delemont/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.162Z",
+      "crawledAt": "2027-01-02T22:26:28.105Z",
       "addressLocality": "Delémont",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -85,7 +85,7 @@
       },
       "streetAddress": "Delémont",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.162Z",
+      "validThrough": "2027-02-01T22:26:28.105Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -119,7 +119,7 @@
       "url": "https://physioswiss.ch/stelleninserate/160482/dipl-physiotherapeuten-in-50-100-gesucht/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.161Z",
+      "crawledAt": "2027-01-02T22:26:28.104Z",
       "addressLocality": "Belp",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -172,7 +172,7 @@
       },
       "streetAddress": "Belp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.161Z",
+      "validThrough": "2027-02-01T22:26:28.104Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -384,7 +384,7 @@
       "url": "https://physioswiss.ch/stelleninserate/156323/physiotherapeut-in-40-80-gesucht-8008-seefeld-zh-am-zuerichsee/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.162Z",
+      "crawledAt": "2027-01-02T22:26:28.104Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -437,7 +437,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.162Z",
+      "validThrough": "2027-02-01T22:26:28.104Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -471,7 +471,7 @@
       "url": "https://physioswiss.ch/stelleninserate/160662/dipl-physiotherapeut-in-10-50-in-uster-zh/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.157Z",
+      "crawledAt": "2027-01-02T22:26:28.103Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -524,7 +524,7 @@
       },
       "streetAddress": "Uster",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.157Z",
+      "validThrough": "2027-02-01T22:26:28.103Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -558,7 +558,7 @@
       "url": "https://physioswiss.ch/stelleninserate/160823/physiotherapeutin-a-80-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.160Z",
+      "crawledAt": "2027-01-02T22:26:28.104Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -611,7 +611,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.160Z",
+      "validThrough": "2027-02-01T22:26:28.104Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -645,7 +645,7 @@
       "url": "https://physioswiss.ch/stelleninserate/160828/physiotherapeut-in-80-100-gesucht/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.161Z",
+      "crawledAt": "2027-01-02T22:26:28.104Z",
       "addressLocality": "Brunnen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -698,7 +698,7 @@
       },
       "streetAddress": "Brunnen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T10:54:00.161Z",
+      "validThrough": "2027-02-03T22:26:28.104Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -732,7 +732,7 @@
       "url": "https://physioswiss.ch/stelleninserate/160414/physiotherapeutin-60-80/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.161Z",
+      "crawledAt": "2027-01-02T22:26:28.104Z",
       "addressLocality": "Wil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -793,7 +793,7 @@
       "postalCode": "9500",
       "streetAddress": "Wil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.161Z",
+      "validThrough": "2027-02-01T22:26:28.104Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -827,7 +827,7 @@
       "url": "https://physioswiss.ch/stelleninserate/160934/dipl-physiotherapeut-in-40-100-in-sissach-bl-gesucht/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.156Z",
+      "crawledAt": "2027-01-02T22:26:28.103Z",
       "addressLocality": "Sissach",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -881,7 +881,7 @@
       "postalCode": "4450",
       "streetAddress": "Sissach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.156Z",
+      "validThrough": "2027-02-01T22:26:28.103Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -915,7 +915,7 @@
       "url": "https://physioswiss.ch/stelleninserate/161032/physiotherapeutin-80-100-im-elfenau-quartier-in-bern/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.156Z",
+      "crawledAt": "2027-01-02T22:26:28.103Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -969,7 +969,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T10:54:00.156Z",
+      "validThrough": "2027-02-06T22:26:28.103Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1003,7 +1003,7 @@
       "url": "https://physioswiss.ch/stelleninserate/161037/dipl-physiotherapeut-in-40-60-nach-vereinbarung/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.157Z",
+      "crawledAt": "2027-01-02T22:26:28.103Z",
       "addressLocality": "Goldau",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1056,7 +1056,7 @@
       },
       "streetAddress": "Goldau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T10:54:00.157Z",
+      "validThrough": "2027-02-06T22:26:28.103Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1090,7 +1090,7 @@
       "url": "https://physioswiss.ch/stelleninserate/160593/physiotherapeut-in-60-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.157Z",
+      "crawledAt": "2027-01-02T22:26:28.103Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1143,7 +1143,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T10:54:00.157Z",
+      "validThrough": "2027-02-04T22:26:28.103Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1177,7 +1177,7 @@
       "url": "https://physioswiss.ch/stelleninserate/161104/dipl-physiotherapeutin-40-100-in-bellach-so/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.155Z",
+      "crawledAt": "2027-01-02T22:26:28.102Z",
       "addressLocality": "Bellach",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -1235,7 +1235,7 @@
       "postalCode": "4512",
       "streetAddress": "Bellach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.155Z",
+      "validThrough": "2027-02-01T22:26:28.102Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1269,7 +1269,7 @@
       "url": "https://physioswiss.ch/stelleninserate/161129/physiotherapeutin-schwerpunkt-geriatrie-50-100-in-heiden-ar/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.155Z",
+      "crawledAt": "2027-01-02T22:26:28.102Z",
       "addressLocality": "Heiden",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -1322,7 +1322,7 @@
       },
       "streetAddress": "Heiden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T10:54:00.155Z",
+      "validThrough": "2027-02-07T22:26:28.102Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1356,7 +1356,7 @@
       "url": "https://physioswiss.ch/stelleninserate/161461/standortleitung-triesen-physio-ost-ag/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.154Z",
+      "crawledAt": "2027-01-02T22:26:28.101Z",
       "addressLocality": "Trübbach",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1409,7 +1409,7 @@
       },
       "streetAddress": "Trübbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T10:54:00.154Z",
+      "validThrough": "2027-02-11T22:26:28.101Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1443,7 +1443,7 @@
       "url": "https://physioswiss.ch/stelleninserate/161261/dipl-physiotherapeut-in-fh-40-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.154Z",
+      "crawledAt": "2027-01-02T22:26:28.102Z",
       "addressLocality": "Sumiswald",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1496,7 +1496,7 @@
       },
       "streetAddress": "Sumiswald",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T10:54:00.154Z",
+      "validThrough": "2027-02-09T22:26:28.102Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1530,7 +1530,7 @@
       "url": "https://physioswiss.ch/stelleninserate/161290/physiotherapeutin-gesucht-in-frauenfeld-40-60/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.154Z",
+      "crawledAt": "2027-01-02T22:26:28.102Z",
       "addressLocality": "Frauenfeld",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -1583,7 +1583,7 @@
       },
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T10:54:00.154Z",
+      "validThrough": "2027-02-09T22:26:28.102Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1617,7 +1617,7 @@
       "url": "https://physioswiss.ch/stelleninserate/161023/luzern-physiotherapeut-in-gesucht/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.155Z",
+      "crawledAt": "2027-01-02T22:26:28.102Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1670,7 +1670,7 @@
       },
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T10:54:00.155Z",
+      "validThrough": "2027-02-07T22:26:28.102Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1704,7 +1704,7 @@
       "url": "https://physioswiss.ch/stelleninserate/161029/physiotherapeut-w-m-d-20-100-orthopaedie-rheumatologie-sportphysiotherapie/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.150Z",
+      "crawledAt": "2027-01-02T22:26:28.101Z",
       "addressLocality": "Thalwil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1768,7 +1768,7 @@
       },
       "streetAddress": "Thalwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.150Z",
+      "validThrough": "2027-02-01T22:26:28.101Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1802,7 +1802,7 @@
       "url": "https://physioswiss.ch/stelleninserate/161160/teamplayer-physiotherapeut-in/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.151Z",
+      "crawledAt": "2027-01-02T22:26:28.101Z",
       "addressLocality": "Oberburg",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1855,7 +1855,7 @@
       },
       "streetAddress": "Oberburg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T10:54:00.151Z",
+      "validThrough": "2027-02-11T22:26:28.101Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1889,7 +1889,7 @@
       "url": "https://physioswiss.ch/stelleninserate/161432/physio-50-%e2%81%a0100-gesucht%e3%80%80-urdorf-%c2%b7-dietikon-%e3%80%80/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.151Z",
+      "crawledAt": "2027-01-02T22:26:28.101Z",
       "addressLocality": "Urdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1977,7 +1977,7 @@
       },
       "streetAddress": "Urdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T10:54:00.151Z",
+      "validThrough": "2027-02-11T22:26:28.101Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2011,7 +2011,7 @@
       "url": "https://physioswiss.ch/stelleninserate/161553/wir-wachsen-waechst-du-mit-physiotherapeut-in-40-100-gesucht/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.149Z",
+      "crawledAt": "2027-01-02T22:26:28.100Z",
       "addressLocality": "Worb",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2060,7 +2060,7 @@
       },
       "streetAddress": "Worb",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T10:54:00.149Z",
+      "validThrough": "2027-02-16T22:26:28.100Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2094,7 +2094,7 @@
       "url": "https://physioswiss.ch/stelleninserate/161525/dipl-physiotherapeutin-50-80-eigenes-behandlungszimmer-flexible-arbeitszeiten/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.150Z",
+      "crawledAt": "2027-01-02T22:26:28.100Z",
       "addressLocality": "Haag",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2143,7 +2143,7 @@
       },
       "streetAddress": "Haag",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T10:54:00.150Z",
+      "validThrough": "2027-02-13T22:26:28.100Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2177,7 +2177,7 @@
       "url": "https://physioswiss.ch/stelleninserate/161763/physiotherapeutin-60-90/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.146Z",
+      "crawledAt": "2027-01-02T22:26:28.099Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2228,7 +2228,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T10:54:00.146Z",
+      "validThrough": "2027-02-16T22:26:28.099Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2262,7 +2262,7 @@
       "url": "https://physioswiss.ch/stelleninserate/161712/physiotherapeutin-fuer-kompetenzzentrum-gesucht/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.146Z",
+      "crawledAt": "2027-01-02T22:26:28.100Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2311,7 +2311,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T10:54:00.146Z",
+      "validThrough": "2027-02-16T22:26:28.100Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2345,7 +2345,7 @@
       "url": "https://physioswiss.ch/stelleninserate/161743/physiotherapeutin-a-60-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.148Z",
+      "crawledAt": "2027-01-02T22:26:28.100Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -2396,7 +2396,7 @@
       "postalCode": "6300",
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T10:54:00.148Z",
+      "validThrough": "2027-02-16T22:26:28.100Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2430,7 +2430,7 @@
       "url": "https://physioswiss.ch/stelleninserate/161550/physiotherapeut-in-40-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.149Z",
+      "crawledAt": "2027-01-02T22:26:28.100Z",
       "addressLocality": "Plaffeien",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -2479,7 +2479,7 @@
       },
       "streetAddress": "Plaffeien",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.149Z",
+      "validThrough": "2027-02-01T22:26:28.100Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2513,7 +2513,7 @@
       "url": "https://physioswiss.ch/stelleninserate/161943/dipl-physiotherapeutin-60-bis-100-in-belp/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.145Z",
+      "crawledAt": "2027-01-02T22:26:28.099Z",
       "addressLocality": "Belp",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2581,7 +2581,7 @@
       },
       "streetAddress": "Belp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.145Z",
+      "validThrough": "2027-02-01T22:26:28.099Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2615,7 +2615,7 @@
       "url": "https://physioswiss.ch/stelleninserate/162062/physiotherapeut-in-60-90/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.145Z",
+      "crawledAt": "2027-01-02T22:26:28.099Z",
       "addressLocality": "Tschugg",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2666,7 +2666,7 @@
       "postalCode": "3233",
       "streetAddress": "Tschugg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.145Z",
+      "validThrough": "2027-02-01T22:26:28.099Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2700,7 +2700,7 @@
       "url": "https://physioswiss.ch/stelleninserate/162573/dipl-physiotherapeut-in/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.143Z",
+      "crawledAt": "2027-01-02T22:26:28.098Z",
       "addressLocality": "Schinznach-Bad",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2751,7 +2751,7 @@
       },
       "streetAddress": "Schinznach-Bad",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T10:54:00.143Z",
+      "validThrough": "2027-02-23T22:26:28.098Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2785,7 +2785,7 @@
       "url": "https://physioswiss.ch/stelleninserate/162172/recherche-physiotherapeute-independant/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-02T10:54:00.144Z",
+      "crawledAt": "2027-01-02T22:26:28.098Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2834,7 +2834,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T10:54:00.144Z",
+      "validThrough": "2027-02-21T22:26:28.098Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2868,7 +2868,7 @@
       "url": "https://physioswiss.ch/stelleninserate/162111/dipl-physiotherapeut-in-hf-fh-40-80/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.144Z",
+      "crawledAt": "2027-01-02T22:26:28.099Z",
       "addressLocality": "8330 Pfäffikon ZH",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2917,7 +2917,7 @@
       "postalCode": "8330",
       "streetAddress": "8330 Pfäffikon ZH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T10:54:00.144Z",
+      "validThrough": "2027-03-25T22:26:28.099Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2951,7 +2951,7 @@
       "url": "https://physioswiss.ch/stelleninserate/162314/physiotherapeutin-paediatrie-50-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.141Z",
+      "crawledAt": "2027-01-02T22:26:28.097Z",
       "addressLocality": "Biel",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3002,7 +3002,7 @@
       },
       "streetAddress": "Biel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T10:54:00.141Z",
+      "validThrough": "2027-02-23T22:26:28.097Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3036,7 +3036,7 @@
       "url": "https://physioswiss.ch/stelleninserate/162436/dipl-physiotherapeut-in-50-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.142Z",
+      "crawledAt": "2027-01-02T22:26:28.098Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3087,7 +3087,7 @@
       },
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T10:54:00.142Z",
+      "validThrough": "2027-02-23T22:26:28.098Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3121,7 +3121,7 @@
       "url": "https://physioswiss.ch/stelleninserate/162476/physiotherapeut-in-60-100-direkt-am-bahnhof-guemligen-bei-bern/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.142Z",
+      "crawledAt": "2027-01-02T22:26:28.098Z",
       "addressLocality": "Gümligen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3174,7 +3174,7 @@
       },
       "streetAddress": "Gümligen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T10:54:00.142Z",
+      "validThrough": "2027-02-23T22:26:28.098Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3208,7 +3208,7 @@
       "url": "https://physioswiss.ch/stelleninserate/162671/physiotherapeutin-60-100-in-muri-ag-96000-p-a-moegl-in-leitg-mehr-als-behandeln-mitgestalten-und-verantwortung-uebernehmen/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.140Z",
+      "crawledAt": "2027-01-02T22:26:28.097Z",
       "addressLocality": "Stans",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -3262,7 +3262,7 @@
       },
       "streetAddress": "Stans",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.140Z",
+      "validThrough": "2027-02-01T22:26:28.097Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3296,7 +3296,7 @@
       "url": "https://physioswiss.ch/stelleninserate/162651/dipl-physiotherapeutin-40-bis-100-in-burgdorf-be/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.141Z",
+      "crawledAt": "2027-01-02T22:26:28.097Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3350,7 +3350,7 @@
       "postalCode": "3400",
       "streetAddress": "Burgdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T10:54:00.141Z",
+      "validThrough": "2027-02-24T22:26:28.097Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3384,7 +3384,7 @@
       "url": "https://physioswiss.ch/stelleninserate/162657/physiotherapeutin-physiotherapeut/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.141Z",
+      "crawledAt": "2027-01-02T22:26:28.097Z",
       "addressLocality": "Bad Zurzach",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3435,7 +3435,7 @@
       },
       "streetAddress": "Bad Zurzach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T10:54:00.141Z",
+      "validThrough": "2027-02-24T22:26:28.097Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3469,7 +3469,7 @@
       "url": "https://physioswiss.ch/stelleninserate/162909/sportphysiotherapeut-in-m-w-d-80-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.136Z",
+      "crawledAt": "2027-01-02T22:26:28.096Z",
       "addressLocality": "Baar",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -3520,7 +3520,7 @@
       },
       "streetAddress": "Baar",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:54:00.136Z",
+      "validThrough": "2027-03-02T22:26:28.096Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3554,7 +3554,7 @@
       "url": "https://physioswiss.ch/stelleninserate/162748/physiotherapeutin-dipl-bsc-msc-60-100-fuer-domizilbehandlungen/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.139Z",
+      "crawledAt": "2027-01-02T22:26:28.096Z",
       "addressLocality": "Binningen",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3603,7 +3603,7 @@
       },
       "streetAddress": "Binningen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-26T10:54:00.139Z",
+      "validThrough": "2027-02-26T22:26:28.096Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3637,7 +3637,7 @@
       "url": "https://physioswiss.ch/stelleninserate/162952/physio-gesucht-zuerich-hauptbahnhof/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.135Z",
+      "crawledAt": "2027-01-02T22:26:28.095Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3686,7 +3686,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:54:00.135Z",
+      "validThrough": "2027-03-02T22:26:28.095Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3720,7 +3720,7 @@
       "url": "https://physioswiss.ch/stelleninserate/162956/physiotherapeutin-60-100-fuer-zentrum-in-aarau-gesucht/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.135Z",
+      "crawledAt": "2027-01-02T22:26:28.096Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3772,7 +3772,7 @@
       "postalCode": "5000",
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:54:00.135Z",
+      "validThrough": "2027-03-02T22:26:28.096Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3806,7 +3806,7 @@
       "url": "https://physioswiss.ch/stelleninserate/162815/dipl-physiotherapeutin-60-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.135Z",
+      "crawledAt": "2027-01-02T22:26:28.096Z",
       "addressLocality": "Root",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3857,7 +3857,7 @@
       },
       "streetAddress": "Root",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:54:00.135Z",
+      "validThrough": "2027-03-02T22:26:28.096Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3891,7 +3891,7 @@
       "url": "https://physioswiss.ch/stelleninserate/162944/physiotherapeutin-gesucht-in-wil/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.134Z",
+      "crawledAt": "2027-01-02T22:26:28.095Z",
       "addressLocality": "Wil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -3940,7 +3940,7 @@
       "postalCode": "9500",
       "streetAddress": "Wil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:54:00.134Z",
+      "validThrough": "2027-03-02T22:26:28.095Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3974,7 +3974,7 @@
       "url": "https://physioswiss.ch/stelleninserate/162948/physiotherapeutin-40-100-fuer-zentrum-in-biel-gesucht/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.134Z",
+      "crawledAt": "2027-01-02T22:26:28.095Z",
       "addressLocality": "Biel",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -4025,7 +4025,7 @@
       },
       "streetAddress": "Biel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T10:54:00.134Z",
+      "validThrough": "2027-03-25T22:26:28.095Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4059,7 +4059,7 @@
       "url": "https://physioswiss.ch/stelleninserate/162857/personalgewinnung-kundenbetreuung-einsatzplanung-therapien-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.130Z",
+      "crawledAt": "2027-01-02T22:26:28.094Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4120,7 +4120,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:54:00.130Z",
+      "validThrough": "2027-03-02T22:26:28.094Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4154,7 +4154,7 @@
       "url": "https://physioswiss.ch/stelleninserate/162864/physiotherapeut-in-fh-a-80-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.130Z",
+      "crawledAt": "2027-01-02T22:26:28.094Z",
       "addressLocality": "Sarnen",
       "addressRegion": "OW",
       "addressCountry": "CH",
@@ -4205,7 +4205,7 @@
       },
       "streetAddress": "Sarnen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:54:00.130Z",
+      "validThrough": "2027-03-02T22:26:28.094Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4239,7 +4239,7 @@
       "url": "https://physioswiss.ch/stelleninserate/162897/physiotherapeutin-physiotherapeut-60-80/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.133Z",
+      "crawledAt": "2027-01-02T22:26:28.095Z",
       "addressLocality": "Untervaz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -4288,7 +4288,7 @@
       },
       "streetAddress": "Untervaz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.133Z",
+      "validThrough": "2027-02-01T22:26:28.095Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5102,7 +5102,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163390/masseurin-40-60/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.129Z",
+      "crawledAt": "2027-01-02T22:26:28.094Z",
       "addressLocality": "Kloten",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5151,7 +5151,7 @@
       },
       "streetAddress": "Kloten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T10:54:00.129Z",
+      "validThrough": "2027-03-03T22:26:28.094Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5185,7 +5185,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163401/physiotherapeut-in-m-w-gesucht-80-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.129Z",
+      "crawledAt": "2027-01-02T22:26:28.094Z",
       "addressLocality": "Buchs",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -5234,7 +5234,7 @@
       "postalCode": "9470",
       "streetAddress": "Buchs",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T10:54:00.129Z",
+      "validThrough": "2027-03-03T22:26:28.094Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5268,7 +5268,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163405/fisioterapista/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2027-01-02T10:54:00.129Z",
+      "crawledAt": "2027-01-02T22:26:28.094Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -5317,7 +5317,7 @@
       },
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T10:54:00.129Z",
+      "validThrough": "2027-03-03T22:26:28.094Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5351,7 +5351,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163338/physiotherapeut-in-wochenenddienst-a-10/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.128Z",
+      "crawledAt": "2027-01-02T22:26:28.093Z",
       "addressLocality": "Hirslanden Klinik Birshof",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -5400,7 +5400,7 @@
       "postalCode": "4001",
       "streetAddress": "Hirslanden Klinik Birshof",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T10:54:00.128Z",
+      "validThrough": "2027-03-25T22:26:28.093Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5434,7 +5434,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163350/physiotherapeutin-gesucht-fuer-gruppentrainings-in-zuerich/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.128Z",
+      "crawledAt": "2027-01-02T22:26:28.093Z",
       "addressLocality": "Schwerzenbach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5483,7 +5483,7 @@
       },
       "streetAddress": "Schwerzenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:54:00.128Z",
+      "validThrough": "2027-03-03T22:26:28.093Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5517,7 +5517,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163317/physiotherapeut-in-80-100-im-thurgau/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.123Z",
+      "crawledAt": "2027-01-02T22:26:28.092Z",
       "addressLocality": "Bottighofen",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -5568,7 +5568,7 @@
       },
       "streetAddress": "Bottighofen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:54:00.123Z",
+      "validThrough": "2027-03-03T22:26:28.092Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5602,7 +5602,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163326/physiotherapeut-in-m-w-a-80/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.124Z",
+      "crawledAt": "2027-01-02T22:26:28.093Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -5653,7 +5653,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:54:00.124Z",
+      "validThrough": "2027-03-03T22:26:28.093Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5687,7 +5687,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163329/dipl-physiotherapeutin-in-muskuloskelettaler-rehabilitation/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.124Z",
+      "crawledAt": "2027-01-02T22:26:28.093Z",
       "addressLocality": "Heiligenschwendi",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5736,7 +5736,7 @@
       },
       "streetAddress": "Heiligenschwendi",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:54:00.124Z",
+      "validThrough": "2027-03-03T22:26:28.093Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5770,7 +5770,7 @@
       "url": "https://physioswiss.ch/stelleninserate/162210/kinderphysiotherapeut-in-40-100-in-integrativer-praxis-stadt-st-gallen-zur-verstaerkung/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.122Z",
+      "crawledAt": "2027-01-02T22:26:28.092Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -5819,7 +5819,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:54:00.122Z",
+      "validThrough": "2027-03-03T22:26:28.092Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5853,7 +5853,7 @@
       "url": "https://physioswiss.ch/stelleninserate/162861/dipl-physiotherapeut-in-bern-ab-1-4-27-oder-nach-vereinbarung/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.123Z",
+      "crawledAt": "2027-01-02T22:26:28.092Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -5905,7 +5905,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:54:00.123Z",
+      "validThrough": "2027-03-03T22:26:28.092Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5939,7 +5939,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163231/physiotherapeut-in-40-100-in-integrativer-praxis-in-horn-gesucht/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.123Z",
+      "crawledAt": "2027-01-02T22:26:28.092Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -5988,7 +5988,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:54:00.123Z",
+      "validThrough": "2027-03-03T22:26:28.092Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6022,7 +6022,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163451/physiotherapeutin/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.118Z",
+      "crawledAt": "2027-01-02T22:26:28.091Z",
       "addressLocality": "Dielsdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6073,7 +6073,7 @@
       },
       "streetAddress": "Dielsdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T10:54:00.118Z",
+      "validThrough": "2027-03-04T22:26:28.091Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6107,7 +6107,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163455/physiotherapeutin-pensum-nach-vereinbarung-standort-uerikon-staefa/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.121Z",
+      "crawledAt": "2027-01-02T22:26:28.091Z",
       "addressLocality": "Wetzikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -6162,7 +6162,7 @@
       "postalCode": "8620",
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T10:54:00.121Z",
+      "validThrough": "2027-03-04T22:26:28.091Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6196,7 +6196,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163486/leitung-therapien-60-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.122Z",
+      "crawledAt": "2027-01-02T22:26:28.092Z",
       "addressLocality": "Wolhusen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -6245,7 +6245,7 @@
       },
       "streetAddress": "Wolhusen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-05T10:54:00.122Z",
+      "validThrough": "2027-03-04T22:26:28.092Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6279,7 +6279,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163385/physiotherapeute-diplomee-equipe-de-geriatrie-60-80/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-02T10:54:00.117Z",
+      "crawledAt": "2027-01-02T22:26:28.090Z",
       "addressLocality": "Biel",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -6328,7 +6328,7 @@
       },
       "streetAddress": "Biel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.117Z",
+      "validThrough": "2027-02-01T22:26:28.090Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6362,7 +6362,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163420/physiotherapeut-in-80-100-in-biel-bienne-angestellt-oder-selbststaendig/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.117Z",
+      "crawledAt": "2027-01-02T22:26:28.091Z",
       "addressLocality": "Biel",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -6418,7 +6418,7 @@
       },
       "streetAddress": "Biel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T10:54:00.117Z",
+      "validThrough": "2027-03-04T22:26:28.091Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6452,7 +6452,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163445/dipl-physiotherapeutin-mit-srk-anerkennung-50-80-in-kreuzlingen/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.118Z",
+      "crawledAt": "2027-01-02T22:26:28.091Z",
       "addressLocality": "Kreuzlingen",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -6505,7 +6505,7 @@
       },
       "streetAddress": "Kreuzlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.118Z",
+      "validThrough": "2027-02-01T22:26:28.091Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6539,7 +6539,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163448/physiotherapeute-50-80/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-02T10:54:00.118Z",
+      "crawledAt": "2027-01-02T22:26:28.091Z",
       "addressLocality": "Tramelan",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -6588,7 +6588,7 @@
       },
       "streetAddress": "Tramelan",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T10:54:00.118Z",
+      "validThrough": "2027-03-04T22:26:28.091Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6622,7 +6622,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163356/physiotherapeut-in-60-80-ab-maerz-2027-mit-unihockeyteam-betreuung-l-upl/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.116Z",
+      "crawledAt": "2027-01-02T22:26:28.090Z",
       "addressLocality": "Rüegsauschachen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -6671,7 +6671,7 @@
       },
       "streetAddress": "Rüegsauschachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T10:54:00.116Z",
+      "validThrough": "2027-03-04T22:26:28.090Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6705,7 +6705,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163381/dipl-physiotherapeutin-en-team-geriatrie-60-80/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.117Z",
+      "crawledAt": "2027-01-02T22:26:28.090Z",
       "addressLocality": "Biel",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -6754,7 +6754,7 @@
       },
       "streetAddress": "Biel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.117Z",
+      "validThrough": "2027-02-01T22:26:28.090Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6788,7 +6788,7 @@
       "url": "https://physioswiss.ch/stelleninserate/162845/dipl-physiotherapeut-in-50-100-in-ostermundigen/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.115Z",
+      "crawledAt": "2027-01-02T22:26:28.089Z",
       "addressLocality": "Ostermundigen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -6847,7 +6847,7 @@
       },
       "streetAddress": "Ostermundigen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T10:54:00.115Z",
+      "validThrough": "2027-03-04T22:26:28.089Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6881,7 +6881,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163124/wir-suchen-dich-zur-verstaerkung-unseres-jungen-engagierten-teams/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.115Z",
+      "crawledAt": "2027-01-02T22:26:28.089Z",
       "addressLocality": "Uznach",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -6936,7 +6936,7 @@
       "postalCode": "8730",
       "streetAddress": "Uznach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.115Z",
+      "validThrough": "2027-02-01T22:26:28.089Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6970,7 +6970,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163322/physiotherapeutin-40-100-in-hinwil-zuercher-oberland/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.116Z",
+      "crawledAt": "2027-01-02T22:26:28.090Z",
       "addressLocality": "Hinwil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7032,7 +7032,7 @@
       "postalCode": "8340",
       "streetAddress": "Hinwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T10:54:00.116Z",
+      "validThrough": "2027-03-04T22:26:28.090Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7066,7 +7066,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163533/co-leitung-physio-30-100-in-kuesnacht/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.114Z",
+      "crawledAt": "2027-01-02T22:26:28.088Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7133,7 +7133,7 @@
       },
       "streetAddress": "Dübendorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.114Z",
+      "validThrough": "2027-02-01T22:26:28.088Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7167,7 +7167,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163537/physio-30-100-in-kuesnacht/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.114Z",
+      "crawledAt": "2027-01-02T22:26:28.089Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7219,7 +7219,7 @@
       },
       "streetAddress": "Dübendorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.114Z",
+      "validThrough": "2027-02-01T22:26:28.089Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7253,7 +7253,7 @@
       "url": "https://physioswiss.ch/stelleninserate/162818/dipl-physiotherapeutin-60-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.115Z",
+      "crawledAt": "2027-01-02T22:26:28.089Z",
       "addressLocality": "Unterägeri",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -7317,7 +7317,7 @@
       },
       "streetAddress": "Unterägeri",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.115Z",
+      "validThrough": "2027-02-01T22:26:28.089Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7351,7 +7351,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163112/recherche-physiotherapeute-h-f-40-50-independante/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-02T10:54:00.113Z",
+      "crawledAt": "2027-01-02T22:26:28.088Z",
       "addressLocality": "Vuadens",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -7400,7 +7400,7 @@
       },
       "streetAddress": "Vuadens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T10:54:00.113Z",
+      "validThrough": "2027-03-06T22:26:28.088Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7434,7 +7434,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163440/physio-pelvi-perineologie-dlm-therapie-manuelle/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-02T10:54:00.113Z",
+      "crawledAt": "2027-01-02T22:26:28.088Z",
       "addressLocality": "Yverdon-les-Bains",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -7483,7 +7483,7 @@
       },
       "streetAddress": "Yverdon-les-Bains",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T10:54:00.113Z",
+      "validThrough": "2027-03-06T22:26:28.088Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7517,7 +7517,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163505/physiotherapeut-in-40-100-in-brugg-gesucht/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.114Z",
+      "crawledAt": "2027-01-02T22:26:28.088Z",
       "addressLocality": "Brugg",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -7570,7 +7570,7 @@
       "postalCode": "5200",
       "streetAddress": "Brugg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T10:54:00.114Z",
+      "validThrough": "2027-03-06T22:26:28.088Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7604,7 +7604,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163727/physiotherapeute-reeducation-perineale-et-pelvienne-morges-80-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-02T10:54:00.109Z",
+      "crawledAt": "2027-01-02T22:26:28.087Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -7653,7 +7653,7 @@
       },
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T10:54:00.109Z",
+      "validThrough": "2027-03-07T22:26:28.087Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7687,7 +7687,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163827/dipl-physiotherapeut-zuerich-seefeld/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.109Z",
+      "crawledAt": "2027-01-02T22:26:28.087Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -7738,7 +7738,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T10:54:00.109Z",
+      "validThrough": "2027-03-07T22:26:28.087Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7772,7 +7772,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163835/dipl-physiotherapeut-in-20-80/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.112Z",
+      "crawledAt": "2027-01-02T22:26:28.088Z",
       "addressLocality": "Wattwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -7823,7 +7823,7 @@
       },
       "streetAddress": "Wattwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T10:54:00.112Z",
+      "validThrough": "2027-03-07T22:26:28.088Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7857,7 +7857,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163521/physiotherapeut-in-80-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.107Z",
+      "crawledAt": "2027-01-02T22:26:28.086Z",
       "addressLocality": "Laufen",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -7908,7 +7908,7 @@
       },
       "streetAddress": "Laufen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T10:54:00.107Z",
+      "validThrough": "2027-03-07T22:26:28.086Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7942,7 +7942,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163547/physio-salarie-e-a-50-evolutif-a-geneve/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-02T10:54:00.108Z",
+      "crawledAt": "2027-01-02T22:26:28.087Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -7991,7 +7991,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T10:54:00.108Z",
+      "validThrough": "2027-03-07T22:26:28.087Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8025,7 +8025,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163579/mobiler-physiotherapeutin-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst-waehlen-flexible-arbeitszeiten-top-1-gehalt-wunsch-dienstwagen/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.108Z",
+      "crawledAt": "2027-01-02T22:26:28.087Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -8085,7 +8085,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.108Z",
+      "validThrough": "2027-02-01T22:26:28.087Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8119,7 +8119,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163841/mitarbeiter-in-einer-physiotherapiepraxis/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.103Z",
+      "crawledAt": "2027-01-02T22:26:28.086Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -8168,7 +8168,7 @@
       },
       "streetAddress": "Allschwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.103Z",
+      "validThrough": "2027-02-01T22:26:28.086Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8202,7 +8202,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163900/physiotherapeute/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-02T10:54:00.106Z",
+      "crawledAt": "2027-01-02T22:26:28.086Z",
       "addressLocality": "Moudon",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -8251,7 +8251,7 @@
       },
       "streetAddress": "Moudon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T10:54:00.106Z",
+      "validThrough": "2027-03-08T22:26:28.086Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8285,7 +8285,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163412/dipl-physiotherapeutin-80-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.107Z",
+      "crawledAt": "2027-01-02T22:26:28.086Z",
       "addressLocality": "Oberkirch",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -8334,7 +8334,7 @@
       },
       "streetAddress": "Oberkirch",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T10:54:00.107Z",
+      "validThrough": "2027-03-07T22:26:28.086Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8368,7 +8368,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163467/physiotherapeute-interessee-par-la-pediatrie/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-02T10:54:00.107Z",
+      "crawledAt": "2027-01-02T22:26:28.086Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -8419,7 +8419,7 @@
       },
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T10:54:00.107Z",
+      "validThrough": "2027-03-07T22:26:28.086Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8436,7 +8436,7 @@
       "companyDomain": "physioswiss.ch",
       "title": "Physiotherapeut:in gesucht in Gossau SG und/ oder Oberuzwil 40 – 100%",
       "titleByLocale": {
-        "it": "Fisioterapista cercasi a Gossau SG e/o Oberuzwil 40–100%",
+        "it": "Physiotherapeut:in gesucht in Gossau SG e/ o Oberuzwil 40 – 100%",
         "en": "Physiotherapist wanted in Gossau SG and/or Oberuzwil, 40–100%",
         "de": "Physiotherapeut:in gesucht in Gossau SG und/ oder Oberuzwil 40 – 100%",
         "fr": "Recherche physiothérapeute à Gossau SG et/ou Oberuzwil (40–100 %)"
@@ -8453,7 +8453,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163242/physiotherapeutin-gesucht-in-gossau-sg-und-oder-oberuzwil-40-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.102Z",
+      "crawledAt": "2027-01-02T22:26:28.085Z",
       "addressLocality": "Gossau",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -8513,7 +8513,7 @@
       "postalCode": "9200",
       "streetAddress": "Gossau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.102Z",
+      "validThrough": "2027-02-01T22:26:28.085Z",
       "validThroughSource": "last-observed-window",
       "needsRetranslation": true
     },
@@ -8548,7 +8548,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163830/standortleitung-physiotherapie-zuerich-seefeld/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.103Z",
+      "crawledAt": "2027-01-02T22:26:28.085Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -8601,7 +8601,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T10:54:00.103Z",
+      "validThrough": "2027-03-08T22:26:28.085Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8635,7 +8635,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164276/physiotherapeute-pour-un-taux-dactivite-a-80-a-discuter/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-02T10:54:00.102Z",
+      "crawledAt": "2027-01-02T22:26:28.085Z",
       "addressLocality": "Fully",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -8690,7 +8690,7 @@
       },
       "streetAddress": "Fully",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.102Z",
+      "validThrough": "2027-02-01T22:26:28.085Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8724,7 +8724,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164077/physiotherapeut-in/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.101Z",
+      "crawledAt": "2027-01-02T22:26:28.084Z",
       "addressLocality": "Altdorf",
       "addressRegion": "UR",
       "addressCountry": "CH",
@@ -8778,7 +8778,7 @@
       "postalCode": "6460",
       "streetAddress": "Altdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T10:54:00.101Z",
+      "validThrough": "2027-02-03T22:26:28.084Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8812,7 +8812,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164085/sportphysiotherapeutin-60-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.101Z",
+      "crawledAt": "2027-01-02T22:26:28.084Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -8868,7 +8868,7 @@
       },
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:54:00.101Z",
+      "validThrough": "2027-03-15T22:26:28.084Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8902,7 +8902,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164139/physiotherapeut-in-60-80/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.101Z",
+      "crawledAt": "2027-01-02T22:26:28.084Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -8958,7 +8958,7 @@
       },
       "streetAddress": "Uster",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:54:00.101Z",
+      "validThrough": "2027-03-15T22:26:28.084Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8992,7 +8992,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164263/dipl-physiotherapeutin-srk-40-70/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.102Z",
+      "crawledAt": "2027-01-02T22:26:28.085Z",
       "addressLocality": "Arlesheim",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -9047,7 +9047,7 @@
       },
       "streetAddress": "Arlesheim",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:54:00.102Z",
+      "validThrough": "2027-03-15T22:26:28.085Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9081,7 +9081,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163940/physiotherapeute-a-domicile-80-100-cdi/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-02T10:54:00.097Z",
+      "crawledAt": "2027-01-02T22:26:28.084Z",
       "addressLocality": "Cossonay",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -9136,7 +9136,7 @@
       },
       "streetAddress": "Cossonay",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:54:00.097Z",
+      "validThrough": "2027-03-15T22:26:28.084Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9170,7 +9170,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163985/physiotherapeutin-70-100-gesucht/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.097Z",
+      "crawledAt": "2027-01-02T22:26:28.084Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -9226,7 +9226,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:54:00.097Z",
+      "validThrough": "2027-03-15T22:26:28.084Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9260,7 +9260,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164004/dipl-physiotherapeut-in-30-50/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.100Z",
+      "crawledAt": "2027-01-02T22:26:28.084Z",
       "addressLocality": "Aegerten",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -9316,7 +9316,7 @@
       },
       "streetAddress": "Aegerten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:54:00.100Z",
+      "validThrough": "2027-03-15T22:26:28.084Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9350,7 +9350,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164466/physiotherapeutin-mit-schwerpunkt-beckenbodenphysiotherapie-60-80/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.095Z",
+      "crawledAt": "2027-01-02T22:26:28.083Z",
       "addressLocality": "Opfikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -9406,7 +9406,7 @@
       },
       "streetAddress": "Opfikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:54:00.095Z",
+      "validThrough": "2027-03-15T22:26:28.083Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9440,7 +9440,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164493/klasse-statt-masse-physiotherapeutin-30-50-ab-feb-27-vereinbarung/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.096Z",
+      "crawledAt": "2027-01-02T22:26:28.083Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -9489,7 +9489,7 @@
       },
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:54:00.096Z",
+      "validThrough": "2027-03-15T22:26:28.083Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9523,7 +9523,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163930/physiotherapeutin-physiotherapeut-60-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.096Z",
+      "crawledAt": "2027-01-02T22:26:28.083Z",
       "addressLocality": "Frauenfeld",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -9579,7 +9579,7 @@
       },
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:54:00.096Z",
+      "validThrough": "2027-03-15T22:26:28.083Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9613,7 +9613,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163936/physiotherapeute-70-80-cdi/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-02T10:54:00.096Z",
+      "crawledAt": "2027-01-02T22:26:28.083Z",
       "addressLocality": "Cossonay",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -9668,7 +9668,7 @@
       },
       "streetAddress": "Cossonay",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:54:00.096Z",
+      "validThrough": "2027-03-15T22:26:28.083Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9702,7 +9702,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164391/selbststaendiger-physiotherapeut/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.091Z",
+      "crawledAt": "2027-01-02T22:26:28.082Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -9758,7 +9758,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:54:00.091Z",
+      "validThrough": "2027-03-15T22:26:28.082Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9792,7 +9792,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164397/physiotherapeutin-a-40/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.095Z",
+      "crawledAt": "2027-01-02T22:26:28.082Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -9846,7 +9846,7 @@
       },
       "streetAddress": "Uzwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.095Z",
+      "validThrough": "2027-02-01T22:26:28.082Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9880,7 +9880,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164414/physiotherapeut-in-m-w-d-20-40/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.095Z",
+      "crawledAt": "2027-01-02T22:26:28.083Z",
       "addressLocality": "Krattigen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -9936,7 +9936,7 @@
       },
       "streetAddress": "Krattigen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:54:00.095Z",
+      "validThrough": "2027-03-15T22:26:28.083Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9970,7 +9970,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164183/physiotherapeutin-in-tann-zh-ab-maerz-2027/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.090Z",
+      "crawledAt": "2027-01-02T22:26:28.082Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -10026,7 +10026,7 @@
       },
       "streetAddress": "Uster",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:54:00.090Z",
+      "validThrough": "2027-03-15T22:26:28.082Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10060,7 +10060,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164329/physiotherapeutin-domizilphysiotherapie-lu-nw-ow-20-60-flexibel-unterwegs-zeit-fuer-menschen/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.091Z",
+      "crawledAt": "2027-01-02T22:26:28.082Z",
       "addressLocality": "Ennetbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -10113,7 +10113,7 @@
       },
       "streetAddress": "Ennetbürgen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:54:00.091Z",
+      "validThrough": "2027-03-15T22:26:28.082Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10147,7 +10147,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164364/physiotherapeutin-40-100-in-schaenis-sg/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.091Z",
+      "crawledAt": "2027-01-02T22:26:28.082Z",
       "addressLocality": "Schänis",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -10203,7 +10203,7 @@
       },
       "streetAddress": "Schänis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:54:00.091Z",
+      "validThrough": "2027-03-15T22:26:28.082Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10237,7 +10237,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164571/dipl-physiotherapeut-m-w-d/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.089Z",
+      "crawledAt": "2027-01-02T22:26:28.081Z",
       "addressLocality": "Einsiedeln",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -10293,7 +10293,7 @@
       },
       "streetAddress": "Einsiedeln",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:54:00.089Z",
+      "validThrough": "2027-03-15T22:26:28.081Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10327,7 +10327,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164575/physiotherapeutm-w-d-80-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.090Z",
+      "crawledAt": "2027-01-02T22:26:28.081Z",
       "addressLocality": "Aarberg",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -10383,7 +10383,7 @@
       },
       "streetAddress": "Aarberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:54:00.090Z",
+      "validThrough": "2027-03-15T22:26:28.081Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10417,7 +10417,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164593/stellvertretung-in-altdorf/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.090Z",
+      "crawledAt": "2027-01-02T22:26:28.081Z",
       "addressLocality": "Altdorf",
       "addressRegion": "UR",
       "addressCountry": "CH",
@@ -10473,7 +10473,7 @@
       "postalCode": "6460",
       "streetAddress": "Altdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:54:00.090Z",
+      "validThrough": "2027-03-15T22:26:28.081Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10507,7 +10507,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164057/physio-murten-gmbh-sucht-physiotherapeutin-40-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.090Z",
+      "crawledAt": "2027-01-02T22:26:28.081Z",
       "addressLocality": "Murten",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -10563,7 +10563,7 @@
       "postalCode": "3280",
       "streetAddress": "Murten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:54:00.090Z",
+      "validThrough": "2027-03-15T22:26:28.081Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10597,7 +10597,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164523/du-bestimmst-dein-pensum-deine-tage-und-deinen-urlaub-wir-bezahlen-deine-adminzeit-gesucht-dipl-physiotherapeut-in-40-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.088Z",
+      "crawledAt": "2027-01-02T22:26:28.080Z",
       "addressLocality": "Unterägeri",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -10648,7 +10648,7 @@
       },
       "streetAddress": "Unterägeri",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.088Z",
+      "validThrough": "2027-02-01T22:26:28.080Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10682,7 +10682,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164545/physiotherapeute-50-100-region-lausannoise/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-02T10:54:00.088Z",
+      "crawledAt": "2027-01-02T22:26:28.080Z",
       "addressLocality": "Renens",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -10736,7 +10736,7 @@
       },
       "streetAddress": "Renens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.088Z",
+      "validThrough": "2027-02-01T22:26:28.080Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10770,7 +10770,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164565/mobiler-physiotherapeutin-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst-waehlen-flexible-arbeitszeiten-top-1-gehalt-wunsch-dienstwagen/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.089Z",
+      "crawledAt": "2027-01-02T22:26:28.081Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -10832,7 +10832,7 @@
       },
       "streetAddress": "Affoltern am Albis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.089Z",
+      "validThrough": "2027-02-01T22:26:28.081Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10866,7 +10866,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163886/freude-an-der-arbeit-dann-freuen-wir-uns-darauf-dich-kennenzulernen/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.087Z",
+      "crawledAt": "2027-01-02T22:26:28.080Z",
       "addressLocality": "Münsingen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -10915,7 +10915,7 @@
       },
       "streetAddress": "Münsingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.087Z",
+      "validThrough": "2027-02-01T22:26:28.080Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10949,7 +10949,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164425/dipl-physiotherapeut-in-gesucht-10-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.088Z",
+      "crawledAt": "2027-01-02T22:26:28.080Z",
       "addressLocality": "Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -11003,7 +11003,7 @@
       },
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.088Z",
+      "validThrough": "2027-02-01T22:26:28.080Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11037,7 +11037,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164506/dipl-physiotherapeutin-80-100-als-schwangerschaftsvertretung-oder-in-festanstellung/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.088Z",
+      "crawledAt": "2027-01-02T22:26:28.080Z",
       "addressLocality": "Landquart",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -11094,7 +11094,7 @@
       },
       "streetAddress": "Landquart",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:54:00.088Z",
+      "validThrough": "2027-03-15T22:26:28.080Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11128,7 +11128,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164480/biete-entwicklungsmoeglichkeit/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.086Z",
+      "crawledAt": "2027-01-02T22:26:28.079Z",
       "addressLocality": "Gams",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -11180,7 +11180,7 @@
       },
       "streetAddress": "Gams",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.086Z",
+      "validThrough": "2027-02-01T22:26:28.079Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11214,7 +11214,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163563/zur-erweiterung-unseres-team-dipl-physiotherapeutin-30-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.087Z",
+      "crawledAt": "2027-01-02T22:26:28.079Z",
       "addressLocality": "Andelfingen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -11270,7 +11270,7 @@
       },
       "streetAddress": "Andelfingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T10:54:00.087Z",
+      "validThrough": "2027-02-04T22:26:28.079Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11304,7 +11304,7 @@
       "url": "https://physioswiss.ch/stelleninserate/163571/sei-du-der-glueckspilz-raum-luzern/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.087Z",
+      "crawledAt": "2027-01-02T22:26:28.079Z",
       "addressLocality": "Emmenbrücke",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -11356,7 +11356,7 @@
       },
       "streetAddress": "Emmenbrücke",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.087Z",
+      "validThrough": "2027-02-01T22:26:28.079Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11390,7 +11390,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164671/arbeiten-ganz-nach-deinen-wuenschen/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.081Z",
+      "crawledAt": "2027-01-02T22:26:28.078Z",
       "addressLocality": "Belp",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -11442,7 +11442,7 @@
       },
       "streetAddress": "Belp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T10:54:00.081Z",
+      "validThrough": "2027-02-07T22:26:28.078Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11476,7 +11476,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164683/physiotherapeut-in-60-100-fuer-neue-moderne-praxis-in-wildegg-ag/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.086Z",
+      "crawledAt": "2027-01-02T22:26:28.079Z",
       "addressLocality": "Wildegg",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -11533,7 +11533,7 @@
       },
       "streetAddress": "Wildegg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:54:00.086Z",
+      "validThrough": "2027-03-15T22:26:28.079Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11567,7 +11567,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164871/physiotherapeut-in-fuer-team-rheinau-m-w-20-60/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.080Z",
+      "crawledAt": "2027-01-02T22:26:28.078Z",
       "addressLocality": "Neunkirch",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -11621,7 +11621,7 @@
       },
       "streetAddress": "Neunkirch",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:54:00.080Z",
+      "validThrough": "2027-03-15T22:26:28.078Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11655,7 +11655,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164243/physiotherapeut-in-gesucht/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.080Z",
+      "crawledAt": "2027-01-02T22:26:28.078Z",
       "addressLocality": "Grabs",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -11707,7 +11707,7 @@
       },
       "streetAddress": "Grabs",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.080Z",
+      "validThrough": "2027-02-01T22:26:28.078Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11741,7 +11741,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164655/dipl-physiotherapeutin-50-100-mit-herz-leidenschaft-und-teamgeist-gesucht/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.081Z",
+      "crawledAt": "2027-01-02T22:26:28.078Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -11790,7 +11790,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T10:54:00.081Z",
+      "validThrough": "2027-02-16T22:26:28.078Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11824,7 +11824,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164740/physiotherapeut-in/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.079Z",
+      "crawledAt": "2027-01-02T22:26:28.077Z",
       "addressLocality": "Frauenfeld",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -11880,7 +11880,7 @@
       },
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:54:00.079Z",
+      "validThrough": "2027-03-15T22:26:28.077Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -11914,7 +11914,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164859/selbstaendiger-physiotherapeutin-gesucht/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.079Z",
+      "crawledAt": "2027-01-02T22:26:28.077Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -11970,7 +11970,7 @@
       },
       "streetAddress": "Thun",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:54:00.079Z",
+      "validThrough": "2027-03-15T22:26:28.077Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12004,7 +12004,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164868/dipl-physiotherapeut-in-teil-oder-vollzeit-optional-mit-leitender-funktion/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.080Z",
+      "crawledAt": "2027-01-02T22:26:28.077Z",
       "addressLocality": "Kloten",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -12057,7 +12057,7 @@
       },
       "streetAddress": "Kloten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.080Z",
+      "validThrough": "2027-02-01T22:26:28.077Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12091,7 +12091,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164992/physiotherapeutin-20-100-im-alterszentrum-rotacher-in-dietlikon/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.075Z",
+      "crawledAt": "2027-01-02T22:26:28.076Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -12147,7 +12147,7 @@
       },
       "streetAddress": "Dübendorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:54:00.075Z",
+      "validThrough": "2027-03-15T22:26:28.076Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12181,7 +12181,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164664/dipl-physiotherapeut-in-60-80/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.076Z",
+      "crawledAt": "2027-01-02T22:26:28.076Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -12237,7 +12237,7 @@
       },
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:54:00.076Z",
+      "validThrough": "2027-03-15T22:26:28.076Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12271,7 +12271,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164679/dipl-physiotherapeut-in-50-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.076Z",
+      "crawledAt": "2027-01-02T22:26:28.077Z",
       "addressLocality": "Muri",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -12327,7 +12327,7 @@
       },
       "streetAddress": "Muri",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:54:00.076Z",
+      "validThrough": "2027-03-15T22:26:28.077Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12361,7 +12361,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164865/physiotherapeutin-60-bis-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.074Z",
+      "crawledAt": "2027-01-02T22:26:28.076Z",
       "addressLocality": "Spiez",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -12417,7 +12417,7 @@
       "postalCode": "3700",
       "streetAddress": "Spiez",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.074Z",
+      "validThrough": "2027-02-01T22:26:28.076Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12451,7 +12451,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164879/physiotherapeut-in-40-80-mobile-physiotherapie-im-raum-zuerich/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.075Z",
+      "crawledAt": "2027-01-02T22:26:28.076Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -12505,7 +12505,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.075Z",
+      "validThrough": "2027-02-01T22:26:28.076Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12539,7 +12539,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164899/dipl-physiotherapeut-in-40-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.075Z",
+      "crawledAt": "2027-01-02T22:26:28.076Z",
       "addressLocality": "Unteriberg",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -12591,7 +12591,7 @@
       },
       "streetAddress": "Unteriberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.075Z",
+      "validThrough": "2027-02-01T22:26:28.076Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12625,7 +12625,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164777/physiotherapeute-diplomee-equipe-medecine-interne-40-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-02T10:54:00.065Z",
+      "crawledAt": "2027-01-02T22:26:28.075Z",
       "addressLocality": "Biel",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -12682,7 +12682,7 @@
       },
       "streetAddress": "Biel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.065Z",
+      "validThrough": "2027-02-01T22:26:28.075Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12716,7 +12716,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164784/dipl-physiotherapeutin-en-team-innere-medizin-40-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.068Z",
+      "crawledAt": "2027-01-02T22:26:28.075Z",
       "addressLocality": "Biel",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -12774,7 +12774,7 @@
       },
       "streetAddress": "Biel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.068Z",
+      "validThrough": "2027-02-01T22:26:28.075Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12808,7 +12808,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164791/physiotherapeutin/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.069Z",
+      "crawledAt": "2027-01-02T22:26:28.075Z",
       "addressLocality": "Bülach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -12864,7 +12864,7 @@
       },
       "streetAddress": "Bülach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:54:00.069Z",
+      "validThrough": "2027-03-15T22:26:28.075Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12898,7 +12898,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165035/physiotherapeutin-gesucht/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.064Z",
+      "crawledAt": "2027-01-02T22:26:28.074Z",
       "addressLocality": "Döttingen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -12950,7 +12950,7 @@
       },
       "streetAddress": "Döttingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T10:54:00.064Z",
+      "validThrough": "2027-02-13T22:26:28.074Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -12984,7 +12984,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165168/arbeiten-in-rueschlikon-physiotherapeut-in-mit-sportsgeist-80-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.064Z",
+      "crawledAt": "2027-01-02T22:26:28.074Z",
       "addressLocality": "Rüschlikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -13040,7 +13040,7 @@
       },
       "streetAddress": "Rüschlikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T10:54:00.064Z",
+      "validThrough": "2027-03-16T22:26:28.074Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13074,7 +13074,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164696/%f0%9f%ab%a7-physiotherapeutin-50-90-per-01-04-2027/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.065Z",
+      "crawledAt": "2027-01-02T22:26:28.075Z",
       "addressLocality": "Neunkirch",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -13130,7 +13130,7 @@
       },
       "streetAddress": "Neunkirch",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:54:00.065Z",
+      "validThrough": "2027-03-15T22:26:28.075Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13164,7 +13164,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165207/physiotherapeutin-gesucht-ab-40-januar-bis-april-2027-oder-fuer-immer/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.063Z",
+      "crawledAt": "2027-01-02T22:26:28.073Z",
       "addressLocality": "Sevelen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -13215,7 +13215,7 @@
       },
       "streetAddress": "Sevelen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:54:00.063Z",
+      "validThrough": "2027-03-17T22:26:28.073Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13249,7 +13249,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165273/physiotherapeut-in-40-50-zumikon-zh-festanstellung-oder-stundenlohn/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.063Z",
+      "crawledAt": "2027-01-02T22:26:28.073Z",
       "addressLocality": "Zumikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -13306,7 +13306,7 @@
       },
       "streetAddress": "Zumikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:54:00.063Z",
+      "validThrough": "2027-03-17T22:26:28.073Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13340,7 +13340,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165019/physiotherapeute-a-50-100-a-monthey/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-02T10:54:00.063Z",
+      "crawledAt": "2027-01-02T22:26:28.073Z",
       "addressLocality": "Monthey",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -13395,7 +13395,7 @@
       },
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T10:54:00.063Z",
+      "validThrough": "2027-03-16T22:26:28.073Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13429,7 +13429,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164912/physiotherapeutin-80-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.058Z",
+      "crawledAt": "2027-01-02T22:26:28.072Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -13485,7 +13485,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:54:00.058Z",
+      "validThrough": "2027-03-17T22:26:28.072Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13519,7 +13519,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165199/physiotherapeut-in-50-100-in-liestal-in-rund-20-min-ab-basel-sbb-genug-zeit-fuer-deine-patienten-volle-admin-entlastung-volle-admin-entlastung-und-eigene-gestaltungsmoeglichkei/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.059Z",
+      "crawledAt": "2027-01-02T22:26:28.072Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -13568,7 +13568,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:54:00.059Z",
+      "validThrough": "2027-03-17T22:26:28.072Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13602,7 +13602,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165202/dipl-physiotherapeutin-fh-srk-40-100-praxis-8048-zh/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.062Z",
+      "crawledAt": "2027-01-02T22:26:28.073Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -13658,7 +13658,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:54:00.062Z",
+      "validThrough": "2027-03-17T22:26:28.073Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13692,7 +13692,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165389/dipl-physiotherapeutin-40-80/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.057Z",
+      "crawledAt": "2027-01-02T22:26:28.071Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -13744,7 +13744,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.057Z",
+      "validThrough": "2027-02-01T22:26:28.071Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13778,7 +13778,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165394/dipl-physiotherapeut-in-40-100-angestellt-oder-selbststaendigumsatzbeteiligung/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.058Z",
+      "crawledAt": "2027-01-02T22:26:28.072Z",
       "addressLocality": "Sins",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -13833,7 +13833,7 @@
       "postalCode": "5643",
       "streetAddress": "Sins",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.058Z",
+      "validThrough": "2027-02-01T22:26:28.072Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13867,7 +13867,7 @@
       "url": "https://physioswiss.ch/stelleninserate/164611/physiotherapeut-in-b-sc-40-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.058Z",
+      "crawledAt": "2027-01-02T22:26:28.072Z",
       "addressLocality": "Flums",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -13919,7 +13919,7 @@
       },
       "streetAddress": "Flums",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T10:54:00.058Z",
+      "validThrough": "2027-02-16T22:26:28.072Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -13953,7 +13953,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165343/dipl-physiotherapeut-in-60-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.053Z",
+      "crawledAt": "2027-01-02T22:26:28.071Z",
       "addressLocality": "Heerbrugg",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -14009,7 +14009,7 @@
       },
       "streetAddress": "Heerbrugg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T10:54:00.053Z",
+      "validThrough": "2027-03-19T22:26:28.071Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14043,7 +14043,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165381/physiotherapeutin-fuer-50-mit-srk-anerkennung/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.057Z",
+      "crawledAt": "2027-01-02T22:26:28.071Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -14100,7 +14100,7 @@
       },
       "streetAddress": "Allschwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T10:54:00.057Z",
+      "validThrough": "2027-03-19T22:26:28.071Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14134,7 +14134,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165385/physiotherapeut-in-60-90-in-integrativer-praxis-in-arbon-tg-und-rorschach-sg/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.057Z",
+      "crawledAt": "2027-01-02T22:26:28.071Z",
       "addressLocality": "Rorschach",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -14191,7 +14191,7 @@
       },
       "streetAddress": "Rorschach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T10:54:00.057Z",
+      "validThrough": "2027-03-19T22:26:28.071Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14225,7 +14225,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165268/sports-physiotherapeutin/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.053Z",
+      "crawledAt": "2027-01-02T22:26:28.071Z",
       "addressLocality": "Dübendorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -14281,7 +14281,7 @@
       "postalCode": "8600",
       "streetAddress": "Dübendorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T10:54:00.053Z",
+      "validThrough": "2027-03-19T22:26:28.071Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14315,7 +14315,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165478/dipl-physiotherapeutin-40-60-in-basel/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.051Z",
+      "crawledAt": "2027-01-02T22:26:28.069Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -14368,7 +14368,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.051Z",
+      "validThrough": "2027-02-01T22:26:28.069Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14402,7 +14402,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165402/sportphysiotherapeut-in-40-100-in-hoengg/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.051Z",
+      "crawledAt": "2027-01-02T22:26:28.070Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -14460,7 +14460,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T10:54:00.051Z",
+      "validThrough": "2027-02-07T22:26:28.070Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14494,7 +14494,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165211/dipl-physiotherapeut-in-srk-anerkannt/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.052Z",
+      "crawledAt": "2027-01-02T22:26:28.070Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -14550,7 +14550,7 @@
       },
       "streetAddress": "Schwyz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T10:54:00.052Z",
+      "validThrough": "2027-03-19T22:26:28.070Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14584,7 +14584,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165237/physiotherapeutin-60-100-m-w-d-in-stans-nw-gestalte-mit-uns-gesundheit-neu/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.052Z",
+      "crawledAt": "2027-01-02T22:26:28.070Z",
       "addressLocality": "Stans",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -14637,7 +14637,7 @@
       },
       "streetAddress": "Stans",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.052Z",
+      "validThrough": "2027-02-01T22:26:28.070Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14671,7 +14671,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165562/physiotherapeut-in-gesucht-gemeinsam-wachsen/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.050Z",
+      "crawledAt": "2027-01-02T22:26:28.069Z",
       "addressLocality": "Elgg",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -14722,7 +14722,7 @@
       },
       "streetAddress": "Elgg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.050Z",
+      "validThrough": "2027-02-01T22:26:28.069Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14756,7 +14756,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165456/dipl-physiotherapeut-in-fh-hf-30-100-fuer-moderne-praxis-in-amriswil-gesucht/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.050Z",
+      "crawledAt": "2027-01-02T22:26:28.069Z",
       "addressLocality": "Amriswil",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -14811,7 +14811,7 @@
       },
       "streetAddress": "Amriswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.050Z",
+      "validThrough": "2027-02-01T22:26:28.069Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14845,7 +14845,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165543/physiotherapeute-a-80/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-02T10:54:00.048Z",
+      "crawledAt": "2027-01-02T22:26:28.068Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -14897,7 +14897,7 @@
       },
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:54:00.048Z",
+      "validThrough": "2027-03-21T22:26:28.068Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -14931,7 +14931,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165553/mobiler-physiotherapeutin-50-100-wunschregion-innerhalb-ag-zh-zg-lu-selbst-waehlen-flexible-arbeitszeiten-top-1-gehalt-wunsch-dienstwagen/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.049Z",
+      "crawledAt": "2027-01-02T22:26:28.068Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -14998,7 +14998,7 @@
       },
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.049Z",
+      "validThrough": "2027-02-01T22:26:28.068Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -15032,7 +15032,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165531/physiotherapeutin-40-60/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.048Z",
+      "crawledAt": "2027-01-02T22:26:28.067Z",
       "addressLocality": "Rain",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -15085,7 +15085,7 @@
       },
       "streetAddress": "Rain",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:54:00.048Z",
+      "validThrough": "2027-03-21T22:26:28.067Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -15119,7 +15119,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165537/dipl-physiotherapeutin-80-100-in-amriswil-tg/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.048Z",
+      "crawledAt": "2027-01-02T22:26:28.068Z",
       "addressLocality": "Amriswil",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -15171,7 +15171,7 @@
       "postalCode": "8580",
       "streetAddress": "Amriswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:54:00.048Z",
+      "validThrough": "2027-03-21T22:26:28.068Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -15205,7 +15205,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165483/physiotherapeut-in/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.044Z",
+      "crawledAt": "2027-01-02T22:26:28.066Z",
       "addressLocality": "PhysioSam",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -15254,7 +15254,7 @@
       "postalCode": "9000",
       "streetAddress": "PhysioSam",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T10:54:00.044Z",
+      "validThrough": "2027-03-25T22:26:28.066Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -15288,7 +15288,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165515/dipl-physiotherapeutin-bereich-therapie-erwachsene-60-80/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.044Z",
+      "crawledAt": "2027-01-02T22:26:28.067Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -15339,7 +15339,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.044Z",
+      "validThrough": "2027-02-01T22:26:28.067Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -15373,7 +15373,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165799/physiotherapeut-in-40-60-in-zug-ab-mitte-februar-2027/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.042Z",
+      "crawledAt": "2027-01-02T22:26:28.065Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -15426,7 +15426,7 @@
       "postalCode": "6300",
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T10:54:00.042Z",
+      "validThrough": "2027-03-22T22:26:28.065Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -15460,7 +15460,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165433/wir-suchen-dich-physiotherapeutin-20-80/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.042Z",
+      "crawledAt": "2027-01-02T22:26:28.065Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -15513,7 +15513,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:54:00.042Z",
+      "validThrough": "2027-03-21T22:26:28.065Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -15547,7 +15547,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165790/physiotherapeut-in-20-100-in-villmergen-ag/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.042Z",
+      "crawledAt": "2027-01-02T22:26:28.065Z",
       "addressLocality": "Villmergen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -15603,7 +15603,7 @@
       },
       "streetAddress": "Villmergen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T10:54:00.042Z",
+      "validThrough": "2027-03-22T22:26:28.065Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -15637,7 +15637,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165547/fisioterapista/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2027-01-02T10:54:00.038Z",
+      "crawledAt": "2027-01-02T22:26:28.064Z",
       "addressLocality": "Biasca",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -15686,7 +15686,7 @@
       },
       "streetAddress": "Biasca",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:54:00.038Z",
+      "validThrough": "2027-03-22T22:26:28.064Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -15720,7 +15720,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165666/physiotherapeut-in-50-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.038Z",
+      "crawledAt": "2027-01-02T22:26:28.064Z",
       "addressLocality": "Thusis",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -15773,7 +15773,7 @@
       },
       "streetAddress": "Thusis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T10:54:00.038Z",
+      "validThrough": "2027-03-22T22:26:28.064Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -15807,7 +15807,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165686/physiotherapeut-in-80-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.041Z",
+      "crawledAt": "2027-01-02T22:26:28.065Z",
       "addressLocality": "Döttingen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -15860,7 +15860,7 @@
       },
       "streetAddress": "Döttingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T10:54:00.041Z",
+      "validThrough": "2027-03-22T22:26:28.065Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -15894,7 +15894,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165378/physiotherapeutin-physiotherapeut-50-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.037Z",
+      "crawledAt": "2027-01-02T22:26:28.063Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -15958,7 +15958,7 @@
       },
       "streetAddress": "Affoltern am Albis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.037Z",
+      "validThrough": "2027-02-01T22:26:28.063Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -15992,7 +15992,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165534/physiotherapeut-in-m-w-d-40-100-in-baden-daettwil-ag/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.037Z",
+      "crawledAt": "2027-01-02T22:26:28.064Z",
       "addressLocality": "Baden- Dättwil",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -16049,7 +16049,7 @@
       },
       "streetAddress": "Baden- Dättwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T10:54:00.037Z",
+      "validThrough": "2027-03-25T22:26:28.064Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -16083,7 +16083,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165876/physiotherapeut-in-60-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.031Z",
+      "crawledAt": "2027-01-02T22:26:28.062Z",
       "addressLocality": "Dättwil",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -16132,7 +16132,7 @@
       },
       "streetAddress": "Dättwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T10:54:00.031Z",
+      "validThrough": "2027-03-25T22:26:28.062Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -16166,7 +16166,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165822/physiotherapeutin-80-100-aktive-physiotherapie-mtt-in-oberengstringen-bei-zuerich/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.032Z",
+      "crawledAt": "2027-01-02T22:26:28.062Z",
       "addressLocality": "Oberengstringen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -16222,7 +16222,7 @@
       },
       "streetAddress": "Oberengstringen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T10:54:00.032Z",
+      "validThrough": "2027-03-23T22:26:28.062Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -16256,7 +16256,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165826/physiotherapeut-in/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.032Z",
+      "crawledAt": "2027-01-02T22:26:28.062Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -16305,7 +16305,7 @@
       "postalCode": "8330",
       "streetAddress": "Pfäffikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.032Z",
+      "validThrough": "2027-02-01T22:26:28.062Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -16339,7 +16339,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165012/physiotherapeut-in-60-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.036Z",
+      "crawledAt": "2027-01-02T22:26:28.063Z",
       "addressLocality": "Wettingen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -16403,7 +16403,7 @@
       },
       "streetAddress": "Wettingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.036Z",
+      "validThrough": "2027-02-01T22:26:28.063Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -16437,7 +16437,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165864/physiotherapeutin-a-40-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.030Z",
+      "crawledAt": "2027-01-02T22:26:28.061Z",
       "addressLocality": "Zürich Wiedikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -16486,7 +16486,7 @@
       },
       "streetAddress": "Zürich Wiedikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T10:54:00.030Z",
+      "validThrough": "2027-03-25T22:26:28.061Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -16520,7 +16520,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165868/physiotherapeut-in-gesucht-30-bis-60/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.031Z",
+      "crawledAt": "2027-01-02T22:26:28.061Z",
       "addressLocality": "Meilen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -16569,7 +16569,7 @@
       },
       "streetAddress": "Meilen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T10:54:00.031Z",
+      "validThrough": "2027-03-24T22:26:28.061Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -16603,7 +16603,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165872/physiotherapeut-in-60-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.031Z",
+      "crawledAt": "2027-01-02T22:26:28.061Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -16652,7 +16652,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T10:54:00.031Z",
+      "validThrough": "2027-03-24T22:26:28.061Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -16686,7 +16686,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165814/physiotherapeutin-40-100-mit-option-co-leitung/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.026Z",
+      "crawledAt": "2027-01-02T22:26:28.060Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -16735,7 +16735,7 @@
       },
       "streetAddress": "Thun",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T10:54:00.026Z",
+      "validThrough": "2027-03-24T22:26:28.060Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -16769,7 +16769,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165848/physiotherapeutin-60-100-in-der-aktiv-physio-in-hinwil/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.030Z",
+      "crawledAt": "2027-01-02T22:26:28.060Z",
       "addressLocality": "Hinwil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -16823,7 +16823,7 @@
       },
       "streetAddress": "Hinwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T10:54:00.030Z",
+      "validThrough": "2027-02-05T22:26:28.060Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -16857,7 +16857,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165911/dipl-physiotherapeutin-50-80-in-bern/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.025Z",
+      "crawledAt": "2027-01-02T22:26:28.059Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -16919,7 +16919,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-28T10:54:00.025Z",
+      "validThrough": "2027-03-27T22:26:28.059Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -16953,7 +16953,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165938/physiotherapeute-50-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-02T10:54:00.026Z",
+      "crawledAt": "2027-01-02T22:26:28.060Z",
       "addressLocality": "Reconvilier",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -17004,7 +17004,7 @@
       },
       "streetAddress": "Reconvilier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-28T10:54:00.026Z",
+      "validThrough": "2027-03-27T22:26:28.060Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -17038,7 +17038,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165994/physiotherapeutin-40-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.024Z",
+      "crawledAt": "2027-01-02T22:26:28.058Z",
       "addressLocality": "Frauenfeld",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -17087,7 +17087,7 @@
       "postalCode": "8500",
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T10:54:00.024Z",
+      "validThrough": "2027-02-21T22:26:28.058Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -17121,7 +17121,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165904/physiotherapeute-h-f/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-02T10:54:00.025Z",
+      "crawledAt": "2027-01-02T22:26:28.058Z",
       "addressLocality": "Thônex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -17172,7 +17172,7 @@
       },
       "streetAddress": "Thônex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-28T10:54:00.025Z",
+      "validThrough": "2027-03-27T22:26:28.058Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -17206,7 +17206,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165969/physiotherapeut-in-40-50-oder-80/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.023Z",
+      "crawledAt": "2027-01-02T22:26:28.057Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -17255,7 +17255,7 @@
       },
       "streetAddress": "Thun",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-28T10:54:00.023Z",
+      "validThrough": "2027-03-28T22:26:28.057Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -17289,7 +17289,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165981/physiotherapeutin-20-30-unbefristet-nach-vereinbarung/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.023Z",
+      "crawledAt": "2027-01-02T22:26:28.057Z",
       "addressLocality": "Henggart",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -17338,7 +17338,7 @@
       },
       "streetAddress": "Henggart",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T10:54:00.023Z",
+      "validThrough": "2027-03-29T22:26:28.057Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -17372,7 +17372,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165989/domizil-physiotherapeut-in-luzern-nidwalden-40-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.024Z",
+      "crawledAt": "2027-01-02T22:26:28.057Z",
       "addressLocality": "Kriens",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -17421,7 +17421,7 @@
       "postalCode": "6010",
       "streetAddress": "Kriens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T10:54:00.024Z",
+      "validThrough": "2027-03-29T22:26:28.057Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -17455,7 +17455,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165943/physiotherapeutin-srk-60-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.015Z",
+      "crawledAt": "2027-01-02T22:26:28.056Z",
       "addressLocality": "Niederuzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -17504,7 +17504,7 @@
       },
       "streetAddress": "Niederuzwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.015Z",
+      "validThrough": "2027-02-01T22:26:28.056Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -17538,7 +17538,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165952/physiotherapeut-in-70-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.022Z",
+      "crawledAt": "2027-01-02T22:26:28.056Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -17587,7 +17587,7 @@
       },
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-28T10:54:00.022Z",
+      "validThrough": "2027-03-28T22:26:28.056Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -17621,7 +17621,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165959/parat-physiotherapeutin/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.023Z",
+      "crawledAt": "2027-01-02T22:26:28.056Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -17670,7 +17670,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T10:54:00.023Z",
+      "validThrough": "2027-02-16T22:26:28.056Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -17704,7 +17704,7 @@
       "url": "https://physioswiss.ch/stelleninserate/166051/physiotherapeutin-40-100-fuer-zentrum-in-olten-gesucht/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.011Z",
+      "crawledAt": "2027-01-02T22:26:28.055Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -17756,7 +17756,7 @@
       "postalCode": "4600",
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T10:54:00.011Z",
+      "validThrough": "2027-02-01T22:26:28.055Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -17790,7 +17790,7 @@
       "url": "https://physioswiss.ch/stelleninserate/166055/physiotherapeutin-40-60-fuer-zentrum-in-oerlikon/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.015Z",
+      "crawledAt": "2027-01-02T22:26:28.055Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -17839,7 +17839,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T10:54:00.015Z",
+      "validThrough": "2027-02-22T22:26:28.055Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -17873,7 +17873,7 @@
       "url": "https://physioswiss.ch/stelleninserate/166151/sportphysiotherapeutin-20-40-mit-samstagseinsatz-zuerich-altstetten/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.015Z",
+      "crawledAt": "2027-01-02T22:26:28.056Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -17929,7 +17929,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T10:54:00.015Z",
+      "validThrough": "2027-02-20T22:26:28.056Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -17963,7 +17963,7 @@
       "url": "https://physioswiss.ch/stelleninserate/166048/physio-gesucht-frauenfeld/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.010Z",
+      "crawledAt": "2027-01-02T22:26:28.054Z",
       "addressLocality": "Frauenfeld",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -18006,7 +18006,7 @@
       },
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-30T10:54:00.010Z",
+      "validThrough": "2027-03-30T22:26:28.054Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -18040,7 +18040,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165964/physiotherapeut-in-orthopaedie-und-sport-50-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.009Z",
+      "crawledAt": "2027-01-02T22:26:28.053Z",
       "addressLocality": "Wädenswil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -18089,7 +18089,7 @@
       },
       "streetAddress": "Wädenswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T10:54:00.009Z",
+      "validThrough": "2027-02-18T22:26:28.053Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -18123,7 +18123,7 @@
       "url": "https://physioswiss.ch/stelleninserate/166006/dipl-physiotherapeutin-mit-srk-anerkennung-50-100/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.010Z",
+      "crawledAt": "2027-01-02T22:26:28.053Z",
       "addressLocality": "MELS",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -18172,7 +18172,7 @@
       },
       "streetAddress": "MELS",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T10:54:00.010Z",
+      "validThrough": "2027-03-29T22:26:28.053Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -18206,7 +18206,7 @@
       "url": "https://physioswiss.ch/stelleninserate/166044/physiotherapeutin-gesucht-in-baden/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.010Z",
+      "crawledAt": "2027-01-02T22:26:28.054Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -18260,7 +18260,7 @@
       },
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T10:54:00.010Z",
+      "validThrough": "2027-02-09T22:26:28.054Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -18277,7 +18277,7 @@
       "companyDomain": "physioswiss.ch",
       "title": "Physiotherapeut/in (m/w/d) 50–100 % in Kreuzlingen und Tägerwilen gesucht",
       "titleByLocale": {
-        "it": "Fisioterapista (m/f/d) 50–100% cercasi a Kreuzlingen e Tägerwilen",
+        "it": "Physiotherapeut/in (m/w/d) 50–100 % in Kreuzlingen e Tägerwilen gesucht",
         "en": "Physiotherapist (m/f/d), 50–100%, wanted in Kreuzlingen and Tägerwilen",
         "de": "Physiotherapeut/in (m/w/d) 50–100 % in Kreuzlingen und Tägerwilen gesucht",
         "fr": "Physiothérapeute (h/f/d) à 50–100 % recherché(e) à Kreuzlingen et Tägerwilen"
@@ -18294,7 +18294,7 @@
       "url": "https://physioswiss.ch/stelleninserate/166158/physiotherapeut-in-m-w-d-50-100-in-kreuzlingen-und-taegerwilen-gesucht/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.005Z",
+      "crawledAt": "2027-01-02T22:26:28.052Z",
       "addressLocality": "Kreuzlingen",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -18349,7 +18349,7 @@
       },
       "streetAddress": "Kreuzlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-30T10:54:00.005Z",
+      "validThrough": "2027-03-30T22:26:28.052Z",
       "validThroughSource": "last-observed-window",
       "needsRetranslation": true
     },
@@ -18384,7 +18384,7 @@
       "url": "https://physioswiss.ch/stelleninserate/166166/dipl-physiotherapeut-in/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.009Z",
+      "crawledAt": "2027-01-02T22:26:28.052Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -18433,7 +18433,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-30T10:54:00.009Z",
+      "validThrough": "2027-03-30T22:26:28.052Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -18467,7 +18467,7 @@
       "url": "https://physioswiss.ch/stelleninserate/166069/dipl-physiotherapeutin-60-100-srk-anerkannt/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.004Z",
+      "crawledAt": "2027-01-02T22:26:28.051Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -18517,9 +18517,8 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-30T10:54:00.004Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 2
+      "validThrough": "2027-03-30T22:26:28.051Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "physioswiss-ee55ba18a9a6",
@@ -18552,7 +18551,7 @@
       "url": "https://physioswiss.ch/stelleninserate/166155/physiotherapeut-in-50-80-ab-1-maerz-2027-oder-nach-vereinbarung/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.005Z",
+      "crawledAt": "2027-01-02T22:26:28.051Z",
       "addressLocality": "Thalwil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -18601,7 +18600,7 @@
       },
       "streetAddress": "Thalwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-31T10:54:00.005Z",
+      "validThrough": "2027-03-31T22:26:28.051Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -18635,7 +18634,7 @@
       "url": "https://physioswiss.ch/stelleninserate/166232/physiotherapeut-in-40-100-in-neuenhof-per-1-4-27-oder-nach-vereinbarung-gesucht/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.003Z",
+      "crawledAt": "2027-01-02T22:26:28.050Z",
       "addressLocality": "Neuenhof",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -18687,7 +18686,7 @@
       },
       "streetAddress": "Neuenhof",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-04-02T10:54:00.003Z",
+      "validThrough": "2027-04-02T22:26:28.050Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -18721,7 +18720,7 @@
       "url": "https://physioswiss.ch/stelleninserate/166163/physiotherapeutin-20-40/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.004Z",
+      "crawledAt": "2027-01-02T22:26:28.051Z",
       "addressLocality": "Binningen",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -18770,7 +18769,7 @@
       },
       "streetAddress": "Binningen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-31T10:54:00.004Z",
+      "validThrough": "2027-03-31T22:26:28.051Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -18804,7 +18803,7 @@
       "url": "https://physioswiss.ch/stelleninserate/166228/physiotherapeut-in-40-100-in-steinmaur-per-1-1-27-oder-nach-vereinbarung-gesucht/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:54:00.002Z",
+      "crawledAt": "2027-01-02T22:26:28.050Z",
       "addressLocality": "Steinmaur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -18856,7 +18855,7 @@
       },
       "streetAddress": "Steinmaur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:54:00.002Z",
+      "validThrough": "2027-03-02T22:26:28.050Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -18890,7 +18889,7 @@
       "url": "https://physioswiss.ch/stelleninserate/166014/physiotherapeute/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-02T10:53:59.998Z",
+      "crawledAt": "2027-01-02T22:26:28.048Z",
       "addressLocality": "Courgenay",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -18939,7 +18938,7 @@
       },
       "streetAddress": "Courgenay",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-04-01T10:53:59.998Z",
+      "validThrough": "2027-04-01T22:26:28.048Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -18973,7 +18972,7 @@
       "url": "https://physioswiss.ch/stelleninserate/166224/physiotherapeut-in-30-50-in-neftenbach-per-1-3-27-oder-nach-vereinbarung-gesucht/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:53:59.998Z",
+      "crawledAt": "2027-01-02T22:26:28.049Z",
       "addressLocality": "Neftenbach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -19025,7 +19024,7 @@
       },
       "streetAddress": "Neftenbach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-04-02T10:53:59.998Z",
+      "validThrough": "2027-04-02T22:26:28.049Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -19059,7 +19058,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165900/dipl-physiotherapeut-in-srk-40-80/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:53:59.997Z",
+      "crawledAt": "2027-01-02T22:26:28.047Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -19108,7 +19107,7 @@
       },
       "streetAddress": "Thun",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-04-01T10:53:59.997Z",
+      "validThrough": "2027-04-01T22:26:28.047Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -19142,7 +19141,7 @@
       "url": "https://physioswiss.ch/stelleninserate/165488/dipl-physiotherapeut-in-40-80-in-worb/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:53:59.996Z",
+      "crawledAt": "2027-01-02T22:26:28.046Z",
       "addressLocality": "WORB",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -19207,96 +19206,8 @@
       },
       "streetAddress": "WORB",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-04-01T10:53:59.996Z",
+      "validThrough": "2027-04-01T22:26:28.046Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "physioswiss-580c4edb49f7",
-      "slug": "physiotherapeut-in-40-100-in-neftenbach-per-1-2-27-o-nach-vereinbarung-gesucht-physio-swiss-neftenbach",
-      "slugByLocale": {
-        "it": "physiotherapeut-in-40-100-in-neftenbach-per-1-2-27-o-nach-vereinbarung-gesucht-physio-swiss-neftenbach",
-        "en": "physiotherapist-40-100-in-neftenbach-wanted-from-february-1-2027-or-by-agreement-physio-swiss-8413-neftenbach",
-        "de": "physiotherapeut-in-40-100-in-neftenbach-per-1-2-27-oder-nach-vereinbarung-gesucht-8413",
-        "fr": "physiotherapeute-a-40-100-a-neftenbach-des-le-1er-fevrier-2027-ou-a-convenir-physio-swiss-8413-neftenbach"
-      },
-      "company": "Physio swiss",
-      "companyKey": "physioswiss",
-      "companyDomain": "physioswiss.ch",
-      "title": "Physiotherapeut/in 40-100% in Neftenbach per 1.2.27 oder nach Vereinbarung gesucht",
-      "titleByLocale": {
-        "it": "Si cerca fisioterapista (40-100%) a Neftenbach a partire dal 1° febbraio 2027 o da concordare",
-        "en": "Physiotherapist 40-100% in Neftenbach wanted from February 1, 2027, or by agreement",
-        "de": "Physiotherapeut/in 40-100% in Neftenbach per 1.2.27 oder nach Vereinbarung gesucht",
-        "fr": "Physiothérapeute à 40-100 % à Neftenbach dès le 1er février 2027 ou à convenir"
-      },
-      "description": "Home Stellenbörse Physiotherapeut/in 40-100% in Neftenbach per 1.2.27 oder nach Vereinbarung gesucht\nZurück zur Übersicht\nNr. J-505408\n2. Dezember 2026\nPhysiotherapeut/in 40-100% in Neftenbach per 1.2.27 oder nach Vereinbarung gesucht\nAmbitionierte Praxis sucht Verstärkung für den Standort Neftenbach\nNeftenbach, Zürich / Schaffhausen\nMitarbeit\nFestanstellung\n40–100%\nStellenantritt: Nach Vereinbarung\nAllgemeine Physiotherapie\nChirurgie\nGeriatrie\nInnere Medizin / Pneumologie / Kardiologie / Onkologie\nNeurologie\nOrthopädie / Traumatologie\nRheumatologie\nSportmedizin\nPädiatrie\nBeckenbodenphysiotherapie\nChronische Schmerztherapie\nDry Needling\nElektrotherapie\nKiefertherapie (Craniomandibuläre Dysfunktionen)\nLymphologie\nManualtherapie\nMuskuloskelettal\nTriggerpunkttherapie\nKontaktangaben\nArbeitgeber\nSinn Sechs Physio GmbH\nKarl-Bügler-Strasse 13\n8413 Neftenbach\nWebsite\nzum Stellenbeschrieb\nStellenbezeichnung\nPhysiotherapeut/in FH/BSc (40–100 %)\nWerde Teil unseres Teams in Neftenbach\nWir sind Sinn Sechs Physio – eine moderne Physiotherapiepraxis mit einem klaren Ziel: Wir möchten Menschen nachhaltig helfen, ihre Bewegungsqualität, Belastbarkeit und Gesundheit zu verbessern.\nFür unseren Standort Neftenbach suchen wir eine motivierte Physiotherapeutin oder einen motivierten Physiotherapeuten, die oder der Freude an aktivem Arbeiten, klinischem Denken und persönlicher Weiterentwicklung hat.\nDas erwartet dich\n- moderne Physiotherapie mit Fokus auf Ursachenbehandlung, Bewegungsqualität und aktive Rehabilitation\n- abwechslungsreiches Patientengut aus der Region\n- strukturierte Einarbeitung und persönliches Mentoring\n- regelmässige interne Weiterbildungen und fachlicher Austausch\n- 40-Stunden-Woche bei 100 % inklusive bezahlter Dokumentationszeit\n- attraktiver Lohn mit Bonus bei persönlichem Training\n- angenehme Arbeitsatmosphäre\n- moderne Praxis mit Trainingsfläche für aktive Therapie\nDas bringst du mit\n- abgeschlossenes Studium als Physiotherapeut/in FH oder BSc (oder gleichwertig)\n- SRK-Anerkennung (oder im Anerkennungsverfahren)\n- Freude an aktiver Therapie und funktionellem Arbeiten\n- Interesse an kontinuierlicher Weiterbildung\n- Teamfähigkeit sowie selbstständige Arbeitsweise\nAuch Berufseinsteigerinnen und Berufseinsteiger sind herzlich willkommen.\nDas ist uns wichtig\nWir möchten unsere Patientinnen und Patienten nicht nur kurzfristig behandeln, sondern ihre Belastbarkeit nachhaltig verbessern. Deshalb legen wir grossen Wert auf klinisches Denken, aktive Therapie, Bewegungsschulung und eine enge Zusammenarbeit im Team.\nInteresse?\nDann freuen wir uns auf deine Bewerbung.\nDominik Pisarzewski\nSinn Sechs Physio GmbH\nKarl-Bügler-Strasse 13\n8413 Neftenbach\n[email protected]\nwww.sinnsechsphysio.ch\nIhr Arbeitgeber\nSinn Sechs Physio GmbH\nAdresse\nSinn Sechs Physio GmbH\nKarl-Bügler-Strasse 13\n8413 Neftenbach\nWebsite",
-      "descriptionByLocale": {
-        "it": "Home Mercato del lavoro Fisioterapista/in 40-100% a Neftenbach su 1.2.27 o ricercato per accordo\nTorna alla panoramica\nNo J-505408\n2. Dicembre 2026\nterapeuta fisica/in 40-100% cercato a Neftenbach su 1.2.27 o d'accordo\nLa pratica ambiziosa cerca rinforzi per la posizione di Neftenbach\nNeftenbach, Zurigo / Sciaffusa\nCooperazione\nOccupazione permanente\n40–100%\nLavoro: Su appuntamento\nFisioterapia generale\nChirurgia\nGeriatria\nMedicina interna / Pneumologia / Cardiologia / Oncologia\nNeurologia\nOrtopedia / Traumatologia\nReumatologia\nMedicina sportiva\nPaediatria\nFisioterapia del pavimento pelvico\nTerapia del dolore cronica\nAvvicinamento secco\nElettroterapia\nJaw terapia (disfunzioni granulari)\nLimphologia\nTerapia manuale\nMusculoskeleton\nTerapia a punto tritante\nInformazioni di contatto\nDatori di lavoro\nSinn Six Physio GmbH\nKarl-Bügler-Strasse 13\n8413 Neftenbach\nSito web\nper la descrizione del lavoro\nTitolo del lavoro\nTerapista/FH/BSc (40–100 %)\nEntra a far parte della nostra squadra a Neftenbach\nSiamo Sinn Six Physio – una pratica fisioterapia moderna con un obiettivo chiaro: Vogliamo aiutare le persone a migliorare in modo sostenibile la loro qualità di movimento, resilienza e salute.\nPer la nostra posizione a Neftenbach, stiamo cercando un fisioterapista motivato che gode di lavoro attivo, pensiero clinico e sviluppo personale.\nQuesto è ciò che vi aspetta\n- fisioterapia moderna con focus sul trattamento della causa radice, la qualità del movimento e la riabilitazione attiva\n- materiale paziente vario dalla regione\n- Formazione strutturata e mentoring personale\n- regolare formazione interna e scambio professionale\n- 40 ore settimanali al 100% compreso tempo di documentazione pagato\n- Paga attraente con bonus nella formazione personale\n- piacevole atmosfera di lavoro\n- pratica moderna con area di formazione per terapia attiva\n- Possibilità di assumere la direzione professionale di un luogo se siete interessati e partecipare attivamente all'ulteriore sviluppo della nostra pratica\nLo porti con te.\n- studi completi come fisioterapista o BSc (o equivalente)\n- Riconoscimento SRC (o nella procedura di riconoscimento)\n- Godetevi la terapia attiva e il lavoro funzionale\n- Interessi di formazione continua\n- Lavoro di squadra e metodi di lavoro indipendenti\nAnche i nuovi concorrenti sono i benvenuti.\nQuesto è importante per noi\nNon vogliamo solo trattare i nostri pazienti a breve termine, ma anche migliorare la loro resilienza in modo sostenibile. Ecco perché attribuiamo grande importanza al pensiero clinico, alla terapia attiva, alla formazione di esercizio e alla stretta collaborazione nel team.\nInteressante?\nAttendiamo con ansia la vostra applicazione.\nDominik Pisarzewski\nSinn Six Physio GmbH\nKarl-Bügler-Strasse 13\n8413 Neftenbach\n[email protected]\nwww.sinnsechsphysio.ch\nIl tuo datore di lavoro\nSinn Six Physio GmbH\nIndirizzo\nSinn Six Physio GmbH\nKarl-Bügler-Strasse 13\n8413 Neftenbach\nSito web",
-        "en": "Home Job market Physiotherapist/in 40-100% in Neftenbach on 1.2.27 or searched by agreement\nBack to overview\nNo J-505408\n2. December 2026\nPhysical therapist/in 40-100% searched in Neftenbach on 1.2.27 or by agreement\nAmbitious practice seeks reinforcement for the Neftenbach location\nNeftenbach, Zurich / Schaffhausen\nCooperation\nPermanent employment\n40–100%\nJob: By appointment\nGeneral physiotherapy\nSurgery\nGeriatrics\nInternal Medicine / Pneumology / Cardiology / Oncology\nNeurology\nOrthopaedics / Traumatology\nRheumatology\nSports medicine\nPaediatrics\nPelvic floor physiotherapy\nChronic pain therapy\nDry needling\nElectrotherapy\nJaw therapy (craniomandibular dysfunctions)\nLymphology\nManual therapy\nMusculoskeleton\nTrigger point therapy\nContact details\nEmployers\nSinn Six Physio GmbH\nKarl-Bügler-Strasse 13\n8413 Neftenbach\nWebsite\nfor job description\nJob title\nPhysical therapist/FH/BSc (40–100 %)\nBecome part of our team in Neftenbach\nWe are Sinn Six Physio – a modern physiotherapy practice with a clear goal: We want to help people sustainably improve their movement quality, resilience and health.\nFor our location in Neftenbach, we are looking for a motivated physiotherapist who enjoys active work, clinical thinking and personal development.\nThis is what awaits you\n- modern physiotherapy with focus on root cause treatment, movement quality and active rehabilitation\n- varied patient material from the region\n- Structured training and personal mentoring\n- regular internal training and professional exchange\n- 40-hour week at 100% including paid documentation time\n- Attractive pay with bonus in personal training\n- pleasant working atmosphere\n- modern practice with training area for active therapy\n- Possibility to take over the professional management of a location if you are interested and to actively participate in the further development of our practice\nYou bring that with you\n- completed studies as a physiotherapist or BSc (or equivalent)\n- SRC recognition (or in recognition procedure)\n- Enjoying active therapy and functional work\n- Interest in continuous training\n- Teamwork and independent working methods\nNew entrants are also welcome.\nThis is important to us\nWe not only want to treat our patients in the short term, but also to improve their resilience sustainably. That is why we attach great importance to clinical thinking, active therapy, exercise training and close cooperation in the team.\nInterested?\nWe look forward to your application.\nDominik Pisarzewski\nSinn Six Physio GmbH\nKarl-Bügler-Strasse 13\n8413 Neftenbach\n[email protected]\nwww.sinnsechsphysio.ch\nYour employer\nSinn Six Physio GmbH\nAddress\nSinn Six Physio GmbH\nKarl-Bügler-Strasse 13\n8413 Neftenbach\nWebsite",
-        "de": "Home Stellenbörse Physiotherapeut/in 40-100% in Neftenbach per 1.2.27 oder nach Vereinbarung gesucht\nZurück zur Übersicht\nNr. J-505408\n2. Dezember 2026\nPhysiotherapeut/in 40-100% in Neftenbach per 1.2.27 oder nach Vereinbarung gesucht\nAmbitionierte Praxis sucht Verstärkung für den Standort Neftenbach\nNeftenbach, Zürich / Schaffhausen\nMitarbeit\nFestanstellung\n40–100%\nStellenantritt: Nach Vereinbarung\nAllgemeine Physiotherapie\nChirurgie\nGeriatrie\nInnere Medizin / Pneumologie / Kardiologie / Onkologie\nNeurologie\nOrthopädie / Traumatologie\nRheumatologie\nSportmedizin\nPädiatrie\nBeckenbodenphysiotherapie\nChronische Schmerztherapie\nDry Needling\nElektrotherapie\nKiefertherapie (Craniomandibuläre Dysfunktionen)\nLymphologie\nManualtherapie\nMuskuloskelettal\nTriggerpunkttherapie\nKontaktangaben\nArbeitgeber\nSinn Sechs Physio GmbH\nKarl-Bügler-Strasse 13\n8413 Neftenbach\nWebsite\nzum Stellenbeschrieb\nStellenbezeichnung\nPhysiotherapeut/in FH/BSc (40–100 %)\nWerde Teil unseres Teams in Neftenbach\nWir sind Sinn Sechs Physio – eine moderne Physiotherapiepraxis mit einem klaren Ziel: Wir möchten Menschen nachhaltig helfen, ihre Bewegungsqualität, Belastbarkeit und Gesundheit zu verbessern.\nFür unseren Standort Neftenbach suchen wir eine motivierte Physiotherapeutin oder einen motivierten Physiotherapeuten, die oder der Freude an aktivem Arbeiten, klinischem Denken und persönlicher Weiterentwicklung hat.\nDas erwartet dich\n- moderne Physiotherapie mit Fokus auf Ursachenbehandlung, Bewegungsqualität und aktive Rehabilitation\n- abwechslungsreiches Patientengut aus der Region\n- strukturierte Einarbeitung und persönliches Mentoring\n- regelmässige interne Weiterbildungen und fachlicher Austausch\n- 40-Stunden-Woche bei 100 % inklusive bezahlter Dokumentationszeit\n- attraktiver Lohn mit Bonus bei persönlichem Training\n- angenehme Arbeitsatmosphäre\n- moderne Praxis mit Trainingsfläche für aktive Therapie\nDas bringst du mit\n- abgeschlossenes Studium als Physiotherapeut/in FH oder BSc (oder gleichwertig)\n- SRK-Anerkennung (oder im Anerkennungsverfahren)\n- Freude an aktiver Therapie und funktionellem Arbeiten\n- Interesse an kontinuierlicher Weiterbildung\n- Teamfähigkeit sowie selbstständige Arbeitsweise\nAuch Berufseinsteigerinnen und Berufseinsteiger sind herzlich willkommen.\nDas ist uns wichtig\nWir möchten unsere Patientinnen und Patienten nicht nur kurzfristig behandeln, sondern ihre Belastbarkeit nachhaltig verbessern. Deshalb legen wir grossen Wert auf klinisches Denken, aktive Therapie, Bewegungsschulung und eine enge Zusammenarbeit im Team.\nInteresse?\nDann freuen wir uns auf deine Bewerbung.\nDominik Pisarzewski\nSinn Sechs Physio GmbH\nKarl-Bügler-Strasse 13\n8413 Neftenbach\n[email protected]\nwww.sinnsechsphysio.ch\nIhr Arbeitgeber\nSinn Sechs Physio GmbH\nAdresse\nSinn Sechs Physio GmbH\nKarl-Bügler-Strasse 13\n8413 Neftenbach\nWebsite",
-        "fr": "Accueil Marché du travail Physiothérapeute/en 40-100% à Neftenbach le 1.2.27 ou recherché par accord\nRetour à l'aperçu\nNuméro J-505408\n2. Décembre 2026\nPhysicothérapeute/en 40-100% recherché à Neftenbach le 1.2.27 ou d'accord\nUne pratique ambitieuse cherche à renforcer l'emplacement de Neftenbach\nNeftenbach, Zurich / Schaffhausen\nCoopération\nEmploi permanent\n40–100%\nEmploi: Sur rendez-vous\nPhysiothérapie générale\nOpération\nGériatrie\nMédecine interne / Pneumologie / Cardiologie / Oncologie\nNeurologie\nOrthopédie / Traumatologie\nRhumatologie\nMédecine du sport\nEnfants\nPhysiothérapie au sol pelvienne\nTraitement de la douleur chronique\nBesoins secs\nÉlectrothérapie\nTraitement par la mâchoire (dysfonctionnements craniomandibulaires)\nLymphologie\nTraitement manuel\nMusculosquelette\nThérapie de déclenchement\nCoordonnées\nEmployeur\nSinn Six Physio GmbH\nKarl-Bügler-Strasse 13\n8413 Neftenbach\nSite Web\npour la description de travail\nTitre du poste\nPhysiothérapeute/FH/BSc (40–100 %)\nDevenez membre de notre équipe à Neftenbach\nNous sommes Sinn Six Physio – une pratique de physiothérapie moderne avec un objectif clair: Nous voulons aider les gens à améliorer durablement leur qualité de mouvement, leur résilience et leur santé.\nPour notre emplacement à Neftenbach, nous cherchons un physiothérapeute motivé qui aime le travail actif, la pensée clinique et le développement personnel.\nC'est ce qui vous attend\n- physiothérapie moderne axée sur le traitement des causes profondes, la qualité des mouvements et la réadaptation active\n- matériel de patient varié de la région\n- Formation structurée et encadrement personnel\n- formation interne régulière et échange professionnel\n- Semaine de 40 heures à 100 % incluant le temps de documentation payé\n- Attractive salaire avec bonus dans la formation personnelle\n- atmosphère de travail agréable\n- pratique moderne avec zone de formation pour la thérapie active\n- Possibilité de prendre en charge la gestion professionnelle d'un emplacement si vous êtes intéressé et de participer activement au développement de notre pratique\nApporte ça avec toi.\n- Études terminées en tant que physiothérapeute ou BSc (ou équivalent)\n- Reconnaissance du SRC (ou en procédure de reconnaissance)\n- Profitez d'une thérapie active et d'un travail fonctionnel\n- Intérêt pour la formation continue\n- Travail d'équipe et méthodes de travail indépendantes\nLes nouveaux venus sont également les bienvenus.\nC'est important pour nous\nNous voulons non seulement traiter nos patients à court terme, mais aussi améliorer durablement leur résilience. C'est pourquoi nous attachons une grande importance à la pensée clinique, à la thérapie active, à l'entraînement physique et à la coopération étroite au sein de l'équipe.\nIntéressé ?\nNous attendons avec impatience votre candidature.\nDominik Pisarzewski\nSinn Six Physio GmbH\nKarl-Bügler-Strasse 13\n8413 Neftenbach\n[email protégé]\nwww.sinnsechsphysio.ch\nVotre employeur\nSinn Six Physio GmbH\nAdresse\nSinn Six Physio GmbH\nKarl-Bügler-Strasse 13\n8413 Neftenbach\nSite Web"
-      },
-      "location": "8413 Neftenbach",
-      "canton": "ZH",
-      "url": "https://physioswiss.ch/stelleninserate/163225/physiotherapeut-in-40-100-in-neftenbach-per-1-2-27-oder-nach-vereinbarung-gesucht/",
-      "source": "Physio swiss Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:39:54.690Z",
-      "addressLocality": "Neftenbach",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8413",
-      "category": "health",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://physioswiss.ch/stelleninserate/163225/physiotherapeut-in-40-100-in-neftenbach-per-1-2-27-oder-nach-vereinbarung-gesucht/",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "physiotherapeut-in-40-100-in-neftenbach-per-1-2-27-oder-nach-vereinbarung-gesucht-8413",
-        "physiotherapeut-in-40-100-in-neftenbach-per-1-2-27-oder-nach-vereinbarung-gesucht-physio-swiss-neftenbach"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "physiotherapeut-in-40-100-in-neftenbach-per-1-2-27-oder-nach-vereinbarung-gesucht-8413"
-        ],
-        "en": [
-          "physiotherapeut-in-40-100-in-neftenbach-per-1-2-27-oder-nach-vereinbarung-gesucht-physio-swiss-neftenbach",
-          "physiotherapeut-in-40-100-in-neftenbach-per-1-2-27-oder-nach-vereinbarung-gesucht-8413"
-        ],
-        "fr": [
-          "physiotherapeut-in-40-100-in-neftenbach-per-1-2-27-oder-nach-vereinbarung-gesucht-physio-swiss-neftenbach",
-          "physiotherapeut-in-40-100-in-neftenbach-per-1-2-27-oder-nach-vereinbarung-gesucht-8413"
-        ]
-      },
-      "firstSeenAt": "2026-12-02T15:23:09.572Z",
-      "salaryMin": 90500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 90500,
-          "maxValue": 128000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Neftenbach",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:39:54.690Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T22:37:13.198Z"
     },
     {
       "id": "physioswiss-9ba1343c7429",
@@ -19329,7 +19240,7 @@
       "url": "https://physioswiss.ch/stelleninserate/166218/dipl-physiotherapeut-in-50-100-in-muri-b-bern/",
       "source": "Physio swiss Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:53:59.994Z",
+      "crawledAt": "2027-01-02T22:26:28.045Z",
       "addressLocality": "Muri b. Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -19347,9 +19258,7 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://physioswiss.ch/stelleninserate/166218/dipl-physiotherapeut-in-50-100-in-muri-b-bern/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
@@ -19393,10 +19302,9 @@
       },
       "streetAddress": "Muri b. Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-04-02T10:53:59.994Z",
+      "validThrough": "2027-04-02T22:26:28.045Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-02T10:53:59.994Z",
-      "retranslationAttempts": 2
+      "firstSeenAt": "2027-01-02T10:53:59.994Z"
     }
   ]
 }
