@@ -123,6 +123,12 @@ export const EXCLUSION_REASONS = Object.freeze([
   'missing-title',
   'thin-description',
 ]);
+/**
+ * Exclusions proved by what the record says: an ad already published leaves the
+ * slice for them. The others can be a field missing from one answer, or end by
+ * themselves (the RAV window), so they stay inconclusive.
+ */
+const RETIRING_EXCLUSIONS = new Set(['town-read-from-prose', 'job-board-as-employer']);
 export const DEDUPE_REASONS = Object.freeze(['feed', 'url', 'host', 'reference', 'title']);
 
 const PLACEHOLDER_EMPLOYER_RE = /\b(?:anonym\w*|confidential\w*|confidentiel\w*|vertraulich\w*|riservat\w*|chiffre)\b/iu;
@@ -726,7 +732,8 @@ function judgeOmittedAdvertisement(advertisement, { cantons, now }) {
   if (!KNOWN_CANTON_CODES.has(canton)) return null;
   if (!cantons.includes(canton)) return { reason: 'canton-out-of-scope' };
   const verdict = classifyAdvertisement({ jobAdvertisement: advertisement }, now);
-  return verdict.candidate ? { job: verdict.candidate.job } : null;
+  if (verdict.candidate) return { job: verdict.candidate.job };
+  return RETIRING_EXCLUSIONS.has(verdict.reason) ? { reason: verdict.reason } : null;
 }
 
 /**

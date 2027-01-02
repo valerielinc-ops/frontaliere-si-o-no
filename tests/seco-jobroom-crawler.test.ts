@@ -831,6 +831,42 @@ describe('fetchAllSecoJobroomJobs', () => {
     expect(validateReconciledSecoSnapshot(result.jobs)).toBe(true);
   });
 
+  it('retires a published ad that a rule on its own words now excludes, and reads the rest', async () => {
+    const [prose, board, inScope] = ['11', '12', '13'].map(storedId);
+    const existingJobs = [storedJob(prose), storedJob(board), storedJob(inScope)];
+    const inTermine = advertisementAt(prose, 'TI');
+    inTermine.jobContent.location.city = 'Termine';
+    inTermine.jobContent.jobDescriptions[0].description = `${BODY} Du koordinierst Termine mit der Kundschaft.`;
+    const byBoard = advertisementAt(board, 'TI');
+    byBoard.jobContent.company.name = 'Jobup';
+    byBoard.jobContent.externalUrl = 'https://www.jobup.ch/fr/emplois/detail/1/';
+    const result = await fetchAllSecoJobroomJobs({
+      ...options(detailOrSearch(new Map([
+        [prose, [200, inTermine]], [board, [200, byBoard]], [inScope, [200, advertisementAt(inScope, 'TI')]],
+      ]))),
+      existingJobs,
+    });
+
+    expect(result.reconciliation).toEqual({
+      omitted: 3, recovered: 1, retired: { 'town-read-from-prose': 1, 'job-board-as-employer': 1 },
+    });
+    expect(result.retiredSourceProof.map(({ job, definitive }) => [job.url, definitive]))
+      .toEqual([[existingJobs[0].url, true], [existingJobs[1].url, true]]);
+  });
+
+  it.each([
+    ['thin-description', (ad: any) => { ad.jobContent.jobDescriptions[0].description = 'Breve.'; }],
+    ['missing-title', (ad: any) => { ad.jobContent.jobDescriptions[0].title = ''; }],
+    ['rav-exclusive', (ad: any) => { ad.reportingObligation = true; }],
+  ])('keeps the slice when a published ad may only lack data or wait: %s', async (_reason, change) => {
+    const id = storedId('14');
+    const advertisement = advertisementAt(id, 'TI');
+    change(advertisement);
+    await expect(fetchAllSecoJobroomJobs({
+      ...options(detailOrSearch(new Map([[id, [200, advertisement]]]))), existingJobs: [storedJob(id)],
+    })).rejects.toThrow(/incomplete omission reconciliation.*"unresolved":1,"preservedSlice":1/);
+  });
+
   it('keeps the reconciliation fail-closed when a later omitted ad has an unknown canton', async () => {
     const [outOfScope, unresolved] = ['9', '10'].map(storedId);
     const existingJobs = [storedJob(outOfScope), storedJob(unresolved)];
