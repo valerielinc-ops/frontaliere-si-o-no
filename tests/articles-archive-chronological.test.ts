@@ -52,7 +52,8 @@ describe('article archive ordering', () => {
   // article sections — ~8s locally, past the 10s hook default on a CI runner
   // (vitest.config.ts sets testTimeout but leaves hookTimeout at the default,
   // so this suite timed out in CI while passing here).
-  }, 120_000);
+  // Inside a full suite run the same work went past 120 s (run 53218283837).
+  }, 300_000);
 
   afterAll(() => {
     if (distDir) fs.rmSync(distDir, { recursive: true, force: true });
