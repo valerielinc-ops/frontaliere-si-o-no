@@ -27,6 +27,7 @@ import { buildNearestExchangeAmountPath } from '../services/exchangeSsgPaths';
 import { italianPercent } from './shared/italianPercent';
 import { formatExchangeRateAttribution } from './shared/publishedMeasurements.mjs';
 import { META_DESCRIPTION_MAX_CHARS } from './shared/titleSuffix';
+import { renderSalaryHubWageComparison } from './salaryHubWageComparison';
 import { renderScenarioLeverComparison } from './shared/scenarioLeverComparison';
 import {
   renderSalaryLandingShell,
@@ -1172,7 +1173,12 @@ export function generatePageHtml(
     locale,
   });
 
+  const isBaseScenario = scenario.frontierType === 'NEW' && scenario.maritalStatus === 'SINGLE'
+    && scenario.children === 0 && scenario.distanceZone === 'WITHIN_20KM';
+  const wageComparison = isBaseScenario ? renderSalaryHubWageComparison(scenario.salary, locale) : '';
+
   const editorialHtml = `<section class="salary-hub-page">
+    ${wageComparison}
     <h2>${l.howToCalcTitle}</h2><p>${l.howToCalc(scenario.salary, scenario, result)}</p>
     ${leverHtml}
     <h2>${l.regimeTitle}</h2><p>${l.regimeExplain(scenario, result)}</p>
