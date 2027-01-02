@@ -22,7 +22,7 @@ elencati in fondo, da leggere quando servono.
 
 ## Privacy
 
-- Pre-commit e commit-message PII scan. Nei checkout locali e worktree usa la blocklist non tracciata del clone. Risolvi il path con Git: `BL="$(git rev-parse --git-path info/pii-blocklist.txt)"; test -f "$BL"`. In un linked worktree `.git` è un file, quindi il percorso letterale `.git/info/pii-blocklist.txt` non esiste anche quando la blocklist c'è. Se manca o non è leggibile, il commit si ferma.
+- Pre-commit PII scan e controllo PII del messaggio di commit. Nei checkout locali e worktree usa la blocklist non tracciata del clone. Risolvi il path con Git: `BL="$(git rev-parse --git-path info/pii-blocklist.txt)"; test -f "$BL"`. In un linked worktree `.git` è un file, quindi il percorso letterale `.git/info/pii-blocklist.txt` non esiste anche quando la blocklist c'è. Se manca o non è leggibile, il commit si ferma.
   - Scansiona il diff staged e il file del messaggio con semantica `grep -iE -f`. Il hook non stampa le righe corrispondenti. Con un match interrompi e sanifica prima di riprovare.
   - Nei runner CI la blocklist privata non viene copiata, caricata come secret o scritta nei log. I hook usano controlli generici per path assoluti della home, indirizzi dei provider email personali comuni e numeri mobili italiani e svizzeri. Non riconoscono nomi di persona né indirizzi su domini personalizzati: il controllo locale con blocklist resta completo.
 - Mai committare path assoluti della home (`/Users/<chiunque>/...`): usa path relativi, `$HOME`, `~`, `git rev-parse --show-toplevel` o l'env.
