@@ -27,10 +27,18 @@ const DesktopTopBannerSlot = () => (
 );
 
 function CalculatorScopeNotice({ copy }: { copy: string }) {
- // The shell owns the notice until bootstrap moves it into this otherwise
- // empty host. A client navigation mounts a regular React paragraph.
+ // The shell owns the notice until bootstrap moves it into this host. Until then
+ // an invisible copy keeps its exact place: an empty host let the calculator
+ // below it jump down by the height of the notice when the shell left.
+ // A client navigation mounts a regular React paragraph.
  const [fromShell] = useState(() => Boolean(document.querySelector(`#loading-shell p#${CALCULATOR_SCOPE_NOTICE_ID}`)));
- if (fromShell) return <div className="contents" data-calculator-scope-host="" />;
+ if (fromShell) {
+  return (
+   <div className="contents" data-calculator-scope-host="">
+    <p aria-hidden="true" className={CALCULATOR_SCOPE_NOTICE_CLASS} style={{ visibility: 'hidden' }}>{copy}</p>
+   </div>
+  );
+ }
  return <p className={CALCULATOR_SCOPE_NOTICE_CLASS} data-testid={CALCULATOR_SCOPE_NOTICE_TEST_ID}>{copy}</p>;
 }
 
