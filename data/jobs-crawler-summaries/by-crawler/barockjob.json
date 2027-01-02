@@ -1,7 +1,7 @@
 {
   "key": "barockjob",
   "label": "Barock Job AG",
-  "generatedAt": "2027-01-01T22:56:45.693Z",
+  "generatedAt": "2027-01-02T10:59:18.435Z",
   "total": 1,
   "discovered": 25,
   "parsed": 25,
@@ -138,10 +138,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 39236,
-  "avgDurationMs": 39236,
+  "durationMs": 37794,
+  "avgDurationMs": 37794,
   "durationHistory": [
-    39236
+    37794
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -159,13 +159,13 @@
       "url": "https://barockjob.ch/jobs/2026/11/23/carrosserie-maler-lackierer-in",
       "source": "Barock Job AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:56:32.717Z",
+      "crawledAt": "2027-01-02T10:59:06.579Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "4500",
-      "streetAddress": "Solothurn",
+      "streetAddress": "Schmiedengasse 23",
       "category": "Altro",
       "contract": "other",
       "employmentType": "OTHER",
@@ -181,8 +181,22 @@
       "salaryMin": 70500,
       "salaryMax": 105500,
       "salarySource": "estimated",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:56:32.717Z",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Barock Job AG",
+        "streetAddress": "Schmiedengasse 23",
+        "postalCode": "4500",
+        "registeredName": "Barock Job AG",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "4500",
+        "addressLocality": "Solothurn",
+        "addressRegion": "SO",
+        "checkedAt": "2027-01-02T00:38:24.824Z"
+      },
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-02-01T10:59:06.579Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -193,5 +207,5 @@
       }
     }
   ],
-  "codeCommit": "9e63e8cd6e8d12673a4acef020eb7768ec3e5628"
+  "codeCommit": "ecd63a9abf0938202c0bcf746e445dc1d61cbb3c"
 }
