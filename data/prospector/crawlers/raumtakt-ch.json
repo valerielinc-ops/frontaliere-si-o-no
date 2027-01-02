@@ -1,0 +1,24 @@
+{
+  "companyKey": "raumtakt-ch",
+  "companyName": "RAUMTAKT",
+  "companyHost": "raumtakt.ch",
+  "verifiedEmployerDomain": "raumtakt.ch",
+  "platform": "",
+  "mode": "jsonld",
+  "seedUrls": [
+    "https://www.raumtakt.ch/jobs/projektleiterin"
+  ],
+  "seedIsVacancy": true,
+  "detailTemplate": "/jobs/projektleiterin",
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "Projektleiter:in"
+  ],
+  "canton": "ZH",
+  "sourceLang": "de",
+  "learnedAt": "2027-01-02T12:17:39.785Z",
+  "candidateKey": "raumtakt"
+}

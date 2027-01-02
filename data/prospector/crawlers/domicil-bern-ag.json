@@ -1,0 +1,24 @@
+{
+  "companyKey": "domicil-bern-ag",
+  "companyName": "Domicil Bern AG",
+  "companyHost": "jobs.concara.ch",
+  "verifiedEmployerDomain": "domicilbern.ch",
+  "platform": "concara.ch",
+  "mode": "template",
+  "seedUrls": [
+    "https://jobs.concara.ch/"
+  ],
+  "detailTemplate": "/offene-stellen/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Spitex Bern",
+    "Domicil und Concara"
+  ],
+  "canton": "BE",
+  "sourceLang": "de",
+  "learnedAt": "2027-01-02T12:17:37.143Z",
+  "candidateKey": "domicil-bern"
+}
