@@ -85,9 +85,33 @@ describe('tracking decision', () => {
   it('treats GA4 lag as pending, not zero', () => {
     const t = days();
     for (const k of ['2026101512', '2026101513', '2026101514']) delete t.ga4Hours[k];
-    const d = trackingDecision({ ...t, currentHour: CURRENT });
-    expect(d.status).toBe('pending');
-    expect(d.evaluation.checks.every((c) => c.status === 'pending')).toBe(true);
+    const checks = evaluateTracking({ ...t, currentHour: CURRENT }).checks;
+    expect(checks.every((c) => c.status === 'pending')).toBe(true);
+    expect(trackingDecision({ ...t, currentHour: CURRENT }).status).not.toBe('alarm');
+  });
+
+  it('judges the newest target GA4 has completed when the report lags', () => {
+    const lagging = days();
+    for (const k of ['2026101512', '2026101513', '2026101514']) delete lagging.ga4Hours[k];
+    const clean = trackingDecision({ ...lagging, currentHour: CURRENT });
+    expect(clean.evaluation.targetHour).toBe('2026101510');
+    expect(clean.status).toBe('recovered');
+
+    lagging.ga4Hours['2026101510'] = { sessions: 20, events: 100 };
+    const broken = trackingDecision({ ...lagging, currentHour: CURRENT });
+    expect(broken.status).toBe('alarm');
+    expect(broken.evaluation.alarms).toHaveLength(2);
+
+    // An alarm with fewer than three complete clean targets after it stays open.
+    lagging.ga4Hours['2026101510'] = { sessions: 200, events: 1500 };
+    lagging.ga4Hours['2026101508'] = { sessions: 20, events: 100 };
+    expect(trackingDecision({ ...lagging, currentHour: CURRENT }).status).toBe('watching');
+  });
+
+  it('stays pending when the whole report is stale', () => {
+    const t = days();
+    for (const k of Object.keys(t.ga4Hours)) if (k > '2026101507') delete t.ga4Hours[k];
+    expect(trackingDecision({ ...t, currentHour: CURRENT }).status).toBe('pending');
   });
 
   it('treats a missing target hour as zero once GA4 has returned a later hour', () => {

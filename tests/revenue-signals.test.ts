@@ -170,6 +170,21 @@ describe('evaluateRevenueSignals on synthetic weeks', () => {
 const collapsed = () => degrade(syntheticWeeks(), '2026092711', '2026092716', (c) => ({ ...c, ad_consent_granted: 0, ad_consent_denied: 0 }));
 
 describe('monitorDecision', () => {
+  it('a slot busier than its thin baseline does not hold the issue open', () => {
+    const hours = syntheticWeeks();
+    const before = monitorDecision({ hours, currentHour: '2026092816' });
+    expect(before.status).toBe('recovered');
+    // 04h is a night slot in every baseline week; today it passes the floor.
+    hours['2026092804'] = { ...hours['2026092811'] };
+    const busy = evaluateRevenueSignals({ hours, currentHour: '2026092806' });
+    expect(statusOf(busy, 'consent')).toBe('low_volume');
+    expect(monitorDecision({ hours, currentHour: '2026092816' }).status).toBe('recovered');
+
+    // Weeks GA4 never returned are still a missing baseline.
+    for (const k of Object.keys(hours)) if (k < '2026092800') delete hours[k];
+    expect(statusOf(evaluateRevenueSignals({ hours, currentHour: '2026092816' }), 'consent')).toBe('no_baseline');
+  });
+
   it('alarms, then watches for a day, then recovers', () => {
     const hours = collapsed();
     expect(monitorDecision({ hours, currentHour: '2026092714' }).status).toBe('alarm');
