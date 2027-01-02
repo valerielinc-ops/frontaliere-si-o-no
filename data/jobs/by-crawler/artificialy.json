@@ -47,7 +47,6 @@
         "fr": "ai-engineer-artificialy-lugano"
       },
       "id": "artificialy-07048d5da84d",
-      "needsRetranslation": true,
       "salaryMin": 61500,
       "salaryMax": 106500,
       "currency": "CHF",
@@ -439,7 +438,7 @@
       },
       "slugByLocale": {
         "it": "ai-ingegnere-artificialy-lugano",
-        "en": "ai-engineer-artificialy-lugano",
+        "en": "ai-engineer-artificialy-lugano-jhrv1d",
         "de": "ai-ingenieur-artificialy-lugano",
         "fr": "ai-ingenieur-artificialy-lugano"
       },
@@ -475,7 +474,8 @@
           "ai-ingegnere-artificialy-lugano"
         ],
         "en": [
-          "ai-ingegnere-artificialy-lugano"
+          "ai-ingegnere-artificialy-lugano",
+          "ai-engineer-artificialy-lugano"
         ],
         "it": [
           "ai-engineer-artificialy-lugano"

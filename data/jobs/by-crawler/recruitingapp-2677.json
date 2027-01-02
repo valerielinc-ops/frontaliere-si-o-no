@@ -204,7 +204,8 @@
       "streetAddress": "Eschen oder Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T22:31:56.636Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "retranslationAttempts": 1
     },
     {
       "id": "recruitingapp-2677-63bacefcb175",
