@@ -506,6 +506,8 @@ it('keeps the first-painted calculator notice when the loading shell leaves', ()
   const root = document.createElement('div');
   const host = document.createElement('div');
   host.setAttribute('data-calculator-scope-host', '');
+  // The invisible copy that holds the place of the notice under the shell.
+  host.append(document.createElement('p'));
   root.append(host);
   adoptCalculatorScopeNotice(shell, root);
   expect(shell.childElementCount).toBe(0);

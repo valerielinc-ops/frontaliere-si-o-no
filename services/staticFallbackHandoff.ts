@@ -587,6 +587,7 @@ export function adoptCalculatorScopeNotice(shell: HTMLElement, root: ParentNode)
   const host = root.querySelector<HTMLElement>('[data-calculator-scope-host]');
   if (!notice || !host) return;
   // Keep the painted element. Rendering the same sentence on a fresh element
-  // would give Lighthouse a new LCP candidate as the fixed shell leaves.
-  host.appendChild(notice);
+  // would give Lighthouse a new LCP candidate as the fixed shell leaves. It takes
+  // the place of the invisible copy that was holding its space.
+  host.replaceChildren(notice);
 }

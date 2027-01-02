@@ -7,6 +7,11 @@ import { tables2027Notice } from '@/services/fisco/tables2027Notice';
 import CalculatorAboveFold from '@/components/tabs/CalculatorAboveFold';
 import VitaTabContent from '@/components/tabs/VitaTabContent';
 import JobComparator from '@/components/comparators/JobComparator';
+import {
+  CALCULATOR_SCOPE_NOTICE_CLASS,
+  CALCULATOR_SCOPE_NOTICE_ID,
+  adoptCalculatorScopeNotice,
+} from '@/services/staticFallbackHandoff';
 
 const state = vi.hoisted(() => ({ vitaSubTab: 'living-ch', calcolatoreSubTab: 'calculator' }));
 
@@ -83,6 +88,37 @@ describe('CalculatorAboveFold tariff period', () => {
       expect(notice.transition).toBeUndefined();
       expect(container.querySelector('[data-tables-2027-notice]')?.textContent).not.toContain('fino al 31 dicembre 2026');
     }
+  });
+});
+
+describe('CalculatorAboveFold regime notice', () => {
+  const key = 'calculator.regimeScope.notice';
+
+  it('holds the place of the notice the static shell still shows, then receives it', () => {
+    const shell = document.createElement('div');
+    shell.id = 'loading-shell';
+    const painted = document.createElement('p');
+    painted.id = CALCULATOR_SCOPE_NOTICE_ID;
+    painted.textContent = key;
+    shell.append(painted);
+    document.body.append(shell);
+    const { container } = render(<CalculatorAboveFold />);
+
+    const held = container.querySelector<HTMLElement>('[data-calculator-scope-host] > p')!;
+    expect(held.textContent).toBe(key);
+    expect(held.className).toBe(CALCULATOR_SCOPE_NOTICE_CLASS);
+    expect(held.style.visibility).toBe('hidden');
+    expect(held.getAttribute('aria-hidden')).toBe('true');
+
+    adoptCalculatorScopeNotice(shell, container);
+    shell.remove();
+    expect([...container.querySelectorAll('[data-calculator-scope-host] > *')]).toEqual([painted]);
+  });
+
+  it('draws one visible notice when the page opens inside the app', () => {
+    const { container } = render(<CalculatorAboveFold />);
+    expect(container.querySelector('[data-calculator-scope-host]')).toBeNull();
+    expect(screen.getAllByText(key)).toHaveLength(1);
   });
 });
 
