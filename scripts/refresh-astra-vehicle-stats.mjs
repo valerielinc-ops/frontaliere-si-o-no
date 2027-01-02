@@ -17,6 +17,8 @@ import {
   SWISS_CANTON_CODES,
   aggregateWeeklyXlsx,
   createTsvAccumulator,
+  canReuseAggregate,
+  isKnownPeriod,
   parseDelimitedLine,
 } from "./lib/astra-vehicle-stats-parser.mjs";
 import { fetchAstraDownload } from "./lib/astra-download.mjs";
@@ -177,7 +179,10 @@ async function fetchWeeklyAggregate(url, metadata) {
 
 async function loadDataset(key, url, previousSource, previousData) {
   const metadata = await fetchMetadata(url);
-  if (previousData && sameMetadata(metadata, previousSource)) {
+  if (
+    canReuseAggregate(key, previousData) &&
+    sameMetadata(metadata, previousSource)
+  ) {
     logInfo(
       `${key}: file invariato (${metadata.lastModified || metadata.etag || "fingerprint assente"}), riuso aggregato Firestore.`,
     );
@@ -327,7 +332,7 @@ function mergeHistory(previous, current, limit) {
   ];
   const unique = new Map();
   for (const entry of entries) {
-    if (entry?.period) unique.set(String(entry.period), entry);
+    if (isKnownPeriod(entry?.period)) unique.set(String(entry.period), entry);
   }
   return [...unique.values()]
     .sort((a, b) => String(a.period).localeCompare(String(b.period)))
@@ -358,11 +363,12 @@ function buildArticleOutbox(previous, weeklyLatest, monthlyLatest, generatedAt) 
     : []) {
     if (!entry?.key || !entry?.url) continue;
     if (entry.status !== "pending" && entry.status !== "dispatched") continue;
+    if (!isKnownPeriod(entry.period)) continue;
     entries.set(String(entry.key), { ...entry });
   }
 
   const enqueue = (cadence, period, section, previousValue) => {
-    if (!previousValue || !period || previousValue === period) return;
+    if (!previousValue || !isKnownPeriod(period) || previousValue === period) return;
     const key = articleOutboxKey(cadence, period, section);
     if (entries.has(key)) return;
     entries.set(key, {
