@@ -14,6 +14,9 @@ import { renderPage } from '@/build-plugins/legacyAliasPlugin';
 import { TOPIC_CLUSTERS } from '@/packages/articles/engine/topicTaxonomy';
 import { buildTopicHubPath, buildTopicIndexPath, TOPIC_HUB_LOCALES, TOPIC_HUB_SECTIONS } from '@/build-plugins/topicClusterHubsData';
 import { CAREER_LANDING_ROUTES } from '@/build-plugins/careerLandingsData';
+import '@/build-plugins/articlesSiteShellBootstrap';
+import { getSiteShell } from '@/packages/articles/engine/siteShell';
+import { renderArticleSectionNavHtml } from '@/packages/articles/engine/shared/articleSectionNav.mjs';
 import { buildPath, parsePath, type AppRoute } from '@/services/router';
 
 const ROOT = resolve(__dirname, '..', '..');
@@ -84,6 +87,19 @@ describe('served hub bar = bar of the app', () => {
       expect(translations(locale, 'blog.section.frontalieri')).toContain(served[0][3]);
       expect(translations(locale, 'blog.section.svizzera')).toContain(served[1][3]);
     }
+  });
+
+  it.each(['frontaliere', 'svizzera'])('article archives of %s: the engine serves the same bar', (activeSection) => {
+    const { blogIndexSlugs, swissBlogIndexSlugs } = getSiteShell();
+    for (const locale of LOCALES) {
+      const { subnavHtml } = renderHubChromeSplit({ hubKey: 'blog', activeSubTab: activeSection, locale, innerHtml: '' });
+      expect(renderArticleSectionNavHtml({
+        locale, activeSection, indexSlugs: blogIndexSlugs, swissIndexSlugs: swissBlogIndexSlugs,
+      }), locale).toBe(subnavHtml);
+    }
+    // Between `#root` and the archive, where the app finds and removes it.
+    const engine = read('packages/articles/engine/articleHubPagesPlugin.ts');
+    expect(engine).toMatch(/\$\{rootShell\(hasSpaBundle\)\}\$\{sectionNavHtml && [^\n]+\s+\$\{railGutters/);
   });
 
   /** Generator and one URL it emits. */
