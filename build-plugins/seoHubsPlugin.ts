@@ -73,6 +73,7 @@ import {
 import { createFrontaliereArticleRouteResolver, readLatestFrontaliereArticles, renderFrontaliereLatestArticlesBlock } from '../packages/articles/engine/shared/frontaliereLatestArticles';
 import { articleArchivePageCount, readArticleArchiveUnionSlugs, readArticleSectionBodyIds } from './shared/articleArchiveUnion';
 import { isArticleLocaleEmitted } from '../packages/articles/engine/shared/articleReaderSource.mjs';
+import { renderArticleSectionNavHtml } from '../packages/articles/engine/shared/articleSectionNav.mjs';
 import { readArticleExcerpts, readArticleSlugs, readBlogUrlSlugs } from './shared/articleReaders';
 import { parseArticleRegistryEntries } from './shared/articleRegistryEntries';
 import { WriteCollector } from './batchWrite';
@@ -1276,6 +1277,8 @@ interface BuildHtmlArgs {
   topicsNavHtml?: string;
   /** Latest frontaliere article links on page 1 of the Swiss archive. */
   latestFrontaliereHtml?: string;
+  /** Served section bar of the article archives; the other hubs omit it. */
+  sectionNavHtml?: string;
 }
 
 /**
@@ -1306,7 +1309,7 @@ function renderHubProseAccordion(locale: HubLocale, hubKey: HubKeyName): string 
 }
 
 function buildHtml(args: BuildHtmlArgs): string {
-  const { locale, hubKey, basePath, page, totalPages, pageItems, totalItems, hasSpaBundle, entryJs, entryCss, sectionOverride, topicsNavHtml = '', latestFrontaliereHtml = '' } = args;
+  const { locale, hubKey, basePath, page, totalPages, pageItems, totalItems, hasSpaBundle, entryJs, entryCss, sectionOverride, topicsNavHtml = '', latestFrontaliereHtml = '', sectionNavHtml = '' } = args;
   const escapeItemLabel = hubKey === 'articles' ? esc : escLabel;
   // Global total (`totalItems`) only on page 1; on page ≥2 use this page's own
   // slice size (`pageItems.length` = JOBS_PAGE_SIZE for full pages, stable; the
@@ -1519,7 +1522,7 @@ ${hreflangs}${xDefault}${prevLink}${nextLink}
     ${THIRD_PARTY_DOCUMENT_GUARD_SNIPPET}${jobBoardHeadTag}
   </head>
   <body class="bg-surface-alt text-heading overflow-x-hidden">
-    ${rootShell(hasSpaBundle)}
+    ${rootShell(hasSpaBundle)}${sectionNavHtml && `\n    ${sectionNavHtml}`}
     ${railGutters(true).open}
     <main class="seo-static-content s-xzWvwM">
       <nav class="s-AxRVCF" aria-label="Breadcrumb">
@@ -3049,6 +3052,12 @@ function renderArticleHubPagesCore(args: RenderArticleHubCoreArgs): void {
     // site wants anyway: more indexable pages, every article statically
     // linked. Cost is build output — 30 extra pages per non-IT locale per
     // section.
+    const sectionNavHtml = renderArticleSectionNavHtml({
+      locale,
+      activeSection: section,
+      indexSlugs: ARTICLE_SECTIONS.frontaliere.indexSlug,
+      swissIndexSlugs: ARTICLE_SECTIONS.svizzera.indexSlug,
+    });
     const emitNonItPageN = true;
     for (let page = 1; page <= totalPages; page++) {
       if (page > 1 && locale !== 'it' && !emitNonItPageN) continue;
@@ -3056,7 +3065,7 @@ function renderArticleHubPagesCore(args: RenderArticleHubCoreArgs): void {
       const html = buildHtml({
         locale, hubKey: 'articles', basePath, page, totalPages,
         pageItems: slice, totalItems: total, hasSpaBundle, entryJs, entryCss,
-        sectionOverride, topicsNavHtml,
+        sectionOverride, topicsNavHtml, sectionNavHtml,
         latestFrontaliereHtml: page === 1 ? latestFrontaliereHtml : '',
       });
       const canonicalPath = paginatedPath(basePath, page);
