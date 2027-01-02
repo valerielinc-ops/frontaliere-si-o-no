@@ -69,28 +69,74 @@ function dateAround(anchor, stopAt, title) {
 }
 
 /** La skin «a scheda» mette il titolo in un h3 e un link vuoto sopra la scheda. */
+const cardOf = (anchor) => anchor.closest('.ItemDoc, [class*="ItemAlbo"], [class*="ItemNews"]');
+
 function cardTitle(anchor) {
-  const card = anchor.closest('.ItemDoc, [class*="ItemAlbo"], [class*="ItemNews"]');
-  return normalizeSpace(card?.querySelector('h1, h2, h3, h4')?.textContent);
+  return normalizeSpace(cardOf(anchor)?.querySelector('h1, h2, h3, h4')?.textContent);
+}
+
+/**
+ * La skin a tabella (Muralto) scrive il titolo in una cella accanto al link
+ * vuoto. Vale il primo antenato che porta un titolo, e solo se quel titolo e'
+ * l'unico e i link dentro portano tutti allo stesso documento.
+ */
+function tableTitle(anchor, stopAt) {
+  const href = anchor.getAttribute('href');
+  for (let node = anchor.parentElement; node && node !== stopAt; node = node.parentElement) {
+    const titles = node.querySelectorAll('.titoletto, .ObjListDocTitle');
+    if (titles.length === 0) continue;
+    const names = new Set([...titles].map((title) => normalizeSpace(title.textContent)));
+    const sameDocument = [...node.querySelectorAll('a[href]')].every((link) => link.getAttribute('href') === href);
+    return names.size === 1 && sameDocument ? [...names][0] : '';
+  }
+  return '';
+}
+
+/**
+ * Ultima risorsa: il nome del documento nell'indirizzo. A Faido il link e'
+ * vuoto e il titolo non compare altrove. L'indirizzo perde la barra del genere
+ * («segretariao» = «segretaria/o») e attacca l'estensione al nome.
+ */
+function slugTitle(href) {
+  const match = /(?:^|\/)([^/?#]+)-[0-9a-f]{8}(?:[?#]|$)/i.exec(href);
+  if (!match) return '';
+  let name = match[1];
+  try {
+    name = decodeURIComponent(name);
+  } catch { /* Percentuale non valida: il nome resta com'e' scritto. */ }
+  return normalizeSpace(name.replace(/\.?(?:pdf|docx?|odt|rtf)$/i, '').replace(/-+/g, ' '))
+    .replace(/(?<=\p{L}{4})(ao|oa)(?!\p{L})/giu, (ending) => `${ending[0]}/${ending[1]}`)
+    .replace(/(grado di occupazione \d{1,3})(?![\d%])/i, '$1%');
 }
 
 function anchorRows(container, baseUrl, isDocument) {
   const rows = new Map();
+  const unnamed = new Map();
   for (const anchor of container.querySelectorAll('a[href]')) {
     const href = String(anchor.getAttribute('href') || '').trim();
     if (!href || NAVIGATION_HREF_RE.test(href) || !isDocument(href, anchor)) continue;
     const text = normalizeSpace(anchor.textContent);
-    const title = text && !GENERIC_ANCHOR_RE.test(text) ? text : cardTitle(anchor);
-    if (!title) continue;
+    const title = text && !GENERIC_ANCHOR_RE.test(text) ? text : cardTitle(anchor) || tableTitle(anchor, container);
     let url;
     try {
       url = new URL(href, baseUrl).href;
     } catch {
+      // Un indirizzo illeggibile e' comunque un documento che manca all'elenco.
+      unnamed.set(href, { title: '', url: href, date: '' });
       continue;
     }
-    if (!rows.has(url)) rows.set(url, { title, url, date: dateAround(anchor, container, title) });
+    if (title) {
+      if (!rows.has(url)) rows.set(url, { title, url, date: dateAround(anchor, container, title) });
+    } else if (!unnamed.has(url)) {
+      unnamed.set(url, { title: slugTitle(href), url, date: dateAround(anchor, container, '') });
+    }
   }
-  return [...rows.values()];
+  // Un'icona senza testo accanto al link vero non e' un secondo documento.
+  for (const [url, row] of unnamed) if (row.title && !rows.has(url)) rows.set(url, row);
+  return {
+    rows: [...rows.values()],
+    untitled: [...unnamed.values()].filter((row) => !row.title && !rows.has(row.url)).length,
+  };
 }
 
 /**
@@ -139,9 +185,14 @@ export function parseAssoloListing(html, view) {
       }
       filterConfirmed = Boolean(select);
     }
-    const rows = anchorRows(form, view.baseUrl, (href, anchor) => (
-      DOCUMENT_HREF_RE.test(href) || (ASSOLO_ITEM_HREF_RE.test(href) && Boolean(cardTitle(anchor)))
+    const { rows, untitled } = anchorRows(form, view.baseUrl, (href, anchor) => (
+      DOCUMENT_HREF_RE.test(href) || (ASSOLO_ITEM_HREF_RE.test(href) && Boolean(cardOf(anchor)))
     ));
+    // Un documento che c'e' ma non ha un titolo: l'elenco non e' ne' vuoto ne'
+    // completo, anche se gli altri si leggono.
+    if (untitled > 0) {
+      return { recognized: false, empty: false, rows: [], hasNextPage: false, reason: `${untitled} documenti senza titolo` };
+    }
     const hasNextPage = [...form.querySelectorAll('a[href]')]
       .some((anchor) => new RegExp(`[?&]ris_pg=${(view.page || 1) + 1}(?:&|$)`).test(anchor.getAttribute('href') || ''));
     // Alcune skin non scrivono niente quando la categoria e' vuota (Faido): il
@@ -193,7 +244,9 @@ export function parseDedicatedPage(html, view) {
         rows.push({ title, url: url.href, date: rowDate(spacedText(row)) });
       }
     } else {
-      rows = anchorRows(container, view.baseUrl, (href) => DOCUMENT_HREF_RE.test(href));
+      const found = anchorRows(container, view.baseUrl, (href) => DOCUMENT_HREF_RE.test(href));
+      if (found.untitled > 0) return unknown(`${found.untitled} documenti senza titolo`);
+      rows = found.rows;
     }
     const nextHref = view.nextSelector && container.querySelector(view.nextSelector)?.getAttribute('href');
     const nextUrl = nextHref ? new URL(nextHref, view.baseUrl).href : null;

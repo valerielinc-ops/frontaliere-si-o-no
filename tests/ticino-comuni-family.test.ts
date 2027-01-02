@@ -319,6 +319,69 @@ describe('parseAssoloListing — le skin reali', () => {
     expect(parsed.rows[0].title).toBe("Concorso per l'assunzione di un tecnico");
   });
 
+  it('skin a tabella: titolo nella cella accanto al link vuoto, uno per documento', () => {
+    const date = numericDate(daysFromNow(-3));
+    const row = (title: string, slug: string) => `<table><tr><td rowspan="3" class="ObjListDocIcon"><img src="x.png"></td><td>${date}</td></tr>
+      <tr><td class="ObjListDocTitle"><div class="titoletto">${title}</div></td></tr><tr><td>Concorsi</td></tr>
+      <tr><td colspan="2" class="ListDocLink"><a href="${slug}?i=1"><img src="x.gif"></a></td></tr></table>`;
+    const parsed = parseAssoloListing(form(`<div>${row("Concorso per l'assunzione di un tecnico", 'Concorso-tecnico-a3b15000')}
+      ${row("Concorso per l'assunzione di un/a impiegato/a", 'Concorso-impiegatoa-94c9f700')}</div>`), view);
+    expect(parsed.empty).toBe(false);
+    expect(parsed.rows.map(({ title, date: rowDate }) => [title, rowDate])).toEqual([
+      ["Concorso per l'assunzione di un tecnico", daysFromNow(-3)],
+      ["Concorso per l'assunzione di un/a impiegato/a", daysFromNow(-3)],
+    ]);
+  });
+
+  it('link vuoto senza titolo accanto: il nome arriva dall\'indirizzo, mai un albo vuoto', () => {
+    const parsed = parseAssoloListing(form(`<table><tr><td>Concorsi</td></tr><tr><td class="OggComunicatiTxt">
+      <a href="Concorso-assunzione-segretariao-aggiuntao-grado-di-occupazione-30pdf-be8fff00?i=1"></a></td></tr></table>`), view);
+    expect(parsed).toMatchObject({ recognized: true, empty: false });
+    expect(parsed.rows[0].title).toBe('Concorso assunzione segretaria/o aggiunta/o grado di occupazione 30%');
+  });
+
+  it('un\'icona vuota prima del link vero non ruba il titolo', () => {
+    const parsed = parseAssoloListing(form(`<div><a href="Concorso-tecnicoa-a3b15000?i=1"><img src="x.gif"></a>
+      <a href="Concorso-tecnicoa-a3b15000?i=1">Concorso per un/a tecnico/a comunale</a></div>`), view);
+    expect(parsed.rows.map((row) => row.title)).toEqual(['Concorso per un/a tecnico/a comunale']);
+  });
+
+  it('un documento senza alcun titolo rende la pagina non riconosciuta, non vuota', () => {
+    const parsed = parseAssoloListing(form('<a href="downdoc.php?id_doc=4527&amp;i=1"><img src="x.gif"></a>'), view);
+    expect(parsed).toMatchObject({ recognized: false, empty: false, reason: '1 documenti senza titolo' });
+  });
+
+  it('un documento senza titolo accanto a uno leggibile: l\'elenco non passa per completo', () => {
+    const rows = `<a href="Concorso-tecnico-a3b15000?i=1">Concorso per un tecnico</a><a href="downdoc.php?id_doc=4527&amp;i=1"><img src="x.gif"></a>`;
+    expect(parseAssoloListing(form(rows), view)).toMatchObject({ recognized: false, rows: [], reason: '1 documenti senza titolo' });
+    expect(parseDedicatedPage(`<main><h1>Concorsi</h1>${rows}</main>`, { baseUrl: 'https://esempio.ch/', containerSelector: 'main', marker: 'Concorsi' }))
+      .toMatchObject({ recognized: false, rows: [], reason: '1 documenti senza titolo' });
+  });
+
+  it('una scheda senza titolo prende il nome dall\'indirizzo invece di sparire dall\'elenco', () => {
+    const rows = `<a href="Concorso-tecnico-a3b15000?i=1">Concorso per un tecnico</a>
+      <div class="ItemDoc"><a href="Concorso-cuoco-a3b15001"></a><p>dal 2 gennaio</p></div>`;
+    const parsed = parseAssoloListing(form(rows), view);
+    expect(parsed.recognized).toBe(true);
+    expect(parsed.rows.map((row) => row.title)).toEqual(['Concorso per un tecnico', 'Concorso cuoco']);
+  });
+
+  it.each([
+    ['scheda senza titolo e senza nome nell\'indirizzo', '<div class="ItemDoc"><a href="--a3b15001"></a></div>'],
+    ['indirizzo illeggibile', '<a href="http://[/Concorso-a3b15001?i=1">Concorso per un cuoco</a>'],
+  ])('%s: l\'elenco non passa per completo', (_, broken) => {
+    const rows = `<a href="Concorso-tecnico-a3b15000?i=1">Concorso per un tecnico</a>${broken}`;
+    expect(parseAssoloListing(form(rows), view)).toMatchObject({ recognized: false, rows: [], reason: '1 documenti senza titolo' });
+  });
+
+  it.each([
+    ['Concorso-assunzione-tecnico.docx-be8fff00?i=1', 'Concorso assunzione tecnico'],
+    ['Concorso-attivit%C3%A0-sociali-be8fff00?i=1', 'Concorso attività sociali'],
+    ['Concorso-impiego-al-100%-be8fff00?i=1', 'Concorso impiego al 100%'],
+  ])('il nome del documento %s si legge come un titolo', (href, title) => {
+    expect(parseAssoloListing(form(`<div><a href="${href}"></a></div>`), view).rows.map((row) => row.title)).toEqual([title]);
+  });
+
   it('skin con data in lettere', () => {
     const date = daysFromNow(-3);
     const parsed = parseAssoloListing(form(`<div class="Item3Col"><div>Avvisi, Concorsi</div><div>${italianDate(date)}</div>
@@ -853,6 +916,20 @@ describe('fetchTicinoComuneJobs — dal listino agli annunci', () => {
     expect(result).toMatchObject({ fetchOutcome: 'source_extraction_failed', partialReason: 'assolo-pagination-unavailable' });
     expect((result as { jobs: unknown[] }).jobs).toHaveLength(1);
     expect(listingRequests).toHaveLength(2);
+  });
+
+  it.each([
+    ['ordinata e già arrivata ai documenti vecchi: la paginazione non serve', [-3, -900], undefined, 1],
+    ['non ordinata: la pagina seguente può nascondere un bando recente', [-900, -3], 'assolo-pagination-unavailable', 2],
+  ] as const)('pagina %s', async (_caso, ages, partialReason, expectedRequests) => {
+    const dated = (days: number, index: number) => `<div class="Item"><div>${numericDate(daysFromNow(days))}</div>
+      <a href="Verbale-${index}-14e5fc0${index}?i=1">Verbale del Consiglio comunale numero ${index}</a></div>`;
+    const { result, listingRequests } = await run({
+      rows: ages.map(dated).join(''), docs: {}, nextPageLink: ' ', laterPageFails: true,
+    });
+    const categoryRequests = listingRequests.filter((url) => !url.includes('param_textsearch=concorso'));
+    expect(categoryRequests).toHaveLength(expectedRequests);
+    expect((result as { partialReason?: string }).partialReason).toBe(partialReason);
   });
 
   it('una ricerca illeggibile non trasforma la categoria confermata in uno zero autorevole', async () => {
