@@ -65,6 +65,7 @@ export const INCREMENTAL_MANIFEST_ENABLED = process.env.INCREMENTAL_MANIFEST ===
 // in-place on a cache hit.
 export const ACTIVE_PAGE_VOLATILE_INPUT_KEYS = Object.freeze([
   'employerHubActiveJobs', // Refreshed in the inline job seed on a reuse hit.
+  'exactRouteGeneration', // Stamped after the reuse, on the targets of old addresses only.
   'relatedArticlesDigest',
   'renderDateBucket',
   'validThrough',
