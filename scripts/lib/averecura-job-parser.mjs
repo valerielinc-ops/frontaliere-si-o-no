@@ -2,7 +2,7 @@
 /**
  * averecura job parser — Fetcher and job builder.
  *
- * Source: https://averecura.career.softgarden.de/jobs.feed.json
+ * Source: https://jobs.averecura.ch/jobs.feed.json
  *
  * Exports the 4 required functions for the crawler template:
  *   - fetchAllAverecuraJobs()  — Fetch and parse all jobs
@@ -28,8 +28,10 @@ export const AVERECURA_COMPANY_NAME = 'averecura';
 export const AVERECURA_COMPANY_DOMAIN = 'averecura.ch';
 
 export const AVERECURA_SOURCE_ORIGIN = 'https://averecura.career.softgarden.de';
-export const AVERECURA_JOB_FEED_URL = `${AVERECURA_SOURCE_ORIGIN}/jobs.feed.json`;
 const JOB_ORIGIN = 'https://jobs.averecura.ch';
+// Softgarden serves the tenant on the employer's own host: the softgarden.de
+// address answers every path, robots.txt included, with a redirect to it.
+export const AVERECURA_JOB_FEED_URL = `${JOB_ORIGIN}/jobs.feed.json`;
 const CAREER_URL = `${JOB_ORIGIN}/jobs/`;
 const LEGACY_AVERECURA_TENANT_PATH = '/3034/0072';
 /* ── Helpers ───────────────────────────────────────────────── */
@@ -38,8 +40,12 @@ function normalize(value = '') {
   return String(value || '').trim().toLowerCase();
 }
 
+// The feed hyphenates long words with invisible characters (Pfle\u00ADge): left in,
+// they cut the word into pieces in the address and hide it from a search.
+const INVISIBLE_BREAKS_RE = /[\u00AD\u200B\u2060\uFEFF]/g;
+
 function normalizeSpace(s = '') {
-  return String(s || '').replace(/\s+/g, ' ').trim();
+  return String(s || '').replace(INVISIBLE_BREAKS_RE, '').replace(/\s+/g, ' ').trim();
 }
 
 function sourceText(value) {
@@ -226,7 +232,7 @@ function detectEmploymentType(text = '') {
  * risposta completa, evitando il tenant Refline dismesso.
  */
 async function fetchJobListings(options = {}) {
-  return withPublicReader(options, { origins: [AVERECURA_SOURCE_ORIGIN] }, async (read) => {
+  return withPublicReader(options, { origins: [JOB_ORIGIN] }, async (read) => {
     const response = await read(AVERECURA_JOB_FEED_URL);
     return parseAverecuraJobFeed(response.body);
   });
@@ -278,7 +284,7 @@ export async function fetchAllAverecuraJobs(options = {}) {
       postalCode,
       streetAddress,
     } = geography;
-    const descriptionText = htmlToTextLines(String(listing.posting.description || ''));
+    const descriptionText = htmlToTextLines(String(listing.posting.description || '')).replace(INVISIBLE_BREAKS_RE, '');
     if (!descriptionText) {
       console.warn(`averecura: scheda ${listing.id}, campo mancante: corpo`);
       rejected += 1;
