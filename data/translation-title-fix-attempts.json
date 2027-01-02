@@ -9947,8 +9947,8 @@
       "lastAttemptAt": "2026-09-25T18:05:13.642Z"
     },
     "mcdonald-s-switzerland-b521c2367e5d|fr|en": {
-      "attempts": 6,
-      "lastAttemptAt": "2026-12-03T13:27:23.159Z",
+      "attempts": 7,
+      "lastAttemptAt": "2027-01-02T14:57:22.314Z",
       "source": "5d285367ec5d",
       "rung": "unserved"
     },
@@ -24225,8 +24225,8 @@
       "lastAttemptAt": "2026-10-04T15:12:44.587Z"
     },
     "company-nkd6v3|de|en": {
-      "attempts": 11,
-      "lastAttemptAt": "2027-01-02T07:45:39.458Z",
+      "attempts": 12,
+      "lastAttemptAt": "2027-01-02T14:56:48.515Z",
       "source": "a61117d7d1bc",
       "rung": "codex",
       "result": "f406786d4101"
@@ -99387,8 +99387,8 @@
       "rung": "codex"
     },
     "company-3pj8po|de|it": {
-      "attempts": 9,
-      "lastAttemptAt": "2027-01-01T16:29:13.843Z",
+      "attempts": 10,
+      "lastAttemptAt": "2027-01-02T14:56:51.587Z",
       "source": "7183c756d847",
       "rung": "codex",
       "result": "9851f404c567"
@@ -112158,7 +112158,10 @@
     },
     "yellowshark-e483cbc633ab|de|it": {
       "attempts": 1,
-      "lastAttemptAt": "2026-10-07T12:13:01.173Z"
+      "lastAttemptAt": "2027-01-02T14:56:51.590Z",
+      "source": "4b358e442503",
+      "rung": "codex",
+      "result": "4ce73ac78d10"
     },
     "yellowshark-9c532a0c9825|de|en": {
       "attempts": 1,
@@ -112285,7 +112288,10 @@
     },
     "yellowshark-2b7e28c2822a|de|it": {
       "attempts": 1,
-      "lastAttemptAt": "2026-10-07T12:13:43.688Z"
+      "lastAttemptAt": "2027-01-02T14:56:51.590Z",
+      "source": "4b358e442503",
+      "rung": "codex",
+      "result": "4ce73ac78d10"
     },
     "yellowshark-95b915f6410a|de|it": {
       "attempts": 1,
@@ -134594,8 +134600,8 @@
       "lastAttemptAt": "2026-10-08T04:33:51.084Z"
     },
     "wagerenhof-960e85b55337|de|it": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:50:15.697Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:57:25.553Z",
       "source": "0078a90649ec",
       "rung": "codex"
     },
@@ -134632,8 +134638,8 @@
       "lastAttemptAt": "2026-10-08T04:33:52.641Z"
     },
     "wagerenhof-960e85b55337|de|fr": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:50:34.326Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:57:16.409Z",
       "source": "0078a90649ec",
       "rung": "codex"
     },
@@ -134658,8 +134664,8 @@
       "lastAttemptAt": "2026-10-09T16:20:07.820Z"
     },
     "wagerenhof-960e85b55337|de|en": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:50:11.731Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:57:13.840Z",
       "source": "0078a90649ec",
       "rung": "codex"
     },
@@ -187782,10 +187788,11 @@
       "rung": "mozhiDdg"
     },
     "opus-personal-ddf92a435c0a|de|it": {
-      "attempts": 6,
-      "lastAttemptAt": "2026-12-24T23:38:05.619Z",
+      "attempts": 7,
+      "lastAttemptAt": "2027-01-02T14:58:21.625Z",
       "source": "b0050f392085",
-      "rung": "mozhiDdg"
+      "rung": "codex",
+      "result": "ce637beaa760"
     },
     "opus-personal-6739c2d199b3|de|it": {
       "attempts": 7,
@@ -219450,10 +219457,11 @@
       "source": "a0efefbaaac9"
     },
     "posta-svizzera-centro-regionale-75fff2a9f2ee|de|fr": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-23T23:29:53.815Z",
+      "attempts": 3,
+      "lastAttemptAt": "2027-01-02T14:56:48.514Z",
       "source": "41c904618814",
-      "rung": "myMemory"
+      "rung": "codex",
+      "result": "6b6d7ad3a85e"
     },
     "posta-svizzera-centro-regionale-e51d500967f4|de|fr": {
       "attempts": 1,
@@ -219601,10 +219609,11 @@
       "source": "a0efefbaaac9"
     },
     "posta-svizzera-centro-regionale-75fff2a9f2ee|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-23T23:29:53.812Z",
+      "attempts": 3,
+      "lastAttemptAt": "2027-01-02T14:56:48.510Z",
       "source": "41c904618814",
-      "rung": "myMemory"
+      "rung": "codex",
+      "result": "9eb808448fb5"
     },
     "posta-svizzera-centro-regionale-e51d500967f4|de|en": {
       "attempts": 1,
@@ -255346,8 +255355,8 @@
       "source": "9720213fcd16"
     },
     "pwc-5c56d8a8c645|de|it": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:50:44.344Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:57:25.553Z",
       "source": "2e9bea3c43fb",
       "rung": "codex"
     },
@@ -255368,8 +255377,8 @@
       "source": "acbd97ee3c4a"
     },
     "pwc-5c56d8a8c645|de|en": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:50:45.629Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:57:13.841Z",
       "source": "2e9bea3c43fb",
       "rung": "codex"
     },
@@ -328779,8 +328788,8 @@
       "rung": "codex"
     },
     "fachkraft-ee242f832274|de|en": {
-      "attempts": 6,
-      "lastAttemptAt": "2027-01-01T16:29:20.645Z",
+      "attempts": 7,
+      "lastAttemptAt": "2027-01-02T14:56:57.867Z",
       "source": "eb94c0c932ea",
       "rung": "codex",
       "result": "6440e5a9d010"
@@ -328828,8 +328837,8 @@
       "rung": "codex"
     },
     "fachkraft-ee242f832274|de|fr": {
-      "attempts": 6,
-      "lastAttemptAt": "2027-01-01T16:29:20.645Z",
+      "attempts": 7,
+      "lastAttemptAt": "2027-01-02T14:56:57.867Z",
       "source": "eb94c0c932ea",
       "rung": "codex",
       "result": "9279cfc1f3a3"
@@ -328871,8 +328880,8 @@
       "rung": "codex"
     },
     "fachkraft-ee242f832274|de|it": {
-      "attempts": 6,
-      "lastAttemptAt": "2027-01-01T16:29:20.645Z",
+      "attempts": 7,
+      "lastAttemptAt": "2027-01-02T14:56:57.867Z",
       "source": "eb94c0c932ea",
       "rung": "codex",
       "result": "36c06595338c"
@@ -331998,10 +332007,11 @@
       "rung": "codex"
     },
     "fachkraft-f2201fab018f|de|en": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:50:55.200Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:57:13.841Z",
       "source": "c80112417324",
-      "rung": "codex"
+      "rung": "codex",
+      "result": "d986d1311906"
     },
     "fachkraft-e158241dc3e5|de|fr": {
       "attempts": 1,
@@ -332046,10 +332056,11 @@
       "rung": "codex"
     },
     "fachkraft-f2201fab018f|de|fr": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:50:54.048Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:57:16.409Z",
       "source": "c80112417324",
-      "rung": "codex"
+      "rung": "codex",
+      "result": "cba0af773d27"
     },
     "fachkraft-d5660a58d926|de|it": {
       "attempts": 1,
@@ -332064,10 +332075,11 @@
       "rung": "codex"
     },
     "fachkraft-f2201fab018f|de|it": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:50:59.438Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:57:25.553Z",
       "source": "c80112417324",
-      "rung": "codex"
+      "rung": "codex",
+      "result": "5114085a12e3"
     },
     "axa-svizzera-0e735a4fbb5b|de|fr": {
       "attempts": 4,
@@ -341631,8 +341643,8 @@
       "rung": "codex"
     },
     "sta-b0f87174b424|de|it": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-31T00:44:11.144Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:57:03.431Z",
       "source": "eb94c0c932ea",
       "rung": "codex",
       "result": "36c06595338c"
@@ -341656,8 +341668,8 @@
       "rung": "codex"
     },
     "sta-b0f87174b424|de|fr": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-31T00:44:11.144Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:57:03.430Z",
       "source": "eb94c0c932ea",
       "rung": "codex",
       "result": "9279cfc1f3a3"
@@ -341687,8 +341699,8 @@
       "rung": "codex"
     },
     "sta-b0f87174b424|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-31T00:44:11.144Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:57:03.429Z",
       "source": "eb94c0c932ea",
       "rung": "codex",
       "result": "6440e5a9d010"
@@ -353285,10 +353297,11 @@
       "rung": "codex"
     },
     "gzo-wetzikon-48fb9465d885|de|it": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-08T00:53:38.370Z",
+      "attempts": 3,
+      "lastAttemptAt": "2027-01-02T14:57:28.658Z",
       "source": "2198f3bc45b1",
-      "rung": "codex"
+      "rung": "codex",
+      "result": "32de6b3be4e1"
     },
     "richemont-7a3e8c1714ad|fr|de": {
       "attempts": 1,
@@ -419104,22 +419117,22 @@
       "result": "ba493c1a474e"
     },
     "fachkraft-f649571e4900|de|en": {
-      "attempts": 6,
-      "lastAttemptAt": "2026-12-31T20:47:33.918Z",
+      "attempts": 7,
+      "lastAttemptAt": "2027-01-02T14:57:04.867Z",
       "source": "48738291fcf1",
       "rung": "codex",
       "result": "537df95e1e8a"
     },
     "fachkraft-f649571e4900|de|fr": {
-      "attempts": 6,
-      "lastAttemptAt": "2026-12-31T20:47:33.918Z",
+      "attempts": 7,
+      "lastAttemptAt": "2027-01-02T14:57:04.870Z",
       "source": "48738291fcf1",
       "rung": "codex",
       "result": "e8fdae496bed"
     },
     "fachkraft-f649571e4900|de|it": {
-      "attempts": 6,
-      "lastAttemptAt": "2026-12-31T20:47:33.918Z",
+      "attempts": 7,
+      "lastAttemptAt": "2027-01-02T14:57:04.870Z",
       "source": "48738291fcf1",
       "rung": "codex",
       "result": "ba493c1a474e"
@@ -422045,10 +422058,11 @@
       "rung": "codex"
     },
     "zfv-unternehmungen-b0bfa10064c9|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-11-19T14:23:43.733Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:57:25.703Z",
       "source": "6fd0ad736496",
-      "rung": "codex"
+      "rung": "codex",
+      "result": "90a0c118063c"
     },
     "opus-personal-b3c7d2c6566d|de|en": {
       "attempts": 1,
@@ -422081,10 +422095,11 @@
       "rung": "codex"
     },
     "zfv-unternehmungen-b0bfa10064c9|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-11-19T14:23:44.287Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:57:25.553Z",
       "source": "6fd0ad736496",
-      "rung": "codex"
+      "rung": "codex",
+      "result": "046a4937450f"
     },
     "opus-personal-64f2729a5518|de|it": {
       "attempts": 1,
@@ -422123,10 +422138,11 @@
       "rung": "codex"
     },
     "zfv-unternehmungen-b0bfa10064c9|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-11-19T14:24:00.000Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:57:51.348Z",
       "source": "6fd0ad736496",
-      "rung": "codex"
+      "rung": "codex",
+      "result": "ac0d85d83659"
     },
     "opus-personal-64f2729a5518|de|fr": {
       "attempts": 1,
@@ -423223,10 +423239,11 @@
       "rung": "codex"
     },
     "opus-personal-bd9ab8913690|de|it": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:50:15.697Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:57:28.658Z",
       "source": "4ef25aa154c3",
-      "rung": "codex"
+      "rung": "codex",
+      "result": "acbc4abc3e52"
     },
     "fachkraft-ffb519983e6c|de|en": {
       "attempts": 6,
@@ -438457,22 +438474,25 @@
       "rung": "mozhiDdg"
     },
     "spital-oberengadin-024dfef6c413|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-11-22T01:00:51.221Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:57:25.703Z",
       "source": "30b83b031699",
-      "rung": "mozhiDdg"
+      "rung": "codex",
+      "result": "211d3585f4ac"
     },
     "spital-oberengadin-024dfef6c413|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-11-22T01:00:52.205Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:57:51.348Z",
       "source": "30b83b031699",
-      "rung": "mozhiDdg"
+      "rung": "codex",
+      "result": "bba9b24b7cd3"
     },
     "spital-oberengadin-024dfef6c413|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-11-22T01:00:53.200Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:57:38.580Z",
       "source": "30b83b031699",
-      "rung": "mozhiDdg"
+      "rung": "codex",
+      "result": "b66a4832d718"
     },
     "ksml-320b18683eec|de|it": {
       "attempts": 1,
@@ -459933,10 +459953,11 @@
       "rung": "codex"
     },
     "sta-60e815e87814|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-19T18:58:09.035Z",
+      "attempts": 4,
+      "lastAttemptAt": "2027-01-02T14:57:25.703Z",
       "source": "1df22fe7b86f",
-      "rung": "codex"
+      "rung": "codex",
+      "result": "2fa352bb33fd"
     },
     "seco-jobroom-51e2d01a-239c-4388-a1af-2484038a9e71|de|fr": {
       "attempts": 1,
@@ -459957,10 +459978,11 @@
       "rung": "codex"
     },
     "sta-60e815e87814|de|fr": {
-      "attempts": 3,
-      "lastAttemptAt": "2026-12-19T18:58:21.109Z",
+      "attempts": 4,
+      "lastAttemptAt": "2027-01-02T14:57:51.348Z",
       "source": "1df22fe7b86f",
-      "rung": "codex"
+      "rung": "codex",
+      "result": "84e36a838d77"
     },
     "seco-jobroom-341cdce7-5df0-4c56-beed-29ac598ce265|fr|en": {
       "attempts": 4,
@@ -492827,10 +492849,11 @@
       "rung": "codex"
     },
     "company-nvx9m5|de|en": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:51:55.698Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:57:25.703Z",
       "source": "c306417e0f09",
-      "rung": "codex"
+      "rung": "codex",
+      "result": "f6c81d7e8103"
     },
     "company-y4z6np|de|en": {
       "attempts": 1,
@@ -492845,8 +492868,8 @@
       "rung": "codex"
     },
     "volksschule-luzern-b9692d81d178|de|en": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:51:55.698Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:57:25.703Z",
       "source": "379619275cf3",
       "rung": "codex"
     },
@@ -492905,14 +492928,14 @@
       "rung": "codex"
     },
     "volksschule-luzern-b9692d81d178|de|it": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:52:01.997Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:57:38.580Z",
       "source": "379619275cf3",
       "rung": "codex"
     },
     "volksschule-luzern-c734d8d09d3d|de|it": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:52:01.997Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:57:38.580Z",
       "source": "e808a2244ac0",
       "rung": "codex"
     },
@@ -492953,8 +492976,8 @@
       "rung": "codex"
     },
     "volksschule-luzern-c734d8d09d3d|de|en": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:51:55.698Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:57:36.393Z",
       "source": "e808a2244ac0",
       "rung": "codex"
     },
@@ -492983,14 +493006,14 @@
       "rung": "codex"
     },
     "volksschule-luzern-b9692d81d178|de|fr": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:51:54.536Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:57:51.351Z",
       "source": "379619275cf3",
       "rung": "codex"
     },
     "volksschule-luzern-c734d8d09d3d|de|fr": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:51:54.536Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:57:51.351Z",
       "source": "e808a2244ac0",
       "rung": "codex"
     },
@@ -493953,8 +493976,8 @@
       "rung": "codex"
     },
     "raiffeisen-3f48d715f3cd|de|en": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:52:13.492Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:57:44.484Z",
       "source": "4964c39b0679",
       "rung": "unserved"
     },
@@ -494559,8 +494582,8 @@
       "rung": "codex"
     },
     "jumbo-33e5d34e-cfc|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-31T07:53:45.231Z",
+      "attempts": 3,
+      "lastAttemptAt": "2027-01-02T14:57:44.548Z",
       "source": "a91aad9751b4",
       "rung": "unserved"
     },
@@ -494915,10 +494938,11 @@
       "rung": "codex"
     },
     "the-living-circle-18ef39fc2b2c|de|en": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:52:10.292Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:57:37.100Z",
       "source": "778c5a46d5bd",
-      "rung": "myMemory"
+      "rung": "deepl",
+      "result": "84d0126f42b5"
     },
     "equans-494419dd902a|de|en": {
       "attempts": 2,
@@ -494927,16 +494951,18 @@
       "rung": "deepl"
     },
     "the-living-circle-8a939b626301|de|en": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:52:11.215Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:57:37.050Z",
       "source": "cf81dc40f13a",
-      "rung": "myMemory"
+      "rung": "deepl",
+      "result": "67ba723f2ef0"
     },
     "interdiscount-829ab73f-94f|de|en": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:52:12.133Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:57:45.011Z",
       "source": "2e17af366311",
-      "rung": "myMemory"
+      "rung": "deepl",
+      "result": "2e17af366311"
     },
     "interdiscount-7cc90be8-c49|fr|de": {
       "attempts": 4,
@@ -495834,10 +495860,10 @@
       "rung": "codex"
     },
     "emmi-30c06aa10672|de|en": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:52:15.021Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:57:44.957Z",
       "source": "d401bd44fa1d",
-      "rung": "myMemory"
+      "rung": "deepl"
     },
     "audemars-piguet-29b0ec092463|fr|de": {
       "attempts": 1,
@@ -496081,10 +496107,11 @@
       "rung": "codex"
     },
     "zfv-unternehmungen-f676d4427e3a|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-02T23:47:50.924Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:57:44.350Z",
       "source": "9d335feca004",
-      "rung": "codex"
+      "rung": "codex",
+      "result": "d4ff27c37dd5"
     },
     "zfv-unternehmungen-25fc15134bcb|de|en": {
       "attempts": 1,
@@ -496117,10 +496144,11 @@
       "rung": "codex"
     },
     "zfv-unternehmungen-f676d4427e3a|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-02T23:47:51.465Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:57:38.580Z",
       "source": "9d335feca004",
-      "rung": "codex"
+      "rung": "codex",
+      "result": "369dc13ee691"
     },
     "epi-stiftung-663b6586ceae|de|it": {
       "attempts": 1,
@@ -496141,10 +496169,11 @@
       "rung": "mozhiYandex"
     },
     "zfv-unternehmungen-f676d4427e3a|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-02T23:47:57.769Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:57:51.351Z",
       "source": "9d335feca004",
-      "rung": "codex"
+      "rung": "codex",
+      "result": "8a22f904c0bc"
     },
     "zfv-unternehmungen-25fc15134bcb|de|fr": {
       "attempts": 1,
@@ -496243,14 +496272,14 @@
       "rung": "codex"
     },
     "company-gncq2t|de|it": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:52:14.879Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:57:38.580Z",
       "source": "d49270e8ca18",
       "rung": "codex"
     },
     "company-ttyn7x|de|it": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:52:04.727Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:57:54.378Z",
       "source": "691bc2871408",
       "rung": "codex"
     },
@@ -496297,14 +496326,14 @@
       "rung": "codex"
     },
     "company-gncq2t|de|en": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:52:13.848Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:57:44.350Z",
       "source": "d49270e8ca18",
       "rung": "codex"
     },
     "company-ttyn7x|de|en": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:52:13.848Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:57:44.351Z",
       "source": "691bc2871408",
       "rung": "codex"
     },
@@ -496351,14 +496380,14 @@
       "rung": "codex"
     },
     "company-gncq2t|de|fr": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:52:19.185Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:57:54.054Z",
       "source": "d49270e8ca18",
       "rung": "codex"
     },
     "company-ttyn7x|de|fr": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:52:19.184Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:57:54.055Z",
       "source": "691bc2871408",
       "rung": "codex"
     },
@@ -496793,8 +496822,8 @@
       "rung": "codex"
     },
     "vz-vermoegenszentrum-662b55acdacd|fr|en": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:52:30.886Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:58:03.021Z",
       "source": "0f37da80322f",
       "rung": "unserved"
     },
@@ -497093,10 +497122,10 @@
       "rung": "codex"
     },
     "company-biiss|de|en": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:52:23.959Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:58:10.898Z",
       "source": "1876e738df6c",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "company-3k17ny|de|en": {
       "attempts": 1,
@@ -497129,10 +497158,10 @@
       "rung": "codex"
     },
     "company-biiss|de|it": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:52:19.625Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:57:54.379Z",
       "source": "1876e738df6c",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "company-3k17ny|de|it": {
       "attempts": 1,
@@ -497177,10 +497206,10 @@
       "rung": "codex"
     },
     "company-biiss|de|fr": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:52:26.280Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:57:54.055Z",
       "source": "1876e738df6c",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "company-3k17ny|de|fr": {
       "attempts": 1,
@@ -497333,10 +497362,11 @@
       "rung": "codex"
     },
     "company-b65hml|de|en": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:52:28.964Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:58:12.307Z",
       "source": "60957e6821be",
-      "rung": "myMemory"
+      "rung": "myMemory",
+      "result": "ce275f0077c5"
     },
     "company-ftjnhl|de|fr": {
       "attempts": 1,
@@ -497591,10 +497621,10 @@
       "rung": "codex"
     },
     "company-d6fy44|de|it": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:52:20.165Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:57:54.379Z",
       "source": "07ab3fe8b9ea",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "company-6lamoc|de|en": {
       "attempts": 1,
@@ -497609,10 +497639,10 @@
       "rung": "codex"
     },
     "company-d6fy44|de|en": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:52:30.025Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:58:10.898Z",
       "source": "07ab3fe8b9ea",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "company-5wr4xh|de|en": {
       "attempts": 1,
@@ -497687,10 +497717,10 @@
       "rung": "codex"
     },
     "company-d6fy44|de|fr": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:52:27.594Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:57:54.055Z",
       "source": "07ab3fe8b9ea",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "company-5wr4xh|de|fr": {
       "attempts": 1,
@@ -497861,10 +497891,11 @@
       "rung": "codex"
     },
     "axa-svizzera-51a022accd9e|de|en": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:52:30.860Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:58:11.204Z",
       "source": "eec00971a26a",
-      "rung": "myMemory"
+      "rung": "deepl",
+      "result": "eec00971a26a"
     },
     "buergenstock-hotels-d8a2c0f8b29c|de|en": {
       "attempts": 1,
@@ -497903,10 +497934,11 @@
       "rung": "codex"
     },
     "axa-svizzera-1a814934d052|de|en": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:52:31.673Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:58:10.899Z",
       "source": "a95de9b2d6e4",
-      "rung": "myMemory"
+      "rung": "codex",
+      "result": "a3d87f93584a"
     },
     "axa-svizzera-0adb09758e8d|de|en": {
       "attempts": 1,
@@ -497945,8 +497977,8 @@
       "rung": "codex"
     },
     "axa-svizzera-16f8b986b997|de|en": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:52:38.603Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:58:19.496Z",
       "source": "86576bb4379a",
       "rung": "unserved"
     },
@@ -498150,8 +498182,8 @@
       "rung": "codex"
     },
     "mcdonald-s-switzerland-d5d7215cedbe|fr|en": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:52:31.673Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:57:38.585Z",
       "source": "5d285367ec5d",
       "rung": "unserved"
     },
@@ -500169,10 +500201,11 @@
       "rung": "deepl"
     },
     "confederazione-ticino-4d54501d5378|de|en": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:52:34.710Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:58:11.555Z",
       "source": "4637f696b5f6",
-      "rung": "myMemory"
+      "rung": "deepl",
+      "result": "7d924c7f81f1"
     },
     "confederazione-ticino-355964cf0918|de|en": {
       "attempts": 1,
@@ -503522,22 +503555,22 @@
       "rung": "azure"
     },
     "stadt-zuerich-d3c9aaa96213|de|en": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:52:53.086Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:58:06.519Z",
       "source": "3b05f06aadca",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "stadt-zuerich-d3c9aaa96213|de|fr": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:52:54.275Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:58:12.366Z",
       "source": "3b05f06aadca",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "stadt-zuerich-d3c9aaa96213|de|it": {
-      "attempts": 5,
-      "lastAttemptAt": "2026-12-17T14:52:55.176Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:58:33.663Z",
       "source": "3b05f06aadca",
-      "rung": "myMemory"
+      "rung": "codex"
     },
     "stadt-zuerich-ca8e3b94d8b2|de|en": {
       "attempts": 1,
@@ -510403,22 +510436,22 @@
       "rung": "codex"
     },
     "fachkraft-494edb88f6a3|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2027-01-01T00:29:30.749Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:57:44.351Z",
       "source": "5a3eac352214",
       "rung": "codex",
       "result": "7fbc1cb05323"
     },
     "fachkraft-494edb88f6a3|de|fr": {
-      "attempts": 4,
-      "lastAttemptAt": "2027-01-01T00:29:30.749Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:57:44.355Z",
       "source": "5a3eac352214",
       "rung": "codex",
       "result": "49aa28ce8436"
     },
     "fachkraft-494edb88f6a3|de|it": {
-      "attempts": 4,
-      "lastAttemptAt": "2027-01-01T00:29:30.749Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:57:44.356Z",
       "source": "5a3eac352214",
       "rung": "codex",
       "result": "84ecd673ca5f"
@@ -519257,8 +519290,8 @@
       "rung": "codex"
     },
     "seco-jobroom-97e32424-68fd-4b93-a730-0c8d9242d1e4|it|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-31T08:07:43.794Z",
+      "attempts": 3,
+      "lastAttemptAt": "2027-01-02T14:59:48.043Z",
       "source": "423387bad360",
       "rung": "deepl"
     },
@@ -523167,8 +523200,8 @@
       "rung": "myMemory"
     },
     "company-wjxqwc|fr|de": {
-      "attempts": 11,
-      "lastAttemptAt": "2027-01-02T07:45:40.964Z",
+      "attempts": 12,
+      "lastAttemptAt": "2027-01-02T14:58:40.639Z",
       "source": "6d03e1043a6b",
       "rung": "codex",
       "result": "f2d500a826b4"
@@ -537679,8 +537712,8 @@
       "rung": "codex"
     },
     "sta-c9b9b2a41249|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2027-01-01T21:00:16.866Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:57:03.433Z",
       "source": "992472af87fa",
       "rung": "codex",
       "result": "b0cf727906b8"
@@ -537725,11 +537758,11 @@
       "rung": "codex"
     },
     "sta-c9b9b2a41249|de|it": {
-      "attempts": 4,
-      "lastAttemptAt": "2027-01-01T21:00:16.866Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:57:03.433Z",
       "source": "992472af87fa",
       "rung": "codex",
-      "result": "0d189a10ae8f"
+      "result": "d1cd9f1059b2"
     },
     "fachkraft-f5eea4a75be0|de|it": {
       "attempts": 2,
@@ -537783,11 +537816,11 @@
       "rung": "codex"
     },
     "sta-c9b9b2a41249|de|fr": {
-      "attempts": 4,
-      "lastAttemptAt": "2027-01-01T21:00:16.866Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:57:03.433Z",
       "source": "992472af87fa",
       "rung": "codex",
-      "result": "97cb4cf1d4ce"
+      "result": "827a661ac427"
     },
     "fachkraft-f5eea4a75be0|de|fr": {
       "attempts": 2,
@@ -541077,8 +541110,8 @@
       "rung": "myMemory"
     },
     "sunrise-sede-ticino-7a3f5c3e47ff|de|en": {
-      "attempts": 15,
-      "lastAttemptAt": "2027-01-02T07:45:40.957Z",
+      "attempts": 16,
+      "lastAttemptAt": "2027-01-02T14:57:44.357Z",
       "source": "03588187173a",
       "rung": "codex",
       "result": "7cbcdf0484d5"
@@ -541520,8 +541553,8 @@
       "result": "5b2a2c6bac3d"
     },
     "grand-resort-bad-ragaz-a16ae88f67ea|de|en": {
-      "attempts": 15,
-      "lastAttemptAt": "2027-01-02T07:45:40.957Z",
+      "attempts": 16,
+      "lastAttemptAt": "2027-01-02T14:57:03.434Z",
       "source": "28328411bdb5",
       "rung": "codex",
       "result": "109faf7b6990"
@@ -554985,8 +555018,8 @@
       "rung": "codex"
     },
     "seco-jobroom-923dd4ce-40ed-4201-ab4f-d0248bbdcb3a|en|fr": {
-      "attempts": 14,
-      "lastAttemptAt": "2027-01-02T07:45:40.957Z",
+      "attempts": 15,
+      "lastAttemptAt": "2027-01-02T14:57:44.357Z",
       "source": "a2c4bd37d019",
       "rung": "codex",
       "result": "fd22c6d916be"
@@ -566699,8 +566732,8 @@
       "rung": "googleCloud"
     },
     "yellowshark-a3ea23b9cd4a|de|en": {
-      "attempts": 11,
-      "lastAttemptAt": "2027-01-02T07:45:40.959Z",
+      "attempts": 12,
+      "lastAttemptAt": "2027-01-02T14:57:44.357Z",
       "source": "332340fe5d49",
       "rung": "codex",
       "result": "7c703a167fda"
@@ -572580,8 +572613,8 @@
       "rung": "codex"
     },
     "bithawk-ch-6ef8dac54f59|de|en": {
-      "attempts": 11,
-      "lastAttemptAt": "2027-01-02T07:45:40.959Z",
+      "attempts": 12,
+      "lastAttemptAt": "2027-01-02T14:57:44.358Z",
       "source": "c8f68eaf7fbd",
       "rung": "codex",
       "result": "fcb61f97b202"
@@ -573141,8 +573174,8 @@
       "rung": "codex"
     },
     "company-6f1ei0|de|en": {
-      "attempts": 11,
-      "lastAttemptAt": "2027-01-02T07:45:40.959Z",
+      "attempts": 12,
+      "lastAttemptAt": "2027-01-02T14:57:44.358Z",
       "source": "6347b8d8ca27",
       "rung": "codex",
       "result": "434821e51f93"
@@ -584265,8 +584298,8 @@
       "rung": "mozhiDdg"
     },
     "stadler-rail-0148e097266f|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:03:25.853Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:15.921Z",
       "source": "0c9c1e6c41b0",
       "rung": "unserved"
     },
@@ -587513,8 +587546,8 @@
       "rung": "codex"
     },
     "epfl-84dfd8048eef|fr|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:03:31.661Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:03.032Z",
       "source": "dce5c5e551ff",
       "rung": "unserved"
     },
@@ -588001,8 +588034,8 @@
       "rung": "codex"
     },
     "coopers-6d4698a09220|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:03:31.425Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:14.303Z",
       "source": "96690d1ca2c9",
       "rung": "unserved"
     },
@@ -589732,10 +589765,11 @@
       "rung": "codex"
     },
     "endress-hauser-64093f084a95|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:03:33.156Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:06.519Z",
       "source": "d548b4d319ee",
-      "rung": "mozhiDdg"
+      "rung": "codex",
+      "result": "b33f6df1917c"
     },
     "stellentreff-b651da3afa9d|de|en": {
       "attempts": 1,
@@ -590322,16 +590356,16 @@
       "rung": "codex"
     },
     "volksschule-luzern-8921dec2e7e5|de|fr": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:03:34.950Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:12.366Z",
       "source": "bf2f0978a4ff",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "volksschule-luzern-39bf1260e427|de|fr": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:03:37.930Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:12.366Z",
       "source": "13ce45d1d991",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "soh-solothurner-spitaeler-c9a0300b9ace|de|en": {
       "attempts": 1,
@@ -590358,22 +590392,22 @@
       "rung": "codex"
     },
     "volksschule-luzern-8921dec2e7e5|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:03:34.195Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:06.519Z",
       "source": "bf2f0978a4ff",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "volksschule-luzern-39bf1260e427|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:03:37.130Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:06.519Z",
       "source": "13ce45d1d991",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "volksschule-luzern-fae41e71b4bb|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:03:39.966Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:21.622Z",
       "source": "56cbecc3d863",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "volksschule-luzern-ad9ccce31eed|de|en": {
       "attempts": 1,
@@ -590400,10 +590434,10 @@
       "rung": "codex"
     },
     "volksschule-luzern-fae41e71b4bb|de|fr": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:03:40.919Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:12.367Z",
       "source": "56cbecc3d863",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "volksschule-luzern-ad9ccce31eed|de|fr": {
       "attempts": 1,
@@ -590466,10 +590500,10 @@
       "rung": "codex"
     },
     "volksschule-luzern-54dab1d8b5c6|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:03:42.933Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:21.623Z",
       "source": "81c482458d2b",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "volksschule-luzern-d959c9f77105|de|en": {
       "attempts": 2,
@@ -590484,10 +590518,10 @@
       "rung": "codex"
     },
     "volksschule-luzern-06f73fc111a6|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:03:45.930Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:21.623Z",
       "source": "f3b83f26751d",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "soh-solothurner-spitaeler-c9a0300b9ace|de|it": {
       "attempts": 1,
@@ -590508,22 +590542,22 @@
       "rung": "codex"
     },
     "volksschule-luzern-8921dec2e7e5|de|it": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:03:35.992Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:33.663Z",
       "source": "bf2f0978a4ff",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "volksschule-luzern-39bf1260e427|de|it": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:03:38.943Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:33.663Z",
       "source": "13ce45d1d991",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "volksschule-luzern-fae41e71b4bb|de|it": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:03:41.926Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:33.664Z",
       "source": "56cbecc3d863",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "volksschule-luzern-59b33044516a|de|en": {
       "attempts": 1,
@@ -590562,10 +590596,10 @@
       "rung": "codex"
     },
     "volksschule-luzern-54dab1d8b5c6|de|fr": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:03:43.921Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:12.368Z",
       "source": "81c482458d2b",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "volksschule-luzern-d959c9f77105|de|fr": {
       "attempts": 2,
@@ -590580,16 +590614,16 @@
       "rung": "codex"
     },
     "volksschule-luzern-06f73fc111a6|de|fr": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:03:46.912Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:30.916Z",
       "source": "f3b83f26751d",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "volksschule-luzern-54dab1d8b5c6|de|it": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:03:44.955Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:23.783Z",
       "source": "81c482458d2b",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "volksschule-luzern-d959c9f77105|de|it": {
       "attempts": 2,
@@ -590604,10 +590638,10 @@
       "rung": "codex"
     },
     "volksschule-luzern-06f73fc111a6|de|it": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:03:47.954Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:23.784Z",
       "source": "f3b83f26751d",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "volksschule-luzern-59b33044516a|de|it": {
       "attempts": 1,
@@ -590792,10 +590826,11 @@
       "rung": "codex"
     },
     "zurzach-care-5c1fb2aa181b|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:03:49.000Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:22.228Z",
       "source": "094d64839169",
-      "rung": "mozhiDdg"
+      "rung": "deepl",
+      "result": "fa3ce9a10d27"
     },
     "volg-fenaco-940f5ca30b74|de|it": {
       "attempts": 1,
@@ -591099,10 +591134,10 @@
       "rung": "codex"
     },
     "c-and-a-schweiz-1ce059786376|de|fr": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:03:50.935Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:30.916Z",
       "source": "402619b8aafc",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "c-and-a-schweiz-64532ec35678|en|de": {
       "attempts": 1,
@@ -591129,10 +591164,11 @@
       "rung": "codex"
     },
     "c-and-a-schweiz-1ce059786376|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:03:49.965Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:31.587Z",
       "source": "402619b8aafc",
-      "rung": "mozhiDdg"
+      "rung": "codex",
+      "result": "2920b119a4c6"
     },
     "c-and-a-schweiz-d8159f14dd4e|de|en": {
       "attempts": 1,
@@ -591171,10 +591207,10 @@
       "rung": "codex"
     },
     "c-and-a-schweiz-1ce059786376|de|it": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:03:51.954Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:23.784Z",
       "source": "402619b8aafc",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "c-and-a-schweiz-d8159f14dd4e|de|it": {
       "attempts": 1,
@@ -591850,10 +591886,11 @@
       "result": "27db11084927"
     },
     "pwc-4cc41bdcc53f|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:03:58.229Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:33.283Z",
       "source": "0c81333423e7",
-      "rung": "mozhiYandex"
+      "rung": "myMemory",
+      "result": "0c81333423e7"
     },
     "zfv-unternehmungen-d2375cb5e23b|de|it": {
       "attempts": 1,
@@ -592671,10 +592708,11 @@
       "rung": "codex"
     },
     "valora-5653fb2424ea|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:03:59.231Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:34.194Z",
       "source": "387cd648d94a",
-      "rung": "unserved"
+      "rung": "myMemory",
+      "result": "2b70630c8755"
     },
     "tether-b33459a25df0|en|de": {
       "attempts": 2,
@@ -592691,8 +592729,8 @@
       "result": "08f103c4516d"
     },
     "valora-0a15b92d23c5|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:06:18.299Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:59:00.470Z",
       "source": "07331fa1dadc",
       "rung": "unserved"
     },
@@ -600009,10 +600047,11 @@
       "rung": "codex"
     },
     "uzh-b46635f6e879|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:04:04.129Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:32.197Z",
       "source": "2ab880f04ca4",
-      "rung": "google"
+      "rung": "deepl",
+      "result": "09f82138eba4"
     },
     "uzh-a5de3688b0ac|en|de": {
       "attempts": 1,
@@ -600244,10 +600283,11 @@
       "rung": "codex"
     },
     "galenica-39ea5d309fd0|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:04:07.362Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:32.242Z",
       "source": "4498d2473311",
-      "rung": "unserved"
+      "rung": "deepl",
+      "result": "a4a9d42c5144"
     },
     "siemens-c051b94a7594|de|fr": {
       "attempts": 1,
@@ -601165,10 +601205,11 @@
       "rung": "codex"
     },
     "sunrise-sede-ticino-26bff7f7c6fa|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:04:12.706Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:32.234Z",
       "source": "555663ec1db3",
-      "rung": "unserved"
+      "rung": "deepl",
+      "result": "22115c5a54d3"
     },
     "srg-ssr-436a077f72e0|it|fr": {
       "attempts": 1,
@@ -602637,8 +602678,8 @@
       "result": "8227704ce5b4"
     },
     "seco-jobroom-079b4ac8-1877-407b-aaf5-03562ed354f2|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:04:28.762Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:44.688Z",
       "source": "ad23fb1d71b2",
       "rung": "unserved"
     },
@@ -603230,16 +603271,16 @@
       "result": "9c2fe838e8cd"
     },
     "seco-jobroom-cdc2e878-8692-4428-892f-c644289dd15b|de|it": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:04:30.235Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:40.639Z",
       "source": "59704c1a3cd3",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "seco-jobroom-e4813513-0b62-42a5-bac5-eda8b197c81c|de|it": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:04:31.592Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:40.639Z",
       "source": "59704c1a3cd3",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "seco-jobroom-e7ddec2b-3da0-4e10-9f94-aff82a5927a8|de|it": {
       "attempts": 1,
@@ -603288,16 +603329,16 @@
       "result": "2bd5a5214116"
     },
     "seco-jobroom-cdc2e878-8692-4428-892f-c644289dd15b|de|fr": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:04:29.253Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:30.917Z",
       "source": "59704c1a3cd3",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "seco-jobroom-e4813513-0b62-42a5-bac5-eda8b197c81c|de|fr": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:04:31.592Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:30.917Z",
       "source": "59704c1a3cd3",
-      "rung": "mozhiDdg"
+      "rung": "codex"
     },
     "seco-jobroom-e7ddec2b-3da0-4e10-9f94-aff82a5927a8|de|fr": {
       "attempts": 1,
@@ -603327,14 +603368,14 @@
       "result": "d11e31734ef5"
     },
     "seco-jobroom-cdc2e878-8692-4428-892f-c644289dd15b|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:04:31.592Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:47.677Z",
       "source": "59704c1a3cd3",
       "rung": "unserved"
     },
     "seco-jobroom-e4813513-0b62-42a5-bac5-eda8b197c81c|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:04:31.592Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:47.677Z",
       "source": "59704c1a3cd3",
       "rung": "unserved"
     },
@@ -603441,10 +603482,11 @@
       "rung": "mozhiDdg"
     },
     "seco-jobroom-146d690f-cb99-4ac3-ad74-4714c94d4175|de|fr": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:04:33.285Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:31.524Z",
       "source": "d51f225f0bfb",
-      "rung": "mozhiDdg"
+      "rung": "deepl",
+      "result": "d51f225f0bfb"
     },
     "seco-jobroom-eb9ae394-2792-4521-9f24-7e5d6d0e11a3|de|it": {
       "attempts": 2,
@@ -603527,10 +603569,11 @@
       "result": "68c54223892c"
     },
     "seco-jobroom-146d690f-cb99-4ac3-ad74-4714c94d4175|de|it": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:04:37.485Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:51.616Z",
       "source": "d51f225f0bfb",
-      "rung": "mozhiYandex"
+      "rung": "mozhiYandex",
+      "result": "d51f225f0bfb"
     },
     "seco-jobroom-146d690f-cb99-4ac3-ad74-4714c94d4175|de|en": {
       "attempts": 2,
@@ -604423,8 +604466,8 @@
       "rung": "codex"
     },
     "transgourmet-d4ed19f0-334|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:04:37.906Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:47.278Z",
       "source": "dc7e45dfda7e",
       "rung": "unserved"
     },
@@ -605073,8 +605116,8 @@
       "rung": "myMemory"
     },
     "siegfried-befb464e0ed7|fr|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:04:41.896Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:45.053Z",
       "source": "ce75018c6192",
       "rung": "unserved"
     },
@@ -606085,10 +606128,11 @@
       "rung": "myMemory"
     },
     "michel-gruppe-ag-9d236499ebf2|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-25T08:04:42.437Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:58:37.941Z",
       "source": "15c56cad757a",
-      "rung": "mozhiDdg"
+      "rung": "codex",
+      "result": "5910e4cdc5fb"
     },
     "michel-gruppe-ag-9d236499ebf2|de|fr": {
       "attempts": 1,
@@ -608572,10 +608616,11 @@
       "rung": "codex"
     },
     "fachkraft-12946e268110|de|it": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-29T16:15:42.340Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:56:51.588Z",
       "source": "e9b982f97aad",
-      "rung": "codex"
+      "rung": "codex",
+      "result": "1e9298d2e5a8"
     },
     "yellowshark-bbd0a44bcf5a|de|it": {
       "attempts": 1,
@@ -608620,10 +608665,11 @@
       "rung": "codex"
     },
     "fachkraft-12946e268110|de|en": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-29T16:15:45.160Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:56:51.588Z",
       "source": "e9b982f97aad",
-      "rung": "codex"
+      "rung": "codex",
+      "result": "3c1179c2c00b"
     },
     "yellowshark-bbd0a44bcf5a|de|en": {
       "attempts": 1,
@@ -608698,10 +608744,11 @@
       "rung": "codex"
     },
     "fachkraft-12946e268110|de|fr": {
-      "attempts": 4,
-      "lastAttemptAt": "2026-12-29T16:15:57.300Z",
+      "attempts": 5,
+      "lastAttemptAt": "2027-01-02T14:56:51.588Z",
       "source": "e9b982f97aad",
-      "rung": "codex"
+      "rung": "codex",
+      "result": "be7243385d81"
     },
     "yellowshark-bbd0a44bcf5a|de|fr": {
       "attempts": 1,
@@ -637197,8 +637244,8 @@
       "rung": "mozhiDdg"
     },
     "fachkraft-0613ad254b7d|de|en": {
-      "attempts": 5,
-      "lastAttemptAt": "2027-01-01T08:12:11.228Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:57:44.358Z",
       "source": "314eee2d503b",
       "rung": "codex",
       "result": "35dda52be871"
@@ -637258,8 +637305,8 @@
       "rung": "codex"
     },
     "fachkraft-0613ad254b7d|de|fr": {
-      "attempts": 5,
-      "lastAttemptAt": "2027-01-01T08:12:11.228Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:57:44.359Z",
       "source": "314eee2d503b",
       "rung": "codex",
       "result": "3dd782ebc67c"
@@ -637289,8 +637336,8 @@
       "rung": "codex"
     },
     "fachkraft-0613ad254b7d|de|it": {
-      "attempts": 5,
-      "lastAttemptAt": "2027-01-01T08:12:11.228Z",
+      "attempts": 6,
+      "lastAttemptAt": "2027-01-02T14:57:44.359Z",
       "source": "314eee2d503b",
       "rung": "codex",
       "result": "3ca807eacd49"
@@ -648503,8 +648550,8 @@
       "rung": "myMemory"
     },
     "posta-svizzera-centro-regionale-1ccae7fd1673|de|en": {
-      "attempts": 13,
-      "lastAttemptAt": "2027-01-02T07:45:40.959Z",
+      "attempts": 14,
+      "lastAttemptAt": "2027-01-02T14:58:21.624Z",
       "source": "e893f28402aa",
       "rung": "codex",
       "result": "adf6747624cd"
@@ -656821,8 +656868,8 @@
       "rung": "mozhiDdg"
     },
     "kanton-bern-a8601c61-ba1c-4404-9973-a5136c22b34e|de|en": {
-      "attempts": 15,
-      "lastAttemptAt": "2027-01-02T07:45:40.960Z",
+      "attempts": 16,
+      "lastAttemptAt": "2027-01-02T14:58:21.625Z",
       "source": "117b51e11007",
       "rung": "codex",
       "result": "259fc32673a8"
@@ -659925,8 +659972,8 @@
       "rung": "myMemory"
     },
     "company-nzf24z|de|en": {
-      "attempts": 15,
-      "lastAttemptAt": "2027-01-02T07:45:40.957Z",
+      "attempts": 16,
+      "lastAttemptAt": "2027-01-02T14:57:44.356Z",
       "source": "3d29dc99b9d9",
       "rung": "codex",
       "result": "2c2d71faa10f"
@@ -661496,8 +661543,8 @@
       "rung": "myMemory"
     },
     "yellowshark-78dcf027c30f|de|en": {
-      "attempts": 13,
-      "lastAttemptAt": "2027-01-02T07:45:39.459Z",
+      "attempts": 14,
+      "lastAttemptAt": "2027-01-02T14:56:51.592Z",
       "source": "dd9baa87c612",
       "rung": "codex",
       "result": "d6f93ea4228a"
@@ -670948,8 +670995,8 @@
       "rung": "myMemory"
     },
     "seco-jobroom-db2ac3bb-6485-48b6-8ee9-3ad62bc9ffa5|de|en": {
-      "attempts": 13,
-      "lastAttemptAt": "2027-01-02T07:45:40.960Z",
+      "attempts": 14,
+      "lastAttemptAt": "2027-01-02T14:58:21.625Z",
       "source": "e893f28402aa",
       "rung": "codex",
       "result": "adf6747624cd"
@@ -677369,15 +677416,15 @@
       "result": "ff81655abed0"
     },
     "sta-31aa8cf668b5|de|en": {
-      "attempts": 3,
-      "lastAttemptAt": "2027-01-01T00:29:21.376Z",
+      "attempts": 4,
+      "lastAttemptAt": "2027-01-02T14:57:14.614Z",
       "source": "5a3eac352214",
       "rung": "codex",
       "result": "7fbc1cb05323"
     },
     "sta-31aa8cf668b5|de|fr": {
-      "attempts": 3,
-      "lastAttemptAt": "2027-01-01T00:29:21.376Z",
+      "attempts": 4,
+      "lastAttemptAt": "2027-01-02T14:57:14.614Z",
       "source": "5a3eac352214",
       "rung": "codex",
       "result": "49aa28ce8436"
@@ -677395,8 +677442,8 @@
       "rung": "myMemory"
     },
     "sta-31aa8cf668b5|de|it": {
-      "attempts": 3,
-      "lastAttemptAt": "2027-01-01T00:29:21.376Z",
+      "attempts": 4,
+      "lastAttemptAt": "2027-01-02T14:57:14.615Z",
       "source": "5a3eac352214",
       "rung": "codex",
       "result": "84ecd673ca5f"
@@ -680952,8 +680999,8 @@
       "rung": "myMemory"
     },
     "yellowshark-52454a191848|de|en": {
-      "attempts": 14,
-      "lastAttemptAt": "2027-01-02T07:45:40.960Z",
+      "attempts": 15,
+      "lastAttemptAt": "2027-01-02T14:58:21.629Z",
       "source": "1188b3d369f6",
       "rung": "codex",
       "result": "79674a6ae01c"
@@ -683320,8 +683367,8 @@
       "rung": "myMemory"
     },
     "volg-fenaco-1522a4943081|fr|it": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-31T07:53:35.254Z",
+      "attempts": 3,
+      "lastAttemptAt": "2027-01-02T14:58:41.754Z",
       "source": "84f164331653",
       "rung": "codex"
     },
@@ -683770,64 +683817,64 @@
       "rung": "codex"
     },
     "mein-wab-kurs-ch-bc63e45b0c77|de|en": {
-      "attempts": 12,
-      "lastAttemptAt": "2027-01-02T07:45:40.960Z",
+      "attempts": 13,
+      "lastAttemptAt": "2027-01-02T14:58:21.629Z",
       "source": "ff353187e870",
       "rung": "codex",
       "result": "ff353187e870"
     },
     "mein-wab-kurs-ch-43681a37dcfc|de|en": {
-      "attempts": 12,
-      "lastAttemptAt": "2027-01-02T07:45:40.960Z",
+      "attempts": 13,
+      "lastAttemptAt": "2027-01-02T14:58:21.629Z",
       "source": "ff353187e870",
       "rung": "codex",
       "result": "ff353187e870"
     },
     "mein-wab-kurs-ch-20bacf4b9ec0|de|en": {
-      "attempts": 12,
-      "lastAttemptAt": "2027-01-02T07:45:40.960Z",
+      "attempts": 13,
+      "lastAttemptAt": "2027-01-02T14:58:21.629Z",
       "source": "ff353187e870",
       "rung": "codex",
       "result": "ff353187e870"
     },
     "mein-wab-kurs-ch-e3d15375c7cb|de|en": {
-      "attempts": 12,
-      "lastAttemptAt": "2027-01-02T07:45:40.960Z",
+      "attempts": 13,
+      "lastAttemptAt": "2027-01-02T14:58:21.630Z",
       "source": "ff353187e870",
       "rung": "codex",
       "result": "ff353187e870"
     },
     "mein-wab-kurs-ch-63697d140061|de|en": {
-      "attempts": 12,
-      "lastAttemptAt": "2027-01-02T07:45:40.960Z",
+      "attempts": 13,
+      "lastAttemptAt": "2027-01-02T14:58:21.630Z",
       "source": "ff353187e870",
       "rung": "codex",
       "result": "ff353187e870"
     },
     "mein-wab-kurs-ch-d955e38f4581|de|en": {
-      "attempts": 12,
-      "lastAttemptAt": "2027-01-02T07:45:40.960Z",
+      "attempts": 13,
+      "lastAttemptAt": "2027-01-02T14:58:21.630Z",
       "source": "ff353187e870",
       "rung": "codex",
       "result": "ff353187e870"
     },
     "mein-wab-kurs-ch-711aeb917b4f|de|en": {
-      "attempts": 12,
-      "lastAttemptAt": "2027-01-02T07:45:40.960Z",
+      "attempts": 13,
+      "lastAttemptAt": "2027-01-02T14:58:21.630Z",
       "source": "ff353187e870",
       "rung": "codex",
       "result": "ff353187e870"
     },
     "mein-wab-kurs-ch-7dcd10adf8cb|de|en": {
-      "attempts": 12,
-      "lastAttemptAt": "2027-01-02T07:45:40.962Z",
+      "attempts": 13,
+      "lastAttemptAt": "2027-01-02T14:58:21.630Z",
       "source": "ff353187e870",
       "rung": "codex",
       "result": "ff353187e870"
     },
     "mein-wab-kurs-ch-256b2563828a|de|en": {
-      "attempts": 12,
-      "lastAttemptAt": "2027-01-02T07:45:40.962Z",
+      "attempts": 13,
+      "lastAttemptAt": "2027-01-02T14:58:21.630Z",
       "source": "ff353187e870",
       "rung": "codex",
       "result": "ff353187e870"
@@ -686011,8 +686058,8 @@
       "rung": "codex"
     },
     "richemont-bf8c67a0b24a|en|de": {
-      "attempts": 10,
-      "lastAttemptAt": "2027-01-02T07:45:40.962Z",
+      "attempts": 11,
+      "lastAttemptAt": "2027-01-02T14:58:21.630Z",
       "source": "3bc181434254",
       "rung": "codex",
       "result": "3bc181434254"
@@ -688326,8 +688373,8 @@
       "result": "c3ced3fa4212"
     },
     "seco-jobroom-d578778b-9e63-4826-b602-4026d68ef616|fr|de": {
-      "attempts": 10,
-      "lastAttemptAt": "2027-01-02T07:45:40.962Z",
+      "attempts": 11,
+      "lastAttemptAt": "2027-01-02T14:58:21.630Z",
       "source": "0f3f631557a2",
       "rung": "codex",
       "result": "0f3f631557a2"
@@ -688783,8 +688830,8 @@
       "rung": "codex"
     },
     "seco-jobroom-122ce8cd-2a8c-4116-b4d9-da5927e197b5|fr|de": {
-      "attempts": 10,
-      "lastAttemptAt": "2027-01-02T07:45:40.962Z",
+      "attempts": 11,
+      "lastAttemptAt": "2027-01-02T14:58:21.631Z",
       "source": "0f3f631557a2",
       "rung": "codex",
       "result": "0f3f631557a2"
@@ -691059,8 +691106,8 @@
       "result": "294fcffd2767"
     },
     "seco-jobroom-b26f41ca-6cb2-4faa-baf3-2a7374b330c1|en|de": {
-      "attempts": 9,
-      "lastAttemptAt": "2027-01-02T07:45:40.957Z",
+      "attempts": 10,
+      "lastAttemptAt": "2027-01-02T14:57:44.357Z",
       "source": "ddb215ee18fd",
       "rung": "codex",
       "result": "ddb215ee18fd"
@@ -691259,8 +691306,8 @@
       "rung": "unserved"
     },
     "seco-jobroom-37c631cd-3874-4d34-9ffd-0e616b80dfd0|en|de": {
-      "attempts": 9,
-      "lastAttemptAt": "2027-01-02T07:45:40.959Z",
+      "attempts": 10,
+      "lastAttemptAt": "2027-01-02T14:58:21.624Z",
       "source": "81edf5f2661b",
       "rung": "codex",
       "result": "81edf5f2661b"
@@ -691330,8 +691377,8 @@
       "result": "c3ced3fa4212"
     },
     "seco-jobroom-c1ad6178-4810-402c-b39b-a2fc17bc965e|fr|de": {
-      "attempts": 9,
-      "lastAttemptAt": "2027-01-02T07:45:40.963Z",
+      "attempts": 10,
+      "lastAttemptAt": "2027-01-02T14:58:21.631Z",
       "source": "6d03e1043a6b",
       "rung": "codex",
       "result": "6d03e1043a6b"
@@ -691914,36 +691961,36 @@
       "rung": "codex"
     },
     "tsmg-a19d90e8c51d|de|en": {
-      "attempts": 13,
-      "lastAttemptAt": "2027-01-02T07:45:39.457Z",
+      "attempts": 14,
+      "lastAttemptAt": "2027-01-02T14:56:48.510Z",
       "source": "e42f50a74353",
       "rung": "codex",
       "result": "bdae48d87d40"
     },
     "tsmg-7567f50e4537|de|en": {
-      "attempts": 13,
-      "lastAttemptAt": "2027-01-02T07:45:39.457Z",
+      "attempts": 14,
+      "lastAttemptAt": "2027-01-02T14:56:48.510Z",
       "source": "e42f50a74353",
       "rung": "codex",
       "result": "bdae48d87d40"
     },
     "tsmg-b5b8b5a41d40|de|en": {
-      "attempts": 13,
-      "lastAttemptAt": "2027-01-02T07:45:39.457Z",
+      "attempts": 14,
+      "lastAttemptAt": "2027-01-02T14:56:48.510Z",
       "source": "e42f50a74353",
       "rung": "codex",
       "result": "bdae48d87d40"
     },
     "tsmg-099bb6135050|de|en": {
-      "attempts": 13,
-      "lastAttemptAt": "2027-01-02T07:45:39.457Z",
+      "attempts": 14,
+      "lastAttemptAt": "2027-01-02T14:56:48.510Z",
       "source": "e42f50a74353",
       "rung": "codex",
       "result": "bdae48d87d40"
     },
     "tsmg-6beb59759137|de|en": {
-      "attempts": 13,
-      "lastAttemptAt": "2027-01-02T07:45:39.458Z",
+      "attempts": 14,
+      "lastAttemptAt": "2027-01-02T14:56:51.588Z",
       "source": "e42f50a74353",
       "rung": "codex",
       "result": "bdae48d87d40"
@@ -700603,8 +700650,8 @@
       "result": "b4acb508dc7a"
     },
     "seco-jobroom-3440dbca-59a6-41bb-821b-e27eeb7adf8c|en|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-29T22:14:14.198Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:58:42.820Z",
       "source": "d8efedddc311",
       "rung": "codex",
       "result": "7fa6f5cd0073"
@@ -713654,8 +713701,8 @@
       "result": "6d2792358ff4"
     },
     "seco-jobroom-3440dbca-59a6-41bb-821b-e27eeb7adf8c|en|de": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-30T05:11:36.324Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:58:42.820Z",
       "source": "d8efedddc311",
       "rung": "codex",
       "result": "5cc605e22071"
@@ -731909,8 +731956,8 @@
       "rung": "unserved"
     },
     "seco-jobroom-db83207c-cad2-44a7-9574-50e91a8f5302|en|de": {
-      "attempts": 13,
-      "lastAttemptAt": "2027-01-02T07:45:40.963Z",
+      "attempts": 14,
+      "lastAttemptAt": "2027-01-02T14:58:21.631Z",
       "source": "7e44fa483905",
       "rung": "codex",
       "result": "7e44fa483905"
@@ -732302,8 +732349,8 @@
       "result": "b435adf6e750"
     },
     "seco-jobroom-95e5d6aa-6502-44db-88e7-c5d622165f67|de|en": {
-      "attempts": 13,
-      "lastAttemptAt": "2027-01-02T07:45:40.963Z",
+      "attempts": 14,
+      "lastAttemptAt": "2027-01-02T14:58:21.632Z",
       "source": "03588187173a",
       "rung": "codex",
       "result": "6d4ad3792f2b"
@@ -732448,8 +732495,8 @@
       "result": "d91022ed87a9"
     },
     "seco-jobroom-591da17d-9084-43f2-a571-df6546dfff28|en|de": {
-      "attempts": 13,
-      "lastAttemptAt": "2027-01-02T07:45:40.963Z",
+      "attempts": 14,
+      "lastAttemptAt": "2027-01-02T14:58:21.632Z",
       "source": "9a949a24b1bf",
       "rung": "codex",
       "result": "9a949a24b1bf"
@@ -732572,8 +732619,8 @@
       "result": "496a54856a97"
     },
     "seco-jobroom-160626c4-3e85-4388-be01-e557ca13eaeb|de|en": {
-      "attempts": 13,
-      "lastAttemptAt": "2027-01-02T07:45:40.964Z",
+      "attempts": 14,
+      "lastAttemptAt": "2027-01-02T14:58:21.635Z",
       "source": "1d87fe57fd62",
       "rung": "codex",
       "result": "62f29dd33cc5"
@@ -732586,8 +732633,8 @@
       "result": "7dafbb7a9e6d"
     },
     "seco-jobroom-b97659be-e689-4b2c-b09c-34662e7b7074|de|fr": {
-      "attempts": 6,
-      "lastAttemptAt": "2027-01-02T07:45:40.963Z",
+      "attempts": 7,
+      "lastAttemptAt": "2027-01-02T14:58:21.632Z",
       "source": "96dc4b76ee1d",
       "rung": "codex",
       "result": "96dc4b76ee1d"
@@ -732766,8 +732813,8 @@
       "result": "7db9f4640631"
     },
     "seco-jobroom-89aa8dcf-134b-4023-851e-eda594628665|de|en": {
-      "attempts": 13,
-      "lastAttemptAt": "2027-01-02T07:45:40.964Z",
+      "attempts": 14,
+      "lastAttemptAt": "2027-01-02T14:58:21.635Z",
       "source": "23135e37bca1",
       "rung": "codex",
       "result": "d48a00008ea7"
@@ -733039,8 +733086,8 @@
       "result": "eb1db4d01933"
     },
     "opus-personal-3e7cc53c64b6|fr|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-30T13:42:49.261Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:59:43.011Z",
       "source": "994f9ba2099d",
       "rung": "codex",
       "result": "8874c96d6740"
@@ -739154,11 +739201,11 @@
       "result": "8ae095a5bd1b"
     },
     "seco-jobroom-bc8de2bc-7cdc-4fd1-8c48-4d0fee2a07dc|fr|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-30T15:33:14.994Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:58:42.820Z",
       "source": "0eeb1dcc7dfb",
       "rung": "codex",
-      "result": "5e9e1c50a703"
+      "result": "15848863f7d5"
     },
     "seco-jobroom-bda5bc8e-acb6-4543-b116-e537c6b9d113|fr|it": {
       "attempts": 1,
@@ -739175,8 +739222,8 @@
       "result": "5c8eee697d50"
     },
     "seco-jobroom-c71055b7-dbce-4059-a4b9-9ababbf7c746|fr|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-30T15:33:15.377Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:59:43.011Z",
       "source": "763474b83af5",
       "rung": "codex",
       "result": "30fc9aaf7643"
@@ -739203,8 +739250,8 @@
       "result": "19791b8ce2fd"
     },
     "seco-jobroom-19e40791-4881-48fb-a68d-b55aac778e1c|fr|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-30T15:33:15.380Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:59:43.011Z",
       "source": "77edbaaa970a",
       "rung": "codex",
       "result": "901c38f14a04"
@@ -739840,8 +739887,8 @@
       "result": "59939bdc00e6"
     },
     "seco-jobroom-f43823f7-e304-4595-83a7-194e72595e07|fr|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-30T15:34:26.963Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:59:43.012Z",
       "source": "bac3c349782d",
       "rung": "codex",
       "result": "8d90ec47f704"
@@ -741825,11 +741872,11 @@
       "result": "1fb19a27d819"
     },
     "seco-jobroom-645b1663-4285-467b-84fe-bafde08bd8e9|fr|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-30T15:37:36.363Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:59:43.012Z",
       "source": "9ef6a4e6f157",
       "rung": "codex",
-      "result": "2eb99ecfce94"
+      "result": "674b651d82d5"
     },
     "seco-jobroom-1d1389be-36cc-4ca8-a29b-8dfcaa5192f2|fr|it": {
       "attempts": 1,
@@ -741860,11 +741907,11 @@
       "result": "2fb938db09da"
     },
     "seco-jobroom-877bbf1e-347f-4fa6-ab2f-1634c5acb5e4|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-30T15:37:40.573Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:59:44.745Z",
       "source": "88e72c4f3eb3",
       "rung": "codex",
-      "result": "dd483f385576"
+      "result": "3e370a155004"
     },
     "seco-jobroom-aee4b7ed-0b00-49c6-8b45-13fecc460c37|en|it": {
       "attempts": 1,
@@ -751955,10 +752002,11 @@
       "result": "de71168f9b34"
     },
     "company-tycv4b|fr|it": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-31T07:53:35.254Z",
+      "attempts": 3,
+      "lastAttemptAt": "2027-01-02T14:57:14.610Z",
       "source": "8221359f98c1",
-      "rung": "codex"
+      "rung": "codex",
+      "result": "bc36ba83f4c9"
     },
     "avaloq-9c743ba3b22a|en|it": {
       "attempts": 1,
@@ -752486,8 +752534,8 @@
       "result": "ee911768604e"
     },
     "holcim-c9cab2bfbef7|fr|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-31T07:53:30.247Z",
+      "attempts": 3,
+      "lastAttemptAt": "2027-01-02T14:58:38.120Z",
       "source": "7b2b2e442e47",
       "rung": "deepl",
       "result": "7b2b2e442e47"
@@ -752682,14 +752730,14 @@
       "result": "f09a0a20132b"
     },
     "skybris-ch-2705bfb8c363|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-31T07:53:35.722Z",
+      "attempts": 3,
+      "lastAttemptAt": "2027-01-02T14:58:42.763Z",
       "source": "348cff72b4ce",
       "rung": "deepl"
     },
     "skybris-ch-0ee8a023ed05|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-31T07:53:36.004Z",
+      "attempts": 3,
+      "lastAttemptAt": "2027-01-02T14:58:42.825Z",
       "source": "362348415467",
       "rung": "deepl",
       "result": "362348415467"
@@ -752751,8 +752799,8 @@
       "result": "a48c4b8e7489"
     },
     "skybris-ch-f49ede766cfc|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-31T07:53:44.616Z",
+      "attempts": 3,
+      "lastAttemptAt": "2027-01-02T14:58:45.982Z",
       "source": "38746930fdd8",
       "rung": "unserved"
     },
@@ -752771,8 +752819,8 @@
       "result": "7d46562c4553"
     },
     "skybris-ch-cac7a9670ca1|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-31T07:53:47.637Z",
+      "attempts": 3,
+      "lastAttemptAt": "2027-01-02T14:58:52.274Z",
       "source": "1abc09e14f25",
       "rung": "unserved"
     },
@@ -752784,14 +752832,14 @@
       "result": "546bda215dd3"
     },
     "skybris-ch-2546efc7cc14|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-31T07:53:49.000Z",
+      "attempts": 3,
+      "lastAttemptAt": "2027-01-02T14:58:50.062Z",
       "source": "39f7ac4e7b58",
       "rung": "unserved"
     },
     "skybris-ch-359b1fe46b53|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-31T07:53:44.032Z",
+      "attempts": 3,
+      "lastAttemptAt": "2027-01-02T14:58:51.101Z",
       "source": "67a468544338",
       "rung": "unserved"
     },
@@ -752803,8 +752851,8 @@
       "result": "e0001fcfba74"
     },
     "skybris-ch-10b1dc5c3969|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-31T07:53:34.628Z",
+      "attempts": 3,
+      "lastAttemptAt": "2027-01-02T14:58:45.328Z",
       "source": "b626f6fe709a",
       "rung": "deepl",
       "result": "b626f6fe709a"
@@ -752817,21 +752865,21 @@
       "result": "06c81652a2fb"
     },
     "skybris-ch-3615bad16e06|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-31T07:53:34.287Z",
+      "attempts": 3,
+      "lastAttemptAt": "2027-01-02T14:58:42.769Z",
       "source": "471bfb19fe29",
       "rung": "deepl"
     },
     "skybris-ch-b02debbcc55c|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-31T07:53:34.308Z",
+      "attempts": 3,
+      "lastAttemptAt": "2027-01-02T14:58:45.351Z",
       "source": "fdb781697ea0",
       "rung": "deepl",
       "result": "fdb781697ea0"
     },
     "skybris-ch-ee893bb96919|de|en": {
-      "attempts": 10,
-      "lastAttemptAt": "2027-01-02T07:45:40.964Z",
+      "attempts": 11,
+      "lastAttemptAt": "2027-01-02T14:58:32.242Z",
       "source": "edd89661a1d2",
       "rung": "codex",
       "result": "7c5b8fa584b3"
@@ -752844,8 +752892,8 @@
       "result": "68789fa2b36f"
     },
     "skybris-ch-55d8f4f0d30f|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-31T07:53:38.737Z",
+      "attempts": 3,
+      "lastAttemptAt": "2027-01-02T14:58:46.161Z",
       "source": "4e78f2724d38",
       "rung": "deepl",
       "result": "4e78f2724d38"
@@ -752900,27 +752948,27 @@
       "result": "4cd1d7bc6bb2"
     },
     "skybris-ch-9f5bacfa9ce3|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-31T07:53:37.315Z",
+      "attempts": 3,
+      "lastAttemptAt": "2027-01-02T14:58:51.929Z",
       "source": "f175ebc1ea32",
       "rung": "myMemory"
     },
     "skybris-ch-4dde4e0fdf37|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-31T07:53:41.082Z",
+      "attempts": 3,
+      "lastAttemptAt": "2027-01-02T14:58:46.515Z",
       "source": "0a873c908676",
       "rung": "deepl",
       "result": "0a873c908676"
     },
     "skybris-ch-8e85788c998d|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-31T07:53:41.217Z",
+      "attempts": 3,
+      "lastAttemptAt": "2027-01-02T14:58:52.994Z",
       "source": "49f5bf7ec102",
       "rung": "unserved"
     },
     "skybris-ch-38c929afa293|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-31T07:53:49.466Z",
+      "attempts": 3,
+      "lastAttemptAt": "2027-01-02T14:58:54.759Z",
       "source": "2ac2624dbd11",
       "rung": "unserved"
     },
@@ -752932,14 +752980,14 @@
       "result": "aaf12b8e5a09"
     },
     "skybris-ch-3650544fee37|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-31T07:53:42.564Z",
+      "attempts": 3,
+      "lastAttemptAt": "2027-01-02T14:58:54.210Z",
       "source": "182c099e05c2",
       "rung": "unserved"
     },
     "skybris-ch-f709286554ff|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-31T07:53:51.852Z",
+      "attempts": 3,
+      "lastAttemptAt": "2027-01-02T14:58:58.893Z",
       "source": "323596614f1d",
       "rung": "unserved"
     },
@@ -753000,14 +753048,14 @@
       "result": "dd20d566b1a4"
     },
     "skybris-ch-f8f565ba515c|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-31T07:53:52.401Z",
+      "attempts": 3,
+      "lastAttemptAt": "2027-01-02T14:58:55.996Z",
       "source": "fae0995df13a",
       "rung": "unserved"
     },
     "skybris-ch-82515b7663d6|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-31T07:53:50.701Z",
+      "attempts": 3,
+      "lastAttemptAt": "2027-01-02T14:59:00.266Z",
       "source": "ad102262ecd1",
       "rung": "unserved"
     },
@@ -753019,8 +753067,8 @@
       "result": "6fada38e132b"
     },
     "skybris-ch-350421935177|de|en": {
-      "attempts": 2,
-      "lastAttemptAt": "2026-12-31T07:53:54.557Z",
+      "attempts": 3,
+      "lastAttemptAt": "2027-01-02T14:58:59.415Z",
       "source": "c806a2700608",
       "rung": "unserved"
     },
@@ -756587,11 +756635,11 @@
       "result": "8ee430a9466a"
     },
     "seco-jobroom-c71055b7-dbce-4059-a4b9-9ababbf7c746|fr|de": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-31T00:51:08.553Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:59:50.281Z",
       "source": "763474b83af5",
       "rung": "codex",
-      "result": "396a9bfad587"
+      "result": "e83265f44eaa"
     },
     "seco-jobroom-cea094e7-069a-40ba-aa05-b71ec20fade8|fr|de": {
       "attempts": 1,
@@ -756657,11 +756705,11 @@
       "result": "660109f709bc"
     },
     "seco-jobroom-19e40791-4881-48fb-a68d-b55aac778e1c|fr|de": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-31T00:51:15.301Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:59:50.282Z",
       "source": "77edbaaa970a",
       "rung": "codex",
-      "result": "ee5b407591ed"
+      "result": "a8f6db27a2cc"
     },
     "seco-jobroom-1b9dfd15-0e71-4481-af50-a224c11d6e82|fr|de": {
       "attempts": 1,
@@ -757224,11 +757272,11 @@
       "result": "367584d00bfa"
     },
     "seco-jobroom-f43823f7-e304-4595-83a7-194e72595e07|fr|de": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-31T00:52:19.505Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:59:50.282Z",
       "source": "bac3c349782d",
       "rung": "codex",
-      "result": "de400b8758c3"
+      "result": "6d43ac327d31"
     },
     "seco-jobroom-f49e7e7a-6456-4d17-b234-41fcd07cf3b7|fr|de": {
       "attempts": 2,
@@ -759400,11 +759448,11 @@
       "result": "23976e50f0c5"
     },
     "seco-jobroom-645b1663-4285-467b-84fe-bafde08bd8e9|fr|de": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-31T00:56:04.234Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:59:50.282Z",
       "source": "9ef6a4e6f157",
       "rung": "codex",
-      "result": "5f1bd571eb44"
+      "result": "947608e61e1b"
     },
     "seco-jobroom-1d1389be-36cc-4ca8-a29b-8dfcaa5192f2|fr|de": {
       "attempts": 1,
@@ -767825,11 +767873,11 @@
       "result": "f0d3cba44939"
     },
     "seco-jobroom-b373f2bc-a97f-4368-8477-770f956af3d0|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-31T08:06:23.733Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:59:57.185Z",
       "source": "e08cce9d2cc8",
       "rung": "codex",
-      "result": "0c2d0e1d7f89"
+      "result": "47e0a59c8bde"
     },
     "seco-jobroom-2733e84c-44d7-45eb-9f70-410da71cb25e|de|en": {
       "attempts": 1,
@@ -770042,8 +770090,8 @@
       "result": "f0586d136511"
     },
     "ksgl-2ffcdd0ba3ed|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-31T16:05:53.729Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:58:50.577Z",
       "source": "949011a4d043",
       "rung": "codex",
       "result": "a895e44d1bdc"
@@ -770153,8 +770201,8 @@
       "result": "7d1522100f95"
     },
     "ksgl-2ffcdd0ba3ed|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-31T16:06:08.191Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:58:50.878Z",
       "source": "949011a4d043",
       "rung": "codex",
       "result": "be03f3b3c21a"
@@ -770195,8 +770243,8 @@
       "result": "257a5396ea03"
     },
     "ksgl-2ffcdd0ba3ed|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-31T16:06:08.271Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:58:51.546Z",
       "source": "949011a4d043",
       "rung": "codex",
       "result": "6e55c10bd710"
@@ -772202,11 +772250,11 @@
       "result": "a97fd052a193"
     },
     "seco-jobroom-1b71c2ae-59b2-4ee5-bece-93fe89486f81|en|de": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-31T16:09:43.749Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:59:47.891Z",
       "source": "2751889d65db",
       "rung": "codex",
-      "result": "9ce1d349e88b"
+      "result": "7e807158629a"
     },
     "css-versicherung-0d46e5234900|it|de": {
       "attempts": 1,
@@ -785241,8 +785289,8 @@
       "result": "6e06eef26bb8"
     },
     "seco-jobroom-c71055b7-dbce-4059-a4b9-9ababbf7c746|fr|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-31T20:57:30.694Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:59:55.550Z",
       "source": "763474b83af5",
       "rung": "codex",
       "result": "45e811b1a6b1"
@@ -785276,11 +785324,11 @@
       "result": "35a6180507db"
     },
     "seco-jobroom-19e40791-4881-48fb-a68d-b55aac778e1c|fr|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-31T20:57:30.694Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:59:55.550Z",
       "source": "77edbaaa970a",
       "rung": "codex",
-      "result": "9e85f9578a9b"
+      "result": "2dcb20f9f6de"
     },
     "seco-jobroom-1b9dfd15-0e71-4481-af50-a224c11d6e82|fr|en": {
       "attempts": 1,
@@ -785833,8 +785881,8 @@
       "result": "8ca459344a2d"
     },
     "seco-jobroom-f43823f7-e304-4595-83a7-194e72595e07|fr|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-31T20:58:21.177Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:59:56.117Z",
       "source": "bac3c349782d",
       "rung": "codex",
       "result": "3d800b03f4a4"
@@ -787627,11 +787675,11 @@
       "result": "5fb5eee7c533"
     },
     "seco-jobroom-645b1663-4285-467b-84fe-bafde08bd8e9|fr|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-31T21:00:53.822Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:59:56.117Z",
       "source": "9ef6a4e6f157",
       "rung": "codex",
-      "result": "dee00015f965"
+      "result": "4487c9a2fe97"
     },
     "seco-jobroom-1d1389be-36cc-4ca8-a29b-8dfcaa5192f2|fr|en": {
       "attempts": 1,
@@ -787669,8 +787717,8 @@
       "result": "6df3f4ad02b2"
     },
     "seco-jobroom-877bbf1e-347f-4fa6-ab2f-1634c5acb5e4|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2026-12-31T21:00:55.778Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:59:57.185Z",
       "source": "88e72c4f3eb3",
       "rung": "codex",
       "result": "b14fe1b90f8b"
@@ -788654,43 +788702,43 @@
       "result": "ff81655abed0"
     },
     "stellenpartner-0d66ff6df4c1|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2027-01-01T00:26:21.048Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:57:14.614Z",
       "source": "e9b982f97aad",
       "rung": "codex",
       "result": "3c1179c2c00b"
     },
     "stellenpartner-0d66ff6df4c1|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2027-01-01T00:26:21.049Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:57:14.614Z",
       "source": "e9b982f97aad",
       "rung": "codex",
       "result": "be7243385d81"
     },
     "stellenpartner-0d66ff6df4c1|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2027-01-01T00:26:21.049Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:57:14.614Z",
       "source": "e9b982f97aad",
       "rung": "codex",
       "result": "1e9298d2e5a8"
     },
     "stellenpartner-458d9c7b4661|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2027-01-01T00:26:21.049Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:58:10.902Z",
       "source": "e9b982f97aad",
       "rung": "codex",
       "result": "3c1179c2c00b"
     },
     "stellenpartner-458d9c7b4661|de|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2027-01-01T00:26:21.049Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:58:10.902Z",
       "source": "e9b982f97aad",
       "rung": "codex",
       "result": "be7243385d81"
     },
     "stellenpartner-458d9c7b4661|de|it": {
-      "attempts": 1,
-      "lastAttemptAt": "2027-01-01T00:26:21.050Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:58:10.902Z",
       "source": "e9b982f97aad",
       "rung": "codex",
       "result": "1e9298d2e5a8"
@@ -811201,11 +811249,11 @@
       "result": "ef2659c85f7c"
     },
     "seco-jobroom-1b71c2ae-59b2-4ee5-bece-93fe89486f81|en|fr": {
-      "attempts": 1,
-      "lastAttemptAt": "2027-01-01T16:33:27.029Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T15:00:01.736Z",
       "source": "2751889d65db",
       "rung": "codex",
-      "result": "20f87c27a28a"
+      "result": "d505a1cbf4c0"
     },
     "seco-jobroom-d4a1c15d-65e3-4324-9e7c-264cfd979341|it|fr": {
       "attempts": 1,
@@ -812060,8 +812108,8 @@
       "result": "594d64221b61"
     },
     "averecura-315710ca036b|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2027-01-02T07:45:24.724Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:58:50.862Z",
       "source": "65f1ba31097b",
       "rung": "deepl",
       "result": "65f1ba31097b"
@@ -812270,8 +812318,8 @@
       "result": "c36fff6b2fbb"
     },
     "averecura-30c259170ee9|de|en": {
-      "attempts": 1,
-      "lastAttemptAt": "2027-01-02T07:45:50.025Z",
+      "attempts": 2,
+      "lastAttemptAt": "2027-01-02T14:58:50.864Z",
       "source": "33bd317f7aee",
       "rung": "deepl",
       "result": "33bd317f7aee"
@@ -812422,6 +812470,1239 @@
       "source": "56b2cba1b737",
       "rung": "codex",
       "result": "e525200bbfb5"
+    },
+    "coople-com-caea660f3be8|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:32.368Z",
+      "source": "919e9346d11c",
+      "rung": "codex",
+      "result": "93a571dc4482"
+    },
+    "coople-com-caea660f3be8|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:32.369Z",
+      "source": "919e9346d11c",
+      "rung": "codex",
+      "result": "261cd465a69a"
+    },
+    "coople-com-caea660f3be8|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:32.369Z",
+      "source": "919e9346d11c",
+      "rung": "codex",
+      "result": "50ea4b2d6cf4"
+    },
+    "seco-jobroom-20f88f84-21e7-4881-8036-6b0f319092ef|en|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:32.369Z",
+      "source": "a449bc55a83b",
+      "rung": "codex",
+      "result": "ef22f5ac98cf"
+    },
+    "seco-jobroom-20f88f84-21e7-4881-8036-6b0f319092ef|en|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:32.370Z",
+      "source": "a449bc55a83b",
+      "rung": "codex",
+      "result": "185cbedba667"
+    },
+    "seco-jobroom-20f88f84-21e7-4881-8036-6b0f319092ef|en|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:32.370Z",
+      "source": "a449bc55a83b",
+      "rung": "codex",
+      "result": "b3e9b821cab1"
+    },
+    "seco-jobroom-4b9e2d27-e4aa-4950-a67d-322ed05f82e0|en|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:32.370Z",
+      "source": "9b0ecb3f5cec",
+      "rung": "codex",
+      "result": "1d4f3a0a1d26"
+    },
+    "seco-jobroom-4b9e2d27-e4aa-4950-a67d-322ed05f82e0|en|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:32.370Z",
+      "source": "9b0ecb3f5cec",
+      "rung": "codex",
+      "result": "a10f1fdae224"
+    },
+    "seco-jobroom-4b9e2d27-e4aa-4950-a67d-322ed05f82e0|en|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:32.371Z",
+      "source": "9b0ecb3f5cec",
+      "rung": "codex",
+      "result": "5d84cd10b190"
+    },
+    "seco-jobroom-9f25a3ef-3105-48e3-bfea-44fb2f24c840|fr|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:32.371Z",
+      "source": "065e80979fb5",
+      "rung": "codex",
+      "result": "c3ced3fa4212"
+    },
+    "ksgl-899a74e8944a|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:46.860Z",
+      "source": "5b3bcb97608b",
+      "rung": "codex",
+      "result": "ce4b8eb6ef53"
+    },
+    "ikea-524d33a6db5b|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:46.860Z",
+      "source": "55c91d116f72",
+      "rung": "codex",
+      "result": "370ccb2f3ac2"
+    },
+    "okjob-f7ba3db121ec|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:46.861Z",
+      "source": "e1b7d516cbed",
+      "rung": "codex",
+      "result": "daabea20ffb6"
+    },
+    "stadt-winterthur-8688|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:46.861Z",
+      "source": "2c71ce6cdfc2",
+      "rung": "codex",
+      "result": "57a9f8610e85"
+    },
+    "coople-com-5cded1742f74|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:46.861Z",
+      "source": "41886d6f0e50",
+      "rung": "codex",
+      "result": "be03d22a9902"
+    },
+    "coople-com-298d40bf1071|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:46.861Z",
+      "source": "7ec086714211",
+      "rung": "codex",
+      "result": "6cd5ae4740c0"
+    },
+    "seco-jobroom-cc6fb92a-41b3-46b3-a694-8dd75e522e51|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:46.862Z",
+      "source": "1fb7dbef267e",
+      "rung": "codex",
+      "result": "6924e1f766ae"
+    },
+    "seco-jobroom-cc6fb92a-41b3-46b3-a694-8dd75e522e51|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:46.862Z",
+      "source": "1fb7dbef267e",
+      "rung": "codex",
+      "result": "d87920f38246"
+    },
+    "seco-jobroom-cc6fb92a-41b3-46b3-a694-8dd75e522e51|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:46.862Z",
+      "source": "1fb7dbef267e",
+      "rung": "codex",
+      "result": "4d68d09afbc4"
+    },
+    "seco-jobroom-08923b6f-f60b-4cde-932e-957f189c1f88|en|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:46.863Z",
+      "source": "9b1b37410ae9",
+      "rung": "codex",
+      "result": "7cb6418f9474"
+    },
+    "seco-jobroom-08923b6f-f60b-4cde-932e-957f189c1f88|en|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:46.863Z",
+      "source": "9b1b37410ae9",
+      "rung": "codex",
+      "result": "40ed7b54733f"
+    },
+    "seco-jobroom-15d303d5-aa85-4a29-b21c-45ef57463a8d|fr|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:46.864Z",
+      "source": "4257fb0f07df",
+      "rung": "codex",
+      "result": "fbd528dce2cb"
+    },
+    "seco-jobroom-34041e58-b37e-4b09-93e2-d9534649ccd1|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:46.864Z",
+      "source": "028430835d1b",
+      "rung": "codex",
+      "result": "8830c51cac1e"
+    },
+    "seco-jobroom-34041e58-b37e-4b09-93e2-d9534649ccd1|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:46.864Z",
+      "source": "028430835d1b",
+      "rung": "codex",
+      "result": "f83cf1eedea6"
+    },
+    "seco-jobroom-34041e58-b37e-4b09-93e2-d9534649ccd1|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:46.865Z",
+      "source": "028430835d1b",
+      "rung": "codex",
+      "result": "1ebdebe7d258"
+    },
+    "okjob-f9d57ca153c6|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:47.588Z",
+      "source": "51d6c224256e",
+      "rung": "deepl"
+    },
+    "ksgl-899a74e8944a|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:48.508Z",
+      "source": "5b3bcb97608b",
+      "rung": "codex",
+      "result": "93f25c7b7784"
+    },
+    "ikea-524d33a6db5b|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:48.508Z",
+      "source": "55c91d116f72",
+      "rung": "codex",
+      "result": "af2243862861"
+    },
+    "okjob-f7ba3db121ec|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:48.508Z",
+      "source": "e1b7d516cbed",
+      "rung": "codex",
+      "result": "bd9f4c7d1a0b"
+    },
+    "stadt-winterthur-8688|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:48.509Z",
+      "source": "2c71ce6cdfc2",
+      "rung": "codex",
+      "result": "0ef43eeae8b9"
+    },
+    "coople-com-5cded1742f74|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:48.509Z",
+      "source": "41886d6f0e50",
+      "rung": "codex",
+      "result": "233f6bbb6334"
+    },
+    "coople-com-298d40bf1071|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:48.509Z",
+      "source": "7ec086714211",
+      "rung": "codex",
+      "result": "7230fa4cae7f"
+    },
+    "seco-jobroom-2262c98f-e134-419b-b1ff-c82f2eda045e|fr|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:48.510Z",
+      "source": "405a34d4d547",
+      "rung": "codex",
+      "result": "8aacd9046eed"
+    },
+    "seco-jobroom-cc626cb3-30bf-4302-85e7-d8f88d7cc1ac|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:48.510Z",
+      "source": "62204d424278",
+      "rung": "codex",
+      "result": "650b10ba6ff2"
+    },
+    "ksgl-899a74e8944a|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:51.581Z",
+      "source": "5b3bcb97608b",
+      "rung": "codex",
+      "result": "2fa7e997ac2b"
+    },
+    "ikea-524d33a6db5b|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:51.582Z",
+      "source": "55c91d116f72",
+      "rung": "codex",
+      "result": "6be76abdfcf0"
+    },
+    "psgn-238ff626b70a|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:51.583Z",
+      "source": "d00b6f2231a0",
+      "rung": "codex",
+      "result": "007b61ca888a"
+    },
+    "okjob-f7ba3db121ec|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:51.583Z",
+      "source": "e1b7d516cbed",
+      "rung": "codex",
+      "result": "6d4a8761378a"
+    },
+    "stadt-winterthur-8688|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:51.584Z",
+      "source": "2c71ce6cdfc2",
+      "rung": "codex",
+      "result": "1f795cab0077"
+    },
+    "yellowshark-caa3700d8492|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:51.584Z",
+      "source": "50c0a40ab641",
+      "rung": "codex",
+      "result": "fb8d56bbdb0a"
+    },
+    "seco-jobroom-12043383-feaf-45de-8371-05d26606032d|en|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:52.841Z",
+      "source": "0698c3e16fa1",
+      "rung": "codex",
+      "result": "58523f73b2dc"
+    },
+    "seco-jobroom-12043383-feaf-45de-8371-05d26606032d|en|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:56:57.866Z",
+      "source": "0698c3e16fa1",
+      "rung": "codex",
+      "result": "86b9b0d7a9e7"
+    },
+    "seco-jobroom-bbe581d4-2fe8-466d-b2b5-b2f0387c76ed|fr|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:57:00.149Z",
+      "source": "e9c7c8c18951",
+      "rung": "codex",
+      "result": "c96163d50f8b"
+    },
+    "coople-com-5cded1742f74|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:57:03.421Z",
+      "source": "41886d6f0e50",
+      "rung": "codex",
+      "result": "fe646723cd89"
+    },
+    "coople-com-298d40bf1071|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:57:03.422Z",
+      "source": "7ec086714211",
+      "rung": "codex",
+      "result": "75e292dad1c7"
+    },
+    "seco-jobroom-bbe581d4-2fe8-466d-b2b5-b2f0387c76ed|fr|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:57:04.866Z",
+      "source": "e9c7c8c18951",
+      "rung": "codex",
+      "result": "07b404a73eca"
+    },
+    "seco-jobroom-e45d33c9-cfcb-4f3e-aebb-6aebd8c6cd7b|fr|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:57:04.866Z",
+      "source": "cc0aa089d149",
+      "rung": "codex",
+      "result": "6e0441550c9d"
+    },
+    "coople-com-8c372c66a582|en|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:57:11.494Z",
+      "source": "3a399d340872",
+      "rung": "google",
+      "result": "8105425da377"
+    },
+    "seco-jobroom-7e066f21-5d4e-447d-bf3d-68e92668c395|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:57:13.840Z",
+      "source": "a770e57dba36",
+      "rung": "codex",
+      "result": "094bf84e11b5"
+    },
+    "physioswiss-9ba1343c7429|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:57:13.840Z",
+      "source": "578c496c0dd4",
+      "rung": "codex",
+      "result": "8cb41efa9f0f"
+    },
+    "seco-jobroom-bbe581d4-2fe8-466d-b2b5-b2f0387c76ed|fr|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:57:14.609Z",
+      "source": "e9c7c8c18951",
+      "rung": "codex",
+      "result": "0985b2c25bf7"
+    },
+    "seco-jobroom-e45d33c9-cfcb-4f3e-aebb-6aebd8c6cd7b|fr|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:57:14.609Z",
+      "source": "cc0aa089d149",
+      "rung": "codex",
+      "result": "754acbb46a12"
+    },
+    "seco-jobroom-4710d56a-b22f-4833-af07-28e0f75bdb73|fr|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:57:14.609Z",
+      "source": "d5639b647821",
+      "rung": "codex",
+      "result": "b75b3e5d0730"
+    },
+    "seco-jobroom-90d24d6f-ae88-4c92-baf2-d98cee7c6f7d|fr|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:57:14.609Z",
+      "source": "c3e3ffbb7e78",
+      "rung": "codex",
+      "result": "3e082df2ea1f"
+    },
+    "seco-jobroom-d9f904b8-ce06-407a-a638-ac988ed4cf28|fr|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:57:14.610Z",
+      "source": "fb37a94b97ae",
+      "rung": "codex",
+      "result": "89b305b0b360"
+    },
+    "coople-com-8c372c66a582|en|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:57:16.259Z",
+      "source": "3a399d340872",
+      "rung": "mozhiYandex",
+      "result": "16a470863cbd"
+    },
+    "seco-jobroom-7e066f21-5d4e-447d-bf3d-68e92668c395|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:57:16.408Z",
+      "source": "a770e57dba36",
+      "rung": "codex",
+      "result": "47ba14d7f157"
+    },
+    "physioswiss-9ba1343c7429|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:57:16.408Z",
+      "source": "578c496c0dd4",
+      "rung": "codex",
+      "result": "03be5e59c3b1"
+    },
+    "coople-com-8c372c66a582|en|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:57:18.717Z",
+      "source": "3a399d340872",
+      "rung": "unserved"
+    },
+    "seco-jobroom-9f25a3ef-3105-48e3-bfea-44fb2f24c840|fr|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:57:20.649Z",
+      "source": "065e80979fb5",
+      "rung": "unserved"
+    },
+    "seco-jobroom-7e066f21-5d4e-447d-bf3d-68e92668c395|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:57:28.657Z",
+      "source": "a770e57dba36",
+      "rung": "codex",
+      "result": "dc4c503cbbf1"
+    },
+    "physioswiss-9ba1343c7429|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:57:28.658Z",
+      "source": "578c496c0dd4",
+      "rung": "codex"
+    },
+    "seco-jobroom-8377f9e0-36fa-4437-aeac-cf6905ad256c|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.770Z",
+      "source": "0d2dba4f4329",
+      "rung": "codex",
+      "result": "776215b4936b"
+    },
+    "zfv-unternehmungen-8a2937a38e5e|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.770Z",
+      "source": "5e6fe35f7b40",
+      "rung": "codex",
+      "result": "fd55fce779bb"
+    },
+    "seco-jobroom-148c75df-bb39-4177-9d4c-e3ebb6c41711|fr|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.770Z",
+      "source": "2063705c8937",
+      "rung": "codex",
+      "result": "54ac0a15e100"
+    },
+    "seco-jobroom-9f25a3ef-3105-48e3-bfea-44fb2f24c840|fr|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.794Z",
+      "source": "065e80979fb5",
+      "rung": "codex",
+      "result": "7b5d8ebe51e8"
+    },
+    "seco-jobroom-2bee444a-409f-4541-9eea-329c38e9ab7c|fr|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.794Z",
+      "source": "c40e74a38e0c",
+      "rung": "codex",
+      "result": "daee64f97997"
+    },
+    "seco-jobroom-2d115a55-a9ed-49d9-bce3-93cb55e90ac3|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.794Z",
+      "source": "89574b1120ff",
+      "rung": "codex",
+      "result": "bdc8befe6dc2"
+    },
+    "seco-jobroom-5455d0b0-b7b8-4220-89dc-e1a9bace4270|fr|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.795Z",
+      "source": "04320ceca34e",
+      "rung": "codex",
+      "result": "05c498d5b21f"
+    },
+    "seco-jobroom-69e333bd-67bf-47e7-bcdd-ceede69f1719|fr|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.795Z",
+      "source": "3b86bee583a7",
+      "rung": "codex",
+      "result": "0adf456e5dd3"
+    },
+    "seco-jobroom-955d8d6c-4f06-4124-8941-d3f377393752|fr|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.795Z",
+      "source": "b50e4e673990",
+      "rung": "codex",
+      "result": "30614b19ac29"
+    },
+    "seco-jobroom-97b37085-6f06-42da-b811-d2b1bb51909d|fr|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.796Z",
+      "source": "66b67789c41c",
+      "rung": "codex",
+      "result": "86c451b31f88"
+    },
+    "seco-jobroom-9a17118b-b280-48d4-9b44-6a5b0482848b|en|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.796Z",
+      "source": "61606c521f4e",
+      "rung": "codex",
+      "result": "076f95be72a0"
+    },
+    "seco-jobroom-b2f5bf0a-4965-4089-aaa7-1574562d799f|fr|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.797Z",
+      "source": "9e98973174f9",
+      "rung": "codex",
+      "result": "ce3a4c7d2862"
+    },
+    "seco-jobroom-d4d6d6e4-435b-4150-a257-deb5d0d717a3|fr|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.797Z",
+      "source": "8e439bac7048",
+      "rung": "codex",
+      "result": "20bbd695c254"
+    },
+    "seco-jobroom-dad9cf04-586a-483f-ad8c-b9bb6b0c9b00|fr|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.801Z",
+      "source": "e48ab19a7a94",
+      "rung": "codex",
+      "result": "84f1cf7b5261"
+    },
+    "seco-jobroom-e2734f39-6e44-4a7b-a590-3da4994f7c30|fr|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.801Z",
+      "source": "3b86bee583a7",
+      "rung": "codex",
+      "result": "0adf456e5dd3"
+    },
+    "seco-jobroom-ea863a2e-e906-4a71-a869-8b9cdf4363a6|fr|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.801Z",
+      "source": "a7b5a0b6bb42",
+      "rung": "codex",
+      "result": "38d32097b407"
+    },
+    "seco-jobroom-b78dbe20-7d8a-4721-a662-8524f2b76bd6|fr|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.801Z",
+      "source": "3c16ce53e2e4",
+      "rung": "codex",
+      "result": "a7884a492a30"
+    },
+    "seco-jobroom-de7e40a0-9f2c-4195-a0d3-16c9acbe60e3|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.802Z",
+      "source": "89574b1120ff",
+      "rung": "codex",
+      "result": "bdc8befe6dc2"
+    },
+    "seco-jobroom-bc8de2bc-7cdc-4fd1-8c48-4d0fee2a07dc|fr|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.802Z",
+      "source": "0eeb1dcc7dfb",
+      "rung": "codex",
+      "result": "bdb0cdacf2e4"
+    },
+    "seco-jobroom-148c75df-bb39-4177-9d4c-e3ebb6c41711|fr|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.803Z",
+      "source": "2063705c8937",
+      "rung": "codex",
+      "result": "cbdf6978c913"
+    },
+    "seco-jobroom-11ac61b1-35a9-487d-bb73-b62d05bb4e8b|it|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.803Z",
+      "source": "74599450ca8d",
+      "rung": "codex",
+      "result": "4932dcc8fd58"
+    },
+    "seco-jobroom-15d303d5-aa85-4a29-b21c-45ef57463a8d|fr|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.803Z",
+      "source": "4257fb0f07df",
+      "rung": "codex",
+      "result": "4b2dc1cf316e"
+    },
+    "seco-jobroom-2bee444a-409f-4541-9eea-329c38e9ab7c|fr|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.804Z",
+      "source": "c40e74a38e0c",
+      "rung": "codex",
+      "result": "1f604cd791fa"
+    },
+    "seco-jobroom-5455d0b0-b7b8-4220-89dc-e1a9bace4270|fr|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.804Z",
+      "source": "04320ceca34e",
+      "rung": "codex",
+      "result": "1f31a66e6742"
+    },
+    "seco-jobroom-69e333bd-67bf-47e7-bcdd-ceede69f1719|fr|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.804Z",
+      "source": "3b86bee583a7",
+      "rung": "codex",
+      "result": "e112cc739250"
+    },
+    "seco-jobroom-955d8d6c-4f06-4124-8941-d3f377393752|fr|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.804Z",
+      "source": "b50e4e673990",
+      "rung": "codex",
+      "result": "a71fad2fa530"
+    },
+    "seco-jobroom-97b37085-6f06-42da-b811-d2b1bb51909d|fr|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.805Z",
+      "source": "66b67789c41c",
+      "rung": "codex",
+      "result": "2c5a296ff28c"
+    },
+    "seco-jobroom-b2f5bf0a-4965-4089-aaa7-1574562d799f|fr|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.808Z",
+      "source": "9e98973174f9",
+      "rung": "codex",
+      "result": "c71e6d8ec31d"
+    },
+    "seco-jobroom-d4d6d6e4-435b-4150-a257-deb5d0d717a3|fr|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.808Z",
+      "source": "8e439bac7048",
+      "rung": "codex",
+      "result": "baa943555c8d"
+    },
+    "seco-jobroom-dad9cf04-586a-483f-ad8c-b9bb6b0c9b00|fr|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.808Z",
+      "source": "e48ab19a7a94",
+      "rung": "codex",
+      "result": "58985742f17d"
+    },
+    "seco-jobroom-e2734f39-6e44-4a7b-a590-3da4994f7c30|fr|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.808Z",
+      "source": "3b86bee583a7",
+      "rung": "codex",
+      "result": "e112cc739250"
+    },
+    "seco-jobroom-ea863a2e-e906-4a71-a869-8b9cdf4363a6|fr|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.809Z",
+      "source": "a7b5a0b6bb42",
+      "rung": "codex",
+      "result": "45e421190fcb"
+    },
+    "seco-jobroom-2262c98f-e134-419b-b1ff-c82f2eda045e|fr|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.809Z",
+      "source": "405a34d4d547",
+      "rung": "codex",
+      "result": "e65d0db581d0"
+    },
+    "seco-jobroom-b78dbe20-7d8a-4721-a662-8524f2b76bd6|fr|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.809Z",
+      "source": "3c16ce53e2e4",
+      "rung": "codex",
+      "result": "9834f28587cb"
+    },
+    "seco-jobroom-8377f9e0-36fa-4437-aeac-cf6905ad256c|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.809Z",
+      "source": "0d2dba4f4329",
+      "rung": "codex",
+      "result": "8b5c95fb58c3"
+    },
+    "zfv-unternehmungen-8a2937a38e5e|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.809Z",
+      "source": "5e6fe35f7b40",
+      "rung": "codex",
+      "result": "bc8d200e02e3"
+    },
+    "seco-jobroom-bc8de2bc-7cdc-4fd1-8c48-4d0fee2a07dc|fr|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.809Z",
+      "source": "0eeb1dcc7dfb",
+      "rung": "codex",
+      "result": "2d30600a1909"
+    },
+    "seco-jobroom-148c75df-bb39-4177-9d4c-e3ebb6c41711|fr|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.810Z",
+      "source": "2063705c8937",
+      "rung": "codex",
+      "result": "6baa40b391fa"
+    },
+    "seco-jobroom-11ac61b1-35a9-487d-bb73-b62d05bb4e8b|it|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.810Z",
+      "source": "74599450ca8d",
+      "rung": "codex",
+      "result": "aa06317dd218"
+    },
+    "seco-jobroom-15d303d5-aa85-4a29-b21c-45ef57463a8d|fr|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.810Z",
+      "source": "4257fb0f07df",
+      "rung": "codex",
+      "result": "a37c003987ab"
+    },
+    "seco-jobroom-2bee444a-409f-4541-9eea-329c38e9ab7c|fr|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.810Z",
+      "source": "c40e74a38e0c",
+      "rung": "codex",
+      "result": "a926413caa6f"
+    },
+    "seco-jobroom-2d115a55-a9ed-49d9-bce3-93cb55e90ac3|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.810Z",
+      "source": "89574b1120ff",
+      "rung": "codex",
+      "result": "632a1de3ce31"
+    },
+    "seco-jobroom-5455d0b0-b7b8-4220-89dc-e1a9bace4270|fr|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.811Z",
+      "source": "04320ceca34e",
+      "rung": "codex",
+      "result": "1c606239589a"
+    },
+    "seco-jobroom-69e333bd-67bf-47e7-bcdd-ceede69f1719|fr|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.811Z",
+      "source": "3b86bee583a7",
+      "rung": "codex",
+      "result": "d288b7d244ba"
+    },
+    "seco-jobroom-955d8d6c-4f06-4124-8941-d3f377393752|fr|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.813Z",
+      "source": "b50e4e673990",
+      "rung": "codex",
+      "result": "b9a692625f72"
+    },
+    "seco-jobroom-97b37085-6f06-42da-b811-d2b1bb51909d|fr|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.814Z",
+      "source": "66b67789c41c",
+      "rung": "codex",
+      "result": "cb3bb5748f38"
+    },
+    "seco-jobroom-b2f5bf0a-4965-4089-aaa7-1574562d799f|fr|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.814Z",
+      "source": "9e98973174f9",
+      "rung": "codex",
+      "result": "04635b93e5e1"
+    },
+    "seco-jobroom-d4d6d6e4-435b-4150-a257-deb5d0d717a3|fr|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.814Z",
+      "source": "8e439bac7048",
+      "rung": "codex",
+      "result": "f564126079b7"
+    },
+    "seco-jobroom-dad9cf04-586a-483f-ad8c-b9bb6b0c9b00|fr|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.814Z",
+      "source": "e48ab19a7a94",
+      "rung": "codex",
+      "result": "4855d8e19a39"
+    },
+    "seco-jobroom-e2734f39-6e44-4a7b-a590-3da4994f7c30|fr|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.814Z",
+      "source": "3b86bee583a7",
+      "rung": "codex",
+      "result": "d288b7d244ba"
+    },
+    "seco-jobroom-ea863a2e-e906-4a71-a869-8b9cdf4363a6|fr|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.814Z",
+      "source": "a7b5a0b6bb42",
+      "rung": "codex",
+      "result": "bf0cbba090b5"
+    },
+    "seco-jobroom-2262c98f-e134-419b-b1ff-c82f2eda045e|fr|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.815Z",
+      "source": "405a34d4d547",
+      "rung": "codex",
+      "result": "2277ef5ee9a8"
+    },
+    "seco-jobroom-b78dbe20-7d8a-4721-a662-8524f2b76bd6|fr|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.815Z",
+      "source": "3c16ce53e2e4",
+      "rung": "codex",
+      "result": "be798c145430"
+    },
+    "seco-jobroom-cc626cb3-30bf-4302-85e7-d8f88d7cc1ac|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.815Z",
+      "source": "62204d424278",
+      "rung": "codex",
+      "result": "29d063274880"
+    },
+    "seco-jobroom-de7e40a0-9f2c-4195-a0d3-16c9acbe60e3|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.815Z",
+      "source": "89574b1120ff",
+      "rung": "codex",
+      "result": "632a1de3ce31"
+    },
+    "seco-jobroom-8377f9e0-36fa-4437-aeac-cf6905ad256c|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.815Z",
+      "source": "0d2dba4f4329",
+      "rung": "codex",
+      "result": "550a1c402ab0"
+    },
+    "zfv-unternehmungen-8a2937a38e5e|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.816Z",
+      "source": "5e6fe35f7b40",
+      "rung": "codex",
+      "result": "dfd97718f6af"
+    },
+    "seco-jobroom-3440dbca-59a6-41bb-821b-e27eeb7adf8c|en|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.816Z",
+      "source": "d8efedddc311",
+      "rung": "codex",
+      "result": "b0ba92f40792"
+    },
+    "seco-jobroom-11ac61b1-35a9-487d-bb73-b62d05bb4e8b|it|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.816Z",
+      "source": "74599450ca8d",
+      "rung": "codex",
+      "result": "01a04b25314c"
+    },
+    "seco-jobroom-2d115a55-a9ed-49d9-bce3-93cb55e90ac3|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.816Z",
+      "source": "89574b1120ff",
+      "rung": "codex",
+      "result": "bd05d9c90e47"
+    },
+    "seco-jobroom-cc626cb3-30bf-4302-85e7-d8f88d7cc1ac|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.817Z",
+      "source": "62204d424278",
+      "rung": "codex",
+      "result": "b229f67867a3"
+    },
+    "seco-jobroom-de7e40a0-9f2c-4195-a0d3-16c9acbe60e3|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:42.817Z",
+      "source": "89574b1120ff",
+      "rung": "codex",
+      "result": "bd05d9c90e47"
+    },
+    "seco-jobroom-1cad96ac-f032-409d-b8e1-0fa50bd201fc|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:51.546Z",
+      "source": "fd4200ce5acb",
+      "rung": "codex",
+      "result": "48ed40c576af"
+    },
+    "seco-jobroom-4bd8c28e-cf40-4ab6-b61e-955ee4e5d47e|fr|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:58.606Z",
+      "source": "0236ec631ecd",
+      "rung": "codex",
+      "result": "e38700e6411e"
+    },
+    "seco-jobroom-916d1c2b-820b-4375-a225-618004407b44|fr|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:58.607Z",
+      "source": "aa616d3091f2",
+      "rung": "codex",
+      "result": "6fe68a354359"
+    },
+    "seco-jobroom-9cd3dd6c-ad17-439a-82c1-7db7ad75777a|fr|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:58.607Z",
+      "source": "e6df5521e0f7",
+      "rung": "codex",
+      "result": "e8b1d0f96a0e"
+    },
+    "seco-jobroom-da01647f-1a82-4ca5-b521-81e575dc63f8|fr|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:58.607Z",
+      "source": "2d9b4654396b",
+      "rung": "codex",
+      "result": "fa6aa0356d6c"
+    },
+    "grand-hotel-des-bains-kempinski-07bcccdefc33|en|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:58:58.865Z",
+      "source": "91f852273c57",
+      "rung": "codex",
+      "result": "8b186955dc4a"
+    },
+    "seco-jobroom-fbfc55e6-7f69-4093-9d75-29872cd09bd2|fr|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:03.565Z",
+      "source": "5813d91ebd05",
+      "rung": "codex",
+      "result": "96b6db093c2f"
+    },
+    "seco-jobroom-1058ccfc-db88-4e91-bcd7-68adbf42940e|fr|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:03.972Z",
+      "source": "39f03fa69c0d",
+      "rung": "codex",
+      "result": "2129d397224a"
+    },
+    "seco-jobroom-4a568163-910c-45d3-80db-60a5c9206fee|fr|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:03.973Z",
+      "source": "53f0d56d125e",
+      "rung": "codex",
+      "result": "ef02e9381e9d"
+    },
+    "seco-jobroom-9f04780c-e820-43a5-84aa-1ac937298c37|fr|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:03.973Z",
+      "source": "63a733dcee91",
+      "rung": "codex",
+      "result": "c31941c5cbb1"
+    },
+    "seco-jobroom-dd3b5957-e574-4f57-91d2-66b19a570659|fr|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:03.973Z",
+      "source": "f3bfb7cbe4a8",
+      "rung": "codex",
+      "result": "37bfb7c02207"
+    },
+    "seco-jobroom-3d5b6899-10f5-4fad-91be-7198815f315b|fr|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:03.973Z",
+      "source": "a1758eeb771a",
+      "rung": "codex",
+      "result": "e5a0d6b55366"
+    },
+    "seco-jobroom-88497a34-b1d7-473d-b392-555c9b150368|de|it": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:05.051Z",
+      "source": "331316461b42",
+      "rung": "codex",
+      "result": "ea783b495dee"
+    },
+    "seco-jobroom-08f5c538-b050-47b1-9ba4-93e649772e85|it|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:09.000Z",
+      "source": "0fc8828ccc3f",
+      "rung": "codex",
+      "result": "6aec34178f21"
+    },
+    "seco-jobroom-9a17118b-b280-48d4-9b44-6a5b0482848b|en|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:13.418Z",
+      "source": "61606c521f4e",
+      "rung": "codex",
+      "result": "afe3a88e3231"
+    },
+    "seco-jobroom-1cad96ac-f032-409d-b8e1-0fa50bd201fc|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:17.859Z",
+      "source": "fd4200ce5acb",
+      "rung": "codex",
+      "result": "580fc39b378f"
+    },
+    "seco-jobroom-916d1c2b-820b-4375-a225-618004407b44|fr|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:20.992Z",
+      "source": "aa616d3091f2",
+      "rung": "codex",
+      "result": "f5312f9a6b7e"
+    },
+    "seco-jobroom-9cd3dd6c-ad17-439a-82c1-7db7ad75777a|fr|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:20.992Z",
+      "source": "e6df5521e0f7",
+      "rung": "codex",
+      "result": "dc4636378350"
+    },
+    "seco-jobroom-d9f904b8-ce06-407a-a638-ac988ed4cf28|fr|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:20.992Z",
+      "source": "fb37a94b97ae",
+      "rung": "codex",
+      "result": "fd7ce5412433"
+    },
+    "seco-jobroom-da01647f-1a82-4ca5-b521-81e575dc63f8|fr|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:20.992Z",
+      "source": "2d9b4654396b",
+      "rung": "codex",
+      "result": "427960cf8375"
+    },
+    "seco-jobroom-fbfc55e6-7f69-4093-9d75-29872cd09bd2|fr|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:20.992Z",
+      "source": "5813d91ebd05",
+      "rung": "codex",
+      "result": "6f0231ee710d"
+    },
+    "grand-hotel-des-bains-kempinski-07bcccdefc33|en|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:21.814Z",
+      "source": "91f852273c57",
+      "rung": "mozhiYandex"
+    },
+    "seco-jobroom-1058ccfc-db88-4e91-bcd7-68adbf42940e|fr|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:24.031Z",
+      "source": "39f03fa69c0d",
+      "rung": "codex",
+      "result": "8b42877ddfbd"
+    },
+    "seco-jobroom-4a568163-910c-45d3-80db-60a5c9206fee|fr|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:24.031Z",
+      "source": "53f0d56d125e",
+      "rung": "codex",
+      "result": "91f8fb0bfdcd"
+    },
+    "seco-jobroom-9f04780c-e820-43a5-84aa-1ac937298c37|fr|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:24.031Z",
+      "source": "63a733dcee91",
+      "rung": "codex",
+      "result": "d4c9d4abe112"
+    },
+    "seco-jobroom-dd3b5957-e574-4f57-91d2-66b19a570659|fr|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:24.032Z",
+      "source": "f3bfb7cbe4a8",
+      "rung": "codex",
+      "result": "569204d53dae"
+    },
+    "seco-jobroom-3d5b6899-10f5-4fad-91be-7198815f315b|fr|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:24.032Z",
+      "source": "a1758eeb771a",
+      "rung": "codex",
+      "result": "016e268fc2de"
+    },
+    "seco-jobroom-4710d56a-b22f-4833-af07-28e0f75bdb73|fr|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:24.032Z",
+      "source": "d5639b647821",
+      "rung": "codex",
+      "result": "d06e9c5907eb"
+    },
+    "seco-jobroom-4bd8c28e-cf40-4ab6-b61e-955ee4e5d47e|fr|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:24.032Z",
+      "source": "0236ec631ecd",
+      "rung": "codex",
+      "result": "fd0e9b457a29"
+    },
+    "seco-jobroom-90d24d6f-ae88-4c92-baf2-d98cee7c6f7d|fr|de": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:24.032Z",
+      "source": "c3e3ffbb7e78",
+      "rung": "codex",
+      "result": "430160a4f3e6"
+    },
+    "seco-jobroom-08f5c538-b050-47b1-9ba4-93e649772e85|it|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:24.148Z",
+      "source": "0fc8828ccc3f",
+      "rung": "codex",
+      "result": "3e9fc388cc3d"
+    },
+    "seco-jobroom-1058ccfc-db88-4e91-bcd7-68adbf42940e|fr|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:26.179Z",
+      "source": "39f03fa69c0d",
+      "rung": "codex",
+      "result": "d63d4fd68a95"
+    },
+    "seco-jobroom-4a568163-910c-45d3-80db-60a5c9206fee|fr|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:26.179Z",
+      "source": "53f0d56d125e",
+      "rung": "codex",
+      "result": "c0a862ef66ae"
+    },
+    "seco-jobroom-9f04780c-e820-43a5-84aa-1ac937298c37|fr|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:26.179Z",
+      "source": "63a733dcee91",
+      "rung": "codex",
+      "result": "844657eae173"
+    },
+    "seco-jobroom-dd3b5957-e574-4f57-91d2-66b19a570659|fr|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:26.179Z",
+      "source": "f3bfb7cbe4a8",
+      "rung": "codex",
+      "result": "4089953e5d81"
+    },
+    "seco-jobroom-e45d33c9-cfcb-4f3e-aebb-6aebd8c6cd7b|fr|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:26.179Z",
+      "source": "cc0aa089d149",
+      "rung": "codex",
+      "result": "43eac7638cec"
+    },
+    "seco-jobroom-88497a34-b1d7-473d-b392-555c9b150368|de|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:30.344Z",
+      "source": "331316461b42",
+      "rung": "codex",
+      "result": "b14fc6ffb811"
+    },
+    "seco-jobroom-d9f904b8-ce06-407a-a638-ac988ed4cf28|fr|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:31.563Z",
+      "source": "fb37a94b97ae",
+      "rung": "codex",
+      "result": "d0019b801f25"
+    },
+    "seco-jobroom-da01647f-1a82-4ca5-b521-81e575dc63f8|fr|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:31.563Z",
+      "source": "2d9b4654396b",
+      "rung": "codex",
+      "result": "766eab4b46f4"
+    },
+    "seco-jobroom-fbfc55e6-7f69-4093-9d75-29872cd09bd2|fr|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:31.563Z",
+      "source": "5813d91ebd05",
+      "rung": "codex",
+      "result": "8594b259d415"
+    },
+    "seco-jobroom-3d5b6899-10f5-4fad-91be-7198815f315b|fr|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:32.127Z",
+      "source": "a1758eeb771a",
+      "rung": "codex",
+      "result": "18dc1371c45b"
+    },
+    "seco-jobroom-4710d56a-b22f-4833-af07-28e0f75bdb73|fr|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:32.127Z",
+      "source": "d5639b647821",
+      "rung": "codex",
+      "result": "f046ec54e56a"
+    },
+    "seco-jobroom-4bd8c28e-cf40-4ab6-b61e-955ee4e5d47e|fr|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:32.127Z",
+      "source": "0236ec631ecd",
+      "rung": "codex",
+      "result": "8b138a5c5cb1"
+    },
+    "seco-jobroom-90d24d6f-ae88-4c92-baf2-d98cee7c6f7d|fr|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:32.127Z",
+      "source": "c3e3ffbb7e78",
+      "rung": "codex",
+      "result": "a55616759aef"
+    },
+    "seco-jobroom-916d1c2b-820b-4375-a225-618004407b44|fr|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:32.127Z",
+      "source": "aa616d3091f2",
+      "rung": "codex",
+      "result": "ce1f52169d33"
+    },
+    "seco-jobroom-9cd3dd6c-ad17-439a-82c1-7db7ad75777a|fr|en": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:32.127Z",
+      "source": "e6df5521e0f7",
+      "rung": "codex",
+      "result": "842b090957d5"
+    },
+    "seco-jobroom-08f5c538-b050-47b1-9ba4-93e649772e85|it|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:35.364Z",
+      "source": "0fc8828ccc3f",
+      "rung": "codex",
+      "result": "f4ade59e5c9d"
+    },
+    "seco-jobroom-1cad96ac-f032-409d-b8e1-0fa50bd201fc|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:36.765Z",
+      "source": "fd4200ce5acb",
+      "rung": "codex",
+      "result": "fb69ed88573f"
+    },
+    "seco-jobroom-88497a34-b1d7-473d-b392-555c9b150368|de|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:36.765Z",
+      "source": "331316461b42",
+      "rung": "codex",
+      "result": "3971c4f1afb8"
+    },
+    "seco-jobroom-12043383-feaf-45de-8371-05d26606032d|en|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:40.251Z",
+      "source": "0698c3e16fa1",
+      "rung": "codex",
+      "result": "74263ed0c165"
+    },
+    "seco-jobroom-08923b6f-f60b-4cde-932e-957f189c1f88|en|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:40.251Z",
+      "source": "9b1b37410ae9",
+      "rung": "codex",
+      "result": "3f9c0e58276f"
+    },
+    "seco-jobroom-9a17118b-b280-48d4-9b44-6a5b0482848b|en|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T14:59:40.252Z",
+      "source": "61606c521f4e",
+      "rung": "codex",
+      "result": "59b1a974e364"
+    },
+    "grand-hotel-des-bains-kempinski-07bcccdefc33|en|fr": {
+      "attempts": 1,
+      "lastAttemptAt": "2027-01-02T15:00:04.735Z",
+      "source": "91f852273c57",
+      "rung": "mozhiYandex"
     }
   }
 }
