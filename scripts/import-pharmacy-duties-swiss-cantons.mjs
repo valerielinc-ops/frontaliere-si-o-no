@@ -107,21 +107,35 @@ function discoverJuraPdfUrls(html) {
 }
 
 export async function fetchResponse(url, { binary = false, fetchImpl = globalThis.fetch, relayFetch = fetchSourceViaRelay } = {}) {
+  // `www.jura.ch` refuses the GitHub runners in two ways: 403 on the page, and
+  // on the PDFs a connection closed before any answer (run 53224733172).
+  const viaRelay = async () => {
+    if (new URL(url).origin !== new URL(JURA_SOURCE_URL).origin) return undefined;
+    const relayed = await relayFetch(url, { binary, fetchImpl });
+    return relayed?.status === 200 ? (binary ? relayed.bytes : relayed.text) : undefined;
+  };
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
   try {
-    const response = await fetchImpl(url, {
-      headers: {
-        'User-Agent': USER_AGENT,
-        'Accept-Language': 'fr-CH,fr;q=0.9,en;q=0.5',
-      },
-      redirect: 'follow',
-      signal: controller.signal,
-    });
-    if (response.status === 403 && new URL(url).origin === new URL(JURA_SOURCE_URL).origin) {
-      const relayed = await relayFetch(url, { binary, fetchImpl });
-      const body = binary ? relayed?.bytes : relayed?.text;
-      if (relayed?.status === 200 && body !== undefined) return body;
+    let response;
+    try {
+      response = await fetchImpl(url, {
+        headers: {
+          'User-Agent': USER_AGENT,
+          'Accept-Language': 'fr-CH,fr;q=0.9,en;q=0.5',
+        },
+        redirect: 'follow',
+        signal: controller.signal,
+      });
+    } catch (error) {
+      const body = await viaRelay();
+      if (body !== undefined) return body;
+      const cause = error?.cause?.code || error?.cause?.message;
+      throw new Error(`${error instanceof Error ? error.message : String(error)}${cause ? ` (${cause})` : ''} for ${url}`, { cause: error });
+    }
+    if (response.status === 403) {
+      const body = await viaRelay();
+      if (body !== undefined) return body;
     }
     if (!response.ok) throw new Error(`HTTP ${response.status} for ${url}`);
     return binary ? Buffer.from(await response.arrayBuffer()) : response.text();
