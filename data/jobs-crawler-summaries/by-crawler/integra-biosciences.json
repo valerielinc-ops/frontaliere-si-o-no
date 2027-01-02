@@ -1,9 +1,12 @@
 {
+  "detailCandidates": 4,
+  "detailGone": 0,
+  "detailRejected": 1,
   "key": "integra-biosciences",
   "label": "INTEGRA Biosciences",
-  "generatedAt": "2027-01-01T23:32:22.216Z",
+  "generatedAt": "2027-01-02T02:10:59.648Z",
   "total": 0,
-  "discovered": 9,
+  "discovered": 4,
   "parsed": 0,
   "lastFetchOutcome": "source_extraction_failed",
   "fetchReceipt": null,
@@ -21,7 +24,5 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "failureStage": "unknown",
-  "failureKind": "unknown",
-  "codeCommit": "78d4bc3276420f858ec895f64e492ca27a716bfd"
+  "codeCommit": "3a7519949607bf4796493b8e8a8d841eb16a26f4"
 }
