@@ -98,7 +98,7 @@ describe('tabella degli otto esempi', () => {
   it.each(LOCALES)('la tabella %s riporta i netti del motore, l’anno delle regole e le ipotesi', (locale) => {
     const html = renderFiscalExamplesTable(locale);
     const rows = tableNumbers(html);
-    expect(rows).toHaveLength(8);
+    expect(rows).toHaveLength(examples.rows.length);
     rows.forEach(([gross, netCHF, netEUR], index) => {
       expect(gross).toBe(examples.rows[index].grossCHF);
       expect(netCHF).toBe(examples.rows[index].netAnnualCHF);
