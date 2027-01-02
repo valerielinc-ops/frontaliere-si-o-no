@@ -37,14 +37,20 @@ async function cloudflare(path, { method = 'GET', body } = {}) {
 
 async function readState(api, zoneId) {
   const records = await api(`/zones/${zoneId}/dns_records?name=${CLICK_RECORD.name}`);
-  const routes = (await api(`/zones/${zoneId}/workers/routes`)).filter((r) => r.pattern === CLICK_ROUTE);
-  return { records, route: routes[0] ?? null };
+  const onHost = (await api(`/zones/${zoneId}/workers/routes`))
+    .filter((r) => r.pattern.replace(/^https?:\/\//, '').split('/')[0] === CLICK_RECORD.name);
+  return {
+    records,
+    route: onHost.find((r) => r.pattern === CLICK_ROUTE) ?? null,
+    // More specific than ours, so Cloudflare would prefer them for their paths.
+    otherRoutes: onHost.filter((r) => r.pattern !== CLICK_ROUTE),
+  };
 }
 
 /** @param {string} action status, on or off */
 export async function run(action, { zoneId, api = cloudflare, log = console.log }) {
   if (!['status', 'on', 'off'].includes(action)) throw new Error('usage: cf-click-worker.mjs status|on|off');
-  const { records, route } = await readState(api, zoneId);
+  const { records, route, otherRoutes } = await readState(api, zoneId);
   const [record] = records;
   // Anything but the one known CNAME means the DNS changed under us: stop.
   if (records.length !== 1 || record.type !== CLICK_RECORD.type || record.content !== CLICK_RECORD.content) {
@@ -52,6 +58,10 @@ export async function run(action, { zoneId, api = cloudflare, log = console.log 
   }
   if (route && route.script !== CLICK_WORKER) {
     throw new Error(`route ${CLICK_ROUTE} belongs to ${route.script || 'no script'}, not to ${CLICK_WORKER}`);
+  }
+  // Only `on`: nothing but our own route may stand in the way of `off`.
+  if (action === 'on' && otherRoutes.length) {
+    throw new Error(`other routes on ${CLICK_RECORD.name}: ${otherRoutes.map((r) => `${r.pattern} -> ${r.script || 'no script'}`).join(', ')}`);
   }
   const setProxied = (proxied) => (record.proxied === proxied
     ? null

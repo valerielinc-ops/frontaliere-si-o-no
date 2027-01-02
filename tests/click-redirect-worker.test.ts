@@ -232,6 +232,16 @@ describe('scripts/cf-click-worker.mjs', () => {
     expect(z.writes).toEqual([]);
   });
 
+  it.each([`${CLICK_HOST}/v3/*`, `https://${CLICK_HOST}/*`, CLICK_HOST])('on refuses the host while %s is routed too; off still works', async (pattern) => {
+    const other = { id: 'o', pattern, script: 'other' };
+    const before = zone({ routes: [other] });
+    await expect(go('on', before.api)).rejects.toThrow(/other routes/);
+    expect(before.writes).toEqual([]);
+    const after = zone({ proxied: true, routes: [other, { id: 'ours', pattern: CLICK_ROUTE, script: CLICK_WORKER }] });
+    expect(await go('off', after.api)).toEqual({ proxied: false, route: null });
+    expect(after.state.routes).toEqual([other]);
+  });
+
   it('refuses a DNS record or a route it does not recognise, and an unknown action', async () => {
     const moved = zone({ content: 'elsewhere.example' });
     await expect(go('on', moved.api)).rejects.toThrow(/unexpected DNS/);
