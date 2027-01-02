@@ -14,20 +14,20 @@ const futureDay = new Date(Date.now() + 7 * 86400000).toISOString().slice(0, 10)
 const title = 'Fachperson Administration 80-100%';
 const description = 'Wir suchen eine motivierte Fachperson für die interdisziplinäre Zusammenarbeit in unserem Team. Sie übernehmen Verantwortung für die Planung, Durchführung und Dokumentation der täglichen Aufgaben. Wir bieten eine strukturierte Einführung, fachliche Weiterbildung und ein modernes Arbeitsumfeld. Gute Deutschkenntnisse, Teamfähigkeit und eine anerkannte Ausbildung sind Voraussetzungen für diese abwechslungsreiche Aufgabe. Sie unterstützen unsere Mitarbeitenden und sorgen für zuverlässige Abläufe in der Administration.';
 const companies = [
-  { key: 'caritas-schweiz', tenant: '126757', fetchJobs: fetchAllCaritasSchweizJobs },
-  { key: 'empa', tenant: '673276', fetchJobs: fetchAllEmpaJobs },
-  { key: 'galliker', tenant: '878019', fetchJobs: fetchAllGallikerJobs },
-  { key: 'pigna', tenant: '1531', fetchJobs: fetchAllPignaJobs },
-  { key: 'privatklinik-hohenegg', tenant: '640332', fetchJobs: fetchAllPrivatklinikHoheneggJobs },
-  { key: 'spital-limmattal', tenant: '486538', fetchJobs: fetchAllSpitalLimmattalJobs },
-  { key: 'spruengli', tenant: '116352', fetchJobs: fetchAllSpruengliJobs },
-  { key: 'zfv-unternehmungen', tenant: '', fetchJobs: fetchAllZfvUnternehmungenJobs },
+  { key: 'caritas-schweiz', tenant: '126757', atsHost: '', fetchJobs: fetchAllCaritasSchweizJobs },
+  { key: 'empa', tenant: '673276', atsHost: '', fetchJobs: fetchAllEmpaJobs },
+  { key: 'galliker', atsHost: 'galliker-portal.rexx-systems.com', fetchJobs: fetchAllGallikerJobs },
+  { key: 'pigna', tenant: '1531', atsHost: '', fetchJobs: fetchAllPignaJobs },
+  { key: 'privatklinik-hohenegg', tenant: '640332', atsHost: '', fetchJobs: fetchAllPrivatklinikHoheneggJobs },
+  { key: 'spital-limmattal', tenant: '486538', atsHost: '', fetchJobs: fetchAllSpitalLimmattalJobs },
+  { key: 'spruengli', tenant: '116352', atsHost: '', fetchJobs: fetchAllSpruengliJobs },
+  { key: 'zfv-unternehmungen', tenant: '', atsHost: '', fetchJobs: fetchAllZfvUnternehmungenJobs },
 ];
 afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 function listingHtml(key: string, url: string) {
   const link = `<a href="${url}">${title}</a>`;
   if (key === 'pigna') return `<div class="listblock listcontent">${link}<div class="item workName">Zürich</div></div></div>`;
-  if (key === 'zfv-unternehmungen') return `<article class="joboffer_container" onclick="window.location.href='${url}'">${link}</article>`;
+  if (key === 'zfv-unternehmungen' || key === 'galliker') return `<article class="joboffer_container" onclick="window.location.href='${url}'">${link}</article>`;
   const workplace = key === 'privatklinik-hohenegg' ? '' : '<td class="workplace">Zürich</td>';
   const row = `<tr><td class="position">${link}</td>${workplace}<td class="workload">80-100%</td><td class="entryDate">${pastDay}</td></tr>`;
   return key === 'caritas-schweiz' ? `<div class="searchBox"><div class="title">Offene Stellen</div>${row}</div></form>` : `<table>${row}</table>`;
@@ -38,7 +38,11 @@ for (const company of companies) {
       ['full original timestamp', timestamp, timestamp], ['missing', undefined, ''],
       ['invalid', '2026-02-30', ''], ['future', futureDay, ''],
     ] as const)('%s survives real listing, detail and builder', async (_label, raw, expected) => {
-      const url = company.tenant ? `https://apply.refline.ch/${company.tenant}/123/pub/1/index.html` : 'https://jobs.zfv.ch/Fachperson-de-j123.html';
+      const url = company.atsHost
+        ? `https://${company.atsHost}/Fachperson-Administration-de-j123.html`
+        : company.tenant
+          ? `https://apply.refline.ch/${company.tenant}/123/pub/1/index.html`
+          : 'https://jobs.zfv.ch/Fachperson-de-j123.html';
       const detail = `<html><head><script type="application/ld+json">${JSON.stringify({
         '@context': 'https://schema.org', '@type': 'JobPosting', title, url,
         description: `<p>${description}</p>`, datePosted: raw,

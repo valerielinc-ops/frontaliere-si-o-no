@@ -64,6 +64,32 @@ it.each([
   expect(jobs[0]).toMatchObject({ location: 'Baar', canton: 'ZG', postalCode: '' });
 });
 
+it('collects every same-tenant REXX listing page before fetching details', async () => {
+  const firstUrl = detailUrl('j940');
+  const secondUrl = detailUrl('j941');
+  const firstTitle = 'Fachperson Pflege 80-100%';
+  const secondTitle = 'Oberärztin Radiologie 80-100%';
+  const workplaceStatement = 'Das Spital befindet sich an zentraler Lage in unmittelbarer Nähe des Bahnhofs und des Autobahnanschlusses Baar.';
+  const firstListing = `${listingEntry(firstUrl, firstTitle)}<a href="/stellenangebote.html?start=10">weiter</a>`;
+  const secondListing = listingEntry(secondUrl, secondTitle);
+  const fetchMock = vi.fn(async (input: string | URL | Request) => {
+    const target = String(input);
+    if (target === LISTING_URL) return new Response(firstListing, { status: 200 });
+    if (target === `${LISTING_URL}?start=10`) return new Response(secondListing, { status: 200 });
+    if (target === firstUrl) return new Response(detailPage(firstUrl, firstTitle, `${richDescription} ${workplaceStatement}`), { status: 200 });
+    if (target === secondUrl) return new Response(detailPage(secondUrl, secondTitle, `${richDescription} ${workplaceStatement}`), { status: 200 });
+    return new Response('', { status: 404 });
+  });
+  vi.stubGlobal('fetch', fetchMock);
+
+  const jobs = await fetchAllZugerKantonsspitalJobs();
+
+  expect(jobs).toHaveLength(2);
+  expect(jobs.map((job) => job.title)).toEqual([firstTitle, secondTitle]);
+  expect(fetchMock.mock.calls.map(([url]) => String(url)).filter((url) => url.includes('/stellenangebote.html')))
+    .toEqual([LISTING_URL, `${LISTING_URL}?start=10`]);
+});
+
 it.each([
   ['j914', 'Stv. Leitung Pflege - Anästhesie 80-100%'],
   ['j926', 'Stv. Leitung Spitalpharmazie 80-100 %'],

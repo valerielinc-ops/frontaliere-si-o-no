@@ -168,6 +168,101 @@ export function parseRexxListing(html = '') {
   return out;
 }
 
+function parseRexxListingStartOffsets(html = '', listingUrl = '') {
+  const offsets = new Set();
+  let listing;
+  try {
+    listing = new URL(listingUrl);
+  } catch {
+    throw new Error('fetchRexxListingEntries: invalid listingUrl');
+  }
+  const linkRe = /<a\b[^>]*\bhref\s*=\s*(["'])(.*?)\1[^>]*>/gi;
+  let match;
+  while ((match = linkRe.exec(String(html || ''))) !== null) {
+    const href = match[2].replace(/&amp;/gi, '&');
+    try {
+      const candidate = new URL(href, listingUrl);
+      const sameListingPath = candidate.pathname === listing.pathname
+        || (listing.pathname === '/' && candidate.pathname === '/stellenangebote.html');
+      if (candidate.origin !== listing.origin || !sameListingPath) continue;
+      const rawStart = candidate.searchParams.get('start');
+      if (!rawStart || !/^\d+$/.test(rawStart)) continue;
+      const start = Number(rawStart);
+      if (Number.isSafeInteger(start) && start > 0) offsets.add(start);
+    } catch {
+      // Malformed or unrelated links cannot prove another listing page.
+    }
+  }
+  return [...offsets].sort((a, b) => a - b);
+}
+
+/** Fetch each same-tenant listing page the source itself advertises. */
+export async function fetchRexxListingEntries({
+  listingUrl,
+  fetchPage,
+  pageSize,
+  label = 'rexx systems',
+  maxPages = 20,
+} = {}) {
+  if (!listingUrl || typeof fetchPage !== 'function') {
+    throw new Error('fetchRexxListingEntries: listingUrl and fetchPage are required');
+  }
+  if (pageSize !== undefined && (!Number.isInteger(pageSize) || pageSize < 1)) {
+    throw new Error('fetchRexxListingEntries: pageSize must be a positive integer');
+  }
+
+  const pending = [0];
+  const queued = new Set([0]);
+  const requested = new Set();
+  const seenIds = new Set();
+  const entries = [];
+
+  while (pending.length) {
+    const start = pending.shift();
+    if (requested.has(start)) continue;
+    if (requested.size >= maxPages) {
+      throw new Error(`${label} listing pagination exceeded ${maxPages} pages.`);
+    }
+    requested.add(start);
+
+    const pageUrl = new URL(listingUrl);
+    if (start > 0) pageUrl.searchParams.set('start', String(start));
+    const html = await fetchPage(pageUrl.toString());
+    const pageEntries = parseRexxListing(html);
+    const linkedStarts = parseRexxListingStartOffsets(html, listingUrl);
+    if (start > 0 && !pageEntries.length) {
+      throw new Error(`${label} pagination advertised start=${start}, but that page contained no positions.`);
+    }
+
+    let added = 0;
+    for (const entry of pageEntries) {
+      if (seenIds.has(entry.id)) continue;
+      seenIds.add(entry.id);
+      entries.push(entry);
+      added += 1;
+    }
+    if (pageEntries.length && !added) {
+      throw new Error(`${label} pagination start=${start} repeated only previously observed positions.`);
+    }
+
+    const futureStarts = new Set([
+      ...linkedStarts.filter((offset) => offset > start),
+      ...pending.filter((offset) => offset > start),
+    ]);
+    if (pageSize && pageEntries.length >= pageSize && !futureStarts.size) {
+      throw new Error(`${label} listing start=${start} is full but exposes no next page.`);
+    }
+    for (const offset of linkedStarts) {
+      if (offset <= start || queued.has(offset)) continue;
+      queued.add(offset);
+      pending.push(offset);
+    }
+    console.log(`   📄 ${label} listing start=${start}: +${added} positions (total: ${entries.length})`);
+  }
+
+  return entries;
+}
+
 /* ── Detail extractor ────────────────────────────────────── */
 
 // Headlines that introduce real job content (German). Order matters: we
@@ -496,8 +591,11 @@ export function createRexxSystemsParser(config) {
     if (publicCareerUrl) console.log(`   Public:  ${publicCareerUrl}`);
     console.log();
 
-    const html = await fetchHtml(LISTING_URL, sourceUrlPolicy);
-    const entries = parseRexxListing(html);
+    const entries = await fetchRexxListingEntries({
+      listingUrl: LISTING_URL,
+      fetchPage: (url) => fetchHtml(url, sourceUrlPolicy),
+      label: companyName,
+    });
     console.log(`  ✓ ${entries.length} jobs in listing`);
     if (!entries.length) return [];
 

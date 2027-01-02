@@ -2,29 +2,11 @@
 /**
  * Galliker Transport AG — dedicated job parser.
  *
- * Public careers site: https://www.galliker.com/jobs-karriere/offene-stellen
- * (Neos CMS, fully server-rendered — but that page is a marketing mirror,
- * NOT the source of truth). The discovery-stage tag called this "Custom",
- * which is only half right: every job card's "Details anzeigen" / apply
- * button links out to `https://apply.refline.ch/878019/{posId}/index.html`
- * — the real backend is the **Refline** ATS (tenant `878019`), already
- * covered by the shared `refline-common.mjs` factory used by ZKB, Spital
- * Limmattal, Pigna, Hohenegg, Caritas Schweiz, Kanton GR.
- *
- * This tenant's listing (`https://apply.refline.ch/878019/positions.html`)
- * uses the same "table-row" template as ZKB (`<td class="position">` +
- * `<td class="operationArea">` + `<td class="entryDate">`, no workplace/
- * workload columns) — reused via `parseReflineListing()` from
- * `refline-common.mjs` rather than duplicating that regex (AGENTS.md #6).
- *
- * Unlike the generic Refline detail-page heuristic (`parseReflineDetail`,
- * which scrapes `<p>/<li>` blocks because most Refline tenants ship none),
- * this tenant's detail pages embed a clean schema.org/JobPosting JSON-LD
- * block with real `streetAddress`/`postalCode`/`addressRegion` (canton
- * code) and `datePosted`/`employmentType` — so we use the shared
- * `jsonld-jobposting.mjs` helper (already used by `spital-zofingen-job-
- * parser.mjs`) instead, which yields materially better structured-data
- * coverage (AGENTS.md #3) than the text-scrape fallback would.
+ * Galliker's public careers page now serves the REXX Systems portal at
+ * `galliker-portal.rexx-systems.com`. Its listing is paginated and its
+ * detail pages use REXX's shared JobPosting extraction, so this parser uses
+ * the shared REXX selectors and walks the pagination links before building
+ * the slice.
  *
  * Galliker is a Swiss logistics/transport group headquartered in
  * Altishofen (LU) with sites across most cantons (Möhlin AG, Pfungen ZH,
@@ -37,9 +19,7 @@ import { createHash } from 'node:crypto';
 import { detectLang } from './dedicated-crawler-common.mjs';
 import { slugify } from './crawler-template.mjs';
 import { fetchHtml, normalizeSpace } from './hospital-custom-html-helpers.mjs';
-import { parseReflineListing } from './refline-common.mjs';
-import { recordSpontaneousChannel } from './spontaneous-channels.mjs';
-import { extractJobPostingLd, jobPostingDescriptionText, jobPostingAddress } from './jsonld-jobposting.mjs';
+import { extractRexxDetail, fetchRexxListingEntries } from './rexx-systems-job-parser-common.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { SWISS_CANTONS } from './crawler-location-config.mjs';
 
@@ -47,9 +27,11 @@ export const GALLIKER_KEY = 'galliker';
 export const GALLIKER_COMPANY_NAME = 'Galliker Transport AG';
 export const GALLIKER_COMPANY_DOMAIN = 'galliker.com';
 
-const REFLINE_TENANT = '878019';
+const GALLIKER_ATS_HOST = 'galliker-portal.rexx-systems.com';
 const REFLINE_HOST = 'apply.refline.ch';
-const LISTING_URL = `https://${REFLINE_HOST}/${REFLINE_TENANT}/positions.html`;
+const LEGACY_REFLINE_TENANT = '878019';
+const LISTING_URL = `https://${GALLIKER_ATS_HOST}/stellenangebote.html`;
+const LISTING_PAGE_SIZE = 10;
 const DEFAULT_CANTON = 'LU';
 const DEFAULT_CITY = 'Altishofen';
 const DEFAULT_POSTAL = '6246';
@@ -64,12 +46,19 @@ export function isGallikerJob(job) {
   if (!job) return false;
   const key = normalize(job.companyKey || '');
   const company = normalize(job.company || '');
-  const url = normalize(job.url || '');
+  let url = null;
+  try {
+    url = new URL(job.url || '');
+  } catch {
+    // A missing or malformed job URL supplies no company identity.
+  }
   return (
     key === GALLIKER_KEY
     || company.includes('galliker')
-    || url.includes('galliker.com')
-    || url.includes(`${REFLINE_HOST}/${REFLINE_TENANT}`)
+    || url?.hostname === GALLIKER_COMPANY_DOMAIN
+    || url?.hostname.endsWith(`.${GALLIKER_COMPANY_DOMAIN}`)
+    || url?.hostname === GALLIKER_ATS_HOST
+    || (url?.hostname === REFLINE_HOST && url.pathname.startsWith(`/${LEGACY_REFLINE_TENANT}/`))
   );
 }
 
@@ -78,10 +67,55 @@ export function isTrustedDomain(rawUrl = '') {
     const host = new URL(rawUrl).hostname.toLowerCase();
     return host === GALLIKER_COMPANY_DOMAIN
       || host.endsWith(`.${GALLIKER_COMPANY_DOMAIN}`)
-      || host === REFLINE_HOST;
+      || host === REFLINE_HOST
+      || host === GALLIKER_ATS_HOST;
   } catch {
     return false;
   }
+}
+
+/** Fetch every page advertised by the Galliker listing, keeping one ID per vacancy. */
+export async function fetchGallikerListingEntries() {
+  return fetchRexxListingEntries({
+    listingUrl: LISTING_URL,
+    fetchPage: fetchHtml,
+    pageSize: LISTING_PAGE_SIZE,
+    label: GALLIKER_COMPANY_NAME,
+  });
+}
+
+function uniqueGallikerAddressValue(addresses, field, jobId) {
+  const values = new Set(addresses
+    .map((address) => normalizeSpace(address?.[field] || ''))
+    .filter(Boolean));
+  if (values.size > 1) {
+    throw new Error(`Galliker detail j${jobId} has ambiguous source ${field}.`);
+  }
+  return values.values().next().value || '';
+}
+
+function gallikerAddressFromDetail(detail, jobId) {
+  if (detail?.authoritativeLocationConflict) {
+    throw new Error(`Galliker detail j${jobId} has conflicting source locations.`);
+  }
+  const addresses = Array.isArray(detail?.sourceAddresses) ? detail.sourceAddresses : [];
+  if (!addresses.length) return { addressLocality: '', addressRegion: '', postalCode: '', streetAddress: '' };
+
+  const addressLocality = uniqueGallikerAddressValue(addresses, 'addressLocality', jobId)
+    || uniqueGallikerAddressValue(addresses, 'location', jobId);
+  if (!addressLocality) {
+    throw new Error(`Galliker detail j${jobId} has location evidence without a unique locality.`);
+  }
+  const addressCountry = uniqueGallikerAddressValue(addresses, 'addressCountry', jobId);
+  if (addressCountry && !/^(?:ch|che|switzerland|schweiz|suisse|svizzera)$/i.test(addressCountry)) {
+    throw new Error(`Galliker detail j${jobId} has non-Swiss source location evidence.`);
+  }
+  return {
+    addressLocality,
+    addressRegion: uniqueGallikerAddressValue(addresses, 'addressRegion', jobId),
+    postalCode: uniqueGallikerAddressValue(addresses, 'postalCode', jobId),
+    streetAddress: uniqueGallikerAddressValue(addresses, 'streetAddress', jobId),
+  };
 }
 
 /* ── Category / Experience / Employment detection ──────────── */
@@ -128,36 +162,10 @@ function pickCanton(addressRegion = '', city = '') {
 
 export async function fetchAllGallikerJobs() {
   console.log(`🚚 Fetching ${GALLIKER_COMPANY_NAME} jobs`);
-  console.log(`   Source: ${LISTING_URL} (Refline tenant ${REFLINE_TENANT}) → per-position JSON-LD JobPosting\n`);
+  console.log(`   Source: ${LISTING_URL} (REXX Systems ATS, paginated listing) → per-position JobPosting detail\n`);
 
-  let listingHtml;
-  try {
-    listingHtml = await fetchHtml(LISTING_URL);
-  } catch (err) {
-    console.warn(`⚠️ Galliker Refline listing fetch failed: ${err?.message || err}.`);
-    // A fetch failure is not an empty listing: let the crawler pipeline
-    // classify it (connection-level soft exit or HTTP error) instead of
-    // publishing a cause-less no-jobs-parsed abort.
-    throw err;
-  }
-
-  const listings = parseReflineListing(listingHtml, {
-    listingHost: REFLINE_HOST,
-    tenant: REFLINE_TENANT,
-    // Dropped from the vacancies as before; kept apart as the employer's own channel.
-    onSpontaneous: ({ url, title }) => recordSpontaneousChannel({
-      company: GALLIKER_COMPANY_NAME,
-      companyKey: GALLIKER_KEY,
-      title,
-      url,
-      canton: DEFAULT_CANTON,
-      sourceCrawler: GALLIKER_KEY,
-    }),
-  });
-  console.log(`   ✓ ${listings.length} positions on Refline listing`);
-  // Preserve a parser-stamped authoritative zero from Refline's explicit
-  // no-results state; replacing it with a fresh [] would reintroduce the
-  // fail-closed false alarm fixed at the shared listing boundary.
+  const listings = await fetchGallikerListingEntries();
+  console.log(`   ✓ ${listings.length} positions across Galliker listing pages`);
   if (!listings.length) return listings;
 
   const jobs = [];
@@ -165,33 +173,33 @@ export async function fetchAllGallikerJobs() {
     if (i > 0) await new Promise((r) => setTimeout(r, DETAIL_DELAY_MS));
     const listing = listings[i];
 
-    let ld = null;
+    let detail = null;
     try {
-      const detailHtml = await fetchHtml(listing.url);
-      ld = extractJobPostingLd(detailHtml);
+      const detailHtml = await fetchHtml(listing.detailUrl);
+      detail = extractRexxDetail(detailHtml, listing.detailUrl);
     } catch (err) {
-      console.warn(`   ⚠️ Detail fetch failed for ${listing.title}: ${err?.message || err}`);
+      console.warn(`   ⚠️ Detail fetch failed for ${listing.title} (j${listing.id}): ${err?.message || err}`);
     }
 
-    const title = normalizeSpace(ld?.title || listing.title || '');
+    const title = normalizeSpace(detail?.title || listing.title || '');
     if (!title || title.length < 3) continue;
 
-    const rawDescription = ld?.description ? jobPostingDescriptionText(ld.description) : '';
+    const rawDescription = normalizeSpace(detail?.description || '');
     const description = rawDescription && rawDescription.split(/\s+/).length >= 15
       ? rawDescription
       : `${title} bei ${GALLIKER_COMPANY_NAME}.\n\n${GALLIKER_COMPANY_NAME} ist ein Schweizer Logistik- und Transportunternehmen mit Hauptsitz in ${DEFAULT_CITY} (LU) und Standorten in der ganzen Schweiz.\n• Vielseitige Aufgaben in einem eingespielten Team\n• Faire Anstellungsbedingungen\n• Moderne Infrastruktur und Fuhrpark`;
 
-    const addr = ld ? jobPostingAddress(ld) : { addressLocality: '', addressRegion: '', streetAddress: '', postalCode: '' };
+    const addr = gallikerAddressFromDetail(detail, listing.id);
     const city = addr.addressLocality || DEFAULT_CITY;
     const canton = pickCanton(addr.addressRegion, city);
     const postalCode = addr.postalCode || DEFAULT_POSTAL;
     const streetAddress = addr.streetAddress || DEFAULT_STREET;
-    const employmentType = detectEmploymentType(ld?.employmentType, `${title} ${description}`);
-    const publication = sourcePostingDateFields(ld?.datePosted);
+    const employmentType = detectEmploymentType(detail?.employmentType, `${title} ${description}`);
+    const publication = sourcePostingDateFields(detail?.datePosted);
 
     const sourceLang = detectLang(description || title, 'de');
     const jobSlug = slugify(`${title} ${GALLIKER_KEY} ${city}`);
-    const urlHash = createHash('sha1').update(listing.url).digest('hex').slice(0, 12);
+    const urlHash = createHash('sha1').update(listing.detailUrl).digest('hex').slice(0, 12);
 
     const job = {
       id: `${GALLIKER_KEY}-${urlHash}`,
@@ -210,8 +218,8 @@ export async function fetchAllGallikerJobs() {
       needsRetranslation: true,
       location: city,
       canton,
-      url: listing.url,
-      source: 'Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)',
+      url: listing.detailUrl,
+      source: `Galliker Dedicated Parser (REXX Systems ${GALLIKER_ATS_HOST})`,
       sourceLang,
       crawledAt: new Date().toISOString(),
 
@@ -229,16 +237,16 @@ export async function fetchAllGallikerJobs() {
       currency: 'CHF',
       featured: false,
       ...publication,
-      applyUrl: listing.url,
+      applyUrl: listing.detailUrl,
       requirements: [],
       requirementsByLocale: { [sourceLang]: [] },
-      externalId: String(listing.posId || ''),
+      externalId: String(listing.id || ''),
     };
 
     jobs.push(job);
-    console.log(`   ✅ ${title.substring(0, 70)} → ${city} (${canton}, ${listing.posId})`);
+    console.log(`   ✅ ${title.substring(0, 70)} → ${city} (${canton}, ${listing.id})`);
   }
 
-  console.log(`\n📋 Total ${GALLIKER_COMPANY_NAME} jobs discovered: ${jobs.length}`);
+  console.log(`\n📋 Total ${GALLIKER_COMPANY_NAME} jobs discovered: ${jobs.length} from ${listings.length} listings`);
   return jobs;
 }

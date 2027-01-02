@@ -1,47 +1,31 @@
-import { describe, it, expect } from 'vitest';
+import { afterEach, describe, it, expect, vi } from 'vitest';
 import {
   GALLIKER_KEY,
   GALLIKER_COMPANY_NAME,
+  fetchGallikerListingEntries,
   isGallikerJob,
   isTrustedDomain,
 } from '../scripts/lib/galliker-job-parser.mjs';
 import { slugify } from '../scripts/lib/crawler-template.mjs';
-import { parseReflineListing } from '../scripts/lib/refline-common.mjs';
-import { extractJobPostingLd, jobPostingDescriptionText, jobPostingAddress } from '../scripts/lib/jsonld-jobposting.mjs';
+import { extractRexxDetail, parseRexxListing } from '../scripts/lib/rexx-systems-job-parser-common.mjs';
 
-const REFLINE_TENANT = '878019';
-const REFLINE_HOST = 'apply.refline.ch';
+const GALLIKER_ATS_HOST = 'galliker-portal.rexx-systems.com';
+const LISTING_URL = `https://${GALLIKER_ATS_HOST}/stellenangebote.html`;
 
-// Real listing shape captured from https://apply.refline.ch/878019/positions.html
-// (table-row Refline template with an operationArea column, no workplace/
-// workload columns — same variant used by ZKB).
-const SAMPLE_LISTING_HTML = `
-<table class="jquery-tablesorter searchResult">
-  <thead>
-    <tr><th class="position">Stellentitel</th><th class="operationArea">Tätigkeitsbereich</th><th class="entryDate">Eintrittsdatum</th></tr>
-  </thead>
-  <tbody>
-    <tr class="even">
-      <td class="position"><a href="https://apply.refline.ch/878019/0043/pub/38/index.html" target="_blank">Chauffeur CE Autotransporte (a)</a></td>
-      <td class="operationArea">Chauffeur C / CE, Chauffeur B / BE</td>
-      <td class="entryDate">Sofort</td>
-    </tr>
-    <tr class="odd">
-      <td class="position"><a href="https://apply.refline.ch/878019/0042/pub/42/index.html" target="_blank">Chauffeure C / CE (a)</a></td>
-      <td class="operationArea">Chauffeur C / CE, Chauffeur B / BE</td>
-      <td class="entryDate">Sofort</td>
-    </tr>
-  </tbody>
-</table>
-`;
+function listingEntry(id: number, title = `Galliker position ${id}`) {
+  const detailUrl = `https://${GALLIKER_ATS_HOST}/Galliker-position-de-j${id}.html`;
+  return `<div class="joboffer_container" onclick="window.location.href='${detailUrl}'"><a target="_self" href="${detailUrl}">${title}</a></div>`;
+}
 
-// Real JSON-LD shape captured from a Galliker Refline detail page
-// (https://apply.refline.ch/878019/0042/pub/42/index.html).
-const SAMPLE_DETAIL_LD_SCRIPT = `
-<script type="application/ld+json">
-{"description":"<p>Von unserem Logistikzentrum in Altishofen aus beliefern wir mit unserem topmodernen Fuhrpark die gesamte Schweiz.</p><ul><li>Fuehrerschein Kat. CE</li><li>Erfahrung im Strassentransport</li></ul>","datePosted":"2024-03-21T14:14:35.464856+00:00","validThrough":"2026-12-31","jobLocationType":"","hiringOrganization":{"sameAs":"https://www.galliker.com","logo":"https://apply.refline.ch/878019/companies/master/img/logo.jpg","@type":"Organization","name":"Galliker Transport AG"},"title":"Chauffeure C / CE (a)","employmentType":["FULL_TIME"],"jobLocation":{"@type":"Place","address":{"addressCountry":"CH","addressLocality":"Altishofen","addressRegion":"LU","streetAddress":"Kantonsstrasse 2","postalCode":"6246","@type":"PostalAddress"}},"@context":"http://schema.org/","identifier":{"@type":"PropertyValue","value":"refline-878019-master","name":"Galliker Transport AG"},"@type":"JobPosting"}
-</script>
-`;
+function listingPage(ids: number[], nextStart?: number) {
+  const nextLink = nextStart === undefined ? '' : `<a href="/stellenangebote.html?start=${nextStart}">weiter</a>`;
+  return `<html><body>${ids.map((id) => listingEntry(id)).join('')}${nextLink}</body></html>`;
+}
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
 
 describe('Galliker crawler parser', () => {
   // ── Constants ──
@@ -64,7 +48,11 @@ describe('Galliker crawler parser', () => {
       expect(isGallikerJob({ url: 'https://www.galliker.com/jobs-karriere/offene-stellen/chje246-42' })).toBe(true);
     });
 
-    it('matches by Refline tenant URL (real ATS backend)', () => {
+    it('matches by the current REXX ATS detail URL', () => {
+      expect(isGallikerJob({ url: `https://${GALLIKER_ATS_HOST}/Chauffeur-de-j42.html` })).toBe(true);
+    });
+
+    it('continues matching legacy Refline tenant URLs in existing records', () => {
       expect(isGallikerJob({ url: 'https://apply.refline.ch/878019/0042/pub/42/index.html' })).toBe(true);
     });
 
@@ -85,7 +73,11 @@ describe('Galliker crawler parser', () => {
       expect(isTrustedDomain('https://www.galliker.com/jobs-karriere/offene-stellen/chje246-42')).toBe(true);
     });
 
-    it('trusts the Refline ATS host', () => {
+    it('trusts the current REXX ATS host', () => {
+      expect(isTrustedDomain(`https://${GALLIKER_ATS_HOST}/Chauffeur-de-j42.html`)).toBe(true);
+    });
+
+    it('continues trusting the legacy Refline ATS host', () => {
       expect(isTrustedDomain('https://apply.refline.ch/878019/0042/pub/42/index.html')).toBe(true);
     });
 
@@ -111,45 +103,74 @@ describe('Galliker crawler parser', () => {
     });
   });
 
-  // ── Refline listing reuse (shared factory, not duplicated) ──
-  describe('parseReflineListing (shared refline-common.mjs)', () => {
-    it('parses the Galliker table-row listing into position entries', () => {
-      const listings = parseReflineListing(SAMPLE_LISTING_HTML, {
-        listingHost: REFLINE_HOST,
-        tenant: REFLINE_TENANT,
-      });
-      expect(listings.length).toBe(2);
-      expect(listings[0]).toMatchObject({
-        posId: '0043',
-        title: 'Chauffeur CE Autotransporte (a)',
-      });
-      expect(listings[0].url).toBe('https://apply.refline.ch/878019/0043/pub/38/index.html');
-      expect(listings[1].posId).toBe('0042');
+  // ── REXX listing reuse (shared factory, not duplicated) ──
+  describe('parseRexxListing (shared rexx-systems parser)', () => {
+    it('parses Galliker REXX joboffer_container cards', () => {
+      const listings = parseRexxListing(listingPage([43, 42]));
+      expect(listings).toHaveLength(2);
+      expect(listings[0]).toMatchObject({ id: '43', title: 'Galliker position 43' });
+      expect(listings[0].detailUrl).toBe(`https://${GALLIKER_ATS_HOST}/Galliker-position-de-j43.html`);
+      expect(listings[1].id).toBe('42');
     });
   });
 
-  // ── JSON-LD extraction reuse (shared jsonld-jobposting.mjs) ──
-  describe('JSON-LD JobPosting extraction (shared jsonld-jobposting.mjs)', () => {
-    it('extracts title/description/jobLocation from the detail page', () => {
-      const ld = extractJobPostingLd(SAMPLE_DETAIL_LD_SCRIPT);
-      expect(ld).not.toBeNull();
-      expect(ld?.title).toBe('Chauffeure C / CE (a)');
-      expect(ld?.employmentType).toEqual(['FULL_TIME']);
+  describe('Galliker listing pagination', () => {
+    it('follows the source pagination links and returns all 39 listed positions', async () => {
+      const pages = new Map<string, string>();
+      const pageCounts = [10, 10, 10, 9];
+      let id = 1000;
+      for (let page = 0; page < pageCounts.length; page += 1) {
+        const ids = Array.from({ length: pageCounts[page] }, () => id++);
+        pages.set(page === 0 ? LISTING_URL : `${LISTING_URL}?start=${page * 10}`, listingPage(
+          ids,
+          page < pageCounts.length - 1 ? (page + 1) * 10 : undefined,
+        ));
+      }
+      const fetchMock = vi.fn(async (input: string | URL | Request) => {
+        const html = pages.get(String(input));
+        return new Response(html || '', { status: html ? 200 : 404 });
+      });
+      vi.stubGlobal('fetch', fetchMock);
 
-      const addr = jobPostingAddress(ld);
-      expect(addr.addressLocality).toBe('Altishofen');
-      expect(addr.addressRegion).toBe('LU');
-      expect(addr.postalCode).toBe('6246');
-      expect(addr.streetAddress).toBe('Kantonsstrasse 2');
+      const listings = await fetchGallikerListingEntries();
 
-      const description = jobPostingDescriptionText(ld?.description || '');
-      expect(description).toContain('Altishofen');
-      expect(description).toMatch(/•/); // <li> preserved as bullet
+      expect(listings).toHaveLength(39);
+      expect(new Set(listings.map((listing) => listing.id)).size).toBe(39);
+      expect(fetchMock.mock.calls.map(([url]) => String(url))).toEqual([
+        LISTING_URL,
+        `${LISTING_URL}?start=10`,
+        `${LISTING_URL}?start=20`,
+        `${LISTING_URL}?start=30`,
+      ]);
     });
 
-    it('returns null for HTML without JobPosting JSON-LD', () => {
-      expect(extractJobPostingLd('<html><body>no jsonld here</body></html>')).toBeNull();
+    it('fails closed when a full listing page has no next-page evidence', async () => {
+      vi.stubGlobal('fetch', vi.fn(async () => new Response(listingPage(
+        Array.from({ length: 10 }, (_, index) => 2000 + index),
+      ), { status: 200 })));
+
+      await expect(fetchGallikerListingEntries()).rejects.toThrow(/full but exposes no next page/);
     });
+  });
+
+  it('extracts source-backed REXX detail for a Galliker job', () => {
+    const detailUrl = `https://${GALLIKER_ATS_HOST}/Chauffeur-de-j42.html`;
+    const posting = {
+      '@context': 'https://schema.org',
+      '@type': 'JobPosting',
+      url: detailUrl,
+      title: 'Chauffeur CE Autotransporte (a)',
+      description: '<p>Von unserem Logistikzentrum in Altishofen aus beliefern wir die ganze Schweiz.</p><ul><li>Führerausweis CE</li><li>Erfahrung im Strassentransport</li></ul>',
+      datePosted: '2026-12-27',
+      employmentType: 'FULL_TIME',
+      jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressCountry: 'CH', addressLocality: 'Altishofen', addressRegion: 'LU', postalCode: '6246', streetAddress: 'Kantonsstrasse 2' } },
+    };
+    const detail = extractRexxDetail(`<script type="application/ld+json">${JSON.stringify(posting)}</script><h1>${posting.title}</h1>`, detailUrl);
+
+    expect(detail.title).toBe(posting.title);
+    expect(detail.description).toContain('Führerausweis CE');
+    expect(detail.datePosted).toBe('2026-12-27');
+    expect(detail.sourceAddresses).toContainEqual(expect.objectContaining({ addressLocality: 'Altishofen', addressRegion: 'LU', postalCode: '6246' }));
   });
 
   // ── Job Shape Validation ──
@@ -167,8 +188,8 @@ describe('Galliker crawler parser', () => {
       descriptionByLocale: { de: 'Von unserem Logistikzentrum in Altishofen aus beliefern wir die gesamte Schweiz.' },
       location: 'Altishofen',
       canton: 'LU',
-      url: 'https://apply.refline.ch/878019/0042/pub/42/index.html',
-      source: 'Galliker Dedicated Parser (Refline tenant 878019, JSON-LD)',
+      url: `https://${GALLIKER_ATS_HOST}/Chauffeur-de-j42.html`,
+      source: `Galliker Dedicated Parser (REXX Systems ${GALLIKER_ATS_HOST})`,
       sourceLang: 'de',
       crawledAt: new Date().toISOString(),
       addressLocality: 'Altishofen',
