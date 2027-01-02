@@ -618,6 +618,12 @@ esac
   };
 }
 
+// How long a test waits for the stubbed writer to START. Reaching that point spawns dozens of
+// processes (about 3 s on an idle machine), so a loaded runner needs room. It is a precondition, not
+// the property under test: the stop after SIGTERM keeps its own 5-second limit.
+const WRITER_START_LIMIT_MS = 30_000;
+const INTERRUPTED_TEST_TIMEOUT_MS = 60_000;
+
 async function runPublishInterrupted(name: string, env: Record<string, string>) {
   const dir = join(SCRATCH, name);
   const bin = join(dir, 'bin');
@@ -672,7 +678,7 @@ async function runPublishInterrupted(name: string, env: Record<string, string>) 
     child.once('exit', (code, signal) => resolve({ code, signal }));
   });
   const waitForCopyStart = async () => {
-    const deadline = Date.now() + 5_000;
+    const deadline = Date.now() + WRITER_START_LIMIT_MS;
     while (Date.now() < deadline) {
       if (readFileSync(copyEvents, 'utf8').includes('copy-started')) return;
       if (child.exitCode !== null || child.signalCode !== null) {
@@ -682,7 +688,7 @@ async function runPublishInterrupted(name: string, env: Record<string, string>) 
     }
     throw new Error(`image copy did not start before the test deadline: ${stderr}`);
   };
-  let deadline = setTimeout(() => child.kill('SIGKILL'), 5_000);
+  let deadline = setTimeout(() => child.kill('SIGKILL'), WRITER_START_LIMIT_MS);
   try {
     await waitForCopyStart();
     clearTimeout(deadline);
@@ -747,9 +753,9 @@ async function runUploadInterrupted(name: string, cdnKey = 'images/blog/cover.we
   const exit = new Promise<{ code: number | null; signal: NodeJS.Signals | null }>((resolve) => {
     child.once('exit', (code, signal) => resolve({ code, signal }));
   });
-  let deadline = setTimeout(() => child.kill('SIGKILL'), 5_000);
+  let deadline = setTimeout(() => child.kill('SIGKILL'), WRITER_START_LIMIT_MS);
   try {
-    const startDeadline = Date.now() + 5_000;
+    const startDeadline = Date.now() + WRITER_START_LIMIT_MS;
     while (Date.now() < startDeadline && !readFileSync(writerEvents, 'utf8').includes('copyto-started')) {
       if (child.exitCode !== null || child.signalCode !== null) {
         throw new Error(`single-file upload exited before copyto began (${child.exitCode ?? child.signalCode}): ${stderr}`);
@@ -849,9 +855,9 @@ printf 'unexpected-natural-exit\\n' >> "$STUB_PROCESS_EVENTS"
   const exit = new Promise<{ code: number | null; signal: NodeJS.Signals | null }>((resolve) => {
     child.once('exit', (code, signal) => resolve({ code, signal }));
   });
-  const deadline = setTimeout(() => child.kill('SIGKILL'), 7_000);
+  let deadline = setTimeout(() => child.kill('SIGKILL'), WRITER_START_LIMIT_MS);
   try {
-    const startDeadline = Date.now() + 5_000;
+    const startDeadline = Date.now() + WRITER_START_LIMIT_MS;
     while (Date.now() < startDeadline && !readFileSync(events, 'utf8').includes('writer-started')) {
       if (child.exitCode !== null || child.signalCode !== null) {
         throw new Error(`timeout writer exited before its child started (${child.exitCode ?? child.signalCode}): ${stderr}`);
@@ -861,6 +867,8 @@ printf 'unexpected-natural-exit\\n' >> "$STUB_PROCESS_EVENTS"
     if (!readFileSync(events, 'utf8').includes('writer-started')) {
       throw new Error(`timeout writer child did not start before the test deadline: ${stderr}`);
     }
+    clearTimeout(deadline);
+    deadline = setTimeout(() => child.kill('SIGKILL'), 7_000);
     child.kill('SIGTERM');
     return {
       ...(await exit),
@@ -975,7 +983,7 @@ describe('behaviour: the R2 images batch holds every present namespace lease', (
     expect(nextWriter.leaseCalls[0]).toBe('acquire:blog');
     expect(nextWriter.leaseCalls).toContain('release:{"version":1,"leases":[{"namespace":"blog","owner":"test-owner","leaseId":"acquired-blog-lease","expiresAt":1800000000000}]}');
     expect(existsSync(interrupted.leaseState)).toBe(false);
-  });
+  }, INTERRUPTED_TEST_TIMEOUT_MS);
 
   it('single-file image upload stops and reaps copyto before releasing its owned lease', async () => {
     const interrupted = await runUploadInterrupted('single-image-lease-term-cleanup');
@@ -1012,7 +1020,7 @@ describe('behaviour: the R2 images batch holds every present namespace lease', (
     expect(allLeaseCalls.filter((call) => call === 'acquire:blog')).toHaveLength(2);
     expect(allLeaseCalls.filter((call) => call.startsWith('release:'))).toHaveLength(2);
     expect(existsSync(interrupted.leaseState)).toBe(false);
-  });
+  }, INTERRUPTED_TEST_TIMEOUT_MS);
 
   it('single-file non-image upload stops and reaps copyto without acquiring or releasing an image lease', async () => {
     const interrupted = await runUploadInterrupted('single-page-lease-free-term-cleanup', 'edge/frontaliere/index.html');
@@ -1021,7 +1029,7 @@ describe('behaviour: the R2 images batch holds every present namespace lease', (
       .toEqual(['copyto-started', 'copyto-stopped']);
     expect(readFileSync(interrupted.leaseCalls, 'utf8').trim()).toBe('');
     expect(existsSync(interrupted.leaseState)).toBe(false);
-  });
+  }, INTERRUPTED_TEST_TIMEOUT_MS);
 
   it('verifies a caller-owned capability and never releases it', () => {
     const callerContext = '{"version":1,"leases":[{"namespace":"blog","owner":"test-owner","leaseId":"caller-owned","expiresAt":1800000000000}]}';
@@ -1132,7 +1140,7 @@ describe('behaviour: timeout cleanup retains the verified process group after it
     expect(result.events).not.toContain('lease-kept');
     expect(result.events).not.toContain('writer-after-stop');
     expect(result.events.indexOf('leader-term')).toBeLessThan(result.events.indexOf('release-safe'));
-  });
+  }, INTERRUPTED_TEST_TIMEOUT_MS);
 });
 
 describe('behaviour: an R2 call that never answers does not hang the CDN push', () => {
