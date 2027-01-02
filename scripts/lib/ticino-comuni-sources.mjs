@@ -158,21 +158,46 @@ export function parseAssoloListing(html, view) {
 
 /**
  * @param {string} html
- * @param {{ baseUrl: string, containerSelector: string, marker?: string }} view
+ * @param {{ baseUrl: string, containerSelector: string, marker?: string,
+ *   markerSelector?: string, rowSelector?: string, titleSelector?: string,
+ *   linkSelector?: string, linkAttribute?: string, linkQueryKey?: string,
+ *   nextSelector?: string }} view
  */
 export function parseDedicatedPage(html, view) {
   const dom = new JSDOM(String(html || '').replace(/<script[\s\S]*?<\/script>/gi, ''));
+  const unknown = (reason) => ({ recognized: false, empty: false, rows: [], hasNextPage: false, reason });
   try {
-    const container = dom.window.document.querySelector(view.containerSelector);
-    if (!container) {
-      return { recognized: false, empty: false, rows: [], hasNextPage: false, reason: `contenitore ${view.containerSelector} assente` };
+    const document = dom.window.document;
+    const container = document.querySelector(view.containerSelector);
+    if (!container) return unknown(`contenitore ${view.containerSelector} assente`);
+    const marker = String(view.marker || '').toLowerCase();
+    const markerNode = view.markerSelector ? document.querySelector(view.markerSelector) : document.body;
+    if (marker && !normalizeSpace(markerNode?.textContent).toLowerCase().includes(marker)) {
+      return unknown(`marcatore "${view.marker}" assente`);
     }
-    const marker = view.marker ? String(view.marker).toLowerCase() : '';
-    if (marker && !normalizeSpace(dom.window.document.body?.textContent).toLowerCase().includes(marker)) {
-      return { recognized: false, empty: false, rows: [], hasNextPage: false, reason: `marcatore "${view.marker}" assente` };
+    let rows;
+    if (view.rowSelector) {
+      rows = [];
+      for (const row of container.querySelectorAll(view.rowSelector)) {
+        const title = normalizeSpace(row.querySelector(view.titleSelector)?.textContent);
+        const href = row.querySelector(view.linkSelector)?.getAttribute(view.linkAttribute || 'href');
+        if (!title || !href || NAVIGATION_HREF_RE.test(href)) {
+          return unknown('riga del documento incompleta');
+        }
+        const url = new URL(href, view.baseUrl);
+        if (view.linkQueryKey) {
+          const id = url.searchParams.get(view.linkQueryKey);
+          if (!id || !/^\d+$/.test(id)) return unknown('identificativo del documento assente');
+          url.search = new URLSearchParams([[view.linkQueryKey, id]]).toString();
+        }
+        rows.push({ title, url: url.href, date: rowDate(spacedText(row)) });
+      }
+    } else {
+      rows = anchorRows(container, view.baseUrl, (href) => DOCUMENT_HREF_RE.test(href));
     }
-    const rows = anchorRows(container, view.baseUrl, (href) => DOCUMENT_HREF_RE.test(href));
-    return { recognized: true, empty: rows.length === 0, rows, hasNextPage: false };
+    const nextHref = view.nextSelector && container.querySelector(view.nextSelector)?.getAttribute('href');
+    const nextUrl = nextHref ? new URL(nextHref, view.baseUrl).href : null;
+    return { recognized: true, empty: rows.length === 0, rows, hasNextPage: Boolean(nextUrl), nextUrl };
   } finally {
     dom.window.close();
   }

@@ -72,6 +72,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const REGISTRY_PATH = path.join(ROOT, 'data', 'ticino-comuni-registry.json');
 const REFUSED_STATUS = new Set([401, 403, 406, 429, 451]);
 const MAX_SQUARESPACE_CATEGORY_PAGES = 5;
+const MAX_DEDICATED_PAGES = 5;
 
 export const TICINO_COMUNI_KEY = TICINO_COMUNI_FAMILY_KEY;
 export const TICINO_COMUNI_COMPANY_NAME = 'Comuni ticinesi';
@@ -84,6 +85,13 @@ export function loadTicinoComuniRegistry() {
 
 export function coveredTicinoComuni(registry = loadTicinoComuniRegistry()) {
   return registry.comuni.filter((entry) => entry.status === 'covered');
+}
+
+function createComuneClient(comuni) {
+  const browserHosts = comuni
+    .filter((entry) => entry.userAgent === 'browser')
+    .map((entry) => new URL(entry.listing.url).hostname);
+  return createPoliteClient({ browserHosts });
 }
 
 function hostsOf(entry) {
@@ -213,8 +221,43 @@ async function readComuneListing(entry, client, renderer, now) {
   if (listing.type === 'rendered-cityos') return readRenderedCityOs(listing, client, renderer);
   if (listing.type === 'squarespace-category') return readSquarespaceCategory(listing, client);
   if (listing.type === 'page') {
-    const html = await readListingPage(client, listing.url);
-    return [parseDedicatedPage(html, { ...listing, baseUrl: listing.url })];
+    const results = [];
+    const visited = new Set();
+    let url = listing.url;
+    while (url && results.length < MAX_DEDICATED_PAGES && !visited.has(url) && isTrustedComuneUrl(entry, url)) {
+      visited.add(url);
+      let html;
+      try {
+        html = await readListingPage(client, url);
+      } catch (error) {
+        if (!results.length) throw error;
+        return [...results, incompleteListingView('pagina successiva illeggibile')];
+      }
+      const parsed = parseDedicatedPage(html, { ...listing, baseUrl: url });
+      if (!parsed.recognized) {
+        return results.length ? [...results, incompleteListingView(parsed.reason)] : [parsed];
+      }
+      if (listing.detailSelector) {
+        const documents = [];
+        for (const row of parsed.rows) {
+          if (isTooOldToOpen(row.date, now)) continue;
+          if (!isTrustedComuneUrl(entry, row.url)) {
+            return [{ recognized: false, reason: 'URL della scheda fuori dal sito comunale' }];
+          }
+          const detail = await readListingPage(client, row.url);
+          const attachments = parseDedicatedPage(detail, { baseUrl: row.url, containerSelector: listing.detailSelector });
+          if (!attachments.recognized || attachments.empty) {
+            return [{ recognized: false, reason: 'scheda del concorso senza un bando leggibile' }];
+          }
+          documents.push(...attachments.rows.map((document) => ({ ...document, title: row.title, date: row.date })));
+        }
+        parsed.rows = documents;
+      }
+      results.push(parsed);
+      url = parsed.nextUrl;
+    }
+    if (url) results.push(incompleteListingView('paginazione non completata'));
+    return results;
   }
   const views = [{ text: ASSOLO_TEXT_QUERY, category: false }];
   if (listing.catParam || listing.catinv) views.unshift({ text: '', category: true });
@@ -339,7 +382,7 @@ function reportStampedEmpty(entry, evidence) {
  */
 export async function fetchTicinoComuneJobs(entry, {
   existingJobs = [],
-  client = createPoliteClient(),
+  client = createComuneClient([entry]),
   extractPdf = extractPdfJobContentFromUrl,
   renderer = createPageRenderer(),
   now = new Date(),
@@ -461,7 +504,7 @@ export async function fetchAllTicinoComuniJobs({
   existingJobs = [],
   comuni = coveredTicinoComuni(),
   fetchComune = fetchTicinoComuneJobs,
-  client = createPoliteClient(),
+  client = createComuneClient(comuni),
   extractPdf = extractPdfJobContentFromUrl,
   renderer = createPageRenderer(),
   concurrency = COMUNI_CONCURRENCY,

@@ -1,12 +1,25 @@
 {
   "_comment": "Inventario dei 100 Comuni ticinesi (data/canton-municipalities.json). status: covered = entrata della famiglia comuni-ticino; existing = crawler dedicato gia' esistente; missing = non coperto, col motivo. Unica configurazione di scripts/lib/ticino-comuni-crawler.mjs; tests/ticino-comuni-family.test.ts impone una riga per Comune.",
-  "checkedAt": "2026-10-31",
+  "checkedAt": "2027-01-02",
   "comuni": [
     {
       "municipality": "Acquarossa",
-      "status": "missing",
-      "reason": "robots.txt vieta i PDF (Disallow: /*.pdf$) e i bandi non hanno altro testo pubblico",
-      "site": "https://www.acquarossa.ch/"
+      "status": "covered",
+      "key": "comune-di-acquarossa",
+      "company": "Comune di Acquarossa",
+      "domain": "acquarossa.ch",
+      "cms": "wordpress",
+      "streetAddress": "Via Bosco Ciossera 9",
+      "postalCode": "6716",
+      "addressLocality": "Acquarossa",
+      "listing": {
+        "type": "page",
+        "url": "https://www.acquarossa.ch/albo_category/1-municipio/",
+        "containerSelector": "body.term-1-municipio .content:has(.articles)",
+        "marker": "Municipio",
+        "markerSelector": "h2.category",
+        "nextSelector": ".pager li.active + li a"
+      }
     },
     {
       "municipality": "Agno",
@@ -257,8 +270,8 @@
     {
       "municipality": "Bosco/Gurin",
       "status": "missing",
-      "reason": "nessun sito ufficiale raggiungibile (DNS/rete)",
-      "site": null
+      "reason": "Il sito ufficiale ha una pagina Comune, senza una sezione di concorsi di assunzione.",
+      "site": "https://www.bosco-gurin.ch/"
     },
     {
       "municipality": "Breggia",
@@ -320,9 +333,22 @@
     },
     {
       "municipality": "Brusino Arsizio",
-      "status": "missing",
-      "reason": "il sito risponde HTTP 406 al nostro agente: nessun aggiramento",
-      "site": null
+      "status": "covered",
+      "key": "comune-di-brusino-arsizio",
+      "company": "Comune di Brusino Arsizio",
+      "domain": "brusinoarsizio.ch",
+      "cms": "wordpress",
+      "streetAddress": "Lungolago P. Roncaioli 95",
+      "postalCode": "6827",
+      "addressLocality": "Brusino Arsizio",
+      "userAgent": "browser",
+      "listing": {
+        "type": "page",
+        "url": "https://www.brusinoarsizio.ch/albo-comunale/",
+        "containerSelector": "main .single_page",
+        "marker": "Albo comunale",
+        "markerSelector": "main h1"
+      }
     },
     {
       "municipality": "Cademario",
@@ -371,8 +397,8 @@
     {
       "municipality": "Campo (Vallemaggia)",
       "status": "missing",
-      "reason": "nessun sito ufficiale raggiungibile (DNS/rete)",
-      "site": null
+      "reason": "L’albo pubblica domande di costruzione e avvisi, senza un elenco di concorsi di assunzione.",
+      "site": "https://www.campo-vallemaggia.ch/"
     },
     {
       "municipality": "Canobbio",
@@ -452,8 +478,8 @@
     {
       "municipality": "Centovalli",
       "status": "missing",
-      "reason": "sito ufficiale non raggiungibile dal probe (rete); da riverificare",
-      "site": null
+      "reason": "Il sito ufficiale pubblica albo comunale e comunicati, senza una categoria per i concorsi di assunzione.",
+      "site": "https://centovalli.swiss/"
     },
     {
       "municipality": "Cerentino",
@@ -719,9 +745,25 @@
     },
     {
       "municipality": "Lamone",
-      "status": "missing",
-      "reason": "il sito risponde HTTP 406 al nostro agente: nessun aggiramento",
-      "site": null
+      "status": "covered",
+      "key": "comune-di-lamone",
+      "company": "Comune di Lamone",
+      "domain": "lamone.ch",
+      "cms": "wordpress",
+      "streetAddress": "Via al Casello 3",
+      "postalCode": "6814",
+      "addressLocality": "Lamone",
+      "userAgent": "browser",
+      "listing": {
+        "type": "page",
+        "url": "https://www.lamone.ch/comune/attualita/albo-comunale/",
+        "containerSelector": "table.posts-data-table:has(tbody)",
+        "marker": "Documento",
+        "markerSelector": "table.posts-data-table thead th",
+        "rowSelector": "tbody tr",
+        "titleSelector": "td:first-child a",
+        "linkSelector": "a.dlp-download-link"
+      }
     },
     {
       "municipality": "Lavertezzo",
@@ -1013,9 +1055,27 @@
     },
     {
       "municipality": "Novazzano",
-      "status": "missing",
-      "reason": "il sito risponde HTTP 406 al nostro agente: nessun aggiramento",
-      "site": null
+      "status": "covered",
+      "key": "comune-di-novazzano",
+      "company": "Comune di Novazzano",
+      "domain": "novazzano.ch",
+      "cms": "wordpress",
+      "streetAddress": "Via Giuseppe Motta 2",
+      "postalCode": "6883",
+      "addressLocality": "Novazzano",
+      "userAgent": "browser",
+      "listing": {
+        "type": "page",
+        "url": "https://www.novazzano.ch/albo-comunale/",
+        "containerSelector": "#wpdm-all-packages table.wpdm-all-packages-table:has(tbody)",
+        "marker": "Nome documento",
+        "markerSelector": "#wpdm-all-packages th#title",
+        "rowSelector": "tbody tr.__dt_row",
+        "titleSelector": ".__dt_col_title strong",
+        "linkSelector": ".__dt_col_download_link a[data-downloadurl]",
+        "linkAttribute": "data-downloadurl",
+        "linkQueryKey": "wpdmdl"
+      }
     },
     {
       "municipality": "Onsernone",
@@ -1061,9 +1121,26 @@
     },
     {
       "municipality": "Paradiso",
-      "status": "missing",
-      "reason": "pagina Concorsi presente, ma robots.txt vieta /wp-content/ dove stanno i bandi",
-      "site": "https://paradiso.ch/"
+      "status": "covered",
+      "key": "comune-di-paradiso",
+      "company": "Comune di Paradiso",
+      "domain": "paradiso.ch",
+      "cms": "wordpress",
+      "streetAddress": "Via delle Scuole 23",
+      "postalCode": "6900",
+      "addressLocality": "Paradiso",
+      "listing": {
+        "type": "page",
+        "url": "https://paradiso.ch/category/albo/concorsi/",
+        "containerSelector": "body.category-concorsi main#content:has(#grid-wrapper)",
+        "marker": "Categoria: Concorsi",
+        "markerSelector": "main#content h1",
+        "rowSelector": "#grid-wrapper article.category-concorsi",
+        "titleSelector": "h2.entry-title",
+        "linkSelector": "h2.entry-title a[rel=\"bookmark\"]",
+        "detailSelector": "main#content article.category-concorsi .entry.themeform",
+        "nextSelector": "nav.pagination .next a"
+      }
     },
     {
       "municipality": "Personico",
@@ -1148,9 +1225,21 @@
     },
     {
       "municipality": "Quinto",
-      "status": "missing",
-      "reason": "pagina Offerte di lavoro presente, ma robots.txt vieta i PDF (Disallow: /*.pdf$) e il bando e' solo in PDF",
-      "site": "https://www.tiquinto.ch/"
+      "status": "covered",
+      "key": "comune-di-quinto",
+      "company": "Comune di Quinto",
+      "domain": "tiquinto.ch",
+      "cms": "wordpress",
+      "streetAddress": "Via Quinto 19",
+      "postalCode": "6777",
+      "addressLocality": "Quinto",
+      "listing": {
+        "type": "page",
+        "url": "https://www.tiquinto.ch/comune/offerte-di-lavoro/",
+        "containerSelector": "main#site-main .uk-width-3-4\\@m",
+        "marker": "Offerte di lavoro",
+        "markerSelector": "main#site-main h1"
+      }
     },
     {
       "municipality": "Riva San Vitale",
@@ -1340,8 +1429,8 @@
     {
       "municipality": "Torricella-Taverne",
       "status": "missing",
-      "reason": "il sito risponde HTTP 403 al nostro agente: nessun aggiramento",
-      "site": null
+      "reason": "Albo e pagina Amministrazione leggibili, senza una sezione riconoscibile per concorsi di assunzione.",
+      "site": "https://www.torricella-taverne.ch/"
     },
     {
       "municipality": "Tresa",

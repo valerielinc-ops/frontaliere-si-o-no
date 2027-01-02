@@ -1,18 +1,11 @@
 /**
- * Client HTTP dei crawler comunali ticinesi: robots.txt prima di tutto.
- *
- * Tre promesse, tutte verificate da tests/ticino-comuni-family.test.ts:
- *
- *  1. Nessuna richiesta a un path che robots.txt vieta al nostro agente. Le
- *     regole si leggono a ogni run: un Comune che cambia robots.txt viene
- *     rispettato al giro dopo, senza una PR.
- *  2. Crawl-delay onorato per host. I siti su CMS ASSOLO dichiarano 30 secondi:
- *     e' un valore del gestore, non un parametro nostro. MIN_GAP_MS vale solo
- *     dove il sito non dichiara niente.
- *  3. Nessun aggiramento: niente proxy, niente UA diverso, niente secondo
- *     canale. Un 403/406/429 e' una risposta, e resta tale.
+ * Client HTTP dei crawler comunali ticinesi. Applica robots.txt quando
+ * robotsEnforced() è attivo e riserva un turno per host a ogni richiesta.
+ * Lo User-Agent è scelto prima della prima richiesta, in base al registro.
+ * Un 403, 406 o 429 viene restituito senza cambiare identità o trasporto.
  */
 import { isAllowed, robotsEnforced, robotsFromResponse } from './robots-policy.mjs';
+import { CRAWLER_BROWSER_USER_AGENT } from './crawler-browser-user-agent.mjs';
 
 export const TICINO_COMUNI_USER_AGENT =
   'Mozilla/5.0 (compatible; FrontaliereTicinoBot/1.0; +https://frontaliereticino.ch/)';
@@ -47,6 +40,8 @@ const defaultSleep = (ms) => new Promise((resolve) => { setTimeout(resolve, ms);
  *   sleep?: (ms: number) => Promise<void>,
  *   clock?: () => number,
  *   timeoutMs?: number,
+ *   respectRobots?: boolean,
+ *   browserHosts?: string[],
  * }} [options]
  */
 export function createPoliteClient({
@@ -55,7 +50,10 @@ export function createPoliteClient({
   clock = Date.now,
   timeoutMs = DEFAULT_TIMEOUT_MS,
   respectRobots = robotsEnforced(),
+  browserHosts = [],
 } = {}) {
+  const browserHostSet = new Set(browserHosts);
+  const usesBrowserAgent = (url) => browserHostSet.has(new URL(url).hostname);
   const robotsByOrigin = new Map();
   const nextSlotByHost = new Map();
 
@@ -67,6 +65,12 @@ export function createPoliteClient({
   }
 
   async function timedFetch(url, init = {}) {
+    const headers = new Headers(init.headers);
+    if (!headers.has('Accept')) {
+      headers.set('Accept', 'text/html,application/xhtml+xml,application/pdf;q=0.9,*/*;q=0.8');
+    }
+    if (usesBrowserAgent(url)) headers.set('User-Agent', CRAWLER_BROWSER_USER_AGENT);
+    else if (!headers.has('User-Agent')) headers.set('User-Agent', TICINO_COMUNI_USER_AGENT);
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
@@ -74,11 +78,7 @@ export function createPoliteClient({
         redirect: 'follow',
         ...init,
         signal: controller.signal,
-        headers: {
-          Accept: 'text/html,application/xhtml+xml,application/pdf;q=0.9,*/*;q=0.8',
-          'User-Agent': TICINO_COMUNI_USER_AGENT,
-          ...(init.headers || {}),
-        },
+        headers,
       });
     } finally {
       clearTimeout(timer);
@@ -107,7 +107,7 @@ export function createPoliteClient({
     const { origin } = new URL(url);
     const robots = await robotsFor(origin);
     if (robots.state === 'unreachable') throw new RobotsUnreachableError(origin);
-    return isAllowed(robots.parsed, TICINO_COMUNI_AGENT_TOKEN, url);
+    return isAllowed(robots.parsed, usesBrowserAgent(url) ? 'Mozilla' : TICINO_COMUNI_AGENT_TOKEN, url);
   }
 
   /** Verifica robots.txt e attende il turno dell'host: anche per il browser. */

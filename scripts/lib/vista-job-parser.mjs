@@ -19,6 +19,7 @@
  * carry a JSON-LD `JobPosting` block — the same enrichment pattern used by
  * RSS Surselva.
  */
+import { CRAWLER_BROWSER_USER_AGENT } from './crawler-browser-user-agent.mjs';
 import { sourcePostingDateFields, mergeSourcePostingDates } from './source-posting-date.mjs';
 import { extractJobPostingLd } from './jsonld-jobposting.mjs';
 import { createHash } from 'node:crypto';
@@ -45,8 +46,7 @@ const USER_AGENT = process.env.JOBS_CRAWLER_USER_AGENT
  * HTTP 406 to the default bot UA. The Ostendis API itself accepts the bot UA
  * but detail-page hydration needs a stock browser fingerprint.
  */
-const BROWSER_USER_AGENT = process.env.JOBS_CRAWLER_BROWSER_USER_AGENT
-  || 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/119.0.0.0 Safari/537.36';
+const BROWSER_USER_AGENT = CRAWLER_BROWSER_USER_AGENT;
 
 function normalize(value = '') {
   return String(value || '').trim().toLowerCase();
