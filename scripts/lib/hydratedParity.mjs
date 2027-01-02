@@ -44,6 +44,20 @@ export function idsInRegistryChunk(source) {
   return out;
 }
 
+/** Number of article rows in the registry bundle, matching the runtime array length. */
+export function registryArticleCountInChunk(source) {
+  return [...String(source || '').matchAll(/\bid:"([a-z0-9][a-z0-9-]*)"/g)].length;
+}
+
+/** Latest article publication date in the article registry bundle. */
+export function newestDateInRegistryChunk(source) {
+  let newest = null;
+  for (const match of String(source || '').matchAll(/\bdate:"(\d{4}-\d{2}-\d{2})"/g)) {
+    if (newest === null || match[1] > newest) newest = match[1];
+  }
+  return newest;
+}
+
 /**
  * Read the id → locale-slug map emitted in the live router chunk.
  *

@@ -98,9 +98,11 @@
  */
 
 import { readFileSync } from 'node:fs';
+import { coversPublishedMembership, shouldFetchFullArticleIndex } from '../lib/article-overlay-coverage.mjs';
 import { DEFAULT_ARTICLES_API_BASE } from '../lib/articles-api-default-base.mjs';
 import {
-  renderedSlugs, idsInRegistryChunk, slugRegistryInChunk, reverseSlugRegistry,
+  renderedSlugs, idsInRegistryChunk, registryArticleCountInChunk, newestDateInRegistryChunk,
+  slugRegistryInChunk, reverseSlugRegistry,
   missingFromClient, divergentSurfaces,
   divergenceVerdict,
 } from '../lib/hydratedParity.mjs';
@@ -259,6 +261,38 @@ const report = {
   surfaces: {},
 };
 
+const isUsableOverlayArticle = (article) => article && typeof article.id === 'string'
+  && article.id.length > 0 && typeof article.title === 'string' && article.title.length > 0;
+
+function parseOverlayIndex(body) {
+  if (!Array.isArray(body?.articles)) return null;
+  return {
+    articles: body.articles.filter(isUsableOverlayArticle),
+    total: typeof body.total === 'number' ? body.total : 0,
+    oldest: typeof body.oldest === 'string' ? body.oldest : null,
+  };
+}
+
+function mergeOverlayIndexes(variants) {
+  if (variants.length === 0) return null;
+  const articles = [];
+  const seen = new Set();
+  for (const index of variants) {
+    for (const article of index.articles) {
+      if (seen.has(article.id)) continue;
+      seen.add(article.id);
+      articles.push(article);
+    }
+  }
+  const oldest = variants.map((index) => index.oldest)
+    .filter((value) => value !== null).sort()[0] ?? null;
+  return {
+    articles,
+    total: Math.max(...variants.map((index) => index.total)),
+    oldest,
+  };
+}
+
 let hub;
 try {
   hub = await getText(`${SITE}${HUB}`, { 'User-Agent': BROWSER_HEADERS['User-Agent'] });
@@ -314,34 +348,113 @@ try {
  */
 const chunkIds = new Set();
 let clientRouterRegistry = {};
+let bundledNewest = null;
+let bundledCount = 0;
 for (const url of CLIENT_SURFACES) {
   try {
     const r = await getText(url, BROWSER_HEADERS);
     report.surfaces[url] = { bytes: r.body.length, lastModified: r.lastModified };
     for (const id of idsInRegistryChunk(r.body)) chunkIds.add(id);
+    if (url === CLIENT_SURFACES[0]) {
+      bundledCount = registryArticleCountInChunk(r.body);
+      bundledNewest = newestDateInRegistryChunk(r.body);
+    }
     if (url === CLIENT_SURFACES[1]) clientRouterRegistry = slugRegistryInChunk(r.body);
   } catch (err) {
     fail(`client surface unreadable (${url}): ${err.message}`);
   }
 }
 const overlayIds = { bare: new Set(), rotated: new Set() };
+const overlayVariants = [];
 for (const [which, url] of [['bare', OVERLAY_BASE], ['rotated', OVERLAY_ROTATED]]) {
   try {
     const r = await getText(url, BROWSER_HEADERS);
     report.surfaces[url] = { bytes: r.body.length, lastModified: r.lastModified };
-    for (const a of JSON.parse(r.body)?.articles ?? []) {
-      // Match services/articlesOverlay.ts:isUsable exactly. An id in a record
-      // React will discard is not client-held data and must not make parity
-      // pass merely because malformed JSON happened to name the article.
-      if (a && typeof a.id === 'string' && a.id.length > 0
-          && typeof a.title === 'string' && a.title.length > 0) {
-        overlayIds[which].add(a.id);
-      }
+    const index = parseOverlayIndex(JSON.parse(r.body));
+    if (index) {
+      overlayVariants.push(index);
+      for (const article of index.articles) overlayIds[which].add(article.id);
     }
-  } catch (err) {
-    fail(`overlay index unreadable (${url}): ${err.message}`);
+  } catch {
+    // The runtime unions both cache identities and keeps the usable one when
+    // the other request fails. An article missing from both remains a failure.
   }
 }
+const recent = mergeOverlayIndexes(overlayVariants);
+
+// Match the browser's manifest read and use its count and membership digest to
+// decide whether the recent window is enough. A stale recent index may need
+// the same complete-index recovery that the component performs at runtime.
+const overlayPath = `/data/blog-index-${SECTION}-${LOCALE}.json`;
+const fullOverlayPath = overlayPath.replace(/\.json$/, '-full.json');
+const manifestUrl = `${API}/manifest.json?v=${OVERLAY_BUCKET}`;
+let publishedCount = null;
+let membership = null;
+try {
+  const r = await getText(manifestUrl, BROWSER_HEADERS);
+  report.surfaces[manifestUrl] = { bytes: r.body.length, lastModified: r.lastModified };
+  const manifest = JSON.parse(r.body);
+  const countKey = SECTION === 'svizzera' ? 'swissArticles' : 'articles';
+  const count = manifest?.counts?.[countKey];
+  if (typeof count === 'number' && Number.isSafeInteger(count) && count >= 0) publishedCount = count;
+  const candidate = manifest?.blogIndexMembership?.[overlayPath.slice(1)];
+  if (typeof candidate?.count === 'number' && Number.isSafeInteger(candidate.count)
+      && candidate.count >= 0 && typeof candidate.sha256 === 'string'
+      && /^[a-f0-9]{64}$/.test(candidate.sha256)) {
+    membership = { count: candidate.count, sha256: candidate.sha256 };
+  }
+} catch {
+  // The runtime treats coverage as unavailable and falls back to its count and
+  // date triggers when the manifest cannot be read.
+}
+
+const membershipCovered = recent
+  ? await coversPublishedMembership(membership, chunkIds, recent)
+  : false;
+const fullIndexAttempted = recent && shouldFetchFullArticleIndex({
+  bundledCount,
+  bundledNewest,
+  bundledIds: chunkIds,
+  recent,
+  publishedCount,
+  membership,
+  membershipCovered,
+});
+let fullIndexAdded = 0;
+let effectiveOverlay = recent;
+if (fullIndexAttempted) {
+  const fullUrls = [
+    `${CDN}${fullOverlayPath}`,
+    `${CDN}${fullOverlayPath}?v=${OVERLAY_BUCKET}`,
+  ];
+  const fullIndexes = (await Promise.all(fullUrls.map(async (url) => {
+    try {
+      const r = await getText(url, BROWSER_HEADERS);
+      report.surfaces[url] = { bytes: r.body.length, lastModified: r.lastModified };
+      return parseOverlayIndex(JSON.parse(r.body));
+    } catch {
+      // The runtime keeps the recent window if the complete index is absent.
+      return null;
+    }
+  }))).filter((index) => index !== null);
+  const full = mergeOverlayIndexes(fullIndexes);
+  if (full) {
+    const merged = mergeOverlayIndexes([recent, full]);
+    if (merged && merged.articles.length > recent.articles.length) {
+      fullIndexAdded = merged.articles.length - recent.articles.length;
+      effectiveOverlay = merged;
+    }
+  }
+}
+report.overlayCoverage = {
+  bundledCount,
+  bundledIdCount: chunkIds.size,
+  recentCount: recent?.articles.length ?? 0,
+  publishedCount,
+  membershipCovered,
+  fullIndexAttempted: Boolean(fullIndexAttempted),
+  fullIndexAdded,
+};
 
 // The mechanism chunks carry no ids; they are read only so the divergence
 // check below can see whether the client itself is being served stale.
@@ -357,8 +470,7 @@ for (const url of CODE_SURFACES) {
 // Match services/articlesOverlay.ts: the current client unions both cache
 // identities, because either one can be the fresher copy during publication.
 const clientIds = new Set(chunkIds);
-for (const id of overlayIds.bare) clientIds.add(id);
-for (const id of overlayIds.rotated) clientIds.add(id);
+for (const article of effectiveOverlay?.articles ?? []) clientIds.add(article.id);
 report.clientIds = clientIds.size;
 
 // A corpus-main handoff can reach the hub and the client chunks before the

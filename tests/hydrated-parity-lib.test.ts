@@ -5,7 +5,8 @@
 // three decisions that actually decide its verdict.
 import { describe, it, expect } from 'vitest';
 import {
-  renderedSlugs, idsInRegistryChunk, slugRegistryInChunk, reverseSlugRegistry,
+  renderedSlugs, idsInRegistryChunk, registryArticleCountInChunk, newestDateInRegistryChunk,
+  slugRegistryInChunk, reverseSlugRegistry,
   missingFromClient, divergentSurfaces,
   divergenceVerdict,
 } from '../scripts/lib/hydratedParity.mjs';
@@ -53,6 +54,22 @@ describe('idsInRegistryChunk — ids out of minified JS', () => {
   it('is total on junk', () => {
     expect(idsInRegistryChunk('').size).toBe(0);
     expect(idsInRegistryChunk(undefined as unknown as string).size).toBe(0);
+  });
+
+  it('counts rows even if a malformed bundle repeats an id', () => {
+    expect(registryArticleCountInChunk('const a=[{id:"one"},{id:"one"}];')).toBe(2);
+  });
+});
+
+describe('newestDateInRegistryChunk — publication boundary for the overlay window', () => {
+  it('uses article publication dates and ignores updatedAt dates', () => {
+    const chunk = 'const a=[{id:"older",date:"2026-01-02",updatedAt:"2026-12-30"},'
+      + '{id:"newer",date:"2026-11-04"}];';
+    expect(newestDateInRegistryChunk(chunk)).toBe('2026-11-04');
+  });
+
+  it('returns null when the registry exposes no article dates', () => {
+    expect(newestDateInRegistryChunk('const a=[{id:"a"}];')).toBeNull();
   });
 });
 

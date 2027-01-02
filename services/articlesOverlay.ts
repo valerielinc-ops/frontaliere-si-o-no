@@ -27,6 +27,7 @@
 import { cdnDataUrl, cdnFreshUrl } from '@/services/cdnDataBase';
 import { articlesApiBase } from '@/services/articlesApiBase';
 import { mergeArticleMetaOverlay } from '@/services/i18n';
+import { coversPublishedMembership, shouldFetchFullArticleIndex } from '../scripts/lib/article-overlay-coverage.mjs';
 import type { Locale } from '@/services/i18n';
 import type { ArticleSection } from '@/services/articleSections';
 import { getAuthorBySlug } from '@/data/authors';
@@ -224,26 +225,6 @@ async function fetchPublishedOverlayCoverage(
   }
 }
 
-/** Counts alone cannot prove that a deleted row did not mask a missing one. */
-async function coversPublishedMembership(
-  membership: PublishedOverlayCoverage['membership'],
-  bundledIds: ReadonlySet<string> | undefined,
-  recent: OverlayIndex,
-): Promise<boolean> {
-  if (!membership || !bundledIds || !globalThis.crypto?.subtle) return false;
-  const covered = new Set(bundledIds);
-  for (const article of recent.articles) covered.add(article.id);
-  if (covered.size !== membership.count) return false;
-  try {
-    const payload = new TextEncoder().encode(JSON.stringify([...covered].sort()));
-    const bytes = new Uint8Array(await globalThis.crypto.subtle.digest('SHA-256', payload));
-    const digest = Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
-    return digest === membership.sha256;
-  } catch {
-    return false;
-  }
-}
-
 /** Read both cache identities of the complete index and merge their rows by id. */
 async function fetchFullIndex(path: string): Promise<OverlayIndex | null> {
   const bareUrl = cdnDataUrl(path);
@@ -290,39 +271,18 @@ export async function fetchArticleOverlay(
   if (!recent) return [];
   const publishedCount = coverage?.count ?? null;
 
-  // Two independent triggers, because the count on its own has a blind spot.
-  //
-  // The count estimates the gap as `total - bundledCount`, but the real gap is
-  // against the INTERSECTION: ids this build ships that the corpus has since
-  // dropped inflate `bundledCount` and mask a genuine shortfall. The date test
-  // has no such blind spot — if this build's newest article predates the
-  // window's oldest entry, the window starts after the bundle ends and there
-  // is provably something in between, whatever the counts say. `oldest` is
-  // published for exactly this.
-  const freshInWindow = bundledIds
-    ? recent.articles.filter((article) => !bundledIds.has(article.id)).length
-    : null;
-  const countSaysGap = typeof bundledCount === 'number'
-    && bundledCount + (freshInWindow ?? recent.articles.length) < recent.total;
-  const dateSaysGap =
-    typeof bundledNewest === 'string' && recent.oldest !== null && bundledNewest < recent.oldest;
-  // The recent index can report the publisher's current total while still
-  // missing a row during a cross-surface handoff. Preserve the manifest's
-  // escalation whenever the corpus has advanced beyond this bundle;
-  // `recent.total` alone cannot prove that every published row is present.
-  const manifestSaysGap = typeof bundledCount === 'number' && publishedCount !== null
-    && publishedCount > bundledCount;
-  // A new row in the recent window can replace a bundled row the corpus has
-  // removed. If the manifest total has not moved past this bundle, the scalar
-  // count cannot rule out that replacement hiding another row outside the
-  // window, so verify against the complete index.
-  const replacementMayHideGap = typeof bundledCount === 'number'
-    && freshInWindow !== null && freshInWindow > 0
-    && (publishedCount === null || publishedCount <= bundledCount);
-
   const membership = coverage?.membership ?? null;
-  if (await coversPublishedMembership(membership, bundledIds, recent)) return recent.articles;
-  if ((membership && bundledIds) || countSaysGap || dateSaysGap || manifestSaysGap || replacementMayHideGap) {
+  const membershipCovered = await coversPublishedMembership(membership, bundledIds, recent);
+  if (membershipCovered) return recent.articles;
+  if (shouldFetchFullArticleIndex({
+    bundledCount,
+    bundledNewest,
+    bundledIds,
+    recent,
+    publishedCount,
+    membership,
+    membershipCovered,
+  })) {
     const full = await fetchFullIndex(`/data/blog-index-${section}-${locale}-full.json`);
     // Still fail-open: a missing or malformed full index leaves the window's
     // entries in place rather than dropping the overlay altogether.
