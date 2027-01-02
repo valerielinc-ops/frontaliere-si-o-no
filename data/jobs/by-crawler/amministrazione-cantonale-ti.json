@@ -1,7 +1,7 @@
 {
   "crawlerKey": "amministrazione-cantonale-ti",
-  "assembledAt": "2027-01-01T23:07:40.906Z",
-  "runId": "179883726829980621",
+  "assembledAt": "2027-01-02T10:53:07.662Z",
+  "runId": "179888047129981341",
   "jobs": [
     {
       "id": "company-213hja",
@@ -24,7 +24,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "amministrazione-cantonale-ti",
       "companyDomain": "concorsi.ti.ch",
-      "crawledAt": "2027-01-01T23:07:11.852Z",
+      "crawledAt": "2027-01-02T10:52:38.150Z",
       "firstSeenAt": "2026-10-04T09:24:55.135Z",
       "titleByLocale": {
         "it": "Stagiste/i per il conseguimento della maturità professionale commerciale (52 settimane) presso l’Amministrazione cantonale",
@@ -83,7 +83,7 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-31T23:07:11.852Z",
+      "validThrough": "2027-02-01T10:52:38.150Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.concorsi.ti.ch/offerte-d'impieghi.html?yid=4291",
       "experienceLevel": "intern"
@@ -111,7 +111,7 @@
       "salaryMax": 73185,
       "companyKey": "amministrazione-cantonale-ti",
       "companyDomain": "concorsi.ti.ch",
-      "crawledAt": "2027-01-01T23:07:11.852Z",
+      "crawledAt": "2027-01-02T10:52:38.150Z",
       "firstSeenAt": "2026-11-03T09:57:52.940Z",
       "titleByLocale": {
         "it": "Concorso generale 2027 Collaboratori/trici amministrativi/e, addetti/e al servizio accoglienza, addetti/e agli assicurati III, consulenti telefonici/che, esattori/trici, gestori/trici fallimentari, segretari/e, segretari/e aggiunti/e, tassatori/trici e Responsabile amministrativo presso l’Amministrazione cantonale",
@@ -128,8 +128,8 @@
       "slugByLocale": {
         "it": "concorso-generale-2026-collaboratori-trici-amministrativi-e-addetti-e-al-servizio-accoglienza-addetti-e-agli-assicurati-iii-consulenti-telef-213zbv",
         "en": "general-competition-2026-employees-administrative-staff-reception-staff-insured-persons-iii-telephone-advisors-telephone",
-        "de": "allgemeiner-wettbewerb-2027-verwaltungsmitarbeiter-innen-mitarbeitende-im-empfangsdienst-sachbearbeiter-innen",
-        "fr": "concours-general-2027-collaborateur-rice-s-administratif-ve-s-prepose-e-s-au-service-d-accueil-prepose-e-s-aux-assure-e"
+        "de": "allgemeine-konkurrenz-2026-verwaltungshelfer-innen-empfangspersonal-versicherungs-iii-personal-telefonberater-innen",
+        "fr": "concours-general-2026-salaries-personnel-administratif-personnel-d-accueil-assures-iii-conseillers-telephoniques"
       },
       "requirementsByLocale": {},
       "sourceLang": "it",
@@ -147,13 +147,13 @@
           "concorso-generale-2027-collaboratori-trici-amministrativi-e-addetti-e-al-servizio-accoglienza-addetti-e-agli-assicurati-iii-consulenti-telef-213gye",
           "concorso-generale-2027-collaboratori-trici-amministrativi-e-addetti-e-al-servizio-accoglienza-addetti-e-agli-assicurati-iii-consulenti-telef",
           "allgemeiner-wettbewerb-2027-fur-verwaltungsmitarbeitende-mitarbeitende-des-empfangsdienstes-mitarbeitende-fur",
-          "allgemeine-konkurrenz-2026-verwaltungshelfer-innen-empfangspersonal-versicherungs-iii-personal-telefonberater-innen"
+          "allgemeiner-wettbewerb-2027-verwaltungsmitarbeiter-innen-mitarbeitende-im-empfangsdienst-sachbearbeiter-innen"
         ],
         "fr": [
           "concorso-generale-2027-collaboratori-trici-amministrativi-e-addetti-e-al-servizio-accoglienza-addetti-e-agli-assicurati-iii-consulenti-telef-213gye",
           "concorso-generale-2027-collaboratori-trici-amministrativi-e-addetti-e-al-servizio-accoglienza-addetti-e-agli-assicurati-iii-consulenti-telef",
           "concours-general-2027-collaborateurs-et-collaboratrices-administratifs-et-administratives-agents-et-agentes-du-service-d",
-          "concours-general-2026-salaries-personnel-administratif-personnel-d-accueil-assures-iii-conseillers-telephoniques"
+          "concours-general-2027-collaborateur-rice-s-administratif-ve-s-prepose-e-s-au-service-d-accueil-prepose-e-s-aux-assure-e"
         ]
       },
       "previousSlugs": [
@@ -162,8 +162,8 @@
         "general-competition-2027-administrative-staff-reception-service-staff-insured-persons-officers-iii-telephone-consultants",
         "allgemeiner-wettbewerb-2027-fur-verwaltungsmitarbeitende-mitarbeitende-des-empfangsdienstes-mitarbeitende-fur",
         "concours-general-2027-collaborateurs-et-collaboratrices-administratifs-et-administratives-agents-et-agentes-du-service-d",
-        "allgemeine-konkurrenz-2026-verwaltungshelfer-innen-empfangspersonal-versicherungs-iii-personal-telefonberater-innen",
-        "concours-general-2026-salaries-personnel-administratif-personnel-d-accueil-assures-iii-conseillers-telephoniques"
+        "allgemeiner-wettbewerb-2027-verwaltungsmitarbeiter-innen-mitarbeitende-im-empfangsdienst-sachbearbeiter-innen",
+        "concours-general-2027-collaborateur-rice-s-administratif-ve-s-prepose-e-s-au-service-d-accueil-prepose-e-s-aux-assure-e"
       ],
       "salarySource": "reported",
       "baseSalary": {
@@ -182,7 +182,7 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-01T23:07:11.852Z",
+      "validThrough": "2027-02-01T10:52:38.150Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.concorsi.ti.ch/offerte-d'impieghi.html?yid=4329"
     },
@@ -209,7 +209,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "amministrazione-cantonale-ti",
       "companyDomain": "concorsi.ti.ch",
-      "crawledAt": "2027-01-01T23:07:11.852Z",
+      "crawledAt": "2027-01-02T10:52:38.150Z",
       "firstSeenAt": "2026-12-04T09:42:13.520Z",
       "titleByLocale": {
         "it": "Apprendisti/e impiegati/e di commercio AFC per il periodo dal 30 agosto 2027 al 29 agosto 2030",
@@ -295,7 +295,7 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T23:07:11.852Z",
+      "validThrough": "2027-03-04T10:52:38.150Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "intern"
     },
@@ -320,7 +320,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "amministrazione-cantonale-ti",
       "companyDomain": "concorsi.ti.ch",
-      "crawledAt": "2027-01-01T23:07:11.852Z",
+      "crawledAt": "2027-01-02T10:52:38.150Z",
       "firstSeenAt": "2026-12-04T09:42:13.520Z",
       "titleByLocale": {
         "it": "1 Apprendista laboratorista in chimica AFC, per il periodo dal 30 agosto 2027 al 29 agosto 2030, presso il Laboratorio cantonale, Bellinzona",
@@ -382,7 +382,7 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T23:07:11.852Z",
+      "validThrough": "2027-03-04T10:52:38.150Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "intern"
     },
@@ -407,7 +407,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "amministrazione-cantonale-ti",
       "companyDomain": "concorsi.ti.ch",
-      "crawledAt": "2027-01-01T23:07:11.852Z",
+      "crawledAt": "2027-01-02T10:52:38.150Z",
       "firstSeenAt": "2026-12-04T09:42:13.520Z",
       "titleByLocale": {
         "it": "1 Apprendista laboratorista in biologia AFC, per il periodo dal 30 agosto 2027 al 29 agosto 2030, presso il Laboratorio cantonale, Bellinzona",
@@ -469,7 +469,7 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T23:07:11.852Z",
+      "validThrough": "2027-03-04T10:52:38.150Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "intern"
     },
@@ -494,7 +494,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "amministrazione-cantonale-ti",
       "companyDomain": "concorsi.ti.ch",
-      "crawledAt": "2027-01-01T23:07:11.852Z",
+      "crawledAt": "2027-01-02T10:52:38.150Z",
       "firstSeenAt": "2026-12-04T09:42:13.520Z",
       "titleByLocale": {
         "it": "Apprendisti/e cuochi/e AFC, per il periodo dal 23 agosto 2027 al 22 agosto 2030, presso l'Ufficio della refezione e dei trasporti scolastici",
@@ -564,7 +564,7 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T23:07:11.852Z",
+      "validThrough": "2027-03-04T10:52:38.150Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "intern"
     },
@@ -589,7 +589,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "amministrazione-cantonale-ti",
       "companyDomain": "concorsi.ti.ch",
-      "crawledAt": "2027-01-01T23:07:11.852Z",
+      "crawledAt": "2027-01-02T10:52:38.150Z",
       "firstSeenAt": "2026-12-04T09:42:13.520Z",
       "titleByLocale": {
         "it": "Apprendista operatore/trice informatico/a AFC, per il periodo dal 1 agosto 2027 al 31 luglio 2030, presso il Centro di risorse didattiche e digitali, Bellinzona e Mendrisio",
@@ -657,7 +657,7 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T23:07:11.852Z",
+      "validThrough": "2027-03-04T10:52:38.150Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "intern"
     },
@@ -682,7 +682,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "amministrazione-cantonale-ti",
       "companyDomain": "concorsi.ti.ch",
-      "crawledAt": "2027-01-01T23:07:11.852Z",
+      "crawledAt": "2027-01-02T10:52:38.150Z",
       "firstSeenAt": "2026-12-04T09:42:13.520Z",
       "titleByLocale": {
         "it": "1 apprendista grafica/o AFC, per il periodo dal 30 agosto 2027 al 29 agosto 2031, presso l’Ufficio dell’educazione ambientale, Bellinzona",
@@ -750,7 +750,7 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T23:07:11.852Z",
+      "validThrough": "2027-03-04T10:52:38.150Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "intern"
     },
@@ -775,7 +775,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "amministrazione-cantonale-ti",
       "companyDomain": "concorsi.ti.ch",
-      "crawledAt": "2027-01-01T23:07:11.852Z",
+      "crawledAt": "2027-01-02T10:52:38.150Z",
       "firstSeenAt": "2026-12-04T09:42:13.520Z",
       "titleByLocale": {
         "it": "1 Apprendista operatore/trice informatico/a AFC, per il periodo dal 30 agosto 2027 al 29 agosto 2030, presso il Centro professionale tecnico, Locarno",
@@ -843,7 +843,7 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T23:07:11.852Z",
+      "validThrough": "2027-03-04T10:52:38.150Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "intern"
     },
@@ -868,7 +868,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "amministrazione-cantonale-ti",
       "companyDomain": "concorsi.ti.ch",
-      "crawledAt": "2027-01-01T23:07:11.852Z",
+      "crawledAt": "2027-01-02T10:52:38.150Z",
       "firstSeenAt": "2026-12-04T09:42:13.520Z",
       "titleByLocale": {
         "it": "1 Apprendista mediamatica/o AFC, per il periodo dal 30 agosto 2027 al 29 agosto 2031, presso il Centro professionale tecnico, Locarno",
@@ -936,7 +936,7 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T23:07:11.852Z",
+      "validThrough": "2027-03-04T10:52:38.150Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "intern"
     },
@@ -963,7 +963,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "amministrazione-cantonale-ti",
       "companyDomain": "concorsi.ti.ch",
-      "crawledAt": "2027-01-01T23:07:11.852Z",
+      "crawledAt": "2027-01-02T10:52:38.150Z",
       "firstSeenAt": "2026-12-15T10:04:09.789Z",
       "titleByLocale": {
         "it": "1 Apprendista interactive media designer AFC, per il periodo dal 30 agosto 2027 al 29 agosto 2031, presso il Centro dei sistemi informativi, Bellinzona",
@@ -1038,7 +1038,7 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T23:07:11.852Z",
+      "validThrough": "2027-03-15T10:52:38.150Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "intern"
     },
@@ -1063,7 +1063,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "amministrazione-cantonale-ti",
       "companyDomain": "concorsi.ti.ch",
-      "crawledAt": "2027-01-01T23:07:11.852Z",
+      "crawledAt": "2027-01-02T10:52:38.150Z",
       "firstSeenAt": "2026-12-15T10:04:09.789Z",
       "titleByLocale": {
         "it": "1 Apprendista informatico/a AFC, indirizzo professionale “Gestione di infrastrutture”, per il periodo dal 30 agosto 2027 al 29 agosto 2031, presso il Centro dei sistemi informativi, Bellinzona",
@@ -1131,7 +1131,7 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T23:07:11.852Z",
+      "validThrough": "2027-03-15T10:52:38.150Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "intern"
     },
@@ -1158,7 +1158,7 @@
       "salaryMax": 150736,
       "companyKey": "amministrazione-cantonale-ti",
       "companyDomain": "concorsi.ti.ch",
-      "crawledAt": "2027-01-01T23:07:11.852Z",
+      "crawledAt": "2027-01-02T10:52:38.150Z",
       "firstSeenAt": "2026-12-18T02:28:02.975Z",
       "titleByLocale": {
         "it": "Vice-Cancelliere/a I oppure Vice-Cancelliere II a tempo pieno (100%), presso il Tribunale di espropriazione, Lugano",
@@ -1226,7 +1226,7 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T23:07:11.852Z",
+      "validThrough": "2027-03-18T10:52:38.150Z",
       "validThroughSource": "last-observed-window",
       "classifierHints": {
         "crossBorder": "unfit"
@@ -1255,7 +1255,7 @@
       "salaryMax": 150736,
       "companyKey": "amministrazione-cantonale-ti",
       "companyDomain": "concorsi.ti.ch",
-      "crawledAt": "2027-01-01T23:07:11.852Z",
+      "crawledAt": "2027-01-02T10:52:38.150Z",
       "firstSeenAt": "2026-05-14T22:57:10.168Z",
       "titleByLocale": {
         "it": "Cancelliere/a I oppure Cancelliere/a II a tempo pieno (100%), presso il Tribunale cantonale amministrativo, Lugano",
@@ -1325,7 +1325,7 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-31T23:07:11.852Z",
+      "validThrough": "2027-02-01T10:52:38.150Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1349,7 +1349,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "amministrazione-cantonale-ti",
       "companyDomain": "concorsi.ti.ch",
-      "crawledAt": "2027-01-01T23:07:11.852Z",
+      "crawledAt": "2027-01-02T10:52:38.150Z",
       "firstSeenAt": "2026-12-29T23:04:58.679Z",
       "titleByLocale": {
         "it": "1 Apprendista operatore/trice informatico/a AFC, per il periodo dal 30 agosto 2027 al 29 agosto 2030, presso la Scuola specializzata superiore di economia, Bellinzona",
@@ -1418,7 +1418,7 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-29T23:07:11.852Z",
+      "validThrough": "2027-03-30T10:52:38.150Z",
       "validThroughSource": "last-observed-window"
     },
     {

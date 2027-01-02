@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ghol",
-  "assembledAt": "2027-01-01T23:11:06.752Z",
-  "runId": "179883726829980621",
+  "assembledAt": "2027-01-02T10:56:59.268Z",
+  "runId": "179888047129981341",
   "jobs": [
     {
       "id": "ghol-52354c0ae92c",
@@ -50,7 +50,7 @@
       "applyUrl": "https://app.beehire.com/invite/Ya8SgPnfs",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T23:10:42.641Z",
+      "crawledAt": "2027-01-02T10:56:29.336Z",
       "needsRetranslation": false,
       "requirementsByLocale": {
         "it": [
@@ -112,7 +112,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T23:10:42.641Z",
+      "validThrough": "2027-02-01T10:56:29.336Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -162,7 +162,7 @@
       "applyUrl": "https://app.beehire.com/invite/tGAb_cui0",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T23:10:42.640Z",
+      "crawledAt": "2027-01-02T10:56:29.329Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "infirmier-ere-chef-fe-des-urgences-adultes-groupement-hospitalier-de-l-ouest-lemanique"
@@ -194,7 +194,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T23:10:42.640Z",
+      "validThrough": "2027-02-01T10:56:29.329Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -244,7 +244,7 @@
       "applyUrl": "https://app.beehire.com/invite/FbUuocJWF",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T23:10:42.640Z",
+      "crawledAt": "2027-01-02T10:56:29.329Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "assc-pour-le-service-de-medecine-et-unite-neurovasculaire-groupement-hospitalier-de-l"
@@ -276,7 +276,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T23:10:42.640Z",
+      "validThrough": "2027-02-01T10:56:29.329Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -326,7 +326,7 @@
       "applyUrl": "https://app.beehire.com/invite/Vom0mKPyO",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T23:10:42.639Z",
+      "crawledAt": "2027-01-02T10:56:29.328Z",
       "previousSlugs": [
         "secretaire-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest",
         "assistante-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest"
@@ -364,7 +364,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T23:10:42.639Z",
+      "validThrough": "2027-02-09T10:56:29.328Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -414,7 +414,7 @@
       "applyUrl": "https://app.beehire.com/invite/NVFf6OQjf",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T23:10:42.639Z",
+      "crawledAt": "2027-01-02T10:56:29.328Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "stagiaire-maturite-professionnelle-commerciale-3-1-groupement-hospitalier-de-l-ouest"
@@ -446,7 +446,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T23:10:42.639Z",
+      "validThrough": "2027-02-01T10:56:29.328Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -496,7 +496,7 @@
       "applyUrl": "https://app.beehire.com/invite/I_TEMIvLa",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T23:10:42.639Z",
+      "crawledAt": "2027-01-02T10:56:29.328Z",
       "previousSlugs": [
         "medecin-assistant-e-en-cabinet-forcab-mfe-region-ouest-groupement-hospitalier-de-l-ouest"
       ],
@@ -527,171 +527,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T23:10:42.639Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "ghol-a56d8de8120f",
-      "slug": "chief-medical-officer-servizio-di-emergenza-groupement-hospitalier-de-l-ouest-lemanique-nyon",
-      "slugByLocale": {
-        "it": "chief-medical-officer-servizio-di-emergenza-groupement-hospitalier-de-l-ouest-lemanique-nyon",
-        "en": "chief-medical-officer-emergency-service-groupement-hospitalier-de-l-ouest-lemanique-nyon",
-        "de": "chief-medical-officer-notdienst-groupement-hospitalier-de-l-ouest-lemanique-nyon",
-        "fr": "medecin-chef-fe-de-clinique-service-des-urgences-groupement-hospitalier-de-l-ouest"
-      },
-      "company": "Groupement Hospitalier de l'Ouest Lémanique",
-      "companyKey": "ghol",
-      "companyDomain": "ghol.ch",
-      "title": "Médecin chef·fe de clinique - Service des urgences",
-      "titleByLocale": {
-        "it": "Chief Medical Officer - Servizio di emergenza",
-        "en": "Chief Medical Officer - Emergency Service",
-        "de": "Chief Medical Officer - Notdienst",
-        "fr": "Médecin chef·fe de clinique - Service des urgences"
-      },
-      "description": "Le GHOL est l’hôpital de référence pour l’Ouest lémanique avec ses structures sur Nyon et Rolle. Demain, nous vous proposons de poursuivre votre épanouissement professionnel en vous impliquant dans vos nouvelles missions et en participant au développement du GHOL, au sein de son nouveau bâtiment d’hospitalisation sur le site de Nyon.\n Description du service :\n L’Hôpital de Nyon draine un bassin de population de 100'000 habitantes et habitants, et le service des urgences accueille une patientèle adulte de plus de 25'000 personnes par année, chiffre en augmentation constante.\n Description du poste:\n Dans vos nouvelles fonctions, vos missions ont un impact sur la qualité de prise en charge des patients. Votre rôle consistera notamment à\n\n• Assurer la supervision clinique des médecins assistants pour la prise en charge des patients des urgences\n\n• Contribuer à la gestion de flux des patients des urgences\n\n• Contribuer à la formation pré et post-graduée des stagiaires et médecins assistants des urgences\n\n• Contribuer aux projets de développement du service, notamment la création d’une filière rapide\n Profil requis:\n Nous sommes convaincus de votre réussite rapide dans vos futures fonctions grâce à votre/vos :\n\n• Expérience de chef·fe de clinique ou cadre en milieu universitaire ;\n\n• Excellentes compétences dans les urgences hospitalières médico-chirurgicales ;\n\n• Attrait pour une activité pré-hospitalière ;\n\n• Expérience en ultrasonographie : un atout ;\n\n• Collégialité, sens des responsabilités et de l’organisation ;\n\n• Esprit vif, entrepreneurial, novateur et tourné vers le futur ;\n\n• Fort intérêt pour la formation ;\n\n• Volonté d’intégrer une structure en pleine expansion et de travailler dans un esprit de collégialité et d’interdisciplinarité notamment médico-soignante.\n Niveau de formation:\n\n• Diplôme de médecin suisse ou équivalent\n\n• Titre de spécialiste FMH en médecine interne, ou formation équivalente et titre en voie d’obtention pour les CDC\n\n• Formation approfondie de médecine d’urgence hospitalière SSMUS ou en cours d’obtention pour les CDC\n Avantages:\n\n• Un cadre de travail dynamique dans un service en expansion\n\n• Une casuistique variée\n\n• Un plateau technique performant (soins intensifs, stroke unit, bloc opératoire, maternité, nombreux spécialistes)\n\n• La possibilité d’exercer une activité pré-hospitalière en SMUR\n\n• La possibilité de participer aux projets de développement du service\n Renseignements:\n Dr Sagara Wijayasinghe, Dre Joëlle Hausser, Dre Muriel Abi-Khalil, Dr Gioele Ongaro, médecin-chefs co-responsables du service des urgences, 022 994 60 98, 022 994 64 47, 022 994 61 42, 022 994 63 44\n Candidatures:\n Les candidatures doivent comporter un dossier complet, comprenant lettre de motivation, curriculum vitae, diplômes, certificats de formations et lettres de recommandations à l’attention des médecins chefs des urgences",
-      "descriptionByLocale": {
-        "it": "GHOL è l'ospedale di riferimento per l'Occidente tedesco con le sue strutture su Nyon e Rolle. Domani, proponiamo di continuare il vostro sviluppo professionale coinvolgendovi nelle vostre nuove missioni e partecipando allo sviluppo di GHOL, nel suo nuovo edificio ospedaliero presso il sito Nyon.\nDescrizione del servizio:\nL'ospedale di Nyon drena un pool di popolazione di 100.000 abitanti, e il dipartimento di emergenza ospita una donna paziente adulta di oltre 25.000 all'anno, un aumento costante.\nDescrizione della posizione:\nNei vostri nuovi doveri, le vostre missioni hanno un impatto sulla qualità della cura del paziente. Il tuo ruolo includerà:\n\n• supervisione clinica dei medici assistenti per la gestione dei pazienti di emergenza\n\n• Contribuisci alla gestione del flusso dei pazienti di emergenza\n\n• Contribuire alla formazione pre- e post-laurea per tirocinanti e assistenti medici in emergenze\n\n• Contribuire a progetti di sviluppo di servizi, tra cui la creazione di una pista veloce\nProfilo richiesto:\nSiamo convinti del vostro rapido successo nelle vostre funzioni future attraverso il vostro:\n\n• Esperienza come capo della clinica o esecutivo in un ambiente universitario;\n\n• Eccellenti competenze nelle emergenze ospedaliere medico-chirurgiche;\n\n• Attratto per attività pre-ospedale;\n\n• Esperienza di ultrasonografia: un bene;\n\n• Collegialità, senso di responsabilità e organizzazione;\n\n• Uno spirito vivace, imprenditoriale, innovativo e all'avanguardia;\n\n• forte interesse per la formazione;\n\n• Volendo integrare una struttura in espansione e lavorare in uno spirito di collegialità e interdisciplinarità, tra cui la cura medico.\nLivello di formazione:\n\n• Diploma di medico svizzero o equivalente\n\n• Grado FMH in medicina interna, o formazione equivalente e grado nel processo di ottenere per CDC\n\n• Formazione approfondita in medicina di emergenza ospedaliera SSMUS o in corso per CDC\nVantaggi:\n\n• Un ambiente di lavoro dinamico in un servizio in espansione\n\n• Un vario casuistico\n\n• Una piattaforma tecnica ad alte prestazioni (assistenza intensiva, unità di corsa, unità operativa, maternità, molti specialisti)\n\n• La possibilità di attività pre-ospedale in SMUR\n\n• La possibilità di partecipare a progetti di sviluppo dei servizi\nInformazioni:\nDr. Sagara Wijayasinghe, Dr. Joëlle Hausser, Dr. Muriel Abi-Khalil, Dr. Gioele Ongaro, Chief Medical Officer del Dipartimento di Emergenza, 022 994 60 98, 022 994 64 47, 022 994 42 61, 022 994 63 44\nApplicazioni:\nLe domande devono includere un dossier completo, tra cui lettera di copertura, curriculum vitae, diplomi, certificati di formazione e lettere di raccomandazione per l'attenzione di medici di emergenza.",
-        "en": "GHOL is the reference hospital for the German West with its structures on Nyon and Rolle. Tomorrow, we propose to continue your professional development by involving you in your new missions and by participating in the development of GHOL, in its new hospital building at the Nyon site.\nDescription of service:\nNyon Hospital drains a population pool of 100,000 inhabitants, and the emergency department hosts an adult patient woman of more than 25,000 per year, a constant increase.\nDescription of position:\nIn your new duties, your missions have an impact on the quality of patient care. Your role will include:\n\n• Clinical supervision of assistant physicians for the management of emergency patients\n\n• Contribute to emergency patient flow management\n\n• Contribute to pre- and post-graduate training for trainees and medical assistants in emergencies\n\n• Contribute to service development projects, including the creation of a fast track\nRequired profile:\nWe are convinced of your rapid success in your future functions through your:\n\n• Experience as head of clinic or executive in a university setting;\n\n• Excellent skills in medical-surgical hospital emergencies;\n\n• Attracted for pre-hospital activity;\n\n• Ultrasonography experience: an asset;\n\n• Collegiality, sense of responsibility and organization;\n\n• A lively, entrepreneurial, innovative and forward-looking spirit;\n\n• Strong interest in training;\n\n• Willing to integrate an expanding structure and work in a spirit of collegiality and interdisciplinarity, including medico-care.\nLevel of training:\n\n• Diploma of Swiss doctor or equivalent\n\n• FMH degree in internal medicine, or equivalent training and degree in the process of obtaining for CDCs\n\n• In-depth training in hospital emergency medicine SSMUS or in progress for CDCs\nBenefits:\n\n• A dynamic working environment in an expanding service\n\n• A varied casuistic\n\n• A high-performance technical platform (intensive care, stroke unit, operating unit, maternity, many specialists)\n\n• The possibility of pre-hospital activity in SMUR\n\n• The possibility of participating in service development projects\nInformation:\nDr. Sagara Wijayasinghe, Dr. Joëlle Hausser, Dr. Muriel Abi-Khalil, Dr. Gioele Ongaro, Chief Medical Officer of the Emergency Department, 022 994 60 98, 022 994 64 47, 022 994 61 42, 022 994 63 44\nApplications:\nApplications must include a complete dossier, including cover letter, curriculum vitae, diplomas, training certificates and letters of recommendation for the attention of emergency medical officers.",
-        "de": "GHOL ist das Referenzkrankenhaus für den deutschen Westen mit seinen Strukturen auf Nyon und Rolle. Morgen schlagen wir vor, Ihre berufliche Entwicklung fortzusetzen, indem wir Sie in Ihre neuen Missionen einbeziehen und an der Entwicklung von GHOL in seinem neuen Krankenhausgebäude am Standort Nyon teilnehmen.\nBeschreibung des Dienstes:\nDas Nyon Hospital entwässert einen Bevölkerungspool von 100.000 Einwohnern, und die Notaufnahme beherbergt eine erwachsene Patientin von mehr als 25.000 pro Jahr, eine konstante Zunahme.\nBeschreibung der Position:\nIn Ihren neuen Aufgaben haben Ihre Missionen einen Einfluss auf die Qualität der Patientenversorgung. Ihre Rolle umfasst:\n\n• Klinische Betreuung von Assistenzärzten für das Management von Notfallpatienten\n\n• Beitrag zum Notfall-Patientenflussmanagement\n\n• Beitrag zur Vor- und Nachschulung von Auszubildenden und medizinischen Assistenten in Notfällen\n\n• Beitrag zu Serviceentwicklungsprojekten, einschließlich der Schaffung eines Fast Tracks\nErforderliches Profil\nWir sind von Ihrem schnellen Erfolg in Ihren zukünftigen Funktionen überzeugt durch Ihre:\n\n• Erfahrung als Leiter der Klinik oder Exekutive in einer Universität;\n\n• Ausgezeichnete Fähigkeiten in medizinisch-chirurgischen Krankenhaus Notfälle;\n\n• Angezogen für vorklinische Aktivitäten;\n\n• Ultraschallerfahrung: ein Vermögenswert;\n\n• Kollegialität, Verantwortungsbewusstsein und Organisation;\n\n• Ein lebendiger, unternehmerischer, innovativer und vorausschauender Geist;\n\n• Starkes Interesse an Ausbildung;\n\n• Bereit, eine expandierende Struktur zu integrieren und im Geiste der Kollegialität und Interdisziplinarität zu arbeiten, einschließlich der medizinischen Versorgung.\nAusbildungsniveau:\n\n• Diplom eines Schweizer Arztes oder Äquivalents\n\n• FMH-Abschluss in Innerer Medizin oder gleichwertige Ausbildung und Grad in den Prozess der Erlangung für CDCs\n\n• Vertiefte Ausbildung in Krankenhaus-Notmedizin SSMUS oder in Vorbereitung für CDCs\nLeistungen:\n\n• Ein dynamisches Arbeitsumfeld in einem expandierenden Service\n\n• Eine abwechslungsreiche Kasuistik\n\n• Eine leistungsstarke technische Plattform (Intensivpflege, Schlaganfalleinheit, Operationseinheit, Mutterschaft, viele Spezialisten)\n\n• Die Möglichkeit der präklinischen Aktivität in SMUR\n\n• Die Möglichkeit, an Dienstleistungsentwicklungsprojekten teilzunehmen\nInformationen:\nDr. Sagara Wijayasinghe, Dr. Joëlle Hausser, Dr. Muriel Abi-Khalil, Dr. Gioele Ongaro, Chief Medical Officer der Notaufnahme, 022 994 60 98, 022 994 64 47, 022 994 61 42, 022 994 63 44\nAnträge:\nDie Anträge müssen ein vollständiges Dossier enthalten, einschließlich Anschreiben, Lebenslauf, Diplome, Ausbildungsnachweise und Empfehlungsschreiben für Notärzte.",
-        "fr": "Le GHOL est l’hôpital de référence pour l’Ouest lémanique avec ses structures sur Nyon et Rolle. Demain, nous vous proposons de poursuivre votre épanouissement professionnel en vous impliquant dans vos nouvelles missions et en participant au développement du GHOL, au sein de son nouveau bâtiment d’hospitalisation sur le site de Nyon.\nDescription du service :\nL’Hôpital de Nyon draine un bassin de population de 100'000 habitantes et habitants, et le service des urgences accueille une patientèle adulte de plus de 25'000 personnes par année, chiffre en augmentation constante.\nDescription du poste:\nDans vos nouvelles fonctions, vos missions ont un impact sur la qualité de prise en charge des patients. Votre rôle consistera notamment à\n\n• Assurer la supervision clinique des médecins assistants pour la prise en charge des patients des urgences\n\n• Contribuer à la gestion de flux des patients des urgences\n\n• Contribuer à la formation pré et post-graduée des stagiaires et médecins assistants des urgences\n\n• Contribuer aux projets de développement du service, notamment la création d’une filière rapide\nProfil requis:\nNous sommes convaincus de votre réussite rapide dans vos futures fonctions grâce à votre/vos :\n\n• Expérience de chef·fe de clinique ou cadre en milieu universitaire ;\n\n• Excellentes compétences dans les urgences hospitalières médico-chirurgicales ;\n\n• Attrait pour une activité pré-hospitalière ;\n\n• Expérience en ultrasonographie : un atout ;\n\n• Collégialité, sens des responsabilités et de l’organisation ;\n\n• Esprit vif, entrepreneurial, novateur et tourné vers le futur ;\n\n• Fort intérêt pour la formation ;\n\n• Volonté d’intégrer une structure en pleine expansion et de travailler dans un esprit de collégialité et d’interdisciplinarité notamment médico-soignante.\nNiveau de formation:\n\n• Diplôme de médecin suisse ou équivalent\n\n• Titre de spécialiste FMH en médecine interne, ou formation équivalente et titre en voie d’obtention pour les CDC\n\n• Formation approfondie de médecine d’urgence hospitalière SSMUS ou en cours d’obtention pour les CDC\nAvantages:\n\n• Un cadre de travail dynamique dans un service en expansion\n\n• Une casuistique variée\n\n• Un plateau technique performant (soins intensifs, stroke unit, bloc opératoire, maternité, nombreux spécialistes)\n\n• La possibilité d’exercer une activité pré-hospitalière en SMUR\n\n• La possibilité de participer aux projets de développement du service\nRenseignements:\nDr Sagara Wijayasinghe, Dre Joëlle Hausser, Dre Muriel Abi-Khalil, Dr Gioele Ongaro, médecin-chefs co-responsables du service des urgences, 022 994 60 98, 022 994 64 47, 022 994 61 42, 022 994 63 44\nCandidatures:\nLes candidatures doivent comporter un dossier complet, comprenant lettre de motivation, curriculum vitae, diplômes, certificats de formations et lettres de recommandations à l’attention des médecins chefs des urgences"
-      },
-      "location": "Nyon",
-      "canton": "VD",
-      "addressLocality": "Nyon",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1260",
-      "category": "healthcare-medical",
-      "sector": "Salute / Ospedale",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "url": "https://app.beehire.com/invite/z7t0fy8gS",
-      "applyUrl": "https://app.beehire.com/invite/z7t0fy8gS",
-      "source": "GHOL Dedicated Parser (Beehire public API)",
-      "sourceLang": "fr",
-      "crawledAt": "2027-01-01T23:10:42.635Z",
-      "needsRetranslation": false,
-      "previousSlugs": [
-        "medecin-chef-fe-de-clinique-service-des-urgences-groupement-hospitalier-de-l-ouest"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "medecin-chef-fe-de-clinique-service-des-urgences-groupement-hospitalier-de-l-ouest"
-        ],
-        "en": [
-          "medecin-chef-fe-de-clinique-service-des-urgences-groupement-hospitalier-de-l-ouest"
-        ],
-        "de": [
-          "medecin-chef-fe-de-clinique-service-des-urgences-groupement-hospitalier-de-l-ouest"
-        ]
-      },
-      "firstSeenAt": "2026-11-17T09:32:21.363Z",
-      "salaryMin": 115500,
-      "salaryMax": 164000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 115500,
-          "maxValue": 164000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Nyon",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T23:10:42.635Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "ghol-e5191ec74619",
-      "slug": "junior-assistente-cucina-groupement-hospitalier-de-l-ouest-lemanique-nyon",
-      "slugByLocale": {
-        "it": "junior-assistente-cucina-groupement-hospitalier-de-l-ouest-lemanique-nyon",
-        "en": "junior-kitchen-assistant-groupement-hospitalier-de-l-ouest-lemanique-nyon",
-        "de": "junior-kuchenassistent-groupement-hospitalier-de-l-ouest-lemanique-nyon",
-        "fr": "sous-chef-de-cuisine-junior-groupement-hospitalier-de-l-ouest-lemanique-nyon"
-      },
-      "company": "Groupement Hospitalier de l'Ouest Lémanique",
-      "companyKey": "ghol",
-      "companyDomain": "ghol.ch",
-      "title": "Sous-chef de cuisine junior",
-      "titleByLocale": {
-        "it": "Sous-chef di cucina junior",
-        "en": "Junior Sous Chef",
-        "de": "Junior-Souschef",
-        "fr": "Sous-chef de cuisine junior"
-      },
-      "description": "À propos de nous :\n Rejoindre le Groupement Hospitalier de l’Ouest Lémanique (GHOL), c’est intégrer un hôpital régional à taille humaine, reconnu pour la qualité de sa prise en charge et l’attention portée au bien-être des patients.\n À Nyon, nos équipes conjuguent exigence professionnelle, proximité et esprit de collaboration. Dans ce cadre, nous renforçons notre brigade et recherchons un·e sous-chef de cuisine junior , animé·e par la nutrition santé et la cuisine diététique de qualité.\n Votre mission :\n Au sein de la cuisine centrale, vous intégrez une brigade d’environ 20 collaborateurs fonctionnant en horaires continus.\n Véritable lien entre les prescriptions médicales et la gastronomie hospitalière pour nos patients, vous contribuez chaque jour à une alimentation sûre, adaptée et appétissante, participant pleinement au parcours de soins.\n En tant que sous-chef de cuisine junior , vous assistez le chef des cuisines dans l’organisation quotidienne de la production et de la distribution des repas destinés aux patients, aux collaborateurs et aux clients externes. Vous participez activement à la production et développez progressivement vos compétences d’encadrement et de gestion au sein du service restauration.\n Dans votre nouvelle fonction, vous serez en charge des principales missions suivantes :\n\n• Participer activement à la production chaude, froide et diététique des repas et contrôler la qualité des préparations avant leur distribution.\n\n• Veiller au respect des fiches techniques, des exigences du chef des cuisines et des normes HACCP.\n\n• Participer à l’élaboration des menus et des recettes, aux commandes et aux contrôles des marchandises.\n\n• Assurer une gestion rigoureuse des matières premières et contribuer à la réduction du gaspillage alimentaire.\n\n• Répartir les tâches selon les consignes du chef des cuisines et soutenir les collaborateurs dans l’organisation de leur travail quotidien.\n\n• Participer à l’accueil et à l’intégration des nouveaux collaborateurs et accompagner les apprentis dans leur formation pratique.\n\n• Participer à la planification de la production, au suivi des besoins en personnel et à l’organisation des manifestations et prestations spéciales (banquets, cocktails…).\n\n• Contrôler les relevés de températures, l’utilisation de l’Epack hygiène et le bon fonctionnement des équipements, et signaler toute non-conformité ou panne.\n\n• Assurer la transmission des informations entre la hiérarchie et les équipes.\n\n• Remplacer ponctuellement les collaborateurs dans les différents secteurs de production et assurer certaines tâches du chef des cuisines lors de ses absences de courte durée.\n\n• Être force de proposition pour l’amélioration de la qualité des repas et du service.\n\n• Participer aux réunions de service, inventaires, audits et groupes de travail.\n Profil requis :\n Votre succès est garanti grâce à un/une,\n\n• CFC de cuisinier·ère ou de cuisinier·ère en diététique ; formation complémentaire en gestion ou conduite d’équipe souhaitée.\n\n• Expérience de 2 à 5 ans en cuisine collective, restauration hospitalière ou restauration de collectivité ; première expérience de coordination d’équipe souhaitée.\n\n• Bonne maîtrise des techniques culinaires et connaissances de base des régimes alimentaires et des textures modifiées.\n\n• Très bonnes connaissances des normes HACCP en milieu hospitalier.\n\n• Notions de gestion des stocks et des commandes.\n\n• Maîtrise des outils informatiques usuels (Word, Excel, logiciels métiers comme Logimen).\n\n• Sens de l’organisation, esprit d’initiative et capacité à travailler en équipe.\n\n• Capacité à transmettre des consignes et un esprit d’équipe, et volonté de développer vos compétences de management.\n\n• Excellente collaboration, sens du service, respect du secret professionnel, communication respectueuse, flexibilité et capacité d’adaptation.\n Motivé·e à évoluer vers des responsabilités d’encadrement, vous souhaitez progresser aux côtés du chef des cuisines et de ses sous chefs. Véritable team player, vous contribuez à un climat de travail positif et collaboratif.\n Ce que nous offrons :\n Une première expérience de coordination au sein d’une brigade d’environ 20 collaborateurs, avec le soutien du chef des cuisines et de ses sous chefs.\n Un poste évolutif qui vous permet de développer progressivement vos compétences d’encadrement et de gestion, avec l’accès aux formations internes et externes.\n Un hôpital régional à taille humaine, où la proximité et l’esprit de collaboration comptent.",
-      "descriptionByLocale": {
-        "it": "Su di noi:\nUnire il Groupement Hospitalier de l'Ouest Lémanique (GHOL) è integrare un ospedale regionale di dimensione umana, riconosciuto per la qualità della sua cura e attenzione al benessere dei pazienti.\nIn Nyon, i nostri team combinano requisiti professionali, prossimità e spirito di collaborazione. In questo contesto, stiamo rafforzando la nostra brigata e cercando un assistente di cucina junior, guidato da nutrizione sana e cucina dietetica di qualità.\nLa vostra missione:\nAll'interno della cucina centrale, si integra una brigata di circa 20 dipendenti che lavorano in ore continue.\nUn vero legame tra prescrizione medica e cibo ospedaliero per i nostri pazienti, si contribuisce ogni giorno ad una dieta sicura, adattata e appetitosa, partecipando pienamente al viaggio di cura.\nCome assistente di cucina junior, si assiste il responsabile della cucina nell'organizzazione quotidiana della produzione e distribuzione dei pasti per pazienti, dipendenti e clienti esterni. Sei attivamente coinvolto nella produzione e gradualmente sviluppare le tue capacità manageriali e manageriali all'interno del reparto ristorazione.\nNella vostra nuova funzione, sarete responsabili dei seguenti compiti principali:\n\n• Partecipa attivamente alla produzione calda, fredda e dietetica dei pasti e monitora la qualità dei preparati prima della distribuzione.\n\n• Assicurare il rispetto delle specifiche HACCP, requisiti e standard cucina chef.\n\n• Partecipa allo sviluppo di menu e ricette, ordini e controlli di merci.\n\n• Assicurare una gestione rigorosa delle materie prime e contribuire a ridurre i rifiuti alimentari.\n\n• Dividere i compiti secondo le istruzioni dello chef des cuisines e sostenere i dipendenti nell'organizzazione del loro lavoro quotidiano.\n\n• Partecipa alla ricezione e all'integrazione di nuovi dipendenti e accompagna gli apprendisti nella loro formazione pratica.\n\n• Partecipa alla pianificazione della produzione, alle esigenze del personale di monitoraggio e all'organizzazione di eventi e servizi speciali (banca, cocktail, ecc.).\n\n• Monitorare le letture di temperatura, l'uso dell'igiene Epack e il corretto funzionamento dell'apparecchiatura, e segnalare eventuali non conformità o guasti.\n\n• Assicurare la trasmissione di informazioni tra la gerarchia e le squadre.\n\n• Sostituire i dipendenti nei vari settori produttivi nel tempo e svolgere determinati compiti del cuoco durante le sue brevi assenze.\n\n• Essere la forza trainante per migliorare la qualità dei pasti e del servizio.\n\n• Partecipa a incontri di servizio, inventari, audit e gruppi di lavoro.\nProfilo richiesto:\nIl vostro successo è garantito da uno / uno,\n\n• Cuocere o cucinare CFC in dietetica; ulteriore formazione in gestione o gestione del team.\n\n• Esperienza da 2 a 5 anni nella cucina collettiva, nella ristorazione ospedaliera o nella ristorazione comunitaria; prima esperienza di coordinamento del team desiderata.\n\n• Buon comando di tecniche culinarie e conoscenza di base di diete e texture modificate.\n\n• Ottima conoscenza degli standard HACCP negli ospedali.\n\n• Gestione delle scorte e degli ordini.\n\n• Mastery di strumenti informatici comuni (Word, Excel, software aziendale come Logimen).\n\n• Senso organizzativo, iniziativa e capacità di lavorare come squadra.\n\n• Capacità di trasmettere istruzioni e spirito di squadra, e la volontà di sviluppare le vostre capacità di gestione.\n\n• Ottima collaborazione, senso di servizio, rispetto per il segreto professionale, comunicazione rispettosa, flessibilità e adattabilità.\nMotivato a muoversi verso le responsabilità manageriali, si desidera andare avanti accanto allo chef e ai suoi sub chef. Un vero giocatore di squadra, si contribuisce a un clima di lavoro positivo e collaborativo.\nCosa offriamo:\nUna prima esperienza di coordinamento all'interno di una brigata di circa 20 dipendenti, con il supporto dello chef des cuisines e dei suoi vice chef.\nUna posizione in evoluzione che ti permette di sviluppare gradualmente le tue capacità manageriali e manageriali, con accesso alla formazione interna ed esterna.\nUn ospedale regionale di dimensioni umane dove la prossimità e lo spirito di collaborazione conta.",
-        "en": "About us:\nJoining the Groupement Hospitalier de l'Ouest Lémanique (GHOL) is to integrate a regional hospital of human size, recognized for the quality of its care and attention to the well-being of patients.\nIn Nyon, our teams combine professional requirements, proximity and spirit of collaboration. In this context, we are strengthening our brigade and looking for a junior kitchen assistant, driven by healthy nutrition and quality dietetic cuisine.\nYour mission:\nWithin the central kitchen, you integrate a brigade of about 20 employees working in continuous hours.\nA true link between medical prescriptions and hospital food for our patients, you contribute every day to a safe, adapted and appetizing diet, fully participating in the care journey.\nAs a junior kitchen assistant, you assist the kitchen manager in the daily organization of the production and distribution of meals for patients, employees and external customers. You are actively involved in production and gradually develop your managerial and managerial skills within the catering department.\nIn your new function, you will be responsible for the following main tasks:\n\n• Actively participate in the hot, cold and dietetic production of meals and monitor the quality of preparations before distribution.\n\n• Ensure compliance with HACCP specifications, kitchen chef requirements and standards.\n\n• Participate in the development of menus and recipes, orders and controls of goods.\n\n• Ensure rigorous management of raw materials and contribute to reducing food waste.\n\n• Divide tasks according to the instructions of the chef des cuisines and support employees in the organisation of their daily work.\n\n• Participate in the reception and integration of new employees and accompany apprentices in their practical training.\n\n• Participate in production planning, monitoring staff needs and organizing special events and services (banking, cocktails, etc.).\n\n• Monitor temperature readings, the use of the Epack hygiene and the proper functioning of the equipment, and report any non-compliance or breakdown.\n\n• Ensure the transmission of information between the hierarchy and the teams.\n\n• Replace employees in the various production sectors on time and perform certain tasks of the kitchen chef during his short absences.\n\n• To be the driving force for improving the quality of meals and service.\n\n• Participate in service meetings, inventories, audits and working groups.\nProfile required:\nYour success is guaranteed by one/one,\n\n• Cookery or cookery CFC in dietetics; further training in management or team management.\n\n• 2 to 5 years experience in collective cooking, hospital catering or community catering; first team coordination experience desired.\n\n• Good command of culinary techniques and basic knowledge of diets and modified textures.\n\n• Very good knowledge of HACCP standards in hospitals.\n\n• Stock and order management.\n\n• Mastery of common computer tools (Word, Excel, business software like Logimen).\n\n• Organizational sense, initiative and ability to work as a team.\n\n• Ability to transmit instructions and team spirit, and willingness to develop your management skills.\n\n• Excellent collaboration, sense of service, respect for professional secrecy, respectful communication, flexibility and adaptability.\nMotivated to move towards managerial responsibilities, you want to move forward alongside the chef and his sub chefs. A true team player, you contribute to a positive and collaborative working climate.\nWhat we offer:\nA first coordination experience within a brigade of about 20 employees, with the support of the chef des cuisines and his deputy chefs.\nAn evolving position that allows you to gradually develop your managerial and managerial skills, with access to internal and external training.\nA human-sized regional hospital where proximity and spirit of collaboration count.",
-        "de": "Über uns:\nDer Beitritt zum Groupement Hospitalier de l'Ouest Lémanique (GHOL) ist die Integration eines regionalen Krankenhauses von menschlicher Größe, das für die Qualität seiner Pflege und die Aufmerksamkeit für das Wohlbefinden der Patienten anerkannt ist.\nIn Nyon vereinen unsere Teams professionelle Anforderungen, Nähe und Zusammenarbeit. In diesem Zusammenhang stärken wir unsere Brigade und suchen einen Junior Küchenassistenten, der von gesunder Ernährung und hochwertiger diätetische Küche angetrieben wird.\nIhre Mission:\nInnerhalb der zentralen Küche integrieren Sie eine Brigade von etwa 20 Mitarbeitern, die in ununterbrochenen Stunden arbeiten.\nEine echte Verbindung zwischen ärztlichen Rezepten und Krankenhausnahrung für unsere Patienten, tragen Sie jeden Tag zu einer sicheren, angepassten und appetitanregenden Ernährung bei und nehmen vollständig an der Pflegereise teil.\nAls Junior Küchenassistentin unterstützen Sie den Küchenleiter bei der täglichen Organisation der Herstellung und Verteilung von Mahlzeiten für Patienten, Mitarbeiter und externe Kunden. Sie beteiligen sich aktiv an der Produktion und entwickeln schrittweise Ihre Management- und Managementfähigkeiten im Catering.\nIn Ihrer neuen Funktion sind Sie für folgende Hauptaufgaben verantwortlich:\n\n• Beteiligen Sie sich aktiv an der warmen, kalten und diätetischen Herstellung von Mahlzeiten und überwachen Sie die Qualität der Zubereitungen vor dem Vertrieb.\n\n• Gewährleistung der Einhaltung der HACCP-Spezifikationen, der Anforderungen und Standards für Küchenchefs.\n\n• Beteiligen Sie sich an der Entwicklung von Menüs und Rezepten, Bestellungen und Kontrollen von Waren.\n\n• Gewährleistung einer strengen Rohstoffbewirtschaftung und Beitrag zur Verringerung der Lebensmittelverschwendung.\n\n• Teilen Sie die Aufgaben nach den Anweisungen des Küchenchefs und unterstützen Sie die Mitarbeiter bei der Organisation ihrer täglichen Arbeit.\n\n• Beteiligen Sie sich an der Aufnahme und Integration neuer Mitarbeiter und begleiten Sie Auszubildende in ihrer praktischen Ausbildung.\n\n• Beteiligen Sie sich an der Produktionsplanung, der Überwachung des Personalbedarfs und der Organisation besonderer Veranstaltungen und Dienstleistungen (Banking, Cocktails usw.).\n\n• Überwachen Sie die Temperaturwerte, die Verwendung der Epack-Hygiene und das ordnungsgemäße Funktionieren der Geräte und melden Sie jede Nichteinhaltung oder jeden Ausfall.\n\n• Gewährleistung der Informationsübermittlung zwischen der Hierarchie und den Teams.\n\n• Ersetzen Sie Mitarbeiter in den verschiedenen Produktionsbereichen rechtzeitig und führen Sie bestimmte Aufgaben des Küchenchefs während seiner kurzen Abwesenheit aus.\n\n• Die treibende Kraft für die Verbesserung der Qualität von Mahlzeiten und Service zu sein.\n\n• Nehmen Sie an Service-Meetings, Inventaren, Audits und Arbeitsgruppen teil.\nProfil erforderlich:\nIhr Erfolg wird durch eins/eins garantiert,\n\n• Kochen oder Kochen CFC in Diätetik; Weiterbildung in Management oder Teammanagement.\n\n• 2 bis 5 Jahre Erfahrung in der kollektiven Küche, Krankenhaus Catering oder Community Catering; erste Team Koordination Erfahrung gewünscht.\n\n• Gute Beherrschung der kulinarischen Techniken und Grundkenntnisse über Diäten und modifizierte Texturen.\n\n• Sehr gute Kenntnisse der HACCP-Standards in Krankenhäusern.\n\n• Lager- und Auftragsverwaltung.\n\n• Beherrschung von gängigen Computer-Tools (Word, Excel, Business-Software wie Logimen).\n\n• Organisatorischer Sinn, Initiative und Fähigkeit, als Team zu arbeiten.\n\n• Fähigkeit, Anweisungen und Teamgeist zu übermitteln, und Bereitschaft, Ihre Managementfähigkeiten zu entwickeln.\n\n• Ausgezeichnete Zusammenarbeit, Servicegefühl, Respekt vor dem Berufsgeheimnis, respektvolle Kommunikation, Flexibilität und Anpassungsfähigkeit.\nMotiviert, sich in Richtung Führungsaufgaben zu bewegen, möchten Sie neben dem Koch und seinen Unterköchen vorankommen. Als echter Teamplayer tragen Sie zu einem positiven und kollaborativen Arbeitsklima bei.\nWas wir anbieten:\nEine erste Koordinationserfahrung innerhalb einer Brigade von rund 20 Mitarbeitern, mit Unterstützung des Küchenchefs und seiner stellvertretenden Köche.\nEine sich entwickelnde Position, die es Ihnen ermöglicht, Ihre Management- und Managementfähigkeiten schrittweise zu entwickeln, mit Zugang zu internen und externen Schulungen.\nEin menschliches regionales Krankenhaus, in dem Nähe und Geist der Zusammenarbeit zählen.",
-        "fr": "À propos de nous :\nRejoindre le Groupement Hospitalier de l’Ouest Lémanique (GHOL), c’est intégrer un hôpital régional à taille humaine, reconnu pour la qualité de sa prise en charge et l’attention portée au bien-être des patients.\nÀ Nyon, nos équipes conjuguent exigence professionnelle, proximité et esprit de collaboration. Dans ce cadre, nous renforçons notre brigade et recherchons un·e sous-chef de cuisine junior , animé·e par la nutrition santé et la cuisine diététique de qualité.\nVotre mission :\nAu sein de la cuisine centrale, vous intégrez une brigade d’environ 20 collaborateurs fonctionnant en horaires continus.\nVéritable lien entre les prescriptions médicales et la gastronomie hospitalière pour nos patients, vous contribuez chaque jour à une alimentation sûre, adaptée et appétissante, participant pleinement au parcours de soins.\nEn tant que sous-chef de cuisine junior , vous assistez le chef des cuisines dans l’organisation quotidienne de la production et de la distribution des repas destinés aux patients, aux collaborateurs et aux clients externes. Vous participez activement à la production et développez progressivement vos compétences d’encadrement et de gestion au sein du service restauration.\nDans votre nouvelle fonction, vous serez en charge des principales missions suivantes :\n\n• Participer activement à la production chaude, froide et diététique des repas et contrôler la qualité des préparations avant leur distribution.\n\n• Veiller au respect des fiches techniques, des exigences du chef des cuisines et des normes HACCP.\n\n• Participer à l’élaboration des menus et des recettes, aux commandes et aux contrôles des marchandises.\n\n• Assurer une gestion rigoureuse des matières premières et contribuer à la réduction du gaspillage alimentaire.\n\n• Répartir les tâches selon les consignes du chef des cuisines et soutenir les collaborateurs dans l’organisation de leur travail quotidien.\n\n• Participer à l’accueil et à l’intégration des nouveaux collaborateurs et accompagner les apprentis dans leur formation pratique.\n\n• Participer à la planification de la production, au suivi des besoins en personnel et à l’organisation des manifestations et prestations spéciales (banquets, cocktails…).\n\n• Contrôler les relevés de températures, l’utilisation de l’Epack hygiène et le bon fonctionnement des équipements, et signaler toute non-conformité ou panne.\n\n• Assurer la transmission des informations entre la hiérarchie et les équipes.\n\n• Remplacer ponctuellement les collaborateurs dans les différents secteurs de production et assurer certaines tâches du chef des cuisines lors de ses absences de courte durée.\n\n• Être force de proposition pour l’amélioration de la qualité des repas et du service.\n\n• Participer aux réunions de service, inventaires, audits et groupes de travail.\nProfil requis :\nVotre succès est garanti grâce à un/une,\n\n• CFC de cuisinier·ère ou de cuisinier·ère en diététique ; formation complémentaire en gestion ou conduite d’équipe souhaitée.\n\n• Expérience de 2 à 5 ans en cuisine collective, restauration hospitalière ou restauration de collectivité ; première expérience de coordination d’équipe souhaitée.\n\n• Bonne maîtrise des techniques culinaires et connaissances de base des régimes alimentaires et des textures modifiées.\n\n• Très bonnes connaissances des normes HACCP en milieu hospitalier.\n\n• Notions de gestion des stocks et des commandes.\n\n• Maîtrise des outils informatiques usuels (Word, Excel, logiciels métiers comme Logimen).\n\n• Sens de l’organisation, esprit d’initiative et capacité à travailler en équipe.\n\n• Capacité à transmettre des consignes et un esprit d’équipe, et volonté de développer vos compétences de management.\n\n• Excellente collaboration, sens du service, respect du secret professionnel, communication respectueuse, flexibilité et capacité d’adaptation.\nMotivé·e à évoluer vers des responsabilités d’encadrement, vous souhaitez progresser aux côtés du chef des cuisines et de ses sous chefs. Véritable team player, vous contribuez à un climat de travail positif et collaboratif.\nCe que nous offrons :\nUne première expérience de coordination au sein d’une brigade d’environ 20 collaborateurs, avec le soutien du chef des cuisines et de ses sous chefs.\nUn poste évolutif qui vous permet de développer progressivement vos compétences d’encadrement et de gestion, avec l’accès aux formations internes et externes.\nUn hôpital régional à taille humaine, où la proximité et l’esprit de collaboration comptent."
-      },
-      "location": "Nyon",
-      "canton": "VD",
-      "addressLocality": "Nyon",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1260",
-      "category": "healthcare",
-      "sector": "Salute / Ospedale",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "junior",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "url": "https://app.beehire.com/invite/mINV-Y_jl",
-      "applyUrl": "https://app.beehire.com/invite/mINV-Y_jl",
-      "source": "GHOL Dedicated Parser (Beehire public API)",
-      "sourceLang": "fr",
-      "crawledAt": "2027-01-01T23:10:42.634Z",
-      "needsRetranslation": false,
-      "previousSlugs": [
-        "sous-chef-de-cuisine-junior-groupement-hospitalier-de-l-ouest-lemanique-nyon"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "sous-chef-de-cuisine-junior-groupement-hospitalier-de-l-ouest-lemanique-nyon"
-        ],
-        "en": [
-          "sous-chef-de-cuisine-junior-groupement-hospitalier-de-l-ouest-lemanique-nyon"
-        ],
-        "de": [
-          "sous-chef-de-cuisine-junior-groupement-hospitalier-de-l-ouest-lemanique-nyon"
-        ]
-      },
-      "firstSeenAt": "2026-11-17T09:32:21.361Z",
-      "salaryMin": 74000,
-      "salaryMax": 105000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 74000,
-          "maxValue": 105000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Nyon",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T23:10:42.634Z",
+      "validThrough": "2027-02-01T10:56:29.328Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -741,7 +577,7 @@
       "applyUrl": "https://app.beehire.com/invite/6NMbh5sJz",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T23:10:42.634Z",
+      "crawledAt": "2027-01-02T10:56:29.327Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "sous-chef-de-cuisine-groupement-hospitalier-de-l-ouest-lemanique-nyon"
@@ -773,7 +609,171 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T23:10:42.634Z",
+      "validThrough": "2027-02-15T10:56:29.327Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "ghol-a56d8de8120f",
+      "slug": "chief-medical-officer-servizio-di-emergenza-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+      "slugByLocale": {
+        "it": "chief-medical-officer-servizio-di-emergenza-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+        "en": "chief-medical-officer-emergency-service-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+        "de": "chief-medical-officer-notdienst-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+        "fr": "medecin-chef-fe-de-clinique-service-des-urgences-groupement-hospitalier-de-l-ouest"
+      },
+      "company": "Groupement Hospitalier de l'Ouest Lémanique",
+      "companyKey": "ghol",
+      "companyDomain": "ghol.ch",
+      "title": "Médecin chef·fe de clinique - Service des urgences",
+      "titleByLocale": {
+        "it": "Chief Medical Officer - Servizio di emergenza",
+        "en": "Chief Medical Officer - Emergency Service",
+        "de": "Chief Medical Officer - Notdienst",
+        "fr": "Médecin chef·fe de clinique - Service des urgences"
+      },
+      "description": "Le GHOL est l’hôpital de référence pour l’Ouest lémanique avec ses structures sur Nyon et Rolle. Demain, nous vous proposons de poursuivre votre épanouissement professionnel en vous impliquant dans vos nouvelles missions et en participant au développement du GHOL, au sein de son nouveau bâtiment d’hospitalisation sur le site de Nyon.\n Description du service :\n L’Hôpital de Nyon draine un bassin de population de 100'000 habitantes et habitants, et le service des urgences accueille une patientèle adulte de plus de 25'000 personnes par année, chiffre en augmentation constante.\n Description du poste:\n Dans vos nouvelles fonctions, vos missions ont un impact sur la qualité de prise en charge des patients. Votre rôle consistera notamment à\n\n• Assurer la supervision clinique des médecins assistants pour la prise en charge des patients des urgences\n\n• Contribuer à la gestion de flux des patients des urgences\n\n• Contribuer à la formation pré et post-graduée des stagiaires et médecins assistants des urgences\n\n• Contribuer aux projets de développement du service, notamment la création d’une filière rapide\n Profil requis:\n Nous sommes convaincus de votre réussite rapide dans vos futures fonctions grâce à votre/vos :\n\n• Expérience de chef·fe de clinique ou cadre en milieu universitaire ;\n\n• Excellentes compétences dans les urgences hospitalières médico-chirurgicales ;\n\n• Attrait pour une activité pré-hospitalière ;\n\n• Expérience en ultrasonographie : un atout ;\n\n• Collégialité, sens des responsabilités et de l’organisation ;\n\n• Esprit vif, entrepreneurial, novateur et tourné vers le futur ;\n\n• Fort intérêt pour la formation ;\n\n• Volonté d’intégrer une structure en pleine expansion et de travailler dans un esprit de collégialité et d’interdisciplinarité notamment médico-soignante.\n Niveau de formation:\n\n• Diplôme de médecin suisse ou équivalent\n\n• Titre de spécialiste FMH en médecine interne, ou formation équivalente et titre en voie d’obtention pour les CDC\n\n• Formation approfondie de médecine d’urgence hospitalière SSMUS ou en cours d’obtention pour les CDC\n Avantages:\n\n• Un cadre de travail dynamique dans un service en expansion\n\n• Une casuistique variée\n\n• Un plateau technique performant (soins intensifs, stroke unit, bloc opératoire, maternité, nombreux spécialistes)\n\n• La possibilité d’exercer une activité pré-hospitalière en SMUR\n\n• La possibilité de participer aux projets de développement du service\n Renseignements:\n Dr Sagara Wijayasinghe, Dre Joëlle Hausser, Dre Muriel Abi-Khalil, Dr Gioele Ongaro, médecin-chefs co-responsables du service des urgences, 022 994 60 98, 022 994 64 47, 022 994 61 42, 022 994 63 44\n Candidatures:\n Les candidatures doivent comporter un dossier complet, comprenant lettre de motivation, curriculum vitae, diplômes, certificats de formations et lettres de recommandations à l’attention des médecins chefs des urgences",
+      "descriptionByLocale": {
+        "it": "GHOL è l'ospedale di riferimento per l'Occidente tedesco con le sue strutture su Nyon e Rolle. Domani, proponiamo di continuare il vostro sviluppo professionale coinvolgendovi nelle vostre nuove missioni e partecipando allo sviluppo di GHOL, nel suo nuovo edificio ospedaliero presso il sito Nyon.\nDescrizione del servizio:\nL'ospedale di Nyon drena un pool di popolazione di 100.000 abitanti, e il dipartimento di emergenza ospita una donna paziente adulta di oltre 25.000 all'anno, un aumento costante.\nDescrizione della posizione:\nNei vostri nuovi doveri, le vostre missioni hanno un impatto sulla qualità della cura del paziente. Il tuo ruolo includerà:\n\n• supervisione clinica dei medici assistenti per la gestione dei pazienti di emergenza\n\n• Contribuisci alla gestione del flusso dei pazienti di emergenza\n\n• Contribuire alla formazione pre- e post-laurea per tirocinanti e assistenti medici in emergenze\n\n• Contribuire a progetti di sviluppo di servizi, tra cui la creazione di una pista veloce\nProfilo richiesto:\nSiamo convinti del vostro rapido successo nelle vostre funzioni future attraverso il vostro:\n\n• Esperienza come capo della clinica o esecutivo in un ambiente universitario;\n\n• Eccellenti competenze nelle emergenze ospedaliere medico-chirurgiche;\n\n• Attratto per attività pre-ospedale;\n\n• Esperienza di ultrasonografia: un bene;\n\n• Collegialità, senso di responsabilità e organizzazione;\n\n• Uno spirito vivace, imprenditoriale, innovativo e all'avanguardia;\n\n• forte interesse per la formazione;\n\n• Volendo integrare una struttura in espansione e lavorare in uno spirito di collegialità e interdisciplinarità, tra cui la cura medico.\nLivello di formazione:\n\n• Diploma di medico svizzero o equivalente\n\n• Grado FMH in medicina interna, o formazione equivalente e grado nel processo di ottenere per CDC\n\n• Formazione approfondita in medicina di emergenza ospedaliera SSMUS o in corso per CDC\nVantaggi:\n\n• Un ambiente di lavoro dinamico in un servizio in espansione\n\n• Un vario casuistico\n\n• Una piattaforma tecnica ad alte prestazioni (assistenza intensiva, unità di corsa, unità operativa, maternità, molti specialisti)\n\n• La possibilità di attività pre-ospedale in SMUR\n\n• La possibilità di partecipare a progetti di sviluppo dei servizi\nInformazioni:\nDr. Sagara Wijayasinghe, Dr. Joëlle Hausser, Dr. Muriel Abi-Khalil, Dr. Gioele Ongaro, Chief Medical Officer del Dipartimento di Emergenza, 022 994 60 98, 022 994 64 47, 022 994 42 61, 022 994 63 44\nApplicazioni:\nLe domande devono includere un dossier completo, tra cui lettera di copertura, curriculum vitae, diplomi, certificati di formazione e lettere di raccomandazione per l'attenzione di medici di emergenza.",
+        "en": "GHOL is the reference hospital for the German West with its structures on Nyon and Rolle. Tomorrow, we propose to continue your professional development by involving you in your new missions and by participating in the development of GHOL, in its new hospital building at the Nyon site.\nDescription of service:\nNyon Hospital drains a population pool of 100,000 inhabitants, and the emergency department hosts an adult patient woman of more than 25,000 per year, a constant increase.\nDescription of position:\nIn your new duties, your missions have an impact on the quality of patient care. Your role will include:\n\n• Clinical supervision of assistant physicians for the management of emergency patients\n\n• Contribute to emergency patient flow management\n\n• Contribute to pre- and post-graduate training for trainees and medical assistants in emergencies\n\n• Contribute to service development projects, including the creation of a fast track\nRequired profile:\nWe are convinced of your rapid success in your future functions through your:\n\n• Experience as head of clinic or executive in a university setting;\n\n• Excellent skills in medical-surgical hospital emergencies;\n\n• Attracted for pre-hospital activity;\n\n• Ultrasonography experience: an asset;\n\n• Collegiality, sense of responsibility and organization;\n\n• A lively, entrepreneurial, innovative and forward-looking spirit;\n\n• Strong interest in training;\n\n• Willing to integrate an expanding structure and work in a spirit of collegiality and interdisciplinarity, including medico-care.\nLevel of training:\n\n• Diploma of Swiss doctor or equivalent\n\n• FMH degree in internal medicine, or equivalent training and degree in the process of obtaining for CDCs\n\n• In-depth training in hospital emergency medicine SSMUS or in progress for CDCs\nBenefits:\n\n• A dynamic working environment in an expanding service\n\n• A varied casuistic\n\n• A high-performance technical platform (intensive care, stroke unit, operating unit, maternity, many specialists)\n\n• The possibility of pre-hospital activity in SMUR\n\n• The possibility of participating in service development projects\nInformation:\nDr. Sagara Wijayasinghe, Dr. Joëlle Hausser, Dr. Muriel Abi-Khalil, Dr. Gioele Ongaro, Chief Medical Officer of the Emergency Department, 022 994 60 98, 022 994 64 47, 022 994 61 42, 022 994 63 44\nApplications:\nApplications must include a complete dossier, including cover letter, curriculum vitae, diplomas, training certificates and letters of recommendation for the attention of emergency medical officers.",
+        "de": "GHOL ist das Referenzkrankenhaus für den deutschen Westen mit seinen Strukturen auf Nyon und Rolle. Morgen schlagen wir vor, Ihre berufliche Entwicklung fortzusetzen, indem wir Sie in Ihre neuen Missionen einbeziehen und an der Entwicklung von GHOL in seinem neuen Krankenhausgebäude am Standort Nyon teilnehmen.\nBeschreibung des Dienstes:\nDas Nyon Hospital entwässert einen Bevölkerungspool von 100.000 Einwohnern, und die Notaufnahme beherbergt eine erwachsene Patientin von mehr als 25.000 pro Jahr, eine konstante Zunahme.\nBeschreibung der Position:\nIn Ihren neuen Aufgaben haben Ihre Missionen einen Einfluss auf die Qualität der Patientenversorgung. Ihre Rolle umfasst:\n\n• Klinische Betreuung von Assistenzärzten für das Management von Notfallpatienten\n\n• Beitrag zum Notfall-Patientenflussmanagement\n\n• Beitrag zur Vor- und Nachschulung von Auszubildenden und medizinischen Assistenten in Notfällen\n\n• Beitrag zu Serviceentwicklungsprojekten, einschließlich der Schaffung eines Fast Tracks\nErforderliches Profil\nWir sind von Ihrem schnellen Erfolg in Ihren zukünftigen Funktionen überzeugt durch Ihre:\n\n• Erfahrung als Leiter der Klinik oder Exekutive in einer Universität;\n\n• Ausgezeichnete Fähigkeiten in medizinisch-chirurgischen Krankenhaus Notfälle;\n\n• Angezogen für vorklinische Aktivitäten;\n\n• Ultraschallerfahrung: ein Vermögenswert;\n\n• Kollegialität, Verantwortungsbewusstsein und Organisation;\n\n• Ein lebendiger, unternehmerischer, innovativer und vorausschauender Geist;\n\n• Starkes Interesse an Ausbildung;\n\n• Bereit, eine expandierende Struktur zu integrieren und im Geiste der Kollegialität und Interdisziplinarität zu arbeiten, einschließlich der medizinischen Versorgung.\nAusbildungsniveau:\n\n• Diplom eines Schweizer Arztes oder Äquivalents\n\n• FMH-Abschluss in Innerer Medizin oder gleichwertige Ausbildung und Grad in den Prozess der Erlangung für CDCs\n\n• Vertiefte Ausbildung in Krankenhaus-Notmedizin SSMUS oder in Vorbereitung für CDCs\nLeistungen:\n\n• Ein dynamisches Arbeitsumfeld in einem expandierenden Service\n\n• Eine abwechslungsreiche Kasuistik\n\n• Eine leistungsstarke technische Plattform (Intensivpflege, Schlaganfalleinheit, Operationseinheit, Mutterschaft, viele Spezialisten)\n\n• Die Möglichkeit der präklinischen Aktivität in SMUR\n\n• Die Möglichkeit, an Dienstleistungsentwicklungsprojekten teilzunehmen\nInformationen:\nDr. Sagara Wijayasinghe, Dr. Joëlle Hausser, Dr. Muriel Abi-Khalil, Dr. Gioele Ongaro, Chief Medical Officer der Notaufnahme, 022 994 60 98, 022 994 64 47, 022 994 61 42, 022 994 63 44\nAnträge:\nDie Anträge müssen ein vollständiges Dossier enthalten, einschließlich Anschreiben, Lebenslauf, Diplome, Ausbildungsnachweise und Empfehlungsschreiben für Notärzte.",
+        "fr": "Le GHOL est l’hôpital de référence pour l’Ouest lémanique avec ses structures sur Nyon et Rolle. Demain, nous vous proposons de poursuivre votre épanouissement professionnel en vous impliquant dans vos nouvelles missions et en participant au développement du GHOL, au sein de son nouveau bâtiment d’hospitalisation sur le site de Nyon.\nDescription du service :\nL’Hôpital de Nyon draine un bassin de population de 100'000 habitantes et habitants, et le service des urgences accueille une patientèle adulte de plus de 25'000 personnes par année, chiffre en augmentation constante.\nDescription du poste:\nDans vos nouvelles fonctions, vos missions ont un impact sur la qualité de prise en charge des patients. Votre rôle consistera notamment à\n\n• Assurer la supervision clinique des médecins assistants pour la prise en charge des patients des urgences\n\n• Contribuer à la gestion de flux des patients des urgences\n\n• Contribuer à la formation pré et post-graduée des stagiaires et médecins assistants des urgences\n\n• Contribuer aux projets de développement du service, notamment la création d’une filière rapide\nProfil requis:\nNous sommes convaincus de votre réussite rapide dans vos futures fonctions grâce à votre/vos :\n\n• Expérience de chef·fe de clinique ou cadre en milieu universitaire ;\n\n• Excellentes compétences dans les urgences hospitalières médico-chirurgicales ;\n\n• Attrait pour une activité pré-hospitalière ;\n\n• Expérience en ultrasonographie : un atout ;\n\n• Collégialité, sens des responsabilités et de l’organisation ;\n\n• Esprit vif, entrepreneurial, novateur et tourné vers le futur ;\n\n• Fort intérêt pour la formation ;\n\n• Volonté d’intégrer une structure en pleine expansion et de travailler dans un esprit de collégialité et d’interdisciplinarité notamment médico-soignante.\nNiveau de formation:\n\n• Diplôme de médecin suisse ou équivalent\n\n• Titre de spécialiste FMH en médecine interne, ou formation équivalente et titre en voie d’obtention pour les CDC\n\n• Formation approfondie de médecine d’urgence hospitalière SSMUS ou en cours d’obtention pour les CDC\nAvantages:\n\n• Un cadre de travail dynamique dans un service en expansion\n\n• Une casuistique variée\n\n• Un plateau technique performant (soins intensifs, stroke unit, bloc opératoire, maternité, nombreux spécialistes)\n\n• La possibilité d’exercer une activité pré-hospitalière en SMUR\n\n• La possibilité de participer aux projets de développement du service\nRenseignements:\nDr Sagara Wijayasinghe, Dre Joëlle Hausser, Dre Muriel Abi-Khalil, Dr Gioele Ongaro, médecin-chefs co-responsables du service des urgences, 022 994 60 98, 022 994 64 47, 022 994 61 42, 022 994 63 44\nCandidatures:\nLes candidatures doivent comporter un dossier complet, comprenant lettre de motivation, curriculum vitae, diplômes, certificats de formations et lettres de recommandations à l’attention des médecins chefs des urgences"
+      },
+      "location": "Nyon",
+      "canton": "VD",
+      "addressLocality": "Nyon",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1260",
+      "category": "healthcare-medical",
+      "sector": "Salute / Ospedale",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "url": "https://app.beehire.com/invite/z7t0fy8gS",
+      "applyUrl": "https://app.beehire.com/invite/z7t0fy8gS",
+      "source": "GHOL Dedicated Parser (Beehire public API)",
+      "sourceLang": "fr",
+      "crawledAt": "2027-01-02T10:56:29.327Z",
+      "needsRetranslation": false,
+      "previousSlugs": [
+        "medecin-chef-fe-de-clinique-service-des-urgences-groupement-hospitalier-de-l-ouest"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "medecin-chef-fe-de-clinique-service-des-urgences-groupement-hospitalier-de-l-ouest"
+        ],
+        "en": [
+          "medecin-chef-fe-de-clinique-service-des-urgences-groupement-hospitalier-de-l-ouest"
+        ],
+        "de": [
+          "medecin-chef-fe-de-clinique-service-des-urgences-groupement-hospitalier-de-l-ouest"
+        ]
+      },
+      "firstSeenAt": "2026-11-17T09:32:21.363Z",
+      "salaryMin": 115500,
+      "salaryMax": 164000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 115500,
+          "maxValue": 164000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Nyon",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-15T10:56:29.327Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "ghol-e5191ec74619",
+      "slug": "junior-assistente-cucina-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+      "slugByLocale": {
+        "it": "junior-assistente-cucina-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+        "en": "junior-kitchen-assistant-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+        "de": "junior-kuchenassistent-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+        "fr": "sous-chef-de-cuisine-junior-groupement-hospitalier-de-l-ouest-lemanique-nyon"
+      },
+      "company": "Groupement Hospitalier de l'Ouest Lémanique",
+      "companyKey": "ghol",
+      "companyDomain": "ghol.ch",
+      "title": "Sous-chef de cuisine junior",
+      "titleByLocale": {
+        "it": "Sous-chef di cucina junior",
+        "en": "Junior Sous Chef",
+        "de": "Junior-Souschef",
+        "fr": "Sous-chef de cuisine junior"
+      },
+      "description": "À propos de nous :\n Rejoindre le Groupement Hospitalier de l’Ouest Lémanique (GHOL), c’est intégrer un hôpital régional à taille humaine, reconnu pour la qualité de sa prise en charge et l’attention portée au bien-être des patients.\n À Nyon, nos équipes conjuguent exigence professionnelle, proximité et esprit de collaboration. Dans ce cadre, nous renforçons notre brigade et recherchons un·e sous-chef de cuisine junior , animé·e par la nutrition santé et la cuisine diététique de qualité.\n Votre mission :\n Au sein de la cuisine centrale, vous intégrez une brigade d’environ 20 collaborateurs fonctionnant en horaires continus.\n Véritable lien entre les prescriptions médicales et la gastronomie hospitalière pour nos patients, vous contribuez chaque jour à une alimentation sûre, adaptée et appétissante, participant pleinement au parcours de soins.\n En tant que sous-chef de cuisine junior , vous assistez le chef des cuisines dans l’organisation quotidienne de la production et de la distribution des repas destinés aux patients, aux collaborateurs et aux clients externes. Vous participez activement à la production et développez progressivement vos compétences d’encadrement et de gestion au sein du service restauration.\n Dans votre nouvelle fonction, vous serez en charge des principales missions suivantes :\n\n• Participer activement à la production chaude, froide et diététique des repas et contrôler la qualité des préparations avant leur distribution.\n\n• Veiller au respect des fiches techniques, des exigences du chef des cuisines et des normes HACCP.\n\n• Participer à l’élaboration des menus et des recettes, aux commandes et aux contrôles des marchandises.\n\n• Assurer une gestion rigoureuse des matières premières et contribuer à la réduction du gaspillage alimentaire.\n\n• Répartir les tâches selon les consignes du chef des cuisines et soutenir les collaborateurs dans l’organisation de leur travail quotidien.\n\n• Participer à l’accueil et à l’intégration des nouveaux collaborateurs et accompagner les apprentis dans leur formation pratique.\n\n• Participer à la planification de la production, au suivi des besoins en personnel et à l’organisation des manifestations et prestations spéciales (banquets, cocktails…).\n\n• Contrôler les relevés de températures, l’utilisation de l’Epack hygiène et le bon fonctionnement des équipements, et signaler toute non-conformité ou panne.\n\n• Assurer la transmission des informations entre la hiérarchie et les équipes.\n\n• Remplacer ponctuellement les collaborateurs dans les différents secteurs de production et assurer certaines tâches du chef des cuisines lors de ses absences de courte durée.\n\n• Être force de proposition pour l’amélioration de la qualité des repas et du service.\n\n• Participer aux réunions de service, inventaires, audits et groupes de travail.\n Profil requis :\n Votre succès est garanti grâce à un/une,\n\n• CFC de cuisinier·ère ou de cuisinier·ère en diététique ; formation complémentaire en gestion ou conduite d’équipe souhaitée.\n\n• Expérience de 2 à 5 ans en cuisine collective, restauration hospitalière ou restauration de collectivité ; première expérience de coordination d’équipe souhaitée.\n\n• Bonne maîtrise des techniques culinaires et connaissances de base des régimes alimentaires et des textures modifiées.\n\n• Très bonnes connaissances des normes HACCP en milieu hospitalier.\n\n• Notions de gestion des stocks et des commandes.\n\n• Maîtrise des outils informatiques usuels (Word, Excel, logiciels métiers comme Logimen).\n\n• Sens de l’organisation, esprit d’initiative et capacité à travailler en équipe.\n\n• Capacité à transmettre des consignes et un esprit d’équipe, et volonté de développer vos compétences de management.\n\n• Excellente collaboration, sens du service, respect du secret professionnel, communication respectueuse, flexibilité et capacité d’adaptation.\n Motivé·e à évoluer vers des responsabilités d’encadrement, vous souhaitez progresser aux côtés du chef des cuisines et de ses sous chefs. Véritable team player, vous contribuez à un climat de travail positif et collaboratif.\n Ce que nous offrons :\n Une première expérience de coordination au sein d’une brigade d’environ 20 collaborateurs, avec le soutien du chef des cuisines et de ses sous chefs.\n Un poste évolutif qui vous permet de développer progressivement vos compétences d’encadrement et de gestion, avec l’accès aux formations internes et externes.\n Un hôpital régional à taille humaine, où la proximité et l’esprit de collaboration comptent.",
+      "descriptionByLocale": {
+        "it": "Su di noi:\nUnire il Groupement Hospitalier de l'Ouest Lémanique (GHOL) è integrare un ospedale regionale di dimensione umana, riconosciuto per la qualità della sua cura e attenzione al benessere dei pazienti.\nIn Nyon, i nostri team combinano requisiti professionali, prossimità e spirito di collaborazione. In questo contesto, stiamo rafforzando la nostra brigata e cercando un assistente di cucina junior, guidato da nutrizione sana e cucina dietetica di qualità.\nLa vostra missione:\nAll'interno della cucina centrale, si integra una brigata di circa 20 dipendenti che lavorano in ore continue.\nUn vero legame tra prescrizione medica e cibo ospedaliero per i nostri pazienti, si contribuisce ogni giorno ad una dieta sicura, adattata e appetitosa, partecipando pienamente al viaggio di cura.\nCome assistente di cucina junior, si assiste il responsabile della cucina nell'organizzazione quotidiana della produzione e distribuzione dei pasti per pazienti, dipendenti e clienti esterni. Sei attivamente coinvolto nella produzione e gradualmente sviluppare le tue capacità manageriali e manageriali all'interno del reparto ristorazione.\nNella vostra nuova funzione, sarete responsabili dei seguenti compiti principali:\n\n• Partecipa attivamente alla produzione calda, fredda e dietetica dei pasti e monitora la qualità dei preparati prima della distribuzione.\n\n• Assicurare il rispetto delle specifiche HACCP, requisiti e standard cucina chef.\n\n• Partecipa allo sviluppo di menu e ricette, ordini e controlli di merci.\n\n• Assicurare una gestione rigorosa delle materie prime e contribuire a ridurre i rifiuti alimentari.\n\n• Dividere i compiti secondo le istruzioni dello chef des cuisines e sostenere i dipendenti nell'organizzazione del loro lavoro quotidiano.\n\n• Partecipa alla ricezione e all'integrazione di nuovi dipendenti e accompagna gli apprendisti nella loro formazione pratica.\n\n• Partecipa alla pianificazione della produzione, alle esigenze del personale di monitoraggio e all'organizzazione di eventi e servizi speciali (banca, cocktail, ecc.).\n\n• Monitorare le letture di temperatura, l'uso dell'igiene Epack e il corretto funzionamento dell'apparecchiatura, e segnalare eventuali non conformità o guasti.\n\n• Assicurare la trasmissione di informazioni tra la gerarchia e le squadre.\n\n• Sostituire i dipendenti nei vari settori produttivi nel tempo e svolgere determinati compiti del cuoco durante le sue brevi assenze.\n\n• Essere la forza trainante per migliorare la qualità dei pasti e del servizio.\n\n• Partecipa a incontri di servizio, inventari, audit e gruppi di lavoro.\nProfilo richiesto:\nIl vostro successo è garantito da uno / uno,\n\n• Cuocere o cucinare CFC in dietetica; ulteriore formazione in gestione o gestione del team.\n\n• Esperienza da 2 a 5 anni nella cucina collettiva, nella ristorazione ospedaliera o nella ristorazione comunitaria; prima esperienza di coordinamento del team desiderata.\n\n• Buon comando di tecniche culinarie e conoscenza di base di diete e texture modificate.\n\n• Ottima conoscenza degli standard HACCP negli ospedali.\n\n• Gestione delle scorte e degli ordini.\n\n• Mastery di strumenti informatici comuni (Word, Excel, software aziendale come Logimen).\n\n• Senso organizzativo, iniziativa e capacità di lavorare come squadra.\n\n• Capacità di trasmettere istruzioni e spirito di squadra, e la volontà di sviluppare le vostre capacità di gestione.\n\n• Ottima collaborazione, senso di servizio, rispetto per il segreto professionale, comunicazione rispettosa, flessibilità e adattabilità.\nMotivato a muoversi verso le responsabilità manageriali, si desidera andare avanti accanto allo chef e ai suoi sub chef. Un vero giocatore di squadra, si contribuisce a un clima di lavoro positivo e collaborativo.\nCosa offriamo:\nUna prima esperienza di coordinamento all'interno di una brigata di circa 20 dipendenti, con il supporto dello chef des cuisines e dei suoi vice chef.\nUna posizione in evoluzione che ti permette di sviluppare gradualmente le tue capacità manageriali e manageriali, con accesso alla formazione interna ed esterna.\nUn ospedale regionale di dimensioni umane dove la prossimità e lo spirito di collaborazione conta.",
+        "en": "About us:\nJoining the Groupement Hospitalier de l'Ouest Lémanique (GHOL) is to integrate a regional hospital of human size, recognized for the quality of its care and attention to the well-being of patients.\nIn Nyon, our teams combine professional requirements, proximity and spirit of collaboration. In this context, we are strengthening our brigade and looking for a junior kitchen assistant, driven by healthy nutrition and quality dietetic cuisine.\nYour mission:\nWithin the central kitchen, you integrate a brigade of about 20 employees working in continuous hours.\nA true link between medical prescriptions and hospital food for our patients, you contribute every day to a safe, adapted and appetizing diet, fully participating in the care journey.\nAs a junior kitchen assistant, you assist the kitchen manager in the daily organization of the production and distribution of meals for patients, employees and external customers. You are actively involved in production and gradually develop your managerial and managerial skills within the catering department.\nIn your new function, you will be responsible for the following main tasks:\n\n• Actively participate in the hot, cold and dietetic production of meals and monitor the quality of preparations before distribution.\n\n• Ensure compliance with HACCP specifications, kitchen chef requirements and standards.\n\n• Participate in the development of menus and recipes, orders and controls of goods.\n\n• Ensure rigorous management of raw materials and contribute to reducing food waste.\n\n• Divide tasks according to the instructions of the chef des cuisines and support employees in the organisation of their daily work.\n\n• Participate in the reception and integration of new employees and accompany apprentices in their practical training.\n\n• Participate in production planning, monitoring staff needs and organizing special events and services (banking, cocktails, etc.).\n\n• Monitor temperature readings, the use of the Epack hygiene and the proper functioning of the equipment, and report any non-compliance or breakdown.\n\n• Ensure the transmission of information between the hierarchy and the teams.\n\n• Replace employees in the various production sectors on time and perform certain tasks of the kitchen chef during his short absences.\n\n• To be the driving force for improving the quality of meals and service.\n\n• Participate in service meetings, inventories, audits and working groups.\nProfile required:\nYour success is guaranteed by one/one,\n\n• Cookery or cookery CFC in dietetics; further training in management or team management.\n\n• 2 to 5 years experience in collective cooking, hospital catering or community catering; first team coordination experience desired.\n\n• Good command of culinary techniques and basic knowledge of diets and modified textures.\n\n• Very good knowledge of HACCP standards in hospitals.\n\n• Stock and order management.\n\n• Mastery of common computer tools (Word, Excel, business software like Logimen).\n\n• Organizational sense, initiative and ability to work as a team.\n\n• Ability to transmit instructions and team spirit, and willingness to develop your management skills.\n\n• Excellent collaboration, sense of service, respect for professional secrecy, respectful communication, flexibility and adaptability.\nMotivated to move towards managerial responsibilities, you want to move forward alongside the chef and his sub chefs. A true team player, you contribute to a positive and collaborative working climate.\nWhat we offer:\nA first coordination experience within a brigade of about 20 employees, with the support of the chef des cuisines and his deputy chefs.\nAn evolving position that allows you to gradually develop your managerial and managerial skills, with access to internal and external training.\nA human-sized regional hospital where proximity and spirit of collaboration count.",
+        "de": "Über uns:\nDer Beitritt zum Groupement Hospitalier de l'Ouest Lémanique (GHOL) ist die Integration eines regionalen Krankenhauses von menschlicher Größe, das für die Qualität seiner Pflege und die Aufmerksamkeit für das Wohlbefinden der Patienten anerkannt ist.\nIn Nyon vereinen unsere Teams professionelle Anforderungen, Nähe und Zusammenarbeit. In diesem Zusammenhang stärken wir unsere Brigade und suchen einen Junior Küchenassistenten, der von gesunder Ernährung und hochwertiger diätetische Küche angetrieben wird.\nIhre Mission:\nInnerhalb der zentralen Küche integrieren Sie eine Brigade von etwa 20 Mitarbeitern, die in ununterbrochenen Stunden arbeiten.\nEine echte Verbindung zwischen ärztlichen Rezepten und Krankenhausnahrung für unsere Patienten, tragen Sie jeden Tag zu einer sicheren, angepassten und appetitanregenden Ernährung bei und nehmen vollständig an der Pflegereise teil.\nAls Junior Küchenassistentin unterstützen Sie den Küchenleiter bei der täglichen Organisation der Herstellung und Verteilung von Mahlzeiten für Patienten, Mitarbeiter und externe Kunden. Sie beteiligen sich aktiv an der Produktion und entwickeln schrittweise Ihre Management- und Managementfähigkeiten im Catering.\nIn Ihrer neuen Funktion sind Sie für folgende Hauptaufgaben verantwortlich:\n\n• Beteiligen Sie sich aktiv an der warmen, kalten und diätetischen Herstellung von Mahlzeiten und überwachen Sie die Qualität der Zubereitungen vor dem Vertrieb.\n\n• Gewährleistung der Einhaltung der HACCP-Spezifikationen, der Anforderungen und Standards für Küchenchefs.\n\n• Beteiligen Sie sich an der Entwicklung von Menüs und Rezepten, Bestellungen und Kontrollen von Waren.\n\n• Gewährleistung einer strengen Rohstoffbewirtschaftung und Beitrag zur Verringerung der Lebensmittelverschwendung.\n\n• Teilen Sie die Aufgaben nach den Anweisungen des Küchenchefs und unterstützen Sie die Mitarbeiter bei der Organisation ihrer täglichen Arbeit.\n\n• Beteiligen Sie sich an der Aufnahme und Integration neuer Mitarbeiter und begleiten Sie Auszubildende in ihrer praktischen Ausbildung.\n\n• Beteiligen Sie sich an der Produktionsplanung, der Überwachung des Personalbedarfs und der Organisation besonderer Veranstaltungen und Dienstleistungen (Banking, Cocktails usw.).\n\n• Überwachen Sie die Temperaturwerte, die Verwendung der Epack-Hygiene und das ordnungsgemäße Funktionieren der Geräte und melden Sie jede Nichteinhaltung oder jeden Ausfall.\n\n• Gewährleistung der Informationsübermittlung zwischen der Hierarchie und den Teams.\n\n• Ersetzen Sie Mitarbeiter in den verschiedenen Produktionsbereichen rechtzeitig und führen Sie bestimmte Aufgaben des Küchenchefs während seiner kurzen Abwesenheit aus.\n\n• Die treibende Kraft für die Verbesserung der Qualität von Mahlzeiten und Service zu sein.\n\n• Nehmen Sie an Service-Meetings, Inventaren, Audits und Arbeitsgruppen teil.\nProfil erforderlich:\nIhr Erfolg wird durch eins/eins garantiert,\n\n• Kochen oder Kochen CFC in Diätetik; Weiterbildung in Management oder Teammanagement.\n\n• 2 bis 5 Jahre Erfahrung in der kollektiven Küche, Krankenhaus Catering oder Community Catering; erste Team Koordination Erfahrung gewünscht.\n\n• Gute Beherrschung der kulinarischen Techniken und Grundkenntnisse über Diäten und modifizierte Texturen.\n\n• Sehr gute Kenntnisse der HACCP-Standards in Krankenhäusern.\n\n• Lager- und Auftragsverwaltung.\n\n• Beherrschung von gängigen Computer-Tools (Word, Excel, Business-Software wie Logimen).\n\n• Organisatorischer Sinn, Initiative und Fähigkeit, als Team zu arbeiten.\n\n• Fähigkeit, Anweisungen und Teamgeist zu übermitteln, und Bereitschaft, Ihre Managementfähigkeiten zu entwickeln.\n\n• Ausgezeichnete Zusammenarbeit, Servicegefühl, Respekt vor dem Berufsgeheimnis, respektvolle Kommunikation, Flexibilität und Anpassungsfähigkeit.\nMotiviert, sich in Richtung Führungsaufgaben zu bewegen, möchten Sie neben dem Koch und seinen Unterköchen vorankommen. Als echter Teamplayer tragen Sie zu einem positiven und kollaborativen Arbeitsklima bei.\nWas wir anbieten:\nEine erste Koordinationserfahrung innerhalb einer Brigade von rund 20 Mitarbeitern, mit Unterstützung des Küchenchefs und seiner stellvertretenden Köche.\nEine sich entwickelnde Position, die es Ihnen ermöglicht, Ihre Management- und Managementfähigkeiten schrittweise zu entwickeln, mit Zugang zu internen und externen Schulungen.\nEin menschliches regionales Krankenhaus, in dem Nähe und Geist der Zusammenarbeit zählen.",
+        "fr": "À propos de nous :\nRejoindre le Groupement Hospitalier de l’Ouest Lémanique (GHOL), c’est intégrer un hôpital régional à taille humaine, reconnu pour la qualité de sa prise en charge et l’attention portée au bien-être des patients.\nÀ Nyon, nos équipes conjuguent exigence professionnelle, proximité et esprit de collaboration. Dans ce cadre, nous renforçons notre brigade et recherchons un·e sous-chef de cuisine junior , animé·e par la nutrition santé et la cuisine diététique de qualité.\nVotre mission :\nAu sein de la cuisine centrale, vous intégrez une brigade d’environ 20 collaborateurs fonctionnant en horaires continus.\nVéritable lien entre les prescriptions médicales et la gastronomie hospitalière pour nos patients, vous contribuez chaque jour à une alimentation sûre, adaptée et appétissante, participant pleinement au parcours de soins.\nEn tant que sous-chef de cuisine junior , vous assistez le chef des cuisines dans l’organisation quotidienne de la production et de la distribution des repas destinés aux patients, aux collaborateurs et aux clients externes. Vous participez activement à la production et développez progressivement vos compétences d’encadrement et de gestion au sein du service restauration.\nDans votre nouvelle fonction, vous serez en charge des principales missions suivantes :\n\n• Participer activement à la production chaude, froide et diététique des repas et contrôler la qualité des préparations avant leur distribution.\n\n• Veiller au respect des fiches techniques, des exigences du chef des cuisines et des normes HACCP.\n\n• Participer à l’élaboration des menus et des recettes, aux commandes et aux contrôles des marchandises.\n\n• Assurer une gestion rigoureuse des matières premières et contribuer à la réduction du gaspillage alimentaire.\n\n• Répartir les tâches selon les consignes du chef des cuisines et soutenir les collaborateurs dans l’organisation de leur travail quotidien.\n\n• Participer à l’accueil et à l’intégration des nouveaux collaborateurs et accompagner les apprentis dans leur formation pratique.\n\n• Participer à la planification de la production, au suivi des besoins en personnel et à l’organisation des manifestations et prestations spéciales (banquets, cocktails…).\n\n• Contrôler les relevés de températures, l’utilisation de l’Epack hygiène et le bon fonctionnement des équipements, et signaler toute non-conformité ou panne.\n\n• Assurer la transmission des informations entre la hiérarchie et les équipes.\n\n• Remplacer ponctuellement les collaborateurs dans les différents secteurs de production et assurer certaines tâches du chef des cuisines lors de ses absences de courte durée.\n\n• Être force de proposition pour l’amélioration de la qualité des repas et du service.\n\n• Participer aux réunions de service, inventaires, audits et groupes de travail.\nProfil requis :\nVotre succès est garanti grâce à un/une,\n\n• CFC de cuisinier·ère ou de cuisinier·ère en diététique ; formation complémentaire en gestion ou conduite d’équipe souhaitée.\n\n• Expérience de 2 à 5 ans en cuisine collective, restauration hospitalière ou restauration de collectivité ; première expérience de coordination d’équipe souhaitée.\n\n• Bonne maîtrise des techniques culinaires et connaissances de base des régimes alimentaires et des textures modifiées.\n\n• Très bonnes connaissances des normes HACCP en milieu hospitalier.\n\n• Notions de gestion des stocks et des commandes.\n\n• Maîtrise des outils informatiques usuels (Word, Excel, logiciels métiers comme Logimen).\n\n• Sens de l’organisation, esprit d’initiative et capacité à travailler en équipe.\n\n• Capacité à transmettre des consignes et un esprit d’équipe, et volonté de développer vos compétences de management.\n\n• Excellente collaboration, sens du service, respect du secret professionnel, communication respectueuse, flexibilité et capacité d’adaptation.\nMotivé·e à évoluer vers des responsabilités d’encadrement, vous souhaitez progresser aux côtés du chef des cuisines et de ses sous chefs. Véritable team player, vous contribuez à un climat de travail positif et collaboratif.\nCe que nous offrons :\nUne première expérience de coordination au sein d’une brigade d’environ 20 collaborateurs, avec le soutien du chef des cuisines et de ses sous chefs.\nUn poste évolutif qui vous permet de développer progressivement vos compétences d’encadrement et de gestion, avec l’accès aux formations internes et externes.\nUn hôpital régional à taille humaine, où la proximité et l’esprit de collaboration comptent."
+      },
+      "location": "Nyon",
+      "canton": "VD",
+      "addressLocality": "Nyon",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1260",
+      "category": "healthcare",
+      "sector": "Salute / Ospedale",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "junior",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "url": "https://app.beehire.com/invite/mINV-Y_jl",
+      "applyUrl": "https://app.beehire.com/invite/mINV-Y_jl",
+      "source": "GHOL Dedicated Parser (Beehire public API)",
+      "sourceLang": "fr",
+      "crawledAt": "2027-01-02T10:56:29.326Z",
+      "needsRetranslation": false,
+      "previousSlugs": [
+        "sous-chef-de-cuisine-junior-groupement-hospitalier-de-l-ouest-lemanique-nyon"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "sous-chef-de-cuisine-junior-groupement-hospitalier-de-l-ouest-lemanique-nyon"
+        ],
+        "en": [
+          "sous-chef-de-cuisine-junior-groupement-hospitalier-de-l-ouest-lemanique-nyon"
+        ],
+        "de": [
+          "sous-chef-de-cuisine-junior-groupement-hospitalier-de-l-ouest-lemanique-nyon"
+        ]
+      },
+      "firstSeenAt": "2026-11-17T09:32:21.361Z",
+      "salaryMin": 74000,
+      "salaryMax": 105000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 74000,
+          "maxValue": 105000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Nyon",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-15T10:56:29.326Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -823,7 +823,7 @@
       "applyUrl": "https://app.beehire.com/invite/jvwZTe1y0",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T23:10:42.633Z",
+      "crawledAt": "2027-01-02T10:56:29.313Z",
       "previousSlugs": [
         "assistant-e-technique-specialise-e-en-salle-d-operation-groupement-hospitalier-de-l-ouest"
       ],
@@ -854,7 +854,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T23:10:42.633Z",
+      "validThrough": "2027-02-01T10:56:29.313Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -904,7 +904,7 @@
       "applyUrl": "https://app.beehire.com/invite/giDi1CNGz",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T23:10:42.633Z",
+      "crawledAt": "2027-01-02T10:56:29.313Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "referent-e-de-secretariat-des-consultations-specialisees-groupement-hospitalier-de-l-ouest"
@@ -936,7 +936,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T23:10:42.633Z",
+      "validThrough": "2027-02-16T10:56:29.313Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -986,7 +986,7 @@
       "applyUrl": "https://app.beehire.com/invite/Wb8tM3ocj",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T23:10:42.629Z",
+      "crawledAt": "2027-01-02T10:56:29.312Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "sous-chef-de-cuisine-groupement-hospitalier-de-l-ouest-lemanique-rolle"
@@ -1018,7 +1018,7 @@
       },
       "streetAddress": "Rolle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T23:10:42.629Z",
+      "validThrough": "2027-03-08T10:56:29.312Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1068,7 +1068,7 @@
       "applyUrl": "https://app.beehire.com/invite/gu7S1rOmC",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T23:10:42.627Z",
+      "crawledAt": "2027-01-02T10:56:29.299Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "infirmier-ere-polyvalent-e-en-pediatrie-urgences-pediatriques-consultations-ambulatoires"
@@ -1100,7 +1100,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T23:10:42.627Z",
+      "validThrough": "2027-03-09T10:56:29.299Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1150,7 +1150,7 @@
       "applyUrl": "https://app.beehire.com/invite/manQmgmAn",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T23:10:42.626Z",
+      "crawledAt": "2027-01-02T10:56:29.298Z",
       "previousSlugs": [
         "physiotherapeute-groupement-hospitalier-de-l-ouest-lemanique-nyon"
       ],
@@ -1181,7 +1181,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T23:10:42.626Z",
+      "validThrough": "2027-02-01T10:56:29.298Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1231,7 +1231,7 @@
       "applyUrl": "https://app.beehire.com/invite/wRxs1PzTf",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T23:10:42.625Z",
+      "crawledAt": "2027-01-02T10:56:29.297Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "coordinateur-trice-qualite-groupement-hospitalier-de-l-ouest-lemanique-nyon"
@@ -1263,7 +1263,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T23:10:42.625Z",
+      "validThrough": "2027-03-22T10:56:29.297Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1313,7 +1313,7 @@
       "applyUrl": "https://app.beehire.com/invite/thabD4Ux4",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T23:10:42.623Z",
+      "crawledAt": "2027-01-02T10:56:29.286Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "responsable-de-la-gouvernance-des-donnees-chief-data-officer-cdo-groupement-hospitalier-de"
@@ -1345,7 +1345,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T23:10:42.623Z",
+      "validThrough": "2027-03-30T10:56:29.286Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1395,7 +1395,7 @@
       "applyUrl": "https://app.beehire.com/invite/jnA3HauoK",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T23:10:42.618Z",
+      "crawledAt": "2027-01-02T10:56:29.285Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "responsable-du-bureau-de-programme-project-management-officer-pmo-groupement-hospitalier"
@@ -1424,7 +1424,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T23:10:42.618Z",
+      "validThrough": "2027-03-30T10:56:29.285Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1474,7 +1474,7 @@
       "applyUrl": "https://app.beehire.com/invite/MBBeg_myP",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T23:10:42.616Z",
+      "crawledAt": "2027-01-02T10:56:29.274Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "responsable-de-la-securite-de-l-information-ciso-groupement-hospitalier-de-l-ouest"
@@ -1506,7 +1506,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T23:10:42.616Z",
+      "validThrough": "2027-03-30T10:56:29.274Z",
       "validThroughSource": "last-observed-window"
     }
   ]
