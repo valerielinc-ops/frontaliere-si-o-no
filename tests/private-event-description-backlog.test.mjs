@@ -164,6 +164,7 @@ test('backup is create-only and the backlog upload carries its generation precon
   assert.equal(saves[0].options.preconditionOpts.ifGenerationMatch, 0);
   await uploadPrivateEventDescriptionSources(bucket, Buffer.from('updated'), undefined, { expectedGeneration: '11' });
   assert.equal(uploadOptions.preconditionOpts.ifGenerationMatch, '11');
+  assert.equal(uploadOptions.gzip, true, 'the backlog is stored compressed: every shard downloads it');
   await assert.rejects(uploadPrivateEventDescriptionSources(bucket, Buffer.from('unsafe')), /generation required/u);
   await assert.rejects(uploadPrivateEventDescriptionSources(
     bucket,

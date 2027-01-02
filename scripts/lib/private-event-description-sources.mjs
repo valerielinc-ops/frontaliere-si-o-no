@@ -169,6 +169,9 @@ export async function uploadPrivateEventDescriptionSources(
   const payload = Buffer.isBuffer(content) ? content : Buffer.from(String(content));
   await bucket.file(object).save(payload, {
     resumable: false,
+    // Every rewrite run downloads the backlog once per shard to a GitHub runner.
+    // Stored compressed; the client inflates it again on download.
+    gzip: true,
     contentType: 'application/x-ndjson',
     metadata: { cacheControl: 'private, no-store' },
     preconditionOpts: { ifGenerationMatch: generation },
