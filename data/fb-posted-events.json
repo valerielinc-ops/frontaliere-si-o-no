@@ -2,21 +2,6 @@
   "schemaVersion": 1,
   "posted": [
     {
-      "id": "guidle:ANbEhyQ",
-      "viaDigest": "weekend-digest-VS-2026-12-26",
-      "postedAt": "2026-12-25T21:42:08.991Z"
-    },
-    {
-      "id": "guidle:Asa2RsZ",
-      "viaDigest": "weekend-digest-VS-2026-12-26",
-      "postedAt": "2026-12-25T21:42:08.991Z"
-    },
-    {
-      "id": "myswitzerland:f1f5df602b874a6aaebe1a435461c6f5",
-      "viaDigest": "weekend-digest-VS-2026-12-26",
-      "postedAt": "2026-12-25T21:42:08.991Z"
-    },
-    {
       "id": "myswitzerland:cf9668f0e9c2490388a867207f7b92fa",
       "viaDigest": "weekend-digest-VS-2026-12-26",
       "postedAt": "2026-12-25T21:42:08.991Z"
@@ -5252,6 +5237,57 @@
       "id": "guidle:AxNpbJq",
       "viaDigest": "weekend-digest-BE-2027-01-02",
       "postedAt": "2027-01-01T16:59:53.948Z"
+    },
+    {
+      "id": "myswitzerland:661a3073d092408fb04de21c0726ee4b",
+      "url": "https://frontaliereticino.ch/eventi/zurigo/zurich/",
+      "postId": "951226518080080_122135671629272498",
+      "postedAt": "2027-01-02T15:57:36.067Z",
+      "copyMode": "codex",
+      "copySlot": "event",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-event-musica",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Musica in Ticino: verifica il programma nella scheda aggiornata.",
+      "copyCta": "Consulta il programma dell’evento."
+    },
+    {
+      "id": "myswitzerland:6587d6e1c5624ce08741f3d6b1b290bb",
+      "url": "https://frontaliereticino.ch/eventi/zurigo/zurich/",
+      "postId": "951226518080080_122135671659272498",
+      "postedAt": "2027-01-02T15:57:41.612Z",
+      "copyMode": "codex",
+      "copySlot": "event",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-event-teatro",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "Per uno spettacolo in Ticino, controlla sede e programma alla fonte.",
+      "copyCta": "Apri la scheda dello spettacolo."
+    },
+    {
+      "id": "myswitzerland:7650918d9608479f9c4273fcbc7191fb",
+      "url": "https://frontaliereticino.ch/eventi/zurigo/zurich/",
+      "postId": "951226518080080_122135671689272498",
+      "postedAt": "2027-01-02T15:57:46.482Z",
+      "copyMode": "codex",
+      "copySlot": "event",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-event-musica",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Musica in Ticino: verifica il programma nella scheda aggiornata.",
+      "copyCta": "Consulta il programma dell’evento."
     }
   ]
 }
