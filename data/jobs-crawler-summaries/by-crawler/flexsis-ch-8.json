@@ -1,7 +1,7 @@
 {
   "key": "flexsis-ch-8",
   "label": "Flexsis SA",
-  "generatedAt": "2027-01-01T23:13:40.966Z",
+  "generatedAt": "2027-01-02T10:42:18.022Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -34,19 +34,20 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 4099,
-  "avgDurationMs": 4099,
+  "durationMs": 12278,
+  "avgDurationMs": 12278,
   "durationHistory": [
-    4099
+    12278
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "flexsis-ch-8-fd58fb7f60b7",
-      "slug": "gestionnaire-d-ordonnancement-flexsis-sa-geneve",
+      "slug": "gestione-pianificazione-flexsis-sa-geneve",
       "company": "Flexsis SA",
       "companyKey": "flexsis-ch-8",
       "companyDomain": "flexsis.ch",
@@ -56,7 +57,7 @@
       "url": "https://www.flexsis.ch/emploi/846887912-gestionnaire-dordonnancement-h-f-fr",
       "source": "Flexsis SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T23:13:37.043Z",
+      "crawledAt": "2027-01-02T10:42:05.665Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -74,25 +75,23 @@
       "postedDate": "2026-12-23T12:56:56+02:00",
       "postingDateSource": "reported",
       "applyUrl": "https://www.flexsis.ch/emploi/846887912-gestionnaire-dordonnancement-h-f-fr",
-      "needsRetranslation": true,
+      "firstSeenAt": "2027-01-01T23:13:37.043Z",
       "salaryMin": 61000,
       "salaryMax": 91000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T23:13:37.043Z",
+      "validThrough": "2027-03-24T10:42:05.665Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T23:13:37.043Z",
-      "_qualityScore": 88,
+      "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 22,
-        "translation": 16,
+        "translation": 25,
         "completeness": 25
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "9e63e8cd6e8d12673a4acef020eb7768ec3e5628"
+  "codeCommit": "ecd63a9abf0938202c0bcf746e445dc1d61cbb3c"
 }

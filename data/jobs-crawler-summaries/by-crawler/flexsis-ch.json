@@ -1,7 +1,7 @@
 {
   "key": "flexsis-ch",
   "label": "Flexsis SA",
-  "generatedAt": "2027-01-01T23:13:34.420Z",
+  "generatedAt": "2027-01-02T10:42:02.943Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -38,10 +38,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 10537,
-  "avgDurationMs": 10537,
+  "durationMs": 11869,
+  "avgDurationMs": 11869,
   "durationHistory": [
-    10537
+    11869
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -59,7 +59,7 @@
       "url": "https://www.flexsis.ch/emploi/3615362835-technicienne-ingenieure-civile-direction-de-travaux-gestion-des-couts-h-f-fr",
       "source": "Flexsis SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T23:13:23.824Z",
+      "crawledAt": "2027-01-02T10:41:50.977Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -82,7 +82,7 @@
       "salaryMax": 101000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T23:13:23.824Z",
+      "validThrough": "2027-02-01T10:41:50.977Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 99,
       "_qualityBreakdown": {
@@ -93,5 +93,5 @@
       }
     }
   ],
-  "codeCommit": "9e63e8cd6e8d12673a4acef020eb7768ec3e5628"
+  "codeCommit": "ecd63a9abf0938202c0bcf746e445dc1d61cbb3c"
 }
