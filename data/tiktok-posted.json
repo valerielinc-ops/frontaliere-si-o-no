@@ -6198,6 +6198,34 @@
       "queueId": "job-2027-01-01",
       "via": "playwright-robot",
       "robotEvidence": "redirected to /tiktokstudio/content; video-creative=explainer-v1; native-sound=control; captions=absent; ai-label=not-required"
+    },
+    {
+      "id": "tunnel-tonale-viabilita-lombardia",
+      "kind": "article",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/tunnel-tonale-viabilita-lombardia/?utm_source=tiktok&utm_medium=social&utm_campaign=tiktok_daily_article&utm_content=explainer-v1--tunnel-tonale-viabilita-lombardia",
+      "day": "2027-01-01",
+      "views": 5,
+      "creativeId": "explainer-v1",
+      "creativeBaseId": "explainer",
+      "creativeVariant": "explainer-v1",
+      "creativeLabel": "Video explainer con voce",
+      "kitVersion": "2.0.0+e173d959",
+      "voiceId": "cedar",
+      "voiceDirection": "openai-realtime-direction-1/naturale",
+      "hookMotif": "question",
+      "hookType": "titolo",
+      "qaOutcome": "ok · 17/17 superati",
+      "aiDisclosureInVideo": false,
+      "searchKeyword": "La galleria artificiale è lunga 100 metri?",
+      "searchKeywordSource": "domanda",
+      "hookFamily": "mito",
+      "theme": "attuale",
+      "creativeObjective": "attention-retention",
+      "creativeFormat": "video",
+      "ts": "2027-01-02T17:43:18.474Z",
+      "queueId": "article-2027-01-01",
+      "via": "playwright-robot",
+      "robotEvidence": "redirected to /tiktokstudio/content; video-creative=explainer-v1; native-sound=control; captions=absent; ai-label=not-required"
     }
   ]
 }
