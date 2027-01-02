@@ -59,6 +59,7 @@ import { readMetaContent } from './html-attr.mjs';
 import { decodeEntities } from './prospector/entities.mjs';
 import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 import { extractJobPostingNodes } from './jobposting-jsonld.mjs';
+import { classifyCountryValue } from './prospector/country-inventory.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -408,28 +409,10 @@ export function parseJobsAllData(html = '') {
 /** Refusals of the plain HTTP client that the headless browser may still read. */
 const BROWSER_RESCUE_STATUSES = new Set([403, 429, 520, 521, 522, 523, 524, 525, 526]);
 
-/** Every ISO 3166-1 country name in English, except Switzerland. */
-const FOREIGN_COUNTRY_NAMES = (() => {
-  const names = new Intl.DisplayNames(['en'], { type: 'region', fallback: 'none' });
-  const letters = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
-  const found = new Set();
-  for (const first of letters) {
-    for (const second of letters) {
-      const name = names.of(`${first}${second}`);
-      if (name && !/^(?:ch|zz)$/i.test(`${first}${second}`)) found.add(normalize(name));
-    }
-  }
-  return found;
-})();
-
+/** `unknown` covers an empty cell and anything that is not a country (`Europe`). */
 function classifyListingCountry(country = '') {
-  const value = normalize(country);
-  if (!value) return 'unknown';
-  if (value === 'switzerland' || value === 'ch') return 'swiss';
-  // The source writes full English country names (two sales posts in Germany
-  // joined the listing in December 2026). Anything that is not the name of a
-  // country is a malformed cell and proves nothing.
-  return FOREIGN_COUNTRY_NAMES.has(value) ? 'foreign' : 'unknown';
+  const answer = classifyCountryValue(country);
+  return answer === 'CH' ? 'swiss' : answer;
 }
 
 function listingSnapshotFailure(message, discoveredCount = 0, cause) {

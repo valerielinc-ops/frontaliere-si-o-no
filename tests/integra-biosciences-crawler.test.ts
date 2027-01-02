@@ -743,8 +743,8 @@ describe('INTEGRA Biosciences — jobsAllData listing and Umantis detail pages',
     })).rejects.toMatchObject({ specListingFailure: true });
   });
 
-  it('keeps an unrecognized country value incomplete instead of filtering it as foreign', async () => {
-    const unknownCountry = LISTING.replace('"country":"Switzerland"', '"country":"Europe"');
+  it.each(['Europe', 'European Union'])('keeps the country value %s incomplete instead of filtering it as foreign', async (value) => {
+    const unknownCountry = LISTING.replace('"country":"Switzerland"', `"country":"${value}"`);
     await expect(fetchAllIntegraBiosciencesJobs({
       fetchListing: async () => unknownCountry,
       fetchDetail: async () => DETAIL_EN,
