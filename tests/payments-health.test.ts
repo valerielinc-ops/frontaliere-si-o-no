@@ -645,7 +645,7 @@ describe('checkout alerts', () => {
     { volume: 200, response: 'empty', expected: 'alert' },
     { volume: 1001, response: 'empty', expected: 'alert' },
     { volume: 200, response: 'failed_card', expected: 'ok' },
-    { volume: 200, response: 'card_registration', expected: 'alert' },
+    { volume: 200, response: 'card_registration', expected: 'ok' },
     { volume: 200, response: 'incomplete', expected: 'unknown' },
     { volume: 200, response: 'ambiguous_mode', expected: 'unknown' },
     { volume: 199, response: 'empty', expected: 'below_volume' },
@@ -676,7 +676,10 @@ describe('checkout alerts', () => {
           if (response === 'incomplete') return new Response('private@example.invalid', { status: 503 });
           if (response === 'ambiguous_mode') return json({ items: [{ type: 'PAYMENT', timestamp: older }] });
           if (response === 'card_registration') {
-            return json({ items: [{ type: 'PAYMENT', timestamp: older, entry_mode: 'customer entry', amount: 0 }] });
+            return json({ items: [{
+              type: 'PAYMENT', timestamp: older, entry_mode: 'customer entry', amount: 0,
+              product_summary: 'Candidatura assistita: registrazione carta',
+            }] });
           }
           if (response === 'failed_card') {
             return url.searchParams.has('oldest_ref')

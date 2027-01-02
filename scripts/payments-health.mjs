@@ -267,8 +267,8 @@ async function sumUpHistory(request, merchantCode, start, nowMs, mode = 'transac
       if (!types.includes(row.type) || (typedCardOnly && row.entry_mode !== 'customer entry')) {
         fail(source, 'invalid_response');
       }
-      // Card registration can be reported as a PAYMENT without collecting money.
-      if (typedCardOnly && (row.amount === 0 || row.product_summary === 'Candidatura assistita: registrazione carta')) continue;
+      // A 0 € card-setup checkout still records a typed-card attempt. The
+      // successful-payments signal below excludes it separately.
       if (successfulOnly) {
         if (!['SUCCESSFUL', 'REFUNDED', 'PENDING', 'FAILED', 'CANCELLED'].includes(row.status)
             || !Number.isFinite(row.amount) || row.amount < 0) fail(source, 'invalid_response');
