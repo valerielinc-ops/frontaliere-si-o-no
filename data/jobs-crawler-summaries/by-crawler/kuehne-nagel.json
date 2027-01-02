@@ -1,7 +1,7 @@
 {
   "key": "kuehne-nagel",
   "label": "Kuehne+Nagel",
-  "generatedAt": "2027-01-02T09:06:14.491Z",
+  "generatedAt": "2027-01-02T21:06:26.845Z",
   "total": 6,
   "discovered": null,
   "parsed": 6,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 6,
-  "durationMs": 12396,
-  "avgDurationMs": 12396,
+  "durationMs": 12786,
+  "avgDurationMs": 12786,
   "durationHistory": [
-    12396
+    12786
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://jobs.kuehne-nagel.com/global/en/job/KUNAGLOBAL16638EXTERNALENGLOBAL/blue-yonder-wms-specialist-m-w-d",
       "source": "Kuehne+Nagel Dedicated Parser (Phenom People)",
       "sourceLang": "en",
-      "crawledAt": "2027-01-02T09:06:03.963Z",
+      "crawledAt": "2027-01-02T21:06:16.243Z",
       "addressLocality": "Embrach",
       "addressRegion": "ZH",
       "postalCode": "8424",
@@ -62,7 +62,7 @@
       "salaryMax": 162500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T09:06:03.963Z",
+      "validThrough": "2027-02-01T21:06:16.243Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 83,
       "_qualityBreakdown": {
@@ -84,7 +84,7 @@
       "url": "https://jobs.kuehne-nagel.com/global/en/job/KUNAGLOBAL21901EXTERNALENGLOBAL/speditionskaufmann-frau-luftfracht-healthcare-m-w-d",
       "source": "Kuehne+Nagel Dedicated Parser (Phenom People)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T09:06:03.683Z",
+      "crawledAt": "2027-01-02T21:06:15.933Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "postalCode": "4001",
@@ -108,7 +108,7 @@
       "salaryMax": 93500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T09:06:03.683Z",
+      "validThrough": "2027-03-19T21:06:15.933Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 83,
       "_qualityBreakdown": {
@@ -130,7 +130,7 @@
       "url": "https://jobs.kuehne-nagel.com/global/en/job/KUNAGLOBAL20991EXTERNALENGLOBAL/global-head-external-communications",
       "source": "Kuehne+Nagel Dedicated Parser (Phenom People)",
       "sourceLang": "en",
-      "crawledAt": "2027-01-02T09:06:03.353Z",
+      "crawledAt": "2027-01-02T21:06:15.618Z",
       "addressLocality": "Schindellegi",
       "addressRegion": "SZ",
       "postalCode": "8834",
@@ -154,7 +154,7 @@
       "salaryMax": 171500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T09:06:03.353Z",
+      "validThrough": "2027-03-08T21:06:15.618Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 83,
       "_qualityBreakdown": {
@@ -176,7 +176,7 @@
       "url": "https://jobs.kuehne-nagel.com/global/en/job/KUNAGLOBAL21148EXTERNALENGLOBAL/vice-president-global-air-logistics-aerospace-defence-m-f-d",
       "source": "Kuehne+Nagel Dedicated Parser (Phenom People)",
       "sourceLang": "en",
-      "crawledAt": "2027-01-02T09:06:02.984Z",
+      "crawledAt": "2027-01-02T21:06:15.342Z",
       "addressLocality": "Schindellegi",
       "addressRegion": "SZ",
       "postalCode": "8834",
@@ -200,7 +200,7 @@
       "salaryMax": 143500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T09:06:02.984Z",
+      "validThrough": "2027-03-15T21:06:15.342Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 85,
       "_qualityBreakdown": {
@@ -222,7 +222,7 @@
       "url": "https://jobs.kuehne-nagel.com/global/en/job/KUNAGLOBAL20865EXTERNALENGLOBAL/intern-working-student-post-graduate",
       "source": "Kuehne+Nagel Dedicated Parser (Phenom People)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T09:06:02.745Z",
+      "crawledAt": "2027-01-02T21:06:15.114Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "postalCode": "4001",
@@ -246,7 +246,7 @@
       "salaryMax": 48200,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T09:06:02.745Z",
+      "validThrough": "2027-03-02T21:06:15.114Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 83,
       "_qualityBreakdown": {
@@ -268,7 +268,7 @@
       "url": "https://jobs.kuehne-nagel.com/global/en/job/KUNAGLOBAL20707EXTERNALENGLOBAL/global-aerospace-logistics-product-lead-m-f-d",
       "source": "Kuehne+Nagel Dedicated Parser (Phenom People)",
       "sourceLang": "en",
-      "crawledAt": "2027-01-02T09:06:02.531Z",
+      "crawledAt": "2027-01-02T21:06:14.829Z",
       "addressLocality": "Frankfurt Am Main",
       "addressRegion": "LU",
       "postalCode": "6003",
@@ -292,7 +292,7 @@
       "salaryMax": 175000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T09:06:02.531Z",
+      "validThrough": "2027-03-15T21:06:14.829Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 85,
       "_qualityBreakdown": {
@@ -303,5 +303,5 @@
       }
     }
   ],
-  "codeCommit": "ecd63a9abf0938202c0bcf746e445dc1d61cbb3c"
+  "codeCommit": "24f9a5183f4070af0ad236a33bf66412718d4860"
 }
