@@ -98061,8 +98061,8 @@
     },
     "884ec35aa35743426e8097164efac656786b7aa3fbb257c0bf686d2fe360578f": {
       "decision": "skip:structure-flattened",
-      "createdAt": "2027-01-02T02:34:22.389Z",
-      "expiresAt": "2027-01-08T22:04:10.167Z"
+      "createdAt": "2027-01-02T07:44:06.277Z",
+      "expiresAt": "2027-01-09T03:13:54.055Z"
     },
     "ce25abf63a5a7243cd0985b857a5436256f9d7a6ee8491ff531a542c7bf991f1": {
       "decision": "skip:structure-flattened",
@@ -128816,8 +128816,8 @@
     },
     "e2a32af36ac101dcd3c3bb7fce8e8c12dca28b291b849b1e9ce628b0af745e9f": {
       "decision": "skip:source-copy",
-      "createdAt": "2026-12-26T01:10:44.441Z",
-      "expiresAt": "2027-01-02T07:05:02.828Z"
+      "createdAt": "2027-01-02T07:44:53.901Z",
+      "expiresAt": "2027-01-09T13:39:12.288Z"
     },
     "5f490ca5624808213a3cdefded110195bf064a108c7088759672ace61ce110c1": {
       "decision": "skip:structure-flattened",
@@ -133753,6 +133753,26 @@
       "decision": "skip:source-copy",
       "createdAt": "2027-01-02T00:22:16.665Z",
       "expiresAt": "2027-01-08T21:48:11.778Z"
+    },
+    "ae7a4ea5473ea54aab90980b869d8bff89af435d13e0ce06b4fa61ca4cb7bc4f": {
+      "decision": "skip:source-copy",
+      "createdAt": "2027-01-02T07:44:16.381Z",
+      "expiresAt": "2027-01-09T06:34:12.021Z"
+    },
+    "547b4fa6613369201b23996182bbd64c172a480ae0596e8fbd8b9e50c789187e": {
+      "decision": "skip:source-copy",
+      "createdAt": "2027-01-02T07:44:16.381Z",
+      "expiresAt": "2027-01-09T04:12:32.935Z"
+    },
+    "7698aea8e20d748c0caf4373b0390139f937106914a8eac1e6e81081360ed4b6": {
+      "decision": "skip:source-copy",
+      "createdAt": "2027-01-02T07:44:16.381Z",
+      "expiresAt": "2027-01-09T02:56:25.245Z"
+    },
+    "ec09d66a338ce7d7ae54226494ef6d876b09a5eacfa3185ddedcb0c2fd3a51db": {
+      "decision": "skip:source-copy",
+      "createdAt": "2027-01-02T07:44:16.382Z",
+      "expiresAt": "2027-01-09T09:10:20.332Z"
     }
   },
   "refreshCohort": {
@@ -146493,6 +146513,9 @@
           "attempted": true
         },
         "[\"seco-jobroom-f1ad2aa0-5b1c-419f-bf53-cc876bc53e27\",\"description\",\"en\"]": {
+          "attempted": true
+        },
+        "[\"seco-jobroom-543816ab-d87e-4149-8c9c-dc5596d72afb\",\"description\",\"en\"]": {
           "attempted": true
         }
       }
