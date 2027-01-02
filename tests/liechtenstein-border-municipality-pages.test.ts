@@ -13,6 +13,7 @@
  * tests/french-border-municipality-pages.test.ts /
  * tests/german-border-municipality-pages.test.ts).
  */
+import { MUNICIPALITY_NOINDEX_BRIDGE_MARKER } from '../build-plugins/shared/municipalityNoindexBridgeMarker.mjs';
 import { describe, it, expect } from 'vitest';
 
 import {
@@ -102,6 +103,7 @@ describe('Liechtenstein border municipality below-floor bridge + self-map (#4884
   it('renders a noindex,follow bridge at the same URL instead of a silent skip', () => {
     const html = renderBridgePage({ municipality: small, locale: 'it', distDir: DIST });
     expect(html).toMatch(/name=["']?robots["']?\s+content=["']?noindex,follow/);
+    expect(html).toContain(MUNICIPALITY_NOINDEX_BRIDGE_MARKER);
   });
 
   it('self-maps every emitted Liechtenstein path (above + below, all locales) to itself', () => {

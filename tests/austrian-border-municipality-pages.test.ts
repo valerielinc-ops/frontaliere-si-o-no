@@ -18,6 +18,7 @@
  * actively disabused of that expectation, not left to assume it carries
  * over.
  */
+import { MUNICIPALITY_NOINDEX_BRIDGE_MARKER } from '../build-plugins/shared/municipalityNoindexBridgeMarker.mjs';
 import { describe, it, expect } from 'vitest';
 
 import {
@@ -126,6 +127,7 @@ describe('Austrian border municipality below-floor bridge + self-map (#4883)', (
   it('renders a noindex,follow bridge at the same URL instead of a silent skip', () => {
     const html = renderBridgePage({ municipality: small, locale: 'it', distDir: DIST });
     expect(html).toMatch(/name=["']?robots["']?\s+content=["']?noindex,follow/);
+    expect(html).toContain(MUNICIPALITY_NOINDEX_BRIDGE_MARKER);
   });
 
   it('bridge page also stays free of the banned sibling-regime figures', () => {

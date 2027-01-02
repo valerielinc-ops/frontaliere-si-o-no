@@ -54,6 +54,7 @@ import { inlineScriptJson } from './shared/inlineJsonScript';
 import { resolveLiechtensteinBorderMunicipalitiesFlushed } from './shared/buildSignals';
 import { composePlaceTitle, TITLE_MAX_CHARS } from './shared/titleSuffix';
 import { differentiateH1FromTitle } from './shared/seoContentTokens';
+import { MUNICIPALITY_NOINDEX_BRIDGE_MARKER } from './shared/municipalityNoindexBridgeMarker.mjs';
 import {
   LIECHTENSTEIN_CONTENT,
   type LiechtensteinLocaleContent,
@@ -668,6 +669,7 @@ export function renderBridgePage(params: {
     description: c.desc(n),
     canonicalUrl,
     robots: 'noindex,follow',
+    extraHeadHtml: MUNICIPALITY_NOINDEX_BRIDGE_MARKER,
     ogLocale: OG_LOCALE[locale],
     hreflangHtml: hreflangFor(municipality.slug),
     jsonLdScripts: [breadcrumbLd(locale, n, canonicalUrl)],

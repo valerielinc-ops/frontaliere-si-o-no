@@ -18,6 +18,7 @@ import {
   isIntentionalArticleNoindexPage,
   isPlateAuctionRoutePage,
   isIntentionalPlateAuctionNoindexPage,
+  declaredNoindexKindOf,
   maskHtmlCommentsOutsideRawText,
   validateBestPracticeSeo,
   validateSchemas,
@@ -35,6 +36,12 @@ import { COMPANY_CANTON_NOINDEX_BRIDGE_MARKER } from '../../build-plugins/shared
 import { PAGINATION_NOINDEX_TARGET_MARKER } from '../../packages/articles/engine/shared/paginationNoindexMarker.mjs';
 import { ARTICLE_NOINDEX_TARGET_MARKER } from '../../packages/articles/engine/shared/articleNoindexTargetMarker.mjs';
 import { PLATE_AUCTION_NOINDEX_TARGET_MARKER } from '../../build-plugins/shared/plateAuctionNoindexTargetMarker.mjs';
+import { MUNICIPALITY_NOINDEX_BRIDGE_MARKER } from '../../build-plugins/shared/municipalityNoindexBridgeMarker.mjs';
+import { WEEKLY_EMPLOYERS_ARCHIVE_NOINDEX_MARKER } from '../../build-plugins/shared/weeklyEmployersArchiveMarker.mjs';
+import { NEWSLETTER_PREFERENCES_NOINDEX_TARGET_MARKER } from '../../build-plugins/shared/newsletterPreferencesNoindexTargetMarker.mjs';
+import { CURRENCY_WIDGET_NOINDEX_TARGET_MARKER } from '../../build-plugins/shared/currencyWidgetNoindexTargetMarker.mjs';
+import { JOB_MARKET_SNAPSHOT_NOINDEX_MARKER } from '../../build-plugins/shared/jobMarketSnapshotNoindexMarker.mjs';
+import { SEARCH_CLUSTER_NOINDEX_TARGET_MARKER } from '../../build-plugins/shared/searchClusterNoindexTargetMarker.mjs';
 
 const GOOD_PAGE = `
   <html>
@@ -254,6 +261,34 @@ describe('blocking page checks', () => {
     expect(isDeclared(pagePath, noindex)).toBe(false);
     expect(isDeclared(pagePath, `${marker}<meta name=robots content=index,follow>`)).toBe(false);
     expect(isDeclared('en/search/example', `${marker}${noindex}`)).toBe(false);
+  });
+
+  // Run 53231711553: /de/jobs-in-graubunden/unternehmen-… carried the marker and
+  // was still reported, because the route only accepted `jobs-im-`.
+  it.each([
+    'cerca-lavoro-grigioni/azienda-vokus-personal-ag',
+    'en/find-jobs-graubunden/company-vokus-personal-ag',
+    'de/jobs-in-graubunden/unternehmen-vokus-personal-ag',
+    'de/jobs-im-tessin/unternehmen-vokus-personal-ag',
+    'fr/trouver-emploi-grisons/entreprise-vokus-personal-ag',
+  ])('accepts the declared company-canton bridge on %s', (pagePath) => {
+    const noindex = '<meta name=robots content=noindex,follow>';
+    expect(declaredNoindexKindOf(pagePath, `${COMPANY_CANTON_NOINDEX_BRIDGE_MARKER}${noindex}`)).toBe('companyCantonBridge');
+    expect(declaredNoindexKindOf(pagePath, noindex)).toBeNull();
+  });
+
+  it.each([
+    ['municipalityBridge', MUNICIPALITY_NOINDEX_BRIDGE_MARKER],
+    ['weeklyEmployersArchive', WEEKLY_EMPLOYERS_ARCHIVE_NOINDEX_MARKER],
+    ['newsletterPreferences', NEWSLETTER_PREFERENCES_NOINDEX_TARGET_MARKER],
+    ['currencyWidget', CURRENCY_WIDGET_NOINDEX_TARGET_MARKER],
+    ['jobMarketSnapshot', JOB_MARKET_SNAPSHOT_NOINDEX_MARKER],
+    ['searchCluster', SEARCH_CLUSTER_NOINDEX_TARGET_MARKER],
+  ] as const)('accepts the %s noindex only when its producer declares it', (kind, marker) => {
+    const noindex = '<meta name=robots content=noindex,follow>';
+    expect(declaredNoindexKindOf('en/example', `${marker}${noindex}`)).toBe(kind);
+    expect(declaredNoindexKindOf('en/example', noindex)).toBeNull();
+    expect(declaredNoindexKindOf('en/example', `${marker}<meta name=robots content=index,follow>`)).toBeNull();
   });
 
   it.each([
