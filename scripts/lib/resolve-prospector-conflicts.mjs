@@ -21,6 +21,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { gitShowStage } from './git-show-stage.mjs';
+import { PROSPECTOR_GOOGLE_PLACES_MONTHLY_LIMIT, validGooglePlacesMonth } from './google-places-budget.mjs';
 
 export const PROSPECTOR_PATHS = Object.freeze({
   candidates: 'data/prospector/candidates.json',
@@ -29,6 +30,7 @@ export const PROSPECTOR_PATHS = Object.freeze({
   webChannelHealth: 'data/prospector/web-channel-health.json',
   secoPageCursors: 'data/prospector/seco-page-cursors.json',
   zefixCursors: 'data/prospector/zefix-cursors.json',
+  googlePlacesUsage: 'data/prospector/google-places-usage.json',
 });
 
 const MISSING = Symbol('missing');
@@ -612,9 +614,27 @@ function ensureShape(target, value) {
   if (target === PROSPECTOR_PATHS.webChannelHealth && !Array.isArray(value)) {
     throw new Error(`${target}: expected an array`);
   }
+  if (target === PROSPECTOR_PATHS.googlePlacesUsage
+    && (!validGooglePlacesMonth(value?.month) || !Number.isSafeInteger(value.googlePlaces?.requests)
+      || value.googlePlaces.requests < 0)) {
+    throw new Error(`${target}: expected a monthly request count`);
+  }
   if (CRAWLER_PATH.test(target) && !isObject(value)) {
     throw new Error(`${target}: expected a crawler object`);
   }
+}
+
+/** Both runs really made their requests: add the two increments over the base. */
+function mergeGooglePlacesUsage(base, upstream, local) {
+  const month = [upstream, local].filter((value) => value !== MISSING).map((value) => value.month).sort().at(-1);
+  const count = (value) => (value !== MISSING && value.month === month ? value.googlePlaces.requests : 0);
+  const requests = Math.max(count(upstream), count(local), count(upstream) + count(local) - count(base));
+  return {
+    schemaVersion: 1,
+    month,
+    // Above the limit the budget reader treats the ledger as damaged.
+    googlePlaces: { requests: Math.min(requests, PROSPECTOR_GOOGLE_PLACES_MONTHLY_LIMIT) },
+  };
 }
 
 function mergePath(target, base, upstream, local) {
@@ -628,6 +648,7 @@ function mergePath(target, base, upstream, local) {
   if (target === PROSPECTOR_PATHS.secoPageCursors || target === PROSPECTOR_PATHS.zefixCursors) {
     return mergeCantonCursors(base, upstream, local);
   }
+  if (target === PROSPECTOR_PATHS.googlePlacesUsage) return mergeGooglePlacesUsage(base, upstream, local);
   if (CRAWLER_PATH.test(target)) return mergeCrawlerDocument(base, upstream, local);
   throw new Error(`unsupported Prospector conflict: ${target}`);
 }
