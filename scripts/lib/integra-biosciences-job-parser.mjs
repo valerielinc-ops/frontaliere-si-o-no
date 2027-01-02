@@ -406,9 +406,6 @@ export function parseJobsAllData(html = '') {
 }
 
 /** Country values are source-owned fields; blank is unknown, not Swiss. */
-/** Refusals of the plain HTTP client that the headless browser may still read. */
-const BROWSER_RESCUE_STATUSES = new Set([403, 429, 520, 521, 522, 523, 524, 525, 526]);
-
 /** `unknown` covers an empty cell and anything that is not a country (`Europe`). */
 function classifyListingCountry(country = '') {
   const answer = classifyCountryValue(country);
@@ -583,10 +580,11 @@ export async function fetchAllIntegraBiosciencesJobs({
       return await readSourceHtml(() => fetchDirect(url), label);
     } catch (cause) {
       // Il browser è limitato alle fonti ufficiali e applica robots.txt.
+      // Cloudflare turns the plain client away in several ways (403, its own 52x, a dropped
+      // connection), and not at every run. A page that is gone stays gone; for anything else the
+      // browser asks once more, and a source that is really down answers it the same way.
       const failure = cause.cause;
-      // Cloudflare turns the plain client away with 403 or with its own 52x; a
-      // source that is really down answers the browser the same way and fails there.
-      if (!failure?.sourceBlocked && !BROWSER_RESCUE_STATUSES.has(failure?.status)) throw cause;
+      if (failure?.status === 404 || failure?.status === 410 || failure?.robotsDisallowed) throw cause;
       const target = new URL(url);
       if (target.protocol !== 'https:' || target.username || target.password
         || !isTrustedDomain(target.href)) throw cause;
