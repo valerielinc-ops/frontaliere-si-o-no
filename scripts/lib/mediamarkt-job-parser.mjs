@@ -99,7 +99,8 @@ export function parseMediamarktListing(html) {
   const resultTables = scanMarkupStartTags(html, 'table').filter(({ raw }) =>
     readAttr(raw, 'id') === 'searchresults');
   const label = resultTables.length === 1 ? readAttr(resultTables[0].raw, 'aria-label') : '';
-  const range = /\bResults\s+(\d+)\s+to\s+(\d+)\s+of\s+(\d+)$/iu.exec(label);
+  // L'etichetta segue la lingua della risposta: «Results 1 to 20 of 20», «Ergebnisse 1 bis 20 von 20».
+  const range = /\b(\d+)\s+\p{L}+\s+(\d+)\s+\p{L}+\s+(\d+)$/u.exec(label);
   if (!range || looksLikeAntiBotChallenge(html)) {
     throw new Error('MediaMarkt: conteggio dei risultati assente o ambiguo');
   }
