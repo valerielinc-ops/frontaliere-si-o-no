@@ -89,6 +89,34 @@ describe.each(['GET', 'HEAD'])('employer pages of a city under a declared alias 
   });
 });
 
+describe.each(['GET', 'HEAD'])('employer pages that the shard of a large canton keeps under _tree (%s)', (method) => {
+  const publicPath = (pathname: string) => pathname.replace(/\/_tree\/[^/]+\//, '/');
+  function mockTree(live: string, treeStatus = 200) {
+    vi.spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL) => {
+      const { pathname } = new URL(typeof input === 'string' ? input : input instanceof URL ? input.href : input.url);
+      return new Response('page', { status: pathname.includes('/_tree/') && publicPath(pathname) === live ? treeStatus : 404 });
+    });
+  }
+
+  it.each([
+    ['/cerca-lavoro-zurigo/azienda-coop-genossenschaft/', '/cerca-lavoro-zurigo/azienda-coop/'],
+    ['/de/jobs-in-bern/unternehmen-helvetia/', '/de/jobs-in-bern/unternehmen-helvetia-versicherungen/'],
+    ['/cerca-lavoro-zurigo/azienda-coop-genossenschaft-winterthur/', '/cerca-lavoro-zurigo/azienda-coop-winterthur/'],
+  ])('moves %s to the page that stays', async (from, to) => {
+    mockTree(to);
+    const response = await worker.fetch(new Request(`${APEX}${from}`, { method }), {}, ctx);
+    expect(response.status).toBe(301);
+    expect(response.headers.get('Location')).toBe(to);
+  });
+
+  it('keeps an outage of the tree temporary', async () => {
+    mockTree('/cerca-lavoro-zurigo/azienda-coop/', 503);
+    const response = await worker.fetch(new Request(`${APEX}/cerca-lavoro-zurigo/azienda-coop-genossenschaft/`, { method }), {}, ctx);
+    expect(response.status).toBe(503);
+    expect(response.headers.get('Location')).toBeNull();
+  });
+});
+
 describe.each(['GET', 'HEAD'])('exact employer profile display-name migrations (%s)', (method) => {
   for (const sourceStatus of [200, 404]) {
     it.each(paths)(`returns a verified same-locale 301 over an origin ${sourceStatus}: $from`, async ({ from, to }) => {
