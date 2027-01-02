@@ -5,6 +5,30 @@
       "day": "2026-12-31",
       "motivo": "il parlato deve avere da 200 a 235 parole (ora 242)"
     },
+    "carovita-stipendi-ticino-2027": {
+      "day": "2027-01-02",
+      "motivo": "scena 9 (percent): restLabel troppo lungo (48 > 32): «Adeguamenti cantonali: 3,5% nello stesso periodo»; riscrivilo in al più 32 caratteri (un nome lungo si abbrevia: «Villa Principe Leopoldo» → «Vill"
+    },
+    "cartella-paziente-accesso-dati": {
+      "day": "2027-01-02",
+      "motivo": "scena 2 (number): note troppo lungo (67 > 60): «Superiore a 16 anni, oppure superiore a 18 anni secondo l'offerente»; riscrivilo in al più 60 caratteri (un nome lungo si abbrevia: «Villa Principe Leop"
+    },
+    "conversione-patente-italiana-svizzera-frontalieri": {
+      "day": "2027-01-02",
+      "motivo": "scena 2: frase troppo lunga per essere parlata (15 parole, al massimo 14): «Per chi arriva dall'estero, dopo 12 mesi di residenza in Svi…»"
+    },
+    "copertura-infortuni-lavoro": {
+      "day": "2027-01-02",
+      "motivo": "scena 7 (steps): il parlato di una scena ha da 3 a 48 parole (ora 49)"
+    },
+    "dichiarazione-sefri-servizi": {
+      "day": "2027-01-02",
+      "motivo": "senso, scena 2 (card): «Limite massimo: 90 giorni (Per anno civile)» è condizione mancante. La fonte dice: «La condizione dei 90 giorni è riferita ai giorni lavorativi e all’anno civile.». Correzione:"
+    },
+    "diploma-italiano-riconoscimento": {
+      "day": "2027-01-02",
+      "motivo": "scena 1 quiz: indicare gli indici wrong di tutte le opzioni eccetto la risposta corretta"
+    },
     "equipollenza-titolo-studio-italiano-svizzera-frontaliere": {
       "day": "2027-01-01",
       "motivo": "senso, scena 1 (card): «Riconoscimento laurea italiana in svizzera: vale davvero?» è non sostenuta. La fonte dice: «Un titolo di studio italiano non è equipollente in automatico.». Correzione: Un tito"
