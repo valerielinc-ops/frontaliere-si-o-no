@@ -20,6 +20,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 
+import { PROSPECTOR_GOOGLE_PLACES_MONTHLY_LIMIT, validGooglePlacesMonth } from './google-places-budget.mjs';
 import { gitShowStage } from './git-show-stage.mjs';
 
 export const PROSPECTOR_PATHS = Object.freeze({
@@ -29,6 +30,11 @@ export const PROSPECTOR_PATHS = Object.freeze({
   webChannelHealth: 'data/prospector/web-channel-health.json',
   secoPageCursors: 'data/prospector/seco-page-cursors.json',
   zefixCursors: 'data/prospector/zefix-cursors.json',
+  commonCrawlCursor: 'data/prospector/commoncrawl-cursor.json',
+  coverageExclusivityHistory: 'data/prospector/coverage-exclusivity-history.json',
+  discoveryHealth: 'data/prospector/discovery-health.json',
+  googlePlacesUsage: 'data/prospector/google-places-usage.json',
+  ledger: 'data/prospector/ledger.jsonl',
 });
 
 const MISSING = Symbol('missing');
@@ -546,6 +552,181 @@ function mergeCantonCursors(base, upstream, local) {
   return result;
 }
 
+function commonCrawlGeneration(value) {
+  if (value === MISSING) return MISSING;
+  return {
+    collection: value.collection,
+    totalPages: Number(value.totalPages || 0),
+    stride: Number(value.stride || 0),
+  };
+}
+
+function mergeCommonCrawlCursor(base, upstream, local) {
+  const baseGeneration = commonCrawlGeneration(base);
+  const upstreamGeneration = commonCrawlGeneration(upstream);
+  const localGeneration = commonCrawlGeneration(local);
+  if (!same(upstreamGeneration, localGeneration)
+    && !same(baseGeneration, upstreamGeneration)
+    && !same(baseGeneration, localGeneration)) {
+    throw new Error(`${PROSPECTOR_PATHS.commonCrawlCursor}: concurrent collection generations disagree`);
+  }
+
+  const baseObject = objectOrEmpty(base);
+  const upstreamObject = objectOrEmpty(upstream);
+  const localObject = objectOrEmpty(local);
+  const merged = mergeUnknownObject(baseObject, upstreamObject, localObject);
+  const sweptPages = [...new Set([
+    ...(Array.isArray(baseObject.sweptPages) ? baseObject.sweptPages : []),
+    ...(Array.isArray(upstreamObject.sweptPages) ? upstreamObject.sweptPages : []),
+    ...(Array.isArray(localObject.sweptPages) ? localObject.sweptPages : []),
+  ].filter((page) => Number.isSafeInteger(page) && page >= 0))].sort((a, b) => a - b).slice(-5000);
+  const swept = new Set(sweptPages);
+  // Keep the rebased local run's retry FIFO first, then retain upstream-only
+  // failures. A successful read on either side wins over a pending retry.
+  const pendingPages = [...new Set([
+    ...(Array.isArray(localObject.pendingPages) ? localObject.pendingPages : []),
+    ...(Array.isArray(upstreamObject.pendingPages) ? upstreamObject.pendingPages : []),
+    ...(Array.isArray(baseObject.pendingPages) ? baseObject.pendingPages : []),
+  ].filter((page) => Number.isSafeInteger(page) && page >= 0 && !swept.has(page)))];
+  const collectionHistory = unionArray(
+    baseObject.collectionHistory,
+    upstreamObject.collectionHistory,
+    localObject.collectionHistory,
+  ).sort((a, b) => compareTemporal(String(a?.supersededAt || ''), String(b?.supersededAt || ''))).slice(-6);
+  merged.sweptPages = sweptPages;
+  merged.pendingPages = pendingPages;
+  merged.collectionHistory = collectionHistory;
+  return merged;
+}
+
+function coverageRunKey(run) {
+  return typeof run?.runId === 'string' && run.runId
+    ? run.runId
+    : `__anonymous__:${JSON.stringify(canonical(run))}`;
+}
+
+function coverageRunStateAt(run) {
+  const times = [run?.generatedAt, run?.invalidatedAt]
+    .map((value) => Date.parse(String(value || '')))
+    .filter(Number.isFinite);
+  return times.length ? Math.max(...times) : Number.NEGATIVE_INFINITY;
+}
+
+function mergeCoverageRun(upstream, local) {
+  if (same(upstream, local)) return clone(upstream);
+  const upstreamAt = coverageRunStateAt(upstream);
+  const localAt = coverageRunStateAt(local);
+  if (upstreamAt > localAt) return clone(upstream);
+  if (localAt > upstreamAt) return clone(local);
+  throw new Error(`coverage history run ${coverageRunKey(local)} changed without a timestamp to order it`);
+}
+
+function mergeCoverageHistory(base, upstream, local) {
+  const toMap = (value) => Object.fromEntries((Array.isArray(value?.runs) ? value.runs : [])
+    .map((run) => [coverageRunKey(run), run]));
+  const result = documentMeta(base, upstream, local, new Set([
+    'schemaVersion', 'metricVersion', 'metric', 'method', 'latestRunId', 'updatedAt', 'runs',
+  ]));
+  result.schemaVersion = Math.max(Number(base?.schemaVersion) || 1, Number(upstream?.schemaVersion) || 1, Number(local?.schemaVersion) || 1);
+  result.metricVersion = Math.max(Number(base?.metricVersion) || 1, Number(upstream?.metricVersion) || 1, Number(local?.metricVersion) || 1);
+  result.runs = Object.values(mergeMap(base ? toMap(base) : {}, toMap(upstream), toMap(local), mergeCoverageRun))
+    .sort((a, b) => compareTemporal(String(a?.generatedAt || ''), String(b?.generatedAt || ''))
+      || coverageRunKey(a).localeCompare(coverageRunKey(b)))
+    .slice(-400);
+  const latestRun = result.runs.at(-1);
+  const latestDocument = [base, upstream, local]
+    .filter(isObject)
+    .sort((a, b) => compareTemporal(String(a.updatedAt || ''), String(b.updatedAt || ''))
+      || String(a.latestRunId || '').localeCompare(String(b.latestRunId || '')))
+    .at(-1);
+  if (latestDocument && hasOwn(latestDocument, 'metric')) result.metric = clone(latestDocument.metric);
+  if (latestDocument && hasOwn(latestDocument, 'method')) result.method = clone(latestDocument.method);
+  result.latestRunId = latestRun?.runId ?? latestDocument?.latestRunId ?? null;
+  result.updatedAt = newest(base?.updatedAt, upstream?.updatedAt, local?.updatedAt, latestRun?.generatedAt);
+  return result;
+}
+
+function discoveryRunKey(run) {
+  if (typeof run?.runId === 'string' && run.runId && typeof run?.phase === 'string' && run.phase
+    && typeof run?.startedAt === 'string' && run.startedAt) {
+    return `${run.runId}\u0000${run.phase}\u0000${run.startedAt}`;
+  }
+  return `__record__:${JSON.stringify(canonical(run))}`;
+}
+
+function mergeDiscoveryRun(upstream, local) {
+  if (same(upstream, local)) return clone(upstream);
+  const upstreamAt = Date.parse(String(upstream?.finishedAt || upstream?.startedAt || ''));
+  const localAt = Date.parse(String(local?.finishedAt || local?.startedAt || ''));
+  if (Number.isFinite(upstreamAt) && (!Number.isFinite(localAt) || upstreamAt > localAt)) return clone(upstream);
+  if (Number.isFinite(localAt) && (!Number.isFinite(upstreamAt) || localAt > upstreamAt)) return clone(local);
+  throw new Error(`discovery health run ${discoveryRunKey(local)} changed without a timestamp to order it`);
+}
+
+function mergeDiscoveryHealth(base, upstream, local) {
+  const toMap = (value) => Object.fromEntries((Array.isArray(value) ? value : [])
+    .map((run) => [discoveryRunKey(run), run]));
+  return Object.values(mergeMap(toMap(base), toMap(upstream), toMap(local), mergeDiscoveryRun))
+    .sort((a, b) => compareTemporal(
+      String(a?.finishedAt || a?.startedAt || ''),
+      String(b?.finishedAt || b?.startedAt || ''),
+    ) || discoveryRunKey(a).localeCompare(discoveryRunKey(b)))
+    .slice(-60);
+}
+
+function mergeGooglePlacesUsage(base, upstream, local) {
+  const entries = [base, upstream, local].filter((value) => value !== MISSING);
+  const month = entries.map((value) => value.month).sort().at(-1);
+  if (!month) throw new Error(`${PROSPECTOR_PATHS.googlePlacesUsage}: no billing month to merge`);
+  const baseRequests = base !== MISSING && base.month === month ? base.googlePlaces.requests : 0;
+  const requests = entries
+    .filter((value) => value !== base && value.month === month)
+    .reduce((total, value) => total + Math.max(0, value.googlePlaces.requests - baseRequests), baseRequests);
+  return {
+    schemaVersion: 1,
+    month,
+    googlePlaces: { requests: Math.min(PROSPECTOR_GOOGLE_PLACES_MONTHLY_LIMIT, requests) },
+  };
+}
+
+function mergeProspectorLedger(base, upstream, local) {
+  const baseEntries = base === MISSING ? [] : base;
+  const upstreamEntries = upstream === MISSING ? [] : upstream;
+  const localEntries = local === MISSING ? [] : local;
+  const hasBasePrefix = (entries) => entries.length >= baseEntries.length
+    && baseEntries.every((entry, index) => same(entry, entries[index]));
+  if (!hasBasePrefix(upstreamEntries) || !hasBasePrefix(localEntries)) {
+    throw new Error(`${PROSPECTOR_PATHS.ledger}: append-only base history changed or was truncated`);
+  }
+
+  const merged = [];
+  const byId = new Map();
+  for (const entry of [
+    ...baseEntries,
+    ...upstreamEntries.slice(baseEntries.length),
+    ...localEntries.slice(baseEntries.length),
+  ]) {
+    const id = typeof entry.eventId === 'string' && entry.eventId
+      ? entry.eventId
+      : JSON.stringify(canonical(entry));
+    const previous = byId.get(id);
+    if (previous) {
+      if (!same(previous, entry)) throw new Error(`${PROSPECTOR_PATHS.ledger}: conflicting eventId ${id}`);
+      continue;
+    }
+    byId.set(id, entry);
+    merged.push(entry);
+  }
+  return merged.sort((a, b) => {
+    const aAt = Date.parse(String(a?.at || ''));
+    const bAt = Date.parse(String(b?.at || ''));
+    if (Number.isFinite(aAt) && Number.isFinite(bAt)) return aAt - bAt;
+    if (Number.isFinite(aAt)) return 1;
+    if (Number.isFinite(bAt)) return -1;
+    return 0;
+  });
+}
+
 function mergeCrawlerDocument(base, upstream, local) {
   return mergeThreeWay(base, upstream, local, (upstreamValue, localValue) => {
     const merged = { ...clone(upstreamValue), ...clone(localValue) };
@@ -612,6 +793,40 @@ function ensureShape(target, value) {
   if (target === PROSPECTOR_PATHS.webChannelHealth && !Array.isArray(value)) {
     throw new Error(`${target}: expected an array`);
   }
+  if (target === PROSPECTOR_PATHS.commonCrawlCursor
+    && (!isObject(value)
+      || !(value.collection === null || typeof value.collection === 'string')
+      || !Number.isSafeInteger(value.nextPage) || value.nextPage < 0
+      || (value.totalPages !== undefined && (!Number.isSafeInteger(value.totalPages) || value.totalPages < 0))
+      || !Array.isArray(value.sweptPages)
+      || value.sweptPages.some((page) => !Number.isSafeInteger(page) || page < 0)
+      || (value.pendingPages !== undefined && (!Array.isArray(value.pendingPages)
+        || value.pendingPages.some((page) => !Number.isSafeInteger(page) || page < 0)))
+      || (value.stride !== undefined && (!Number.isSafeInteger(value.stride) || value.stride < 0))
+      || (value.collectionHistory !== undefined && !Array.isArray(value.collectionHistory)))) {
+    throw new Error(`${target}: invalid Common Crawl cursor`);
+  }
+  if (target === PROSPECTOR_PATHS.coverageExclusivityHistory
+    && (!isObject(value) || !Array.isArray(value.runs) || value.runs.some((run) => !isObject(run)))) {
+    throw new Error(`${target}: expected an object with a runs array`);
+  }
+  if (target === PROSPECTOR_PATHS.discoveryHealth
+    && (!Array.isArray(value) || value.some((run) => !isObject(run)))) {
+    throw new Error(`${target}: expected an array of run summaries`);
+  }
+  if (target === PROSPECTOR_PATHS.googlePlacesUsage
+    && (!isObject(value)
+      || value.schemaVersion !== 1
+      || !validGooglePlacesMonth(value.month)
+      || !isObject(value.googlePlaces)
+      || !Number.isSafeInteger(value.googlePlaces.requests)
+      || value.googlePlaces.requests < 0
+      || value.googlePlaces.requests > PROSPECTOR_GOOGLE_PLACES_MONTHLY_LIMIT)) {
+    throw new Error(`${target}: invalid monthly request ledger`);
+  }
+  if (target === PROSPECTOR_PATHS.ledger && (!Array.isArray(value) || value.some((entry) => !isObject(entry)))) {
+    throw new Error(`${target}: expected JSONL event objects`);
+  }
   if (CRAWLER_PATH.test(target) && !isObject(value)) {
     throw new Error(`${target}: expected a crawler object`);
   }
@@ -625,6 +840,11 @@ function mergePath(target, base, upstream, local) {
   if (target === PROSPECTOR_PATHS.platforms) return mergePlatformsDocument(base, upstream, local);
   if (target === PROSPECTOR_PATHS.validation) return mergeValidationDocument(base, upstream, local);
   if (target === PROSPECTOR_PATHS.webChannelHealth) return mergeChannelHealth(base, upstream, local);
+  if (target === PROSPECTOR_PATHS.commonCrawlCursor) return mergeCommonCrawlCursor(base, upstream, local);
+  if (target === PROSPECTOR_PATHS.coverageExclusivityHistory) return mergeCoverageHistory(base, upstream, local);
+  if (target === PROSPECTOR_PATHS.discoveryHealth) return mergeDiscoveryHealth(base, upstream, local);
+  if (target === PROSPECTOR_PATHS.googlePlacesUsage) return mergeGooglePlacesUsage(base, upstream, local);
+  if (target === PROSPECTOR_PATHS.ledger) return mergeProspectorLedger(base, upstream, local);
   if (target === PROSPECTOR_PATHS.secoPageCursors || target === PROSPECTOR_PATHS.zefixCursors) {
     return mergeCantonCursors(base, upstream, local);
   }
@@ -642,7 +862,15 @@ export function isSupportedProspectorPath(target) {
 
 function readStageOrMissing(stage, target) {
   try {
-    return JSON.parse(gitShowStage(stage, target));
+    const contents = gitShowStage(stage, target);
+    if (target === PROSPECTOR_PATHS.ledger) {
+      return contents.split('\n').filter(Boolean).map((line, index) => {
+        try { return JSON.parse(line); } catch (error) {
+          throw new Error(`invalid JSONL event at line ${index + 1}: ${String(error?.message || error)}`);
+        }
+      });
+    }
+    return JSON.parse(contents);
   } catch (error) {
     const stderr = String(error?.stderr || '');
     const message = String(error?.message || '');
@@ -667,7 +895,10 @@ function writeResolved(target, value) {
   }
   const output = path.resolve(process.cwd(), target);
   fs.mkdirSync(path.dirname(output), { recursive: true });
-  fs.writeFileSync(output, `${JSON.stringify(value, null, 2)}\n`, 'utf-8');
+  const contents = target === PROSPECTOR_PATHS.ledger
+    ? value.map((entry) => JSON.stringify(entry)).join('\n')
+    : JSON.stringify(value, null, 2);
+  fs.writeFileSync(output, contents ? `${contents}\n` : '', 'utf-8');
   execFileSync('git', ['add', '--', target]);
 }
 

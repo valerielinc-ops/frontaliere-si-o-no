@@ -239,9 +239,9 @@ jobs:
         # A full loop takes ~30 minutes, which is long enough for another push
         # to land on the branch first: the first remote run failed here with
         # "! [rejected] (fetch first)". So: rebase onto whatever arrived, and
-        # retry — the resolver below merges the append-mostly queue, registry,
-        # validation history and generated crawler specs without dropping the
-        # other run's observations.
+        # retry — the resolver below merges the queue, registry, validation
+        # reports, append-only histories, cursors, usage budgets and generated
+        # crawler specs without dropping the other run's observations.
         run: |
           git config user.name  'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'

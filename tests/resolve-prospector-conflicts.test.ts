@@ -761,6 +761,122 @@ describe('Prospector rebase conflict resolver', () => {
     expect(merged.cantons.TI).toEqual(upstream.cantons.TI);
   });
 
+  it('unisce il cursore Common Crawl senza perdere pagine completate o tentativi falliti', () => {
+    const base = {
+      collection: 'CC-MAIN-2026-51',
+      nextPage: 10,
+      totalPages: 100,
+      stride: 17,
+      sweptPages: [0, 17],
+      pendingPages: [34, 90],
+      collectionHistory: [{ collection: 'CC-MAIN-2026-47', supersededAt: iso(-5000) }],
+    };
+    const upstream = structuredClone(base);
+    upstream.nextPage = 44;
+    upstream.sweptPages = [0, 17, 34, 51];
+    upstream.pendingPages = [34, 68, 90];
+    const local = structuredClone(base);
+    local.nextPage = 61;
+    local.sweptPages = [0, 17, 51, 68];
+    local.pendingPages = [90, 34, 85];
+
+    const merged = mergeProspectorPath('data/prospector/commoncrawl-cursor.json', base, upstream, local) as typeof base;
+    expect(merged.nextPage).toBe(local.nextPage);
+    expect(merged.sweptPages).toEqual([0, 17, 34, 51, 68]);
+    expect(merged.pendingPages).toEqual([90, 85]);
+    expect(merged.collectionHistory).toEqual(base.collectionHistory);
+  });
+
+  it('rifiuta generazioni Common Crawl concorrenti senza un ordine verificabile', () => {
+    const base = { collection: 'CC-MAIN-2026-51', nextPage: 0, totalPages: 100, stride: 17, sweptPages: [] };
+    const upstream = { ...base, collection: 'CC-MAIN-2027-01', totalPages: 120 };
+    const local = { ...base, collection: 'CC-MAIN-2027-02', totalPages: 130 };
+    expect(() => mergeProspectorPath('data/prospector/commoncrawl-cursor.json', base, upstream, local))
+      .toThrow(/concurrent collection generations disagree/);
+  });
+
+  it('unisce le run di coverage e propaga l’invalidazione di una snapshot obsoleta', () => {
+    const base: any = {
+      schemaVersion: 2,
+      metricVersion: 2,
+      metric: 'exclusivity',
+      method: 'known-aggregators',
+      latestRunId: 'base',
+      updatedAt: iso(0),
+      runs: [{ runId: 'base', generatedAt: iso(0), status: 'ok', population: { officialOffers: 0 } }],
+    };
+    const upstream = structuredClone(base);
+    upstream.runs[0] = {
+      ...upstream.runs[0],
+      status: 'invalidated',
+      invalidatedAt: iso(3000),
+      supersededBy: 'upstream',
+    };
+    upstream.runs.push({ runId: 'upstream', generatedAt: iso(2000), status: 'ok' });
+    upstream.latestRunId = 'upstream';
+    upstream.updatedAt = iso(2000);
+    const local = structuredClone(base);
+    local.runs.push({ runId: 'local', generatedAt: iso(4000), status: 'ok' });
+    local.latestRunId = 'local';
+    local.updatedAt = iso(4000);
+
+    const merged = mergeProspectorPath('data/prospector/coverage-exclusivity-history.json', base, upstream, local) as typeof base;
+    expect(merged.runs.map((run) => run.runId)).toEqual(['base', 'upstream', 'local']);
+    expect(merged.runs[0]).toMatchObject({ status: 'invalidated', supersededBy: 'upstream' });
+    expect(merged.latestRunId).toBe('local');
+  });
+
+  it('unisce i riepiloghi discovery concorrenti mantenendo entrambe le osservazioni', () => {
+    const base: any = [{ runId: '100', phase: 'trace', startedAt: iso(0), finishedAt: iso(1000), sources: { seco: { attempts: 1 } } }];
+    const upstream = [...structuredClone(base), {
+      runId: '101', phase: 'discover', startedAt: iso(2000), finishedAt: iso(3000), sources: { osm: { attempts: 1 } },
+    }];
+    const local = [...structuredClone(base), {
+      runId: '102', phase: 'trace', startedAt: iso(4000), finishedAt: iso(5000), resolvers: { google_places: { requests: 2 } },
+    }];
+
+    const merged = mergeProspectorPath('data/prospector/discovery-health.json', base, upstream, local) as typeof base;
+    expect(merged.map((run) => run.runId)).toEqual(['100', '101', '102']);
+  });
+
+  it('somma i delta indipendenti del budget Google Places e satura al limite configurato', () => {
+    const base = { schemaVersion: 1, month: '2027-01', googlePlaces: { requests: 10 } };
+    const upstream = { schemaVersion: 1, month: '2027-01', googlePlaces: { requests: 15 } };
+    const local = { schemaVersion: 1, month: '2027-01', googlePlaces: { requests: 17 } };
+    const merged = mergeProspectorPath('data/prospector/google-places-usage.json', base, upstream, local) as typeof base;
+    expect(merged.googlePlaces.requests).toBe(22);
+
+    const nearLimit = { schemaVersion: 1, month: '2027-01', googlePlaces: { requests: 799 } };
+    const exhausted = mergeProspectorPath('data/prospector/google-places-usage.json', nearLimit,
+      { ...nearLimit, googlePlaces: { requests: 800 } }, { ...nearLimit, googlePlaces: { requests: 800 } }) as typeof base;
+    expect(exhausted.googlePlaces.requests).toBe(800);
+  });
+
+  it('non riporta il contatore Google Places nel mese precedente', () => {
+    const base = { schemaVersion: 1, month: '2026-12', googlePlaces: { requests: 790 } };
+    const upstream = { schemaVersion: 1, month: '2027-01', googlePlaces: { requests: 5 } };
+    const local = { schemaVersion: 1, month: '2026-12', googlePlaces: { requests: 795 } };
+    const merged = mergeProspectorPath('data/prospector/google-places-usage.json', base, upstream, local) as typeof base;
+    expect(merged).toEqual(upstream);
+  });
+
+  it('unisce il ledger JSONL append-only per eventId e ordine temporale', () => {
+    const base = [{ eventId: 'base', at: iso(0), eventType: 'phase_started' }];
+    const remoteEvent = { eventId: 'remote', at: iso(3000), eventType: 'phase_finished' };
+    const upstream = [...base, remoteEvent];
+    const local = [...base, { eventId: 'local', at: iso(2000), eventType: 'candidate_transition' }, remoteEvent];
+    const merged = mergeProspectorPath('data/prospector/ledger.jsonl', base, upstream, local) as typeof base;
+    expect(merged.map((event) => event.eventId)).toEqual(['base', 'local', 'remote']);
+  });
+
+  it('fallisce chiuso se un ramo modifica una riga già presente nel ledger JSONL', () => {
+    const base = [{ eventId: 'base', at: iso(0), eventType: 'phase_started' }];
+    const upstream = [{ ...base[0], eventType: 'different-event' }];
+    const local = [...base, { eventId: 'local', at: iso(2000), eventType: 'candidate_transition' }];
+    expect(() => mergeProspectorPath('data/prospector/ledger.jsonl', base, upstream, local))
+      .toThrow(/append-only base history changed or was truncated/);
+  });
+
   it('non accetta un path conflitto inatteso', () => {
     expect(() => mergeProspectorPath('data/prospector/unknown.json', {}, {}, {})).toThrow(/unsupported Prospector conflict/);
   });
@@ -770,7 +886,7 @@ describe('Prospector rebase conflict resolver', () => {
     expect(workflow).toContain("--in-place-resolver-cmd 'node scripts/lib/resolve-prospector-conflicts.mjs && git add -A'");
   });
 
-  it('risolve un rebase reale con conflitto queue + crawler add/add', () => {
+  it('risolve un rebase reale con conflitti di stato concorrenti e crawler add/add', () => {
     const dir = mkdtempSync(path.join(os.tmpdir(), 'prospector-rebase-'));
     const resolver = fileURLToPath(new URL('../scripts/lib/resolve-prospector-conflicts.mjs', import.meta.url));
     const git = (...args: string[]) => execFileSync('git', args, { cwd: dir, encoding: 'utf8' });
@@ -803,18 +919,67 @@ describe('Prospector rebase conflict resolver', () => {
       git('config', 'user.email', 'test@example.invalid');
       git('config', 'user.name', 'test');
       writeJson('data/prospector/candidates.json', candidates({}));
+      writeJson('data/prospector/commoncrawl-cursor.json', {
+        collection: 'CC-MAIN-2026-51', nextPage: 0, totalPages: 100, stride: 17, sweptPages: [], pendingPages: [],
+      });
+      writeJson('data/prospector/coverage-exclusivity-history.json', {
+        schemaVersion: 2, metricVersion: 2, metric: 'exclusivity', method: 'known-aggregators',
+        latestRunId: 'base', updatedAt: iso(0), runs: [{ runId: 'base', generatedAt: iso(0), status: 'ok' }],
+      });
+      writeJson('data/prospector/discovery-health.json', [
+        { runId: '100', phase: 'trace', startedAt: iso(0), finishedAt: iso(1000) },
+      ]);
+      writeJson('data/prospector/google-places-usage.json', {
+        schemaVersion: 1, month: '2027-01', googlePlaces: { requests: 10 },
+      });
       git('add', '.');
       git('commit', '-m', 'base');
 
       git('checkout', '-b', 'upstream');
       writeJson('data/prospector/candidates.json', candidates({ remote: { key: 'remote', status: 'new', sources: ['osm'] } }));
       writeJson('data/prospector/crawlers/shared-crawler.json', crawler('https://upstream.example/jobs'));
+      writeJson('data/prospector/commoncrawl-cursor.json', {
+        collection: 'CC-MAIN-2026-51', nextPage: 27, totalPages: 100, stride: 17,
+        sweptPages: [0, 17], pendingPages: [34],
+      });
+      writeJson('data/prospector/coverage-exclusivity-history.json', {
+        schemaVersion: 2, metricVersion: 2, metric: 'exclusivity', method: 'known-aggregators',
+        latestRunId: 'remote', updatedAt: iso(2000), runs: [
+          { runId: 'base', generatedAt: iso(0), status: 'ok' },
+          { runId: 'remote', generatedAt: iso(2000), status: 'ok' },
+        ],
+      });
+      writeJson('data/prospector/discovery-health.json', [
+        { runId: '100', phase: 'trace', startedAt: iso(0), finishedAt: iso(1000) },
+        { runId: '101', phase: 'discover', startedAt: iso(2000), finishedAt: iso(3000) },
+      ]);
+      writeJson('data/prospector/google-places-usage.json', {
+        schemaVersion: 1, month: '2027-01', googlePlaces: { requests: 15 },
+      });
       git('add', '.');
       git('commit', '-m', 'upstream prospector run');
 
       git('checkout', '-b', 'local', 'main');
       writeJson('data/prospector/candidates.json', candidates({ local: { key: 'local', status: 'synthesized', sources: ['own'] } }));
       writeJson('data/prospector/crawlers/shared-crawler.json', crawler('https://local.example/jobs'));
+      writeJson('data/prospector/commoncrawl-cursor.json', {
+        collection: 'CC-MAIN-2026-51', nextPage: 44, totalPages: 100, stride: 17,
+        sweptPages: [0, 34], pendingPages: [51],
+      });
+      writeJson('data/prospector/coverage-exclusivity-history.json', {
+        schemaVersion: 2, metricVersion: 2, metric: 'exclusivity', method: 'known-aggregators',
+        latestRunId: 'local', updatedAt: iso(4000), runs: [
+          { runId: 'base', generatedAt: iso(0), status: 'ok' },
+          { runId: 'local', generatedAt: iso(4000), status: 'ok' },
+        ],
+      });
+      writeJson('data/prospector/discovery-health.json', [
+        { runId: '100', phase: 'trace', startedAt: iso(0), finishedAt: iso(1000) },
+        { runId: '102', phase: 'trace', startedAt: iso(4000), finishedAt: iso(5000) },
+      ]);
+      writeJson('data/prospector/google-places-usage.json', {
+        schemaVersion: 1, month: '2027-01', googlePlaces: { requests: 17 },
+      });
       git('add', '.');
       git('commit', '-m', 'local prospector run');
 
@@ -828,6 +993,15 @@ describe('Prospector rebase conflict resolver', () => {
         .toEqual(['https://upstream.example/jobs', 'https://local.example/jobs']);
       expect(JSON.parse(readFileSync(path.join(dir, 'data/prospector/crawlers/shared-crawler.json'), 'utf8')).detailTemplate)
         .toEqual(['/upstream/*', '/local/*']);
+      expect(JSON.parse(readFileSync(path.join(dir, 'data/prospector/commoncrawl-cursor.json'), 'utf8'))).toMatchObject({
+        sweptPages: [0, 17, 34], pendingPages: [51],
+      });
+      expect(JSON.parse(readFileSync(path.join(dir, 'data/prospector/coverage-exclusivity-history.json'), 'utf8')).runs
+        .map((run: { runId: string }) => run.runId)).toEqual(['base', 'remote', 'local']);
+      expect(JSON.parse(readFileSync(path.join(dir, 'data/prospector/discovery-health.json'), 'utf8'))
+        .map((run: { runId: string }) => run.runId)).toEqual(['100', '101', '102']);
+      expect(JSON.parse(readFileSync(path.join(dir, 'data/prospector/google-places-usage.json'), 'utf8'))
+        .googlePlaces.requests).toBe(22);
       expect(git('diff', '--name-only')).toBe('');
     } finally {
       rmSync(dir, { recursive: true, force: true });
