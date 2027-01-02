@@ -73,6 +73,10 @@ const TITLE_DECIDERS: Record<string, Entry> = {
     calls: 1,
     why: 'sorgente misurata viva chiude il titolo stabile ISSUE_TITLE dell\'outage che lo stesso script apre; nessun numero valutato',
   },
+  'scripts/ci/audit-live-data-roots.mjs': {
+    calls: 1,
+    why: 'audit giornaliero delle radici dati: zero percorsi fuori inventario chiude il titolo stabile esatto LIVE_DATA_ROOT_AUDIT_TITLE che lo stesso audit apre (issue 13132); nessun numero valutato',
+  },
   'scripts/ci/check-employer-insights-freshness.mjs': {
     calls: 1,
     why: 'dato fresco → chiude il titolo stabile esatto che lo stesso monitor apre quando è stantio',

@@ -308,6 +308,28 @@ function readOpenPullRequestFiles(repo, number, read = ghJson) {
   return pages.flat().map((file) => file?.filename).filter(Boolean);
 }
 
+/**
+ * Open or refresh the drift issue, and close it when the inventory is complete:
+ * without the second half a clean audit left the issue open forever (#13132).
+ */
+export async function syncLiveDataRootIssue({ uncovered, description, runUrl }, issues) {
+  const { createGithubIssue, resolveGithubIssue } = issues ?? await import('../lib/github-issue-creator.mjs');
+  const context = { workflow: 'live-data-root-audit', exactTitle: true };
+  if (!uncovered.length) {
+    await resolveGithubIssue(LIVE_DATA_ROOT_AUDIT_TITLE, { ...context, runUrl });
+    return 'resolved';
+  }
+  const result = await createGithubIssue({
+    title: LIVE_DATA_ROOT_AUDIT_TITLE,
+    description: description(),
+    priority: 3,
+    labels: ['Bug'],
+    ...context,
+  });
+  if (!result?.persisted) throw new Error('Issue di drift delle radici non consegnata');
+  return 'reported';
+}
+
 async function main(argv = process.argv.slice(2)) {
   const timings = {};
   const auditStarted = Date.now();
@@ -370,17 +392,16 @@ async function main(argv = process.argv.slice(2)) {
       : '';
     console.log('live-data-root-audit: ' + history.commitPaths.length + ' percorsi da commit diretti, '
       + candidates.length + ' PR automatiche, ' + audit.uncovered.length + ' percorsi fuori inventario');
-    if (!audit.uncovered.length) return 0;
     if (argv.includes('--dry-run')) {
-      console.log(audit.uncovered.join('\n'));
+      if (audit.uncovered.length) console.log(audit.uncovered.join('\n'));
       return 0;
     }
     const issueStarted = Date.now();
     try {
-      const { createGithubIssue } = await import('../lib/github-issue-creator.mjs');
-      const result = await createGithubIssue({
-        title: LIVE_DATA_ROOT_AUDIT_TITLE,
-        description: renderLiveDataRootDrift({
+      await syncLiveDataRootIssue({
+        uncovered: audit.uncovered,
+        runUrl,
+        description: () => renderLiveDataRootDrift({
           sinceDate,
           commitPaths: history.commitPaths,
           pullRequestCount: candidates.length,
@@ -388,12 +409,7 @@ async function main(argv = process.argv.slice(2)) {
           uncovered: audit.uncovered,
           runUrl,
         }),
-        priority: 3,
-        labels: ['Bug'],
-        workflow: 'live-data-root-audit',
-        exactTitle: true,
       });
-      if (!result?.persisted) throw new Error('Issue di drift delle radici non consegnata');
     } finally {
       timings.issue_create_ms = Date.now() - issueStarted;
     }

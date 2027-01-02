@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import {
   auditLiveDataRoots,
@@ -14,6 +14,7 @@ import {
   renderLiveDataRootDrift,
   resolveAutomatedPullRequestFiles,
   squashCommitPathsByPullNumber,
+  syncLiveDataRootIssue,
 } from '../scripts/ci/audit-live-data-roots.mjs';
 import {
   BOT_AUDIT_LIVE_DATA_ROOTS,
@@ -175,6 +176,30 @@ describe('audit periodico delle radici dati automatiche', () => {
     expect(reporter).toBeGreaterThan(vitest);
     expect(failure).toBeGreaterThan(audit);
     expect(workflow.slice(audit, failure)).not.toContain('continue-on-error');
+  });
+});
+
+describe('issue del drift delle radici', () => {
+  const issues = () => ({ createGithubIssue: vi.fn(async () => ({ persisted: true })), resolveGithubIssue: vi.fn() });
+
+  it('con l’inventario completo chiude la issue rimasta aperta', async () => {
+    const io = issues();
+    const description = vi.fn();
+    await expect(syncLiveDataRootIssue({ uncovered: [], description, runUrl: 'https://example.test/run' }, io)).resolves.toBe('resolved');
+    expect(io.resolveGithubIssue).toHaveBeenCalledWith(LIVE_DATA_ROOT_AUDIT_TITLE, {
+      workflow: 'live-data-root-audit', exactTitle: true, runUrl: 'https://example.test/run',
+    });
+    expect(io.createGithubIssue).not.toHaveBeenCalled();
+    expect(description).not.toHaveBeenCalled();
+  });
+
+  it('con un percorso scoperto la apre o la aggiorna, e una consegna mancata è un errore', async () => {
+    const io = issues();
+    await expect(syncLiveDataRootIssue({ uncovered: ['data/nuovo.json'], description: () => 'testo', runUrl: '' }, io)).resolves.toBe('reported');
+    expect(io.createGithubIssue).toHaveBeenCalledWith(expect.objectContaining({ title: LIVE_DATA_ROOT_AUDIT_TITLE, description: 'testo' }));
+    expect(io.resolveGithubIssue).not.toHaveBeenCalled();
+    io.createGithubIssue.mockResolvedValueOnce({ persisted: false });
+    await expect(syncLiveDataRootIssue({ uncovered: ['data/nuovo.json'], description: () => 'testo', runUrl: '' }, io)).rejects.toThrow(/non consegnata/);
   });
 });
 
