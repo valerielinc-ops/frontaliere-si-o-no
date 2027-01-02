@@ -56,7 +56,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugs": [
         "koch-kochin-efz-nahe-basel-region-basel-absolut-liv-ch-ch",
         "mitarbeiter-in-logistik-bereitstellung-spatschicht-100-region-birr-region-birr-absolut-liv",
@@ -246,8 +245,7 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T10:58:59.972Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T22:54:28.046Z",
-      "retranslationAttempts": 1
+      "firstSeenAt": "2027-01-01T22:54:28.046Z"
     }
   ]
 }
