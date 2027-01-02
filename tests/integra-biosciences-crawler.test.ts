@@ -777,6 +777,32 @@ describe('INTEGRA Biosciences — jobsAllData listing and Umantis detail pages',
     expect(close).toHaveBeenCalledTimes(1);
   }, 60_000);
 
+  it('asks the browser when the plain connection drops, never for a page that is gone', async () => {
+    vi.stubEnv('CRAWLER_RESPECT_ROBOTS', '0');
+    process.env.JOBS_CRAWLER_DELAY_MS = '1';
+    let kept = 0;
+    const oneOffer = LISTING.replace(/"country":"Switzerland"/g, (cell) => ((kept += 1) === 1 ? cell : '"country":"Germany"'));
+    const fetchHtml = vi.fn(async (url: string) => detailFor(url));
+    const createBrowserFetcher = () => ({ fetchHtml, close: vi.fn(async () => {}) });
+    const listing = () => new Response(oneOffer, { status: 200 });
+
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      if (String(url).includes('/open-positions')) return listing();
+      throw new TypeError('fetch failed');
+    }));
+    await expect(fetchAllIntegraBiosciencesJobs({ createBrowserFetcher })).resolves.toHaveLength(1);
+    expect(fetchHtml).toHaveBeenCalledTimes(1);
+
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => (
+      String(url).includes('/open-positions') ? listing() : new Response('gone', { status: 404 }))));
+    await expect(fetchAllIntegraBiosciencesJobs({ createBrowserFetcher }))
+      .rejects.toMatchObject({ specDetailDrop: { candidates: 1, rejected: 1 } });
+    expect(fetchHtml).toHaveBeenCalledTimes(1);
+    expect(warn.mock.calls.flat().join(' ')).toContain('HTTP 404');
+    warn.mockRestore();
+  }, 60_000);
+
   it('filters a source-labeled Canada row while fully reading the Swiss row', async () => {
     const row = (country: string, slug: string, title: string) => `<tr><td class="views-field-title"><a href="/global/en/careers/${slug}">${title}</a></td><td class="views-field-field-job-country">${country}</td></tr>`;
     const listing = `<html><body><table><tbody>${row('Switzerland', 'swiss-engineer', 'Swiss Engineer')}${row('Canada', 'canadian-engineer', 'Canadian Engineer')}</tbody></table></body></html>`;
