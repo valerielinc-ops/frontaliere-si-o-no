@@ -4,7 +4,7 @@
 // change or lose what the bundle has, whatever the network returns.
 import { createHash } from 'node:crypto';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { articleFromOverlay, mergeOverlay, fetchArticleOverlay } from '../services/articlesOverlay';
+import { articleFromOverlay, mergeOverlay, fetchArticleOverlay, fetchCompleteArticleIndex } from '../services/articlesOverlay';
 import { t } from '../services/i18n';
 import { getAuthorBySlug } from '../data/authors';
 import { resolveArticleProvenance, shouldRenderHumanDisclosure } from '../packages/articles/engine/shared/articleProvenance';
@@ -532,5 +532,42 @@ describe('fetchArticleOverlay — the bundled ids spare the full index', () => {
     const out = await overlay();
     expect(out.map((a) => a.id)).toEqual(['nuovo', 'b0', 'fuori-finestra']);
     expect(fullReads(fn)).toHaveLength(2);
+  });
+});
+
+describe('fetchCompleteArticleIndex — complete localized list records', () => {
+  beforeEach(() => { vi.restoreAllMocks(); });
+
+  const row = (id: string) => ({ id, title: `Titolo ${id}`, slug: `slug-${id}` });
+  const allRows = [row('vecchio'), row('recente')];
+  const membership = {
+    count: allRows.length,
+    sha256: createHash('sha256').update(JSON.stringify(allRows.map(({ id }) => id).sort())).digest('hex'),
+  };
+
+  it('returns the full index after proving its ID set against blogIndexMembership', async () => {
+    vi.stubGlobal('fetch', vi.fn((input: string) => {
+      const url = String(input);
+      const body = url.includes('/manifest.json')
+        ? { counts: { articles: 2 }, blogIndexMembership: { 'data/blog-index-frontaliere-it.json': membership } }
+        : url.includes('-full')
+          ? { total: 2, articles: allRows }
+          : { total: 2, articles: [row('recente')] };
+      return Promise.resolve({ ok: true, json: () => Promise.resolve(body) } as unknown as Response);
+    }));
+
+    await expect(fetchCompleteArticleIndex('frontaliere', 'it')).resolves.toEqual(allRows);
+  });
+
+  it('rejects a complete-index payload that cannot route every current-locale card', async () => {
+    vi.stubGlobal('fetch', vi.fn((input: string) => {
+      const url = String(input);
+      const body = url.includes('-full')
+        ? { total: 1, articles: [{ id: 'senza-slug', title: 'Titolo' }] }
+        : { total: 1, articles: [{ id: 'senza-slug', title: 'Titolo' }] };
+      return Promise.resolve({ ok: true, json: () => Promise.resolve(body) } as unknown as Response);
+    }));
+
+    await expect(fetchCompleteArticleIndex('svizzera', 'it')).resolves.toBeNull();
   });
 });

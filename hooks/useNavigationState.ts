@@ -470,22 +470,16 @@ export function useNavigationState(): NavigationState {
  .catch(guard);
  }, []);
 
- // Preload blog slug data and resolve any deferred blog slug from initial URL.
- // Gated on blog-related routes (#3528/#3532): the unconditional call shipped
- // the ~670 KB raw routerBlogData chunk on EVERY page — homepage included —
- // where nothing consumes BLOG_SLUGS. Non-initial-blog consumers load it at
- // their own gates: applyRoute() below (client-side nav to a blog slug URL),
- // the BlogArticles/JobBoard data gates and the BlogArticles lazy factory in
- // App.tsx (all pair preloadBlogData() with loadBlogMeta()), plus the
- // activeTab==='blog' effect below.
+ // Resolve initial article URLs only. Article lists learn the visible card
+ // slugs from their published index and do not need the complete slug map.
  useEffect(() => {
  const r = initialRoute.route;
  if (!initialFrontaliereStaticArticle
-   && (r.activeTab === 'blog' || r.blogSlug || r.blogArticle || r.cantonSlug || r.cantonArticle)
-   && !r.blogSection?.startsWith('canton-')) {
+   && (r.blogSection === undefined || r.blogSection === 'frontaliere')
+   && (r.blogSlug || r.blogArticle)) {
  preloadBlogData().catch(() => {});
  }
- if (r.blogSection === 'svizzera') {
+ if (r.blogSection === 'svizzera' && (r.swissSlug || r.swissArticle)) {
  preloadSwissData().catch(() => {});
  }
  // Non-frontaliere cold article routes keep the existing immediate route
@@ -611,24 +605,6 @@ export function useNavigationState(): NavigationState {
   removeTriggers();
  };
  }, [initialFrontaliereStaticArticle, initialRoute, initialStaticArticleRouteKey, resolvePendingArticle]);
-
- // Eagerly load svizzera slug data whenever the section becomes svizzera —
- // a client-side sub-tab switch (not an initial svizzera URL) must populate
- // `_swissSlugs` so buildPath emits localized en/de/fr slugs (not the it-slug
- // fallback) for canonical + article URLs.
- useEffect(() => {
- if (blogSection === 'svizzera') preloadSwissData().catch(() => {});
- }, [blogSection]);
-
- // Same for the frontaliere blog slugs on a client-side switch to the blog
- // tab: with the initial-mount preload now gated to blog routes, populate
- // `_blogSlugs` as soon as the user lands on the blog so buildPath emits
- // canonical localized article URLs everywhere.
- useEffect(() => {
- if (activeTab === 'blog' && !blogSection.startsWith('canton-') && !staticFrontaliereArticleOwnsBody) {
-  preloadBlogData().catch(() => {});
- }
- }, [activeTab, blogSection, staticFrontaliereArticleOwnsBody]);
 
  // Apply noindex SEO immediately on mount for 404 pages (soft-404 protection)
  useEffect(() => {

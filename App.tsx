@@ -169,15 +169,7 @@ const PharmacyDirectory = lazyRetry(() => import('@/components/pages/PharmacyDir
 // UserProfile component is lazy-loaded; utility functions loaded on demand
 const UserProfile = lazyRetry(() => import('@/components/pages/UserProfile'));
 const PaidAssistedApplicationsPage = lazyRetry(() => import('@/components/pages/PaidAssistedApplicationsPage'));
-const BlogArticles = lazyRetry(() => {
- // Prefetch blog meta translations + slug map in parallel with component
- // chunk. preloadBlogData is paired with every loadBlogMeta call site so
- // buildPath always has BLOG_SLUGS once blog UI is on screen (the slug map
- // no longer preloads unconditionally at App mount — #3528/#3532).
- import('@/services/i18n').then(m => m.loadBlogMeta()).catch(() => {});
- import('@/services/router').then(m => m.preloadBlogData()).catch(() => {});
- return import('@/components/community/BlogArticles');
-});
+const BlogArticles = lazyRetry(() => import('@/components/community/BlogArticles'));
 const AdminPanel = lazyRetry(() => import('@/components/admin/AdminApp'));
 const Glossary = lazyRetry(() => import('@/components/pages/Glossary'));
 const TicineseDialect = lazyRetry(() => import('@/components/vita/TicineseDialect'));

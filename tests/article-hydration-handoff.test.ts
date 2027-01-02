@@ -117,6 +117,7 @@ describe('frontaliere article first-render work', () => {
   const jobBoardSource = readFileSync(resolve(__dirname, '../components/community/JobBoard.tsx'), 'utf8');
   const blogArticlesSource = readFileSync(resolve(__dirname, '../components/community/BlogArticles.tsx'), 'utf8');
   const prefetchSource = readFileSync(resolve(__dirname, '../services/prefetch.ts'), 'utf8');
+  const seoHelpersSource = readFileSync(resolve(__dirname, '../hooks/seoHelpers.ts'), 'utf8');
   const articleEmitterSource = readFileSync(resolve(__dirname, '../packages/articles/engine/ogPagesPlugin.ts'), 'utf8');
   const newsletterSource = readFileSync(resolve(__dirname, '../components/community/Newsletter.tsx'), 'utf8');
   const newsletterPopupSource = readFileSync(resolve(__dirname, '../components/community/NewsletterPopup.tsx'), 'utf8');
@@ -213,11 +214,29 @@ describe('frontaliere article first-render work', () => {
     expect(navigationSource).not.toContain('scheduleIdleTakeover');
     expect(navigationSource).toContain("document.addEventListener('focusin', onRelatedIntent, true)");
     expect(prefetchSource).toContain("() => import('@/components/community/BlogArticles')");
-    expect(prefetchSource).toContain("import('@/services/i18n').then(m => m.loadBlogMeta())");
-    expect(prefetchSource).toContain("m.preloadBlogData()");
+    expect(prefetchSource).not.toContain('loadBlogMeta');
+    expect(prefetchSource).not.toContain('preloadBlogData');
     expect(articleEmitterSource).toContain('data-article-related="true"');
     expect(articleEmitterSource).not.toContain("stableChunkFile('blog-meta-it')");
     expect(articleEmitterSource).not.toContain('blogMetaItChunk');
+  });
+
+  it('hydrates article lists from the complete localized index without eager registry or slug chunks', () => {
+    expect(blogArticlesSource).toContain('fetchCompleteArticleIndex(section as');
+    const articlesPromiseAt = blogArticlesSource.indexOf('const articlesPromise: Promise<');
+    const detailBranchAt = blogArticlesSource.indexOf(': selectedArticle', articlesPromiseAt);
+    const completeIndexBranchAt = blogArticlesSource.indexOf(': fetchCompleteArticleIndex', detailBranchAt);
+    expect(detailBranchAt).toBeGreaterThan(articlesPromiseAt);
+    expect(completeIndexBranchAt).toBeGreaterThan(detailBranchAt);
+    expect(blogArticlesSource.slice(detailBranchAt, completeIndexBranchAt)).toContain('loadArticleRegistry(section)');
+    expect(blogArticlesSource).not.toMatch(/import\s*\{\s*ARTICLES\s*\}\s*from\s*['"]@\/data\/blog-articles-data/);
+    expect(blogArticlesSource).toContain("import('@/data/blog-articles-data')");
+    expect(blogArticlesSource).toContain("selectedArticle ? loadBlogMeta(section) : Promise.resolve()");
+    expect(appSource).not.toContain("import('@/services/i18n').then(m => m.loadBlogMeta())");
+    expect(appSource).not.toContain("import('@/services/router').then(m => m.preloadBlogData())");
+    expect(navigationSource).toContain("r.blogSection === undefined || r.blogSection === 'frontaliere'");
+    expect(navigationSource).toContain('&& (r.blogSlug || r.blogArticle)');
+    expect(seoHelpersSource).toMatch(/if \(section === 'blog'\) \{\s*runUpdate\(\);/);
   });
 
   it('keeps the mutable article index off detail routes and loads it for archive lists', () => {

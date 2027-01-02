@@ -14,6 +14,7 @@ const fixture = vi.hoisted(() => ({
   provePublishedArticle: vi.fn(),
   runtimeArticles: vi.fn(),
   fetchOverlay: vi.fn(),
+  fetchCompleteIndex: vi.fn(),
   resilientImport: vi.fn(),
 }));
 
@@ -53,6 +54,7 @@ vi.mock('@/services/runtimeArticleResolution', async (importOriginal) => ({
 vi.mock('@/services/articlesOverlay', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/services/articlesOverlay')>()),
   fetchArticleOverlay: fixture.fetchOverlay,
+  fetchCompleteArticleIndex: fixture.fetchCompleteIndex,
 }));
 vi.mock('@/services/resilientImport', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/services/resilientImport')>()),
@@ -92,6 +94,7 @@ beforeEach(() => {
   fixture.provePublishedArticle.mockReset().mockResolvedValue(false);
   fixture.runtimeArticles.mockReset().mockReturnValue([]);
   fixture.fetchOverlay.mockReset().mockResolvedValue([]);
+  fixture.fetchCompleteIndex.mockReset().mockResolvedValue(null);
   fixture.resilientImport.mockReset().mockImplementation((factory: () => Promise<unknown>) => factory());
   sessionStorage.setItem(`viewed_${fixture.id}`, '1');
   vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 404 })));
@@ -602,15 +605,15 @@ describe('article CTAs after asynchronous body loading', () => {
     const alias = 'fixture-swiss-overlay-alias';
     const aliasSlug = 'fixture-swiss-unverified-alias-slug';
     const now = Date.now();
-    const article = (id: string, age: number) => ({
+    const article = (id: string, age: number, slug = id) => ({
       id, category: 'pratico', date: new Date(now - age).toISOString(),
-      image: '/images/blog/fixture-lazy-body-cta.webp', hasCalculator: false, title: id,
+      image: '/images/blog/fixture-lazy-body-cta.webp', hasCalculator: false, title: id, slug,
     });
-    fixture.resilientImport.mockResolvedValue({ SWISS_ARTICLES: [article(old, 200_000), article(broken, 2_000)] });
     fixture.publishedIndex.mockResolvedValue({ publishedAt: now - 100_000, ids: new Set([indexed, alias]) });
-    fixture.fetchOverlay.mockResolvedValue([
+    fixture.fetchCompleteIndex.mockResolvedValue([
+      article(old, 200_000),
       article(broken, 2_000), article(verified, 3_000), article(indexed, 4_000),
-      { ...article(alias, 5_000), slug: aliasSlug }, article(backdated, 150_000),
+      article(alias, 5_000, aliasSlug), article(backdated, 150_000),
     ]);
     fixture.provePublishedArticle.mockImplementation(async (path: string) => path.endsWith(`/${verified}/`));
     const nav = { navigateTo: vi.fn() } as unknown as NavigationContextType;
@@ -622,36 +625,35 @@ describe('article CTAs after asynchronous body loading', () => {
     expect(link(old)).not.toBeNull();
     expect(link(indexed)).not.toBeNull();
     expect(link(broken)).toBeNull();
-    expect(link(aliasSlug)).toBeNull();
-    expect(link(backdated)).toBeNull();
+    expect(link(aliasSlug)).not.toBeNull();
+    expect(link(backdated)).not.toBeNull();
     expect(fixture.provePublishedArticle.mock.calls.map(([path]) => path)).toEqual(expect.arrayContaining([
       `/articoli-svizzera/${broken}/`, `/articoli-svizzera/${verified}/`,
-      `/articoli-svizzera/${aliasSlug}/`, `/articoli-svizzera/${backdated}/`,
     ]));
-    expect(fixture.provePublishedArticle).toHaveBeenCalledTimes(4);
+    expect(fixture.provePublishedArticle).toHaveBeenCalledTimes(2);
     expect(fixture.publishedIndex).toHaveBeenCalledExactlyOnceWith('svizzera', 'it', expect.any(AbortSignal));
     expect(fixture.loadBody).not.toHaveBeenCalled();
 
     fixture.locale = 'fr';
     const list = <NavigationContext.Provider value={nav}><BlogArticles section="svizzera" onPageChange={() => {}} /></NavigationContext.Provider>;
     view.rerender(list);
-    await waitFor(() => expect(fixture.fetchOverlay).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(fixture.fetchCompleteIndex).toHaveBeenCalledTimes(2));
     fixture.locale = 'it';
     fixture.publishedIndex.mockResolvedValue(null);
     fixture.runtimeArticles.mockReturnValue([{ ...article(alias, 5_000), slug: aliasSlug }]);
     view.rerender(<NavigationContext.Provider value={nav}><BlogArticles section="svizzera" /></NavigationContext.Provider>);
-    await waitFor(() => expect(fixture.fetchOverlay).toHaveBeenCalledTimes(3));
+    await waitFor(() => expect(fixture.fetchCompleteIndex).toHaveBeenCalledTimes(3));
     await waitFor(() => {
       expect(link(indexed)).not.toBeNull();
       expect(link(verified)).not.toBeNull();
       expect(link(broken)).toBeNull();
-      expect(link(aliasSlug)).toBeNull();
-      expect(link(backdated)).toBeNull();
+      expect(link(aliasSlug)).not.toBeNull();
+      expect(link(backdated)).not.toBeNull();
     });
-    expect(fixture.provePublishedArticle).toHaveBeenCalledTimes(4);
+    expect(fixture.provePublishedArticle).toHaveBeenCalledTimes(2);
   });
 
-  it('shows established Swiss cards while publication is pending and retains its overlay on an initial outage', async () => {
+  it('uses complete Swiss index rows while publication is pending and keeps them on release-index outage', async () => {
     const bundled = 'fixture-swiss-outage-bundled';
     const overlay = 'fixture-swiss-outage-overlay';
     const article = (id: string) => ({
@@ -659,15 +661,14 @@ describe('article CTAs after asynchronous body loading', () => {
     });
     let failIndex!: () => void;
     fixture.publishedIndex.mockReturnValueOnce(new Promise((resolve) => { failIndex = () => resolve(null); }));
-    fixture.resilientImport.mockResolvedValue({ SWISS_ARTICLES: [article(bundled)] });
-    fixture.fetchOverlay.mockResolvedValue([article(overlay)]);
+    fixture.fetchCompleteIndex.mockResolvedValue([article(bundled), article(overlay)]);
     const nav = { navigateTo: vi.fn() } as unknown as NavigationContextType;
     const view = render(
       <NavigationContext.Provider value={nav}><BlogArticles section="svizzera" /></NavigationContext.Provider>,
     );
     const link = (id: string) => view.container.querySelector(`a[href="/articoli-svizzera/${id}/"]`);
     await waitFor(() => expect(link(bundled)).not.toBeNull());
-    expect(link(overlay)).toBeNull();
+    expect(link(overlay)).not.toBeNull();
     await act(async () => failIndex());
     await waitFor(() => expect(link(overlay)).not.toBeNull());
     expect(fixture.provePublishedArticle).not.toHaveBeenCalled();

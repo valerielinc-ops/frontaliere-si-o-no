@@ -28,7 +28,7 @@ import { cdnDataUrl, cdnFreshUrl } from '@/services/cdnDataBase';
 import { articlesApiBase } from '@/services/articlesApiBase';
 import { mergeArticleMetaOverlay } from '@/services/i18n';
 import type { Locale } from '@/services/i18n';
-import type { ArticleSection } from '@/services/articleSections';
+import type { ArticleSection, HistoricalArticleSection } from '@/services/articleSections';
 import { getAuthorBySlug } from '@/data/authors';
 import type { Article } from '@/packages/articles/content/blog-articles-data';
 
@@ -252,6 +252,51 @@ async function fetchFullIndex(path: string): Promise<OverlayIndex | null> {
     fetchIndexUrl(cdnFreshUrl(bareUrl)),
   ])).filter((index): index is OverlayIndex => index !== null);
   return mergeIndexes(variants);
+}
+
+/**
+ * Read the complete published list for a historical article section.
+ *
+ * The regular overlay is deliberately a recent window: it is cheap when a
+ * build already ships the older records. A list hydrated without that bundle
+ * needs the full endpoint. When the manifest supplies `blogIndexMembership`,
+ * verify the complete index against its ID digest before returning it; an
+ * incomplete or stale index lets the caller use its bundled recovery path.
+ */
+export async function fetchCompleteArticleIndex(
+  section: HistoricalArticleSection,
+  locale: Locale,
+): Promise<OverlayArticle[] | null> {
+  const path = `/data/blog-index-${section}-${locale}.json`;
+  const [recent, full, coverage] = await Promise.all([
+    fetchIndex(path),
+    fetchFullIndex(`/data/blog-index-${section}-${locale}-full.json`),
+    fetchPublishedOverlayCoverage(section, path),
+  ]);
+  if (!full) return null;
+
+  const index = recent ? mergeIndexes([recent, full]) : full;
+  if (!index) return null;
+  const membership = coverage?.membership;
+  if (membership) {
+    const emptyBundle = new Set<string>();
+    const fullMatches = await coversPublishedMembership(membership, emptyBundle, full);
+    if (fullMatches) {
+      if (full.articles.length === 0 || full.articles.some((article) => !article.slug?.trim())) return null;
+      return full.articles;
+    }
+    const mergedMatches = await coversPublishedMembership(membership, emptyBundle, index);
+    if (!mergedMatches) return null;
+  } else if (coverage?.count !== null && coverage?.count !== undefined && index.articles.length < coverage.count) {
+    return null;
+  }
+
+  // A current-locale index row must carry the slug that buildPath can use for
+  // the visible card. Missing locale pages do not belong in this locale's
+  // index; without the slug the correct page is unknown, so use the verified
+  // bundled recovery path instead of manufacturing an ID-based URL.
+  if (index.articles.length === 0 || index.articles.some((article) => !article.slug?.trim())) return null;
+  return index.articles;
 }
 
 /**

@@ -6,7 +6,7 @@ import { useState, useEffect, useLayoutEffect, useRef, useMemo, useCallback, Sus
 import { lazyRetry } from '@/services/lazyRetry';
 import { resilientImport } from '@/services/resilientImport';
 import { useTranslation, useLocale, loadBlogMeta, loadArticleBody, getCantonI18nParams, getLocale, t as translate } from '@/services/i18n';
-import { articleFromOverlay, fetchArticleOverlay, mergeOverlay, type OverlayArticle } from '@/services/articlesOverlay';
+import { articleFromOverlay, fetchArticleOverlay, fetchCompleteArticleIndex, mergeOverlay, type OverlayArticle } from '@/services/articlesOverlay';
 import { loadArticlePublicationIndex } from '@/services/articleBodyApi';
 import { articleCoverImageLd, creditedStaticImageObject, fetchImageCredit, fetchImageCredits } from '@/services/imageCredits';
 import type { ImageCreditRecord } from '@/packages/articles/engine/shared/imageCredits.mjs';
@@ -1163,15 +1163,21 @@ function getRelatedJobsForArticle(articleId: string, jobs: JobPreview[], locale:
  return scored.slice(0, count).map(x => x.job);
 }
 
-// FRO-328: ARTICLES data extracted to data/blog-articles-data.ts for code-splitting.
-// Re-export for consumers that need sync access (e.g. tests, other lazy components).
-// Imported (not just re-exported) so the mount effect below can read the registry
-// synchronously — see the comment there for why it no longer loads it over the network.
-import { ARTICLES } from '@/data/blog-articles-data';
 import JobSaveButton from '@/components/community/JobSaveButton';
 import { toSaveableJob } from '@/services/jobSaveGate';
 
-export { ARTICLES };
+async function loadArticleRegistry(section: ArticleSection): Promise<Article[]> {
+ if (section === 'svizzera') {
+  const module = await resilientImport<typeof import('@/data/swiss-articles-data')>(() => import('@/data/swiss-articles-data'), value => (
+   !!value && typeof value === 'object' && Array.isArray((value as { SWISS_ARTICLES?: unknown }).SWISS_ARTICLES)
+  ));
+  return module.SWISS_ARTICLES;
+ }
+ const module = await resilientImport<typeof import('@/data/blog-articles-data')>(() => import('@/data/blog-articles-data'), value => (
+  !!value && typeof value === 'object' && Array.isArray((value as { ARTICLES?: unknown }).ARTICLES)
+ ));
+ return module.ARTICLES;
+}
 
 function mergeArticleRecords(primary: readonly Article[], additions: readonly Article[]): Article[] {
  const known = new Set(primary.map(article => article.id));
@@ -1433,10 +1439,9 @@ function BlogArticlesContent({
  // Mobile infinite scroll: accumulate articles instead of paginating
  const [mobileArticleLimit, setMobileArticleLimit] = useState(ARTICLES_PER_PAGE);
 
- // FRO-314: Load blog meta translations AND articles data in parallel on mount.
- // preloadBlogData in the same gate: blogReady implies BLOG_SLUGS present, so
- // every article href below is canonical by construction (the slug map no
- // longer preloads unconditionally at App mount — #3528/#3532).
+ // The published index carries the current-locale card metadata and slug.
+ // Keep the generated article registry and its locale-wide metadata chunks as
+ // a recovery path when the complete index is unavailable.
  useEffect(() => {
  let cancelled = false;
  const publicationAbort = new AbortController();
@@ -1449,55 +1454,52 @@ function BlogArticlesContent({
   : Promise.resolve(null);
  const requestRegistryKey = `${section}:${locale}:${registryRetry}`;
  setRegistryAttemptState({ key: requestRegistryKey, status: 'pending' });
- // The frontaliere registry is READ FROM THE STATIC IMPORT above, not fetched.
- // It used to be loaded through a second, dynamic import() of the very same module,
- // which bought nothing: the `export { ARTICLES }` re-export above already makes it
- // an unconditional static dependency of this chunk, so it is in memory before this
- // component can parse. What it did buy was a failure mode. Because the module was
- // imported BOTH ways, Rollup emitted the chunk with an extra generated namespace
- // export and rewrote the dynamic site to `.then(m => m.blogArticlesData)`. A registry
- // published out-of-band (#4881 Fase 3-bis) carried only `ARTICLES`, so that pick
- // resolved to `undefined` and the guard threw a TypeError straight past the
- // chunk-load recovery path — where the `.catch()` below swallowed it, stranding every
- // article page on this component's loading skeleton with a silent console (#4959).
- // The static binding is now paired with the publisher's named `ARTICLES` export and
- // companion-first ordering, so the CDN registry can advance with the hub without
- // recreating that old Rollup namespace mismatch.
- // Svizzera has no static importer (dynamic-only — verified in the shipped chunk), so
- // it keeps resilientImport: a real fetch failure there still self-heals via
- // cache-bust + budgeted reload.
  const isCanton = isCantonArticleSection(section);
- const cantonOverlayPromise = isCanton
-  // Canton sections are not present in the bundle, so pass a zero bundled
-  // count: the shared overlay helper upgrades to the publisher's full index
-  // whenever the recent window cannot cover the section total.
-  ? fetchArticleOverlay(section, getLocale(), 0)
-  : Promise.resolve([] as OverlayArticle[]);
- const articlesPromise: Promise<{ data: Article[]; overlay: OverlayArticle[] }> = isCanton
-  ? cantonOverlayPromise.then((overlay) => ({ data: overlay.map(articleFromOverlay), overlay }))
-  : section === 'svizzera'
-   ? resilientImport(() => import('@/data/swiss-articles-data'), m => Array.isArray(m.SWISS_ARTICLES)).then(m => ({ data: m.SWISS_ARTICLES, overlay: [] }))
-   : Promise.resolve(ARTICLES).then((data) => ({ data, overlay: [] }));
+ const articlesPromise: Promise<{
+  data: Article[];
+  overlay: OverlayArticle[];
+  cantonRegistry: Article[];
+  usingBundledRegistry: boolean;
+ }> = isCanton
+  ? Promise.all([
+    fetchArticleOverlay(section, getLocale(), 0),
+    loadArticleRegistry('frontaliere'),
+   ]).then(([overlay, registry]) => ({
+    data: overlay.map(articleFromOverlay),
+    overlay,
+    cantonRegistry: registry.filter(article => article.canton?.includes(cantonSectionConfig(section)?.canton ?? '')),
+    usingBundledRegistry: false,
+   }))
+  : selectedArticle
+   ? Promise.all([
+    loadArticleRegistry(section),
+    section === 'svizzera' ? preloadSwissData() : preloadBlogData(),
+   ]).then(([data]) => ({ data, overlay: [], cantonRegistry: [], usingBundledRegistry: true }))
+   : fetchCompleteArticleIndex(section as 'frontaliere' | 'svizzera', getLocale()).then(async (index) => {
+    if (index) {
+     return { data: index.map(articleFromOverlay), overlay: index, cantonRegistry: [], usingBundledRegistry: false };
+    }
+    const [data] = await Promise.all([
+     loadArticleRegistry(section),
+     loadBlogMeta(section),
+     section === 'svizzera' ? preloadSwissData() : preloadBlogData(),
+    ]);
+    return { data, overlay: [], cantonRegistry: [], usingBundledRegistry: true };
+   });
  const metadataPromise = isCanton
   ? Promise.all([loadBlogMeta(section), loadBlogMeta('frontaliere')])
-  : loadBlogMeta(section);
- Promise.all([
- metadataPromise,
- // Swallow slug-map failure: degrade to id-fallback hrefs (pre-#3532
- // failure behavior) instead of blocking the whole blog render.
- // The slug maps also decide which articles have a page in this language
- // (isArticleRouteAvailableInLocale): a map that is not loaded proves
- // nothing, so every section waits for the map its cards are built from. The
- // historical frontaliere articles shown in a canton list use the blog map.
- Promise.all([
-  preloadBlogData(),
-  section === 'svizzera' ? preloadSwissData() : Promise.resolve(),
- ]).catch(() => {}),
- articlesPromise,
- ]).then(async ([, , payload]) => {
+  : selectedArticle ? loadBlogMeta(section) : Promise.resolve();
+ Promise.all([articlesPromise, metadataPromise]).then(async ([payload]) => {
  if (cancelled) return;
- const { data, overlay } = payload;
- if (isCanton) mergeOverlay([], overlay, getLocale());
+ const { data, overlay, cantonRegistry, usingBundledRegistry } = payload;
+ if (overlay.length > 0) mergeOverlay([], overlay, getLocale());
+ if (!isCanton && overlay.length > 0) {
+  const learn = section === 'svizzera' ? learnRuntimeSwissSlugs : learnRuntimeBlogSlugs;
+  const indexedLocale = getLocale();
+  for (const entry of overlay) {
+   if (entry.slug) learn(entry.id, { [indexedLocale]: entry.slug });
+  }
+ }
  // Articles the router already resolved at runtime (issue #4974 item 3).
  // This component mounts only AFTER that resolution — the article page
  // stays on the shard's static HTML until then — so by the time we get
@@ -1515,7 +1517,7 @@ function BlogArticlesContent({
   : mergeOverlay(data, runtimeOverlay, getLocale()).articles;
  const cantonCode = isCanton ? cantonSectionConfig(section)?.canton : undefined;
  const listArticles = isCanton && cantonCode
-  ? mergeArticleRecords(seededArticles, ARTICLES.filter(article => article.canton?.includes(cantonCode)))
+  ? mergeArticleRecords(seededArticles, cantonRegistry)
   : seededArticles;
 
  if (isCanton) {
@@ -1584,6 +1586,27 @@ function BlogArticlesContent({
    setRegistryAttemptState({ key: requestRegistryKey, status: 'complete' });
    return;
   }
+ }
+
+ // A verified full publisher index is already the complete list. Preserve the
+ // Swiss release check for rows published ahead of their article pages, but
+ // do not fetch the same article index a second time.
+ if (!usingBundledRegistry) {
+  const publication = await publicationPromise;
+  if (publication && !cancelled) {
+   const prefix = [...listArticles].sort(compareArticleSourceDates).slice(0, PUBLICATION_PROBE_LIMIT);
+   const unverifiedPaths = [...new Set(prefix.filter((article) => !established(article)).map(swissArticlePath))];
+   for (let offset = 0; offset < unverifiedPaths.length && !cancelled; offset += 2) {
+    await Promise.all(unverifiedPaths.slice(offset, offset + 2).map(async (path) => {
+     if (await hasVerifiedPublishedArticleDocument(path, 'it', publicationAbort.signal) && !cancelled) {
+      verifiedSwissArticlePathsRef.current.add(path);
+     }
+    }));
+    if (!cancelled) setArticles(admitted(listArticles));
+   }
+  }
+  if (!cancelled) setRegistryAttemptState({ key: requestRegistryKey, status: 'complete' });
+  return;
  }
 
  // Articles published since this bundle was built (issue #4974 item 3).

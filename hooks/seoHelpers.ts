@@ -105,7 +105,11 @@ let disarmFirstPaintWindowClose: (() => void) | null = null;
 
 const applyMetaTags = (section: string) => {
  const runUpdate = () => loadSeoService().then(m => m.updateMetaTags(section)).catch(err => reportCaughtError(err, 'seo.updateMetaTags'));
- if (section === 'blog' || section.startsWith('blog-')) {
+ if (section === 'blog') {
+  runUpdate();
+  return;
+ }
+ if (section.startsWith('blog-')) {
   const metaReady = import('@/services/i18n')
    .then(m => m.loadBlogMeta())
    .catch(err => reportCaughtError(err, 'seo.loadBlogMeta'));
@@ -230,8 +234,8 @@ export const _isFirstPaintWindowOpen = () => firstPaintWindowOpen;
 
 /**
  * Update meta tags for a given SEO section key.
- * Lazy-loads seoService. For blog pages, ensures blog-meta translations
- * are loaded first.
+ * Lazy-loads seoService. Article detail pages ensure blog-meta translations
+ * are loaded first; article lists seed card metadata from their published index.
  *
  * During the initial load window the call is queued rather than executed, so
  * `seoService` and the `seo-blog*` shards stay out of the first-paint window.
