@@ -61,7 +61,7 @@ describe('richieste di articoli ASTRA verso il generatore del corpus', () => {
   });
 
   it('il refresh non perde le richieste chiuse ne\' quelle consegnate', () => {
-    const statuses = ['queued', 'generated', 'superseded', 'failed', 'dispatched'];
+    const statuses = ['queued', 'generated', 'drafted', 'superseded', 'failed', 'dispatched'];
     const articleOutbox = statuses.map((status, i) => entry('weekly', `2026-W4${i}`, 'frontaliere', { status }));
     expect(buildArticleOutbox({ articleOutbox }, '', '', 'x').map((e: any) => e.status)).toEqual(statuses);
   });
@@ -101,6 +101,22 @@ describe('richieste di articoli ASTRA verso il generatore del corpus', () => {
     db.docs[`corpus_runner_funnel/2027-01-02/runs/${articleRunId(item)}`] = { outcome: 'generated', reason: 'article' };
     expect((await run(db)).queued).toEqual([]);
     expect(statusOf(db)).toEqual({ 'monthly/2026-12/svizzera': 'generated' });
+  });
+
+  it('non riconsegna una bozza salvata: le traduzioni le riprende il generatore', async () => {
+    const db = fakeDb({
+      'config/corpus_runner': CONFIG,
+      'config/astra_vehicle_stats': { articleOutbox: [entry('weekly', '2026-W53', 'frontaliere')] },
+    });
+    await run(db);
+    const [item] = db.docs['config/astra_vehicle_stats'].articleOutbox;
+    db.docs[`corpus_runner_queue/${articleJobId(item.url)}`] = { status: 'done', active: false, exitCode: 0 };
+    db.docs[`corpus_runner_funnel/2027-01-02/runs/${articleRunId(item)}`] = {
+      outcome: 'no-article', reason: 'declared',
+      rows: [{ phase: 'candidate', outcome: 'rejected', reason: 'translation-incomplete' }],
+    };
+    expect((await run(db)).queued).toEqual([]);
+    expect(statusOf(db)).toEqual({ 'weekly/2026-W53/frontaliere': 'drafted' });
   });
 
   it('ritenta un rifiuto al massimo tre volte, poi lo segnala', async () => {

@@ -6,6 +6,7 @@
  *   pending     da consegnare (anche dopo un tentativo senza articolo)
  *   queued      consegnata, esito non ancora letto
  *   generated   articolo nel corpus
+ *   drafted     bozza italiana salvata, traduzioni incomplete: la riprende il generatore nei giri della sezione
  *   superseded  sostituita da un periodo piu' recente della stessa rubrica
  *   failed      tentativi finiti
  *   dispatched  consegnata, esito non leggibile: non si ripete, per non scrivere due articoli sullo stesso periodo
@@ -16,7 +17,7 @@ import { isKnownPeriod } from "./astra-vehicle-stats-parser.mjs";
 const ARTICLE_OUTBOX_LIMIT = 100;
 export const MAX_ARTICLE_ATTEMPTS = 3;
 const OPEN_STATUSES = new Set(["pending", "queued"]);
-const STATUSES = new Set([...OPEN_STATUSES, "generated", "superseded", "failed", "dispatched"]);
+const STATUSES = new Set([...OPEN_STATUSES, "generated", "drafted", "superseded", "failed", "dispatched"]);
 
 const byCreation = (a, b) =>
   String(a.createdAt || "").localeCompare(String(b.createdAt || "")) ||
@@ -90,6 +91,8 @@ export function settleQueuedEntry(entry, { job, run, now }) {
   if (entry.status !== "queued" || job?.active) return entry;
   const close = (status, outcome) => withoutUndefined({ ...entry, status, outcome, settledAt: now });
   if (run?.outcome === "generated") return close("generated", "generated");
+  // La bozza salvata esce coi giri normali della sezione: una seconda consegna scriverebbe un altro articolo.
+  if (run?.rows?.some((row) => row.reason === "translation-incomplete")) return close("drafted", "translation-incomplete");
   // Passata a Cloud Run, documento sparito o uscita senza esito: l'articolo potrebbe esserci.
   const failedRun = job?.status === "done" && Number(job.exitCode) !== 0;
   if (!run && !failedRun) return close("dispatched", job?.status === "handed-off" ? "cloud-run" : "unknown");
