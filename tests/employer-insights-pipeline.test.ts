@@ -450,6 +450,38 @@ describe('employer insights event coverage', () => {
     expect(doc.coverage.attributed).toBe(1);
   });
 
+  it('keeps the visits of an ad republished by the same company, and still rejects a slug shared by two companies', () => {
+    const active = job({ id: 'edition-2' });
+    const expired = job({ id: 'edition-1' });
+    const rows = [
+      event({ event: '$pageview', jobSlug: 'role-it', employerKey: 'acme' }),
+      event({ event: '$pageview', jobSlug: '', employerKey: '', path: '/cerca-lavoro-ticino/role-it/' }),
+    ];
+    const [doc] = build(rows, [active, expired]);
+    expect(doc.ads.map((ad: { jobId: string; views: number }) => [ad.jobId, ad.views])).toEqual([['edition-2', 2]]);
+    expect(doc.totals).toMatchObject({ views: 2, profileViews: 0 });
+
+    const docs = build([rows[1]], [active, job({ id: 'other', companyKey: 'beta', company: 'Beta SA' })]);
+    expect(docs.map((entry: { totals: { views: number } }) => entry.totals.views)).toEqual([0, 0]);
+    expect(docs[0].coverage.residuals).toEqual({ ambiguous_job_alias: 1 });
+  });
+
+  it('counts views of an ad outside the catalog as ad views, not profile visits', () => {
+    const [doc] = build([
+      event({ event: '$pageview', jobSlug: 'removed-role', employerKey: 'acme', path: '/cerca-lavoro-ticino/removed-role/' }),
+      event({ event: '$pageview', jobSlug: 'removed-role', employerKey: 'acme', path: '' }),
+      event({ event: '$pageview', jobSlug: '', employerKey: 'acme', path: '/cerca-lavoro-ticino/azienda-acme/' }),
+    ]);
+
+    expect(doc).toMatchObject({
+      companyKey: 'acme',
+      totals: { views: 2, visitors: 2, profileViews: 1, profileVisitors: 1, adsCount: 0 },
+    });
+    expect(doc.trend.reduce((sum: number, point: { views?: number }) => sum + (point.views || 0), 0)).toBe(2);
+    expect(doc.profileTrend.reduce((sum: number, point: { views?: number }) => sum + (point.views || 0), 0)).toBe(1);
+    expect(doc.coverage.attributed).toBe(3);
+  });
+
   it('counts a select_content/job_apply pair once when they share an emission id', () => {
     const identifying = event({
       event: 'job_apply',

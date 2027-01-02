@@ -667,11 +667,15 @@ function resolveJobAlias(catalog, alias, companyKey = null) {
   const result = resolveUnique(catalog.jobAliasToIds, alias);
   if (!result) return null;
   if (!result.ambiguous) return result;
-  if (!companyKey) return result;
   const candidates = [...(catalog.jobAliasToIds.get(normalizeAlias(alias)) || [])]
     .map((jobId) => catalog.jobsById.get(jobId))
-    .filter((job) => job?.companyKey === companyKey);
-  if (candidates.length === 1) return { value: candidates[0].id, ambiguous: false };
+    .filter((job) => job && (!companyKey || job.companyKey === companyKey));
+  // Un annuncio ripubblicato lascia nel catalogo più edizioni con lo stesso
+  // indirizzo. Se sono tutte della stessa azienda la pagina è una sola: vale la
+  // prima, perché il catalogo elenca gli annunci attivi prima degli scaduti.
+  if (candidates.length && candidates.every((job) => job.companyKey === candidates[0].companyKey)) {
+    return { value: candidates[0].id, ambiguous: false };
+  }
   return result;
 }
 
@@ -859,6 +863,11 @@ function addResidual(residuals, reason, amount) {
   residuals[reason] = (residuals[reason] || 0) + amount;
 }
 
+function isJobPageview(row) {
+  const route = routeIdentity(row.path);
+  return route ? route.kind === 'job' : Boolean(row.jobSlug || row.jobId || row.providerId);
+}
+
 /** Aggregate the event union and return both metrics and the coverage ledger. */
 export function aggregateEmployerEvents(inputRows = [], { catalog, window, source = 'posthog' } = {}) {
   catalog ||= buildIdentityCatalog();
@@ -924,6 +933,14 @@ export function aggregateEmployerEvents(inputRows = [], { catalog, window, sourc
       const week = sourceRow.week || ((pageview || applyClick) ? weekStart(sourceRow.timestamp) : null);
       if (pageview && week) addMetric(ad.trend, week, views);
       if (applyClick && week) addMetric(state.applyClickTrend, week, clicks);
+    } else if (pageview && isJobPageview(sourceRow)) {
+      // L'annuncio non è più nel catalogo: la visita resta dell'azienda, ma come
+      // visita a un annuncio. Contarla sul profilo gonfiava un segnale che il
+      // rapporto dichiara separato dalle pagine degli annunci.
+      state.views += views;
+      state.visitors += visitors;
+      const week = sourceRow.week || weekStart(sourceRow.timestamp);
+      if (week) addMetric(state.trend, week, views);
     } else if (pageview) {
       state.profileViews += views;
       state.profileVisitors += visitors;
