@@ -25,6 +25,7 @@ export const CLICK_ROUTE = `${CLICK_RECORD.name}/*`;
 async function cloudflare(path, { method = 'GET', body } = {}) {
   const res = await fetch(`${REST_BASE}${path}`, {
     method,
+    signal: AbortSignal.timeout(30_000),
     headers: { Authorization: `Bearer ${process.env.CF_API_TOKEN}`, 'Content-Type': 'application/json' },
     ...(body ? { body: JSON.stringify(body) } : {}),
   });
@@ -35,14 +36,20 @@ async function cloudflare(path, { method = 'GET', body } = {}) {
   return json.result;
 }
 
+/** Whether a route pattern can match the click host: exact, or through a `*`. */
+function coversClickHost(pattern) {
+  const host = pattern.replace(/^https?:\/\//, '').split('/')[0];
+  const regex = host.split('*').map((part) => part.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*');
+  return new RegExp(`^${regex}$`, 'i').test(CLICK_RECORD.name);
+}
+
 async function readState(api, zoneId) {
   const records = await api(`/zones/${zoneId}/dns_records?name=${CLICK_RECORD.name}`);
-  const onHost = (await api(`/zones/${zoneId}/workers/routes`))
-    .filter((r) => r.pattern.replace(/^https?:\/\//, '').split('/')[0] === CLICK_RECORD.name);
+  const onHost = (await api(`/zones/${zoneId}/workers/routes`)).filter((r) => coversClickHost(r.pattern));
   return {
     records,
     route: onHost.find((r) => r.pattern === CLICK_ROUTE) ?? null,
-    // More specific than ours, so Cloudflare would prefer them for their paths.
+    // Any of these could take part of the clicks away from our route.
     otherRoutes: onHost.filter((r) => r.pattern !== CLICK_ROUTE),
   };
 }

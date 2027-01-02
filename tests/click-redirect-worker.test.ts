@@ -232,7 +232,9 @@ describe('scripts/cf-click-worker.mjs', () => {
     expect(z.writes).toEqual([]);
   });
 
-  it.each([`${CLICK_HOST}/v3/*`, `https://${CLICK_HOST}/*`, CLICK_HOST])('on refuses the host while %s is routed too; off still works', async (pattern) => {
+  it.each([
+    `${CLICK_HOST}/v3/*`, `https://${CLICK_HOST}/*`, CLICK_HOST, `${CLICK_HOST}*`, '*.frontaliereticino.ch/v3/*', '*frontaliereticino.ch/*',
+  ])('on refuses the host while %s is routed too; off still works', async (pattern) => {
     const other = { id: 'o', pattern, script: 'other' };
     const before = zone({ routes: [other] });
     await expect(go('on', before.api)).rejects.toThrow(/other routes/);
