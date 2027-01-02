@@ -1,7 +1,7 @@
 {
   "key": "clinique-de-montchoisi",
   "label": "Clinique de Montchoisi",
-  "generatedAt": "2027-01-01T23:11:12.250Z",
+  "generatedAt": "2027-01-02T10:57:06.612Z",
   "total": 5,
   "discovered": null,
   "parsed": 5,
@@ -17,10 +17,10 @@
   "updatedCount": 2,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 95779,
-  "avgDurationMs": 95779,
+  "durationMs": 103767,
+  "avgDurationMs": 103767,
   "durationHistory": [
-    95779
+    103767
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -39,7 +39,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000163870689-stagiaire-service-aux-patients-guest-relation-",
       "source": "Clinique de Montchoisi Dedicated Parser (SMN public board CDM)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T23:10:54.361Z",
+      "crawledAt": "2027-01-02T10:56:37.913Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -60,7 +60,7 @@
       "salaryMax": 54000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-31T23:10:54.361Z",
+      "validThrough": "2027-02-01T10:56:37.913Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -85,7 +85,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000163870500-stagiaire-f-b-restauration-",
       "source": "Clinique de Montchoisi Dedicated Parser (SMN public board CDM)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T23:10:54.359Z",
+      "crawledAt": "2027-01-02T10:56:37.906Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -106,7 +106,7 @@
       "salaryMax": 54000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-31T23:10:54.359Z",
+      "validThrough": "2027-02-01T10:56:37.906Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -133,7 +133,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000161095099-cm-assc",
       "source": "Clinique de Montchoisi Dedicated Parser (SMN public board CDM)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T23:10:54.362Z",
+      "crawledAt": "2027-01-02T10:56:37.913Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -154,7 +154,7 @@
       "salaryMax": 121000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T23:10:54.362Z",
+      "validThrough": "2027-02-10T10:56:37.913Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -179,7 +179,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000168183474-tso-ou-infirmier-ere-instrumentiste-au-bloc-operatoire",
       "source": "Clinique de Montchoisi Dedicated Parser (SMN public board CDM)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T23:10:54.358Z",
+      "crawledAt": "2027-01-02T10:56:37.899Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -200,7 +200,7 @@
       "salaryMax": 121000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T23:10:54.358Z",
+      "validThrough": "2027-03-21T10:56:37.899Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -224,7 +224,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000168207709-assc-assistant-e-en-soins-et-sante-communautaire",
       "source": "Clinique de Montchoisi Dedicated Parser (SMN public board CDM)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T23:10:54.356Z",
+      "crawledAt": "2027-01-02T10:56:37.898Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -245,7 +245,7 @@
       "salaryMax": 121000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T23:10:54.356Z",
+      "validThrough": "2027-03-22T10:56:37.898Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -256,5 +256,5 @@
       }
     }
   ],
-  "codeCommit": "9e63e8cd6e8d12673a4acef020eb7768ec3e5628"
+  "codeCommit": "ecd63a9abf0938202c0bcf746e445dc1d61cbb3c"
 }
