@@ -1,7 +1,7 @@
 {
   "key": "hugo-boss",
   "label": "Hugo Boss",
-  "generatedAt": "2027-01-02T10:40:09.582Z",
+  "generatedAt": "2027-01-02T22:13:23.719Z",
   "total": 2,
   "discovered": 773,
   "parsed": 2,
@@ -10,10 +10,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 14303,
-  "avgDurationMs": 14303,
+  "durationMs": 12742,
+  "avgDurationMs": 12742,
   "durationHistory": [
-    14303
+    12742
   ],
   "coverage": "complete",
   "terminationReason": null,
@@ -50,10 +50,10 @@
       "sector": "Moda / Lusso",
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T23:01:58.113Z",
-      "crawledAt": "2027-01-02T10:40:08.498Z",
+      "crawledAt": "2027-01-02T22:13:22.700Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T10:40:08.498Z",
+      "validThrough": "2027-03-19T22:13:22.700Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 74500,
       "salaryMax": 116000,
@@ -92,10 +92,10 @@
       "experienceLevel": "MID",
       "sector": "Moda / Lusso",
       "firstSeenAt": "2026-12-28T22:48:26.145Z",
-      "crawledAt": "2027-01-02T10:40:08.498Z",
+      "crawledAt": "2027-01-02T22:13:22.700Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-29T10:40:08.498Z",
+      "validThrough": "2027-03-29T22:13:22.700Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 34500,
       "salaryMax": 53800,
@@ -110,5 +110,5 @@
       }
     }
   ],
-  "codeCommit": "ecd63a9abf0938202c0bcf746e445dc1d61cbb3c"
+  "codeCommit": "24f9a5183f4070af0ad236a33bf66412718d4860"
 }
