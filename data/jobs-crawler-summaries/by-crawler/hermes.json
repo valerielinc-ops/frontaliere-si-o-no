@@ -1,7 +1,7 @@
 {
   "key": "hermes",
   "label": "Hermès",
-  "generatedAt": "2027-01-01T21:08:48.537Z",
+  "generatedAt": "2027-01-02T09:09:25.660Z",
   "total": 9,
   "discovered": null,
   "parsed": 9,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 9,
-  "durationMs": 24370,
-  "avgDurationMs": 24370,
+  "durationMs": 24335,
+  "avgDurationMs": 24335,
   "durationHistory": [
-    24370
+    24335
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://talents.hermes.com/en/sites/CX/job/24713",
       "source": "Hermès Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T21:08:36.217Z",
+      "crawledAt": "2027-01-02T09:09:13.672Z",
       "addressLocality": "Brügg BE",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -61,7 +61,7 @@
       "postalCode": "3001",
       "streetAddress": "Brügg BE",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T21:08:36.217Z",
+      "validThrough": "2027-02-01T09:09:13.672Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -83,7 +83,7 @@
       "url": "https://talents.hermes.com/en/sites/CX/job/25122",
       "source": "Hermès Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T21:08:35.638Z",
+      "crawledAt": "2027-01-02T09:09:13.169Z",
       "addressLocality": "Le Noirmont",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -106,7 +106,7 @@
       "postalCode": "2340",
       "streetAddress": "Le Noirmont",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:08:35.638Z",
+      "validThrough": "2027-03-01T09:09:13.169Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -128,7 +128,7 @@
       "url": "https://talents.hermes.com/en/sites/CX/job/25073",
       "source": "Hermès Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T21:08:35.129Z",
+      "crawledAt": "2027-01-02T09:09:12.649Z",
       "addressLocality": "Geneve",
       "postalCode": "1201",
       "addressRegion": "Genève",
@@ -151,7 +151,7 @@
       "salarySource": "estimated",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:08:35.129Z",
+      "validThrough": "2027-03-01T09:09:12.649Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -173,7 +173,7 @@
       "url": "https://talents.hermes.com/en/sites/CX/job/25242",
       "source": "Hermès Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T21:08:34.620Z",
+      "crawledAt": "2027-01-02T09:09:12.116Z",
       "addressLocality": "Le Noirmont",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -196,7 +196,7 @@
       "postalCode": "2340",
       "streetAddress": "Le Noirmont",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T21:08:34.620Z",
+      "validThrough": "2027-03-11T09:09:12.116Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -218,7 +218,7 @@
       "url": "https://talents.hermes.com/en/sites/CX/job/24858",
       "source": "Hermès Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T21:08:34.091Z",
+      "crawledAt": "2027-01-02T09:09:11.592Z",
       "addressLocality": "Brügg BE",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -241,7 +241,7 @@
       "postalCode": "3001",
       "streetAddress": "Brügg BE",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:08:34.091Z",
+      "validThrough": "2027-03-18T09:09:11.592Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -263,7 +263,7 @@
       "url": "https://talents.hermes.com/en/sites/CX/job/25331",
       "source": "Hermès Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T21:08:33.573Z",
+      "crawledAt": "2027-01-02T09:09:10.785Z",
       "addressLocality": "Brügg BE",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -286,7 +286,7 @@
       "postalCode": "3001",
       "streetAddress": "Brügg BE",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T21:08:33.573Z",
+      "validThrough": "2027-03-22T09:09:10.785Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -308,7 +308,7 @@
       "url": "https://talents.hermes.com/en/sites/CX/job/25314",
       "source": "Hermès Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T21:08:33.063Z",
+      "crawledAt": "2027-01-02T09:09:10.266Z",
       "addressLocality": "Le Noirmont",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -331,7 +331,7 @@
       "postalCode": "2340",
       "streetAddress": "Le Noirmont",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T21:08:33.063Z",
+      "validThrough": "2027-03-22T09:09:10.266Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -353,7 +353,7 @@
       "url": "https://talents.hermes.com/en/sites/CX/job/25317",
       "source": "Hermès Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T21:08:32.559Z",
+      "crawledAt": "2027-01-02T09:09:09.761Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -376,7 +376,7 @@
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T21:08:32.559Z",
+      "validThrough": "2027-03-22T09:09:09.761Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -398,7 +398,7 @@
       "url": "https://talents.hermes.com/en/sites/CX/job/25209",
       "source": "Hermès Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T21:08:32.031Z",
+      "crawledAt": "2027-01-02T09:09:09.253Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -421,7 +421,7 @@
       "postalCode": "6900",
       "streetAddress": "Lugano",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T21:08:32.031Z",
+      "validThrough": "2027-03-22T09:09:09.253Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -432,5 +432,5 @@
       }
     }
   ],
-  "codeCommit": "9e63e8cd6e8d12673a4acef020eb7768ec3e5628"
+  "codeCommit": "ecd63a9abf0938202c0bcf746e445dc1d61cbb3c"
 }

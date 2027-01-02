@@ -1,7 +1,7 @@
 {
   "key": "jensen-ag",
   "label": "Jensen AG",
-  "generatedAt": "2027-01-01T23:32:13.513Z",
+  "generatedAt": "2027-01-02T09:24:30.255Z",
   "total": 0,
   "discovered": 0,
   "parsed": 0,
@@ -36,62 +36,16 @@
   "authoritativeEmptySnapshot": true,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 1025,
-  "avgDurationMs": 1025,
+  "durationMs": 601,
+  "avgDurationMs": 601,
   "durationHistory": [
-    1025
+    601
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "jensen-ag-53ceb2b99456",
-      "slug": "meccatronico-a-d-automobili-o-specialista-automobilistico-a-jensen-ag-rumlang",
-      "company": "Jensen AG",
-      "companyKey": "jensen-ag",
-      "companyDomain": "link.ostendis.com",
-      "title": "Automobil-Mechatroniker/in oder Automobil-Fachmann/-frau",
-      "location": "Rümlang, ZH",
-      "canton": "ZH",
-      "url": "https://link.ostendis.com/publication/automobil-mechatroniker-in/rvhlwspkvepl05h2dsc558dmy7o4j2ok7w8z2x6r4wtm818j6fyfkbb3ajb2lq18",
-      "source": "Jensen AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-31T21:21:52.743Z",
-      "addressLocality": "Rümlang",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8153",
-      "streetAddress": "Ifangstrasse 11",
-      "category": "engineering",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-07-01",
-      "postedDate": "2026-07-01",
-      "postingDateSource": "reported",
-      "applyUrl": "https://link.ostendis.com/publication/automobil-mechatroniker-in/rvhlwspkvepl05h2dsc558dmy7o4j2ok7w8z2x6r4wtm818j6fyfkbb3ajb2lq18",
-      "firstSeenAt": "2026-12-06T21:16:07.466Z",
-      "salaryMin": 79000,
-      "salaryMax": 116000,
-      "salarySource": "estimated",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-30T21:21:52.743Z",
-      "validThroughSource": "last-observed-window",
-      "_qualityScore": 93,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 18,
-        "translation": 25,
-        "completeness": 25
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "78d4bc3276420f858ec895f64e492ca27a716bfd"
+  "codeCommit": "ecd63a9abf0938202c0bcf746e445dc1d61cbb3c"
 }
