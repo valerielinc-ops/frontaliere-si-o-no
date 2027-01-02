@@ -36,7 +36,7 @@
         "it": "Ergoterapista dipl. (m/f) – 60–100%",
         "en": "Ergoterapista dipl. (m/f) – 60–100%",
         "de": "Ergoterapista dipl. (m/f) – 60–100%",
-        "fr": "Ergoterapista dipl. (m/f) – 60–100%"
+        "fr": "(h/f) – 60–100%"
       },
       "slugByLocale": {
         "it": "ergoterapista-dipl-m-f-60-100-lugano-ergo-ticino-sagl",
@@ -60,7 +60,6 @@
       "publisherJobId": "KNYO6oOYvTLgNlOBR6oA",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "needsRetranslation": true,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -95,7 +94,8 @@
         "h-f-60-100-ergo-ticino-sagl-lugano",
         "qualified-occupational-therapist-m-f-60-100-ergo-ticino-sagl-lugano",
         "m-f-60-100-ergo-ticino-sagl-lugano"
-      ]
+      ],
+      "needsRetranslation": true
     },
     {
       "title": "farmacista",
@@ -231,9 +231,9 @@
       "description": "• Cercasi Portiere Condominiale / Coppia custodi - con residenza in Italia oppure frontalieri.\n• Azienda operante nella gestione di complessi immobiliari seleziona un Operaio Generico – Custode Condominiale o una Coppia di Custodi con sede di lavoro e stabili situati in Lombardia e Canton Ticino.\n• L’attività prevede la supervisione, la pulizia e l’esecuzione di interventi di manutenzione ordinaria sulle proprietà gestite.\n• Mansioni principali (da suddividere in caso di coppia):\n• Controllo, presidio e sorveglianza delle strutture condominiali.\n• Piccole riparazioni ordinarie e lavori di manutenzione generica.\n• Pulizia, cura del verde e mantenimento dell’ordine nelle aree comuni e nei cortili esterni.\n• Gestione dello smaltimento rifiuti e accoglienza/coordinamento dei fornitori.\n• Requisiti richiesti:\n• Buona manualità e flessibilità nello svolgimento di attività pratiche.\n• Serietà, affidabilità, discrezione e precisione.\n• Cosa offriamo:\n• Contratto di lavoro (singolo o per entrambi i componenti della coppia) regolato secondo la normativa del Canton Ticino.\n• Vitto e alloggio inclusi in Canton Ticino (appartamento di servizio messo a disposizione dall’azienda per l’intera durata del rapporto lavorativo).\n• Per candidarsi inviare il Curriculum Vitae a ch@amstatlug.ch",
       "titleByLocale": {
         "it": "Portierato - Custode condominiale",
-        "en": "Portierato - Custode condominiale",
+        "en": "Portierato - Custos condominium",
         "de": "Portierato - Custode condominiale",
-        "fr": "Portierato - Custode condominiale"
+        "fr": "Portierato - condominium Custos"
       },
       "slugByLocale": {
         "it": "portierato-custode-condominiale-lugano-arbeit-swiss",
@@ -257,7 +257,6 @@
       "publisherJobId": "qUgItPinFumqGl5NAqxZ",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "needsRetranslation": true,
       "salarySource": "reported",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -284,7 +283,8 @@
       "previousSlugs": [
         "portierato-custos-condominium-arbeit-swiss-lugano",
         "portierato-condominium-custos-arbeit-swiss-lugano"
-      ]
+      ],
+      "needsRetranslation": true
     }
   ]
 }

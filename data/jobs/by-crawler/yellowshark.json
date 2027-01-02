@@ -3074,7 +3074,7 @@
       "slugByLocale": {
         "it": "carpenter-per-mobili-m-f-yellowshark-ag-zurich-zh",
         "en": "furniture-carpenter-m-f-yellowshark-ag-zurich-zh",
-        "de": "mobelschreiner-m-w-zurich-zh-yellowshark-ch",
+        "de": "mobelschreiner-m-w-zurich-zh-yellowshark-ch-bgtjws",
         "fr": "charpentier-de-meubles-h-f-yellowshark-ag-zurich-zh"
       },
       "company": "yellowshark AG",
@@ -3144,7 +3144,8 @@
         ],
         "de": [
           "mobelschreiner-m-w-zurich-zh-yellowshark-ch-bh9h4c",
-          "mobelschreiner-m-w-yellowshark-ag-zurich"
+          "mobelschreiner-m-w-yellowshark-ag-zurich",
+          "mobelschreiner-m-w-zurich-zh-yellowshark-ch"
         ],
         "fr": [
           "mobelschreiner-m-w-zurich-zh-yellowshark-ch",
@@ -31452,7 +31453,7 @@
       "slugByLocale": {
         "it": "plaster-m-f-yellowshark-ag-bern-be",
         "en": "plaster-m-f-yellowshark-ag-bern-be",
-        "de": "gipser-m-w-bern-be-yellowshark-ch",
+        "de": "gipser-m-w-bern-be-yellowshark-ch-bhx8wd",
         "fr": "gipser-m-w-yellowshark-ag-bern"
       },
       "company": "yellowshark AG",
@@ -31507,6 +31508,9 @@
           "gipser-m-w-bern-be-yellowshark-ch"
         ],
         "fr": [
+          "gipser-m-w-bern-be-yellowshark-ch"
+        ],
+        "de": [
           "gipser-m-w-bern-be-yellowshark-ch"
         ]
       },
@@ -68894,7 +68898,6 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2027-01-01T10:40:06.589Z",
-      "needsRetranslation": true,
       "salaryMin": 70000,
       "salaryMax": 85000,
       "salarySource": "reported",
@@ -69171,7 +69174,6 @@
         ]
       },
       "firstSeenAt": "2027-01-01T10:40:06.587Z",
-      "needsRetranslation": true,
       "salaryMin": 95000,
       "salaryMax": 110000,
       "salarySource": "reported",
@@ -69325,7 +69327,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "kranfuhrer-mit-suva-ausweis-m-w-zurich-zh-yellowshark-ch"
@@ -69535,7 +69536,7 @@
       "slugByLocale": {
         "de": "schreiner-monteur-m-w-zurich-zh-yellowshark-ch",
         "it": "carpenter-m-f-yellowshark-ag-zurich-4c8aa4ce20",
-        "en": "carpenter-m-f-yellowshark-ag-zurich",
+        "en": "carpenter-m-f-yellowshark-ag-zurich-bh9h7v",
         "fr": "charpentier-h-f-yellowshark-ag-zurich-zh"
       },
       "company": "yellowshark AG",
@@ -69586,14 +69587,16 @@
           "schreiner-monteur-m-w-zurich-zh-yellowshark-ch"
         ],
         "en": [
-          "schreiner-monteur-m-w-zurich-zh-yellowshark-ch"
+          "schreiner-monteur-m-w-zurich-zh-yellowshark-ch",
+          "carpenter-m-f-yellowshark-ag-zurich"
         ],
         "fr": [
           "schreiner-monteur-m-w-zurich-zh-yellowshark-ch"
         ]
       },
       "previousSlugs": [
-        "schreiner-monteur-m-w-zurich-zh-yellowshark-ch"
+        "schreiner-monteur-m-w-zurich-zh-yellowshark-ch",
+        "carpenter-m-f-yellowshark-ag-zurich"
       ],
       "salaryMin": 79000,
       "salaryMax": 116000,
@@ -69834,7 +69837,6 @@
       "previousSlugs": [
         "maschinist-schreitbagger-m-w-zug-zg-yellowshark-ch"
       ],
-      "needsRetranslation": true,
       "salaryMin": 75000,
       "salaryMax": 109500,
       "salarySource": "estimated",
@@ -70324,7 +70326,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "kranfuhrer-mit-suva-ausweis-m-w-bern-be-yellowshark-ch"
@@ -70408,7 +70409,6 @@
       "applyUrl": "https://jobs.yellowshark.com/job/sa037482/",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "sanitarmonteur-m-w-liestal-bl-yellowshark-ch"
@@ -70806,7 +70806,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "metallbauer-efz-mit-verantwortung-fur-ein-team-im-bereich-alusystembau-m-w-100-zurich-zh"
