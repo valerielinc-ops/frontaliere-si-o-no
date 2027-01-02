@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2027-01-02T13:17:47.368Z",
+  "updatedAt": "2027-01-02T13:20:10.534Z",
   "candidates": {
     "2225": {
       "key": "2225",
@@ -644991,12 +644991,12 @@
     },
     "flexsis@la-chaux-de-fonds": {
       "key": "flexsis@la-chaux-de-fonds",
-      "status": "promoting",
+      "status": "production",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-28T15:31:18.197Z",
-      "updatedAt": "2027-01-01T15:32:54.503Z",
+      "updatedAt": "2027-01-02T13:20:10.446Z",
       "name": "Flexsis SA",
       "city": "La Chaux-de-Fonds",
       "zip": "2300",
@@ -645286,7 +645286,13 @@
       ],
       "sourceAdapterVersion": "generic-runner-v1",
       "promotionPr": "24416",
-      "promotionBranch": "prospector/promote-2027-01-01"
+      "promotionBranch": "prospector/promote-2027-01-01",
+      "promotedAt": "2027-01-01T16:05:57Z",
+      "firstCrawlerOutputStatus": "published",
+      "firstCrawlerOutputAttention": false,
+      "firstCrawlerOutputReason": null,
+      "firstCrawlerOutputAt": "2027-01-02T10:42:17.772Z",
+      "firstCrawlerJobCount": 1
     },
     "flexsis@luzern": {
       "key": "flexsis@luzern",
@@ -1097382,12 +1097388,12 @@
     },
     "les-elfes-int@verbier": {
       "key": "les-elfes-int@verbier",
-      "status": "promoting",
+      "status": "awaiting_first_crawl",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T08:31:08.770Z",
-      "updatedAt": "2027-01-01T15:32:54.504Z",
+      "updatedAt": "2027-01-02T13:20:10.446Z",
       "name": "Les Elfes Int. SA",
       "city": "Verbier",
       "zip": "1936",
@@ -1098310,7 +1098316,13 @@
       ],
       "sourceAdapterVersion": "generic-runner-v1",
       "promotionPr": "24416",
-      "promotionBranch": "prospector/promote-2027-01-01"
+      "promotionBranch": "prospector/promote-2027-01-01",
+      "promotedAt": "2027-01-01T16:05:57Z",
+      "firstCrawlerOutputStatus": "missing",
+      "firstCrawlerOutputAttention": false,
+      "firstCrawlerOutputReason": null,
+      "firstCrawlerOutputAt": null,
+      "firstCrawlerJobCount": 0
     },
     "les-enchanteurs.ch": {
       "key": "les-enchanteurs.ch",
@@ -1657429,7 +1657441,7 @@
         "web"
       ],
       "firstSeenAt": "2026-10-19T21:46:32.730Z",
-      "updatedAt": "2027-01-01T15:32:07.733Z",
+      "updatedAt": "2027-01-02T13:20:10.447Z",
       "name": "sintio",
       "domain": "sintio.ch",
       "careersUrl": "https://join.com/companies/sintio/16868238-technische-r-verkaufsberater-in-und-projektleiter-in-e-mobility",
@@ -1657650,7 +1657662,7 @@
       "firstCrawlerOutputStatus": "empty",
       "firstCrawlerOutputAttention": true,
       "firstCrawlerOutputReason": null,
-      "firstCrawlerOutputAt": "2026-12-31T22:57:41.646Z",
+      "firstCrawlerOutputAt": "2027-01-02T10:53:44.167Z",
       "firstCrawlerJobCount": 0,
       "firstCrawlerOutputAttentionAt": "2026-11-04T13:55:58.168Z"
     },
@@ -1706754,12 +1706766,12 @@
     },
     "stecher-consulting": {
       "key": "stecher-consulting",
-      "status": "promoting",
+      "status": "production",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T08:29:55.562Z",
-      "updatedAt": "2027-01-01T15:32:54.504Z",
+      "updatedAt": "2027-01-02T13:20:10.447Z",
       "name": "Stecher Consulting",
       "city": "",
       "zip": "",
@@ -1707272,7 +1707284,13 @@
       ],
       "sourceAdapterVersion": "generic-runner-v1",
       "promotionPr": "24416",
-      "promotionBranch": "prospector/promote-2027-01-01"
+      "promotionBranch": "prospector/promote-2027-01-01",
+      "promotedAt": "2027-01-01T16:05:57Z",
+      "firstCrawlerOutputStatus": "published",
+      "firstCrawlerOutputAttention": false,
+      "firstCrawlerOutputReason": null,
+      "firstCrawlerOutputAt": "2027-01-02T10:40:16.731Z",
+      "firstCrawlerJobCount": 8
     },
     "stecher-holz@davos-platz": {
       "key": "stecher-holz@davos-platz",
@@ -2826965,14 +2826983,14 @@
     },
     "hotel-heiden@heiden": {
       "key": "hotel-heiden@heiden",
-      "status": "promoting",
+      "status": "production",
       "sources": [
         "seco",
         "web",
         "osm"
       ],
       "firstSeenAt": "2026-08-29T10:22:42.419Z",
-      "updatedAt": "2027-01-02T09:08:35.744Z",
+      "updatedAt": "2027-01-02T13:20:10.448Z",
       "name": "Hotel Heiden",
       "secoEmployerName": "Hotel Heiden",
       "secoEmployerClassification": "direct",
@@ -2827258,7 +2827276,13 @@
       ],
       "sourceAdapterVersion": "generic-runner-v1",
       "promotionPr": "24416",
-      "promotionBranch": "prospector/promote-2027-01-01"
+      "promotionBranch": "prospector/promote-2027-01-01",
+      "promotedAt": "2027-01-01T16:05:57Z",
+      "firstCrawlerOutputStatus": "published",
+      "firstCrawlerOutputAttention": false,
+      "firstCrawlerOutputReason": null,
+      "firstCrawlerOutputAt": "2027-01-02T10:58:13.379Z",
+      "firstCrawlerJobCount": 1
     },
     "dorfhus-gupf@rehetobel": {
       "key": "dorfhus-gupf@rehetobel",
