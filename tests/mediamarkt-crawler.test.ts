@@ -180,6 +180,15 @@ describe('MediaMarkt SuccessFactors', () => {
     expect(jobs[0]).not.toHaveProperty('streetAddress');
   });
 
+  it.each([
+    'Search results for CH. Page 1 of 1, Results 1 to 1 of 1',
+    'Suchergebnisse für CH. Seite 1 von 1, Ergebnisse 1 bis 1 von 1',
+    'Résultats de la recherche pour CH. Page 1 sur 1, Résultats 1 à 1 sur 1',
+  ])('legge il conteggio nella lingua della risposta: %s', (label) => {
+    const html = page(1, 1, 1, row('MediaMarktCH', '123')).replace(/aria-label="[^"]*"/, `aria-label="${label}"`);
+    expect(parseMediamarktListing(html)).toMatchObject({ first: 1, last: 1, total: 1 });
+  });
+
   it('rifiuta un conteggio assente o incompatibile con le righe', () => {
     expect(() => parseMediamarktListing(page(1, 2, 2, row('MediaMarktCH', '123')))).toThrow(/incompleta/);
     expect(() => parseMediamarktListing(row('MediaMarktCH', '123'))).toThrow(/conteggio/);
