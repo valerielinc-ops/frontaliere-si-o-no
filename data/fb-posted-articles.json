@@ -2,30 +2,6 @@
   "schemaVersion": 1,
   "posted": [
     {
-      "id": "modifiche-regolamento-antincendio-ticino-2026",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/modifiche-regolamento-antincendio-ticino-2026/",
-      "ts": "2026-05-09T19:13:35.190Z",
-      "seed": true
-    },
-    {
-      "id": "crans-montana-ore-straordinarie-non-pagate",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/crans-montana-ore-straordinarie-non-pagate/",
-      "ts": "2026-05-09T19:20:06.207Z",
-      "seed": true
-    },
-    {
-      "id": "lugano-calcio-frontalieri-2026",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/lugano-calcio-frontalieri-2026/",
-      "ts": "2026-05-09T19:26:47.777Z",
-      "seed": true
-    },
-    {
-      "id": "premiate-classi-acqua-vita-2026",
-      "url": "https://frontaliereticino.ch/articoli-frontaliere/premiate-classi-acqua-vita-2026/",
-      "ts": "2026-05-09T19:34:20.601Z",
-      "seed": true
-    },
-    {
       "id": "biasca-ucraina-aiuto-medico-2026",
       "url": "https://frontaliereticino.ch/articoli-frontaliere/biasca-ucraina-aiuto-medico-2026/",
       "ts": "2026-05-09T19:47:11.201Z",
@@ -8013,6 +7989,74 @@
       "copyAngleIntent": "searchable",
       "copyHook": "Per il lavoro oltreconfine, separa la regola citata dal caso descritto.",
       "copyCta": "Leggi il contesto sul lavoro oltreconfine."
+    },
+    {
+      "id": "coda-autostrada-soccorso",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/coda-autostrada-soccorso/",
+      "ts": "2027-01-02T01:20:17.534Z",
+      "fbPostId": "951226518080080_122135617557272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-domanda",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Sulla mobilità, quale passaggio della guida vuoi verificare?",
+      "copyCta": "Approfondisci la guida alla mobilità."
+    },
+    {
+      "id": "mezzovico-omicidio-fermo-olgiate",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/mezzovico-omicidio-fermo-olgiate/",
+      "ts": "2027-01-02T01:20:24.116Z",
+      "fbPostId": "951226518080080_122135617587272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-domanda",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Sulla mobilità, quale passaggio della guida vuoi verificare?",
+      "copyCta": "Approfondisci la guida alla mobilità."
+    },
+    {
+      "id": "ebike-regole-ticino-2027",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/ebike-regole-ticino-2027/",
+      "ts": "2027-01-02T01:20:31.643Z",
+      "fbPostId": "951226518080080_122135617623272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-passo",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Redditi esteri: il riferimento citato aiuta a circoscrivere il dubbio.",
+      "copyCta": "Consulta la fonte riportata nella guida."
+    },
+    {
+      "id": "puntura-zecca-rimozione",
+      "url": "https://frontaliereticino.ch/articoli-svizzera/puntura-zecca-rimozione/",
+      "ts": "2027-01-02T01:20:39.666Z",
+      "fbPostId": "951226518080080_122135617755272498",
+      "copyMode": "codex",
+      "copySlot": "article",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-article-passo",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Redditi esteri: il riferimento citato aiuta a circoscrivere il dubbio.",
+      "copyCta": "Consulta la fonte riportata nella guida."
     }
   ]
 }
