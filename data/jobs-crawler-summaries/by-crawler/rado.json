@@ -1,19 +1,64 @@
 {
   "key": "rado",
   "label": "rado",
-  "generatedAt": "2027-01-02T10:19:42.352Z",
+  "generatedAt": "2027-01-02T22:27:16.111Z",
   "total": 1,
   "authoritativeEmptySnapshot": false,
   "newCount": 1,
   "updatedCount": 0,
   "removedCount": 1,
   "unchangedCount": 0,
-  "durationMs": 304900,
-  "avgDurationMs": 304900,
+  "durationMs": 289208,
+  "avgDurationMs": 289208,
   "durationHistory": [
-    304900
+    289208
   ],
   "newJobs": [
+    {
+      "id": "company-7udz5c",
+      "slug": "global-paid-social-specialista-rado-watch-co-ltd-lengnau-be-7udz5c",
+      "company": "Rado Watch Co. Ltd.",
+      "title": "Global Paid Social Specialist",
+      "location": "Lengnau BE",
+      "canton": "BE",
+      "category": "health",
+      "contract": "full-time",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "url": "https://www.swatchgroup.com/en/job/36406",
+      "applyUrl": "https://www.swatchgroup.com/en/job/36406",
+      "source": "Company Careers Crawler",
+      "companyKey": "rado",
+      "companyDomain": "swatchgroup.com",
+      "crawledAt": "2027-01-02T22:26:58.257Z",
+      "firstSeenAt": "2026-12-02T15:08:47.675Z",
+      "sourceLang": "en",
+      "experienceLevel": "mid",
+      "salaryMin": 84000,
+      "salaryMax": 119000,
+      "salarySource": "estimated",
+      "employmentType": "FULL_TIME",
+      "postalCode": "3001",
+      "addressLocality": "Lengnau BE",
+      "addressRegion": "BE",
+      "streetAddress": "Lengnau BE",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-02T22:26:58.257Z",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 94,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 21,
+        "translation": 25,
+        "completeness": 23
+      }
+    }
+  ],
+  "updatedJobs": [],
+  "removedJobs": [
     {
       "id": "company-7udz5c",
       "slug": "global-paid-social-specialista-rado-watch-co-ltd-lengnau-be-7udz5c",
@@ -57,51 +102,6 @@
       }
     }
   ],
-  "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "company-7udz5c",
-      "slug": "global-paid-social-specialista-rado-watch-co-ltd-lengnau-be-7udz5c",
-      "company": "Rado Watch Co. Ltd.",
-      "title": "Global Paid Social Specialist",
-      "location": "Lengnau BE",
-      "canton": "BE",
-      "category": "health",
-      "contract": "full-time",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "url": "https://www.swatchgroup.com/en/job/36406",
-      "applyUrl": "https://www.swatchgroup.com/en/job/36406",
-      "source": "Company Careers Crawler",
-      "companyKey": "rado",
-      "companyDomain": "swatchgroup.com",
-      "crawledAt": "2027-01-01T22:00:50.265Z",
-      "firstSeenAt": "2026-12-02T15:08:47.675Z",
-      "sourceLang": "en",
-      "experienceLevel": "mid",
-      "salaryMin": 84000,
-      "salaryMax": 119000,
-      "salarySource": "estimated",
-      "employmentType": "FULL_TIME",
-      "postalCode": "3001",
-      "addressLocality": "Lengnau BE",
-      "addressRegion": "BE",
-      "streetAddress": "Lengnau BE",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T22:00:50.265Z",
-      "validThroughSource": "last-observed-window",
-      "_qualityScore": 94,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 21,
-        "translation": 25,
-        "completeness": 23
-      }
-    }
-  ],
   "unchangedJobs": [],
-  "codeCommit": "ecd63a9abf0938202c0bcf746e445dc1d61cbb3c"
+  "codeCommit": "24f9a5183f4070af0ad236a33bf66412718d4860"
 }

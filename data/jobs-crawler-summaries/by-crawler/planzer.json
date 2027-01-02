@@ -1,7 +1,7 @@
 {
   "key": "planzer",
   "label": "Planzer",
-  "generatedAt": "2027-01-02T10:16:38.890Z",
+  "generatedAt": "2027-01-02T22:25:27.901Z",
   "total": 10,
   "discovered": null,
   "parsed": 10,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 10,
-  "durationMs": 15340,
-  "avgDurationMs": 15340,
+  "durationMs": 14794,
+  "avgDurationMs": 14794,
   "durationHistory": [
-    15340
+    14794
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
       "url": "https://live.solique.ch/planzer/job/details/4120078",
       "source": "Planzer Dedicated Parser (Solique)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:16:27.327Z",
+      "crawledAt": "2027-01-02T22:25:16.895Z",
       "addressLocality": "Seewen",
       "addressRegion": "SO",
       "streetAddress": "Seewernstrasse 203",
@@ -63,7 +63,7 @@
       "salaryMax": 105500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T10:16:27.327Z",
+      "validThrough": "2027-02-25T22:25:16.895Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -86,7 +86,7 @@
       "url": "https://live.solique.ch/planzer/job/details/4120049",
       "source": "Planzer Dedicated Parser (Solique)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:16:26.879Z",
+      "crawledAt": "2027-01-02T22:25:16.456Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Hermetschloostrasse 12",
@@ -110,7 +110,7 @@
       "salaryMax": 113500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-26T10:16:26.879Z",
+      "validThrough": "2027-03-26T22:25:16.456Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -133,7 +133,7 @@
       "url": "https://live.solique.ch/planzer/job/details/4120046",
       "source": "Planzer Dedicated Parser (Solique)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:16:26.449Z",
+      "crawledAt": "2027-01-02T22:25:16.020Z",
       "addressLocality": "Kallnach",
       "addressRegion": "BE",
       "streetAddress": "Brühlgasse 9",
@@ -157,7 +157,7 @@
       "salaryMax": 107500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T10:16:26.449Z",
+      "validThrough": "2027-02-24T22:25:16.020Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -180,7 +180,7 @@
       "url": "https://live.solique.ch/planzer/job/details/4121627",
       "source": "Planzer Dedicated Parser (Solique)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:16:26.017Z",
+      "crawledAt": "2027-01-02T22:25:15.585Z",
       "addressLocality": "Seewen",
       "addressRegion": "SO",
       "streetAddress": "Seewernstrasse 203",
@@ -204,7 +204,7 @@
       "salaryMax": 105500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-27T10:16:26.017Z",
+      "validThrough": "2027-03-27T22:25:15.585Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -227,7 +227,7 @@
       "url": "https://live.solique.ch/planzer/job/details/4121505",
       "source": "Planzer Dedicated Parser (Solique)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:16:25.586Z",
+      "crawledAt": "2027-01-02T22:25:15.153Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Hermetschloostrasse 12",
@@ -251,7 +251,7 @@
       "salaryMax": 113500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-28T10:16:25.586Z",
+      "validThrough": "2027-03-28T22:25:15.153Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -274,7 +274,7 @@
       "url": "https://live.solique.ch/planzer/job/details/4122669",
       "source": "Planzer Dedicated Parser (Solique)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:16:25.155Z",
+      "crawledAt": "2027-01-02T22:25:14.665Z",
       "addressLocality": "Dintikon",
       "addressRegion": "AG",
       "streetAddress": "Silostrasse 8",
@@ -298,7 +298,7 @@
       "salaryMax": 93500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-29T10:16:25.155Z",
+      "validThrough": "2027-03-28T22:25:14.665Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -321,7 +321,7 @@
       "url": "https://live.solique.ch/planzer/job/details/4121624",
       "source": "Planzer Dedicated Parser (Solique)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:16:24.724Z",
+      "crawledAt": "2027-01-02T22:25:14.232Z",
       "addressLocality": "Dällikon",
       "addressRegion": "ZH",
       "streetAddress": "Industriestrasse 10",
@@ -345,7 +345,7 @@
       "salaryMax": 113500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-28T10:16:24.724Z",
+      "validThrough": "2027-03-28T22:25:14.232Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -368,7 +368,7 @@
       "url": "https://live.solique.ch/planzer/job/details/4123066",
       "source": "Planzer Dedicated Parser (Solique)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:16:24.291Z",
+      "crawledAt": "2027-01-02T22:25:13.798Z",
       "addressLocality": "Härkingen",
       "addressRegion": "SO",
       "streetAddress": "Pfannenstiel 12",
@@ -392,7 +392,7 @@
       "salaryMax": 107500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-30T10:16:24.291Z",
+      "validThrough": "2027-03-29T22:25:13.798Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -415,7 +415,7 @@
       "url": "https://live.solique.ch/planzer/job/details/4119625",
       "source": "Planzer Dedicated Parser (Solique)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:16:23.860Z",
+      "crawledAt": "2027-01-02T22:25:13.362Z",
       "addressLocality": "Pratteln",
       "addressRegion": "BL",
       "streetAddress": "Niderfeldstrasse 5",
@@ -438,7 +438,7 @@
       "salaryMax": 93500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-04-02T10:16:23.860Z",
+      "validThrough": "2027-04-02T22:25:13.362Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -461,7 +461,7 @@
       "url": "https://live.solique.ch/planzer/job/details/4123502",
       "source": "Planzer Dedicated Parser (Solique)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T10:16:23.400Z",
+      "crawledAt": "2027-01-02T22:25:12.871Z",
       "addressLocality": "Regensdorf",
       "addressRegion": "ZH",
       "streetAddress": "Althardstrasse 301",
@@ -485,7 +485,7 @@
       "salaryMax": 113500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-04-01T10:16:23.400Z",
+      "validThrough": "2027-03-31T22:25:12.871Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -496,5 +496,5 @@
       }
     }
   ],
-  "codeCommit": "ecd63a9abf0938202c0bcf746e445dc1d61cbb3c"
+  "codeCommit": "24f9a5183f4070af0ad236a33bf66412718d4860"
 }
