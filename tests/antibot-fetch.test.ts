@@ -126,6 +126,16 @@ describe('createAntiBotFetcher', () => {
     expect(h.sleeps.filter((ms) => ms >= 5_000)).toEqual([5_000, 15_000]);
   });
 
+  it.each([502, 504, 521, 522])('reads the page again when the gateway answers %i for a site it could not reach', async (status) => {
+    const h = harness({
+      'https://example.test/robots.txt': [{ status: 200, body: 'User-agent: *' }],
+      [PAGE]: [{ status, body: '<html><head></head><body></body></html>' }, { status: 200, body: GOOD }],
+    });
+    const fetcher = createAntiBotFetcher(h.options);
+    expect(await fetcher.fetchHtml(PAGE)).toBe(GOOD);
+    expect(h.sleeps.filter((ms) => ms >= 5_000)).toEqual([5_000]);
+  });
+
   it('stops after a bounded number of backoffs and never retries a challenge or a 404', async () => {
     const h = harness({
       'https://example.test/robots.txt': [{ status: 200, body: 'User-agent: *' }],

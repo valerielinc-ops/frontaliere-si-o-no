@@ -48,6 +48,12 @@ export const ANTIBOT_STEPS = Object.freeze(['browser', 'tls', 'cloakbrowser']);
 export const ANTIBOT_DEFAULT_HOST_DELAY_MS = 2_500;
 const ROBOTS_MAX_CRAWL_DELAY_MS = 30_000;
 const BACKOFF_MS = Object.freeze([5_000, 15_000, 45_000]);
+/**
+ * Worth another try: a throttle, or a gateway that could not reach the site
+ * behind it (502/504 and Cloudflare's 520-524). One such answer on one detail
+ * page is enough to drop a complete snapshot, and the next read usually works.
+ */
+const RETRYABLE_STATUSES = new Set([403, 429, 502, 503, 504, 520, 521, 522, 523, 524]);
 const CHALLENGE_SETTLE_MS = 20_000;
 const CHALLENGE_POLL_MS = 1_500;
 
@@ -402,9 +408,9 @@ export function createAntiBotFetcher({
       if (page.status >= 200 && page.status < 300 && !challenged && page.body.trim()) return page.body;
       if (challenged) stats.challenged += 1;
       else stats.refused += 1;
-      // Only a throttle is worth another try; a settled challenge or a 404 is not.
-      const throttled = !challenged && (page.status === 429 || page.status === 403 || page.status === 503);
-      if (!throttled || attempt >= BACKOFF_MS.length) {
+      // A settled challenge or a 404 answers the same way the next time.
+      const retryable = !challenged && RETRYABLE_STATUSES.has(page.status);
+      if (!retryable || attempt >= BACKOFF_MS.length) {
         log(`⚠️ antibot-fetch[${step}] ${host}: HTTP ${page.status}${challenged ? ' (challenge not cleared)' : ''} for ${url.pathname} [${page.body.length} bytes: ${page.body.replace(/\s+/g, ' ').slice(0, 120)}]`);
         return null;
       }
