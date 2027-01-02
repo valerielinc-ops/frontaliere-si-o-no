@@ -3,7 +3,7 @@
   "sourceKey": "schwyz-agenda",
   "sourceName": "Gemeinde Schwyz — Anlässe",
   "canton": "SZ",
-  "assembledAt": "2027-01-01T15:06:03.636Z",
+  "assembledAt": "2027-01-02T14:07:03.386Z",
   "events": [
     {
       "id": "schwyz-agenda:7422076",
@@ -21,9 +21,17 @@
         "locality": "Schwyz"
       },
       "startTime": "10:00",
+      "endTime": "17:00",
+      "price": {
+        "amount": 2.5,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Bundesbriefmuseum"
@@ -45,9 +53,10 @@
         "locality": "Schwyz"
       },
       "startTime": "10:00",
+      "endTime": "17:00",
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Forum Schweizer Geschichte Schwyz"
@@ -93,9 +102,17 @@
         "locality": "Schwyz"
       },
       "startTime": "10:00",
+      "endTime": "17:00",
+      "price": {
+        "amount": 12,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Forum Schweizer Geschichte Schwyz"
@@ -117,9 +134,17 @@
         "locality": "Seewen SZ"
       },
       "startTime": "19:00",
+      "endTime": "21:30",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Schuler St. Jakobskellerei"
@@ -140,9 +165,17 @@
         "locality": "Schwyz"
       },
       "startTime": "18:30",
+      "endTime": "21:00",
+      "price": {
+        "amount": 8,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Erlebnisregion Mythen"
@@ -186,9 +219,10 @@
         "locality": "Schwyz"
       },
       "startTime": "19:00",
+      "endTime": "22:00",
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Hotel Wysses Rössli"
@@ -209,9 +243,16 @@
         "locality": "Schwyz"
       },
       "startTime": "19:30",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Urs Bamert / Sinfonieorchester Kanton Schwyz / Kammermusik-Vereinigung Accento musicale/Ensemble 4 Clarinets/Bläserensemble DiVent"
@@ -231,9 +272,10 @@
         "locality": "Schwyz"
       },
       "startTime": "10:30",
+      "endTime": "16:30",
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Erlebnisregion Mythen"
@@ -254,9 +296,16 @@
         "locality": "Seewen SZ"
       },
       "startTime": "19:00",
+      "price": {
+        "amount": 28,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Rachel Carmen Music"
@@ -277,9 +326,16 @@
         "locality": "Schwyz"
       },
       "startTime": "20:00",
+      "price": {
+        "amount": 5,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Guggenmusiken Schwyz (Rampassä, Urmi-Schlegel, Muota Gnomä, Mythechroser)"
@@ -301,9 +357,17 @@
         "locality": "Schwyz"
       },
       "startTime": "19:30",
+      "endTime": "23:00",
+      "price": {
+        "amount": 85,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Bote der Urschweiz"
@@ -325,9 +389,17 @@
         "locality": "Schwyz"
       },
       "startTime": "19:30",
+      "endTime": "23:00",
+      "price": {
+        "amount": 85,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Bote der Urschweiz"
@@ -348,9 +420,17 @@
         "locality": "Rickenbach b. Schwyz"
       },
       "startTime": "19:00",
+      "endTime": "21:00",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Fasnachtsgesellschaft Rickenbach"
@@ -371,9 +451,16 @@
         "locality": "Schwyz"
       },
       "startTime": "17:30",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Erlebnisregion Mythen"
@@ -394,9 +481,17 @@
         "locality": "Schwyz"
       },
       "startTime": "17:00",
+      "endTime": "19:00",
+      "price": {
+        "amount": 10,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Marion Suter"
@@ -417,9 +512,16 @@
         "locality": "Schwyz"
       },
       "startTime": "10:15",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Erlebnisregion Mythen"
@@ -440,9 +542,17 @@
         "locality": "Schwyz"
       },
       "startTime": "11:00",
+      "endTime": "11:45",
+      "price": {
+        "amount": 12,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Forum Schweizer Geschichte Schwyz"
@@ -463,9 +573,17 @@
         "locality": "Schwyz"
       },
       "startTime": "11:00",
+      "endTime": "12:00",
+      "price": {
+        "amount": 15,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Forum Schweizer Geschichte Schwyz"
@@ -486,9 +604,10 @@
         "locality": "Rickenbach b. Schwyz"
       },
       "startTime": "13:00",
+      "endTime": "16:00",
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Pistenrestaurant Grossenboden"
@@ -509,9 +628,16 @@
         "locality": "Schwyz"
       },
       "startTime": "19:30",
+      "price": {
+        "amount": 10,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Urs Bamert / Sinfonieorchester Kanton Schwyz / Kammermusik-Vereinigung Accento musicale/Ensemble 4 Clarinets/Bläserensemble DiVent"
@@ -539,9 +665,16 @@
         "locality": "Rickenbach b. Schwyz"
       },
       "startTime": "09:00",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Pistenrestaurant Grossenboden"
@@ -564,7 +697,7 @@
       "startTime": "19:00",
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Janine Maria Reichlin"
@@ -585,9 +718,17 @@
         "locality": "Schwyz"
       },
       "startTime": "11:00",
+      "endTime": "12:00",
+      "price": {
+        "amount": 12,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Forum Schweizer Geschichte Schwyz"
@@ -608,9 +749,10 @@
         "locality": "Seewen SZ"
       },
       "startTime": "14:00",
+      "endTime": "19:00",
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Janine Maria Reichlin"
@@ -631,9 +773,17 @@
         "locality": "Rickenbach b. Schwyz"
       },
       "startTime": "13:00",
+      "endTime": "16:00",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Pistenrestaurant Grossenboden"
@@ -654,9 +804,17 @@
         "locality": "Schwyz"
       },
       "startTime": "11:00",
+      "endTime": "12:00",
+      "price": {
+        "amount": 15,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Forum Schweizer Geschichte Schwyz"
@@ -677,9 +835,17 @@
         "locality": "Schwyz"
       },
       "startTime": "14:00",
+      "endTime": "15:30",
+      "price": {
+        "amount": 12,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Forum Schweizer Geschichte Schwyz"
@@ -700,9 +866,17 @@
         "locality": "Rickenbach b. Schwyz"
       },
       "startTime": "13:00",
+      "endTime": "16:00",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Pistenrestaurant Grossenboden"
@@ -723,9 +897,16 @@
         "locality": "Schwyz"
       },
       "startTime": "20:00",
+      "price": {
+        "amount": 49.6,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Sutter Product. ions."
@@ -746,9 +927,17 @@
         "locality": "Schwyz"
       },
       "startTime": "11:00",
+      "endTime": "12:00",
+      "price": {
+        "amount": 12,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Forum Schweizer Geschichte Schwyz"
@@ -769,9 +958,10 @@
         "locality": "Rickenbach b. Schwyz"
       },
       "startTime": "13:00",
+      "endTime": "17:00",
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Pistenrestaurant Grossenboden"
@@ -792,9 +982,17 @@
         "locality": "Schwyz"
       },
       "startTime": "11:00",
+      "endTime": "12:00",
+      "price": {
+        "amount": 15,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Forum Schweizer Geschichte Schwyz"
@@ -815,9 +1013,17 @@
         "locality": "Schwyz"
       },
       "startTime": "14:00",
+      "endTime": "15:30",
+      "price": {
+        "amount": 12,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Forum Schweizer Geschichte Schwyz"
@@ -840,7 +1046,7 @@
       "startTime": "18:30",
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Erlebnisregion Mythen"
@@ -861,9 +1067,17 @@
         "locality": "Schwyz"
       },
       "startTime": "14:00",
+      "endTime": "15:30",
+      "price": {
+        "amount": 12,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Forum Schweizer Geschichte Schwyz"
@@ -884,9 +1098,17 @@
         "locality": "Schwyz"
       },
       "startTime": "13:00",
+      "endTime": "19:00",
+      "price": {
+        "amount": 79,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "flowinyou festival"
@@ -907,9 +1129,17 @@
         "locality": "Schwyz"
       },
       "startTime": "11:00",
+      "endTime": "12:00",
+      "price": {
+        "amount": 15,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Forum Schweizer Geschichte Schwyz"
@@ -932,7 +1162,7 @@
       "startTime": "17:00",
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Engadiner Kantorei"
@@ -953,9 +1183,16 @@
         "locality": "Schwyz"
       },
       "startTime": "19:30",
+      "price": {
+        "amount": 68.7,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "antonia management gmbh"
@@ -976,9 +1213,17 @@
         "locality": "Schwyz"
       },
       "startTime": "14:00",
+      "endTime": "15:30",
+      "price": {
+        "amount": 12,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Forum Schweizer Geschichte Schwyz"
@@ -999,9 +1244,17 @@
         "locality": "Schwyz"
       },
       "startTime": "17:00",
+      "endTime": "18:30",
+      "price": {
+        "amount": 20,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "COR der Kammerchor"
@@ -1024,7 +1277,7 @@
       "startTime": "19:00",
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Gemischter Chor Schwyz"
@@ -1047,7 +1300,7 @@
       "startTime": "17:00",
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Gemischter Chor Schwyz"
@@ -1068,9 +1321,17 @@
         "locality": "Schwyz"
       },
       "startTime": "19:00",
+      "endTime": "21:00",
+      "price": {
+        "amount": 12,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Forum Schweizer Geschichte Schwyz"
@@ -1091,9 +1352,17 @@
         "locality": "Rickenbach b. Schwyz"
       },
       "startTime": "16:00",
+      "endTime": "20:30",
+      "price": {
+        "amount": 25,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-exact"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Verein Klewenalp-Trail"
@@ -1114,9 +1383,17 @@
         "locality": "Seewen SZ"
       },
       "startTime": "20:00",
+      "endTime": "23:00",
+      "price": {
+        "amount": 40,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "flowinyou festival"
@@ -1139,7 +1416,7 @@
       "startTime": "17:00",
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Gmeindsfäscht 2027"
@@ -1162,7 +1439,7 @@
       "startTime": "11:00",
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Gmeindsfäscht 2027"
@@ -1182,9 +1459,10 @@
         "locality": "Schwyz"
       },
       "startTime": "10:00",
+      "endTime": "18:00",
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "Gmeindsfäscht 2027"
@@ -1205,12 +1483,1239 @@
         "locality": "Schwyz"
       },
       "startTime": "20:00",
+      "price": {
+        "amount": 49,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "schwyz-agenda",
       "sourceName": "Gemeinde Schwyz — Anlässe",
-      "crawledAt": "2027-01-01T15:06:03.636Z",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
       "organizer": {
         "@type": "Organization",
         "name": "rhc event&management gmbh"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948396",
+      "title": "Excel Fortsetzung",
+      "startDate": "2027-01-05",
+      "endDate": "2027-01-26",
+      "venue": "Kaufmännische Berufsschule Schwyz, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948396",
+      "address": {
+        "street": "Kollegiumstrasse 24",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "18:00",
+      "endTime": "19:30",
+      "price": {
+        "amount": 230,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Kaufmännische Berufsschule Schwyz"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948399",
+      "title": "Wer wird Gipfelkönig*in 2027?",
+      "startDate": "2027-01-06",
+      "venue": "Restaurant Gipfelstubli Rotenflue, Rickenbach b. Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948399",
+      "address": {
+        "street": "Rotenfluh 20",
+        "postalCode": "6432",
+        "locality": "Rickenbach b. Schwyz"
+      },
+      "startTime": "08:30",
+      "endTime": "14:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Restaurant Gipfelstubli Rotenflue"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948405",
+      "title": "Babyschwimmen in Schwyz - Babys ab ca. 4 Monaten",
+      "startDate": "2027-01-09",
+      "venue": "Therapiebad Spital Schwyz, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948405",
+      "address": {
+        "street": "Waldeggstrasse 10",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "07:45",
+      "endTime": "08:15",
+      "price": {
+        "amount": 336,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "AquaKidz Schwimmschule"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948414",
+      "title": "Babyschwimmen in Schwyz - Babys um 6 Monate",
+      "startDate": "2027-01-09",
+      "venue": "Therapiebad Spital Schwyz, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948414",
+      "address": {
+        "street": "Waldeggstrasse 10",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "08:15",
+      "endTime": "08:45",
+      "price": {
+        "amount": 336,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "AquaKidz Schwimmschule"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948420",
+      "title": "Babyschwimmen in Schwyz - Babys um 15 Monate",
+      "startDate": "2027-01-09",
+      "venue": "Therapiebad Spital Schwyz, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948420",
+      "address": {
+        "street": "Waldeggstrasse 10",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "09:15",
+      "endTime": "09:45",
+      "price": {
+        "amount": 336,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "AquaKidz Schwimmschule"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948426",
+      "title": "Eltern-Kind-Schwimmen in Schwyz - AquaKidz Mini ab ca. 27 Monaten",
+      "startDate": "2027-01-09",
+      "venue": "Therapiebad Spital Schwyz, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948426",
+      "address": {
+        "street": "Waldeggstrasse 10",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "09:45",
+      "endTime": "10:15",
+      "price": {
+        "amount": 336,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-exact"
+      },
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "AquaKidz Schwimmschule"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948432",
+      "title": "Eltern-Kind-Schwimmen in Schwyz - AquaKidz Mini ab ca. 33 Monaten",
+      "startDate": "2027-01-09",
+      "venue": "Therapiebad Spital Schwyz, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948432",
+      "address": {
+        "street": "Waldeggstrasse 10",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "09:45",
+      "endTime": "10:15",
+      "price": {
+        "amount": 336,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "AquaKidz Schwimmschule"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948438",
+      "title": "Bigger Trigger",
+      "startDate": "2027-01-09",
+      "venue": "Gaswerk Eventbar, Seewen SZ",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948438",
+      "address": {
+        "street": "Bahnhofstrasse 180b",
+        "postalCode": "6423",
+        "locality": "Seewen SZ"
+      },
+      "startTime": "20:00",
+      "price": {
+        "amount": 28,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Gaswerk Eventbar GmbH"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948441",
+      "title": "Philosophiekurs mit Dr. Klaus Opilik - 100 Jahre 'Sein und Zeit'",
+      "startDate": "2027-01-12",
+      "venue": "i de Fabrik, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948441",
+      "address": {
+        "street": "Laubstrasse 4",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "19:00",
+      "endTime": "21:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Volkshochschule Schwyz"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948453",
+      "title": "Philosophiekurs mit Dr. Klaus Opilik - 100 Jahre 'Sein und Zeit'",
+      "startDate": "2027-01-12",
+      "venue": "Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948453",
+      "address": {
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "19:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Volkshochschule Schwyz"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948483",
+      "title": "Aquarell-Malabend 1x im Monat",
+      "startDate": "2027-01-13",
+      "venue": "Monika Baumeler, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948483",
+      "address": {
+        "street": "Schlagstrasse 95",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "19:00",
+      "endTime": "21:15",
+      "price": {
+        "amount": 45,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Atelier \"Male dich frei\""
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948411",
+      "title": "Babyschwimmen in Schwyz - Babys ab ca. 4 Monaten",
+      "startDate": "2027-01-16",
+      "endDate": "2027-02-27",
+      "venue": "Therapiebad Spital Schwyz, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948411",
+      "address": {
+        "street": "Waldeggstrasse 10",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "07:45",
+      "endTime": "08:15",
+      "price": {
+        "amount": 336,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "AquaKidz Schwimmschule"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948417",
+      "title": "Babyschwimmen in Schwyz - Babys um 6 Monate",
+      "startDate": "2027-01-16",
+      "endDate": "2027-02-27",
+      "venue": "Therapiebad Spital Schwyz, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948417",
+      "address": {
+        "street": "Waldeggstrasse 10",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "08:15",
+      "endTime": "08:45",
+      "price": {
+        "amount": 336,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "AquaKidz Schwimmschule"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948423",
+      "title": "Babyschwimmen in Schwyz - Babys um 15 Monate",
+      "startDate": "2027-01-16",
+      "endDate": "2027-02-27",
+      "venue": "Therapiebad Spital Schwyz, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948423",
+      "address": {
+        "street": "Waldeggstrasse 10",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "09:15",
+      "endTime": "09:45",
+      "price": {
+        "amount": 336,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "AquaKidz Schwimmschule"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948429",
+      "title": "Eltern-Kind-Schwimmen in Schwyz - AquaKidz Mini ab ca. 27 Monaten",
+      "startDate": "2027-01-16",
+      "endDate": "2027-02-27",
+      "venue": "Therapiebad Spital Schwyz, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948429",
+      "address": {
+        "street": "Waldeggstrasse 10",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "09:45",
+      "endTime": "10:15",
+      "price": {
+        "amount": 336,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-exact"
+      },
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "AquaKidz Schwimmschule"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948435",
+      "title": "Eltern-Kind-Schwimmen in Schwyz - AquaKidz Mini ab ca. 33 Monaten",
+      "startDate": "2027-01-16",
+      "endDate": "2027-02-27",
+      "venue": "Therapiebad Spital Schwyz, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948435",
+      "address": {
+        "street": "Waldeggstrasse 10",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "09:45",
+      "endTime": "10:15",
+      "price": {
+        "amount": 336,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "AquaKidz Schwimmschule"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948519",
+      "title": "Workshop Visionsboard Gestalte deine Zukunft, Themenblock",
+      "startDate": "2027-01-16",
+      "venue": "Monika Baumeler, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948519",
+      "address": {
+        "street": "Schlagstrasse 95",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "14:00",
+      "endTime": "16:30",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Atelier \"Male dich frei\""
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948567",
+      "title": "«Dass ich alt bin, ist mir neu» Kabarett mit Stefan Waghubinger",
+      "startDate": "2027-01-16",
+      "venue": "Kleinbühne Chupferturm, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948567",
+      "address": {
+        "street": "Herrengasse 39",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "20:00",
+      "price": {
+        "amount": 10,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Kleinbühne Chupferturm"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948576",
+      "title": "Fledermäuse - die Königinnen der Nacht",
+      "startDate": "2027-01-26",
+      "venue": "Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948576",
+      "address": {
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "19:00",
+      "price": {
+        "amount": 10,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Volkshochschule Schwyz"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948582",
+      "title": "Von Schwyz in den Regenwald: Tobias Heini über Kartierungsarbeit in Malaysia",
+      "startDate": "2027-01-27",
+      "venue": "Hotel & Restaurant Wysses Rössli, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948582",
+      "address": {
+        "street": "Hauptplatz 3",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "19:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Volkshochschule Schwyz"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948588",
+      "title": "Bastian Baker",
+      "startDate": "2027-01-27",
+      "venue": "Gaswerk Eventbar, Seewen SZ",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948588",
+      "address": {
+        "street": "Bahnhofstrasse 180b",
+        "postalCode": "6423",
+        "locality": "Seewen SZ"
+      },
+      "startTime": "20:00",
+      "price": {
+        "amount": 60,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Gaswerk Eventbar GmbH"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948594",
+      "title": "Bastian Baker",
+      "startDate": "2027-01-28",
+      "venue": "Gaswerk Eventbar, Seewen SZ",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948594",
+      "address": {
+        "street": "Bahnhofstrasse 180b",
+        "postalCode": "6423",
+        "locality": "Seewen SZ"
+      },
+      "startTime": "20:00",
+      "price": {
+        "amount": 60,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Gaswerk Eventbar GmbH"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948600",
+      "title": "Die Nacht der Musicals",
+      "startDate": "2027-02-01",
+      "venue": "MythenForum, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948600",
+      "address": {
+        "street": "Reichsstrasse 12",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "20:00",
+      "price": {
+        "amount": 60.35,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Napalm Records"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948537",
+      "title": "Workshop Visionsboard Gestalte deine Zukunft, Themenblock",
+      "startDate": "2027-02-13",
+      "venue": "Monika Baumeler, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948537",
+      "address": {
+        "street": "Schlagstrasse 95",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "14:00",
+      "endTime": "16:30",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Atelier \"Male dich frei\""
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948609",
+      "title": "«Mit Linggs» mit Pedro Lenz, Simon Ho und Jonatan Blaty",
+      "startDate": "2027-02-13",
+      "venue": "Kleinbühne Chupferturm, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948609",
+      "address": {
+        "street": "Herrengasse 39",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "20:00",
+      "price": {
+        "amount": 10,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Kleinbühne Chupferturm"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948615",
+      "title": "Bob Marley Tribute: Marley's Ghost (DE)",
+      "startDate": "2027-02-18",
+      "venue": "Gaswerk Eventbar, Seewen SZ",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948615",
+      "address": {
+        "street": "Bahnhofstrasse 180b",
+        "postalCode": "6423",
+        "locality": "Seewen SZ"
+      },
+      "startTime": "20:15",
+      "endTime": "22:00",
+      "price": {
+        "amount": 35,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Gaswerk Eventbar GmbH"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948624",
+      "title": "«Totätanz» mit Simone Felbers iheimisch",
+      "startDate": "2027-02-20",
+      "venue": "Kleinbühne Chupferturm, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948624",
+      "address": {
+        "street": "Herrengasse 39",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "20:00",
+      "price": {
+        "amount": 10,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Kleinbühne Chupferturm"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948627",
+      "title": "Kurs Porträtieren 23.02. / 09.03.2027",
+      "startDate": "2027-02-23",
+      "venue": "Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948627",
+      "address": {
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "19:00",
+      "endTime": "21:15",
+      "price": {
+        "amount": 30,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Atelier \"Male dich frei\""
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948633",
+      "title": "Dub Spencer & Trance Hill (CH) - handgemachter, psychedelischer Dub-Reggae",
+      "startDate": "2027-03-04",
+      "venue": "Gaswerk Eventbar, Seewen SZ",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948633",
+      "address": {
+        "street": "Bahnhofstrasse 180b",
+        "postalCode": "6423",
+        "locality": "Seewen SZ"
+      },
+      "startTime": "20:15",
+      "endTime": "22:00",
+      "price": {
+        "amount": 28,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Gaswerk Eventbar GmbH"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948636",
+      "title": "«Waldhausvariationen» Musik à la carte vom Trio Janett",
+      "startDate": "2027-03-06",
+      "venue": "Kleinbühne Chupferturm, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948636",
+      "address": {
+        "street": "Herrengasse 39",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "20:00",
+      "price": {
+        "amount": 10,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Kleinbühne Chupferturm"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948630",
+      "title": "Kurs Porträtieren 23.02. / 09.03.2027",
+      "startDate": "2027-03-09",
+      "venue": "Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948630",
+      "address": {
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "19:00",
+      "endTime": "21:15",
+      "price": {
+        "amount": 30,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Atelier \"Male dich frei\""
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948558",
+      "title": "Workshop Visionsboard Gestalte deine Zukunft, Themenblock",
+      "startDate": "2027-03-13",
+      "venue": "Monika Baumeler, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948558",
+      "address": {
+        "street": "Schlagstrasse 95",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "14:00",
+      "endTime": "16:30",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Atelier \"Male dich frei\""
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948639",
+      "title": "«Unter freiem Himmel» eine poetische und politische Satire von schön&gut",
+      "startDate": "2027-03-13",
+      "venue": "Kleinbühne Chupferturm, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948639",
+      "address": {
+        "street": "Herrengasse 39",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "20:00",
+      "price": {
+        "amount": 10,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Kleinbühne Chupferturm"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948648",
+      "title": "Poetisches Bittfest",
+      "startDate": "2027-03-20",
+      "venue": "Kult-Turm, Seewen SZ",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948648",
+      "address": {
+        "street": "Franzosenstrasse 72",
+        "postalCode": "6423",
+        "locality": "Seewen SZ"
+      },
+      "startTime": "17:30",
+      "endTime": "22:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Kult-Turm"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948654",
+      "title": "Nils Holgerssons wunderbare Reise",
+      "startDate": "2027-03-21",
+      "venue": "Kantonsschule Schwyz (Kollegi), Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948654",
+      "address": {
+        "street": "Kollegiumstrasse 24",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "14:00",
+      "price": {
+        "amount": 45.65,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "anda Verlag GmbH/anda Events"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948657",
+      "title": "Kurs Acryl-Relief Technik im April 2027",
+      "startDate": "2027-04-13",
+      "venue": "Monika Baumeler, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948657",
+      "address": {
+        "street": "Schlagstrasse 95",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "19:00",
+      "endTime": "21:30",
+      "price": {
+        "amount": 30,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Atelier \"Male dich frei\""
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948660",
+      "title": "Kurs Acryl-Relief Technik im April 2027",
+      "startDate": "2027-04-20",
+      "venue": "Monika Baumeler, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948660",
+      "address": {
+        "street": "Schlagstrasse 95",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "19:00",
+      "endTime": "21:30",
+      "price": {
+        "amount": 30,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Atelier \"Male dich frei\""
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948663",
+      "title": "Kurs Acryl-Relief Technik im April 2027",
+      "startDate": "2027-04-27",
+      "venue": "Monika Baumeler, Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948663",
+      "address": {
+        "street": "Schlagstrasse 95",
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "19:00",
+      "endTime": "21:30",
+      "price": {
+        "amount": 30,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Atelier \"Male dich frei\""
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948669",
+      "title": "Gaming & Sport Camp Schwyz 2027",
+      "startDate": "2027-05-10",
+      "endDate": "2027-05-14",
+      "venue": "Turnhalle Krummfeld, Seewen SZ",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948669",
+      "address": {
+        "street": "Alte Gasse 31",
+        "postalCode": "6423",
+        "locality": "Seewen SZ"
+      },
+      "startTime": "09:30",
+      "endTime": "16:00",
+      "price": {
+        "amount": 390,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-exact"
+      },
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "MS Sports AG"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948678",
+      "title": "Solara Daydance",
+      "startDate": "2027-05-22",
+      "venue": "Seebad Seewen, Seewen SZ",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948678",
+      "address": {
+        "street": "Seemattliweg 25",
+        "postalCode": "6423",
+        "locality": "Seewen SZ"
+      },
+      "startTime": "15:00",
+      "price": {
+        "amount": 24.45,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "schwyz-agenda",
+        "priceField": "preis-tariff"
+      },
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "WLT Events"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948681",
+      "title": "Philosophie- und Diskussionskurs - Die Philosophie von Ludwig Wittgenstein",
+      "startDate": "2027-05-26",
+      "venue": "Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948681",
+      "address": {
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "19:00",
+      "endTime": "20:30",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Volkshochschule Schwyz"
+      }
+    },
+    {
+      "id": "schwyz-agenda:7948699",
+      "title": "9. Schwyzer Kulturwochenende",
+      "startDate": "2028-04-21",
+      "endDate": "2028-04-23",
+      "venue": "Schwyz",
+      "comune": "Schwyz",
+      "comuneMatch": "exact",
+      "canton": "SZ",
+      "url": "https://www.gemeindeschwyz.ch/anlaesseaktuelles/7948699",
+      "address": {
+        "postalCode": "6430",
+        "locality": "Schwyz"
+      },
+      "startTime": "09:00",
+      "endTime": "22:00",
+      "sourceKey": "schwyz-agenda",
+      "sourceName": "Gemeinde Schwyz — Anlässe",
+      "crawledAt": "2027-01-02T14:07:03.386Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "SchwyzKulturPlus"
       }
     }
   ]

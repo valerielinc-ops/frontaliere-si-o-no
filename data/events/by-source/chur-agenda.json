@@ -3,7 +3,7 @@
   "sourceKey": "chur-agenda",
   "sourceName": "Stadt Chur — Veranstaltungen",
   "canton": "GR",
-  "assembledAt": "2027-01-01T15:03:49.513Z",
+  "assembledAt": "2027-01-02T14:01:06.957Z",
   "events": [
     {
       "id": "chur-agenda:5300680",
@@ -21,9 +21,17 @@
         "locality": "Chur"
       },
       "startTime": "10:00",
+      "endTime": "17:00",
+      "price": {
+        "amount": 4,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Rätisches Museum"
@@ -45,9 +53,17 @@
         "locality": "Chur"
       },
       "startTime": "18:40",
+      "endTime": "22:00",
+      "price": {
+        "amount": 5,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-exact"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "acroyoga.GRoup"
@@ -69,9 +85,17 @@
         "locality": "Chur"
       },
       "startTime": "19:40",
+      "endTime": "22:00",
+      "price": {
+        "amount": 5,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-exact"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "acroyoga.GRoup"
@@ -93,9 +117,10 @@
         "locality": "Chur"
       },
       "startTime": "14:00",
+      "endTime": "17:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7538974",
@@ -113,9 +138,17 @@
         "locality": "Chur"
       },
       "startTime": "09:15",
+      "endTime": "12:15",
+      "price": {
+        "amount": 1050,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-exact"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Kunstpol"
@@ -137,9 +170,17 @@
         "locality": "Chur"
       },
       "startTime": "14:00",
+      "endTime": "17:30",
+      "price": {
+        "amount": 1225,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-exact"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Kunstpol"
@@ -161,9 +202,17 @@
         "locality": "Chur"
       },
       "startTime": "15:00",
+      "endTime": "17:00",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Stomaträger-innen Treffen"
@@ -185,9 +234,17 @@
         "locality": "Chur"
       },
       "startTime": "17:00",
+      "endTime": "19:00",
+      "price": {
+        "amount": 300,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Kunstpol"
@@ -209,9 +266,10 @@
         "locality": "Chur"
       },
       "startTime": "15:00",
+      "endTime": "17:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Chur Tourismus"
@@ -233,9 +291,17 @@
         "locality": "Chur"
       },
       "startTime": "18:00",
+      "endTime": "20:00",
+      "price": {
+        "amount": 40,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Teater Giuven Grischun"
@@ -257,9 +323,17 @@
         "locality": "Chur"
       },
       "startTime": "14:15",
+      "endTime": "16:15",
+      "price": {
+        "amount": 40,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Teater Giuven Grischun"
@@ -281,9 +355,17 @@
         "locality": "Chur"
       },
       "startTime": "11:00",
+      "endTime": "17:00",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Forum Würth Chur"
@@ -305,9 +387,17 @@
         "locality": "Chur"
       },
       "startTime": "11:30",
+      "endTime": "23:00",
+      "price": {
+        "amount": 30,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Sport- und Eventanlagen Chur"
@@ -329,9 +419,17 @@
         "locality": "Chur"
       },
       "startTime": "18:15",
+      "endTime": "20:45",
+      "price": {
+        "amount": 40,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Teater Giuven Grischun"
@@ -354,7 +452,7 @@
       },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Bündner Kunstmuseum"
@@ -375,9 +473,16 @@
         "postalCode": "7000",
         "locality": "Chur"
       },
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Fundaziun Capauliana"
@@ -399,9 +504,10 @@
         "locality": "Chur"
       },
       "startTime": "08:00",
+      "endTime": "12:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Chur Kultur"
@@ -423,9 +529,10 @@
         "locality": "Chur"
       },
       "startTime": "13:30",
+      "endTime": "17:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Chur Kultur"
@@ -447,9 +554,10 @@
         "locality": "Chur"
       },
       "startTime": "09:00",
+      "endTime": "18:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -471,9 +579,10 @@
         "locality": "Haldenstein"
       },
       "startTime": "08:00",
+      "endTime": "18:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -516,7 +625,7 @@
       },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Bündner Kunstmuseum"
@@ -539,7 +648,7 @@
       },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Bündner Kunstmuseum"
@@ -561,9 +670,17 @@
         "locality": "Chur"
       },
       "startTime": "18:00",
+      "endTime": "19:00",
+      "price": {
+        "amount": 33,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Yoga mit Corinna"
@@ -585,9 +702,17 @@
         "locality": "Chur"
       },
       "startTime": "19:30",
+      "endTime": "20:45",
+      "price": {
+        "amount": 35,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Yoga mit Corinna"
@@ -609,9 +734,10 @@
         "locality": "Chur"
       },
       "startTime": "19:00",
+      "endTime": "22:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "CUADRO22"
@@ -634,7 +760,7 @@
       },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "CUADRO22"
@@ -656,9 +782,10 @@
         "locality": "Chur"
       },
       "startTime": "14:00",
+      "endTime": "16:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Sport- und Eventanlagen Chur"
@@ -681,7 +808,7 @@
       },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Pro Tschiertschen-Praden"
@@ -1087,9 +1214,17 @@
         "locality": "Chur"
       },
       "startTime": "10:00",
+      "endTime": "12:00",
+      "price": {
+        "amount": 5,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Chur Tourismus"
@@ -1109,9 +1244,17 @@
         "locality": "Chur"
       },
       "startTime": "14:00",
+      "endTime": "15:30",
+      "price": {
+        "amount": 9,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Chur Tourismus"
@@ -1132,9 +1275,16 @@
         "locality": "Chur"
       },
       "startTime": "17:00",
+      "price": {
+        "amount": 15,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Kammerphilharmonie Graubünden"
@@ -1155,9 +1305,10 @@
         "locality": "Chur"
       },
       "startTime": "09:00",
+      "endTime": "11:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7873876",
@@ -1174,9 +1325,17 @@
         "locality": "Chur"
       },
       "startTime": "09:00",
+      "endTime": "12:00",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Nomi Böhringer"
@@ -1196,9 +1355,16 @@
         "locality": "Tschiertschen"
       },
       "startTime": "17:00",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirchgemeinde Steinbach"
@@ -1219,9 +1385,10 @@
         "locality": "Chur"
       },
       "startTime": "09:00",
+      "endTime": "11:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7676692",
@@ -1240,7 +1407,7 @@
       "startTime": "10:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -1263,7 +1430,7 @@
       "startTime": "10:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -1284,9 +1451,16 @@
         "locality": "Chur"
       },
       "startTime": "20:00",
+      "price": {
+        "amount": 20,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7897366",
@@ -1303,9 +1477,17 @@
         "locality": "Chur"
       },
       "startTime": "12:00",
+      "endTime": "16:00",
+      "price": {
+        "amount": 180,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-exact"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Fürst und Schmalz"
@@ -1326,9 +1508,17 @@
         "locality": "Chur"
       },
       "startTime": "15:30",
+      "endTime": "23:00",
+      "price": {
+        "amount": 26.35,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Selig Tanzbar"
@@ -1349,9 +1539,17 @@
         "locality": "Chur"
       },
       "startTime": "16:00",
+      "endTime": "18:00",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Bündner Kunstmuseum"
@@ -1372,9 +1570,10 @@
         "locality": "Chur"
       },
       "startTime": "18:00",
+      "endTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Klubschule Pro."
@@ -1395,9 +1594,17 @@
         "locality": "Chur"
       },
       "startTime": "16:00",
+      "endTime": "17:00",
+      "price": {
+        "amount": 30,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Yoga mit Corinna"
@@ -1418,9 +1625,10 @@
         "locality": "Chur"
       },
       "startTime": "17:00",
+      "endTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Evangelisch-reformierte Landeskirche Graubünden"
@@ -1441,9 +1649,17 @@
         "locality": "Chur"
       },
       "startTime": "14:00",
+      "endTime": "15:15",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7764400",
@@ -1460,9 +1676,17 @@
         "locality": "Chur"
       },
       "startTime": "19:00",
+      "endTime": "22:00",
+      "price": {
+        "amount": 5,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-exact"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7811362",
@@ -1479,9 +1703,10 @@
         "locality": "Chur"
       },
       "startTime": "09:00",
+      "endTime": "11:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -1502,9 +1727,10 @@
         "locality": "Chur"
       },
       "startTime": "14:00",
+      "endTime": "16:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -1525,9 +1751,17 @@
         "locality": "Chur"
       },
       "startTime": "18:30",
+      "endTime": "20:30",
+      "price": {
+        "amount": 360,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7891873",
@@ -1546,7 +1780,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Jazz Chur"
@@ -1567,9 +1801,17 @@
         "locality": "Chur"
       },
       "startTime": "18:30",
+      "endTime": "20:00",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7761667",
@@ -1586,9 +1828,10 @@
         "locality": "Chur"
       },
       "startTime": "18:30",
+      "endTime": "22:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7795000",
@@ -1604,9 +1847,17 @@
         "locality": "Chur"
       },
       "startTime": "13:30",
+      "endTime": "15:00",
+      "price": {
+        "amount": 9,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Chur Tourismus"
@@ -1627,9 +1878,17 @@
         "locality": "Chur"
       },
       "startTime": "14:30",
+      "endTime": "16:00",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7811425",
@@ -1648,7 +1907,7 @@
       "startTime": "09:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -1669,9 +1928,16 @@
         "locality": "Chur"
       },
       "startTime": "12:00",
+      "price": {
+        "amount": 12,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-exact"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -1693,9 +1959,17 @@
         "locality": "Chur"
       },
       "startTime": "17:00",
+      "endTime": "20:00",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Jugendarbeit Stadt Chur"
@@ -1718,7 +1992,7 @@
       "startTime": "16:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -1739,9 +2013,17 @@
         "locality": "Chur"
       },
       "startTime": "14:00",
+      "endTime": "16:00",
+      "price": {
+        "amount": 10,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-exact"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Bündner Kunstmuseum"
@@ -1762,9 +2044,17 @@
         "locality": "Chur"
       },
       "startTime": "18:00",
+      "endTime": "20:00",
+      "price": {
+        "amount": 15,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Teater Giuven Grischun"
@@ -1787,7 +2077,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "CUADRO22"
@@ -1808,9 +2098,17 @@
         "locality": "Chur"
       },
       "startTime": "14:00",
+      "endTime": "15:15",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7761559",
@@ -1827,9 +2125,17 @@
         "locality": "Chur"
       },
       "startTime": "09:30",
+      "endTime": "10:00",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7811470",
@@ -1846,9 +2152,10 @@
         "locality": "Chur"
       },
       "startTime": "06:45",
+      "endTime": "07:15",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -1871,7 +2178,7 @@
       "startTime": "11:45",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -1894,7 +2201,7 @@
       "startTime": "15:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -1915,9 +2222,17 @@
         "locality": "Chur"
       },
       "startTime": "18:00",
+      "endTime": "19:00",
+      "price": {
+        "amount": 12,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Bündner Kunstmuseum"
@@ -1939,9 +2254,17 @@
         "locality": "Chur"
       },
       "startTime": "17:00",
+      "endTime": "20:00",
+      "price": {
+        "amount": 20,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Alpahirt AG"
@@ -1962,9 +2285,17 @@
         "locality": "Chur"
       },
       "startTime": "17:00",
+      "endTime": "17:45",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Fundaziun Capauliana"
@@ -1985,9 +2316,10 @@
         "locality": "Chur"
       },
       "startTime": "19:00",
+      "endTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -2008,9 +2340,10 @@
         "locality": "Chur"
       },
       "startTime": "18:00",
+      "endTime": "22:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -2031,9 +2364,17 @@
         "locality": "Chur"
       },
       "startTime": "18:00",
+      "endTime": "22:00",
+      "price": {
+        "amount": 180,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-exact"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Fürst und Schmalz"
@@ -2055,9 +2396,17 @@
         "locality": "Chur"
       },
       "startTime": "16:00",
+      "endTime": "21:00",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Jugendarbeit Stadt Chur"
@@ -2079,9 +2428,17 @@
         "locality": "Chur"
       },
       "startTime": "17:00",
+      "endTime": "20:00",
+      "price": {
+        "amount": 20,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Alpahirt AG"
@@ -2102,9 +2459,17 @@
         "locality": "Chur"
       },
       "startTime": "10:00",
+      "endTime": "16:00",
+      "price": {
+        "amount": 240,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-exact"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Evangelischer Theologiekurs Graubünden"
@@ -2126,9 +2491,10 @@
         "locality": "Chur"
       },
       "startTime": "17:00",
+      "endTime": "22:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Bergbahnen Chur-Dreibündenstein AG"
@@ -2149,9 +2515,17 @@
         "locality": "Chur"
       },
       "startTime": "20:00",
+      "endTime": "22:30",
+      "price": {
+        "amount": 15,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Andi Schnoz"
@@ -2172,9 +2546,10 @@
         "locality": "Chur"
       },
       "startTime": "09:00",
+      "endTime": "12:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Susanne Mayer"
@@ -2196,9 +2571,17 @@
         "locality": "Chur"
       },
       "startTime": "15:00",
+      "endTime": "21:00",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Jugendarbeit Stadt Chur"
@@ -2219,9 +2602,16 @@
         "locality": "Chur"
       },
       "startTime": "07:30",
+      "price": {
+        "amount": 59,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-exact"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Lüthy + Stocker AG"
@@ -2242,9 +2632,10 @@
         "locality": "Haldenstein"
       },
       "startTime": "17:00",
+      "endTime": "18:45",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Sarah Davatz"
@@ -2267,7 +2658,7 @@
       "startTime": "10:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -2288,9 +2679,10 @@
         "locality": "Chur"
       },
       "startTime": "14:30",
+      "endTime": "16:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Katholische Landeskirche Graubünden"
@@ -2311,9 +2703,17 @@
         "locality": "Chur"
       },
       "startTime": "12:00",
+      "endTime": "13:00",
+      "price": {
+        "amount": 12,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Bündner Kunstmuseum"
@@ -2334,9 +2734,17 @@
         "locality": "Chur"
       },
       "startTime": "11:00",
+      "endTime": "12:30",
+      "price": {
+        "amount": 30,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Rock`n`Roll Club Chur"
@@ -2357,9 +2765,17 @@
         "locality": "Chur"
       },
       "startTime": "17:00",
+      "endTime": "18:30",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7834315",
@@ -2376,9 +2792,10 @@
         "locality": "Chur"
       },
       "startTime": "18:00",
+      "endTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Klubschule Pro."
@@ -2401,7 +2818,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Jazz Chur"
@@ -2422,9 +2839,10 @@
         "locality": "Chur"
       },
       "startTime": "20:00",
+      "endTime": "22:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "SIHF- Swiss Ice Hockey Federation"
@@ -2445,9 +2863,16 @@
         "locality": "Chur"
       },
       "startTime": "20:00",
+      "price": {
+        "amount": 27.9,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Ticketcorner"
@@ -2468,9 +2893,17 @@
         "locality": "Chur"
       },
       "startTime": "15:45",
+      "endTime": "17:45",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7752658",
@@ -2487,9 +2920,16 @@
         "locality": "Chur"
       },
       "startTime": "18:30",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7761685",
@@ -2506,9 +2946,17 @@
         "locality": "Chur"
       },
       "startTime": "09:30",
+      "endTime": "10:45",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7822246",
@@ -2525,9 +2973,10 @@
         "locality": "Chur"
       },
       "startTime": "13:00",
+      "endTime": "14:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Schweizerisches Rotes Kreuz Graubünden"
@@ -2548,9 +2997,17 @@
         "locality": "Chur"
       },
       "startTime": "19:15",
+      "endTime": "20:45",
+      "price": {
+        "amount": 10,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7834321",
@@ -2567,9 +3024,10 @@
         "locality": "Chur"
       },
       "startTime": "17:00",
+      "endTime": "18:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Klubschule Pro."
@@ -2590,9 +3048,10 @@
         "locality": "Chur"
       },
       "startTime": "18:30",
+      "endTime": "21:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7260023",
@@ -2608,9 +3067,17 @@
         "locality": "Chur"
       },
       "startTime": "17:30",
+      "endTime": "19:00",
+      "price": {
+        "amount": 15,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Chur Tourismus"
@@ -2631,9 +3098,10 @@
         "locality": "Chur"
       },
       "startTime": "15:00",
+      "endTime": "17:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Evangelisch-reformierte Landeskirche Graubünden"
@@ -2654,9 +3122,17 @@
         "locality": "Chur"
       },
       "startTime": "12:30",
+      "endTime": "13:30",
+      "price": {
+        "amount": 4,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Bündner Naturmuseum"
@@ -2677,9 +3153,17 @@
         "locality": "Chur"
       },
       "startTime": "14:30",
+      "endTime": "16:00",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7811620",
@@ -2696,9 +3180,10 @@
         "locality": "Chur"
       },
       "startTime": "19:00",
+      "endTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -2719,9 +3204,17 @@
         "locality": "Chur"
       },
       "startTime": "14:00",
+      "endTime": "16:30",
+      "price": {
+        "amount": 200,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-exact"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Juniors Academy - Bildschule der Schule für Gestaltung Graubünden"
@@ -2742,9 +3235,10 @@
         "locality": "Chur"
       },
       "startTime": "11:30",
+      "endTime": "12:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Klubschule Pro."
@@ -2765,9 +3259,17 @@
         "locality": "Chur"
       },
       "startTime": "14:00",
+      "endTime": "16:00",
+      "price": {
+        "amount": 10,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-exact"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Bündner Kunstmuseum"
@@ -2788,9 +3290,17 @@
         "locality": "Chur"
       },
       "startTime": "15:30",
+      "endTime": "20:00",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7779490",
@@ -2807,9 +3317,17 @@
         "locality": "Chur"
       },
       "startTime": "19:30",
+      "endTime": "21:30",
+      "price": {
+        "amount": 12,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Literaturhaus Graubünden"
@@ -2830,9 +3348,10 @@
         "locality": "Chur"
       },
       "startTime": "17:00",
+      "endTime": "18:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -2853,9 +3372,10 @@
         "locality": "Chur"
       },
       "startTime": "19:00",
+      "endTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -2876,9 +3396,17 @@
         "locality": "Chur"
       },
       "startTime": "18:00",
+      "endTime": "19:00",
+      "price": {
+        "amount": 12,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Bündner Kunstmuseum"
@@ -2901,7 +3429,7 @@
       "startTime": "15:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -2922,9 +3450,17 @@
         "locality": "Chur"
       },
       "startTime": "17:15",
+      "endTime": "18:45",
+      "price": {
+        "amount": 30,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-exact"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Juniors Academy - Bildschule der Schule für Gestaltung Graubünden"
@@ -2945,9 +3481,16 @@
         "locality": "Chur"
       },
       "startTime": "19:30",
+      "price": {
+        "amount": 15,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Theater Chur"
@@ -2968,9 +3511,17 @@
         "locality": "Chur"
       },
       "startTime": "19:30",
+      "endTime": "22:00",
+      "price": {
+        "amount": 32,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Explora Events AG"
@@ -2991,9 +3542,17 @@
         "locality": "Chur"
       },
       "startTime": "18:30",
+      "endTime": "21:45",
+      "price": {
+        "amount": 10,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Teater Giuven Grischun"
@@ -3010,13 +3569,13 @@
       "canton": "GR",
       "url": "https://www.chur.ch/anlaesseaktuelles/7696315",
       "address": {
-        "street": "Panezlis 67",
+        "street": "Tumabüelstrasse 30",
         "postalCode": "7064",
         "locality": "Tschiertschen"
       },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Tschiertschen Marketing Tourismus"
@@ -3037,9 +3596,17 @@
         "locality": "Chur"
       },
       "startTime": "18:00",
+      "endTime": "22:00",
+      "price": {
+        "amount": 180,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-exact"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Fürst und Schmalz"
@@ -3062,7 +3629,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "CUADRO22"
@@ -3085,7 +3652,7 @@
       "startTime": "16:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -3106,9 +3673,17 @@
         "locality": "Chur"
       },
       "startTime": "10:00",
+      "endTime": "17:00",
+      "price": {
+        "amount": 580,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-exact"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Kunstpol"
@@ -3129,9 +3704,16 @@
         "locality": "Chur"
       },
       "startTime": "19:30",
+      "price": {
+        "amount": 15,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Theater Chur"
@@ -3152,9 +3734,17 @@
         "locality": "Chur"
       },
       "startTime": "17:50",
+      "endTime": "22:05",
+      "price": {
+        "amount": 140,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Rhätische Bahn AG"
@@ -3176,9 +3766,17 @@
         "locality": "Chur"
       },
       "startTime": "08:30",
+      "endTime": "18:00",
+      "price": {
+        "amount": 159,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Rachel Lutz"
@@ -3199,9 +3797,10 @@
         "locality": "Chur"
       },
       "startTime": "09:00",
+      "endTime": "11:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7919674",
@@ -3219,9 +3818,10 @@
         "locality": "Chur"
       },
       "startTime": "14:00",
+      "endTime": "16:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Sport- und Eventanlagen Chur"
@@ -3237,14 +3837,22 @@
       "canton": "GR",
       "url": "https://www.chur.ch/anlaesseaktuelles/7942675",
       "address": {
-        "street": "Gäuggelistrasse 60",
+        "street": "Gäuggelistr. 60",
         "postalCode": "7000",
         "locality": "Chur"
       },
       "startTime": "10:00",
+      "endTime": "16:00",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7597588",
@@ -3261,9 +3869,16 @@
         "locality": "Chur"
       },
       "startTime": "16:00",
+      "price": {
+        "amount": 15,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Theater Chur"
@@ -3286,7 +3901,7 @@
       "startTime": "17:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Saiten - Ostschweizer Kulturmagazin"
@@ -3307,9 +3922,17 @@
         "locality": "Chur"
       },
       "startTime": "19:30",
+      "endTime": "22:00",
+      "price": {
+        "amount": 25,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Kulturverein Werkstatt Chur"
@@ -3330,9 +3953,17 @@
         "locality": "Chur"
       },
       "startTime": "09:40",
+      "endTime": "15:02",
+      "price": {
+        "amount": 106,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Rhätische Bahn AG"
@@ -3355,7 +3986,7 @@
       "startTime": "10:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -3376,9 +4007,17 @@
         "locality": "Chur"
       },
       "startTime": "11:00",
+      "endTime": "12:00",
+      "price": {
+        "amount": 12,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Bündner Kunstmuseum"
@@ -3399,9 +4038,16 @@
         "locality": "Chur"
       },
       "startTime": "19:00",
+      "price": {
+        "amount": 15,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Postremise"
@@ -3422,9 +4068,16 @@
         "locality": "Chur"
       },
       "startTime": "18:00",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Kantonsbibliothek Graubünden"
@@ -3445,9 +4098,17 @@
         "locality": "Chur"
       },
       "startTime": "18:30",
+      "endTime": "20:30",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Aids-Hilfe Graubünden"
@@ -3469,9 +4130,17 @@
         "locality": "Chur"
       },
       "startTime": "18:45",
+      "endTime": "20:15",
+      "price": {
+        "amount": 270,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-exact"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7788292",
@@ -3488,9 +4157,17 @@
         "locality": "Chur"
       },
       "startTime": "18:45",
+      "endTime": "20:15",
+      "price": {
+        "amount": 270,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-exact"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7811791",
@@ -3507,9 +4184,10 @@
         "locality": "Chur"
       },
       "startTime": "18:30",
+      "endTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -3530,9 +4208,16 @@
         "locality": "Chur"
       },
       "startTime": "19:30",
+      "price": {
+        "amount": 38,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-exact"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Swiss-Survival-Training"
@@ -3553,9 +4238,16 @@
         "locality": "Chur"
       },
       "startTime": "18:00",
+      "price": {
+        "amount": 4,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Rätisches Museum"
@@ -3576,9 +4268,10 @@
         "locality": "Chur"
       },
       "startTime": "18:30",
+      "endTime": "21:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7564180",
@@ -3595,9 +4288,10 @@
         "locality": "Chur"
       },
       "startTime": "13:15",
+      "endTime": "16:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -3618,9 +4312,17 @@
         "locality": "Chur"
       },
       "startTime": "20:15",
+      "endTime": "21:15",
+      "price": {
+        "amount": 10,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Bündner Naturmuseum"
@@ -3643,7 +4345,7 @@
       "startTime": "12:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -3666,7 +4368,7 @@
       "startTime": "14:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7884217",
@@ -3685,7 +4387,7 @@
       "startTime": "18:15",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -3708,7 +4410,7 @@
       "startTime": "17:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Pro Tschiertschen-Praden"
@@ -3731,7 +4433,7 @@
       "startTime": "14:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Bündner Kunstmuseum"
@@ -3754,7 +4456,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "lars lindvall"
@@ -3776,7 +4478,7 @@
       },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -3799,7 +4501,7 @@
       "startTime": "18:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -3822,7 +4524,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Casa Felice"
@@ -3845,7 +4547,7 @@
       "startTime": "18:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Bündner Kunstmuseum"
@@ -3868,7 +4570,7 @@
       "startTime": "20:15",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Jazz Chur"
@@ -3891,7 +4593,7 @@
       "startTime": "10:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Theater Chur"
@@ -3914,7 +4616,7 @@
       "startTime": "14:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Theater Chur"
@@ -3937,7 +4639,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "CUADRO22"
@@ -3960,7 +4662,7 @@
       "startTime": "10:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Theater Chur"
@@ -3982,7 +4684,7 @@
       "startTime": "13:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Chur Tourismus"
@@ -4005,7 +4707,7 @@
       "startTime": "18:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "SIHF- Swiss Ice Hockey Federation"
@@ -4028,7 +4730,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Explora Events AG"
@@ -4051,7 +4753,7 @@
       "startTime": "15:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Tschiertschen Marketing Tourismus"
@@ -4074,7 +4776,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "CUADRO22"
@@ -4096,7 +4798,7 @@
       "startTime": "18:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Tschiertschen Marketing Tourismus"
@@ -4119,7 +4821,7 @@
       "startTime": "18:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Ticketcorner"
@@ -4142,7 +4844,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Sergio De-Maddalena"
@@ -4165,7 +4867,7 @@
       "startTime": "09:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7591090",
@@ -4184,7 +4886,7 @@
       "startTime": "17:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Mattias Müller-Arpagaus"
@@ -4207,7 +4909,7 @@
       "startTime": "10:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -4230,7 +4932,7 @@
       "startTime": "10:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Bündner Kunstmuseum"
@@ -4253,7 +4955,7 @@
       "startTime": "17:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Ensemble ö!"
@@ -4276,7 +4978,7 @@
       "startTime": "11:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Bündner Kunstmuseum"
@@ -4299,7 +5001,7 @@
       "startTime": "17:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7836427",
@@ -4317,7 +5019,7 @@
       "startTime": "18:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Pro Tschiertschen-Praden"
@@ -4340,7 +5042,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Jazz Chur"
@@ -4363,7 +5065,7 @@
       "startTime": "18:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Kantonsbibliothek Graubünden"
@@ -4386,7 +5088,7 @@
       "startTime": "20:15",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Tschiertschen Marketing Tourismus"
@@ -4409,7 +5111,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7272587",
@@ -4427,7 +5129,7 @@
       "startTime": "17:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Chur Tourismus"
@@ -4450,7 +5152,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Theater Chur"
@@ -4473,7 +5175,7 @@
       "startTime": "14:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7811854",
@@ -4492,7 +5194,7 @@
       "startTime": "14:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -4515,7 +5217,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Literaturhaus Graubünden"
@@ -4538,7 +5240,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Theater Chur"
@@ -4561,7 +5263,7 @@
       "startTime": "18:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Forum Würth Chur"
@@ -4584,7 +5286,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Saiten - Ostschweizer Kulturmagazin"
@@ -4607,7 +5309,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "SIHF- Swiss Ice Hockey Federation"
@@ -4630,7 +5332,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Ticketcorner"
@@ -4653,7 +5355,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "dia.ch - multivision"
@@ -4677,7 +5379,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Local Frequency"
@@ -4700,7 +5402,7 @@
       "startTime": "18:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Chur Kultur"
@@ -4723,7 +5425,7 @@
       "startTime": "16:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Kunstpol"
@@ -4746,7 +5448,7 @@
       "startTime": "14:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7938850",
@@ -4765,7 +5467,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7826671",
@@ -4785,7 +5487,7 @@
       "startTime": "15:08",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Rhätische Bahn AG"
@@ -4808,7 +5510,7 @@
       "startTime": "17:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Theaterverein Tschiertschen-Praden"
@@ -4831,7 +5533,7 @@
       "startTime": "09:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7919833",
@@ -4850,7 +5552,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Cantaurora"
@@ -4873,7 +5575,7 @@
       "startTime": "16:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "SIHF- Swiss Ice Hockey Federation"
@@ -4896,7 +5598,7 @@
       "startTime": "16:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Ticketcorner"
@@ -4919,7 +5621,7 @@
       "startTime": "10:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Evangelischer Theologiekurs Graubünden"
@@ -4942,7 +5644,7 @@
       "startTime": "13:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Singvögel - Kinderlieder mit Pfiff"
@@ -4965,7 +5667,7 @@
       "startTime": "16:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Singvögel - Kinderlieder mit Pfiff"
@@ -4988,7 +5690,7 @@
       "startTime": "10:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Rätisches Museum"
@@ -5011,7 +5713,7 @@
       "startTime": "11:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Bündner Kunstmuseum"
@@ -5034,7 +5736,7 @@
       "startTime": "18:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7845310",
@@ -5053,7 +5755,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Pro Tschiertschen-Praden"
@@ -5076,7 +5778,7 @@
       "startTime": "18:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Kantonsbibliothek Graubünden"
@@ -5099,7 +5801,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "SIHF- Swiss Ice Hockey Federation"
@@ -5122,7 +5824,7 @@
       "startTime": "20:15",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Tschiertschen Marketing Tourismus"
@@ -5145,7 +5847,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Ticketcorner"
@@ -5168,7 +5870,7 @@
       "startTime": "10:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Theater Chur"
@@ -5191,7 +5893,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Kulturverein Werkstatt Chur"
@@ -5214,7 +5916,7 @@
       "startTime": "15:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Theater Chur"
@@ -5237,7 +5939,7 @@
       "startTime": "18:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Bündner Naturmuseum"
@@ -5260,7 +5962,7 @@
       "startTime": "14:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Kath. Frauenverein Chur"
@@ -5283,7 +5985,7 @@
       "startTime": "17:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Arosa Tourismus"
@@ -5305,7 +6007,7 @@
       },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Dunnas a Domat"
@@ -5328,7 +6030,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "CUADRO22"
@@ -5351,7 +6053,7 @@
       "startTime": "18:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Klubschule Pro."
@@ -5374,7 +6076,7 @@
       "startTime": "09:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Kantonsbibliothek Graubünden"
@@ -5397,7 +6099,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Corina Palmy"
@@ -5419,7 +6121,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Fasnachtsvereinigung Chur"
@@ -5442,7 +6144,7 @@
       "startTime": "15:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7826695",
@@ -5461,7 +6163,7 @@
       "startTime": "17:15",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Juniors Academy - Bildschule der Schule für Gestaltung Graubünden"
@@ -5484,7 +6186,7 @@
       "startTime": "17:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Rätisches Museum"
@@ -5507,7 +6209,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Tschiertschen Marketing Tourismus"
@@ -5530,7 +6232,7 @@
       "startTime": "17:48",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Rhätische Bahn AG"
@@ -5553,7 +6255,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Eidgenössischer Orchesterverband"
@@ -5576,7 +6278,7 @@
       "startTime": "16:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -5599,7 +6301,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Zürcher Kammerorchester"
@@ -5622,7 +6324,7 @@
       "startTime": "09:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Evangelisch-reformierte Landeskirche Graubünden"
@@ -5645,7 +6347,7 @@
       "startTime": "11:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -5668,7 +6370,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "domino Event SARL"
@@ -5691,7 +6393,7 @@
       "startTime": "16:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "SIHF- Swiss Ice Hockey Federation"
@@ -5714,7 +6416,7 @@
       "startTime": "16:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Ticketcorner"
@@ -5737,7 +6439,7 @@
       "startTime": "17:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Literaturhaus Graubünden"
@@ -5760,7 +6462,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Pro Tschiertschen-Praden"
@@ -5783,7 +6485,7 @@
       "startTime": "20:15",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Tschiertschen Marketing Tourismus"
@@ -5806,7 +6508,7 @@
       "startTime": "14:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Kath. Frauenverein Chur"
@@ -5829,7 +6531,7 @@
       "startTime": "18:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Klubschule Pro."
@@ -5852,7 +6554,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Kantonspolizei"
@@ -5875,7 +6577,7 @@
       "startTime": "15:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -5898,7 +6600,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Kulturverein Werkstatt Chur"
@@ -5920,7 +6622,7 @@
       "startTime": "17:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Tschiertschen Marketing Tourismus"
@@ -5943,7 +6645,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -5966,7 +6668,7 @@
       "startTime": "17:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Klubschule Pro."
@@ -5989,7 +6691,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Lüthy + Stocker AG"
@@ -6012,7 +6714,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Theater Chur"
@@ -6034,7 +6736,7 @@
       },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -6057,7 +6759,7 @@
       "startTime": "18:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Fürst und Schmalz"
@@ -6080,7 +6782,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Gianna Turra"
@@ -6104,7 +6806,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Corina Palmy"
@@ -6127,7 +6829,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Theater Chur"
@@ -6150,7 +6852,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Kunstpol"
@@ -6173,7 +6875,7 @@
       "startTime": "18:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -6195,7 +6897,7 @@
       "startTime": "15:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Chur Tourismus"
@@ -6218,7 +6920,7 @@
       "startTime": "14:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Laienbühne Calanda Chur"
@@ -6242,7 +6944,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Laienbühne Calanda Chur"
@@ -6265,7 +6967,7 @@
       "startTime": "14:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7938856",
@@ -6284,7 +6986,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7302422",
@@ -6304,7 +7006,7 @@
       "startTime": "22:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Selig Tanzbar"
@@ -6326,7 +7028,7 @@
       "startTime": "14:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Chur Tourismus"
@@ -6349,7 +7051,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Postremise"
@@ -6372,7 +7074,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Pro Tschiertschen-Praden"
@@ -6395,7 +7097,7 @@
       "startTime": "20:15",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Tschiertschen Marketing Tourismus"
@@ -6418,7 +7120,7 @@
       "startTime": "14:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Rätisches Museum"
@@ -6441,7 +7143,7 @@
       "startTime": "12:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Bündner Naturmuseum"
@@ -6464,7 +7166,7 @@
       "startTime": "11:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Klubschule Pro."
@@ -6487,7 +7189,7 @@
       "startTime": "14:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7897369",
@@ -6506,7 +7208,7 @@
       "startTime": "18:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Fürst und Schmalz"
@@ -6529,7 +7231,7 @@
       "startTime": "16:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -6552,7 +7254,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "SIHF- Swiss Ice Hockey Federation"
@@ -6574,7 +7276,7 @@
       "startTime": "18:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Tschiertschen Marketing Tourismus"
@@ -6597,7 +7299,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Hotel & Restaurant Edelweiss"
@@ -6620,7 +7322,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Ticketcorner"
@@ -6643,7 +7345,7 @@
       "startTime": "09:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -6666,7 +7368,7 @@
       "startTime": "17:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Kammerphilharmonie Graubünden"
@@ -6689,7 +7391,7 @@
       "startTime": "11:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Orchestrina"
@@ -6712,7 +7414,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Moving Adventures Medien GmbH"
@@ -6735,7 +7437,7 @@
       "startTime": "18:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Bündner Naturmuseum"
@@ -6758,7 +7460,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Pro Tschiertschen-Praden"
@@ -6781,7 +7483,7 @@
       "startTime": "17:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Evangelisch-reformierte Landeskirche Graubünden"
@@ -6804,7 +7506,7 @@
       "startTime": "20:15",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Tschiertschen Marketing Tourismus"
@@ -6850,7 +7552,7 @@
       "startTime": "18:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Rätisches Museum"
@@ -6873,7 +7575,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Lüthy + Stocker AG"
@@ -6896,7 +7598,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7699609",
@@ -6914,7 +7616,7 @@
       "startTime": "17:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Tschiertschen Marketing Tourismus"
@@ -6937,7 +7639,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7938865",
@@ -6956,7 +7658,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7380763",
@@ -6975,7 +7677,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "domino Event SARL"
@@ -6998,7 +7700,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Lüthy + Stocker AG"
@@ -7021,7 +7723,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Explora Events AG"
@@ -7044,7 +7746,7 @@
       "startTime": "17:15",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Juniors Academy - Bildschule der Schule für Gestaltung Graubünden"
@@ -7067,7 +7769,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Zürcher Kammerorchester"
@@ -7090,7 +7792,7 @@
       "startTime": "10:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Forum Würth Chur"
@@ -7113,7 +7815,7 @@
       "startTime": "17:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Aux Losanges"
@@ -7136,7 +7838,7 @@
       "startTime": "10:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -7159,7 +7861,7 @@
       "startTime": "10:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -7182,7 +7884,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7663171",
@@ -7201,7 +7903,7 @@
       "startTime": "10:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Teater Giuven Grischun"
@@ -7224,7 +7926,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Pro Tschiertschen-Praden"
@@ -7248,7 +7950,7 @@
       "startTime": "10:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Teater Giuven Grischun"
@@ -7271,7 +7973,7 @@
       "startTime": "20:15",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Tschiertschen Marketing Tourismus"
@@ -7295,7 +7997,7 @@
       "startTime": "11:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "TangoChur"
@@ -7318,7 +8020,7 @@
       "startTime": "18:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Fürst und Schmalz"
@@ -7340,7 +8042,7 @@
       "startTime": "12:50",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Evangelisch-reformierte Kirchgemeinde Grüsch/Fanas/Valzeina"
@@ -7363,7 +8065,7 @@
       "startTime": "14:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Tschiertschen Marketing Tourismus"
@@ -7386,7 +8088,7 @@
       "startTime": "07:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Bergbahnen Chur-Dreibündenstein AG"
@@ -7409,7 +8111,7 @@
       "startTime": "11:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Bündner Naturmuseum"
@@ -7432,7 +8134,7 @@
       "startTime": "09:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Evangelisch-reformierte Landeskirche Graubünden"
@@ -7455,7 +8157,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Kulturverein Werkstatt Chur"
@@ -7478,7 +8180,7 @@
       "startTime": "20:15",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Bündner Naturmuseum"
@@ -7501,7 +8203,7 @@
       "startTime": "14:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Juniors Academy - Bildschule der Schule für Gestaltung Graubünden"
@@ -7523,7 +8225,7 @@
       },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -7546,7 +8248,7 @@
       "startTime": "18:15",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Acziun Rumantscha Domat"
@@ -7569,7 +8271,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7597624",
@@ -7588,7 +8290,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Theater Chur"
@@ -7611,7 +8313,7 @@
       "startTime": "12:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Forum Würth Chur"
@@ -7634,7 +8336,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Explora Events AG"
@@ -7657,7 +8359,7 @@
       "startTime": "09:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Evangelisch-reformierte Landeskirche Graubünden"
@@ -7680,7 +8382,7 @@
       "startTime": "18:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -7703,7 +8405,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "ENCORE! Entertainment AG"
@@ -7726,7 +8428,7 @@
       "startTime": "09:40",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Rhätische Bahn AG"
@@ -7749,7 +8451,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7699621",
@@ -7768,7 +8470,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Postremise"
@@ -7791,7 +8493,7 @@
       "startTime": "18:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Klubschule Pro."
@@ -7814,7 +8516,7 @@
       "startTime": "14:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Forum Würth Chur"
@@ -7837,7 +8539,7 @@
       "startTime": "19:15",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Bündner Naturmuseum"
@@ -7860,7 +8562,7 @@
       "startTime": "11:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Klubschule Pro."
@@ -7883,7 +8585,7 @@
       "startTime": "18:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Klubschule Pro."
@@ -7905,7 +8607,7 @@
       "startTime": "12:50",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Evangelisch-reformierte Kirchgemeinde Grüsch/Fanas/Valzeina"
@@ -7928,7 +8630,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7430929",
@@ -7947,7 +8649,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "engesser marketing GmbH"
@@ -7970,7 +8672,7 @@
       "startTime": "09:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Evangelisch-reformierte Landeskirche Graubünden"
@@ -7993,7 +8695,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -8016,7 +8718,7 @@
       "startTime": "17:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Rätisches Museum"
@@ -8039,7 +8741,7 @@
       "startTime": "09:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Theater Chur"
@@ -8062,7 +8764,7 @@
       "startTime": "10:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Theater Chur"
@@ -8085,7 +8787,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7589827",
@@ -8104,7 +8806,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Mattias Müller-Arpagaus"
@@ -8149,7 +8851,7 @@
       "startTime": "10:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Evangelischer Theologiekurs Graubünden"
@@ -8172,7 +8874,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -8195,7 +8897,7 @@
       "startTime": "14:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7597639",
@@ -8214,7 +8916,7 @@
       "startTime": "15:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Theater Chur"
@@ -8237,7 +8939,7 @@
       "startTime": "14:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Theater Chur"
@@ -8260,7 +8962,7 @@
       "startTime": "10:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -8283,7 +8985,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Postremise"
@@ -8306,7 +9008,7 @@
       "startTime": "17:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Evangelisch-reformierte Landeskirche Graubünden"
@@ -8329,7 +9031,7 @@
       "startTime": "18:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Rätisches Museum"
@@ -8352,7 +9054,7 @@
       "startTime": "14:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Theater Chur"
@@ -8375,7 +9077,7 @@
       "startTime": "10:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Theater Chur"
@@ -8398,7 +9100,7 @@
       "startTime": "06:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -8422,7 +9124,7 @@
       "startTime": "11:40",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Rhätische Bahn AG"
@@ -8445,7 +9147,7 @@
       "startTime": "13:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Kath. Frauenverein Chur"
@@ -8468,7 +9170,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Kulturverein Werkstatt Chur"
@@ -8491,7 +9193,7 @@
       "startTime": "13:15",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -8514,7 +9216,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Zürcher Kammerorchester"
@@ -8537,7 +9239,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Bündner Naturmuseum"
@@ -8560,7 +9262,7 @@
       "startTime": "09:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Kath. Frauenverein Chur"
@@ -8584,7 +9286,7 @@
       "startTime": "17:40",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Klubschule Pro."
@@ -8607,7 +9309,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Theater Chur"
@@ -8630,7 +9332,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Theater Chur"
@@ -8652,7 +9354,7 @@
       "startTime": "16:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Chur Tourismus"
@@ -8676,7 +9378,7 @@
       "startTime": "08:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Klubschule Pro."
@@ -8699,7 +9401,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Dramatischer Verein Maladers"
@@ -8722,7 +9424,7 @@
       "startTime": "17:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Kammerphilharmonie Graubünden"
@@ -8745,7 +9447,7 @@
       },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Kammerphilharmonie Graubünden"
@@ -8768,7 +9470,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Kammerphilharmonie Graubünden"
@@ -8791,7 +9493,7 @@
       "startTime": "18:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Kammerphilharmonie Graubünden"
@@ -8814,7 +9516,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -8837,7 +9539,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Orchester Chur"
@@ -8860,7 +9562,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Kammerphilharmonie Graubünden"
@@ -8883,7 +9585,7 @@
       "startTime": "18:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Fürst und Schmalz"
@@ -8906,7 +9608,7 @@
       "startTime": "10:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Theater Chur"
@@ -8929,7 +9631,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Theater Chur"
@@ -8952,7 +9654,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Kammerphilharmonie Graubünden"
@@ -8975,7 +9677,7 @@
       "startTime": "18:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -8998,7 +9700,7 @@
       "startTime": "14:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Balzer Event GmbH"
@@ -9021,7 +9723,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Theater Chur"
@@ -9044,7 +9746,7 @@
       "startTime": "17:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Theater Chur"
@@ -9067,7 +9769,7 @@
       "startTime": "17:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Balzer Event GmbH"
@@ -9090,7 +9792,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Kammerphilharmonie Graubünden"
@@ -9113,7 +9815,7 @@
       "startTime": "18:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Ticketcorner"
@@ -9136,7 +9838,7 @@
       "startTime": "17:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Aux Losanges"
@@ -9159,7 +9861,7 @@
       "startTime": "08:45",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Agnes Wäfler"
@@ -9182,7 +9884,7 @@
       "startTime": "09:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -9205,7 +9907,7 @@
       "startTime": "11:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Rhätische Bahn AG"
@@ -9228,7 +9930,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Postremise"
@@ -9251,7 +9953,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Literaturhaus Graubünden"
@@ -9274,7 +9976,7 @@
       "startTime": "09:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Evangelisch-reformierte Landeskirche Graubünden"
@@ -9297,7 +9999,7 @@
       "startTime": "15:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -9320,7 +10022,7 @@
       "startTime": "13:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "UNESCO-Welterbe Tektonikarena Sardona"
@@ -9343,7 +10045,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Zürcher Kammerorchester"
@@ -9366,7 +10068,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Gebrüder Knie, Schweizer National-Circus AG"
@@ -9389,7 +10091,7 @@
       "startTime": "11:40",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Rhätische Bahn AG"
@@ -9413,7 +10115,7 @@
       "startTime": "09:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "MS Sports AG"
@@ -9436,7 +10138,7 @@
       "startTime": "10:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Juniors Academy - Bildschule der Schule für Gestaltung Graubünden"
@@ -9460,7 +10162,7 @@
       "startTime": "09:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Moving Sportcamps"
@@ -9483,7 +10185,7 @@
       "startTime": "11:40",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Rhätische Bahn AG"
@@ -9506,7 +10208,7 @@
       "startTime": "12:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Fürst und Schmalz"
@@ -9529,7 +10231,7 @@
       "startTime": "10:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Teater Giuven Grischun"
@@ -9553,7 +10255,7 @@
       "startTime": "10:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Teater Giuven Grischun"
@@ -9576,7 +10278,7 @@
       "startTime": "20:15",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Bündner Naturmuseum"
@@ -9599,7 +10301,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Voice Passion"
@@ -9622,7 +10324,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Gadget Entertainment Group AG"
@@ -9645,7 +10347,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Postremise"
@@ -9668,7 +10370,7 @@
       "startTime": "14:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7579036",
@@ -9687,7 +10389,7 @@
       "startTime": "09:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -9710,7 +10412,7 @@
       "startTime": "11:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Rhätische Bahn AG"
@@ -9733,7 +10435,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Theater Chur"
@@ -9756,7 +10458,7 @@
       "startTime": "14:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Juniors Academy - Bildschule der Schule für Gestaltung Graubünden"
@@ -9779,7 +10481,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Theater Chur"
@@ -9802,7 +10504,7 @@
       "startTime": "15:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -9825,7 +10527,7 @@
       "startTime": "08:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Klubschule Pro."
@@ -9848,7 +10550,7 @@
       "startTime": "09:15",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Juniors Academy - Bildschule der Schule für Gestaltung Graubünden"
@@ -9870,7 +10572,7 @@
       },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Evangelisch-reformierte Landeskirche Graubünden"
@@ -9893,7 +10595,7 @@
       "startTime": "10:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Evangelisch-reformierte Landeskirche Graubünden"
@@ -9916,7 +10618,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Theater Chur"
@@ -9939,7 +10641,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "engesser marketing GmbH"
@@ -9962,7 +10664,7 @@
       "startTime": "18:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -9985,7 +10687,7 @@
       "startTime": "18:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Theater Chur"
@@ -10008,7 +10710,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Kulturverein Werkstatt Chur"
@@ -10031,7 +10733,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -10053,7 +10755,7 @@
       },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Evangelisch-reformierte Landeskirche Graubünden"
@@ -10077,7 +10779,7 @@
       "endTime": "16:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -10100,7 +10802,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Theater Chur"
@@ -10124,7 +10826,7 @@
       "endTime": "22:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Kulturverein Werkstatt Chur"
@@ -10149,7 +10851,7 @@
       "endTime": "21:15",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Theater MiMe"
@@ -10172,7 +10874,7 @@
       "startTime": "18:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Evangelisch-reformierte Landeskirche Graubünden"
@@ -10196,7 +10898,7 @@
       "endTime": "18:15",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Theater MiMe"
@@ -10220,7 +10922,7 @@
       "endTime": "18:15",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Mattias Müller-Arpagaus"
@@ -10243,7 +10945,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Theater Chur"
@@ -10266,7 +10968,7 @@
       "startTime": "18:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Theater Chur"
@@ -10290,7 +10992,7 @@
       "endTime": "22:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -10314,7 +11016,7 @@
       "endTime": "22:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -10338,7 +11040,7 @@
       "endTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Pro Tschiertschen-Praden"
@@ -10361,7 +11063,7 @@
       "endTime": "16:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Tschiertschen Marketing Tourismus"
@@ -10385,7 +11087,7 @@
       "endTime": "17:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Swiss 3 Football GmbH"
@@ -10410,7 +11112,7 @@
       "endTime": "16:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Swiss 3 Football GmbH"
@@ -10432,7 +11134,7 @@
       },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Churer Fest"
@@ -10456,7 +11158,7 @@
       "endTime": "16:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7823062",
@@ -10476,7 +11178,7 @@
       "endTime": "17:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Evangelisch-reformierte Landeskirche Graubünden"
@@ -10500,7 +11202,7 @@
       "startTime": "12:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7728853",
@@ -10520,7 +11222,7 @@
       "endTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Evangelisch-reformierte Landeskirche Graubünden"
@@ -10543,7 +11245,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -10567,7 +11269,7 @@
       "endTime": "20:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Chur Kultur"
@@ -10590,7 +11292,7 @@
       },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Jazz Chur"
@@ -10614,7 +11316,7 @@
       "endTime": "16:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Kath. Frauenverein Chur"
@@ -10638,7 +11340,7 @@
       "endTime": "14:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Kath. Frauenverein Chur"
@@ -10659,7 +11361,7 @@
       },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Swiss Cycling"
@@ -10682,7 +11384,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Postremise"
@@ -10706,7 +11408,7 @@
       "endTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Evangelisch-reformierte Landeskirche Graubünden"
@@ -10730,7 +11432,7 @@
       "startTime": "09:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "CALIBIKE"
@@ -10754,7 +11456,7 @@
       "endTime": "16:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7848154",
@@ -10773,7 +11475,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Orchestrina"
@@ -10797,7 +11499,7 @@
       "endTime": "22:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Evangelisch-reformierte Landeskirche Graubünden"
@@ -10820,7 +11522,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Ticketcorner"
@@ -10844,7 +11546,7 @@
       "endTime": "17:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Evangelisch-reformierte Landeskirche Graubünden"
@@ -10866,7 +11568,7 @@
       },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Evangelisch-reformierte Landeskirche Graubünden"
@@ -10890,7 +11592,7 @@
       "endTime": "17:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Evangelisch-reformierte Landeskirche Graubünden"
@@ -10913,7 +11615,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "rhc event&management gmbh"
@@ -10935,7 +11637,7 @@
       "startTime": "10:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Evangelisch-reformierte Kirchgemeinde Felsberg"
@@ -10958,7 +11660,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Postremise"
@@ -10981,7 +11683,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -11004,7 +11706,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Ticketcorner"
@@ -11028,7 +11730,7 @@
       "endTime": "18:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Evangelisch-reformierte Landeskirche Graubünden"
@@ -11051,7 +11753,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7874083",
@@ -11071,7 +11773,7 @@
       "endTime": "18:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Mattias Müller-Arpagaus"
@@ -11094,7 +11796,7 @@
       "startTime": "10:15",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -11117,7 +11819,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Postremise"
@@ -11141,7 +11843,7 @@
       "endTime": "15:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Kath. Frauenverein Chur"
@@ -11164,7 +11866,7 @@
       },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Evangelisch-reformierte Landeskirche Graubünden"
@@ -11187,7 +11889,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -11210,7 +11912,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "rhc event&management gmbh"
@@ -11233,7 +11935,7 @@
       "startTime": "15:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -11257,7 +11959,7 @@
       "endTime": "16:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -11281,7 +11983,7 @@
       "endTime": "16:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7934113",
@@ -11300,7 +12002,7 @@
       "startTime": "16:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -11324,7 +12026,7 @@
       "endTime": "21:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -11347,7 +12049,7 @@
       "startTime": "16:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -11370,7 +12072,7 @@
       "startTime": "09:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Kath. Frauenverein Chur"
@@ -11393,7 +12095,7 @@
       "endTime": "21:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -11416,7 +12118,7 @@
       "endTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -11440,7 +12142,7 @@
       "endTime": "16:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7934119",
@@ -11460,7 +12162,7 @@
       "endTime": "21:45",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7934125",
@@ -11479,7 +12181,7 @@
       "startTime": "16:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Reformierte Kirche Chur"
@@ -11502,7 +12204,7 @@
       "startTime": "19:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Postremise"
@@ -11525,7 +12227,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "I Quattro"
@@ -11548,7 +12250,7 @@
       "startTime": "20:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Nice Time Productions"
@@ -11571,7 +12273,7 @@
       "startTime": "19:30",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Nobel Sense"
@@ -11593,7 +12295,7 @@
       },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Evangelisch-reformierte Landeskirche Graubünden"
@@ -11637,9 +12339,16 @@
         "locality": "Chur"
       },
       "startTime": "12:15",
+      "price": {
+        "amount": 4,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Rätisches Museum"
@@ -11660,9 +12369,16 @@
         "locality": "Chur"
       },
       "startTime": "18:00",
+      "price": {
+        "amount": 49,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Alpahirt AG"
@@ -11685,7 +12401,7 @@
       "startTime": "18:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Alpahirt AG"
@@ -11708,7 +12424,7 @@
       "startTime": "18:15",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Gemeinde Domat/Ems"
@@ -11752,9 +12468,10 @@
         "locality": "Chur"
       },
       "startTime": "18:30",
+      "endTime": "22:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7821376",
@@ -11796,9 +12513,16 @@
       },
       "startTime": "10:30",
       "endTime": "11:30",
+      "price": {
+        "amount": 20,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-exact"
+      },
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7752217",
@@ -11818,7 +12542,7 @@
       "endTime": "22:00",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z"
+      "crawledAt": "2027-01-02T14:01:06.957Z"
     },
     {
       "id": "chur-agenda:7947541",
@@ -11837,10 +12561,71 @@
       "endTime": "19:45",
       "sourceKey": "chur-agenda",
       "sourceName": "Stadt Chur — Veranstaltungen",
-      "crawledAt": "2027-01-01T15:03:49.513Z",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
       "organizer": {
         "@type": "Organization",
         "name": "Chur Tourismus"
+      }
+    },
+    {
+      "id": "chur-agenda:7821385",
+      "title": "Circus Mundial",
+      "startDate": "2027-01-02",
+      "venue": "Mundial, Chur GR, Chur",
+      "comune": "Chur",
+      "comuneMatch": "exact",
+      "canton": "GR",
+      "url": "https://www.chur.ch/anlaesseaktuelles/7821385",
+      "address": {
+        "street": "Obere Au",
+        "postalCode": "7000",
+        "locality": "Chur"
+      },
+      "startTime": "15:00",
+      "endTime": "17:10",
+      "price": {
+        "amount": 25,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
+      "sourceKey": "chur-agenda",
+      "sourceName": "Stadt Chur — Veranstaltungen",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Circus Mundial"
+      }
+    },
+    {
+      "id": "chur-agenda:7948723",
+      "title": "Theater der KAB Chur im Titthof: Operation Balkon",
+      "startDate": "2027-02-12",
+      "venue": "Kirchgemeindehaus Titthof, Chur",
+      "comune": "Chur",
+      "comuneMatch": "exact",
+      "canton": "GR",
+      "url": "https://www.chur.ch/anlaesseaktuelles/7948723",
+      "address": {
+        "street": "Tittwiesenstrasse 8",
+        "postalCode": "7000",
+        "locality": "Chur"
+      },
+      "startTime": "20:00",
+      "price": {
+        "amount": 12,
+        "currency": "CHF",
+        "isFree": false,
+        "priceSource": "chur-agenda",
+        "priceField": "preis-tariff"
+      },
+      "sourceKey": "chur-agenda",
+      "sourceName": "Stadt Chur — Veranstaltungen",
+      "crawledAt": "2027-01-02T14:01:06.957Z",
+      "organizer": {
+        "@type": "Organization",
+        "name": "Theatergruppe KAB Chur"
       }
     }
   ]
