@@ -1,7 +1,7 @@
 {
   "crawlerKey": "regazzi",
-  "assembledAt": "2027-01-01T10:47:48.738Z",
-  "runId": "179879407229979901",
+  "assembledAt": "2027-01-02T10:13:20.508Z",
+  "runId": "179888047129981341",
   "jobs": [
     {
       "id": "regazzi-9274d7a7a1382927",
@@ -38,11 +38,11 @@
       "applyUrl": "https://www.regazzi.ch/assets/Stellenangebote/202612187_Regazzi_Stelleninserat_Innendienst.pdf",
       "source": "regazzi-dedicated-crawler",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:47:33.669Z",
+      "crawledAt": "2027-01-02T10:13:10.169Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T10:47:33.669Z",
+      "validThrough": "2027-03-20T10:13:10.169Z",
       "previousSlugs": [
         "mitarbeiter-in-verkaufsinnendienst-100-regazzi-gordola",
         "collaboratore-trice-in-verkaufsinnendienst-100-regazzi-gordola"
@@ -78,8 +78,22 @@
       "employmentType": "FULL_TIME",
       "postalCode": "6596",
       "addressLocality": "Gordola",
-      "streetAddress": "Gordola",
-      "streetAddressSource": "to-enrich",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Regazzi",
+        "streetAddress": "Via alle Gerre 1",
+        "postalCode": "6596",
+        "registeredName": "Regazzi SA",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "6596",
+        "addressLocality": "Gordola",
+        "addressRegion": "TI",
+        "checkedAt": "2027-01-02T00:38:18.001Z"
+      },
+      "streetAddress": "Via alle Gerre 1",
+      "streetAddressSource": "zefix-registry",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,11 +131,11 @@
       "applyUrl": "https://www.regazzi.ch/assets/Stellenangebote/20261209_Tecnico-Manutentore-v2.pdf",
       "source": "regazzi-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2027-01-01T10:47:32.824Z",
+      "crawledAt": "2027-01-02T10:13:09.360Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T10:47:32.824Z",
+      "validThrough": "2027-03-20T10:13:09.360Z",
       "previousSlugs": [
         "tecnico-manutentore-100-regazzi-gordola"
       ],
@@ -156,8 +170,22 @@
       "employmentType": "FULL_TIME",
       "postalCode": "6596",
       "addressLocality": "Gordola",
-      "streetAddress": "Gordola",
-      "streetAddressSource": "to-enrich",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Regazzi",
+        "streetAddress": "Via alle Gerre 1",
+        "postalCode": "6596",
+        "registeredName": "Regazzi SA",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "6596",
+        "addressLocality": "Gordola",
+        "addressRegion": "TI",
+        "checkedAt": "2027-01-02T00:38:18.001Z"
+      },
+      "streetAddress": "Via alle Gerre 1",
+      "streetAddressSource": "zefix-registry",
       "validThroughSource": "last-observed-window"
     }
   ]
