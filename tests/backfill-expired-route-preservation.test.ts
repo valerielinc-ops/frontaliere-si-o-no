@@ -46,6 +46,7 @@ function git(args: string[], env: Record<string, string> = {}) {
 
 const activePath = () => path.join(root, 'data', 'jobs', 'by-crawler', FILE);
 const expiredPath = () => path.join(root, 'data', 'jobs', 'expired', 'by-crawler', FILE);
+const readActive = (): Row[] => JSON.parse(readFileSync(activePath(), 'utf8'));
 const readArchive = (): Row[] => JSON.parse(readFileSync(expiredPath(), 'utf8'));
 
 function commit({ active, expired }: { active?: Row[]; expired?: Row[] }) {
@@ -536,40 +537,44 @@ describe('replacing an archived record with a newer payload (cleanup-jobs)', () 
   });
 });
 
+/** A collision already on disk, with the same claimants after the run, stops nothing and moves nobody (#24471). */
+function expectKnownCollisionKept(result: Row | null | undefined) {
+  expect(result?.preexistingAmbiguousRoutes).toBeGreaterThan(0);
+  expect(result).toMatchObject({ ambiguousRoutes: 0, refusedRoutes: 0, lost: 0, ownerChanged: 0 });
+}
+
 describe('history backfill complete ownership and evidence gates', () => {
-  it('refuses an active/expired owner collision before changing either target file', () => {
+  it('enriches a job whose route already collides on disk without moving either owner', () => {
     const historicalActive = activeJob('acme-active', 'shared-route', 31, { firstSeenAt: daysAgo(70) });
     const currentActive = activeJob('acme-active', 'shared-route', 31);
     const conflictingExpired = record('shared-route', 32);
     commit({ active: [historicalActive] });
     commit({ active: [currentActive], expired: [conflictingExpired] });
-    const activeBytes = readFileSync(activePath());
     const expiredBytes = readFileSync(expiredPath());
 
     const result = run();
 
     expect(result?.activeEnriched).toBe(1);
-    expect(result?.ambiguousRoutes).toBeGreaterThan(0);
-    expect(result?.refusedRoutes).toBeGreaterThan(0);
-    expect(readFileSync(activePath())).toEqual(activeBytes);
+    expectKnownCollisionKept(result);
+    expect(readActive()).toEqual([
+      { ...currentActive, firstSeenAt: historicalActive.firstSeenAt, sourceIdentity: `url:${currentActive.url}` },
+    ]);
     expect(readFileSync(expiredPath())).toEqual(expiredBytes);
   });
 
-  it('refuses an active route that collides with an expired record alias before writing', () => {
+  it('leaves both owners in place when an active route already collides with an expired alias', () => {
     const active = activeJob('acme-active', 'shared-route', 31);
     const expiredAlias = record('retired-route', 32, {
       previousSlugsByLocale: { it: ['shared-route'] },
       previousSlugCantonByLocale: { it: { 'shared-route': 'TI' } },
     });
     commit({ active: [active], expired: [expiredAlias] });
-    const activeBytes = readFileSync(activePath());
     const expiredBytes = readFileSync(expiredPath());
 
     const result = run();
 
-    expect(result?.ambiguousRoutes).toBeGreaterThan(0);
-    expect(result?.refusedRoutes).toBeGreaterThan(0);
-    expect(readFileSync(activePath())).toEqual(activeBytes);
+    expectKnownCollisionKept(result);
+    expect(readActive()).toEqual([{ ...active, sourceIdentity: `url:${active.url}` }]);
     expect(readFileSync(expiredPath())).toEqual(expiredBytes);
   });
 
@@ -711,7 +716,7 @@ describe('history backfill complete ownership and evidence gates', () => {
     expect(readFileSync(expiredPath())).toEqual(expiredBytes);
   });
 
-  it('refuses a known route when an unresolved owner already claims the same locale and slug', () => {
+  it('leaves a known route alone when an unresolved owner already claims the same locale and slug', () => {
     const unresolved = record('shared-unknown-route', 45, {
       canton: 'ZZ',
       location: 'Lugano',
@@ -723,12 +728,11 @@ describe('history backfill complete ownership and evidence gates', () => {
 
     const result = run();
 
-    expect(result?.ambiguousRoutes).toBeGreaterThan(0);
-    expect(result?.refusedRoutes).toBeGreaterThan(0);
+    expect(result).toMatchObject({ outcome: 'nothing-to-recover', refusedRoutes: 0 });
     expect(readFileSync(expiredPath())).toEqual(expiredBytes);
   });
 
-  it('refuses same-route expired owners when one owner has no posting identity', () => {
+  it('leaves same-route expired owners alone when one of them has no posting identity', () => {
     const unknownExpired = record('shared-route', 71);
     delete unknownExpired.sourceIdentity;
     const knownExpired = record('shared-route', 72);
@@ -737,8 +741,7 @@ describe('history backfill complete ownership and evidence gates', () => {
 
     const result = run();
 
-    expect(result?.ambiguousRoutes).toBeGreaterThan(0);
-    expect(result?.refusedRoutes).toBeGreaterThan(0);
+    expect(result).toMatchObject({ outcome: 'nothing-to-recover', refusedRoutes: 0 });
     expect(readFileSync(expiredPath())).toEqual(expiredBytes);
   });
 
