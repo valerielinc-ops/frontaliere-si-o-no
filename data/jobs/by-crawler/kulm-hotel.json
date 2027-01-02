@@ -1,14 +1,14 @@
 {
   "crawlerKey": "kulm-hotel",
-  "assembledAt": "2027-01-01T09:07:21.316Z",
-  "runId": "179879407229979901",
+  "assembledAt": "2027-01-02T09:08:31.542Z",
+  "runId": "179888047129981341",
   "jobs": [
     {
       "id": "kulm-hotel-657db14b1a7a",
       "slug": "sous-chef-cucina-principale-16-punti-gaultmillau-in-un-grand-hotel-5-stelle-superior-m-w-d-kulm-hotel-st-moritz-pontresina",
       "slugByLocale": {
-        "en": "sous-chef-main-kitchen-16-gaultmillau-points-in-a-5-star-superior-grand-hotel-m-w-d-kulm",
         "it": "sous-chef-cucina-principale-16-punti-gaultmillau-in-un-grand-hotel-5-stelle-superior-m-w-d-kulm-hotel-st-moritz-pontresina",
+        "en": "sous-chef-main-kitchen-16-gaultmillau-points-in-a-5-star-superior-grand-hotel-m-w-d-kulm",
         "de": "souschef-hauptkuche-16-gaultmillau-punkte-in-einem-5-sterne-superior-grandhotel-m-w-d-kulm-hotel-st-moritz-pontresina",
         "fr": "sous-chef-cuisine-principale-16-gaultmillau-points-dans-un-grand-hotel-superieur-5-etoiles-h-f-d-kulm-hotel-st-moritz"
       },
@@ -34,7 +34,7 @@
       "url": "https://careers.kulm.com/en/vacancies/766",
       "source": "Kulm Hotel St. Moritz Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T09:07:10.396Z",
+      "crawledAt": "2027-01-02T09:08:21.471Z",
       "addressLocality": "Pontresina",
       "postalCode": "7504",
       "addressRegion": "GR",
@@ -57,6 +57,28 @@
       "requirementsByLocale": {},
       "department": "Grand Hotel Kronenhof",
       "pensum": "100%",
+      "previousSlugs": [
+        "sous-chef-main-kitchen-16-gaultmillau-points-in-a-5-star-superior-grand-hotel-m-w-d-kulm",
+        "sous-chef-cucina-principale-16-punti-gaultmillau-in-un-grand-hotel-5-stelle-superior-m-f-d-kulm-hotel-st-moritz"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "sous-chef-main-kitchen-16-gaultmillau-points-in-a-5-star-superior-grand-hotel-m-w-d-kulm",
+          "sous-chef-cucina-principale-16-punti-gaultmillau-in-un-grand-hotel-5-stelle-superior-m-f-d-kulm-hotel-st-moritz"
+        ],
+        "en": [
+          "sous-chef-cucina-principale-16-punti-gaultmillau-in-un-grand-hotel-5-stelle-superior-m-f-d-kulm-hotel-st-moritz"
+        ],
+        "de": [
+          "sous-chef-cucina-principale-16-punti-gaultmillau-in-un-grand-hotel-5-stelle-superior-m-f-d-kulm-hotel-st-moritz",
+          "sous-chef-main-kitchen-16-gaultmillau-points-in-a-5-star-superior-grand-hotel-m-w-d-kulm"
+        ],
+        "fr": [
+          "sous-chef-cucina-principale-16-punti-gaultmillau-in-un-grand-hotel-5-stelle-superior-m-f-d-kulm-hotel-st-moritz",
+          "sous-chef-main-kitchen-16-gaultmillau-points-in-a-5-star-superior-grand-hotel-m-w-d-kulm"
+        ]
+      },
+      "firstSeenAt": "2026-12-31T21:08:17.883Z",
       "salaryMin": 63500,
       "salaryMax": 79000,
       "salarySource": "estimated",
@@ -72,30 +94,8 @@
       },
       "streetAddress": "Pontresina",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-04-01T09:07:10.396Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T21:08:17.883Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "sous-chef-main-kitchen-16-gaultmillau-points-in-a-5-star-superior-grand-hotel-m-w-d-kulm",
-          "sous-chef-cucina-principale-16-punti-gaultmillau-in-un-grand-hotel-5-stelle-superior-m-f-d-kulm-hotel-st-moritz"
-        ],
-        "de": [
-          "sous-chef-cucina-principale-16-punti-gaultmillau-in-un-grand-hotel-5-stelle-superior-m-f-d-kulm-hotel-st-moritz",
-          "sous-chef-main-kitchen-16-gaultmillau-points-in-a-5-star-superior-grand-hotel-m-w-d-kulm"
-        ],
-        "fr": [
-          "sous-chef-cucina-principale-16-punti-gaultmillau-in-un-grand-hotel-5-stelle-superior-m-f-d-kulm-hotel-st-moritz",
-          "sous-chef-main-kitchen-16-gaultmillau-points-in-a-5-star-superior-grand-hotel-m-w-d-kulm"
-        ],
-        "en": [
-          "sous-chef-cucina-principale-16-punti-gaultmillau-in-un-grand-hotel-5-stelle-superior-m-f-d-kulm-hotel-st-moritz"
-        ]
-      },
-      "previousSlugs": [
-        "sous-chef-main-kitchen-16-gaultmillau-points-in-a-5-star-superior-grand-hotel-m-w-d-kulm",
-        "sous-chef-cucina-principale-16-punti-gaultmillau-in-un-grand-hotel-5-stelle-superior-m-f-d-kulm-hotel-st-moritz"
-      ]
+      "validThrough": "2027-04-01T09:08:21.471Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "kulm-hotel-be7bcb987c48",
@@ -128,7 +128,7 @@
       "url": "https://careers.kulm.com/en/vacancies/763",
       "source": "Kulm Hotel St. Moritz Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T09:07:10.326Z",
+      "crawledAt": "2027-01-02T09:08:21.399Z",
       "addressLocality": "St. Moritz",
       "postalCode": "7500",
       "addressRegion": "GR",
@@ -175,7 +175,7 @@
       },
       "streetAddress": "St. Moritz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-31T09:07:10.326Z",
+      "validThrough": "2027-03-31T09:08:21.399Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -209,7 +209,7 @@
       "url": "https://careers.kulm.com/en/vacancies/756",
       "source": "Kulm Hotel St. Moritz Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T09:07:09.456Z",
+      "crawledAt": "2027-01-02T09:08:20.524Z",
       "addressLocality": "Pontresina",
       "postalCode": "7504",
       "addressRegion": "GR",
@@ -262,7 +262,7 @@
       },
       "streetAddress": "Pontresina",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-06T09:07:09.456Z",
+      "validThrough": "2027-02-06T09:08:20.524Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -296,7 +296,7 @@
       "url": "https://careers.kulm.com/en/vacancies/696",
       "source": "Kulm Hotel St. Moritz Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T09:07:08.581Z",
+      "crawledAt": "2027-01-02T09:08:19.651Z",
       "addressLocality": "St. Moritz",
       "postalCode": "7500",
       "addressRegion": "GR",
@@ -352,7 +352,7 @@
       },
       "streetAddress": "St. Moritz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T09:07:08.581Z",
+      "validThrough": "2027-02-01T09:08:19.651Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -386,7 +386,7 @@
       "url": "https://careers.kulm.com/en/vacancies/680",
       "source": "Kulm Hotel St. Moritz Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T09:07:07.709Z",
+      "crawledAt": "2027-01-02T09:08:18.777Z",
       "addressLocality": "Pontresina",
       "postalCode": "7504",
       "addressRegion": "GR",
@@ -442,7 +442,7 @@
       },
       "streetAddress": "Pontresina",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-04-01T09:07:07.709Z",
+      "validThrough": "2027-04-01T09:08:18.777Z",
       "validThroughSource": "last-observed-window"
     }
   ]
