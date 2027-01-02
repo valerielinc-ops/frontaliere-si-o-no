@@ -304,6 +304,42 @@ describe('Adecco terms-title-unknown fake-portal proof', () => {
     });
   });
 
+  it('handler cannot rewrite scenario sink mutation history', async () => {
+    await withFakePortal(async (portal, port) => {
+      expect((await startAdeccoScenario(port)).status).toBe(200);
+      expect((await observe(port, 1)).status).toBe(204);
+      expect((await request(port, '/gravity-submit')).status).toBe(204);
+      const observer = portal.state.adeccoTermsTitleUnknown as Record<string, unknown>;
+      const recorded = inspectFakeApplicationSubmissionSinks(portal).sinkMutationEvents;
+      expect(recorded).toHaveLength(1);
+
+      const events = observer.submissionSinkMutationEvents as Array<Record<string, unknown>>;
+      const attempts = [
+        () => { events.length = 0; },
+        () => { events.push({ sequence: 2 }); },
+        () => { events[0].scenarioToken = observer.submissionScenarioToken; },
+        () => { observer.submissionSinkMutationEvents = []; },
+        () => { observer.submissionSinkMutationSequence = 0; },
+        () => { observer.submissionSinkMutationTrackingOverflow = false; },
+        () => { Object.defineProperty(observer, 'submissionSinkMutationEvents', { value: [] }); },
+        () => { Object.defineProperty(observer, 'submissionSinkMutationSequence', { value: 0 }); },
+        () => { delete observer.submissionSinkMutationEvents; },
+        () => { portal.state.adeccoTermsTitleUnknown = { ...observer }; },
+        () => { portal.resetSubmissionSinkLedger(); },
+      ];
+      for (const attempt of attempts) expect(attempt).toThrow();
+
+      expect(inspectFakeApplicationSubmissionSinks(portal).sinkMutationEvents).toEqual(recorded);
+      const completion = JSON.parse((await finalize(port, 1)).body);
+      expect(completion.terminal).toBe(false);
+      expect(completion.marker).toMatchObject({
+        proofStatus: 'unknown',
+        failedPredicate: 'sink_inventory_unknown',
+        actualSubmitAttempted: null,
+      });
+    });
+  });
+
   it('fails closed when another portal flow writes while an Adecco scenario token is active', async () => {
     await withFakePortal(async (portal, port) => {
       expect((await startAdeccoScenario(port)).status).toBe(200);

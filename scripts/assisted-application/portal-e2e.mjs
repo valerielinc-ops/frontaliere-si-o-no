@@ -736,6 +736,45 @@ export function isExpectedAdeccoTermsUnknownMarker(marker) {
     && typeof marker.actualSubmitAttempted === 'boolean';
 }
 
+/**
+ * Append-only record of the writes to the fake submission sinks. The portal's
+ * handlers share `state`, so the events and their counter live in this closure:
+ * `state` carries read-only views of frozen copies, and a handler that tries to
+ * rewrite the history throws instead of producing an edited proof.
+ */
+function createSubmissionSinkLedger(observer) {
+  let events = [];
+  let overflow = false;
+  const readOnly = (get) => ({ get, enumerable: true, configurable: false });
+  Object.defineProperties(observer, {
+    submissionSinkMutationSequence: readOnly(() => events.length),
+    submissionSinkMutationEvents: readOnly(() => Object.freeze([...events])),
+    submissionSinkMutationTrackingOverflow: readOnly(() => overflow),
+  });
+  const scenarioActive = () => observer.submissionSinkScenarioStarted
+    && ADECCO_SCENARIO_TOKEN_RE.test(String(observer.submissionScenarioToken || ''));
+  return {
+    record(sinkName, operation, scenarioToken) {
+      if (!scenarioActive()) return;
+      if (events.length >= 10000) {
+        overflow = true;
+        return;
+      }
+      events.push(Object.freeze({
+        sequence: events.length + 1,
+        scenarioToken: scenarioToken === observer.submissionScenarioToken ? scenarioToken : null,
+        sinkName,
+        operation,
+      }));
+    },
+    reset() {
+      if (scenarioActive()) throw new Error('fake submission sink ledger cannot be reset during a scenario');
+      events = [];
+      overflow = false;
+    },
+  };
+}
+
 export function fakePortal() {
   let state = {
     accounts: new Map(), verified: new Set(), sessions: new Set(), applications: [], widgetApplications: [],
@@ -752,8 +791,6 @@ export function fakePortal() {
       observerSealBodyDeadlineMs: 5000, observerSealBodyLifecycle: null,
       submissionSinkBaseline: null, submissionSinkScenarioStarted: false,
       submissionScenarioToken: null,
-      submissionSinkMutationSequence: 0, submissionSinkMutationEvents: [],
-      submissionSinkMutationTrackingOverflow: false,
       observerSubmitAttempts: 0, submitAttempts: 0, finalButtonClicks: 0, lateSubmitAttempts: 0,
       submitRequestsStarted: 0, submitRequestsCompleted: 0, submitRequestsFailed: 0,
       submitRequestsInFlight: 0, submitRequestsRejected: 0, submitPostSealAttempts: 0,
@@ -771,23 +808,9 @@ export function fakePortal() {
     registrationNeedsAnswerAfterValidation: false, registrationNeedsAnswer: false, registrationRequests: 0,
     registeredPermit: '', unverifiedLoginStaysOnSignIn: false, omitNextRegistrationSubmit: false,
   };
+  const submissionSinkLedger = createSubmissionSinkLedger(state.adeccoTermsTitleUnknown);
   const recordSubmissionSinkMutation = (sinkName, operation, scenarioToken = null) => {
-    const observer = state.adeccoTermsTitleUnknown;
-    if (!observer.submissionSinkScenarioStarted
-        || !ADECCO_SCENARIO_TOKEN_RE.test(String(observer.submissionScenarioToken || ''))) return;
-    if (!isSafeCounter(observer.submissionSinkMutationSequence)
-        || observer.submissionSinkMutationSequence >= Number.MAX_SAFE_INTEGER
-        || observer.submissionSinkMutationEvents.length >= 10000) {
-      observer.submissionSinkMutationTrackingOverflow = true;
-      return;
-    }
-    observer.submissionSinkMutationSequence += 1;
-    observer.submissionSinkMutationEvents.push({
-      sequence: observer.submissionSinkMutationSequence,
-      scenarioToken: scenarioToken === observer.submissionScenarioToken ? scenarioToken : null,
-      sinkName,
-      operation,
-    });
+    submissionSinkLedger.record(sinkName, operation, scenarioToken);
   };
   const trackSubmissionSinkCounters = (owner, propertySinkNames) => {
     const names = new Map(Object.entries(propertySinkNames));
@@ -872,7 +895,10 @@ export function fakePortal() {
   const gravityCounters = trackSubmissionSinkCounters(state.gravityApplication, { submissions: 'gravitySubmissions' });
   state.gravityApplication = gravityCounters.proxy;
   const adeccoSubmissionCounters = trackSubmissionSinkCounters(state.adeccoTermsTitleUnknown, { submitAttempts: 'adeccoSubmissions' });
-  state.adeccoTermsTitleUnknown = adeccoSubmissionCounters.proxy;
+  // Swapping the whole observer would swap its ledger too.
+  Object.defineProperty(state, 'adeccoTermsTitleUnknown', {
+    value: adeccoSubmissionCounters.proxy, enumerable: true, writable: false, configurable: false,
+  });
   state.applications = trackSubmissionSinkArray('applications', state.applications);
   state.widgetApplications = trackSubmissionSinkArray('widgetApplications', state.widgetApplications);
   state.rhbApplications = trackSubmissionSinkArray('rhbApplications', state.rhbApplications);
@@ -2812,7 +2838,7 @@ export function fakePortal() {
     receiptJobParam = 'jobid';
   };
   state.adeccoTermsTitleUnknown.submissionSinkBaseline = inspectFakeApplicationSubmissionSinks({ state, coop, successFactorsCustom, umantis, workday });
-  return { server, state, coop, successFactorsCustom, umantis, workday, bindReceiptJobId, resetReceiptJobBinding, hasCurrentReceiptKey };
+  return { server, state, coop, successFactorsCustom, umantis, workday, bindReceiptJobId, resetReceiptJobBinding, hasCurrentReceiptKey, resetSubmissionSinkLedger: submissionSinkLedger.reset };
 }
 
 /**
@@ -3823,7 +3849,7 @@ async function agentNavigationChecks({ base, state, executablePath, run, check, 
 }
 
 async function main() {
-  const { server, state, coop, successFactorsCustom, umantis, workday, bindReceiptJobId, resetReceiptJobBinding, hasCurrentReceiptKey } = fakePortal();
+  const { server, state, coop, successFactorsCustom, umantis, workday, bindReceiptJobId, resetReceiptJobBinding, hasCurrentReceiptKey, resetSubmissionSinkLedger } = fakePortal();
   const dir = await mkdtemp(path.join(tmpdir(), 'aa-portal-e2e-'));
   const tlsFixture = await createWorkdayTlsFixture(dir);
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
@@ -4054,9 +4080,7 @@ async function main() {
     state.adeccoTermsTitleUnknown.submissionSinkBaseline = null;
     state.adeccoTermsTitleUnknown.submissionSinkScenarioStarted = false;
     state.adeccoTermsTitleUnknown.submissionScenarioToken = null;
-    state.adeccoTermsTitleUnknown.submissionSinkMutationSequence = 0;
-    state.adeccoTermsTitleUnknown.submissionSinkMutationEvents = [];
-    state.adeccoTermsTitleUnknown.submissionSinkMutationTrackingOverflow = false;
+    resetSubmissionSinkLedger();
     adeccoObserverFlush.expectedObservations = 0;
     adeccoObserverFlush.sealed = false;
     adeccoObserverFlush.postSealEvents = 0;
