@@ -8,11 +8,9 @@
  * the brand's own career portal (https://www.omegawatches.com/careers/list)
  * sits behind an Akamai WAF that hard-blocks EVERY datacenter egress we can
  * use — GitHub Actions runners get HTTP 403 on the list page (verified in the
- * crawler-group-21 run logs), and the Jina Reader clean-IP pool gets Akamai
- * "Access Denied" (edgesuite reference) on every attempt. The SAME jobs are
- * published on the group-wide job finder at https://www.swatchgroup.com — a
- * server-rendered Drupal site (NOT a JS SPA) that serves full HTML and is
- * reachable through the sanctioned Jina egress proxy. Both portals front the
+ * crawler-group-21 run logs). The SAME jobs are published on the group-wide
+ * job finder at https://www.swatchgroup.com — a server-rendered Drupal site
+ * (NOT a JS SPA) that a real browser reads directly. Both portals front the
  * same Lumesse TalentLink ATS (identical apply URLs on
  * apply5.lumessetalentlink.com and the same country taxonomy id 40 for
  * Switzerland).
@@ -36,9 +34,8 @@
  *   - div#jl                            — job location (street / zip city (region) / country)
  *   - a[href*=lumessetalentlink.com]    — TalentLink apply URL
  *
- * Fetch strategy: direct fetch first (works if the runner IP is clean), then
- * the shared Jina Reader proxy fallback (scripts/lib/jina-proxy.mjs) — the
- * same sanctioned direct-then-Jina pattern as clinique-cic-job-parser.mjs.
+ * Fetch strategy: the headless browser of the crawler image
+ * (scripts/lib/antibot-fetch.mjs, rung `browser`), one page every 2.5 s.
  *
  * Exports the functions required by the crawler template:
  *   - fetchAllOmegaJobs()     — Fetch and parse all Swiss OMEGA jobs
@@ -49,9 +46,9 @@
 import { identifiedPostingPublication } from './identified-posting-publication.mjs';
 import { mergeSourcePostingDates, sourcePostingDateFields, withLegacyPostingDay } from './source-posting-date.mjs';
 import { detectLang } from './dedicated-crawler-common.mjs';
-import { fetchHtml, slugify, stripHtml } from './crawler-template.mjs';
+import { slugify, stripHtml } from './crawler-template.mjs';
 import { inferAnyCanton } from './target-swiss-locations.mjs';
-import { encodeJinaTargetUrl } from './jina-proxy.mjs';
+import { createAntiBotFetcher } from './antibot-fetch.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -68,7 +65,6 @@ const listUrl = (page) =>
 // 92 Swiss jobs group-wide ≈ 10 pages today; hard cap so a pager regression
 // can never turn into an unbounded crawl.
 const MAX_LIST_PAGES = 30;
-const DETAIL_DELAY_MS = 500;
 // The brand logo on each card/detail is the only OMEGA discriminator on the
 // group-wide portal.
 const OMEGA_LOGO_MARKER = 'brands-logos/omega.png';
@@ -237,45 +233,24 @@ export function detectContractType(title = '', text = '') {
   return 'permanent';
 }
 
-/* ── HTTP Client ───────────────────────────────────────────── */
-
-const USER_AGENT = process.env.JOBS_CRAWLER_USER_AGENT
-  || 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36';
+/* ── Page reader ───────────────────────────────────────────── */
 
 /**
- * Percent-encode the query-string delimiters of a target URL for Jina Reader.
+ * Read swatchgroup.com with the headless browser of the crawler image.
  *
- * Jina parses the OUTER request's query string as its own API parameters, so
- * an unencoded `...job-finder?jf_country=40&page=0` collides with Jina's own
- * `page` param (a 1-indexed PDF-page selector with a `>= 1` validator → our
- * 0-based pager gets an HTTP 400 ParamValidationError). Encoding `?`, `&`
- * and `=` makes the whole query part of the target URL path, which Jina
- * decodes and forwards verbatim (verified live: encoded and unencoded
- * `jf_country=40` return the identical filtered result set).
+ * The site leaves plain HTTP clients hanging, and the third-party reader this
+ * parser used instead rations us: from 30 December 2026 every run stopped
+ * halfway through the list with HTTP 429. A real browser gets the pages
+ * directly, one every few seconds.
  */
-// Deprecated local alias: the encoding now lives in the shared proxy module
-// (jinaProxiedRequest applies it to every consumer by construction, and it is
-// idempotent). Kept as an export so existing tests/callers keep working.
-export const jinaSafeUrl = encodeJinaTargetUrl;
-
-/**
- * Fetch a page through the shared HTML transport.
- *
- * This parser used to reimplement direct fetch + Jina fallback here. That
- * bypassed fetchWithRetry(), so a transient connection failure spent the
- * entire direct attempt before entering the proxy path. The shared helper
- * keeps the same direct-first/Jina behavior while applying the repository's
- * bounded retry contract to every attempt.
- */
-export async function fetchPage(url) {
-  return fetchHtml(url, {
-    timeoutMs: Number(process.env.JOBS_CRAWLER_TIMEOUT_MS) || 20000,
-    headers: {
-      Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-      'Accept-Language': 'en-US,en;q=0.9,de;q=0.8,fr;q=0.7',
-      'User-Agent': USER_AGENT,
-    },
-  });
+function createPageReader(browser) {
+  return async (url) => {
+    const html = await browser.fetchHtml(url);
+    if (html) return html;
+    // An unread page is a failed run that keeps the previous jobs, never an
+    // empty or partial list.
+    throw Object.assign(new Error(`OMEGA page not readable: ${url}`), { specListingFailure: true });
+  };
 }
 
 /* ── List Page Parser ─────────────────────────────────────── */
@@ -432,7 +407,16 @@ function extractRequirements(sections = {}) {
  * IMPORTANT: Only set source-locale fields. Other locales are filled
  * by the AI localization step and translate-pending pipeline.
  */
-export async function fetchAllOmegaJobs() {
+export async function fetchAllOmegaJobs({ createBrowserFetcher = createAntiBotFetcher } = {}) {
+  const browser = createBrowserFetcher({ step: 'browser' });
+  try {
+    return await collectOmegaJobs(createPageReader(browser));
+  } finally {
+    await browser.close();
+  }
+}
+
+async function collectOmegaJobs(fetchPage) {
   console.log(`🔍 Fetching OMEGA SA jobs`);
   console.log(`   Platform: Swatch Group job finder (Drupal, Lumesse TalentLink ATS)`);
   console.log(`   List URL: ${listUrl(0)}`);
@@ -470,7 +454,6 @@ export async function fetchAllOmegaJobs() {
       seen.add(listing.jobId);
       omegaListings.push(listing);
     }
-    await new Promise((r) => setTimeout(r, 300));
   }
 
   console.log(`  📦 Found ${omegaListings.length} OMEGA Switzerland jobs`);
@@ -488,7 +471,6 @@ export async function fetchAllOmegaJobs() {
     try {
       const detailHtml = await fetchPage(listing.url);
       detail = parseDetailPage(detailHtml, listing.url, listing.title);
-      await new Promise((r) => setTimeout(r, DETAIL_DELAY_MS)); // Rate limiting
     } catch (err) {
       console.warn(`  ⚠️ Failed to fetch detail page for "${listing.title}": ${err?.message || err}`);
     }

@@ -32,6 +32,10 @@ function detail(family: Family, records: Posting[]) {
   if (family === 'omega') return `${ld}<img src="brands-logos/omega.png"><h1><span class="field f-n-title">${TITLE}</span></h1><div id="jl"><p>Location</p>Lugano, Switzerland</div>`;
   return ld;
 }
+/** Omega reads its pages with the crawler's headless browser: answer in its place. */
+const omegaBrowser = (answer: (url: string) => string) => ({
+  createBrowserFetcher: () => ({ fetchHtml: async (url: string) => answer(url), close: async () => {} }),
+});
 async function crawl(family: Family, records: Posting[], { locationless = false, detailHeading = TITLE } = {}) {
   const html = detail(family, records).replace(`<span class="field f-n-title">${TITLE}</span>`, `<span class="field f-n-title">${detailHeading}</span>`);
   if (family === 'mcdo') {
@@ -52,15 +56,13 @@ async function crawl(family: Family, records: Posting[], { locationless = false,
     return fetchAllNovelisJobs();
   }
   const list = `<div class="card h-100"><img src="brands-logos/omega.png"><h4 class="card-title"><a href="/en/job/123">${TITLE}</a></h4><p class="card__text">Swiss source role</p></div>`;
-  vi.stubGlobal('fetch', vi.fn(async (url: string | URL) => new Response(String(url).includes('job-finder')
-    ? (new URL(String(url)).searchParams.get('page') === '0' ? list : '<html></html>') : html)));
-  return fetchAllOmegaJobs();
+  return fetchAllOmegaJobs(omegaBrowser((url) => (url.includes('job-finder')
+    ? (new URL(url).searchParams.get('page') === '0' ? list : '<html></html>') : html)));
 }
 beforeEach(() => {
   fetchHtml.mockReset();
-  // Omega now uses the shared HTML transport. Keep this cross-parser fixture
-  // bound to its existing global-fetch stub unless a parser-specific branch
-  // installs its own list/detail implementation below.
+  // Bound to the global-fetch stub unless a parser-specific branch installs
+  // its own list/detail implementation below.
   fetchHtml.mockImplementation(async (url: string, options?: RequestInit) => {
     const response = await globalThis.fetch(url, options);
     return response.text();
@@ -125,11 +127,9 @@ it('Omega does not assign a listing-matched date to a different emitted heading'
 it('Omega propagates a later listing-page failure', async () => {
   const list = `<div class="card h-100"><img src="brands-logos/omega.png"><h4 class="card-title"><a href="/en/job/123">${TITLE}</a></h4><p class="card__text">Swiss source role</p></div>`;
   const failure = new Error('page 2 down');
-  vi.stubGlobal('fetch', vi.fn(async (url: string | URL) => {
-    const value = String(url);
-    if (!value.includes('job-finder')) return new Response(detail('omega', [posting('omega')]));
-    if (new URL(value).searchParams.get('page') === '0') return new Response(list);
+  await expect(fetchAllOmegaJobs(omegaBrowser((url) => {
+    if (!url.includes('job-finder')) return detail('omega', [posting('omega')]);
+    if (new URL(url).searchParams.get('page') === '0') return list;
     throw failure;
-  }));
-  await expect(fetchAllOmegaJobs()).rejects.toBe(failure);
+  }))).rejects.toBe(failure);
 });
