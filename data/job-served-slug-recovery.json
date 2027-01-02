@@ -1,0 +1,243 @@
+{
+  "_doc": "Addresses served until 2027-01-01 and lost in the publication of 2027-01-02 (build 1798846999352): job ID, locale, slug. scripts/record-served-job-slugs.mjs adds them to the slug history of the jobs still in the slices. Delete this file once those addresses answer 301.",
+  "jobs": {
+    "agroscope-1d24b3fe1d45": {
+      "it": "responsabile-hr-agroscope-bern",
+      "de": "hr-leiter-in-agroscope-bern"
+    },
+    "agroscope-3fbd53f8572a": {
+      "it": "assistente-tecnico-nella-costruzione-di-foraggi-agroscope-bern",
+      "de": "technische-hilfskraft-im-futterbau-agroscope-bern"
+    },
+    "agroscope-ec30730dbde1": {
+      "it": "apprendista-laboratorista-in-chimica-afc-agroscope-bern",
+      "de": "lernende-als-chemielaborant-in-efz-agroscope-bern"
+    },
+    "ariston-group-3f4867aced5f": {
+      "it": "tecnico-assistenza-pompe-di-calore-80-100-m-f-area-lorda-zurigo-ariston-group-zurich"
+    },
+    "arxada-301b1e6ccceb": {
+      "it": "partner-aziendale-delle-risorse-umane-visp-arxada-basel"
+    },
+    "chopard-2b823eca6ecf": {
+      "it": "decorateur-angleur-f-m-d-chopard-winkel",
+      "fr": "decorateur-angleur-h-f-d-chopard-winkel"
+    },
+    "chuv-313787": {
+      "it": "ase-in-stsa-unita-di-ospedalizzazione-per-minori-upmh-chuv-lausanne",
+      "en": "ase-in-stsa-hospitalization-unit-for-minors-upmh-chuv-lausanne",
+      "fr": "ase-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-lausanne"
+    },
+    "chuv-316645": {
+      "it": "medico-ospedaliero-o-medico-associato-con-supaa-chuv-yverdon-les-bains",
+      "fr": "medecin-hospitalier-ere-ou-medecin-associe-e-aupres-du-supaa-chuv-yverdon-les-bains"
+    },
+    "chuv-317085": {
+      "it": "assc-in-stsa-unita-di-ospedalizzazione-per-major-upch-chuv-lausanne",
+      "en": "assc-in-stsa-hospitalization-unit-for-majors-upch-chuv-lausanne",
+      "fr": "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-majeurs-upch-chuv-lausanne"
+    },
+    "chuv-318866": {
+      "it": "assc-in-stsa-unita-di-ospedalizzazione-per-minori-upmh-chuv-lausanne",
+      "en": "assc-in-stsa-hospitalization-unit-for-minors-upmh-chuv-lausanne",
+      "fr": "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-lausanne"
+    },
+    "chuv-319165": {
+      "it": "ergoterapista-per-il-servizio-universitario-di-psichiatria-avanzata-chuv-lausanne",
+      "fr": "ergotherapeute-pour-le-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-lausanne"
+    },
+    "chuv-319907": {
+      "en": "apprentice-laboratory-technician-cfc-specializing-in-chemistry-chuv-lausanne",
+      "de": "auszubildende-laborantin-e-cfc-option-chemie-chuv-lausanne"
+    },
+    "chuv-320125": {
+      "it": "infermiera-per-il-servizio-universitario-di-psichiatria-avanzata-chuv-lausanne",
+      "fr": "infirmier-ere-pour-le-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-lausanne"
+    },
+    "chuv-320207": {
+      "it": "data-manager-data-steward-in-ricerca-clinica-presso-supaa-chuv-lausanne",
+      "fr": "data-manager-data-steward-en-recherche-clinique-au-supaa-chuv-lausanne"
+    },
+    "company-3gt9d": {
+      "it": "detailhandelsfachfrau-mann-cfc-gestalten-von-einkaufserlebnissen-coop-city-bern"
+    },
+    "company-6amf6z": {
+      "it": "divisione-talent-learning-lead-smart-buildings-abb-svizzera-sede-ticino-bassins"
+    },
+    "company-j3rgur": {
+      "it": "metzger-in-fleischfachfrau-fleischfachmann-coop-genossenschaft-interlaken"
+    },
+    "company-pi6knv": {
+      "it": "kauffrau-mann-cfc-coop-basel"
+    },
+    "company-t8r8ic": {
+      "it": "lagermitarbeiter-in-ultrafrische-fleisch-sonntags-coop-genossenschaft-bern"
+    },
+    "company-y6u7sg": {
+      "it": "verkaufer-in-food-coop-genossenschaft-sigriswil",
+      "en": "verkaufer-in-food-coop-genossenschaft-sigriswil",
+      "fr": "verkaufer-in-food-coop-genossenschaft-sigriswil"
+    },
+    "coople-com-07dd552bcf86": {
+      "it": "fachfrau-fachmann-gesundheit-fage-cfc-coople-ag-horgen"
+    },
+    "coople-com-82558bc8e009": {
+      "en": "nursing-assistant-coople-ag-altendorf-1f2ffa",
+      "fr": "aide-soignant-e-coople-ag-altendorf-q5x727"
+    },
+    "etavis-2c8b43baecf3": {
+      "it": "tecnico-di-assistenza-f-m-d-80-100-etavis-jag-jakob-bern",
+      "de": "servicemonteur-w-m-d-80-100-etavis-jag-jakob-bern"
+    },
+    "etavis-45712847d389": {
+      "it": "installatore-elettrico-industrie-ambiente-biel-e-solothurn-m-f-d-80-100-etavis-jag-jakob-bern"
+    },
+    "etavis-e3d75c06ce54": {
+      "it": "responsabile-costruzioni-fitter-f-m-d-80-100-etavis-jag-jakob-bern",
+      "de": "bauleitender-monteur-w-m-d-80-100-etavis-jag-jakob-bern"
+    },
+    "gzo-wetzikon-fbb84c062968": {
+      "en": "oberarztin-oberarzt-medizinische-onkologie-80-100-gestalten-sie-con-uns-la-onkologie-von-morgen-gzo-spital-wetzikon",
+      "de": "oberarztin-oberarzt-medizinische-onkologie-80-100-gestalten-sie-con-uns-la-onkologie-von-morgen-gzo-spital-wetzikon",
+      "fr": "oberarztin-oberarzt-medizinische-onkologie-80-100-gestalten-sie-con-uns-la-onkologie-von-morgen-gzo-spital-wetzikon"
+    },
+    "hirslanden-dabbde27f52e": {
+      "it": "mitarbeiterin-collaboratore-trice-hotelservice-a-50-hirslanden-klinik-bern"
+    },
+    "manor-62ddd9b8d7a3": {
+      "it": "collaboratore-visual-merchandising-80-manor-ag-basel",
+      "fr": "collaborateur-trice-visual-merchandising-80-manor-ag-basel"
+    },
+    "manor-9331f1f33de3": {
+      "it": "collaboratore-di-vendita-parfumerie-cdi-50-manor-ag-basel",
+      "fr": "collaborateur-trice-vente-parfumerie-cdi-50-manor-ag-basel"
+    },
+    "manor-e58aa04a1fa6": {
+      "it": "addetto-a-al-visual-merchandising-80-manor-ag-basel",
+      "de": "mitarbeiter-in-visual-merchandising-80-manor-ag-basel"
+    },
+    "manor-fe9fe14b9a44": {
+      "it": "addetto-a-alle-vendite-profumeria-50-manor-ag-basel",
+      "de": "mitarbeiter-in-verkauf-parfumerie-50-manor-ag-basel"
+    },
+    "mcdonald-s-switzerland-416ad71b5b7a": {
+      "it": "apprendistato-nel-restauro-del-sistema-cfc-mcdonald-s-switzerland-crissier-f8142bd39b",
+      "fr": "apprenti-e-en-restauration-de-systeme-cfc-mcdonald-s-switzerland-crissier-j370du"
+    },
+    "mcdonald-s-switzerland-4f78dd74b75c": {
+      "fr": "apprenti-e-en-restauration-de-systeme-afp-mcdonald-s-switzerland-buelach"
+    },
+    "mcdonald-s-switzerland-ad3f1f436076": {
+      "it": "apprendistato-nel-restauro-del-sistema-cfc-mcdonald-s-switzerland-crissier-5307de4197",
+      "fr": "apprenti-e-en-restauration-de-systeme-cfc-mcdonald-s-switzerland-crissier-j3714j"
+    },
+    "mcdonald-s-switzerland-bfc827cd9bc7": {
+      "it": "apprendistato-nel-restauro-del-sistema-cfc-mcdonald-s-switzerland-crissier-0ca4cc2064",
+      "fr": "apprenti-e-en-restauration-de-systeme-cfc-mcdonald-s-switzerland-crissier-4h2mex"
+    },
+    "medimeo-107cedc1803d": {
+      "it": "specialista-in-ginecologia-e-ostetricia-40-100-la-tua-transizione-dall-ospedale-alla-pratica-medimeo-ag-zurich"
+    },
+    "medimeo-3cbf06cce48a": {
+      "it": "pediatrician-m-f-d-posizione-di-pratica-in-svizzera-con-onboarding-60-100-medimeo-ag-zurich",
+      "de": "kinderarzt-kinderarztin-m-w-d-praxisstelle-in-der-schweiz-mit-einarbeitung-60-100-medimeo-ag-zurich"
+    },
+    "medimeo-3e0b01ca292c": {
+      "it": "radiologia-specialistica-80-100-spettro-completo-messa-a-fuoco-propria-medimeo-ag-baden",
+      "de": "facharztin-facharzt-radiologie-80-100-volles-spektrum-eigener-schwerpunkt-medimeo-ag-baden"
+    },
+    "medimeo-631892adbdf4": {
+      "it": "medico-generale-medico-di-famiglia-60-100-20-minuti-da-costanza-medimeo-ag-zurich",
+      "de": "allgemeinmediziner-hausarztin-60-100-20-minuten-von-konstanz-medimeo-ag-zurich"
+    },
+    "psgn-1098bbdae16a": {
+      "de": "oberarztin-oberarzt-mbf-psychiatrie-st-gallen-pfafers"
+    },
+    "psgn-b81dbc94648a": {
+      "de": "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-cx1m37"
+    },
+    "seco-jobroom-0d17d48b-db29-4486-b1d6-67eccd48ae49": {
+      "it": "capo-sezione-salari-e-condizioni-di-lavoro-bundesamt-fur-statistik-bfs-lugano"
+    },
+    "seco-jobroom-19f3e5d9-1268-4e63-adee-8eff23ff6c30": {
+      "it": "farmacista-gerente-a-80-100-medbase-rose-19f3e5d9"
+    },
+    "seco-jobroom-1c01117c-e9a6-4963-9318-b3cd4f54bcc2": {
+      "it": "capo-sezione-contabilita-economica-nazionale-e-analisi-macroeconomiche-bundesamt-fur-statistik-bfs-lugano"
+    },
+    "seco-jobroom-b36bdec0-1c34-4585-b1da-c78333e938da": {
+      "it": "giardiniere-paesaggista-m-f-d-das-team-ag-vevey-b36bdec0",
+      "fr": "paysagiste-h-f-d-das-team-ag-vevey-b36bdec0"
+    },
+    "seco-jobroom-bfb32d7a-2db1-4b91-88de-55af74c8610a": {
+      "it": "responsabile-del-team-assistenza-post-vendita-responsabile-del-team-assistenza-post-vendita-careerplus-sa-bfb32d7a"
+    },
+    "seco-jobroom-d15da119-7b07-4305-a033-aabd39c504b0": {
+      "it": "tecnico-di-protezione-antincendio-100-agi-ag-fur-isolierungen-zizers"
+    },
+    "seco-jobroom-fdc78217-cf0b-462e-a81e-3393f17a7d6e": {
+      "it": "area-sales-manager-en-ang-all-lhh-fribourg-fdc78217"
+    },
+    "stadt-zuerich-691a79b17f6c": {
+      "de": "kindheitspadagog-in-hf-stadt-zurich-zurich",
+      "fr": "kindheitspadagog-in-hf-stadt-zurich-zurich"
+    },
+    "stadt-zuerich-7fbfffba9e11": {
+      "it": "fachperson-betreuung-kinder-cfc-stadt-zurich-zurich-26fbce9507",
+      "en": "fachperson-betreuung-kinder-cfc-stadt-zurich-zurich-26fbce9507",
+      "de": "fachperson-betreuung-kinder-cfc-stadt-zurich-zurich-26fbce9507",
+      "fr": "fachperson-betreuung-kinder-cfc-stadt-zurich-zurich-26fbce9507"
+    },
+    "stadt-zuerich-dbaa4b18c317": {
+      "it": "fachperson-betreuung-kinder-cfc-stadt-zurich-zurich-3ee3a652e1"
+    },
+    "strabag-0cf467ab918b": {
+      "it": "meccanico-a-di-macchine-edili-efz-strabag-bmti-gmbh-erstfeld",
+      "de": "baumaschinenmechaniker-in-efz-strabag-bmti-gmbh-erstfeld"
+    },
+    "triaplus-89b271144dc6": {
+      "it": "cappellano-m-f-d-triaplus-ag-basel",
+      "de": "seelsorgerin-w-m-d-triaplus-ag-basel"
+    },
+    "ubs-2fdd3247e990": {
+      "it": "office-manager-ilanz-80-100-ubs-zurich",
+      "en": "office-manager-ilanz-80-100-ubs-zurich"
+    },
+    "ubs-7f6c70e18863": {
+      "it": "senior-client-consulente-affluent-eaux-vives-ubs-zurich",
+      "en": "senior-client-adviser-affluent-eaux-vives-ubs-zurich",
+      "de": "senior-client-berater-affluent-eaux-vives-ubs-zurich"
+    },
+    "valiant-bank-95b7b2fc95ae": {
+      "it": "consulente-di-pianificazione-finanziaria-80-100-valiant-bank-ag-bern",
+      "fr": "conseiller-ere-en-planification-financiere-80-100-valiant-bank-ag-bern"
+    },
+    "valiant-bank-b7cc7c435a3f": {
+      "it": "consulente-precauzionale-clienti-aziendali-managing-director-80-100-valiant-bank-ag-st-gallen",
+      "de": "vorsorgeberater-in-firmenkunden-mandatsleitung-80-100-valiant-bank-ag-st-gallen"
+    },
+    "valora-0e5af8f62c28": {
+      "it": "verkauferin-avec-20-std-valora-group-wangen"
+    },
+    "vista-30b14da984c7": {
+      "it": "infermiere-dipl-fage-40-m-w-vista-augenpraxen-kliniken-baden",
+      "de": "fage-dipl-pflegefachperson-40-m-w-vista-augenpraxen-kliniken-baden"
+    },
+    "work4youag-ch-work4youag-ch-3b0c4b832cdc": {
+      "de": "operativer-einkauf-100-a-muttenz-region-basel-work4youag-ch-work4youag-ch-ch"
+    },
+    "yellowshark-23382cd200b9": {
+      "it": "gartner-neuanlagen-m-w-zug-zg-yellowshark-ch",
+      "en": "gartner-neuanlagen-m-w-zug-zg-yellowshark-ch",
+      "de": "gartner-neuanlagen-m-w-zug-zg-yellowshark-ch",
+      "fr": "gartner-neuanlagen-m-w-zug-zg-yellowshark-ch"
+    },
+    "yellowshark-43a47e579855": {
+      "fr": "plattenleger-m-w-zurich-zh-yellowshark-ch"
+    },
+    "zfv-unternehmungen-9a12665edccb": {
+      "it": "cuoco-m-f-zfv-unternehmungen-epalinges",
+      "fr": "cuisinier-ere-zfv-unternehmungen-epalinges"
+    }
+  }
+}

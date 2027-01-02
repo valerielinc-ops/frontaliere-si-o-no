@@ -1024,6 +1024,12 @@ jobs:
         if: always() && steps.checkout.outcome == 'success' && inputs.dry_run != true && (github.run_attempt == 1 || steps.recovery_guard.outcome == 'success')
         continue-on-error: true
         run: node scripts/release-translation-holds.mjs
+      # The deploy derives a slug again when a job's town changes. Keep the slug
+      # it serves today in the history, or the address is lost at the next change.
+      - name: Record the served job slugs in the slug history
+        if: always() && steps.checkout.outcome == 'success' && inputs.dry_run != true && (github.run_attempt == 1 || steps.recovery_guard.outcome == 'success')
+        continue-on-error: true
+        run: node scripts/record-served-job-slugs.mjs
       - name: "Phase 3: Regenerate locale slugs"
         id: slug_regeneration
         if: always() && steps.checkout.outcome == 'success' && inputs.dry_run != true && (github.run_attempt == 1 || steps.recovery_guard.outcome == 'success')
