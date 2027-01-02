@@ -668,6 +668,9 @@ async function collectIntegraBiosciencesJobs(readListing, readDetail) {
     try {
       detailHtml = await readSourceHtml(() => readDetail(card.detailUrl), `detail ${card.detailUrl}`);
     } catch (cause) {
+      // The crawler summary only carries the counts: without this line the log never says why a run stopped.
+      const reason = cause?.cause?.cause?.message || cause?.cause?.message || cause?.message || cause;
+      console.warn(`  ⚠️ "${title}": ${card.detailUrl} could not be read (${reason}).`);
       throw detailSnapshotFailure(swissCards.length, 1, cause);
     }
     const detail = parseDetailPage(detailHtml);
@@ -693,6 +696,7 @@ async function collectIntegraBiosciencesJobs(readListing, readDetail) {
     // Business Area: … Location: …"); such a card is not published any more.
     const descriptionText = detail.description || '';
     if (!meetsSourceBodyFloor(descriptionText)) {
+      console.warn(`  ⚠️ "${title}": ${card.detailUrl} has no usable vacancy text (${descriptionText.length} characters).`);
       throw detailSnapshotFailure(swissCards.length, 1);
     }
 
