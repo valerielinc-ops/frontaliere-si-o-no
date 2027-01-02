@@ -190,6 +190,16 @@
       "queueId": "job-2027-01-01",
       "via": "playwright-robot",
       "robotEvidence": "active_stories +1"
+    },
+    {
+      "id": "article-2027-01-01",
+      "kind": "story",
+      "sourceKind": "article",
+      "day": "2027-01-01",
+      "ts": "2027-01-02T17:37:37.150Z",
+      "queueId": "article-2027-01-01",
+      "via": "playwright-robot",
+      "robotEvidence": "active_stories +1"
     }
   ]
 }
