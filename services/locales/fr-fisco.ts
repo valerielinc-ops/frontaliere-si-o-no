@@ -668,7 +668,7 @@ const frFisco: Record<string, string> = {
  'fisco.landing.cta.comparators': 'Comparer le coût de la vie',
 
  // AI-extractable comparison table: old vs new cross-border workers
- 'fisco.table.caption': 'Comparaison Fiscale : Anciens vs Nouveaux Frontaliers 2026',
+ 'fisco.table.caption': 'Comparaison Fiscale : Anciens vs Nouveaux Frontaliers 2027',
  'fisco.table.col.aspect': 'Aspect',
  'fisco.table.col.old': 'Anciens frontaliers',
  'fisco.table.col.new': 'Nouveaux frontaliers',
@@ -687,13 +687,13 @@ const frFisco: Record<string, string> = {
  'fisco.table.row5.aspect': 'Net estimé : célibataire, 35 ans, 60 000 CHF bruts',
  'fisco.table.row5.old': 'environ 48 500 CHF',
  'fisco.table.row5.new': 'environ 39 800 CHF après l\'IRPEF',
- 'fisco.table.note': 'Estimation pour 2026, sans enfant ni autre revenu. Cotisations : AVS/AI/APG 5,3 %, chômage 1,1 %, accidents 0,7 %, maladie 0,8 % et deuxième pilier au minimum légal (à 35 ans, 10 % de la part du salaire au-dessus de 26 460 CHF, dont la moitié à votre charge). Les taux accidents et maladie sont des valeurs courantes et varient selon l\'employeur. Impôt à la source au Tessin : 8,4 % pour l\'ancien frontalier (barème A0), 6,7 % pour le nouveau (barème R0). Pour le nouveau, l\'estimation déduit aussi toutes ces cotisations du revenu et applique l\'abattement de 10 000 euros, la déduction pour salariés, les surtaxes régionales et communales de 2 %, le crédit pour l\'impôt suisse et un cours de 1,08 euro par franc. La prime d\'une caisse maladie suisse n\'est pas comprise : qui en choisit une la paie en plus.',
- 'fisco.table.source': 'Canton du Tessin DFE, Agenzia delle Entrate, 2026',
+ 'fisco.table.note': 'Estimation pour 2027, sans enfant ni autre revenu. Cotisations : AVS/AI/APG 5,3 %, chômage 1,1 %, accidents 0,7 %, maladie 0,8 % et deuxième pilier au minimum légal (à 35 ans, 10 % de la part du salaire au-dessus de 26 880 CHF, dont la moitié à votre charge). Les taux accidents et maladie sont des valeurs courantes et varient selon l\'employeur. Impôt à la source au Tessin : 8,5 % pour l\'ancien frontalier (barème A0), 6,8 % pour le nouveau (barème R0). Pour le nouveau, l\'estimation déduit aussi toutes ces cotisations du revenu et applique l\'abattement de 10 000 euros, la déduction pour salariés, les surtaxes régionales et communales de 2 %, le crédit pour l\'impôt suisse et un cours de 1,08 euro par franc. La prime d\'une caisse maladie suisse n\'est pas comprise : qui en choisit une la paie en plus.',
+ 'fisco.table.source': 'Canton du Tessin DFE, Agenzia delle Entrate, 2027',
 
  // FAQ accordion
  'fisco.faq.title': 'Questions Fréquentes — Fiscalité des Frontaliers',
  'fisco.faq.q1': 'Combien d\'impôts paie un frontalier en Suisse ?',
- 'fisco.faq.a1': 'Cela dépend du revenu, de l\'état civil et des enfants. En 2026 au Tessin, avec 60 000 CHF bruts, une personne seule sans enfant paie 8,4 % si elle est ancienne frontalière (barème A0) et 6,7 % si elle est nouvelle (barème R0), puis déclare aussi le salaire en Italie. (Source : barèmes de l\'Administration fédérale des contributions, 2026)',
+ 'fisco.faq.a1': 'Cela dépend du revenu, de l\'état civil et des enfants. En 2027 au Tessin, avec 60 000 CHF bruts, une personne seule sans enfant paie 8,5 % si elle est ancienne frontalière (barème A0) et 6,8 % si elle est nouvelle (barème R0), puis déclare aussi le salaire en Italie. (Source : barèmes de l\'Administration fédérale des contributions, 2027)',
  'fisco.faq.q2': 'Quelle est la différence entre anciens et nouveaux frontaliers ?',
  'fisco.faq.a2': 'Est ancien frontalier celui qui a été salarié, même brièvement, au Tessin, dans les Grisons ou en Valais entre le 31 décembre 2018 et le 17 juillet 2023, en habitant dans une commune italienne que le canton de travail reconnaissait alors comme frontalière et en rentrant en principe chaque jour : il paie l\'impôt sur le salaire uniquement en Suisse. Le nouveau frontalier paie en Suisse 80 % de l\'impôt ordinaire et déclare le même salaire en Italie, en règle générale avec un abattement de 10 000 euros et le crédit pour l\'impôt suisse. (Source : Accord entre la Suisse et l\'Italie du 23 décembre 2020)',
  'fisco.faq.q3': 'Comment calcule-t-on le salaire net d\'un frontalier ?',

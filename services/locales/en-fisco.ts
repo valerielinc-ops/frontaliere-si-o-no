@@ -668,7 +668,7 @@ const enFisco: Record<string, string> = {
  'fisco.landing.cta.comparators': 'Compare cost of living',
 
  // AI-extractable comparison table: old vs new cross-border workers
- 'fisco.table.caption': 'Tax Comparison: Old vs New Cross-Border Workers 2026',
+ 'fisco.table.caption': 'Tax Comparison: Old vs New Cross-Border Workers 2027',
  'fisco.table.col.aspect': 'Aspect',
  'fisco.table.col.old': 'Old cross-border workers',
  'fisco.table.col.new': 'New cross-border workers',
@@ -687,13 +687,13 @@ const enFisco: Record<string, string> = {
  'fisco.table.row5.aspect': 'Estimated net: single, 35, CHF 60,000 gross',
  'fisco.table.row5.old': 'about CHF 48,500',
  'fisco.table.row5.new': 'about CHF 39,800 after Italian income tax',
- 'fisco.table.note': 'Estimate for 2026, without children or other income. Contributions: old-age insurance (AHV) 5.3%, unemployment 1.1%, accident 0.7%, sickness 0.8% and second pillar at the legal minimum (at age 35, 10% of the salary above CHF 26,460, half of it paid by you). The accident and sickness rates are typical values and vary between employers. Tax at source in Ticino: 8.4% for the old cross-border worker (table A0), 6.7% for the new one (table R0). For the new worker, the estimate also deducts all these contributions from income and applies the €10,000 allowance, the employee tax deduction, regional and municipal surcharges of 2%, the credit for the Swiss tax and a rate of 1.08 euros per franc. The premium of a Swiss health insurer is not included: those who choose one pay it separately.',
- 'fisco.table.source': 'Canton Ticino DFE, Agenzia delle Entrate, 2026',
+ 'fisco.table.note': 'Estimate for 2027, without children or other income. Contributions: old-age insurance (AHV) 5.3%, unemployment 1.1%, accident 0.7%, sickness 0.8% and second pillar at the legal minimum (at age 35, 10% of the salary above CHF 26,880, half of it paid by you). The accident and sickness rates are typical values and vary between employers. Tax at source in Ticino: 8.5% for the old cross-border worker (table A0), 6.8% for the new one (table R0). For the new worker, the estimate also deducts all these contributions from income and applies the €10,000 allowance, the employee tax deduction, regional and municipal surcharges of 2%, the credit for the Swiss tax and a rate of 1.08 euros per franc. The premium of a Swiss health insurer is not included: those who choose one pay it separately.',
+ 'fisco.table.source': 'Canton Ticino DFE, Agenzia delle Entrate, 2027',
 
  // FAQ accordion
  'fisco.faq.title': 'Frequently Asked Questions — Cross-Border Taxation',
  'fisco.faq.q1': 'How much tax does a cross-border worker pay in Switzerland?',
- 'fisco.faq.a1': 'It depends on income, marital status and children. In Ticino in 2026, on a gross salary of CHF 60,000, a single person without children pays 8.4% as an old cross-border worker (table A0) and 6.7% as a new one (table R0), who then also declares the salary in Italy. (Source: Swiss Federal Tax Administration tables, 2026)',
+ 'fisco.faq.a1': 'It depends on income, marital status and children. In Ticino in 2027, on a gross salary of CHF 60,000, a single person without children pays 8.5% as an old cross-border worker (table A0) and 6.8% as a new one (table R0), who then also declares the salary in Italy. (Source: Swiss Federal Tax Administration tables, 2027)',
  'fisco.faq.q2': 'What is the difference between old and new cross-border workers?',
  'fisco.faq.a2': 'You are an old cross-border worker if you were employed in Ticino, Graubünden or Valais, even briefly, between 31 December 2018 and 17 July 2023 while living in an Italian municipality that the canton where you worked recognised as a border municipality at the time and, as a rule, returning home every day: you pay tax on your salary only in Switzerland. A new cross-border worker pays 80% of the ordinary tax in Switzerland and declares the same salary in Italy, as a rule with a €10,000 allowance and a credit for the Swiss tax. (Source: Switzerland-Italy Agreement of 23 December 2020)',
  'fisco.faq.q3': 'How is a cross-border worker\'s net salary calculated?',

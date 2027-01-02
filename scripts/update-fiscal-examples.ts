@@ -1,6 +1,6 @@
 /**
- * Rigenera `data/fiscal-examples-2026.json`: gli otto esempi «lordo CHF -> netto
- * annuo» calcolati dal motore (`services/fiscalExamples2026.ts`).
+ * Rigenera `data/fiscal-examples.json`: gli otto esempi «lordo CHF -> netto
+ * annuo» calcolati dal motore (`services/fiscalExamples.ts`).
  *
  *   npx tsx scripts/update-fiscal-examples.ts
  *
@@ -11,9 +11,9 @@
  */
 import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { FISCAL_EXAMPLES_AGE, FISCAL_EXAMPLES_FX, buildFiscalExamples2026 } from '../services/fiscalExamples2026';
+import { FISCAL_EXAMPLES_AGE, FISCAL_EXAMPLES_FX, FISCAL_EXAMPLES_YEAR, buildFiscalExamples } from '../services/fiscalExamples';
 
-const rows = buildFiscalExamples2026().map((row) => ({
+const rows = buildFiscalExamples().map((row) => ({
   id: row.id,
   grossCHF: row.grossCHF,
   tariff: row.tariff,
@@ -22,6 +22,6 @@ const rows = buildFiscalExamples2026().map((row) => ({
   netAnnualEUR: Math.round(row.netAnnualEUR),
 }));
 
-const file = resolve(process.cwd(), 'data/fiscal-examples-2026.json');
-writeFileSync(file, `${JSON.stringify({ fx: FISCAL_EXAMPLES_FX, age: FISCAL_EXAMPLES_AGE, rows }, null, 2)}\n`);
+const file = resolve(process.cwd(), 'data/fiscal-examples.json');
+writeFileSync(file, `${JSON.stringify({ year: FISCAL_EXAMPLES_YEAR, fx: FISCAL_EXAMPLES_FX, age: FISCAL_EXAMPLES_AGE, rows }, null, 2)}\n`);
 console.log(`[fiscal-examples] ${rows.length} rows written`);

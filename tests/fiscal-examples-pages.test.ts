@@ -1,8 +1,9 @@
 /**
  * F12 PR 2: pagine, FAQ ed esempi alle regole 2026.
  *
- * Fissa che (1) la tabella degli otto esempi esce dal motore e coincide con la
- * colonna «2026 con LPP coordinata» della scheda F12 (tolleranza 5 EUR), (2) il
+ * Fissa che (1) la tabella degli otto esempi esce dal motore con le regole 2027, e
+ * il motore con le regole 2026 coincide con la colonna «2026 con LPP coordinata»
+ * della scheda F12 (tolleranza 5 EUR), (2) il
  * file derivato delle FAQ e' quello del motore, (3) le FAQ della pagina di
  * simulazione sono senza doppioni e identiche nelle quattro lingue per struttura,
  * (4) i testi corretti dalla scheda (D7) non tornano.
@@ -10,7 +11,7 @@
 import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-// Keep the consumer clock in 2027 while verifying the 2026 reference rows.
+// Keep the consumer clock in 2027: the 2026 reference rows must not depend on it.
 vi.mock('../services/pensionYear.mjs', async (importOriginal) => {
   const original = await importOriginal<typeof import('../services/pensionYear.mjs')>();
   return {
@@ -19,14 +20,14 @@ vi.mock('../services/pensionYear.mjs', async (importOriginal) => {
       original.pensionEditionForDate(editions, new Date('2027-01-01T00:00:00Z')),
   };
 });
-import examples from '../data/fiscal-examples-2026.json';
+import examples from '../data/fiscal-examples.json';
 import SEO_PAGES_METADATA from '../services/seo/seo-pages';
 import { translateFaqPage } from '../services/seo/faq-translations';
 import { buildSimulationFaq } from '../services/seo/simulationFaq';
 import { OVER20_FAQ } from '../services/seo/over20Faq';
 import { LPP_COORDINATION_DEDUCTION_CHF } from '../services/pensionParameters';
 import { FISCAL_PARAMS_UPDATED_AT } from '../services/contentDates';
-import { FISCAL_EXAMPLES_FX, buildFiscalExamples2026 } from '../services/fiscalExamples2026';
+import { FISCAL_EXAMPLES_FX, FISCAL_EXAMPLES_YEAR, buildFiscalExamples } from '../services/fiscalExamples';
 import { formatUpdatedDate } from '../build-plugins/shared/humanDate';
 import { renderFiscalExamplesTable } from '../build-plugins/shared/fiscalExamplesTable';
 import { calculatorLocaleForPath, calculatorMainBlocks, injectCalculatorSeoContent, visibleFaqLimit } from '../build-plugins/staticPagesPlugin';
@@ -63,9 +64,26 @@ function tableNumbers(html: string): number[][] {
 }
 
 describe('tabella degli otto esempi', () => {
-  it('il file 2026 coincide col motore dopo il rollover del dataset previdenziale', () => {
+  it('le regole 2026 danno ancora i netti della scheda dopo il rollover del dataset previdenziale', () => {
     expect(LPP_COORDINATION_DEDUCTION_CHF).toBe(26_880);
-    const rows = buildFiscalExamples2026();
+    const netEUR = buildFiscalExamples(2026).map((row) => row.netAnnualEUR);
+    expect(netEUR).toHaveLength(REPORT_NET_EUR.length);
+    netEUR.forEach((net, index) => expect(Math.abs(net - REPORT_NET_EUR[index])).toBeLessThanOrEqual(5));
+  });
+
+  it('dal 2027 chi ha figli perde la deduzione cantonale: il netto scende, mentre a un single da 80.000 CHF sale', () => {
+    const net = (year: 2026 | 2027, id: string) => buildFiscalExamples(year).find((row) => row.id === id)!.netAnnualCHF;
+    for (const id of ['married-dual-income-2kids-80', 'married-single-income-2kids-80', 'lone-parent-1kid-60']) {
+      expect(net(2027, id), id).toBeLessThan(net(2026, id) - 100);
+    }
+    // Secondo scaglione IRPEF fino a 55.000 EUR: il 10% dei 5.000 EUR in più.
+    expect(net(2027, 'single-80') - net(2026, 'single-80')).toBeGreaterThan(400);
+    expect(net(2027, 'single-80') - net(2026, 'single-80')).toBeLessThan(500 / FISCAL_EXAMPLES_FX);
+  });
+
+  it('il file degli esempi coincide col motore, anno compreso', () => {
+    const rows = buildFiscalExamples();
+    expect(examples.year).toBe(FISCAL_EXAMPLES_YEAR);
     expect(examples.fx).toBe(FISCAL_EXAMPLES_FX);
     expect(examples.rows).toHaveLength(8);
     examples.rows.forEach((row, index) => {
@@ -77,15 +95,22 @@ describe('tabella degli otto esempi', () => {
     });
   });
 
-  it.each(LOCALES)('la tabella %s riporta i netti della scheda (tolleranza 5 EUR) e le ipotesi', (locale) => {
+  it.each(LOCALES)('la tabella %s riporta i netti del motore, l’anno delle regole e le ipotesi', (locale) => {
     const html = renderFiscalExamplesTable(locale);
     const rows = tableNumbers(html);
     expect(rows).toHaveLength(8);
     rows.forEach(([gross, netCHF, netEUR], index) => {
       expect(gross).toBe(examples.rows[index].grossCHF);
-      expect(Math.abs(netEUR - REPORT_NET_EUR[index])).toBeLessThanOrEqual(5);
-      expect(Math.abs(netCHF * FISCAL_EXAMPLES_FX - REPORT_NET_EUR[index])).toBeLessThanOrEqual(5 + FISCAL_EXAMPLES_FX);
+      expect(netCHF).toBe(examples.rows[index].netAnnualCHF);
+      expect(netEUR).toBe(examples.rows[index].netAnnualEUR);
     });
+    const text = html.replace('fiscal-examples-2026', '');
+    expect(text.split(String(FISCAL_EXAMPLES_YEAR)).length - 1).toBeGreaterThanOrEqual(2);
+    expect(text.replace(formatUpdatedDate(FISCAL_PARAMS_UPDATED_AT, locale), '')).not.toContain('2026');
+    const [net, tariff] = buildSimulationFaq(locale).map((entry) => entry.a);
+    expect(net).toContain(String(FISCAL_EXAMPLES_YEAR));
+    // Gli importi della tariffa vengono dallo stesso file: l'anno scritto accanto è il suo.
+    expect(tariff).toMatch(new RegExp(`(?:tariffa|Tarif|barème) ${FISCAL_EXAMPLES_YEAR}|${FISCAL_EXAMPLES_YEAR} tariff`));
     expect(html).toContain(locale === 'en' ? '1.0841' : '1,0841');
     expect(html).toContain(formatUpdatedDate(FISCAL_PARAMS_UPDATED_AT, locale));
     expect(html).toMatch(/R, S, T, U/);
@@ -212,6 +237,9 @@ describe('FAQ della simulazione nuovi frontalieri', () => {
     expect(text).toMatch(/221/);
     expect(text).toMatch(/117\/2026/);
     expect(text).toMatch(/Allegato H|Annex H|Anlage H|annexe H/);
+    // L. 242/2026, art. 1 c. 385: i comuni di Como e Varese con lavoro nei Grigioni.
+    expect(text).toMatch(/Allegato I-bis|Annex I-bis|Anlage I-bis|annexe I-bis/);
+    expect(text).toMatch(/242\/2026/);
     expect(text).toMatch(/17\.? (?:luglio|July|Juli|juillet) 2023/);
     expect(text).toMatch(/31\.? (?:dicembre|December|Dezember|décembre) 2018/);
     expect(text).not.toMatch(/in vigore dal 2024|in force since 2024|seit 2024 in Kraft|en vigueur depuis 2024/);

@@ -690,7 +690,7 @@ const translations: Record<string, string> = {
  'fisco.landing.cta.comparators': 'Confronta costi di vita',
 
  // AI-extractable comparison table: old vs new frontalieri
- 'fisco.table.caption': 'Confronto Fiscale: Vecchi vs Nuovi Frontalieri 2026',
+ 'fisco.table.caption': 'Confronto Fiscale: Vecchi vs Nuovi Frontalieri 2027',
  'fisco.table.col.aspect': 'Aspetto',
  'fisco.table.col.old': 'Vecchi frontalieri',
  'fisco.table.col.new': 'Nuovi frontalieri',
@@ -709,13 +709,13 @@ const translations: Record<string, string> = {
  'fisco.table.row5.aspect': 'Netto stimato: celibe, 35 anni, 60\'000 CHF lordi',
  'fisco.table.row5.old': 'circa 48\'500 CHF',
  'fisco.table.row5.new': 'circa 39\'800 CHF dopo l\'IRPEF',
- 'fisco.table.note': 'Stima per il 2026, senza figli e senza altri redditi. Contributi: AVS 5,3%, disoccupazione 1,1%, infortuni 0,7%, malattia 0,8% e secondo pilastro al minimo di legge (a 35 anni il 10% della parte di stipendio sopra 26\'460 CHF, metà a tuo carico). Infortuni e malattia sono valori tipici e cambiano da un datore all\'altro. Imposta alla fonte in Ticino: 8,4% per il vecchio frontaliere (tabella A0), 6,7% per il nuovo (tabella R0). Per il nuovo si contano anche tutti questi contributi, dedotti dal reddito, la franchigia di 10.000 euro, la detrazione per lavoro dipendente, le addizionali al 2%, il credito per l\'imposta svizzera e un cambio di 1,08 euro per franco. Il premio di una cassa malati svizzera non è compreso: chi la sceglie lo paga a parte.',
- 'fisco.table.source': 'Canton Ticino DFE, Agenzia delle Entrate, 2026',
+ 'fisco.table.note': 'Stima per il 2027, senza figli e senza altri redditi. Contributi: AVS 5,3%, disoccupazione 1,1%, infortuni 0,7%, malattia 0,8% e secondo pilastro al minimo di legge (a 35 anni il 10% della parte di stipendio sopra 26\'880 CHF, metà a tuo carico). Infortuni e malattia sono valori tipici e cambiano da un datore all\'altro. Imposta alla fonte in Ticino: 8,5% per il vecchio frontaliere (tabella A0), 6,8% per il nuovo (tabella R0). Per il nuovo si contano anche tutti questi contributi, dedotti dal reddito, la franchigia di 10.000 euro, la detrazione per lavoro dipendente, le addizionali al 2%, il credito per l\'imposta svizzera e un cambio di 1,08 euro per franco. Il premio di una cassa malati svizzera non è compreso: chi la sceglie lo paga a parte.',
+ 'fisco.table.source': 'Canton Ticino DFE, Agenzia delle Entrate, 2027',
 
  // FAQ accordion
  'fisco.faq.title': 'Domande Frequenti — Fisco Frontalieri',
  'fisco.faq.q1': 'Quanto paga di tasse un frontaliere in Svizzera?',
- 'fisco.faq.a1': 'Dipende da reddito, stato civile e figli. Nel 2026 in Ticino, con 60\'000 CHF lordi, una persona sola senza figli paga l\'8,4% se è vecchio frontaliere (tabella A0) e il 6,7% se è nuovo (tabella R0), che poi dichiara lo stipendio anche in Italia. (Fonte: tabelle dell\'Amministrazione federale delle contribuzioni, 2026)',
+ 'fisco.faq.a1': 'Dipende da reddito, stato civile e figli. Nel 2027 in Ticino, con 60\'000 CHF lordi, una persona sola senza figli paga l\'8,5% se è vecchio frontaliere (tabella A0) e il 6,8% se è nuovo (tabella R0), che poi dichiara lo stipendio anche in Italia. (Fonte: tabelle dell\'Amministrazione federale delle contribuzioni, 2027)',
  'fisco.faq.q2': 'Qual è la differenza tra vecchi e nuovi frontalieri?',
  'fisco.faq.a2': 'È vecchio frontaliere chi ha lavorato come dipendente in Ticino, nei Grigioni o in Vallese, anche per poco, tra il 31 dicembre 2018 e il 17 luglio 2023, abitando in un comune italiano che il Cantone di lavoro riconosceva allora come di confine e rientrando di regola ogni giorno: paga le imposte sullo stipendio solo in Svizzera. Il nuovo frontaliere paga in Svizzera l\'80% dell\'imposta ordinaria e dichiara lo stesso stipendio in Italia, di regola con 10.000 euro di franchigia e il credito per l\'imposta svizzera. (Fonte: Accordo tra Svizzera e Italia del 23 dicembre 2020)',
  'fisco.faq.q3': 'Come si calcola lo stipendio netto di un frontaliere?',

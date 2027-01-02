@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { injectHomepageSeoContent } from '../build-plugins/staticPagesPlugin';
 import { COMPARISONS_HUB_COPY } from '../build-plugins/comparisonsHubCopy';
 import { SECTION_EDITORIAL } from '../build-plugins/editorialContent';
-import { PENSION_PARAMETERS_YEAR } from '../services/pensionParameters';
+import { AVS_CONTRIBUTIONS_YEAR, PENSION_PARAMETERS_YEAR } from '../services/pensionParameters';
+import { federal } from '../data/pension-parameters/latest.json';
 import itFisco from '../services/locales/it-fisco';
 import enFisco from '../services/locales/en-fisco';
 import deFisco from '../services/locales/de-fisco';
@@ -39,6 +40,20 @@ describe('cross-border pension coordination in published copy', () => {
       expect(copy.tBenefitsRows[1].ch).not.toContain('{pension.');
       expect(copy.tBenefitsFooter).toContain(String(PENSION_PARAMETERS_YEAR));
       expect(copy.tBenefitsFooter).toContain('admin.ch');
+    }
+  });
+
+  it('dates the AVS contributions by their leaflet and gives the daily maximum of the maternity allowance', () => {
+    const { totalPct, employeePct } = federal.contributions;
+    for (const locale of locales) {
+      const copy = COMPARISONS_HUB_COPY[locale];
+      const avs = copy.tBenefitsRows[0].ch.replace(/,/g, '.');
+      expect(avs).toContain(totalPct.toFixed(2));
+      expect(avs).toContain(employeePct.toFixed(2));
+      expect(avs).toContain(String(AVS_CONTRIBUTIONS_YEAR));
+      expect(copy.tBenefitsFooter).toMatch(new RegExp(`${AVS_CONTRIBUTIONS_YEAR}\\]\\(https://www\\.ahv-iv\\.ch/p/2\\.01\\.i\\)`));
+      // Leaflet 6.02: 80% of the salary, at most CHF 220 a day.
+      expect(copy.tBenefitsRows[5].ch).toContain('CHF 220/');
     }
   });
 

@@ -110,7 +110,7 @@ const LANDING_SEO_METADATA: Record<string, SEOMetadata> = {
  description: 'Esempio: 40.000 CHF, nuovo frontaliere celibe senza figli entro 20 km: netto 2.800–2.900 €/mese dopo AVS, LPP, imposta alla fonte (3,7%) e IRPEF.',
  keywords: 'stipendio netto 40000 chf, calcolo netto frontaliere, simulazione tasse 2026, imposta alla fonte ticino, irpef frontalieri',
  ogTitle: 'Stipendio netto frontaliere 40.000 CHF (2026)',
- ogDescription: 'Esempio: 40.000 CHF, nuovo frontaliere celibe senza figli entro 20 km: netto 2.800–2.900 €/mese dopo AVS, LPP e imposte (2026).',
+ ogDescription: 'Esempio: 40.000 CHF, nuovo frontaliere celibe senza figli entro 20 km: netto 2.800–2.900 €/mese dopo AVS, LPP e imposte (2027).',
  canonicalPath: '/calcola-stipendio/stipendio-netto-40000-chf/',
  structuredData: [
  {
@@ -118,7 +118,7 @@ const LANDING_SEO_METADATA: Record<string, SEOMetadata> = {
  '@type': 'WebPage',
  name: 'Stipendio netto frontaliere 40.000 CHF',
  url: `${BASE_URL}/calcola-stipendio/stipendio-netto-40000-chf/`,
- description: 'Simulazione stipendio netto per frontalieri con reddito 40.000 CHF/anno (regole fiscali 2026).',
+ description: 'Simulazione stipendio netto per frontalieri con reddito 40.000 CHF/anno (regole fiscali 2027).',
  },
  SALARY_LANDING_FAQ_SCHEMA,
  ],
@@ -126,10 +126,10 @@ const LANDING_SEO_METADATA: Record<string, SEOMetadata> = {
 
  'landing-salary-60000': {
  title: 'Stipendio netto frontaliere 60.000 CHF | Simulazione 2026',
- description: 'Esempio: 60.000 CHF, nuovo frontaliere celibe senza figli entro 20 km: netto 3.500–3.700 €/mese dopo AVS, LPP, imposta alla fonte (6,7%) e IRPEF.',
+ description: 'Esempio: 60.000 CHF, nuovo frontaliere celibe senza figli entro 20 km: netto 3.500–3.700 €/mese dopo AVS, LPP, imposta alla fonte (6,8%) e IRPEF.',
  keywords: 'stipendio netto 60000 chf, calcolo netto frontaliere, simulazione tasse 2026, imposta alla fonte ticino, irpef frontalieri',
  ogTitle: 'Stipendio netto frontaliere 60.000 CHF (2026)',
- ogDescription: 'Esempio: 60.000 CHF, nuovo frontaliere celibe senza figli entro 20 km: netto 3.500–3.700 €/mese dopo AVS, LPP e imposte (2026).',
+ ogDescription: 'Esempio: 60.000 CHF, nuovo frontaliere celibe senza figli entro 20 km: netto 3.500–3.700 €/mese dopo AVS, LPP e imposte (2027).',
  canonicalPath: '/calcola-stipendio/stipendio-netto-60000-chf/',
  structuredData: [
  {
@@ -137,7 +137,7 @@ const LANDING_SEO_METADATA: Record<string, SEOMetadata> = {
  '@type': 'WebPage',
  name: 'Stipendio netto frontaliere 60.000 CHF',
  url: `${BASE_URL}/calcola-stipendio/stipendio-netto-60000-chf/`,
- description: 'Simulazione stipendio netto per frontalieri con reddito 60.000 CHF/anno (regole fiscali 2026).',
+ description: 'Simulazione stipendio netto per frontalieri con reddito 60.000 CHF/anno (regole fiscali 2027).',
  },
  SALARY_LANDING_FAQ_SCHEMA,
  ],
@@ -145,39 +145,39 @@ const LANDING_SEO_METADATA: Record<string, SEOMetadata> = {
 
  'landing-salary-80000': {
  title: 'Stipendio netto frontaliere 80.000 CHF | Simulazione 2026',
- description: 'Esempio: 80.000 CHF, nuovo frontaliere celibe senza figli entro 20 km: netto 4.200–4.600 €/mese dopo AVS, LPP, imposta alla fonte (8,9%) e IRPEF.',
+ description: 'Esempio: 80.000 CHF, nuovo frontaliere celibe senza figli entro 20 km: netto 4.200–4.600 €/mese dopo AVS, LPP, imposta alla fonte (9,0%) e IRPEF.',
  keywords: 'stipendio netto 80000 chf, calcolo netto frontaliere, simulazione tasse 2026, imposta alla fonte ticino, irpef frontalieri',
  ogTitle: 'Stipendio netto frontaliere 80.000 CHF (2026)',
- ogDescription: 'Esempio: 80.000 CHF, nuovo frontaliere celibe senza figli entro 20 km: netto 4.200–4.600 €/mese dopo AVS, LPP e imposte (2026).',
+ ogDescription: 'Esempio: 80.000 CHF, nuovo frontaliere celibe senza figli entro 20 km: netto 4.200–4.600 €/mese dopo AVS, LPP e imposte (2027).',
  canonicalPath: '/calcola-stipendio/stipendio-netto-80000-chf/',
  structuredData: [
- { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Stipendio netto frontaliere 80.000 CHF', url: `${BASE_URL}/calcola-stipendio/stipendio-netto-80000-chf/`, description: 'Simulazione netto per 80.000 CHF/anno (regole fiscali 2026).' },
+ { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Stipendio netto frontaliere 80.000 CHF', url: `${BASE_URL}/calcola-stipendio/stipendio-netto-80000-chf/`, description: 'Simulazione netto per 80.000 CHF/anno (regole fiscali 2027).' },
  SALARY_LANDING_FAQ_SCHEMA,
  ],
  },
 
  'landing-salary-100000': {
  title: 'Stipendio netto frontaliere 100.000 CHF | Simulazione 2026',
- description: 'Esempio: 100.000 CHF, nuovo frontaliere celibe senza figli entro 20 km: netto 5.100–5.600 €/mese dopo AVS, LPP, imposta alla fonte (10,4%) e IRPEF.',
+ description: 'Esempio: 100.000 CHF, nuovo frontaliere celibe senza figli entro 20 km: netto 5.100–5.600 €/mese dopo AVS, LPP, imposta alla fonte (10,5%) e IRPEF.',
  keywords: 'stipendio netto 100000 chf, calcolo netto frontaliere, simulazione tasse 2026, imposta alla fonte ticino, irpef frontalieri',
  ogTitle: 'Stipendio netto frontaliere 100.000 CHF (2026)',
- ogDescription: 'Esempio: 100.000 CHF, nuovo frontaliere celibe senza figli entro 20 km: netto 5.100–5.600 €/mese dopo AVS, LPP e imposte (2026).',
+ ogDescription: 'Esempio: 100.000 CHF, nuovo frontaliere celibe senza figli entro 20 km: netto 5.100–5.600 €/mese dopo AVS, LPP e imposte (2027).',
  canonicalPath: '/calcola-stipendio/stipendio-netto-100000-chf/',
  structuredData: [
- { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Stipendio netto frontaliere 100.000 CHF', url: `${BASE_URL}/calcola-stipendio/stipendio-netto-100000-chf/`, description: 'Simulazione netto per 100.000 CHF/anno (regole fiscali 2026).' },
+ { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Stipendio netto frontaliere 100.000 CHF', url: `${BASE_URL}/calcola-stipendio/stipendio-netto-100000-chf/`, description: 'Simulazione netto per 100.000 CHF/anno (regole fiscali 2027).' },
  SALARY_LANDING_FAQ_SCHEMA,
  ],
  },
 
  'landing-salary-120000': {
  title: 'Stipendio netto frontaliere 120.000 CHF | Simulazione 2026',
- description: 'Esempio: 120.000 CHF, nuovo frontaliere celibe senza figli entro 20 km: netto 5.900–6.500 €/mese dopo AVS, LPP, imposta alla fonte (11,9%) e IRPEF.',
+ description: 'Esempio: 120.000 CHF, nuovo frontaliere celibe senza figli entro 20 km: netto 5.900–6.500 €/mese dopo AVS, LPP, imposta alla fonte (12,0%) e IRPEF.',
  keywords: 'stipendio netto 120000 chf, calcolo netto frontaliere, simulazione tasse 2026, imposta alla fonte ticino, irpef frontalieri',
  ogTitle: 'Stipendio netto frontaliere 120.000 CHF (2026)',
- ogDescription: 'Esempio: 120.000 CHF, nuovo frontaliere celibe senza figli entro 20 km: netto 5.900–6.500 €/mese dopo AVS, LPP e imposte (2026).',
+ ogDescription: 'Esempio: 120.000 CHF, nuovo frontaliere celibe senza figli entro 20 km: netto 5.900–6.500 €/mese dopo AVS, LPP e imposte (2027).',
  canonicalPath: '/calcola-stipendio/stipendio-netto-120000-chf/',
  structuredData: [
- { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Stipendio netto frontaliere 120.000 CHF', url: `${BASE_URL}/calcola-stipendio/stipendio-netto-120000-chf/`, description: 'Simulazione netto per 120.000 CHF/anno (regole fiscali 2026).' },
+ { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Stipendio netto frontaliere 120.000 CHF', url: `${BASE_URL}/calcola-stipendio/stipendio-netto-120000-chf/`, description: 'Simulazione netto per 120.000 CHF/anno (regole fiscali 2027).' },
  SALARY_LANDING_FAQ_SCHEMA,
  ],
  },
@@ -197,13 +197,13 @@ const LANDING_SEO_METADATA: Record<string, SEOMetadata> = {
 
  'landing-salary-60000-new': {
  title: 'Stipendio netto 60.000 CHF | Nuovo frontaliere 2026',
- description: 'Stipendio netto per nuovo frontaliere con 60.000 CHF/anno secondo il nuovo accordo fiscale (regole 2026): franchigia, credito d\'imposta e confronto CH/IT.',
+ description: 'Stipendio netto per nuovo frontaliere con 60.000 CHF/anno secondo il nuovo accordo fiscale (regole 2027): franchigia, credito d\'imposta e confronto CH/IT.',
  keywords: 'nuovo frontaliere 2026 60000 chf, franchigia 10000, credito imposta, netto frontaliere',
  ogTitle: 'Nuovo frontaliere 2026: netto 60.000 CHF',
  ogDescription: 'Simula il netto per 60.000 CHF nel regime nuovo frontaliere 2026.',
  canonicalPath: '/calcola-stipendio/stipendio-netto-60000-chf-nuovo-frontaliere-2026/',
  structuredData: [
- { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Nuovo frontaliere 2026: netto 60.000 CHF', url: `${BASE_URL}/calcola-stipendio/stipendio-netto-60000-chf-nuovo-frontaliere-2026/`, description: 'Simulazione netto nuovo frontaliere per 60.000 CHF (regole fiscali 2026).' },
+ { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Nuovo frontaliere 2026: netto 60.000 CHF', url: `${BASE_URL}/calcola-stipendio/stipendio-netto-60000-chf-nuovo-frontaliere-2026/`, description: 'Simulazione netto nuovo frontaliere per 60.000 CHF (regole fiscali 2027).' },
  SALARY_LANDING_FAQ_SCHEMA,
  ],
  },
@@ -223,13 +223,13 @@ const LANDING_SEO_METADATA: Record<string, SEOMetadata> = {
 
  'landing-salary-80000-new': {
  title: 'Stipendio netto 80.000 CHF | Nuovo frontaliere 2026',
- description: 'Stipendio netto per nuovo frontaliere con 80.000 CHF/anno secondo il nuovo accordo fiscale (regole 2026): franchigia, credito d\'imposta e confronto CH/IT.',
+ description: 'Stipendio netto per nuovo frontaliere con 80.000 CHF/anno secondo il nuovo accordo fiscale (regole 2027): franchigia, credito d\'imposta e confronto CH/IT.',
  keywords: 'nuovo frontaliere 2026 80000 chf, franchigia 10000, credito imposta, netto frontaliere',
  ogTitle: 'Nuovo frontaliere 2026: netto 80.000 CHF',
  ogDescription: 'Simula il netto per 80.000 CHF nel regime nuovo frontaliere 2026.',
  canonicalPath: '/calcola-stipendio/stipendio-netto-80000-chf-nuovo-frontaliere-2026/',
  structuredData: [
- { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Nuovo frontaliere 2026: netto 80.000 CHF', url: `${BASE_URL}/calcola-stipendio/stipendio-netto-80000-chf-nuovo-frontaliere-2026/`, description: 'Simulazione netto nuovo frontaliere per 80.000 CHF (regole fiscali 2026).' },
+ { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Nuovo frontaliere 2026: netto 80.000 CHF', url: `${BASE_URL}/calcola-stipendio/stipendio-netto-80000-chf-nuovo-frontaliere-2026/`, description: 'Simulazione netto nuovo frontaliere per 80.000 CHF (regole fiscali 2027).' },
  SALARY_LANDING_FAQ_SCHEMA,
  ],
  },
@@ -249,13 +249,13 @@ const LANDING_SEO_METADATA: Record<string, SEOMetadata> = {
 
  'landing-salary-100000-new': {
  title: 'Stipendio netto 100.000 CHF | Nuovo frontaliere 2026',
- description: 'Stipendio netto per nuovo frontaliere con 100.000 CHF/anno secondo il nuovo accordo fiscale (regole 2026): franchigia, credito d\'imposta e confronto CH/IT.',
+ description: 'Stipendio netto per nuovo frontaliere con 100.000 CHF/anno secondo il nuovo accordo fiscale (regole 2027): franchigia, credito d\'imposta e confronto CH/IT.',
  keywords: 'nuovo frontaliere 2026 100000 chf, franchigia 10000, credito imposta, netto frontaliere',
  ogTitle: 'Nuovo frontaliere 2026: netto 100.000 CHF',
  ogDescription: 'Simula il netto per 100.000 CHF nel regime nuovo frontaliere 2026.',
  canonicalPath: '/calcola-stipendio/stipendio-netto-100000-chf-nuovo-frontaliere-2026/',
  structuredData: [
- { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Nuovo frontaliere 2026: netto 100.000 CHF', url: `${BASE_URL}/calcola-stipendio/stipendio-netto-100000-chf-nuovo-frontaliere-2026/`, description: 'Simulazione netto nuovo frontaliere per 100.000 CHF (regole fiscali 2026).' },
+ { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Nuovo frontaliere 2026: netto 100.000 CHF', url: `${BASE_URL}/calcola-stipendio/stipendio-netto-100000-chf-nuovo-frontaliere-2026/`, description: 'Simulazione netto nuovo frontaliere per 100.000 CHF (regole fiscali 2027).' },
  SALARY_LANDING_FAQ_SCHEMA,
  ],
  },

@@ -19,7 +19,7 @@ async function expectOfferComparator(instant: string, tariffYear: 2026 | 2027) {
   const { staticPagesPlugin } = await import('../build-plugins/staticPagesPlugin');
   // Read under the same clock as the page: the default health premium changes on 1 January.
   const { DEFAULT_INPUTS } = await import('../constants');
-  const { FISCAL_EXAMPLES_FX } = await import('../services/fiscalExamples2026');
+  const { FISCAL_EXAMPLES_FX } = await import('../services/fiscalExamples');
   const { compareJob } = await import('../services/offerComparison');
   expect(BUILD_TARIFF_YEAR).toBe(tariffYear);
   const sitemap = readFileSync('public/sitemap-pages.xml', 'utf8');

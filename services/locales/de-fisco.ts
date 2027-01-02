@@ -668,7 +668,7 @@ const deFisco: Record<string, string> = {
  'fisco.landing.cta.comparators': 'Lebenshaltungskosten vergleichen',
 
  // AI-extractable comparison table: old vs new cross-border workers
- 'fisco.table.caption': 'Steuervergleich: Alte vs Neue Grenzgänger 2026',
+ 'fisco.table.caption': 'Steuervergleich: Alte vs Neue Grenzgänger 2027',
  'fisco.table.col.aspect': 'Aspekt',
  'fisco.table.col.old': 'Alte Grenzgänger',
  'fisco.table.col.new': 'Neue Grenzgänger',
@@ -687,13 +687,13 @@ const deFisco: Record<string, string> = {
  'fisco.table.row5.aspect': 'Geschätztes Netto: ledig, 35 Jahre, 60\'000 CHF brutto',
  'fisco.table.row5.old': 'rund 48\'500 CHF',
  'fisco.table.row5.new': 'rund 39\'800 CHF nach IRPEF',
- 'fisco.table.note': 'Schätzung für 2026, ohne Kinder und ohne weitere Einkünfte. Beiträge: AHV/IV/EO 5,3 %, Arbeitslosenversicherung 1,1 %, Unfall 0,7 %, Krankentaggeld 0,8 % und zweite Säule zum gesetzlichen Minimum (mit 35 Jahren 10 % des Lohns über 26\'460 CHF, die Hälfte zu Ihren Lasten). Unfall und Krankentaggeld sind typische Werte und je nach Arbeitgeber verschieden. Quellensteuer im Tessin: 8,4 % für alte Grenzgänger (Tarif A0), 6,7 % für neue (Tarif R0). Bei neuen sind zudem all diese vom Einkommen abgezogenen Beiträge, der Freibetrag von 10\'000 Euro, der Steuerabzug für Angestellte, regionale und kommunale Zuschläge von 2 %, die Anrechnung der Schweizer Steuer und ein Kurs von 1,08 Euro je Franken berücksichtigt. Die Prämie einer Schweizer Krankenkasse ist nicht enthalten: Wer eine wählt, bezahlt sie zusätzlich.',
- 'fisco.table.source': 'Kanton Tessin DFE, Agenzia delle Entrate, 2026',
+ 'fisco.table.note': 'Schätzung für 2027, ohne Kinder und ohne weitere Einkünfte. Beiträge: AHV/IV/EO 5,3 %, Arbeitslosenversicherung 1,1 %, Unfall 0,7 %, Krankentaggeld 0,8 % und zweite Säule zum gesetzlichen Minimum (mit 35 Jahren 10 % des Lohns über 26\'880 CHF, die Hälfte zu Ihren Lasten). Unfall und Krankentaggeld sind typische Werte und je nach Arbeitgeber verschieden. Quellensteuer im Tessin: 8,5 % für alte Grenzgänger (Tarif A0), 6,8 % für neue (Tarif R0). Bei neuen sind zudem all diese vom Einkommen abgezogenen Beiträge, der Freibetrag von 10\'000 Euro, der Steuerabzug für Angestellte, regionale und kommunale Zuschläge von 2 %, die Anrechnung der Schweizer Steuer und ein Kurs von 1,08 Euro je Franken berücksichtigt. Die Prämie einer Schweizer Krankenkasse ist nicht enthalten: Wer eine wählt, bezahlt sie zusätzlich.',
+ 'fisco.table.source': 'Kanton Tessin DFE, Agenzia delle Entrate, 2027',
 
  // FAQ accordion
  'fisco.faq.title': 'Häufig gestellte Fragen — Grenzgänger-Besteuerung',
  'fisco.faq.q1': 'Wie viel Steuern zahlt ein Grenzgänger in der Schweiz?',
- 'fisco.faq.a1': 'Das hängt von Einkommen, Zivilstand und Kindern ab. 2026 zahlt eine alleinstehende Person ohne Kinder im Tessin bei 60\'000 CHF brutto 8,4 % als alter Grenzgänger (Tarif A0) und 6,7 % als neuer (Tarif R0), der den Lohn zusätzlich in Italien deklariert. (Quelle: Tarife der Eidgenössischen Steuerverwaltung, 2026)',
+ 'fisco.faq.a1': 'Das hängt von Einkommen, Zivilstand und Kindern ab. 2027 zahlt eine alleinstehende Person ohne Kinder im Tessin bei 60\'000 CHF brutto 8,5 % als alter Grenzgänger (Tarif A0) und 6,8 % als neuer (Tarif R0), der den Lohn zusätzlich in Italien deklariert. (Quelle: Tarife der Eidgenössischen Steuerverwaltung, 2027)',
  'fisco.faq.q2': 'Was ist der Unterschied zwischen alten und neuen Grenzgängern?',
  'fisco.faq.a2': 'Als alter Grenzgänger gilt, wer zwischen dem 31. Dezember 2018 und dem 17. Juli 2023, auch nur kurz, im Tessin, in Graubünden oder im Wallis angestellt war, in einer italienischen Gemeinde wohnte, die der Arbeitskanton damals als Grenzgemeinde anerkannte, und in der Regel täglich nach Hause zurückkehrte: Der Lohn wird nur in der Schweiz besteuert. Neue Grenzgänger zahlen in der Schweiz 80 % der ordentlichen Steuer und deklarieren denselben Lohn in Italien, in der Regel mit einem Freibetrag von 10\'000 Euro und der Anrechnung der Schweizer Steuer. (Quelle: Abkommen Schweiz–Italien vom 23. Dezember 2020)',
  'fisco.faq.q3': 'Wie wird das Nettogehalt eines Grenzgängers berechnet?',

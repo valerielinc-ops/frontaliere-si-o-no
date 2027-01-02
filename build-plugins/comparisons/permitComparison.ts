@@ -1,4 +1,4 @@
-import { FISCAL_EXAMPLES_AGE } from '../../services/fiscalExamples2026';
+import { FISCAL_EXAMPLES_AGE } from '../../services/fiscalExamples';
 import { formatInteger } from '../../services/seo/simulationFaq';
 import { PERMIT_YEAR as YEAR, permitBreakEvenCopy, permitNets, type PermitTextFigures } from '../shared/permitBreakEven';
 import {

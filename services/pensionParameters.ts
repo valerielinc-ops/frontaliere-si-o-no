@@ -27,6 +27,8 @@ export const PENSION_PARAMETERS_YEAR: number = year;
 export const AVS_MIN_MONTHLY_CHF: number = federal.avs.minMonthlyCHF;
 export const AVS_MAX_MONTHLY_CHF: number = federal.avs.maxMonthlyCHF;
 export const AVS_FULL_CONTRIBUTION_YEARS: number = federal.avs.fullContributionYears;
+/** Anno dell'opuscolo 2.01 da cui vengono le aliquote AVS/AI/IPG. */
+export const AVS_CONTRIBUTIONS_YEAR: number = federal.contributions.asOf;
 
 /** Previdenza professionale obbligatoria (LPP). */
 export const LPP_ENTRY_THRESHOLD_CHF: number = federal.lpp.entryThresholdCHF;

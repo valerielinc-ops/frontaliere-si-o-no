@@ -1,6 +1,16 @@
 import { calculateSimulation } from './calculationService';
 import { DEFAULT_INPUTS } from '../constants';
 import { federal as federal2026 } from '../data/pension-parameters/2026.json';
+import { federal as federal2027 } from '../data/pension-parameters/2027.json';
+import type { TicinoWithholdingTaxYear } from './ticinoTariffYear';
+
+/**
+ * Anno di tariffa, IRPEF e contributi degli esempi, scritto nella tabella e nelle FAQ.
+ * Quando cambia va rigenerato `data/fiscal-examples.json` (`scripts/update-fiscal-examples.ts`).
+ */
+export const FISCAL_EXAMPLES_YEAR: TicinoWithholdingTaxYear = 2027;
+
+const PENSION = { 2026: federal2026, 2027: federal2027 };
 
 /**
  * Cambio fisso degli esempi: la tabella delle pagine cita sempre lo stesso valore,
@@ -54,15 +64,19 @@ export interface FiscalExampleRow extends FiscalExampleProfile {
  * entro 20 km, 30 anni, 12 mensilita', nessun premio sanitario ne' spesa, figli
  * minorenni. Nessuna cifra e' scritta a mano: le pagine citano queste righe.
  */
-export function buildFiscalExamples2026(fx: number = FISCAL_EXAMPLES_FX): FiscalExampleRow[] {
+export function buildFiscalExamples(
+  year: TicinoWithholdingTaxYear = FISCAL_EXAMPLES_YEAR,
+  fx: number = FISCAL_EXAMPLES_FX,
+): FiscalExampleRow[] {
+  const pension = PENSION[year];
   return FISCAL_EXAMPLE_PROFILES.map((profile) => {
     const result = calculateSimulation({
       ...DEFAULT_INPUTS,
-      ticinoWithholdingTaxYear: 2026,
-      avsRate: federal2026.contributions.employeePct / 100,
-      acRate: federal2026.unemployment.employeePct / 100,
-      unemploymentSalaryCapCHF: federal2026.unemployment.salaryCapCHF,
-      lppSalaryLimits: federal2026.lpp,
+      ticinoWithholdingTaxYear: year,
+      avsRate: pension.contributions.employeePct / 100,
+      acRate: pension.unemployment.employeePct / 100,
+      unemploymentSalaryCapCHF: pension.unemployment.salaryCapCHF,
+      lppSalaryLimits: pension.lpp,
       annualIncomeCHF: profile.grossCHF,
       healthInsuranceCHF: 0,
       maritalStatus: profile.maritalStatus,
