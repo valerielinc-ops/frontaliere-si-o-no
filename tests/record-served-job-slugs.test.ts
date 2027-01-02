@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { parse } from 'yaml';
 import { main, readServedSlugs, recordServedSlugs } from '../scripts/record-served-job-slugs.mjs';
 
 type Job = Record<string, any>;
@@ -98,5 +99,17 @@ describe('main', () => {
     expect(Object.keys(slice.jobs[0].previousSlugsByLocale).sort()).toEqual([...LOCALES].sort());
     expect(fs.readFileSync(path.join(dir, 'due.json'), 'utf8')).toBe(untouched);
     await expect(main({ dir, fetchImpl: index(rows) })).resolves.toMatchObject({ changed: 0, slices: 0 });
+  });
+});
+
+describe('translate-pending-site.yml', () => {
+  it('regenerates no slug when the served ones could not be recorded', () => {
+    const workflow = parse(fs.readFileSync('.github/workflows/translate-pending-site.yml', 'utf8'));
+    const steps: Job[] = Object.values<Job>(workflow.jobs).flatMap((entry) => entry.steps ?? []);
+    const recorded = steps.findIndex((step) => step.run === 'node scripts/record-served-job-slugs.mjs');
+    const regenerated = steps.findIndex((step) => step.run === 'node scripts/regenerate-slugs-by-locale.mjs');
+    expect(regenerated).toBe(recorded + 1);
+    expect(steps[recorded]['continue-on-error']).toBeUndefined();
+    expect(steps[regenerated].if).toContain(`steps.${steps[recorded].id}.outcome == 'success'`);
   });
 });

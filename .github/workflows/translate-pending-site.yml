@@ -1026,13 +1026,14 @@ jobs:
         run: node scripts/release-translation-holds.mjs
       # The deploy derives a slug again when a job's town changes. Keep the slug
       # it serves today in the history, or the address is lost at the next change.
+      # No regeneration without it; an index that cannot be read only skips its locale.
       - name: Record the served job slugs in the slug history
+        id: served_slugs
         if: always() && steps.checkout.outcome == 'success' && inputs.dry_run != true && (github.run_attempt == 1 || steps.recovery_guard.outcome == 'success')
-        continue-on-error: true
         run: node scripts/record-served-job-slugs.mjs
       - name: "Phase 3: Regenerate locale slugs"
         id: slug_regeneration
-        if: always() && steps.checkout.outcome == 'success' && inputs.dry_run != true && (github.run_attempt == 1 || steps.recovery_guard.outcome == 'success')
+        if: always() && steps.served_slugs.outcome == 'success' && steps.checkout.outcome == 'success' && inputs.dry_run != true && (github.run_attempt == 1 || steps.recovery_guard.outcome == 'success')
         run: node scripts/regenerate-slugs-by-locale.mjs
       - name: Upload slug regeneration proof
         id: slug_regeneration_proof

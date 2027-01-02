@@ -118,7 +118,7 @@ export async function main({ dir = process.env.SERVED_JOB_SLUGS_DIR || path.join
   const written = slices.filter(({ slice }) => slice.jobs.some((job) => changed.has(job)));
   // Same envelope, same assembledAt: this is not a new crawl.
   if (!dryRun) for (const { file, slice } of written) writeJson(file, slice);
-  console.log(`✅ Served slugs: ${served.size} published jobs read, history completed for ${changed.size} jobs in ${written.length} slices${dryRun ? ' (dry run)' : ''}`);
+  console.log(`✅ Served slugs: ${served.size} jobs known to the site or to the recovery file, history completed for ${changed.size} jobs in ${written.length} slices${dryRun ? ' (dry run)' : ''}`);
   return { served: served.size, changed: changed.size, slices: written.length };
 }
 
