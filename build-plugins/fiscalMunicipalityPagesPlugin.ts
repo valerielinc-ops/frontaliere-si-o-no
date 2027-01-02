@@ -57,6 +57,7 @@ import {
   type FiscalMunicipality,
 } from './fiscalMunicipalityData';
 import { TICINO_VITA_CORRIDOR_PROVINCES } from './shared/borderMunicipalityCorridors';
+import { MUNICIPALITY_NOINDEX_BRIDGE_MARKER } from './shared/municipalityNoindexBridgeMarker.mjs';
 
 // "Vivere a {comune}" cross-link base paths (borderMunicipalityPagesPlugin).
 const VITA_BASE_PATH: Record<FiscalLocale, string> = {
@@ -1097,6 +1098,7 @@ export function renderBridgePage(params: {
     description: c.desc(n, irpefDisplayText(municipality, locale, pct(municipality.irpefAddizionale, locale))),
     canonicalUrl,
     robots: 'noindex,follow',
+    extraHeadHtml: MUNICIPALITY_NOINDEX_BRIDGE_MARKER,
     ogLocale: OG_LOCALE[locale],
     hreflangHtml: hreflangFor(municipality.slug),
     jsonLdScripts: [breadcrumbLd(locale, n, canonicalUrl)],

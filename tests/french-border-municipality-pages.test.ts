@@ -17,7 +17,8 @@
  */
 import { describe, it, expect } from 'vitest';
 
-import { renderAboveFloorPage, renderHubPage } from '@/build-plugins/frenchBorderMunicipalityPagesPlugin';
+import { MUNICIPALITY_NOINDEX_BRIDGE_MARKER } from '../build-plugins/shared/municipalityNoindexBridgeMarker.mjs';
+import { renderAboveFloorPage, renderBridgePage, renderHubPage } from '@/build-plugins/frenchBorderMunicipalityPagesPlugin';
 import {
   FRENCH_ABOVE_FLOOR,
   FRENCH_HUB_PATH,
@@ -52,6 +53,14 @@ describe('French border hub keeps enough content for its static ad slot (#9244)'
       expect(page.issues.some((issue) => issue.startsWith('ads_below_indexed_content_floor'))).toBe(false);
     });
   }
+});
+
+describe('French border below-floor bridge', () => {
+  it('declares its deliberate noindex', () => {
+    const html = renderBridgePage({ municipality: FRENCH_ABOVE_FLOOR[0], locale: 'it', distDir: DIST });
+    expect(html).toMatch(/name=["']?robots["']?\s+content=["']?noindex,follow/);
+    expect(html).toContain(MUNICIPALITY_NOINDEX_BRIDGE_MARKER);
+  });
 });
 
 describe('French border municipality title cascade holds for an implausibly long commune name (#4886)', () => {

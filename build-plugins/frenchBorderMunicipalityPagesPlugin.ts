@@ -48,6 +48,7 @@ import { resolveFrenchBorderMunicipalitiesFlushed } from './shared/buildSignals'
 import { composePlaceTitle, TITLE_MAX_CHARS } from './shared/titleSuffix';
 import { differentiateH1FromTitle } from './shared/seoContentTokens';
 import { getCantonDisplayName } from './shared/cantonDisplay';
+import { MUNICIPALITY_NOINDEX_BRIDGE_MARKER } from './shared/municipalityNoindexBridgeMarker.mjs';
 import {
   FRENCH_LOCALES,
   FRENCH_ABOVE_FLOOR,
@@ -998,6 +999,7 @@ export function renderBridgePage(params: {
     description: c.desc(n, regimeLabel),
     canonicalUrl,
     robots: 'noindex,follow',
+    extraHeadHtml: MUNICIPALITY_NOINDEX_BRIDGE_MARKER,
     ogLocale: OG_LOCALE[locale],
     hreflangHtml: hreflangFor(municipality.slug),
     jsonLdScripts: [breadcrumbLd(locale, n, canonicalUrl)],

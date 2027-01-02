@@ -15,7 +15,14 @@ import { COMPANY_CANTON_NOINDEX_BRIDGE_MARKER } from '../build-plugins/shared/co
 import { PAGINATION_NOINDEX_TARGET_MARKER } from '../packages/articles/engine/shared/paginationNoindexMarker.mjs';
 import { ARTICLE_NOINDEX_TARGET_MARKER } from '../packages/articles/engine/shared/articleNoindexTargetMarker.mjs';
 import { PLATE_AUCTION_NOINDEX_TARGET_MARKER } from '../build-plugins/shared/plateAuctionNoindexTargetMarker.mjs';
+import { MUNICIPALITY_NOINDEX_BRIDGE_MARKER } from '../build-plugins/shared/municipalityNoindexBridgeMarker.mjs';
+import { WEEKLY_EMPLOYERS_ARCHIVE_NOINDEX_MARKER } from '../build-plugins/shared/weeklyEmployersArchiveMarker.mjs';
+import { NEWSLETTER_PREFERENCES_NOINDEX_TARGET_MARKER } from '../build-plugins/shared/newsletterPreferencesNoindexTargetMarker.mjs';
+import { CURRENCY_WIDGET_NOINDEX_TARGET_MARKER } from '../build-plugins/shared/currencyWidgetNoindexTargetMarker.mjs';
+import { JOB_MARKET_SNAPSHOT_NOINDEX_MARKER } from '../build-plugins/shared/jobMarketSnapshotNoindexMarker.mjs';
+import { SEARCH_CLUSTER_NOINDEX_TARGET_MARKER } from '../build-plugins/shared/searchClusterNoindexTargetMarker.mjs';
 import { classifyCanonicalMismatch, isOwnerArticleConsolidation } from './lib/canonicalExemptions.mjs';
+import { JOB_BOARD_COMPANY_HUB_PATH_RX } from './lib/jobBoardCompanyHubPath.mjs';
 // eslint-disable-next-line import/no-relative-parent-imports
 import { lookupRetired } from '../infra/cloudflare-worker/locale-router.js';
 import { pathToFileURL } from 'node:url';
@@ -465,11 +472,8 @@ function isIntentionalEmployerProfileNoindexPage(pagePath, html) {
     && hasNoindex(html);
 }
 
-const COMPANY_CANTON_BRIDGE_PATH_RE = /^(?:cerca-lavoro-[^/]+\/azienda-[^/]+|en\/find-jobs-[^/]+\/company-[^/]+|de\/jobs-im-[^/]+\/unternehmen-[^/]+|fr\/trouver-emploi-[^/]+\/entreprise-[^/]+)\/?$/;
-
 function isIntentionalCompanyCantonBridgeNoindexPage(pagePath, html) {
-  const normalizedPath = String(pagePath || '').replace(/^\/+/, '');
-  return COMPANY_CANTON_BRIDGE_PATH_RE.test(normalizedPath)
+  return JOB_BOARD_COMPANY_HUB_PATH_RX.test('/' + String(pagePath || '').replace(/^\/+/, ''))
     && String(html || '').includes(COMPANY_CANTON_NOINDEX_BRIDGE_MARKER)
     && hasNoindex(html);
 }
@@ -704,6 +708,37 @@ function validateBestPracticeSeo(html, pagePath) {
   return issues;
 }
 
+// Families whose producer declares the noindex with its own marker and whose
+// route carries no further condition.
+const MARKED_NOINDEX_FAMILIES = [
+  ['municipalityBridge', MUNICIPALITY_NOINDEX_BRIDGE_MARKER],
+  ['weeklyEmployersArchive', WEEKLY_EMPLOYERS_ARCHIVE_NOINDEX_MARKER],
+  ['newsletterPreferences', NEWSLETTER_PREFERENCES_NOINDEX_TARGET_MARKER],
+  ['currencyWidget', CURRENCY_WIDGET_NOINDEX_TARGET_MARKER],
+  ['jobMarketSnapshot', JOB_MARKET_SNAPSHOT_NOINDEX_MARKER],
+  ['searchCluster', SEARCH_CLUSTER_NOINDEX_TARGET_MARKER],
+];
+
+/** The family that declared this page's noindex, or null: an undeclared noindex is an error. */
+function declaredNoindexKindOf(pagePath, html) {
+  if (!hasNoindex(html)) return null;
+  const kinds = [
+    ['jobBoard', isIntentionalJobBoardNoindexPage(html)],
+    ['jobOrphanBridge', isIntentionalJobOrphanBridgeNoindexPage(html)],
+    ['pharmacy', isIntentionalPharmacyNoindexPage(pagePath, html)],
+    ['eventArchive', isIntentionalEventArchiveNoindexPage(html)],
+    ['eventDetail', isIntentionalEventDetailNoindexPage(pagePath, html)],
+    ['employerProfile', isIntentionalEmployerProfileNoindexPage(pagePath, html)],
+    ['companyCantonBridge', isIntentionalCompanyCantonBridgeNoindexPage(pagePath, html)],
+    ['autoSectorHub', isIntentionalAutoSectorHubNoindexPage(pagePath, html)],
+    ['pagination', isIntentionalPaginationNoindexPage(html)],
+    ['article', isIntentionalArticleNoindexPage(pagePath, html)],
+    ['plateAuction', isIntentionalPlateAuctionNoindexPage(pagePath, html)],
+    ...MARKED_NOINDEX_FAMILIES.map(([kind, marker]) => [kind, String(html || '').includes(marker)]),
+  ];
+  return kinds.find(([, declared]) => declared)?.[0] ?? null;
+}
+
 const PAGE_SEO_ERROR_KEYS = [
   'missingPage', 'missingH1', 'duplicateH1', 'emptyH1', 'invalidJson', 'conflictingSchemas',
   'missingLang', 'wrongLang', 'missingViewport', 'missingTitle', 'missingDescription', 'hasNoindex', 'hasMetaRefresh',
@@ -754,20 +789,7 @@ function validateIndexedSeoPage(page, html) {
   if (!extractMetaDescription(html)) addError('missingDescription');
 
   const isSearchPage = /\/(ricerca-|suche-|search-|recherche-)/.test('/' + pagePath);
-  const noindexKinds = [
-    ['jobBoard', isIntentionalJobBoardNoindexPage(html)],
-    ['jobOrphanBridge', isIntentionalJobOrphanBridgeNoindexPage(html)],
-    ['pharmacy', isIntentionalPharmacyNoindexPage(pagePath, html)],
-    ['eventArchive', isIntentionalEventArchiveNoindexPage(html)],
-    ['eventDetail', isIntentionalEventDetailNoindexPage(pagePath, html)],
-    ['employerProfile', isIntentionalEmployerProfileNoindexPage(pagePath, html)],
-    ['companyCantonBridge', isIntentionalCompanyCantonBridgeNoindexPage(pagePath, html)],
-    ['autoSectorHub', isIntentionalAutoSectorHubNoindexPage(pagePath, html)],
-    ['pagination', isIntentionalPaginationNoindexPage(html)],
-    ['article', isIntentionalArticleNoindexPage(pagePath, html)],
-    ['plateAuction', isIntentionalPlateAuctionNoindexPage(pagePath, html)],
-  ];
-  result.declaredNoindex = noindexKinds.find(([, declared]) => declared)?.[0] ?? null;
+  result.declaredNoindex = declaredNoindexKindOf(pagePath, html);
   if (pagePath !== '404.html' && !isSearchPage && !result.declaredNoindex && hasNoindex(html)) addError('hasNoindex');
   if (hasMetaRefresh(html)) addError('hasMetaRefresh');
   for (const issue of validateBestPracticeSeo(html, pagePath)) {
@@ -863,7 +885,7 @@ function main() {
     const sampleRate = Number.isFinite(requestedRate) && requestedRate > 0 && requestedRate <= 1 ? requestedRate : 1;
     const plan = executeIncrementalPageAudit({
       name: 'validate-page-seo',
-      validatorVersion: 'validate-page-seo-indexed-v3',
+      validatorVersion: 'validate-page-seo-indexed-v4',
       entries,
       receiptFile: process.env.PUBLISHER_AUDIT_RECEIPT_DIR
         ? join(process.env.PUBLISHER_AUDIT_RECEIPT_DIR, 'validate-page-seo.json')
@@ -951,7 +973,7 @@ function main() {
   let warningCount = 0;
   let errorCount = 0;
   // Noindex pages whose producer declared the noindex (printed, never silent).
-  const declaredNoindex = { jobBoard: 0, jobOrphanBridge: 0, pharmacy: 0, eventArchive: 0, eventDetail: 0, companyCantonBridge: 0, employerProfile: 0, autoSectorHub: 0, pagination: 0, article: 0, plateAuction: 0 };
+  const declaredNoindex = {};
   const declaredCanonical = {};
   // Pages the edge answers 301/410 (EDGE_RETIRED_PATHS): the reassembled dist
   // still holds their bytes because article shards are append-only
@@ -1022,33 +1044,12 @@ function main() {
 
     // 7. Meta robots noindex (skip 404.html and search/combo landing pages which are intentionally noindex)
     const isSearchPage = /\/(ricerca-|suche-|search-|recherche-)/.test('/' + page.pagePath);
-    const isIntentionalJobBoardNoindex = isIntentionalJobBoardNoindexPage(html);
-    const isIntentionalJobOrphanBridgeNoindex = isIntentionalJobOrphanBridgeNoindexPage(html);
-    const isIntentionalPharmacyNoindex = isIntentionalPharmacyNoindexPage(page.pagePath, html);
-    const isIntentionalEventArchiveNoindex = isIntentionalEventArchiveNoindexPage(html);
-    const isIntentionalEventDetailNoindex = isIntentionalEventDetailNoindexPage(page.pagePath, html);
-    const isIntentionalEmployerProfileNoindex = isIntentionalEmployerProfileNoindexPage(page.pagePath, html);
-    const isIntentionalCompanyCantonBridgeNoindex = isIntentionalCompanyCantonBridgeNoindexPage(page.pagePath, html);
-    const isIntentionalAutoSectorHubNoindex = isIntentionalAutoSectorHubNoindexPage(page.pagePath, html);
-    const isIntentionalPaginationNoindex = isIntentionalPaginationNoindexPage(html);
-    const isIntentionalArticleNoindex = isIntentionalArticleNoindexPage(page.pagePath, html);
-    const isIntentionalPlateAuctionNoindex = isIntentionalPlateAuctionNoindexPage(page.pagePath, html);
-    const declaredNoindexKind = isIntentionalJobBoardNoindex ? 'jobBoard'
-      : isIntentionalJobOrphanBridgeNoindex ? 'jobOrphanBridge'
-      : isIntentionalPharmacyNoindex ? 'pharmacy'
-        : isIntentionalEventArchiveNoindex ? 'eventArchive'
-          : isIntentionalEventDetailNoindex ? 'eventDetail'
-            : isIntentionalEmployerProfileNoindex ? 'employerProfile'
-            : isIntentionalCompanyCantonBridgeNoindex ? 'companyCantonBridge'
-              : isIntentionalAutoSectorHubNoindex ? 'autoSectorHub'
-                : isIntentionalPaginationNoindex ? 'pagination'
-                  : isIntentionalArticleNoindex ? 'article'
-                    : isIntentionalPlateAuctionNoindex ? 'plateAuction' : null;
+    const declaredNoindexKind = declaredNoindexKindOf(page.pagePath, html);
     if (page.pagePath !== '404.html' && !isSearchPage && !declaredNoindexKind && hasNoindex(html)) {
       errors.hasNoindex.push(page.pagePath || '/');
       errorCount++;
     } else if (declaredNoindexKind) {
-      declaredNoindex[declaredNoindexKind]++;
+      declaredNoindex[declaredNoindexKind] = (declaredNoindex[declaredNoindexKind] ?? 0) + 1;
     }
 
     // 8. Meta refresh (outside noscript)
@@ -1092,7 +1093,7 @@ function main() {
   console.log(`  WITH ERRORS: ${pagesToCheck.length - passedCount}`);
   console.log(`  TOTAL ISSUES: ${errorCount}`);
   console.log(`  ADVISORY WARNINGS: ${warningCount}`);
-  console.log(`  DECLARED NOINDEX (producer marker, not errors): job-board ${declaredNoindex.jobBoard}, job-orphan bridge ${declaredNoindex.jobOrphanBridge}, pharmacy ${declaredNoindex.pharmacy}, event archive ${declaredNoindex.eventArchive}, event detail ${declaredNoindex.eventDetail}, company-canton bridge ${declaredNoindex.companyCantonBridge}, employer profile ${declaredNoindex.employerProfile}, auto sector hub ${declaredNoindex.autoSectorHub}, pagination ${declaredNoindex.pagination}, article ${declaredNoindex.article}, plate-auction ${declaredNoindex.plateAuction}`);
+  console.log(`  DECLARED NOINDEX (producer marker, not errors): ${Object.entries(declaredNoindex).map(([kind, count]) => `${kind} ${count}`).join(', ') || 'none'}`);
   console.log(`  DECLARED CROSS-URL CANONICAL (classified, not warnings): ${Object.entries(declaredCanonical).map(([k, v]) => `${k} ${v}`).join(', ') || 'none'}`);
   console.log(`  EDGE-RETIRED (301/410 at the Worker, not served): ${edgeRetired}`);
   console.log('='.repeat(60));
@@ -1285,6 +1286,7 @@ export {
   isIntentionalArticleNoindexPage,
   isPlateAuctionRoutePage,
   isIntentionalPlateAuctionNoindexPage,
+  declaredNoindexKindOf,
 };
 
 if ((() => { try { return import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href; } catch { return false; } })()) main();

@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { MUNICIPALITY_NOINDEX_BRIDGE_MARKER } from '../build-plugins/shared/municipalityNoindexBridgeMarker.mjs';
 
 import { afterEach, describe, expect, it } from 'vitest';
 
@@ -237,6 +238,7 @@ describe('fiscal below-floor bridge + self-map (#4484)', () => {
   it('renders a noindex,follow bridge at the same URL', () => {
     const html = renderBridgePage({ municipality: small, locale: 'it', distDir: DIST });
     expect(html).toMatch(/name=["']?robots["']?\s+content=["']?noindex,follow/);
+    expect(html).toContain(MUNICIPALITY_NOINDEX_BRIDGE_MARKER);
   });
 
   it('self-maps every emitted fiscal path (above + below, all locales) to itself', () => {

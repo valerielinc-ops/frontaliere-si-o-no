@@ -50,6 +50,7 @@ import { resolveAustrianBorderMunicipalitiesFlushed } from './shared/buildSignal
 import { composePlaceTitle, TITLE_MAX_CHARS } from './shared/titleSuffix';
 import { differentiateH1FromTitle } from './shared/seoContentTokens';
 import { getCantonDisplayName } from './shared/cantonDisplay';
+import { MUNICIPALITY_NOINDEX_BRIDGE_MARKER } from './shared/municipalityNoindexBridgeMarker.mjs';
 import {
   AUSTRIAN_LOCALES,
   AUSTRIAN_ABOVE_FLOOR,
@@ -632,6 +633,7 @@ export function renderBridgePage(params: {
     description: c.desc(n),
     canonicalUrl,
     robots: 'noindex,follow',
+    extraHeadHtml: MUNICIPALITY_NOINDEX_BRIDGE_MARKER,
     ogLocale: OG_LOCALE[locale],
     hreflangHtml: hreflangFor(municipality.slug),
     jsonLdScripts: [breadcrumbLd(locale, n, canonicalUrl)],
