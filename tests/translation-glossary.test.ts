@@ -12,6 +12,23 @@ import {
   stripPlaceholderTokens,
 } from '../scripts/lib/translation-glossary.mjs';
 
+/**
+ * Strips `input` and returns the time it took: the best of three, and one is
+ * enough when it is already within the budget. A quadratic scanner exceeds the
+ * budget every time; a busy runner, which shares its cores with the other test
+ * workers, only now and then.
+ */
+function stripTimed(input: string, budgetMs: number): { output: string; elapsedMs: number } {
+  let output = '';
+  let elapsedMs = Infinity;
+  for (let attempt = 0; attempt < 3 && elapsedMs >= budgetMs; attempt += 1) {
+    const startedAt = performance.now();
+    output = stripPlaceholderTokens(input);
+    elapsedMs = Math.min(elapsedMs, performance.now() - startedAt);
+  }
+  return { output, elapsedMs };
+}
+
 describe('translation glossary — German gender compounds', () => {
   it('collapses standalone and compound frau:mann forms before MT', () => {
     expect(normalizeGermanGenderForms('Frau:mann gesucht')).toBe('mann gesucht');
@@ -848,9 +865,7 @@ describe('translation glossary — placeholder strip leaves links alone', () => 
 
   it('scans 200 KB of unclosed parentheses and quotes within the linearity budget', () => {
     const pathological = `[x](${`(`.repeat(100_000)}\n<a href="${'x'.repeat(100_000)} %COMPANY%`;
-    const startedAt = performance.now();
-    const output = stripPlaceholderTokens(pathological);
-    const elapsedMs = performance.now() - startedAt;
+    const { output, elapsedMs } = stripTimed(pathological, 1000);
 
     expect(output).not.toContain('%COMPANY%');
     expect(output).not.toContain('undefined');
@@ -999,9 +1014,7 @@ describe('translation glossary — placeholder strip leaves links alone', () => 
 
   it.each(PATHOLOGICAL_SHAPES)('stays within the linearity budget on %s', (_name, shape) => {
     const input = `${shape} %COMPANY% ${ABSOLUTE}`;
-    const startedAt = performance.now();
-    const output = stripPlaceholderTokens(input);
-    const elapsedMs = performance.now() - startedAt;
+    const { output, elapsedMs } = stripTimed(input, 1000);
     expect(output).not.toContain('%COMPANY%');
     expect(output).toContain(ABSOLUTE);
     expect(elapsedMs).toBeLessThan(1000);

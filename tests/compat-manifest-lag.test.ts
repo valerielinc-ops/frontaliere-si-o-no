@@ -504,7 +504,9 @@ describe('git-push-with-retry.sh repairs the rebased manifest before pushing', (
     expect(pushBody).toMatch(/\[ -n "\$touched" \] \|\| return 0/);
     expect(pushBody.indexOf('[ -n "$touched" ] || return 0'))
       .toBeLessThan(pushBody.indexOf('repair-compat-manifest.mjs'));
-    expect(pushSource.match(/repair_compat_manifest_before_push \|\| exit 1/g)).toHaveLength(2);
+    // Before the first push, and before each of the two ways back to it: after a
+    // rebase, and after a rebase whose regeneration budget is already spent.
+    expect(pushSource.match(/repair_compat_manifest_before_push \|\| exit 1/g)).toHaveLength(3);
 
     const commitSource = fs.readFileSync(path.join(ROOT, 'scripts/lib/git-commit-data.sh'), 'utf8');
     const worktreeBody = shellFunctionBody(commitSource, 'repair_compat_manifest_in_worktree');

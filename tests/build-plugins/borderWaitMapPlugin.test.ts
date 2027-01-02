@@ -88,7 +88,8 @@ describe('border wait map landing', () => {
     for (const locale of BORDER_WAIT_LOCALES) {
       expect(pages[buildRootHubPath(locale)]).toContain(buildBorderWaitMapPath(locale));
     }
-  });
+  // It renders every border page in four languages: 22 s inside a full suite run.
+  }, 120_000);
 
   it('gives each crossing Place one locale-independent identity', () => {
     const page = renderPage({

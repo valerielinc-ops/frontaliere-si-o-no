@@ -98,12 +98,15 @@ ptar_first_member() {
   local a="$1" qs=() out
   # GNU tar escapes non-printable bytes in listings by default; a literal name
   # is required because the caller creates the directory it names.
-  if tar --version 2>/dev/null | head -n 1 | grep -q 'GNU tar'; then
-    qs=(--quoting-style=literal)
-  fi
+  # `head` closes the pipe after one line: on a loaded machine tar is still
+  # writing and dies of SIGPIPE (141). Under `pipefail` that must read neither
+  # as «not GNU tar» nor as a failed archive.
+  case "$(tar --version 2>/dev/null || true)" in
+    *'GNU tar'*) qs=(--quoting-style=literal) ;;
+  esac
   case "$a" in
-    *.tar.zst) out="$(zstd -q -dc -- "$a" 2>/dev/null | tar ${qs[@]+"${qs[@]}"} -tf - 2>/dev/null | head -n 1)" ;;
-    *) out="$(tar ${qs[@]+"${qs[@]}"} -tf "$a" 2>/dev/null | head -n 1)" ;;
+    *.tar.zst) out="$(zstd -q -dc -- "$a" 2>/dev/null | tar ${qs[@]+"${qs[@]}"} -tf - 2>/dev/null | head -n 1 || true)" ;;
+    *) out="$(tar ${qs[@]+"${qs[@]}"} -tf "$a" 2>/dev/null | head -n 1 || true)" ;;
   esac
   if [ "${#qs[@]}" -eq 0 ] && printf '%s' "$out" | LC_ALL=C grep -q '[^ -~]\|\\'; then
     out=''

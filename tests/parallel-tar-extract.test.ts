@@ -75,6 +75,19 @@ describe('parallel-tar extraction', () => {
     expect(listing(dest)).toEqual(listing(src));
   });
 
+  it('reads the first member even when tar dies of SIGPIPE after it', () => {
+    const root = tempRoot();
+    const bin = path.join(root, 'bin');
+    fs.mkdirSync(bin);
+    // A tar that always gets the closed pipe: what a loaded runner does at random.
+    fs.writeFileSync(path.join(bin, 'tar'), `#!/bin/bash
+[ "$1" = --version ] && { echo 'tar (GNU tar) 1.35'; exit 0; }
+echo 'dist/'
+exit 141
+`, { mode: 0o755 });
+    expect(sh('PATH="$2:$PATH"; ptar_first_member "$1"', [path.join(root, 'bundle.part-1.tar'), bin])).toBe('dist/');
+  });
+
   it('creates every later part\'s missing ancestors before the parallel phase', () => {
     const source = fs.readFileSync(LIB, 'utf8');
     const body = source.slice(source.indexOf('ptar_extract() {'));
