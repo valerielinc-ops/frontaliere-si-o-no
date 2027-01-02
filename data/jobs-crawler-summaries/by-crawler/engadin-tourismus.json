@@ -1,7 +1,7 @@
 {
   "key": "engadin-tourismus",
   "label": "Engadin Tourismus AG",
-  "generatedAt": "2027-01-01T22:45:07.965Z",
+  "generatedAt": "2027-01-02T11:09:21.098Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 9645,
-  "avgDurationMs": 9645,
+  "durationMs": 16687,
+  "avgDurationMs": 16687,
   "durationHistory": [
-    9645
+    16687
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -53,7 +53,7 @@
       "applyUrl": "https://www.engadintourismus.ch/ueber-uns/jobs/jobs/lead-digital-100-m-w-d",
       "source": "Engadin Tourismus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:44:58.720Z",
+      "crawledAt": "2027-01-02T11:09:04.901Z",
       "firstSeenAt": "2026-12-19T00:14:39.344Z",
       "salaryMin": 92000,
       "salaryMax": 159000,
@@ -72,7 +72,7 @@
       },
       "streetAddress": "Via Maistra 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T22:44:58.720Z",
+      "validThrough": "2027-03-19T11:09:04.901Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -83,5 +83,5 @@
       }
     }
   ],
-  "codeCommit": "9e63e8cd6e8d12673a4acef020eb7768ec3e5628"
+  "codeCommit": "ecd63a9abf0938202c0bcf746e445dc1d61cbb3c"
 }

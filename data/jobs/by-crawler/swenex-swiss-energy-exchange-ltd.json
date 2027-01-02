@@ -1,7 +1,7 @@
 {
   "crawlerKey": "swenex-swiss-energy-exchange-ltd",
-  "assembledAt": "2027-01-01T22:47:08.353Z",
-  "runId": "179883726829980621",
+  "assembledAt": "2027-01-02T11:11:32.672Z",
+  "runId": "179888047129981341",
   "jobs": [
     {
       "id": "swenex-swiss-energy-exchange-ltd-88cff8ffe31f",
@@ -34,13 +34,13 @@
       "url": "https://swenex.jobs.personio.com/job/2820850",
       "source": "swenex - swiss energy exchange Ltd Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:46:57.239Z",
+      "crawledAt": "2027-01-02T11:11:21.559Z",
       "addressLocality": "Kriens",
       "addressRegion": "LU",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "6010",
-      "streetAddress": "Kriens",
+      "streetAddress": "Nidfeldstrasse 1",
       "category": "Commerciale",
       "contract": "other",
       "employmentType": "OTHER",
@@ -79,8 +79,116 @@
           "unitText": "YEAR"
         }
       },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:46:57.239Z",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "swenex - swiss energy exchange Ltd",
+        "streetAddress": "Nidfeldstrasse 1",
+        "postalCode": "6010",
+        "registeredName": "swenex - swiss energy exchange Ltd",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "6010",
+        "addressLocality": "Kriens",
+        "addressRegion": "LU",
+        "checkedAt": "2027-01-02T00:39:25.605Z"
+      },
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-03-17T11:11:21.559Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "swenex-swiss-energy-exchange-ltd-4ef220e672d9",
+      "slug": "it-system-ingegnere-80-100-m-w-d-swenex-swiss-energy-exchange-ltd-kriens",
+      "slugByLocale": {
+        "it": "it-system-ingegnere-80-100-m-w-d-swenex-swiss-energy-exchange-ltd-kriens",
+        "en": "it-system-engineer-80-100-m-w-d-kriens-swenex-swiss-energy-exchange-ltd-ch",
+        "de": "it-system-engineer-80-100-m-w-d-kriens-swenex-swiss-energy-exchange-ltd-ch",
+        "fr": "it-system-ingenieur-80-100-m-w-d-swenex-swiss-energy-exchange-ltd-kriens"
+      },
+      "company": "swenex - swiss energy exchange Ltd",
+      "companyKey": "swenex-swiss-energy-exchange-ltd",
+      "companyDomain": "swenex.jobs.personio.com",
+      "title": "IT System Engineer 80–100% (m/w/d)",
+      "titleByLocale": {
+        "it": "IT System Ingegnere 80–100% (m/w/d)",
+        "en": "IT System Engineer 80–100% (m/f/d)",
+        "de": "IT System Engineer 80–100% (m/w/d)",
+        "fr": "IT System Ingénieur 80–100% (m/w/d)"
+      },
+      "description": "Zum Hauptinhalt springen\nZurück zu allen Stellen\nIT System Engineer 80–100% (m/w/d)\nKriens\nVoll- oder Teilzeit\nFestanstellung\nAuf diese Stelle bewerben\nÜber uns:\nDie swenex – swiss energy exchange Ltd ist ein führendes und unabhängiges Unternehmen im Bereich von Energiedienstleistungen für Endkunden. Wir unterstützen Unternehmen, öffentliche Institutionen und Grossverbraucher bei Energiebeschaffung, Energiedatenmanagement, Billing, Reporting und weiteren energiewirtschaftlichen Lösungen.\nWir suchen:\nUnsere IT ist mitten in einer spannenden Transformation. Wir wollen mutiger werden, moderner, sicherer – und dafür suchen wir jemanden, der nicht nur Systeme versteht, sondern auch Verantwortung übernimmt und Freude daran hat, Dinge wirklich zu bewegen. Wenn du gerne gestaltest statt nur verwaltest, wenn du Energie daraus ziehst, Lösungen zu finden, die anderen das Arbeiten erleichtern, und wenn du IT als Herzstück eines Unternehmens siehst, dann wirst du dich bei uns wohlfühlen.\nDeine Mission:\nGestalte die Zukunft unserer IT – modern, sicher und cloudbasiert\nAls IT System Engineer wirst du zu einer tragenden Säule unseres Teams «Platform, Netzwerk & Security». Du sorgst dafür, dass unsere hybride IT-Landschaft stabil, sicher und zukunftsfähig bleibt – und du hilfst uns, die begonnene Cloud-Reise konsequent weiterzugehen.\nDu bringst deine Erfahrung ein, deine Ideen, deine Leidenschaft für moderne Technologien – und du wirst spüren, dass sie bei uns Wirkung entfalten.\nDein Verantwortungsbereich:\n- Design, Betrieb und Weiterentwicklung unserer hybriden IT-Infrastruktur (On-Prem & Azure) inkl. Server, Netzwerk, M365, Backup, usw.\n- Mitverantwortung für die IT-Security und deren kontinuierliche Verbesserung\n- Analyse und Behebung komplexer Störungen (2nd/3rd Level Support)\n- Enge Zusammenarbeit mit Teamkollegen sowie den Fachbereichen im Unternehmen\n- Leitung und Mitarbeit in IT-Projekten sowie in kontinuierlichen Verbesserungsprozessen\nDein Profil:\n- Abgeschlossene Ausbildung als Informatiker/in, idealerweise mit FA/HF/FH oder vergleichbarer Weiterbildung\n- Mindestens 3 Jahre Berufserfahrung in einer ähnlichen Funktion\n- Sehr gute Kenntnisse in Windows Server, Microsoft 365, Azure, Netzwerk & Routing\n- Erfahrung im IT-Projektmanagement von Vorteil\n- Begeisterungsfähige, vernetzt denkende und lösungsorientierte Persönlichkeit\nWir bieten dir:\n- Eine Aufgabe, die Sinn macht – und ein Team, das zusammenhält\n- Ein modernes Arbeitsumfeld mit viel Flexibilität\n- Kurze Wege, ehrliche Kommunikation und eine Du-Kultur, die gelebt wird\n- Raum für Entwicklung, Gestaltung und echte Mitwirkung\nKontakt\nHast du Lust, gemeinsam mit uns die Zukunft zu gestalten? Dann freuen wir uns auf deine vollständigen Bewerbungsunterlagen (Motivationsschreiben, Lebenslauf, Zeugnisse) über unsere Bewerbungsplattform.\nÜber uns\nDie swenex – swiss energy exchange Ltd – ist ein führendes und unabhängiges Unternehmen im Bereich von Energiedienstleistungen für Endkunden. Als Teil eines zukunftsorientierten Teams, das sich den Herausforderungen der Energiewende und der Energiestrategie 2050 stellt, suchen wir engagierte und kompetente Mitarbeiterinnen und Mitarbeiter.\nAuf diese Stelle bewerben\nPowered by Personio\nDatenschutzerklärung Impressum",
+      "descriptionByLocale": {
+        "it": "Vai al contenuto principale\nTorna a tutti i posti\nIT System Engineer 80–100% (m/f/d)\nKriens\nA tempo pieno o parziale\nOccupazione permanente\nApplicare per questo lavoro\nSu di noi:\nswenex – Swiss Energy Exchange Ltd è una società leader e indipendente nel campo dei servizi energetici per i clienti finali. Sosteniamo aziende, istituzioni pubbliche e grandi consumatori nell'approvvigionamento energetico, gestione dei dati energetici, fatturazione, reporting e altre soluzioni energetiche.\nStiamo cercando:\nLa nostra IT è nel mezzo di una trasformazione emozionante. Vogliamo essere più audace, più moderno, più sicuro – e per questo stiamo cercando qualcuno che non solo comprende i sistemi, ma si assume anche la responsabilità e si diverte a fare una vera differenza. Se ti piace progettare invece di semplicemente gestire, se disegna energia da trovare soluzioni che rendono più facile per gli altri lavorare, e se vedi IT come il cuore di un'azienda, allora ti sentirai a tuo agio con noi.\nLa vostra missione:\nFormare il futuro del nostro IT – moderno, sicuro e basato su cloud\nCome IT System Engineer, diventerai un pilastro chiave del nostro team “Platform, Network & Security”. Assicurarsi che il nostro paesaggio IT ibrido rimanga stabile, sicuro e sostenibile – e ci aiuti a continuare il viaggio cloud che abbiamo iniziato.\nPorti la tua esperienza, le tue idee, la tua passione per le tecnologie moderne e sentirai che hanno un impatto su di noi.\nLa vostra area di responsabilità:\n- Progettazione, funzionamento e ulteriore sviluppo della nostra infrastruttura IT ibrida (on-prem & Azure) incl. Server, rete, M365, backup, ecc.\n- Condividi la responsabilità per la sicurezza IT e il suo continuo miglioramento\n- Analisi e risoluzione di disordini complessi (2nd/3rd Level Support)\n- stretta collaborazione con i compagni di squadra e le aree specializzate in azienda\n- Gestione e cooperazione nei progetti IT e nei processi di miglioramento continuo\nIl tuo profilo:\n- Formazione completa come scienziato informatico, idealmente con FA/HF/FH o un'ulteriore formazione comparabile\n- Almeno 3 anni di esperienza professionale in una funzione simile\n- Conoscenza molto buona di Windows Server, Microsoft 365, Azure, Network & Routing\n- L'esperienza nella gestione dei progetti IT è un vantaggio\n- Enthusiasm-capable, network-thinking e personalità orientata alla soluzione\nVi offriamo:\n- Un compito che ha senso – e una squadra che tiene insieme\n- Un ambiente di lavoro moderno con molta flessibilità\n- Corti percorsi, comunicazione onesta e una du-cultura che si vive\n- Spazio per lo sviluppo, il design e la partecipazione genuina\nInformazioni di contatto\nVuoi plasmare il futuro insieme a noi? Quindi non vediamo l'ora che i vostri documenti di applicazione completi (lettera di motivazione, CV, certificati) tramite la nostra piattaforma di applicazione.\nInformazioni su di noi\nswenex – Swiss Energy Exchange Ltd – è una società leader e indipendente nel campo dei servizi energetici per i clienti finali. Nell'ambito di un team orientato al futuro che sta affrontando le sfide della transizione energetica e della strategia energetica 2050, stiamo cercando dipendenti impegnati e competenti.\nApplicare per questo lavoro\nAlimentato da Personio\nDichiarazione sulla protezione dei dati Imprint",
+        "en": "Jump to the main content\nBack to all places\nIT System Engineer 80–100% (m/f/d)\nKriens\nFull or part-time\nPermanent employment\nApplying for this job\nAbout us:\nswenex – swiss energy exchange Ltd is a leading and independent company in the field of energy services for end customers. We support companies, public institutions and large consumers in energy procurement, energy data management, billing, reporting and other energy solutions.\nWe are looking for:\nOur IT is in the midst of an exciting transformation. We want to be bolder, more modern, safer – and for that we are looking for someone who not only understands systems, but also takes responsibility and enjoys making a real difference. If you like to design instead of just managing, if you draw energy from finding solutions that make it easier for others to work, and if you see IT as the heart of a company, then you will feel comfortable with us.\nYour mission:\nShape the future of our IT – modern, secure and cloud-based\nAs an IT System Engineer, you will become a key pillar of our “Platform, Network & Security” team. You ensure that our hybrid IT landscape remains stable, secure and sustainable – and you help us to continue the cloud journey we have begun.\nYou bring your experience, your ideas, your passion for modern technologies – and you will feel that they have an impact on us.\nYour area of responsibility:\n- Design, operation and further development of our hybrid IT infrastructure (on-prem & Azure) incl. Server, network, M365, backup, etc.\n- Share responsibility for IT security and its continuous improvement\n- Analysis and resolution of complex disruptions (2nd/3rd Level Support)\n- Close cooperation with teammates and the specialist areas in the company\n- Management and cooperation in IT projects as well as in continuous improvement processes\nYour profile:\n- Completed training as a computer scientist, ideally with FA/HF/FH or comparable further education\n- At least 3 years of professional experience in a similar function\n- Very good knowledge of Windows Server, Microsoft 365, Azure, Network & Routing\n- Experience in IT project management is an advantage\n- Enthusiasm-capable, network-thinking and solution-oriented personality\nWe offer you:\n- A task that makes sense – and a team that holds together\n- A modern working environment with a lot of flexibility\n- Short paths, honest communication and a du-culture that is lived\n- Space for development, design and genuine participation\nContact details\nDo you want to shape the future together with us? Then we look forward to your complete application documents (motivation letter, CV, certificates) via our application platform.\nAbout us\nswenex – swiss energy exchange Ltd – is a leading and independent company in the field of energy services for end customers. As part of a future-oriented team that is facing the challenges of the energy transition and the Energy Strategy 2050, we are looking for committed and competent employees.\nApplying for this job\nPowered by Personio\nData protection declaration Imprint",
+        "de": "Zum Hauptinhalt springen\nZurück zu allen Stellen\nIT System Engineer 80–100% (m/w/d)\nKriens\nVoll- oder Teilzeit\nFestanstellung\nAuf diese Stelle bewerben\nÜber uns:\nDie swenex – swiss energy exchange Ltd ist ein führendes und unabhängiges Unternehmen im Bereich von Energiedienstleistungen für Endkunden. Wir unterstützen Unternehmen, öffentliche Institutionen und Grossverbraucher bei Energiebeschaffung, Energiedatenmanagement, Billing, Reporting und weiteren energiewirtschaftlichen Lösungen.\nWir suchen:\nUnsere IT ist mitten in einer spannenden Transformation. Wir wollen mutiger werden, moderner, sicherer – und dafür suchen wir jemanden, der nicht nur Systeme versteht, sondern auch Verantwortung übernimmt und Freude daran hat, Dinge wirklich zu bewegen. Wenn du gerne gestaltest statt nur verwaltest, wenn du Energie daraus ziehst, Lösungen zu finden, die anderen das Arbeiten erleichtern, und wenn du IT als Herzstück eines Unternehmens siehst, dann wirst du dich bei uns wohlfühlen.\nDeine Mission:\nGestalte die Zukunft unserer IT – modern, sicher und cloudbasiert\nAls IT System Engineer wirst du zu einer tragenden Säule unseres Teams «Platform, Netzwerk & Security». Du sorgst dafür, dass unsere hybride IT-Landschaft stabil, sicher und zukunftsfähig bleibt – und du hilfst uns, die begonnene Cloud-Reise konsequent weiterzugehen.\nDu bringst deine Erfahrung ein, deine Ideen, deine Leidenschaft für moderne Technologien – und du wirst spüren, dass sie bei uns Wirkung entfalten.\nDein Verantwortungsbereich:\n- Design, Betrieb und Weiterentwicklung unserer hybriden IT-Infrastruktur (On-Prem & Azure) inkl. Server, Netzwerk, M365, Backup, usw.\n- Mitverantwortung für die IT-Security und deren kontinuierliche Verbesserung\n- Analyse und Behebung komplexer Störungen (2nd/3rd Level Support)\n- Enge Zusammenarbeit mit Teamkollegen sowie den Fachbereichen im Unternehmen\n- Leitung und Mitarbeit in IT-Projekten sowie in kontinuierlichen Verbesserungsprozessen\nDein Profil:\n- Abgeschlossene Ausbildung als Informatiker/in, idealerweise mit FA/HF/FH oder vergleichbarer Weiterbildung\n- Mindestens 3 Jahre Berufserfahrung in einer ähnlichen Funktion\n- Sehr gute Kenntnisse in Windows Server, Microsoft 365, Azure, Netzwerk & Routing\n- Erfahrung im IT-Projektmanagement von Vorteil\n- Begeisterungsfähige, vernetzt denkende und lösungsorientierte Persönlichkeit\nWir bieten dir:\n- Eine Aufgabe, die Sinn macht – und ein Team, das zusammenhält\n- Ein modernes Arbeitsumfeld mit viel Flexibilität\n- Kurze Wege, ehrliche Kommunikation und eine Du-Kultur, die gelebt wird\n- Raum für Entwicklung, Gestaltung und echte Mitwirkung\nKontakt\nHast du Lust, gemeinsam mit uns die Zukunft zu gestalten? Dann freuen wir uns auf deine vollständigen Bewerbungsunterlagen (Motivationsschreiben, Lebenslauf, Zeugnisse) über unsere Bewerbungsplattform.\nÜber uns\nDie swenex – swiss energy exchange Ltd – ist ein führendes und unabhängiges Unternehmen im Bereich von Energiedienstleistungen für Endkunden. Als Teil eines zukunftsorientierten Teams, das sich den Herausforderungen der Energiewende und der Energiestrategie 2050 stellt, suchen wir engagierte und kompetente Mitarbeiterinnen und Mitarbeiter.\nAuf diese Stelle bewerben\nPowered by Personio\nDatenschutzerklärung Impressum",
+        "fr": "Aller au contenu principal\nRetour à tous les endroits\nIngénieur système informatique 80–100% (h/f/d)\nKriens\nÀ temps plein ou à temps partiel\nEmploi permanent\nPostuler pour ce poste\nÀ propos de nous:\nswenex – swiss Energy Exchange Ltd est une entreprise leader et indépendante dans le domaine des services énergétiques pour les clients finaux. Nous soutenons les entreprises, les institutions publiques et les grands consommateurs dans les domaines de l'approvisionnement énergétique, de la gestion des données énergétiques, de la facturation, des rapports et d'autres solutions énergétiques.\nNous cherchons:\nNotre IT est en pleine transformation. Nous voulons être plus audacieux, plus modernes, plus sûrs – et pour cela nous cherchons quelqu'un qui non seulement comprend les systèmes, mais prend aussi des responsabilités et aime faire une vraie différence. Si vous aimez concevoir au lieu de simplement gérer, si vous puisez l'énergie de trouver des solutions qui facilitent le travail des autres, et si vous voyez l'informatique comme le cœur d'une entreprise, alors vous vous sentirez à l'aise avec nous.\nVotre mission:\nFaçonner l'avenir de notre IT – moderne, sécurisé et cloud\nEn tant qu'ingénieur du système informatique, vous deviendrez un pilier clé de notre équipe «Platform, Network & Security». Vous veillez à ce que notre paysage informatique hybride demeure stable, sûr et durable – et vous nous aidez à poursuivre le voyage en nuage que nous avons commencé.\nVous apportez votre expérience, vos idées, votre passion pour les technologies modernes – et vous aurez l'impression qu'elles ont un impact sur nous.\nVotre domaine de responsabilité:\n- Conception, exploitation et développement de notre infrastructure informatique hybride (on-prem & Azure) incl. Serveur, réseau, M365, sauvegarde, etc.\n- Partager la responsabilité de la sécurité informatique et de son amélioration continue\n- Analyse et résolution des perturbations complexes (2e et 3e niveaux)\n- Coopération étroite avec les coéquipiers et les spécialistes de l'entreprise\n- Gestion et coopération dans les projets informatiques ainsi que dans les processus d'amélioration continue\nVotre profil:\n- Formation complète en informatique, idéalement avec FA/HF/FH ou formation complémentaire comparable\n- Au moins 3 ans d'expérience professionnelle dans une fonction similaire\n- Très bonne connaissance de Windows Server, Microsoft 365, Azure, Réseau & Routage\n- L'expérience dans la gestion de projets de TI est un avantage\n- Personnalité enthousiasmable, pensée en réseau et orientée vers la solution\nNous vous offrons:\n- Une tâche qui a du sens – et une équipe qui tient ensemble\n- Un environnement de travail moderne avec beaucoup de flexibilité\n- Des chemins courts, une communication honnête et une du-culture vécue\n- Espace pour le développement, la conception et la participation véritable\nCoordonnées\nVoulez-vous façonner le futur avec nous? Ensuite, nous attendons avec impatience vos documents de candidature complets (lettre de motivation, CV, certificats) via notre plateforme d'application.\nSur nous\nswenex – swiss Energy Exchange Ltd – est une entreprise leader et indépendante dans le domaine des services énergétiques pour les clients finaux. Dans le cadre d'une équipe tournée vers l'avenir qui fait face aux défis de la transition énergétique et de la stratégie énergétique 2050, nous recherchons des employés engagés et compétents.\nPostuler pour ce poste\nPropulsé par Personio\nDéclaration de protection des données"
+      },
+      "location": "Kriens",
+      "canton": "LU",
+      "url": "https://swenex.jobs.personio.com/job/2917143",
+      "source": "swenex - swiss energy exchange Ltd Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2027-01-02T11:11:21.558Z",
+      "addressLocality": "Kriens",
+      "addressRegion": "LU",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "6010",
+      "streetAddress": "Nidfeldstrasse 1",
+      "category": "Ingegneria",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://swenex.jobs.personio.com/job/2917143",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "it-system-engineer-80-100-m-w-d-kriens-swenex-swiss-energy-exchange-ltd-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "it-system-engineer-80-100-m-w-d-kriens-swenex-swiss-energy-exchange-ltd-ch"
+        ],
+        "fr": [
+          "it-system-engineer-80-100-m-w-d-kriens-swenex-swiss-energy-exchange-ltd-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-16T22:19:00.044Z",
+      "salaryMin": 75000,
+      "salaryMax": 109500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 75000,
+          "maxValue": 109500,
+          "unitText": "YEAR"
+        }
+      },
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "swenex - swiss energy exchange Ltd",
+        "streetAddress": "Nidfeldstrasse 1",
+        "postalCode": "6010",
+        "registeredName": "swenex - swiss energy exchange Ltd",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "6010",
+        "addressLocality": "Kriens",
+        "addressRegion": "LU",
+        "checkedAt": "2027-01-02T00:39:25.605Z"
+      },
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-03-17T11:11:21.558Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -114,13 +222,13 @@
       "url": "https://swenex.jobs.personio.com/job/2907956",
       "source": "swenex - swiss energy exchange Ltd Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:46:57.237Z",
+      "crawledAt": "2027-01-02T11:11:21.558Z",
       "addressLocality": "Kriens",
       "addressRegion": "LU",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "6010",
-      "streetAddress": "Kriens",
+      "streetAddress": "Nidfeldstrasse 1",
       "category": "Altro",
       "contract": "other",
       "employmentType": "OTHER",
@@ -162,88 +270,22 @@
           "unitText": "YEAR"
         }
       },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:46:57.237Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "swenex-swiss-energy-exchange-ltd-4ef220e672d9",
-      "slug": "it-system-ingegnere-80-100-m-w-d-swenex-swiss-energy-exchange-ltd-kriens",
-      "slugByLocale": {
-        "it": "it-system-ingegnere-80-100-m-w-d-swenex-swiss-energy-exchange-ltd-kriens",
-        "en": "it-system-engineer-80-100-m-w-d-kriens-swenex-swiss-energy-exchange-ltd-ch",
-        "de": "it-system-engineer-80-100-m-w-d-kriens-swenex-swiss-energy-exchange-ltd-ch",
-        "fr": "it-system-ingenieur-80-100-m-w-d-swenex-swiss-energy-exchange-ltd-kriens"
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "swenex - swiss energy exchange Ltd",
+        "streetAddress": "Nidfeldstrasse 1",
+        "postalCode": "6010",
+        "registeredName": "swenex - swiss energy exchange Ltd",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "6010",
+        "addressLocality": "Kriens",
+        "addressRegion": "LU",
+        "checkedAt": "2027-01-02T00:39:25.605Z"
       },
-      "company": "swenex - swiss energy exchange Ltd",
-      "companyKey": "swenex-swiss-energy-exchange-ltd",
-      "companyDomain": "swenex.jobs.personio.com",
-      "title": "IT System Engineer 80–100% (m/w/d)",
-      "titleByLocale": {
-        "it": "IT System Ingegnere 80–100% (m/w/d)",
-        "en": "IT System Engineer 80–100% (m/f/d)",
-        "de": "IT System Engineer 80–100% (m/w/d)",
-        "fr": "IT System Ingénieur 80–100% (m/w/d)"
-      },
-      "description": "Zum Hauptinhalt springen\nZurück zu allen Stellen\nIT System Engineer 80–100% (m/w/d)\nKriens\nVoll- oder Teilzeit\nFestanstellung\nAuf diese Stelle bewerben\nÜber uns:\nDie swenex – swiss energy exchange Ltd ist ein führendes und unabhängiges Unternehmen im Bereich von Energiedienstleistungen für Endkunden. Wir unterstützen Unternehmen, öffentliche Institutionen und Grossverbraucher bei Energiebeschaffung, Energiedatenmanagement, Billing, Reporting und weiteren energiewirtschaftlichen Lösungen.\nWir suchen:\nUnsere IT ist mitten in einer spannenden Transformation. Wir wollen mutiger werden, moderner, sicherer – und dafür suchen wir jemanden, der nicht nur Systeme versteht, sondern auch Verantwortung übernimmt und Freude daran hat, Dinge wirklich zu bewegen. Wenn du gerne gestaltest statt nur verwaltest, wenn du Energie daraus ziehst, Lösungen zu finden, die anderen das Arbeiten erleichtern, und wenn du IT als Herzstück eines Unternehmens siehst, dann wirst du dich bei uns wohlfühlen.\nDeine Mission:\nGestalte die Zukunft unserer IT – modern, sicher und cloudbasiert\nAls IT System Engineer wirst du zu einer tragenden Säule unseres Teams «Platform, Netzwerk & Security». Du sorgst dafür, dass unsere hybride IT-Landschaft stabil, sicher und zukunftsfähig bleibt – und du hilfst uns, die begonnene Cloud-Reise konsequent weiterzugehen.\nDu bringst deine Erfahrung ein, deine Ideen, deine Leidenschaft für moderne Technologien – und du wirst spüren, dass sie bei uns Wirkung entfalten.\nDein Verantwortungsbereich:\n- Design, Betrieb und Weiterentwicklung unserer hybriden IT-Infrastruktur (On-Prem & Azure) inkl. Server, Netzwerk, M365, Backup, usw.\n- Mitverantwortung für die IT-Security und deren kontinuierliche Verbesserung\n- Analyse und Behebung komplexer Störungen (2nd/3rd Level Support)\n- Enge Zusammenarbeit mit Teamkollegen sowie den Fachbereichen im Unternehmen\n- Leitung und Mitarbeit in IT-Projekten sowie in kontinuierlichen Verbesserungsprozessen\nDein Profil:\n- Abgeschlossene Ausbildung als Informatiker/in, idealerweise mit FA/HF/FH oder vergleichbarer Weiterbildung\n- Mindestens 3 Jahre Berufserfahrung in einer ähnlichen Funktion\n- Sehr gute Kenntnisse in Windows Server, Microsoft 365, Azure, Netzwerk & Routing\n- Erfahrung im IT-Projektmanagement von Vorteil\n- Begeisterungsfähige, vernetzt denkende und lösungsorientierte Persönlichkeit\nWir bieten dir:\n- Eine Aufgabe, die Sinn macht – und ein Team, das zusammenhält\n- Ein modernes Arbeitsumfeld mit viel Flexibilität\n- Kurze Wege, ehrliche Kommunikation und eine Du-Kultur, die gelebt wird\n- Raum für Entwicklung, Gestaltung und echte Mitwirkung\nKontakt\nHast du Lust, gemeinsam mit uns die Zukunft zu gestalten? Dann freuen wir uns auf deine vollständigen Bewerbungsunterlagen (Motivationsschreiben, Lebenslauf, Zeugnisse) über unsere Bewerbungsplattform.\nÜber uns\nDie swenex – swiss energy exchange Ltd – ist ein führendes und unabhängiges Unternehmen im Bereich von Energiedienstleistungen für Endkunden. Als Teil eines zukunftsorientierten Teams, das sich den Herausforderungen der Energiewende und der Energiestrategie 2050 stellt, suchen wir engagierte und kompetente Mitarbeiterinnen und Mitarbeiter.\nAuf diese Stelle bewerben\nPowered by Personio\nDatenschutzerklärung Impressum",
-      "descriptionByLocale": {
-        "it": "Vai al contenuto principale\nTorna a tutti i posti\nIT System Engineer 80–100% (m/f/d)\nKriens\nA tempo pieno o parziale\nOccupazione permanente\nApplicare per questo lavoro\nSu di noi:\nswenex – Swiss Energy Exchange Ltd è una società leader e indipendente nel campo dei servizi energetici per i clienti finali. Sosteniamo aziende, istituzioni pubbliche e grandi consumatori nell'approvvigionamento energetico, gestione dei dati energetici, fatturazione, reporting e altre soluzioni energetiche.\nStiamo cercando:\nLa nostra IT è nel mezzo di una trasformazione emozionante. Vogliamo essere più audace, più moderno, più sicuro – e per questo stiamo cercando qualcuno che non solo comprende i sistemi, ma si assume anche la responsabilità e si diverte a fare una vera differenza. Se ti piace progettare invece di semplicemente gestire, se disegna energia da trovare soluzioni che rendono più facile per gli altri lavorare, e se vedi IT come il cuore di un'azienda, allora ti sentirai a tuo agio con noi.\nLa vostra missione:\nFormare il futuro del nostro IT – moderno, sicuro e basato su cloud\nCome IT System Engineer, diventerai un pilastro chiave del nostro team “Platform, Network & Security”. Assicurarsi che il nostro paesaggio IT ibrido rimanga stabile, sicuro e sostenibile – e ci aiuti a continuare il viaggio cloud che abbiamo iniziato.\nPorti la tua esperienza, le tue idee, la tua passione per le tecnologie moderne e sentirai che hanno un impatto su di noi.\nLa vostra area di responsabilità:\n- Progettazione, funzionamento e ulteriore sviluppo della nostra infrastruttura IT ibrida (on-prem & Azure) incl. Server, rete, M365, backup, ecc.\n- Condividi la responsabilità per la sicurezza IT e il suo continuo miglioramento\n- Analisi e risoluzione di disordini complessi (2nd/3rd Level Support)\n- stretta collaborazione con i compagni di squadra e le aree specializzate in azienda\n- Gestione e cooperazione nei progetti IT e nei processi di miglioramento continuo\nIl tuo profilo:\n- Formazione completa come scienziato informatico, idealmente con FA/HF/FH o un'ulteriore formazione comparabile\n- Almeno 3 anni di esperienza professionale in una funzione simile\n- Conoscenza molto buona di Windows Server, Microsoft 365, Azure, Network & Routing\n- L'esperienza nella gestione dei progetti IT è un vantaggio\n- Enthusiasm-capable, network-thinking e personalità orientata alla soluzione\nVi offriamo:\n- Un compito che ha senso – e una squadra che tiene insieme\n- Un ambiente di lavoro moderno con molta flessibilità\n- Corti percorsi, comunicazione onesta e una du-cultura che si vive\n- Spazio per lo sviluppo, il design e la partecipazione genuina\nInformazioni di contatto\nVuoi plasmare il futuro insieme a noi? Quindi non vediamo l'ora che i vostri documenti di applicazione completi (lettera di motivazione, CV, certificati) tramite la nostra piattaforma di applicazione.\nInformazioni su di noi\nswenex – Swiss Energy Exchange Ltd – è una società leader e indipendente nel campo dei servizi energetici per i clienti finali. Nell'ambito di un team orientato al futuro che sta affrontando le sfide della transizione energetica e della strategia energetica 2050, stiamo cercando dipendenti impegnati e competenti.\nApplicare per questo lavoro\nAlimentato da Personio\nDichiarazione sulla protezione dei dati Imprint",
-        "en": "Jump to the main content\nBack to all places\nIT System Engineer 80–100% (m/f/d)\nKriens\nFull or part-time\nPermanent employment\nApplying for this job\nAbout us:\nswenex – swiss energy exchange Ltd is a leading and independent company in the field of energy services for end customers. We support companies, public institutions and large consumers in energy procurement, energy data management, billing, reporting and other energy solutions.\nWe are looking for:\nOur IT is in the midst of an exciting transformation. We want to be bolder, more modern, safer – and for that we are looking for someone who not only understands systems, but also takes responsibility and enjoys making a real difference. If you like to design instead of just managing, if you draw energy from finding solutions that make it easier for others to work, and if you see IT as the heart of a company, then you will feel comfortable with us.\nYour mission:\nShape the future of our IT – modern, secure and cloud-based\nAs an IT System Engineer, you will become a key pillar of our “Platform, Network & Security” team. You ensure that our hybrid IT landscape remains stable, secure and sustainable – and you help us to continue the cloud journey we have begun.\nYou bring your experience, your ideas, your passion for modern technologies – and you will feel that they have an impact on us.\nYour area of responsibility:\n- Design, operation and further development of our hybrid IT infrastructure (on-prem & Azure) incl. Server, network, M365, backup, etc.\n- Share responsibility for IT security and its continuous improvement\n- Analysis and resolution of complex disruptions (2nd/3rd Level Support)\n- Close cooperation with teammates and the specialist areas in the company\n- Management and cooperation in IT projects as well as in continuous improvement processes\nYour profile:\n- Completed training as a computer scientist, ideally with FA/HF/FH or comparable further education\n- At least 3 years of professional experience in a similar function\n- Very good knowledge of Windows Server, Microsoft 365, Azure, Network & Routing\n- Experience in IT project management is an advantage\n- Enthusiasm-capable, network-thinking and solution-oriented personality\nWe offer you:\n- A task that makes sense – and a team that holds together\n- A modern working environment with a lot of flexibility\n- Short paths, honest communication and a du-culture that is lived\n- Space for development, design and genuine participation\nContact details\nDo you want to shape the future together with us? Then we look forward to your complete application documents (motivation letter, CV, certificates) via our application platform.\nAbout us\nswenex – swiss energy exchange Ltd – is a leading and independent company in the field of energy services for end customers. As part of a future-oriented team that is facing the challenges of the energy transition and the Energy Strategy 2050, we are looking for committed and competent employees.\nApplying for this job\nPowered by Personio\nData protection declaration Imprint",
-        "de": "Zum Hauptinhalt springen\nZurück zu allen Stellen\nIT System Engineer 80–100% (m/w/d)\nKriens\nVoll- oder Teilzeit\nFestanstellung\nAuf diese Stelle bewerben\nÜber uns:\nDie swenex – swiss energy exchange Ltd ist ein führendes und unabhängiges Unternehmen im Bereich von Energiedienstleistungen für Endkunden. Wir unterstützen Unternehmen, öffentliche Institutionen und Grossverbraucher bei Energiebeschaffung, Energiedatenmanagement, Billing, Reporting und weiteren energiewirtschaftlichen Lösungen.\nWir suchen:\nUnsere IT ist mitten in einer spannenden Transformation. Wir wollen mutiger werden, moderner, sicherer – und dafür suchen wir jemanden, der nicht nur Systeme versteht, sondern auch Verantwortung übernimmt und Freude daran hat, Dinge wirklich zu bewegen. Wenn du gerne gestaltest statt nur verwaltest, wenn du Energie daraus ziehst, Lösungen zu finden, die anderen das Arbeiten erleichtern, und wenn du IT als Herzstück eines Unternehmens siehst, dann wirst du dich bei uns wohlfühlen.\nDeine Mission:\nGestalte die Zukunft unserer IT – modern, sicher und cloudbasiert\nAls IT System Engineer wirst du zu einer tragenden Säule unseres Teams «Platform, Netzwerk & Security». Du sorgst dafür, dass unsere hybride IT-Landschaft stabil, sicher und zukunftsfähig bleibt – und du hilfst uns, die begonnene Cloud-Reise konsequent weiterzugehen.\nDu bringst deine Erfahrung ein, deine Ideen, deine Leidenschaft für moderne Technologien – und du wirst spüren, dass sie bei uns Wirkung entfalten.\nDein Verantwortungsbereich:\n- Design, Betrieb und Weiterentwicklung unserer hybriden IT-Infrastruktur (On-Prem & Azure) inkl. Server, Netzwerk, M365, Backup, usw.\n- Mitverantwortung für die IT-Security und deren kontinuierliche Verbesserung\n- Analyse und Behebung komplexer Störungen (2nd/3rd Level Support)\n- Enge Zusammenarbeit mit Teamkollegen sowie den Fachbereichen im Unternehmen\n- Leitung und Mitarbeit in IT-Projekten sowie in kontinuierlichen Verbesserungsprozessen\nDein Profil:\n- Abgeschlossene Ausbildung als Informatiker/in, idealerweise mit FA/HF/FH oder vergleichbarer Weiterbildung\n- Mindestens 3 Jahre Berufserfahrung in einer ähnlichen Funktion\n- Sehr gute Kenntnisse in Windows Server, Microsoft 365, Azure, Netzwerk & Routing\n- Erfahrung im IT-Projektmanagement von Vorteil\n- Begeisterungsfähige, vernetzt denkende und lösungsorientierte Persönlichkeit\nWir bieten dir:\n- Eine Aufgabe, die Sinn macht – und ein Team, das zusammenhält\n- Ein modernes Arbeitsumfeld mit viel Flexibilität\n- Kurze Wege, ehrliche Kommunikation und eine Du-Kultur, die gelebt wird\n- Raum für Entwicklung, Gestaltung und echte Mitwirkung\nKontakt\nHast du Lust, gemeinsam mit uns die Zukunft zu gestalten? Dann freuen wir uns auf deine vollständigen Bewerbungsunterlagen (Motivationsschreiben, Lebenslauf, Zeugnisse) über unsere Bewerbungsplattform.\nÜber uns\nDie swenex – swiss energy exchange Ltd – ist ein führendes und unabhängiges Unternehmen im Bereich von Energiedienstleistungen für Endkunden. Als Teil eines zukunftsorientierten Teams, das sich den Herausforderungen der Energiewende und der Energiestrategie 2050 stellt, suchen wir engagierte und kompetente Mitarbeiterinnen und Mitarbeiter.\nAuf diese Stelle bewerben\nPowered by Personio\nDatenschutzerklärung Impressum",
-        "fr": "Aller au contenu principal\nRetour à tous les endroits\nIngénieur système informatique 80–100% (h/f/d)\nKriens\nÀ temps plein ou à temps partiel\nEmploi permanent\nPostuler pour ce poste\nÀ propos de nous:\nswenex – swiss Energy Exchange Ltd est une entreprise leader et indépendante dans le domaine des services énergétiques pour les clients finaux. Nous soutenons les entreprises, les institutions publiques et les grands consommateurs dans les domaines de l'approvisionnement énergétique, de la gestion des données énergétiques, de la facturation, des rapports et d'autres solutions énergétiques.\nNous cherchons:\nNotre IT est en pleine transformation. Nous voulons être plus audacieux, plus modernes, plus sûrs – et pour cela nous cherchons quelqu'un qui non seulement comprend les systèmes, mais prend aussi des responsabilités et aime faire une vraie différence. Si vous aimez concevoir au lieu de simplement gérer, si vous puisez l'énergie de trouver des solutions qui facilitent le travail des autres, et si vous voyez l'informatique comme le cœur d'une entreprise, alors vous vous sentirez à l'aise avec nous.\nVotre mission:\nFaçonner l'avenir de notre IT – moderne, sécurisé et cloud\nEn tant qu'ingénieur du système informatique, vous deviendrez un pilier clé de notre équipe «Platform, Network & Security». Vous veillez à ce que notre paysage informatique hybride demeure stable, sûr et durable – et vous nous aidez à poursuivre le voyage en nuage que nous avons commencé.\nVous apportez votre expérience, vos idées, votre passion pour les technologies modernes – et vous aurez l'impression qu'elles ont un impact sur nous.\nVotre domaine de responsabilité:\n- Conception, exploitation et développement de notre infrastructure informatique hybride (on-prem & Azure) incl. Serveur, réseau, M365, sauvegarde, etc.\n- Partager la responsabilité de la sécurité informatique et de son amélioration continue\n- Analyse et résolution des perturbations complexes (2e et 3e niveaux)\n- Coopération étroite avec les coéquipiers et les spécialistes de l'entreprise\n- Gestion et coopération dans les projets informatiques ainsi que dans les processus d'amélioration continue\nVotre profil:\n- Formation complète en informatique, idéalement avec FA/HF/FH ou formation complémentaire comparable\n- Au moins 3 ans d'expérience professionnelle dans une fonction similaire\n- Très bonne connaissance de Windows Server, Microsoft 365, Azure, Réseau & Routage\n- L'expérience dans la gestion de projets de TI est un avantage\n- Personnalité enthousiasmable, pensée en réseau et orientée vers la solution\nNous vous offrons:\n- Une tâche qui a du sens – et une équipe qui tient ensemble\n- Un environnement de travail moderne avec beaucoup de flexibilité\n- Des chemins courts, une communication honnête et une du-culture vécue\n- Espace pour le développement, la conception et la participation véritable\nCoordonnées\nVoulez-vous façonner le futur avec nous? Ensuite, nous attendons avec impatience vos documents de candidature complets (lettre de motivation, CV, certificats) via notre plateforme d'application.\nSur nous\nswenex – swiss Energy Exchange Ltd – est une entreprise leader et indépendante dans le domaine des services énergétiques pour les clients finaux. Dans le cadre d'une équipe tournée vers l'avenir qui fait face aux défis de la transition énergétique et de la stratégie énergétique 2050, nous recherchons des employés engagés et compétents.\nPostuler pour ce poste\nPropulsé par Personio\nDéclaration de protection des données"
-      },
-      "location": "Kriens",
-      "canton": "LU",
-      "url": "https://swenex.jobs.personio.com/job/2917143",
-      "source": "swenex - swiss energy exchange Ltd Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:46:57.236Z",
-      "addressLocality": "Kriens",
-      "addressRegion": "LU",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6010",
-      "streetAddress": "Kriens",
-      "category": "Ingegneria",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://swenex.jobs.personio.com/job/2917143",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "it-system-engineer-80-100-m-w-d-kriens-swenex-swiss-energy-exchange-ltd-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "it-system-engineer-80-100-m-w-d-kriens-swenex-swiss-energy-exchange-ltd-ch"
-        ],
-        "fr": [
-          "it-system-engineer-80-100-m-w-d-kriens-swenex-swiss-energy-exchange-ltd-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-16T22:19:00.044Z",
-      "salaryMin": 75000,
-      "salaryMax": 109500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 75000,
-          "maxValue": 109500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:46:57.236Z",
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-03-17T11:11:21.558Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -277,13 +319,13 @@
       "url": "https://swenex.jobs.personio.com/job/2917649",
       "source": "swenex - swiss energy exchange Ltd Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:46:57.235Z",
+      "crawledAt": "2027-01-02T11:11:21.556Z",
       "addressLocality": "Kriens",
       "addressRegion": "LU",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "6010",
-      "streetAddress": "Kriens",
+      "streetAddress": "Nidfeldstrasse 1",
       "category": "tech",
       "contract": "other",
       "employmentType": "OTHER",
@@ -319,8 +361,22 @@
           "unitText": "YEAR"
         }
       },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:46:57.235Z",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "swenex - swiss energy exchange Ltd",
+        "streetAddress": "Nidfeldstrasse 1",
+        "postalCode": "6010",
+        "registeredName": "swenex - swiss energy exchange Ltd",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "6010",
+        "addressLocality": "Kriens",
+        "addressRegion": "LU",
+        "checkedAt": "2027-01-02T00:39:25.605Z"
+      },
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-03-17T11:11:21.556Z",
       "validThroughSource": "last-observed-window"
     }
   ]

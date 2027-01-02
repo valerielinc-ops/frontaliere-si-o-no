@@ -1,7 +1,7 @@
 {
   "crawlerKey": "weisse-arena",
-  "assembledAt": "2027-01-01T10:48:27.887Z",
-  "runId": "179879407229979901",
+  "assembledAt": "2027-01-02T11:07:38.231Z",
+  "runId": "179888047129981341",
   "jobs": [
     {
       "id": "weisse-arena-7b0ef7bede29",
@@ -34,7 +34,7 @@
       "url": "https://www.weissearena.com/jobs/details.html?jobId=4870&jobTitle=Mitarbeiter%3Ain+Wellness",
       "source": "Weisse Arena Gruppe Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:48:09.392Z",
+      "crawledAt": "2027-01-02T11:07:27.446Z",
       "addressLocality": "Laax",
       "postalCode": "7031",
       "addressCountry": "CH",
@@ -94,7 +94,7 @@
       "addressRegion": "GR",
       "streetAddress": "Laax",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T10:48:09.392Z",
+      "validThrough": "2027-02-01T11:07:27.446Z",
       "validThroughSource": "last-observed-window"
     }
   ]

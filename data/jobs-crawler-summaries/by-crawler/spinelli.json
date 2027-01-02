@@ -1,7 +1,7 @@
 {
   "key": "spinelli",
   "label": "Spinelli",
-  "generatedAt": "2027-01-01T22:47:04.607Z",
+  "generatedAt": "2027-01-02T11:11:24.237Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 13199,
-  "avgDurationMs": 13199,
+  "durationMs": 10440,
+  "avgDurationMs": 10440,
   "durationHistory": [
-    13199
+    10440
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -42,11 +42,11 @@
       "applyUrl": "https://www.spinelli.ch/chi-siamo/lavora-con-noi/?jobid=d44c65e36aac68f8#:~:text=Ingegnere%20Elettrotecnico%20o%20Maestro%20Elettricista",
       "source": "spinelli-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2027-01-01T22:46:53.862Z",
+      "crawledAt": "2027-01-02T11:11:14.334Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T22:46:53.862Z",
+      "validThrough": "2027-03-20T11:11:14.334Z",
       "firstSeenAt": "2026-12-20T09:24:25.526Z",
       "category": "engineering",
       "salaryMin": 56000,
@@ -56,8 +56,22 @@
       "employmentType": "FULL_TIME",
       "postalCode": "6900",
       "addressLocality": "Massagno",
-      "streetAddress": "Massagno",
-      "streetAddressSource": "to-enrich",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Spinelli",
+        "streetAddress": "Via Motta 62",
+        "postalCode": "6900",
+        "registeredName": "Spinelli SA",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "6900",
+        "addressLocality": "Massagno",
+        "addressRegion": "TI",
+        "checkedAt": "2027-01-02T00:39:56.774Z"
+      },
+      "streetAddress": "Via Motta 62",
+      "streetAddressSource": "zefix-registry",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -68,5 +82,5 @@
       }
     }
   ],
-  "codeCommit": "9e63e8cd6e8d12673a4acef020eb7768ec3e5628"
+  "codeCommit": "ecd63a9abf0938202c0bcf746e445dc1d61cbb3c"
 }
