@@ -512,7 +512,8 @@ function worksheetPath(zip, sheetName) {
   const target = relationship && xmlAttribute(relationship[1], " Target");
   if (!target)
     throw new Error(`ASTRA weekly workbook: missing "${sheetName}" sheet`);
-  return target.startsWith("/") ? target.slice(1) : `xl/${target}`;
+  // A relationship target is relative to `xl/workbook.xml`, or absolute.
+  return new URL(target, "zip:/xl/workbook.xml").pathname.slice(1);
 }
 
 /**
@@ -602,6 +603,16 @@ export async function aggregateWeeklyXlsx(buffer, { dataset = "weekly" } = {}) {
  */
 export function isKnownPeriod(period) {
   return Boolean(period) && !String(period).startsWith("unknown-");
+}
+
+/**
+ * A weekly aggregate without a recognised week came from a misread workbook: the
+ * same unchanged file has to be read again, not reused.
+ */
+export function canReuseAggregate(dataset, aggregate) {
+  return Boolean(
+    aggregate && (dataset !== "weekly" || isKnownPeriod(aggregate.period)),
+  );
 }
 
 export function mergePeriods(previous, current, limit = 12) {

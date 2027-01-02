@@ -17,6 +17,7 @@ import {
   SWISS_CANTON_CODES,
   aggregateWeeklyXlsx,
   createTsvAccumulator,
+  canReuseAggregate,
   isKnownPeriod,
   parseDelimitedLine,
 } from "./lib/astra-vehicle-stats-parser.mjs";
@@ -178,10 +179,10 @@ async function fetchWeeklyAggregate(url, metadata) {
 
 async function loadDataset(key, url, previousSource, previousData) {
   const metadata = await fetchMetadata(url);
-  // A weekly aggregate without its week came from a misread file: the same file
-  // has to be read again, not reused.
-  const reusable = previousData && (key !== "weekly" || previousData.period);
-  if (reusable && sameMetadata(metadata, previousSource)) {
+  if (
+    canReuseAggregate(key, previousData) &&
+    sameMetadata(metadata, previousSource)
+  ) {
     logInfo(
       `${key}: file invariato (${metadata.lastModified || metadata.etag || "fingerprint assente"}), riuso aggregato Firestore.`,
     );

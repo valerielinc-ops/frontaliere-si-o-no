@@ -4,6 +4,7 @@ import {
   aggregateRows,
   aggregateTsv,
   aggregateWeeklyXlsx,
+  canReuseAggregate,
   isKnownPeriod,
   canonicalFuel,
   mergePeriods,
@@ -165,6 +166,36 @@ describe("ASTRA weekly workbook sheets", () => {
     await expect(
       aggregateWeeklyXlsx(weeklyWorkbook({ rows: unknown })),
     ).rejects.toThrow(/not recognised: canton, fuel, weight, week, year/);
+  });
+
+  it("reads an unchanged workbook again when its week was not recognised", () => {
+    expect(canReuseAggregate("weekly", { period: "2026-W53" })).toBe(true);
+    expect(
+      canReuseAggregate("weekly", { period: "unknown-Thu, 31 Dec 2026" }),
+    ).toBe(false);
+    expect(canReuseAggregate("weekly", { period: null })).toBe(false);
+    expect(canReuseAggregate("weekly", null)).toBe(false);
+    expect(canReuseAggregate("stock", { period: null })).toBe(true);
+  });
+
+  it("follows a sheet path written relative to the workbook or absolute", async () => {
+    for (const target of [
+      "/xl/worksheets/sheet2.xml",
+      "../xl/worksheets/sheet2.xml",
+    ]) {
+      const zip = new AdmZip(weeklyWorkbook({ rows }));
+      const relationships = "xl/_rels/workbook.xml.rels";
+      zip.updateFile(
+        relationships,
+        Buffer.from(
+          zip
+            .readAsText(relationships)
+            .replace('"worksheets/sheet2.xml"', `"${target}"`),
+        ),
+      );
+      const aggregate = await aggregateWeeklyXlsx(zip.toBuffer());
+      expect(aggregate.period).toBe("2026-W53");
+    }
   });
 
   it("tells a dated period from a misread one", () => {
