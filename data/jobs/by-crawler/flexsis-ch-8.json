@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "flexsis-ch-8-fd58fb7f60b7",
-      "slug": "gestionnaire-d-ordonnancement-flexsis-sa-geneve",
+      "slug": "gestione-pianificazione-flexsis-sa-geneve",
       "slugByLocale": {
         "fr": "gestionnaire-d-ordonnancement-geneve-flexsis-ch-8-ch",
-        "it": "gestionnaire-d-ordonnancement-flexsis-sa-geneve",
-        "en": "gestionnaire-d-ordonnancement-geneve-flexsis-ch-8-ch",
-        "de": "gestionnaire-d-ordonnancement-geneve-flexsis-ch-8-ch"
+        "it": "gestione-pianificazione-flexsis-sa-geneve",
+        "en": "schedule-manager-flexsis-sa-geneve",
+        "de": "zeitplanmanager-flexsis-sa-geneve"
       },
       "company": "Flexsis SA",
       "companyKey": "flexsis-ch-8",
@@ -58,10 +58,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "gestionnaire-d-ordonnancement-geneve-flexsis-ch-8-ch",
+          "gestionnaire-d-ordonnancement-flexsis-sa-geneve"
+        ],
+        "en": [
+          "gestionnaire-d-ordonnancement-flexsis-sa-geneve",
           "gestionnaire-d-ordonnancement-geneve-flexsis-ch-8-ch"
+        ],
+        "de": [
+          "gestionnaire-d-ordonnancement-flexsis-sa-geneve",
+          "gestionnaire-d-ordonnancement-geneve-flexsis-ch-8-ch"
+        ],
+        "fr": [
+          "gestionnaire-d-ordonnancement-flexsis-sa-geneve"
         ]
       },
       "previousSlugs": [
+        "gestionnaire-d-ordonnancement-flexsis-sa-geneve",
         "gestionnaire-d-ordonnancement-geneve-flexsis-ch-8-ch"
       ],
       "salaryMin": 61000,

@@ -4050,12 +4050,12 @@
     },
     {
       "id": "ubs-e3a7e4b42c0a",
-      "slug": "client-advisor-global-window-st-moritz-wm-ostschweiz-ubs-ostschweiz",
+      "slug": "client-consulente-global-window-st-moritz-wm-ostschweiz-ubs-st-moritz",
       "slugByLocale": {
-        "it": "client-advisor-global-window-st-moritz-wm-ostschweiz-ubs-ostschweiz",
-        "en": "client-advisor-global-window-st-moritz-wm-ostschweiz-ubs-ostschweiz",
+        "it": "client-consulente-global-window-st-moritz-wm-ostschweiz-ubs-st-moritz",
+        "en": "client-advisor-global-window-st-moritz-eastern-switzerland-ubs-st-moritz",
         "de": "client-advisor-global-window-st-moritz-wm-ostschweiz-ubs-ostschweiz",
-        "fr": "client-advisor-global-window-st-moritz-wm-ostschweiz-ubs-ostschweiz"
+        "fr": "client-conseiller-global-window-st-moritz-wm-ostschweiz-ubs-st-moritz"
       },
       "company": "UBS",
       "companyKey": "ubs",
@@ -4134,16 +4134,19 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "client-advisor-global-window-st-moritz-wm-ostschweiz-ubs-st-moritz"
+          "client-advisor-global-window-st-moritz-wm-ostschweiz-ubs-st-moritz",
+          "client-advisor-global-window-st-moritz-wm-ostschweiz-ubs-ostschweiz"
         ],
         "en": [
-          "client-advisor-global-window-st-moritz-wm-ostschweiz-ubs-st-moritz"
+          "client-advisor-global-window-st-moritz-wm-ostschweiz-ubs-st-moritz",
+          "client-advisor-global-window-st-moritz-wm-ostschweiz-ubs-ostschweiz"
         ],
         "de": [
           "client-advisor-global-window-st-moritz-wm-ostschweiz-ubs-st-moritz"
         ],
         "fr": [
-          "client-advisor-global-window-st-moritz-wm-ostschweiz-ubs-st-moritz"
+          "client-advisor-global-window-st-moritz-wm-ostschweiz-ubs-st-moritz",
+          "client-advisor-global-window-st-moritz-wm-ostschweiz-ubs-ostschweiz"
         ]
       },
       "previousSlugs": [
@@ -4172,9 +4175,9 @@
     },
     {
       "id": "ubs-2fdd3247e990",
-      "slug": "office-manager-ilanz-80-100-ubs-ostschweiz",
+      "slug": "responsabile-di-filiale-ilanz-80-100-ubs-ilanz",
       "slugByLocale": {
-        "it": "office-manager-ilanz-80-100-ubs-ostschweiz",
+        "it": "responsabile-di-filiale-ilanz-80-100-ubs-ilanz",
         "en": "office-manager-ilanz-80-100-ubs-ostschweiz",
         "de": "geschaftsstellenleiterin-geschaftsstellenleiter-ilanz-80-100-ubs-ostschweiz",
         "fr": "gestionnaire-de-bureau-ilanz-80-100-ubs-ostschweiz"
@@ -4286,22 +4289,26 @@
       ],
       "previousSlugsByLocale": {
         "de": [
+          "office-manager-ilanz-80-100-ubs-ostschweiz",
           "geschaftsstellenleiterin-geschaftsstellenleiter-ilanz-80-100-ubs-ilanz"
         ],
         "it": [
           "geschaftsstellenleiterin-geschaftsstellenleiter-ilanz-80-100-ubs-ostschweiz",
-          "geschaftsstellenleiterin-geschaftsstellenleiter-ilanz-80-100-ubs-ilanz"
+          "geschaftsstellenleiterin-geschaftsstellenleiter-ilanz-80-100-ubs-ilanz",
+          "office-manager-ilanz-80-100-ubs-ostschweiz"
         ],
         "en": [
           "geschaftsstellenleiterin-geschaftsstellenleiter-ilanz-80-100-ubs-ostschweiz",
           "geschaftsstellenleiterin-geschaftsstellenleiter-ilanz-80-100-ubs-ilanz"
         ],
         "fr": [
+          "office-manager-ilanz-80-100-ubs-ostschweiz",
           "geschaftsstellenleiterin-geschaftsstellenleiter-ilanz-80-100-ubs-ostschweiz",
           "geschaftsstellenleiterin-geschaftsstellenleiter-ilanz-80-100-ubs-ilanz"
         ]
       },
       "previousSlugs": [
+        "office-manager-ilanz-80-100-ubs-ostschweiz",
         "geschaftsstellenleiterin-geschaftsstellenleiter-ilanz-80-100-ubs-ostschweiz",
         "geschaftsstellenleiterin-geschaftsstellenleiter-ilanz-80-100-ubs-ilanz"
       ],
@@ -7219,11 +7226,11 @@
     },
     {
       "id": "ubs-02f18977f04f",
-      "slug": "conseiller-ere-private-wealth-wm-ch-lausanne-80-100-ubs-suisse-romande",
+      "slug": "consigliere-private-wealth-wm-ch-lausanne-80-100-ubs-lausanne",
       "slugByLocale": {
-        "it": "conseiller-ere-private-wealth-wm-ch-lausanne-80-100-ubs-suisse-romande",
-        "en": "conseiller-ere-private-wealth-wm-ch-lausanne-80-100-ubs-suisse-romande",
-        "de": "conseiller-ere-private-wealth-wm-ch-lausanne-80-100-ubs-suisse-romande",
+        "it": "consigliere-private-wealth-wm-ch-lausanne-80-100-ubs-lausanne",
+        "en": "counsellor-private-wealth-wm-ch-lausanne-80-100-ubs-lausanne",
+        "de": "berater-private-wealth-wm-ch-lausanne-80-100-ubs-lausanne",
         "fr": "conseiller-ere-private-wealth-wm-ch-lausanne-80-100-ubs-suisse-romande"
       },
       "company": "UBS",
@@ -7277,13 +7284,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "conseiller-ere-private-wealth-wm-ch-lausanne-80-100-ubs-lausanne"
+          "conseiller-ere-private-wealth-wm-ch-lausanne-80-100-ubs-lausanne",
+          "conseiller-ere-private-wealth-wm-ch-lausanne-80-100-ubs-suisse-romande"
         ],
         "en": [
-          "conseiller-ere-private-wealth-wm-ch-lausanne-80-100-ubs-lausanne"
+          "conseiller-ere-private-wealth-wm-ch-lausanne-80-100-ubs-lausanne",
+          "conseiller-ere-private-wealth-wm-ch-lausanne-80-100-ubs-suisse-romande"
         ],
         "de": [
-          "conseiller-ere-private-wealth-wm-ch-lausanne-80-100-ubs-lausanne"
+          "conseiller-ere-private-wealth-wm-ch-lausanne-80-100-ubs-lausanne",
+          "conseiller-ere-private-wealth-wm-ch-lausanne-80-100-ubs-suisse-romande"
         ],
         "fr": [
           "conseiller-ere-private-wealth-wm-ch-lausanne-80-100-ubs-lausanne"

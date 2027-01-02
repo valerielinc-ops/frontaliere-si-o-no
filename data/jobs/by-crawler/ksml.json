@@ -9,8 +9,8 @@
       "slugByLocale": {
         "de": "wirkungsfeld-mit-herz-klarheit-und-humor-i-stellenteilung-1-klasse-rund-50-schule-52590",
         "it": "wirkungsfeld-con-herz-klarheit-e-humor-i-stellenteilung-1-klasse-rund-50-schule-altikofen-worblaufen",
-        "en": "wirkungsfeld-mit-herz-klarheit-und-humor-i-stellenteilung-1-klasse-rund-50-schule-52590",
-        "fr": "wirkungsfeld-mit-herz-klarheit-und-humor-i-stellenteilung-1-klasse-rund-50-schule-52590"
+        "en": "field-of-activity-with-heart-clarity-and-humor-i-division-of-positions-1st-class-around-50-schule-altikofen-52590",
+        "fr": "domaine-d-activite-avec-c-ur-clarte-et-humour-i-division-des-postes-1ere-classe-environ-50-schule-altikofen-52590"
       },
       "slugDisambiguator": "52590",
       "company": "Schule Altikofen",
@@ -59,6 +59,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "wirkungsfeld-mit-herz-klarheit-und-humor-i-stellenteilung-1-klasse-rund-50-schule-52590"
+        ],
+        "en": [
+          "wirkungsfeld-mit-herz-klarheit-und-humor-i-stellenteilung-1-klasse-rund-50-schule-52590"
+        ],
+        "fr": [
           "wirkungsfeld-mit-herz-klarheit-und-humor-i-stellenteilung-1-klasse-rund-50-schule-52590"
         ]
       },
@@ -749,12 +755,12 @@
     },
     {
       "id": "ksml-552ee2486967",
-      "slug": "stellvertretung-25-01-27-19-02-27-sekundarschule-neuenegg-sekundarschule-neuenegg-neuenegg-52570",
+      "slug": "deputato-25-01-27-19-02-27-scuola-secondaria-neuenegg-sekundarschule-neuenegg-neuenegg-52570",
       "slugByLocale": {
         "de": "stellvertretung-25-01-27-19-02-27-sekundarschule-neuenegg-sekundarschule-neuenegg-neuenegg-52570",
-        "it": "stellvertretung-25-01-27-19-02-27-sekundarschule-neuenegg-sekundarschule-neuenegg-neuenegg-52570",
-        "en": "stellvertretung-25-01-27-19-02-27-sekundarschule-neuenegg-sekundarschule-neuenegg-neuenegg-52570",
-        "fr": "stellvertretung-25-01-27-19-02-27-sekundarschule-neuenegg-sekundarschule-neuenegg-neuenegg-52570"
+        "it": "deputato-25-01-27-19-02-27-scuola-secondaria-neuenegg-sekundarschule-neuenegg-neuenegg-52570",
+        "en": "deputy-25-01-27-19-02-27-secondary-school-neuenegg-sekundarschule-neuenegg-neuenegg-52570",
+        "fr": "depute-25-01-27-19-02-27-ecole-secondaire-neuenegg-sekundarschule-neuenegg-neuenegg-52570"
       },
       "slugDisambiguator": "52570",
       "company": "Sekundarschule Neuenegg",
@@ -817,7 +823,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-04-01T23:08:36.833Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T23:08:36.833Z"
+      "firstSeenAt": "2027-01-01T23:08:36.833Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stellvertretung-25-01-27-19-02-27-sekundarschule-neuenegg-sekundarschule-neuenegg-neuenegg-52570"
+        ],
+        "en": [
+          "stellvertretung-25-01-27-19-02-27-sekundarschule-neuenegg-sekundarschule-neuenegg-neuenegg-52570"
+        ],
+        "fr": [
+          "stellvertretung-25-01-27-19-02-27-sekundarschule-neuenegg-sekundarschule-neuenegg-neuenegg-52570"
+        ]
+      }
     },
     {
       "id": "ksml-3f5741a0baf6",

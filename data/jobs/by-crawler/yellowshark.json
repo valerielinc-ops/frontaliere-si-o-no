@@ -55857,7 +55857,7 @@
       "slug": "falegname-m-f-yellowshark-ag-aarau-ag",
       "slugByLocale": {
         "it": "falegname-m-f-yellowshark-ag-aarau-ag",
-        "en": "carpenter-m-f-yellowshark-ag-aarau-ag-bgu963",
+        "en": "carpenter-m-f-yellowshark-ag-aarau-ag",
         "de": "schreiner-m-w-aarau-ag-yellowshark-ch",
         "fr": "menuisier-h-f-yellowshark-ag-aarau-ag"
       },
@@ -55904,7 +55904,7 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "schreiner-m-w-aarau-ag-yellowshark-ch",
-        "carpenter-m-f-yellowshark-ag-aarau-ag"
+        "carpenter-m-f-yellowshark-ag-aarau-ag-bgu963"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -55912,7 +55912,7 @@
         ],
         "en": [
           "schreiner-m-w-aarau-ag-yellowshark-ch",
-          "carpenter-m-f-yellowshark-ag-aarau-ag"
+          "carpenter-m-f-yellowshark-ag-aarau-ag-bgu963"
         ],
         "fr": [
           "schreiner-m-w-aarau-ag-yellowshark-ch"
@@ -68922,12 +68922,12 @@
     },
     {
       "id": "yellowshark-21dc72326bcc",
-      "slug": "pagamenti-professionali-80-100-yellowshark-ag-winterthur-zh",
+      "slug": "pagamenti-professionali-80-100-yellowshark-ag-winterthur",
       "slugByLocale": {
-        "it": "pagamenti-professionali-80-100-yellowshark-ag-winterthur-zh",
+        "it": "pagamenti-professionali-80-100-yellowshark-ag-winterthur",
         "en": "professional-payroll-80-100-yellowshark-ag-winterthur",
         "de": "fachperson-payroll-80-100-winterthur-zh-yellowshark-ch",
-        "fr": "remuneration-professionnelle-80-100-yellowshark-ag-winterthur-zh"
+        "fr": "remuneration-professionnelle-80-100-yellowshark-ag-winterthur"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -68972,17 +68972,26 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "fachperson-payroll-80-100-winterthur-zh-yellowshark-ch"
+          "fachperson-payroll-80-100-winterthur-zh-yellowshark-ch",
+          "pagamenti-professionali-80-100-yellowshark-ag-winterthur-zh"
         ],
         "fr": [
-          "fachperson-payroll-80-100-winterthur-zh-yellowshark-ch"
+          "pagamenti-professionali-80-100-yellowshark-ag-winterthur-zh",
+          "fachperson-payroll-80-100-winterthur-zh-yellowshark-ch",
+          "remuneration-professionnelle-80-100-yellowshark-ag-winterthur-zh"
         ],
         "en": [
+          "pagamenti-professionali-80-100-yellowshark-ag-winterthur-zh",
           "fachperson-payroll-80-100-winterthur-zh-yellowshark-ch"
+        ],
+        "de": [
+          "pagamenti-professionali-80-100-yellowshark-ag-winterthur-zh"
         ]
       },
       "previousSlugs": [
-        "fachperson-payroll-80-100-winterthur-zh-yellowshark-ch"
+        "pagamenti-professionali-80-100-yellowshark-ag-winterthur-zh",
+        "fachperson-payroll-80-100-winterthur-zh-yellowshark-ch",
+        "remuneration-professionnelle-80-100-yellowshark-ag-winterthur-zh"
       ],
       "firstSeenAt": "2027-01-01T10:40:06.588Z",
       "salaryMin": 95000,
@@ -69005,12 +69014,12 @@
     },
     {
       "id": "yellowshark-ff095efee97b",
-      "slug": "servizio-di-campo-industria-elettrica-zh-ag-100-yellowshark-ag-zurich-zh",
+      "slug": "servizio-di-campo-industria-elettrica-zh-ag-100-yellowshark-ag-zurich",
       "slugByLocale": {
-        "it": "servizio-di-campo-industria-elettrica-zh-ag-100-yellowshark-ag-zurich-zh",
-        "en": "field-service-electrical-industry-zh-ag-100-yellowshark-ag-zurich-zh",
+        "it": "servizio-di-campo-industria-elettrica-zh-ag-100-yellowshark-ag-zurich",
+        "en": "field-service-electrical-industry-zh-ag-100-yellowshark-ag-zurich",
         "de": "aussendienst-elektrobranche-zh-ag-100-zurich-zh-yellowshark-ch",
-        "fr": "service-mobile-industrie-electrique-zh-ag-100-yellowshark-ag-zurich-zh"
+        "fr": "service-mobile-industrie-electrique-zh-ag-100-yellowshark-ag-zurich"
       },
       "company": "yellowshark AG",
       "companyKey": "yellowshark",
@@ -69055,17 +69064,28 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "aussendienst-elektrobranche-zh-ag-100-zurich-zh-yellowshark-ch"
+          "aussendienst-elektrobranche-zh-ag-100-zurich-zh-yellowshark-ch",
+          "servizio-di-campo-industria-elettrica-zh-ag-100-yellowshark-ag-zurich-zh"
         ],
         "en": [
-          "aussendienst-elektrobranche-zh-ag-100-zurich-zh-yellowshark-ch"
+          "servizio-di-campo-industria-elettrica-zh-ag-100-yellowshark-ag-zurich-zh",
+          "aussendienst-elektrobranche-zh-ag-100-zurich-zh-yellowshark-ch",
+          "field-service-electrical-industry-zh-ag-100-yellowshark-ag-zurich-zh"
         ],
         "fr": [
-          "aussendienst-elektrobranche-zh-ag-100-zurich-zh-yellowshark-ch"
+          "servizio-di-campo-industria-elettrica-zh-ag-100-yellowshark-ag-zurich-zh",
+          "aussendienst-elektrobranche-zh-ag-100-zurich-zh-yellowshark-ch",
+          "service-mobile-industrie-electrique-zh-ag-100-yellowshark-ag-zurich-zh"
+        ],
+        "de": [
+          "servizio-di-campo-industria-elettrica-zh-ag-100-yellowshark-ag-zurich-zh"
         ]
       },
       "previousSlugs": [
-        "aussendienst-elektrobranche-zh-ag-100-zurich-zh-yellowshark-ch"
+        "servizio-di-campo-industria-elettrica-zh-ag-100-yellowshark-ag-zurich-zh",
+        "aussendienst-elektrobranche-zh-ag-100-zurich-zh-yellowshark-ch",
+        "field-service-electrical-industry-zh-ag-100-yellowshark-ag-zurich-zh",
+        "service-mobile-industrie-electrique-zh-ag-100-yellowshark-ag-zurich-zh"
       ],
       "firstSeenAt": "2027-01-01T10:40:06.587Z",
       "salaryMin": 95000,
@@ -69975,7 +69995,7 @@
       "slug": "m-f-yellowshark-ag-zurich-5d77a2a4be",
       "slugByLocale": {
         "it": "m-f-yellowshark-ag-zurich-5d77a2a4be",
-        "en": "m-f-yellowshark-ag-zurich-zh-bgtjxf",
+        "en": "m-f-yellowshark-ag-zurich-zh",
         "de": "plattenleger-m-w-zurich-zh-yellowshark-ch",
         "fr": "h-f-yellowshark-ag-zurich"
       },
@@ -70024,7 +70044,7 @@
         "m-f-yellowshark-ag-zurich",
         "plattenleger-m-w-zurich-zh-yellowshark-ch",
         "plattenleger-m-w-zurich-zh-yellowshark-ch-bgtjxf",
-        "m-f-yellowshark-ag-zurich-zh"
+        "m-f-yellowshark-ag-zurich-zh-bgtjxf"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -70035,7 +70055,7 @@
           "m-f-yellowshark-ag-zurich",
           "plattenleger-m-w-zurich-zh-yellowshark-ch",
           "plattenleger-m-w-zurich-zh-yellowshark-ch-bgtjxf",
-          "m-f-yellowshark-ag-zurich-zh"
+          "m-f-yellowshark-ag-zurich-zh-bgtjxf"
         ],
         "fr": [
           "plattenleger-m-w-zurich-zh-yellowshark-ch"

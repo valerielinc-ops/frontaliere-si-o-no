@@ -1705,9 +1705,9 @@
       },
       "slugByLocale": {
         "it": "medici-assistenti-in-radiologia-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefr1y",
-        "en": "medici-assistenti-in-radiologia-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefr1y",
-        "de": "medici-assistenti-in-radiologia-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefr1y",
-        "fr": "medici-assistenti-in-radiologia-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefr1y"
+        "en": "resident-physicians-in-radiology-100-eoc-ente-ospedaliero-cantonale-bellinzona",
+        "de": "assistenzarzte-in-der-radiologie-100-eoc-ente-ospedaliero-cantonale-bellinzona",
+        "fr": "medecins-assistants-en-radiologie-100-eoc-ente-ospedaliero-cantonale-bellinzona"
       },
       "requirementsByLocale": {
         "it": [
@@ -1740,6 +1740,17 @@
           "maxValue": 99000,
           "unitText": "YEAR"
         }
+      },
+      "previousSlugsByLocale": {
+        "en": [
+          "medici-assistenti-in-radiologia-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefr1y"
+        ],
+        "de": [
+          "medici-assistenti-in-radiologia-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefr1y"
+        ],
+        "fr": [
+          "medici-assistenti-in-radiologia-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefr1y"
+        ]
       }
     }
   ]

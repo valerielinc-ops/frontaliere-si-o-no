@@ -4559,8 +4559,8 @@
       "slugByLocale": {
         "de": "verkaufsmitarbeiter-in-lager-und-warenpflege-ebikon-coople-com-ch",
         "it": "verkaufsmitarbeiter-in-magazzino-e-warenpflege-coople-ag-ebikon",
-        "en": "verkaufsmitarbeiter-in-lager-und-warenpflege-ebikon-coople-com-ch",
-        "fr": "verkaufsmitarbeiter-in-lager-und-warenpflege-ebikon-coople-com-ch"
+        "en": "sales-associate-warehouse-and-merchandise-care-coople-ag-ebikon",
+        "fr": "employe-e-de-vente-entrepot-et-entretien-des-marchandises-coople-ag-ebikon"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -4609,6 +4609,12 @@
       "previousSlugsByLocale": {
         "it": [
           "verkaufsmitarbeiter-in-lager-und-warenpflege-ebikon-coople-com-ch"
+        ],
+        "en": [
+          "verkaufsmitarbeiter-in-lager-und-warenpflege-ebikon-coople-com-ch"
+        ],
+        "fr": [
+          "verkaufsmitarbeiter-in-lager-und-warenpflege-ebikon-coople-com-ch"
         ]
       },
       "previousSlugs": [
@@ -4634,12 +4640,12 @@
     },
     {
       "id": "coople-com-586945eaf1fb",
-      "slug": "mitarbeiterin-betreuung-kita-glatt-wallisellen-coople-com-ch",
+      "slug": "carriera-kita-glatt-coople-ag-wallisellen",
       "slugByLocale": {
         "de": "mitarbeiterin-betreuung-kita-glatt-wallisellen-coople-com-ch",
-        "it": "mitarbeiterin-betreuung-kita-glatt-wallisellen-coople-com-ch",
-        "en": "mitarbeiterin-betreuung-kita-glatt-wallisellen-coople-com-ch",
-        "fr": "mitarbeiterin-betreuung-kita-glatt-wallisellen-coople-com-ch"
+        "it": "carriera-kita-glatt-coople-ag-wallisellen",
+        "en": "caregiver-kita-glatt-coople-ag-wallisellen",
+        "fr": "aide-kita-glatt-coople-ag-wallisellen"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -4701,16 +4707,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-04-01T22:33:23.797Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T22:33:23.797Z"
+      "firstSeenAt": "2027-01-01T22:33:23.797Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mitarbeiterin-betreuung-kita-glatt-wallisellen-coople-com-ch"
+        ],
+        "en": [
+          "mitarbeiterin-betreuung-kita-glatt-wallisellen-coople-com-ch"
+        ],
+        "fr": [
+          "mitarbeiterin-betreuung-kita-glatt-wallisellen-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-2f9f47be8829",
-      "slug": "conseiller-commercial-1sra-geneve-coople-com-ch",
+      "slug": "consulente-commerciale-1sar-coople-ag-geneve",
       "slugByLocale": {
         "fr": "conseiller-commercial-1sra-geneve-coople-com-ch",
-        "it": "conseiller-commercial-1sra-geneve-coople-com-ch",
-        "en": "conseiller-commercial-1sra-geneve-coople-com-ch",
-        "de": "conseiller-commercial-1sra-geneve-coople-com-ch"
+        "it": "consulente-commerciale-1sar-coople-ag-geneve",
+        "en": "trade-adviser-1sar-coople-ag-geneve",
+        "de": "handelsberater-1sar-coople-ag-geneve"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -4772,16 +4789,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-04-01T22:33:23.797Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T22:33:23.797Z"
+      "firstSeenAt": "2027-01-01T22:33:23.797Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "conseiller-commercial-1sra-geneve-coople-com-ch"
+        ],
+        "en": [
+          "conseiller-commercial-1sra-geneve-coople-com-ch"
+        ],
+        "de": [
+          "conseiller-commercial-1sra-geneve-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-9265bcfa2d91",
-      "slug": "skilehrer-privatlektion-mannlichen-grindelwald-grindelwald-coople-com-ch",
+      "slug": "istruttore-di-sci-lezione-privata-maschio-grindelwald-coople-ag-grindelwald",
       "slugByLocale": {
         "de": "skilehrer-privatlektion-mannlichen-grindelwald-grindelwald-coople-com-ch",
-        "it": "skilehrer-privatlektion-mannlichen-grindelwald-grindelwald-coople-com-ch",
-        "en": "skilehrer-privatlektion-mannlichen-grindelwald-grindelwald-coople-com-ch",
-        "fr": "skilehrer-privatlektion-mannlichen-grindelwald-grindelwald-coople-com-ch"
+        "it": "istruttore-di-sci-lezione-privata-maschio-grindelwald-coople-ag-grindelwald",
+        "en": "ski-instructor-private-lesson-male-grindelwald-coople-ag-grindelwald",
+        "fr": "professeur-de-ski-cours-particulier-homme-grindelwald-coople-ag-grindelwald"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -4843,7 +4871,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T22:33:23.797Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T22:33:23.797Z"
+      "firstSeenAt": "2027-01-01T22:33:23.797Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "skilehrer-privatlektion-mannlichen-grindelwald-grindelwald-coople-com-ch"
+        ],
+        "en": [
+          "skilehrer-privatlektion-mannlichen-grindelwald-grindelwald-coople-com-ch"
+        ],
+        "fr": [
+          "skilehrer-privatlektion-mannlichen-grindelwald-grindelwald-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-d7c4af274586",
@@ -4851,8 +4890,8 @@
       "slugByLocale": {
         "de": "verkauf-und-betreuung-der-gaste-abraumen-und-aufraumen-nachtrag-basel-coople-com-ch",
         "it": "vendita-e-betreuung-der-gaste-abraumen-e-aufraumen-nachtrag-coople-ag-basel",
-        "en": "verkauf-und-betreuung-der-gaste-abraumen-und-aufraumen-nachtrag-basel-coople-com-ch",
-        "fr": "verkauf-und-betreuung-der-gaste-abraumen-und-aufraumen-nachtrag-basel-coople-com-ch"
+        "en": "sales-and-guest-service-clearing-and-tidying-addendum-coople-ag-basel",
+        "fr": "vente-et-service-aux-clients-debarrasser-et-ranger-ajout-coople-ag-basel"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -4900,6 +4939,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "verkauf-und-betreuung-der-gaste-abraumen-und-aufraumen-nachtrag-basel-coople-com-ch"
+        ],
+        "en": [
+          "verkauf-und-betreuung-der-gaste-abraumen-und-aufraumen-nachtrag-basel-coople-com-ch"
+        ],
+        "fr": [
           "verkauf-und-betreuung-der-gaste-abraumen-und-aufraumen-nachtrag-basel-coople-com-ch"
         ]
       },
@@ -5007,12 +5052,12 @@
     },
     {
       "id": "coople-com-6fd084777613",
-      "slug": "weihnachtsaushilfe-i-kasse-in-80-100-p80-zurich-coople-com-ch",
+      "slug": "aiuto-di-natale-in-contanti-in-80-100-p80-coople-ag-zurich",
       "slugByLocale": {
         "de": "weihnachtsaushilfe-i-kasse-in-80-100-p80-zurich-coople-com-ch",
-        "it": "weihnachtsaushilfe-i-kasse-in-80-100-p80-zurich-coople-com-ch",
-        "en": "weihnachtsaushilfe-i-kasse-in-80-100-p80-zurich-coople-com-ch",
-        "fr": "weihnachtsaushilfe-i-kasse-in-80-100-p80-zurich-coople-com-ch"
+        "it": "aiuto-di-natale-in-contanti-in-80-100-p80-coople-ag-zurich",
+        "en": "christmas-help-i-cash-in-80-100-p80-coople-ag-zurich",
+        "fr": "aide-de-noel-j-encaisse-80-100-p80-coople-ag-zurich"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -5074,7 +5119,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T22:33:23.796Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T22:33:23.796Z"
+      "firstSeenAt": "2027-01-01T22:33:23.796Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "weihnachtsaushilfe-i-kasse-in-80-100-p80-zurich-coople-com-ch"
+        ],
+        "en": [
+          "weihnachtsaushilfe-i-kasse-in-80-100-p80-zurich-coople-com-ch"
+        ],
+        "fr": [
+          "weihnachtsaushilfe-i-kasse-in-80-100-p80-zurich-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-ec7923a12968",
@@ -5234,12 +5290,12 @@
     },
     {
       "id": "coople-com-ae0e00563232",
-      "slug": "einsatz-serviceaushilfe-fruhstuck-m-w-d-basel-coople-com-ch",
+      "slug": "uso-assistenza-di-servizio-colazione-m-f-d-coople-ag-basel",
       "slugByLocale": {
         "de": "einsatz-serviceaushilfe-fruhstuck-m-w-d-basel-coople-com-ch",
-        "it": "einsatz-serviceaushilfe-fruhstuck-m-w-d-basel-coople-com-ch",
-        "en": "einsatz-serviceaushilfe-fruhstuck-m-w-d-basel-coople-com-ch",
-        "fr": "einsatz-serviceaushilfe-fruhstuck-m-w-d-basel-coople-com-ch"
+        "it": "uso-assistenza-di-servizio-colazione-m-f-d-coople-ag-basel",
+        "en": "use-service-assistance-breakfast-m-f-d-coople-ag-basel",
+        "fr": "utilisation-service-assistance-petit-dejeuner-h-f-d-coople-ag-basel"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -5301,7 +5357,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-04-01T22:33:23.795Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T22:33:23.795Z"
+      "firstSeenAt": "2027-01-01T22:33:23.795Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "einsatz-serviceaushilfe-fruhstuck-m-w-d-basel-coople-com-ch"
+        ],
+        "en": [
+          "einsatz-serviceaushilfe-fruhstuck-m-w-d-basel-coople-com-ch"
+        ],
+        "fr": [
+          "einsatz-serviceaushilfe-fruhstuck-m-w-d-basel-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-e77ebaa9bae0",
@@ -5392,8 +5459,8 @@
       "slugByLocale": {
         "de": "assistent-in-gesundheit-und-soziales-eba-fage-oder-fabe-meilen-coople-com-ch",
         "it": "assistent-in-gesundheit-e-soziales-afp-fage-o-fabe-coople-ag-meilen",
-        "en": "assistent-in-gesundheit-und-soziales-eba-fage-oder-fabe-meilen-coople-com-ch",
-        "fr": "assistent-in-gesundheit-und-soziales-eba-fage-oder-fabe-meilen-coople-com-ch"
+        "en": "health-and-social-care-assistant-eba-fage-or-fabe-coople-ag-meilen",
+        "fr": "assistant-e-en-sante-et-social-eba-fage-ou-fabe-coople-ag-meilen"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -5442,6 +5509,12 @@
       "previousSlugsByLocale": {
         "it": [
           "assistent-in-gesundheit-und-soziales-eba-fage-oder-fabe-meilen-coople-com-ch"
+        ],
+        "en": [
+          "assistent-in-gesundheit-und-soziales-eba-fage-oder-fabe-meilen-coople-com-ch"
+        ],
+        "fr": [
+          "assistent-in-gesundheit-und-soziales-eba-fage-oder-fabe-meilen-coople-com-ch"
         ]
       },
       "previousSlugs": [
@@ -5467,12 +5540,12 @@
     },
     {
       "id": "coople-com-f668d8b6abd4",
-      "slug": "peti-dejeuner-yverdon-les-bains-coople-com-ch",
+      "slug": "colazione-coople-ag-yverdon-les-bains",
       "slugByLocale": {
         "de": "peti-dejeuner-yverdon-les-bains-coople-com-ch",
-        "it": "peti-dejeuner-yverdon-les-bains-coople-com-ch",
-        "en": "peti-dejeuner-yverdon-les-bains-coople-com-ch",
-        "fr": "peti-dejeuner-yverdon-les-bains-coople-com-ch"
+        "it": "colazione-coople-ag-yverdon-les-bains",
+        "en": "breakfast-coople-ag-yverdon-les-bains",
+        "fr": "petit-dejeuner-coople-ag-yverdon-les-bains"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -5534,7 +5607,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T22:33:23.795Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T22:33:23.795Z"
+      "firstSeenAt": "2027-01-01T22:33:23.795Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "peti-dejeuner-yverdon-les-bains-coople-com-ch"
+        ],
+        "en": [
+          "peti-dejeuner-yverdon-les-bains-coople-com-ch"
+        ],
+        "fr": [
+          "peti-dejeuner-yverdon-les-bains-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-d6c4bae28160",
@@ -5609,12 +5693,12 @@
     },
     {
       "id": "coople-com-3e1fb60e047c",
-      "slug": "pflegeassistent-in-ags-pflegehelfer-in-srk-bassersdorf-coople-com-ch",
+      "slug": "assistente-di-cura-ags-ausiliario-a-di-cura-crs-coople-ag-bassersdorf",
       "slugByLocale": {
         "de": "pflegeassistent-in-ags-pflegehelfer-in-srk-bassersdorf-coople-com-ch",
-        "it": "pflegeassistent-in-ags-pflegehelfer-in-srk-bassersdorf-coople-com-ch",
-        "en": "pflegeassistent-in-ags-pflegehelfer-in-srk-bassersdorf-coople-com-ch",
-        "fr": "pflegeassistent-in-ags-pflegehelfer-in-srk-bassersdorf-coople-com-ch"
+        "it": "assistente-di-cura-ags-ausiliario-a-di-cura-crs-coople-ag-bassersdorf",
+        "en": "health-care-assistant-ags-nursing-assistant-srk-coople-ag-bassersdorf",
+        "fr": "assistant-e-en-soins-ags-aide-soignant-e-srk-coople-ag-bassersdorf"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -5676,7 +5760,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-31T22:33:23.793Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T22:33:23.793Z"
+      "firstSeenAt": "2027-01-01T22:33:23.793Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegeassistent-in-ags-pflegehelfer-in-srk-bassersdorf-coople-com-ch"
+        ],
+        "en": [
+          "pflegeassistent-in-ags-pflegehelfer-in-srk-bassersdorf-coople-com-ch"
+        ],
+        "fr": [
+          "pflegeassistent-in-ags-pflegehelfer-in-srk-bassersdorf-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-c2fca71204e7",
@@ -5769,8 +5864,8 @@
       "slugByLocale": {
         "de": "panorama-fage-fachfrau-mann-gesundheit-und-pflege-schichtverantwortung-bern-coople-com-ch",
         "it": "panorama-fage-fachfrau-mann-gesundheit-e-pflege-schichtverantwortung-coople-ag-bern",
-        "en": "panorama-fage-fachfrau-mann-gesundheit-und-pflege-schichtverantwortung-bern-coople-com-ch",
-        "fr": "panorama-fage-fachfrau-mann-gesundheit-und-pflege-schichtverantwortung-bern-coople-com-ch"
+        "en": "panorama-fage-health-and-care-professional-man-shift-responsibility-coople-ag-bern",
+        "fr": "panorama-fage-professionnel-de-la-sante-homme-coople-ag-bern"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -5818,6 +5913,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "panorama-fage-fachfrau-mann-gesundheit-und-pflege-schichtverantwortung-bern-coople-com-ch"
+        ],
+        "en": [
+          "panorama-fage-fachfrau-mann-gesundheit-und-pflege-schichtverantwortung-bern-coople-com-ch"
+        ],
+        "fr": [
           "panorama-fage-fachfrau-mann-gesundheit-und-pflege-schichtverantwortung-bern-coople-com-ch"
         ]
       },

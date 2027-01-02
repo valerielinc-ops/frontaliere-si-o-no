@@ -660,10 +660,10 @@
     },
     {
       "id": "rhne-reseau-hospitalier-neuchatelois-2c85a816bc74",
-      "slug": "assistante-e-en-pharmacie-a-80-rhne-reseau-hospitalier-neuchatelois-la-chaux-de-fonds",
+      "slug": "80-assistente-farmacia-reseau-hospitalier-neuchatelois-rhne-la-chaux-de-fonds",
       "slugByLocale": {
         "fr": "assistante-e-en-pharmacie-a-80-rhne-reseau-hospitalier-neuchatelois-la-chaux-de-fonds",
-        "it": "assistante-e-en-pharmacie-a-80-rhne-reseau-hospitalier-neuchatelois-la-chaux-de-fonds",
+        "it": "80-assistente-farmacia-reseau-hospitalier-neuchatelois-rhne-la-chaux-de-fonds",
         "en": "assistante-e-en-pharmacie-a-80-rhne-reseau-hospitalier-neuchatelois-la-chaux-de-fonds",
         "de": "assistante-e-en-pharmacie-a-80-rhne-reseau-hospitalier-neuchatelois-la-chaux-de-fonds"
       },
@@ -728,7 +728,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-08T23:09:26.125Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-19T01:59:59.163Z"
+      "firstSeenAt": "2026-12-19T01:59:59.163Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistante-e-en-pharmacie-a-80-rhne-reseau-hospitalier-neuchatelois-la-chaux-de-fonds"
+        ]
+      }
     },
     {
       "id": "rhne-reseau-hospitalier-neuchatelois-f5b1118e9d50",
