@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2027-01-02T15:35:25.425Z",
+  "generatedAt": "2027-01-02T20:58:03.488Z",
   "cities": {
     "lugano": {
       "cityId": "lugano",
       "canton": "TI",
       "name": "Lugano",
       "current": {
-        "temperature": 7.1,
-        "weatherCode": 3,
-        "isDay": true,
-        "windSpeedKmh": 2.2,
-        "humidity": 73,
-        "apparentTemp": 5.1
+        "temperature": 6,
+        "weatherCode": 1,
+        "isDay": false,
+        "windSpeedKmh": 16.7,
+        "humidity": 56,
+        "apparentTemp": -0.1
       },
       "hourly24": [
         {
@@ -111,75 +111,45 @@
           "isDay": true
         },
         {
-          "hour": "2027-01-02T15:00:00Z",
-          "temp": 7.1,
-          "weatherCode": 3,
-          "isDay": true
-        },
-        {
           "hour": "2027-01-02T16:00",
-          "temp": 7.7,
-          "weatherCode": 3,
-          "isDay": true
-        },
-        {
-          "hour": "2027-01-02T16:00:00Z",
-          "temp": 6,
+          "temp": 7.3,
           "weatherCode": 3,
           "isDay": true
         },
         {
           "hour": "2027-01-02T17:00",
-          "temp": 6.5,
+          "temp": 6.3,
           "weatherCode": 3,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-02T17:00:00Z",
-          "temp": 5.2,
-          "weatherCode": 1,
           "isDay": false
         },
         {
           "hour": "2027-01-02T18:00",
-          "temp": 6.1,
-          "weatherCode": 2,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-02T18:00:00Z",
-          "temp": 4.5,
-          "weatherCode": 1,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-02T19:00",
-          "temp": 6.7,
+          "temp": 5.5,
           "weatherCode": 3,
           "isDay": false
         },
         {
-          "hour": "2027-01-02T19:00:00Z",
-          "temp": 3.1,
-          "weatherCode": 1,
+          "hour": "2027-01-02T19:00",
+          "temp": 5.6,
+          "weatherCode": 3,
           "isDay": false
         },
         {
           "hour": "2027-01-02T20:00",
-          "temp": 6.1,
+          "temp": 6.4,
           "weatherCode": 2,
           "isDay": false
         },
         {
           "hour": "2027-01-02T20:00:00Z",
-          "temp": 2.6,
-          "weatherCode": 1,
+          "temp": 2.8,
+          "weatherCode": 2,
           "isDay": false
         },
         {
           "hour": "2027-01-02T21:00",
-          "temp": 5.9,
-          "weatherCode": 0,
+          "temp": 6.4,
+          "weatherCode": 2,
           "isDay": false
         },
         {
@@ -190,124 +160,154 @@
         },
         {
           "hour": "2027-01-02T22:00",
-          "temp": 5.6,
+          "temp": 5.9,
           "weatherCode": 1,
           "isDay": false
         },
         {
           "hour": "2027-01-02T22:00:00Z",
-          "temp": 1.4,
+          "temp": 1.5,
           "weatherCode": 2,
           "isDay": false
         },
         {
           "hour": "2027-01-02T23:00",
-          "temp": 5.4,
+          "temp": 5.7,
           "weatherCode": 3,
           "isDay": false
         },
         {
           "hour": "2027-01-02T23:00:00Z",
-          "temp": 0.4,
+          "temp": 0.9,
           "weatherCode": 2,
           "isDay": false
         },
         {
           "hour": "2027-01-03T00:00",
-          "temp": 5.4,
+          "temp": 5.6,
           "weatherCode": 3,
           "isDay": false
         },
         {
           "hour": "2027-01-03T00:00:00Z",
-          "temp": 0.3,
+          "temp": 0.5,
           "weatherCode": 1,
           "isDay": false
         },
         {
           "hour": "2027-01-03T01:00",
-          "temp": 5.4,
-          "weatherCode": 3,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-03T01:00:00Z",
-          "temp": 0,
-          "weatherCode": 1,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-03T02:00",
           "temp": 5.3,
           "weatherCode": 3,
           "isDay": false
         },
         {
-          "hour": "2027-01-03T02:00:00Z",
-          "temp": -0.1,
+          "hour": "2027-01-03T01:00:00Z",
+          "temp": -0.5,
           "weatherCode": 1,
           "isDay": false
         },
         {
-          "hour": "2027-01-03T03:00",
-          "temp": 5.2,
-          "weatherCode": 2,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-03T03:00:00Z",
-          "temp": -0.1,
-          "weatherCode": 2,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-03T04:00",
-          "temp": 5.2,
+          "hour": "2027-01-03T02:00",
+          "temp": 5.1,
           "weatherCode": 3,
           "isDay": false
         },
         {
-          "hour": "2027-01-03T04:00:00Z",
-          "temp": -0.3,
-          "weatherCode": 2,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-03T05:00",
-          "temp": 5,
-          "weatherCode": 3,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-03T05:00:00Z",
+          "hour": "2027-01-03T02:00:00Z",
           "temp": -0.4,
           "weatherCode": 2,
           "isDay": false
         },
         {
-          "hour": "2027-01-03T06:00",
-          "temp": 4.8,
+          "hour": "2027-01-03T03:00",
+          "temp": 4.9,
           "weatherCode": 2,
           "isDay": false
         },
         {
+          "hour": "2027-01-03T03:00:00Z",
+          "temp": -0.6,
+          "weatherCode": 3,
+          "isDay": true
+        },
+        {
+          "hour": "2027-01-03T04:00",
+          "temp": 4.7,
+          "weatherCode": 3,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-03T04:00:00Z",
+          "temp": -0.4,
+          "weatherCode": 2,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-03T05:00",
+          "temp": 4.5,
+          "weatherCode": 2,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-03T05:00:00Z",
+          "temp": -0.6,
+          "weatherCode": 2,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-03T06:00",
+          "temp": 4.3,
+          "weatherCode": 1,
+          "isDay": false
+        },
+        {
           "hour": "2027-01-03T06:00:00Z",
-          "temp": -0.5,
+          "temp": -0.8,
           "weatherCode": 2,
           "isDay": false
         },
         {
           "hour": "2027-01-03T07:00",
-          "temp": 4.7,
-          "weatherCode": 1,
+          "temp": 4.4,
+          "weatherCode": 0,
           "isDay": false
+        },
+        {
+          "hour": "2027-01-03T07:00:00Z",
+          "temp": -0.7,
+          "weatherCode": 2,
+          "isDay": true
+        },
+        {
+          "hour": "2027-01-03T08:00",
+          "temp": 4.5,
+          "weatherCode": 0,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-03T08:00:00Z",
+          "temp": 0.2,
+          "weatherCode": 2,
+          "isDay": true
+        },
+        {
+          "hour": "2027-01-03T09:00",
+          "temp": 4.4,
+          "weatherCode": 0,
+          "isDay": true
+        },
+        {
+          "hour": "2027-01-03T09:00:00Z",
+          "temp": 2.9,
+          "weatherCode": 1,
+          "isDay": true
         }
       ],
       "daily7": [
         {
           "date": "2027-01-02",
-          "tempMax": 7.449999999999999,
-          "tempMin": 0.8500000000000001,
+          "tempMax": 5.3,
+          "tempMin": 1.1,
           "weatherCode": 45,
           "precipProb": 40,
           "sunrise": "2027-01-02T08:06",
@@ -315,8 +315,8 @@
         },
         {
           "date": "2027-01-03",
-          "tempMax": 7.1499999999999995,
-          "tempMin": 0.30000000000000004,
+          "tempMax": 6.9,
+          "tempMin": 0.10000000000000009,
           "weatherCode": 3,
           "precipProb": 0,
           "sunrise": "2027-01-03T08:06",
@@ -324,8 +324,8 @@
         },
         {
           "date": "2027-01-04",
-          "tempMax": 6.4,
-          "tempMin": -2.9499999999999997,
+          "tempMax": 6.5,
+          "tempMin": -2.5,
           "weatherCode": 3,
           "precipProb": 0,
           "sunrise": "2027-01-04T08:05",
@@ -333,7 +333,7 @@
         },
         {
           "date": "2027-01-05",
-          "tempMax": 7.4,
+          "tempMax": 7.8,
           "tempMin": -2.05,
           "weatherCode": 3,
           "precipProb": 0,
@@ -344,26 +344,26 @@
           "date": "2027-01-06",
           "tempMax": 8.149999999999999,
           "tempMin": 0.09999999999999998,
-          "weatherCode": 3,
+          "weatherCode": 1,
           "precipProb": 0,
           "sunrise": "2027-01-06T08:05",
           "sunset": "2027-01-06T16:54"
         },
         {
           "date": "2027-01-07",
-          "tempMax": 9.85,
-          "tempMin": 2.5,
-          "weatherCode": 3,
+          "tempMax": 10.1,
+          "tempMin": 2.5999999999999996,
+          "weatherCode": 45,
           "precipProb": 3,
           "sunrise": "2027-01-07T08:05",
           "sunset": "2027-01-07T16:55"
         },
         {
           "date": "2027-01-08",
-          "tempMax": 11.55,
-          "tempMin": 3.9,
-          "weatherCode": 1,
-          "precipProb": 3,
+          "tempMax": 11.15,
+          "tempMin": 3.25,
+          "weatherCode": 3,
+          "precipProb": 5,
           "sunrise": "2027-01-08T08:05",
           "sunset": "2027-01-08T16:56"
         }
@@ -374,19 +374,19 @@
         "meteo-swiss"
       ],
       "confidence": "high",
-      "generatedAt": "2027-01-02T15:33:28.624Z"
+      "generatedAt": "2027-01-02T20:56:18.969Z"
     },
     "bellinzona": {
       "cityId": "bellinzona",
       "canton": "TI",
       "name": "Bellinzona",
       "current": {
-        "temperature": 5.3,
+        "temperature": 4.4,
         "weatherCode": 1,
-        "isDay": true,
-        "windSpeedKmh": 10.7,
-        "humidity": 58,
-        "apparentTemp": 2.9
+        "isDay": false,
+        "windSpeedKmh": 13.6,
+        "humidity": 59,
+        "apparentTemp": -1.6
       },
       "hourly24": [
         {
@@ -486,75 +486,45 @@
           "isDay": true
         },
         {
-          "hour": "2027-01-02T15:00:00Z",
-          "temp": 5.3,
-          "weatherCode": 2,
-          "isDay": true
-        },
-        {
           "hour": "2027-01-02T16:00",
-          "temp": 7.8,
+          "temp": 7.7,
           "weatherCode": 2,
           "isDay": true
-        },
-        {
-          "hour": "2027-01-02T16:00:00Z",
-          "temp": 2.8,
-          "weatherCode": 1,
-          "isDay": false
         },
         {
           "hour": "2027-01-02T17:00",
-          "temp": 7,
-          "weatherCode": 1,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-02T17:00:00Z",
-          "temp": 1.8,
+          "temp": 7.1,
           "weatherCode": 1,
           "isDay": false
         },
         {
           "hour": "2027-01-02T18:00",
-          "temp": 6.2,
+          "temp": 6.1,
           "weatherCode": 2,
           "isDay": false
         },
         {
-          "hour": "2027-01-02T18:00:00Z",
-          "temp": 0.2,
-          "weatherCode": 1,
-          "isDay": false
-        },
-        {
           "hour": "2027-01-02T19:00",
-          "temp": 5.2,
-          "weatherCode": 0,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-02T19:00:00Z",
-          "temp": -0.8,
-          "weatherCode": 1,
+          "temp": 5.7,
+          "weatherCode": 3,
           "isDay": false
         },
         {
           "hour": "2027-01-02T20:00",
-          "temp": 4.4,
-          "weatherCode": 0,
+          "temp": 5.5,
+          "weatherCode": 3,
           "isDay": false
         },
         {
           "hour": "2027-01-02T20:00:00Z",
-          "temp": -2.3,
-          "weatherCode": 1,
+          "temp": -2.1,
+          "weatherCode": 2,
           "isDay": false
         },
         {
           "hour": "2027-01-02T21:00",
-          "temp": 3.8,
-          "weatherCode": 1,
+          "temp": 5,
+          "weatherCode": 2,
           "isDay": false
         },
         {
@@ -565,87 +535,87 @@
         },
         {
           "hour": "2027-01-02T22:00",
-          "temp": 3.5,
-          "weatherCode": 0,
+          "temp": 4.2,
+          "weatherCode": 1,
           "isDay": false
         },
         {
           "hour": "2027-01-02T22:00:00Z",
-          "temp": -4.4,
+          "temp": -3.9,
           "weatherCode": 2,
           "isDay": false
         },
         {
           "hour": "2027-01-02T23:00",
-          "temp": 3.3,
-          "weatherCode": 2,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-02T23:00:00Z",
-          "temp": -5.1,
-          "weatherCode": 2,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-03T00:00",
           "temp": 3.4,
           "weatherCode": 3,
           "isDay": false
         },
         {
-          "hour": "2027-01-03T00:00:00Z",
-          "temp": -5.5,
+          "hour": "2027-01-02T23:00:00Z",
+          "temp": -4.2,
           "weatherCode": 2,
           "isDay": false
         },
         {
-          "hour": "2027-01-03T01:00",
-          "temp": 3.6,
-          "weatherCode": 3,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-03T01:00:00Z",
-          "temp": -5.2,
-          "weatherCode": 2,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-03T02:00",
+          "hour": "2027-01-03T00:00",
           "temp": 3.3,
           "weatherCode": 3,
           "isDay": false
         },
         {
+          "hour": "2027-01-03T00:00:00Z",
+          "temp": -5.1,
+          "weatherCode": 2,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-03T01:00",
+          "temp": 3.2,
+          "weatherCode": 3,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-03T01:00:00Z",
+          "temp": -5.4,
+          "weatherCode": 2,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-03T02:00",
+          "temp": 2.9,
+          "weatherCode": 3,
+          "isDay": false
+        },
+        {
           "hour": "2027-01-03T02:00:00Z",
-          "temp": -5.5,
+          "temp": -5.7,
           "weatherCode": 2,
           "isDay": false
         },
         {
           "hour": "2027-01-03T03:00",
           "temp": 2.9,
-          "weatherCode": 3,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-03T03:00:00Z",
-          "temp": -6,
           "weatherCode": 2,
           "isDay": false
         },
         {
+          "hour": "2027-01-03T03:00:00Z",
+          "temp": -6.5,
+          "weatherCode": 3,
+          "isDay": true
+        },
+        {
           "hour": "2027-01-03T04:00",
-          "temp": 2.4,
+          "temp": 2.6,
           "weatherCode": 3,
           "isDay": false
         },
         {
           "hour": "2027-01-03T04:00:00Z",
-          "temp": -6.8,
-          "weatherCode": 2,
-          "isDay": false
+          "temp": -6.1,
+          "weatherCode": 3,
+          "isDay": true
         },
         {
           "hour": "2027-01-03T05:00",
@@ -655,34 +625,64 @@
         },
         {
           "hour": "2027-01-03T05:00:00Z",
-          "temp": -6.6,
-          "weatherCode": 2,
-          "isDay": false
+          "temp": -6.2,
+          "weatherCode": 3,
+          "isDay": true
         },
         {
           "hour": "2027-01-03T06:00",
-          "temp": 2.4,
+          "temp": 2.5,
           "weatherCode": 1,
           "isDay": false
         },
         {
           "hour": "2027-01-03T06:00:00Z",
-          "temp": -6.6,
+          "temp": -6,
           "weatherCode": 2,
           "isDay": false
         },
         {
           "hour": "2027-01-03T07:00",
-          "temp": 2.5,
+          "temp": 2.4,
           "weatherCode": 0,
           "isDay": false
+        },
+        {
+          "hour": "2027-01-03T07:00:00Z",
+          "temp": -6.5,
+          "weatherCode": 2,
+          "isDay": true
+        },
+        {
+          "hour": "2027-01-03T08:00",
+          "temp": 2.6,
+          "weatherCode": 0,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-03T08:00:00Z",
+          "temp": -5.9,
+          "weatherCode": 2,
+          "isDay": true
+        },
+        {
+          "hour": "2027-01-03T09:00",
+          "temp": 3,
+          "weatherCode": 0,
+          "isDay": true
+        },
+        {
+          "hour": "2027-01-03T09:00:00Z",
+          "temp": -2.3,
+          "weatherCode": 1,
+          "isDay": true
         }
       ],
       "daily7": [
         {
           "date": "2027-01-02",
-          "tempMax": 7,
-          "tempMin": -1.1999999999999997,
+          "tempMax": 3.3,
+          "tempMin": -0.75,
           "weatherCode": 3,
           "precipProb": 43,
           "sunrise": "2027-01-02T08:06",
@@ -690,8 +690,8 @@
         },
         {
           "date": "2027-01-03",
-          "tempMax": 5.449999999999999,
-          "tempMin": -3.8000000000000003,
+          "tempMax": 5.300000000000001,
+          "tempMin": -3.7,
           "weatherCode": 3,
           "precipProb": 0,
           "sunrise": "2027-01-03T08:06",
@@ -699,46 +699,46 @@
         },
         {
           "date": "2027-01-04",
-          "tempMax": 4.35,
-          "tempMin": -7.8,
-          "weatherCode": 2,
+          "tempMax": 4.85,
+          "tempMin": -7.8500000000000005,
+          "weatherCode": 3,
           "precipProb": 0,
           "sunrise": "2027-01-04T08:06",
           "sunset": "2027-01-04T16:51"
         },
         {
           "date": "2027-01-05",
-          "tempMax": 4.550000000000001,
-          "tempMin": -5.6,
-          "weatherCode": 2,
+          "tempMax": 4.85,
+          "tempMin": -5.8,
+          "weatherCode": 3,
           "precipProb": 0,
           "sunrise": "2027-01-05T08:06",
           "sunset": "2027-01-05T16:52"
         },
         {
           "date": "2027-01-06",
-          "tempMax": 8.95,
-          "tempMin": 0.5499999999999998,
-          "weatherCode": 3,
+          "tempMax": 9.4,
+          "tempMin": 0.7999999999999998,
+          "weatherCode": 1,
           "precipProb": 0,
           "sunrise": "2027-01-06T08:06",
           "sunset": "2027-01-06T16:53"
         },
         {
           "date": "2027-01-07",
-          "tempMax": 10.85,
-          "tempMin": 5.5,
-          "weatherCode": 61,
-          "precipProb": 7,
+          "tempMax": 11.1,
+          "tempMin": 4.949999999999999,
+          "weatherCode": 3,
+          "precipProb": 5,
           "sunrise": "2027-01-07T08:05",
           "sunset": "2027-01-07T16:54"
         },
         {
           "date": "2027-01-08",
-          "tempMax": 13.45,
-          "tempMin": 3.2,
-          "weatherCode": 2,
-          "precipProb": 9,
+          "tempMax": 11.100000000000001,
+          "tempMin": 4,
+          "weatherCode": 85,
+          "precipProb": 5,
           "sunrise": "2027-01-08T08:05",
           "sunset": "2027-01-08T16:55"
         }
@@ -749,19 +749,19 @@
         "meteo-swiss"
       ],
       "confidence": "high",
-      "generatedAt": "2027-01-02T15:33:30.600Z"
+      "generatedAt": "2027-01-02T20:56:20.643Z"
     },
     "mendrisio": {
       "cityId": "mendrisio",
       "canton": "TI",
       "name": "Mendrisio",
       "current": {
-        "temperature": 4.5,
-        "weatherCode": 3,
+        "temperature": 3.6,
+        "weatherCode": 2,
         "isDay": true,
-        "windSpeedKmh": 3.8,
-        "humidity": 87,
-        "apparentTemp": 2.6
+        "windSpeedKmh": 25.4,
+        "humidity": 47,
+        "apparentTemp": -2.6
       },
       "hourly24": [
         {
@@ -861,203 +861,203 @@
           "isDay": true
         },
         {
-          "hour": "2027-01-02T15:00:00Z",
-          "temp": 5.8,
-          "weatherCode": 3,
-          "isDay": true
-        },
-        {
           "hour": "2027-01-02T16:00",
-          "temp": 5.4,
-          "weatherCode": 3,
-          "isDay": true
-        },
-        {
-          "hour": "2027-01-02T16:00:00Z",
-          "temp": 4.5,
+          "temp": 5.3,
           "weatherCode": 3,
           "isDay": true
         },
         {
           "hour": "2027-01-02T17:00",
-          "temp": 3.8,
+          "temp": 3.5,
           "weatherCode": 3,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-02T17:00:00Z",
-          "temp": 3.8,
-          "weatherCode": 1,
           "isDay": false
         },
         {
           "hour": "2027-01-02T18:00",
-          "temp": 5,
+          "temp": 3.6,
           "weatherCode": 2,
           "isDay": false
         },
         {
-          "hour": "2027-01-02T18:00:00Z",
-          "temp": 3.7,
-          "weatherCode": 0,
-          "isDay": false
-        },
-        {
           "hour": "2027-01-02T19:00",
-          "temp": 5.5,
+          "temp": 4.7,
           "weatherCode": 3,
           "isDay": false
         },
         {
-          "hour": "2027-01-02T19:00:00Z",
-          "temp": 4.1,
-          "weatherCode": 1,
-          "isDay": false
-        },
-        {
           "hour": "2027-01-02T20:00",
-          "temp": 5.4,
+          "temp": 5.9,
           "weatherCode": 2,
           "isDay": false
         },
         {
           "hour": "2027-01-02T20:00:00Z",
-          "temp": 3,
-          "weatherCode": 2,
-          "isDay": false
+          "temp": 3.6,
+          "weatherCode": 3,
+          "isDay": true
         },
         {
           "hour": "2027-01-02T21:00",
-          "temp": 5.5,
+          "temp": 5.8,
           "weatherCode": 2,
           "isDay": false
         },
         {
           "hour": "2027-01-02T21:00:00Z",
-          "temp": 2.6,
+          "temp": 3.2,
+          "weatherCode": 3,
+          "isDay": true
+        },
+        {
+          "hour": "2027-01-02T22:00",
+          "temp": 5.2,
           "weatherCode": 2,
           "isDay": false
         },
         {
-          "hour": "2027-01-02T22:00",
-          "temp": 5,
-          "weatherCode": 1,
-          "isDay": false
-        },
-        {
           "hour": "2027-01-02T22:00:00Z",
-          "temp": 2.6,
+          "temp": 3,
           "weatherCode": 2,
           "isDay": false
         },
         {
           "hour": "2027-01-02T23:00",
-          "temp": 4.6,
+          "temp": 4.7,
           "weatherCode": 3,
           "isDay": false
         },
         {
           "hour": "2027-01-02T23:00:00Z",
-          "temp": 2.1,
-          "weatherCode": 3,
-          "isDay": true
+          "temp": 2.3,
+          "weatherCode": 2,
+          "isDay": false
         },
         {
           "hour": "2027-01-03T00:00",
-          "temp": 4.2,
+          "temp": 4,
           "weatherCode": 3,
           "isDay": false
         },
         {
           "hour": "2027-01-03T00:00:00Z",
-          "temp": 1.5,
-          "weatherCode": 2,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-03T01:00",
-          "temp": 3.9,
-          "weatherCode": 3,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-03T01:00:00Z",
-          "temp": 1.4,
+          "temp": 1.8,
           "weatherCode": 1,
           "isDay": false
         },
         {
-          "hour": "2027-01-03T02:00",
+          "hour": "2027-01-03T01:00",
           "temp": 3.7,
           "weatherCode": 3,
           "isDay": false
         },
         {
-          "hour": "2027-01-03T02:00:00Z",
-          "temp": 1.4,
+          "hour": "2027-01-03T01:00:00Z",
+          "temp": 0.8,
           "weatherCode": 1,
           "isDay": false
         },
         {
-          "hour": "2027-01-03T03:00",
-          "temp": 3.4,
+          "hour": "2027-01-03T02:00",
+          "temp": 3.3,
+          "weatherCode": 3,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-03T02:00:00Z",
+          "temp": 0.5,
           "weatherCode": 2,
           "isDay": false
         },
         {
-          "hour": "2027-01-03T03:00:00Z",
-          "temp": 1,
-          "weatherCode": 1,
+          "hour": "2027-01-03T03:00",
+          "temp": 3.3,
+          "weatherCode": 3,
           "isDay": false
         },
         {
+          "hour": "2027-01-03T03:00:00Z",
+          "temp": 0.2,
+          "weatherCode": 3,
+          "isDay": true
+        },
+        {
           "hour": "2027-01-03T04:00",
-          "temp": 2.8,
+          "temp": 2.7,
           "weatherCode": 3,
           "isDay": false
         },
         {
           "hour": "2027-01-03T04:00:00Z",
-          "temp": 0.2,
-          "weatherCode": 1,
-          "isDay": false
+          "temp": -0.1,
+          "weatherCode": 3,
+          "isDay": true
         },
         {
           "hour": "2027-01-03T05:00",
-          "temp": 2.6,
+          "temp": 2.2,
           "weatherCode": 3,
           "isDay": false
         },
         {
           "hour": "2027-01-03T05:00:00Z",
-          "temp": -0.1,
+          "temp": -0.5,
           "weatherCode": 2,
           "isDay": false
         },
         {
           "hour": "2027-01-03T06:00",
-          "temp": 2.6,
+          "temp": 1.8,
           "weatherCode": 2,
           "isDay": false
         },
         {
           "hour": "2027-01-03T06:00:00Z",
-          "temp": -0.1,
+          "temp": -0.4,
           "weatherCode": 2,
           "isDay": false
         },
         {
           "hour": "2027-01-03T07:00",
-          "temp": 2.8,
-          "weatherCode": 1,
+          "temp": 1.4,
+          "weatherCode": 0,
           "isDay": false
+        },
+        {
+          "hour": "2027-01-03T07:00:00Z",
+          "temp": -0.1,
+          "weatherCode": 2,
+          "isDay": true
+        },
+        {
+          "hour": "2027-01-03T08:00",
+          "temp": 1.3,
+          "weatherCode": 0,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-03T08:00:00Z",
+          "temp": 1.1,
+          "weatherCode": 2,
+          "isDay": true
+        },
+        {
+          "hour": "2027-01-03T09:00",
+          "temp": 1.7,
+          "weatherCode": 0,
+          "isDay": true
+        },
+        {
+          "hour": "2027-01-03T09:00:00Z",
+          "temp": 3.3,
+          "weatherCode": 1,
+          "isDay": true
         }
       ],
       "daily7": [
         {
           "date": "2027-01-02",
-          "tempMax": 5.9,
-          "tempMin": 1,
+          "tempMax": 4.85,
+          "tempMin": 1.0999999999999999,
           "weatherCode": 61,
           "precipProb": 45,
           "sunrise": "2027-01-02T08:05",
@@ -1065,7 +1065,7 @@
         },
         {
           "date": "2027-01-03",
-          "tempMax": 6.35,
+          "tempMax": 6.05,
           "tempMin": -0.15,
           "weatherCode": 3,
           "precipProb": 0,
@@ -1074,8 +1074,8 @@
         },
         {
           "date": "2027-01-04",
-          "tempMax": 5.85,
-          "tempMin": -2.5999999999999996,
+          "tempMax": 5.5,
+          "tempMin": -2.05,
           "weatherCode": 3,
           "precipProb": 0,
           "sunrise": "2027-01-04T08:05",
@@ -1083,8 +1083,8 @@
         },
         {
           "date": "2027-01-05",
-          "tempMax": 7.050000000000001,
-          "tempMin": -0.9,
+          "tempMax": 7.1499999999999995,
+          "tempMin": -0.55,
           "weatherCode": 3,
           "precipProb": 0,
           "sunrise": "2027-01-05T08:05",
@@ -1092,17 +1092,17 @@
         },
         {
           "date": "2027-01-06",
-          "tempMax": 6.75,
-          "tempMin": 1,
-          "weatherCode": 3,
+          "tempMax": 7.3,
+          "tempMin": 0.9,
+          "weatherCode": 2,
           "precipProb": 0,
           "sunrise": "2027-01-06T08:05",
           "sunset": "2027-01-06T16:54"
         },
         {
           "date": "2027-01-07",
-          "tempMax": 9.05,
-          "tempMin": 1.5,
+          "tempMax": 8.7,
+          "tempMin": 2.6,
           "weatherCode": 3,
           "precipProb": 3,
           "sunrise": "2027-01-07T08:04",
@@ -1111,8 +1111,8 @@
         {
           "date": "2027-01-08",
           "tempMax": 10.65,
-          "tempMin": 2,
-          "weatherCode": 2,
+          "tempMin": 2.4,
+          "weatherCode": 3,
           "precipProb": 3,
           "sunrise": "2027-01-08T08:04",
           "sunset": "2027-01-08T16:56"
@@ -1124,19 +1124,19 @@
         "meteo-swiss"
       ],
       "confidence": "high",
-      "generatedAt": "2027-01-02T15:33:32.585Z"
+      "generatedAt": "2027-01-02T20:56:22.313Z"
     },
     "locarno": {
       "cityId": "locarno",
       "canton": "TI",
       "name": "Locarno",
       "current": {
-        "temperature": 7.4,
+        "temperature": 6.7,
         "weatherCode": 0,
-        "isDay": true,
-        "windSpeedKmh": 5.7,
-        "humidity": 59,
-        "apparentTemp": 6.2
+        "isDay": false,
+        "windSpeedKmh": 10,
+        "humidity": 54,
+        "apparentTemp": 2.4
       },
       "hourly24": [
         {
@@ -1236,203 +1236,203 @@
           "isDay": true
         },
         {
-          "hour": "2027-01-02T15:00:00Z",
-          "temp": 7.4,
-          "weatherCode": 1,
-          "isDay": true
-        },
-        {
           "hour": "2027-01-02T16:00",
-          "temp": 8.7,
+          "temp": 8.4,
           "weatherCode": 2,
           "isDay": true
         },
         {
-          "hour": "2027-01-02T16:00:00Z",
-          "temp": 5.3,
-          "weatherCode": 1,
-          "isDay": false
-        },
-        {
           "hour": "2027-01-02T17:00",
-          "temp": 8,
-          "weatherCode": 0,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-02T17:00:00Z",
-          "temp": 4.3,
+          "temp": 7.6,
           "weatherCode": 1,
           "isDay": false
         },
         {
           "hour": "2027-01-02T18:00",
-          "temp": 8.7,
-          "weatherCode": 0,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-02T18:00:00Z",
-          "temp": 2.8,
+          "temp": 8.4,
           "weatherCode": 1,
           "isDay": false
         },
         {
           "hour": "2027-01-02T19:00",
-          "temp": 7.5,
-          "weatherCode": 0,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-02T19:00:00Z",
-          "temp": 2.1,
-          "weatherCode": 1,
+          "temp": 8.1,
+          "weatherCode": 2,
           "isDay": false
         },
         {
           "hour": "2027-01-02T20:00",
-          "temp": 6.4,
-          "weatherCode": 0,
+          "temp": 7.7,
+          "weatherCode": 1,
           "isDay": false
         },
         {
           "hour": "2027-01-02T20:00:00Z",
-          "temp": 1.2,
+          "temp": 1,
           "weatherCode": 1,
           "isDay": false
         },
         {
           "hour": "2027-01-02T21:00",
-          "temp": 6.1,
+          "temp": 7.2,
           "weatherCode": 0,
           "isDay": false
         },
         {
           "hour": "2027-01-02T21:00:00Z",
-          "temp": 1.2,
+          "temp": 0.7,
           "weatherCode": 2,
           "isDay": false
         },
         {
           "hour": "2027-01-02T22:00",
-          "temp": 5.6,
+          "temp": 6.5,
           "weatherCode": 0,
           "isDay": false
         },
         {
           "hour": "2027-01-02T22:00:00Z",
-          "temp": 0.5,
-          "weatherCode": 2,
+          "temp": 0.7,
+          "weatherCode": 1,
           "isDay": false
         },
         {
           "hour": "2027-01-02T23:00",
-          "temp": 5.5,
-          "weatherCode": 1,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-02T23:00:00Z",
-          "temp": 0.1,
+          "temp": 6.1,
           "weatherCode": 2,
           "isDay": false
         },
         {
-          "hour": "2027-01-03T00:00",
-          "temp": 5.2,
-          "weatherCode": 1,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-03T00:00:00Z",
+          "hour": "2027-01-02T23:00:00Z",
           "temp": -0.1,
           "weatherCode": 1,
           "isDay": false
         },
         {
+          "hour": "2027-01-03T00:00",
+          "temp": 5.8,
+          "weatherCode": 0,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-03T00:00:00Z",
+          "temp": -0.5,
+          "weatherCode": 2,
+          "isDay": false
+        },
+        {
           "hour": "2027-01-03T01:00",
-          "temp": 5.3,
+          "temp": 5.9,
           "weatherCode": 2,
           "isDay": false
         },
         {
           "hour": "2027-01-03T01:00:00Z",
-          "temp": 0.3,
-          "weatherCode": 1,
+          "temp": -0.7,
+          "weatherCode": 2,
           "isDay": false
         },
         {
           "hour": "2027-01-03T02:00",
-          "temp": 5,
+          "temp": 6.1,
           "weatherCode": 2,
           "isDay": false
         },
         {
           "hour": "2027-01-03T02:00:00Z",
-          "temp": 0,
-          "weatherCode": 1,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-03T03:00",
-          "temp": 5.1,
-          "weatherCode": 3,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-03T03:00:00Z",
-          "temp": -0.3,
-          "weatherCode": 1,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-03T04:00",
-          "temp": 5.6,
-          "weatherCode": 3,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-03T04:00:00Z",
-          "temp": -1.1,
-          "weatherCode": 2,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-03T05:00",
-          "temp": 5.6,
-          "weatherCode": 2,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-03T05:00:00Z",
           "temp": -0.9,
           "weatherCode": 2,
           "isDay": false
         },
         {
-          "hour": "2027-01-03T06:00",
-          "temp": 5.2,
-          "weatherCode": 0,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-03T06:00:00Z",
-          "temp": -0.8,
+          "hour": "2027-01-03T03:00",
+          "temp": 6,
           "weatherCode": 2,
           "isDay": false
         },
         {
+          "hour": "2027-01-03T03:00:00Z",
+          "temp": -1.5,
+          "weatherCode": 2,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-03T04:00",
+          "temp": 5.4,
+          "weatherCode": 2,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-03T04:00:00Z",
+          "temp": -1.9,
+          "weatherCode": 2,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-03T05:00",
+          "temp": 4.3,
+          "weatherCode": 2,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-03T05:00:00Z",
+          "temp": -1.7,
+          "weatherCode": 3,
+          "isDay": true
+        },
+        {
+          "hour": "2027-01-03T06:00",
+          "temp": 5.3,
+          "weatherCode": 1,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-03T06:00:00Z",
+          "temp": -1.2,
+          "weatherCode": 3,
+          "isDay": true
+        },
+        {
           "hour": "2027-01-03T07:00",
-          "temp": 4.6,
+          "temp": 5,
           "weatherCode": 0,
           "isDay": false
+        },
+        {
+          "hour": "2027-01-03T07:00:00Z",
+          "temp": -1.5,
+          "weatherCode": 2,
+          "isDay": true
+        },
+        {
+          "hour": "2027-01-03T08:00",
+          "temp": 5,
+          "weatherCode": 0,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-03T08:00:00Z",
+          "temp": -0.6,
+          "weatherCode": 2,
+          "isDay": true
+        },
+        {
+          "hour": "2027-01-03T09:00",
+          "temp": 5.1,
+          "weatherCode": 0,
+          "isDay": true
+        },
+        {
+          "hour": "2027-01-03T09:00:00Z",
+          "temp": 2.1,
+          "weatherCode": 2,
+          "isDay": true
         }
       ],
       "daily7": [
         {
           "date": "2027-01-02",
-          "tempMax": 8.100000000000001,
-          "tempMin": 1.6500000000000001,
+          "tempMax": 4.9,
+          "tempMin": 1.55,
           "weatherCode": 3,
           "precipProb": 23,
           "sunrise": "2027-01-02T08:07",
@@ -1440,17 +1440,17 @@
         },
         {
           "date": "2027-01-03",
-          "tempMax": 7.1000000000000005,
+          "tempMax": 7.05,
           "tempMin": 0.10000000000000009,
-          "weatherCode": 3,
+          "weatherCode": 2,
           "precipProb": 0,
           "sunrise": "2027-01-03T08:07",
           "sunset": "2027-01-03T16:51"
         },
         {
           "date": "2027-01-04",
-          "tempMax": 6.25,
-          "tempMin": -3.6500000000000004,
+          "tempMax": 6.300000000000001,
+          "tempMin": -3.8,
           "weatherCode": 3,
           "precipProb": 0,
           "sunrise": "2027-01-04T08:07",
@@ -1458,8 +1458,8 @@
         },
         {
           "date": "2027-01-05",
-          "tempMax": 6.55,
-          "tempMin": -2.3499999999999996,
+          "tempMax": 6.5,
+          "tempMin": -2.35,
           "weatherCode": 3,
           "precipProb": 0,
           "sunrise": "2027-01-05T08:07",
@@ -1467,28 +1467,28 @@
         },
         {
           "date": "2027-01-06",
-          "tempMax": 9.5,
-          "tempMin": 3.2,
-          "weatherCode": 3,
+          "tempMax": 9.85,
+          "tempMin": 3.45,
+          "weatherCode": 1,
           "precipProb": 0,
           "sunrise": "2027-01-06T08:06",
           "sunset": "2027-01-06T16:54"
         },
         {
           "date": "2027-01-07",
-          "tempMax": 11.4,
-          "tempMin": 6.6,
-          "weatherCode": 61,
-          "precipProb": 21,
+          "tempMax": 11.7,
+          "tempMin": 6.550000000000001,
+          "weatherCode": 3,
+          "precipProb": 26,
           "sunrise": "2027-01-07T08:06",
           "sunset": "2027-01-07T16:55"
         },
         {
           "date": "2027-01-08",
-          "tempMax": 14.8,
-          "tempMin": 6.35,
-          "weatherCode": 1,
-          "precipProb": 23,
+          "tempMax": 12.65,
+          "tempMin": 5.9,
+          "weatherCode": 80,
+          "precipProb": 28,
           "sunrise": "2027-01-08T08:06",
           "sunset": "2027-01-08T16:56"
         }
@@ -1499,19 +1499,19 @@
         "meteo-swiss"
       ],
       "confidence": "high",
-      "generatedAt": "2027-01-02T15:33:34.317Z"
+      "generatedAt": "2027-01-02T20:56:23.985Z"
     },
     "chiasso": {
       "cityId": "chiasso",
       "canton": "TI",
       "name": "Chiasso",
       "current": {
-        "temperature": 5.6,
-        "weatherCode": 3,
-        "isDay": true,
-        "windSpeedKmh": 4.7,
-        "humidity": 85,
-        "apparentTemp": 3.8
+        "temperature": 5.3,
+        "weatherCode": 2,
+        "isDay": false,
+        "windSpeedKmh": 16.4,
+        "humidity": 39,
+        "apparentTemp": 1.8
       },
       "hourly24": [
         {
@@ -1611,63 +1611,33 @@
           "isDay": true
         },
         {
-          "hour": "2027-01-02T15:00:00Z",
-          "temp": 5.6,
-          "weatherCode": 3,
-          "isDay": true
-        },
-        {
           "hour": "2027-01-02T16:00",
-          "temp": 6.7,
-          "weatherCode": 3,
-          "isDay": true
-        },
-        {
-          "hour": "2027-01-02T16:00:00Z",
-          "temp": 4.3,
+          "temp": 6.5,
           "weatherCode": 3,
           "isDay": true
         },
         {
           "hour": "2027-01-02T17:00",
-          "temp": 5.4,
+          "temp": 5.1,
           "weatherCode": 3,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-02T17:00:00Z",
-          "temp": 4.1,
-          "weatherCode": 2,
           "isDay": false
         },
         {
           "hour": "2027-01-02T18:00",
-          "temp": 3.7,
+          "temp": 3.5,
           "weatherCode": 2,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-02T18:00:00Z",
-          "temp": 3.7,
-          "weatherCode": 1,
           "isDay": false
         },
         {
           "hour": "2027-01-02T19:00",
-          "temp": 6,
+          "temp": 2.7,
           "weatherCode": 3,
           "isDay": false
         },
         {
-          "hour": "2027-01-02T19:00:00Z",
-          "temp": 5.5,
-          "weatherCode": 2,
-          "isDay": false
-        },
-        {
           "hour": "2027-01-02T20:00",
-          "temp": 6.5,
-          "weatherCode": 2,
+          "temp": 7.5,
+          "weatherCode": 3,
           "isDay": false
         },
         {
@@ -1678,74 +1648,74 @@
         },
         {
           "hour": "2027-01-02T21:00",
-          "temp": 6.4,
-          "weatherCode": 2,
+          "temp": 7.3,
+          "weatherCode": 3,
           "isDay": false
         },
         {
           "hour": "2027-01-02T21:00:00Z",
-          "temp": 4.6,
+          "temp": 5.3,
           "weatherCode": 3,
           "isDay": true
         },
         {
           "hour": "2027-01-02T22:00",
-          "temp": 6.1,
-          "weatherCode": 1,
+          "temp": 6.6,
+          "weatherCode": 2,
           "isDay": false
         },
         {
           "hour": "2027-01-02T22:00:00Z",
-          "temp": 4.7,
-          "weatherCode": 3,
-          "isDay": true
+          "temp": 4.8,
+          "weatherCode": 2,
+          "isDay": false
         },
         {
           "hour": "2027-01-02T23:00",
-          "temp": 5.6,
+          "temp": 4.9,
           "weatherCode": 3,
           "isDay": false
         },
         {
           "hour": "2027-01-02T23:00:00Z",
-          "temp": 4.7,
-          "weatherCode": 3,
-          "isDay": true
+          "temp": 4.5,
+          "weatherCode": 2,
+          "isDay": false
         },
         {
           "hour": "2027-01-03T00:00",
-          "temp": 5,
+          "temp": 4.9,
           "weatherCode": 3,
           "isDay": false
         },
         {
           "hour": "2027-01-03T00:00:00Z",
-          "temp": 4.2,
-          "weatherCode": 2,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-03T01:00",
-          "temp": 4.8,
-          "weatherCode": 3,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-03T01:00:00Z",
-          "temp": 4,
+          "temp": 4.1,
           "weatherCode": 1,
           "isDay": false
         },
         {
-          "hour": "2027-01-03T02:00",
+          "hour": "2027-01-03T01:00",
           "temp": 4.6,
           "weatherCode": 3,
           "isDay": false
         },
         {
-          "hour": "2027-01-03T02:00:00Z",
-          "temp": 3.9,
+          "hour": "2027-01-03T01:00:00Z",
+          "temp": 3.5,
           "weatherCode": 1,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-03T02:00",
+          "temp": 4.8,
+          "weatherCode": 3,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-03T02:00:00Z",
+          "temp": 3.2,
+          "weatherCode": 2,
           "isDay": false
         },
         {
@@ -1756,58 +1726,88 @@
         },
         {
           "hour": "2027-01-03T03:00:00Z",
-          "temp": 3.5,
-          "weatherCode": 1,
-          "isDay": false
+          "temp": 2.6,
+          "weatherCode": 3,
+          "isDay": true
         },
         {
           "hour": "2027-01-03T04:00",
-          "temp": 3.9,
+          "temp": 3.5,
           "weatherCode": 3,
           "isDay": false
         },
         {
           "hour": "2027-01-03T04:00:00Z",
-          "temp": 2.7,
-          "weatherCode": 1,
-          "isDay": false
+          "temp": 2,
+          "weatherCode": 3,
+          "isDay": true
         },
         {
           "hour": "2027-01-03T05:00",
-          "temp": 3.8,
-          "weatherCode": 3,
+          "temp": 3.2,
+          "weatherCode": 2,
           "isDay": false
         },
         {
           "hour": "2027-01-03T05:00:00Z",
-          "temp": 2,
-          "weatherCode": 1,
-          "isDay": false
+          "temp": 1.4,
+          "weatherCode": 3,
+          "isDay": true
         },
         {
           "hour": "2027-01-03T06:00",
-          "temp": 3.9,
-          "weatherCode": 2,
+          "temp": 2.8,
+          "weatherCode": 1,
           "isDay": false
         },
         {
           "hour": "2027-01-03T06:00:00Z",
-          "temp": 1.6,
-          "weatherCode": 2,
-          "isDay": false
+          "temp": 1.2,
+          "weatherCode": 3,
+          "isDay": true
         },
         {
           "hour": "2027-01-03T07:00",
-          "temp": 3.5,
-          "weatherCode": 1,
+          "temp": 2.1,
+          "weatherCode": 0,
           "isDay": false
+        },
+        {
+          "hour": "2027-01-03T07:00:00Z",
+          "temp": 1.6,
+          "weatherCode": 3,
+          "isDay": true
+        },
+        {
+          "hour": "2027-01-03T08:00",
+          "temp": 2.1,
+          "weatherCode": 0,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-03T08:00:00Z",
+          "temp": 2.7,
+          "weatherCode": 2,
+          "isDay": true
+        },
+        {
+          "hour": "2027-01-03T09:00",
+          "temp": 2.7,
+          "weatherCode": 1,
+          "isDay": true
+        },
+        {
+          "hour": "2027-01-03T09:00:00Z",
+          "temp": 4.7,
+          "weatherCode": 2,
+          "isDay": true
         }
       ],
       "daily7": [
         {
           "date": "2027-01-02",
-          "tempMax": 6.449999999999999,
-          "tempMin": 1.9000000000000001,
+          "tempMax": 6.55,
+          "tempMin": 2.3,
           "weatherCode": 61,
           "precipProb": 25,
           "sunrise": "2027-01-02T08:05",
@@ -1815,8 +1815,8 @@
         },
         {
           "date": "2027-01-03",
-          "tempMax": 8.05,
-          "tempMin": 0.8500000000000001,
+          "tempMax": 7.75,
+          "tempMin": 0.8999999999999999,
           "weatherCode": 3,
           "precipProb": 0,
           "sunrise": "2027-01-03T08:05",
@@ -1824,35 +1824,35 @@
         },
         {
           "date": "2027-01-04",
-          "tempMax": 6.9,
-          "tempMin": -1.7,
-          "weatherCode": 3,
+          "tempMax": 6.300000000000001,
+          "tempMin": -1.25,
+          "weatherCode": 2,
           "precipProb": 0,
           "sunrise": "2027-01-04T08:05",
           "sunset": "2027-01-04T16:52"
         },
         {
           "date": "2027-01-05",
-          "tempMax": 8.15,
-          "tempMin": -0.15000000000000002,
-          "weatherCode": 2,
+          "tempMax": 8.05,
+          "tempMin": -0.2,
+          "weatherCode": 3,
           "precipProb": 0,
           "sunrise": "2027-01-05T08:04",
           "sunset": "2027-01-05T16:53"
         },
         {
           "date": "2027-01-06",
-          "tempMax": 6.800000000000001,
+          "tempMax": 7.2,
           "tempMin": 0.19999999999999996,
-          "weatherCode": 3,
+          "weatherCode": 2,
           "precipProb": 0,
           "sunrise": "2027-01-06T08:04",
           "sunset": "2027-01-06T16:54"
         },
         {
           "date": "2027-01-07",
-          "tempMax": 9.25,
-          "tempMin": 1.25,
+          "tempMax": 8.85,
+          "tempMin": 1.35,
           "weatherCode": 3,
           "precipProb": 3,
           "sunrise": "2027-01-07T08:04",
@@ -1860,9 +1860,9 @@
         },
         {
           "date": "2027-01-08",
-          "tempMax": 11.35,
-          "tempMin": 2.25,
-          "weatherCode": 2,
+          "tempMax": 11.5,
+          "tempMin": 2.65,
+          "weatherCode": 3,
           "precipProb": 3,
           "sunrise": "2027-01-08T08:04",
           "sunset": "2027-01-08T16:56"
@@ -1874,18 +1874,18 @@
         "meteo-swiss"
       ],
       "confidence": "high",
-      "generatedAt": "2027-01-02T15:33:36.050Z"
+      "generatedAt": "2027-01-02T20:56:25.653Z"
     },
     "como": {
       "cityId": "como",
       "name": "Como",
       "current": {
-        "temperature": 6.2,
-        "weatherCode": 3,
+        "temperature": 6.6,
+        "weatherCode": 2,
         "isDay": true,
-        "windSpeedKmh": 4.6,
-        "humidity": 84,
-        "apparentTemp": 4.6
+        "windSpeedKmh": 13.5,
+        "humidity": 42,
+        "apparentTemp": 2.7
       },
       "hourly24": [
         {
@@ -1985,203 +1985,203 @@
           "isDay": true
         },
         {
-          "hour": "2027-01-02T15:00:00Z",
-          "temp": 5.5,
-          "weatherCode": 2,
-          "isDay": true
-        },
-        {
           "hour": "2027-01-02T16:00",
-          "temp": 7.1,
-          "weatherCode": 3,
-          "isDay": true
-        },
-        {
-          "hour": "2027-01-02T16:00:00Z",
-          "temp": 4.4,
+          "temp": 7,
           "weatherCode": 3,
           "isDay": true
         },
         {
           "hour": "2027-01-02T17:00",
-          "temp": 6.6,
+          "temp": 6.4,
           "weatherCode": 3,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-02T17:00:00Z",
-          "temp": 4.4,
-          "weatherCode": 2,
           "isDay": false
         },
         {
           "hour": "2027-01-02T18:00",
-          "temp": 6,
+          "temp": 5.7,
           "weatherCode": 3,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-02T18:00:00Z",
-          "temp": 4.1,
-          "weatherCode": 2,
           "isDay": false
         },
         {
           "hour": "2027-01-02T19:00",
-          "temp": 5.4,
-          "weatherCode": 3,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-02T19:00:00Z",
-          "temp": 5.5,
-          "weatherCode": 2,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-02T20:00",
-          "temp": 6.4,
-          "weatherCode": 2,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-02T20:00:00Z",
-          "temp": 6.1,
-          "weatherCode": 2,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-02T21:00",
-          "temp": 6.3,
-          "weatherCode": 2,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-02T21:00:00Z",
-          "temp": 5.4,
-          "weatherCode": 2,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-02T22:00",
-          "temp": 6.2,
-          "weatherCode": 1,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-02T22:00:00Z",
-          "temp": 5.3,
-          "weatherCode": 2,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-02T23:00",
-          "temp": 5.8,
-          "weatherCode": 3,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-02T23:00:00Z",
-          "temp": 5.2,
-          "weatherCode": 3,
-          "isDay": true
-        },
-        {
-          "hour": "2027-01-03T00:00",
-          "temp": 6.1,
-          "weatherCode": 3,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-03T00:00:00Z",
-          "temp": 4.6,
-          "weatherCode": 1,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-03T01:00",
-          "temp": 6.2,
-          "weatherCode": 3,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-03T01:00:00Z",
-          "temp": 4.4,
-          "weatherCode": 1,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-03T02:00",
-          "temp": 6.3,
-          "weatherCode": 3,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-03T02:00:00Z",
-          "temp": 4.4,
-          "weatherCode": 0,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-03T03:00",
-          "temp": 6.2,
-          "weatherCode": 3,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-03T03:00:00Z",
-          "temp": 4.3,
-          "weatherCode": 2,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-03T04:00",
           "temp": 4.9,
           "weatherCode": 3,
           "isDay": false
         },
         {
-          "hour": "2027-01-03T04:00:00Z",
-          "temp": 4,
+          "hour": "2027-01-02T20:00",
+          "temp": 5.8,
           "weatherCode": 2,
           "isDay": false
         },
         {
-          "hour": "2027-01-03T05:00",
-          "temp": 3.8,
+          "hour": "2027-01-02T20:00:00Z",
+          "temp": 6.5,
+          "weatherCode": 3,
+          "isDay": true
+        },
+        {
+          "hour": "2027-01-02T21:00",
+          "temp": 7.1,
           "weatherCode": 3,
           "isDay": false
         },
         {
-          "hour": "2027-01-03T05:00:00Z",
-          "temp": 3.4,
+          "hour": "2027-01-02T21:00:00Z",
+          "temp": 6.1,
+          "weatherCode": 3,
+          "isDay": true
+        },
+        {
+          "hour": "2027-01-02T22:00",
+          "temp": 6.4,
           "weatherCode": 2,
           "isDay": false
         },
         {
-          "hour": "2027-01-03T06:00",
-          "temp": 3.4,
+          "hour": "2027-01-02T22:00:00Z",
+          "temp": 5.5,
           "weatherCode": 2,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-02T23:00",
+          "temp": 5.6,
+          "weatherCode": 3,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-02T23:00:00Z",
+          "temp": 5,
+          "weatherCode": 2,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-03T00:00",
+          "temp": 6.6,
+          "weatherCode": 3,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-03T00:00:00Z",
+          "temp": 4.5,
+          "weatherCode": 0,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-03T01:00",
+          "temp": 6.8,
+          "weatherCode": 3,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-03T01:00:00Z",
+          "temp": 4.1,
+          "weatherCode": 2,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-03T02:00",
+          "temp": 6.6,
+          "weatherCode": 3,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-03T02:00:00Z",
+          "temp": 3.9,
+          "weatherCode": 2,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-03T03:00",
+          "temp": 6,
+          "weatherCode": 3,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-03T03:00:00Z",
+          "temp": 3.7,
+          "weatherCode": 3,
+          "isDay": true
+        },
+        {
+          "hour": "2027-01-03T04:00",
+          "temp": 5.2,
+          "weatherCode": 2,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-03T04:00:00Z",
+          "temp": 3.3,
+          "weatherCode": 3,
+          "isDay": true
+        },
+        {
+          "hour": "2027-01-03T05:00",
+          "temp": 3.6,
+          "weatherCode": 2,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-03T05:00:00Z",
+          "temp": 2.7,
+          "weatherCode": 3,
+          "isDay": true
+        },
+        {
+          "hour": "2027-01-03T06:00",
+          "temp": 1.5,
+          "weatherCode": 1,
           "isDay": false
         },
         {
           "hour": "2027-01-03T06:00:00Z",
-          "temp": 2.8,
+          "temp": 2.1,
           "weatherCode": 2,
           "isDay": false
         },
         {
           "hour": "2027-01-03T07:00",
-          "temp": 2.5,
-          "weatherCode": 2,
+          "temp": 1.9,
+          "weatherCode": 1,
           "isDay": false
+        },
+        {
+          "hour": "2027-01-03T07:00:00Z",
+          "temp": 2.2,
+          "weatherCode": 3,
+          "isDay": true
+        },
+        {
+          "hour": "2027-01-03T08:00",
+          "temp": 1.7,
+          "weatherCode": 0,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-03T08:00:00Z",
+          "temp": 3.2,
+          "weatherCode": 2,
+          "isDay": true
+        },
+        {
+          "hour": "2027-01-03T09:00",
+          "temp": 1.7,
+          "weatherCode": 1,
+          "isDay": true
+        },
+        {
+          "hour": "2027-01-03T09:00:00Z",
+          "temp": 5.1,
+          "weatherCode": 2,
+          "isDay": true
         }
       ],
       "daily7": [
         {
           "date": "2027-01-02",
-          "tempMax": 6.65,
-          "tempMin": 3.15,
+          "tempMax": 6.8,
+          "tempMin": 3.6,
           "weatherCode": 3,
           "precipProb": 25,
           "sunrise": "2027-01-02T08:04",
@@ -2189,8 +2189,8 @@
         },
         {
           "date": "2027-01-03",
-          "tempMax": 8.45,
-          "tempMin": 2.0999999999999996,
+          "tempMax": 8.35,
+          "tempMin": 1.75,
           "weatherCode": 3,
           "precipProb": 0,
           "sunrise": "2027-01-03T08:04",
@@ -2198,35 +2198,35 @@
         },
         {
           "date": "2027-01-04",
-          "tempMax": 7.5,
-          "tempMin": 1.2,
-          "weatherCode": 3,
+          "tempMax": 6.949999999999999,
+          "tempMin": 1.15,
+          "weatherCode": 2,
           "precipProb": 0,
           "sunrise": "2027-01-04T08:04",
           "sunset": "2027-01-04T16:52"
         },
         {
           "date": "2027-01-05",
-          "tempMax": 8.7,
-          "tempMin": 0.8,
-          "weatherCode": 2,
+          "tempMax": 8.4,
+          "tempMin": 0.7,
+          "weatherCode": 3,
           "precipProb": 0,
           "sunrise": "2027-01-05T08:04",
           "sunset": "2027-01-05T16:53"
         },
         {
           "date": "2027-01-06",
-          "tempMax": 6.75,
-          "tempMin": 1.25,
-          "weatherCode": 3,
+          "tempMax": 7,
+          "tempMin": 1.2999999999999998,
+          "weatherCode": 2,
           "precipProb": 0,
           "sunrise": "2027-01-06T08:04",
           "sunset": "2027-01-06T16:54"
         },
         {
           "date": "2027-01-07",
-          "tempMax": 9.2,
-          "tempMin": 1.65,
+          "tempMax": 8.8,
+          "tempMin": 1.75,
           "weatherCode": 3,
           "precipProb": 3,
           "sunrise": "2027-01-07T08:04",
@@ -2234,9 +2234,9 @@
         },
         {
           "date": "2027-01-08",
-          "tempMax": 11.95,
-          "tempMin": 3.1,
-          "weatherCode": 2,
+          "tempMax": 11.8,
+          "tempMin": 3.5,
+          "weatherCode": 3,
           "precipProb": 3,
           "sunrise": "2027-01-08T08:03",
           "sunset": "2027-01-08T16:56"
@@ -2247,18 +2247,18 @@
         "met-no"
       ],
       "confidence": "high",
-      "generatedAt": "2027-01-02T15:33:37.777Z"
+      "generatedAt": "2027-01-02T20:56:27.280Z"
     },
     "varese": {
       "cityId": "varese",
       "name": "Varese",
       "current": {
-        "temperature": 4.75,
-        "weatherCode": 3,
-        "isDay": true,
-        "windSpeedKmh": 4.3,
-        "humidity": 81,
-        "apparentTemp": 2.2
+        "temperature": 5,
+        "weatherCode": 2,
+        "isDay": false,
+        "windSpeedKmh": 23,
+        "humidity": 39,
+        "apparentTemp": -1.6
       },
       "hourly24": [
         {
@@ -2358,57 +2358,27 @@
           "isDay": true
         },
         {
-          "hour": "2027-01-02T15:00:00Z",
+          "hour": "2027-01-02T16:00",
           "temp": 4.9,
           "weatherCode": 3,
           "isDay": true
         },
         {
-          "hour": "2027-01-02T16:00",
-          "temp": 5,
-          "weatherCode": 3,
-          "isDay": true
-        },
-        {
-          "hour": "2027-01-02T16:00:00Z",
-          "temp": 3.5,
-          "weatherCode": 2,
-          "isDay": false
-        },
-        {
           "hour": "2027-01-02T17:00",
-          "temp": 4.4,
+          "temp": 4.2,
           "weatherCode": 3,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-02T17:00:00Z",
-          "temp": 2.7,
-          "weatherCode": 1,
           "isDay": false
         },
         {
           "hour": "2027-01-02T18:00",
-          "temp": 5,
+          "temp": 3.6,
           "weatherCode": 3,
           "isDay": false
         },
         {
-          "hour": "2027-01-02T18:00:00Z",
-          "temp": 1.9,
-          "weatherCode": 0,
-          "isDay": false
-        },
-        {
           "hour": "2027-01-02T19:00",
-          "temp": 6.3,
-          "weatherCode": 2,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-02T19:00:00Z",
-          "temp": 3.8,
-          "weatherCode": 1,
+          "temp": 4.7,
+          "weatherCode": 3,
           "isDay": false
         },
         {
@@ -2419,33 +2389,33 @@
         },
         {
           "hour": "2027-01-02T20:00:00Z",
-          "temp": 4.9,
+          "temp": 4.8,
           "weatherCode": 2,
           "isDay": false
         },
         {
           "hour": "2027-01-02T21:00",
-          "temp": 5.5,
-          "weatherCode": 2,
+          "temp": 5.4,
+          "weatherCode": 1,
           "isDay": false
         },
         {
           "hour": "2027-01-02T21:00:00Z",
-          "temp": 4.8,
+          "temp": 4.6,
           "weatherCode": 3,
           "isDay": true
         },
         {
           "hour": "2027-01-02T22:00",
-          "temp": 5,
+          "temp": 5.1,
           "weatherCode": 2,
           "isDay": false
         },
         {
           "hour": "2027-01-02T22:00:00Z",
-          "temp": 4.2,
-          "weatherCode": 3,
-          "isDay": true
+          "temp": 3.9,
+          "weatherCode": 2,
+          "isDay": false
         },
         {
           "hour": "2027-01-02T23:00",
@@ -2456,68 +2426,68 @@
         {
           "hour": "2027-01-02T23:00:00Z",
           "temp": 3.7,
-          "weatherCode": 3,
-          "isDay": true
+          "weatherCode": 2,
+          "isDay": false
         },
         {
           "hour": "2027-01-03T00:00",
-          "temp": 4.5,
+          "temp": 4.3,
           "weatherCode": 3,
           "isDay": false
         },
         {
           "hour": "2027-01-03T00:00:00Z",
-          "temp": 3.2,
+          "temp": 3.3,
           "weatherCode": 2,
           "isDay": false
         },
         {
           "hour": "2027-01-03T01:00",
-          "temp": 4.2,
+          "temp": 3.6,
           "weatherCode": 3,
           "isDay": false
         },
         {
           "hour": "2027-01-03T01:00:00Z",
-          "temp": 2.9,
+          "temp": 2.7,
           "weatherCode": 1,
           "isDay": false
         },
         {
           "hour": "2027-01-03T02:00",
-          "temp": 3.9,
+          "temp": 3.2,
           "weatherCode": 3,
           "isDay": false
         },
         {
           "hour": "2027-01-03T02:00:00Z",
-          "temp": 3.1,
-          "weatherCode": 0,
+          "temp": 2.6,
+          "weatherCode": 1,
           "isDay": false
         },
         {
           "hour": "2027-01-03T03:00",
-          "temp": 3.4,
+          "temp": 3,
           "weatherCode": 2,
           "isDay": false
         },
         {
           "hour": "2027-01-03T03:00:00Z",
-          "temp": 2.9,
-          "weatherCode": 1,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-03T04:00",
-          "temp": 3.1,
+          "temp": 1.7,
           "weatherCode": 2,
           "isDay": false
         },
         {
-          "hour": "2027-01-03T04:00:00Z",
-          "temp": 1.8,
-          "weatherCode": 0,
+          "hour": "2027-01-03T04:00",
+          "temp": 2.8,
+          "weatherCode": 3,
           "isDay": false
+        },
+        {
+          "hour": "2027-01-03T04:00:00Z",
+          "temp": 0.9,
+          "weatherCode": 3,
+          "isDay": true
         },
         {
           "hour": "2027-01-03T05:00",
@@ -2527,34 +2497,64 @@
         },
         {
           "hour": "2027-01-03T05:00:00Z",
-          "temp": 0.6,
-          "weatherCode": 1,
+          "temp": 0.3,
+          "weatherCode": 2,
           "isDay": false
         },
         {
           "hour": "2027-01-03T06:00",
-          "temp": 2.9,
+          "temp": 2.4,
           "weatherCode": 1,
           "isDay": false
         },
         {
           "hour": "2027-01-03T06:00:00Z",
-          "temp": 0.5,
-          "weatherCode": 1,
+          "temp": 0.1,
+          "weatherCode": 2,
           "isDay": false
         },
         {
           "hour": "2027-01-03T07:00",
-          "temp": 2.7,
+          "temp": 1.8,
           "weatherCode": 0,
           "isDay": false
+        },
+        {
+          "hour": "2027-01-03T07:00:00Z",
+          "temp": 0.3,
+          "weatherCode": 3,
+          "isDay": true
+        },
+        {
+          "hour": "2027-01-03T08:00",
+          "temp": 1.9,
+          "weatherCode": 0,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-03T08:00:00Z",
+          "temp": 1.4,
+          "weatherCode": 2,
+          "isDay": true
+        },
+        {
+          "hour": "2027-01-03T09:00",
+          "temp": 1.7,
+          "weatherCode": 0,
+          "isDay": true
+        },
+        {
+          "hour": "2027-01-03T09:00:00Z",
+          "temp": 3.3,
+          "weatherCode": 1,
+          "isDay": true
         }
       ],
       "daily7": [
         {
           "date": "2027-01-02",
-          "tempMax": 5.6,
-          "tempMin": 0.95,
+          "tempMax": 5.35,
+          "tempMin": 1.85,
           "weatherCode": 3,
           "precipProb": 23,
           "sunrise": "2027-01-02T08:05",
@@ -2562,8 +2562,8 @@
         },
         {
           "date": "2027-01-03",
-          "tempMax": 7.050000000000001,
-          "tempMin": 0.7,
+          "tempMax": 6.85,
+          "tempMin": 0.7000000000000001,
           "weatherCode": 3,
           "precipProb": 0,
           "sunrise": "2027-01-03T08:05",
@@ -2571,46 +2571,46 @@
         },
         {
           "date": "2027-01-04",
-          "tempMax": 5.55,
-          "tempMin": -2.25,
-          "weatherCode": 3,
+          "tempMax": 5.4,
+          "tempMin": -2.1,
+          "weatherCode": 2,
           "precipProb": 0,
           "sunrise": "2027-01-04T08:05",
           "sunset": "2027-01-04T16:53"
         },
         {
           "date": "2027-01-05",
-          "tempMax": 6.6,
-          "tempMin": -1.6,
-          "weatherCode": 1,
+          "tempMax": 6.699999999999999,
+          "tempMin": -1.65,
+          "weatherCode": 3,
           "precipProb": 0,
           "sunrise": "2027-01-05T08:05",
           "sunset": "2027-01-05T16:54"
         },
         {
           "date": "2027-01-06",
-          "tempMax": 6,
-          "tempMin": -1.15,
-          "weatherCode": 3,
+          "tempMax": 6.199999999999999,
+          "tempMin": -1.2999999999999998,
+          "weatherCode": 2,
           "precipProb": 0,
           "sunrise": "2027-01-06T08:05",
           "sunset": "2027-01-06T16:55"
         },
         {
           "date": "2027-01-07",
-          "tempMax": 7.8999999999999995,
-          "tempMin": 0,
+          "tempMax": 7.6,
+          "tempMin": -0.04999999999999999,
           "weatherCode": 3,
-          "precipProb": 5,
+          "precipProb": 3,
           "sunrise": "2027-01-07T08:05",
           "sunset": "2027-01-07T16:56"
         },
         {
           "date": "2027-01-08",
-          "tempMax": 9.8,
-          "tempMin": 1.25,
-          "weatherCode": 2,
-          "precipProb": 5,
+          "tempMax": 10.3,
+          "tempMin": 1.35,
+          "weatherCode": 3,
+          "precipProb": 3,
           "sunrise": "2027-01-08T08:05",
           "sunset": "2027-01-08T16:57"
         }
@@ -2620,18 +2620,18 @@
         "met-no"
       ],
       "confidence": "high",
-      "generatedAt": "2027-01-02T15:33:39.463Z"
+      "generatedAt": "2027-01-02T20:56:28.907Z"
     },
     "lecco": {
       "cityId": "lecco",
       "name": "Lecco",
       "current": {
-        "temperature": 5.9,
-        "weatherCode": 2,
+        "temperature": 6.6,
+        "weatherCode": 3,
         "isDay": true,
-        "windSpeedKmh": 4.6,
-        "humidity": 89,
-        "apparentTemp": 3
+        "windSpeedKmh": 12.1,
+        "humidity": 44,
+        "apparentTemp": 2.9
       },
       "hourly24": [
         {
@@ -2731,117 +2731,87 @@
           "isDay": true
         },
         {
-          "hour": "2027-01-02T15:00:00Z",
-          "temp": 6.6,
-          "weatherCode": 2,
-          "isDay": true
-        },
-        {
           "hour": "2027-01-02T16:00",
-          "temp": 5.5,
+          "temp": 5.4,
           "weatherCode": 2,
           "isDay": true
-        },
-        {
-          "hour": "2027-01-02T16:00:00Z",
-          "temp": 5.2,
-          "weatherCode": 2,
-          "isDay": false
         },
         {
           "hour": "2027-01-02T17:00",
-          "temp": 5,
-          "weatherCode": 2,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-02T17:00:00Z",
-          "temp": 5.2,
-          "weatherCode": 2,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-02T18:00",
-          "temp": 4.8,
-          "weatherCode": 2,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-02T18:00:00Z",
-          "temp": 4.9,
-          "weatherCode": 2,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-02T19:00",
-          "temp": 4.3,
-          "weatherCode": 2,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-02T19:00:00Z",
           "temp": 4.7,
           "weatherCode": 2,
           "isDay": false
         },
         {
+          "hour": "2027-01-02T18:00",
+          "temp": 4.7,
+          "weatherCode": 2,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-02T19:00",
+          "temp": 4.2,
+          "weatherCode": 2,
+          "isDay": false
+        },
+        {
           "hour": "2027-01-02T20:00",
-          "temp": 5.3,
+          "temp": 5.6,
           "weatherCode": 3,
           "isDay": false
         },
         {
           "hour": "2027-01-02T20:00:00Z",
-          "temp": 4.2,
+          "temp": 5.6,
           "weatherCode": 3,
           "isDay": true
         },
         {
           "hour": "2027-01-02T21:00",
-          "temp": 6.7,
+          "temp": 7.7,
           "weatherCode": 3,
           "isDay": false
         },
         {
           "hour": "2027-01-02T21:00:00Z",
-          "temp": 4.2,
-          "weatherCode": 2,
-          "isDay": false
+          "temp": 4.8,
+          "weatherCode": 3,
+          "isDay": true
         },
         {
           "hour": "2027-01-02T22:00",
-          "temp": 7,
+          "temp": 7.5,
           "weatherCode": 3,
           "isDay": false
         },
         {
           "hour": "2027-01-02T22:00:00Z",
-          "temp": 3.8,
+          "temp": 4.4,
+          "weatherCode": 3,
+          "isDay": true
+        },
+        {
+          "hour": "2027-01-02T23:00",
+          "temp": 7,
           "weatherCode": 2,
           "isDay": false
         },
         {
-          "hour": "2027-01-02T23:00",
+          "hour": "2027-01-02T23:00:00Z",
+          "temp": 4,
+          "weatherCode": 1,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-03T00:00",
           "temp": 6.7,
           "weatherCode": 3,
           "isDay": false
         },
         {
-          "hour": "2027-01-02T23:00:00Z",
-          "temp": 3.5,
-          "weatherCode": 0,
-          "isDay": false
-        },
-        {
-          "hour": "2027-01-03T00:00",
-          "temp": 6.6,
-          "weatherCode": 3,
-          "isDay": false
-        },
-        {
           "hour": "2027-01-03T00:00:00Z",
-          "temp": 2.8,
-          "weatherCode": 0,
+          "temp": 3,
+          "weatherCode": 2,
           "isDay": false
         },
         {
@@ -2852,82 +2822,112 @@
         },
         {
           "hour": "2027-01-03T01:00:00Z",
-          "temp": 2.2,
-          "weatherCode": 2,
-          "isDay": false
+          "temp": 2.8,
+          "weatherCode": 3,
+          "isDay": true
         },
         {
           "hour": "2027-01-03T02:00",
-          "temp": 6.5,
+          "temp": 5.9,
           "weatherCode": 3,
           "isDay": false
         },
         {
           "hour": "2027-01-03T02:00:00Z",
-          "temp": 1.8,
-          "weatherCode": 2,
-          "isDay": false
+          "temp": 2.8,
+          "weatherCode": 3,
+          "isDay": true
         },
         {
           "hour": "2027-01-03T03:00",
-          "temp": 6.3,
+          "temp": 5.3,
           "weatherCode": 3,
           "isDay": false
         },
         {
           "hour": "2027-01-03T03:00:00Z",
-          "temp": 1,
+          "temp": 2.2,
           "weatherCode": 3,
           "isDay": true
         },
         {
           "hour": "2027-01-03T04:00",
-          "temp": 5.6,
-          "weatherCode": 3,
+          "temp": 3.9,
+          "weatherCode": 2,
           "isDay": false
         },
         {
           "hour": "2027-01-03T04:00:00Z",
-          "temp": 0.8,
+          "temp": 1.6,
           "weatherCode": 3,
           "isDay": true
         },
         {
           "hour": "2027-01-03T05:00",
-          "temp": 4.5,
+          "temp": 2.1,
           "weatherCode": 2,
           "isDay": false
         },
         {
           "hour": "2027-01-03T05:00:00Z",
-          "temp": 0.5,
-          "weatherCode": 2,
-          "isDay": false
+          "temp": 1.3,
+          "weatherCode": 3,
+          "isDay": true
         },
         {
           "hour": "2027-01-03T06:00",
-          "temp": 3.3,
-          "weatherCode": 2,
+          "temp": 1.5,
+          "weatherCode": 3,
           "isDay": false
         },
         {
           "hour": "2027-01-03T06:00:00Z",
-          "temp": 0.2,
+          "temp": 1.3,
+          "weatherCode": 3,
+          "isDay": true
+        },
+        {
+          "hour": "2027-01-03T07:00",
+          "temp": 1.6,
+          "weatherCode": 3,
+          "isDay": false
+        },
+        {
+          "hour": "2027-01-03T07:00:00Z",
+          "temp": 1.1,
+          "weatherCode": 2,
+          "isDay": true
+        },
+        {
+          "hour": "2027-01-03T08:00",
+          "temp": 2,
           "weatherCode": 2,
           "isDay": false
         },
         {
-          "hour": "2027-01-03T07:00",
-          "temp": 2.2,
+          "hour": "2027-01-03T08:00:00Z",
+          "temp": 1.9,
           "weatherCode": 2,
-          "isDay": false
+          "isDay": true
+        },
+        {
+          "hour": "2027-01-03T09:00",
+          "temp": 2.4,
+          "weatherCode": 1,
+          "isDay": true
+        },
+        {
+          "hour": "2027-01-03T09:00:00Z",
+          "temp": 4.1,
+          "weatherCode": 2,
+          "isDay": true
         }
       ],
       "daily7": [
         {
           "date": "2027-01-02",
-          "tempMax": 7.1,
-          "tempMin": 3.6,
+          "tempMax": 6.699999999999999,
+          "tempMin": 3.85,
           "weatherCode": 61,
           "precipProb": 90,
           "sunrise": "2027-01-02T08:03",
@@ -2935,8 +2935,8 @@
         },
         {
           "date": "2027-01-03",
-          "tempMax": 7.6000000000000005,
-          "tempMin": 0.45000000000000007,
+          "tempMax": 7.6499999999999995,
+          "tempMin": 0.35,
           "weatherCode": 3,
           "precipProb": 0,
           "sunrise": "2027-01-03T08:03",
@@ -2945,8 +2945,8 @@
         {
           "date": "2027-01-04",
           "tempMax": 6.35,
-          "tempMin": -1.25,
-          "weatherCode": 3,
+          "tempMin": -0.9500000000000001,
+          "weatherCode": 2,
           "precipProb": 0,
           "sunrise": "2027-01-04T08:03",
           "sunset": "2027-01-04T16:50"
@@ -2954,25 +2954,25 @@
         {
           "date": "2027-01-05",
           "tempMax": 7.35,
-          "tempMin": -0.10000000000000009,
-          "weatherCode": 2,
+          "tempMin": -0.7000000000000002,
+          "weatherCode": 3,
           "precipProb": 0,
           "sunrise": "2027-01-05T08:03",
           "sunset": "2027-01-05T16:51"
         },
         {
           "date": "2027-01-06",
-          "tempMax": 8.2,
-          "tempMin": 2.85,
-          "weatherCode": 3,
+          "tempMax": 8.5,
+          "tempMin": 2.95,
+          "weatherCode": 2,
           "precipProb": 0,
           "sunrise": "2027-01-06T08:03",
           "sunset": "2027-01-06T16:52"
         },
         {
           "date": "2027-01-07",
-          "tempMax": 11,
-          "tempMin": 4.55,
+          "tempMax": 10.6,
+          "tempMin": 4.8,
           "weatherCode": 3,
           "precipProb": 3,
           "sunrise": "2027-01-07T08:03",
@@ -2980,9 +2980,9 @@
         },
         {
           "date": "2027-01-08",
-          "tempMax": 11.95,
-          "tempMin": 5.4,
-          "weatherCode": 2,
+          "tempMax": 12.2,
+          "tempMin": 4.9,
+          "weatherCode": 3,
           "precipProb": 3,
           "sunrise": "2027-01-08T08:02",
           "sunset": "2027-01-08T16:55"
@@ -2993,26 +2993,26 @@
         "met-no"
       ],
       "confidence": "high",
-      "generatedAt": "2027-01-02T15:33:41.192Z"
+      "generatedAt": "2027-01-02T20:56:30.578Z"
     },
     "aarau": {
       "cityId": "aarau",
       "canton": "AG",
       "name": "Aarau",
       "current": {
-        "temperature": 2.75,
+        "temperature": 0,
         "weatherCode": 3,
-        "isDay": true,
-        "windSpeedKmh": 9.5,
-        "humidity": 77,
-        "apparentTemp": -0.3
+        "isDay": false,
+        "windSpeedKmh": 5.7,
+        "humidity": 86,
+        "apparentTemp": -0.9
       },
       "hourly24": [],
       "daily7": [
         {
           "date": "2027-01-02",
-          "tempMax": 4.15,
-          "tempMin": -0.45000000000000007,
+          "tempMax": 2.5,
+          "tempMin": -0.44999999999999996,
           "weatherCode": 80,
           "precipProb": 23,
           "sunrise": "2027-01-02T08:15",
@@ -3020,16 +3020,16 @@
         },
         {
           "date": "2027-01-03",
-          "tempMax": 2.15,
-          "tempMin": -0.85,
-          "weatherCode": 85,
+          "tempMax": 1.8,
+          "tempMin": -1.4000000000000001,
+          "weatherCode": 80,
           "precipProb": 40,
           "sunrise": "2027-01-03T08:14",
           "sunset": "2027-01-03T16:49"
         },
         {
           "date": "2027-01-04",
-          "tempMax": -0.05000000000000002,
+          "tempMax": 0.39999999999999997,
           "tempMin": -3.05,
           "weatherCode": 45,
           "precipProb": 15,
@@ -3038,8 +3038,8 @@
         },
         {
           "date": "2027-01-05",
-          "tempMax": 0.65,
-          "tempMin": -3.5,
+          "tempMax": 0.35000000000000003,
+          "tempMin": -3.85,
           "weatherCode": 3,
           "precipProb": 9,
           "sunrise": "2027-01-05T08:14",
@@ -3047,28 +3047,28 @@
         },
         {
           "date": "2027-01-06",
-          "tempMax": 4.949999999999999,
-          "tempMin": -0.25,
-          "weatherCode": 61,
+          "tempMax": 5,
+          "tempMin": 0.20000000000000007,
+          "weatherCode": 3,
           "precipProb": 47,
           "sunrise": "2027-01-06T08:14",
           "sunset": "2027-01-06T16:52"
         },
         {
           "date": "2027-01-07",
-          "tempMax": 10.25,
-          "tempMin": 5.35,
+          "tempMax": 10.35,
+          "tempMin": 5.4,
           "weatherCode": 61,
-          "precipProb": 74,
+          "precipProb": 82,
           "sunrise": "2027-01-07T08:14",
           "sunset": "2027-01-07T16:53"
         },
         {
           "date": "2027-01-08",
-          "tempMax": 8.3,
-          "tempMin": 2.3,
+          "tempMax": 9.25,
+          "tempMin": 2.55,
           "weatherCode": 85,
-          "precipProb": 75,
+          "precipProb": 83,
           "sunrise": "2027-01-08T08:13",
           "sunset": "2027-01-08T16:54"
         }
@@ -3078,26 +3078,26 @@
         "met-no"
       ],
       "confidence": "high",
-      "generatedAt": "2027-01-02T15:33:42.879Z"
+      "generatedAt": "2027-01-02T20:56:32.205Z"
     },
     "appenzell": {
       "cityId": "appenzell",
       "canton": "AI",
       "name": "Appenzell",
       "current": {
-        "temperature": 0.1,
-        "weatherCode": 85,
-        "isDay": true,
-        "windSpeedKmh": 9.1,
-        "humidity": 84,
-        "apparentTemp": -3.6
+        "temperature": -2.15,
+        "weatherCode": 3,
+        "isDay": false,
+        "windSpeedKmh": 9,
+        "humidity": 83,
+        "apparentTemp": -3.8
       },
       "hourly24": [],
       "daily7": [
         {
           "date": "2027-01-02",
-          "tempMax": 1.45,
-          "tempMin": -1.65,
+          "tempMax": 0,
+          "tempMin": -2.4,
           "weatherCode": 85,
           "precipProb": 100,
           "sunrise": "2027-01-02T08:09",
@@ -3105,8 +3105,8 @@
         },
         {
           "date": "2027-01-03",
-          "tempMax": -1.1,
-          "tempMin": -6.95,
+          "tempMax": -1.15,
+          "tempMin": -4.85,
           "weatherCode": 85,
           "precipProb": 100,
           "sunrise": "2027-01-03T08:09",
@@ -3114,8 +3114,8 @@
         },
         {
           "date": "2027-01-04",
-          "tempMax": -2.35,
-          "tempMin": -10.2,
+          "tempMax": -2.0999999999999996,
+          "tempMin": -9.850000000000001,
           "weatherCode": 85,
           "precipProb": 24,
           "sunrise": "2027-01-04T08:09",
@@ -3123,8 +3123,8 @@
         },
         {
           "date": "2027-01-05",
-          "tempMax": -1.75,
-          "tempMin": -8,
+          "tempMax": -1.5999999999999999,
+          "tempMin": -7.8,
           "weatherCode": 3,
           "precipProb": 24,
           "sunrise": "2027-01-05T08:09",
@@ -3132,28 +3132,28 @@
         },
         {
           "date": "2027-01-06",
-          "tempMax": 5.9,
-          "tempMin": -2.85,
-          "weatherCode": 61,
+          "tempMax": 5.800000000000001,
+          "tempMin": -2.05,
+          "weatherCode": 3,
           "precipProb": 49,
           "sunrise": "2027-01-06T08:08",
           "sunset": "2027-01-06T16:47"
         },
         {
           "date": "2027-01-07",
-          "tempMax": 8.1,
-          "tempMin": 4.05,
-          "weatherCode": 63,
-          "precipProb": 76,
+          "tempMax": 8,
+          "tempMin": 5.05,
+          "weatherCode": 61,
+          "precipProb": 83,
           "sunrise": "2027-01-07T08:08",
           "sunset": "2027-01-07T16:48"
         },
         {
           "date": "2027-01-08",
-          "tempMax": 6.05,
-          "tempMin": 0.04999999999999999,
+          "tempMax": 7.35,
+          "tempMin": 0.25,
           "weatherCode": 85,
-          "precipProb": 80,
+          "precipProb": 86,
           "sunrise": "2027-01-08T08:08",
           "sunset": "2027-01-08T16:49"
         }
@@ -3163,26 +3163,26 @@
         "met-no"
       ],
       "confidence": "high",
-      "generatedAt": "2027-01-02T15:33:44.608Z"
+      "generatedAt": "2027-01-02T20:56:33.872Z"
     },
     "herisau": {
       "cityId": "herisau",
       "canton": "AR",
       "name": "Herisau",
       "current": {
-        "temperature": -0.05,
-        "weatherCode": 85,
-        "isDay": true,
-        "windSpeedKmh": 10.6,
-        "humidity": 88,
-        "apparentTemp": -3.8
+        "temperature": -1.55,
+        "weatherCode": 3,
+        "isDay": false,
+        "windSpeedKmh": 10.3,
+        "humidity": 84,
+        "apparentTemp": -4
       },
       "hourly24": [],
       "daily7": [
         {
           "date": "2027-01-02",
-          "tempMax": 1.45,
-          "tempMin": -1.7,
+          "tempMax": 0.44999999999999996,
+          "tempMin": -1.7000000000000002,
           "weatherCode": 85,
           "precipProb": 78,
           "sunrise": "2027-01-02T08:10",
@@ -3190,8 +3190,8 @@
         },
         {
           "date": "2027-01-03",
-          "tempMax": -1.4,
-          "tempMin": -5.35,
+          "tempMax": -1.4500000000000002,
+          "tempMin": -3.5999999999999996,
           "weatherCode": 85,
           "precipProb": 93,
           "sunrise": "2027-01-03T08:10",
@@ -3199,8 +3199,8 @@
         },
         {
           "date": "2027-01-04",
-          "tempMax": -2.2,
-          "tempMin": -7.6,
+          "tempMax": -1.9500000000000002,
+          "tempMin": -7.35,
           "weatherCode": 85,
           "precipProb": 23,
           "sunrise": "2027-01-04T08:09",
@@ -3208,8 +3208,8 @@
         },
         {
           "date": "2027-01-05",
-          "tempMax": -1.5499999999999998,
-          "tempMin": -7.550000000000001,
+          "tempMax": -1.4500000000000002,
+          "tempMin": -7.050000000000001,
           "weatherCode": 3,
           "precipProb": 18,
           "sunrise": "2027-01-05T08:09",
@@ -3217,28 +3217,28 @@
         },
         {
           "date": "2027-01-06",
-          "tempMax": 5.1,
-          "tempMin": -3,
-          "weatherCode": 61,
+          "tempMax": 5.2,
+          "tempMin": -1.7,
+          "weatherCode": 3,
           "precipProb": 38,
           "sunrise": "2027-01-06T08:09",
           "sunset": "2027-01-06T16:47"
         },
         {
           "date": "2027-01-07",
-          "tempMax": 8.45,
-          "tempMin": 4.35,
-          "weatherCode": 63,
-          "precipProb": 76,
+          "tempMax": 8.35,
+          "tempMin": 4.95,
+          "weatherCode": 61,
+          "precipProb": 84,
           "sunrise": "2027-01-07T08:09",
           "sunset": "2027-01-07T16:49"
         },
         {
           "date": "2027-01-08",
-          "tempMax": 6.75,
+          "tempMax": 7.7,
           "tempMin": 0.14999999999999997,
           "weatherCode": 85,
-          "precipProb": 80,
+          "precipProb": 85,
           "sunrise": "2027-01-08T08:09",
           "sunset": "2027-01-08T16:50"
         }
@@ -3248,35 +3248,35 @@
         "met-no"
       ],
       "confidence": "high",
-      "generatedAt": "2027-01-02T15:33:46.333Z"
+      "generatedAt": "2027-01-02T20:56:35.543Z"
     },
     "bern": {
       "cityId": "bern",
       "canton": "BE",
       "name": "Bern",
       "current": {
-        "temperature": 0.8,
-        "weatherCode": 71,
-        "isDay": true,
-        "windSpeedKmh": 5.5,
-        "humidity": 98,
-        "apparentTemp": -2.1
+        "temperature": -0.25,
+        "weatherCode": 85,
+        "isDay": false,
+        "windSpeedKmh": 6.7,
+        "humidity": 94,
+        "apparentTemp": -2
       },
       "hourly24": [],
       "daily7": [
         {
           "date": "2027-01-02",
-          "tempMax": 3.15,
-          "tempMin": -0.7999999999999999,
-          "weatherCode": 73,
+          "tempMax": 2.1,
+          "tempMin": -0.85,
+          "weatherCode": 85,
           "precipProb": 98,
           "sunrise": "2027-01-02T08:15",
           "sunset": "2027-01-02T16:52"
         },
         {
           "date": "2027-01-03",
-          "tempMax": 0.65,
-          "tempMin": -3.75,
+          "tempMax": 0.7000000000000001,
+          "tempMin": -3.05,
           "weatherCode": 85,
           "precipProb": 78,
           "sunrise": "2027-01-03T08:15",
@@ -3284,8 +3284,8 @@
         },
         {
           "date": "2027-01-04",
-          "tempMax": -1.55,
-          "tempMin": -6.45,
+          "tempMax": -0.9999999999999999,
+          "tempMin": -6.15,
           "weatherCode": 45,
           "precipProb": 23,
           "sunrise": "2027-01-04T08:15",
@@ -3293,8 +3293,8 @@
         },
         {
           "date": "2027-01-05",
-          "tempMax": -0.9,
-          "tempMin": -8.7,
+          "tempMax": -1.1,
+          "tempMin": -8.15,
           "weatherCode": 3,
           "precipProb": 9,
           "sunrise": "2027-01-05T08:15",
@@ -3302,28 +3302,28 @@
         },
         {
           "date": "2027-01-06",
-          "tempMax": 5.2,
-          "tempMin": -0.5,
-          "weatherCode": 61,
+          "tempMax": 5.300000000000001,
+          "tempMin": -0.10000000000000009,
+          "weatherCode": 3,
           "precipProb": 44,
           "sunrise": "2027-01-06T08:15",
           "sunset": "2027-01-06T16:56"
         },
         {
           "date": "2027-01-07",
-          "tempMax": 10.649999999999999,
-          "tempMin": 3.5,
+          "tempMax": 10.45,
+          "tempMin": 3.35,
           "weatherCode": 61,
-          "precipProb": 76,
+          "precipProb": 75,
           "sunrise": "2027-01-07T08:14",
           "sunset": "2027-01-07T16:57"
         },
         {
           "date": "2027-01-08",
-          "tempMax": 7.800000000000001,
+          "tempMax": 8.9,
           "tempMin": 1.75,
           "weatherCode": 85,
-          "precipProb": 78,
+          "precipProb": 80,
           "sunrise": "2027-01-08T08:14",
           "sunset": "2027-01-08T16:59"
         }
@@ -3333,35 +3333,35 @@
         "met-no"
       ],
       "confidence": "high",
-      "generatedAt": "2027-01-02T15:33:48.020Z"
+      "generatedAt": "2027-01-02T20:56:37.170Z"
     },
     "liestal": {
       "cityId": "liestal",
       "canton": "BL",
       "name": "Liestal",
       "current": {
-        "temperature": 3.6,
-        "weatherCode": 3,
-        "isDay": true,
-        "windSpeedKmh": 9,
-        "humidity": 71,
-        "apparentTemp": 0.6
+        "temperature": 0.55,
+        "weatherCode": 85,
+        "isDay": false,
+        "windSpeedKmh": 7.5,
+        "humidity": 85,
+        "apparentTemp": -1.1
       },
       "hourly24": [],
       "daily7": [
         {
           "date": "2027-01-02",
-          "tempMax": 4.7,
-          "tempMin": 0.35,
-          "weatherCode": 80,
+          "tempMax": 2.8000000000000003,
+          "tempMin": 0.4,
+          "weatherCode": 85,
           "precipProb": 20,
           "sunrise": "2027-01-02T08:16",
           "sunset": "2027-01-02T16:49"
         },
         {
           "date": "2027-01-03",
-          "tempMax": 2.25,
-          "tempMin": -1.65,
+          "tempMax": 1.75,
+          "tempMin": -0.65,
           "weatherCode": 85,
           "precipProb": 68,
           "sunrise": "2027-01-03T08:16",
@@ -3369,8 +3369,8 @@
         },
         {
           "date": "2027-01-04",
-          "tempMax": 0.7,
-          "tempMin": -3.5,
+          "tempMax": 0.9,
+          "tempMin": -3.1,
           "weatherCode": 3,
           "precipProb": 13,
           "sunrise": "2027-01-04T08:16",
@@ -3378,8 +3378,8 @@
         },
         {
           "date": "2027-01-05",
-          "tempMax": 1.5,
-          "tempMin": -2.55,
+          "tempMax": 0.9500000000000001,
+          "tempMin": -3,
           "weatherCode": 3,
           "precipProb": 11,
           "sunrise": "2027-01-05T08:16",
@@ -3387,28 +3387,28 @@
         },
         {
           "date": "2027-01-06",
-          "tempMax": 4.3,
-          "tempMin": 0.35,
-          "weatherCode": 61,
+          "tempMax": 4.7,
+          "tempMin": 0.45,
+          "weatherCode": 45,
           "precipProb": 48,
           "sunrise": "2027-01-06T08:16",
           "sunset": "2027-01-06T16:53"
         },
         {
           "date": "2027-01-07",
-          "tempMax": 11.05,
-          "tempMin": 5.35,
-          "weatherCode": 61,
-          "precipProb": 70,
+          "tempMax": 11.25,
+          "tempMin": 5.6499999999999995,
+          "weatherCode": 63,
+          "precipProb": 78,
           "sunrise": "2027-01-07T08:15",
           "sunset": "2027-01-07T16:54"
         },
         {
           "date": "2027-01-08",
-          "tempMax": 9.15,
-          "tempMin": 2.65,
-          "weatherCode": 80,
-          "precipProb": 70,
+          "tempMax": 9.95,
+          "tempMin": 3,
+          "weatherCode": 85,
+          "precipProb": 80,
           "sunrise": "2027-01-08T08:15",
           "sunset": "2027-01-08T16:55"
         }
@@ -3418,26 +3418,26 @@
         "met-no"
       ],
       "confidence": "high",
-      "generatedAt": "2027-01-02T15:33:49.705Z"
+      "generatedAt": "2027-01-02T20:56:38.836Z"
     },
     "basel": {
       "cityId": "basel",
       "canton": "BS",
       "name": "Basel",
       "current": {
-        "temperature": 4.300000000000001,
-        "weatherCode": 3,
-        "isDay": true,
-        "windSpeedKmh": 11,
-        "humidity": 68,
-        "apparentTemp": 1.1
+        "temperature": 1.2,
+        "weatherCode": 2,
+        "isDay": false,
+        "windSpeedKmh": 8.8,
+        "humidity": 86,
+        "apparentTemp": -0.1
       },
       "hourly24": [],
       "daily7": [
         {
           "date": "2027-01-02",
-          "tempMax": 5.2,
-          "tempMin": 0.5000000000000001,
+          "tempMax": 3.15,
+          "tempMin": 0.6499999999999999,
           "weatherCode": 80,
           "precipProb": 43,
           "sunrise": "2027-01-02T08:17",
@@ -3445,8 +3445,8 @@
         },
         {
           "date": "2027-01-03",
-          "tempMax": 3.0500000000000003,
-          "tempMin": -1.1500000000000001,
+          "tempMax": 2.85,
+          "tempMin": -0.24999999999999994,
           "weatherCode": 80,
           "precipProb": 65,
           "sunrise": "2027-01-03T08:17",
@@ -3454,8 +3454,8 @@
         },
         {
           "date": "2027-01-04",
-          "tempMax": 1.15,
-          "tempMin": -2.75,
+          "tempMax": 1.9,
+          "tempMin": -2.45,
           "weatherCode": 3,
           "precipProb": 10,
           "sunrise": "2027-01-04T08:17",
@@ -3463,8 +3463,8 @@
         },
         {
           "date": "2027-01-05",
-          "tempMax": 2.05,
-          "tempMin": -3.05,
+          "tempMax": 1.75,
+          "tempMin": -2.7,
           "weatherCode": 3,
           "precipProb": 7,
           "sunrise": "2027-01-05T08:17",
@@ -3472,7 +3472,7 @@
         },
         {
           "date": "2027-01-06",
-          "tempMax": 4.65,
+          "tempMax": 4.85,
           "tempMin": 0.5,
           "weatherCode": 3,
           "precipProb": 45,
@@ -3482,18 +3482,18 @@
         {
           "date": "2027-01-07",
           "tempMax": 11.75,
-          "tempMin": 5.949999999999999,
-          "weatherCode": 61,
-          "precipProb": 70,
+          "tempMin": 6.15,
+          "weatherCode": 63,
+          "precipProb": 78,
           "sunrise": "2027-01-07T08:16",
           "sunset": "2027-01-07T16:55"
         },
         {
           "date": "2027-01-08",
-          "tempMax": 9.6,
-          "tempMin": 3.35,
-          "weatherCode": 80,
-          "precipProb": 70,
+          "tempMax": 10.2,
+          "tempMin": 3.7,
+          "weatherCode": 85,
+          "precipProb": 80,
           "sunrise": "2027-01-08T08:16",
           "sunset": "2027-01-08T16:56"
         }
@@ -3503,26 +3503,26 @@
         "met-no"
       ],
       "confidence": "high",
-      "generatedAt": "2027-01-02T15:33:51.391Z"
+      "generatedAt": "2027-01-02T20:56:40.462Z"
     },
     "fribourg": {
       "cityId": "fribourg",
       "canton": "FR",
       "name": "Fribourg",
       "current": {
-        "temperature": 1.35,
-        "weatherCode": 61,
-        "isDay": true,
-        "windSpeedKmh": 5.8,
-        "humidity": 93,
-        "apparentTemp": -1.1
+        "temperature": -0.8,
+        "weatherCode": 85,
+        "isDay": false,
+        "windSpeedKmh": 7.9,
+        "humidity": 91,
+        "apparentTemp": -2.1
       },
       "hourly24": [],
       "daily7": [
         {
           "date": "2027-01-02",
-          "tempMax": 3.1500000000000004,
-          "tempMin": -1.5,
+          "tempMax": 1.35,
+          "tempMin": -1.1,
           "weatherCode": 85,
           "precipProb": 100,
           "sunrise": "2027-01-02T08:16",
@@ -3530,8 +3530,8 @@
         },
         {
           "date": "2027-01-03",
-          "tempMax": 0.35,
-          "tempMin": -3.95,
+          "tempMax": 0.24999999999999997,
+          "tempMin": -3.85,
           "weatherCode": 85,
           "precipProb": 73,
           "sunrise": "2027-01-03T08:16",
@@ -3539,17 +3539,17 @@
         },
         {
           "date": "2027-01-04",
-          "tempMax": -1.1,
-          "tempMin": -6.4,
-          "weatherCode": 71,
+          "tempMax": -0.7,
+          "tempMin": -6.35,
+          "weatherCode": 3,
           "precipProb": 20,
           "sunrise": "2027-01-04T08:16",
           "sunset": "2027-01-04T16:56"
         },
         {
           "date": "2027-01-05",
-          "tempMax": -0.6000000000000001,
-          "tempMin": -8.45,
+          "tempMax": -0.55,
+          "tempMin": -8.35,
           "weatherCode": 3,
           "precipProb": 11,
           "sunrise": "2027-01-05T08:16",
@@ -3557,28 +3557,28 @@
         },
         {
           "date": "2027-01-06",
-          "tempMax": 5.9,
-          "tempMin": 0.6500000000000001,
-          "weatherCode": 71,
+          "tempMax": 6.050000000000001,
+          "tempMin": 1.25,
+          "weatherCode": 3,
           "precipProb": 43,
           "sunrise": "2027-01-06T08:15",
           "sunset": "2027-01-06T16:58"
         },
         {
           "date": "2027-01-07",
-          "tempMax": 10.1,
-          "tempMin": 5.15,
-          "weatherCode": 63,
+          "tempMax": 9.95,
+          "tempMin": 5.75,
+          "weatherCode": 61,
           "precipProb": 77,
           "sunrise": "2027-01-07T08:15",
           "sunset": "2027-01-07T16:59"
         },
         {
           "date": "2027-01-08",
-          "tempMax": 7.9,
-          "tempMin": 0.9500000000000001,
+          "tempMax": 8.45,
+          "tempMin": 1.55,
           "weatherCode": 85,
-          "precipProb": 78,
+          "precipProb": 81,
           "sunrise": "2027-01-08T08:15",
           "sunset": "2027-01-08T17:00"
         }
@@ -3588,53 +3588,53 @@
         "met-no"
       ],
       "confidence": "high",
-      "generatedAt": "2027-01-02T15:33:53.119Z"
+      "generatedAt": "2027-01-02T20:56:42.129Z"
     },
     "geneve": {
       "cityId": "geneve",
       "canton": "GE",
       "name": "Genève",
       "current": {
-        "temperature": 3.9000000000000004,
+        "temperature": 1.55,
         "weatherCode": 3,
         "isDay": true,
-        "windSpeedKmh": 5.9,
-        "humidity": 84,
-        "apparentTemp": 1.6
+        "windSpeedKmh": 3.1,
+        "humidity": 90,
+        "apparentTemp": 0.7
       },
       "hourly24": [],
       "daily7": [
         {
           "date": "2027-01-02",
-          "tempMax": 5.55,
+          "tempMax": 3.95,
           "tempMin": 1,
-          "weatherCode": 80,
+          "weatherCode": 61,
           "precipProb": 100,
           "sunrise": "2027-01-02T08:18",
           "sunset": "2027-01-02T17:00"
         },
         {
           "date": "2027-01-03",
-          "tempMax": 3.35,
-          "tempMin": -2.35,
-          "weatherCode": 85,
+          "tempMax": 3.4,
+          "tempMin": -1.7,
+          "weatherCode": 3,
           "precipProb": 35,
           "sunrise": "2027-01-03T08:18",
           "sunset": "2027-01-03T17:01"
         },
         {
           "date": "2027-01-04",
-          "tempMax": 1.8,
-          "tempMin": -2.6999999999999997,
-          "weatherCode": 71,
+          "tempMax": 2.05,
+          "tempMin": -2.6,
+          "weatherCode": 85,
           "precipProb": 13,
           "sunrise": "2027-01-04T08:17",
           "sunset": "2027-01-04T17:02"
         },
         {
           "date": "2027-01-05",
-          "tempMax": 1.85,
-          "tempMin": -3.2,
+          "tempMax": 1.8,
+          "tempMin": -2.95,
           "weatherCode": 3,
           "precipProb": 9,
           "sunrise": "2027-01-05T08:17",
@@ -3642,28 +3642,28 @@
         },
         {
           "date": "2027-01-06",
-          "tempMax": 5.65,
-          "tempMin": 0.7999999999999999,
-          "weatherCode": 73,
+          "tempMax": 6.15,
+          "tempMin": 1.65,
+          "weatherCode": 71,
           "precipProb": 44,
           "sunrise": "2027-01-06T08:17",
           "sunset": "2027-01-06T17:04"
         },
         {
           "date": "2027-01-07",
-          "tempMax": 9.4,
-          "tempMin": 4.9,
-          "weatherCode": 80,
-          "precipProb": 68,
+          "tempMax": 9.8,
+          "tempMin": 5.7,
+          "weatherCode": 61,
+          "precipProb": 77,
           "sunrise": "2027-01-07T08:17",
           "sunset": "2027-01-07T17:05"
         },
         {
           "date": "2027-01-08",
           "tempMax": 8.95,
-          "tempMin": 2.5,
-          "weatherCode": 3,
-          "precipProb": 68,
+          "tempMin": 2.9,
+          "weatherCode": 63,
+          "precipProb": 78,
           "sunrise": "2027-01-08T08:17",
           "sunset": "2027-01-08T17:07"
         }
@@ -3673,26 +3673,26 @@
         "met-no"
       ],
       "confidence": "high",
-      "generatedAt": "2027-01-02T15:33:54.805Z"
+      "generatedAt": "2027-01-02T20:56:43.758Z"
     },
     "glarus": {
       "cityId": "glarus",
       "canton": "GL",
       "name": "Glarus",
       "current": {
-        "temperature": 1.4,
-        "weatherCode": 61,
+        "temperature": -0.9500000000000001,
+        "weatherCode": 3,
         "isDay": true,
-        "windSpeedKmh": 5.5,
-        "humidity": 87,
-        "apparentTemp": -1.7
+        "windSpeedKmh": 3.2,
+        "humidity": 88,
+        "apparentTemp": -2
       },
       "hourly24": [],
       "daily7": [
         {
           "date": "2027-01-02",
-          "tempMax": 3.3000000000000003,
-          "tempMin": -1.4,
+          "tempMax": 1.4500000000000002,
+          "tempMin": -1.7999999999999998,
           "weatherCode": 85,
           "precipProb": 100,
           "sunrise": "2027-01-02T08:09",
@@ -3700,8 +3700,8 @@
         },
         {
           "date": "2027-01-03",
-          "tempMax": 0.10000000000000003,
-          "tempMin": -4.85,
+          "tempMax": 0.050000000000000044,
+          "tempMin": -2.65,
           "weatherCode": 85,
           "precipProb": 100,
           "sunrise": "2027-01-03T08:09",
@@ -3709,17 +3709,17 @@
         },
         {
           "date": "2027-01-04",
-          "tempMax": -0.35,
-          "tempMin": -11.15,
-          "weatherCode": 3,
+          "tempMax": -1.25,
+          "tempMin": -10.95,
+          "weatherCode": 85,
           "precipProb": 24,
           "sunrise": "2027-01-04T08:09",
           "sunset": "2027-01-04T16:47"
         },
         {
           "date": "2027-01-05",
-          "tempMax": -0.2,
-          "tempMin": -10.15,
+          "tempMax": 0.30000000000000004,
+          "tempMin": -9.9,
           "weatherCode": 3,
           "precipProb": 26,
           "sunrise": "2027-01-05T08:09",
@@ -3727,28 +3727,28 @@
         },
         {
           "date": "2027-01-06",
-          "tempMax": 8.2,
-          "tempMin": -0.7,
-          "weatherCode": 66,
+          "tempMax": 8.7,
+          "tempMin": 0,
+          "weatherCode": 85,
           "precipProb": 50,
           "sunrise": "2027-01-06T08:08",
           "sunset": "2027-01-06T16:49"
         },
         {
           "date": "2027-01-07",
-          "tempMax": 11.1,
-          "tempMin": 6.2,
-          "weatherCode": 85,
-          "precipProb": 81,
+          "tempMax": 10.2,
+          "tempMin": 7.25,
+          "weatherCode": 66,
+          "precipProb": 83,
           "sunrise": "2027-01-07T08:08",
           "sunset": "2027-01-07T16:51"
         },
         {
           "date": "2027-01-08",
-          "tempMax": 8.25,
-          "tempMin": 1.95,
-          "weatherCode": 86,
-          "precipProb": 84,
+          "tempMax": 8.7,
+          "tempMin": 2.6,
+          "weatherCode": 85,
+          "precipProb": 86,
           "sunrise": "2027-01-08T08:08",
           "sunset": "2027-01-08T16:52"
         }
@@ -3758,35 +3758,35 @@
         "met-no"
       ],
       "confidence": "high",
-      "generatedAt": "2027-01-02T15:33:56.527Z"
+      "generatedAt": "2027-01-02T20:56:45.430Z"
     },
     "chur": {
       "cityId": "chur",
       "canton": "GR",
       "name": "Chur",
       "current": {
-        "temperature": 1.75,
+        "temperature": -1.2999999999999998,
         "weatherCode": 3,
         "isDay": true,
-        "windSpeedKmh": 8.4,
-        "humidity": 78,
-        "apparentTemp": -2.2
+        "windSpeedKmh": 5.8,
+        "humidity": 84,
+        "apparentTemp": -2.9
       },
       "hourly24": [],
       "daily7": [
         {
           "date": "2027-01-02",
-          "tempMax": 3,
-          "tempMin": -1.9499999999999997,
-          "weatherCode": 85,
+          "tempMax": 0.5000000000000002,
+          "tempMin": -2,
+          "weatherCode": 80,
           "precipProb": 100,
           "sunrise": "2027-01-02T08:07",
           "sunset": "2027-01-02T16:44"
         },
         {
           "date": "2027-01-03",
-          "tempMax": -0.30000000000000004,
-          "tempMin": -4.949999999999999,
+          "tempMax": -0.050000000000000044,
+          "tempMin": -2.9,
           "weatherCode": 85,
           "precipProb": 100,
           "sunrise": "2027-01-03T08:06",
@@ -3794,26 +3794,26 @@
         },
         {
           "date": "2027-01-04",
-          "tempMax": -2.5,
-          "tempMin": -10.45,
-          "weatherCode": 71,
+          "tempMax": -1.7000000000000002,
+          "tempMin": -8.8,
+          "weatherCode": 85,
           "precipProb": 32,
           "sunrise": "2027-01-04T08:06",
           "sunset": "2027-01-04T16:46"
         },
         {
           "date": "2027-01-05",
-          "tempMax": -2.45,
-          "tempMin": -11.05,
-          "weatherCode": 71,
+          "tempMax": -2.55,
+          "tempMin": -11.7,
+          "weatherCode": 3,
           "precipProb": 35,
           "sunrise": "2027-01-05T08:06",
           "sunset": "2027-01-05T16:47"
         },
         {
           "date": "2027-01-06",
-          "tempMax": 5.55,
-          "tempMin": -5.15,
+          "tempMax": 5.6,
+          "tempMin": -4.55,
           "weatherCode": 3,
           "precipProb": 25,
           "sunrise": "2027-01-06T08:06",
@@ -3821,19 +3821,19 @@
         },
         {
           "date": "2027-01-07",
-          "tempMax": 9.95,
-          "tempMin": 2.75,
-          "weatherCode": 63,
-          "precipProb": 75,
+          "tempMax": 9.85,
+          "tempMin": 3.55,
+          "weatherCode": 61,
+          "precipProb": 68,
           "sunrise": "2027-01-07T08:06",
           "sunset": "2027-01-07T16:49"
         },
         {
           "date": "2027-01-08",
-          "tempMax": 7.8,
-          "tempMin": 0.5,
+          "tempMax": 7.6,
+          "tempMin": 1,
           "weatherCode": 85,
-          "precipProb": 79,
+          "precipProb": 80,
           "sunrise": "2027-01-08T08:06",
           "sunset": "2027-01-08T16:51"
         }
@@ -3843,26 +3843,26 @@
         "met-no"
       ],
       "confidence": "high",
-      "generatedAt": "2027-01-02T15:33:58.257Z"
+      "generatedAt": "2027-01-02T20:56:47.059Z"
     },
     "delemont": {
       "cityId": "delemont",
       "canton": "JU",
       "name": "Delémont",
       "current": {
-        "temperature": 2.45,
+        "temperature": 0.5,
         "weatherCode": 3,
-        "isDay": true,
-        "windSpeedKmh": 10.6,
-        "humidity": 81,
-        "apparentTemp": -0.7
+        "isDay": false,
+        "windSpeedKmh": 7.9,
+        "humidity": 91,
+        "apparentTemp": -1.6
       },
       "hourly24": [],
       "daily7": [
         {
           "date": "2027-01-02",
-          "tempMax": 3.7,
-          "tempMin": 0.30000000000000004,
+          "tempMax": 2.85,
+          "tempMin": 0.35000000000000003,
           "weatherCode": 85,
           "precipProb": 30,
           "sunrise": "2027-01-02T08:17",
@@ -3870,8 +3870,8 @@
         },
         {
           "date": "2027-01-03",
-          "tempMax": 1.45,
-          "tempMin": -1.85,
+          "tempMax": 1.35,
+          "tempMin": -0.95,
           "weatherCode": 85,
           "precipProb": 58,
           "sunrise": "2027-01-03T08:17",
@@ -3879,17 +3879,17 @@
         },
         {
           "date": "2027-01-04",
-          "tempMax": 0.8999999999999999,
-          "tempMin": -4.25,
-          "weatherCode": 71,
+          "tempMax": 1,
+          "tempMin": -3.85,
+          "weatherCode": 3,
           "precipProb": 15,
           "sunrise": "2027-01-04T08:17",
           "sunset": "2027-01-04T16:53"
         },
         {
           "date": "2027-01-05",
-          "tempMax": 1.05,
-          "tempMin": -3.5,
+          "tempMax": 1.15,
+          "tempMin": -3.6,
           "weatherCode": 3,
           "precipProb": 12,
           "sunrise": "2027-01-05T08:17",
@@ -3897,28 +3897,28 @@
         },
         {
           "date": "2027-01-06",
-          "tempMax": 6.8,
-          "tempMin": 1.3,
-          "weatherCode": 61,
+          "tempMax": 6.85,
+          "tempMin": 1.35,
+          "weatherCode": 80,
           "precipProb": 40,
           "sunrise": "2027-01-06T08:17",
           "sunset": "2027-01-06T16:55"
         },
         {
           "date": "2027-01-07",
-          "tempMax": 10.85,
-          "tempMin": 5.95,
-          "weatherCode": 61,
-          "precipProb": 75,
+          "tempMax": 11.25,
+          "tempMin": 7.1,
+          "weatherCode": 63,
+          "precipProb": 82,
           "sunrise": "2027-01-07T08:17",
           "sunset": "2027-01-07T16:56"
         },
         {
           "date": "2027-01-08",
-          "tempMax": 8.2,
-          "tempMin": 1.75,
+          "tempMax": 9.3,
+          "tempMin": 2.35,
           "weatherCode": 85,
-          "precipProb": 75,
+          "precipProb": 83,
           "sunrise": "2027-01-08T08:16",
           "sunset": "2027-01-08T16:57"
         }
@@ -3928,35 +3928,35 @@
         "met-no"
       ],
       "confidence": "high",
-      "generatedAt": "2027-01-02T15:33:59.946Z"
+      "generatedAt": "2027-01-02T20:56:48.720Z"
     },
     "luzern": {
       "cityId": "luzern",
       "canton": "LU",
       "name": "Luzern",
       "current": {
-        "temperature": 1.5499999999999998,
-        "weatherCode": 61,
-        "isDay": true,
-        "windSpeedKmh": 2.9,
-        "humidity": 94,
-        "apparentTemp": -0.3
+        "temperature": 0.7,
+        "weatherCode": 3,
+        "isDay": false,
+        "windSpeedKmh": 4.5,
+        "humidity": 87,
+        "apparentTemp": -1
       },
       "hourly24": [],
       "daily7": [
         {
           "date": "2027-01-02",
-          "tempMax": 3.75,
-          "tempMin": -0.25,
-          "weatherCode": 85,
+          "tempMax": 2.8499999999999996,
+          "tempMin": -0.04999999999999993,
+          "weatherCode": 80,
           "precipProb": 100,
           "sunrise": "2027-01-02T08:12",
           "sunset": "2027-01-02T16:48"
         },
         {
           "date": "2027-01-03",
-          "tempMax": 1.5,
-          "tempMin": -1.4,
+          "tempMax": 1.65,
+          "tempMin": -0.7,
           "weatherCode": 85,
           "precipProb": 63,
           "sunrise": "2027-01-03T08:12",
@@ -3964,17 +3964,17 @@
         },
         {
           "date": "2027-01-04",
-          "tempMax": -0.15000000000000002,
-          "tempMin": -5.25,
-          "weatherCode": 3,
+          "tempMax": 0.14999999999999997,
+          "tempMin": -4.35,
+          "weatherCode": 45,
           "precipProb": 15,
           "sunrise": "2027-01-04T08:12",
           "sunset": "2027-01-04T16:50"
         },
         {
           "date": "2027-01-05",
-          "tempMax": -0.050000000000000044,
-          "tempMin": -5.35,
+          "tempMax": -0.15,
+          "tempMin": -4.2,
           "weatherCode": 3,
           "precipProb": 8,
           "sunrise": "2027-01-05T08:12",
@@ -3982,8 +3982,8 @@
         },
         {
           "date": "2027-01-06",
-          "tempMax": 5.95,
-          "tempMin": -0.35000000000000003,
+          "tempMax": 5.45,
+          "tempMin": 0.1,
           "weatherCode": 3,
           "precipProb": 35,
           "sunrise": "2027-01-06T08:12",
@@ -3991,19 +3991,19 @@
         },
         {
           "date": "2027-01-07",
-          "tempMax": 10.8,
-          "tempMin": 4.1,
-          "weatherCode": 80,
-          "precipProb": 70,
+          "tempMax": 9.2,
+          "tempMin": 4.25,
+          "weatherCode": 61,
+          "precipProb": 74,
           "sunrise": "2027-01-07T08:11",
           "sunset": "2027-01-07T16:54"
         },
         {
           "date": "2027-01-08",
-          "tempMax": 7.6000000000000005,
-          "tempMin": 2,
+          "tempMax": 8.5,
+          "tempMin": 2.75,
           "weatherCode": 85,
-          "precipProb": 74,
+          "precipProb": 82,
           "sunrise": "2027-01-08T08:11",
           "sunset": "2027-01-08T16:55"
         }
@@ -4013,25 +4013,25 @@
         "met-no"
       ],
       "confidence": "high",
-      "generatedAt": "2027-01-02T15:34:01.678Z"
+      "generatedAt": "2027-01-02T20:56:50.347Z"
     },
     "neuchatel": {
       "cityId": "neuchatel",
       "canton": "NE",
       "name": "Neuchâtel",
       "current": {
-        "temperature": 2.85,
+        "temperature": 1.1,
         "weatherCode": 3,
         "isDay": true,
-        "windSpeedKmh": 6.7,
-        "humidity": 74,
-        "apparentTemp": 0.1
+        "windSpeedKmh": 6.1,
+        "humidity": 84,
+        "apparentTemp": -1.4
       },
       "hourly24": [],
       "daily7": [
         {
           "date": "2027-01-02",
-          "tempMax": 3.9,
+          "tempMax": 3.1999999999999997,
           "tempMin": 1.05,
           "weatherCode": 80,
           "precipProb": 75,
@@ -4040,8 +4040,8 @@
         },
         {
           "date": "2027-01-03",
-          "tempMax": 2.3,
-          "tempMin": -1.1,
+          "tempMax": 2,
+          "tempMin": -0.55,
           "weatherCode": 85,
           "precipProb": 38,
           "sunrise": "2027-01-03T08:17",
@@ -4049,8 +4049,8 @@
         },
         {
           "date": "2027-01-04",
-          "tempMax": 1.1,
-          "tempMin": -1.75,
+          "tempMax": 1,
+          "tempMin": -2.05,
           "weatherCode": 85,
           "precipProb": 20,
           "sunrise": "2027-01-04T08:17",
@@ -4058,37 +4058,37 @@
         },
         {
           "date": "2027-01-05",
-          "tempMax": 1,
-          "tempMin": -2.35,
-          "weatherCode": 3,
+          "tempMax": 1.6,
+          "tempMin": -2.7,
+          "weatherCode": 45,
           "precipProb": 8,
           "sunrise": "2027-01-05T08:17",
           "sunset": "2027-01-05T16:57"
         },
         {
           "date": "2027-01-06",
-          "tempMax": 6.449999999999999,
-          "tempMin": 1.75,
-          "weatherCode": 71,
+          "tempMax": 6.75,
+          "tempMin": 2.55,
+          "weatherCode": 61,
           "precipProb": 39,
           "sunrise": "2027-01-06T08:17",
           "sunset": "2027-01-06T16:58"
         },
         {
           "date": "2027-01-07",
-          "tempMax": 9.3,
-          "tempMin": 6.3,
+          "tempMax": 9.8,
+          "tempMin": 6.75,
           "weatherCode": 61,
-          "precipProb": 70,
+          "precipProb": 79,
           "sunrise": "2027-01-07T08:17",
           "sunset": "2027-01-07T16:59"
         },
         {
           "date": "2027-01-08",
-          "tempMax": 8.3,
-          "tempMin": 2.8,
-          "weatherCode": 85,
-          "precipProb": 70,
+          "tempMax": 8.7,
+          "tempMin": 3.1,
+          "weatherCode": 61,
+          "precipProb": 80,
           "sunrise": "2027-01-08T08:17",
           "sunset": "2027-01-08T17:01"
         }
@@ -4098,35 +4098,35 @@
         "met-no"
       ],
       "confidence": "high",
-      "generatedAt": "2027-01-02T15:34:03.414Z"
+      "generatedAt": "2027-01-02T20:56:52.014Z"
     },
     "stans": {
       "cityId": "stans",
       "canton": "NW",
       "name": "Stans",
       "current": {
-        "temperature": 1.35,
-        "weatherCode": 61,
+        "temperature": 0.19999999999999998,
+        "weatherCode": 2,
         "isDay": true,
         "windSpeedKmh": 4.4,
-        "humidity": 96,
-        "apparentTemp": -1.8
+        "humidity": 89,
+        "apparentTemp": -2.4
       },
       "hourly24": [],
       "daily7": [
         {
           "date": "2027-01-02",
-          "tempMax": 3.6500000000000004,
-          "tempMin": -0.09999999999999998,
-          "weatherCode": 85,
+          "tempMax": 2.5500000000000003,
+          "tempMin": -0.04999999999999999,
+          "weatherCode": 80,
           "precipProb": 100,
           "sunrise": "2027-01-02T08:11",
           "sunset": "2027-01-02T16:48"
         },
         {
           "date": "2027-01-03",
-          "tempMax": 1.1,
-          "tempMin": -2.1500000000000004,
+          "tempMax": 1.2,
+          "tempMin": -1.35,
           "weatherCode": 85,
           "precipProb": 83,
           "sunrise": "2027-01-03T08:11",
@@ -4134,17 +4134,17 @@
         },
         {
           "date": "2027-01-04",
-          "tempMax": -0.2,
-          "tempMin": -5.35,
-          "weatherCode": 3,
+          "tempMax": 0,
+          "tempMin": -4.4,
+          "weatherCode": 85,
           "precipProb": 13,
           "sunrise": "2027-01-04T08:11",
           "sunset": "2027-01-04T16:50"
         },
         {
           "date": "2027-01-05",
-          "tempMax": 0.45,
-          "tempMin": -6.15,
+          "tempMax": 0.9,
+          "tempMin": -5.6,
           "weatherCode": 3,
           "precipProb": 15,
           "sunrise": "2027-01-05T08:11",
@@ -4152,8 +4152,8 @@
         },
         {
           "date": "2027-01-06",
-          "tempMax": 6.8,
-          "tempMin": 0.20000000000000018,
+          "tempMax": 6.4,
+          "tempMin": 1.7000000000000002,
           "weatherCode": 3,
           "precipProb": 40,
           "sunrise": "2027-01-06T08:11",
@@ -4161,19 +4161,19 @@
         },
         {
           "date": "2027-01-07",
-          "tempMax": 10.6,
-          "tempMin": 5.6,
-          "weatherCode": 85,
-          "precipProb": 70,
+          "tempMax": 9.7,
+          "tempMin": 5.699999999999999,
+          "weatherCode": 61,
+          "precipProb": 74,
           "sunrise": "2027-01-07T08:11",
           "sunset": "2027-01-07T16:54"
         },
         {
           "date": "2027-01-08",
-          "tempMax": 7.85,
-          "tempMin": 2.8,
+          "tempMax": 8.55,
+          "tempMin": 3.25,
           "weatherCode": 85,
-          "precipProb": 74,
+          "precipProb": 82,
           "sunrise": "2027-01-08T08:10",
           "sunset": "2027-01-08T16:55"
         }
@@ -4183,27 +4183,27 @@
         "met-no"
       ],
       "confidence": "high",
-      "generatedAt": "2027-01-02T15:34:05.160Z"
+      "generatedAt": "2027-01-02T20:56:53.686Z"
     },
     "sarnen": {
       "cityId": "sarnen",
       "canton": "OW",
       "name": "Sarnen",
       "current": {
-        "temperature": 1.4,
-        "weatherCode": 71,
-        "isDay": true,
-        "windSpeedKmh": 4.6,
-        "humidity": 96,
-        "apparentTemp": -1.3
+        "temperature": -0.8500000000000001,
+        "weatherCode": 3,
+        "isDay": false,
+        "windSpeedKmh": 5.5,
+        "humidity": 84,
+        "apparentTemp": -1.2
       },
       "hourly24": [],
       "daily7": [
         {
           "date": "2027-01-02",
-          "tempMax": 3.85,
-          "tempMin": -1.95,
-          "weatherCode": 85,
+          "tempMax": 1.5,
+          "tempMin": -1.55,
+          "weatherCode": 80,
           "precipProb": 100,
           "sunrise": "2027-01-02T08:12",
           "sunset": "2027-01-02T16:49"
@@ -4211,7 +4211,7 @@
         {
           "date": "2027-01-03",
           "tempMax": 1.05,
-          "tempMin": -2.9499999999999997,
+          "tempMin": -2.75,
           "weatherCode": 85,
           "precipProb": 80,
           "sunrise": "2027-01-03T08:12",
@@ -4219,8 +4219,8 @@
         },
         {
           "date": "2027-01-04",
-          "tempMax": -0.19999999999999996,
-          "tempMin": -9.7,
+          "tempMax": -0.1,
+          "tempMin": -9.45,
           "weatherCode": 3,
           "precipProb": 15,
           "sunrise": "2027-01-04T08:12",
@@ -4228,8 +4228,8 @@
         },
         {
           "date": "2027-01-05",
-          "tempMax": 0.65,
-          "tempMin": -11.95,
+          "tempMax": 0.95,
+          "tempMin": -11.149999999999999,
           "weatherCode": 3,
           "precipProb": 15,
           "sunrise": "2027-01-05T08:12",
@@ -4237,8 +4237,8 @@
         },
         {
           "date": "2027-01-06",
-          "tempMax": 8.15,
-          "tempMin": 0.7,
+          "tempMax": 8.5,
+          "tempMin": 1.9,
           "weatherCode": 3,
           "precipProb": 38,
           "sunrise": "2027-01-06T08:11",
@@ -4246,19 +4246,19 @@
         },
         {
           "date": "2027-01-07",
-          "tempMax": 11.55,
-          "tempMin": 5.85,
-          "weatherCode": 85,
-          "precipProb": 70,
+          "tempMax": 10.6,
+          "tempMin": 6.9,
+          "weatherCode": 61,
+          "precipProb": 74,
           "sunrise": "2027-01-07T08:11",
           "sunset": "2027-01-07T16:54"
         },
         {
           "date": "2027-01-08",
-          "tempMax": 9,
-          "tempMin": 2.7,
+          "tempMax": 9.7,
+          "tempMin": 3.15,
           "weatherCode": 85,
-          "precipProb": 74,
+          "precipProb": 82,
           "sunrise": "2027-01-08T08:11",
           "sunset": "2027-01-08T16:56"
         }
@@ -4268,35 +4268,35 @@
         "met-no"
       ],
       "confidence": "high",
-      "generatedAt": "2027-01-02T15:34:06.896Z"
+      "generatedAt": "2027-01-02T20:56:55.357Z"
     },
     "st-gallen": {
       "cityId": "st-gallen",
       "canton": "SG",
       "name": "St. Gallen",
       "current": {
-        "temperature": 0.55,
+        "temperature": -1.65,
         "weatherCode": 3,
-        "isDay": true,
-        "windSpeedKmh": 10,
-        "humidity": 85,
-        "apparentTemp": -2.9
+        "isDay": false,
+        "windSpeedKmh": 8.7,
+        "humidity": 84,
+        "apparentTemp": -3.6
       },
       "hourly24": [],
       "daily7": [
         {
           "date": "2027-01-02",
-          "tempMax": 2.15,
-          "tempMin": -1.2,
-          "weatherCode": 85,
+          "tempMax": 0.6499999999999999,
+          "tempMin": -1.75,
+          "weatherCode": 80,
           "precipProb": 50,
           "sunrise": "2027-01-02T08:09",
           "sunset": "2027-01-02T16:43"
         },
         {
           "date": "2027-01-03",
-          "tempMax": -0.65,
-          "tempMin": -4,
+          "tempMax": -0.9,
+          "tempMin": -2.6,
           "weatherCode": 85,
           "precipProb": 78,
           "sunrise": "2027-01-03T08:09",
@@ -4304,8 +4304,8 @@
         },
         {
           "date": "2027-01-04",
-          "tempMax": -2,
-          "tempMin": -6.8999999999999995,
+          "tempMax": -1.9,
+          "tempMin": -6.75,
           "weatherCode": 85,
           "precipProb": 25,
           "sunrise": "2027-01-04T08:09",
@@ -4313,8 +4313,8 @@
         },
         {
           "date": "2027-01-05",
-          "tempMax": -1.4,
-          "tempMin": -6.85,
+          "tempMax": -1.5499999999999998,
+          "tempMin": -6.5,
           "weatherCode": 3,
           "precipProb": 17,
           "sunrise": "2027-01-05T08:09",
@@ -4322,28 +4322,28 @@
         },
         {
           "date": "2027-01-06",
-          "tempMax": 4.85,
-          "tempMin": -2.9,
-          "weatherCode": 61,
+          "tempMax": 5,
+          "tempMin": -2.1,
+          "weatherCode": 3,
           "precipProb": 33,
           "sunrise": "2027-01-06T08:09",
           "sunset": "2027-01-06T16:47"
         },
         {
           "date": "2027-01-07",
-          "tempMax": 8.45,
-          "tempMin": 4.55,
-          "weatherCode": 80,
-          "precipProb": 73,
+          "tempMax": 8.55,
+          "tempMin": 4,
+          "weatherCode": 61,
+          "precipProb": 82,
           "sunrise": "2027-01-07T08:09",
           "sunset": "2027-01-07T16:48"
         },
         {
           "date": "2027-01-08",
-          "tempMax": 6.65,
-          "tempMin": 0.55,
+          "tempMax": 7.699999999999999,
+          "tempMin": 0.65,
           "weatherCode": 85,
-          "precipProb": 77,
+          "precipProb": 83,
           "sunrise": "2027-01-08T08:08",
           "sunset": "2027-01-08T16:49"
         }
@@ -4353,26 +4353,26 @@
         "met-no"
       ],
       "confidence": "high",
-      "generatedAt": "2027-01-02T15:34:08.583Z"
+      "generatedAt": "2027-01-02T20:56:56.985Z"
     },
     "schaffhausen": {
       "cityId": "schaffhausen",
       "canton": "SH",
       "name": "Schaffhausen",
       "current": {
-        "temperature": 2.15,
-        "weatherCode": 3,
-        "isDay": true,
-        "windSpeedKmh": 9.9,
-        "humidity": 81,
-        "apparentTemp": -1.1
+        "temperature": -0.35,
+        "weatherCode": 80,
+        "isDay": false,
+        "windSpeedKmh": 8.2,
+        "humidity": 91,
+        "apparentTemp": -1.7
       },
       "hourly24": [],
       "daily7": [
         {
           "date": "2027-01-02",
-          "tempMax": 3.25,
-          "tempMin": -1.2,
+          "tempMax": 1.5,
+          "tempMin": -0.7500000000000001,
           "weatherCode": 85,
           "precipProb": 45,
           "sunrise": "2027-01-02T08:13",
@@ -4380,8 +4380,8 @@
         },
         {
           "date": "2027-01-03",
-          "tempMax": 2.25,
-          "tempMin": -1.9000000000000001,
+          "tempMax": 1.65,
+          "tempMin": -1.55,
           "weatherCode": 85,
           "precipProb": 33,
           "sunrise": "2027-01-03T08:13",
@@ -4389,17 +4389,17 @@
         },
         {
           "date": "2027-01-04",
-          "tempMax": 0.75,
-          "tempMin": -3.45,
-          "weatherCode": 3,
+          "tempMax": 0.44999999999999996,
+          "tempMin": -3.8,
+          "weatherCode": 45,
           "precipProb": 3,
           "sunrise": "2027-01-04T08:13",
           "sunset": "2027-01-04T16:46"
         },
         {
           "date": "2027-01-05",
-          "tempMax": 0.55,
-          "tempMin": -4.45,
+          "tempMax": 0.25,
+          "tempMin": -4.6,
           "weatherCode": 3,
           "precipProb": 5,
           "sunrise": "2027-01-05T08:13",
@@ -4407,8 +4407,8 @@
         },
         {
           "date": "2027-01-06",
-          "tempMax": 3.65,
-          "tempMin": -1.9,
+          "tempMax": 4.1,
+          "tempMin": -1.45,
           "weatherCode": 3,
           "precipProb": 24,
           "sunrise": "2027-01-06T08:13",
@@ -4416,19 +4416,19 @@
         },
         {
           "date": "2027-01-07",
-          "tempMax": 9.5,
-          "tempMin": 3.75,
+          "tempMax": 9.3,
+          "tempMin": 3.45,
           "weatherCode": 61,
-          "precipProb": 64,
+          "precipProb": 79,
           "sunrise": "2027-01-07T08:13",
           "sunset": "2027-01-07T16:50"
         },
         {
           "date": "2027-01-08",
-          "tempMax": 7.949999999999999,
-          "tempMin": 1.4,
-          "weatherCode": 85,
-          "precipProb": 65,
+          "tempMax": 8.6,
+          "tempMin": 1.75,
+          "weatherCode": 71,
+          "precipProb": 80,
           "sunrise": "2027-01-08T08:12",
           "sunset": "2027-01-08T16:51"
         }
@@ -4438,35 +4438,35 @@
         "met-no"
       ],
       "confidence": "high",
-      "generatedAt": "2027-01-02T15:34:10.269Z"
+      "generatedAt": "2027-01-02T20:56:58.612Z"
     },
     "solothurn": {
       "cityId": "solothurn",
       "canton": "SO",
       "name": "Solothurn",
       "current": {
-        "temperature": 2.9,
-        "weatherCode": 3,
-        "isDay": true,
-        "windSpeedKmh": 8.4,
-        "humidity": 73,
-        "apparentTemp": 0.1
+        "temperature": -0.5,
+        "weatherCode": 2,
+        "isDay": false,
+        "windSpeedKmh": 6.8,
+        "humidity": 91,
+        "apparentTemp": -2.3
       },
       "hourly24": [],
       "daily7": [
         {
           "date": "2027-01-02",
-          "tempMax": 3.95,
-          "tempMin": -0.25,
-          "weatherCode": 85,
+          "tempMax": 2.6500000000000004,
+          "tempMin": -0.75,
+          "weatherCode": 80,
           "precipProb": 50,
           "sunrise": "2027-01-02T08:16",
           "sunset": "2027-01-02T16:51"
         },
         {
           "date": "2027-01-03",
-          "tempMax": 1.5499999999999998,
-          "tempMin": -2.65,
+          "tempMax": 1.4,
+          "tempMin": -1.4500000000000002,
           "weatherCode": 85,
           "precipProb": 48,
           "sunrise": "2027-01-03T08:16",
@@ -4474,8 +4474,8 @@
         },
         {
           "date": "2027-01-04",
-          "tempMax": -0.35,
-          "tempMin": -3.8,
+          "tempMax": 0.04999999999999999,
+          "tempMin": -3.95,
           "weatherCode": 45,
           "precipProb": 20,
           "sunrise": "2027-01-04T08:16",
@@ -4483,37 +4483,37 @@
         },
         {
           "date": "2027-01-05",
-          "tempMax": 0.35,
-          "tempMin": -4.25,
-          "weatherCode": 85,
+          "tempMax": 0.04999999999999999,
+          "tempMin": -4.35,
+          "weatherCode": 3,
           "precipProb": 14,
           "sunrise": "2027-01-05T08:16",
           "sunset": "2027-01-05T16:54"
         },
         {
           "date": "2027-01-06",
-          "tempMax": 4.35,
-          "tempMin": 0.20000000000000007,
-          "weatherCode": 61,
+          "tempMax": 4.6,
+          "tempMin": 0.6000000000000001,
+          "weatherCode": 80,
           "precipProb": 45,
           "sunrise": "2027-01-06T08:15",
           "sunset": "2027-01-06T16:55"
         },
         {
           "date": "2027-01-07",
-          "tempMax": 9.4,
+          "tempMax": 9.600000000000001,
           "tempMin": 4.5,
           "weatherCode": 61,
-          "precipProb": 71,
+          "precipProb": 81,
           "sunrise": "2027-01-07T08:15",
           "sunset": "2027-01-07T16:56"
         },
         {
           "date": "2027-01-08",
-          "tempMax": 7.85,
-          "tempMin": 2.4,
+          "tempMax": 8.649999999999999,
+          "tempMin": 2.15,
           "weatherCode": 85,
-          "precipProb": 74,
+          "precipProb": 83,
           "sunrise": "2027-01-08T08:15",
           "sunset": "2027-01-08T16:57"
         }
@@ -4523,26 +4523,26 @@
         "met-no"
       ],
       "confidence": "high",
-      "generatedAt": "2027-01-02T15:34:11.993Z"
+      "generatedAt": "2027-01-02T20:57:00.280Z"
     },
     "schwyz": {
       "cityId": "schwyz",
       "canton": "SZ",
       "name": "Schwyz",
       "current": {
-        "temperature": 0.65,
-        "weatherCode": 71,
-        "isDay": true,
-        "windSpeedKmh": 5.7,
-        "humidity": 90,
-        "apparentTemp": -2.3
+        "temperature": -2.1,
+        "weatherCode": 80,
+        "isDay": false,
+        "windSpeedKmh": 4.8,
+        "humidity": 88,
+        "apparentTemp": -2.9
       },
       "hourly24": [],
       "daily7": [
         {
           "date": "2027-01-02",
-          "tempMax": 3.1500000000000004,
-          "tempMin": -1.4,
+          "tempMax": 0.8500000000000001,
+          "tempMin": -2.4,
           "weatherCode": 85,
           "precipProb": 100,
           "sunrise": "2027-01-02T08:11",
@@ -4550,8 +4550,8 @@
         },
         {
           "date": "2027-01-03",
-          "tempMax": -0.35,
-          "tempMin": -5.4,
+          "tempMax": -0.30000000000000004,
+          "tempMin": -3.75,
           "weatherCode": 85,
           "precipProb": 100,
           "sunrise": "2027-01-03T08:11",
@@ -4559,17 +4559,17 @@
         },
         {
           "date": "2027-01-04",
-          "tempMax": -0.7,
-          "tempMin": -10.600000000000001,
-          "weatherCode": 3,
+          "tempMax": -0.8500000000000001,
+          "tempMin": -10.100000000000001,
+          "weatherCode": 85,
           "precipProb": 19,
           "sunrise": "2027-01-04T08:11",
           "sunset": "2027-01-04T16:49"
         },
         {
           "date": "2027-01-05",
-          "tempMax": 0.05,
-          "tempMin": -8.3,
+          "tempMax": 0.1,
+          "tempMin": -9.05,
           "weatherCode": 3,
           "precipProb": 21,
           "sunrise": "2027-01-05T08:10",
@@ -4577,8 +4577,8 @@
         },
         {
           "date": "2027-01-06",
-          "tempMax": 7.050000000000001,
-          "tempMin": 0.050000000000000044,
+          "tempMax": 6.9,
+          "tempMin": 1,
           "weatherCode": 3,
           "precipProb": 47,
           "sunrise": "2027-01-06T08:10",
@@ -4586,19 +4586,19 @@
         },
         {
           "date": "2027-01-07",
-          "tempMax": 10.100000000000001,
-          "tempMin": 4.85,
-          "weatherCode": 80,
-          "precipProb": 73,
+          "tempMax": 8.55,
+          "tempMin": 6.050000000000001,
+          "weatherCode": 61,
+          "precipProb": 77,
           "sunrise": "2027-01-07T08:10",
           "sunset": "2027-01-07T16:52"
         },
         {
           "date": "2027-01-08",
-          "tempMax": 7.5,
-          "tempMin": 0.44999999999999996,
+          "tempMax": 8.399999999999999,
+          "tempMin": 2.3,
           "weatherCode": 85,
-          "precipProb": 76,
+          "precipProb": 82,
           "sunrise": "2027-01-08T08:10",
           "sunset": "2027-01-08T16:54"
         }
@@ -4608,35 +4608,35 @@
         "met-no"
       ],
       "confidence": "high",
-      "generatedAt": "2027-01-02T15:34:13.728Z"
+      "generatedAt": "2027-01-02T20:57:01.943Z"
     },
     "frauenfeld": {
       "cityId": "frauenfeld",
       "canton": "TG",
       "name": "Frauenfeld",
       "current": {
-        "temperature": 2.05,
-        "weatherCode": 3,
-        "isDay": true,
-        "windSpeedKmh": 10,
-        "humidity": 79,
-        "apparentTemp": -1
+        "temperature": -0.09999999999999998,
+        "weatherCode": 71,
+        "isDay": false,
+        "windSpeedKmh": 9.2,
+        "humidity": 91,
+        "apparentTemp": -2.1
       },
       "hourly24": [],
       "daily7": [
         {
           "date": "2027-01-02",
-          "tempMax": 3.55,
-          "tempMin": -0.6499999999999999,
-          "weatherCode": 80,
+          "tempMax": 2.25,
+          "tempMin": -0.5,
+          "weatherCode": 85,
           "precipProb": 23,
           "sunrise": "2027-01-02T08:12",
           "sunset": "2027-01-02T16:44"
         },
         {
           "date": "2027-01-03",
-          "tempMax": 1.6,
-          "tempMin": -1.7000000000000002,
+          "tempMax": 0.9,
+          "tempMin": -1.5,
           "weatherCode": 85,
           "precipProb": 53,
           "sunrise": "2027-01-03T08:12",
@@ -4644,17 +4644,17 @@
         },
         {
           "date": "2027-01-04",
-          "tempMax": 0.65,
-          "tempMin": -3.2,
-          "weatherCode": 3,
+          "tempMax": 0.5,
+          "tempMin": -3.4,
+          "weatherCode": 45,
           "precipProb": 8,
           "sunrise": "2027-01-04T08:12",
           "sunset": "2027-01-04T16:46"
         },
         {
           "date": "2027-01-05",
-          "tempMax": 0.35,
-          "tempMin": -3.8,
+          "tempMax": 0.2,
+          "tempMin": -3.2,
           "weatherCode": 3,
           "precipProb": 15,
           "sunrise": "2027-01-05T08:11",
@@ -4662,28 +4662,28 @@
         },
         {
           "date": "2027-01-06",
-          "tempMax": 4.6,
-          "tempMin": -1.2000000000000002,
-          "weatherCode": 61,
+          "tempMax": 4.75,
+          "tempMin": -0.44999999999999996,
+          "weatherCode": 3,
           "precipProb": 29,
           "sunrise": "2027-01-06T08:11",
           "sunset": "2027-01-06T16:48"
         },
         {
           "date": "2027-01-07",
-          "tempMax": 10.149999999999999,
-          "tempMin": 5.1,
-          "weatherCode": 61,
-          "precipProb": 71,
+          "tempMax": 10.05,
+          "tempMin": 5,
+          "weatherCode": 63,
+          "precipProb": 79,
           "sunrise": "2027-01-07T08:11",
           "sunset": "2027-01-07T16:49"
         },
         {
           "date": "2027-01-08",
-          "tempMax": 8.149999999999999,
-          "tempMin": 2.1,
+          "tempMax": 9,
+          "tempMin": 2.2,
           "weatherCode": 85,
-          "precipProb": 74,
+          "precipProb": 80,
           "sunrise": "2027-01-08T08:11",
           "sunset": "2027-01-08T16:51"
         }
@@ -4693,53 +4693,53 @@
         "met-no"
       ],
       "confidence": "high",
-      "generatedAt": "2027-01-02T15:34:15.449Z"
+      "generatedAt": "2027-01-02T20:57:03.615Z"
     },
     "altdorf": {
       "cityId": "altdorf",
       "canton": "UR",
       "name": "Altdorf",
       "current": {
-        "temperature": 1.9,
-        "weatherCode": 71,
-        "isDay": true,
-        "windSpeedKmh": 8.1,
-        "humidity": 86,
+        "temperature": -0.8500000000000001,
+        "weatherCode": 2,
+        "isDay": false,
+        "windSpeedKmh": 3.2,
+        "humidity": 80,
         "apparentTemp": -1.8
       },
       "hourly24": [],
       "daily7": [
         {
           "date": "2027-01-02",
-          "tempMax": 3.5999999999999996,
-          "tempMin": -0.7,
-          "weatherCode": 71,
+          "tempMax": 1.3499999999999999,
+          "tempMin": -1.25,
+          "weatherCode": 85,
           "precipProb": 100,
           "sunrise": "2027-01-02T08:10",
           "sunset": "2027-01-02T16:48"
         },
         {
           "date": "2027-01-03",
-          "tempMax": 0.75,
-          "tempMin": -4.4,
-          "weatherCode": 85,
+          "tempMax": 0.85,
+          "tempMin": -1.8499999999999999,
+          "weatherCode": 86,
           "precipProb": 100,
           "sunrise": "2027-01-03T08:10",
           "sunset": "2027-01-03T16:49"
         },
         {
           "date": "2027-01-04",
-          "tempMax": -0.2,
-          "tempMin": -10.7,
-          "weatherCode": 3,
+          "tempMax": -0.15000000000000002,
+          "tempMin": -10.2,
+          "weatherCode": 85,
           "precipProb": 29,
           "sunrise": "2027-01-04T08:10",
           "sunset": "2027-01-04T16:50"
         },
         {
           "date": "2027-01-05",
-          "tempMax": 0.5,
-          "tempMin": -8.95,
+          "tempMax": 0.7,
+          "tempMin": -9.75,
           "weatherCode": 3,
           "precipProb": 29,
           "sunrise": "2027-01-05T08:10",
@@ -4747,8 +4747,8 @@
         },
         {
           "date": "2027-01-06",
-          "tempMax": 7.95,
-          "tempMin": 0.55,
+          "tempMax": 7.9,
+          "tempMin": 1.85,
           "weatherCode": 3,
           "precipProb": 44,
           "sunrise": "2027-01-06T08:10",
@@ -4756,19 +4756,19 @@
         },
         {
           "date": "2027-01-07",
-          "tempMax": 11.600000000000001,
-          "tempMin": 6.4,
-          "weatherCode": 85,
-          "precipProb": 70,
+          "tempMax": 10.3,
+          "tempMin": 7.25,
+          "weatherCode": 61,
+          "precipProb": 74,
           "sunrise": "2027-01-07T08:10",
           "sunset": "2027-01-07T16:53"
         },
         {
           "date": "2027-01-08",
-          "tempMax": 8.3,
-          "tempMin": 2.45,
-          "weatherCode": 86,
-          "precipProb": 74,
+          "tempMax": 8.75,
+          "tempMin": 3.3,
+          "weatherCode": 85,
+          "precipProb": 82,
           "sunrise": "2027-01-08T08:09",
           "sunset": "2027-01-08T16:54"
         }
@@ -4778,35 +4778,35 @@
         "met-no"
       ],
       "confidence": "high",
-      "generatedAt": "2027-01-02T15:34:17.176Z"
+      "generatedAt": "2027-01-02T20:57:05.241Z"
     },
     "lausanne": {
       "cityId": "lausanne",
       "canton": "VD",
       "name": "Lausanne",
       "current": {
-        "temperature": 2.8,
-        "weatherCode": 61,
+        "temperature": 1.4500000000000002,
+        "weatherCode": 3,
         "isDay": true,
-        "windSpeedKmh": 5.3,
+        "windSpeedKmh": 5.5,
         "humidity": 85,
-        "apparentTemp": 0.4
+        "apparentTemp": -1.5
       },
       "hourly24": [],
       "daily7": [
         {
           "date": "2027-01-02",
-          "tempMax": 4.75,
-          "tempMin": 1.2,
-          "weatherCode": 61,
+          "tempMax": 4.1,
+          "tempMin": 1.1,
+          "weatherCode": 85,
           "precipProb": 100,
           "sunrise": "2027-01-02T08:17",
           "sunset": "2027-01-02T16:57"
         },
         {
           "date": "2027-01-03",
-          "tempMax": 2.25,
-          "tempMin": 0,
+          "tempMax": 1.9,
+          "tempMin": -0.30000000000000004,
           "weatherCode": 85,
           "precipProb": 73,
           "sunrise": "2027-01-03T08:17",
@@ -4814,8 +4814,8 @@
         },
         {
           "date": "2027-01-04",
-          "tempMax": 1.4,
-          "tempMin": -1.2000000000000002,
+          "tempMax": 1.25,
+          "tempMin": -1.7,
           "weatherCode": 85,
           "precipProb": 18,
           "sunrise": "2027-01-04T08:17",
@@ -4823,8 +4823,8 @@
         },
         {
           "date": "2027-01-05",
-          "tempMax": 1.7999999999999998,
-          "tempMin": -0.75,
+          "tempMax": 2.05,
+          "tempMin": -0.8,
           "weatherCode": 3,
           "precipProb": 10,
           "sunrise": "2027-01-05T08:16",
@@ -4832,28 +4832,28 @@
         },
         {
           "date": "2027-01-06",
-          "tempMax": 6.75,
-          "tempMin": 1.75,
-          "weatherCode": 71,
+          "tempMax": 7.15,
+          "tempMin": 2.75,
+          "weatherCode": 61,
           "precipProb": 46,
           "sunrise": "2027-01-06T08:16",
           "sunset": "2027-01-06T17:01"
         },
         {
           "date": "2027-01-07",
-          "tempMax": 10.65,
-          "tempMin": 6.35,
-          "weatherCode": 80,
-          "precipProb": 69,
+          "tempMax": 10.45,
+          "tempMin": 6.75,
+          "weatherCode": 61,
+          "precipProb": 76,
           "sunrise": "2027-01-07T08:16",
           "sunset": "2027-01-07T17:02"
         },
         {
           "date": "2027-01-08",
-          "tempMax": 8.05,
-          "tempMin": 3.25,
+          "tempMax": 9.45,
+          "tempMin": 4.45,
           "weatherCode": 85,
-          "precipProb": 70,
+          "precipProb": 79,
           "sunrise": "2027-01-08T08:16",
           "sunset": "2027-01-08T17:03"
         }
@@ -4863,26 +4863,26 @@
         "met-no"
       ],
       "confidence": "high",
-      "generatedAt": "2027-01-02T15:34:18.862Z"
+      "generatedAt": "2027-01-02T20:57:06.868Z"
     },
     "sion": {
       "cityId": "sion",
       "canton": "VS",
       "name": "Sion",
       "current": {
-        "temperature": 2.45,
-        "weatherCode": 71,
-        "isDay": true,
-        "windSpeedKmh": 9.2,
-        "humidity": 83,
-        "apparentTemp": -1.6
+        "temperature": -1.7999999999999998,
+        "weatherCode": 3,
+        "isDay": false,
+        "windSpeedKmh": 3.8,
+        "humidity": 78,
+        "apparentTemp": -4.4
       },
       "hourly24": [],
       "daily7": [
         {
           "date": "2027-01-02",
-          "tempMax": 2.65,
-          "tempMin": -2.75,
+          "tempMax": 0,
+          "tempMin": -2.15,
           "weatherCode": 73,
           "precipProb": 100,
           "sunrise": "2027-01-02T08:13",
@@ -4890,8 +4890,8 @@
         },
         {
           "date": "2027-01-03",
-          "tempMax": 0.4,
-          "tempMin": -6.25,
+          "tempMax": 0.19999999999999998,
+          "tempMin": -5.35,
           "weatherCode": 85,
           "precipProb": 15,
           "sunrise": "2027-01-03T08:13",
@@ -4899,8 +4899,8 @@
         },
         {
           "date": "2027-01-04",
-          "tempMax": -1.15,
-          "tempMin": -9.55,
+          "tempMax": -1.25,
+          "tempMin": -9.1,
           "weatherCode": 3,
           "precipProb": 3,
           "sunrise": "2027-01-04T08:13",
@@ -4908,8 +4908,8 @@
         },
         {
           "date": "2027-01-05",
-          "tempMax": -0.45,
-          "tempMin": -10.45,
+          "tempMax": -0.6499999999999999,
+          "tempMin": -10.3,
           "weatherCode": 3,
           "precipProb": 9,
           "sunrise": "2027-01-05T08:12",
@@ -4917,28 +4917,28 @@
         },
         {
           "date": "2027-01-06",
-          "tempMax": 6.5,
-          "tempMin": -0.050000000000000044,
-          "weatherCode": 71,
+          "tempMax": 7.25,
+          "tempMin": 0.8500000000000001,
+          "weatherCode": 3,
           "precipProb": 37,
           "sunrise": "2027-01-06T08:12",
           "sunset": "2027-01-06T16:59"
         },
         {
           "date": "2027-01-07",
-          "tempMax": 9.1,
-          "tempMin": 5.45,
+          "tempMax": 9.2,
+          "tempMin": 6.35,
           "weatherCode": 66,
-          "precipProb": 71,
+          "precipProb": 74,
           "sunrise": "2027-01-07T08:12",
           "sunset": "2027-01-07T17:00"
         },
         {
           "date": "2027-01-08",
-          "tempMax": 8.85,
-          "tempMin": 3.8,
+          "tempMax": 8,
+          "tempMin": 2.8499999999999996,
           "weatherCode": 85,
-          "precipProb": 74,
+          "precipProb": 84,
           "sunrise": "2027-01-08T08:12",
           "sunset": "2027-01-08T17:02"
         }
@@ -4948,35 +4948,35 @@
         "met-no"
       ],
       "confidence": "high",
-      "generatedAt": "2027-01-02T15:34:20.586Z"
+      "generatedAt": "2027-01-02T20:57:08.529Z"
     },
     "zug": {
       "cityId": "zug",
       "canton": "ZG",
       "name": "Zug",
       "current": {
-        "temperature": 1.4,
-        "weatherCode": 61,
-        "isDay": true,
-        "windSpeedKmh": 6.6,
-        "humidity": 94,
-        "apparentTemp": -1.4
+        "temperature": 0.39999999999999997,
+        "weatherCode": 3,
+        "isDay": false,
+        "windSpeedKmh": 5.3,
+        "humidity": 90,
+        "apparentTemp": -1.3
       },
       "hourly24": [],
       "daily7": [
         {
           "date": "2027-01-02",
-          "tempMax": 3.45,
-          "tempMin": -0.15000000000000002,
-          "weatherCode": 85,
+          "tempMax": 2.55,
+          "tempMin": 0.15000000000000002,
+          "weatherCode": 80,
           "precipProb": 100,
           "sunrise": "2027-01-02T08:12",
           "sunset": "2027-01-02T16:47"
         },
         {
           "date": "2027-01-03",
-          "tempMax": 0.8,
-          "tempMin": -2.05,
+          "tempMax": 0.7,
+          "tempMin": -1.0499999999999998,
           "weatherCode": 85,
           "precipProb": 100,
           "sunrise": "2027-01-03T08:12",
@@ -4984,8 +4984,8 @@
         },
         {
           "date": "2027-01-04",
-          "tempMax": -0.10000000000000003,
-          "tempMin": -4.55,
+          "tempMax": -0.49999999999999994,
+          "tempMin": -4.4,
           "weatherCode": 3,
           "precipProb": 33,
           "sunrise": "2027-01-04T08:12",
@@ -4993,8 +4993,8 @@
         },
         {
           "date": "2027-01-05",
-          "tempMax": -0.19999999999999996,
-          "tempMin": -4.4,
+          "tempMax": -0.04999999999999999,
+          "tempMin": -4.35,
           "weatherCode": 3,
           "precipProb": 23,
           "sunrise": "2027-01-05T08:11",
@@ -5002,28 +5002,28 @@
         },
         {
           "date": "2027-01-06",
-          "tempMax": 4.25,
-          "tempMin": -0.95,
-          "weatherCode": 61,
+          "tempMax": 4.4,
+          "tempMin": 0.10000000000000003,
+          "weatherCode": 80,
           "precipProb": 50,
           "sunrise": "2027-01-06T08:11",
           "sunset": "2027-01-06T16:51"
         },
         {
           "date": "2027-01-07",
-          "tempMax": 9.55,
-          "tempMin": 4,
-          "weatherCode": 80,
-          "precipProb": 73,
+          "tempMax": 8.05,
+          "tempMin": 4.1,
+          "weatherCode": 61,
+          "precipProb": 77,
           "sunrise": "2027-01-07T08:11",
           "sunset": "2027-01-07T16:52"
         },
         {
           "date": "2027-01-08",
-          "tempMax": 7.15,
-          "tempMin": 1.65,
+          "tempMax": 8.05,
+          "tempMin": 2.4,
           "weatherCode": 85,
-          "precipProb": 76,
+          "precipProb": 82,
           "sunrise": "2027-01-08T08:11",
           "sunset": "2027-01-08T16:53"
         }
@@ -5033,26 +5033,26 @@
         "met-no"
       ],
       "confidence": "high",
-      "generatedAt": "2027-01-02T15:34:22.272Z"
+      "generatedAt": "2027-01-02T20:57:10.157Z"
     },
     "zurich": {
       "cityId": "zurich",
       "canton": "ZH",
       "name": "Zürich",
       "current": {
-        "temperature": 2.15,
-        "weatherCode": 61,
-        "isDay": true,
-        "windSpeedKmh": 8.2,
-        "humidity": 88,
+        "temperature": 0.7000000000000001,
+        "weatherCode": 80,
+        "isDay": false,
+        "windSpeedKmh": 6.2,
+        "humidity": 86,
         "apparentTemp": -0.5
       },
       "hourly24": [],
       "daily7": [
         {
           "date": "2027-01-02",
-          "tempMax": 3.8000000000000003,
-          "tempMin": 0.15000000000000002,
+          "tempMax": 2.5500000000000003,
+          "tempMin": 0.09999999999999998,
           "weatherCode": 80,
           "precipProb": 55,
           "sunrise": "2027-01-02T08:13",
@@ -5060,8 +5060,8 @@
         },
         {
           "date": "2027-01-03",
-          "tempMax": 1.85,
-          "tempMin": -0.85,
+          "tempMax": 1.1,
+          "tempMin": -1.0999999999999999,
           "weatherCode": 85,
           "precipProb": 68,
           "sunrise": "2027-01-03T08:12",
@@ -5069,8 +5069,8 @@
         },
         {
           "date": "2027-01-04",
-          "tempMax": 0.45,
-          "tempMin": -2.5500000000000003,
+          "tempMax": 0.19999999999999996,
+          "tempMin": -3.55,
           "weatherCode": 45,
           "precipProb": 8,
           "sunrise": "2027-01-04T08:12",
@@ -5078,8 +5078,8 @@
         },
         {
           "date": "2027-01-05",
-          "tempMax": 0.6000000000000001,
-          "tempMin": -3.35,
+          "tempMax": 0.3,
+          "tempMin": -3.5,
           "weatherCode": 3,
           "precipProb": 13,
           "sunrise": "2027-01-05T08:12",
@@ -5087,28 +5087,28 @@
         },
         {
           "date": "2027-01-06",
-          "tempMax": 5.5,
-          "tempMin": -0.4,
-          "weatherCode": 61,
+          "tempMax": 5.65,
+          "tempMin": 0.25,
+          "weatherCode": 3,
           "precipProb": 45,
           "sunrise": "2027-01-06T08:12",
           "sunset": "2027-01-06T16:50"
         },
         {
           "date": "2027-01-07",
-          "tempMax": 10.3,
+          "tempMax": 10.1,
           "tempMin": 5.800000000000001,
           "weatherCode": 61,
-          "precipProb": 76,
+          "precipProb": 80,
           "sunrise": "2027-01-07T08:12",
           "sunset": "2027-01-07T16:51"
         },
         {
           "date": "2027-01-08",
-          "tempMax": 8.05,
-          "tempMin": 2.2,
+          "tempMax": 9.1,
+          "tempMin": 2.4,
           "weatherCode": 85,
-          "precipProb": 78,
+          "precipProb": 84,
           "sunrise": "2027-01-08T08:11",
           "sunset": "2027-01-08T16:53"
         }
@@ -5118,7 +5118,7 @@
         "met-no"
       ],
       "confidence": "high",
-      "generatedAt": "2027-01-02T15:34:23.960Z"
+      "generatedAt": "2027-01-02T20:57:11.785Z"
     }
   },
   "alerts": {
