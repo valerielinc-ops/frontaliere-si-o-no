@@ -358,6 +358,22 @@ describe('parseAssoloListing — le skin reali', () => {
       .toMatchObject({ recognized: false, rows: [], reason: '1 documenti senza titolo' });
   });
 
+  it('una scheda senza titolo prende il nome dall\'indirizzo invece di sparire dall\'elenco', () => {
+    const rows = `<a href="Concorso-tecnico-a3b15000?i=1">Concorso per un tecnico</a>
+      <div class="ItemDoc"><a href="Concorso-cuoco-a3b15001"></a><p>dal 2 gennaio</p></div>`;
+    const parsed = parseAssoloListing(form(rows), view);
+    expect(parsed.recognized).toBe(true);
+    expect(parsed.rows.map((row) => row.title)).toEqual(['Concorso per un tecnico', 'Concorso cuoco']);
+  });
+
+  it.each([
+    ['scheda senza titolo e senza nome nell\'indirizzo', '<div class="ItemDoc"><a href="--a3b15001"></a></div>'],
+    ['indirizzo illeggibile', '<a href="http://[/Concorso-a3b15001?i=1">Concorso per un cuoco</a>'],
+  ])('%s: l\'elenco non passa per completo', (_, broken) => {
+    const rows = `<a href="Concorso-tecnico-a3b15000?i=1">Concorso per un tecnico</a>${broken}`;
+    expect(parseAssoloListing(form(rows), view)).toMatchObject({ recognized: false, rows: [], reason: '1 documenti senza titolo' });
+  });
+
   it.each([
     ['Concorso-assunzione-tecnico.docx-be8fff00?i=1', 'Concorso assunzione tecnico'],
     ['Concorso-attivit%C3%A0-sociali-be8fff00?i=1', 'Concorso attività sociali'],

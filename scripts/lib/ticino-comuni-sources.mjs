@@ -69,9 +69,10 @@ function dateAround(anchor, stopAt, title) {
 }
 
 /** La skin «a scheda» mette il titolo in un h3 e un link vuoto sopra la scheda. */
+const cardOf = (anchor) => anchor.closest('.ItemDoc, [class*="ItemAlbo"], [class*="ItemNews"]');
+
 function cardTitle(anchor) {
-  const card = anchor.closest('.ItemDoc, [class*="ItemAlbo"], [class*="ItemNews"]');
-  return normalizeSpace(card?.querySelector('h1, h2, h3, h4')?.textContent);
+  return normalizeSpace(cardOf(anchor)?.querySelector('h1, h2, h3, h4')?.textContent);
 }
 
 /**
@@ -120,6 +121,8 @@ function anchorRows(container, baseUrl, isDocument) {
     try {
       url = new URL(href, baseUrl).href;
     } catch {
+      // Un indirizzo illeggibile e' comunque un documento che manca all'elenco.
+      unnamed.set(href, { title: '', url: href, date: '' });
       continue;
     }
     if (title) {
@@ -183,7 +186,7 @@ export function parseAssoloListing(html, view) {
       filterConfirmed = Boolean(select);
     }
     const { rows, untitled } = anchorRows(form, view.baseUrl, (href, anchor) => (
-      DOCUMENT_HREF_RE.test(href) || (ASSOLO_ITEM_HREF_RE.test(href) && Boolean(cardTitle(anchor)))
+      DOCUMENT_HREF_RE.test(href) || (ASSOLO_ITEM_HREF_RE.test(href) && Boolean(cardOf(anchor)))
     ));
     // Un documento che c'e' ma non ha un titolo: l'elenco non e' ne' vuoto ne'
     // completo, anche se gli altri si leggono.
