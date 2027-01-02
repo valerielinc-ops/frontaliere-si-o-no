@@ -518,9 +518,13 @@ describe('automatic sector hub publication', () => {
     const registry = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data/sector-hub-publications.json'), 'utf8')) as {
       hubs: Array<typeof publication & { status: 'active' | 'retired' }>;
     };
-    const tecnica = registry.hubs.find((hub) => hub.slug === 'tecnica');
-    expect(tecnica?.status).toBe('active');
-    expect(isIndexableSectorHubPublication(tecnica!, 43, 10, 'it')).toBe(true);
+    // The weekly refresh retires and reactivates hubs by itself, so the published registry says which ones are
+    // active today: a fixed name here turns red the week that hub drops below the minimum.
+    expect(registry.hubs.length).toBeGreaterThan(0);
+    for (const hub of registry.hubs) {
+      expect(isIndexableSectorHubPublication(hub, 43, 10, 'it'), hub.slug).toBe(hub.status === 'active');
+      expect(isIndexableSectorHubPublication(hub, 4, 10, 'it'), hub.slug).toBe(false);
+    }
   });
 
   it('reactivates a retired hub only after two consecutive weeks meeting inventory and traffic gates', () => {

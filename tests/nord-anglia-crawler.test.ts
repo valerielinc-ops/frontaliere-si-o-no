@@ -32,6 +32,7 @@ describe('Nord Anglia Education Switzerland crawler parser', () => {
 
   afterEach(() => {
     vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
   });
 
   // ── Constants ──
@@ -687,6 +688,8 @@ describe('Nord Anglia Education Switzerland crawler parser', () => {
 
   it('preserves an indexed raw-link ID and slug history during the canonical-identity migration', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => new Response(validRssItem(), { status: 200 })));
+    // No served-address ledger: reading the live one takes seconds and has nothing to do with this posting.
+    vi.stubEnv('URL_FIRST_SEEN_PATH_OVERRIDE', join(ROOT, 'tests', 'fixtures', 'no-served-address-ledger.json'));
     const [fresh] = await fetchAllNordAngliaJobs();
     const legacy = {
       ...fresh,
