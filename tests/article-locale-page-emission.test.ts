@@ -349,25 +349,12 @@ describe('an article with no body in any language', () => {
   });
 });
 
-const LEGACY_IDS = ['permesso-g-pro-contro-2026', 'iniziativa-salari-ticino', 'cantieri-traffico-a9-ticino'];
-
 describe('the closed legacy list: no body in any language, served by the fallback renderer', () => {
   const ids = (it: string[], en: string[], de: string[], fr: string[]) => ({
     it: new Set(it), en: new Set(en), de: new Set(de), fr: new Set(fr),
   });
-  const LEGACY: FixtureArticle = {
-    id: LEGACY_IDS[2],
-    date: '2026-11-06',
-    slugs: { it: 'a9-it', en: 'a9-en', de: 'a9-de', fr: 'a9-fr' },
-    bodies: [],
-  };
-
-  it('the file holds the three articles, each with a reason', () => {
-    expect([...readLegacyFallbackBodyArticleIds()].sort()).toEqual([...LEGACY_IDS].sort());
-    const raw = fs.readFileSync(
-      path.resolve(__dirname, '../packages/articles/engine/shared/legacy-fallback-body-articles.json'), 'utf8',
-    );
-    for (const row of JSON.parse(raw).articles) expect(row.reason.length, row.id).toBeGreaterThan(20);
+  it('is empty: every registered article has a body in the languages it serves', () => {
+    expect([...readLegacyFallbackBodyArticleIds()]).toEqual([]);
   });
 
   it('validates the file: array, id and reason on every row, no duplicates', () => {
@@ -397,19 +384,6 @@ describe('the closed legacy list: no body in any language, served by the fallbac
     expect(isArticleLocalePageEmitted(undefined, false, true, true)).toBe(false);
     expect(isArticleLocalePageEmitted('a-de', false, true)).toBe(false);
   });
-
-  it('through the real list: pages in four languages for the legacy article, only Italian for the others', async () => {
-    const rootDir = makeRoot([ALPHA, LEGACY, ORPHAN]);
-    const result = await renderArticlePages({ rootDir, distDir: path.join(rootDir, 'dist'), section: 'frontaliere' });
-    const pathsOf = (id: string) => Object.keys(result.entries.find((entry) => entry.articleId === id)!.paths).sort();
-    expect(pathsOf(LEGACY.id)).toEqual(['de', 'en', 'fr', 'it']);
-    expect(pathsOf(ORPHAN.id)).toEqual(['it']);
-    expect(pathsOf(ALPHA.id)).toEqual(['de', 'en', 'fr', 'it']);
-    const ticker = computeTickerArticles(fs, path, rootDir, [
-      { id: ORPHAN.id, date: ORPHAN.date }, { id: LEGACY.id, date: LEGACY.date }, { id: ALPHA.id, date: ALPHA.date },
-    ] as never, { hubLocales: LOCALES });
-    expect(ticker.map((item) => item.id)).toEqual([LEGACY.id, ALPHA.id]);
-  }, 120_000);
 
   const root = path.resolve(__dirname, '..');
   const registry = path.join(root, 'packages/articles/content/blog-articles-data.ts');
