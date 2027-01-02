@@ -212,20 +212,6 @@ const workflowContracts: WorkflowContract[] = [
     site: [{ job: 'followup', names: ['Collect follow-up batch', 'Run Codex Luna Max follow-up triage (batch)', 'Gate sul conio — demota gli item senza condizione di accettazione (zero-agent)'] }],
   },
   {
-    file: '.github/workflows/refresh-astra-vehicle-stats.yml',
-    corpus: {
-      job: 'refresh',
-      names: [
-        'Read corpus dispatch origin contract',
-        'Dispatch weekly Ticino article',
-        'Dispatch monthly Switzerland article',
-        'Dispatch monthly Ticino article',
-        'Fail loudly if an article dispatch failed',
-      ],
-    },
-    site: [{ job: 'refresh', names: ['Refresh ASTRA datasets', 'Job summary'] }],
-  },
-  {
     file: '.github/workflows/refresh-bfs-stats.yml',
     corpus: {
       job: 'refresh',
@@ -486,7 +472,6 @@ describe('corpus account pause switch', () => {
       ['.github/workflows/license-audit.yml', 'audit', 'Load R2, Codex and PR credentials from Remote Config'],
       ['.github/workflows/needs-human-sweep.yml', 'failure_verdicts', 'Load cross-repo token from Remote Config'],
       ['.github/workflows/post-merge-followup.yml', 'followup', 'Load cross-repo follow-up credentials'],
-      ['.github/workflows/refresh-astra-vehicle-stats.yml', 'refresh', 'Load secrets from Remote Config'],
       ['.github/workflows/refresh-bfs-stats.yml', 'refresh', 'Load secrets from Remote Config'],
       ['.github/workflows/secret-scanning-sweep.yml', 'sweep', 'Load owner tokens from Remote Config'],
     ] as const;

@@ -32,7 +32,6 @@ import {
 } from '../functions/src/generationWorkflowContract.js';
 
 const WORKFLOW = new URL('../.github/workflows/refresh-bfs-stats.yml', import.meta.url);
-const ASTRA_WORKFLOW = new URL('../.github/workflows/refresh-astra-vehicle-stats.yml', import.meta.url);
 const ORIGIN_CONTRACT_HELPER = new URL('../functions/src/generationWorkflowContract.js', import.meta.url);
 const CORPUS = 'nanakokyobashi-rgb/frontaliere-articles';
 const GENERATION_WORKFLOW = `name: Generate Blog Article
@@ -133,25 +132,6 @@ describe('il dispatch scatta SOLO sulla transizione di trimestre', () => {
     expect(dispatch.run).toContain('Dispatch corpus fallito');
     expect(dispatch.run).not.toContain('origin_args[@]');
     expect(dispatch.run.indexOf('gh workflow view')).toBeLessThan(dispatch.run.indexOf('dispatch_workflow_once'));
-  });
-});
-
-describe('gli altri segnali editoriali dichiarano la propria origine', () => {
-  it('i tre dispatch Astra rilevano il contratto prima di passare l’origine', () => {
-    const astra = readFileSync(ASTRA_WORKFLOW, 'utf8');
-    const dispatches = astra.match(/dispatch_workflow_once generate-article\.yml/g) || [];
-    const origins = astra.match(/-f dispatch_origin=editorial_signal "\$@"/g) || [];
-    const dispatchFunctions = astra.match(/dispatch_article\(\) \{/g) || [];
-    const calls = astra.match(/if dispatch_article -f url=/g) || [];
-    expect(dispatches).toHaveLength(6);
-    expect(origins).toHaveLength(3);
-    expect(dispatchFunctions).toHaveLength(3);
-    expect(calls).toHaveLength(3);
-    expect(dispatches).toHaveLength(dispatchFunctions.length * 2);
-    expect(astra).not.toContain('origin_args[@]');
-    expect(astra).toContain('node functions/src/generationWorkflowContract.js');
-    expect(astra).toContain("grep -Eq '^      source_key:'");
-    expect(astra).toContain('workflow_dispatch_source_key');
   });
 });
 

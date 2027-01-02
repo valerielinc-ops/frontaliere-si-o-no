@@ -8,7 +8,6 @@ import { join, resolve } from 'node:path';
 const ROOT = resolve(import.meta.dirname, '..');
 const HELPER = resolve(ROOT, 'scripts/lib/github-workflow-dispatch-with-retry.sh');
 const BFS_WORKFLOW = resolve(ROOT, '.github/workflows/refresh-bfs-stats.yml');
-const ASTRA_WORKFLOW = resolve(ROOT, '.github/workflows/refresh-astra-vehicle-stats.yml');
 
 function writeExecutable(path: string, source: string): void {
   writeFileSync(path, source, 'utf8');
@@ -41,16 +40,11 @@ function runDispatchKey(sourceUrl: string) {
 }
 
 describe('shared cross-repository workflow dispatch safety', () => {
-  it('is sourced by BFS and all ASTRA dispatch paths', () => {
+  it('is sourced by the BFS dispatch path', () => {
     const bfs = readFileSync(BFS_WORKFLOW, 'utf8');
-    const astra = readFileSync(ASTRA_WORKFLOW, 'utf8');
     expect(bfs).toContain('source scripts/lib/github-workflow-dispatch-with-retry.sh');
     expect(bfs).toContain('workflow_dispatch_source_key');
-    expect(astra.match(/source scripts\/lib\/github-workflow-dispatch-with-retry\.sh/g)).toHaveLength(3);
-    expect(astra).toContain('workflow_dispatch_source_key');
-    expect(astra).toContain('dispatch_workflow_once generate-article.yml');
     expect(bfs).not.toContain('dispatch_workflow_with_retry');
-    expect(astra).not.toContain('dispatch_workflow_with_retry');
   });
 
   it('derives a bounded stable key from the exact source URL', () => {
