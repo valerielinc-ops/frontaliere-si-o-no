@@ -117,6 +117,7 @@ import { resolveCompanyLogoUrl } from '@/services/jobDataNormalization';
 import { generateInitialsLogo } from '@/services/logoService';
 import { cdnImageUrl } from '@/services/cdnImageBase';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
+import { showsNewsBanner } from '@/services/newsBanner';
 import { normalizeTrendingArticleEntries, type TrendingArticleEntry } from '@/services/trendingArticlePayload';
 import { StaticPageView, useStaticPageFrame } from '@/components/shared/StaticPageFrame';
 import { ARTICLE_HUB_CARD_LIMIT } from '@/packages/articles/engine/shared/articleHubCardBudget.mjs';
@@ -2982,8 +2983,8 @@ function BlogArticlesContent({
  </div>
  </div>
 
- {/* Contextual banner for news articles */}
- {article.category === 'novita' && (
+ {/* Contextual banner for news articles, never on deaths and violence */}
+ {showsNewsBanner(article) && (
  <div className="mx-4 sm:mx-6 mt-4 px-4 py-3 rounded-xl bg-warning-subtle border border-warning-border/40 flex items-start gap-3">
  <Newspaper size={18} className="text-warning mt-0.5 shrink-0" />
  <div>
