@@ -99,7 +99,11 @@ function tableTitle(anchor, stopAt) {
 function slugTitle(href) {
   const match = /(?:^|\/)([^/?#]+)-[0-9a-f]{8}(?:[?#]|$)/i.exec(href);
   if (!match) return '';
-  return normalizeSpace(match[1].replace(/pdf$/i, '').replace(/-+/g, ' '))
+  let name = match[1];
+  try {
+    name = decodeURIComponent(name);
+  } catch { /* Percentuale non valida: il nome resta com'e' scritto. */ }
+  return normalizeSpace(name.replace(/\.?(?:pdf|docx?|odt|rtf)$/i, '').replace(/-+/g, ' '))
     .replace(/(?<=\p{L}{4})(ao|oa)(?!\p{L})/giu, (ending) => `${ending[0]}/${ending[1]}`)
     .replace(/(grado di occupazione \d{1,3})(?![\d%])/i, '$1%');
 }
@@ -181,8 +185,9 @@ export function parseAssoloListing(html, view) {
     const { rows, untitled } = anchorRows(form, view.baseUrl, (href, anchor) => (
       DOCUMENT_HREF_RE.test(href) || (ASSOLO_ITEM_HREF_RE.test(href) && Boolean(cardTitle(anchor)))
     ));
-    // Un documento che c'e' ma non ha un titolo non e' un albo vuoto.
-    if (rows.length === 0 && untitled > 0) {
+    // Un documento che c'e' ma non ha un titolo: l'elenco non e' ne' vuoto ne'
+    // completo, anche se gli altri si leggono.
+    if (untitled > 0) {
       return { recognized: false, empty: false, rows: [], hasNextPage: false, reason: `${untitled} documenti senza titolo` };
     }
     const hasNextPage = [...form.querySelectorAll('a[href]')]
@@ -237,7 +242,7 @@ export function parseDedicatedPage(html, view) {
       }
     } else {
       const found = anchorRows(container, view.baseUrl, (href) => DOCUMENT_HREF_RE.test(href));
-      if (found.rows.length === 0 && found.untitled > 0) return unknown(`${found.untitled} documenti senza titolo`);
+      if (found.untitled > 0) return unknown(`${found.untitled} documenti senza titolo`);
       rows = found.rows;
     }
     const nextHref = view.nextSelector && container.querySelector(view.nextSelector)?.getAttribute('href');

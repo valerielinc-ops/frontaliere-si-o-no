@@ -544,7 +544,7 @@ export async function fetchAllTicinoComuniJobs({
         outcomes.set(entry.key, result.fetchOutcome);
         if (result.partialReason) partialViews.set(entry.key, result.partialReason);
       } catch (error) {
-        const cause = error?.cause?.code || error?.cause?.message;
+        const cause = String(error?.cause?.code || error?.cause?.message || '').split('\n')[0];
         console.warn(`  ⚠️ ${entry.company}: ${error?.message || error}${cause ? ` (${cause})` : ''}`);
         outcomes.set(entry.key, 'connection_error');
       }

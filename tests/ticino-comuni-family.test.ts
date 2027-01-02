@@ -351,6 +351,21 @@ describe('parseAssoloListing — le skin reali', () => {
     expect(parsed).toMatchObject({ recognized: false, empty: false, reason: '1 documenti senza titolo' });
   });
 
+  it('un documento senza titolo accanto a uno leggibile: l\'elenco non passa per completo', () => {
+    const rows = `<a href="Concorso-tecnico-a3b15000?i=1">Concorso per un tecnico</a><a href="downdoc.php?id_doc=4527&amp;i=1"><img src="x.gif"></a>`;
+    expect(parseAssoloListing(form(rows), view)).toMatchObject({ recognized: false, rows: [], reason: '1 documenti senza titolo' });
+    expect(parseDedicatedPage(`<main><h1>Concorsi</h1>${rows}</main>`, { baseUrl: 'https://esempio.ch/', containerSelector: 'main', marker: 'Concorsi' }))
+      .toMatchObject({ recognized: false, rows: [], reason: '1 documenti senza titolo' });
+  });
+
+  it.each([
+    ['Concorso-assunzione-tecnico.docx-be8fff00?i=1', 'Concorso assunzione tecnico'],
+    ['Concorso-attivit%C3%A0-sociali-be8fff00?i=1', 'Concorso attività sociali'],
+    ['Concorso-impiego-al-100%-be8fff00?i=1', 'Concorso impiego al 100%'],
+  ])('il nome del documento %s si legge come un titolo', (href, title) => {
+    expect(parseAssoloListing(form(`<div><a href="${href}"></a></div>`), view).rows.map((row) => row.title)).toEqual([title]);
+  });
+
   it('skin con data in lettere', () => {
     const date = daysFromNow(-3);
     const parsed = parseAssoloListing(form(`<div class="Item3Col"><div>Avvisi, Concorsi</div><div>${italianDate(date)}</div>
