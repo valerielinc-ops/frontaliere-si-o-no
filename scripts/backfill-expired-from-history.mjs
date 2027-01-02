@@ -464,6 +464,46 @@ function archiveEntryKey(record) {
   return `${archiveSlotKey(record)}\u0000${owner}`;
 }
 
+/**
+ * Archive rows by posting identity. Two rows can name the same posting only
+ * when they share an identity, so a lookup reads those rows and not the whole
+ * archive: coop-ticino holds thousands of rows and recovers thousands more, and
+ * comparing each pair took over ninety minutes (run 53224720159).
+ *
+ * A row is added again after every change: it may have gained an identity.
+ */
+export function createPostingIdentityIndex(records = []) {
+  const rowsByIdentity = new Map();
+  const identitiesByRow = new Map();
+  const add = (record) => {
+    const known = identitiesByRow.get(record) ?? new Set();
+    identitiesByRow.set(record, known);
+    for (const identity of routeOwnerIdentities(record)) {
+      if (known.has(identity)) continue;
+      known.add(identity);
+      const rows = rowsByIdentity.get(identity);
+      if (rows) rows.add(record);
+      else rowsByIdentity.set(identity, new Set([record]));
+    }
+  };
+  for (const record of records) add(record);
+  return {
+    add,
+    remove(record) {
+      for (const identity of identitiesByRow.get(record) ?? []) rowsByIdentity.get(identity)?.delete(record);
+      identitiesByRow.delete(record);
+    },
+    /** Every row that shares at least one identity with `entry`. */
+    sharing(entry) {
+      const rows = new Set();
+      for (const identity of routeOwnerIdentities(entry)) {
+        for (const row of rowsByIdentity.get(identity) ?? []) rows.add(row);
+      }
+      return rows;
+    },
+  };
+}
+
 function hasSamePostingAcrossDistinctPaths(entry, records, isAmbiguousIdentity) {
   const entryIdentities = routeOwnerIdentities(entry);
   if (entryIdentities.size === 0) return false;
@@ -1117,20 +1157,21 @@ export function processSlice(sliceFile, {
    *
    * @returns {boolean} whether `entry` became a new record
    */
-  const recover = (entry, identityIndex) => {
+  const recover = (entry, identityIndex, postings) => {
     const slotKey = archiveEntryKey(entry);
     const previous = bySlug.get(slotKey);
     // The slug alone is not the posting. Unless its holder declares this source
     // posting, look for the record that does (a rename or a collision alias).
     const sameIdentityAtDifferentPath = hasSamePostingAcrossDistinctPaths(
       entry,
-      [...bySlug.values()],
+      postings.sharing(entry),
       listingIdentities.isAmbiguous,
     );
     if ((!previous || !archiveRecordSourceIdentities(previous).has(entry.sourceIdentity))
       && !sameIdentityAtDifferentPath) {
       const absorbed = identityIndex.absorb(entry);
       if (absorbed) {
+        postings.add(absorbed.record);
         if (absorbed.changed) recoveredFromHistory++;
         return false;
       }
@@ -1139,6 +1180,7 @@ export function processSlice(sliceFile, {
       if (addsOnlyServedRoutes(entry)) return false;
       bySlug.set(slotKey, entry);
       identityIndex.add(entry);
+      postings.add(entry);
       return true;
     }
     const source = `backfill-expired-from-history/${sliceFile}`;
@@ -1158,9 +1200,11 @@ export function processSlice(sliceFile, {
       // replacing it would turn a cap refusal into an archive 404.
       if (routeCapRefused || routeOwnershipRefused) return false;
       identityIndex.remove(previous);
+      postings.remove(previous);
       mergeSourceIdentityHistory(entry, previous);
       bySlug.set(slotKey, entry);
       identityIndex.add(entry);
+      postings.add(entry);
       recoveredFromHistory++;
       return false;
     }
@@ -1175,6 +1219,7 @@ export function processSlice(sliceFile, {
       const sourceIdentityChanged = mergeSourceIdentityHistory(previous, entry);
       if (routeEvidenceChanged || sourceIdentityChanged) recoveredFromHistory++;
     });
+    postings.add(previous);
     return false;
   };
 
@@ -1183,6 +1228,7 @@ export function processSlice(sliceFile, {
   const newestFirst = (a, b) => compareExpiredAt(b.expiredAt, a.expiredAt);
   let recoveredFromHistory = 0;
   const historicalIdentityIndex = indexArchive();
+  const historicalPostings = createPostingIdentityIndex(bySlug.values());
   // Rows whose slug the archive still holds go first, so that their routes count
   // as served when the vanished slugs are examined.
   const historicalEntries = [...historicalExpiredByRoute.values()]
@@ -1192,8 +1238,9 @@ export function processSlice(sliceFile, {
     ...historicalEntries.filter((entry) => !bySlug.has(entry.routeSlotKey)),
   ]) {
     const entry = JSON.parse(candidate.json);
-    if (recover(entry, historicalIdentityIndex)) recoveredFromHistory++;
+    if (recover(entry, historicalIdentityIndex, historicalPostings)) recoveredFromHistory++;
   }
+  recordPhase({ phase: 'archive-merged', archiveRows: bySlug.size, historicalRows: historicalEntries.length });
 
   // Older archives predate sourceIdentity/firstSeenAt. Enrich them from the
   // complete Git history before merging newly recovered drops. This also
@@ -1205,10 +1252,12 @@ export function processSlice(sliceFile, {
   let added = 0;
   // Indexed after the enrichment, which gives legacy rows their sourceIdentity.
   const lostIdentityIndex = indexArchive();
+  const lostPostings = createPostingIdentityIndex(bySlug.values());
   for (const serialized of lostById.values()) {
     const entry = buildExpiredEntry(JSON.parse(serialized));
-    if (recover(entry, lostIdentityIndex)) added++;
+    if (recover(entry, lostIdentityIndex, lostPostings)) added++;
   }
+  recordPhase({ phase: 'lost-jobs-merged', archiveRows: bySlug.size, lostJobs: lostById.size });
 
   // Repair AFTER the historical merge, never before: stamping the run
   // timestamp on a legacy entry first would make it the MOST recent one, so
