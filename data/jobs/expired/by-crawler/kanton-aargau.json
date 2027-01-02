@@ -186,31 +186,30 @@
     "slugByLocale": {
       "it": "praticante-legale-100-kanton-aargau-bremgarten",
       "en": "legal-trainee-100-kanton-aargau-bremgarten",
-      "de": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
+      "de": "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-482f3733",
       "fr": "stagiaire-juridique-100-kanton-aargau-bremgarten"
     },
     "sector": "Amministrazione Pubblica",
     "expiredAt": "2027-01-02T09:34:05.835Z",
     "previousSlugs": [
-      "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
-      "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-clcm52"
+      "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-clcm52",
+      "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
-        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-482f3733"
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-482f3733",
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
       ],
       "en": [
-        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
-        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-482f3733"
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-482f3733",
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
       ],
       "de": [
-        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-clcm52",
-        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-482f3733"
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-clcm52"
       ],
       "fr": [
-        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch",
-        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-482f3733"
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch-482f3733",
+        "rechtspraktikantin-rechtspraktikant-100-kanton-aargau-ch"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -2093,7 +2092,9 @@
       }
     },
     "previousSlugs": [
-      "capo-dipartimento-capo-dipartimento-organizzazione-imprese-80-100-kanton-aargau-aarau-d46074d3"
+      "capo-dipartimento-capo-dipartimento-organizzazione-imprese-80-100-kanton-aargau-aarau-d46074d3",
+      "head-of-department-head-of-department-organization-businesses-80-100-kanton-aargau-aarau",
+      "chef-de-departement-chef-de-departement-organisation-entreprises-80-100-kanton-aargau-aarau"
     ]
   },
   {
@@ -5260,7 +5261,8 @@
       ],
       "fr": [
         "fachspezialistin-fachspezialist-obst-und-beerenbau-80-100-kanton-aargau-ch"
-      ]
+      ],
+      "de": []
     },
     "previousSlugCantonByLocale": {
       "it": {
