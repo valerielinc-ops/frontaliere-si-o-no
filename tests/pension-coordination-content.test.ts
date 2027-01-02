@@ -2,8 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { injectHomepageSeoContent } from '../build-plugins/staticPagesPlugin';
 import { COMPARISONS_HUB_COPY } from '../build-plugins/comparisonsHubCopy';
 import { SECTION_EDITORIAL } from '../build-plugins/editorialContent';
-import { AVS_CONTRIBUTIONS_YEAR, PENSION_PARAMETERS_YEAR } from '../services/pensionParameters';
-import { federal } from '../data/pension-parameters/latest.json';
+import { AVS_CONTRIBUTIONS_YEAR, PENSION_PARAMETERS_YEAR, pensionParametersForDate } from '../services/pensionParameters';
 import itFisco from '../services/locales/it-fisco';
 import enFisco from '../services/locales/en-fisco';
 import deFisco from '../services/locales/de-fisco';
@@ -44,7 +43,7 @@ describe('cross-border pension coordination in published copy', () => {
   });
 
   it('dates the AVS contributions by their leaflet and gives the daily maximum of the maternity allowance', () => {
-    const { totalPct, employeePct } = federal.contributions;
+    const { totalPct, employeePct } = pensionParametersForDate().federal.contributions;
     for (const locale of locales) {
       const copy = COMPARISONS_HUB_COPY[locale];
       const avs = copy.tBenefitsRows[0].ch.replace(/,/g, '.');

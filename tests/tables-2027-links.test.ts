@@ -86,6 +86,7 @@ describe('2027 links in static entry points', () => {
   });
 
   it.each(['it', 'en', 'de', 'fr'] as const)('ships the %s link in the calculator main content', locale => {
+    // cron-count-ok: due pezzi = un solo link nella pagina, non un conteggio dai dati.
     expect(calculatorMainBlocks(locale).join('').split(`href="${PATHS[locale]}"`)).toHaveLength(2);
   });
 });
