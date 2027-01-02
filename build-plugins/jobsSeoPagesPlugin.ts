@@ -4874,6 +4874,12 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
    ...(employerCityHubPath ? { employerCityHubPath } : {}),
    socialImage,
    ...(perJob_similarTop ? { similarTop: perJob_similarTop } : {}),
+   // The Worker sends an old address here only when this page carries the
+   // number of the build it reads the map from. The delta publication sends a
+   // page only when its input changed, so that number has to be an input: with
+   // the previous one left online the old address answers 503.
+   ...(exactHistoricalOwnersByPath.has(canonicalPath) && exactVacancyDestinationOwners.get(canonicalPath) === job.id
+    ? { exactRouteGeneration: historicalBuildId } : {}),
   }
  : null;
  const activeJobReuseInput = activeJobManifestInput

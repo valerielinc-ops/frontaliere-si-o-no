@@ -11,6 +11,17 @@ vi.mock('../build-plugins/shared/cantonSection', async (importOriginal) => {
   return { ...actual, ALL_CANTON_CODES: ['TI', 'JU', 'AG'] };
 });
 
+// The temporary checkout has no source code to fingerprint: with the manifest on,
+// the input key of each page is what counts here.
+vi.mock('../build-plugins/shared/incrementalHtmlReuse.mjs', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../build-plugins/shared/incrementalHtmlReuse.mjs')>();
+  return {
+    ...actual,
+    computeJobsSeoEmitterFingerprints: () => Object.fromEntries(actual.JOBS_SEO_EMITTER_KINDS.map((kind) => [kind, `code-${kind}`])),
+    computeJobsSeoRenderDataDigest: () => 'render-data',
+  };
+});
+
 const locales = ['it', 'en', 'de', 'fr'] as const;
 const daysAgo = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
 const description = 'Unsere Filiale sucht eine erfahrene Fachperson für den Verkauf. Sie beraten die Kundschaft und unterstützen das Team bei der Warenpräsentation, der Lagerverwaltung und der Planung. Wir bieten eine gründliche Einführung und die Möglichkeit, sich im Betrieb weiterzuentwickeln.';
@@ -224,8 +235,9 @@ it('hands the IT Worker-map owner all four canonical targets from the real rende
 }, 120_000);
 
 /** One Italian leg, page renderer and job-canon writer included, over invented vacancies. */
-async function runItalianLeg({ jobs, expired, routes, overrides = {} }: {
+async function runItalianLeg({ jobs, expired, routes, overrides = {}, buildId = '1770000000001', manifest = false }: {
   jobs: Record<string, unknown>[]; expired: string; routes: Record<string, unknown>[]; overrides?: Record<string, string>;
+  buildId?: string; manifest?: boolean;
 }) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'canton-relocation-exclusion-'));
   const data = path.join(root, 'data');
@@ -245,7 +257,8 @@ async function runItalianLeg({ jobs, expired, routes, overrides = {} }: {
     writeAllKnownJobSlugs({}, root);
     vi.stubEnv('BUILD_LOCALE', 'it');
     vi.stubEnv('BUILD_STAGE', 'single');
-    vi.stubEnv('DEPLOY_BUILD_ID', '1770000000001');
+    vi.stubEnv('DEPLOY_BUILD_ID', buildId);
+    if (manifest) vi.stubEnv('INCREMENTAL_MANIFEST', '1');
     vi.stubEnv('FAST_BUILD', '');
     vi.stubEnv('JOBS_SEO_FALLBACK_WORKERS', '0');
     vi.resetModules();
@@ -253,6 +266,7 @@ async function runItalianLeg({ jobs, expired, routes, overrides = {} }: {
     const { localeJobsSplitPlugin } = await import('../build-plugins/localeJobsSplitPlugin');
     const { jobsSeoPagesPlugin } = await import('../build-plugins/jobsSeoPagesPlugin');
     const { jobCanonRedirectMapPlugin } = await import('../build-plugins/jobCanonRedirectMapPlugin');
+    const { getIncrementalManifestMap } = await import('../build-plugins/shared/incrementalManifest.mjs');
     for (const plugin of [employerProfilePagesPlugin, localeJobsSplitPlugin, jobsSeoPagesPlugin, jobCanonRedirectMapPlugin]) {
       await (plugin(root).closeBundle as () => Promise<void>)();
     }
@@ -261,7 +275,10 @@ async function runItalianLeg({ jobs, expired, routes, overrides = {} }: {
       Object.values(JSON.parse(fs.readFileSync(path.join(release, 'v2', file), 'utf8')) as Record<string, { exactRoutes?: object }>)
         .flatMap(({ exactRoutes }) => Object.keys(exactRoutes ?? {}).map((source) => ({ file, source })))
     ));
+    const inputs = getIncrementalManifestMap(root, ['it'])?.get('it')?.entriesByPath as
+      Map<string, { kind: string; hash: string }>;
     return {
+      inputs,
       published: published.map(({ source }) => source).sort(),
       files: [...new Set(published.map(({ file }) => file))].sort(),
       manifest: JSON.parse(fs.readFileSync(path.join(release, 'manifest.json'), 'utf8')),
@@ -345,3 +362,24 @@ it('publishes no historical route when an archive cannot be read, and still fini
   expect(result.warnings[0]).toContain('left out=4 reasons={"unreadable_archive":4}');
   expect(result.pages).toContain(buildCanonicalJobDetailPath('it', 'AG', job.slug));
 }, 120_000);
+
+it('sends the target of an old address again at every build, and no other page', async () => {
+  const moved = relocated('trasferito');
+  const settled = relocated('stabile');
+  const run = (buildId: string) => runItalianLeg({
+    jobs: [moved, settled], routes: oldRoutes(moved), expired: '[]', buildId, manifest: true,
+  });
+  vi.useFakeTimers({ toFake: ['Date'], now: Date.now() });
+  try {
+    const before = await run('1770000000001');
+    const after = await run('1770000000002');
+    const target = buildCanonicalJobDetailPath('it', 'AG', moved.slug);
+    expect(before.published).toContain(pathsOf(moved)[0]);
+    expect([...after.inputs.keys()].sort()).toEqual([...before.inputs.keys()].sort());
+    // What the delta publication compares: a different input is a page to send.
+    const changed = [...after.inputs].filter(([page, entry]) => entry.hash !== before.inputs.get(page)!.hash);
+    expect(changed.map(([page]) => `/${page.replace(/index\.html$/, '')}`)).toEqual([target]);
+  } finally {
+    vi.useRealTimers();
+  }
+}, 240_000);
