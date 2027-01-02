@@ -9,6 +9,8 @@
  * stessi controlli di qualita' e di doppione degli altri articoli e va online col lotto successivo.
  * `--reopen` rimette in attesa una richiesta chiusa (per esempio `monthly/2026-12/svizzera`).
  */
+import { realpathSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { applicationDefault, getApps, initializeApp } from "firebase-admin/app";
 import { getFirestore } from "firebase-admin/firestore";
 import {
@@ -124,7 +126,7 @@ async function main(argv) {
   }
 }
 
-if (process.argv[1]?.endsWith("dispatch-astra-articles.mjs")) {
+if (process.argv[1] && realpathSync(fileURLToPath(import.meta.url)) === realpathSync(process.argv[1])) {
   main(process.argv.slice(2)).catch((error) => {
     console.error(`❌ consegna articoli ASTRA fallita: ${error?.stack || error}`);
     process.exit(1);
