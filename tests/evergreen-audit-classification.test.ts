@@ -5,7 +5,9 @@ import { join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import {
   auditEvergreen,
+  auditSections,
   isDatedAnnouncement,
+  readPublishedRegistries,
 } from '../scripts/audit-evergreen-articles.mjs';
 
 /**
@@ -447,5 +449,54 @@ describe('audit CLI', () => {
       expect(missing.status).not.toBe(0);
       expect(missing.stderr).toContain('--registry');
     });
+  });
+});
+
+/**
+ * #16438. The monitor audited the registry copy in this repository, which
+ * stopped following the corpus on 2026-12-24, and only ever opened the issue:
+ * with every guide refreshed it would have kept reporting the old list.
+ */
+describe('the monitor measures the published registries and closes its issue', () => {
+  const now = new Date('2026-08-05T00:00:00Z');
+  const guide = (id: string, date: string) => ({ id, category: 'pratico', date, articleType: 'evergreen' });
+  const news = { id: 'cronaca', category: 'pratico', date: '2025-01-01', articleType: 'news' };
+  const api = (files: Record<string, unknown>) => async (url: string, init: { headers: Record<string, string> }) => {
+    expect(init.headers['User-Agent']).toMatch(/FrontaliereTicino/);
+    const body = files[url.split('/').pop()!];
+    return { ok: body !== undefined, status: body === undefined ? 404 : 200, json: async () => body };
+  };
+  const complete = {
+    'manifest.json': { counts: { articles: 2, swissArticles: 1 } },
+    'articles.json': [guide('vecchia-it', '2025-06-01'), news],
+    'swiss-articles.json': [guide('vecchia-ch', '2025-03-01')],
+  };
+  const read = (files: Record<string, unknown>) =>
+    readPublishedRegistries({ base: 'https://api.invalid/', fetchImpl: api(files) as never });
+
+  it('adds up both sections and says where each article lives', async () => {
+    const report = auditSections(await read(complete), now);
+    expect(report.totalEvergreen).toBe(2);
+    expect(report.staleCount).toBe(2);
+    expect(report.newsExcludedCount).toBe(1);
+    expect(report.stale.map((row) => [row.id, row.section])).toEqual([
+      ['vecchia-ch', 'svizzera'], ['vecchia-it', 'frontaliere'],
+    ]);
+  });
+
+  it('refuses a partial measure: it would close the issue for nothing', async () => {
+    await expect(read({ ...complete, 'articles.json': [news] })).rejects.toThrow(/articles\.json: 1 rows, the manifest declares 2/);
+    await expect(read({ ...complete, 'swiss-articles.json': undefined })).rejects.toThrow(/swiss-articles\.json: HTTP 404/);
+    await expect(read({ ...complete, 'manifest.json': {} })).rejects.toThrow(/declares undefined/);
+    await expect(read({ ...complete, 'swiss-articles.json': [{ id: 'a', category: 'pratico', date: '2026-08-01' }] }))
+      .rejects.toThrow(/articleType/);
+  });
+
+  it('the workflow reads the live registries and closes the same title it opens', () => {
+    expect(WORKFLOW).toContain('audit-evergreen-articles.mjs --live');
+    const opened = /--title "([^"]+)" \\/.exec(WORKFLOW)![1];
+    expect(WORKFLOW).toContain(`TITLE: ${opened}\n`);
+    expect(WORKFLOW).toMatch(/if: steps\.audit\.outputs\.stale == '0'/);
+    expect(WORKFLOW).toContain('gh issue close "$N"');
   });
 });

@@ -10,9 +10,14 @@
  * Output: JSON on stdout with { totalEvergreen, staleCount, staleByType,
  * stale[], datedExcluded*, newsExcluded*, invalidVerifiedAt }.
  * Used by the evergreen-refresh-audit GitHub Actions workflow; the corpus may
- * run it as a process and read the JSON, so it imports only `node:` builtins.
+ * run it as a process and read the JSON, so it imports only `node:` builtins
+ * (`--live` loads the API base on demand).
  *
- * CLI: --section=frontaliere|svizzera  --registry=<path>  --now=<ISO date>
+ * `--live` audits what the corpus publishes, both sections together. The
+ * registry copy in this repository stopped following the corpus on 2026-12-24:
+ * measured on it, a guide refreshed in the corpus stays stale forever (#16438).
+ *
+ * CLI: --live  --section=frontaliere|svizzera  --registry=<path>  --now=<ISO date>
  */
 
 import { readFileSync, realpathSync, statSync } from 'node:fs';
@@ -33,9 +38,11 @@ function parseCliArgs(argv) {
   let section = 'frontaliere';
   let registry = null;
   let nowArg = null;
+  let live = false;
   for (const a of argv) {
     let m;
-    if ((m = /^--section=(.+)$/.exec(a))) section = m[1];
+    if (a === '--live') live = true;
+    else if ((m = /^--section=(.+)$/.exec(a))) section = m[1];
     else if ((m = /^--registry=(.*)$/.exec(a))) registry = m[1];
     else if ((m = /^--now=(.*)$/.exec(a))) nowArg = m[1];
   }
@@ -63,6 +70,7 @@ function parseCliArgs(argv) {
     articlesPath,
     articlesConst: section === 'svizzera' ? 'SWISS_ARTICLES' : 'ARTICLES',
     now,
+    live,
   };
 }
 
@@ -301,6 +309,64 @@ export function auditEvergreen(articles, now = new Date()) {
   };
 }
 
+// ── Published registries ───────────────────────────────────────────
+/** What the corpus publishes for each section, and its count in the manifest. */
+const PUBLISHED_REGISTRIES = [
+  { section: 'frontaliere', file: 'articles.json', count: 'articles' },
+  { section: 'svizzera', file: 'swiss-articles.json', count: 'swissArticles' },
+];
+
+/**
+ * Both published registries. Throws instead of returning a partial answer: an
+ * incomplete set, or one without `articleType`, would report few or no stale
+ * articles and close the tracker on a measure that did not happen.
+ */
+export async function readPublishedRegistries({ base, fetchImpl = fetch }) {
+  const get = async (file) => {
+    const res = await fetchImpl(`${base.replace(/\/$/, '')}/${file}`, {
+      headers: { 'User-Agent': 'FrontaliereTicino-EvergreenAudit/1.0', 'Cache-Control': 'no-cache' },
+      signal: AbortSignal.timeout(60_000),
+    });
+    if (!res.ok) throw new Error(`${file}: HTTP ${res.status}`);
+    return res.json();
+  };
+  const manifest = await get('manifest.json');
+  const registries = [];
+  for (const { section, file, count } of PUBLISHED_REGISTRIES) {
+    const articles = await get(file);
+    const expected = manifest?.counts?.[count];
+    if (!Array.isArray(articles) || !(expected > 0) || articles.length !== expected) {
+      throw new Error(`${file}: ${Array.isArray(articles) ? articles.length : 'no'} rows, the manifest declares ${expected}`);
+    }
+    if (!articles.some((a) => a.articleType)) {
+      throw new Error(`${file}: no row carries articleType, news would count as stale guides`);
+    }
+    registries.push({ section, articles });
+  }
+  return registries;
+}
+
+/** One report over several sections; every listed row says its section. */
+export function auditSections(registries, now = new Date()) {
+  const audits = registries.map(({ section, articles }) => ({ section, ...auditEvergreen(articles, now) }));
+  const sum = (pick) => audits.reduce((total, audit) => total + pick(audit), 0);
+  const list = (key) => audits.flatMap((audit) => audit[key].map((row) => ({ ...row, section: audit.section })));
+  return {
+    totalEvergreen: sum((a) => a.totalEvergreen),
+    staleCount: sum((a) => a.staleCount),
+    staleByType: {
+      evergreen: sum((a) => a.staleByType.evergreen),
+      unclassified: sum((a) => a.staleByType.unclassified),
+    },
+    stale: list('stale').sort((a, b) => (b.ageMonths ?? Infinity) - (a.ageMonths ?? Infinity)),
+    datedExcludedCount: sum((a) => a.datedExcludedCount),
+    datedExcluded: list('datedExcluded'),
+    newsExcludedCount: sum((a) => a.newsExcludedCount),
+    newsExcluded: list('newsExcluded'),
+    invalidVerifiedAt: audits.flatMap((a) => a.invalidVerifiedAt),
+  };
+}
+
 // ── Main ───────────────────────────────────────────────────────────
 // Only when run directly: importing this module (tests) must not parse the
 // registry or print anything. argv[1] is compared by real path: run through a
@@ -316,6 +382,11 @@ function isDirectRun() {
 }
 
 if (isDirectRun()) {
-  const { articlesPath, articlesConst, now } = parseCliArgs(process.argv.slice(2));
-  console.log(JSON.stringify(auditEvergreen(parseArticles(articlesPath, articlesConst), now)));
+  const { articlesPath, articlesConst, now, live } = parseCliArgs(process.argv.slice(2));
+  if (live) {
+    const { ARTICLES_API_BASE } = await import('./lib/articles-api-base.mjs');
+    console.log(JSON.stringify(auditSections(await readPublishedRegistries({ base: ARTICLES_API_BASE }), now)));
+  } else {
+    console.log(JSON.stringify(auditEvergreen(parseArticles(articlesPath, articlesConst), now)));
+  }
 }
