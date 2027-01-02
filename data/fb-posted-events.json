@@ -2,21 +2,6 @@
   "schemaVersion": 1,
   "posted": [
     {
-      "id": "myswitzerland:cf9668f0e9c2490388a867207f7b92fa",
-      "viaDigest": "weekend-digest-VS-2026-12-26",
-      "postedAt": "2026-12-25T21:42:08.991Z"
-    },
-    {
-      "id": "myswitzerland:04f025acb1cb4eb9abd199e7859b37b5",
-      "viaDigest": "weekend-digest-VS-2026-12-26",
-      "postedAt": "2026-12-25T21:42:08.991Z"
-    },
-    {
-      "id": "myswitzerland:a291c2a4054a48c89685fef4e9a4e16f",
-      "viaDigest": "weekend-digest-VS-2026-12-26",
-      "postedAt": "2026-12-25T21:42:08.991Z"
-    },
-    {
       "id": "myswitzerland:ddeebd2d7dcd44d2af3bc7eff4e4aabf",
       "viaDigest": "weekend-digest-VS-2026-12-26",
       "postedAt": "2026-12-25T21:42:08.991Z"
@@ -5277,6 +5262,57 @@
       "url": "https://frontaliereticino.ch/eventi/zurigo/zurich/",
       "postId": "951226518080080_122135671689272498",
       "postedAt": "2027-01-02T15:57:46.482Z",
+      "copyMode": "codex",
+      "copySlot": "event",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-event-musica",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Musica in Ticino: verifica il programma nella scheda aggiornata.",
+      "copyCta": "Consulta il programma dell’evento."
+    },
+    {
+      "id": "myswitzerland:20f9fce3bc7b4fea96501108f0db6d97",
+      "url": "https://frontaliereticino.ch/eventi/vaud/prangins/",
+      "postId": "951226518080080_122135693403272498",
+      "postedAt": "2027-01-02T21:18:37.175Z",
+      "copyMode": "codex",
+      "copySlot": "event",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-event-teatro",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "Per uno spettacolo in Ticino, controlla sede e programma alla fonte.",
+      "copyCta": "Apri la scheda dello spettacolo."
+    },
+    {
+      "id": "myswitzerland:ce9b16da13a54d4cae1c8d5ed7860ded",
+      "url": "https://frontaliereticino.ch/eventi/vaud/prangins/",
+      "postId": "951226518080080_122135693439272498",
+      "postedAt": "2027-01-02T21:18:44.186Z",
+      "copyMode": "codex",
+      "copySlot": "event",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "e25a3972ded62ca7",
+      "copyTemplateId": "fb-event-teatro",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "Per uno spettacolo in Ticino, controlla sede e programma alla fonte.",
+      "copyCta": "Apri la scheda dello spettacolo."
+    },
+    {
+      "id": "myswitzerland:65f324758e924cb2b8568f668ccd708c",
+      "url": "https://frontaliereticino.ch/eventi/zurigo/zurich/",
+      "postId": "951226518080080_122135693457272498",
+      "postedAt": "2027-01-02T21:18:49.309Z",
       "copyMode": "codex",
       "copySlot": "event",
       "copyPromptVersion": "frontaliere-social-copy-v5",
