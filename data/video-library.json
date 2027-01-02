@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "indexSha256": "ba7b68ad996ae54ad334db72849b54c1a4eee603ff845d8f76be0410124ecf78",
-  "sitemapSha256": "aa8d9ebfd4d084832053b756e5ca408530a8aab5330c41a9d25f5e8c6b125c7b",
+  "indexSha256": "359a8bc88d46a17cabbc77cd16456a6f768ccf58117a510e04e2dd4ffc06f7ac",
+  "sitemapSha256": "4bf8f6c277cea891ae1db6eb86609dad052418ade29f09315a3916d48ff18dfa",
   "videos": [
     {
       "kind": "border",
@@ -615,6 +615,65 @@
       "socialImageUrl": "https://cdn.frontaliereticino.ch/videos/web/autostrade-svizzere-sgombero-neve-entro-due-ore-2026-12-31-7d504923-og.jpg",
       "socialImageSha256": "7d50492367be9e103e39b2539412519039931e2050681e517886a0859cce6b99",
       "pageSha256": "f498975b221ae3e86d87184433e424bd4b9c2610c8e48e8533eb02ce4bffaeae"
+    },
+    {
+      "kind": "article",
+      "slotDay": "2027-01-01",
+      "sourceUrl": "https://frontaliereticino.ch/articoli-frontaliere/tunnel-tonale-viabilita-lombardia/",
+      "sourceLabel": "Tunnel da 16 milioni per la viabilità in Lombardia…",
+      "publishedAt": "2027-01-02T15:36:48.141Z",
+      "durationMs": 55866,
+      "width": 1080,
+      "height": 1920,
+      "sha256": "7c0c631a1289e5e6401977870b0c88ab00736077f4605868b35ec84b3b13cf84",
+      "sources": {
+        "video": [
+          "https://cdn.frontaliereticino.ch/images/social/instagram/article-2027-01-01.mp4",
+          "https://cdn.frontaliereticino.ch/images/social/tiktok/article-2027-01-01.mp4"
+        ],
+        "poster": [
+          "https://cdn.frontaliereticino.ch/images/social/instagram/article-2027-01-01-0.jpg",
+          "https://cdn.frontaliereticino.ch/images/social/tiktok/article-2027-01-01-0.jpg"
+        ]
+      },
+      "sections": [
+        {
+          "text": "La galleria artificiale è lunga 100 metri?"
+        },
+        {
+          "heading": "Investimento per le opere",
+          "text": "L’investimento per le opere ammonta a circa 16,5 milioni di euro."
+        },
+        {
+          "heading": "Fine dei lavori",
+          "text": "La fine dei lavori è prevista entro maggio 2028."
+        },
+        {
+          "heading": "Nuovo tracciato",
+          "text": "Il nuovo tracciato misura 715 metri complessivi. La galleria artificiale è lunga 100 metri."
+        },
+        {
+          "heading": "Sicurezza pedonale",
+          "text": "Percorsi protetti collegheranno l’abitato agli impianti da sci. Saranno eliminati gli attraversamenti a raso sulla SS42."
+        },
+        {
+          "heading": "Informazioni sui lavori",
+          "text": "Prima di spostarti, informati sui percorsi alternativi e sui tempi dei lavori. Consulta Regione Lombardia o contatta Simico."
+        },
+        {
+          "heading": "In breve",
+          "text": "In breve: circa 16,5 milioni di euro. Il tracciato misura 715 metri; i lavori finiscono a maggio 2028."
+        }
+      ],
+      "slug": "tunnel-da-16-milioni-per-la-viabilita-in-lombardia-2027-01-01",
+      "title": "Tunnel da 16 milioni per la viabilità in Lombardia…",
+      "description": "Investimento, caratteristiche e tempi della variante della Statale 42 al Passo del Tonale.",
+      "videoUrl": "https://cdn.frontaliereticino.ch/videos/web/tunnel-da-16-milioni-per-la-viabilita-in-lombardia-2027-01-01-7c0c631a.mp4",
+      "posterUrl": "https://cdn.frontaliereticino.ch/videos/web/tunnel-da-16-milioni-per-la-viabilita-in-lombardia-2027-01-01-7c0c631a.jpg",
+      "mediaSha256": "7c0c631a1289e5e6401977870b0c88ab00736077f4605868b35ec84b3b13cf84",
+      "socialImageUrl": "https://cdn.frontaliereticino.ch/videos/web/tunnel-da-16-milioni-per-la-viabilita-in-lombardia-2027-01-01-7c0c631a-og.jpg",
+      "socialImageSha256": "7c0c631a1289e5e6401977870b0c88ab00736077f4605868b35ec84b3b13cf84",
+      "pageSha256": "e222346a19726df9e95981eb69dd986909a35374639a2f2a2ad53d0d520ed325"
     }
   ]
 }
