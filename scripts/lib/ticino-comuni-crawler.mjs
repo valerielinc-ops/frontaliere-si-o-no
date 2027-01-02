@@ -298,10 +298,7 @@ async function readComuneListing(entry, client, renderer, now) {
         break;
       }
       results.push(parsed);
-      // L'albo va dal piu' recente: oltre una pagina tutta vecchia non c'e' niente da aprire.
-      const onlyOldDocuments = parsed.rows.length > 0
-        && parsed.rows.every((row) => isTooOldToOpen(row.date, now));
-      if (!parsed.hasNextPage || onlyOldDocuments) {
+      if (!parsed.hasNextPage || endsInOldDocuments(parsed.rows, now)) {
         if (view.category && parsed.recognized) categoryComplete = true;
         break;
       }
@@ -309,6 +306,20 @@ async function readComuneListing(entry, client, renderer, now) {
     }
   }
   return results;
+}
+
+/**
+ * L'albo va dal piu' recente: se la pagina finisce con un documento troppo
+ * vecchio, oltre non c'e' niente da aprire. Vale solo quando ogni riga ha una
+ * data e l'ordine e' davvero decrescente. A Cugnasco-Gerra la ricerca ignora
+ * il numero di pagina e ridà sempre la prima: senza questa regola un albo
+ * letto fino al 2022 risultava «letto solo in parte».
+ */
+function endsInOldDocuments(rows, now) {
+  if (rows.length === 0) return false;
+  if (rows.every((row) => isTooOldToOpen(row.date, now))) return true;
+  const newestFirst = rows.every((row, index) => row.date && (index === 0 || row.date <= rows[index - 1].date));
+  return newestFirst && isTooOldToOpen(rows.at(-1).date, now);
 }
 
 function storedJobByUrl(existingJobs, url) {
@@ -533,7 +544,8 @@ export async function fetchAllTicinoComuniJobs({
         outcomes.set(entry.key, result.fetchOutcome);
         if (result.partialReason) partialViews.set(entry.key, result.partialReason);
       } catch (error) {
-        console.warn(`  ⚠️ ${entry.company}: ${error?.message || error}`);
+        const cause = error?.cause?.code || error?.cause?.message;
+        console.warn(`  ⚠️ ${entry.company}: ${error?.message || error}${cause ? ` (${cause})` : ''}`);
         outcomes.set(entry.key, 'connection_error');
       }
     }
