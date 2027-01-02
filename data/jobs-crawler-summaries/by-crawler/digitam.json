@@ -1,7 +1,7 @@
 {
   "key": "digitam",
   "label": "Digitam",
-  "generatedAt": "2027-01-01T22:37:02.762Z",
+  "generatedAt": "2027-01-02T10:38:56.758Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 13152,
-  "avgDurationMs": 13152,
+  "durationMs": 14737,
+  "avgDurationMs": 14737,
   "durationHistory": [
-    13152
+    14737
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -42,11 +42,11 @@
       "applyUrl": "https://digitam.ch/posizione-social-media-manager",
       "source": "digitam-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2027-01-01T22:36:51.209Z",
+      "crawledAt": "2027-01-02T10:38:43.689Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T22:36:51.209Z",
+      "validThrough": "2027-03-20T10:38:43.689Z",
       "firstSeenAt": "2026-12-20T09:35:55.014Z",
       "category": "sales",
       "experienceLevel": "junior",
@@ -57,8 +57,22 @@
       "employmentType": "FULL_TIME",
       "postalCode": "6809",
       "addressLocality": "Medeglia",
-      "streetAddress": "Medeglia",
-      "streetAddressSource": "to-enrich",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Digitam",
+        "streetAddress": "Via dei Portici 16",
+        "postalCode": "6809",
+        "registeredName": "Digitam Sagl",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "6809",
+        "addressLocality": "Medeglia",
+        "addressRegion": "TI",
+        "checkedAt": "2027-01-02T00:39:40.393Z"
+      },
+      "streetAddress": "Via dei Portici 16",
+      "streetAddressSource": "zefix-registry",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -84,11 +98,11 @@
       "applyUrl": "https://digitam.ch/posizione-sales-sviluppo-commerciale",
       "source": "digitam-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2027-01-01T22:36:50.220Z",
+      "crawledAt": "2027-01-02T10:38:42.702Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T22:36:50.220Z",
+      "validThrough": "2027-03-20T10:38:42.702Z",
       "firstSeenAt": "2026-12-20T09:35:53.991Z",
       "category": "sales",
       "experienceLevel": "junior",
@@ -99,8 +113,22 @@
       "employmentType": "FULL_TIME",
       "postalCode": "6809",
       "addressLocality": "Medeglia",
-      "streetAddress": "Medeglia",
-      "streetAddressSource": "to-enrich",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Digitam",
+        "streetAddress": "Via dei Portici 16",
+        "postalCode": "6809",
+        "registeredName": "Digitam Sagl",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "6809",
+        "addressLocality": "Medeglia",
+        "addressRegion": "TI",
+        "checkedAt": "2027-01-02T00:39:40.393Z"
+      },
+      "streetAddress": "Via dei Portici 16",
+      "streetAddressSource": "zefix-registry",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -111,5 +139,5 @@
       }
     }
   ],
-  "codeCommit": "9e63e8cd6e8d12673a4acef020eb7768ec3e5628"
+  "codeCommit": "ecd63a9abf0938202c0bcf746e445dc1d61cbb3c"
 }
