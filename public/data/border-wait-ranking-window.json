@@ -1,136 +1,626 @@
 {
-  "generatedFor": "2027-01-01",
+  "generatedFor": "2027-01-02",
   "windowDays": 7,
   "waitQuality": "live",
   "current": {
-    "weekStart": "2026-12-25",
-    "weekEnd": "2026-12-31",
+    "weekStart": "2026-12-26",
+    "weekEnd": "2027-01-01",
     "perCrossing": {
+      "anieres": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 2,
+        "canton": "GE"
+      },
+      "au-lustenau": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "SG"
+      },
+      "bad-sackingen-stein-ag": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "AG"
+      },
+      "bardonnex": {
+        "weightedAvgMinutes": 1,
+        "totalSamples": 2,
+        "canton": "GE"
+      },
+      "basel-weil-am-rhein-autostrada-a2-a5": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "BASILEA"
+      },
+      "basel-weil-am-rhein-freiburgerstrasse": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "BASILEA"
+      },
+      "basel-weil-am-rhein-hiltalingerstrasse": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "BASILEA"
+      },
+      "biaufond": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "NE"
+      },
       "biegno-indemini": {
         "weightedAvgMinutes": 0,
-        "totalSamples": 29,
+        "totalSamples": 32,
         "canton": "TI"
       },
       "bizzarone-novazzano": {
         "weightedAvgMinutes": 0,
-        "totalSamples": 48,
+        "totalSamples": 47,
         "canton": "TI"
+      },
+      "boncourt-delle": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "JU"
+      },
+      "buchs-schaan": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "SG"
+      },
+      "busingen-am-hochrhein-dorflingen-busingerstrasse": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 2,
+        "canton": "SH"
+      },
+      "busingen-am-hochrhein-dorflingen-l202": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 2,
+        "canton": "SH"
+      },
+      "busingen-am-hochrhein-dorflingen-siedlerstrasse": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 2,
+        "canton": "SH"
+      },
+      "busingen-am-hochrhein-schaffhausen-felsgasse": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 2,
+        "canton": "SH"
+      },
+      "busingen-am-hochrhein-schaffhausen-gennersbrunnerstrasse": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 2,
+        "canton": "SH"
+      },
+      "busingen-am-hochrhein-schaffhausen-rheinhaldenstrasse": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 2,
+        "canton": "SH"
+      },
+      "busingen-am-hochrhein-schaffhausen-stemmer": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 2,
+        "canton": "SH"
+      },
+      "busingen-am-hochrhein-schaffhausen-vogelingasschen": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 2,
+        "canton": "SH"
       },
       "camedo": {
         "weightedAvgMinutes": 0,
-        "totalSamples": 29,
+        "totalSamples": 32,
         "canton": "TI"
       },
       "campione-d-italia-bissone": {
         "weightedAvgMinutes": 0,
-        "totalSamples": 29,
+        "totalSamples": 31,
         "canton": "TI"
       },
+      "campocologno-tirano": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "GR"
+      },
+      "castasegna-villa-di-chiavenna": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "GR"
+      },
+      "chavannes-de-bogis-divonne": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 2,
+        "canton": "VD"
+      },
       "chiasso-brogeda": {
-        "weightedAvgMinutes": 0.20833333333333334,
-        "totalSamples": 48,
+        "weightedAvgMinutes": 0.425531914893617,
+        "totalSamples": 47,
         "canton": "TI"
       },
       "chiasso-centro": {
-        "weightedAvgMinutes": 0.14583333333333334,
-        "totalSamples": 48,
+        "weightedAvgMinutes": 0.14893617021276595,
+        "totalSamples": 47,
         "canton": "TI"
       },
       "chiasso-strada": {
-        "weightedAvgMinutes": 0.1875,
-        "totalSamples": 48,
+        "weightedAvgMinutes": 0.2553191489361702,
+        "totalSamples": 47,
         "canton": "TI"
       },
       "clivio-ligornetto": {
         "weightedAvgMinutes": 0,
-        "totalSamples": 29,
+        "totalSamples": 31,
         "canton": "TI"
+      },
+      "col-des-roches": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 2,
+        "canton": "NE"
+      },
+      "crassier-divonne": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 2,
+        "canton": "VD"
       },
       "cremenaga-ponte-cremenaga": {
         "weightedAvgMinutes": 0,
-        "totalSamples": 29,
+        "totalSamples": 32,
         "canton": "TI"
       },
       "crociale-dei-mulini": {
         "weightedAvgMinutes": 0,
-        "totalSamples": 29,
+        "totalSamples": 31,
         "canton": "TI"
+      },
+      "dettighofen-rafz": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "ZH"
+      },
+      "dettighofen-wil-zh": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "ZH"
+      },
+      "diepoldsau-hohenems": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "SG"
+      },
+      "diessenhofen-gailingen-am-hochrhein": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 2,
+        "canton": "TG"
+      },
+      "dorflingen-gailingen-am-hochrhein-hinterdorf": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "SH"
       },
       "drezzo-pedrinate": {
         "weightedAvgMinutes": 0,
-        "totalSamples": 29,
+        "totalSamples": 31,
         "canton": "TI"
       },
       "dumenza-cassinone": {
         "weightedAvgMinutes": 0,
-        "totalSamples": 29,
+        "totalSamples": 32,
         "canton": "TI"
       },
+      "fahy-abbevillers": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "JU"
+      },
+      "ferney-voltaire-grand-saconnex": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 2,
+        "canton": "GE"
+      },
+      "forcola-di-livigno": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "GR"
+      },
       "gaggiolo": {
-        "weightedAvgMinutes": 0.020833333333333332,
-        "totalSamples": 48,
+        "weightedAvgMinutes": 0.02127659574468085,
+        "totalSamples": 47,
         "canton": "TI"
+      },
+      "gailingen-am-hochrhein-ramsen-sh": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 2,
+        "canton": "SH"
+      },
+      "giogo-di-santa-maria": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "GR"
+      },
+      "gottmadingen-buch-blindenhausen-sh": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 2,
+        "canton": "SH"
+      },
+      "gottmadingen-buch-sh": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 2,
+        "canton": "SH"
+      },
+      "gottmadingen-ramsen-hofenacker": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 2,
+        "canton": "SH"
+      },
+      "goumois": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "JU"
+      },
+      "grenzach-wyhlen-riehen": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "BASILEA"
+      },
+      "haag-bendern": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "SG"
+      },
+      "hermance": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 2,
+        "canton": "GE"
+      },
+      "hilzingen-thayngen-barzheimer-strasse": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "SH"
+      },
+      "hilzingen-thayngen-schlattergasse": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "SH"
+      },
+      "hohentengen-am-hochrhein-kaiserstuhl-ag": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "AG"
+      },
+      "hohentengen-am-hochrhein-wasterkingen": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "ZH"
+      },
+      "inzlingen-riehen": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "BASILEA"
+      },
+      "jestetten-laufen-uhwiesen-dorfstrasse": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "ZH"
+      },
+      "jestetten-laufen-uhwiesen-grenzstrasse": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "ZH"
+      },
+      "jestetten-neuhausen-am-rheinfall-zollstrasse": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "SH"
+      },
+      "jestetten-rheinau": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "ZH"
+      },
+      "jestetten-wilchingen": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "SH"
+      },
+      "klettgau-trasadingen": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "SH"
+      },
+      "klettgau-wil-zh": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "ZH"
+      },
+      "konstanz-kreuzlingen": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 2,
+        "canton": "TG"
+      },
+      "konstanz-tagerwilen-autostrada-b33n-a7": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 2,
+        "canton": "TG"
+      },
+      "konstanz-tagerwilen-gottlieber-strasse": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 2,
+        "canton": "TG"
+      },
+      "kriessern-mader": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "SG"
+      },
+      "kussaberg-bad-zurzach-ag": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "AG"
+      },
+      "l-auberson-les-fourgs": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 2,
+        "canton": "VD"
+      },
+      "la-cure-les-rousses": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 2,
+        "canton": "VD"
+      },
+      "landecy": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 2,
+        "canton": "GE"
       },
       "lanzo-d-intelvi-arogno": {
         "weightedAvgMinutes": 0,
-        "totalSamples": 29,
+        "totalSamples": 31,
         "canton": "TI"
+      },
+      "laufenburg-laufenburg-ag": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "AG"
+      },
+      "le-brassus-bois-d-amont": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 2,
+        "canton": "VD"
+      },
+      "le-chatelard-vallorcine": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "VS"
+      },
+      "les-verrieres": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 2,
+        "canton": "NE"
+      },
+      "lottstetten-nack": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "ZH"
+      },
+      "lottstetten-rafz-landstrasse": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "ZH"
+      },
+      "lottstetten-rafz-schaffhausener-strasse": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "ZH"
       },
       "luino-fornasette": {
         "weightedAvgMinutes": 0,
-        "totalSamples": 48,
+        "totalSamples": 47,
         "canton": "TI"
+      },
+      "martina-nauders": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "GR"
       },
       "maslianico-pizzamiglio": {
         "weightedAvgMinutes": 0,
-        "totalSamples": 29,
+        "totalSamples": 32,
         "canton": "TI"
+      },
+      "meyrin-cern": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 2,
+        "canton": "GE"
+      },
+      "moillesulaz": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 2,
+        "canton": "GE"
+      },
+      "montlingen-koblach": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "SG"
+      },
+      "morgins-chatel": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "VS"
       },
       "oria-gandria": {
         "weightedAvgMinutes": 0,
-        "totalSamples": 29,
+        "totalSamples": 31,
         "canton": "TI"
+      },
+      "passo-dello-spluga": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "GR"
+      },
+      "perly": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 2,
+        "canton": "GE"
       },
       "piaggio-valmara": {
         "weightedAvgMinutes": 0,
-        "totalSamples": 29,
+        "totalSamples": 32,
         "canton": "TI"
       },
       "ponte-tresa": {
-        "weightedAvgMinutes": 0.2708333333333333,
-        "totalSamples": 48,
+        "weightedAvgMinutes": 0.2765957446808511,
+        "totalSamples": 47,
         "canton": "TI"
       },
       "porto-ceresio-brusino": {
-        "weightedAvgMinutes": 0.06896551724137931,
-        "totalSamples": 29,
+        "weightedAvgMinutes": 0.0625,
+        "totalSamples": 32,
         "canton": "TI"
+      },
+      "rheineck-gai-au": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "SG"
+      },
+      "rheinfelden-rheinfelden-ag-alte-rheinbrucke": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "AG"
+      },
+      "rheinfelden-rheinfelden-ag-autostrada-a861-a3": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "AG"
+      },
+      "riehen-lorrach-stetten": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "BASILEA"
+      },
+      "riehen-weil-am-rhein": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "BASILEA"
+      },
+      "rielasingen-worblingen-ramsen-hofenacker": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 2,
+        "canton": "SH"
       },
       "ronago-novazzano": {
         "weightedAvgMinutes": 0,
-        "totalSamples": 29,
+        "totalSamples": 31,
         "canton": "TI"
+      },
+      "ruthi-meiningen": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "SG"
+      },
+      "saint-gingolph": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "VS"
+      },
+      "salez-ruggell": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "SG"
       },
       "saltrio-arzo": {
         "weightedAvgMinutes": 0,
-        "totalSamples": 29,
+        "totalSamples": 32,
         "canton": "TI"
+      },
+      "samnaun-spiss": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "GR"
       },
       "san-pietro": {
         "weightedAvgMinutes": 0,
-        "totalSamples": 29,
+        "totalSamples": 31,
         "canton": "TI"
+      },
+      "sauverny": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 2,
+        "canton": "GE"
+      },
+      "sempione": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "VS"
+      },
+      "sevelen-vaduz": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "SG"
+      },
+      "st-luzisteig": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "GR"
+      },
+      "st-margrethen-hochst": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "SG"
+      },
+      "stuhlingen-schleitheim": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "SH"
+      },
+      "thonex-vallard": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 2,
+        "canton": "GE"
+      },
+      "traforo-del-gran-san-bernardo": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "VS"
+      },
+      "trubbach-balzers": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "SG"
+      },
+      "tunnel-munt-la-schera": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "GR"
+      },
+      "vallorbe-jougne": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 2,
+        "canton": "VD"
+      },
+      "waldshut-tiengen-koblenz-ag": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "AG"
+      },
+      "widnau-lustenau": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "SG"
+      },
+      "widnau-lustenau-schmitterbrucke": {
+        "weightedAvgMinutes": 0,
+        "totalSamples": 1,
+        "canton": "SG"
       },
       "zenna-dirinella": {
         "weightedAvgMinutes": 0,
-        "totalSamples": 48,
+        "totalSamples": 47,
         "canton": "TI"
       }
     }
   },
   "previous": {
-    "weekStart": "2026-12-18",
-    "weekEnd": "2026-12-24",
+    "weekStart": "2026-12-19",
+    "weekEnd": "2026-12-25",
     "perCrossing": {
       "anieres": {
         "weightedAvgMinutes": 0,
@@ -179,12 +669,12 @@
       },
       "biegno-indemini": {
         "weightedAvgMinutes": 0,
-        "totalSamples": 18,
+        "totalSamples": 22,
         "canton": "TI"
       },
       "bizzarone-novazzano": {
-        "weightedAvgMinutes": 0.08,
-        "totalSamples": 25,
+        "weightedAvgMinutes": 0.06060606060606061,
+        "totalSamples": 33,
         "canton": "TI"
       },
       "blumberg-bargen-sh-alte-bargener-strasse": {
@@ -254,12 +744,12 @@
       },
       "camedo": {
         "weightedAvgMinutes": 0,
-        "totalSamples": 18,
+        "totalSamples": 22,
         "canton": "TI"
       },
       "campione-d-italia-bissone": {
         "weightedAvgMinutes": 0,
-        "totalSamples": 17,
+        "totalSamples": 22,
         "canton": "TI"
       },
       "campocologno-tirano": {
@@ -278,23 +768,23 @@
         "canton": "VD"
       },
       "chiasso-brogeda": {
-        "weightedAvgMinutes": 0.72,
-        "totalSamples": 25,
+        "weightedAvgMinutes": 0.5454545454545454,
+        "totalSamples": 33,
         "canton": "TI"
       },
       "chiasso-centro": {
-        "weightedAvgMinutes": 0.96,
-        "totalSamples": 25,
+        "weightedAvgMinutes": 0.7272727272727273,
+        "totalSamples": 33,
         "canton": "TI"
       },
       "chiasso-strada": {
-        "weightedAvgMinutes": 0.44,
-        "totalSamples": 25,
+        "weightedAvgMinutes": 0.3333333333333333,
+        "totalSamples": 33,
         "canton": "TI"
       },
       "clivio-ligornetto": {
         "weightedAvgMinutes": 0,
-        "totalSamples": 17,
+        "totalSamples": 22,
         "canton": "TI"
       },
       "col-des-roches": {
@@ -309,12 +799,12 @@
       },
       "cremenaga-ponte-cremenaga": {
         "weightedAvgMinutes": 0,
-        "totalSamples": 18,
+        "totalSamples": 22,
         "canton": "TI"
       },
       "crociale-dei-mulini": {
         "weightedAvgMinutes": 0,
-        "totalSamples": 17,
+        "totalSamples": 22,
         "canton": "TI"
       },
       "dettighofen-rafz": {
@@ -349,12 +839,12 @@
       },
       "drezzo-pedrinate": {
         "weightedAvgMinutes": 0,
-        "totalSamples": 17,
+        "totalSamples": 22,
         "canton": "TI"
       },
       "dumenza-cassinone": {
         "weightedAvgMinutes": 0,
-        "totalSamples": 18,
+        "totalSamples": 22,
         "canton": "TI"
       },
       "eggingen-hallau": {
@@ -378,8 +868,8 @@
         "canton": "GR"
       },
       "gaggiolo": {
-        "weightedAvgMinutes": 0.6,
-        "totalSamples": 25,
+        "weightedAvgMinutes": 0.45454545454545453,
+        "totalSamples": 33,
         "canton": "TI"
       },
       "gailingen-am-hochrhein-dorflingen": {
@@ -554,7 +1044,7 @@
       },
       "lanzo-d-intelvi-arogno": {
         "weightedAvgMinutes": 0,
-        "totalSamples": 17,
+        "totalSamples": 22,
         "canton": "TI"
       },
       "laufenburg-laufenburg-ag": {
@@ -599,7 +1089,7 @@
       },
       "luino-fornasette": {
         "weightedAvgMinutes": 0,
-        "totalSamples": 25,
+        "totalSamples": 33,
         "canton": "TI"
       },
       "martina-nauders": {
@@ -609,7 +1099,7 @@
       },
       "maslianico-pizzamiglio": {
         "weightedAvgMinutes": 0,
-        "totalSamples": 18,
+        "totalSamples": 22,
         "canton": "TI"
       },
       "merishausen-tengen": {
@@ -648,8 +1138,8 @@
         "canton": "SH"
       },
       "oria-gandria": {
-        "weightedAvgMinutes": 0.8235294117647058,
-        "totalSamples": 17,
+        "weightedAvgMinutes": 0.6363636363636364,
+        "totalSamples": 22,
         "canton": "TI"
       },
       "perly": {
@@ -659,17 +1149,17 @@
       },
       "piaggio-valmara": {
         "weightedAvgMinutes": 0,
-        "totalSamples": 18,
+        "totalSamples": 22,
         "canton": "TI"
       },
       "ponte-tresa": {
-        "weightedAvgMinutes": 2.96,
-        "totalSamples": 25,
+        "weightedAvgMinutes": 2.242424242424242,
+        "totalSamples": 33,
         "canton": "TI"
       },
       "porto-ceresio-brusino": {
         "weightedAvgMinutes": 0,
-        "totalSamples": 18,
+        "totalSamples": 22,
         "canton": "TI"
       },
       "ramsen-moskau-rielasingen-worblingen": {
@@ -709,7 +1199,7 @@
       },
       "ronago-novazzano": {
         "weightedAvgMinutes": 0,
-        "totalSamples": 18,
+        "totalSamples": 23,
         "canton": "TI"
       },
       "ruthi-meiningen": {
@@ -729,7 +1219,7 @@
       },
       "saltrio-arzo": {
         "weightedAvgMinutes": 0,
-        "totalSamples": 18,
+        "totalSamples": 22,
         "canton": "TI"
       },
       "samnaun-spiss": {
@@ -739,7 +1229,7 @@
       },
       "san-pietro": {
         "weightedAvgMinutes": 0,
-        "totalSamples": 17,
+        "totalSamples": 22,
         "canton": "TI"
       },
       "sauverny": {
@@ -829,7 +1319,7 @@
       },
       "zenna-dirinella": {
         "weightedAvgMinutes": 0,
-        "totalSamples": 25,
+        "totalSamples": 33,
         "canton": "TI"
       }
     }
