@@ -74,6 +74,28 @@ const BASE = 'https://frontaliereticino.ch';
 const ISSUE_TARGET_PCT = 40;
 
 /**
+ * Cohorts whose opportunity issue was closed by the SECOND half of its own
+ * closing criterion: the dataset holds no further per-page fact, and the issue
+ * says which fact is missing. Without this list the scan, which always picks
+ * the worst cohort, reopened the same issue every day and hid the next family.
+ *
+ * Nothing is relaxed: floor, tolerance, target and inventory are unchanged, and
+ * a cohort that drops below `medianIgs` minus the tolerance is back in the
+ * queue. An entry leaves this list when the missing fact becomes available.
+ * The key is the family stem, i.e. the label without the `~hash` suffix, which
+ * changes with the template skeleton.
+ */
+export const EXPLAINED_TARGET_GAPS = new Map([
+  ['it:/calcola-stipendio/stipendio-netto-', {
+    medianIgs: 11,
+    issue: 21481,
+    missing: 'distribuzione osservata di professioni e contratti per fascia di stipendio lordo, con campione e periodo',
+  }],
+]);
+
+const familyStem = (label) => label.replace(/~[0-9a-f]+$/, '');
+
+/**
  * The sitemaps whose pages are TEMPLATE families — one plugin, one `copy.h1()`,
  * many entities. Declared instead of derived from `sitemap.xml`: that index
  * lists ~60 sitemaps, most of which are single hubs, feeds or archives where
@@ -211,10 +233,14 @@ async function collectFamily(sitemap) {
  * an "opportunity" would leave its inventory line in place forever, and the
  * gate would never tighten again.
  */
-export function classifyCohorts(cohorts, { floor, tolerance, target, inventory, fullCohortCoverage = false }) {
+export function classifyCohorts(
+  cohorts,
+  { floor, tolerance, target, inventory, fullCohortCoverage = false, explainedGaps = new Map() },
+) {
   const regressions = [];
   const ratchets = [];
   const opportunities = [];
+  const explained = [];
 
   for (const cohort of cohorts) {
     // Same resolution as the dist gate (issue #7384): this scan samples 12
@@ -227,7 +253,9 @@ export function classifyCohorts(cohorts, { floor, tolerance, target, inventory, 
       if (cohort.medianIgs < floor) {
         regressions.push({ ...cohort, recorded: null, inventoryKey: null, reason: 'below-floor' });
       } else if (cohort.medianIgs < target) {
-        opportunities.push(cohort);
+        const gap = explainedGaps.get(familyStem(cohort.label));
+        if (gap && cohort.medianIgs >= gap.medianIgs - tolerance) explained.push({ ...cohort, ...gap, medianIgs: cohort.medianIgs });
+        else opportunities.push(cohort);
       }
       continue;
     }
@@ -252,7 +280,7 @@ export function classifyCohorts(cohorts, { floor, tolerance, target, inventory, 
 
   // Worst first: the improvement queue is a queue, and one issue at a time.
   opportunities.sort((a, b) => a.medianIgs - b.medianIgs);
-  return { regressions, ratchets, opportunities };
+  return { regressions, ratchets, opportunities, explained };
 }
 
 async function main() {
@@ -281,7 +309,7 @@ async function main() {
   const { cohorts, pagesScored } = scoreCohorts(fingerprints, { minCohortPages: liveMinCohortPages });
   const gated = cohorts.filter((c) => c.gated);
 
-  const { regressions, ratchets, opportunities } = classifyCohorts(gated, {
+  const { regressions, ratchets, opportunities, explained } = classifyCohorts(gated, {
     floor: MEDIAN_IGS_FLOOR_PCT,
     tolerance: REGRESSION_TOLERANCE_PCT,
     target: ISSUE_TARGET_PCT,
@@ -290,6 +318,7 @@ async function main() {
     // be proven on the complete cohort before its inventory line can be
     // removed; the default is fail-closed for this sampled scan.
     fullCohortCoverage: false,
+    explainedGaps: EXPLAINED_TARGET_GAPS,
   });
   const opportunity = opportunities[0] ?? null;
 
@@ -310,6 +339,7 @@ async function main() {
     '',
     `regressioni: ${regressions.length} · righe di inventario da togliere: ${ratchets.length} · ` +
       `sotto il target ${ISSUE_TARGET_PCT} %: ${opportunities.length}`,
+    ...explained.map((c) => `limite spiegato: ${c.label} a ${pct(c.medianIgs)} (#${c.issue}); manca: ${c.missing}`),
   ].join('\n');
 
   const verdict = {
@@ -344,6 +374,12 @@ async function main() {
       inventoryKey: r.inventoryKey,
       medianIgs: Number(r.medianIgs.toFixed(2)),
       recorded: r.recorded,
+    })),
+    explained: explained.map((c) => ({
+      label: c.label,
+      medianIgs: Number(c.medianIgs.toFixed(2)),
+      issue: c.issue,
+      missing: c.missing,
     })),
     opportunity: opportunity
       ? {
