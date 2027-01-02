@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Keep commit messages under the same local-private / runner-generic PII contract
+# as staged content. The checker never prints matched values.
+bash scripts/ci/check-commit-pii.sh message "$1"

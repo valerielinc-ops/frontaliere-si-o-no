@@ -18,6 +18,10 @@
 #   WORKFLOWS_COMMIT_OK=1         (env override for a whole CI step)
 set -euo pipefail
 
+# Scan the staged patch using the private per-clone blocklist locally, or the
+# generic privacy checks in CI (where that private file is absent).
+bash scripts/ci/check-commit-pii.sh staged
+
 # ── Environment detection ────────────────────────────────────────────────────
 # Enforce ONLY inside GitHub Actions runs: `GITHUB_ACTIONS=true` is set by the
 # Actions runner itself and by nothing else, and every Actions workflow in this
