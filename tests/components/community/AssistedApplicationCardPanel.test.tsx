@@ -419,6 +419,35 @@ describe('AssistedApplicationCardPanel', () => {
     expect(onCheckPayment).toHaveBeenCalledOnce();
   });
 
+  it('checks the order by itself after a refused payment, then says so above a button that works again', async () => {
+    const onCheckPayment = vi.fn();
+    const { props, rerender } = renderPanel({ onCheckPayment });
+    await formOnScreen();
+    fireEvent.click(screen.getByTestId('assisted-application-card-submit'));
+    await settle();
+    expect(submit).toHaveBeenCalledOnce();
+    act(() => mount.mock.calls[0][0].onResponse('sent', {}));
+    act(() => mount.mock.calls[0][0].onResponse('success', { status: 'FAILED' }));
+
+    expect(props.onResponse).toHaveBeenLastCalledWith('fail', { status: 'FAILED' }, expect.objectContaining({ checkoutId: 'checkout-now' }));
+    expect(onCheckPayment).toHaveBeenCalledOnce();
+    expect(screen.getByTestId('assisted-application-card-submit')).toBeDisabled();
+    expect(screen.queryByText('jobBoard.assisted.card.errorRefused')).toBeNull();
+
+    // The server confirmed that nothing is under way: the page mounts the form again.
+    rerender(<AssistedApplicationCardPanel {...props} widgetResetKey={1} />);
+    await formOnScreen();
+    expect(screen.getByTestId('assisted-application-card-error')).toHaveTextContent('jobBoard.assisted.card.errorRefused');
+    expect(screen.getByTestId('assisted-application-card-submit')).toBeEnabled();
+    expect(screen.queryByTestId('assisted-application-card-check-payment')).toBeNull();
+
+    fireEvent.click(screen.getByTestId('assisted-application-card-submit'));
+    await settle();
+    expect(submit).toHaveBeenCalledTimes(2);
+    expect(screen.queryByText('jobBoard.assisted.card.errorRefused')).toBeNull();
+    expect(onCheckPayment).toHaveBeenCalledOnce();
+  });
+
   it('shows a skeleton of the form\'s height, never a second form, while the registration is prepared', async () => {
     const { rerender, props } = renderPanel({ option: 'on_submission', checkoutId: null });
 

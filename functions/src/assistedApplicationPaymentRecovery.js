@@ -51,6 +51,9 @@ export const PAYMENT_RECOVERY_ATTEMPT_CHECKS = 7;
 export const PAYMENT_RECOVERY_ATTEMPT_RECHECK_MS = 24 * 60 * 60 * 1000;
 const PAYMENT_RECOVERY_MAX_CONCURRENCY = 4;
 const CHECKOUT_CREATING_TTL_MS = PAYMENT_RECOVERY_CLAIM_TTL_MS;
+/** A bank or PayPal step left half way never reports an outcome: past this, no payment is still under way. */
+export const SUMUP_ATTEMPT_ABANDONED_MS = 15 * 60 * 1000;
+const SUMUP_ENDED_ATTEMPTS = new Set(['FAILED', 'CANCELLED']);
 const VALID_PAYMENT_FAILURES = new Set([
   'checkout_session_expired',
   'payment_not_confirmed',
@@ -107,6 +110,32 @@ function needsAttemptCheck(order) {
   return paymentProviderFor(order) === SUMUP_PAYMENT_PROVIDER
     && isIntentUnrecorded(order)
     && !order.sumupTransactionId;
+}
+
+/**
+ * What the attempts on an unpaid SumUp checkout say about offering the same checkout to the next card. SumUp lists
+ * every attempt and takes another one on the same checkout, which it lets be paid once: a refused card or a step
+ * left half way must not close the order. An attempt with no known outcome does, until it is surely abandoned.
+ */
+function sumUpAttempts(checkout, order, checkoutId, nowMs) {
+  const abandoned = (at) => at !== null && nowMs - at >= SUMUP_ATTEMPT_ABANDONED_MS;
+  const listed = (Array.isArray(checkout?.transactions) ? checkout.transactions : []).map((transaction) => ({
+    id: boundedString(transaction?.id, 200),
+    status: String(transaction?.status || '').toUpperCase(),
+    at: timestampMillis(transaction?.timestamp),
+  }));
+  const marked = order.paymentAttemptStartedCheckoutId === checkoutId && Boolean(order.paymentAttemptStartedAt);
+  const markedAt = marked ? timestampMillis(order.paymentAttemptStartedAt) : null;
+  // The press recorded before the submit has its outcome once SumUp lists an attempt made after it.
+  const markUnderWay = marked && !abandoned(markedAt)
+    && !(markedAt !== null && listed.some(({ at }) => at !== null && at >= markedAt));
+  const recordedId = boundedString(order.sumupTransactionId, 200);
+  return {
+    ended: listed.some(({ status }) => SUMUP_ENDED_ATTEMPTS.has(status)),
+    underWay: markUnderWay
+      || (Boolean(recordedId) && !listed.some(({ id }) => id === recordedId))
+      || listed.some(({ status, at }) => !SUMUP_ENDED_ATTEMPTS.has(status) && !(status === 'PENDING' && abandoned(at))),
+  };
 }
 
 /** Whether this run may ask SumUp about an order that is only remindable once an attempt is found. */
@@ -438,6 +467,18 @@ async function renewSumUpCheckout({
   }
 }
 
+/** The order as it waits for the next card on the same checkout: only a refused payment goes back to pending. */
+function sumUpRetryUpdate(order) {
+  return {
+    paymentAttemptStartedAt: null,
+    paymentAttemptStartedCheckoutId: null,
+    ...(order.paymentStatus === 'failed' ? {
+      paymentStatus: 'pending', submissionStatus: 'awaiting_payment', checkoutSessionStatus: 'open', paymentFailureReason: null,
+    } : {}),
+    updatedAt: FieldValue.serverTimestamp(),
+  };
+}
+
 /**
  * Verify the provider; only an explicitly expired SumUp checkout is renewed. With `remindableOnly` (the sweep),
  * an unproven SumUp order whose checkout shows no attempt is reconciled if paid and otherwise left untouched.
@@ -494,10 +535,11 @@ export async function inspectPendingAssistedApplicationPayment({
     }
     if (remindableOnly && !attempted && needsAttemptCheck(order)) return { status: 'no_attempt' };
     if (status === 'PENDING') {
-      // A never-submitted checkout is safe to show. Once the client persisted a pre-submit marker,
-      // PENDING may mean a live challenge even if SumUp has not returned a transaction yet. The provider
-      // request may have overlapped the marker write, so make the retryable decision from the latest order
-      // snapshot in a transaction; Firestore retries the read if a marker commits concurrently.
+      // A never-submitted checkout is safe to show, and so is one whose attempts all ended or were abandoned.
+      // Once the client persisted a pre-submit marker, PENDING may mean a live challenge even if SumUp has not
+      // returned a transaction yet. The provider request may have overlapped the marker write, so make the
+      // retryable decision from the latest order snapshot in a transaction; Firestore retries the read if a
+      // marker commits concurrently.
       if (verifyPaymentStatus) {
         const ref = db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(orderId);
         return db.runTransaction(async (transaction) => {
@@ -515,7 +557,11 @@ export async function inspectPendingAssistedApplicationPayment({
           if (latestAttempted && isIntentUnrecorded(latest)) {
             transaction.set(ref, { paymentAttemptSeenAt: new Date(nowMs) }, { merge: true });
           }
-          return latestAttempted ? { status: 'pending' } : { status: 'retryable', checkoutId };
+          if (!latestAttempted) return { status: 'retryable', checkoutId };
+          const attempts = sumUpAttempts(checkout, latest, checkoutId, nowMs);
+          if (attempts.underWay) return { status: 'pending' };
+          transaction.set(ref, sumUpRetryUpdate(latest), { merge: true });
+          return { status: 'retryable', checkoutId, ...(attempts.ended ? { attemptEnded: true } : {}) };
         });
       }
       return { status: 'open' };
@@ -528,14 +574,28 @@ export async function inspectPendingAssistedApplicationPayment({
         : { status: 'open' };
     }
     if (status === 'FAILED') {
+      const ref = db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(orderId);
       if (verifyPaymentStatus) {
         // FAILED reports the latest failed attempt, not a provider guarantee that the checkout
-        // cannot still accept processing. Never create a replacement from this state.
-        return { status: 'terminal', checkoutId, terminalStatus: status };
+        // cannot still accept processing. Never create a replacement from this state: once every listed
+        // attempt has ended, the same checkout goes to the candidate's next card.
+        return db.runTransaction(async (transaction) => {
+          const snapshot = await transaction.get(ref);
+          const latest = snapshot.exists ? snapshot.data() || {} : {};
+          if (latest.paymentStatus === 'paid') return { status: 'paid' };
+          if (unpaidWithdrawalBlocksPayment(latest)) return { status: 'withdrawal_in_progress' };
+          if (latest.paymentStatus === 'refunded' || latest.checkoutSessionStatus === 'creating'
+            || paymentProviderFor(latest) !== SUMUP_PAYMENT_PROVIDER || checkoutIdFor(latest) !== checkoutId) {
+            return { status: 'in_progress' };
+          }
+          const attempts = sumUpAttempts(checkout, latest, checkoutId, nowMs);
+          if (!attempts.ended || attempts.underWay) return { status: 'terminal', checkoutId, terminalStatus: status };
+          transaction.set(ref, sumUpRetryUpdate(latest), { merge: true });
+          return { status: 'retryable', checkoutId, attemptEnded: true };
+        });
       }
       // FAILED is the latest processing attempt, not an expired checkout.
       // Reuse it, restoring the ledger only if it is still the verified one.
-      const ref = db.collection(ASSISTED_APPLICATIONS_COLLECTION).doc(orderId);
       const retryableResult = { status: 'open' };
       return db.runTransaction(async (transaction) => {
         const snapshot = await transaction.get(ref);
@@ -963,6 +1023,7 @@ export async function handleResumeAssistedApplicationPayment(
       return { status: 200, body: {
         ok: true, status: 'open', paymentProvider: SUMUP_PAYMENT_PROVIDER, orderId,
         checkoutId: result.checkoutId, amountCents: assistedApplicationExpectedAmountCents(order), recoveryState: 'retryable',
+        ...(result.attemptEnded ? { attemptEnded: true } : {}),
       } };
     }
     if (result.status === 'terminal' && result.checkoutId === checkoutIdFor(order)

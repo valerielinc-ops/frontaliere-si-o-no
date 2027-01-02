@@ -1046,6 +1046,7 @@ const translations: Record<string, string> = {
  'jobBoard.assisted.card.errorChooseMethod': 'Scegli prima come pagare: carta o PayPal.',
  'jobBoard.assisted.card.errorCancelled': 'Pagamento annullato: non ti abbiamo addebitato nulla.',
  'jobBoard.assisted.card.errorNoResponse': 'Nessuna risposta dal pagamento. Controlla la connessione e riprova.',
+ 'jobBoard.assisted.card.errorRefused': 'Il pagamento è stato rifiutato: non ti abbiamo addebitato nulla. Prova con un’altra carta o con PayPal.',
  'jobBoard.assisted.card.errorInvalidRegister': 'Controlla i dati della carta e, se c’è, attiva “Salva per pagamenti futuri”.',
  'jobBoard.assisted.paidConfirmedAuthorized': 'Carta registrata: oggi non devi pagare nulla. Addebitiamo {amount} solo quando la candidatura risulta inviata. Ora puoi inviare il CV e i dati necessari per questo annuncio.',
  'jobBoard.assisted.chargeFailed.body': 'La candidatura è stata inviata, ma non siamo riusciti ad addebitare {amount} sulla tua carta. Puoi pagare ora con una carta a tua scelta.',

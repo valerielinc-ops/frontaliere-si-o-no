@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { AlertCircle, CreditCard, Loader2, ShieldCheck, X } from 'lucide-react';
 import { useTranslation, type Locale } from '@/services/i18n';
 import { ASSISTED_APPLICATION_PRICE_EUR_CENTS } from '@/services/assistedApplicationExperiment';
+import { isSumUpPaymentRefused } from '@/services/sumUpPaymentResponse';
 import { loadSumUpPaymentWidgetResources } from '@/services/sumUpPaymentWidgetResources';
 const SUMUP_LOCALE: Record<Locale, string> = {
   it: 'it-CH',
@@ -260,7 +261,7 @@ export default function SumUpPaymentWidget({
           // pays without passing through that button, so the caller locks its button on the wallet's first answer.
           ...(googlePay && mode === 'pay' ? { googlePay } : {}),
           onResponse: (type, body) => {
-            if (!cancelled) responseRef.current(type, body);
+            if (!cancelled) responseRef.current(isSumUpPaymentRefused(type, body) ? 'fail' : type, body);
           },
           onLoad: () => {
             if (cancelled) return;

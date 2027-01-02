@@ -1010,6 +1010,7 @@ const frCore: Record<string, string> = {
  'jobBoard.assisted.card.errorChooseMethod': 'Choisis d’abord comment payer : par carte ou avec PayPal.',
  'jobBoard.assisted.card.errorCancelled': 'Paiement annulé : aucun montant ne t’a été prélevé.',
  'jobBoard.assisted.card.errorNoResponse': 'Aucune réponse du paiement. Vérifie ta connexion et réessaie.',
+ 'jobBoard.assisted.card.errorRefused': 'Le paiement a été refusé : aucun montant ne t’a été prélevé. Essaie avec une autre carte ou avec PayPal.',
  'jobBoard.assisted.card.errorInvalidRegister': 'Vérifie les données de la carte et, s’il est là, active « Enregistrer pour de futurs paiements ».',
  'jobBoard.assisted.paidConfirmedAuthorized': 'Carte enregistrée : tu ne paies rien aujourd’hui. Nous prélevons {amount} seulement une fois la candidature envoyée. Tu peux maintenant envoyer le CV et les informations nécessaires pour cette offre.',
  'jobBoard.assisted.chargeFailed.body': 'La candidature a été envoyée, mais nous n’avons pas pu prélever {amount} sur ta carte. Tu peux payer maintenant avec la carte de ton choix.',

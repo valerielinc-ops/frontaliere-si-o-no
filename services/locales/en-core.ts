@@ -1007,6 +1007,7 @@ const enCore: Record<string, string> = {
  'jobBoard.assisted.card.errorChooseMethod': 'Choose how to pay first: card or PayPal.',
  'jobBoard.assisted.card.errorCancelled': 'Payment cancelled: you have not been charged.',
  'jobBoard.assisted.card.errorNoResponse': 'No response from the payment. Check your connection and try again.',
+ 'jobBoard.assisted.card.errorRefused': 'The payment was declined: you have not been charged. Try another card or PayPal.',
  'jobBoard.assisted.card.errorInvalidRegister': 'Check your card details and, if it’s there, turn on “Save for future payments”.',
  'jobBoard.assisted.paidConfirmedAuthorized': 'Card saved: you pay nothing today. We charge {amount} only once the application is sent. You can now send the CV and details needed for this listing.',
  'jobBoard.assisted.chargeFailed.body': 'The application was sent, but we couldn’t charge {amount} to your card. You can pay now with a card of your choice.',
