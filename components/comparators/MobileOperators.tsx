@@ -11,7 +11,7 @@ import AffiliateLink from '@/components/shared/AffiliateLink';
 import PartnerRecommendations from '@/components/shared/PartnerRecommendations';
 import DataFreshness from '@/components/shared/DataFreshness';
 
-import { mobilePlansOn, type MobileOperator } from '../../data/mobileOperators';
+import { MOBILE_OPERATORS_CHECKED_ON, mobilePlansOn, type MobileOperator } from '../../data/mobileOperators';
 
 const operators = mobilePlansOn(new Date().toISOString().slice(0, 10));
 
@@ -129,7 +129,7 @@ const MobileOperators: React.FC = () => {
  <p className="text-muted text-lg">
  {t('mobile.subtitle')}
  </p>
- <div className="mt-3"><DataFreshness lastUpdated="2026-06" source="Operatori ufficiali" variant="badge" /></div>
+ <div className="mt-3"><DataFreshness lastUpdated={MOBILE_OPERATORS_CHECKED_ON} source="Operatori ufficiali" variant="badge" /></div>
  </div>
 
  {/* Warning Banner */}

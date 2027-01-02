@@ -323,7 +323,7 @@ const enComparatori: Record<string, string> = {
  'mobile.tipsTitle': 'Tips for Cross-Border Workers',
  'mobile.whichOperator': 'Which operator to choose?',
  'mobile.operatorTip1': 'If you live in Italy and work in Switzerland: Vodafone, Fastweb and ho. Mobile apply Roam-Like-Home to CH from September 2025 (up to 32 GB included). Spusu Oltreconfine includes 10 GB dedicated to CH at €9.98/month.',
- 'mobile.operatorTip2': 'If you live in Switzerland and work in Italy: Wingo Europe Go and Sunrise Swiss Travel+ (unlimited in 8 EU countries including IT) offer the best value.',
+ 'mobile.operatorTip2': 'If you live in Switzerland and work in Italy: Wingo Europe Go includes 8 GB in the EU, Sunrise Swiss Travel+ 40 GB at high speed in 8 countries, Italy included.',
  'mobile.operatorTip3': 'TIM and WindTre do not include CH in Roam Like Home: dedicated passes are required (TIM Opzione Svizzera €5/5GB, WindTre Travel Pass €19.99/15GB). Very Mobile has the Giga Svizzera option (10 GB at €4.99/week).',
  'mobile.tricksTitle': 'Tricks and tips',
  'mobile.trick1': 'Dual SIM: Many cross-border workers use 2 SIMs (one IT + one CH) for the best coverage',

@@ -52,15 +52,16 @@ export const MOBILE_OPERATORS: MobileOperator[] = [
  included: false,
  monthlyFee: 4.99,
  dataLimit: 5,
- notes: 'Opzione "5 GB in Svizzera" 4.99€/mese per 5 GB dati. Attivabile una volta al mese, si disattiva dopo 30 gg. Senza opzione: tariffe Extra UE.'
+ notes: 'Opzione "5 GB in Svizzera" 4.99€/mese per 5 GB dati. Attivabile una volta al mese, si disattiva dopo un mese. Senza opzione: tariffe Extra UE.'
  },
  setupCost: 9.99,
  contractType: 'prepagato',
  color: 'from-danger-strong to-warning-strong',
- features: ['Top 250 Plus — 250 GB + 5G', 'Opzione CH 4.99€ per 5 GB', 'Prezzo per sempre'],
+ features: ['TOP 250 — 250 GB + 5G', 'Opzione CH 4.99€ per 5 GB', 'Prezzo per sempre'],
  website: 'https://www.iliad.it/offerte-iliad-mobile.html',
  sourceUrl: 'https://www.iliad.it/offerte-iliad-mobile.html',
- checkedOn: '2026-05',
+ checkedOn: '2027-01-02',
+ offerEndsOn: '2027-01-21',
  },
  {
  name: 'ho. Mobile',
@@ -73,15 +74,15 @@ export const MOBILE_OPERATORS: MobileOperator[] = [
  roamingInSwitzerland: {
  included: true,
  dataLimit: 11.4,
- notes: 'Roaming CH gratuito come UE dall\'8 settembre 2025 (Roam Like At Home esteso). FUP roaming UE/CH 11.4 GB per la fascia 6.95€ (calcolata sul prezzo del piano).'
+ notes: 'Roaming CH gratuito come UE dall\'8 settembre 2025 (Roam Like At Home esteso). 11.4 GB utilizzabili in UE e Svizzera con il piano da 6.95€. Attivazione 2.99€ per i numeri nuovi e per chi arriva da alcuni operatori, 29.90€ per chi arriva da TIM, WindTre, Very, Vodafone o Fastweb.'
  },
  setupCost: 2.99,
  contractType: 'prepagato',
  color: 'from-success-strong to-success-strong',
- features: ['Roam Like Home CH dal 09/2025', 'Rete Vodafone', '5G incluso', 'Da 6.95€ per sempre'],
- website: 'https://www.ho-mobile.it/tutte-le-offerte.html',
- sourceUrl: 'https://www.ho-mobile.it/tutte-le-offerte.html',
- checkedOn: '2026-05',
+ features: ['Roam Like Home CH dal 09/2025', 'Rete Vodafone', '5G incluso', '150 GB a 6.95€ al mese'],
+ website: 'https://www.ho-mobile.it/tutte-le-offerte',
+ sourceUrl: 'https://www.ho-mobile.it/tutte-le-offerte',
+ checkedOn: '2027-01-02',
  },
  {
  name: 'Vodafone',
@@ -94,15 +95,15 @@ export const MOBILE_OPERATORS: MobileOperator[] = [
  roamingInSwitzerland: {
  included: true,
  dataLimit: 32,
- notes: 'Roaming CH come Italia dal 5 settembre 2025 per clienti offerte Privati. Vodafone Start: 32 GB UE+UK+Svizzera inclusi.'
+ notes: 'Roaming CH come Italia dal 5 settembre 2025 per clienti offerte Privati. Vodafone Start: 32 GB utilizzabili in UE, Regno Unito e Svizzera (17 GB + 15 GB extra).'
  },
  setupCost: 10,
  contractType: 'prepagato',
  color: 'from-danger-strong to-danger-strong-hover',
  features: ['32 GB roaming CH inclusi', 'Roam Like Home CH dal 09/2025', '5G disponibile'],
- website: 'https://www.vodafone.it/offerte/mobile',
- sourceUrl: 'https://www.vodafone.it/offerte/mobile',
- checkedOn: '2026-05',
+ website: 'https://privati.vodafone.it/mobile/telefonia-mobile/mobile-start',
+ sourceUrl: 'https://privati.vodafone.it/mobile/telefonia-mobile/mobile-start',
+ checkedOn: '2027-01-02',
  },
  {
  name: 'TIM Mobile Digital',
@@ -116,15 +117,15 @@ export const MOBILE_OPERATORS: MobileOperator[] = [
  included: false,
  monthlyFee: 5,
  dataLimit: 5,
- notes: 'TIM Opzione Svizzera 5€/mese: 5 GB + 500 min (250 chiamate CH/IT, 250 in ricezione). Condizioni lette a maggio 2026, da riverificare con TIM. Solo prepagati TIM.'
+ notes: 'TIM Opzione Svizzera 5€/mese: 5 GB + 500 min (250 chiamate CH/IT, 250 in ricezione), attivabile entro il 28 febbraio 2027. In alternativa Opzione Svizzera MAXI 9.99€/mese: 15 GB + 500 min. Solo prepagati TIM.'
  },
  setupCost: 10,
  contractType: 'prepagato',
  color: 'from-accent-strong to-accent-strong-hover',
- features: ['150 GB in 5G ULTRA', 'Opzione CH 5€ per 5 GB + 500 min', 'Copertura eccellente'],
- website: 'https://www.tim.it/offerte/mobile',
- sourceUrl: 'https://www.tim.it/offerte/mobile',
- checkedOn: '2026-05',
+ features: ['150 GB in 5G ULTRA', 'Opzione CH 5€ per 5 GB + 500 min', 'Solo online, con eSIM'],
+ website: 'https://www.tim.it/mobile/sim-solo-online',
+ sourceUrl: 'https://www.tim.it/mobile/sim-solo-online',
+ checkedOn: '2027-01-02',
  },
  {
  name: 'WindTre',
@@ -239,24 +240,22 @@ export const MOBILE_OPERATORS: MobileOperator[] = [
  name: 'Salt Travel',
  slug: 'salt-travel',
  country: 'CH',
- monthlyCost: 29.95,
+ monthlyCost: 96.95,
  dataGB: 'illimitati',
  minutes: 'illimitati',
  sms: 'illimitati',
  roamingInItaly: {
  included: true,
  dataLimit: 20,
- notes: 'Dati illimitati UE/USA/CAN (20 GB high-speed) + 100 min in roaming. Sconto -68% a vita online.'
+ notes: 'Dati illimitati UE/USA/CAN (20 GB ad alta velocità) + 100 min in roaming.'
  },
- setupCost: 0,
+ setupCost: 59.95,
  contractType: 'abbonamento',
  color: 'from-warning-strong to-warning-strong-hover',
- features: ['Dati illimitati CH+UE', '20 GB high-speed roaming', 'Sconto -68% a vita'],
+ features: ['Dati illimitati CH+UE', '20 GB ad alta velocità in UE', '100 min in roaming'],
  website: 'https://www.salt.ch/en/mobile/plans/travel',
  sourceUrl: 'https://www.salt.ch/en/mobile/plans/travel',
- checkedOn: '2026-12-28',
- offerEndsOn: '2026-12-28',
- regularMonthlyCost: 96.95,
+ checkedOn: '2027-01-02',
  },
  {
  name: 'Salt Swiss Max',
@@ -269,38 +268,38 @@ export const MOBILE_OPERATORS: MobileOperator[] = [
  roamingInItaly: {
  included: true,
  dataLimit: 1,
- notes: 'Solo 1 GB roaming UE incluso. Sconto -68% a vita online. Per chi usa poco il roaming.'
+ notes: 'Solo 1 GB roaming UE incluso, per chi usa poco il roaming. Chi ordina online durante l\'offerta tiene il prezzo scontato.'
  },
  setupCost: 0,
  contractType: 'abbonamento',
  color: 'from-warning-strong to-warning-strong',
- features: ['Dati illimitati CH', 'Solo 1 GB roaming UE', 'Sconto -68% a vita'],
+ features: ['Dati illimitati CH', 'Solo 1 GB roaming UE', 'Senza vincoli di durata'],
  website: 'https://www.salt.ch/en/mobile/plans/swiss-max',
  sourceUrl: 'https://www.salt.ch/en/mobile/plans/swiss-max',
- checkedOn: '2026-12-28',
- offerEndsOn: '2026-12-28',
+ checkedOn: '2027-01-02',
+ offerEndsOn: '2027-01-04',
  regularMonthlyCost: 73.95,
  },
  {
  name: 'Sunrise Swiss Travel+',
  slug: 'sunrise',
  country: 'CH',
- monthlyCost: 39.90,
+ monthlyCost: 41.40,
  dataGB: 'illimitati',
  minutes: 'illimitati',
  sms: 'illimitati',
  roamingInItaly: {
  included: true,
- dataLimit: 'illimitati',
- notes: 'Dati/min illimitati in 8 paesi UE — Italia inclusa (DE/AT/FR/IT/LI/GR/ES/PT). + 3 GB extra nel resto di Europa/USA/CAN. Esente da rincaro 08/2026.'
+ dataLimit: 40,
+ notes: 'Dati illimitati in 8 Paesi, Italia inclusa (DE/AT/FR/IT/LI/GR/ES/PT): 40 GB ad alta velocità, poi 256 kbit/s. Minuti illimitati. + 3 GB nel resto di Europa/USA/CAN.'
  },
  setupCost: 0,
  contractType: 'abbonamento',
  color: 'from-warning-strong to-danger-strong-hover',
- features: ['Illim 8 paesi UE (Italia inclusa)', '+ 3 GB extra USA/CAN', 'Min/SMS illim'],
- website: 'https://www.sunrise.ch/en/mobile/swiss-travel-product-page',
- sourceUrl: 'https://www.sunrise.ch/en/mobile/swiss-travel-product-page',
- checkedOn: '2026-05',
+ features: ['40 GB ad alta velocità in 8 Paesi (Italia inclusa)', '+ 3 GB resto d\'Europa/USA/CAN', 'Min/SMS illim'],
+ website: 'https://www.sunrise.ch/en/mobile/swiss-travel-plus',
+ sourceUrl: 'https://www.sunrise.ch/en/mobile/swiss-travel-plus',
+ checkedOn: '2027-01-02',
  },
  {
  name: 'Yallo Europe',
@@ -390,27 +389,32 @@ export const MOBILE_OPERATORS: MobileOperator[] = [
  checkedOn: '2026-12-28',
  },
  {
- name: 'Digitec Connect',
- slug: 'digitec-connect',
+ name: 'Salt Europe Data',
+ slug: 'salt-europe-data',
  country: 'CH',
- monthlyCost: 25,
- dataGB: 3,
+ monthlyCost: 29.95,
+ dataGB: 'illimitati',
  minutes: 'illimitati',
  sms: 'illimitati',
  roamingInItaly: {
  included: true,
- dataLimit: 1,
- notes: '1 GB roaming UE/USA. Family+Friends di 5: data flat nazionale a 25 CHF/sub. Senza attivazione.'
+ dataLimit: 20,
+ notes: 'Dati illimitati in Europa, Italia inclusa: 20 GB ad alta velocità, poi 128 kbit/s. Chi ordina online durante l\'offerta tiene il prezzo scontato.'
  },
  setupCost: 0,
  contractType: 'abbonamento',
- color: 'from-success-strong to-accent-strong-hover',
- features: ['Rete Sunrise', 'No attivazione', 'Sconto Family+Friends'],
- website: 'https://www.digitecconnect.ch',
- sourceUrl: 'https://www.digitecconnect.ch',
- checkedOn: '2026-05',
+ color: 'from-warning-strong to-warning-strong',
+ features: ['Dati illimitati CH', '20 GB ad alta velocità in Europa', 'Senza vincoli di durata'],
+ website: 'https://www.salt.ch/en/mobile/plans/europe-data',
+ sourceUrl: 'https://www.salt.ch/en/mobile/plans/europe-data',
+ checkedOn: '2027-01-02',
+ offerEndsOn: '2027-01-04',
+ regularMonthlyCost: 96.95,
  }
 ];
+
+/** Day of the latest check among the plans, for the freshness badge. */
+export const MOBILE_OPERATORS_CHECKED_ON = MOBILE_OPERATORS.map(({ checkedOn }) => checkedOn).sort().at(-1)!;
 
 /**
  * The list as it stands on a given day: once an offer has ended, a plan with a
