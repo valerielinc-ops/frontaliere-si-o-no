@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import liveRegistry from '../data/pharmacy-sources-registry.json';
 import liveSnapshot from '../data/pharmacy-duties-swiss-cantons.json';
 import {
+  SWISS_CANTON_DUTY_MAX_AGE_MS,
   buildSwissCantonDutyCoverage,
   type SwissCantonDutySnapshot,
 } from '../services/pharmacies/swissCantonDuty';
@@ -160,7 +161,7 @@ describe('Swiss canton duty coverage', () => {
     expect(result.diagnostics[0]).toContain('JU: snapshot freshness is stale');
   });
 
-  it('keeps the checked-in stale Jura release out while accepting fresh canton releases', () => {
+  it('publishes only fresh release-ready checked-in canton snapshots', () => {
     const fetchedAt = liveSnapshot.generatedAt;
     const result = buildSwissCantonDutyCoverage({
       now: new Date(fetchedAt),
@@ -170,13 +171,21 @@ describe('Swiss canton duty coverage', () => {
       includeGeneva: false,
     });
 
-    // Jura's checked-in snapshot was last fetched on 10 December, while the
-    // current release is 26 December. Its rows may cover the selected week,
-    // but stale source data must not be published as current duty coverage.
-    expect(result.operationalCantons.map((canton) => canton.code)).not.toContain('JU');
-    expect(result.diagnostics.join('\n')).toContain('JU: snapshot is not release-ready');
-    expect(result.diagnostics.join('\n')).toContain('snapshot state is stale');
-    expect(result.operationalCantons.map((canton) => canton.code)).toContain('BS');
+    const liveSnapshots = liveSnapshot.snapshots as unknown as Record<string, SwissCantonDutySnapshot>;
+    expect(result.operationalCantons.length).toBeGreaterThan(0);
+    for (const { code } of result.operationalCantons) {
+      const currentSnapshot = liveSnapshots[code];
+      expect(currentSnapshot).toBeDefined();
+      if (!currentSnapshot) continue;
+
+      expect(currentSnapshot._releaseReady).toBe(true);
+      expect(currentSnapshot._state).toBe('fresh');
+      expect(currentSnapshot._release.state).toBe('fresh');
+      const ageMs = Date.parse(fetchedAt) - Date.parse(currentSnapshot._fetchedAt || '');
+      expect(Number.isFinite(ageMs)).toBe(true);
+      expect(ageMs).toBeGreaterThanOrEqual(-60 * 60 * 1000);
+      expect(ageMs).toBeLessThanOrEqual(SWISS_CANTON_DUTY_MAX_AGE_MS);
+    }
     expect(result.operationalCantons.every((canton) => canton.duties.length > 0)).toBe(true);
   });
 });
