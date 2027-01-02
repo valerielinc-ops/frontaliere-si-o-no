@@ -90,6 +90,7 @@ jobs:
     timeout-minutes: 330
     steps:
       - name: Checkout
+        id: checkout
         uses: actions/checkout@v7
         with:
           # The queue is pushed with the ruleset-bypass PAT loaded below. Do
@@ -97,6 +98,10 @@ jobs:
           # takes precedence over the PAT URL and turns the eventual push into
           # a github-actions[bot] push, which GH013 rejects on main.
           persist-credentials: false
+          # Senza `ref` il checkout usa il commit fissato alla creazione della
+          # run: un giro rimasto in coda ripartiva dallo stato precedente e
+          # perdeva tutto al push (run 53284816432).
+          ref: ${{ github.ref }}
 
       - uses: actions/setup-node@v7
         with:
@@ -251,6 +256,31 @@ jobs:
             exit 0
           fi
           git commit -m 'prospector: aggiorna coda candidati, registro piattaforme e report qualita'
+          bash scripts/lib/git-push-with-retry.sh \
+            --branch "$GITHUB_REF_NAME" \
+            --in-place-resolver-cmd 'node scripts/lib/resolve-prospector-conflicts.mjs && git add -A'
+
+      - name: Save the Places count when the queue was not saved
+        # Le richieste a Places sono gia' state fatte anche se uno stadio o il
+        # push della coda fallisce: senza il conteggio il tetto mensile mente.
+        if: ${{ !success() && steps.checkout.outcome == 'success' }}
+        env:
+          START_SHA: ${{ steps.checkout.outputs.commit }}
+        run: |
+          set -euo pipefail
+          usage=data/prospector/google-places-usage.json
+          git rebase --abort 2>/dev/null || true
+          cp "$usage" "$RUNNER_TEMP/places-usage.json"
+          git reset --hard --quiet "$START_SHA"
+          git clean -fdq data/prospector
+          cp "$RUNNER_TEMP/places-usage.json" "$usage"
+          if git diff --quiet -- "$usage"; then
+            echo 'Nessuna richiesta Places da registrare.'
+            exit 0
+          fi
+          git config user.name  'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git commit -m 'prospector: registra le richieste Places del giro non salvato' -- "$usage"
           bash scripts/lib/git-push-with-retry.sh \
             --branch "$GITHUB_REF_NAME" \
             --in-place-resolver-cmd 'node scripts/lib/resolve-prospector-conflicts.mjs && git add -A'

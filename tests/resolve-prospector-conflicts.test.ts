@@ -761,6 +761,17 @@ describe('Prospector rebase conflict resolver', () => {
     expect(merged.cantons.TI).toEqual(upstream.cantons.TI);
   });
 
+  it('somma le richieste Places di due run concorrenti e si ferma al tetto', () => {
+    const usage = (month: string, requests: number) => ({ schemaVersion: 1, month, googlePlaces: { requests } });
+    const merge = (base: unknown, upstream: unknown, local: unknown) =>
+      mergeProspectorPath('data/prospector/google-places-usage.json', base, upstream, local);
+    // Run 53275896609 e 53284816432: entrambe partite da 220.
+    expect(merge(usage('2027-01', 220), usage('2027-01', 433), usage('2027-01', 443))).toEqual(usage('2027-01', 656));
+    expect(merge(usage('2027-01', 600), usage('2027-01', 790), usage('2027-01', 780))).toEqual(usage('2027-01', 800));
+    expect(merge(usage('2026-12', 800), usage('2027-01', 30), usage('2026-12', 790))).toEqual(usage('2027-01', 30));
+    expect(merge(usage('2026-12', 800), usage('2027-01', 30), usage('2027-01', 12))).toEqual(usage('2027-01', 42));
+  });
+
   it('non accetta un path conflitto inatteso', () => {
     expect(() => mergeProspectorPath('data/prospector/unknown.json', {}, {}, {})).toThrow(/unsupported Prospector conflict/);
   });
