@@ -1,7 +1,7 @@
 {
   "crawlerKey": "eqe-ch",
-  "assembledAt": "2026-12-31T22:58:01.729Z",
-  "runId": "179875087229979181",
+  "assembledAt": "2027-01-02T10:54:29.656Z",
+  "runId": "179888047129981341",
   "jobs": [
     {
       "id": "eqe-ch-cd2550fe8716",
@@ -34,13 +34,13 @@
       "url": "https://eqe.ch/unternehmen-2/offene-stellen/anlagen-und-apparatebauer-schweisser-w-m-d-pensum-100",
       "source": "eqe AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:57:49.862Z",
+      "crawledAt": "2027-01-02T10:53:59.154Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "4600",
-      "streetAddress": "Olten",
+      "streetAddress": "Tannwaldstrasse 92",
       "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
@@ -84,8 +84,22 @@
           "unitText": "YEAR"
         }
       },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T22:57:49.862Z",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "eqe AG",
+        "streetAddress": "Tannwaldstrasse 92",
+        "postalCode": "4600",
+        "registeredName": "eqe AG",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "4600",
+        "addressLocality": "Olten",
+        "addressRegion": "SO",
+        "checkedAt": "2027-01-02T00:38:04.347Z"
+      },
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-02-20T10:53:59.154Z",
       "validThroughSource": "last-observed-window"
     }
   ]
