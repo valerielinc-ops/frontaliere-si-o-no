@@ -1,7 +1,7 @@
 {
   "key": "omega",
   "label": "OMEGA SA",
-  "generatedAt": "2027-01-02T02:11:53.184Z",
+  "generatedAt": "2027-01-02T10:36:08.676Z",
   "total": 3,
   "discovered": null,
   "parsed": 3,
@@ -15,63 +15,16 @@
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 70219,
-  "avgDurationMs": 70219,
+  "durationMs": 215941,
+  "avgDurationMs": 215941,
   "durationHistory": [
-    70219
+    215941
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "omega-35481",
-      "slug": "apprendistato-di-operatore-trice-in-orologeria-afp-omega-sa-biel-bienne",
-      "company": "OMEGA SA",
-      "companyKey": "omega",
-      "companyDomain": "omegawatches.com",
-      "title": "APPRENTISSAGE OPÉRATEUR·RICE EN HORLOGERIE AFP",
-      "location": "Ticino",
-      "canton": "TI",
-      "url": "https://www.swatchgroup.com/fr/job/35481",
-      "source": "OMEGA SA Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-30T10:23:51.574Z",
-      "addressLocality": "Ticino",
-      "addressRegion": "TI",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Tecnica",
-      "contract": "permanent",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "intern",
-      "sector": "Orologeria di lusso",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-09T15:06:51+01:00",
-      "postedDate": "2026-12-09T15:06:51+01:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.swatchgroup.com/fr/job/35481",
-      "firstSeenAt": "2026-07-28T11:52:27.421Z",
-      "salaryMin": 7700,
-      "salaryMax": 15500,
-      "salarySource": "estimated",
-      "streetAddress": "Ticino",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T10:23:51.574Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-30T22:22:45.051Z",
-      "_qualityScore": 96,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 24,
-        "translation": 25,
-        "completeness": 22
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "id": "omega-35936",
@@ -85,7 +38,7 @@
       "url": "https://www.swatchgroup.com/de/job/35936",
       "source": "OMEGA SA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T02:11:36.158Z",
+      "crawledAt": "2027-01-02T10:35:57.569Z",
       "addressLocality": "Berne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -108,7 +61,7 @@
       "salaryMax": 96800,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T02:11:36.158Z",
+      "validThrough": "2027-03-19T10:35:57.569Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 100,
       "_qualityBreakdown": {
@@ -130,7 +83,7 @@
       "url": "https://www.swatchgroup.com/fr/job/36366",
       "source": "OMEGA SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-02T02:11:33.538Z",
+      "crawledAt": "2027-01-02T10:35:37.965Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -153,7 +106,7 @@
       "salaryMax": 151000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-30T02:11:33.538Z",
+      "validThrough": "2027-03-30T10:35:37.965Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 100,
       "_qualityBreakdown": {
@@ -175,7 +128,7 @@
       "url": "https://www.swatchgroup.com/fr/job/36381",
       "source": "OMEGA SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-02T02:11:31.283Z",
+      "crawledAt": "2027-01-02T10:35:29.400Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -198,7 +151,7 @@
       "salaryMax": 14300,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-31T02:11:31.283Z",
+      "validThrough": "2027-03-31T10:35:29.400Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 100,
       "_qualityBreakdown": {
@@ -209,5 +162,5 @@
       }
     }
   ],
-  "codeCommit": "3a7519949607bf4796493b8e8a8d841eb16a26f4"
+  "codeCommit": "ecd63a9abf0938202c0bcf746e445dc1d61cbb3c"
 }

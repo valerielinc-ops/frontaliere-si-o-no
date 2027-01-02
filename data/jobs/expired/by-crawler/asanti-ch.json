@@ -2329,22 +2329,36 @@
       "export-spezialist-in-sales-administration-mehrsprachig-amp-8211-100-alle-8000-zurich-und",
       "export-spezialist-in-sales-administration-mehrsprachig-100-alle-asanti-ag-zurich",
       "export-spezialist-in-sales-administration-mehrsprachig-100-alle-8000-zurich-und",
-      "specialista-export-amministrazione-vendite-multilingue-100-tutti-i-generi-asanti-ag-8000-zurich-und-umgebung"
+      "specialista-export-amministrazione-vendite-multilingue-100-tutti-i-generi-asanti-ag-8000-zurich-und-umgebung",
+      "export-specialist-sales-administration-multilingue-100-tutti-asanti-ag-zurich",
+      "export-specialist-sales-administration-multilingue-100-tutti-asanti-ag-8000-zurich-und-umgebung",
+      "specialiste-en-exportation-administration-des-ventes-multilingue-100-tout-asanti-ag-8000-zurich-und-umgebung"
     ],
     "previousSlugsByLocale": {
       "it": [
         "export-spezialist-in-sales-administration-mehrsprachig-amp-8211-100-alle-8000-zurich-und",
         "export-spezialist-in-sales-administration-mehrsprachig-100-alle-asanti-ag-zurich",
-        "specialista-export-amministrazione-vendite-multilingue-100-tutti-i-generi-asanti-ag-8000-zurich-und-umgebung"
+        "specialista-export-amministrazione-vendite-multilingue-100-tutti-i-generi-asanti-ag-8000-zurich-und-umgebung",
+        "export-specialist-sales-administration-multilingue-100-tutti-asanti-ag-zurich",
+        "export-specialist-sales-administration-multilingue-100-tutti-asanti-ag-8000-zurich-und-umgebung"
       ],
       "en": [
-        "export-spezialist-in-sales-administration-mehrsprachig-100-alle-8000-zurich-und"
+        "export-spezialist-in-sales-administration-mehrsprachig-100-alle-8000-zurich-und",
+        "export-spezialist-in-sales-administration-mehrsprachig-100-alle-asanti-ag-zurich",
+        "export-spezialist-in-sales-administration-mehrsprachig-amp-8211-100-alle-8000-zurich-und",
+        "export-specialist-sales-administration-multilingue-100-tutti-asanti-ag-8000-zurich-und-umgebung"
       ],
       "fr": [
-        "export-spezialist-in-sales-administration-mehrsprachig-100-alle-8000-zurich-und"
+        "export-spezialist-in-sales-administration-mehrsprachig-100-alle-8000-zurich-und",
+        "specialiste-en-exportation-administration-des-ventes-multilingue-100-tout-asanti-ag-8000-zurich-und-umgebung",
+        "export-spezialist-in-sales-administration-mehrsprachig-100-alle-asanti-ag-zurich",
+        "export-spezialist-in-sales-administration-mehrsprachig-amp-8211-100-alle-8000-zurich-und",
+        "export-specialist-sales-administration-multilingue-100-tutti-asanti-ag-8000-zurich-und-umgebung"
       ],
       "de": [
-        "export-spezialist-in-sales-administration-mehrsprachig-amp-8211-100-alle-8000-zurich-und"
+        "export-spezialist-in-sales-administration-mehrsprachig-amp-8211-100-alle-8000-zurich-und",
+        "export-spezialist-in-sales-administration-mehrsprachig-100-alle-asanti-ag-zurich",
+        "export-specialist-sales-administration-multilingue-100-tutti-asanti-ag-8000-zurich-und-umgebung"
       ]
     },
     "postalCode": "8001",
@@ -2361,8 +2375,52 @@
         "slug": "specialista-export-amministrazione-vendite-multilingue-100-tutti-i-generi-asanti-ag-zurich",
         "path": "/cerca-lavoro-ticino/specialista-export-amministrazione-vendite-multilingue-100-tutti-i-generi-asanti-ag-zurich",
         "canton": "TI"
+      },
+      {
+        "locale": "it",
+        "slug": "export-specialist-sales-administration-multilingue-100-tutti-asanti-ag-zurich",
+        "path": "/cerca-lavoro-ticino/export-specialist-sales-administration-multilingue-100-tutti-asanti-ag-zurich",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "export-specialist-sales-administration-multilingue-100-tutti-asanti-ag-zurich",
+        "path": "/en/find-jobs-zurich/export-specialist-sales-administration-multilingue-100-tutti-asanti-ag-zurich",
+        "canton": "ZH"
+      },
+      {
+        "locale": "de",
+        "slug": "export-specialist-sales-administration-multilingue-100-tutti-asanti-ag-zurich",
+        "path": "/de/jobs-in-zurich/export-specialist-sales-administration-multilingue-100-tutti-asanti-ag-zurich",
+        "canton": "ZH"
+      },
+      {
+        "locale": "fr",
+        "slug": "export-specialist-sales-administration-multilingue-100-tutti-asanti-ag-zurich",
+        "path": "/fr/trouver-emploi-zurich/export-specialist-sales-administration-multilingue-100-tutti-asanti-ag-zurich",
+        "canton": "ZH"
       }
-    ]
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "export-specialist-sales-administration-multilingue-100-tutti-asanti-ag-8000-zurich-und-umgebung": "ZH"
+      },
+      "en": {
+        "export-spezialist-in-sales-administration-mehrsprachig-100-alle-asanti-ag-zurich": "ZH",
+        "export-spezialist-in-sales-administration-mehrsprachig-amp-8211-100-alle-8000-zurich-und": "ZH",
+        "export-specialist-sales-administration-multilingue-100-tutti-asanti-ag-8000-zurich-und-umgebung": "ZH"
+      },
+      "de": {
+        "export-spezialist-in-sales-administration-mehrsprachig-100-alle-asanti-ag-zurich": "ZH",
+        "export-specialist-sales-administration-multilingue-100-tutti-asanti-ag-8000-zurich-und-umgebung": "ZH"
+      },
+      "fr": {
+        "specialiste-en-exportation-administration-des-ventes-multilingue-100-tout-asanti-ag-8000-zurich-und-umgebung": "ZH",
+        "export-spezialist-in-sales-administration-mehrsprachig-100-alle-asanti-ag-zurich": "ZH",
+        "export-spezialist-in-sales-administration-mehrsprachig-amp-8211-100-alle-8000-zurich-und": "ZH",
+        "export-specialist-sales-administration-multilingue-100-tutti-asanti-ag-8000-zurich-und-umgebung": "ZH"
+      }
+    }
   },
   {
     "id": "asanti-ch-86ff63bfa630",
@@ -3433,11 +3491,13 @@
     "sector": "Altro",
     "expiredAt": "2026-12-04T21:46:28.084Z",
     "previousSlugs": [
-      "nachtchauffeur-ce-m-w-100-8105-regensdorf-asanti-ch-ch"
+      "nachtchauffeur-ce-m-w-100-8105-regensdorf-asanti-ch-ch",
+      "autista-notturno-ce-m-f-100-asanti-ag-regensdorf"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "nachtchauffeur-ce-m-w-100-8105-regensdorf-asanti-ch-ch"
+        "nachtchauffeur-ce-m-w-100-8105-regensdorf-asanti-ch-ch",
+        "autista-notturno-ce-m-f-100-asanti-ag-regensdorf"
       ],
       "en": [
         "nachtchauffeur-ce-m-w-100-8105-regensdorf-asanti-ch-ch"
@@ -3464,7 +3524,33 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://asanti.ch/job/nachtchauffeur-ce-m-w-100-2",
-    "firstSeenAt": "2026-12-03T09:33:59.320Z"
+    "firstSeenAt": "2026-12-03T09:33:59.320Z",
+    "routeOwners": [
+      {
+        "locale": "it",
+        "slug": "autista-notturno-ce-m-f-100-asanti-ag-regensdorf",
+        "path": "/cerca-lavoro-ticino/autista-notturno-ce-m-f-100-asanti-ag-regensdorf",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "autista-notturno-ce-m-f-100-asanti-ag-regensdorf",
+        "path": "/en/find-jobs-zurich/autista-notturno-ce-m-f-100-asanti-ag-regensdorf",
+        "canton": "ZH"
+      },
+      {
+        "locale": "de",
+        "slug": "autista-notturno-ce-m-f-100-asanti-ag-regensdorf",
+        "path": "/de/jobs-in-zurich/autista-notturno-ce-m-f-100-asanti-ag-regensdorf",
+        "canton": "ZH"
+      },
+      {
+        "locale": "fr",
+        "slug": "autista-notturno-ce-m-f-100-asanti-ag-regensdorf",
+        "path": "/fr/trouver-emploi-zurich/autista-notturno-ce-m-f-100-asanti-ag-regensdorf",
+        "canton": "ZH"
+      }
+    ]
   },
   {
     "id": "asanti-ch-f48cbc1f9506",

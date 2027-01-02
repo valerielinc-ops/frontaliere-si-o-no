@@ -1,7 +1,7 @@
 {
   "key": "artisa-group",
   "label": "Artisa Group",
-  "generatedAt": "2027-01-01T23:11:24.870Z",
+  "generatedAt": "2027-01-02T10:43:54.430Z",
   "total": 2,
   "authoritativeEmptySnapshot": false,
   "authoritativeSnapshotVerified": true,
@@ -9,10 +9,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 17594,
-  "avgDurationMs": 17594,
+  "durationMs": 13842,
+  "avgDurationMs": 13842,
   "durationHistory": [
-    17594
+    13842
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
       "postedDate": "",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-31T23:11:24.534Z",
+      "validThrough": "2027-02-01T10:43:54.187Z",
       "id": "artisa-group-602dc2ab62a9",
       "salaryMin": 49500,
       "salaryMax": 74500,
@@ -53,7 +53,7 @@
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2027-01-01T23:11:24.534Z",
+      "crawledAt": "2027-01-02T10:43:54.187Z",
       "crawledAtSource": "slice-writer",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -86,7 +86,7 @@
       "postingDateSource": "unknown",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-31T23:11:24.534Z",
+      "validThrough": "2027-02-01T10:43:54.187Z",
       "id": "artisa-group-ce53cb93ea60",
       "salaryMin": 49500,
       "salaryMax": 74500,
@@ -97,7 +97,7 @@
       "firstSeenAt": "2026-10-07T21:40:39.703Z",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2027-01-01T23:11:24.534Z",
+      "crawledAt": "2027-01-02T10:43:54.187Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://artisagroup.com/carriera",
       "_qualityScore": 95,
@@ -109,5 +109,5 @@
       }
     }
   ],
-  "codeCommit": "9e63e8cd6e8d12673a4acef020eb7768ec3e5628"
+  "codeCommit": "ecd63a9abf0938202c0bcf746e445dc1d61cbb3c"
 }

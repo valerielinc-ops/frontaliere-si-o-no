@@ -1,7 +1,7 @@
 {
   "key": "integra-biosciences",
   "label": "INTEGRA Biosciences",
-  "generatedAt": "2027-01-02T03:32:29.619Z",
+  "generatedAt": "2027-01-02T09:59:37.461Z",
   "total": 4,
   "discovered": null,
   "parsed": 4,
@@ -13,16 +13,17 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 3,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 47464,
-  "avgDurationMs": 47464,
+  "unchangedCount": 3,
+  "durationMs": 27757,
+  "avgDurationMs": 27757,
   "durationHistory": [
-    47464
+    27757
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "integra-biosciences-33b677ab0fbd",
       "slug": "logistiker-cfc-m-w-d-100-integra-biosciences-zizers",
@@ -35,7 +36,7 @@
       "url": "https://jobs.integra-biosciences.com/Vacancies/355/Description/1?lang=ger",
       "source": "INTEGRA Biosciences Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T03:32:09.736Z",
+      "crawledAt": "2027-01-02T09:59:26.394Z",
       "addressLocality": "Zizers",
       "postalCode": "7205",
       "streetAddress": "Tardisstrasse 201",
@@ -55,25 +56,25 @@
       "pensum": "100%",
       "pensumMin": 100,
       "pensumMax": 100,
-      "needsRetranslation": true,
+      "firstSeenAt": "2027-01-02T03:32:09.736Z",
       "salaryMin": 58000,
       "salaryMax": 86500,
       "salarySource": "estimated",
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-24T03:32:09.736Z",
+      "validThrough": "2027-03-24T09:59:26.394Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-02T03:32:09.736Z",
-      "_qualityScore": 87,
+      "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 18,
-        "translation": 19,
+        "translation": 25,
         "completeness": 25
       }
     }
   ],
-  "updatedJobs": [
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "integra-biosciences-f0092d48e96e",
       "slug": "responsabile-tecnico-produzione-di-punte-m-w-d-100-integra-biosciences-zizers",
@@ -86,7 +87,7 @@
       "url": "https://jobs.integra-biosciences.com/Vacancies/354/Description/1?lang=ger",
       "source": "INTEGRA Biosciences Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T03:32:05.334Z",
+      "crawledAt": "2027-01-02T09:59:21.319Z",
       "addressLocality": "Zizers",
       "postalCode": "7205",
       "streetAddress": "Tardisstrasse 201",
@@ -107,14 +108,14 @@
       "pensum": "100%",
       "pensumMin": 100,
       "pensumMax": 100,
-      "firstSeenAt": "2026-12-15T12:13:45.487Z",
       "needsRetranslation": true,
+      "firstSeenAt": "2026-12-15T12:13:45.487Z",
       "salaryMin": 90000,
       "salaryMax": 123500,
       "salarySource": "estimated",
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T03:32:05.334Z",
+      "validThrough": "2027-03-11T09:59:21.319Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -136,7 +137,7 @@
       "url": "https://jobs.integra-biosciences.com/Vacancies/351/Description/1?lang=ger",
       "source": "INTEGRA Biosciences Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T03:31:59.740Z",
+      "crawledAt": "2027-01-02T09:59:15.910Z",
       "addressLocality": "Zizers",
       "postalCode": "7205",
       "streetAddress": "Tardisstrasse 201",
@@ -163,7 +164,7 @@
       "salarySource": "estimated",
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-28T03:31:59.740Z",
+      "validThrough": "2027-02-28T09:59:15.910Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -185,7 +186,7 @@
       "url": "https://jobs.integra-biosciences.com/Vacancies/350/Description/2?lang=eng",
       "source": "INTEGRA Biosciences Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2027-01-02T03:31:55.940Z",
+      "crawledAt": "2027-01-02T09:59:11.510Z",
       "addressLocality": "Zizers",
       "postalCode": "7205",
       "streetAddress": "Tardisstrasse 201",
@@ -212,7 +213,7 @@
       "salarySource": "estimated",
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-07T03:31:55.940Z",
+      "validThrough": "2027-02-07T09:59:11.510Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -223,7 +224,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "1783688c43d4f312b0d356c885ea2617d48dbf66"
+  "codeCommit": "ecd63a9abf0938202c0bcf746e445dc1d61cbb3c"
 }

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "assura-ch",
-  "assembledAt": "2027-01-01T10:57:19.685Z",
-  "runId": "179879407229979901",
+  "assembledAt": "2027-01-02T10:58:13.703Z",
+  "runId": "179888047129981341",
   "jobs": [
     {
       "id": "assura-ch-55ecee4d9c6f",
@@ -34,7 +34,7 @@
       "url": "https://www.assura.ch/fr/carriere/postes-a-pourvoir/responsable-model-ls",
       "source": "Assura, l’assicurazione malattie al suo fianco Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:57:07.394Z",
+      "crawledAt": "2027-01-02T10:57:49.349Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
       "postalCode": "1003",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-30T10:57:07.394Z",
+      "validThrough": "2027-03-30T10:57:49.349Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://www.assura.ch/fr/carriere/postes-a-pourvoir/chef-de-projet-ls",
       "source": "Assura, l’assicurazione malattie al suo fianco Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:57:07.393Z",
+      "crawledAt": "2027-01-02T10:57:49.348Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -163,7 +163,7 @@
       "postalCode": "1003",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-30T10:57:07.393Z",
+      "validThrough": "2027-03-30T10:57:49.348Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -197,7 +197,7 @@
       "url": "https://www.assura.ch/fr/carriere/postes-a-pourvoir/infirmier-conseil-psy-ma",
       "source": "Assura, l’assicurazione malattie al suo fianco Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:57:07.391Z",
+      "crawledAt": "2027-01-02T10:57:49.346Z",
       "addressLocality": "Le Mont-sur-Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -246,7 +246,7 @@
       "postalCode": "1052",
       "streetAddress": "Le Mont-sur-Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-06T10:57:07.391Z",
+      "validThrough": "2027-02-06T10:57:49.346Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -332,9 +332,7 @@
       "validThrough": "2027-03-30T11:04:17.513Z",
       "validThroughSource": "last-observed-window",
       "crawlerUnlistedSince": "2026-12-31T23:00:23.412Z",
-      "crawlerClosureCheckedAt": "2026-12-31T23:00:23.412Z",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T10:57:07.401Z"
+      "crawlerClosureCheckedAt": "2027-01-02T10:58:03.372Z"
     },
     {
       "id": "assura-ch-3bbdf9f3a33f",
@@ -423,9 +421,7 @@
       "validThroughSource": "last-observed-window",
       "retranslationAttempts": 2,
       "crawlerUnlistedSince": "2026-12-25T22:30:15.598Z",
-      "crawlerClosureCheckedAt": "2026-12-31T23:00:23.412Z",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T10:57:07.401Z"
+      "crawlerClosureCheckedAt": "2027-01-02T10:58:03.372Z"
     }
   ]
 }

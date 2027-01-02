@@ -1,7 +1,7 @@
 {
   "crawlerKey": "energy-vault",
-  "assembledAt": "2027-01-01T21:49:23.877Z",
-  "runId": "179883726829980621",
+  "assembledAt": "2027-01-02T09:51:05.092Z",
+  "runId": "179888047129981341",
   "jobs": [
     {
       "id": "energy-vault-681962a21b6a9332",
@@ -38,11 +38,11 @@
       "applyUrl": "https://jobs.lever.co/EnergyVault/c9ddb64a-da54-4fc0-a9ac-c33f8815bb1f",
       "source": "energy-vault-dedicated-crawler",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:49:14.037Z",
+      "crawledAt": "2027-01-02T09:50:55.691Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T21:49:14.037Z",
+      "validThrough": "2027-03-20T09:50:55.691Z",
       "previousSlugsByLocale": {
         "it": [
           "projektmanager-batteriespeichersysteme-energy-vault-switzerland-remote"
@@ -112,11 +112,11 @@
       "applyUrl": "https://jobs.lever.co/EnergyVault/f218122f-1146-4ce9-b240-2b24760dbc20",
       "source": "energy-vault-dedicated-crawler",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T21:49:14.036Z",
+      "crawledAt": "2027-01-02T09:50:55.690Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T21:49:14.036Z",
+      "validThrough": "2027-03-20T09:50:55.690Z",
       "firstSeenAt": "2026-12-19T22:03:22.653Z",
       "category": "engineering",
       "experienceLevel": "mid",
@@ -137,8 +137,22 @@
       "employmentType": "FULL_TIME",
       "postalCode": "6900",
       "addressLocality": "Lugano",
-      "streetAddress": "Lugano",
-      "streetAddressSource": "to-enrich",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Energy Vault",
+        "streetAddress": "Via Cantonale 19",
+        "postalCode": "6900",
+        "registeredName": "Energy Vault SA",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "6900",
+        "addressLocality": "Lugano",
+        "addressRegion": "TI",
+        "checkedAt": "2027-01-02T00:37:23.762Z"
+      },
+      "streetAddress": "Via Cantonale 19",
+      "streetAddressSource": "zefix-registry",
       "validThroughSource": "last-observed-window"
     }
   ]

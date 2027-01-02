@@ -1,7 +1,7 @@
 {
   "key": "apg-sga",
   "label": "APG|SGA",
-  "generatedAt": "2027-01-01T21:36:00.567Z",
+  "generatedAt": "2027-01-02T09:22:40.983Z",
   "total": 4,
   "discovered": null,
   "parsed": 4,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 4,
-  "durationMs": 12112,
-  "avgDurationMs": 12112,
+  "durationMs": 11597,
+  "avgDurationMs": 11597,
   "durationHistory": [
-    12112
+    11597
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -38,7 +38,7 @@
       "url": "https://jobs.apgsga.ch/publication/enterprise-architect-zuerich/yj9l55bo1bdmcbmc4foykxsn2c4aqovopuo84egbfppubz3rpwfhcvw88mtwa2s6",
       "source": "APG|SGA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:35:50.089Z",
+      "crawledAt": "2027-01-02T09:22:30.767Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -61,7 +61,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T21:35:50.089Z",
+      "validThrough": "2027-03-07T09:22:30.767Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -83,7 +83,7 @@
       "url": "https://jobs.apgsga.ch/publication/afficheur-in-luzern/d5ghm24fj85etmkmaa5y0gyyr3m8lmndl4jixwib32mmjpejmzq4qw717zzzm3vs",
       "source": "APG|SGA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:35:49.742Z",
+      "crawledAt": "2027-01-02T09:22:30.420Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -106,7 +106,7 @@
       "salarySource": "estimated",
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T21:35:49.742Z",
+      "validThrough": "2027-03-14T09:22:30.420Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -128,7 +128,7 @@
       "url": "https://jobs.apgsga.ch/publication/afficheur-in-bern/dh7sjqcmf68vaatpsxame0tybkc2pjjooxsvpw6p448dg04dhyulsth2g5fnjpzx",
       "source": "APG|SGA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:35:49.406Z",
+      "crawledAt": "2027-01-02T09:22:30.083Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -151,7 +151,7 @@
       "salarySource": "estimated",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T21:35:49.406Z",
+      "validThrough": "2027-03-14T09:22:30.083Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -173,7 +173,7 @@
       "url": "https://jobs.apgsga.ch/publication/business-engineer-in-zuerich/b1obn2krddkn3xy0qgzogtxv31fb5ea6togixmbdc3yvozell7nr12hoyoiqzqz3",
       "source": "APG|SGA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:35:49.067Z",
+      "crawledAt": "2027-01-02T09:22:29.743Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -196,7 +196,7 @@
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T21:35:49.067Z",
+      "validThrough": "2027-03-16T09:22:29.743Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -207,5 +207,5 @@
       }
     }
   ],
-  "codeCommit": "9e63e8cd6e8d12673a4acef020eb7768ec3e5628"
+  "codeCommit": "ecd63a9abf0938202c0bcf746e445dc1d61cbb3c"
 }

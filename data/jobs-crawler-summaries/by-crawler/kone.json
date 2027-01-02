@@ -1,7 +1,7 @@
 {
   "key": "kone",
   "label": "KONE",
-  "generatedAt": "2027-01-01T22:32:14.112Z",
+  "generatedAt": "2027-01-02T10:42:14.190Z",
   "total": 7,
   "discovered": null,
   "parsed": 7,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 7,
-  "durationMs": 15933,
-  "avgDurationMs": 15933,
+  "durationMs": 14662,
+  "avgDurationMs": 14662,
   "durationHistory": [
-    15933
+    14662
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
       "url": "https://kone.wd3.myworkdayjobs.com/en-US/Careers/job/Bern/Verkaufsberater-in-Neuanlagen---Region-Bern_R0663874",
       "source": "KONE Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:32:00.600Z",
+      "crawledAt": "2027-01-02T10:42:01.843Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -63,7 +63,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:32:00.600Z",
+      "validThrough": "2027-02-01T10:42:01.843Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -86,7 +86,7 @@
       "url": "https://kone.wd3.myworkdayjobs.com/en-US/Careers/job/Brttisellen/Aufzugsmonteur-in---Region-Luzern_R0664487",
       "source": "KONE Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:32:00.246Z",
+      "crawledAt": "2027-01-02T10:42:01.491Z",
       "addressLocality": "Brüttisellen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -113,7 +113,7 @@
       "postalCode": "8306",
       "streetAddress": "Brüttisellen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:32:00.246Z",
+      "validThrough": "2027-02-01T10:42:01.491Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -136,7 +136,7 @@
       "url": "https://kone.wd3.myworkdayjobs.com/en-US/Careers/job/Brttisellen/Servicetechnikerin-Aufzge---Region-Luzern_R0666713",
       "source": "KONE Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:31:59.893Z",
+      "crawledAt": "2027-01-02T10:42:01.138Z",
       "addressLocality": "Brüttisellen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -163,7 +163,7 @@
       "postalCode": "8306",
       "streetAddress": "Brüttisellen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T22:31:59.893Z",
+      "validThrough": "2027-02-23T10:42:01.138Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -186,7 +186,7 @@
       "url": "https://kone.wd3.myworkdayjobs.com/en-US/Careers/job/Brttisellen/Servicetechniker-Aufzge---Region-Horgen--Rschlikon-und-Umgebung_R0666347",
       "source": "KONE Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:31:59.540Z",
+      "crawledAt": "2027-01-02T10:42:00.785Z",
       "addressLocality": "Brüttisellen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -213,7 +213,7 @@
       "postalCode": "8306",
       "streetAddress": "Brüttisellen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T22:31:59.540Z",
+      "validThrough": "2027-02-14T10:42:00.785Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -236,7 +236,7 @@
       "url": "https://kone.wd3.myworkdayjobs.com/en-US/Careers/job/Sion/Rparateur-trice-Ascenseurs-Rgion-Valais-Vaud_R0667476-1",
       "source": "KONE Dedicated Parser (Workday)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T22:31:59.188Z",
+      "crawledAt": "2027-01-02T10:42:00.431Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -263,7 +263,7 @@
       "postalCode": "1950",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:31:59.188Z",
+      "validThrough": "2027-03-17T10:42:00.431Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -286,7 +286,7 @@
       "url": "https://kone.wd3.myworkdayjobs.com/en-US/Careers/job/Sion/Chef-fe-de-projet-Ascenseurs---Rgion-Valais-et-Haut-Valais_R0667727",
       "source": "KONE Dedicated Parser (Workday)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T22:31:58.835Z",
+      "crawledAt": "2027-01-02T10:42:00.079Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -310,7 +310,7 @@
       "postalCode": "1950",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T22:31:58.835Z",
+      "validThrough": "2027-03-29T10:42:00.079Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 99,
       "_qualityBreakdown": {
@@ -333,7 +333,7 @@
       "url": "https://kone.wd3.myworkdayjobs.com/en-US/Careers/job/Brttisellen/Servicetechniker-Aufzge---Region-Hinwil-Rti_R0667752",
       "source": "KONE Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:31:58.481Z",
+      "crawledAt": "2027-01-02T10:41:59.723Z",
       "addressLocality": "Brüttisellen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -360,7 +360,7 @@
       "postalCode": "8306",
       "streetAddress": "Brüttisellen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T22:31:58.481Z",
+      "validThrough": "2027-03-29T10:41:59.723Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -371,5 +371,5 @@
       }
     }
   ],
-  "codeCommit": "9e63e8cd6e8d12673a4acef020eb7768ec3e5628"
+  "codeCommit": "ecd63a9abf0938202c0bcf746e445dc1d61cbb3c"
 }

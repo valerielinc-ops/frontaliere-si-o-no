@@ -31,7 +31,6 @@
     "https://careers.abb/global/en/job/ABB1GLOBALJR00054756EXTERNALENGLOBAL/Platform-Rollout-Lead",
     "https://careers.abb/global/en/job/ABB1GLOBALJR00054787EXTERNALENGLOBAL/Finance-Data-Scientist-Specialist",
     "https://careers.abb/global/en/job/ABB1GLOBALJR00054910EXTERNALENGLOBAL/Local-Product-Line-Controller",
-    "https://careers.abb/global/en/job/ABB1GLOBALJR00054978EXTERNALENGLOBAL/Theoretical-Physicist---Applied-Mathematician---60---100",
     "https://careers.abb/global/en/job/ABB1GLOBALJR00055022EXTERNALENGLOBAL/Sales-Support-Specialist-w-m-d--80--100",
     "https://careers.abb/global/en/job/ABB1GLOBALJR00055170EXTERNALENGLOBAL/Head-of-Integration--flexible-location-_JR00055170-2",
     "https://careers.abb/global/en/job/ABB1GLOBALJR00055241EXTERNALENGLOBAL/Business-Development-Manager-Smart-Home---Partner-Ecosystem--m-f-d---80---100",
@@ -58,7 +57,7 @@
     "https://careers.abb/global/en/job/ABB1GLOBALJR00057182EXTERNALENGLOBAL/Field-Service-Technician--Region-East-Switzerland--f-m-d--80-100--_JR00057182-1"
   ],
   "notes": "Dedicated ABB crawler seeds from the careers.abb Phenom refineSearch API (country=Switzerland, CH-wide / all cantons), then resolves canonical careers.abb job detail URLs.",
-  "updatedAt": "2027-01-01T22:04:31.216Z",
+  "updatedAt": "2027-01-02T10:22:33.041Z",
   "seedMetaByUrl": {
     "https://careers.abb/global/en/job/ABB1GLOBALJR00054754EXTERNALENGLOBAL/ERP-Business-Program-Manager": {
       "location": "Zurich, Zurich, Switzerland",
@@ -108,7 +107,7 @@
       "companyDomain": "abb.ch",
       "contract": "Full-time"
     },
-    "https://careers.abb/global/en/job/ABB1GLOBALJR00053415EXTERNALENGLOBAL/Quality-Technician--80-100": {
+    "https://careers.abb/global/en/job/ABB1GLOBALJR00055711EXTERNALENGLOBAL/Electrical-Safety-Specialist--80---100": {
       "location": "Quartino, Ticino, Switzerland",
       "canton": "TI",
       "country": "CH",
@@ -116,7 +115,7 @@
       "companyDomain": "abb.ch",
       "contract": "Full-time"
     },
-    "https://careers.abb/global/en/job/ABB1GLOBALJR00055711EXTERNALENGLOBAL/Electrical-Safety-Specialist--80---100": {
+    "https://careers.abb/global/en/job/ABB1GLOBALJR00053415EXTERNALENGLOBAL/Quality-Technician--80-100": {
       "location": "Quartino, Ticino, Switzerland",
       "canton": "TI",
       "country": "CH",
@@ -132,7 +131,7 @@
       "companyDomain": "abb.ch",
       "contract": "Full-time"
     },
-    "https://careers.abb/global/en/job/ABB1GLOBALJR00053873EXTERNALENGLOBAL/Process-Quality-Specialist--80-100": {
+    "https://careers.abb/global/en/job/ABB1GLOBALJR00054327EXTERNALENGLOBAL/Quality-Control-Technician-f-m-d--80-100": {
       "location": "Quartino, Ticino, Switzerland",
       "canton": "TI",
       "country": "CH",
@@ -148,7 +147,7 @@
       "companyDomain": "abb.ch",
       "contract": "Full-time"
     },
-    "https://careers.abb/global/en/job/ABB1GLOBALJR00054327EXTERNALENGLOBAL/Quality-Control-Technician-f-m-d--80-100": {
+    "https://careers.abb/global/en/job/ABB1GLOBALJR00053873EXTERNALENGLOBAL/Process-Quality-Specialist--80-100": {
       "location": "Quartino, Ticino, Switzerland",
       "canton": "TI",
       "country": "CH",
@@ -175,14 +174,6 @@
     "https://careers.abb/global/en/job/ABB1GLOBALJR00057142EXTERNALENGLOBAL/Internship-Corporate-Sustainability-3-6-months": {
       "location": "Zurich, Zurich, Switzerland",
       "canton": "ZH",
-      "country": "CH",
-      "company": "ABB Svizzera (sede Ticino)",
-      "companyDomain": "abb.ch",
-      "contract": "Full-time"
-    },
-    "https://careers.abb/global/en/job/ABB1GLOBALJR00054978EXTERNALENGLOBAL/Theoretical-Physicist---Applied-Mathematician---60---100": {
-      "location": "Baden-Daettwil, Aargau, Switzerland",
-      "canton": "AG",
       "country": "CH",
       "company": "ABB Svizzera (sede Ticino)",
       "companyDomain": "abb.ch",
@@ -228,6 +219,14 @@
       "companyDomain": "abb.ch",
       "contract": "Full-time"
     },
+    "https://careers.abb/global/en/job/ABB1GLOBALJR00054518EXTERNALENGLOBAL/Servicetechniker-Field-Service-Engineer--f-m-d--80-100": {
+      "location": "Baden, Aargau, Switzerland",
+      "canton": "AG",
+      "country": "CH",
+      "company": "ABB Svizzera (sede Ticino)",
+      "companyDomain": "abb.ch",
+      "contract": "Full-time"
+    },
     "https://careers.abb/global/en/job/ABB1GLOBALJR00055022EXTERNALENGLOBAL/Sales-Support-Specialist-w-m-d--80--100": {
       "location": "Baden, Aargau, Switzerland",
       "canton": "AG",
@@ -236,8 +235,8 @@
       "companyDomain": "abb.ch",
       "contract": "Full-time"
     },
-    "https://careers.abb/global/en/job/ABB1GLOBALJR00054518EXTERNALENGLOBAL/Servicetechniker-Field-Service-Engineer--f-m-d--80-100": {
-      "location": "Baden, Aargau, Switzerland",
+    "https://careers.abb/global/en/job/ABB1GLOBALJR00056706EXTERNALENGLOBAL/Integration-Lead--Europe---Rest-of-the-World--flexible-location": {
+      "location": "Mannheim, Baden-Wurttemberg, Germany",
       "canton": "AG",
       "country": "CH",
       "company": "ABB Svizzera (sede Ticino)",
@@ -260,15 +259,15 @@
       "companyDomain": "abb.ch",
       "contract": "Full-time"
     },
-    "https://careers.abb/global/en/job/ABB1GLOBALJR00056706EXTERNALENGLOBAL/Integration-Lead--Europe---Rest-of-the-World--flexible-location": {
-      "location": "Mannheim, Baden-Wurttemberg, Germany",
+    "https://careers.abb/global/en/job/ABB1GLOBALJR00056836EXTERNALENGLOBAL/Strategic-technology-project-manager---Autonomous-Operations": {
+      "location": "Baden, Aargau, Switzerland",
       "canton": "AG",
       "country": "CH",
       "company": "ABB Svizzera (sede Ticino)",
       "companyDomain": "abb.ch",
       "contract": "Full-time"
     },
-    "https://careers.abb/global/en/job/ABB1GLOBALJR00056836EXTERNALENGLOBAL/Strategic-technology-project-manager---Autonomous-Operations": {
+    "https://careers.abb/global/en/job/ABB1GLOBALJR00052932EXTERNALENGLOBAL/Senior-Sales-Engineer---Machinery-OEM-Business-Development--f-m-d---80---100": {
       "location": "Baden, Aargau, Switzerland",
       "canton": "AG",
       "country": "CH",
@@ -285,14 +284,6 @@
       "contract": "Full-time"
     },
     "https://careers.abb/global/en/job/ABB1GLOBALJR00052494EXTERNALENGLOBAL/Associate-Project-Manager--f-m-d---80---100--_JR00052494-1": {
-      "location": "Baden, Aargau, Switzerland",
-      "canton": "AG",
-      "country": "CH",
-      "company": "ABB Svizzera (sede Ticino)",
-      "companyDomain": "abb.ch",
-      "contract": "Full-time"
-    },
-    "https://careers.abb/global/en/job/ABB1GLOBALJR00052932EXTERNALENGLOBAL/Senior-Sales-Engineer---Machinery-OEM-Business-Development--f-m-d---80---100": {
       "location": "Baden, Aargau, Switzerland",
       "canton": "AG",
       "country": "CH",
@@ -348,7 +339,7 @@
       "companyDomain": "abb.ch",
       "contract": "Part-time"
     },
-    "https://careers.abb/global/en/job/ABB1GLOBALJR00056283EXTERNALENGLOBAL/Senior-Electrical-Engineer--80-100": {
+    "https://careers.abb/global/en/job/ABB1GLOBALJR00036739EXTERNALENGLOBAL/XMLNAME--Associate--Project-Manager-for-MV-Drives-Field-Service--80---100": {
       "location": "Untersiggenthal, Aargau, Switzerland",
       "canton": "AG",
       "country": "CH",
@@ -356,7 +347,7 @@
       "companyDomain": "abb.ch",
       "contract": "Full-time"
     },
-    "https://careers.abb/global/en/job/ABB1GLOBALJR00036739EXTERNALENGLOBAL/XMLNAME--Associate--Project-Manager-for-MV-Drives-Field-Service--80---100": {
+    "https://careers.abb/global/en/job/ABB1GLOBALJR00056283EXTERNALENGLOBAL/Senior-Electrical-Engineer--80-100": {
       "location": "Untersiggenthal, Aargau, Switzerland",
       "canton": "AG",
       "country": "CH",

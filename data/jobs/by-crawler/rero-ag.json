@@ -1,7 +1,7 @@
 {
   "crawlerKey": "rero-ag",
-  "assembledAt": "2027-01-01T23:12:37.116Z",
-  "runId": "179883726829980621",
+  "assembledAt": "2027-01-02T10:57:55.177Z",
+  "runId": "179888047129981341",
   "jobs": [
     {
       "id": "rero-ag-d460d14e8593",
@@ -34,13 +34,13 @@
       "url": "https://www.rero-ag.ch/karriere/lehrstelle-unterhalt",
       "source": "RERO AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T23:12:14.340Z",
+      "crawledAt": "2027-01-02T10:57:37.191Z",
       "addressLocality": "Waldenburg",
       "addressRegion": "BL",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "4437",
-      "streetAddress": "Waldenburg",
+      "streetAddress": "Hauptstrasse 96",
       "category": "Altro",
       "contract": "other",
       "employmentType": "OTHER",
@@ -93,8 +93,22 @@
           "unitText": "YEAR"
         }
       },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-26T23:12:14.340Z",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "RERO AG",
+        "streetAddress": "Hauptstrasse 96",
+        "postalCode": "4437",
+        "registeredName": "RERO AG",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "4437",
+        "addressLocality": "Waldenburg",
+        "addressRegion": "BL",
+        "checkedAt": "2027-01-02T00:39:56.774Z"
+      },
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-03-27T10:57:37.191Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -128,13 +142,13 @@
       "url": "https://www.rero-ag.ch/karriere/oberflaechenbeschichter-in-efz",
       "source": "RERO AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T23:12:14.337Z",
+      "crawledAt": "2027-01-02T10:57:37.185Z",
       "addressLocality": "Waldenburg",
       "addressRegion": "BL",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "4437",
-      "streetAddress": "Waldenburg",
+      "streetAddress": "Hauptstrasse 96",
       "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
@@ -187,8 +201,22 @@
           "unitText": "YEAR"
         }
       },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-26T23:12:14.337Z",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "RERO AG",
+        "streetAddress": "Hauptstrasse 96",
+        "postalCode": "4437",
+        "registeredName": "RERO AG",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "4437",
+        "addressLocality": "Waldenburg",
+        "addressRegion": "BL",
+        "checkedAt": "2027-01-02T00:39:56.774Z"
+      },
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-03-27T10:57:37.185Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -222,13 +250,13 @@
       "url": "https://www.rero-ag.ch/karriere/praktikum",
       "source": "RERO AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T23:12:14.335Z",
+      "crawledAt": "2027-01-02T10:57:37.184Z",
       "addressLocality": "Waldenburg",
       "addressRegion": "BL",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "4437",
-      "streetAddress": "Waldenburg",
+      "streetAddress": "Hauptstrasse 96",
       "category": "Altro",
       "contract": "other",
       "employmentType": "OTHER",
@@ -279,8 +307,22 @@
           "unitText": "YEAR"
         }
       },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-26T23:12:14.335Z",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "RERO AG",
+        "streetAddress": "Hauptstrasse 96",
+        "postalCode": "4437",
+        "registeredName": "RERO AG",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "4437",
+        "addressLocality": "Waldenburg",
+        "addressRegion": "BL",
+        "checkedAt": "2027-01-02T00:39:56.774Z"
+      },
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-03-27T10:57:37.184Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -314,13 +356,13 @@
       "url": "https://www.rero-ag.ch/karriere/kv-ausbildung",
       "source": "RERO AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T23:12:14.334Z",
+      "crawledAt": "2027-01-02T10:57:37.180Z",
       "addressLocality": "Waldenburg",
       "addressRegion": "BL",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "4437",
-      "streetAddress": "Waldenburg",
+      "streetAddress": "Hauptstrasse 96",
       "category": "admin",
       "contract": "other",
       "employmentType": "OTHER",
@@ -373,8 +415,22 @@
           "unitText": "YEAR"
         }
       },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-26T23:12:14.334Z",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "RERO AG",
+        "streetAddress": "Hauptstrasse 96",
+        "postalCode": "4437",
+        "registeredName": "RERO AG",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "4437",
+        "addressLocality": "Waldenburg",
+        "addressRegion": "BL",
+        "checkedAt": "2027-01-02T00:39:56.774Z"
+      },
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-03-27T10:57:37.180Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -408,13 +464,13 @@
       "url": "https://www.rero-ag.ch/karriere/oberflaechenbeschichter-in-eba",
       "source": "RERO AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T23:12:14.330Z",
+      "crawledAt": "2027-01-02T10:57:37.175Z",
       "addressLocality": "Waldenburg",
       "addressRegion": "BL",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "4437",
-      "streetAddress": "Waldenburg",
+      "streetAddress": "Hauptstrasse 96",
       "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
@@ -467,8 +523,22 @@
           "unitText": "YEAR"
         }
       },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-26T23:12:14.330Z",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "RERO AG",
+        "streetAddress": "Hauptstrasse 96",
+        "postalCode": "4437",
+        "registeredName": "RERO AG",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "4437",
+        "addressLocality": "Waldenburg",
+        "addressRegion": "BL",
+        "checkedAt": "2027-01-02T00:39:56.774Z"
+      },
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-03-27T10:57:37.175Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -502,13 +572,13 @@
       "url": "https://www.rero-ag.ch/karriere/betriebsmitarbeiter-produktion-galvanik",
       "source": "RERO AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T23:12:14.329Z",
+      "crawledAt": "2027-01-02T10:57:37.174Z",
       "addressLocality": "Waldenburg",
       "addressRegion": "BL",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "4437",
-      "streetAddress": "Waldenburg",
+      "streetAddress": "Hauptstrasse 96",
       "category": "Altro",
       "contract": "other",
       "employmentType": "OTHER",
@@ -556,8 +626,22 @@
           "unitText": "YEAR"
         }
       },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-26T23:12:14.329Z",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "RERO AG",
+        "streetAddress": "Hauptstrasse 96",
+        "postalCode": "4437",
+        "registeredName": "RERO AG",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "4437",
+        "addressLocality": "Waldenburg",
+        "addressRegion": "BL",
+        "checkedAt": "2027-01-02T00:39:56.774Z"
+      },
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-03-27T10:57:37.174Z",
       "validThroughSource": "last-observed-window"
     }
   ]

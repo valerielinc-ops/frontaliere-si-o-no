@@ -1,7 +1,7 @@
 {
   "key": "hotelheiden-ch",
   "label": "Bar Acht",
-  "generatedAt": "2027-01-01T23:12:35.141Z",
+  "generatedAt": "2027-01-02T10:58:13.541Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -34,19 +34,20 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 7437,
-  "avgDurationMs": 7437,
+  "durationMs": 19805,
+  "avgDurationMs": 19805,
   "durationHistory": [
-    7437
+    19805
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "hotelheiden-ch-fb840cdd2f28",
-      "slug": "chef-de-partie-40-m-w-d-41-60-100-heiden-hotelheiden-ch-ch",
+      "slug": "capo-partita-in-cucina-60-100-bar-acht-heiden",
       "company": "Bar Acht",
       "companyKey": "hotelheiden-ch",
       "companyDomain": "hotelheiden.ch",
@@ -56,7 +57,7 @@
       "url": "https://www.hotelheiden.ch/en/about-us-career-job/chef-de-partie-40-m-w-d-41",
       "source": "Bar Acht Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T23:12:28.310Z",
+      "crawledAt": "2027-01-02T10:57:54.220Z",
       "addressLocality": "Heiden",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -74,25 +75,23 @@
       "postedDate": "2025-05-28",
       "postingDateSource": "reported",
       "applyUrl": "https://www.hotelheiden.ch/en/about-us-career-job/chef-de-partie-40-m-w-d-41",
-      "needsRetranslation": true,
+      "firstSeenAt": "2027-01-01T23:12:28.310Z",
       "salaryMin": 65000,
       "salaryMax": 81000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-31T23:12:28.310Z",
+      "validThrough": "2027-02-01T10:57:54.220Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-01T23:12:28.310Z",
-      "_qualityScore": 93,
+      "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 22,
-        "translation": 21,
+        "translation": 25,
         "completeness": 25
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "9e63e8cd6e8d12673a4acef020eb7768ec3e5628"
+  "codeCommit": "ecd63a9abf0938202c0bcf746e445dc1d61cbb3c"
 }

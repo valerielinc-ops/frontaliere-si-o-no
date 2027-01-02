@@ -1,7 +1,7 @@
 {
   "key": "badrutts-palace",
   "label": "Badrutt's Palace Hotel",
-  "generatedAt": "2027-01-01T23:11:30.074Z",
+  "generatedAt": "2027-01-02T10:56:56.311Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 15988,
-  "avgDurationMs": 15988,
+  "durationMs": 23380,
+  "avgDurationMs": 23380,
   "durationHistory": [
-    15988
+    23380
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -31,14 +31,14 @@
       "slug": "direttore-of-brand-marketing-m-f-d-badrutt-s-palace-hotel-st-moritz",
       "company": "Badrutt's Palace Hotel",
       "companyKey": "badrutts-palace",
-      "companyDomain": "badruttscareers.com",
+      "companyDomain": "badruttspalace.com",
       "title": "Director of Brand & Marketing (m/f/d)",
       "location": "St. Moritz",
       "canton": "GR",
       "url": "https://jobs.badruttscareers.com/en-GB/jobs/8107575-director-of-brand-marketing-m-f-d",
       "source": "Badrutt's Palace Hotel Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T23:11:14.083Z",
+      "crawledAt": "2027-01-02T10:56:32.355Z",
       "addressLocality": "St. Moritz",
       "postalCode": "7500",
       "addressCountry": "CH",
@@ -72,7 +72,7 @@
       },
       "streetAddress": "Via Serlas 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-31T23:11:14.083Z",
+      "validThrough": "2027-02-01T10:56:32.355Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 85,
       "_qualityBreakdown": {
@@ -87,14 +87,14 @@
       "slug": "assistente-responsabile-dei-servizi-tecnici-m-p-g-badrutt-s-palace-hotel-st-moritz",
       "company": "Badrutt's Palace Hotel",
       "companyKey": "badrutts-palace",
-      "companyDomain": "badruttscareers.com",
+      "companyDomain": "badruttspalace.com",
       "title": "Assistant Head of Technical Services (m/w/d)",
       "location": "St. Moritz",
       "canton": "GR",
       "url": "https://jobs.badruttscareers.com/en-GB/jobs/8158231-assistant-head-of-technical-services-m-w-d",
       "source": "Badrutt's Palace Hotel Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T23:11:14.080Z",
+      "crawledAt": "2027-01-02T10:56:32.348Z",
       "addressLocality": "St. Moritz",
       "postalCode": "7500",
       "addressCountry": "CH",
@@ -128,7 +128,7 @@
       },
       "streetAddress": "Via Serlas 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-31T23:11:14.080Z",
+      "validThrough": "2027-02-01T10:56:32.348Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 87,
       "_qualityBreakdown": {
@@ -139,5 +139,5 @@
       }
     }
   ],
-  "codeCommit": "9e63e8cd6e8d12673a4acef020eb7768ec3e5628"
+  "codeCommit": "ecd63a9abf0938202c0bcf746e445dc1d61cbb3c"
 }

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "casale",
-  "assembledAt": "2027-01-01T09:47:26.765Z",
-  "runId": "179879407229979901",
+  "assembledAt": "2027-01-02T09:47:53.375Z",
+  "runId": "179888047129981341",
   "jobs": [
     {
       "url": "https://recruit.casale.ch/o/process-engineer-recently-graduated",
@@ -51,10 +51,10 @@
         "location": "Lugano"
       },
       "firstSeenAt": "2026-11-11T21:15:11.220Z",
-      "crawledAt": "2027-01-01T09:47:26.542Z",
+      "crawledAt": "2027-01-02T09:47:53.145Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T09:47:26.542Z",
+      "validThrough": "2027-02-10T09:47:53.145Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 56000,
       "salaryMax": 82000,
@@ -127,10 +127,10 @@
         ]
       },
       "firstSeenAt": "2026-10-09T09:16:20.980Z",
-      "crawledAt": "2027-01-01T09:47:26.542Z",
+      "crawledAt": "2027-01-02T09:47:53.145Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-31T09:47:26.542Z",
+      "validThrough": "2027-02-01T09:47:53.145Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 97500,
       "salaryMax": 143000,

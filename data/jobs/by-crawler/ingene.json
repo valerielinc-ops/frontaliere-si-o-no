@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ingene",
-  "assembledAt": "2026-12-31T22:24:13.291Z",
-  "runId": "179875087229979181",
+  "assembledAt": "2027-01-02T10:24:35.768Z",
+  "runId": "179888047129981341",
   "jobs": [
     {
       "id": "ingene-1ab16d8d5a391489",
@@ -38,11 +38,11 @@
       "applyUrl": "https://ingene.ch/wp/wp-content/uploads/Annuncio_di_lavoro_Capo_Progetto.pdf",
       "source": "ingene-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-31T22:24:10.688Z",
+      "crawledAt": "2027-01-02T10:24:32.716Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T22:24:10.688Z",
+      "validThrough": "2027-03-20T10:24:32.716Z",
       "previousSlugsByLocale": {
         "en": [
           "capo-progetto-ingene-cadenazzo"
@@ -73,8 +73,22 @@
       "employmentType": "FULL_TIME",
       "postalCode": "6593",
       "addressLocality": "Cadenazzo",
-      "streetAddress": "Cadenazzo",
-      "streetAddressSource": "to-enrich",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "IngEne",
+        "streetAddress": "Via Industrie 18a",
+        "postalCode": "6593",
+        "registeredName": "IngEne SA",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "6593",
+        "addressLocality": "Cadenazzo",
+        "addressRegion": "TI",
+        "checkedAt": "2027-01-02T00:38:19.626Z"
+      },
+      "streetAddress": "Via Industrie 18a",
+      "streetAddressSource": "zefix-registry",
       "validThroughSource": "last-observed-window"
     }
   ]

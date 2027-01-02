@@ -1,7 +1,7 @@
 {
   "crawlerKey": "sonova",
-  "assembledAt": "2027-01-01T22:21:10.961Z",
-  "runId": "179883726829980621",
+  "assembledAt": "2027-01-02T10:08:04.646Z",
+  "runId": "179888047129981341",
   "jobs": [
     {
       "id": "sonova-58b3214ea420",
@@ -34,7 +34,7 @@
       "url": "https://jobs.sonova.com/job/Staefa-Senior-Manager%2C-Group-Portfolio-Packaging-%28mfd%29/1463866333/",
       "source": "Sonova Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T22:20:59.294Z",
+      "crawledAt": "2027-01-02T10:07:52.645Z",
       "addressLocality": "Staefa",
       "addressRegion": "Zürich",
       "addressCountry": "CH",
@@ -82,7 +82,7 @@
       "postalCode": "8001",
       "streetAddress": "Staefa",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T22:20:59.294Z",
+      "validThrough": "2027-03-07T10:07:52.645Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -116,7 +116,7 @@
       "url": "https://jobs.sonova.com/job/Staefa-Director-Audiological-Development/1455453633/",
       "source": "Sonova Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T22:20:59.293Z",
+      "crawledAt": "2027-01-02T10:07:52.644Z",
       "addressLocality": "Staefa",
       "addressRegion": "Zürich",
       "addressCountry": "CH",
@@ -164,7 +164,89 @@
       "postalCode": "8001",
       "streetAddress": "Staefa",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T22:20:59.293Z",
+      "validThrough": "2027-02-07T10:07:52.644Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "sonova-0e97616fe3f9",
+      "slug": "manufacturing-system-software-development-ingegnere-m-f-d-sonova-murten",
+      "slugByLocale": {
+        "it": "manufacturing-system-software-development-ingegnere-m-f-d-sonova-murten",
+        "en": "manufacturing-system-software-development-engineer-m-f-d-sonova-ch",
+        "de": "manufacturing-system-software-development-ingenieur-m-f-d-sonova-murten",
+        "fr": "manufacturing-system-software-development-ingenieur-m-f-d-sonova-murten"
+      },
+      "company": "Sonova",
+      "companyKey": "sonova",
+      "companyDomain": "sonova.com",
+      "title": "Manufacturing System & Software Development Engineer (m/f/d)",
+      "titleByLocale": {
+        "it": "Manufacturing System & Software Development Ingegnere (m/f/d)",
+        "en": "Manufacturing System & Software Development Engineer (m/f/d)",
+        "de": "Manufacturing System & Software Development Ingenieur (m/f/d)",
+        "fr": "Manufacturing System & Software Development Ingénieur (m/f/d)"
+      },
+      "description": "Murten, Switzerland\n\nThis role focuses on hands-on engineering and the development of automated manufacturing and test equipment. As part of the Manufacturing Engineering team, you will design and build solutions that support the industrial production and testing of innovative hearing, communication and consumer products worldwide.\n\nYour responsibilities\n\n•\n Develop manufacturing and test equipment for new products, covering hardware, software and system integration\n\n•\n Create test and configuration sequences using LabVIEW\n\n•\n Develop software interfaces for measurement equipment\n\n•\n Integrate electronic, mechanical and software components into complete manufacturing systems\n\n•\n Validate and qualify equipment before installation at production sites\n\n•\n Maintain and modernize existing manufacturing equipment\n\n•\n Provide second-level support to global production teams, both remotely and occasionally on site\n\nYour profile\n\n•\n At least bachelor’s degree in industrial systems, manufacturing engineering, automation or a related engineering discipline\n\n•\n Around 3 to 5 years of experience in an industrial/manufacturing environment, ideally involving electronic devices\n\n•\n Strong LabVIEW programming experience\n\n•\n Hands-on experience with industrial systems, measurement equipment and hatrdware development\n\n•\n Experience with PLC automation\n\n•\n Fluent English, strong communication skills and confidence working with different cultures and stakeholder groups\n\n•\n Structured, solution-oriented approach and the ability to manage unexpected technical challenges\n\nWhy join us\n\nYou will work on varied engineering projects involving different technologies and product types, from medical devices to consumer products and wireless communication solutions. Your systems will support production centers around the world, giving your work a truly global impact.\n\nAs one of the world’s leading hearing care providers headquartered in Switzerland, we’re committed to building an inclusive culture. We want to create an environment where you can balance a successful career with your commitments and interests outside of work, through our flexible hybrid working model. #LI-NB1\n\n<div dir=\"auto\" style=\" width:calc(100% - 16px) !important;\"",
+      "descriptionByLocale": {
+        "it": "Murten, Svizzera\n\nQuesto ruolo è incentrato sull’ingegneria pratica e sullo sviluppo di apparecchiature automatizzate per la produzione e il collaudo. Come parte del team di Manufacturing Engineering, progetterai e realizzerai soluzioni che supportano la produzione industriale e il collaudo di prodotti innovativi per l’udito, la comunicazione e il consumo in tutto il mondo.\n\nLe tue responsabilità\n\n•\nSviluppare apparecchiature di produzione e collaudo per nuovi prodotti, occupandoti di hardware, software e integrazione dei sistemi\n\n•\nCreare sequenze di collaudo e configurazione usando LabVIEW\n\n•\nSviluppare interfacce software per apparecchiature di misurazione\n\n•\nIntegrare componenti elettronici, meccanici e software in sistemi di produzione completi\n\n•\nConvalidare e qualificare le apparecchiature prima dell’installazione nei siti produttivi\n\n•\nGestire e modernizzare le apparecchiature di produzione esistenti\n\n•\nFornire assistenza di secondo livello ai team di produzione globali, da remoto e, occasionalmente, in sede\n\nIl tuo profilo\n\n•\nLaurea triennale o superiore in sistemi industriali, ingegneria della produzione, automazione o in una disciplina ingegneristica correlata\n\n•\nCirca 3-5 anni di esperienza in un ambiente industriale/di produzione, idealmente nel settore dei dispositivi elettronici\n\n•\nSolida esperienza nella programmazione con LabVIEW\n\n•\nEsperienza pratica con sistemi industriali, apparecchiature di misurazione e sviluppo hardware\n\n•\nEsperienza nell’automazione PLC\n\n•\nOttima conoscenza dell’inglese, spiccate capacità comunicative e sicurezza nel lavorare con culture e gruppi di stakeholder diversi\n\n•\nApproccio strutturato e orientato alle soluzioni, con la capacità di gestire sfide tecniche impreviste\n\nPerché unirti a noi\n\nLavorerai a progetti di ingegneria diversificati, che coinvolgono tecnologie e tipologie di prodotto diverse, dai dispositivi medici ai prodotti di consumo e alle soluzioni di comunicazione wireless. I tuoi sistemi supporteranno centri di produzione in tutto il mondo, dando al tuo lavoro un impatto davvero globale.\n\nIn qualità di uno dei principali fornitori di servizi per l’udito al mondo, con sede in Svizzera, ci impegniamo a costruire una cultura inclusiva. Vogliamo creare un ambiente in cui tu possa conciliare una carriera di successo con i tuoi impegni e interessi al di fuori del lavoro, grazie al nostro modello flessibile di lavoro ibrido. #LI-NB1\n\n<div dir=\"auto\" style=\" width:calc(100% - 16px) !important;\"",
+        "en": "Murten, Switzerland\n\nThis role focuses on hands-on engineering and the development of automated manufacturing and test equipment. As part of the Manufacturing Engineering team, you will design and build solutions that support the industrial production and testing of innovative hearing, communication and consumer products worldwide.\n\nYour responsibilities\n\n•\n Develop manufacturing and test equipment for new products, covering hardware, software and system integration\n\n•\n Create test and configuration sequences using LabVIEW\n\n•\n Develop software interfaces for measurement equipment\n\n•\n Integrate electronic, mechanical and software components into complete manufacturing systems\n\n•\n Validate and qualify equipment before installation at production sites\n\n•\n Maintain and modernize existing manufacturing equipment\n\n•\n Provide second-level support to global production teams, both remotely and occasionally on site\n\nYour profile\n\n•\n At least bachelor’s degree in industrial systems, manufacturing engineering, automation or a related engineering discipline\n\n•\n Around 3 to 5 years of experience in an industrial/manufacturing environment, ideally involving electronic devices\n\n•\n Strong LabVIEW programming experience\n\n•\n Hands-on experience with industrial systems, measurement equipment and hatrdware development\n\n•\n Experience with PLC automation\n\n•\n Fluent English, strong communication skills and confidence working with different cultures and stakeholder groups\n\n•\n Structured, solution-oriented approach and the ability to manage unexpected technical challenges\n\nWhy join us\n\nYou will work on varied engineering projects involving different technologies and product types, from medical devices to consumer products and wireless communication solutions. Your systems will support production centers around the world, giving your work a truly global impact.\n\nAs one of the world’s leading hearing care providers headquartered in Switzerland, we’re committed to building an inclusive culture. We want to create an environment where you can balance a successful career with your commitments and interests outside of work, through our flexible hybrid working model. #LI-NB1\n\n<div dir=\"auto\" style=\" width:calc(100% - 16px) !important;\"",
+        "de": "Murten, Schweiz\n\nDiese Position konzentriert sich auf praktische Ingenieursarbeit und die Entwicklung automatisierter Fertigungs- und Testanlagen. Als Teil des Manufacturing-Engineering-Teams entwerfen und bauen Sie Lösungen, die die industrielle Produktion und Prüfung innovativer Hör-, Kommunikations- und Verbraucherprodukte weltweit unterstützen.\n\nIhre Aufgaben\n\n•\nEntwicklung von Fertigungs- und Testanlagen für neue Produkte, einschließlich Hardware, Software und Systemintegration\n\n•\nErstellung von Test- und Konfigurationsabläufen mit LabVIEW\n\n•\nEntwicklung von Softwareschnittstellen für Messgeräte\n\n•\nIntegration elektronischer, mechanischer und softwaretechnischer Komponenten zu vollständigen Fertigungssystemen\n\n•\nValidierung und Qualifizierung der Anlagen vor ihrer Installation an Produktionsstandorten\n\n•\nWartung und Modernisierung bestehender Fertigungsanlagen\n\n•\nSupport der zweiten Ebene für globale Produktionsteams, sowohl aus der Ferne als auch gelegentlich vor Ort\n\nIhr Profil\n\n•\nMindestens ein Bachelorabschluss in industriellen Systemen, Fertigungstechnik, Automatisierung oder einer verwandten Ingenieurdisziplin\n\n•\nEtwa 3 bis 5 Jahre Erfahrung in einem Industrie- oder Fertigungsumfeld, idealerweise mit elektronischen Geräten\n\n•\nFundierte Programmiererfahrung mit LabVIEW\n\n•\nPraktische Erfahrung mit industriellen Systemen, Messgeräten und Hardwareentwicklung\n\n•\nErfahrung mit SPS-Automatisierung\n\n•\nFließende Englischkenntnisse, ausgeprägte Kommunikationsfähigkeiten und Sicherheit im Umgang mit unterschiedlichen Kulturen und Stakeholdergruppen\n\n•\nStrukturierte, lösungsorientierte Arbeitsweise und die Fähigkeit, unerwartete technische Herausforderungen zu bewältigen\n\nWarum Sie zu uns kommen sollten\n\nSie arbeiten an abwechslungsreichen Ingenieurprojekten mit unterschiedlichen Technologien und Produkttypen – von medizinischen Geräten bis hin zu Verbraucherprodukten und Lösungen für die drahtlose Kommunikation. Ihre Systeme unterstützen Produktionszentren auf der ganzen Welt und verleihen Ihrer Arbeit eine wirklich globale Wirkung.\n\nAls einer der weltweit führenden Anbieter von Hörversorgung mit Hauptsitz in der Schweiz setzen wir uns für den Aufbau einer inklusiven Kultur ein. Mit unserem flexiblen hybriden Arbeitsmodell möchten wir ein Umfeld schaffen, in dem Sie eine erfolgreiche Karriere mit Ihren Verpflichtungen und Interessen außerhalb der Arbeit vereinbaren können. #LI-NB1\n\n<div dir=\"auto\" style=\" width:calc(100% - 16px) !important;\"",
+        "fr": "Morat, Suisse\n\nCe poste est axé sur l’ingénierie pratique et le développement d’équipements automatisés de fabrication et de test. Au sein de l’équipe d’ingénierie de fabrication, vous concevrez et construirez des solutions qui contribuent à la production industrielle et aux tests de produits innovants dans les domaines de l’audition, de la communication et des produits grand public, partout dans le monde.\n\nVos responsabilités\n\n•\nDévelopper des équipements de fabrication et de test pour de nouveaux produits, couvrant le matériel, les logiciels et l’intégration des systèmes\n\n•\nCréer des séquences de test et de configuration à l’aide de LabVIEW\n\n•\nDévelopper des interfaces logicielles pour les équipements de mesure\n\n•\nIntégrer des composants électroniques, mécaniques et logiciels dans des systèmes de fabrication complets\n\n•\nValider et qualifier les équipements avant leur installation sur les sites de production\n\n•\nEntretenir et moderniser les équipements de fabrication existants\n\n•\nFournir une assistance de deuxième niveau aux équipes de production internationales, à distance et parfois sur site\n\nVotre profil\n\n•\nAu moins un diplôme de bachelor en systèmes industriels, ingénierie de fabrication, automatisation ou dans une discipline d’ingénierie apparentée\n\n•\nEnviron 3 à 5 ans d’expérience dans un environnement industriel ou de fabrication, idéalement dans le domaine des appareils électroniques\n\n•\nSolide expérience en programmation LabVIEW\n\n•\nExpérience pratique des systèmes industriels, des équipements de mesure et du développement matériel\n\n•\nExpérience en automatisation par API\n\n•\nMaîtrise de l’anglais, excellentes aptitudes à la communication et aisance dans le travail avec différentes cultures et parties prenantes\n\n•\nApproche structurée et axée sur les solutions, et capacité à gérer des défis techniques imprévus\n\nPourquoi nous rejoindre\n\nVous travaillerez sur des projets d’ingénierie variés faisant appel à différentes technologies et catégories de produits, des dispositifs médicaux aux produits grand public et aux solutions de communication sans fil. Vos systèmes contribueront aux activités de centres de production dans le monde entier, donnant à votre travail une véritable portée internationale.\n\nEn tant que l’un des principaux fournisseurs mondiaux de soins auditifs, dont le siège se trouve en Suisse, nous nous engageons à bâtir une culture inclusive. Nous souhaitons créer un environnement où vous pouvez concilier une carrière réussie avec vos engagements et vos centres d’intérêt en dehors du travail, grâce à notre modèle de travail hybride flexible. #LI-NB1\n\n<div dir=\"auto\" style=\" width:calc(100% - 16px) !important;\""
+      },
+      "location": "Murten, Switzerland",
+      "canton": "FR",
+      "url": "https://jobs.sonova.com/job/Murten-Manufacturing-System-&-Software-Development-Engineer-%28mfd%29/1441934833/",
+      "source": "Sonova Dedicated Parser",
+      "sourceLang": "en",
+      "crawledAt": "2027-01-02T10:07:52.643Z",
+      "addressLocality": "Murten",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Ingegneria",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "MedTech / Hearing care (hearing aids, cochlear implants, consumer hearing)",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-09T02:00:00Z",
+      "postedDate": "2026-12-09T02:00:00Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.sonova.com/talentcommunity/apply/1441934833/?locale=en_US",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "manufacturing-system-software-development-engineer-m-f-d-sonova-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "manufacturing-system-software-development-engineer-m-f-d-sonova-ch"
+        ],
+        "de": [
+          "manufacturing-system-software-development-engineer-m-f-d-sonova-ch"
+        ],
+        "fr": [
+          "manufacturing-system-software-development-engineer-m-f-d-sonova-ch"
+        ]
+      },
+      "firstSeenAt": "2026-09-28T21:09:05.057Z",
+      "salaryMin": 73500,
+      "salaryMax": 107500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 73500,
+          "maxValue": 107500,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "3280",
+      "addressRegion": "FR",
+      "streetAddress": "Murten",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-09T10:07:52.643Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -198,7 +280,7 @@
       "url": "https://jobs.sonova.com/job/Staefa-Product-Cybersecurity-Expert/1416109733/",
       "source": "Sonova Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T22:20:59.292Z",
+      "crawledAt": "2027-01-02T10:07:52.643Z",
       "addressLocality": "Staefa",
       "addressRegion": "Zürich",
       "addressCountry": "CH",
@@ -251,89 +333,7 @@
       "postalCode": "8001",
       "streetAddress": "Staefa",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:20:59.292Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "sonova-0e97616fe3f9",
-      "slug": "manufacturing-system-software-development-ingegnere-m-f-d-sonova-murten",
-      "slugByLocale": {
-        "it": "manufacturing-system-software-development-ingegnere-m-f-d-sonova-murten",
-        "en": "manufacturing-system-software-development-engineer-m-f-d-sonova-ch",
-        "de": "manufacturing-system-software-development-ingenieur-m-f-d-sonova-murten",
-        "fr": "manufacturing-system-software-development-ingenieur-m-f-d-sonova-murten"
-      },
-      "company": "Sonova",
-      "companyKey": "sonova",
-      "companyDomain": "sonova.com",
-      "title": "Manufacturing System & Software Development Engineer (m/f/d)",
-      "titleByLocale": {
-        "it": "Manufacturing System & Software Development Ingegnere (m/f/d)",
-        "en": "Manufacturing System & Software Development Engineer (m/f/d)",
-        "de": "Manufacturing System & Software Development Ingenieur (m/f/d)",
-        "fr": "Manufacturing System & Software Development Ingénieur (m/f/d)"
-      },
-      "description": "Murten, Switzerland\n\nThis role focuses on hands-on engineering and the development of automated manufacturing and test equipment. As part of the Manufacturing Engineering team, you will design and build solutions that support the industrial production and testing of innovative hearing, communication and consumer products worldwide.\n\nYour responsibilities\n\n•\n Develop manufacturing and test equipment for new products, covering hardware, software and system integration\n\n•\n Create test and configuration sequences using LabVIEW\n\n•\n Develop software interfaces for measurement equipment\n\n•\n Integrate electronic, mechanical and software components into complete manufacturing systems\n\n•\n Validate and qualify equipment before installation at production sites\n\n•\n Maintain and modernize existing manufacturing equipment\n\n•\n Provide second-level support to global production teams, both remotely and occasionally on site\n\nYour profile\n\n•\n At least bachelor’s degree in industrial systems, manufacturing engineering, automation or a related engineering discipline\n\n•\n Around 3 to 5 years of experience in an industrial/manufacturing environment, ideally involving electronic devices\n\n•\n Strong LabVIEW programming experience\n\n•\n Hands-on experience with industrial systems, measurement equipment and hatrdware development\n\n•\n Experience with PLC automation\n\n•\n Fluent English, strong communication skills and confidence working with different cultures and stakeholder groups\n\n•\n Structured, solution-oriented approach and the ability to manage unexpected technical challenges\n\nWhy join us\n\nYou will work on varied engineering projects involving different technologies and product types, from medical devices to consumer products and wireless communication solutions. Your systems will support production centers around the world, giving your work a truly global impact.\n\nAs one of the world’s leading hearing care providers headquartered in Switzerland, we’re committed to building an inclusive culture. We want to create an environment where you can balance a successful career with your commitments and interests outside of work, through our flexible hybrid working model. #LI-NB1\n\n<div dir=\"auto\" style=\" width:calc(100% - 16px) !important;\"",
-      "descriptionByLocale": {
-        "it": "Murten, Svizzera\n\nQuesto ruolo è incentrato sull’ingegneria pratica e sullo sviluppo di apparecchiature automatizzate per la produzione e il collaudo. Come parte del team di Manufacturing Engineering, progetterai e realizzerai soluzioni che supportano la produzione industriale e il collaudo di prodotti innovativi per l’udito, la comunicazione e il consumo in tutto il mondo.\n\nLe tue responsabilità\n\n•\nSviluppare apparecchiature di produzione e collaudo per nuovi prodotti, occupandoti di hardware, software e integrazione dei sistemi\n\n•\nCreare sequenze di collaudo e configurazione usando LabVIEW\n\n•\nSviluppare interfacce software per apparecchiature di misurazione\n\n•\nIntegrare componenti elettronici, meccanici e software in sistemi di produzione completi\n\n•\nConvalidare e qualificare le apparecchiature prima dell’installazione nei siti produttivi\n\n•\nGestire e modernizzare le apparecchiature di produzione esistenti\n\n•\nFornire assistenza di secondo livello ai team di produzione globali, da remoto e, occasionalmente, in sede\n\nIl tuo profilo\n\n•\nLaurea triennale o superiore in sistemi industriali, ingegneria della produzione, automazione o in una disciplina ingegneristica correlata\n\n•\nCirca 3-5 anni di esperienza in un ambiente industriale/di produzione, idealmente nel settore dei dispositivi elettronici\n\n•\nSolida esperienza nella programmazione con LabVIEW\n\n•\nEsperienza pratica con sistemi industriali, apparecchiature di misurazione e sviluppo hardware\n\n•\nEsperienza nell’automazione PLC\n\n•\nOttima conoscenza dell’inglese, spiccate capacità comunicative e sicurezza nel lavorare con culture e gruppi di stakeholder diversi\n\n•\nApproccio strutturato e orientato alle soluzioni, con la capacità di gestire sfide tecniche impreviste\n\nPerché unirti a noi\n\nLavorerai a progetti di ingegneria diversificati, che coinvolgono tecnologie e tipologie di prodotto diverse, dai dispositivi medici ai prodotti di consumo e alle soluzioni di comunicazione wireless. I tuoi sistemi supporteranno centri di produzione in tutto il mondo, dando al tuo lavoro un impatto davvero globale.\n\nIn qualità di uno dei principali fornitori di servizi per l’udito al mondo, con sede in Svizzera, ci impegniamo a costruire una cultura inclusiva. Vogliamo creare un ambiente in cui tu possa conciliare una carriera di successo con i tuoi impegni e interessi al di fuori del lavoro, grazie al nostro modello flessibile di lavoro ibrido. #LI-NB1\n\n<div dir=\"auto\" style=\" width:calc(100% - 16px) !important;\"",
-        "en": "Murten, Switzerland\n\nThis role focuses on hands-on engineering and the development of automated manufacturing and test equipment. As part of the Manufacturing Engineering team, you will design and build solutions that support the industrial production and testing of innovative hearing, communication and consumer products worldwide.\n\nYour responsibilities\n\n•\n Develop manufacturing and test equipment for new products, covering hardware, software and system integration\n\n•\n Create test and configuration sequences using LabVIEW\n\n•\n Develop software interfaces for measurement equipment\n\n•\n Integrate electronic, mechanical and software components into complete manufacturing systems\n\n•\n Validate and qualify equipment before installation at production sites\n\n•\n Maintain and modernize existing manufacturing equipment\n\n•\n Provide second-level support to global production teams, both remotely and occasionally on site\n\nYour profile\n\n•\n At least bachelor’s degree in industrial systems, manufacturing engineering, automation or a related engineering discipline\n\n•\n Around 3 to 5 years of experience in an industrial/manufacturing environment, ideally involving electronic devices\n\n•\n Strong LabVIEW programming experience\n\n•\n Hands-on experience with industrial systems, measurement equipment and hatrdware development\n\n•\n Experience with PLC automation\n\n•\n Fluent English, strong communication skills and confidence working with different cultures and stakeholder groups\n\n•\n Structured, solution-oriented approach and the ability to manage unexpected technical challenges\n\nWhy join us\n\nYou will work on varied engineering projects involving different technologies and product types, from medical devices to consumer products and wireless communication solutions. Your systems will support production centers around the world, giving your work a truly global impact.\n\nAs one of the world’s leading hearing care providers headquartered in Switzerland, we’re committed to building an inclusive culture. We want to create an environment where you can balance a successful career with your commitments and interests outside of work, through our flexible hybrid working model. #LI-NB1\n\n<div dir=\"auto\" style=\" width:calc(100% - 16px) !important;\"",
-        "de": "Murten, Schweiz\n\nDiese Position konzentriert sich auf praktische Ingenieursarbeit und die Entwicklung automatisierter Fertigungs- und Testanlagen. Als Teil des Manufacturing-Engineering-Teams entwerfen und bauen Sie Lösungen, die die industrielle Produktion und Prüfung innovativer Hör-, Kommunikations- und Verbraucherprodukte weltweit unterstützen.\n\nIhre Aufgaben\n\n•\nEntwicklung von Fertigungs- und Testanlagen für neue Produkte, einschließlich Hardware, Software und Systemintegration\n\n•\nErstellung von Test- und Konfigurationsabläufen mit LabVIEW\n\n•\nEntwicklung von Softwareschnittstellen für Messgeräte\n\n•\nIntegration elektronischer, mechanischer und softwaretechnischer Komponenten zu vollständigen Fertigungssystemen\n\n•\nValidierung und Qualifizierung der Anlagen vor ihrer Installation an Produktionsstandorten\n\n•\nWartung und Modernisierung bestehender Fertigungsanlagen\n\n•\nSupport der zweiten Ebene für globale Produktionsteams, sowohl aus der Ferne als auch gelegentlich vor Ort\n\nIhr Profil\n\n•\nMindestens ein Bachelorabschluss in industriellen Systemen, Fertigungstechnik, Automatisierung oder einer verwandten Ingenieurdisziplin\n\n•\nEtwa 3 bis 5 Jahre Erfahrung in einem Industrie- oder Fertigungsumfeld, idealerweise mit elektronischen Geräten\n\n•\nFundierte Programmiererfahrung mit LabVIEW\n\n•\nPraktische Erfahrung mit industriellen Systemen, Messgeräten und Hardwareentwicklung\n\n•\nErfahrung mit SPS-Automatisierung\n\n•\nFließende Englischkenntnisse, ausgeprägte Kommunikationsfähigkeiten und Sicherheit im Umgang mit unterschiedlichen Kulturen und Stakeholdergruppen\n\n•\nStrukturierte, lösungsorientierte Arbeitsweise und die Fähigkeit, unerwartete technische Herausforderungen zu bewältigen\n\nWarum Sie zu uns kommen sollten\n\nSie arbeiten an abwechslungsreichen Ingenieurprojekten mit unterschiedlichen Technologien und Produkttypen – von medizinischen Geräten bis hin zu Verbraucherprodukten und Lösungen für die drahtlose Kommunikation. Ihre Systeme unterstützen Produktionszentren auf der ganzen Welt und verleihen Ihrer Arbeit eine wirklich globale Wirkung.\n\nAls einer der weltweit führenden Anbieter von Hörversorgung mit Hauptsitz in der Schweiz setzen wir uns für den Aufbau einer inklusiven Kultur ein. Mit unserem flexiblen hybriden Arbeitsmodell möchten wir ein Umfeld schaffen, in dem Sie eine erfolgreiche Karriere mit Ihren Verpflichtungen und Interessen außerhalb der Arbeit vereinbaren können. #LI-NB1\n\n<div dir=\"auto\" style=\" width:calc(100% - 16px) !important;\"",
-        "fr": "Morat, Suisse\n\nCe poste est axé sur l’ingénierie pratique et le développement d’équipements automatisés de fabrication et de test. Au sein de l’équipe d’ingénierie de fabrication, vous concevrez et construirez des solutions qui contribuent à la production industrielle et aux tests de produits innovants dans les domaines de l’audition, de la communication et des produits grand public, partout dans le monde.\n\nVos responsabilités\n\n•\nDévelopper des équipements de fabrication et de test pour de nouveaux produits, couvrant le matériel, les logiciels et l’intégration des systèmes\n\n•\nCréer des séquences de test et de configuration à l’aide de LabVIEW\n\n•\nDévelopper des interfaces logicielles pour les équipements de mesure\n\n•\nIntégrer des composants électroniques, mécaniques et logiciels dans des systèmes de fabrication complets\n\n•\nValider et qualifier les équipements avant leur installation sur les sites de production\n\n•\nEntretenir et moderniser les équipements de fabrication existants\n\n•\nFournir une assistance de deuxième niveau aux équipes de production internationales, à distance et parfois sur site\n\nVotre profil\n\n•\nAu moins un diplôme de bachelor en systèmes industriels, ingénierie de fabrication, automatisation ou dans une discipline d’ingénierie apparentée\n\n•\nEnviron 3 à 5 ans d’expérience dans un environnement industriel ou de fabrication, idéalement dans le domaine des appareils électroniques\n\n•\nSolide expérience en programmation LabVIEW\n\n•\nExpérience pratique des systèmes industriels, des équipements de mesure et du développement matériel\n\n•\nExpérience en automatisation par API\n\n•\nMaîtrise de l’anglais, excellentes aptitudes à la communication et aisance dans le travail avec différentes cultures et parties prenantes\n\n•\nApproche structurée et axée sur les solutions, et capacité à gérer des défis techniques imprévus\n\nPourquoi nous rejoindre\n\nVous travaillerez sur des projets d’ingénierie variés faisant appel à différentes technologies et catégories de produits, des dispositifs médicaux aux produits grand public et aux solutions de communication sans fil. Vos systèmes contribueront aux activités de centres de production dans le monde entier, donnant à votre travail une véritable portée internationale.\n\nEn tant que l’un des principaux fournisseurs mondiaux de soins auditifs, dont le siège se trouve en Suisse, nous nous engageons à bâtir une culture inclusive. Nous souhaitons créer un environnement où vous pouvez concilier une carrière réussie avec vos engagements et vos centres d’intérêt en dehors du travail, grâce à notre modèle de travail hybride flexible. #LI-NB1\n\n<div dir=\"auto\" style=\" width:calc(100% - 16px) !important;\""
-      },
-      "location": "Murten, Switzerland",
-      "canton": "FR",
-      "url": "https://jobs.sonova.com/job/Murten-Manufacturing-System-&-Software-Development-Engineer-%28mfd%29/1441934833/",
-      "source": "Sonova Dedicated Parser",
-      "sourceLang": "en",
-      "crawledAt": "2027-01-01T22:20:59.291Z",
-      "addressLocality": "Murten",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ingegneria",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "MedTech / Hearing care (hearing aids, cochlear implants, consumer hearing)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-09T02:00:00Z",
-      "postedDate": "2026-12-09T02:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.sonova.com/talentcommunity/apply/1441934833/?locale=en_US",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "manufacturing-system-software-development-engineer-m-f-d-sonova-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "manufacturing-system-software-development-engineer-m-f-d-sonova-ch"
-        ],
-        "de": [
-          "manufacturing-system-software-development-engineer-m-f-d-sonova-ch"
-        ],
-        "fr": [
-          "manufacturing-system-software-development-engineer-m-f-d-sonova-ch"
-        ]
-      },
-      "firstSeenAt": "2026-09-28T21:09:05.057Z",
-      "salaryMin": 73500,
-      "salaryMax": 107500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 107500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "3280",
-      "addressRegion": "FR",
-      "streetAddress": "Murten",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T22:20:59.291Z",
+      "validThrough": "2027-02-01T10:07:52.643Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -367,7 +367,7 @@
       "url": "https://jobs.sonova.com/job/Staefa-Automation-Engineer-%28mfd%29/1455876333/",
       "source": "Sonova Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T22:20:59.290Z",
+      "crawledAt": "2027-01-02T10:07:52.642Z",
       "addressLocality": "Staefa",
       "addressRegion": "Zürich",
       "addressCountry": "CH",
@@ -418,7 +418,92 @@
       "postalCode": "8001",
       "streetAddress": "Staefa",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T22:20:59.290Z",
+      "validThrough": "2027-02-08T10:07:52.642Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "sonova-25937ba3a144",
+      "slug": "epfl-2026-comunita-intempestiva-opportunita-future-sonova-staefa-switzerland",
+      "slugByLocale": {
+        "it": "epfl-2026-comunita-intempestiva-opportunita-future-sonova-staefa-switzerland",
+        "en": "epfl-2026-talent-community-future-opportunities-sonova-ch",
+        "de": "epfl-2026-talent-community-zukunftschancen-sonova-staefa",
+        "fr": "epfl-2026-communaute-de-talents-opportunites-futures-sonova-staefa-switzerland"
+      },
+      "company": "Sonova",
+      "companyKey": "sonova",
+      "companyDomain": "sonova.com",
+      "title": "EPFL 2026 : Talent Community / Future Opportunities",
+      "titleByLocale": {
+        "it": "EPFL 2026 : Comunità intempestiva / Opportunità future",
+        "en": "EPFL 2026 : Talent Community / Future Opportunities",
+        "de": "EPFL 2026 : Talent Community / Zukunftschancen",
+        "fr": "EPFL 2026 : Communauté de talents / Opportunités futures"
+      },
+      "description": "At Sonova, we believe everyone deserves the joy of hearing. As a global leader in innovative hearing care solutions, we develop cutting-edge technologies that help millions of people reconnect with the sounds that matter most.\n\nOur teams bring together expertise in engineering, software, AI, data science, audiology, product management, operations, commercial excellence, and corporate functions to create life-changing innovations.\n\nWhether you are looking for an internship, thesis project, graduate opportunity, or your first permanent role, we invite you to become part of our talent community.\n\nAbout This Opportunity\n\nThis is an evergreen opportunity designed to help us connect with talented students, graduates, and early career professionals who are interested in future career opportunities at Sonova.\n\nBy joining our talent community, your profile may be considered for current and upcoming opportunities across our global organization.\n\nOpportunities may include:\n\n• Internships\n\n• Master's Thesis Projects\n\n• PhD Collaborations\n\n• Working Student Positions\n\n• Graduate Opportunities\n\n• Permanent Entry-Level Positions\n\nAreas of Interest\n\nWe regularly recruit talent in areas such as:\n\nEngineering & Technology\n\n• Software Engineering\n\n• Embedded Systems\n\n• Cloud Engineering\n\n• Cybersecurity\n\n• Artificial Intelligence\n\n• Machine Learning\n\n• Data Science\n\n• Signal Processing\n\n• Robotics\n\n• Electronics\n\nProduct & Innovation\n\n• Product Management\n\n• Research & Development\n\n• Audiology\n\n• Digital Health\n\n• UX/UI Design\n\nOperations & Commercial\n\n• Supply Chain\n\n• Manufacturing\n\n• Quality & Regulatory Affairs\n\n• Commercial Excellence\n\n• Marketing\n\n• Sales\n\nWhat We're Looking For\nWe welcome applications from:\n\n• Bachelor's Students\n\n• Master's Students\n\n• PhD Candidates\n\n• Recent Graduates\n\n• Early Career Professionals\n\nSuccessful candidates typically demonstrate:\n\n• Strong analytical thinking\n\n• Curiosity and innovative mindset\n\n• Passion for technology and healthcare\n\n• Collaboration and teamwork\n\n• Excellent communication skills\n\n• Ability to work in international environments\n\nWhy Join Sonova?\nAt Sonova, you'll have the opportunity to:\n\n• Contribute to technology that improves lives\n\n• Work with world-class experts and innovators\n\n• Develop your skills in a global environment\n\n• Participate in meaningful and impactful projects\n\n• Build a long-term career in a purpose-driven organization\n\nAdditional Information\nThis talent community does not correspond to a specific open position. By applying, you consent to Sonova reviewing your profile for current and future opportunities that match your background, skills, and interests.\nIf a suitable opportunity arises, a member of our Talent Acquisition team may contact you.\n\n<div dir=\"auto\" style=\" width:calc(100% - 16px) !important;\"",
+      "descriptionByLocale": {
+        "it": "A Sonova, crediamo che tutti meritino la gioia dell'udito. Come leader globale nelle soluzioni innovative per l'udito, sviluppiamo tecnologie all'avanguardia che aiutano milioni di persone a riconnettersi con i suoni più importanti.\n\nI nostri team riuniscono competenze in ingegneria, software, AI, scienza dei dati, audiologia, gestione dei prodotti, operazioni, eccellenza commerciale e funzioni aziendali per creare innovazioni che cambiano la vita.\n\nSe siete alla ricerca di uno stage, progetto di tesi, opportunità di laurea, o il vostro primo ruolo permanente, vi invitiamo a diventare parte della nostra comunità di talento.\n\nA proposito di questa opportunità\n\nQuesta è un'opportunità sempreverde progettata per aiutarci a connettersi con studenti di talento, laureati e professionisti di carriera che sono interessati alle future opportunità di carriera a Sonova.\n\nUnendo la nostra community di talenti, il tuo profilo può essere considerato per le opportunità attuali e future in tutta la nostra organizzazione globale.\n\nLe opportunità possono includere:\n\n• Stage\n\n• Progetti di tesi del Maestro\n\n• PhD Collaborazioni\n\n• Posizioni degli studenti di lavoro\n\n• Opportunità di laurea\n\n• Posizioni permanenti di entrata\n\nAree di interesse\n\nReclutiamo regolarmente talenti in aree come:\n\nIngegneria e tecnologia\n\n• Ingegneria del software\n\n• Sistemi integrati\n\n• Ingegneria cloud\n\n• Sicurezza informatica\n\n• Intelligenza artificiale\n\n• Apprendimento della macchina\n\n• Scienza dei dati\n\n• Elaborazione dei segnali\n\n• Robotica\n\n• Elettronica\n\nProdotto e innovazione\n\n• Gestione dei prodotti\n\n• Ricerca e sviluppo\n\n• Audizione\n\n• Salute digitale\n\n• Progettazione UX/UI\n\nOperazioni & Commerciali\n\n• Catena di alimentazione\n\n• Produzione\n\n• Qualità e regolamentazione\n\n• Eccellenza commerciale\n\n• Marketing\n\n• Vendite\n\nCosa stiamo cercando\nAccogliamo le applicazioni da:\n\n• Studenti di laurea\n\n• Studenti del Master\n\n• Candidati di dottorato\n\n• Laureati recenti\n\n• Professionisti della Carriera\n\nI candidati di successo di solito dimostrano:\n\n• Forte pensiero analitico\n\n• Curiosità e mentalità innovativa\n\n• Passione per la tecnologia e la salute\n\n• Collaborazione e lavoro di squadra\n\n• Eccellente capacità di comunicazione\n\n• Capacità di lavorare in ambienti internazionali\n\nPerché iscriversi a Sonova?\nA Sonova avrai l'opportunità di:\n\n• Contribuire alla tecnologia che migliora la vita\n\n• Lavoro con esperti e innovatori di livello mondiale\n\n• Sviluppa le tue competenze in un ambiente globale\n\n• Partecipare a progetti significativi e di impatto\n\n• Costruire una carriera a lungo termine in un'organizzazione mirata\n\nInformazioni aggiuntive\nQuesta comunità di talenti non corrisponde ad una specifica posizione aperta. Applicando, acconsenti a Sonova rivedere il tuo profilo per opportunità attuali e future che corrispondono al tuo background, competenze e interessi.\nSe sorge un'opportunità adeguata, un membro del nostro team di Talent Acquisition può contattarti.\n\n<div dir=\"auto\" style=\" larghezza:calc(100% - 16px)",
+        "en": "At Sonova, we believe everyone deserves the joy of hearing. As a global leader in innovative hearing care solutions, we develop cutting-edge technologies that help millions of people reconnect with the sounds that matter most.\n\nOur teams bring together expertise in engineering, software, AI, data science, audiology, product management, operations, commercial excellence, and corporate functions to create life-changing innovations.\n\nWhether you are looking for an internship, thesis project, graduate opportunity, or your first permanent role, we invite you to become part of our talent community.\n\nAbout This Opportunity\n\nThis is an evergreen opportunity designed to help us connect with talented students, graduates, and early career professionals who are interested in future career opportunities at Sonova.\n\nBy joining our talent community, your profile may be considered for current and upcoming opportunities across our global organization.\n\nOpportunities may include:\n\n• Internships\n\n• Master's Thesis Projects\n\n• PhD Collaborations\n\n• Working Student Positions\n\n• Graduate Opportunities\n\n• Permanent Entry-Level Positions\n\nAreas of Interest\n\nWe regularly recruit talent in areas such as:\n\nEngineering & Technology\n\n• Software Engineering\n\n• Embedded Systems\n\n• Cloud Engineering\n\n• Cybersecurity\n\n• Artificial Intelligence\n\n• Machine Learning\n\n• Data Science\n\n• Signal Processing\n\n• Robotics\n\n• Electronics\n\nProduct & Innovation\n\n• Product Management\n\n• Research & Development\n\n• Audiology\n\n• Digital Health\n\n• UX/UI Design\n\nOperations & Commercial\n\n• Supply Chain\n\n• Manufacturing\n\n• Quality & Regulatory Affairs\n\n• Commercial Excellence\n\n• Marketing\n\n• Sales\n\nWhat We're Looking For\nWe welcome applications from:\n\n• Bachelor's Students\n\n• Master's Students\n\n• PhD Candidates\n\n• Recent Graduates\n\n• Early Career Professionals\n\nSuccessful candidates typically demonstrate:\n\n• Strong analytical thinking\n\n• Curiosity and innovative mindset\n\n• Passion for technology and healthcare\n\n• Collaboration and teamwork\n\n• Excellent communication skills\n\n• Ability to work in international environments\n\nWhy Join Sonova?\nAt Sonova, you'll have the opportunity to:\n\n• Contribute to technology that improves lives\n\n• Work with world-class experts and innovators\n\n• Develop your skills in a global environment\n\n• Participate in meaningful and impactful projects\n\n• Build a long-term career in a purpose-driven organization\n\nAdditional Information\nThis talent community does not correspond to a specific open position. By applying, you consent to Sonova reviewing your profile for current and future opportunities that match your background, skills, and interests.\nIf a suitable opportunity arises, a member of our Talent Acquisition team may contact you.\n\n<div dir=\"auto\" style=\" width:calc(100% - 16px) !important;\"",
+        "de": "Bei Sonova glauben wir, dass jeder die Freude am Hören verdient. Als weltweit führender Anbieter innovativer Hörlösungen entwickeln wir innovative Technologien, die Millionen von Menschen helfen, sich wieder mit den Klängen zu verbinden, die am wichtigsten sind.\n\nUnsere Teams bringen Fachwissen in den Bereichen Engineering, Software, KI, Data Science, Audiologie, Produktmanagement, Operations, Commercial Excellence und Unternehmensfunktionen zusammen, um lebensverändernde Innovationen zu schaffen.\n\nEgal, ob Sie ein Praktikum, ein Abschlussprojekt, eine Chance für einen Abschluss oder eine erste feste Stelle suchen, wir laden Sie ein, Teil unserer Talent-Community zu werden.\n\nÜber diese Gelegenheit\n\nDies ist eine immergrüne Gelegenheit, die uns helfen soll, mit talentierten Studenten, Absolventen und Berufseinsteigern in Kontakt zu treten, die sich für zukünftige Karrieremöglichkeiten bei Sonova interessieren.\n\nDurch den Beitritt zu unserer Talent-Community kann Ihr Profil für aktuelle und bevorstehende Möglichkeiten in unserer globalen Organisation in Betracht gezogen werden.\n\nZu den Möglichkeiten können gehören:\n\n• Praktika\n\n• Masterarbeit Projekte\n\n• PhD Kooperationen\n\n• Working Student Positionen\n\n• Graduate Chancen\n\n• Permanente Einstiegspositionen\n\nInteressengebiete\n\nWir rekrutieren regelmäßig Talente in Bereichen wie:\n\nEngineering & Technology\n\n• Software Engineering\n\n• Eingebettete Systeme\n\n• Cloud Engineering\n\n• Cybersecurity\n\n• Künstliche Intelligenz\n\n• Machine Learning\n\n• Data Science\n\n• Signalverarbeitung\n\n• Robotik\n\n• Elektronik\n\nProdukt & Innovation\n\n• Produktmanagement\n\n• Forschung und Entwicklung\n\n• Audiologie\n\n• Digitale Gesundheit\n\n• UX/UI Design\n\nOperations & Commercial\n\n• Lieferkette\n\n• Herstellung von Waren\n\n• Qualität & Regulatory Affairs\n\n• Kommerzielle Exzellenz\n\n• Marketing\n\n• Verkäufe\n\nWas wir suchen\nWir freuen uns über Bewerbungen von:\n\n• Bachelor-Studierende\n\n• Masterstudierende\n\n• PhD-Kandidaten\n\n• Jüngste Absolventen\n\n• Early Career Professionals\n\nErfolgreiche Kandidaten zeigen typischerweise:\n\n• Starkes analytisches Denken\n\n• Neugier und innovatives Mindset\n\n• Leidenschaft für Technologie und Gesundheitswesen\n\n• Zusammenarbeit und Teamwork\n\n• Hervorragende Kommunikationsfähigkeiten\n\n• Fähigkeit, in internationalen Umgebungen zu arbeiten\n\nWarum bei Sonova mitmachen?\nBei Sonova haben Sie die Möglichkeit:\n\n• Beitrag zu Technologien, die das Leben verbessern\n\n• Arbeiten Sie mit Weltklasse-Experten und Innovatoren\n\n• Entwickeln Sie Ihre Fähigkeiten in einem globalen Umfeld\n\n• Beteiligen Sie sich an sinnvollen und wirkungsvollen Projekten\n\n• Aufbau einer langfristigen Karriere in einer zielgerichteten Organisation\n\nZusätzliche Informationen\nDiese Talent-Community entspricht keiner bestimmten offenen Position. Mit der Bewerbung stimmen Sie zu, dass Sonova Ihr Profil auf aktuelle und zukünftige Möglichkeiten überprüft, die Ihrem Hintergrund, Ihren Fähigkeiten und Interessen entsprechen.\nWenn sich eine geeignete Gelegenheit ergibt, kann ein Mitglied unseres Talent Acquisition Teams Sie kontaktieren.\n\n<div dir=\"auto\" style=\" width:calc(100% - 16px) !wichtig;\"",
+        "fr": "Chez Sonova, nous croyons que tout le monde mérite la joie d'entendre. En tant que leader mondial des solutions de soins auditifs innovantes, nous développons des technologies de pointe qui aident des millions de personnes à renouer avec les sons les plus importants.\n\nNos équipes rassemblent l'expertise en ingénierie, logiciels, IA, data science, audiologie, gestion de produits, opérations, excellence commerciale et fonctions d'entreprise pour créer des innovations qui changent la vie.\n\nQue vous soyez à la recherche d'un stage, d'un projet de thèse, d'une opportunité de diplôme ou de votre premier rôle permanent, nous vous invitons à faire partie de notre communauté de talents.\n\nÀ propos de cette opportunité\n\nIl s'agit d'une occasion toujours verte conçue pour nous aider à communiquer avec des étudiants talentueux, des diplômés et des professionnels en début de carrière qui s'intéressent aux possibilités de carrière futures chez Sonova.\n\nEn rejoignant notre communauté de talents, votre profil peut être pris en compte pour les occasions actuelles et à venir dans notre organisation mondiale.\n\nLes possibilités peuvent comprendre :\n\n• Stages\n\n• Projets de thèse de maîtrise\n\n• Collaborations au doctorat\n\n• Postes d'élèves en activité\n\n• Possibilités pour les diplômés\n\n• Postes permanents de niveau d'entrée\n\nDomaines d'intérêt\n\nNous recrutons régulièrement des talents dans des domaines tels que :\n\nIngénierie et technologie\n\n• Génie logiciel\n\n• Systèmes embarqués\n\n• Génie du nuage\n\n• Cybersécurité\n\n• Intelligence artificielle\n\n• Apprentissage automatique\n\n• Sciences des données\n\n• Traitement des signaux\n\n• Robotique\n\n• Électronique\n\nProduit & Innovation\n\n• Gestion des produits\n\n• Recherche et développement\n\n• Audiologie\n\n• Santé numérique\n\n• Conception UX/UI\n\nOpérations et activités commerciales\n\n• Chaîne d'approvisionnement\n\n• Industrie manufacturière\n\n• Qualité et affaires réglementaires\n\n• Excellence commerciale\n\n• Commercialisation\n\n• Ventes\n\nCe que nous cherchons\nNous accueillons les candidatures de :\n\n• Étudiants du baccalauréat\n\n• Étudiants de la maîtrise\n\n• Candidats au doctorat\n\n• Diplômés récents\n\n• Professionnels en début de carrière\n\nLes candidats reçus démontrent généralement :\n\n• Forte réflexion analytique\n\n• Curiosité et état d'esprit innovant\n\n• Passion pour la technologie et les soins de santé\n\n• Collaboration et travail d'équipe\n\n• Excellentes compétences en communication\n\n• Capacité de travailler dans des environnements internationaux\n\nPourquoi rejoindre Sonova ?\nChez Sonova, vous aurez la possibilité :\n\n• Contribuer à la technologie qui améliore les vies\n\n• Travailler avec des experts et des innovateurs de calibre mondial\n\n• Développer vos compétences dans un environnement mondial\n\n• Participer à des projets significatifs et pertinents\n\n• Bâtir une carrière à long terme dans une organisation axée sur l'objectif\n\nInformations complémentaires\nCette communauté de talents ne correspond pas à une position ouverte spécifique. En appliquant, vous consentez à ce que Sonova examine votre profil pour les occasions actuelles et futures qui correspondent à vos antécédents, compétences et intérêts.\nSi une occasion appropriée se présente, un membre de notre équipe d'acquisition de talents peut vous contacter.\n\n<div dir=\"auto\" style=\" largeur:calc(100% - 16px) !important;\""
+      },
+      "location": "Staefa, Switzerland",
+      "canton": "ZH",
+      "url": "https://jobs.sonova.com/job/Staefa-EPFL-2026-Talent-Community-Future-Opportunities/1446996733/",
+      "source": "Sonova Dedicated Parser",
+      "sourceLang": "en",
+      "crawledAt": "2027-01-02T10:07:52.641Z",
+      "addressLocality": "Staefa",
+      "addressRegion": "Zürich",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "tech",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "MedTech / Hearing care (hearing aids, cochlear implants, consumer hearing)",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-10-13T00:00:00Z",
+      "postedDate": "2026-10-13T00:00:00Z",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.sonova.com/talentcommunity/apply/1446996733/?locale=en_US",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "epfl-2026-talent-community-future-opportunities-sonova-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "epfl-2026-talent-community-future-opportunities-sonova-ch"
+        ],
+        "de": [
+          "epfl-2026-talent-community-future-opportunities-sonova-ch"
+        ],
+        "fr": [
+          "epfl-2026-talent-community-future-opportunities-sonova-ch"
+        ]
+      },
+      "firstSeenAt": "2026-10-14T09:17:55.761Z",
+      "classifierHints": {
+        "spontaneous": true
+      },
+      "salaryMin": 94000,
+      "salaryMax": 162500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 94000,
+          "maxValue": 162500,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "8001",
+      "streetAddress": "Staefa",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-01T10:07:52.641Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -452,7 +537,7 @@
       "url": "https://jobs.sonova.com/job/Staefa-Geb%C3%A4udetechniker-HLK-%28mwd%29/1447168233/",
       "source": "Sonova Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:20:59.289Z",
+      "crawledAt": "2027-01-02T10:07:52.640Z",
       "addressLocality": "Staefa",
       "addressRegion": "Zürich",
       "addressCountry": "CH",
@@ -507,92 +592,7 @@
       "postalCode": "8001",
       "streetAddress": "Staefa",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:20:59.289Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "sonova-25937ba3a144",
-      "slug": "epfl-2026-comunita-intempestiva-opportunita-future-sonova-staefa-switzerland",
-      "slugByLocale": {
-        "it": "epfl-2026-comunita-intempestiva-opportunita-future-sonova-staefa-switzerland",
-        "en": "epfl-2026-talent-community-future-opportunities-sonova-ch",
-        "de": "epfl-2026-talent-community-zukunftschancen-sonova-staefa",
-        "fr": "epfl-2026-communaute-de-talents-opportunites-futures-sonova-staefa-switzerland"
-      },
-      "company": "Sonova",
-      "companyKey": "sonova",
-      "companyDomain": "sonova.com",
-      "title": "EPFL 2026 : Talent Community / Future Opportunities",
-      "titleByLocale": {
-        "it": "EPFL 2026 : Comunità intempestiva / Opportunità future",
-        "en": "EPFL 2026 : Talent Community / Future Opportunities",
-        "de": "EPFL 2026 : Talent Community / Zukunftschancen",
-        "fr": "EPFL 2026 : Communauté de talents / Opportunités futures"
-      },
-      "description": "At Sonova, we believe everyone deserves the joy of hearing. As a global leader in innovative hearing care solutions, we develop cutting-edge technologies that help millions of people reconnect with the sounds that matter most.\n\nOur teams bring together expertise in engineering, software, AI, data science, audiology, product management, operations, commercial excellence, and corporate functions to create life-changing innovations.\n\nWhether you are looking for an internship, thesis project, graduate opportunity, or your first permanent role, we invite you to become part of our talent community.\n\nAbout This Opportunity\n\nThis is an evergreen opportunity designed to help us connect with talented students, graduates, and early career professionals who are interested in future career opportunities at Sonova.\n\nBy joining our talent community, your profile may be considered for current and upcoming opportunities across our global organization.\n\nOpportunities may include:\n\n• Internships\n\n• Master's Thesis Projects\n\n• PhD Collaborations\n\n• Working Student Positions\n\n• Graduate Opportunities\n\n• Permanent Entry-Level Positions\n\nAreas of Interest\n\nWe regularly recruit talent in areas such as:\n\nEngineering & Technology\n\n• Software Engineering\n\n• Embedded Systems\n\n• Cloud Engineering\n\n• Cybersecurity\n\n• Artificial Intelligence\n\n• Machine Learning\n\n• Data Science\n\n• Signal Processing\n\n• Robotics\n\n• Electronics\n\nProduct & Innovation\n\n• Product Management\n\n• Research & Development\n\n• Audiology\n\n• Digital Health\n\n• UX/UI Design\n\nOperations & Commercial\n\n• Supply Chain\n\n• Manufacturing\n\n• Quality & Regulatory Affairs\n\n• Commercial Excellence\n\n• Marketing\n\n• Sales\n\nWhat We're Looking For\nWe welcome applications from:\n\n• Bachelor's Students\n\n• Master's Students\n\n• PhD Candidates\n\n• Recent Graduates\n\n• Early Career Professionals\n\nSuccessful candidates typically demonstrate:\n\n• Strong analytical thinking\n\n• Curiosity and innovative mindset\n\n• Passion for technology and healthcare\n\n• Collaboration and teamwork\n\n• Excellent communication skills\n\n• Ability to work in international environments\n\nWhy Join Sonova?\nAt Sonova, you'll have the opportunity to:\n\n• Contribute to technology that improves lives\n\n• Work with world-class experts and innovators\n\n• Develop your skills in a global environment\n\n• Participate in meaningful and impactful projects\n\n• Build a long-term career in a purpose-driven organization\n\nAdditional Information\nThis talent community does not correspond to a specific open position. By applying, you consent to Sonova reviewing your profile for current and future opportunities that match your background, skills, and interests.\nIf a suitable opportunity arises, a member of our Talent Acquisition team may contact you.\n\n<div dir=\"auto\" style=\" width:calc(100% - 16px) !important;\"",
-      "descriptionByLocale": {
-        "it": "A Sonova, crediamo che tutti meritino la gioia dell'udito. Come leader globale nelle soluzioni innovative per l'udito, sviluppiamo tecnologie all'avanguardia che aiutano milioni di persone a riconnettersi con i suoni più importanti.\n\nI nostri team riuniscono competenze in ingegneria, software, AI, scienza dei dati, audiologia, gestione dei prodotti, operazioni, eccellenza commerciale e funzioni aziendali per creare innovazioni che cambiano la vita.\n\nSe siete alla ricerca di uno stage, progetto di tesi, opportunità di laurea, o il vostro primo ruolo permanente, vi invitiamo a diventare parte della nostra comunità di talento.\n\nA proposito di questa opportunità\n\nQuesta è un'opportunità sempreverde progettata per aiutarci a connettersi con studenti di talento, laureati e professionisti di carriera che sono interessati alle future opportunità di carriera a Sonova.\n\nUnendo la nostra community di talenti, il tuo profilo può essere considerato per le opportunità attuali e future in tutta la nostra organizzazione globale.\n\nLe opportunità possono includere:\n\n• Stage\n\n• Progetti di tesi del Maestro\n\n• PhD Collaborazioni\n\n• Posizioni degli studenti di lavoro\n\n• Opportunità di laurea\n\n• Posizioni permanenti di entrata\n\nAree di interesse\n\nReclutiamo regolarmente talenti in aree come:\n\nIngegneria e tecnologia\n\n• Ingegneria del software\n\n• Sistemi integrati\n\n• Ingegneria cloud\n\n• Sicurezza informatica\n\n• Intelligenza artificiale\n\n• Apprendimento della macchina\n\n• Scienza dei dati\n\n• Elaborazione dei segnali\n\n• Robotica\n\n• Elettronica\n\nProdotto e innovazione\n\n• Gestione dei prodotti\n\n• Ricerca e sviluppo\n\n• Audizione\n\n• Salute digitale\n\n• Progettazione UX/UI\n\nOperazioni & Commerciali\n\n• Catena di alimentazione\n\n• Produzione\n\n• Qualità e regolamentazione\n\n• Eccellenza commerciale\n\n• Marketing\n\n• Vendite\n\nCosa stiamo cercando\nAccogliamo le applicazioni da:\n\n• Studenti di laurea\n\n• Studenti del Master\n\n• Candidati di dottorato\n\n• Laureati recenti\n\n• Professionisti della Carriera\n\nI candidati di successo di solito dimostrano:\n\n• Forte pensiero analitico\n\n• Curiosità e mentalità innovativa\n\n• Passione per la tecnologia e la salute\n\n• Collaborazione e lavoro di squadra\n\n• Eccellente capacità di comunicazione\n\n• Capacità di lavorare in ambienti internazionali\n\nPerché iscriversi a Sonova?\nA Sonova avrai l'opportunità di:\n\n• Contribuire alla tecnologia che migliora la vita\n\n• Lavoro con esperti e innovatori di livello mondiale\n\n• Sviluppa le tue competenze in un ambiente globale\n\n• Partecipare a progetti significativi e di impatto\n\n• Costruire una carriera a lungo termine in un'organizzazione mirata\n\nInformazioni aggiuntive\nQuesta comunità di talenti non corrisponde ad una specifica posizione aperta. Applicando, acconsenti a Sonova rivedere il tuo profilo per opportunità attuali e future che corrispondono al tuo background, competenze e interessi.\nSe sorge un'opportunità adeguata, un membro del nostro team di Talent Acquisition può contattarti.\n\n<div dir=\"auto\" style=\" larghezza:calc(100% - 16px)",
-        "en": "At Sonova, we believe everyone deserves the joy of hearing. As a global leader in innovative hearing care solutions, we develop cutting-edge technologies that help millions of people reconnect with the sounds that matter most.\n\nOur teams bring together expertise in engineering, software, AI, data science, audiology, product management, operations, commercial excellence, and corporate functions to create life-changing innovations.\n\nWhether you are looking for an internship, thesis project, graduate opportunity, or your first permanent role, we invite you to become part of our talent community.\n\nAbout This Opportunity\n\nThis is an evergreen opportunity designed to help us connect with talented students, graduates, and early career professionals who are interested in future career opportunities at Sonova.\n\nBy joining our talent community, your profile may be considered for current and upcoming opportunities across our global organization.\n\nOpportunities may include:\n\n• Internships\n\n• Master's Thesis Projects\n\n• PhD Collaborations\n\n• Working Student Positions\n\n• Graduate Opportunities\n\n• Permanent Entry-Level Positions\n\nAreas of Interest\n\nWe regularly recruit talent in areas such as:\n\nEngineering & Technology\n\n• Software Engineering\n\n• Embedded Systems\n\n• Cloud Engineering\n\n• Cybersecurity\n\n• Artificial Intelligence\n\n• Machine Learning\n\n• Data Science\n\n• Signal Processing\n\n• Robotics\n\n• Electronics\n\nProduct & Innovation\n\n• Product Management\n\n• Research & Development\n\n• Audiology\n\n• Digital Health\n\n• UX/UI Design\n\nOperations & Commercial\n\n• Supply Chain\n\n• Manufacturing\n\n• Quality & Regulatory Affairs\n\n• Commercial Excellence\n\n• Marketing\n\n• Sales\n\nWhat We're Looking For\nWe welcome applications from:\n\n• Bachelor's Students\n\n• Master's Students\n\n• PhD Candidates\n\n• Recent Graduates\n\n• Early Career Professionals\n\nSuccessful candidates typically demonstrate:\n\n• Strong analytical thinking\n\n• Curiosity and innovative mindset\n\n• Passion for technology and healthcare\n\n• Collaboration and teamwork\n\n• Excellent communication skills\n\n• Ability to work in international environments\n\nWhy Join Sonova?\nAt Sonova, you'll have the opportunity to:\n\n• Contribute to technology that improves lives\n\n• Work with world-class experts and innovators\n\n• Develop your skills in a global environment\n\n• Participate in meaningful and impactful projects\n\n• Build a long-term career in a purpose-driven organization\n\nAdditional Information\nThis talent community does not correspond to a specific open position. By applying, you consent to Sonova reviewing your profile for current and future opportunities that match your background, skills, and interests.\nIf a suitable opportunity arises, a member of our Talent Acquisition team may contact you.\n\n<div dir=\"auto\" style=\" width:calc(100% - 16px) !important;\"",
-        "de": "Bei Sonova glauben wir, dass jeder die Freude am Hören verdient. Als weltweit führender Anbieter innovativer Hörlösungen entwickeln wir innovative Technologien, die Millionen von Menschen helfen, sich wieder mit den Klängen zu verbinden, die am wichtigsten sind.\n\nUnsere Teams bringen Fachwissen in den Bereichen Engineering, Software, KI, Data Science, Audiologie, Produktmanagement, Operations, Commercial Excellence und Unternehmensfunktionen zusammen, um lebensverändernde Innovationen zu schaffen.\n\nEgal, ob Sie ein Praktikum, ein Abschlussprojekt, eine Chance für einen Abschluss oder eine erste feste Stelle suchen, wir laden Sie ein, Teil unserer Talent-Community zu werden.\n\nÜber diese Gelegenheit\n\nDies ist eine immergrüne Gelegenheit, die uns helfen soll, mit talentierten Studenten, Absolventen und Berufseinsteigern in Kontakt zu treten, die sich für zukünftige Karrieremöglichkeiten bei Sonova interessieren.\n\nDurch den Beitritt zu unserer Talent-Community kann Ihr Profil für aktuelle und bevorstehende Möglichkeiten in unserer globalen Organisation in Betracht gezogen werden.\n\nZu den Möglichkeiten können gehören:\n\n• Praktika\n\n• Masterarbeit Projekte\n\n• PhD Kooperationen\n\n• Working Student Positionen\n\n• Graduate Chancen\n\n• Permanente Einstiegspositionen\n\nInteressengebiete\n\nWir rekrutieren regelmäßig Talente in Bereichen wie:\n\nEngineering & Technology\n\n• Software Engineering\n\n• Eingebettete Systeme\n\n• Cloud Engineering\n\n• Cybersecurity\n\n• Künstliche Intelligenz\n\n• Machine Learning\n\n• Data Science\n\n• Signalverarbeitung\n\n• Robotik\n\n• Elektronik\n\nProdukt & Innovation\n\n• Produktmanagement\n\n• Forschung und Entwicklung\n\n• Audiologie\n\n• Digitale Gesundheit\n\n• UX/UI Design\n\nOperations & Commercial\n\n• Lieferkette\n\n• Herstellung von Waren\n\n• Qualität & Regulatory Affairs\n\n• Kommerzielle Exzellenz\n\n• Marketing\n\n• Verkäufe\n\nWas wir suchen\nWir freuen uns über Bewerbungen von:\n\n• Bachelor-Studierende\n\n• Masterstudierende\n\n• PhD-Kandidaten\n\n• Jüngste Absolventen\n\n• Early Career Professionals\n\nErfolgreiche Kandidaten zeigen typischerweise:\n\n• Starkes analytisches Denken\n\n• Neugier und innovatives Mindset\n\n• Leidenschaft für Technologie und Gesundheitswesen\n\n• Zusammenarbeit und Teamwork\n\n• Hervorragende Kommunikationsfähigkeiten\n\n• Fähigkeit, in internationalen Umgebungen zu arbeiten\n\nWarum bei Sonova mitmachen?\nBei Sonova haben Sie die Möglichkeit:\n\n• Beitrag zu Technologien, die das Leben verbessern\n\n• Arbeiten Sie mit Weltklasse-Experten und Innovatoren\n\n• Entwickeln Sie Ihre Fähigkeiten in einem globalen Umfeld\n\n• Beteiligen Sie sich an sinnvollen und wirkungsvollen Projekten\n\n• Aufbau einer langfristigen Karriere in einer zielgerichteten Organisation\n\nZusätzliche Informationen\nDiese Talent-Community entspricht keiner bestimmten offenen Position. Mit der Bewerbung stimmen Sie zu, dass Sonova Ihr Profil auf aktuelle und zukünftige Möglichkeiten überprüft, die Ihrem Hintergrund, Ihren Fähigkeiten und Interessen entsprechen.\nWenn sich eine geeignete Gelegenheit ergibt, kann ein Mitglied unseres Talent Acquisition Teams Sie kontaktieren.\n\n<div dir=\"auto\" style=\" width:calc(100% - 16px) !wichtig;\"",
-        "fr": "Chez Sonova, nous croyons que tout le monde mérite la joie d'entendre. En tant que leader mondial des solutions de soins auditifs innovantes, nous développons des technologies de pointe qui aident des millions de personnes à renouer avec les sons les plus importants.\n\nNos équipes rassemblent l'expertise en ingénierie, logiciels, IA, data science, audiologie, gestion de produits, opérations, excellence commerciale et fonctions d'entreprise pour créer des innovations qui changent la vie.\n\nQue vous soyez à la recherche d'un stage, d'un projet de thèse, d'une opportunité de diplôme ou de votre premier rôle permanent, nous vous invitons à faire partie de notre communauté de talents.\n\nÀ propos de cette opportunité\n\nIl s'agit d'une occasion toujours verte conçue pour nous aider à communiquer avec des étudiants talentueux, des diplômés et des professionnels en début de carrière qui s'intéressent aux possibilités de carrière futures chez Sonova.\n\nEn rejoignant notre communauté de talents, votre profil peut être pris en compte pour les occasions actuelles et à venir dans notre organisation mondiale.\n\nLes possibilités peuvent comprendre :\n\n• Stages\n\n• Projets de thèse de maîtrise\n\n• Collaborations au doctorat\n\n• Postes d'élèves en activité\n\n• Possibilités pour les diplômés\n\n• Postes permanents de niveau d'entrée\n\nDomaines d'intérêt\n\nNous recrutons régulièrement des talents dans des domaines tels que :\n\nIngénierie et technologie\n\n• Génie logiciel\n\n• Systèmes embarqués\n\n• Génie du nuage\n\n• Cybersécurité\n\n• Intelligence artificielle\n\n• Apprentissage automatique\n\n• Sciences des données\n\n• Traitement des signaux\n\n• Robotique\n\n• Électronique\n\nProduit & Innovation\n\n• Gestion des produits\n\n• Recherche et développement\n\n• Audiologie\n\n• Santé numérique\n\n• Conception UX/UI\n\nOpérations et activités commerciales\n\n• Chaîne d'approvisionnement\n\n• Industrie manufacturière\n\n• Qualité et affaires réglementaires\n\n• Excellence commerciale\n\n• Commercialisation\n\n• Ventes\n\nCe que nous cherchons\nNous accueillons les candidatures de :\n\n• Étudiants du baccalauréat\n\n• Étudiants de la maîtrise\n\n• Candidats au doctorat\n\n• Diplômés récents\n\n• Professionnels en début de carrière\n\nLes candidats reçus démontrent généralement :\n\n• Forte réflexion analytique\n\n• Curiosité et état d'esprit innovant\n\n• Passion pour la technologie et les soins de santé\n\n• Collaboration et travail d'équipe\n\n• Excellentes compétences en communication\n\n• Capacité de travailler dans des environnements internationaux\n\nPourquoi rejoindre Sonova ?\nChez Sonova, vous aurez la possibilité :\n\n• Contribuer à la technologie qui améliore les vies\n\n• Travailler avec des experts et des innovateurs de calibre mondial\n\n• Développer vos compétences dans un environnement mondial\n\n• Participer à des projets significatifs et pertinents\n\n• Bâtir une carrière à long terme dans une organisation axée sur l'objectif\n\nInformations complémentaires\nCette communauté de talents ne correspond pas à une position ouverte spécifique. En appliquant, vous consentez à ce que Sonova examine votre profil pour les occasions actuelles et futures qui correspondent à vos antécédents, compétences et intérêts.\nSi une occasion appropriée se présente, un membre de notre équipe d'acquisition de talents peut vous contacter.\n\n<div dir=\"auto\" style=\" largeur:calc(100% - 16px) !important;\""
-      },
-      "location": "Staefa, Switzerland",
-      "canton": "ZH",
-      "url": "https://jobs.sonova.com/job/Staefa-EPFL-2026-Talent-Community-Future-Opportunities/1446996733/",
-      "source": "Sonova Dedicated Parser",
-      "sourceLang": "en",
-      "crawledAt": "2027-01-01T22:20:59.288Z",
-      "addressLocality": "Staefa",
-      "addressRegion": "Zürich",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "tech",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "MedTech / Hearing care (hearing aids, cochlear implants, consumer hearing)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-13T00:00:00Z",
-      "postedDate": "2026-10-13T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.sonova.com/talentcommunity/apply/1446996733/?locale=en_US",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "epfl-2026-talent-community-future-opportunities-sonova-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "epfl-2026-talent-community-future-opportunities-sonova-ch"
-        ],
-        "de": [
-          "epfl-2026-talent-community-future-opportunities-sonova-ch"
-        ],
-        "fr": [
-          "epfl-2026-talent-community-future-opportunities-sonova-ch"
-        ]
-      },
-      "firstSeenAt": "2026-10-14T09:17:55.761Z",
-      "classifierHints": {
-        "spontaneous": true
-      },
-      "salaryMin": 94000,
-      "salaryMax": 162500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 94000,
-          "maxValue": 162500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8001",
-      "streetAddress": "Staefa",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:20:59.288Z",
+      "validThrough": "2027-02-01T10:07:52.640Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -626,7 +626,7 @@
       "url": "https://jobs.sonova.com/job/Staefa-Patent-Counsel-%28mfd%29-%2880-100%29/1467440133/",
       "source": "Sonova Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T22:20:59.287Z",
+      "crawledAt": "2027-01-02T10:07:52.639Z",
       "addressLocality": "Staefa",
       "addressRegion": "Zürich",
       "addressCountry": "CH",
@@ -674,7 +674,7 @@
       "postalCode": "8001",
       "streetAddress": "Staefa",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:20:59.287Z",
+      "validThrough": "2027-03-17T10:07:52.639Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -708,7 +708,7 @@
       "url": "https://jobs.sonova.com/job/Staefa-Audiology-Innovation-Manager-%28mfd%29/1440786833/",
       "source": "Sonova Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T22:20:59.285Z",
+      "crawledAt": "2027-01-02T10:07:52.638Z",
       "addressLocality": "Staefa",
       "addressRegion": "Zürich",
       "addressCountry": "CH",
@@ -756,7 +756,7 @@
       "postalCode": "8001",
       "streetAddress": "Staefa",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:20:59.285Z",
+      "validThrough": "2027-02-01T10:07:52.638Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -790,7 +790,7 @@
       "url": "https://jobs.sonova.com/job/Staefa-Geb%C3%A4udetechniker-Elektro-Betriebselektriker-%28mwd%29/1468306633/",
       "source": "Sonova Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:20:59.283Z",
+      "crawledAt": "2027-01-02T10:07:52.636Z",
       "addressLocality": "Staefa",
       "addressRegion": "Zürich",
       "addressCountry": "CH",
@@ -838,7 +838,7 @@
       "postalCode": "8001",
       "streetAddress": "Staefa",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:20:59.283Z",
+      "validThrough": "2027-03-21T10:07:52.636Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -872,7 +872,7 @@
       "url": "https://jobs.sonova.com/job/Staefa-Lehrstelle-Fachmann-frau-Betriebsunterhalt-EFZ-%28mfd%29/1421326833/",
       "source": "Sonova Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:20:59.281Z",
+      "crawledAt": "2027-01-02T10:07:52.634Z",
       "addressLocality": "Staefa",
       "addressRegion": "Zürich",
       "addressCountry": "CH",
@@ -922,7 +922,7 @@
       "postalCode": "8001",
       "streetAddress": "Staefa",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:20:59.281Z",
+      "validThrough": "2027-02-01T10:07:52.634Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -956,7 +956,7 @@
       "url": "https://jobs.sonova.com/job/Staefa-Solutions-Director-Global-Key-Accounts/1440132133/",
       "source": "Sonova Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T22:20:59.279Z",
+      "crawledAt": "2027-01-02T10:07:52.632Z",
       "addressLocality": "Staefa",
       "addressRegion": "Zürich",
       "addressCountry": "CH",
@@ -1004,7 +1004,7 @@
       "postalCode": "8001",
       "streetAddress": "Staefa",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:20:59.279Z",
+      "validThrough": "2027-02-01T10:07:52.632Z",
       "validThroughSource": "last-observed-window"
     }
   ]

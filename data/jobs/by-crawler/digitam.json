@@ -1,7 +1,7 @@
 {
   "crawlerKey": "digitam",
-  "assembledAt": "2027-01-01T22:37:02.539Z",
-  "runId": "179883726829980621",
+  "assembledAt": "2027-01-02T10:38:56.560Z",
+  "runId": "179888047129981341",
   "jobs": [
     {
       "id": "digitam-b1a18808b8ddc241",
@@ -38,11 +38,11 @@
       "applyUrl": "https://digitam.ch/posizione-social-media-manager",
       "source": "digitam-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2027-01-01T22:36:51.209Z",
+      "crawledAt": "2027-01-02T10:38:43.689Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T22:36:51.209Z",
+      "validThrough": "2027-03-20T10:38:43.689Z",
       "previousSlugsByLocale": {
         "fr": [
           "social-media-manager-digitam-medeglia"
@@ -68,8 +68,22 @@
       "employmentType": "FULL_TIME",
       "postalCode": "6809",
       "addressLocality": "Medeglia",
-      "streetAddress": "Medeglia",
-      "streetAddressSource": "to-enrich",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Digitam",
+        "streetAddress": "Via dei Portici 16",
+        "postalCode": "6809",
+        "registeredName": "Digitam Sagl",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "6809",
+        "addressLocality": "Medeglia",
+        "addressRegion": "TI",
+        "checkedAt": "2027-01-02T00:39:40.393Z"
+      },
+      "streetAddress": "Via dei Portici 16",
+      "streetAddressSource": "zefix-registry",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -107,11 +121,11 @@
       "applyUrl": "https://digitam.ch/posizione-sales-sviluppo-commerciale",
       "source": "digitam-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2027-01-01T22:36:50.220Z",
+      "crawledAt": "2027-01-02T10:38:42.702Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T22:36:50.220Z",
+      "validThrough": "2027-03-20T10:38:42.702Z",
       "previousSlugsByLocale": {
         "en": [
           "sales-sviluppo-commerciale-digitam-medeglia"
@@ -143,8 +157,22 @@
       "employmentType": "FULL_TIME",
       "postalCode": "6809",
       "addressLocality": "Medeglia",
-      "streetAddress": "Medeglia",
-      "streetAddressSource": "to-enrich",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Digitam",
+        "streetAddress": "Via dei Portici 16",
+        "postalCode": "6809",
+        "registeredName": "Digitam Sagl",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "6809",
+        "addressLocality": "Medeglia",
+        "addressRegion": "TI",
+        "checkedAt": "2027-01-02T00:39:40.393Z"
+      },
+      "streetAddress": "Via dei Portici 16",
+      "streetAddressSource": "zefix-registry",
       "validThroughSource": "last-observed-window"
     }
   ]

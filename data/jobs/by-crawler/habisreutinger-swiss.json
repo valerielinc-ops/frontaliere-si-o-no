@@ -1,7 +1,7 @@
 {
   "crawlerKey": "habisreutinger-swiss",
-  "assembledAt": "2027-01-01T10:48:17.590Z",
-  "runId": "179879407229979901",
+  "assembledAt": "2027-01-02T10:13:43.895Z",
+  "runId": "179888047129981341",
   "jobs": [
     {
       "id": "habisreutinger-swiss-070402b74c3e",
@@ -34,13 +34,13 @@
       "url": "https://www.habisreutinger.swiss/jobs/bauleiter-baufuehrer-m-w-d",
       "source": "Habisreutinger Gebäudehülle GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:48:00.897Z",
+      "crawledAt": "2027-01-02T10:13:32.303Z",
       "addressLocality": "Huttwil",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "4950",
-      "streetAddress": "Huttwil",
+      "streetAddress": "Brückenstrasse 6a",
       "category": "Risorse Umane",
       "contract": "other",
       "employmentType": "OTHER",
@@ -89,8 +89,22 @@
           "unitText": "YEAR"
         }
       },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-31T10:48:00.897Z",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Habisreutinger Gebäudehülle GmbH",
+        "streetAddress": "Brückenstrasse 6a",
+        "postalCode": "4950",
+        "registeredName": "Habisreutinger Gebäudehülle GmbH",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "4950",
+        "addressLocality": "Huttwil",
+        "addressRegion": "BE",
+        "checkedAt": "2027-01-02T00:37:51.679Z"
+      },
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-03-31T10:13:32.303Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -124,13 +138,13 @@
       "url": "https://www.habisreutinger.swiss/jobs/dachdecker-efz-m-w-d",
       "source": "Habisreutinger Gebäudehülle GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:48:00.894Z",
+      "crawledAt": "2027-01-02T10:13:32.301Z",
       "addressLocality": "Huttwil",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "4950",
-      "streetAddress": "Huttwil",
+      "streetAddress": "Brückenstrasse 6a",
       "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
@@ -177,8 +191,22 @@
           "unitText": "YEAR"
         }
       },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-31T10:48:00.894Z",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Habisreutinger Gebäudehülle GmbH",
+        "streetAddress": "Brückenstrasse 6a",
+        "postalCode": "4950",
+        "registeredName": "Habisreutinger Gebäudehülle GmbH",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "4950",
+        "addressLocality": "Huttwil",
+        "addressRegion": "BE",
+        "checkedAt": "2027-01-02T00:37:51.679Z"
+      },
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-03-31T10:13:32.301Z",
       "validThroughSource": "last-observed-window"
     }
   ]

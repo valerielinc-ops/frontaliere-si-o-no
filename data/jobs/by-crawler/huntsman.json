@@ -1,7 +1,7 @@
 {
   "crawlerKey": "huntsman",
-  "assembledAt": "2027-01-01T10:24:10.362Z",
-  "runId": "179879407229979901",
+  "assembledAt": "2027-01-02T10:20:04.554Z",
+  "runId": "179888047129981341",
   "jobs": [
     {
       "id": "huntsman-24b5023af669",
@@ -50,7 +50,7 @@
       "applyUrl": "https://huntsman.wd1.myworkdayjobs.com/en/Huntsman/job/Switzerland---Basel/Measurement-Engineer_J-019405",
       "source": "Huntsman Corporation Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T10:23:58.477Z",
+      "crawledAt": "2027-01-02T10:19:52.752Z",
       "jobReqId": "J-019405",
       "previousSlugs": [
         "engineer-measurement-technology-electrical-physical-testing-of-plastics-huntsman-corporati",
@@ -87,7 +87,7 @@
       "addressRegion": "BS",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T10:23:58.477Z",
+      "validThrough": "2027-02-01T10:19:52.752Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -137,7 +137,7 @@
       "applyUrl": "https://huntsman.wd1.myworkdayjobs.com/en/Huntsman/job/Switzerland---Monthey/Electricien-ou-automaticien--Mtrologie-_J-019937",
       "source": "Huntsman Corporation Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:23:58.173Z",
+      "crawledAt": "2027-01-02T10:19:52.450Z",
       "jobReqId": "J-019937",
       "previousSlugs": [
         "electricien-ou-automaticien-metrologie-huntsman-ch",
@@ -179,7 +179,7 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T10:23:58.173Z",
+      "validThrough": "2027-02-01T10:19:52.450Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -229,7 +229,7 @@
       "applyUrl": "https://huntsman.wd1.myworkdayjobs.com/en/Huntsman/job/Switzerland---Monthey/Production-Operator_J-019940",
       "source": "Huntsman Corporation Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:23:57.871Z",
+      "crawledAt": "2027-01-02T10:19:52.148Z",
       "jobReqId": "J-019940",
       "previousSlugs": [
         "technologue-s-en-production-5-equipes-huntsman-ch"
@@ -263,7 +263,7 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T10:23:57.871Z",
+      "validThrough": "2027-02-04T10:19:52.148Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -313,7 +313,7 @@
       "applyUrl": "https://huntsman.wd1.myworkdayjobs.com/en/Huntsman/job/Switzerland---Monthey/Chemical-Technician_J-020479",
       "source": "Huntsman Corporation Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:23:57.569Z",
+      "crawledAt": "2027-01-02T10:19:51.846Z",
       "jobReqId": "J-020479",
       "previousSlugs": [
         "chemical-technician-huntsman-ch",
@@ -356,7 +356,7 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T10:23:57.569Z",
+      "validThrough": "2027-02-15T10:19:51.846Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -406,7 +406,7 @@
       "applyUrl": "https://huntsman.wd1.myworkdayjobs.com/en/Huntsman/job/Switzerland---Monthey/Chimiste-de-Production_J-020476-1",
       "source": "Huntsman Corporation Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:23:57.267Z",
+      "crawledAt": "2027-01-02T10:19:51.544Z",
       "jobReqId": "J-020476",
       "previousSlugs": [
         "chimiste-de-production-huntsman-ch",
@@ -444,7 +444,7 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T10:23:57.267Z",
+      "validThrough": "2027-02-24T10:19:51.544Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -494,7 +494,7 @@
       "applyUrl": "https://huntsman.wd1.myworkdayjobs.com/en/Huntsman/job/Switzerland---Monthey/Senior-Procurement-Specialist_J-020336",
       "source": "Huntsman Corporation Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:23:56.965Z",
+      "crawledAt": "2027-01-02T10:19:51.243Z",
       "jobReqId": "J-020336",
       "previousSlugs": [
         "senior-procurement-specialist-huntsman-ch"
@@ -507,6 +507,7 @@
           "senior-procurement-specialist-huntsman-ch"
         ]
       },
+      "needsRetranslation": true,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 8596,
       "retranslationAttempts": 5,
@@ -528,9 +529,8 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T10:23:56.965Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-02-11T10:19:51.243Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "huntsman-afb3fdbd6ef8",
@@ -579,7 +579,7 @@
       "applyUrl": "https://huntsman.wd1.myworkdayjobs.com/en/Huntsman/job/Switzerland---Monthey/Quality-Manager_J-020344",
       "source": "Huntsman Corporation Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T10:23:56.662Z",
+      "crawledAt": "2027-01-02T10:19:50.941Z",
       "jobReqId": "J-020344",
       "previousSlugs": [
         "quality-manager-huntsman-ch",
@@ -617,7 +617,7 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T10:23:56.662Z",
+      "validThrough": "2027-03-09T10:19:50.941Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -667,7 +667,7 @@
       "applyUrl": "https://huntsman.wd1.myworkdayjobs.com/en/Huntsman/job/Switzerland---Monthey/Agent-Technique_J-020477-1",
       "source": "Huntsman Corporation Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:23:56.359Z",
+      "crawledAt": "2027-01-02T10:19:50.639Z",
       "jobReqId": "J-020477",
       "previousSlugs": [
         "agent-technique-huntsman-ch",
@@ -705,7 +705,7 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T10:23:56.359Z",
+      "validThrough": "2027-02-11T10:19:50.639Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -755,7 +755,7 @@
       "applyUrl": "https://huntsman.wd1.myworkdayjobs.com/en/Huntsman/job/Switzerland---Monthey/EHS-Manager_J-020546",
       "source": "Huntsman Corporation Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T10:23:56.055Z",
+      "crawledAt": "2027-01-02T10:19:50.337Z",
       "jobReqId": "J-020546",
       "previousSlugs": [
         "ehs-manager-huntsman-ch",
@@ -793,7 +793,7 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T10:23:56.055Z",
+      "validThrough": "2027-03-10T10:19:50.337Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -843,7 +843,7 @@
       "applyUrl": "https://huntsman.wd1.myworkdayjobs.com/en/Huntsman/job/Switzerland---Monthey/Un-e--Laborantin-e-_J-019785",
       "source": "Huntsman Corporation Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T10:23:55.749Z",
+      "crawledAt": "2027-01-02T10:19:50.031Z",
       "jobReqId": "J-019785",
       "previousSlugs": [
         "un-e-laborantin-e-huntsman-ch",
@@ -881,7 +881,7 @@
       "addressRegion": "VS",
       "streetAddress": "Monthey",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:23:55.749Z",
+      "validThrough": "2027-03-18T10:19:50.031Z",
       "validThroughSource": "last-observed-window"
     }
   ]

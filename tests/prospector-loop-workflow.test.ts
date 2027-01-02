@@ -21,3 +21,13 @@ describe('prospector-loop SYNTHESIZE budget', () => {
     expect(WORKFLOW).toContain('node scripts/prospect-synthesize.mjs --limit="$SYNTHESIZE_LIMIT"');
   });
 });
+
+describe('prospector-loop Overture one-run input', () => {
+  it('enables the index for one dispatch and otherwise keeps the server flag', () => {
+    expect(WORKFLOW).toMatch(/overture_index:\n\s+description: .+\n\s+type: boolean\n\s+default: false\n/);
+    const prepare = WORKFLOW.slice(WORKFLOW.indexOf('- name: Prepare optional Overture index'), WORKFLOW.indexOf('- name: Discover'));
+    expect(prepare).toContain("PROSPECTOR_OVERTURE_INDEX_ENABLED: ${{ github.event.inputs.overture_index == 'true' && 'true' || env.PROSPECTOR_OVERTURE_INDEX_ENABLED }}");
+    // The dispatch input must not become a second, job-wide switch.
+    expect(WORKFLOW.match(/overture_index == 'true'/g)).toHaveLength(1);
+  });
+});

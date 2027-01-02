@@ -53,6 +53,10 @@ on:
       promote_min_days:
         description: 'Giorni distinti di validazione richiesti (2 = normale; 1 SOLO per un giro di verifica)'
         default: '2'
+      overture_index:
+        description: 'Prepara indice Overture SOLO in questo giro, senza toccare Remote Config'
+        type: boolean
+        default: false
 
 concurrency:
   group: prospector-loop
@@ -185,6 +189,10 @@ jobs:
       - name: Prepare optional Overture index
         id: overture
         continue-on-error: true
+        env:
+          # Un dispatch con `overture_index` accende l'indice per questa sola
+          # run. Negli altri casi resta il flag server letto qui sopra.
+          PROSPECTOR_OVERTURE_INDEX_ENABLED: ${{ github.event.inputs.overture_index == 'true' && 'true' || env.PROSPECTOR_OVERTURE_INDEX_ENABLED }}
         run: node scripts/prospect-overture-job.mjs
 
       - name: Discover

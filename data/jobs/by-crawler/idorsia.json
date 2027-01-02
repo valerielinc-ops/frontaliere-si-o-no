@@ -1,7 +1,7 @@
 {
   "crawlerKey": "idorsia",
-  "assembledAt": "2027-01-01T10:22:36.786Z",
-  "runId": "179879407229979901",
+  "assembledAt": "2027-01-02T10:33:54.713Z",
+  "runId": "179888047129981341",
   "jobs": [
     {
       "id": "idorsia-2854f468cd8f",
@@ -35,7 +35,7 @@
       "url": "https://careers.idorsia.com/job/Allschwil%2C-Basel-Area-Drug-Safety-Physician-BL/1435848933/",
       "source": "Idorsia Pharmaceuticals Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T10:22:25.704Z",
+      "crawledAt": "2027-01-02T10:33:43.819Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -97,7 +97,7 @@
       },
       "streetAddress": "Hegenheimermattweg 91",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-31T10:22:25.704Z",
+      "validThrough": "2027-02-01T10:33:43.819Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -131,7 +131,7 @@
       "url": "https://careers.idorsia.com/job/Allschwil%2C-Basel-Area-Senior-SAP-Business-Analyst-Finance-Specialist-BL/1446562533/",
       "source": "Idorsia Pharmaceuticals Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T10:22:25.288Z",
+      "crawledAt": "2027-01-02T10:33:43.466Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -185,7 +185,7 @@
       },
       "streetAddress": "Hegenheimermattweg 91",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-31T10:22:25.288Z",
+      "validThrough": "2027-02-01T10:33:43.466Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -219,7 +219,7 @@
       "url": "https://careers.idorsia.com/job/Basel-Senior-Manager%2C-Global-Supply-Chain-Operations/1468757433/",
       "source": "Idorsia Pharmaceuticals Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T10:22:24.949Z",
+      "crawledAt": "2027-01-02T10:33:43.079Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -268,7 +268,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:22:24.949Z",
+      "validThrough": "2027-03-22T10:33:43.079Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -302,7 +302,7 @@
       "url": "https://careers.idorsia.com/job/Basel-Payroll-Specialist/1464132933/",
       "source": "Idorsia Pharmaceuticals Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T10:22:24.573Z",
+      "crawledAt": "2027-01-02T10:33:42.697Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -358,7 +358,7 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T10:22:24.573Z",
+      "validThrough": "2027-03-08T10:33:42.697Z",
       "validThroughSource": "last-observed-window"
     }
   ]

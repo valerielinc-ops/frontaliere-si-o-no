@@ -1,16 +1,16 @@
 {
   "crawlerKey": "integra-biosciences",
-  "assembledAt": "2027-01-02T03:32:29.183Z",
-  "runId": "179886062129922607",
+  "assembledAt": "2027-01-02T09:59:37.160Z",
+  "runId": "179888047129981341",
   "jobs": [
     {
       "id": "integra-biosciences-33b677ab0fbd",
       "slug": "logistiker-cfc-m-w-d-100-integra-biosciences-zizers",
       "slugByLocale": {
-        "de": "logistiker-efz-m-w-d-100-integra-biosciences-ch",
         "it": "logistiker-cfc-m-w-d-100-integra-biosciences-zizers",
-        "en": "logistiker-efz-m-w-d-100-integra-biosciences-ch",
-        "fr": "logistiker-efz-m-w-d-100-integra-biosciences-ch"
+        "en": "logistics-efz-m-f-d-100-integra-biosciences-zizers",
+        "de": "logistiker-efz-m-w-d-100-integra-biosciences-ch",
+        "fr": "logistique-efz-m-f-d-100-integra-biosciences-zizers"
       },
       "company": "INTEGRA Biosciences",
       "companyKey": "integra-biosciences",
@@ -34,7 +34,7 @@
       "url": "https://jobs.integra-biosciences.com/Vacancies/355/Description/1?lang=ger",
       "source": "INTEGRA Biosciences Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T03:32:09.736Z",
+      "crawledAt": "2027-01-02T09:59:26.394Z",
       "addressLocality": "Zizers",
       "postalCode": "7205",
       "streetAddress": "Tardisstrasse 201",
@@ -52,14 +52,18 @@
       "postingDateSource": "reported",
       "applyUrl": "https://jobs.integra-biosciences.com/Vacancies/355/Description/1?lang=ger",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "pensum": "100%",
       "pensumMin": 100,
       "pensumMax": 100,
       "previousSlugsByLocale": {
         "it": [
+          "logistiker-efz-m-w-d-100-integra-biosciences-ch"
+        ],
+        "en": [
+          "logistiker-efz-m-w-d-100-integra-biosciences-ch"
+        ],
+        "fr": [
           "logistiker-efz-m-w-d-100-integra-biosciences-ch"
         ]
       },
@@ -81,7 +85,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-24T03:32:09.736Z",
+      "validThrough": "2027-03-24T09:59:26.394Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2027-01-02T03:32:09.736Z"
     },
@@ -116,7 +120,7 @@
       "url": "https://jobs.integra-biosciences.com/Vacancies/354/Description/1?lang=ger",
       "source": "INTEGRA Biosciences Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T03:32:05.334Z",
+      "crawledAt": "2027-01-02T09:59:21.319Z",
       "addressLocality": "Zizers",
       "postalCode": "7205",
       "streetAddress": "Tardisstrasse 201",
@@ -179,7 +183,6 @@
         ]
       },
       "firstSeenAt": "2026-12-15T12:13:45.487Z",
-      "needsRetranslation": true,
       "salaryMin": 90000,
       "salaryMax": 123500,
       "salarySource": "estimated",
@@ -195,7 +198,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T03:32:05.334Z",
+      "validThrough": "2027-03-11T09:59:21.319Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -229,7 +232,7 @@
       "url": "https://jobs.integra-biosciences.com/Vacancies/351/Description/1?lang=ger",
       "source": "INTEGRA Biosciences Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T03:31:59.740Z",
+      "crawledAt": "2027-01-02T09:59:15.910Z",
       "addressLocality": "Zizers",
       "postalCode": "7205",
       "streetAddress": "Tardisstrasse 201",
@@ -282,7 +285,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-28T03:31:59.740Z",
+      "validThrough": "2027-02-28T09:59:15.910Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -316,7 +319,7 @@
       "url": "https://jobs.integra-biosciences.com/Vacancies/350/Description/2?lang=eng",
       "source": "INTEGRA Biosciences Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2027-01-02T03:31:55.940Z",
+      "crawledAt": "2027-01-02T09:59:11.510Z",
       "addressLocality": "Zizers",
       "postalCode": "7205",
       "streetAddress": "Tardisstrasse 201",
@@ -371,7 +374,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-07T03:31:55.940Z",
+      "validThrough": "2027-02-07T09:59:11.510Z",
       "validThroughSource": "last-observed-window"
     }
   ]

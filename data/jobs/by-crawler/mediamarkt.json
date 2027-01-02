@@ -1,15 +1,15 @@
 {
   "crawlerKey": "mediamarkt",
-  "assembledAt": "2027-01-02T00:44:58.198Z",
-  "runId": "179885057516045232",
+  "assembledAt": "2027-01-02T10:49:07.504Z",
+  "runId": "179888047129981341",
   "jobs": [
     {
       "id": "mediamarkt-1469610233",
       "slug": "consulente-di-vendita-100-m-f-d-mediamarkt-st-gallen-1b183da7be",
       "slugByLocale": {
-        "de": "verkaufsberater-in-100-m-w-d-mediamarkt-st-gallen-ch",
         "it": "consulente-di-vendita-100-m-f-d-mediamarkt-st-gallen-1b183da7be",
         "en": "sales-advisor-100-m-f-d-mediamarkt-st-gallen",
+        "de": "verkaufsberater-in-100-m-w-d-mediamarkt-st-gallen-ch",
         "fr": "conseiller-ere-de-vente-100-h-f-d-mediamarkt-st-gallen"
       },
       "company": "MediaMarkt",
@@ -34,7 +34,7 @@
       "url": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/St_-Gallen-Verkaufsberaterin-100-%28mwd%29-9015/1469610233/",
       "source": "MediaMarkt SuccessFactors",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T00:44:33.570Z",
+      "crawledAt": "2027-01-02T10:48:55.172Z",
       "addressLocality": "St. Gallen",
       "postalCode": "9000",
       "addressRegion": "SG",
@@ -53,6 +53,10 @@
       "applyUrl": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/St_-Gallen-Verkaufsberaterin-100-%28mwd%29-9015/1469610233/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "verkaufsberater-in-100-m-w-d-mediamarkt-st-gallen-ch",
+        "consulente-di-vendita-100-m-f-d-mediamarkt-st-gallen"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "verkaufsberater-in-100-m-w-d-mediamarkt-st-gallen-ch",
@@ -62,18 +66,15 @@
           "consulente-di-vendita-100-m-f-d-mediamarkt-st-gallen",
           "verkaufsberater-in-100-m-w-d-mediamarkt-st-gallen-ch"
         ],
+        "de": [
+          "consulente-di-vendita-100-m-f-d-mediamarkt-st-gallen"
+        ],
         "fr": [
           "consulente-di-vendita-100-m-f-d-mediamarkt-st-gallen",
           "verkaufsberater-in-100-m-w-d-mediamarkt-st-gallen-ch"
-        ],
-        "de": [
-          "consulente-di-vendita-100-m-f-d-mediamarkt-st-gallen"
         ]
       },
-      "previousSlugs": [
-        "verkaufsberater-in-100-m-w-d-mediamarkt-st-gallen-ch",
-        "consulente-di-vendita-100-m-f-d-mediamarkt-st-gallen"
-      ],
+      "firstSeenAt": "2026-12-29T22:32:38.579Z",
       "salaryMin": 69000,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -89,17 +90,16 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T00:44:33.570Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T22:32:38.579Z"
+      "validThrough": "2027-03-29T10:48:55.172Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "mediamarkt-1446856533",
       "slug": "responsabile-del-team-vendite-100-m-f-d-mediamarkt-urtenen-schonbuhl-7ff15ecc10",
       "slugByLocale": {
-        "de": "teamleiter-in-verkauf-100-m-w-d-mediamarkt-urtenen-schonbuhl-ch",
         "it": "responsabile-del-team-vendite-100-m-f-d-mediamarkt-urtenen-schonbuhl-7ff15ecc10",
         "en": "sales-team-leader-100-m-f-d-mediamarkt-urtenen-schonbuhl",
+        "de": "teamleiter-in-verkauf-100-m-w-d-mediamarkt-urtenen-schonbuhl-ch",
         "fr": "responsable-d-equipe-de-vente-100-h-f-d-mediamarkt-urtenen-schonbuhl"
       },
       "company": "MediaMarkt",
@@ -124,7 +124,7 @@
       "url": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/Urtenen-Sch%C3%B6nb%C3%BChl-Teamleiterin-Verkauf-100-%28mwd%29-3322/1446856533/",
       "source": "MediaMarkt SuccessFactors",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T00:44:32.432Z",
+      "crawledAt": "2027-01-02T10:48:54.059Z",
       "addressLocality": "Urtenen-Schönbühl",
       "postalCode": "3322",
       "addressRegion": "BE",
@@ -143,6 +143,10 @@
       "applyUrl": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/Urtenen-Sch%C3%B6nb%C3%BChl-Teamleiterin-Verkauf-100-%28mwd%29-3322/1446856533/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "teamleiter-in-verkauf-100-m-w-d-mediamarkt-urtenen-schonbuhl-ch",
+        "responsabile-del-team-vendite-100-m-f-d-mediamarkt-urtenen-schonbuhl"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "teamleiter-in-verkauf-100-m-w-d-mediamarkt-urtenen-schonbuhl-ch",
@@ -152,18 +156,15 @@
           "responsabile-del-team-vendite-100-m-f-d-mediamarkt-urtenen-schonbuhl",
           "teamleiter-in-verkauf-100-m-w-d-mediamarkt-urtenen-schonbuhl-ch"
         ],
+        "de": [
+          "responsabile-del-team-vendite-100-m-f-d-mediamarkt-urtenen-schonbuhl"
+        ],
         "fr": [
           "responsabile-del-team-vendite-100-m-f-d-mediamarkt-urtenen-schonbuhl",
           "teamleiter-in-verkauf-100-m-w-d-mediamarkt-urtenen-schonbuhl-ch"
-        ],
-        "de": [
-          "responsabile-del-team-vendite-100-m-f-d-mediamarkt-urtenen-schonbuhl"
         ]
       },
-      "previousSlugs": [
-        "teamleiter-in-verkauf-100-m-w-d-mediamarkt-urtenen-schonbuhl-ch",
-        "responsabile-del-team-vendite-100-m-f-d-mediamarkt-urtenen-schonbuhl"
-      ],
+      "firstSeenAt": "2026-12-21T09:11:57.501Z",
       "salaryMin": 77500,
       "salaryMax": 121000,
       "salarySource": "estimated",
@@ -179,17 +180,16 @@
       },
       "streetAddress": "Urtenen-Schönbühl",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T00:44:32.432Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T09:11:57.501Z"
+      "validThrough": "2027-03-22T10:48:54.059Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "mediamarkt-1462455233",
       "slug": "responsabile-del-team-vendite-100-m-f-d-mediamarkt-gumligen",
       "slugByLocale": {
-        "de": "teamleiter-in-verkauf-100-m-w-d-mediamarkt-gumligen-ch",
         "it": "responsabile-del-team-vendite-100-m-f-d-mediamarkt-gumligen",
         "en": "sales-team-leader-100-m-f-d-mediamarkt-gumligen",
+        "de": "teamleiter-in-verkauf-100-m-w-d-mediamarkt-gumligen-ch",
         "fr": "responsable-d-equipe-de-vente-100-h-f-d-mediamarkt-gumligen"
       },
       "company": "MediaMarkt",
@@ -214,7 +214,7 @@
       "url": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/G%C3%BCmligen-Teamleiterin-Verkauf-100-%28mwd%29-3073/1462455233/",
       "source": "MediaMarkt SuccessFactors",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T00:44:31.346Z",
+      "crawledAt": "2027-01-02T10:48:33.955Z",
       "addressLocality": "Gümligen",
       "postalCode": "3073",
       "addressRegion": "BE",
@@ -233,6 +233,9 @@
       "applyUrl": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/G%C3%BCmligen-Teamleiterin-Verkauf-100-%28mwd%29-3073/1462455233/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "teamleiter-in-verkauf-100-m-w-d-mediamarkt-gumligen-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "teamleiter-in-verkauf-100-m-w-d-mediamarkt-gumligen-ch"
@@ -244,9 +247,7 @@
           "teamleiter-in-verkauf-100-m-w-d-mediamarkt-gumligen-ch"
         ]
       },
-      "previousSlugs": [
-        "teamleiter-in-verkauf-100-m-w-d-mediamarkt-gumligen-ch"
-      ],
+      "firstSeenAt": "2026-12-18T23:13:58.161Z",
       "salaryMin": 77500,
       "salaryMax": 121000,
       "salarySource": "estimated",
@@ -262,9 +263,8 @@
       },
       "streetAddress": "Gümligen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-04-01T00:44:31.346Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:13:58.161Z"
+      "validThrough": "2027-03-31T10:48:33.955Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "mediamarkt-1465178133",
@@ -297,7 +297,7 @@
       "url": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/G%C3%BCmligen-Store-Manager-in-Training-Region-Bern-100-%28mwd%29-3073/1465178133/",
       "source": "MediaMarkt SuccessFactors",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T00:44:30.216Z",
+      "crawledAt": "2027-01-02T10:48:45.660Z",
       "addressLocality": "Gümligen",
       "postalCode": "3073",
       "addressRegion": "BE",
@@ -351,18 +351,17 @@
       },
       "streetAddress": "Gümligen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T00:44:30.216Z",
+      "validThrough": "2027-03-10T10:48:45.660Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true,
       "firstSeenAt": "2026-12-15T19:02:43.378Z"
     },
     {
       "id": "mediamarkt-1462514933",
       "slug": "addetto-a-alla-cassa-e-al-servizio-clienti-60-100-mediamarkt-gumligen-22cc58258b",
       "slugByLocale": {
-        "de": "mitarbeiter-in-kasse-kundendienst-60-100-m-w-d-mediamarkt-gumligen-ch",
         "it": "addetto-a-alla-cassa-e-al-servizio-clienti-60-100-mediamarkt-gumligen-22cc58258b",
         "en": "cashier-customer-service-associate-60-100-mediamarkt-gumligen",
+        "de": "mitarbeiter-in-kasse-kundendienst-60-100-m-w-d-mediamarkt-gumligen-ch",
         "fr": "employe-e-de-caisse-et-de-service-clientele-60-100-mediamarkt-gumligen"
       },
       "company": "MediaMarkt",
@@ -387,7 +386,7 @@
       "url": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/G%C3%BCmligen-Mitarbeiterin-Kasse-&-Kundendienst-60-100-%28mwd%29-3073/1462514933/",
       "source": "MediaMarkt SuccessFactors",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T00:44:29.108Z",
+      "crawledAt": "2027-01-02T10:48:52.937Z",
       "addressLocality": "Gümligen",
       "postalCode": "3073",
       "addressRegion": "BE",
@@ -406,6 +405,10 @@
       "applyUrl": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/G%C3%BCmligen-Mitarbeiterin-Kasse-&-Kundendienst-60-100-%28mwd%29-3073/1462514933/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "mitarbeiter-in-kasse-kundendienst-60-100-m-w-d-mediamarkt-gumligen-ch",
+        "addetto-a-alla-cassa-e-al-servizio-clienti-60-100-mediamarkt-gumligen"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-kasse-kundendienst-60-100-m-w-d-mediamarkt-gumligen-ch",
@@ -415,18 +418,15 @@
           "addetto-a-alla-cassa-e-al-servizio-clienti-60-100-mediamarkt-gumligen",
           "mitarbeiter-in-kasse-kundendienst-60-100-m-w-d-mediamarkt-gumligen-ch"
         ],
+        "de": [
+          "addetto-a-alla-cassa-e-al-servizio-clienti-60-100-mediamarkt-gumligen"
+        ],
         "fr": [
           "addetto-a-alla-cassa-e-al-servizio-clienti-60-100-mediamarkt-gumligen",
           "mitarbeiter-in-kasse-kundendienst-60-100-m-w-d-mediamarkt-gumligen-ch"
-        ],
-        "de": [
-          "addetto-a-alla-cassa-e-al-servizio-clienti-60-100-mediamarkt-gumligen"
         ]
       },
-      "previousSlugs": [
-        "mitarbeiter-in-kasse-kundendienst-60-100-m-w-d-mediamarkt-gumligen-ch",
-        "addetto-a-alla-cassa-e-al-servizio-clienti-60-100-mediamarkt-gumligen"
-      ],
+      "firstSeenAt": "2026-12-02T15:22:12.308Z",
       "salaryMin": 77500,
       "salaryMax": 121000,
       "salarySource": "estimated",
@@ -442,17 +442,16 @@
       },
       "streetAddress": "Gümligen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-04-01T00:44:29.108Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:22:12.308Z"
+      "validThrough": "2027-03-31T10:48:52.937Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "mediamarkt-1461628533",
       "slug": "addetto-a-alle-vendite-il-sabato-20-m-f-d-mediamarkt-steinhausen-ee3d499b7a",
       "slugByLocale": {
-        "de": "samstagsaushilfe-verkauf-20-m-w-d-mediamarkt-steinhausen-ch",
         "it": "addetto-a-alle-vendite-il-sabato-20-m-f-d-mediamarkt-steinhausen-ee3d499b7a",
         "en": "saturday-sales-assistant-20-m-f-d-mediamarkt-steinhausen",
+        "de": "samstagsaushilfe-verkauf-20-m-w-d-mediamarkt-steinhausen-ch",
         "fr": "auxiliaire-de-vente-le-samedi-20-h-f-d-mediamarkt-steinhausen"
       },
       "company": "MediaMarkt",
@@ -477,7 +476,7 @@
       "url": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/Steinhausen-Samstagsaushilfe-Verkauf-20-%28mwd%29-6312/1461628533/",
       "source": "MediaMarkt SuccessFactors",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T00:44:27.982Z",
+      "crawledAt": "2027-01-02T10:48:48.125Z",
       "addressLocality": "Steinhausen",
       "postalCode": "6312",
       "addressRegion": "ZG",
@@ -496,6 +495,10 @@
       "applyUrl": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/Steinhausen-Samstagsaushilfe-Verkauf-20-%28mwd%29-6312/1461628533/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "samstagsaushilfe-verkauf-20-m-w-d-mediamarkt-steinhausen-ch",
+        "addetto-a-alle-vendite-il-sabato-20-m-f-d-mediamarkt-steinhausen"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "samstagsaushilfe-verkauf-20-m-w-d-mediamarkt-steinhausen-ch",
@@ -505,18 +508,15 @@
           "addetto-a-alle-vendite-il-sabato-20-m-f-d-mediamarkt-steinhausen",
           "samstagsaushilfe-verkauf-20-m-w-d-mediamarkt-steinhausen-ch"
         ],
+        "de": [
+          "addetto-a-alle-vendite-il-sabato-20-m-f-d-mediamarkt-steinhausen"
+        ],
         "fr": [
           "addetto-a-alle-vendite-il-sabato-20-m-f-d-mediamarkt-steinhausen",
           "samstagsaushilfe-verkauf-20-m-w-d-mediamarkt-steinhausen-ch"
-        ],
-        "de": [
-          "addetto-a-alle-vendite-il-sabato-20-m-f-d-mediamarkt-steinhausen"
         ]
       },
-      "previousSlugs": [
-        "samstagsaushilfe-verkauf-20-m-w-d-mediamarkt-steinhausen-ch",
-        "addetto-a-alle-vendite-il-sabato-20-m-f-d-mediamarkt-steinhausen"
-      ],
+      "firstSeenAt": "2026-12-02T15:22:12.312Z",
       "salaryMin": 15900,
       "salaryMax": 24800,
       "salarySource": "estimated",
@@ -532,17 +532,16 @@
       },
       "streetAddress": "Steinhausen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-30T00:44:27.982Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:22:12.312Z"
+      "validThrough": "2027-03-29T10:48:48.125Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "mediamarkt-1466955933",
       "slug": "responsabile-delle-campagne-80-100-m-f-d-mediamarkt-dietikon-42eeb67a4c",
       "slugByLocale": {
-        "de": "campaign-manager-80-100-m-w-d-mediamarkt-dietikon-ch",
         "it": "responsabile-delle-campagne-80-100-m-f-d-mediamarkt-dietikon-42eeb67a4c",
         "en": "campaign-manager-80-100-m-w-d-mediamarkt-dietikon-ch",
+        "de": "campaign-manager-80-100-m-w-d-mediamarkt-dietikon-ch",
         "fr": "responsable-de-campagne-80-100-h-f-d-mediamarkt-dietikon"
       },
       "company": "MediaMarkt",
@@ -567,7 +566,7 @@
       "url": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/Dietikon-Campaign-Manager-80-100-%28mwd%29-8953/1466955933/",
       "source": "MediaMarkt SuccessFactors",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T00:44:26.898Z",
+      "crawledAt": "2027-01-02T10:48:37.368Z",
       "addressLocality": "Dietikon",
       "postalCode": "8953",
       "addressRegion": "ZH",
@@ -586,26 +585,27 @@
       "applyUrl": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/Dietikon-Campaign-Manager-80-100-%28mwd%29-8953/1466955933/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "campaign-manager-80-100-m-w-d-mediamarkt-dietikon-ch",
+        "responsabile-delle-campagne-80-100-m-f-d-mediamarkt-dietikon"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "campaign-manager-80-100-m-w-d-mediamarkt-dietikon-ch",
           "responsabile-delle-campagne-80-100-m-f-d-mediamarkt-dietikon"
-        ],
-        "fr": [
-          "responsabile-delle-campagne-80-100-m-f-d-mediamarkt-dietikon",
-          "campaign-manager-80-100-m-w-d-mediamarkt-dietikon-ch"
         ],
         "en": [
           "responsabile-delle-campagne-80-100-m-f-d-mediamarkt-dietikon"
         ],
         "de": [
           "responsabile-delle-campagne-80-100-m-f-d-mediamarkt-dietikon"
+        ],
+        "fr": [
+          "responsabile-delle-campagne-80-100-m-f-d-mediamarkt-dietikon",
+          "campaign-manager-80-100-m-w-d-mediamarkt-dietikon-ch"
         ]
       },
-      "previousSlugs": [
-        "campaign-manager-80-100-m-w-d-mediamarkt-dietikon-ch",
-        "responsabile-delle-campagne-80-100-m-f-d-mediamarkt-dietikon"
-      ],
+      "firstSeenAt": "2026-12-17T21:09:45.510Z",
       "salaryMin": 84000,
       "salaryMax": 131000,
       "salarySource": "estimated",
@@ -621,9 +621,8 @@
       },
       "streetAddress": "Dietikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T00:44:26.898Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T21:09:45.510Z"
+      "validThrough": "2027-03-16T10:48:37.368Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "mediamarkt-1460902233",
@@ -656,7 +655,7 @@
       "url": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/Dietikon-Specialist-Warehousing-&-Transport-100-%28mwd%29-8953/1460902233/",
       "source": "MediaMarkt SuccessFactors",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T00:44:25.798Z",
+      "crawledAt": "2027-01-02T10:48:38.458Z",
       "addressLocality": "Dietikon",
       "postalCode": "8953",
       "addressRegion": "ZH",
@@ -675,7 +674,6 @@
       "applyUrl": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/Dietikon-Specialist-Warehousing-&-Transport-100-%28mwd%29-8953/1460902233/",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "specialist-warehousing-transport-100-m-w-d-mediamarkt-dietikon-ch"
@@ -702,7 +700,7 @@
       },
       "streetAddress": "Dietikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-26T00:44:25.798Z",
+      "validThrough": "2027-03-25T10:48:38.458Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-26T09:51:19.540Z"
     },
@@ -710,9 +708,9 @@
       "id": "mediamarkt-1468630433",
       "slug": "consulente-di-vendita-100-m-f-d-mediamarkt-zurich-37adc45e67",
       "slugByLocale": {
-        "de": "verkaufsberater-in-100-m-w-d-mediamarkt-zurich-ch",
         "it": "consulente-di-vendita-100-m-f-d-mediamarkt-zurich-37adc45e67",
         "en": "sales-consultant-100-m-f-d-mediamarkt-zurich",
+        "de": "verkaufsberater-in-100-m-w-d-mediamarkt-zurich-ch",
         "fr": "conseiller-conseillere-de-vente-100-h-f-d-mediamarkt-zurich"
       },
       "company": "MediaMarkt",
@@ -737,7 +735,7 @@
       "url": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/Z%C3%BCrich-Verkaufsberaterin-100-%28mwd%29-8045/1468630433/",
       "source": "MediaMarkt SuccessFactors",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T00:44:24.683Z",
+      "crawledAt": "2027-01-02T10:48:51.726Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressRegion": "ZH",
@@ -756,6 +754,10 @@
       "applyUrl": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/Z%C3%BCrich-Verkaufsberaterin-100-%28mwd%29-8045/1468630433/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "verkaufsberater-in-100-m-w-d-mediamarkt-zurich-ch",
+        "consulente-di-vendita-100-m-f-d-mediamarkt-zurich"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "verkaufsberater-in-100-m-w-d-mediamarkt-zurich-ch",
@@ -765,18 +767,15 @@
           "consulente-di-vendita-100-m-f-d-mediamarkt-zurich",
           "verkaufsberater-in-100-m-w-d-mediamarkt-zurich-ch"
         ],
+        "de": [
+          "consulente-di-vendita-100-m-f-d-mediamarkt-zurich"
+        ],
         "fr": [
           "consulente-di-vendita-100-m-f-d-mediamarkt-zurich",
           "verkaufsberater-in-100-m-w-d-mediamarkt-zurich-ch"
-        ],
-        "de": [
-          "consulente-di-vendita-100-m-f-d-mediamarkt-zurich"
         ]
       },
-      "previousSlugs": [
-        "verkaufsberater-in-100-m-w-d-mediamarkt-zurich-ch",
-        "consulente-di-vendita-100-m-f-d-mediamarkt-zurich"
-      ],
+      "firstSeenAt": "2026-12-22T21:15:21.084Z",
       "salaryMin": 84000,
       "salaryMax": 131000,
       "salarySource": "estimated",
@@ -792,17 +791,16 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T00:44:24.683Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T21:15:21.084Z"
+      "validThrough": "2027-03-22T10:48:51.726Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "mediamarkt-1462464933",
       "slug": "consulente-di-vendita-60-100-mediamarkt-gumligen-6f57d772ad",
       "slugByLocale": {
-        "de": "verkaufsberater-in-60-100-m-w-d-mediamarkt-gumligen-ch",
         "it": "consulente-di-vendita-60-100-mediamarkt-gumligen-6f57d772ad",
         "en": "sales-advisor-60-100-mediamarkt-gumligen",
+        "de": "verkaufsberater-in-60-100-m-w-d-mediamarkt-gumligen-ch",
         "fr": "conseiller-ere-de-vente-60-100-mediamarkt-gumligen"
       },
       "company": "MediaMarkt",
@@ -827,7 +825,7 @@
       "url": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/G%C3%BCmligen-Verkaufsberaterin-60-100-%28mwd%29-3073/1462464933/",
       "source": "MediaMarkt SuccessFactors",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T00:44:23.588Z",
+      "crawledAt": "2027-01-02T10:48:50.538Z",
       "addressLocality": "Gümligen",
       "postalCode": "3073",
       "addressRegion": "BE",
@@ -846,6 +844,10 @@
       "applyUrl": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/G%C3%BCmligen-Verkaufsberaterin-60-100-%28mwd%29-3073/1462464933/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "verkaufsberater-in-60-100-m-w-d-mediamarkt-gumligen-ch",
+        "consulente-di-vendita-60-100-mediamarkt-gumligen"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "verkaufsberater-in-60-100-m-w-d-mediamarkt-gumligen-ch",
@@ -855,18 +857,15 @@
           "consulente-di-vendita-60-100-mediamarkt-gumligen",
           "verkaufsberater-in-60-100-m-w-d-mediamarkt-gumligen-ch"
         ],
+        "de": [
+          "consulente-di-vendita-60-100-mediamarkt-gumligen"
+        ],
         "fr": [
           "consulente-di-vendita-60-100-mediamarkt-gumligen",
           "verkaufsberater-in-60-100-m-w-d-mediamarkt-gumligen-ch"
-        ],
-        "de": [
-          "consulente-di-vendita-60-100-mediamarkt-gumligen"
         ]
       },
-      "previousSlugs": [
-        "verkaufsberater-in-60-100-m-w-d-mediamarkt-gumligen-ch",
-        "consulente-di-vendita-60-100-mediamarkt-gumligen"
-      ],
+      "firstSeenAt": "2026-12-02T15:22:12.310Z",
       "salaryMin": 77500,
       "salaryMax": 121000,
       "salarySource": "estimated",
@@ -882,17 +881,16 @@
       },
       "streetAddress": "Gümligen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-04-01T00:44:23.588Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:22:12.310Z"
+      "validThrough": "2027-03-31T10:48:50.538Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "mediamarkt-1466978433",
       "slug": "addetto-a-alle-vendite-80-m-f-d-mediamarkt-zurich-fcc4f2f7af",
       "slugByLocale": {
-        "de": "mitarbeiter-in-verkauf-80-m-w-d-mediamarkt-zurich-ch",
         "it": "addetto-a-alle-vendite-80-m-f-d-mediamarkt-zurich-fcc4f2f7af",
         "en": "sales-associate-80-m-f-d-mediamarkt-zurich",
+        "de": "mitarbeiter-in-verkauf-80-m-w-d-mediamarkt-zurich-ch",
         "fr": "collaborateur-trice-de-vente-80-h-f-d-mediamarkt-zurich"
       },
       "company": "MediaMarkt",
@@ -917,7 +915,7 @@
       "url": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/Z%C3%BCrich-Mitarbeiterin-Verkauf-80-%28mwd%29-8001/1466978433/",
       "source": "MediaMarkt SuccessFactors",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T00:44:22.516Z",
+      "crawledAt": "2027-01-02T10:48:49.357Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressRegion": "ZH",
@@ -936,6 +934,10 @@
       "applyUrl": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/Z%C3%BCrich-Mitarbeiterin-Verkauf-80-%28mwd%29-8001/1466978433/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "mitarbeiter-in-verkauf-80-m-w-d-mediamarkt-zurich-ch",
+        "addetto-a-alle-vendite-80-m-f-d-mediamarkt-zurich"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-verkauf-80-m-w-d-mediamarkt-zurich-ch",
@@ -945,18 +947,15 @@
           "addetto-a-alle-vendite-80-m-f-d-mediamarkt-zurich",
           "mitarbeiter-in-verkauf-80-m-w-d-mediamarkt-zurich-ch"
         ],
+        "de": [
+          "addetto-a-alle-vendite-80-m-f-d-mediamarkt-zurich"
+        ],
         "fr": [
           "addetto-a-alle-vendite-80-m-f-d-mediamarkt-zurich",
           "mitarbeiter-in-verkauf-80-m-w-d-mediamarkt-zurich-ch"
-        ],
-        "de": [
-          "addetto-a-alle-vendite-80-m-f-d-mediamarkt-zurich"
         ]
       },
-      "previousSlugs": [
-        "mitarbeiter-in-verkauf-80-m-w-d-mediamarkt-zurich-ch",
-        "addetto-a-alle-vendite-80-m-f-d-mediamarkt-zurich"
-      ],
+      "firstSeenAt": "2026-12-17T21:09:45.454Z",
       "salaryMin": 67200,
       "salaryMax": 104800,
       "salarySource": "estimated",
@@ -972,17 +971,16 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T00:44:22.516Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T21:09:45.454Z"
+      "validThrough": "2027-03-16T10:48:49.357Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "mediamarkt-1467707533",
       "slug": "addetto-a-alla-cassa-e-al-servizio-clienti-100-m-f-d-mediamarkt-dietlikon-20a0a9e96b",
       "slugByLocale": {
-        "de": "mitarbeiter-in-kasse-kundendienst-100-m-w-d-mediamarkt-dietlikon-ch",
         "it": "addetto-a-alla-cassa-e-al-servizio-clienti-100-m-f-d-mediamarkt-dietlikon-20a0a9e96b",
         "en": "cashier-customer-service-associate-100-m-f-d-mediamarkt-dietlikon",
+        "de": "mitarbeiter-in-kasse-kundendienst-100-m-w-d-mediamarkt-dietlikon-ch",
         "fr": "employe-e-caisse-service-clientele-100-h-f-d-mediamarkt-dietlikon"
       },
       "company": "MediaMarkt",
@@ -1007,7 +1005,7 @@
       "url": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/Dietlikon-Mitarbeiterin-Kasse-&-Kundendienst-100-%28mwd%29-8305/1467707533/",
       "source": "MediaMarkt SuccessFactors",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T00:44:21.410Z",
+      "crawledAt": "2027-01-02T10:48:36.253Z",
       "addressLocality": "Dietlikon",
       "postalCode": "8305",
       "addressRegion": "ZH",
@@ -1026,6 +1024,10 @@
       "applyUrl": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/Dietlikon-Mitarbeiterin-Kasse-&-Kundendienst-100-%28mwd%29-8305/1467707533/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "mitarbeiter-in-kasse-kundendienst-100-m-w-d-mediamarkt-dietlikon-ch",
+        "addetto-a-alla-cassa-e-al-servizio-clienti-100-m-f-d-mediamarkt-dietlikon"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-kasse-kundendienst-100-m-w-d-mediamarkt-dietlikon-ch",
@@ -1035,18 +1037,15 @@
           "addetto-a-alla-cassa-e-al-servizio-clienti-100-m-f-d-mediamarkt-dietlikon",
           "mitarbeiter-in-kasse-kundendienst-100-m-w-d-mediamarkt-dietlikon-ch"
         ],
+        "de": [
+          "addetto-a-alla-cassa-e-al-servizio-clienti-100-m-f-d-mediamarkt-dietlikon"
+        ],
         "fr": [
           "addetto-a-alla-cassa-e-al-servizio-clienti-100-m-f-d-mediamarkt-dietlikon",
           "mitarbeiter-in-kasse-kundendienst-100-m-w-d-mediamarkt-dietlikon-ch"
-        ],
-        "de": [
-          "addetto-a-alla-cassa-e-al-servizio-clienti-100-m-f-d-mediamarkt-dietlikon"
         ]
       },
-      "previousSlugs": [
-        "mitarbeiter-in-kasse-kundendienst-100-m-w-d-mediamarkt-dietlikon-ch",
-        "addetto-a-alla-cassa-e-al-servizio-clienti-100-m-f-d-mediamarkt-dietlikon"
-      ],
+      "firstSeenAt": "2026-12-18T23:13:58.163Z",
       "salaryMin": 84000,
       "salaryMax": 131000,
       "salarySource": "estimated",
@@ -1062,17 +1061,16 @@
       },
       "streetAddress": "Dietlikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T00:44:21.410Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:13:58.163Z"
+      "validThrough": "2027-03-18T10:48:36.253Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "mediamarkt-1468631933",
       "slug": "addetto-a-cassa-e-servizio-clienti-80-100-m-f-d-mediamarkt-zurich-1419b3126e",
       "slugByLocale": {
-        "de": "mitarbeiter-in-kasse-kundendienst-80-100-m-w-d-mediamarkt-zurich-ch",
         "it": "addetto-a-cassa-e-servizio-clienti-80-100-m-f-d-mediamarkt-zurich-1419b3126e",
         "en": "checkout-customer-service-assistant-80-100-m-f-d-mediamarkt-zurich",
+        "de": "mitarbeiter-in-kasse-kundendienst-80-100-m-w-d-mediamarkt-zurich-ch",
         "fr": "employe-e-caisse-et-service-clientele-80-100-h-f-d-mediamarkt-zurich"
       },
       "company": "MediaMarkt",
@@ -1097,7 +1095,7 @@
       "url": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/Z%C3%BCrich-Mitarbeiterin-Kasse-&-Kundendienst-80-100-%28mwd%29-8045/1468631933/",
       "source": "MediaMarkt SuccessFactors",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T00:44:20.296Z",
+      "crawledAt": "2027-01-02T10:48:41.121Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressRegion": "ZH",
@@ -1116,6 +1114,10 @@
       "applyUrl": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/Z%C3%BCrich-Mitarbeiterin-Kasse-&-Kundendienst-80-100-%28mwd%29-8045/1468631933/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "mitarbeiter-in-kasse-kundendienst-80-100-m-w-d-mediamarkt-zurich-ch",
+        "addetto-a-cassa-e-servizio-clienti-80-100-m-f-d-mediamarkt-zurich"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-kasse-kundendienst-80-100-m-w-d-mediamarkt-zurich-ch",
@@ -1125,18 +1127,15 @@
           "addetto-a-cassa-e-servizio-clienti-80-100-m-f-d-mediamarkt-zurich",
           "mitarbeiter-in-kasse-kundendienst-80-100-m-w-d-mediamarkt-zurich-ch"
         ],
+        "de": [
+          "addetto-a-cassa-e-servizio-clienti-80-100-m-f-d-mediamarkt-zurich"
+        ],
         "fr": [
           "addetto-a-cassa-e-servizio-clienti-80-100-m-f-d-mediamarkt-zurich",
           "mitarbeiter-in-kasse-kundendienst-80-100-m-w-d-mediamarkt-zurich-ch"
-        ],
-        "de": [
-          "addetto-a-cassa-e-servizio-clienti-80-100-m-f-d-mediamarkt-zurich"
         ]
       },
-      "previousSlugs": [
-        "mitarbeiter-in-kasse-kundendienst-80-100-m-w-d-mediamarkt-zurich-ch",
-        "addetto-a-cassa-e-servizio-clienti-80-100-m-f-d-mediamarkt-zurich"
-      ],
+      "firstSeenAt": "2026-12-22T21:15:21.083Z",
       "salaryMin": 84000,
       "salaryMax": 131000,
       "salarySource": "estimated",
@@ -1152,17 +1151,16 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T00:44:20.296Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T21:15:21.083Z"
+      "validThrough": "2027-03-22T10:48:41.121Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "mediamarkt-1468635033",
       "slug": "addetto-a-smartbar-100-m-f-d-mediamarkt-kriens-8ead448419",
       "slugByLocale": {
-        "de": "mitarbeiter-in-smartbar-100-m-w-d-mediamarkt-kriens-ch",
         "it": "addetto-a-smartbar-100-m-f-d-mediamarkt-kriens-8ead448419",
         "en": "smartbar-employee-100-m-f-d-mediamarkt-kriens",
+        "de": "mitarbeiter-in-smartbar-100-m-w-d-mediamarkt-kriens-ch",
         "fr": "employe-e-smartbar-100-h-f-d-mediamarkt-kriens"
       },
       "company": "MediaMarkt",
@@ -1187,7 +1185,7 @@
       "url": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/Kriens-Mitarbeiterin-Smartbar-100-%28mwd%29-6010/1468635033/",
       "source": "MediaMarkt SuccessFactors",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T00:44:19.198Z",
+      "crawledAt": "2027-01-02T10:48:46.887Z",
       "addressLocality": "Kriens",
       "postalCode": "6010",
       "addressRegion": "LU",
@@ -1206,6 +1204,10 @@
       "applyUrl": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/Kriens-Mitarbeiterin-Smartbar-100-%28mwd%29-6010/1468635033/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "mitarbeiter-in-smartbar-100-m-w-d-mediamarkt-kriens-ch",
+        "addetto-a-smartbar-100-m-f-d-mediamarkt-kriens"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-smartbar-100-m-w-d-mediamarkt-kriens-ch",
@@ -1215,18 +1217,15 @@
           "addetto-a-smartbar-100-m-f-d-mediamarkt-kriens",
           "mitarbeiter-in-smartbar-100-m-w-d-mediamarkt-kriens-ch"
         ],
+        "de": [
+          "addetto-a-smartbar-100-m-f-d-mediamarkt-kriens"
+        ],
         "fr": [
           "addetto-a-smartbar-100-m-f-d-mediamarkt-kriens",
           "mitarbeiter-in-smartbar-100-m-w-d-mediamarkt-kriens-ch"
-        ],
-        "de": [
-          "addetto-a-smartbar-100-m-f-d-mediamarkt-kriens"
         ]
       },
-      "previousSlugs": [
-        "mitarbeiter-in-smartbar-100-m-w-d-mediamarkt-kriens-ch",
-        "addetto-a-smartbar-100-m-f-d-mediamarkt-kriens"
-      ],
+      "firstSeenAt": "2026-12-22T21:15:21.081Z",
       "salaryMin": 79500,
       "salaryMax": 124000,
       "salarySource": "estimated",
@@ -1242,9 +1241,8 @@
       },
       "streetAddress": "Kriens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T00:44:19.198Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T21:15:21.081Z"
+      "validThrough": "2027-03-22T10:48:46.887Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "mediamarkt-1462434233",
@@ -1277,7 +1275,7 @@
       "url": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/G%C3%BCmligen-Logistikmitarbeiterin-100-%28mwd%29-3073/1462434233/",
       "source": "MediaMarkt SuccessFactors",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T00:44:18.092Z",
+      "crawledAt": "2027-01-02T10:48:40.005Z",
       "addressLocality": "Gümligen",
       "postalCode": "3073",
       "addressRegion": "BE",
@@ -1296,7 +1294,6 @@
       "applyUrl": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/G%C3%BCmligen-Logistikmitarbeiterin-100-%28mwd%29-3073/1462434233/",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "logistikmitarbeiter-in-100-m-w-d-mediamarkt-gumligen-ch",
@@ -1333,7 +1330,7 @@
       },
       "streetAddress": "Gümligen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-04-01T00:44:18.092Z",
+      "validThrough": "2027-03-31T10:48:40.005Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-05T21:57:57.135Z"
     },
@@ -1341,9 +1338,9 @@
       "id": "mediamarkt-1460722133",
       "slug": "responsabile-del-team-vendite-100-m-f-d-mediamarkt-stans-2ba6530921",
       "slugByLocale": {
-        "de": "teamleiter-in-verkauf-100-m-w-d-mediamarkt-stans-ch",
         "it": "responsabile-del-team-vendite-100-m-f-d-mediamarkt-stans-2ba6530921",
         "en": "teamleiter-in-verkauf-100-m-w-d-mediamarkt-stans-ch",
+        "de": "teamleiter-in-verkauf-100-m-w-d-mediamarkt-stans-ch",
         "fr": "teamleiter-in-verkauf-100-m-w-d-mediamarkt-stans-ch"
       },
       "company": "MediaMarkt",
@@ -1368,7 +1365,7 @@
       "url": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/Stans-Teamleiterin-Verkauf-100-%28mwd%29-6370/1460722133/",
       "source": "MediaMarkt SuccessFactors",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T00:44:16.989Z",
+      "crawledAt": "2027-01-02T10:48:43.355Z",
       "addressLocality": "Stans",
       "postalCode": "6370",
       "addressRegion": "NW",
@@ -1387,29 +1384,30 @@
       "applyUrl": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/Stans-Teamleiterin-Verkauf-100-%28mwd%29-6370/1460722133/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "en": [
-          "responsabile-del-team-vendite-100-m-f-d-mediamarkt-stans",
-          "sales-team-leader-100-m-f-d-mediamarkt-stans"
-        ],
-        "fr": [
-          "responsabile-del-team-vendite-100-m-f-d-mediamarkt-stans",
-          "chef-fe-d-equipe-vente-100-h-f-d-mediamarkt-stans"
-        ],
-        "it": [
-          "teamleiter-in-verkauf-100-m-w-d-mediamarkt-stans-ch",
-          "responsabile-del-team-vendite-100-m-f-d-mediamarkt-stans"
-        ],
-        "de": [
-          "responsabile-del-team-vendite-100-m-f-d-mediamarkt-stans"
-        ]
-      },
       "previousSlugs": [
         "sales-team-leader-100-m-f-d-mediamarkt-stans",
         "chef-fe-d-equipe-vente-100-h-f-d-mediamarkt-stans",
         "teamleiter-in-verkauf-100-m-w-d-mediamarkt-stans-ch",
         "responsabile-del-team-vendite-100-m-f-d-mediamarkt-stans"
       ],
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleiter-in-verkauf-100-m-w-d-mediamarkt-stans-ch",
+          "responsabile-del-team-vendite-100-m-f-d-mediamarkt-stans"
+        ],
+        "en": [
+          "responsabile-del-team-vendite-100-m-f-d-mediamarkt-stans",
+          "sales-team-leader-100-m-f-d-mediamarkt-stans"
+        ],
+        "de": [
+          "responsabile-del-team-vendite-100-m-f-d-mediamarkt-stans"
+        ],
+        "fr": [
+          "responsabile-del-team-vendite-100-m-f-d-mediamarkt-stans",
+          "chef-fe-d-equipe-vente-100-h-f-d-mediamarkt-stans"
+        ]
+      },
+      "firstSeenAt": "2026-11-25T21:48:25.312Z",
       "salaryMin": 79500,
       "salaryMax": 124000,
       "salarySource": "estimated",
@@ -1425,18 +1423,17 @@
       },
       "streetAddress": "Stans",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T00:44:16.989Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-25T21:48:25.312Z"
+      "validThrough": "2027-03-24T10:48:43.355Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "mediamarkt-1461627133",
       "slug": "addetto-a-alle-vendite-80-mediamarkt-glis-14c530c1dd",
       "slugByLocale": {
-        "de": "mitarbeiter-in-verkauf-80-mediamarkt-glis-ch",
         "it": "addetto-a-alle-vendite-80-mediamarkt-glis-14c530c1dd",
-        "en": "mitarbeiter-in-verkauf-80-mediamarkt-glis-ch",
-        "fr": "mitarbeiter-in-verkauf-80-mediamarkt-glis-ch"
+        "en": "sales-associate-80-mediamarkt-glis",
+        "de": "mitarbeiter-in-verkauf-80-mediamarkt-glis-ch",
+        "fr": "collaborateur-trice-de-vente-80-mediamarkt-glis"
       },
       "company": "MediaMarkt",
       "companyKey": "mediamarkt",
@@ -1460,7 +1457,7 @@
       "url": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/Glis-Mitarbeiterin-Verkauf-80-3902/1461627133/",
       "source": "MediaMarkt SuccessFactors",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T00:44:15.868Z",
+      "crawledAt": "2027-01-02T10:48:42.248Z",
       "addressLocality": "Glis",
       "postalCode": "3902",
       "addressRegion": "VS",
@@ -1479,25 +1476,28 @@
       "applyUrl": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/Glis-Mitarbeiterin-Verkauf-80-3902/1461627133/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "mitarbeiter-in-verkauf-80-mediamarkt-glis-ch",
+        "addetto-a-alle-vendite-80-mediamarkt-glis"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-verkauf-80-mediamarkt-glis-ch",
           "addetto-a-alle-vendite-80-mediamarkt-glis"
         ],
         "en": [
-          "addetto-a-alle-vendite-80-mediamarkt-glis"
+          "addetto-a-alle-vendite-80-mediamarkt-glis",
+          "mitarbeiter-in-verkauf-80-mediamarkt-glis-ch"
         ],
         "de": [
           "addetto-a-alle-vendite-80-mediamarkt-glis"
         ],
         "fr": [
-          "addetto-a-alle-vendite-80-mediamarkt-glis"
+          "addetto-a-alle-vendite-80-mediamarkt-glis",
+          "mitarbeiter-in-verkauf-80-mediamarkt-glis-ch"
         ]
       },
-      "previousSlugs": [
-        "mitarbeiter-in-verkauf-80-mediamarkt-glis-ch",
-        "addetto-a-alle-vendite-80-mediamarkt-glis"
-      ],
+      "firstSeenAt": "2026-10-05T21:57:57.136Z",
       "salaryMin": 58000,
       "salaryMax": 90800,
       "salarySource": "estimated",
@@ -1513,17 +1513,16 @@
       },
       "streetAddress": "Glis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-30T00:44:15.868Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-05T21:57:57.136Z"
+      "validThrough": "2027-03-29T10:48:42.248Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "mediamarkt-1466979533",
       "slug": "addetto-a-alle-vendite-40-m-f-d-mediamarkt-zurich-d8216d5911",
       "slugByLocale": {
-        "de": "mitarbeiter-in-verkauf-40-m-w-d-mediamarkt-zurich-ch",
         "it": "addetto-a-alle-vendite-40-m-f-d-mediamarkt-zurich-d8216d5911",
         "en": "sales-associate-40-m-f-d-mediamarkt-zurich",
+        "de": "mitarbeiter-in-verkauf-40-m-w-d-mediamarkt-zurich-ch",
         "fr": "collaborateur-trice-de-vente-40-h-f-d-mediamarkt-zurich"
       },
       "company": "MediaMarkt",
@@ -1548,7 +1547,7 @@
       "url": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/Z%C3%BCrich-Mitarbeiterin-Verkauf-40-%28mwd%29-8001/1466979533/",
       "source": "MediaMarkt SuccessFactors",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T00:44:14.786Z",
+      "crawledAt": "2027-01-02T10:48:44.535Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressRegion": "ZH",
@@ -1567,6 +1566,10 @@
       "applyUrl": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/Z%C3%BCrich-Mitarbeiterin-Verkauf-40-%28mwd%29-8001/1466979533/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "mitarbeiter-in-verkauf-40-m-w-d-mediamarkt-zurich-ch",
+        "addetto-a-alle-vendite-40-m-f-d-mediamarkt-zurich"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-verkauf-40-m-w-d-mediamarkt-zurich-ch",
@@ -1576,18 +1579,15 @@
           "addetto-a-alle-vendite-40-m-f-d-mediamarkt-zurich",
           "mitarbeiter-in-verkauf-40-m-w-d-mediamarkt-zurich-ch"
         ],
+        "de": [
+          "addetto-a-alle-vendite-40-m-f-d-mediamarkt-zurich"
+        ],
         "fr": [
           "addetto-a-alle-vendite-40-m-f-d-mediamarkt-zurich",
           "mitarbeiter-in-verkauf-40-m-w-d-mediamarkt-zurich-ch"
-        ],
-        "de": [
-          "addetto-a-alle-vendite-40-m-f-d-mediamarkt-zurich"
         ]
       },
-      "previousSlugs": [
-        "mitarbeiter-in-verkauf-40-m-w-d-mediamarkt-zurich-ch",
-        "addetto-a-alle-vendite-40-m-f-d-mediamarkt-zurich"
-      ],
+      "firstSeenAt": "2026-12-17T21:09:45.453Z",
       "salaryMin": 33600,
       "salaryMax": 52400,
       "salarySource": "estimated",
@@ -1603,17 +1603,16 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T00:44:14.786Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-17T21:09:45.453Z"
+      "validThrough": "2027-03-16T10:48:44.535Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "mediamarkt-1467585233",
       "slug": "addetto-a-smartbar-100-m-f-d-mediamarkt-basel-607a7c0378",
       "slugByLocale": {
-        "de": "mitarbeiter-in-smartbar-100-m-w-d-mediamarkt-basel-ch",
         "it": "addetto-a-smartbar-100-m-f-d-mediamarkt-basel-607a7c0378",
         "en": "smartbar-employee-100-m-f-d-mediamarkt-basel",
+        "de": "mitarbeiter-in-smartbar-100-m-w-d-mediamarkt-basel-ch",
         "fr": "employe-e-smartbar-100-h-f-d-mediamarkt-basel"
       },
       "company": "MediaMarkt",
@@ -1638,7 +1637,7 @@
       "url": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/Basel-Mitarbeiterin-Smartbar-100-%28mwd%29-4053/1467585233/",
       "source": "MediaMarkt SuccessFactors",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T00:44:13.708Z",
+      "crawledAt": "2027-01-02T10:48:35.135Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "addressRegion": "BS",
@@ -1657,6 +1656,10 @@
       "applyUrl": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/Basel-Mitarbeiterin-Smartbar-100-%28mwd%29-4053/1467585233/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "mitarbeiter-in-smartbar-100-m-w-d-mediamarkt-basel-ch",
+        "addetto-a-smartbar-100-m-f-d-mediamarkt-basel"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-smartbar-100-m-w-d-mediamarkt-basel-ch",
@@ -1666,18 +1669,15 @@
           "addetto-a-smartbar-100-m-f-d-mediamarkt-basel",
           "mitarbeiter-in-smartbar-100-m-w-d-mediamarkt-basel-ch"
         ],
+        "de": [
+          "addetto-a-smartbar-100-m-f-d-mediamarkt-basel"
+        ],
         "fr": [
           "addetto-a-smartbar-100-m-f-d-mediamarkt-basel",
           "mitarbeiter-in-smartbar-100-m-w-d-mediamarkt-basel-ch"
-        ],
-        "de": [
-          "addetto-a-smartbar-100-m-f-d-mediamarkt-basel"
         ]
       },
-      "previousSlugs": [
-        "mitarbeiter-in-smartbar-100-m-w-d-mediamarkt-basel-ch",
-        "addetto-a-smartbar-100-m-f-d-mediamarkt-basel"
-      ],
+      "firstSeenAt": "2026-12-18T23:13:58.187Z",
       "salaryMin": 74500,
       "salaryMax": 116000,
       "salarySource": "estimated",
@@ -1693,17 +1693,16 @@
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T00:44:13.708Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-18T23:13:58.187Z"
+      "validThrough": "2027-03-18T10:48:35.135Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "mediamarkt-1422255033",
       "slug": "responsabile-di-negozio-100-m-f-d-mediamarkt-gumligen-737a2a3466",
       "slugByLocale": {
-        "de": "store-manager-100-m-w-d-mediamarkt-gumligen-ch",
         "it": "responsabile-di-negozio-100-m-f-d-mediamarkt-gumligen-737a2a3466",
         "en": "store-manager-100-m-w-d-mediamarkt-gumligen-ch",
+        "de": "store-manager-100-m-w-d-mediamarkt-gumligen-ch",
         "fr": "store-manager-100-m-w-d-mediamarkt-gumligen-ch"
       },
       "company": "MediaMarkt",
@@ -1728,7 +1727,7 @@
       "url": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/G%C3%BCmligen-Store-Manager-100-%28mwd%29-3073/1422255033/",
       "source": "MediaMarkt SuccessFactors",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T00:44:12.555Z",
+      "crawledAt": "2027-01-02T10:48:32.854Z",
       "addressLocality": "Gümligen",
       "postalCode": "3073",
       "addressRegion": "BE",
@@ -1747,6 +1746,10 @@
       "applyUrl": "https://careers.mediamarktsaturn.com/MediaMarktCH/job/G%C3%BCmligen-Store-Manager-100-%28mwd%29-3073/1422255033/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "store-manager-100-m-w-d-mediamarkt-gumligen-ch",
+        "responsabile-di-negozio-100-m-f-d-mediamarkt-gumligen"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "store-manager-100-m-w-d-mediamarkt-gumligen-ch",
@@ -1762,10 +1765,7 @@
           "responsabile-di-negozio-100-m-f-d-mediamarkt-gumligen"
         ]
       },
-      "previousSlugs": [
-        "store-manager-100-m-w-d-mediamarkt-gumligen-ch",
-        "responsabile-di-negozio-100-m-f-d-mediamarkt-gumligen"
-      ],
+      "firstSeenAt": "2026-10-05T21:57:57.181Z",
       "salaryMin": 77500,
       "salaryMax": 121000,
       "salarySource": "estimated",
@@ -1781,9 +1781,8 @@
       },
       "streetAddress": "Gümligen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-28T00:44:12.555Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-05T21:57:57.181Z"
+      "validThrough": "2027-03-27T10:48:32.854Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "mediamarkt-101342",
@@ -2434,9 +2433,9 @@
       "slug": "addetto-a-alle-vendite-80-mediamarkt-glis-39f5b22f4b",
       "slugByLocale": {
         "it": "addetto-a-alle-vendite-80-mediamarkt-glis-39f5b22f4b",
-        "en": "mitarbeiter-in-verkauf-80-mediamarkt-glis-ch",
+        "en": "sales-associate-80-mediamarkt-glis",
         "de": "mitarbeiter-in-verkauf-80-mediamarkt-glis-ch",
-        "fr": "mitarbeiter-in-verkauf-80-mediamarkt-glis-ch"
+        "fr": "collaborateur-trice-de-vente-80-mediamarkt-glis"
       },
       "company": "MediaMarkt",
       "companyKey": "mediamarkt",
@@ -2494,13 +2493,15 @@
           "addetto-a-alle-vendite-80-mediamarkt-glis"
         ],
         "en": [
-          "addetto-a-alle-vendite-80-mediamarkt-glis"
+          "addetto-a-alle-vendite-80-mediamarkt-glis",
+          "mitarbeiter-in-verkauf-80-mediamarkt-glis-ch"
         ],
         "de": [
           "addetto-a-alle-vendite-80-mediamarkt-glis"
         ],
         "fr": [
-          "addetto-a-alle-vendite-80-mediamarkt-glis"
+          "addetto-a-alle-vendite-80-mediamarkt-glis",
+          "mitarbeiter-in-verkauf-80-mediamarkt-glis-ch"
         ]
       },
       "firstSeenAt": "2026-10-05T21:57:57.136Z",

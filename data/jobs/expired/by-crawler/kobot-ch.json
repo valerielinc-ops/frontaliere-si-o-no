@@ -33,10 +33,15 @@
         "flachdachisoleur-100-zurich-zh-kobot-ch-ch-3a8ffdce"
       ],
       "en": [
-        "flachdachisoleur-100-zurich-zh-kobot-ch-ch-3a8ffdce"
+        "flachdachisoleur-100-zurich-zh-kobot-ch-ch-3a8ffdce",
+        "suola-per-tetto-piatto-100-kobot-personal-gmbh-zurich-zh-5be8ab27"
       ],
       "fr": [
-        "flachdachisoleur-100-zurich-zh-kobot-ch-ch-3a8ffdce"
+        "flachdachisoleur-100-zurich-zh-kobot-ch-ch-3a8ffdce",
+        "suola-per-tetto-piatto-100-kobot-personal-gmbh-zurich-zh-5be8ab27"
+      ],
+      "de": [
+        "suola-per-tetto-piatto-100-kobot-personal-gmbh-zurich-zh-5be8ab27"
       ]
     },
     "postalCode": "8001",
@@ -71,6 +76,12 @@
         "slug": "suola-per-tetto-piatto-100-kobot-personal-gmbh-zurich-zh-5be8ab27",
         "path": "/fr/trouver-emploi-zurich/suola-per-tetto-piatto-100-kobot-personal-gmbh-zurich-zh-5be8ab27",
         "canton": "ZH"
+      },
+      {
+        "locale": "it",
+        "slug": "suola-per-tetto-piatto-100-kobot-personal-gmbh-zurich-zh",
+        "path": "/cerca-lavoro-ticino/suola-per-tetto-piatto-100-kobot-personal-gmbh-zurich-zh",
+        "canton": "TI"
       }
     ],
     "previousSlugCantonByLocale": {
@@ -80,14 +91,17 @@
       },
       "en": {
         "flat-roof-insole-100-kobot-personal-gmbh-zurich-zh-a77538d6": "ZH",
-        "flachdachisoleur-100-zurich-zh-kobot-ch-ch-3a8ffdce": "ZH"
+        "flachdachisoleur-100-zurich-zh-kobot-ch-ch-3a8ffdce": "ZH",
+        "suola-per-tetto-piatto-100-kobot-personal-gmbh-zurich-zh": "ZH"
       },
       "de": {
-        "flachdachisoleur-100-zurich-zh-kobot-ch-ch-3a8ffdce": "ZH"
+        "flachdachisoleur-100-zurich-zh-kobot-ch-ch-3a8ffdce": "ZH",
+        "suola-per-tetto-piatto-100-kobot-personal-gmbh-zurich-zh": "ZH"
       },
       "fr": {
         "semelle-interieure-plate-100-kobot-personal-gmbh-zurich-zh-77135476": "ZH",
-        "flachdachisoleur-100-zurich-zh-kobot-ch-ch-3a8ffdce": "ZH"
+        "flachdachisoleur-100-zurich-zh-kobot-ch-ch-3a8ffdce": "ZH",
+        "suola-per-tetto-piatto-100-kobot-personal-gmbh-zurich-zh": "ZH"
       }
     }
   },
@@ -225,7 +239,6 @@
       }
     },
     "previousSlugs": [
-      "sanitarmonteur-100-zurich-zh-kobot-ch-ch",
       "montaggio-sanitario-100-kobot-personal-gmbh-zurich-833623fd",
       "montaggio-sanitario-100-kobot-personal-gmbh-zurich-zh-18659c23-4ff83f0d",
       "sanitary-fitting-100-kobot-personal-gmbh-zurich-76d75157",
@@ -233,6 +246,7 @@
       "installation-sanitaire-100-kobot-personal-gmbh-zurich-zh-7dd6a617",
       "equipement-sanitaire-100-kobot-personal-gmbh-zurich-zh-2647e447-032bd96c",
       "sanitarmonteur-100-zurich-zh-kobot-ch-ch-7f3d515e-bfc5215a",
+      "sanitarmonteur-100-zurich-zh-kobot-ch-ch",
       "montaggio-sanitario-100-kobot-personal-gmbh-zurich-zh",
       "sanitary-fitting-100-kobot-personal-gmbh-zurich-zh",
       "equipement-sanitaire-100-kobot-personal-gmbh-zurich-zh"

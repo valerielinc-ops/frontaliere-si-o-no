@@ -1,8 +1,178 @@
 {
   "crawlerKey": "parmag",
-  "assembledAt": "2027-01-01T21:14:50.351Z",
-  "runId": "179883726829980621",
+  "assembledAt": "2027-01-02T09:15:06.427Z",
+  "runId": "179888047129981341",
   "jobs": [
+    {
+      "id": "parmag-da6a774782e1",
+      "slug": "database-sviluppatore-tutti-i-generi-parmag-ag-bern",
+      "slugByLocale": {
+        "it": "database-sviluppatore-tutti-i-generi-parmag-ag-bern",
+        "en": "database-developer-all-genders-parmag-ag-bern",
+        "de": "datenbank-entwickler-all-genders-bern-parmag-ch",
+        "fr": "developpeur-de-bases-de-donnees-tous-genres-parmag-ag-bern"
+      },
+      "company": "ParMag AG",
+      "companyKey": "parmag",
+      "companyDomain": "parmag.ch",
+      "title": "Datenbank Entwickler (all genders)",
+      "titleByLocale": {
+        "it": "Database Sviluppatore (tutti i generi)",
+        "en": "Database Developer (all genders)",
+        "de": "Datenbank Entwickler (all genders)",
+        "fr": "Développeur de bases de données (tous genres)"
+      },
+      "description": "Unsere Auftraggeberin ist eine IT Unternehmung in Bern. Stets am Puls der neusten Technologien bieten sie Produkte aus den Bereichen Lizenzen, Managend Service und Cloud Lösungen an. Zur Ergänzung des Datenbank Entwicklerteams suchen wir einen technisch versierten und erfahrene\nIhre Herausforderung:\n- Mitarbeit an der Entwicklung und dem Aufbau neuer Datenbank-Services\n- Unterstützung der Softwareentwickler bei der Nutzung und Anbindung der Services\n- Abarbeiten von Tickets zu Problem, Störungen oder Feature-Requests\n- Administration von Datenbanken\nIhre Kompetenz:\n- Langjährige produktive Erfahrungen und Wissen zu Kubernetes/Openshift\n- Langjährige produktive Erfahrungen im Bereich relationale und NoSQL-Datenbanktechnologien: PostGreSQL, Couchbase, MongoDB, Hazelcast\n- Auf dem aktuellen Stand bzgl. Open-Source und zukunftsgerichteten Persistence-Technologien\n- Aktive Zusammenarbeit mit einem bestehenden agil arbeitenden Team\nUnser Angebot:\nIn dieser Tätigkeit erwartet Sie eine ausführliche Einarbeitung sowie eine herausfordernde Stelle in einem spannenden Umfeld mit zeitgemässen Anstellungsbedingungen.\nHaben wir Ihr Interesse geweckt? Dann zögern Sie nicht und bewerben sich mit ihre aussagekräftigen Unterlagen inkl. CV, Arbeitszeugnisse und Diplome sowie ein Motivationsschreiben an patrick.brayenovitch@parmag.ch",
+      "descriptionByLocale": {
+        "it": "Il nostro cliente è un'azienda IT a Berna. Sempre al polso delle ultime tecnologie, offrono prodotti provenienti dalle aree di licenze, servizi di gestione e soluzioni cloud. Per completare i team di sviluppo del database, stiamo cercando una tecnicamente esperta e esperta\nLa tua sfida:\n- Partecipazione allo sviluppo e allo sviluppo di nuovi servizi di database\n- Sostenere gli sviluppatori di software nell'uso e nella connessione dei servizi\n- Biglietti di processo per problemi, interruzioni o richieste di funzionalità\n- Amministrazione dei database\nLa vostra competenza:\n- Molti anni di esperienza produttiva e conoscenza su Kubernetes/Openshift\n- Molti anni di esperienza produttiva nelle tecnologie di database relazionali e NoSQL: PostGreSQL, Couchbase, MongoDB, Hazelcast\n- Aggiornamento sulle tecnologie di persistenza aperte e orientate al futuro\n- Collaborazione attiva con un team agile esistente\nLa nostra offerta:\nIn questo lavoro, ci si può aspettare una familiarizzazione dettagliata e una posizione impegnativa in un ambiente emozionante con condizioni di lavoro contemporanee.\nAbbiamo suscitato il vostro interesse? Quindi non esitare e applicare con i vostri documenti significativi incl. CV, certificati di lavoro e diplomi e una lettera di motivazione a patrick.brayenovitch@parmag.ch",
+        "en": "Our client is an IT company in Bern. Always at the pulse of the latest technologies, they offer products from the areas of licenses, managing service and cloud solutions. To complement the database development teams, we are looking for a technically skilled and experienced\nYour challenge:\n- Participation in the development and development of new database services\n- Support software developers in the use and connection of services\n- Process tickets for problem, disruptions or feature requests\n- Administration of databases\nYour competence:\n- Many years of productive experience and knowledge about Kubernetes/Openshift\n- Many years of productive experience in relational and NoSQL database technologies: PostGreSQL, Couchbase, MongoDB, Hazelcast\n- Up-to-date on open source and future-oriented persistence technologies\n- Active collaboration with an existing agile team\nOur offer:\nIn this job, you can expect a detailed familiarization and a challenging position in an exciting environment with contemporary employment conditions.\nHave we aroused your interest? Then do not hesitate and apply with your meaningful documents incl. CV, employment certificates and diplomas and a letter of motivation to patrick.brayenovitch@parmag.ch",
+        "de": "Unsere Auftraggeberin ist eine IT Unternehmung in Bern. Stets am Puls der neusten Technologien bieten sie Produkte aus den Bereichen Lizenzen, Managend Service und Cloud Lösungen an. Zur Ergänzung des Datenbank Entwicklerteams suchen wir einen technisch versierten und erfahrene\nIhre Herausforderung:\n- Mitarbeit an der Entwicklung und dem Aufbau neuer Datenbank-Services\n- Unterstützung der Softwareentwickler bei der Nutzung und Anbindung der Services\n- Abarbeiten von Tickets zu Problem, Störungen oder Feature-Requests\n- Administration von Datenbanken\nIhre Kompetenz:\n- Langjährige produktive Erfahrungen und Wissen zu Kubernetes/Openshift\n- Langjährige produktive Erfahrungen im Bereich relationale und NoSQL-Datenbanktechnologien: PostGreSQL, Couchbase, MongoDB, Hazelcast\n- Auf dem aktuellen Stand bzgl. Open-Source und zukunftsgerichteten Persistence-Technologien\n- Aktive Zusammenarbeit mit einem bestehenden agil arbeitenden Team\nUnser Angebot:\nIn dieser Tätigkeit erwartet Sie eine ausführliche Einarbeitung sowie eine herausfordernde Stelle in einem spannenden Umfeld mit zeitgemässen Anstellungsbedingungen.\nHaben wir Ihr Interesse geweckt? Dann zögern Sie nicht und bewerben sich mit ihre aussagekräftigen Unterlagen inkl. CV, Arbeitszeugnisse und Diplome sowie ein Motivationsschreiben an patrick.brayenovitch@parmag.ch",
+        "fr": "Notre client est une société informatique à Berne. Toujours à la pointe des dernières technologies, ils proposent des produits provenant des domaines des licences, de la gestion des services et des solutions cloud. Pour compléter les équipes de développement de la base de données, nous recherchons un savoir-faire technique\nVotre défi :\n- Participation à la mise au point et au développement de nouvelles bases de données\n- Soutenir les développeurs de logiciels dans l'utilisation et la connexion des services\n- Traitement des tickets pour problèmes, perturbations ou demandes de fonctionnalités\n- Administration des bases de données\nVotre compétence :\n- De nombreuses années d'expérience productive et de connaissances sur Kubernetes/Openshift\n- De nombreuses années d'expérience productive dans les technologies de base de données relationnelles et NoSQL: PostGreSQL, Couchbase, MongoDB, Hazelcast\n- Mise à jour sur les technologies open source et les technologies de persistance orientées vers l'avenir\n- Collaboration active avec une équipe agile existante\nNotre offre :\nDans ce poste, vous pouvez vous attendre à une familiarisation détaillée et à un poste difficile dans un environnement passionnant avec les conditions d'emploi contemporaines.\nAvons-nous suscité votre intérêt ? Alors n'hésitez pas et appliquez avec vos documents significatifs incl. CV, certificats d'emploi et diplômes et une lettre de motivation à patrick.brayenovitch@parmag.ch"
+      },
+      "location": "Bern",
+      "canton": "BE",
+      "url": "https://parmag.ch/stellen/303?view=joblisting",
+      "source": "ParMag AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2027-01-02T09:14:54.915Z",
+      "addressLocality": "Bern",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Ingegneria",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://parmag.ch/stellen/303?view=joblisting",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "parmag-ag-bern-parmag-ch",
+        "datenbank-entwickler-all-genders-bern-parmag-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "parmag-ag-bern-parmag-ch",
+          "datenbank-entwickler-all-genders-bern-parmag-ch"
+        ],
+        "en": [
+          "parmag-ag-bern-parmag-ch",
+          "datenbank-entwickler-all-genders-bern-parmag-ch"
+        ],
+        "de": [
+          "parmag-ag-bern-parmag-ch"
+        ],
+        "fr": [
+          "parmag-ag-bern-parmag-ch",
+          "datenbank-entwickler-all-genders-bern-parmag-ch"
+        ]
+      },
+      "firstSeenAt": "2026-09-21T15:58:24.813Z",
+      "salaryMin": 73500,
+      "salaryMax": 107500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 73500,
+          "maxValue": 107500,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "3004",
+      "streetAddress": "Bern",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-01T09:14:54.915Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "parmag-c3991a17b89b",
+      "slug": "test-ingegnere-m-w-d-ref-1266-parmag-ag-region-bern",
+      "slugByLocale": {
+        "it": "test-ingegnere-m-w-d-ref-1266-parmag-ag-region-bern",
+        "en": "test-engineer-m-w-d-ref-1266-region-bern-parmag-ch",
+        "de": "test-engineer-m-w-d-ref-1266-region-bern-parmag-ch",
+        "fr": "test-ingenieur-m-w-d-ref-1266-parmag-ag-region-bern"
+      },
+      "company": "ParMag AG",
+      "companyKey": "parmag",
+      "companyDomain": "parmag.ch",
+      "title": "Test Engineer (m/w/d), Ref. 1266",
+      "titleByLocale": {
+        "it": "Test Ingegnere (m/w/d), Ref. 1266",
+        "en": "Test Engineer (m/f/d), Ref. 1266",
+        "de": "Test Engineer (m/w/d), Ref. 1266",
+        "fr": "Test Ingénieur (m/w/d), Ref. 1266"
+      },
+      "description": "Sie möchten die Verbesserung von Produkten vorantreiben? Sie haben eine ISTQB-Zertifizierung?\nUnsere Kundin, eine führende IT Consultingfirma und ist auf der Suche nach einem neuen Teammitglied\nIhre Herausforderung:\nZu Ihren Hauptaufgaben gehören die Verantwortung für die manuellen Tests, die Testkoordination wie die Teststrategie. Sie planen und koordinieren die Test-Aktivitäten im und über das Entwicklungsteam hinaus (End-zu-End Sicht) und arbeiten eng mit dem Product Owner und dem Entwicklungsteam zusammen. Weiter erstellen Sie Testfälle aus \n• Anforderungen wie Features und User Stories und führen diese durch.\nIhre Kompetenz:\nNach Ihrem Hochschulabschluss (bspw. Ingenieur/in, Wirtschaftsinformatiker/in) konnten Sie einige Jahre Erfahrung als Test Engineer oder Testmanager sammlen. Sie kennen sich bestens aus mit den modernen Methoden wie Scrum, Kanban, SAFe und Tools in der Softwareentwicklung. Von Vorteil haben Sie die ISTQB-Zertifizierung. Neben Ihrer Muttersprache Deutsch sprechen Sie stilsicher in Englisch und/oder Französisch\nUnser Angebot:\nFühlen Sie sich angesprochen? Dann nichts wie los, ich freue mich über Ihre Bewerbung.\nSenden Sie noch heute Ihre Unterlagen (CV, Zeugnisse, Diplome) an patrick.brayenovitch@parmag.ch. Ich freue mich auf Sie!",
+      "descriptionByLocale": {
+        "it": "Vuoi promuovere il miglioramento dei prodotti? Hai una certificazione ISTQB? Il nostro cliente, una società di consulenza IT leader e sta cercando un nuovo membro del team la vostra sfida: I vostri compiti principali includono la responsabilità di test manuali, coordinamento di test e strategia di test. Pianificano e coordinano le attività di test in e oltre il team di sviluppo (vista end-to-end) e lavorano a stretto contatto con il proprietario del prodotto e il team di sviluppo. Continua a creare casi di prova\n• Requisiti come caratteristiche e storie degli utenti e eseguirli. La vostra competenza: Dopo la laurea presso l'università (ad esempio ingegnere, specialista di informatica aziendale), avete acquisito diversi anni di esperienza come ingegnere di prova o responsabile di test. Sono molto familiari con metodi moderni come Scrum, Kanban, SAFe e strumenti nello sviluppo del software. Hai il vantaggio della certificazione ISTQB. Oltre alla lingua madre tedesco, si parla elegante in inglese e/o francese La nostra offerta: Ti senti indirizzato? Allora non mi piace andare avanti, sono felice della tua applicazione. Invia i tuoi documenti (CV, certificati, diplomi) a patrick.brayenovitch@parmag.ch oggi. Non vedo l'ora di sentirti!",
+        "en": "Do you want to promote the improvement of products? Do you have an ISTQB certification? Our customer, a leading IT consulting company and is looking for a new team member your challenge: Your main tasks include responsibility for manual testing, test coordination and testing strategy. They plan and coordinate the test activities in and beyond the development team (end-to-end view) and work closely with the product owner and the development team. Continue to create test cases\n• Requirements such as features and user stories and perform them. Your competence: After graduating from university (e.g. engineer, business informatics specialist), you have gained several years of experience as a test engineer or test manager. They are very familiar with modern methods such as Scrum, Kanban, SAFe and tools in software development. You have the advantage of the ISTQB certification. In addition to your mother tongue German, you speak stylish in English and/or French Our offer: Do you feel addressed? Then nothing like going on, I am happy about your application. Send your documents (CV, certificates, diplomas) to patrick.brayenovitch@parmag.ch today. I look forward to hearing from you!",
+        "de": "Sie möchten die Verbesserung von Produkten vorantreiben? Sie haben eine ISTQB-Zertifizierung?\nUnsere Kundin, eine führende IT Consultingfirma und ist auf der Suche nach einem neuen Teammitglied\nIhre Herausforderung:\nZu Ihren Hauptaufgaben gehören die Verantwortung für die manuellen Tests, die Testkoordination wie die Teststrategie. Sie planen und koordinieren die Test-Aktivitäten im und über das Entwicklungsteam hinaus (End-zu-End Sicht) und arbeiten eng mit dem Product Owner und dem Entwicklungsteam zusammen. Weiter erstellen Sie Testfälle aus \n• Anforderungen wie Features und User Stories und führen diese durch.\nIhre Kompetenz:\nNach Ihrem Hochschulabschluss (bspw. Ingenieur/in, Wirtschaftsinformatiker/in) konnten Sie einige Jahre Erfahrung als Test Engineer oder Testmanager sammlen. Sie kennen sich bestens aus mit den modernen Methoden wie Scrum, Kanban, SAFe und Tools in der Softwareentwicklung. Von Vorteil haben Sie die ISTQB-Zertifizierung. Neben Ihrer Muttersprache Deutsch sprechen Sie stilsicher in Englisch und/oder Französisch\nUnser Angebot:\nFühlen Sie sich angesprochen? Dann nichts wie los, ich freue mich über Ihre Bewerbung.\nSenden Sie noch heute Ihre Unterlagen (CV, Zeugnisse, Diplome) an patrick.brayenovitch@parmag.ch. Ich freue mich auf Sie!",
+        "fr": "Voulez-vous promouvoir l'amélioration des produits? Avez-vous une certification ISTQB? Notre client, une société de conseil informatique de premier plan et est à la recherche d'un nouveau membre de l'équipe votre défi: Vos principales tâches comprennent la responsabilité des tests manuels, la coordination des tests et la stratégie de test. Ils planifient et coordonnent les activités d'essai au sein et au-delà de l'équipe de développement (vue de bout en bout) et travaillent en étroite collaboration avec le propriétaire du produit et l'équipe de développement. Continuer à créer des cas d'essai\n• Exigences telles que les fonctionnalités et les histoires d'utilisateurs et les exécuter. Votre compétence : Après avoir obtenu votre diplôme universitaire (p. ex. ingénieur, spécialiste en informatique d'affaires), vous avez acquis plusieurs années d'expérience en tant qu'ingénieur ou gestionnaire de tests. Ils sont très familiers avec des méthodes modernes telles que Scrum, Kanban, Safe et des outils de développement logiciel. Vous avez l'avantage de la certification ISTQB. En plus de votre langue maternelle allemande, vous parlez élégant en anglais et/ou en français Notre offre : Vous sentez-vous adressé ? Alors rien de tel, je suis content de votre candidature. Envoyez vos documents (CV, certificats, diplômes) à patrick.brayenovitch@parmag.ch aujourd'hui. J'ai hâte de vous entendre !"
+      },
+      "location": "Region Bern",
+      "canton": "BE",
+      "url": "https://parmag.ch/stellen/345?view=joblisting",
+      "source": "ParMag AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2027-01-02T09:14:54.914Z",
+      "addressLocality": "Region Bern",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Ingegneria",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://parmag.ch/stellen/345?view=joblisting",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "test-engineer-m-w-d-ref-1266-region-bern-parmag-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "test-engineer-m-w-d-ref-1266-region-bern-parmag-ch"
+        ],
+        "fr": [
+          "test-engineer-m-w-d-ref-1266-region-bern-parmag-ch"
+        ]
+      },
+      "firstSeenAt": "2026-09-23T23:38:58.312Z",
+      "salaryMin": 73500,
+      "salaryMax": 107500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 73500,
+          "maxValue": 107500,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "3001",
+      "streetAddress": "Region Bern",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-01T09:14:54.914Z",
+      "validThroughSource": "last-observed-window"
+    },
     {
       "id": "parmag-d2899436b83e",
       "slug": "azure-cloud-ingegnere-m-w-d-ref-1251-parmag-ag-zurich",
@@ -34,7 +204,7 @@
       "url": "https://parmag.ch/stellen/327?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:14:39.985Z",
+      "crawledAt": "2027-01-02T09:14:54.914Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -83,7 +253,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T21:14:39.985Z",
+      "validThrough": "2027-02-01T09:14:54.914Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +287,7 @@
       "url": "https://parmag.ch/stellen/322?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:14:39.985Z",
+      "crawledAt": "2027-01-02T09:14:54.914Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -173,7 +343,7 @@
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T21:14:39.985Z",
+      "validThrough": "2027-02-01T09:14:54.914Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -207,7 +377,7 @@
       "url": "https://parmag.ch/stellen/317?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:14:39.985Z",
+      "crawledAt": "2027-01-02T09:14:54.914Z",
       "addressLocality": "Bern oder Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -267,7 +437,7 @@
       "postalCode": "8001",
       "streetAddress": "Bern oder Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T21:14:39.985Z",
+      "validThrough": "2027-02-01T09:14:54.914Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -301,7 +471,7 @@
       "url": "https://parmag.ch/stellen/311?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:14:39.985Z",
+      "crawledAt": "2027-01-02T09:14:54.914Z",
       "addressLocality": "Region Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -357,177 +527,7 @@
       "postalCode": "3001",
       "streetAddress": "Region Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T21:14:39.985Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "parmag-da6a774782e1",
-      "slug": "database-sviluppatore-tutti-i-generi-parmag-ag-bern",
-      "slugByLocale": {
-        "it": "database-sviluppatore-tutti-i-generi-parmag-ag-bern",
-        "en": "database-developer-all-genders-parmag-ag-bern",
-        "de": "datenbank-entwickler-all-genders-bern-parmag-ch",
-        "fr": "developpeur-de-bases-de-donnees-tous-genres-parmag-ag-bern"
-      },
-      "company": "ParMag AG",
-      "companyKey": "parmag",
-      "companyDomain": "parmag.ch",
-      "title": "Datenbank Entwickler (all genders)",
-      "titleByLocale": {
-        "it": "Database Sviluppatore (tutti i generi)",
-        "en": "Database Developer (all genders)",
-        "de": "Datenbank Entwickler (all genders)",
-        "fr": "Développeur de bases de données (tous genres)"
-      },
-      "description": "Unsere Auftraggeberin ist eine IT Unternehmung in Bern. Stets am Puls der neusten Technologien bieten sie Produkte aus den Bereichen Lizenzen, Managend Service und Cloud Lösungen an. Zur Ergänzung des Datenbank Entwicklerteams suchen wir einen technisch versierten und erfahrene\nIhre Herausforderung:\n- Mitarbeit an der Entwicklung und dem Aufbau neuer Datenbank-Services\n- Unterstützung der Softwareentwickler bei der Nutzung und Anbindung der Services\n- Abarbeiten von Tickets zu Problem, Störungen oder Feature-Requests\n- Administration von Datenbanken\nIhre Kompetenz:\n- Langjährige produktive Erfahrungen und Wissen zu Kubernetes/Openshift\n- Langjährige produktive Erfahrungen im Bereich relationale und NoSQL-Datenbanktechnologien: PostGreSQL, Couchbase, MongoDB, Hazelcast\n- Auf dem aktuellen Stand bzgl. Open-Source und zukunftsgerichteten Persistence-Technologien\n- Aktive Zusammenarbeit mit einem bestehenden agil arbeitenden Team\nUnser Angebot:\nIn dieser Tätigkeit erwartet Sie eine ausführliche Einarbeitung sowie eine herausfordernde Stelle in einem spannenden Umfeld mit zeitgemässen Anstellungsbedingungen.\nHaben wir Ihr Interesse geweckt? Dann zögern Sie nicht und bewerben sich mit ihre aussagekräftigen Unterlagen inkl. CV, Arbeitszeugnisse und Diplome sowie ein Motivationsschreiben an patrick.brayenovitch@parmag.ch",
-      "descriptionByLocale": {
-        "it": "Il nostro cliente è un'azienda IT a Berna. Sempre al polso delle ultime tecnologie, offrono prodotti provenienti dalle aree di licenze, servizi di gestione e soluzioni cloud. Per completare i team di sviluppo del database, stiamo cercando una tecnicamente esperta e esperta\nLa tua sfida:\n- Partecipazione allo sviluppo e allo sviluppo di nuovi servizi di database\n- Sostenere gli sviluppatori di software nell'uso e nella connessione dei servizi\n- Biglietti di processo per problemi, interruzioni o richieste di funzionalità\n- Amministrazione dei database\nLa vostra competenza:\n- Molti anni di esperienza produttiva e conoscenza su Kubernetes/Openshift\n- Molti anni di esperienza produttiva nelle tecnologie di database relazionali e NoSQL: PostGreSQL, Couchbase, MongoDB, Hazelcast\n- Aggiornamento sulle tecnologie di persistenza aperte e orientate al futuro\n- Collaborazione attiva con un team agile esistente\nLa nostra offerta:\nIn questo lavoro, ci si può aspettare una familiarizzazione dettagliata e una posizione impegnativa in un ambiente emozionante con condizioni di lavoro contemporanee.\nAbbiamo suscitato il vostro interesse? Quindi non esitare e applicare con i vostri documenti significativi incl. CV, certificati di lavoro e diplomi e una lettera di motivazione a patrick.brayenovitch@parmag.ch",
-        "en": "Our client is an IT company in Bern. Always at the pulse of the latest technologies, they offer products from the areas of licenses, managing service and cloud solutions. To complement the database development teams, we are looking for a technically skilled and experienced\nYour challenge:\n- Participation in the development and development of new database services\n- Support software developers in the use and connection of services\n- Process tickets for problem, disruptions or feature requests\n- Administration of databases\nYour competence:\n- Many years of productive experience and knowledge about Kubernetes/Openshift\n- Many years of productive experience in relational and NoSQL database technologies: PostGreSQL, Couchbase, MongoDB, Hazelcast\n- Up-to-date on open source and future-oriented persistence technologies\n- Active collaboration with an existing agile team\nOur offer:\nIn this job, you can expect a detailed familiarization and a challenging position in an exciting environment with contemporary employment conditions.\nHave we aroused your interest? Then do not hesitate and apply with your meaningful documents incl. CV, employment certificates and diplomas and a letter of motivation to patrick.brayenovitch@parmag.ch",
-        "de": "Unsere Auftraggeberin ist eine IT Unternehmung in Bern. Stets am Puls der neusten Technologien bieten sie Produkte aus den Bereichen Lizenzen, Managend Service und Cloud Lösungen an. Zur Ergänzung des Datenbank Entwicklerteams suchen wir einen technisch versierten und erfahrene\nIhre Herausforderung:\n- Mitarbeit an der Entwicklung und dem Aufbau neuer Datenbank-Services\n- Unterstützung der Softwareentwickler bei der Nutzung und Anbindung der Services\n- Abarbeiten von Tickets zu Problem, Störungen oder Feature-Requests\n- Administration von Datenbanken\nIhre Kompetenz:\n- Langjährige produktive Erfahrungen und Wissen zu Kubernetes/Openshift\n- Langjährige produktive Erfahrungen im Bereich relationale und NoSQL-Datenbanktechnologien: PostGreSQL, Couchbase, MongoDB, Hazelcast\n- Auf dem aktuellen Stand bzgl. Open-Source und zukunftsgerichteten Persistence-Technologien\n- Aktive Zusammenarbeit mit einem bestehenden agil arbeitenden Team\nUnser Angebot:\nIn dieser Tätigkeit erwartet Sie eine ausführliche Einarbeitung sowie eine herausfordernde Stelle in einem spannenden Umfeld mit zeitgemässen Anstellungsbedingungen.\nHaben wir Ihr Interesse geweckt? Dann zögern Sie nicht und bewerben sich mit ihre aussagekräftigen Unterlagen inkl. CV, Arbeitszeugnisse und Diplome sowie ein Motivationsschreiben an patrick.brayenovitch@parmag.ch",
-        "fr": "Notre client est une société informatique à Berne. Toujours à la pointe des dernières technologies, ils proposent des produits provenant des domaines des licences, de la gestion des services et des solutions cloud. Pour compléter les équipes de développement de la base de données, nous recherchons un savoir-faire technique\nVotre défi :\n- Participation à la mise au point et au développement de nouvelles bases de données\n- Soutenir les développeurs de logiciels dans l'utilisation et la connexion des services\n- Traitement des tickets pour problèmes, perturbations ou demandes de fonctionnalités\n- Administration des bases de données\nVotre compétence :\n- De nombreuses années d'expérience productive et de connaissances sur Kubernetes/Openshift\n- De nombreuses années d'expérience productive dans les technologies de base de données relationnelles et NoSQL: PostGreSQL, Couchbase, MongoDB, Hazelcast\n- Mise à jour sur les technologies open source et les technologies de persistance orientées vers l'avenir\n- Collaboration active avec une équipe agile existante\nNotre offre :\nDans ce poste, vous pouvez vous attendre à une familiarisation détaillée et à un poste difficile dans un environnement passionnant avec les conditions d'emploi contemporaines.\nAvons-nous suscité votre intérêt ? Alors n'hésitez pas et appliquez avec vos documents significatifs incl. CV, certificats d'emploi et diplômes et une lettre de motivation à patrick.brayenovitch@parmag.ch"
-      },
-      "location": "Bern",
-      "canton": "BE",
-      "url": "https://parmag.ch/stellen/303?view=joblisting",
-      "source": "ParMag AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:14:39.985Z",
-      "addressLocality": "Bern",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ingegneria",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://parmag.ch/stellen/303?view=joblisting",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "parmag-ag-bern-parmag-ch",
-        "datenbank-entwickler-all-genders-bern-parmag-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "parmag-ag-bern-parmag-ch",
-          "datenbank-entwickler-all-genders-bern-parmag-ch"
-        ],
-        "en": [
-          "parmag-ag-bern-parmag-ch",
-          "datenbank-entwickler-all-genders-bern-parmag-ch"
-        ],
-        "de": [
-          "parmag-ag-bern-parmag-ch"
-        ],
-        "fr": [
-          "parmag-ag-bern-parmag-ch",
-          "datenbank-entwickler-all-genders-bern-parmag-ch"
-        ]
-      },
-      "firstSeenAt": "2026-09-21T15:58:24.813Z",
-      "salaryMin": 73500,
-      "salaryMax": 107500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 107500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "3004",
-      "streetAddress": "Bern",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T21:14:39.985Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "parmag-43009ec898df",
-      "slug": "application-ingegnere-m-w-d-ref-1278-parmag-ag-bern-oder-zurich",
-      "slugByLocale": {
-        "it": "application-ingegnere-m-w-d-ref-1278-parmag-ag-bern-oder-zurich",
-        "en": "application-engineer-m-w-d-ref-1278-bern-oder-zurich-parmag-ch",
-        "de": "application-engineer-m-w-d-ref-1278-bern-oder-zurich-parmag-ch",
-        "fr": "application-ingenieur-m-w-d-ref-1278-parmag-ag-bern-oder-zurich"
-      },
-      "company": "ParMag AG",
-      "companyKey": "parmag",
-      "companyDomain": "parmag.ch",
-      "title": "Application Engineer (m/w/d), Ref. 1278",
-      "titleByLocale": {
-        "it": "Application Ingegnere (m/w/d), Ref. 1278",
-        "en": "Application Engineer (m/f/d), Ref. 1278",
-        "de": "Application Engineer (m/w/d), Ref. 1278",
-        "fr": "Application Ingénieur (m/w/d), Ref. 1278"
-      },
-      "description": "• Du bist erfahren in der Entwicklung von Web-Systemen und begeisterst dich für die neusten IT-Trends?\n• Unsere Kundin ist in der digitalen Entwicklung und Betrieb von Plattformen tätig und sucht ein neues Teammitglied.\n• Ihre Herausforderung:\nDu entwickelst gemeinsam mit einem motivierten Team spannende Webanwendungen oder Webseiten für die Kunden. Dabei erarbeitest du das Software Design und verbesserst bestehende Anwendungen, um qualitativ hochwertige Ergebnisse zu erreichen. Du entwickelst die Lösungen unter andrem in Kotlin, Scala und JavaScript.\nIhre Kompetenz:\nNach deiner IT-Ausbildung/IT-Studium hst du bereits einige Jahre Erfahrung in der Entwicklung von Web-Systemen auf Basis der JVM gesammelt und besitzt gute Kenntnisse der Webtechnologien wie HTTP, REST, HTML5, JavaScript & Co. Du begeisterst dich für Best-Practices in der Softwareentwicklung und bringst eine agile Denkweise mit. Von Vorteil sind Kenntnisse von Spring Boot, relationalen Datenbanksystemen und Container-Technologien. Auch wünschenswert wären Continuous Integration, Continuous Delivery und DevOps.\nUnser Angebot:\n• Reizt dich diese spannende und abwechslungsreiche Aufgabe? Dann freue ich mich sehr über deine Bewerbung.\n• Sende mir noch heute deine Unterlagen (CV, Zeugnisse, Diplome) an patrick.brayenovitch@parmag.ch . Ich freue mich auf dich!",
-      "descriptionByLocale": {
-        "it": "• Sei esperto nello sviluppo di sistemi web e entusiasta delle ultime tendenze IT?\n• Il nostro cliente è attivo nello sviluppo digitale e nel funzionamento di piattaforme e sta cercando un nuovo membro del team.\n• La tua sfida:\nInsieme a un team motivato, svilupperai interessanti applicazioni web o siti web per i clienti. Sviluppi la progettazione del software e migliora le applicazioni esistenti per ottenere risultati di alta qualità. Sviluppi le soluzioni tra gli altri in Kotlin, Scala e JavaScript.\nLa vostra competenza:\nDopo la tua formazione IT / studi IT, hai già guadagnato alcuni anni di esperienza nello sviluppo di sistemi web basati su JVM e avere una buona conoscenza delle tecnologie web come HTTP, REST, HTML5, JavaScript & Co. Sei appassionato di migliori pratiche nello sviluppo del software e portare una mentalità agile. La conoscenza del boot primaverile, dei sistemi di database relazionali e delle tecnologie dei container è vantaggiosa. Anche desiderabile sarebbe Integrazione continua, Consegna continua e DevOps.\nLa nostra offerta:\n• È questo compito emozionante e vario che vi attrae? Sono molto felice della sua applicazione.\n• Inviami i tuoi documenti (CV, certificati, diplomi) oggi a patrick.brayenovitch@parmag.ch . Non vedo l'ora di vederti!",
-        "en": "• Are you experienced in the development of web systems and enthusiastic about the latest IT trends?\n• Our customer is active in the digital development and operation of platforms and is looking for a new team member.\n• Your challenge:\nTogether with a motivated team, you will develop exciting web applications or websites for customers. You develop the software design and improve existing applications to achieve high-quality results. You develop the solutions among others in Kotlin, Scala and JavaScript.\nYour competence:\nAfter your IT training / IT studies, you have already gained some years of experience in the development of web systems based on JVM and have good knowledge of web technologies such as HTTP, REST, HTML5, JavaScript & Co. You are passionate about best practices in software development and bring an agile mindset. Knowledge of spring boot, relational database systems and container technologies is advantageous. Also desirable would be Continuous Integration, Continuous Delivery and DevOps.\nOur offer:\n• Is this exciting and varied task appealing to you? I am very happy about your application.\n• Send me your documents (CV, certificates, diplomas) today to patrick.brayenovitch@parmag.ch . I look forward to seeing you!",
-        "de": "• Du bist erfahren in der Entwicklung von Web-Systemen und begeisterst dich für die neusten IT-Trends?\n• Unsere Kundin ist in der digitalen Entwicklung und Betrieb von Plattformen tätig und sucht ein neues Teammitglied.\n• Ihre Herausforderung:\nDu entwickelst gemeinsam mit einem motivierten Team spannende Webanwendungen oder Webseiten für die Kunden. Dabei erarbeitest du das Software Design und verbesserst bestehende Anwendungen, um qualitativ hochwertige Ergebnisse zu erreichen. Du entwickelst die Lösungen unter andrem in Kotlin, Scala und JavaScript.\nIhre Kompetenz:\nNach deiner IT-Ausbildung/IT-Studium hst du bereits einige Jahre Erfahrung in der Entwicklung von Web-Systemen auf Basis der JVM gesammelt und besitzt gute Kenntnisse der Webtechnologien wie HTTP, REST, HTML5, JavaScript & Co. Du begeisterst dich für Best-Practices in der Softwareentwicklung und bringst eine agile Denkweise mit. Von Vorteil sind Kenntnisse von Spring Boot, relationalen Datenbanksystemen und Container-Technologien. Auch wünschenswert wären Continuous Integration, Continuous Delivery und DevOps.\nUnser Angebot:\n• Reizt dich diese spannende und abwechslungsreiche Aufgabe? Dann freue ich mich sehr über deine Bewerbung.\n• Sende mir noch heute deine Unterlagen (CV, Zeugnisse, Diplome) an patrick.brayenovitch@parmag.ch . Ich freue mich auf dich!",
-        "fr": "• Avez-vous de l'expérience dans le développement de systèmes web et enthousiastes au sujet des dernières tendances informatiques?\n• Notre client est actif dans le développement et le fonctionnement numériques des plateformes et cherche un nouveau membre de l'équipe.\n• Votre défi :\nAvec une équipe motivée, vous développerez des applications Web passionnantes ou des sites Web pour les clients. Vous développez la conception du logiciel et améliorez les applications existantes pour obtenir des résultats de haute qualité. Vous développez les solutions entre autres en Kotlin, Scala et JavaScript.\nVotre compétence :\nAprès votre formation informatique / études informatiques, vous avez déjà acquis quelques années d'expérience dans le développement de systèmes web basés sur JVM et avez une bonne connaissance des technologies web telles que HTTP, REST, HTML5, JavaScript & Co. Vous êtes passionné par les meilleures pratiques dans le développement de logiciels et apporter un état d'esprit agile. La connaissance des systèmes de démarrage à ressort, des bases de données relationnelles et des technologies des conteneurs est avantageuse. Il serait également souhaitable de procéder à une intégration continue, à une prestation continue et à des DevOps.\nNotre offre :\n• Cette tâche passionnante et variée vous plaît - elle? Je suis très heureux de votre candidature.\n• Envoyez-moi vos documents (CV, certificats, diplômes) aujourd'hui à patrick.brayenovitch@parmag.ch . J'ai hâte de vous voir !"
-      },
-      "location": "Bern oder Zürich",
-      "canton": "ZH",
-      "url": "https://parmag.ch/stellen/360?view=joblisting",
-      "source": "ParMag AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:14:39.984Z",
-      "addressLocality": "Bern oder Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ingegneria",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://parmag.ch/stellen/360?view=joblisting",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "application-engineer-m-w-d-ref-1278-bern-oder-zurich-parmag-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "application-engineer-m-w-d-ref-1278-bern-oder-zurich-parmag-ch"
-        ],
-        "fr": [
-          "application-engineer-m-w-d-ref-1278-bern-oder-zurich-parmag-ch"
-        ]
-      },
-      "firstSeenAt": "2026-09-23T23:38:58.308Z",
-      "salaryMin": 79000,
-      "salaryMax": 116000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 116000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8001",
-      "streetAddress": "Bern oder Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T21:14:39.984Z",
+      "validThrough": "2027-02-01T09:14:54.914Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -561,7 +561,7 @@
       "url": "https://parmag.ch/stellen/356?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:14:39.984Z",
+      "crawledAt": "2027-01-02T09:14:54.913Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -604,7 +604,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T21:14:39.984Z",
+      "validThrough": "2027-02-01T09:14:54.913Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -638,7 +638,7 @@
       "url": "https://parmag.ch/stellen/355?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:14:39.984Z",
+      "crawledAt": "2027-01-02T09:14:54.913Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -681,7 +681,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T21:14:39.984Z",
+      "validThrough": "2027-02-01T09:14:54.913Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -715,7 +715,7 @@
       "url": "https://parmag.ch/stellen/353?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:14:39.984Z",
+      "crawledAt": "2027-01-02T09:14:54.913Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -764,7 +764,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T21:14:39.984Z",
+      "validThrough": "2027-02-01T09:14:54.913Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -798,7 +798,7 @@
       "url": "https://parmag.ch/stellen/352?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:14:39.984Z",
+      "crawledAt": "2027-01-02T09:14:54.913Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -859,87 +859,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T21:14:39.984Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "parmag-c3991a17b89b",
-      "slug": "test-ingegnere-m-w-d-ref-1266-parmag-ag-region-bern",
-      "slugByLocale": {
-        "it": "test-ingegnere-m-w-d-ref-1266-parmag-ag-region-bern",
-        "en": "test-engineer-m-w-d-ref-1266-region-bern-parmag-ch",
-        "de": "test-engineer-m-w-d-ref-1266-region-bern-parmag-ch",
-        "fr": "test-ingenieur-m-w-d-ref-1266-parmag-ag-region-bern"
-      },
-      "company": "ParMag AG",
-      "companyKey": "parmag",
-      "companyDomain": "parmag.ch",
-      "title": "Test Engineer (m/w/d), Ref. 1266",
-      "titleByLocale": {
-        "it": "Test Ingegnere (m/w/d), Ref. 1266",
-        "en": "Test Engineer (m/f/d), Ref. 1266",
-        "de": "Test Engineer (m/w/d), Ref. 1266",
-        "fr": "Test Ingénieur (m/w/d), Ref. 1266"
-      },
-      "description": "Sie möchten die Verbesserung von Produkten vorantreiben? Sie haben eine ISTQB-Zertifizierung?\nUnsere Kundin, eine führende IT Consultingfirma und ist auf der Suche nach einem neuen Teammitglied\nIhre Herausforderung:\nZu Ihren Hauptaufgaben gehören die Verantwortung für die manuellen Tests, die Testkoordination wie die Teststrategie. Sie planen und koordinieren die Test-Aktivitäten im und über das Entwicklungsteam hinaus (End-zu-End Sicht) und arbeiten eng mit dem Product Owner und dem Entwicklungsteam zusammen. Weiter erstellen Sie Testfälle aus \n• Anforderungen wie Features und User Stories und führen diese durch.\nIhre Kompetenz:\nNach Ihrem Hochschulabschluss (bspw. Ingenieur/in, Wirtschaftsinformatiker/in) konnten Sie einige Jahre Erfahrung als Test Engineer oder Testmanager sammlen. Sie kennen sich bestens aus mit den modernen Methoden wie Scrum, Kanban, SAFe und Tools in der Softwareentwicklung. Von Vorteil haben Sie die ISTQB-Zertifizierung. Neben Ihrer Muttersprache Deutsch sprechen Sie stilsicher in Englisch und/oder Französisch\nUnser Angebot:\nFühlen Sie sich angesprochen? Dann nichts wie los, ich freue mich über Ihre Bewerbung.\nSenden Sie noch heute Ihre Unterlagen (CV, Zeugnisse, Diplome) an patrick.brayenovitch@parmag.ch. Ich freue mich auf Sie!",
-      "descriptionByLocale": {
-        "it": "Vuoi promuovere il miglioramento dei prodotti? Hai una certificazione ISTQB? Il nostro cliente, una società di consulenza IT leader e sta cercando un nuovo membro del team la vostra sfida: I vostri compiti principali includono la responsabilità di test manuali, coordinamento di test e strategia di test. Pianificano e coordinano le attività di test in e oltre il team di sviluppo (vista end-to-end) e lavorano a stretto contatto con il proprietario del prodotto e il team di sviluppo. Continua a creare casi di prova\n• Requisiti come caratteristiche e storie degli utenti e eseguirli. La vostra competenza: Dopo la laurea presso l'università (ad esempio ingegnere, specialista di informatica aziendale), avete acquisito diversi anni di esperienza come ingegnere di prova o responsabile di test. Sono molto familiari con metodi moderni come Scrum, Kanban, SAFe e strumenti nello sviluppo del software. Hai il vantaggio della certificazione ISTQB. Oltre alla lingua madre tedesco, si parla elegante in inglese e/o francese La nostra offerta: Ti senti indirizzato? Allora non mi piace andare avanti, sono felice della tua applicazione. Invia i tuoi documenti (CV, certificati, diplomi) a patrick.brayenovitch@parmag.ch oggi. Non vedo l'ora di sentirti!",
-        "en": "Do you want to promote the improvement of products? Do you have an ISTQB certification? Our customer, a leading IT consulting company and is looking for a new team member your challenge: Your main tasks include responsibility for manual testing, test coordination and testing strategy. They plan and coordinate the test activities in and beyond the development team (end-to-end view) and work closely with the product owner and the development team. Continue to create test cases\n• Requirements such as features and user stories and perform them. Your competence: After graduating from university (e.g. engineer, business informatics specialist), you have gained several years of experience as a test engineer or test manager. They are very familiar with modern methods such as Scrum, Kanban, SAFe and tools in software development. You have the advantage of the ISTQB certification. In addition to your mother tongue German, you speak stylish in English and/or French Our offer: Do you feel addressed? Then nothing like going on, I am happy about your application. Send your documents (CV, certificates, diplomas) to patrick.brayenovitch@parmag.ch today. I look forward to hearing from you!",
-        "de": "Sie möchten die Verbesserung von Produkten vorantreiben? Sie haben eine ISTQB-Zertifizierung?\nUnsere Kundin, eine führende IT Consultingfirma und ist auf der Suche nach einem neuen Teammitglied\nIhre Herausforderung:\nZu Ihren Hauptaufgaben gehören die Verantwortung für die manuellen Tests, die Testkoordination wie die Teststrategie. Sie planen und koordinieren die Test-Aktivitäten im und über das Entwicklungsteam hinaus (End-zu-End Sicht) und arbeiten eng mit dem Product Owner und dem Entwicklungsteam zusammen. Weiter erstellen Sie Testfälle aus \n• Anforderungen wie Features und User Stories und führen diese durch.\nIhre Kompetenz:\nNach Ihrem Hochschulabschluss (bspw. Ingenieur/in, Wirtschaftsinformatiker/in) konnten Sie einige Jahre Erfahrung als Test Engineer oder Testmanager sammlen. Sie kennen sich bestens aus mit den modernen Methoden wie Scrum, Kanban, SAFe und Tools in der Softwareentwicklung. Von Vorteil haben Sie die ISTQB-Zertifizierung. Neben Ihrer Muttersprache Deutsch sprechen Sie stilsicher in Englisch und/oder Französisch\nUnser Angebot:\nFühlen Sie sich angesprochen? Dann nichts wie los, ich freue mich über Ihre Bewerbung.\nSenden Sie noch heute Ihre Unterlagen (CV, Zeugnisse, Diplome) an patrick.brayenovitch@parmag.ch. Ich freue mich auf Sie!",
-        "fr": "Voulez-vous promouvoir l'amélioration des produits? Avez-vous une certification ISTQB? Notre client, une société de conseil informatique de premier plan et est à la recherche d'un nouveau membre de l'équipe votre défi: Vos principales tâches comprennent la responsabilité des tests manuels, la coordination des tests et la stratégie de test. Ils planifient et coordonnent les activités d'essai au sein et au-delà de l'équipe de développement (vue de bout en bout) et travaillent en étroite collaboration avec le propriétaire du produit et l'équipe de développement. Continuer à créer des cas d'essai\n• Exigences telles que les fonctionnalités et les histoires d'utilisateurs et les exécuter. Votre compétence : Après avoir obtenu votre diplôme universitaire (p. ex. ingénieur, spécialiste en informatique d'affaires), vous avez acquis plusieurs années d'expérience en tant qu'ingénieur ou gestionnaire de tests. Ils sont très familiers avec des méthodes modernes telles que Scrum, Kanban, Safe et des outils de développement logiciel. Vous avez l'avantage de la certification ISTQB. En plus de votre langue maternelle allemande, vous parlez élégant en anglais et/ou en français Notre offre : Vous sentez-vous adressé ? Alors rien de tel, je suis content de votre candidature. Envoyez vos documents (CV, certificats, diplômes) à patrick.brayenovitch@parmag.ch aujourd'hui. J'ai hâte de vous entendre !"
-      },
-      "location": "Region Bern",
-      "canton": "BE",
-      "url": "https://parmag.ch/stellen/345?view=joblisting",
-      "source": "ParMag AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:14:39.984Z",
-      "addressLocality": "Region Bern",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ingegneria",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://parmag.ch/stellen/345?view=joblisting",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "test-engineer-m-w-d-ref-1266-region-bern-parmag-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "test-engineer-m-w-d-ref-1266-region-bern-parmag-ch"
-        ],
-        "fr": [
-          "test-engineer-m-w-d-ref-1266-region-bern-parmag-ch"
-        ]
-      },
-      "firstSeenAt": "2026-09-23T23:38:58.312Z",
-      "salaryMin": 73500,
-      "salaryMax": 107500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 107500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "3001",
-      "streetAddress": "Region Bern",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T21:14:39.984Z",
+      "validThrough": "2027-02-01T09:14:54.913Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -973,7 +893,7 @@
       "url": "https://parmag.ch/stellen/370?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:14:39.983Z",
+      "crawledAt": "2027-01-02T09:14:54.912Z",
       "addressLocality": "Region Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1024,7 +944,7 @@
       "postalCode": "3001",
       "streetAddress": "Region Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T21:14:39.983Z",
+      "validThrough": "2027-02-01T09:14:54.912Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1058,7 +978,7 @@
       "url": "https://parmag.ch/stellen/365?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:14:39.983Z",
+      "crawledAt": "2027-01-02T09:14:54.912Z",
       "addressLocality": "Region Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1113,7 +1033,87 @@
       "postalCode": "8001",
       "streetAddress": "Region Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T21:14:39.983Z",
+      "validThrough": "2027-02-01T09:14:54.912Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "parmag-43009ec898df",
+      "slug": "application-ingegnere-m-w-d-ref-1278-parmag-ag-bern-oder-zurich",
+      "slugByLocale": {
+        "it": "application-ingegnere-m-w-d-ref-1278-parmag-ag-bern-oder-zurich",
+        "en": "application-engineer-m-w-d-ref-1278-bern-oder-zurich-parmag-ch",
+        "de": "application-engineer-m-w-d-ref-1278-bern-oder-zurich-parmag-ch",
+        "fr": "application-ingenieur-m-w-d-ref-1278-parmag-ag-bern-oder-zurich"
+      },
+      "company": "ParMag AG",
+      "companyKey": "parmag",
+      "companyDomain": "parmag.ch",
+      "title": "Application Engineer (m/w/d), Ref. 1278",
+      "titleByLocale": {
+        "it": "Application Ingegnere (m/w/d), Ref. 1278",
+        "en": "Application Engineer (m/f/d), Ref. 1278",
+        "de": "Application Engineer (m/w/d), Ref. 1278",
+        "fr": "Application Ingénieur (m/w/d), Ref. 1278"
+      },
+      "description": "• Du bist erfahren in der Entwicklung von Web-Systemen und begeisterst dich für die neusten IT-Trends?\n• Unsere Kundin ist in der digitalen Entwicklung und Betrieb von Plattformen tätig und sucht ein neues Teammitglied.\n• Ihre Herausforderung:\nDu entwickelst gemeinsam mit einem motivierten Team spannende Webanwendungen oder Webseiten für die Kunden. Dabei erarbeitest du das Software Design und verbesserst bestehende Anwendungen, um qualitativ hochwertige Ergebnisse zu erreichen. Du entwickelst die Lösungen unter andrem in Kotlin, Scala und JavaScript.\nIhre Kompetenz:\nNach deiner IT-Ausbildung/IT-Studium hst du bereits einige Jahre Erfahrung in der Entwicklung von Web-Systemen auf Basis der JVM gesammelt und besitzt gute Kenntnisse der Webtechnologien wie HTTP, REST, HTML5, JavaScript & Co. Du begeisterst dich für Best-Practices in der Softwareentwicklung und bringst eine agile Denkweise mit. Von Vorteil sind Kenntnisse von Spring Boot, relationalen Datenbanksystemen und Container-Technologien. Auch wünschenswert wären Continuous Integration, Continuous Delivery und DevOps.\nUnser Angebot:\n• Reizt dich diese spannende und abwechslungsreiche Aufgabe? Dann freue ich mich sehr über deine Bewerbung.\n• Sende mir noch heute deine Unterlagen (CV, Zeugnisse, Diplome) an patrick.brayenovitch@parmag.ch . Ich freue mich auf dich!",
+      "descriptionByLocale": {
+        "it": "• Sei esperto nello sviluppo di sistemi web e entusiasta delle ultime tendenze IT?\n• Il nostro cliente è attivo nello sviluppo digitale e nel funzionamento di piattaforme e sta cercando un nuovo membro del team.\n• La tua sfida:\nInsieme a un team motivato, svilupperai interessanti applicazioni web o siti web per i clienti. Sviluppi la progettazione del software e migliora le applicazioni esistenti per ottenere risultati di alta qualità. Sviluppi le soluzioni tra gli altri in Kotlin, Scala e JavaScript.\nLa vostra competenza:\nDopo la tua formazione IT / studi IT, hai già guadagnato alcuni anni di esperienza nello sviluppo di sistemi web basati su JVM e avere una buona conoscenza delle tecnologie web come HTTP, REST, HTML5, JavaScript & Co. Sei appassionato di migliori pratiche nello sviluppo del software e portare una mentalità agile. La conoscenza del boot primaverile, dei sistemi di database relazionali e delle tecnologie dei container è vantaggiosa. Anche desiderabile sarebbe Integrazione continua, Consegna continua e DevOps.\nLa nostra offerta:\n• È questo compito emozionante e vario che vi attrae? Sono molto felice della sua applicazione.\n• Inviami i tuoi documenti (CV, certificati, diplomi) oggi a patrick.brayenovitch@parmag.ch . Non vedo l'ora di vederti!",
+        "en": "• Are you experienced in the development of web systems and enthusiastic about the latest IT trends?\n• Our customer is active in the digital development and operation of platforms and is looking for a new team member.\n• Your challenge:\nTogether with a motivated team, you will develop exciting web applications or websites for customers. You develop the software design and improve existing applications to achieve high-quality results. You develop the solutions among others in Kotlin, Scala and JavaScript.\nYour competence:\nAfter your IT training / IT studies, you have already gained some years of experience in the development of web systems based on JVM and have good knowledge of web technologies such as HTTP, REST, HTML5, JavaScript & Co. You are passionate about best practices in software development and bring an agile mindset. Knowledge of spring boot, relational database systems and container technologies is advantageous. Also desirable would be Continuous Integration, Continuous Delivery and DevOps.\nOur offer:\n• Is this exciting and varied task appealing to you? I am very happy about your application.\n• Send me your documents (CV, certificates, diplomas) today to patrick.brayenovitch@parmag.ch . I look forward to seeing you!",
+        "de": "• Du bist erfahren in der Entwicklung von Web-Systemen und begeisterst dich für die neusten IT-Trends?\n• Unsere Kundin ist in der digitalen Entwicklung und Betrieb von Plattformen tätig und sucht ein neues Teammitglied.\n• Ihre Herausforderung:\nDu entwickelst gemeinsam mit einem motivierten Team spannende Webanwendungen oder Webseiten für die Kunden. Dabei erarbeitest du das Software Design und verbesserst bestehende Anwendungen, um qualitativ hochwertige Ergebnisse zu erreichen. Du entwickelst die Lösungen unter andrem in Kotlin, Scala und JavaScript.\nIhre Kompetenz:\nNach deiner IT-Ausbildung/IT-Studium hst du bereits einige Jahre Erfahrung in der Entwicklung von Web-Systemen auf Basis der JVM gesammelt und besitzt gute Kenntnisse der Webtechnologien wie HTTP, REST, HTML5, JavaScript & Co. Du begeisterst dich für Best-Practices in der Softwareentwicklung und bringst eine agile Denkweise mit. Von Vorteil sind Kenntnisse von Spring Boot, relationalen Datenbanksystemen und Container-Technologien. Auch wünschenswert wären Continuous Integration, Continuous Delivery und DevOps.\nUnser Angebot:\n• Reizt dich diese spannende und abwechslungsreiche Aufgabe? Dann freue ich mich sehr über deine Bewerbung.\n• Sende mir noch heute deine Unterlagen (CV, Zeugnisse, Diplome) an patrick.brayenovitch@parmag.ch . Ich freue mich auf dich!",
+        "fr": "• Avez-vous de l'expérience dans le développement de systèmes web et enthousiastes au sujet des dernières tendances informatiques?\n• Notre client est actif dans le développement et le fonctionnement numériques des plateformes et cherche un nouveau membre de l'équipe.\n• Votre défi :\nAvec une équipe motivée, vous développerez des applications Web passionnantes ou des sites Web pour les clients. Vous développez la conception du logiciel et améliorez les applications existantes pour obtenir des résultats de haute qualité. Vous développez les solutions entre autres en Kotlin, Scala et JavaScript.\nVotre compétence :\nAprès votre formation informatique / études informatiques, vous avez déjà acquis quelques années d'expérience dans le développement de systèmes web basés sur JVM et avez une bonne connaissance des technologies web telles que HTTP, REST, HTML5, JavaScript & Co. Vous êtes passionné par les meilleures pratiques dans le développement de logiciels et apporter un état d'esprit agile. La connaissance des systèmes de démarrage à ressort, des bases de données relationnelles et des technologies des conteneurs est avantageuse. Il serait également souhaitable de procéder à une intégration continue, à une prestation continue et à des DevOps.\nNotre offre :\n• Cette tâche passionnante et variée vous plaît - elle? Je suis très heureux de votre candidature.\n• Envoyez-moi vos documents (CV, certificats, diplômes) aujourd'hui à patrick.brayenovitch@parmag.ch . J'ai hâte de vous voir !"
+      },
+      "location": "Bern oder Zürich",
+      "canton": "ZH",
+      "url": "https://parmag.ch/stellen/360?view=joblisting",
+      "source": "ParMag AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2027-01-02T09:14:54.912Z",
+      "addressLocality": "Bern oder Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Ingegneria",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://parmag.ch/stellen/360?view=joblisting",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "application-engineer-m-w-d-ref-1278-bern-oder-zurich-parmag-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "application-engineer-m-w-d-ref-1278-bern-oder-zurich-parmag-ch"
+        ],
+        "fr": [
+          "application-engineer-m-w-d-ref-1278-bern-oder-zurich-parmag-ch"
+        ]
+      },
+      "firstSeenAt": "2026-09-23T23:38:58.308Z",
+      "salaryMin": 79000,
+      "salaryMax": 116000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 79000,
+          "maxValue": 116000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "8001",
+      "streetAddress": "Bern oder Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-01T09:14:54.912Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1147,7 +1147,7 @@
       "url": "https://parmag.ch/stellen/377?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:14:39.982Z",
+      "crawledAt": "2027-01-02T09:14:54.911Z",
       "addressLocality": "Stadt Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1203,7 +1203,7 @@
       "postalCode": "8001",
       "streetAddress": "Stadt Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T21:14:39.982Z",
+      "validThrough": "2027-02-01T09:14:54.911Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1237,7 +1237,7 @@
       "url": "https://parmag.ch/stellen/373?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:14:39.982Z",
+      "crawledAt": "2027-01-02T09:14:54.911Z",
       "addressLocality": "Zürich oder Bern",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1283,7 +1283,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich oder Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T21:14:39.982Z",
+      "validThrough": "2027-02-01T09:14:54.911Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1317,7 +1317,7 @@
       "url": "https://parmag.ch/stellen/371?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:14:39.982Z",
+      "crawledAt": "2027-01-02T09:14:54.911Z",
       "addressLocality": "Zürich oder Bern",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1377,7 +1377,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich oder Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T21:14:39.982Z",
+      "validThrough": "2027-02-01T09:14:54.911Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1411,7 +1411,7 @@
       "url": "https://parmag.ch/stellen/385?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:14:39.981Z",
+      "crawledAt": "2027-01-02T09:14:54.910Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1460,7 +1460,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T21:14:39.981Z",
+      "validThrough": "2027-02-01T09:14:54.910Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1494,7 +1494,7 @@
       "url": "https://parmag.ch/stellen/384?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:14:39.981Z",
+      "crawledAt": "2027-01-02T09:14:54.910Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1543,7 +1543,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T21:14:39.981Z",
+      "validThrough": "2027-02-01T09:14:54.910Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1577,7 +1577,7 @@
       "url": "https://parmag.ch/stellen/386?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:14:39.980Z",
+      "crawledAt": "2027-01-02T09:14:54.909Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1632,7 +1632,7 @@
       },
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T21:14:39.980Z",
+      "validThrough": "2027-02-01T09:14:54.909Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1666,7 +1666,7 @@
       "url": "https://parmag.ch/stellen/387?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:14:39.979Z",
+      "crawledAt": "2027-01-02T09:14:54.907Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1722,7 +1722,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T21:14:39.979Z",
+      "validThrough": "2027-02-01T09:14:54.907Z",
       "validThroughSource": "last-observed-window"
     }
   ]
