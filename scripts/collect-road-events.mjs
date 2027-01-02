@@ -48,7 +48,7 @@ import {
   parseFeedItems,
   validateRoadEventsPayload,
 } from './lib/road-events.mjs';
-import { parseAstraSituations } from './lib/astra-situations.mjs';
+import { astraShadowActive, parseAstraSituations } from './lib/astra-situations.mjs';
 import {
   ASTRA_ROAD_EVENTS_MAX_AGE_MS,
   readAstraFullSnapshot,
@@ -189,10 +189,13 @@ async function collectDatex({ now, gazetteer, toGroup }) {
     `astra-datex2: ${stats.situations} situations, ${stats.expired} outside the window, ` +
       `${events.length} located (${coverage}% canton coverage), ${stats.unresolved} dropped (no single canton)`,
   );
-  if (process.env.ASTRA_ROAD_EVENTS_SHADOW_ENABLED === 'true') {
+  if (astraShadowActive(process.env.ASTRA_ROAD_EVENTS_SHADOW_ENABLED, now.getTime())) {
     try {
-      const { summarizeAstraShadow } = await import('./lib/astra-situations.mjs');
-      log('astra-shadow: ' + JSON.stringify(summarizeAstraShadow(xml, { events, stats }, requestedAt, now.getTime())));
+      const { countAstraFollowedPlaces, summarizeAstraShadow } = await import('./lib/astra-situations.mjs');
+      log('astra-shadow: ' + JSON.stringify({
+        ...summarizeAstraShadow(xml, { events, stats }, requestedAt, now.getTime()),
+        ...countAstraFollowedPlaces(xml, requestedAt, now.getTime()),
+      }));
     } catch {
       log('astra-shadow: parse-or-reduce-failed');
     }
