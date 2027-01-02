@@ -1562,6 +1562,17 @@ function employerCityAlias(slug) {
   return null;
 }
 
+// In a large canton the shard keeps the page under `_tree`, not at its public path.
+async function employerPageAvailability(pathname, origin, probe = null) {
+  let availability = 'missing';
+  for await (const physical of sectionStoragePaths(pathname, matchSection(pathname))) {
+    const state = await redirectTargetAvailability(physical, origin, probe);
+    if (state === 'live') return state;
+    if (state === 'unavailable') availability = state;
+  }
+  return availability;
+}
+
 async function recoverEmployerProfileAlias(url, origin) {
   const from = url.pathname.replace(/\/+$/, '') + '/';
   const match = from.match(/^((?:\/(?:en|de|fr))?\/aziende\/)([a-z0-9]+(?:-[a-z0-9]+)*)\/$/)
@@ -1570,14 +1581,14 @@ async function recoverEmployerProfileAlias(url, origin) {
   if (!Object.prototype.hasOwnProperty.call(EMPLOYER_PROFILE_ALIAS_SLUGS, match[2])) {
     const citySlug = match[1].endsWith('/aziende/') ? null : employerCityAlias(match[2]);
     // `<alias>-…` can also be another employer: only a page that exists moves the address.
-    if (!citySlug || !(await redirectTargetIsLive(`${match[1]}${citySlug}/`, origin))) return null;
+    if (!citySlug || (await employerPageAvailability(`${match[1]}${citySlug}/`, origin)) !== 'live') return null;
     return employerAliasRedirect(`${match[1]}${citySlug}/`, url);
   }
   if (Object.prototype.hasOwnProperty.call(EDGE_LEGACY_STUB_REDIRECTS, from)) return null;
   const target = `${match[1]}${EMPLOYER_PROFILE_ALIAS_SLUGS[match[2]]}/`;
   if (lookupRetired(target) !== undefined) return null;
   const probe = {};
-  const availability = await redirectTargetAvailability(target, origin, probe);
+  const availability = await employerPageAvailability(target, origin, probe);
   if (availability === 'unavailable') return aliasVerificationUnavailable(url, 'employer-profile-target', probe);
   if (availability !== 'live') return null;
   return employerAliasRedirect(target, url);
