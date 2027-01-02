@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-02T16:52:23.956Z",
+  "generatedAt": "2027-01-02T21:30:00.340Z",
   "windowDays": 7,
   "dutyHubPath": "/farmacie-di-turno/",
   "cantons": {
@@ -9,7 +9,7 @@
         "TI"
       ],
       "state": "fresh",
-      "fetchedAt": "2027-01-02T16:51:32.472Z",
+      "fetchedAt": "2027-01-02T21:29:06.671Z",
       "sourceUrl": "https://www.ofct.ch/farmacieturno/",
       "sourceType": "official",
       "duties": [
@@ -138,7 +138,7 @@
         "GE"
       ],
       "state": "fresh",
-      "fetchedAt": "2027-01-02T16:52:18.967Z",
+      "fetchedAt": "2027-01-02T21:29:54.765Z",
       "sourceUrl": "https://pharmageneve.swiss/pharmacie-de-garde/",
       "sourceType": "association",
       "duties": [
@@ -222,7 +222,7 @@
         "JU"
       ],
       "state": "fresh",
-      "fetchedAt": "2027-01-02T16:52:23.956Z",
+      "fetchedAt": "2027-01-02T21:30:00.340Z",
       "sourceUrl": "https://www.jura.ch/fr/Autorites/Administration/CHA/SIC/Urgences/Numeros-d-urgence-Urgence.html",
       "sourceType": "official",
       "duties": [
@@ -342,6 +342,15 @@
           "startsAt": "2027-01-09T07:00:00.000Z",
           "endsAt": "2027-01-16T07:00:00.000Z",
           "sourceUrl": "https://www.jura.ch/Htdocs/Files/v/f734f7fa0e608703b9412f1b297df895eeae0d6fc4d34c5d6a34270b64afabf3.pdf/PLAN-DE-GARDE_district-Delemont_2027.pdf?download=1"
+        },
+        {
+          "pharmacy": "Centre Coop",
+          "city": "Moutier",
+          "coverageName": "Moutier",
+          "dutyType": "night",
+          "startsAt": "2027-01-09T17:30:00.000Z",
+          "endsAt": "2027-01-10T07:00:00.000Z",
+          "sourceUrl": "https://www.jura.ch/Htdocs/Files/v/15d63f452890f02dc3e9c0f02e391abf1e015d29722d0abe6a0dd7a676dc3914.pdf/PLAN-DE-GARDE_district-Moutier_2027.pdf?download=1"
         }
       ],
       "unresolvedDuties": 0
@@ -351,7 +360,7 @@
         "BS"
       ],
       "state": "fresh",
-      "fetchedAt": "2027-01-02T16:52:23.956Z",
+      "fetchedAt": "2027-01-02T21:30:00.340Z",
       "sourceUrl": "https://www.bs.ch/gd/md/hoheitliche-funktionen/kantonsapothekerin/liste-der-apotheken-basel-stadt",
       "sourceType": "official",
       "duties": [
@@ -435,7 +444,7 @@
         "ZH"
       ],
       "state": "fresh",
-      "fetchedAt": "2027-01-02T16:52:23.956Z",
+      "fetchedAt": "2027-01-02T21:30:00.340Z",
       "sourceUrl": "https://www.avkz.ch/notfalldienst",
       "sourceType": "association",
       "duties": [
@@ -519,7 +528,7 @@
         "SO"
       ],
       "state": "fresh",
-      "fetchedAt": "2027-01-02T16:52:23.956Z",
+      "fetchedAt": "2027-01-02T21:30:00.340Z",
       "sourceUrl": "https://avso.ch/notfalldienst-apotheken/",
       "sourceType": "association",
       "duties": [
