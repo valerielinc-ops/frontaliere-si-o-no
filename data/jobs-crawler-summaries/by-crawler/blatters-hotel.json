@@ -1,7 +1,7 @@
 {
   "key": "blatters-hotel",
   "label": "Blatter",
-  "generatedAt": "2027-01-02T09:11:24.495Z",
+  "generatedAt": "2027-01-02T21:12:14.461Z",
   "total": 2,
   "discovered": 2,
   "parsed": 2,
@@ -46,10 +46,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 10282,
-  "avgDurationMs": 10282,
+  "durationMs": 12219,
+  "avgDurationMs": 12219,
   "durationHistory": [
-    10282
+    12219
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -67,7 +67,7 @@
       "url": "https://www.hotelcareer.ch/jobs/blatter-s-hotel-arosa-4340/etagenportier-f%C3%BCr-die-wintersaison-4067049?rltr=comp",
       "source": "Blatter's Arosa Hotel Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T09:11:14.249Z",
+      "crawledAt": "2027-01-02T21:12:02.156Z",
       "addressLocality": "Arosa",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -90,7 +90,7 @@
       "postalCode": "7050",
       "streetAddress": "Arosa",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-25T09:11:14.249Z",
+      "validThrough": "2027-03-25T21:12:02.156Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -112,7 +112,7 @@
       "url": "https://www.hotelcareer.ch/jobs/blatter-s-hotel-arosa-4340/chef-de-rang-f%C3%BCr-die-wintersaison-3926747?rltr=comp",
       "source": "Blatter's Arosa Hotel Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T09:11:14.248Z",
+      "crawledAt": "2027-01-02T21:12:02.155Z",
       "addressLocality": "Arosa",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -135,7 +135,7 @@
       "postalCode": "7050",
       "streetAddress": "Arosa",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-28T09:11:14.248Z",
+      "validThrough": "2027-03-28T21:12:02.155Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -146,5 +146,5 @@
       }
     }
   ],
-  "codeCommit": "ecd63a9abf0938202c0bcf746e445dc1d61cbb3c"
+  "codeCommit": "24f9a5183f4070af0ad236a33bf66412718d4860"
 }
