@@ -77,24 +77,28 @@ jobs:
           command: deploy
 
       # On the workers.dev address, so it says the same before and after the
-      # Worker is put on the live host. The signatures are invalid: Maileroo
-      # refuses both clicks (401) and counts nothing.
+      # Worker is put on the live host. The links are invalid: Maileroo refuses
+      # both clicks and counts nothing. The external one must get the very answer
+      # Maileroo gives when asked directly, whatever refusal code that is.
       - name: Live check (our destination redirected, external one left to Maileroo)
         env:
           WORKER_URL: ${{ steps.deploy.outputs.deployment-url }}
         run: |
           set -uo pipefail
           ua='frontaliere-deploy-check/1.0 (+https://frontaliereticino.ch)'
-          base="${WORKER_URL%/}/v3/u0/deploycheck/click?sig=x&url="
+          link='/v3/u0/deploycheck/click?sig=x&url='
+          base="${WORKER_URL%/}${link}"
+          external='https%3A%2F%2Fexample.com%2F'
           want='https://frontaliereticino.ch/?dwcheck=a%2Fb&ac=x#y'
           for attempt in 1 2 3 4 5 6; do
             ours=$(curl -sS -A "$ua" --max-time 20 -o /dev/null -w '%{http_code} %header{location}' \
               "${base}https%3A%2F%2Ffrontaliereticino.ch%2F%3Fdwcheck%3Da%252Fb%26ac%3Dx%23y" || echo 000)
-            other=$(curl -sS -A "$ua" --max-time 20 -o /dev/null -w '%{http_code}' "${base}https%3A%2F%2Fexample.com%2F" || echo 000)
-            if [ "$ours" = "302 $want" ] && [ "$other" = 401 ]; then
+            other=$(curl -sS -A "$ua" --max-time 20 -o /dev/null -w '%{http_code}' "${base}${external}" || echo 000)
+            direct=$(curl -sS -A "$ua" --max-time 20 -o /dev/null -w '%{http_code}' "https://click.maileroo.net${link}${external}" || echo 000)
+            if [ "$ours" = "302 $want" ] && [ "$other" = "$direct" ] && [[ "$direct" == 4* ]]; then
               echo "click redirect live"; exit 0
             fi
-            echo "attempt $attempt: ours='$ours' external=$other"; sleep 10
+            echo "attempt $attempt: ours='$ours' external=$other maileroo=$direct"; sleep 10
           done
           echo "::error::the click redirect Worker does not answer as expected after deploy"
           exit 1

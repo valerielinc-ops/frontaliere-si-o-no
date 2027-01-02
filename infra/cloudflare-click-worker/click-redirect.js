@@ -86,28 +86,26 @@ export function upstreamUrl(url) {
 /**
  * Maileroo records X-Forwarded-For verbatim as the click's address, and our
  * scanner filter (functions/src/lib/syntheticClicks.js) reads that address: it
- * must be the visitor's alone, never a list. Towards our own host Cloudflare
- * adds the header itself, and would append to one already there.
+ * must be the visitor's alone, never a list. Cloudflare appends the visitor to
+ * this header on every fetch of a Worker, so it must leave here empty: a value
+ * set by us was recorded as "ip, ip" (measured 2027-01-02).
  */
-function setVisitorAddress(headers, request, upstream) {
+function setVisitorAddress(headers, request) {
   const ip = request.headers.get('CF-Connecting-IP');
   headers.delete('X-Forwarded-For');
-  if (!ip) return;
-  headers.set('X-Real-IP', ip);
-  if (new URL(upstream).hostname === MAILEROO_HOST) headers.set('X-Forwarded-For', ip);
+  if (ip) headers.set('X-Real-IP', ip);
 }
 
 /** Never rejects: a click Maileroo misses must not cost the visitor anything. */
 async function countClick(request, url) {
-  const upstream = upstreamUrl(url);
   const headers = new Headers();
   for (const name of ['User-Agent', 'Accept-Language']) {
     const value = request.headers.get(name);
     if (value) headers.set(name, value);
   }
-  setVisitorAddress(headers, request, upstream);
+  setVisitorAddress(headers, request);
   try {
-    const response = await fetch(upstream, {
+    const response = await fetch(upstreamUrl(url), {
       headers,
       redirect: 'manual',
       cache: 'no-store',
@@ -120,11 +118,10 @@ async function countClick(request, url) {
 }
 
 async function passThrough(request, url) {
-  const upstream = upstreamUrl(url);
   const headers = new Headers(request.headers);
-  setVisitorAddress(headers, request, upstream);
+  setVisitorAddress(headers, request);
   try {
-    return await fetch(new Request(upstream, new Request(request, { headers, redirect: 'manual' })));
+    return await fetch(new Request(upstreamUrl(url), new Request(request, { headers, redirect: 'manual' })));
   } catch {
     return new Response(null, { status: 502, headers: { 'Cache-Control': 'no-store' } });
   }
