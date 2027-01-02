@@ -116,6 +116,23 @@ describe('jobsSourceRelay', () => {
     expect(relayFetch).toHaveBeenCalledTimes(status === 403 ? 1 : 0);
   });
 
+  it('passa al relay quando il Giura chiude la connessione sui PDF, e solo per il Giura', async () => {
+    const relayFetch = vi.fn(async () => ({ status: 200, bytes: pdfBytes }));
+    const fetchImpl = vi.fn(async () => {
+      throw new TypeError('fetch failed', { cause: Object.assign(new Error('closed'), { code: 'ECONNRESET' }) });
+    });
+    await expect(fetchResponse(juraPdf, { binary: true, fetchImpl, relayFetch })).resolves.toEqual(pdfBytes);
+    expect(relayFetch).toHaveBeenCalledTimes(1);
+    await expect(fetchResponse(CHUR_URL, { fetchImpl, relayFetch })).rejects.toThrow(`fetch failed (ECONNRESET) for ${CHUR_URL}`);
+    expect(relayFetch).toHaveBeenCalledTimes(1);
+  });
+
+  it('dice quale indirizzo è caduto quando neanche il relay lo legge', async () => {
+    const relayFetch = vi.fn(async () => ({ status: 502, bytes: pdfBytes }));
+    const fetchImpl = vi.fn(async () => { throw new TypeError('fetch failed'); });
+    await expect(fetchResponse(juraPdf, { binary: true, fetchImpl, relayFetch })).rejects.toThrow(`fetch failed for ${juraPdf}`);
+  });
+
   it('recupera la pagina del Giura in modalità testo e ignora il 403 degli altri host', async () => {
     const relayFetch = vi.fn(async () => ({ status: 200, text: '<html></html>' }));
     const fetchImpl = vi.fn(async () => new Response(null, { status: 403 }));
