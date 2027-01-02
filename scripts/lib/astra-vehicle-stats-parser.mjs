@@ -490,6 +490,56 @@ function parseXmlRow(rowXml, sharedStrings) {
   return values;
 }
 
+const WEEKLY_DATA_SHEET = "Data";
+
+/**
+ * Path of a worksheet inside the workbook, by the name on its tab. ASTRA adds
+ * and reorders report sheets, so the file number of a sheet is not stable: the
+ * 1 January 2027 report moved `Data` from sheet10.xml to sheet11.xml.
+ */
+function worksheetPath(zip, sheetName) {
+  const sheet = [
+    ...zip.readAsText("xl/workbook.xml").matchAll(/<sheet\b([^>]*)>/g),
+  ].find((match) => xmlAttribute(match[1], " name") === sheetName);
+  const relationshipId = sheet && xmlAttribute(sheet[1], "r:id");
+  const relationship =
+    relationshipId &&
+    [
+      ...zip
+        .readAsText("xl/_rels/workbook.xml.rels")
+        .matchAll(/<Relationship\b([^>]*)>/g),
+    ].find((match) => xmlAttribute(match[1], " Id") === relationshipId);
+  const target = relationship && xmlAttribute(relationship[1], " Target");
+  if (!target)
+    throw new Error(`ASTRA weekly workbook: missing "${sheetName}" sheet`);
+  return target.startsWith("/") ? target.slice(1) : `xl/${target}`;
+}
+
+/**
+ * The rows of a worksheet, one decoded string at a time. The `Data` sheet is
+ * close to 500 MB by the end of the year: as a single string it would reach the
+ * longest one V8 can hold.
+ */
+function* worksheetRows(sheet) {
+  let from = 0;
+  while (true) {
+    const start = sheet.indexOf("<row", from);
+    if (start < 0) return;
+    const tagEnd = sheet.indexOf(">", start);
+    if (tagEnd < 0) return;
+    const isRow = /^<row[\s>]/.test(sheet.toString("latin1", start, start + 5));
+    const selfClosed = sheet[tagEnd - 1] === 0x2f; // "/>"
+    if (!isRow || selfClosed) {
+      from = tagEnd + 1;
+      continue;
+    }
+    const end = sheet.indexOf("</row>", tagEnd);
+    if (end < 0) return;
+    yield sheet.toString("utf8", start, end);
+    from = end;
+  }
+}
+
 /**
  * Parse the public NEUZU_W workbook.  The workbook's `Data` sheet is an
  * already aggregated table (Anzahl Fahrzeuge), so the parser weights each
@@ -512,14 +562,25 @@ export async function aggregateWeeklyXlsx(buffer, { dataset = "weekly" } = {}) {
   const sharedStrings = parseSharedStrings(
     zip.readAsText("xl/sharedStrings.xml"),
   );
-  const dataXml = zip.readAsText("xl/worksheets/sheet10.xml");
-  const rowMatches = dataXml.matchAll(/<row\b[\s\S]*?<\/row>/g);
+  const dataPath = worksheetPath(zip, WEEKLY_DATA_SHEET);
+  const dataEntry = zip.getEntry(dataPath);
+  if (!dataEntry)
+    throw new Error(`ASTRA weekly workbook: missing ${dataPath}`);
   let headers = null;
   let accumulator = null;
-  for (const match of rowMatches) {
-    const row = parseXmlRow(match[0], sharedStrings);
+  for (const rowXml of worksheetRows(dataEntry.getData())) {
+    const row = parseXmlRow(rowXml, sharedStrings);
     if (!headers) {
       headers = row;
+      const missing = ["canton", "fuel", "weight", "week", "year"].filter(
+        (column) => findColumn(headers, HEADER_ALIASES[column]) < 0,
+      );
+      // Without these columns every vehicle would be counted as "other" in an
+      // unknown week. Stop here: the previous report stays published.
+      if (missing.length > 0)
+        throw new Error(
+          `ASTRA weekly workbook: Data columns not recognised: ${missing.join(", ")}`,
+        );
       accumulator = createAccumulator(headers, dataset);
       continue;
     }
@@ -530,7 +591,17 @@ export async function aggregateWeeklyXlsx(buffer, { dataset = "weekly" } = {}) {
   const result = accumulator.finish();
   if (result.sourceRows === 0)
     throw new Error("ASTRA weekly workbook: no data rows");
+  if (!result.period)
+    throw new Error("ASTRA weekly workbook: no registration week in Data");
   return result;
+}
+
+/**
+ * Whether a period says which week or month it covers. Until January 2027 a
+ * report whose week was not recognised was stored as `unknown-<file date>`.
+ */
+export function isKnownPeriod(period) {
+  return Boolean(period) && !String(period).startsWith("unknown-");
 }
 
 export function mergePeriods(previous, current, limit = 12) {

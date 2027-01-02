@@ -4,6 +4,7 @@ import {
   aggregateRows,
   aggregateTsv,
   aggregateWeeklyXlsx,
+  isKnownPeriod,
   canonicalFuel,
   mergePeriods,
   normalizeCanton,
@@ -94,6 +95,85 @@ describe("ASTRA vehicle statistics parser", () => {
   });
 });
 
+/** A NEUZU_W workbook whose `Data` tab is at any position, as ASTRA writes it. */
+function weeklyWorkbook({
+  rows,
+  sharedStrings = "",
+  sheets = ["Diagramme", "Data", "Plug-in"],
+}: {
+  rows: string;
+  sharedStrings?: string;
+  sheets?: string[];
+}) {
+  const zip = new AdmZip();
+  const add = (name: string, xml: string) => zip.addFile(name, Buffer.from(xml));
+  add("xl/sharedStrings.xml", `<sst>${sharedStrings}</sst>`);
+  add(
+    "xl/workbook.xml",
+    `<workbook><sheets>${sheets.map((name, index) => `<sheet name="${name}" sheetId="${index + 1}" r:id="rId${index + 1}"/>`).join("")}</sheets></workbook>`,
+  );
+  add(
+    "xl/_rels/workbook.xml.rels",
+    `<Relationships>${sheets.map((_, index) => `<Relationship Id="rId${index + 1}" Type="worksheet" Target="worksheets/sheet${index + 1}.xml"/>`).join("")}</Relationships>`,
+  );
+  sheets.forEach((name, index) =>
+    add(
+      `xl/worksheets/sheet${index + 1}.xml`,
+      name === "Data"
+        ? `<worksheet><sheetData>${rows}</sheetData><rowBreaks count="0"/></worksheet>`
+        : '<worksheet><sheetData><row r="1"><c r="A1"><v>190</v></c></row><row r="2"><c r="A2"><v>1</v></c></row></sheetData></worksheet>',
+    ),
+  );
+  return zip.toBuffer();
+}
+
+describe("ASTRA weekly workbook sheets", () => {
+  const row = (number: number, values: Array<string | number>) =>
+    `<row r="${number}">${values.map((value, index) => `<c r="${"ABCDE"[index]}${number}" t="inlineStr"><is><t>${value}</t></is></c>`).join("")}</row>`;
+  const headers = [
+    "Anzahl Fahrzeuge",
+    "Erstinverkehrsetzung_Kanton",
+    "Treibstoff",
+    "Erstinverkehrsetzung_Jahr",
+    "Erstinverkehrsetzung_Woche",
+  ];
+  const rows = [
+    row(1, headers),
+    '<row r="2"/>',
+    row(3, [3, "TI", "Elektrisch", 2026, 52]),
+    row(4, [2, "SG", "Benzin", 2026, 53]),
+  ].join("");
+
+  it.each([
+    ["second", ["Diagramme", "Data", "Plug-in"]],
+    ["last", ["Diagramme", "Marke", "Plug-in", "Data"]],
+  ])("reads the Data tab when it is the %s one", async (_position, sheets) => {
+    const result = await aggregateWeeklyXlsx(weeklyWorkbook({ rows, sheets }));
+    expect(result.period).toBe("2026-W53");
+    expect(result.national.total).toBe(5);
+    expect(result.byCanton.TI.electric).toBe(3);
+  });
+
+  it("stops when the workbook has no Data tab", async () => {
+    await expect(
+      aggregateWeeklyXlsx(weeklyWorkbook({ rows, sheets: ["Diagramme"] })),
+    ).rejects.toThrow(/missing "Data" sheet/);
+  });
+
+  it("stops when the Data columns are not the expected ones", async () => {
+    const unknown = [row(1, ["Marke", "Typ"]), row(2, ["A", "B"])].join("");
+    await expect(
+      aggregateWeeklyXlsx(weeklyWorkbook({ rows: unknown })),
+    ).rejects.toThrow(/not recognised: canton, fuel, weight, week, year/);
+  });
+
+  it("tells a dated period from a misread one", () => {
+    expect(isKnownPeriod("2026-W53")).toBe(true);
+    expect(isKnownPeriod("unknown-Fri, 01 Jan 2027 08:55:40 GMT")).toBe(false);
+    expect(isKnownPeriod(null)).toBe(false);
+  });
+});
+
 describe("ASTRA weekly workbook cells", () => {
   it("does not give a self-closed empty cell the value of the next one", async () => {
     const text = (ref: string, value: string) =>
@@ -104,28 +184,22 @@ describe("ASTRA weekly workbook cells", () => {
       "Treibstoff",
       "CO2 WLTP",
       "El-Verbrauch",
+      "Erstinverkehrsetzung_Jahr",
+      "Erstinverkehrsetzung_Woche",
     ];
     const headerRow = headers
-      .map((header, index) => text(`${"ABCDE"[index]}1`, header))
+      .map((header, index) => text(`${"ABCDEFG"[index]}1`, header))
       .join("");
     // Row 2 is electric: no CO2, and the next cell is a shared-string
     // consumption value. Row 3 has a real CO2 figure.
     const rows = [
       `<row r="1">${headerRow}</row>`,
-      `<row r="2"><c r="A2"><v>3</v></c>${text("B2", "TI")}${text("C2", "Elektrisch")}<c r="D2" s="109"/><c r="E2" t="s"><v>0</v></c></row>`,
+      `<row r="2"><c r="A2"><v>3</v></c>${text("B2", "TI")}${text("C2", "Elektrisch")}<c r="D2" s="109"/><c r="E2" t="s"><v>0</v></c><c r="F2"><v>2026</v></c><c r="G2"><v>53</v></c></row>`,
       `<row r="3"><c r="A3"><v>1</v></c>${text("B3", "TI")}${text("C3", "Benzin")}<c r="D3"><v>140</v></c><c r="E3" s="109"/></row>`,
     ].join("");
-    const zip = new AdmZip();
-    zip.addFile(
-      "xl/sharedStrings.xml",
-      Buffer.from("<sst><si><t>19,6</t></si></sst>"),
+    const result = await aggregateWeeklyXlsx(
+      weeklyWorkbook({ rows, sharedStrings: "<si><t>19,6</t></si>" }),
     );
-    zip.addFile(
-      "xl/worksheets/sheet10.xml",
-      Buffer.from(`<worksheet><sheetData>${rows}</sheetData></worksheet>`),
-    );
-
-    const result = await aggregateWeeklyXlsx(zip.toBuffer());
 
     expect(result.byCanton.TI.total).toBe(4);
     expect(result.byCanton.TI.electric).toBe(3);
@@ -187,20 +261,15 @@ describe("ASTRA workbook text cells", () => {
       `<c r="${ref}" t="inlineStr"><is>${parts.map((part) => `<r><t>${part}</t></r>`).join("")}</is></c>`;
     // Column B has no <c> at all in the header row.
     const rows = [
-      `<row r="1">${runs("A1", "Anzahl ", "Fahrzeuge")}${runs("C1", "Erstinverkehrsetzung_", "Kanton")}${runs("D1", "Treibstoff")}</row>`,
-      `<row r="2"><c r="A2"><v>2</v></c>${runs("C2", "T", "I")}<c r="D2" t="s"><v>0</v></c></row>`,
+      `<row r="1">${runs("A1", "Anzahl ", "Fahrzeuge")}${runs("C1", "Erstinverkehrsetzung_", "Kanton")}${runs("D1", "Treibstoff")}${runs("E1", "Erstinverkehrsetzung_Jahr")}${runs("F1", "Erstinverkehrsetzung_Woche")}</row>`,
+      `<row r="2"><c r="A2"><v>2</v></c>${runs("C2", "T", "I")}<c r="D2" t="s"><v>0</v></c><c r="E2"><v>2026</v></c><c r="F2"><v>53</v></c></row>`,
     ].join("");
-    const zip = new AdmZip();
-    zip.addFile(
-      "xl/sharedStrings.xml",
-      Buffer.from("<sst><si><r><t>Elek</t></r><r><t>trisch</t></r></si></sst>"),
+    const result = await aggregateWeeklyXlsx(
+      weeklyWorkbook({
+        rows,
+        sharedStrings: "<si><r><t>Elek</t></r><r><t>trisch</t></r></si>",
+      }),
     );
-    zip.addFile(
-      "xl/worksheets/sheet10.xml",
-      Buffer.from(`<worksheet><sheetData>${rows}</sheetData></worksheet>`),
-    );
-
-    const result = await aggregateWeeklyXlsx(zip.toBuffer());
 
     expect(result.byCanton.TI.total).toBe(2);
     expect(result.byCanton.TI.electric).toBe(2);
