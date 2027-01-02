@@ -1,7 +1,7 @@
 {
   "crawlerKey": "im-sibold-ch",
-  "assembledAt": "2027-01-01T21:12:34.128Z",
-  "runId": "179883726829980621",
+  "assembledAt": "2027-01-02T21:13:22.192Z",
+  "runId": "179892367329982061",
   "jobs": [
     {
       "id": "im-sibold-ch-84b67b337974",
@@ -34,7 +34,7 @@
       "url": "https://www.im-sibold.ch/stellenanzeige/116-zerspanungsmechaniker-in-100.html",
       "source": "IM Sibold GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:12:23.217Z",
+      "crawledAt": "2027-01-02T21:13:10.870Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -91,7 +91,98 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-28T21:12:23.217Z",
+      "validThrough": "2027-03-28T21:13:10.870Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "im-sibold-ch-a957a6b24f3f",
+      "slug": "maggiori-informazioni-im-sibold-gmbh-5400-baden",
+      "slugByLocale": {
+        "it": "maggiori-informazioni-im-sibold-gmbh-5400-baden",
+        "en": "more-information-im-sibold-gmbh-5400-baden",
+        "de": "interim-manager-in-im-sibold-gmbh-baden",
+        "fr": "informations-supplementaires-im-sibold-gmbh-5400-baden"
+      },
+      "company": "IM Sibold GmbH",
+      "companyKey": "im-sibold-ch",
+      "companyDomain": "im-sibold.ch",
+      "title": "Interim Manager/in",
+      "titleByLocale": {
+        "it": "Manager ad interim",
+        "en": "Interim manager",
+        "de": "Interim Manager/in",
+        "fr": "Manager de transition"
+      },
+      "description": "Sie suchen eine neue Herausforderung als Interim Manager/in\nAufgabenbereich\n- Unterstützen Sie unsere Kunden bei verschiedenen Projekten, vorwiegend im technischen Bereich\n- Ihr Aufgabengebiet sowie relevante Eckdaten wie z.B. Kompetenzbereich, Einsatzdauer und Ziele werden gemäss spezifischen Kundenanfragen definiert\n- Setzen Sie Ihr Wissen und Ihre Erfahrung auf Ihrem Fachgebiet gezielt und effizient ein\nAnforderungen und Erfahrung\n- Haben Sie Erfahrung in der Projektleitung oder im PMO?\n- Sind Sie spezialisiert in den Bereichen Elektro- oder Maschineningenieurwesen?\n- Bringen Sie mehrjährige Erfahrung in der IT-Branche mit?\n- Oder verfügen Sie über Erfahrung im Beschaffungswesen?\nRegistrieren Sie sich in unserem Interim Manager Pool. Bei passenden Projekten kontaktieren wir Sie und nur mit Ihrem Einverständnis werden wir Sie unseren Kunden empfehlen. Vielleicht sind Sie schon bald in einem neuen, spannenden Projekt im Einsatz.\nHaben wir Ihr Interesse geweckt?\nDann freuen wir uns auf Ihre Bewerbung online oder per E-Mail an office@im-sibold.ch .\nBewerben",
+      "descriptionByLocale": {
+        "it": "Stai cercando una nuova sfida come manager ad interim\nSettore\n- Sostenere i nostri clienti in vari progetti, principalmente nel settore tecnico\n- La vostra area di responsabilità e i dati chiave rilevanti come l'area di competenza, la durata dell'uso e gli obiettivi sono definiti in base a specifiche richieste del cliente\n- Usa la tua conoscenza ed esperienza nel tuo campo in modo specifico ed efficiente\nRequisiti ed esperienza\n- Hai esperienza nella gestione dei progetti o PMO?\n- Sei specializzato in ingegneria elettrica o meccanica?\n- Hai diversi anni di esperienza nel settore IT?\n- O avete esperienza nell'approvvigionamento?\nRegistrati nel nostro pool di manager intermedi. Vi contatteremo per progetti adatti e solo con il vostro consenso vi raccomandiamo ai nostri clienti. Forse presto lavorerai su un nuovo progetto emozionante.\nAbbiamo suscitato il vostro interesse?\nQuindi non vediamo l'ora della tua candidatura online o via e-mail a office@im-sibold.ch .\nApplicazione",
+        "en": "You are looking for a new challenge as an interim manager\nTask area\n- Support our customers in various projects, mainly in the technical sector\n- Your area of responsibility as well as relevant key data such as competence area, duration of use and goals are defined according to specific customer requests\n- Use your knowledge and experience in your field specifically and efficiently\nRequirements and experience\n- Do you have experience in project management or PMO?\n- Are you specialized in electrical or mechanical engineering?\n- Do you have several years of experience in the IT industry?\n- Or do you have experience in procurement?\nRegister in our interim manager pool. We will contact you for suitable projects and only with your consent will we recommend you to our customers. Perhaps you will soon be working on a new, exciting project.\nHave we aroused your interest?\nThen we look forward to your application online or by e-mail to office@im-sibold.ch .\nApplying",
+        "de": "Sie suchen eine neue Herausforderung als Interim Manager/in\nAufgabenbereich\n- Unterstützen Sie unsere Kunden bei verschiedenen Projekten, vorwiegend im technischen Bereich\n- Ihr Aufgabengebiet sowie relevante Eckdaten wie z.B. Kompetenzbereich, Einsatzdauer und Ziele werden gemäss spezifischen Kundenanfragen definiert\n- Setzen Sie Ihr Wissen und Ihre Erfahrung auf Ihrem Fachgebiet gezielt und effizient ein\nAnforderungen und Erfahrung\n- Haben Sie Erfahrung in der Projektleitung oder im PMO?\n- Sind Sie spezialisiert in den Bereichen Elektro- oder Maschineningenieurwesen?\n- Bringen Sie mehrjährige Erfahrung in der IT-Branche mit?\n- Oder verfügen Sie über Erfahrung im Beschaffungswesen?\nRegistrieren Sie sich in unserem Interim Manager Pool. Bei passenden Projekten kontaktieren wir Sie und nur mit Ihrem Einverständnis werden wir Sie unseren Kunden empfehlen. Vielleicht sind Sie schon bald in einem neuen, spannenden Projekt im Einsatz.\nHaben wir Ihr Interesse geweckt?\nDann freuen wir uns auf Ihre Bewerbung online oder per E-Mail an office@im-sibold.ch .\nBewerben",
+        "fr": "Vous cherchez un nouveau défi en tant que gestionnaire intérimaire\nDomaine d ' activité\n- Soutenir nos clients dans différents projets, principalement dans le secteur technique\n- Votre domaine de responsabilité ainsi que les données clés pertinentes telles que le domaine de compétence, la durée d'utilisation et les objectifs sont définis en fonction des demandes spécifiques des clients\n- Utilisez vos connaissances et votre expérience dans votre domaine spécifiquement et efficacement\nExigences et expérience\n- Avez-vous de l'expérience en gestion de projet ou en AGP?\n- Vous êtes spécialisé en génie électrique ou mécanique ?\n- Avez-vous plusieurs années d'expérience dans l'industrie informatique?\n- Ou avez-vous de l'expérience dans l'approvisionnement?\nInscrivez-vous dans notre pool de gestionnaires intérimaires. Nous vous contacterons pour des projets appropriés et seulement avec votre consentement nous vous recommanderons à nos clients. Peut-être travaillerez-vous bientôt sur un nouveau projet passionnant.\nAvons-nous suscité votre intérêt ?\nEnsuite, nous attendons votre candidature en ligne ou par courriel à office@im-sibold.ch .\nApplication"
+      },
+      "location": "5400 Baden",
+      "canton": "AG",
+      "url": "https://www.im-sibold.ch/stellenanzeige/2-interim-manager-in.html",
+      "source": "IM Sibold GmbH Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2027-01-02T21:13:10.868Z",
+      "addressLocality": "Baden",
+      "addressRegion": "AG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "5400",
+      "streetAddress": "Baden",
+      "category": "Altro",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.im-sibold.ch/stellenanzeige/2-interim-manager-in.html",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "mehr-info-5400-baden-im-sibold-ch-ch",
+        "interim-manager-in-5400-baden-im-sibold-ch-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "mehr-info-5400-baden-im-sibold-ch-ch",
+          "interim-manager-in-5400-baden-im-sibold-ch-ch"
+        ],
+        "en": [
+          "mehr-info-5400-baden-im-sibold-ch-ch",
+          "interim-manager-in-5400-baden-im-sibold-ch-ch"
+        ],
+        "de": [
+          "mehr-info-5400-baden-im-sibold-ch-ch",
+          "interim-manager-in-5400-baden-im-sibold-ch-ch"
+        ],
+        "fr": [
+          "mehr-info-5400-baden-im-sibold-ch-ch",
+          "interim-manager-in-5400-baden-im-sibold-ch-ch"
+        ]
+      },
+      "firstSeenAt": "2026-12-28T09:13:02.497Z",
+      "salaryMin": 62500,
+      "salaryMax": 93500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 62500,
+          "maxValue": 93500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-28T21:13:10.868Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -125,7 +216,7 @@
       "url": "https://www.im-sibold.ch/stellenanzeige/120-baustellenleitung-hochspannungsmontage-100.html",
       "source": "IM Sibold GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:12:23.216Z",
+      "crawledAt": "2027-01-02T21:13:10.867Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -193,98 +284,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-28T21:12:23.216Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "im-sibold-ch-a957a6b24f3f",
-      "slug": "maggiori-informazioni-im-sibold-gmbh-5400-baden",
-      "slugByLocale": {
-        "it": "maggiori-informazioni-im-sibold-gmbh-5400-baden",
-        "en": "more-information-im-sibold-gmbh-5400-baden",
-        "de": "interim-manager-in-im-sibold-gmbh-baden",
-        "fr": "informations-supplementaires-im-sibold-gmbh-5400-baden"
-      },
-      "company": "IM Sibold GmbH",
-      "companyKey": "im-sibold-ch",
-      "companyDomain": "im-sibold.ch",
-      "title": "Interim Manager/in",
-      "titleByLocale": {
-        "it": "Manager ad interim",
-        "en": "Interim manager",
-        "de": "Interim Manager/in",
-        "fr": "Manager de transition"
-      },
-      "description": "Sie suchen eine neue Herausforderung als Interim Manager/in\nAufgabenbereich\n- Unterstützen Sie unsere Kunden bei verschiedenen Projekten, vorwiegend im technischen Bereich\n- Ihr Aufgabengebiet sowie relevante Eckdaten wie z.B. Kompetenzbereich, Einsatzdauer und Ziele werden gemäss spezifischen Kundenanfragen definiert\n- Setzen Sie Ihr Wissen und Ihre Erfahrung auf Ihrem Fachgebiet gezielt und effizient ein\nAnforderungen und Erfahrung\n- Haben Sie Erfahrung in der Projektleitung oder im PMO?\n- Sind Sie spezialisiert in den Bereichen Elektro- oder Maschineningenieurwesen?\n- Bringen Sie mehrjährige Erfahrung in der IT-Branche mit?\n- Oder verfügen Sie über Erfahrung im Beschaffungswesen?\nRegistrieren Sie sich in unserem Interim Manager Pool. Bei passenden Projekten kontaktieren wir Sie und nur mit Ihrem Einverständnis werden wir Sie unseren Kunden empfehlen. Vielleicht sind Sie schon bald in einem neuen, spannenden Projekt im Einsatz.\nHaben wir Ihr Interesse geweckt?\nDann freuen wir uns auf Ihre Bewerbung online oder per E-Mail an office@im-sibold.ch .\nBewerben",
-      "descriptionByLocale": {
-        "it": "Stai cercando una nuova sfida come manager ad interim\nSettore\n- Sostenere i nostri clienti in vari progetti, principalmente nel settore tecnico\n- La vostra area di responsabilità e i dati chiave rilevanti come l'area di competenza, la durata dell'uso e gli obiettivi sono definiti in base a specifiche richieste del cliente\n- Usa la tua conoscenza ed esperienza nel tuo campo in modo specifico ed efficiente\nRequisiti ed esperienza\n- Hai esperienza nella gestione dei progetti o PMO?\n- Sei specializzato in ingegneria elettrica o meccanica?\n- Hai diversi anni di esperienza nel settore IT?\n- O avete esperienza nell'approvvigionamento?\nRegistrati nel nostro pool di manager intermedi. Vi contatteremo per progetti adatti e solo con il vostro consenso vi raccomandiamo ai nostri clienti. Forse presto lavorerai su un nuovo progetto emozionante.\nAbbiamo suscitato il vostro interesse?\nQuindi non vediamo l'ora della tua candidatura online o via e-mail a office@im-sibold.ch .\nApplicazione",
-        "en": "You are looking for a new challenge as an interim manager\nTask area\n- Support our customers in various projects, mainly in the technical sector\n- Your area of responsibility as well as relevant key data such as competence area, duration of use and goals are defined according to specific customer requests\n- Use your knowledge and experience in your field specifically and efficiently\nRequirements and experience\n- Do you have experience in project management or PMO?\n- Are you specialized in electrical or mechanical engineering?\n- Do you have several years of experience in the IT industry?\n- Or do you have experience in procurement?\nRegister in our interim manager pool. We will contact you for suitable projects and only with your consent will we recommend you to our customers. Perhaps you will soon be working on a new, exciting project.\nHave we aroused your interest?\nThen we look forward to your application online or by e-mail to office@im-sibold.ch .\nApplying",
-        "de": "Sie suchen eine neue Herausforderung als Interim Manager/in\nAufgabenbereich\n- Unterstützen Sie unsere Kunden bei verschiedenen Projekten, vorwiegend im technischen Bereich\n- Ihr Aufgabengebiet sowie relevante Eckdaten wie z.B. Kompetenzbereich, Einsatzdauer und Ziele werden gemäss spezifischen Kundenanfragen definiert\n- Setzen Sie Ihr Wissen und Ihre Erfahrung auf Ihrem Fachgebiet gezielt und effizient ein\nAnforderungen und Erfahrung\n- Haben Sie Erfahrung in der Projektleitung oder im PMO?\n- Sind Sie spezialisiert in den Bereichen Elektro- oder Maschineningenieurwesen?\n- Bringen Sie mehrjährige Erfahrung in der IT-Branche mit?\n- Oder verfügen Sie über Erfahrung im Beschaffungswesen?\nRegistrieren Sie sich in unserem Interim Manager Pool. Bei passenden Projekten kontaktieren wir Sie und nur mit Ihrem Einverständnis werden wir Sie unseren Kunden empfehlen. Vielleicht sind Sie schon bald in einem neuen, spannenden Projekt im Einsatz.\nHaben wir Ihr Interesse geweckt?\nDann freuen wir uns auf Ihre Bewerbung online oder per E-Mail an office@im-sibold.ch .\nBewerben",
-        "fr": "Vous cherchez un nouveau défi en tant que gestionnaire intérimaire\nDomaine d ' activité\n- Soutenir nos clients dans différents projets, principalement dans le secteur technique\n- Votre domaine de responsabilité ainsi que les données clés pertinentes telles que le domaine de compétence, la durée d'utilisation et les objectifs sont définis en fonction des demandes spécifiques des clients\n- Utilisez vos connaissances et votre expérience dans votre domaine spécifiquement et efficacement\nExigences et expérience\n- Avez-vous de l'expérience en gestion de projet ou en AGP?\n- Vous êtes spécialisé en génie électrique ou mécanique ?\n- Avez-vous plusieurs années d'expérience dans l'industrie informatique?\n- Ou avez-vous de l'expérience dans l'approvisionnement?\nInscrivez-vous dans notre pool de gestionnaires intérimaires. Nous vous contacterons pour des projets appropriés et seulement avec votre consentement nous vous recommanderons à nos clients. Peut-être travaillerez-vous bientôt sur un nouveau projet passionnant.\nAvons-nous suscité votre intérêt ?\nEnsuite, nous attendons votre candidature en ligne ou par courriel à office@im-sibold.ch .\nApplication"
-      },
-      "location": "5400 Baden",
-      "canton": "AG",
-      "url": "https://www.im-sibold.ch/stellenanzeige/2-interim-manager-in.html",
-      "source": "IM Sibold GmbH Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:12:23.216Z",
-      "addressLocality": "Baden",
-      "addressRegion": "AG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "5400",
-      "streetAddress": "Baden",
-      "category": "Altro",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.im-sibold.ch/stellenanzeige/2-interim-manager-in.html",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "mehr-info-5400-baden-im-sibold-ch-ch",
-        "interim-manager-in-5400-baden-im-sibold-ch-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "mehr-info-5400-baden-im-sibold-ch-ch",
-          "interim-manager-in-5400-baden-im-sibold-ch-ch"
-        ],
-        "en": [
-          "mehr-info-5400-baden-im-sibold-ch-ch",
-          "interim-manager-in-5400-baden-im-sibold-ch-ch"
-        ],
-        "de": [
-          "mehr-info-5400-baden-im-sibold-ch-ch",
-          "interim-manager-in-5400-baden-im-sibold-ch-ch"
-        ],
-        "fr": [
-          "mehr-info-5400-baden-im-sibold-ch-ch",
-          "interim-manager-in-5400-baden-im-sibold-ch-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-28T09:13:02.497Z",
-      "salaryMin": 62500,
-      "salaryMax": 93500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 62500,
-          "maxValue": 93500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-28T21:12:23.216Z",
+      "validThrough": "2027-03-28T21:13:10.867Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -318,7 +318,7 @@
       "url": "https://www.im-sibold.ch/stellenanzeige/136-fachfrau-mann-finanzen-rechnungswesen-100.html",
       "source": "IM Sibold GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:12:23.215Z",
+      "crawledAt": "2027-01-02T21:13:10.866Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -379,7 +379,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-28T21:12:23.215Z",
+      "validThrough": "2027-03-28T21:13:10.866Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -413,7 +413,7 @@
       "url": "https://www.im-sibold.ch/stellenanzeige/144-planer-in-freileitungsbau-100.html",
       "source": "IM Sibold GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:12:23.214Z",
+      "crawledAt": "2027-01-02T21:13:10.864Z",
       "addressLocality": "Brugg",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -481,7 +481,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-28T21:12:23.214Z",
+      "validThrough": "2027-03-28T21:13:10.864Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -515,7 +515,7 @@
       "url": "https://www.im-sibold.ch/stellenanzeige/146-projekttechniker-in-100.html",
       "source": "IM Sibold GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T21:12:23.213Z",
+      "crawledAt": "2027-01-02T21:13:10.862Z",
       "addressLocality": "Brugg",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -571,7 +571,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T21:12:23.213Z",
+      "validThrough": "2027-03-29T21:13:10.862Z",
       "validThroughSource": "last-observed-window"
     }
   ]
