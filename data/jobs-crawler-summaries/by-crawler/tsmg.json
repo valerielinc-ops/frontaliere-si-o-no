@@ -1,7 +1,7 @@
 {
   "key": "tsmg",
   "label": "TSMG",
-  "generatedAt": "2027-01-01T22:31:47.437Z",
+  "generatedAt": "2027-01-02T10:47:20.418Z",
   "total": 116,
   "authoritativeEmptySnapshot": false,
   "authoritativeSnapshotVerified": true,
@@ -12,10 +12,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 116,
-  "durationMs": 145008,
-  "avgDurationMs": 145008,
+  "durationMs": 123449,
+  "avgDurationMs": 123449,
   "durationHistory": [
-    145008
+    123449
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -29,7 +29,7 @@
       "applyUrl": "https://jobs.lever.co/tsmg/dcde88fa-6cf1-4e00-8634-5d4ac062c5c3/apply",
       "company": "TSMG",
       "companyKey": "tsmg",
-      "companyDomain": "tsmg.co",
+      "companyDomain": "",
       "location": "Lausanne",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
@@ -43,7 +43,7 @@
       "postedDate": "2026-03-09",
       "employmentType": "part-time",
       "contractType": "part-time",
-      "validThrough": "2027-01-31T22:29:23.238Z",
+      "validThrough": "2027-02-01T10:45:28.713Z",
       "id": "tsmg-275fdfc38cee",
       "salaryMin": 51500,
       "salaryMax": 88000,
@@ -54,16 +54,16 @@
       "salarySource": "reported",
       "datePosted": "2026-03-09",
       "postingDateSource": "reported",
-      "crawledAt": "2027-01-01T22:29:23.238Z",
+      "crawledAt": "2027-01-02T10:45:28.713Z",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.lever.co/tsmg/dcde88fa-6cf1-4e00-8634-5d4ac062c5c3",
-      "_qualityScore": 99,
+      "_qualityScore": 96,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
         "translation": 25,
-        "completeness": 25
+        "completeness": 22
       }
     },
     {
@@ -74,7 +74,7 @@
       "applyUrl": "https://jobs.lever.co/tsmg/2e277a91-3f07-4f2b-bec5-8582798071af/apply",
       "company": "TSMG",
       "companyKey": "tsmg",
-      "companyDomain": "tsmg.co",
+      "companyDomain": "",
       "location": "Zurich",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
@@ -88,7 +88,7 @@
       "postedDate": "2026-03-19",
       "employmentType": "part-time",
       "contractType": "part-time",
-      "validThrough": "2027-01-31T22:29:23.738Z",
+      "validThrough": "2027-02-01T10:45:31.942Z",
       "id": "tsmg-6a04dffef213",
       "salaryMin": 51500,
       "salaryMax": 88000,
@@ -99,16 +99,16 @@
       "salarySource": "reported",
       "datePosted": "2026-03-19",
       "postingDateSource": "reported",
-      "crawledAt": "2027-01-01T22:29:23.738Z",
+      "crawledAt": "2027-01-02T10:45:31.942Z",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.lever.co/tsmg/2e277a91-3f07-4f2b-bec5-8582798071af",
-      "_qualityScore": 99,
+      "_qualityScore": 96,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
         "translation": 25,
-        "completeness": 25
+        "completeness": 22
       }
     },
     {
@@ -119,7 +119,7 @@
       "applyUrl": "https://jobs.lever.co/tsmg/929ed5b4-e44d-4c71-ba69-3a90f8053f09/apply",
       "company": "TSMG",
       "companyKey": "tsmg",
-      "companyDomain": "tsmg.co",
+      "companyDomain": "",
       "location": "Basel",
       "addressLocality": "Basel",
       "addressRegion": "BS",
@@ -133,7 +133,7 @@
       "postedDate": "2026-03-19",
       "employmentType": "part-time",
       "contractType": "part-time",
-      "validThrough": "2027-01-31T22:29:24.056Z",
+      "validThrough": "2027-02-01T10:45:32.325Z",
       "id": "tsmg-e6915a873efe",
       "salaryMin": 51500,
       "salaryMax": 88000,
@@ -144,16 +144,16 @@
       "salarySource": "reported",
       "datePosted": "2026-03-19",
       "postingDateSource": "reported",
-      "crawledAt": "2027-01-01T22:29:24.056Z",
+      "crawledAt": "2027-01-02T10:45:32.325Z",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.lever.co/tsmg/929ed5b4-e44d-4c71-ba69-3a90f8053f09",
-      "_qualityScore": 99,
+      "_qualityScore": 96,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
         "translation": 25,
-        "completeness": 25
+        "completeness": 22
       }
     },
     {
@@ -163,7 +163,7 @@
       "applyUrl": "https://jobs.lever.co/tsmg/2df1b780-7e8a-48ef-9a60-db423166d158/apply",
       "company": "TSMG",
       "companyKey": "tsmg",
-      "companyDomain": "tsmg.co",
+      "companyDomain": "",
       "location": "Bellinzona",
       "addressLocality": "Bellinzona",
       "addressRegion": "TI",
@@ -177,7 +177,7 @@
       "postedDate": "2026-03-09",
       "employmentType": "part-time",
       "contractType": "part-time",
-      "validThrough": "2027-01-31T22:29:24.721Z",
+      "validThrough": "2027-02-01T10:45:35.223Z",
       "salaryMin": 72500,
       "salaryMax": 97500,
       "currency": "CHF",
@@ -189,7 +189,7 @@
       "salarySource": "reported",
       "datePosted": "2026-03-09",
       "postingDateSource": "reported",
-      "crawledAt": "2027-01-01T22:29:24.721Z",
+      "crawledAt": "2027-01-02T10:45:35.223Z",
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "last-observed-window",
       "companyRegisteredAddress": {
@@ -207,12 +207,12 @@
         "checkedAt": "2026-11-09T15:43:11.574Z"
       },
       "sourceIdentity": "url:https://jobs.lever.co/tsmg/2df1b780-7e8a-48ef-9a60-db423166d158",
-      "_qualityScore": 99,
+      "_qualityScore": 96,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
         "translation": 25,
-        "completeness": 25
+        "completeness": 22
       }
     },
     {
@@ -222,7 +222,7 @@
       "applyUrl": "https://jobs.lever.co/tsmg/741da2fa-326b-4c2f-859a-a4d720598dea/apply",
       "company": "TSMG",
       "companyKey": "tsmg",
-      "companyDomain": "tsmg.co",
+      "companyDomain": "",
       "location": "Lugano",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
@@ -236,7 +236,7 @@
       "postedDate": "2026-03-09",
       "employmentType": "part-time",
       "contractType": "part-time",
-      "validThrough": "2027-01-31T22:29:28.168Z",
+      "validThrough": "2027-02-01T10:45:36.037Z",
       "salaryMin": 72500,
       "salaryMax": 97500,
       "currency": "CHF",
@@ -248,16 +248,16 @@
       "salarySource": "reported",
       "datePosted": "2026-03-09",
       "postingDateSource": "reported",
-      "crawledAt": "2027-01-01T22:29:28.168Z",
+      "crawledAt": "2027-01-02T10:45:36.037Z",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.lever.co/tsmg/741da2fa-326b-4c2f-859a-a4d720598dea",
-      "_qualityScore": 99,
+      "_qualityScore": 96,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
         "translation": 25,
-        "completeness": 25
+        "completeness": 22
       }
     },
     {
@@ -268,7 +268,7 @@
       "applyUrl": "https://jobs.lever.co/tsmg/937b4478-b148-494d-b188-389a285d2f1a/apply",
       "company": "TSMG",
       "companyKey": "tsmg",
-      "companyDomain": "tsmg.co",
+      "companyDomain": "",
       "location": "Lausanne",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
@@ -282,7 +282,7 @@
       "postedDate": "2024-07-19",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-31T22:29:28.455Z",
+      "validThrough": "2027-02-01T10:45:36.337Z",
       "id": "tsmg-23c646d73d95",
       "salaryMin": 49500,
       "salaryMax": 75000,
@@ -293,16 +293,16 @@
       "salarySource": "reported",
       "datePosted": "2024-07-19",
       "postingDateSource": "reported",
-      "crawledAt": "2027-01-01T22:29:28.455Z",
+      "crawledAt": "2027-01-02T10:45:36.337Z",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.lever.co/tsmg/937b4478-b148-494d-b188-389a285d2f1a",
-      "_qualityScore": 99,
+      "_qualityScore": 96,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
         "translation": 25,
-        "completeness": 25
+        "completeness": 22
       }
     },
     {
@@ -313,7 +313,7 @@
       "applyUrl": "https://jobs.lever.co/tsmg/f120cfcb-1d93-46df-8f03-61b86991531b/apply",
       "company": "TSMG",
       "companyKey": "tsmg",
-      "companyDomain": "tsmg.co",
+      "companyDomain": "",
       "location": "Geneva",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
@@ -327,7 +327,7 @@
       "postedDate": "2026-01-14",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-31T22:29:28.793Z",
+      "validThrough": "2027-02-01T10:45:41.985Z",
       "id": "tsmg-f7293a3ec60e",
       "salaryMin": 49500,
       "salaryMax": 75000,
@@ -338,16 +338,16 @@
       "salarySource": "reported",
       "datePosted": "2026-01-14",
       "postingDateSource": "reported",
-      "crawledAt": "2027-01-01T22:29:28.793Z",
+      "crawledAt": "2027-01-02T10:45:41.985Z",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.lever.co/tsmg/f120cfcb-1d93-46df-8f03-61b86991531b",
-      "_qualityScore": 99,
+      "_qualityScore": 96,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
         "translation": 25,
-        "completeness": 25
+        "completeness": 22
       }
     },
     {
@@ -358,7 +358,7 @@
       "applyUrl": "https://jobs.lever.co/tsmg/7972e86b-9580-4477-bfe9-dd4258049ec7/apply",
       "company": "TSMG",
       "companyKey": "tsmg",
-      "companyDomain": "tsmg.co",
+      "companyDomain": "",
       "location": "Geneva",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
@@ -372,7 +372,7 @@
       "postedDate": "2025-05-28",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-31T22:29:29.326Z",
+      "validThrough": "2027-02-01T10:45:42.342Z",
       "id": "tsmg-8e347256f8c1",
       "salaryMin": 49500,
       "salaryMax": 75000,
@@ -383,16 +383,16 @@
       "salarySource": "reported",
       "datePosted": "2025-05-28",
       "postingDateSource": "reported",
-      "crawledAt": "2027-01-01T22:29:29.326Z",
+      "crawledAt": "2027-01-02T10:45:42.342Z",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.lever.co/tsmg/7972e86b-9580-4477-bfe9-dd4258049ec7",
-      "_qualityScore": 99,
+      "_qualityScore": 96,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
         "translation": 25,
-        "completeness": 25
+        "completeness": 22
       }
     },
     {
@@ -403,7 +403,7 @@
       "applyUrl": "https://jobs.lever.co/tsmg/267ef700-1c72-43a2-8b8a-adae425fa527/apply",
       "company": "TSMG",
       "companyKey": "tsmg",
-      "companyDomain": "tsmg.co",
+      "companyDomain": "",
       "location": "Geneva",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
@@ -417,7 +417,7 @@
       "postedDate": "2025-05-27",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-31T22:29:29.684Z",
+      "validThrough": "2027-02-01T10:45:42.719Z",
       "id": "tsmg-432815bf8426",
       "salaryMin": 49500,
       "salaryMax": 75000,
@@ -428,16 +428,16 @@
       "salarySource": "reported",
       "datePosted": "2025-05-27",
       "postingDateSource": "reported",
-      "crawledAt": "2027-01-01T22:29:29.684Z",
+      "crawledAt": "2027-01-02T10:45:42.719Z",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.lever.co/tsmg/267ef700-1c72-43a2-8b8a-adae425fa527",
-      "_qualityScore": 99,
+      "_qualityScore": 96,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
         "translation": 25,
-        "completeness": 25
+        "completeness": 22
       }
     },
     {
@@ -448,7 +448,7 @@
       "applyUrl": "https://jobs.lever.co/tsmg/2b755752-75f7-4d2e-8caf-64179fc876dd/apply",
       "company": "TSMG",
       "companyKey": "tsmg",
-      "companyDomain": "tsmg.co",
+      "companyDomain": "",
       "location": "Bern",
       "addressLocality": "Bern",
       "addressRegion": "BE",
@@ -462,7 +462,7 @@
       "postedDate": "2026-07-06",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-31T22:29:30.223Z",
+      "validThrough": "2027-02-01T10:45:43.138Z",
       "id": "tsmg-03e2591255b3",
       "salaryMin": 94500,
       "salaryMax": 141000,
@@ -472,17 +472,17 @@
       "salarySource": "estimated",
       "datePosted": "2026-07-06",
       "postingDateSource": "reported",
-      "crawledAt": "2027-01-01T22:29:30.223Z",
+      "crawledAt": "2027-01-02T10:45:43.138Z",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.lever.co/tsmg/2b755752-75f7-4d2e-8caf-64179fc876dd",
-      "_qualityScore": 99,
+      "_qualityScore": 96,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
         "translation": 25,
-        "completeness": 25
+        "completeness": 22
       }
     },
     {
@@ -493,7 +493,7 @@
       "applyUrl": "https://jobs.lever.co/tsmg/4ecf6fa4-920c-4c03-9152-2e55c48b3271/apply",
       "company": "TSMG",
       "companyKey": "tsmg",
-      "companyDomain": "tsmg.co",
+      "companyDomain": "",
       "location": "St. Gallen",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -507,7 +507,7 @@
       "postedDate": "2026-07-06",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-31T22:29:30.760Z",
+      "validThrough": "2027-02-01T10:45:43.659Z",
       "id": "tsmg-91bbd819d793",
       "salaryMin": 77500,
       "salaryMax": 115500,
@@ -517,17 +517,17 @@
       "salarySource": "estimated",
       "datePosted": "2026-07-06",
       "postingDateSource": "reported",
-      "crawledAt": "2027-01-01T22:29:30.760Z",
+      "crawledAt": "2027-01-02T10:45:43.659Z",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.lever.co/tsmg/4ecf6fa4-920c-4c03-9152-2e55c48b3271",
-      "_qualityScore": 99,
+      "_qualityScore": 96,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
         "translation": 25,
-        "completeness": 25
+        "completeness": 22
       }
     },
     {
@@ -538,7 +538,7 @@
       "applyUrl": "https://jobs.lever.co/tsmg/700215b5-f07f-4316-8cfa-3c3d5e32066e/apply",
       "company": "TSMG",
       "companyKey": "tsmg",
-      "companyDomain": "tsmg.co",
+      "companyDomain": "",
       "location": "Zurich",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
@@ -552,7 +552,7 @@
       "postedDate": "2026-07-06",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-31T22:29:33.969Z",
+      "validThrough": "2027-02-01T10:45:44.115Z",
       "id": "tsmg-71c36c350be0",
       "salaryMin": 101500,
       "salaryMax": 152000,
@@ -562,17 +562,17 @@
       "salarySource": "estimated",
       "datePosted": "2026-07-06",
       "postingDateSource": "reported",
-      "crawledAt": "2027-01-01T22:29:33.969Z",
+      "crawledAt": "2027-01-02T10:45:44.115Z",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.lever.co/tsmg/700215b5-f07f-4316-8cfa-3c3d5e32066e",
-      "_qualityScore": 99,
+      "_qualityScore": 96,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
         "translation": 25,
-        "completeness": 25
+        "completeness": 22
       }
     },
     {
@@ -583,7 +583,7 @@
       "applyUrl": "https://jobs.lever.co/tsmg/ad008286-bd6c-4664-83c4-6d63a80039d9/apply",
       "company": "TSMG",
       "companyKey": "tsmg",
-      "companyDomain": "tsmg.co",
+      "companyDomain": "",
       "location": "Geneva",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
@@ -597,7 +597,7 @@
       "postedDate": "2026-07-06",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-31T22:29:34.451Z",
+      "validThrough": "2027-02-01T10:45:44.615Z",
       "id": "tsmg-282419c6a732",
       "salaryMin": 81500,
       "salaryMax": 122000,
@@ -607,17 +607,17 @@
       "salarySource": "estimated",
       "datePosted": "2026-07-06",
       "postingDateSource": "reported",
-      "crawledAt": "2027-01-01T22:29:34.451Z",
+      "crawledAt": "2027-01-02T10:45:44.615Z",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.lever.co/tsmg/ad008286-bd6c-4664-83c4-6d63a80039d9",
-      "_qualityScore": 99,
+      "_qualityScore": 96,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
         "translation": 25,
-        "completeness": 25
+        "completeness": 22
       }
     },
     {
@@ -628,7 +628,7 @@
       "applyUrl": "https://jobs.lever.co/tsmg/c226fd6b-b4b1-4b97-b528-366de5d51c20/apply",
       "company": "TSMG",
       "companyKey": "tsmg",
-      "companyDomain": "tsmg.co",
+      "companyDomain": "",
       "location": "Furttal",
       "addressLocality": "Furttal",
       "addressRegion": "ZH",
@@ -642,7 +642,7 @@
       "postedDate": "2026-07-06",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-31T22:29:38.066Z",
+      "validThrough": "2027-02-01T10:45:45.046Z",
       "id": "tsmg-cca03850e0bb",
       "salaryMin": 101500,
       "salaryMax": 152000,
@@ -651,18 +651,18 @@
       "firstSeenAt": "2026-09-25T15:08:42.415Z",
       "datePosted": "2026-07-06",
       "postingDateSource": "reported",
-      "crawledAt": "2027-01-01T22:29:38.066Z",
+      "crawledAt": "2027-01-02T10:45:45.046Z",
       "postalCode": "8001",
       "streetAddress": "Furttal",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.lever.co/tsmg/c226fd6b-b4b1-4b97-b528-366de5d51c20",
-      "_qualityScore": 99,
+      "_qualityScore": 96,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
         "translation": 25,
-        "completeness": 25
+        "completeness": 22
       }
     },
     {
@@ -673,7 +673,7 @@
       "applyUrl": "https://jobs.lever.co/tsmg/0a75e5f9-1d8a-4039-9bdc-478ac5544816/apply",
       "company": "TSMG",
       "companyKey": "tsmg",
-      "companyDomain": "tsmg.co",
+      "companyDomain": "",
       "location": "Zurich",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
@@ -687,7 +687,7 @@
       "postedDate": "2026-07-10",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-31T22:29:38.593Z",
+      "validThrough": "2027-02-01T10:45:45.494Z",
       "id": "tsmg-c175c3aa8bb7",
       "salaryMin": 101500,
       "salaryMax": 152000,
@@ -696,18 +696,18 @@
       "salarySource": "estimated",
       "datePosted": "2026-07-10",
       "postingDateSource": "reported",
-      "crawledAt": "2027-01-01T22:29:38.593Z",
+      "crawledAt": "2027-01-02T10:45:45.494Z",
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.lever.co/tsmg/0a75e5f9-1d8a-4039-9bdc-478ac5544816",
-      "_qualityScore": 99,
+      "_qualityScore": 96,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
         "translation": 25,
-        "completeness": 25
+        "completeness": 22
       }
     },
     {
@@ -718,7 +718,7 @@
       "applyUrl": "https://jobs.lever.co/tsmg/b751ffc4-ae7e-49b5-9665-8a78c1384ced/apply",
       "company": "TSMG",
       "companyKey": "tsmg",
-      "companyDomain": "tsmg.co",
+      "companyDomain": "",
       "location": "Bern",
       "addressLocality": "Bern",
       "addressRegion": "BE",
@@ -732,7 +732,7 @@
       "postedDate": "2026-07-10",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-31T22:29:39.048Z",
+      "validThrough": "2027-02-01T10:45:45.917Z",
       "id": "tsmg-13dcbffad2bc",
       "salaryMin": 94500,
       "salaryMax": 141000,
@@ -741,18 +741,18 @@
       "salarySource": "estimated",
       "datePosted": "2026-07-10",
       "postingDateSource": "reported",
-      "crawledAt": "2027-01-01T22:29:39.048Z",
+      "crawledAt": "2027-01-02T10:45:45.917Z",
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.lever.co/tsmg/b751ffc4-ae7e-49b5-9665-8a78c1384ced",
-      "_qualityScore": 99,
+      "_qualityScore": 96,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
         "translation": 25,
-        "completeness": 25
+        "completeness": 22
       }
     },
     {
@@ -763,7 +763,7 @@
       "applyUrl": "https://jobs.lever.co/tsmg/d113253a-498f-446f-9ce8-1f43255eee1f/apply",
       "company": "TSMG",
       "companyKey": "tsmg",
-      "companyDomain": "tsmg.co",
+      "companyDomain": "",
       "location": "Furttal",
       "addressLocality": "Furttal",
       "addressRegion": "ZH",
@@ -777,7 +777,7 @@
       "postedDate": "2026-07-10",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-31T22:29:39.550Z",
+      "validThrough": "2027-02-01T10:45:46.393Z",
       "id": "tsmg-cdc9a06db5ac",
       "salaryMin": 101500,
       "salaryMax": 152000,
@@ -786,18 +786,18 @@
       "firstSeenAt": "2026-09-25T15:08:42.415Z",
       "datePosted": "2026-07-10",
       "postingDateSource": "reported",
-      "crawledAt": "2027-01-01T22:29:39.550Z",
+      "crawledAt": "2027-01-02T10:45:46.393Z",
       "postalCode": "8001",
       "streetAddress": "Furttal",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.lever.co/tsmg/d113253a-498f-446f-9ce8-1f43255eee1f",
-      "_qualityScore": 99,
+      "_qualityScore": 96,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
         "translation": 25,
-        "completeness": 25
+        "completeness": 22
       }
     },
     {
@@ -808,7 +808,7 @@
       "applyUrl": "https://jobs.lever.co/tsmg/dbf2a6d0-1f8c-4c24-9641-5b6da0a38eff/apply",
       "company": "TSMG",
       "companyKey": "tsmg",
-      "companyDomain": "tsmg.co",
+      "companyDomain": "",
       "location": "St. Gallen",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -822,7 +822,7 @@
       "postedDate": "2026-07-10",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-31T22:29:40.259Z",
+      "validThrough": "2027-02-01T10:45:46.854Z",
       "id": "tsmg-53341a710fd5",
       "salaryMin": 77500,
       "salaryMax": 115500,
@@ -831,18 +831,18 @@
       "salarySource": "estimated",
       "datePosted": "2026-07-10",
       "postingDateSource": "reported",
-      "crawledAt": "2027-01-01T22:29:40.259Z",
+      "crawledAt": "2027-01-02T10:45:46.854Z",
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.lever.co/tsmg/dbf2a6d0-1f8c-4c24-9641-5b6da0a38eff",
-      "_qualityScore": 99,
+      "_qualityScore": 96,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
         "translation": 25,
-        "completeness": 25
+        "completeness": 22
       }
     },
     {
@@ -853,7 +853,7 @@
       "applyUrl": "https://jobs.lever.co/tsmg/f52679ba-37a3-4258-88a1-73507db1173b/apply",
       "company": "TSMG",
       "companyKey": "tsmg",
-      "companyDomain": "tsmg.co",
+      "companyDomain": "",
       "location": "Geneva",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
@@ -867,7 +867,7 @@
       "postedDate": "2026-07-10",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-31T22:29:40.764Z",
+      "validThrough": "2027-02-01T10:45:47.338Z",
       "id": "tsmg-36c9843a5dda",
       "salaryMin": 81500,
       "salaryMax": 122000,
@@ -876,18 +876,18 @@
       "firstSeenAt": "2026-07-10T22:17:34.950Z",
       "datePosted": "2026-07-10",
       "postingDateSource": "reported",
-      "crawledAt": "2027-01-01T22:29:40.764Z",
+      "crawledAt": "2027-01-02T10:45:47.338Z",
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.lever.co/tsmg/f52679ba-37a3-4258-88a1-73507db1173b",
-      "_qualityScore": 99,
+      "_qualityScore": 96,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
         "translation": 25,
-        "completeness": 25
+        "completeness": 22
       }
     },
     {
@@ -898,7 +898,7 @@
       "applyUrl": "https://jobs.lever.co/tsmg/1af674c1-d6bd-4594-9e86-1ece0a8c7ac7/apply",
       "company": "TSMG",
       "companyKey": "tsmg",
-      "companyDomain": "tsmg.co",
+      "companyDomain": "",
       "location": "Bern",
       "addressLocality": "Bern",
       "addressRegion": "BE",
@@ -912,7 +912,7 @@
       "postedDate": "2026-07-06",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-31T22:29:41.764Z",
+      "validThrough": "2027-02-01T10:45:47.765Z",
       "id": "tsmg-fcd6072a2a9f",
       "salaryMin": 70500,
       "salaryMax": 105500,
@@ -922,17 +922,17 @@
       "salarySource": "estimated",
       "datePosted": "2026-07-06",
       "postingDateSource": "reported",
-      "crawledAt": "2027-01-01T22:29:41.764Z",
+      "crawledAt": "2027-01-02T10:45:47.765Z",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.lever.co/tsmg/1af674c1-d6bd-4594-9e86-1ece0a8c7ac7",
-      "_qualityScore": 99,
+      "_qualityScore": 96,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
         "translation": 25,
-        "completeness": 25
+        "completeness": 22
       }
     },
     {
@@ -943,7 +943,7 @@
       "applyUrl": "https://jobs.lever.co/tsmg/a26e5a5e-dfcd-461d-bae8-af78fb860d73/apply",
       "company": "TSMG",
       "companyKey": "tsmg",
-      "companyDomain": "tsmg.co",
+      "companyDomain": "",
       "location": "Furttal",
       "addressLocality": "Furttal",
       "addressRegion": "ZH",
@@ -957,7 +957,7 @@
       "postedDate": "2026-07-06",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-31T22:29:42.243Z",
+      "validThrough": "2027-02-01T10:45:48.531Z",
       "id": "tsmg-cd6e9b901cf4",
       "salaryMin": 76000,
       "salaryMax": 113500,
@@ -966,18 +966,18 @@
       "firstSeenAt": "2026-09-25T15:08:42.415Z",
       "datePosted": "2026-07-06",
       "postingDateSource": "reported",
-      "crawledAt": "2027-01-01T22:29:42.243Z",
+      "crawledAt": "2027-01-02T10:45:48.531Z",
       "postalCode": "8001",
       "streetAddress": "Furttal",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.lever.co/tsmg/a26e5a5e-dfcd-461d-bae8-af78fb860d73",
-      "_qualityScore": 99,
+      "_qualityScore": 96,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
         "translation": 25,
-        "completeness": 25
+        "completeness": 22
       }
     },
     {
@@ -988,7 +988,7 @@
       "applyUrl": "https://jobs.lever.co/tsmg/b01b92ce-bc44-4b7e-8994-02049f228b0e/apply",
       "company": "TSMG",
       "companyKey": "tsmg",
-      "companyDomain": "tsmg.co",
+      "companyDomain": "",
       "location": "Zurich",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
@@ -1002,7 +1002,7 @@
       "postedDate": "2026-07-06",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-31T22:29:42.719Z",
+      "validThrough": "2027-02-01T10:45:48.980Z",
       "id": "tsmg-4cea8655d66c",
       "salaryMin": 76000,
       "salaryMax": 113500,
@@ -1012,17 +1012,17 @@
       "salarySource": "estimated",
       "datePosted": "2026-07-06",
       "postingDateSource": "reported",
-      "crawledAt": "2027-01-01T22:29:42.719Z",
+      "crawledAt": "2027-01-02T10:45:48.980Z",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.lever.co/tsmg/b01b92ce-bc44-4b7e-8994-02049f228b0e",
-      "_qualityScore": 99,
+      "_qualityScore": 96,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
         "translation": 25,
-        "completeness": 25
+        "completeness": 22
       }
     },
     {
@@ -1033,7 +1033,7 @@
       "applyUrl": "https://jobs.lever.co/tsmg/d850f303-1d55-42be-b218-d8d1727bd55f/apply",
       "company": "TSMG",
       "companyKey": "tsmg",
-      "companyDomain": "tsmg.co",
+      "companyDomain": "",
       "location": "St. Gallen",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -1047,7 +1047,7 @@
       "postedDate": "2026-07-06",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-31T22:29:43.505Z",
+      "validThrough": "2027-02-01T10:45:49.443Z",
       "id": "tsmg-12d49d786aa5",
       "salaryMin": 58000,
       "salaryMax": 86500,
@@ -1057,17 +1057,17 @@
       "salarySource": "estimated",
       "datePosted": "2026-07-06",
       "postingDateSource": "reported",
-      "crawledAt": "2027-01-01T22:29:43.505Z",
+      "crawledAt": "2027-01-02T10:45:49.443Z",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.lever.co/tsmg/d850f303-1d55-42be-b218-d8d1727bd55f",
-      "_qualityScore": 99,
+      "_qualityScore": 96,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
         "translation": 25,
-        "completeness": 25
+        "completeness": 22
       }
     },
     {
@@ -1078,7 +1078,7 @@
       "applyUrl": "https://jobs.lever.co/tsmg/ecf0515c-0662-4345-b550-813c119a7c9a/apply",
       "company": "TSMG",
       "companyKey": "tsmg",
-      "companyDomain": "tsmg.co",
+      "companyDomain": "",
       "location": "Geneva",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
@@ -1092,7 +1092,7 @@
       "postedDate": "2026-07-06",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-31T22:29:44.333Z",
+      "validThrough": "2027-02-01T10:45:49.858Z",
       "id": "tsmg-38dc40960f02",
       "salaryMin": 61000,
       "salaryMax": 91000,
@@ -1102,17 +1102,17 @@
       "salarySource": "estimated",
       "datePosted": "2026-07-06",
       "postingDateSource": "reported",
-      "crawledAt": "2027-01-01T22:29:44.333Z",
+      "crawledAt": "2027-01-02T10:45:49.858Z",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.lever.co/tsmg/ecf0515c-0662-4345-b550-813c119a7c9a",
-      "_qualityScore": 99,
+      "_qualityScore": 96,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
         "translation": 25,
-        "completeness": 25
+        "completeness": 22
       }
     },
     {
@@ -1123,7 +1123,7 @@
       "applyUrl": "https://jobs.lever.co/tsmg/791b8903-bb0c-4dda-9d86-5bd935ab4ea7/apply",
       "company": "TSMG",
       "companyKey": "tsmg",
-      "companyDomain": "tsmg.co",
+      "companyDomain": "",
       "location": "Bern",
       "addressLocality": "Bern",
       "addressRegion": "BE",
@@ -1137,7 +1137,7 @@
       "postedDate": "2025-01-26",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-31T22:29:44.773Z",
+      "validThrough": "2027-02-01T10:45:50.298Z",
       "id": "tsmg-dc68d233cbe8",
       "salaryMin": 49500,
       "salaryMax": 75000,
@@ -1148,16 +1148,16 @@
       "salarySource": "reported",
       "datePosted": "2025-01-26",
       "postingDateSource": "reported",
-      "crawledAt": "2027-01-01T22:29:44.773Z",
+      "crawledAt": "2027-01-02T10:45:50.298Z",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.lever.co/tsmg/791b8903-bb0c-4dda-9d86-5bd935ab4ea7",
-      "_qualityScore": 99,
+      "_qualityScore": 96,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
         "translation": 25,
-        "completeness": 25
+        "completeness": 22
       }
     },
     {
@@ -1168,7 +1168,7 @@
       "applyUrl": "https://jobs.lever.co/tsmg/10cf64cf-3050-4c6a-a89e-ad6940f0a6aa/apply",
       "company": "TSMG",
       "companyKey": "tsmg",
-      "companyDomain": "tsmg.co",
+      "companyDomain": "",
       "location": "St. Gallen",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
@@ -1182,7 +1182,7 @@
       "postedDate": "2026-07-06",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-31T22:29:45.231Z",
+      "validThrough": "2027-02-01T10:45:50.772Z",
       "id": "tsmg-33e419b07eb9",
       "salaryMin": 58000,
       "salaryMax": 86500,
@@ -1192,17 +1192,17 @@
       "salarySource": "estimated",
       "datePosted": "2026-07-06",
       "postingDateSource": "reported",
-      "crawledAt": "2027-01-01T22:29:45.231Z",
+      "crawledAt": "2027-01-02T10:45:50.772Z",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.lever.co/tsmg/10cf64cf-3050-4c6a-a89e-ad6940f0a6aa",
-      "_qualityScore": 99,
+      "_qualityScore": 96,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
         "translation": 25,
-        "completeness": 25
+        "completeness": 22
       }
     },
     {
@@ -1213,7 +1213,7 @@
       "applyUrl": "https://jobs.lever.co/tsmg/37711675-9299-4bc4-9f27-265c6e4618b9/apply",
       "company": "TSMG",
       "companyKey": "tsmg",
-      "companyDomain": "tsmg.co",
+      "companyDomain": "",
       "location": "Bern",
       "addressLocality": "Bern",
       "addressRegion": "BE",
@@ -1227,7 +1227,7 @@
       "postedDate": "2026-07-06",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-31T22:29:45.724Z",
+      "validThrough": "2027-02-01T10:45:51.204Z",
       "id": "tsmg-1e7b3123adbf",
       "salaryMin": 70500,
       "salaryMax": 105500,
@@ -1237,17 +1237,17 @@
       "salarySource": "estimated",
       "datePosted": "2026-07-06",
       "postingDateSource": "reported",
-      "crawledAt": "2027-01-01T22:29:45.724Z",
+      "crawledAt": "2027-01-02T10:45:51.204Z",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.lever.co/tsmg/37711675-9299-4bc4-9f27-265c6e4618b9",
-      "_qualityScore": 99,
+      "_qualityScore": 96,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
         "translation": 25,
-        "completeness": 25
+        "completeness": 22
       }
     },
     {
@@ -1258,7 +1258,7 @@
       "applyUrl": "https://jobs.lever.co/tsmg/39227b1a-b341-4631-8870-2514bd7e9a30/apply",
       "company": "TSMG",
       "companyKey": "tsmg",
-      "companyDomain": "tsmg.co",
+      "companyDomain": "",
       "location": "Furttal",
       "addressLocality": "Furttal",
       "addressRegion": "ZH",
@@ -1272,7 +1272,7 @@
       "postedDate": "2026-07-06",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-31T22:29:46.212Z",
+      "validThrough": "2027-02-01T10:45:51.593Z",
       "id": "tsmg-6fb1b565b5fa",
       "salaryMin": 76000,
       "salaryMax": 113500,
@@ -1281,18 +1281,18 @@
       "firstSeenAt": "2026-09-25T15:08:42.415Z",
       "datePosted": "2026-07-06",
       "postingDateSource": "reported",
-      "crawledAt": "2027-01-01T22:29:46.212Z",
+      "crawledAt": "2027-01-02T10:45:51.593Z",
       "postalCode": "8001",
       "streetAddress": "Furttal",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.lever.co/tsmg/39227b1a-b341-4631-8870-2514bd7e9a30",
-      "_qualityScore": 99,
+      "_qualityScore": 96,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
         "translation": 25,
-        "completeness": 25
+        "completeness": 22
       }
     },
     {
@@ -1303,7 +1303,7 @@
       "applyUrl": "https://jobs.lever.co/tsmg/76e71063-9218-42c0-bd49-7b6269f98f81/apply",
       "company": "TSMG",
       "companyKey": "tsmg",
-      "companyDomain": "tsmg.co",
+      "companyDomain": "",
       "location": "Geneva",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
@@ -1317,7 +1317,7 @@
       "postedDate": "2026-07-06",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-31T22:29:46.595Z",
+      "validThrough": "2027-02-01T10:45:52.013Z",
       "id": "tsmg-df74ab9ae199",
       "salaryMin": 61000,
       "salaryMax": 91000,
@@ -1327,17 +1327,17 @@
       "salarySource": "estimated",
       "datePosted": "2026-07-06",
       "postingDateSource": "reported",
-      "crawledAt": "2027-01-01T22:29:46.595Z",
+      "crawledAt": "2027-01-02T10:45:52.013Z",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.lever.co/tsmg/76e71063-9218-42c0-bd49-7b6269f98f81",
-      "_qualityScore": 99,
+      "_qualityScore": 96,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
         "translation": 25,
-        "completeness": 25
+        "completeness": 22
       }
     },
     {
@@ -1348,7 +1348,7 @@
       "applyUrl": "https://jobs.lever.co/tsmg/c356aa1a-949c-4a5f-8d76-78bb7c8701cc/apply",
       "company": "TSMG",
       "companyKey": "tsmg",
-      "companyDomain": "tsmg.co",
+      "companyDomain": "",
       "location": "Zurich",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
@@ -1362,7 +1362,7 @@
       "postedDate": "2026-07-06",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-31T22:29:48.067Z",
+      "validThrough": "2027-02-01T10:45:52.397Z",
       "id": "tsmg-cfe414983b45",
       "salaryMin": 76000,
       "salaryMax": 113500,
@@ -1372,19 +1372,19 @@
       "salarySource": "estimated",
       "datePosted": "2026-07-06",
       "postingDateSource": "reported",
-      "crawledAt": "2027-01-01T22:29:48.067Z",
+      "crawledAt": "2027-01-02T10:45:52.397Z",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://jobs.lever.co/tsmg/c356aa1a-949c-4a5f-8d76-78bb7c8701cc",
-      "_qualityScore": 99,
+      "_qualityScore": 96,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
         "translation": 25,
-        "completeness": 25
+        "completeness": 22
       }
     }
   ],
-  "codeCommit": "9e63e8cd6e8d12673a4acef020eb7768ec3e5628"
+  "codeCommit": "ecd63a9abf0938202c0bcf746e445dc1d61cbb3c"
 }
