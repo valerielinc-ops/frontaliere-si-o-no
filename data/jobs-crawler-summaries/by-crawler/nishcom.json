@@ -1,7 +1,7 @@
 {
   "key": "nishcom",
   "label": "nishcom",
-  "generatedAt": "2027-01-02T09:50:32.598Z",
+  "generatedAt": "2027-01-02T22:02:53.468Z",
   "total": 3,
   "discovered": 3,
   "parsed": 3,
@@ -50,10 +50,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 12244,
-  "avgDurationMs": 12244,
+  "durationMs": 12611,
+  "avgDurationMs": 12611,
   "durationHistory": [
-    12244
+    12611
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -71,7 +71,7 @@
       "url": "https://nishcom.jobs.personio.de/job/2633226",
       "source": "nishcom Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T09:50:23.352Z",
+      "crawledAt": "2027-01-02T22:02:43.948Z",
       "addressLocality": "Langenthal",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -94,7 +94,7 @@
       "salaryMax": 171500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-01T09:50:23.352Z",
+      "validThrough": "2027-02-01T22:02:43.948Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -116,7 +116,7 @@
       "url": "https://nishcom.jobs.personio.de/job/2915541",
       "source": "nishcom Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T09:50:23.351Z",
+      "crawledAt": "2027-01-02T22:02:43.947Z",
       "addressLocality": "Langenthal",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -139,7 +139,7 @@
       "salaryMax": 209500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T09:50:23.351Z",
+      "validThrough": "2027-03-01T22:02:43.947Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -161,7 +161,7 @@
       "url": "https://nishcom.jobs.personio.de/job/2936437",
       "source": "nishcom Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T09:50:23.350Z",
+      "crawledAt": "2027-01-02T22:02:43.946Z",
       "addressLocality": "Langenthal",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -184,7 +184,7 @@
       "salaryMax": 105500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T09:50:23.350Z",
+      "validThrough": "2027-03-15T22:02:43.946Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -195,5 +195,5 @@
       }
     }
   ],
-  "codeCommit": "ecd63a9abf0938202c0bcf746e445dc1d61cbb3c"
+  "codeCommit": "24f9a5183f4070af0ad236a33bf66412718d4860"
 }

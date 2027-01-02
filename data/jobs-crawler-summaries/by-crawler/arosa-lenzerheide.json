@@ -1,7 +1,7 @@
 {
   "key": "arosa-lenzerheide",
   "label": "Arosa Lenzerheide",
-  "generatedAt": "2027-01-02T09:49:48.053Z",
+  "generatedAt": "2027-01-02T22:02:03.000Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -15,66 +15,16 @@
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 10296,
-  "avgDurationMs": 10296,
+  "durationMs": 10547,
+  "avgDurationMs": 10547,
   "durationHistory": [
-    10296
+    10547
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "arosa-lenzerheide-726881d50d40",
-      "slug": "addetto-a-al-parcheggio-arosa-lenzerheide-lenzerheide",
-      "company": "Arosa Lenzerheide",
-      "companyKey": "arosa-lenzerheide",
-      "companyDomain": "arosalenzerheide.swiss",
-      "title": "Parkplatzeinweiser:in",
-      "needsRetranslation": false,
-      "location": "Lenzerheide",
-      "canton": "GR",
-      "url": "https://app.reflinejobs.io/3316/0051/pub/36/index.html",
-      "source": "Arosa Lenzerheide Dedicated Parser (Refline 3316)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:02:31.304Z",
-      "addressLocality": "Lenzerheide",
-      "addressRegion": "GR",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "7078",
-      "category": "Tecnica",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Turismo / Ospitalità",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-05T13:40:00+00:00",
-      "postedDate": "2026-11-05T13:40:00+00:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://app.reflinejobs.io/3316/0051/pub/36/index.html",
-      "externalId": "0051",
-      "firstSeenAt": "2026-11-05T21:19:23.738Z",
-      "salaryMin": 65000,
-      "salaryMax": 95000,
-      "salarySource": "estimated",
-      "streetAddress": "Lenzerheide",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T22:02:31.304Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T10:21:41.907Z",
-      "_qualityScore": 93,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 18,
-        "translation": 25,
-        "completeness": 25
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "id": "arosa-lenzerheide-d496bff801a2",
@@ -88,7 +38,7 @@
       "url": "https://app.reflinejobs.io/3316/0012/pub/37/index.html",
       "source": "Arosa Lenzerheide Dedicated Parser (Refline 3316)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-02T09:49:38.112Z",
+      "crawledAt": "2027-01-02T22:01:52.361Z",
       "addressLocality": "Lenzerheide",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -112,7 +62,7 @@
       "salarySource": "estimated",
       "streetAddress": "Lenzerheide",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T09:49:38.112Z",
+      "validThrough": "2027-02-24T22:01:52.361Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -123,5 +73,5 @@
       }
     }
   ],
-  "codeCommit": "ecd63a9abf0938202c0bcf746e445dc1d61cbb3c"
+  "codeCommit": "24f9a5183f4070af0ad236a33bf66412718d4860"
 }
