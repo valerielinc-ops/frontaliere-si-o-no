@@ -173,6 +173,22 @@ describe('averecura crawler parser', () => {
         employmentType: 'FULL_TIME',
       });
     });
+
+    it('legge il feed dal dominio del datore, dove Softgarden rimanda ogni richiesta', () => {
+      expect(AVERECURA_JOB_FEED_URL).toBe('https://jobs.averecura.ch/jobs.feed.json');
+    });
+
+    it('toglie i trattini invisibili da titolo, testo e indirizzo', async () => {
+      const feed = structuredClone(SAMPLE_FEED);
+      Object.assign(feed.dataFeedElement[0].item, {
+        title: 'Pfle\u00ADge\u00ADfach\u00ADper\u00ADson HF',
+        description: `<p>Nacht\u00ADwa\u00ADche ${'im Pflegeheim mit Verantwortung '.repeat(6)}</p>`,
+      });
+      const [job] = await fetchAllAverecuraJobs({ read: async () => ({ body: JSON.stringify(feed) }) });
+      expect(job.title).toBe('Pflegefachperson HF');
+      expect(job.slug).toMatch(/^pflegefachperson-hf-/);
+      expect(job.description).toMatch(/^Nachtwache im Pflegeheim/);
+    });
   });
 
   // ── slugify (imported from crawler-template) ──
