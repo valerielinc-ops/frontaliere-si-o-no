@@ -1,0 +1,420 @@
+{
+  "version": 1,
+  "kind": "article",
+  "slotDay": "2027-01-01",
+  "builtAt": "2027-01-02T15:36:48.141Z",
+  "script": {
+    "version": 1,
+    "id": "article-2027-01-01",
+    "kind": "article",
+    "day": "2027-01-01",
+    "sourceUrl": "https://frontaliereticino.ch/articoli-frontaliere/tunnel-tonale-viabilita-lombardia/",
+    "sourceLabel": "frontaliereticino.ch · Tunnel da 16 milioni per la viabilità in Lombardia…",
+    "scenes": [
+      {
+        "type": "hook",
+        "show": {
+          "kicker": "Passo del Tonale",
+          "title": "La galleria artificiale è lunga 100 metri?"
+        },
+        "say": "La galleria artificiale è lunga 100 metri?"
+      },
+      {
+        "type": "number",
+        "say": "L’investimento per le opere ammonta a circa 16,5 milioni di euro.",
+        "show": {
+          "label": "Investimento per le opere",
+          "value": 16.5,
+          "unit": "milioni",
+          "note": "Circa, di euro"
+        }
+      },
+      {
+        "type": "document",
+        "say": "La fine dei lavori è prevista entro maggio 2028.",
+        "show": {
+          "title": "Fine dei lavori",
+          "lines": [
+            "Entro maggio 2028"
+          ]
+        }
+      },
+      {
+        "type": "compare",
+        "say": "Il nuovo tracciato misura 715 metri complessivi. La galleria artificiale è lunga 100 metri.",
+        "show": {
+          "title": "Nuovo tracciato",
+          "left": {
+            "label": "Tracciato",
+            "value": 715,
+            "unit": "metri"
+          },
+          "right": {
+            "label": "Galleria",
+            "value": 100,
+            "unit": "metri"
+          }
+        }
+      },
+      {
+        "type": "follow",
+        "say": "Seguimi: ti aggiorno sui lavori e sulla viabilità del Tonale. Salvalo per i tuoi spostamenti.",
+        "show": {
+          "text": "Aggiornamenti su lavori e viabilità"
+        }
+      },
+      {
+        "type": "steps",
+        "say": "Percorsi protetti collegheranno l’abitato agli impianti da sci. Saranno eliminati gli attraversamenti a raso sulla SS42.",
+        "show": {
+          "title": "Sicurezza pedonale",
+          "items": [
+            "Percorsi protetti verso gli impianti",
+            "Eliminazione degli attraversamenti a raso"
+          ]
+        }
+      },
+      {
+        "type": "document",
+        "say": "Prima di spostarti, informati sui percorsi alternativi e sui tempi dei lavori. Consulta Regione Lombardia o contatta Simico.",
+        "show": {
+          "title": "Informazioni sui lavori",
+          "lines": [
+            "Percorsi alternativi e tempi",
+            "Regione Lombardia o Simico"
+          ]
+        }
+      },
+      {
+        "type": "recap",
+        "say": "In breve: circa 16,5 milioni di euro. Il tracciato misura 715 metri; i lavori finiscono a maggio 2028.",
+        "show": {
+          "title": "In breve",
+          "rows": [
+            {
+              "badge": "Importo",
+              "text": "Circa 16,5 milioni di euro"
+            },
+            {
+              "badge": "Tracciato",
+              "text": "715 metri"
+            },
+            {
+              "badge": "Fine lavori",
+              "text": "Maggio 2028"
+            }
+          ]
+        }
+      },
+      {
+        "type": "outro",
+        "say": "Mandalo a chi frequenta il Passo del Tonale. Leggi l’articolo completo sul sito, link in bio.",
+        "show": {
+          "question": "Mandalo a chi frequenta il Passo del Tonale",
+          "cta": "Articolo completo: link in bio"
+        }
+      }
+    ],
+    "summary": "Investimento, caratteristiche e tempi della variante della Statale 42 al Passo del Tonale.",
+    "searchKeyword": "La galleria artificiale è lunga 100 metri?",
+    "searchKeywordSource": "domanda",
+    "hookFamily": "mito",
+    "hashtags": [
+      "#frontalieri",
+      "#Lombardia",
+      "#viabilita"
+    ]
+  },
+  "ledgerItems": [
+    {
+      "id": "tunnel-tonale-viabilita-lombardia",
+      "url": "https://frontaliereticino.ch/articoli-frontaliere/tunnel-tonale-viabilita-lombardia/",
+      "views": 5
+    }
+  ],
+  "lines": [],
+  "video": {
+    "bytes": 11687144,
+    "sha256": "7c0c631a1289e5e6401977870b0c88ab00736077f4605868b35ec84b3b13cf84",
+    "durationMs": 55866,
+    "width": 1080,
+    "height": 1920
+  },
+  "trace": {
+    "kitVersion": "2.0.0+e173d959",
+    "voiceId": "cedar",
+    "voiceDirection": "openai-realtime-direction-1/naturale",
+    "hookMotif": "question",
+    "hookType": "titolo",
+    "qaOutcome": "ok · 17/17 superati",
+    "aiDisclosureInVideo": false,
+    "searchKeyword": "La galleria artificiale è lunga 100 metri?",
+    "searchKeywordSource": "domanda",
+    "hookFamily": "mito",
+    "theme": "attuale",
+    "voiceProvider": "openai-realtime"
+  },
+  "story": true,
+  "aiDisclosureInVideo": false,
+  "meaning": {
+    "calls": 9,
+    "claims": [
+      {
+        "n": 1,
+        "scene": 1,
+        "channel": "card",
+        "text": "Il tunnel costa 16,5 milioni di euro?",
+        "verdetto": "non sostenuta",
+        "citazione": "L’investimento per le opere ammonta a circa 16,5 milioni di euro.",
+        "correzione": "L’investimento per le opere ammonta a circa 16,5 milioni di euro.",
+        "motivo": "non sostenuta"
+      },
+      {
+        "n": 2,
+        "scene": 2,
+        "channel": "voce",
+        "text": "L’investimento per le opere ammonta a circa 16,5 milioni di euro.",
+        "verdetto": "sostenuta",
+        "citazione": "L’investimento per le opere ammonta a circa 16,5 milioni di euro.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 3,
+        "scene": 2,
+        "channel": "card",
+        "text": "Investimento per le opere: 16.5 milioni (Circa, di euro)",
+        "verdetto": "sostenuta",
+        "citazione": "L’investimento per le opere ammonta a circa 16,5 milioni di euro.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 4,
+        "scene": 3,
+        "channel": "voce",
+        "text": "La fine dei lavori è prevista entro maggio 2028.",
+        "verdetto": "sostenuta",
+        "citazione": "Pronto entro maggio 2028",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 5,
+        "scene": 3,
+        "channel": "card",
+        "text": "Fine dei lavori: Entro maggio 2028",
+        "verdetto": "sostenuta",
+        "citazione": "Pronto entro maggio 2028",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 6,
+        "scene": 4,
+        "channel": "voce",
+        "text": "Il nuovo tracciato misura 715 metri complessivi.",
+        "verdetto": "sostenuta",
+        "citazione": "L’intervento prevede la realizzazione di un nuovo tracciato di 715 metri complessivi.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 7,
+        "scene": 4,
+        "channel": "voce",
+        "text": "La galleria artificiale è lunga 100 metri.",
+        "verdetto": "sostenuta",
+        "citazione": "Il cuore dell’opera è una galleria artificiale di 100 metri situata in corrispondenza della cabinovia del Presena.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 8,
+        "scene": 4,
+        "channel": "card",
+        "text": "Nuovo tracciato: Tracciato 715 metri contro Galleria 100 metri",
+        "verdetto": "sostenuta",
+        "citazione": "L’intervento prevede la realizzazione di un nuovo tracciato di 715 metri complessivi. Il cuore dell’opera è una galleria artificiale di 100 metri",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 9,
+        "scene": 6,
+        "channel": "voce",
+        "text": "Percorsi protetti collegheranno l’abitato agli impianti da sci.",
+        "verdetto": "sostenuta",
+        "citazione": "Sicurezza pedonale: creazione di percorsi protetti da guard-rail per collegare l’abitato agli impianti da sci",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 10,
+        "scene": 6,
+        "channel": "voce",
+        "text": "Saranno eliminati gli attraversamenti a raso sulla SS42.",
+        "verdetto": "sostenuta",
+        "citazione": "eliminando gli attraversamenti a raso sulla SS42.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 11,
+        "scene": 6,
+        "channel": "card",
+        "text": "Percorsi protetti verso gli impianti",
+        "verdetto": "sostenuta",
+        "citazione": "Sicurezza pedonale: creazione di percorsi protetti da guard-rail per collegare l’abitato agli impianti da sci",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 12,
+        "scene": 6,
+        "channel": "card",
+        "text": "Eliminazione degli attraversamenti a raso",
+        "verdetto": "sostenuta",
+        "citazione": "eliminando gli attraversamenti a raso sulla SS42.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 13,
+        "scene": 7,
+        "channel": "voce",
+        "text": "Prima di spostarti, informati sui percorsi alternativi e sui tempi dei lavori.",
+        "verdetto": "sostenuta",
+        "citazione": "Durante la fase di costruzione, potrebbero esserci delle limitazioni temporanee al traffico, quindi è consigliabile informarsi in anticipo sui percorsi alternativi e sui tempi di realizzazione delle opere.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 14,
+        "scene": 7,
+        "channel": "voce",
+        "text": "Consulta Regione Lombardia o contatta Simico.",
+        "verdetto": "sostenuta",
+        "citazione": "è possibile consultare il sito ufficiale della Regione Lombardia o contattare direttamente Simico, l’ente responsabile del progetto.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 15,
+        "scene": 7,
+        "channel": "card",
+        "text": "Informazioni sui lavori: Percorsi alternativi e tempi Regione Lombardia o Simico",
+        "verdetto": "sostenuta",
+        "citazione": "è possibile consultare il sito ufficiale della Regione Lombardia o contattare direttamente Simico, l’ente responsabile del progetto.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 16,
+        "scene": 8,
+        "channel": "voce",
+        "text": "In breve: circa 16,5 milioni di euro.",
+        "verdetto": "sostenuta",
+        "citazione": "L’investimento per le opere ammonta a circa 16,5 milioni di euro.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 17,
+        "scene": 8,
+        "channel": "voce",
+        "text": "Il tracciato misura 715 metri; i lavori finiscono a maggio 2028.",
+        "verdetto": "sostenuta",
+        "citazione": "L’intervento prevede la realizzazione di un nuovo tracciato di 715 metri complessivi.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 18,
+        "scene": 8,
+        "channel": "card",
+        "text": "Importo: Circa 16,5 milioni di euro",
+        "verdetto": "sostenuta",
+        "citazione": "L’investimento per le opere ammonta a circa 16,5 milioni di euro.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 19,
+        "scene": 8,
+        "channel": "card",
+        "text": "Tracciato: 715 metri",
+        "verdetto": "sostenuta",
+        "citazione": "L’intervento prevede la realizzazione di un nuovo tracciato di 715 metri complessivi.",
+        "correzione": "",
+        "motivo": "sostenuta"
+      },
+      {
+        "n": 20,
+        "scene": 8,
+        "channel": "card",
+        "text": "Fine lavori: Maggio 2028",
+        "verdetto": "sostenuta",
+        "citazione": "Fine lavori a maggio 2028",
+        "correzione": "",
+        "motivo": "sostenuta"
+      }
+    ],
+    "hooks": [
+      {
+        "g": 0,
+        "text": "Il tunnel costa 16,5 milioni di euro?",
+        "verdetto": "non sostenuta",
+        "ok": false,
+        "citazione": "L’investimento per le opere ammonta a circa 16,5 milioni di euro.",
+        "concretezza": 3,
+        "posta": 2,
+        "sorpresa": 1,
+        "punti": 6
+      },
+      {
+        "g": 1,
+        "text": "La galleria artificiale è lunga 100 metri?",
+        "verdetto": "sostenuta",
+        "ok": true,
+        "citazione": "Il cuore dell’opera è una galleria artificiale di 100 metri situata in corrispondenza della cabinovia del Presena.",
+        "concretezza": 3,
+        "posta": 0,
+        "sorpresa": 1,
+        "punti": 4
+      },
+      {
+        "g": 2,
+        "text": "Il nuovo tracciato misura 715 metri?",
+        "verdetto": "sostenuta",
+        "ok": true,
+        "citazione": "L’intervento prevede la realizzazione di un nuovo tracciato di 715 metri complessivi.",
+        "concretezza": 3,
+        "posta": 0,
+        "sorpresa": 1,
+        "punti": 4
+      }
+    ],
+    "hookChoice": {
+      "writer": 0,
+      "final": 1,
+      "swapped": true
+    },
+    "freshness": {
+      "verdetto": "attuale",
+      "motivo": "La fine dei lavori è fissata a maggio 2028, quindi il fatto centrale sul cronoprogramma è ancora futuro a oggi.",
+      "citazione": "l’aggiornamento del cronoprogramma fissa ora la fine dei lavori a maggio 2028."
+    },
+    "modelCalls": 9
+  },
+  "urls": {
+    "instagram": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/instagram/article-2027-01-01.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/instagram/article-2027-01-01-0.jpg"
+    },
+    "tiktok": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/tiktok/article-2027-01-01.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/tiktok/article-2027-01-01-0.jpg"
+    }
+  }
+}

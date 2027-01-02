@@ -1,4 +1,72 @@
 {
   "schemaVersion": 1,
-  "pending": []
+  "pending": [
+    {
+      "id": "article-2027-01-01",
+      "channel": "instagram",
+      "kind": "article",
+      "day": "2027-01-01",
+      "caption": "La galleria artificiale è lunga 100 metri?\n\nInvestimento, caratteristiche e tempi della variante della Statale 42 al Passo del Tonale.\n\n💬 Mandalo a chi frequenta il Passo del Tonale\n🔎 Per dettagli e fonti: link in bio.\n\n#frontalieri #Lombardia #viabilita",
+      "imageUrls": [
+        "https://cdn.frontaliereticino.ch/images/social/instagram/article-2027-01-01-0.jpg"
+      ],
+      "video": {
+        "url": "https://cdn.frontaliereticino.ch/images/social/instagram/article-2027-01-01.mp4",
+        "bytes": 11687144,
+        "sha256": "7c0c631a1289e5e6401977870b0c88ab00736077f4605868b35ec84b3b13cf84",
+        "durationMs": 55866,
+        "width": 1080,
+        "height": 1920,
+        "creativeVariant": "explainer-v1",
+        "explainer": {
+          "kitVersion": "2.0.0+e173d959",
+          "voiceId": "cedar",
+          "voiceDirection": "openai-realtime-direction-1/naturale",
+          "hookMotif": "question",
+          "hookType": "titolo",
+          "qaOutcome": "ok · 17/17 superati",
+          "aiDisclosureInVideo": false,
+          "searchKeyword": "La galleria artificiale è lunga 100 metri?",
+          "searchKeywordSource": "domanda",
+          "hookFamily": "mito",
+          "theme": "attuale"
+        }
+      },
+      "ledgerEntries": [
+        {
+          "id": "tunnel-tonale-viabilita-lombardia",
+          "kind": "article",
+          "url": "https://frontaliereticino.ch/articoli-frontaliere/tunnel-tonale-viabilita-lombardia/?utm_source=instagram&utm_medium=social&utm_campaign=instagram_daily_article&utm_content=explainer-v1--tunnel-tonale-viabilita-lombardia",
+          "day": "2027-01-01",
+          "views": 5,
+          "creativeId": "explainer-v1",
+          "creativeBaseId": "explainer",
+          "creativeVariant": "explainer-v1",
+          "creativeLabel": "Video explainer con voce",
+          "kitVersion": "2.0.0+e173d959",
+          "voiceId": "cedar",
+          "voiceDirection": "openai-realtime-direction-1/naturale",
+          "hookMotif": "question",
+          "hookType": "titolo",
+          "qaOutcome": "ok · 17/17 superati",
+          "aiDisclosureInVideo": false,
+          "searchKeyword": "La galleria artificiale è lunga 100 metri?",
+          "searchKeywordSource": "domanda",
+          "hookFamily": "mito",
+          "theme": "attuale",
+          "creativeObjective": "follow",
+          "primaryMetric": "follows",
+          "engagementMechanic": "profile-follow",
+          "attentionMechanic": "animated-explainer",
+          "engagementLoop": "follow-then-comment",
+          "followUpFormat": "none",
+          "creativeFormat": "reel"
+        }
+      ],
+      "createdAt": "2027-01-02T15:36:48.141Z",
+      "expiresAt": "2027-01-04T03:36:48.141Z",
+      "story": true,
+      "aiDisclosureInVideo": false
+    }
+  ]
 }
