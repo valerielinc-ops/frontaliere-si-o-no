@@ -91,6 +91,7 @@ import {
 import { CANTON_HUB_TOPIC_KEYS } from './shared/cantonArticleSectionCore.generated.mjs';
 import { buildTwitterCardMetaTags } from './shared/twitterCardMeta';
 import { renderArticleLocaleVariantNavHtml } from './shared/localeVariantNav.mjs';
+import { renderArticleSectionNavHtml } from './shared/articleSectionNav.mjs';
 
 /** Alias kept so the extracted bodies below read exactly as they did upstream. */
 type HubLocale = ArticleLocale;
@@ -777,6 +778,8 @@ interface BuildHtmlArgs {
   topicsNavHtml?: string;
   /** Latest frontaliere article links on page 1 of the Swiss archive. */
   latestFrontaliereHtml?: string;
+  /** Served section bar. Absent on a canton archive, whose body the app redraws. */
+  sectionNavHtml?: string;
 }
 
 /**
@@ -820,7 +823,7 @@ function buildHtml(args: BuildHtmlArgs): string {
     hubLocales: HUB_LOCALES,
     articlesAllPaths,
   } = getSiteShell();
-  const { locale, hubKey, basePath, page, totalPages, pageItems, totalItems, hasSpaBundle, entryJs, entryCss, sectionOverride, archiveProseHtml, topicsNavHtml = '', latestFrontaliereHtml = '' } = args;
+  const { sectionNavHtml = '', locale, hubKey, basePath, page, totalPages, pageItems, totalItems, hasSpaBundle, entryJs, entryCss, sectionOverride, archiveProseHtml, topicsNavHtml = '', latestFrontaliereHtml = '' } = args;
   // Global total (`totalItems`) only on page 1; on page ≥2 use this page's own
   // slice size (`pageItems.length` = JOBS_PAGE_SIZE for full pages, stable; the
   // last partial page still tracks its remainder, bounded to 1 page). The
@@ -1015,7 +1018,7 @@ ${hreflangs}${xDefault}${prevLink}${nextLink}
     ${PARTNERIZE_TAG_SNIPPET}
   </head>
   <body class="bg-surface-alt text-heading overflow-x-hidden">
-    ${rootShell(hasSpaBundle)}
+    ${rootShell(hasSpaBundle)}${sectionNavHtml && `\n    ${sectionNavHtml}`}
     ${railGutters(true).open}
     <main class="seo-static-content s-xzWvwM">
       <nav class="s-AxRVCF" aria-label="Breadcrumb">
@@ -1502,12 +1505,16 @@ function renderArticleHubPagesCore(args: RenderArticleHubCoreArgs): void {
         readLatestFrontaliereArticles(fs, np, rootDir, locale, resolveFrontaliereRoute),
       )
       : '';
+    const { blogIndexSlugs: indexSlugs, swissBlogIndexSlugs: swissIndexSlugs } = getSiteShell();
+    const sectionNavHtml = kind === 'canton'
+      ? ''
+      : renderArticleSectionNavHtml({ locale, activeSection: section, indexSlugs, swissIndexSlugs });
     const emitNonItPageN = true;
     for (let page = 1; page <= totalPages; page++) {
       if (page > 1 && locale !== 'it' && !emitNonItPageN) continue;
       const slice = items.slice((page - 1) * pageSize, page * pageSize);
       const html = buildHtml({
-        locale, hubKey: 'articles', basePath, page, totalPages,
+        sectionNavHtml, locale, hubKey: 'articles', basePath, page, totalPages,
         pageItems: slice, totalItems: total, hasSpaBundle, entryJs, entryCss,
         sectionOverride, archiveProseHtml, topicsNavHtml,
         latestFrontaliereHtml: page === 1 ? latestFrontaliereHtml : '',
