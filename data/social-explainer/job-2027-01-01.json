@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "kind": "job",
+  "slotDay": "2027-01-01",
+  "builtAt": "2027-01-02T08:32:41.794Z",
+  "script": {
+    "version": 1,
+    "id": "job-2027-01-01",
+    "kind": "job",
+    "day": "2027-01-01",
+    "sourceUrl": "https://frontaliereticino.ch/cerca-lavoro-ticino/operatore-trice-socio-sanitario-a-oss-osa-oppure-operatore-trice-educativo-a-senza/",
+    "sourceLabel": "frontaliereticino.ch · offerte di lavoro",
+    "scenes": [
+      {
+        "type": "hook",
+        "say": "Quali offerte di lavoro sono più viste ieri? Ecco la classifica delle offerte.",
+        "show": {
+          "kicker": "LAVORO IN SVIZZERA",
+          "title": "Quali offerte di lavoro sono più viste ieri?"
+        }
+      },
+      {
+        "type": "ranking",
+        "say": "Partiamo dal quinto posto. Quinto: Venditore o Venditrice, a Lugano. Quarto: autista di veicoli leggeri, a Tenero. Terzo: collaboratore del commercio al dettaglio, a Locarno. Secondo: addetto alle pulizie (abitazione privata), a Mendrisio. Primo: Operatore socio-sanitario (OSS/OSA) oppure Operatore educativo, a Ticino.",
+        "show": {
+          "title": "Le più viste di ieri",
+          "items": [
+            {
+              "rank": 1,
+              "title": "Operatore socio-sanitario",
+              "subtitle": "Fondazione Don Guanella · Ticino"
+            },
+            {
+              "rank": 2,
+              "title": "Addetto alle pulizie (abitazione",
+              "subtitle": "Spediware Schenker · Mendrisio"
+            },
+            {
+              "rank": 3,
+              "title": "Collaboratore del commercio",
+              "subtitle": "Confiserie al Porto · Locarno"
+            },
+            {
+              "rank": 4,
+              "title": "Autista di veicoli leggeri",
+              "subtitle": "Confiserie al Porto · Tenero"
+            },
+            {
+              "rank": 5,
+              "title": "Venditore o Venditrice",
+              "subtitle": "Lidl · Lugano"
+            }
+          ]
+        }
+      },
+      {
+        "type": "document",
+        "say": "In cima c'è questo annuncio. Fondazione Don Guanella cerca un Operatore socio-sanitario (OSS/OSA) oppure Operatore educativo a Ticino. È il più visto ieri.",
+        "show": {
+          "title": "Operatore socio-sanitario (OSS/OSA)",
+          "lines": [
+            "Fondazione Don Guanella",
+            "a Ticino"
+          ],
+          "stamp": "1° posto"
+        }
+      },
+      {
+        "type": "number",
+        "say": "Il primo posto ha avuto 44 visite ieri.",
+        "show": {
+          "label": "Visite ieri al primo posto",
+          "value": 44,
+          "unit": "visite"
+        }
+      },
+      {
+        "type": "follow",
+        "say": "Salvalo e segui il profilo per le nuove offerte di lavoro.",
+        "show": {
+          "text": "Ogni giorno le offerte più viste"
+        }
+      },
+      {
+        "type": "recap",
+        "say": "In breve, ecco il podio da ricordare.",
+        "show": {
+          "title": "Il podio",
+          "rows": [
+            {
+              "badge": "1",
+              "text": "Operatore socio-sanitario (OSS/OSA) oppure"
+            },
+            {
+              "badge": "2",
+              "text": "Addetto alle pulizie (abitazione"
+            },
+            {
+              "badge": "3",
+              "text": "Collaboratore del commercio"
+            }
+          ]
+        }
+      },
+      {
+        "type": "outro",
+        "say": "Mandalo a chi cerca lavoro. Trovi le offerte sul sito.",
+        "show": {
+          "question": "Mandalo a chi cerca lavoro",
+          "cta": "Tutte le offerte: link in bio"
+        }
+      }
+    ],
+    "searchKeyword": "Quali offerte di lavoro sono più viste ieri?",
+    "searchKeywordSource": "domanda",
+    "hookFamily": "classifica",
+    "hashtags": [
+      "#frontalieri",
+      "#ticino",
+      "#offertedilavoro"
+    ],
+    "summary": "Le 5 offerte di lavoro più viste ieri."
+  },
+  "ledgerItems": [
+    {
+      "id": "operatore-trice-socio-sanitario-a-oss-osa-oppure-operatore-trice-educativo-a-senza",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/operatore-trice-socio-sanitario-a-oss-osa-oppure-operatore-trice-educativo-a-senza/",
+      "views": 44
+    },
+    {
+      "id": "addetto-alle-pulizie-abitazione-privata-spediware-schenker-mendrisio-6c6662a4",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/addetto-alle-pulizie-abitazione-privata-spediware-schenker-mendrisio-6c6662a4/",
+      "views": 37
+    },
+    {
+      "id": "collaboratore-del-commercio-al-dettaglio-confiserie-al-porto-sa-locarno-b425c247",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/collaboratore-del-commercio-al-dettaglio-confiserie-al-porto-sa-locarno-b425c247/",
+      "views": 35
+    },
+    {
+      "id": "autista-di-veicoli-leggeri-confiserie-al-porto-sa-tenero-d4a1c15d",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/autista-di-veicoli-leggeri-confiserie-al-porto-sa-tenero-d4a1c15d/",
+      "views": 34
+    },
+    {
+      "id": "venditore-venditrice-m-f-d-40-lidl-lugano-630a49c1",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/venditore-venditrice-m-f-d-40-lidl-lugano-630a49c1/",
+      "views": 34
+    }
+  ],
+  "lines": [
+    "1. Operatore socio-sanitario — Fondazione Don Guanella",
+    "2. Addetto alle pulizie (abitazione — Spediware Schenker",
+    "3. Collaboratore del commercio — Confiserie al Porto",
+    "4. Autista di veicoli leggeri — Confiserie al Porto",
+    "5. Venditore o Venditrice — Lidl"
+  ],
+  "video": {
+    "bytes": 11683743,
+    "sha256": "1c44b34faf5cf5b1e1d45f7773df95a0066d248d317e904fc769cdbf34e30c59",
+    "durationMs": 53766,
+    "width": 1080,
+    "height": 1920
+  },
+  "trace": {
+    "kitVersion": "2.0.0+e173d959",
+    "voiceId": "cedar",
+    "voiceDirection": "openai-realtime-direction-1/naturale",
+    "hookMotif": "jobs",
+    "hookType": "titolo",
+    "qaOutcome": "ok · 17/17 superati",
+    "aiDisclosureInVideo": false,
+    "searchKeyword": "Quali offerte di lavoro sono più viste ieri?",
+    "searchKeywordSource": "domanda",
+    "hookFamily": "classifica",
+    "theme": "collage",
+    "voiceProvider": "openai-realtime"
+  },
+  "story": true,
+  "aiDisclosureInVideo": false,
+  "urls": {
+    "instagram": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/instagram/job-2027-01-01.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/instagram/job-2027-01-01-0.jpg"
+    },
+    "tiktok": {
+      "video": "https://cdn.frontaliereticino.ch/images/social/tiktok/job-2027-01-01.mp4",
+      "cover": "https://cdn.frontaliereticino.ch/images/social/tiktok/job-2027-01-01-0.jpg"
+    }
+  }
+}
