@@ -48,7 +48,9 @@ jobs:
       - name: Audit evergreen articles
         id: audit
         run: |
-          RESULT=$(node scripts/audit-evergreen-articles.mjs)
+          # --live: the published registries, both sections. The copy in this
+          # repository stopped following the corpus on 2026-12-24 (#16438).
+          RESULT=$(node scripts/audit-evergreen-articles.mjs --live)
           TOTAL=$(echo "$RESULT" | jq -r '.totalEvergreen')
           STALE=$(echo "$RESULT" | jq -r '.staleCount')
 
@@ -163,6 +165,22 @@ jobs:
             --workflow "${{ github.workflow }}"
 
           echo "✅ Reported ${STALE} stale articles (${DATED} dated announcements excluded)"
+
+      # The other half of the tracker: nothing stale closes it, with the measure.
+      # A later stale article reopens it through the same stable title.
+      - name: Close the evergreen refresh issue when nothing is stale
+        if: steps.audit.outputs.stale == '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TITLE: Evergreen articles past the 6-month freshness window
+          TOTAL: ${{ steps.audit.outputs.total }}
+        run: |
+          NUMBERS=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --label evergreen-refresh --limit 50 \
+            --json number,title --jq '.[] | select(.title == env.TITLE) | .number')
+          for N in $NUMBERS; do
+            gh issue comment "$N" --repo "$GITHUB_REPOSITORY" --body "✅ 0 stale articles out of ${TOTAL} evergreen ones, measured on the published registries of both sections. Run: https://github.com/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            gh issue close "$N" --repo "$GITHUB_REPOSITORY" --reason completed
+          done
 
       - name: Report failure to GitHub Issues
         if: failure()
