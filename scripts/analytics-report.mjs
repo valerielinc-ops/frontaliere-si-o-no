@@ -1759,6 +1759,8 @@ async function reportGA4(token) {
   // GA4 Data API can only query event parameters registered as custom dimensions.
   // Without registration, error_type/error_message/error_stack queries return empty.
   // Funnel params (step, event, action, step_name) also need registration for breakdown queries.
+  // The property holds 50 event dimensions and is full: a new one fits only after another is
+  // archived in GA4 and removed from this list, otherwise the next run registers it again.
   const REQUIRED_CUSTOM_DIMS = [
     // Error tracking dimensions
     { parameterName: 'error_type', displayName: 'Error Type', description: 'Category of app error (error_boundary, unhandled_error, unhandled_rejection, chunk_load, api_error, cross_origin_script, etc.)' },
@@ -1788,7 +1790,6 @@ async function reportGA4(token) {
     { parameterName: 'content_locale', displayName: 'Content Locale', description: 'Locale of the page that triggered the event' },
     { parameterName: 'route_family', displayName: 'Route Family', description: 'Stable route family for grouping similar pages' },
     { parameterName: 'search_origin', displayName: 'Search Origin', description: 'Template or feature where the internal search originated' },
-    { parameterName: 'search_results_count', displayName: 'Search Results Count', description: 'Number of results shown when an internal search was performed' },
     // Generic ui_interaction breakdown dimensions (adblock gate, subscribe page, etc.)
     { parameterName: 'page', displayName: 'UI Interaction Page', description: 'Top-level page/feature for generic ui_interaction events (e.g. adblock_gate, reader_subscription)' },
     { parameterName: 'section', displayName: 'UI Interaction Section', description: 'Section within the page for ui_interaction events (e.g. ab_test, modal, subscribe_page)' },
