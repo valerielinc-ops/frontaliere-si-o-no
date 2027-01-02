@@ -1,7 +1,7 @@
 {
   "crawlerKey": "gavi",
-  "assembledAt": "2027-01-01T10:49:14.601Z",
-  "runId": "179879407229979901",
+  "assembledAt": "2027-01-02T11:10:46.379Z",
+  "runId": "179888047129981341",
   "jobs": [
     {
       "id": "gavi-b77b4b90defe",
@@ -34,7 +34,7 @@
       "url": "https://fs-2662.my.salesforce-sites.com/recruit/fRecruit__ApplyJob?vacancyNo=VN2555&portal=Global",
       "source": "Gavi Dedicated Parser (Salesforce fRecruit)",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T10:49:00.173Z",
+      "crawledAt": "2027-01-02T11:10:29.130Z",
       "addressLocality": "Le Grand-Saconnex",
       "addressRegion": "GE",
       "streetAddress": "Chemin du Pommier 40",
@@ -84,7 +84,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T10:49:00.173Z",
+      "validThrough": "2027-03-22T11:10:29.130Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://fs-2662.my.salesforce-sites.com/recruit/fRecruit__ApplyJob?vacancyNo=VN2553&portal=Global",
       "source": "Gavi Dedicated Parser (Salesforce fRecruit)",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T10:48:59.730Z",
+      "crawledAt": "2027-01-02T11:10:28.727Z",
       "addressLocality": "Le Grand-Saconnex",
       "addressRegion": "GE",
       "streetAddress": "Chemin du Pommier 40",
@@ -168,7 +168,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:48:59.730Z",
+      "validThrough": "2027-03-16T11:10:28.727Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -202,7 +202,7 @@
       "url": "https://fs-2662.my.salesforce-sites.com/recruit/fRecruit__ApplyJob?vacancyNo=VN2558&portal=Global",
       "source": "Gavi Dedicated Parser (Salesforce fRecruit)",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T10:48:59.259Z",
+      "crawledAt": "2027-01-02T11:10:27.991Z",
       "addressLocality": "Le Grand-Saconnex",
       "addressRegion": "GE",
       "streetAddress": "Chemin du Pommier 40",
@@ -252,7 +252,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T10:48:59.259Z",
+      "validThrough": "2027-03-23T11:10:27.991Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -286,7 +286,7 @@
       "url": "https://fs-2662.my.salesforce-sites.com/recruit/fRecruit__ApplyJob?vacancyNo=VN2562&portal=Global",
       "source": "Gavi Dedicated Parser (Salesforce fRecruit)",
       "sourceLang": "en",
-      "crawledAt": "2027-01-01T10:48:58.861Z",
+      "crawledAt": "2027-01-02T11:10:27.504Z",
       "addressLocality": "Le Grand-Saconnex",
       "addressRegion": "GE",
       "streetAddress": "Chemin du Pommier 40",
@@ -336,7 +336,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T10:48:58.861Z",
+      "validThrough": "2027-03-23T11:10:27.504Z",
       "validThroughSource": "last-observed-window"
     }
   ]

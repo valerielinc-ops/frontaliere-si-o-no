@@ -1,7 +1,7 @@
 {
   "key": "formacomm-ch",
   "label": "formacomm Sàrl",
-  "generatedAt": "2027-01-01T23:07:00.263Z",
+  "generatedAt": "2027-01-02T11:12:24.751Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -38,10 +38,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 10047,
-  "avgDurationMs": 10047,
+  "durationMs": 9932,
+  "avgDurationMs": 9932,
   "durationHistory": [
-    10047
+    9932
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -59,7 +59,7 @@
       "url": "https://formacomm.ch/emplois/formateur-en-comptabilite",
       "source": "formacomm Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T23:06:50.606Z",
+      "crawledAt": "2027-01-02T11:12:15.604Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -82,7 +82,7 @@
       "salaryMax": 180500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T23:06:50.606Z",
+      "validThrough": "2027-03-08T11:12:15.604Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -93,5 +93,5 @@
       }
     }
   ],
-  "codeCommit": "9e63e8cd6e8d12673a4acef020eb7768ec3e5628"
+  "codeCommit": "ecd63a9abf0938202c0bcf746e445dc1d61cbb3c"
 }
