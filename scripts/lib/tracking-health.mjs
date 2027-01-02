@@ -151,11 +151,16 @@ export function evaluateTracking({ ga4Hours, cfHours, currentHour, config = DEFA
 /**
  * What the hourly run does with the issue:
  * - `alarm`: open or comment (dedup on ISSUE_TITLE);
- * - `pending`: GA4/Cloudflare not complete: neutral, neither open nor resolve;
+ * - `pending`: no complete target to judge: neutral, neither open nor resolve;
  * - `watching`: a retained alarm is not followed by enough complete clean targets;
  * - `recovered`: no alarm and a final streak of `recoveryRuns` complete clean targets;
  * - `quiet`: nothing judgeable (night volumes, no baseline): do nothing.
  * Past targets are re-evaluated on the same data, so a skipped cron is no gap.
+ *
+ * GA4 often completes an hour later than `targetLag` and the cron lands only a
+ * few times a day: judging nothing but the newest target left most runs
+ * `pending`, blind to a broken tag and unable to resolve. While the report is
+ * fresh, the newest target GA4 has completed is the one judged.
  */
 export function trackingDecision({ ga4Hours, cfHours, currentHour, config = DEFAULT_CONFIG }) {
   const replayHours = trackingTargetHistoryHours(config);
@@ -168,11 +173,15 @@ export function trackingDecision({ ga4Hours, cfHours, currentHour, config = DEFA
       config,
     }));
   }
-  const evaluation = history.at(-1);
-  if (evaluation.alarms.length > 0) return { status: 'alarm', evaluation };
-
   const measured = (e) => e.checks.some((c) => c.status === 'ok');
   const pending = (e) => e.checks.some((c) => c.status === 'pending');
+  const awaitsGa4 = (e) => e.checks.some((c) => c.reason === 'ga4_not_fresh');
+  const age = ageHours(currentHour, latestAvailableHour(ga4Hours, currentHour));
+  if (age !== null && age <= config.maxGa4AgeHours) {
+    while (history.length > 1 && awaitsGa4(history.at(-1))) history.pop();
+  }
+  const evaluation = history.at(-1);
+  if (evaluation.alarms.length > 0) return { status: 'alarm', evaluation };
 
   // Replay retained target hours in order. A skipped scheduled run must not
   // erase an alarm that is still inside its ordinary recovery window. Pending

@@ -154,11 +154,12 @@ function checkSignal(hours, currentHour, name, config) {
   const keys = windowKeys(currentHour, win);
   const current = sumWindow(hours, keys, signal);
   const baselines = keys.map((key) => trafficBaseline(key, config.baselineWeeks));
-  const weeks = config.baselineWeeks
+  const readableWeeks = config.baselineWeeks
     .map((_, index) => baselines.map((baseline) => baseline.keys[index]))
     .filter((week) => week.every(Boolean))
     .map((week) => sumWindow(hours, week, signal))
-    .filter((b) => b.completeHours === b.expectedHours && b.value !== null && b.pageViews >= minPv);
+    .filter((b) => b.completeHours === b.expectedHours);
+  const weeks = readableWeeks.filter((b) => b.value !== null && b.pageViews >= minPv);
   const check = {
     signal: name,
     label: signal.label,
@@ -177,7 +178,12 @@ function checkSignal(hours, currentHour, name, config) {
   // hour is skipped because its baseline is thin too. A daytime slot that
   // drops to zero is the outage itself (site down, tag broken), so traffic is
   // judged anyway; the per-page ratios have no denominator left to judge.
-  if (weeks.length < config.minBaselineWeeks) return { ...check, status: current.pageViews < minPv ? 'low_volume' : 'no_baseline' };
+  // The same holds when this week is busier than the slot usually is: weeks that
+  // were read and are thin make a low-volume slot, not a missing baseline.
+  if (weeks.length < config.minBaselineWeeks) {
+    const thinSlot = readableWeeks.length >= config.minBaselineWeeks;
+    return { ...check, status: thinSlot || current.pageViews < minPv ? 'low_volume' : 'no_baseline' };
+  }
   if (current.pageViews < minPv && name !== 'traffic') return { ...check, status: 'low_volume' };
   const baseline = median(weeks.map((b) => b.value));
   const ratio = baseline > 0 ? current.value / baseline : null;
