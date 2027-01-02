@@ -895,6 +895,22 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
     return routes;
   }
 
+  /** Un prefisso del Worker vale per tutta la coppia lingua e slug. */
+  hasOneScopedOwner(job: T, locale: string, slug: string): boolean {
+    if (this.unresolvedPathClaims.get(slug)?.has(locale)) return false;
+    const paths = this.pathScopedPathsBySlug.get(slug);
+    if (!paths) return false;
+    let confirmed = false;
+    for (const path of paths) {
+      const owner = this.pathScopedOwners.get(path);
+      if (!owner) return false;
+      if (owner.locale !== locale) continue;
+      if (owner.ambiguous || owner.job !== job) return false;
+      confirmed = true;
+    }
+    return confirmed;
+  }
+
   matchesRoute(job: T, path: string): boolean {
     const route = path.replace(/^\/+|\/+$/g, '');
     const claim = this.pathScopedOwners.get(route);
