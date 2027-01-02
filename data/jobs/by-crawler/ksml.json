@@ -57,7 +57,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "wirkungsfeld-mit-herz-klarheit-und-humor-i-stellenteilung-1-klasse-rund-50-schule-52590"
@@ -138,17 +137,24 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "gemeinsam-spielen-zusammen-lernen-hier-beginnt-zukunft-i-stellenteilung-basisstufe-rund-50-52588"
+          "gemeinsam-spielen-zusammen-lernen-hier-beginnt-zukunft-i-stellenteilung-basisstufe-rund-50-52588",
+          "gemeinsam-spielen-zusammen-lernen-hier-beginnt-zukunft-i-stellenteilung-basisstufe-rund-50-52557"
         ],
         "en": [
-          "gemeinsam-spielen-zusammen-lernen-hier-beginnt-zukunft-i-stellenteilung-basisstufe-rund-50-52588"
+          "gemeinsam-spielen-zusammen-lernen-hier-beginnt-zukunft-i-stellenteilung-basisstufe-rund-50-52588",
+          "gemeinsam-spielen-zusammen-lernen-hier-beginnt-zukunft-i-stellenteilung-basisstufe-rund-50-52557"
         ],
         "fr": [
-          "gemeinsam-spielen-zusammen-lernen-hier-beginnt-zukunft-i-stellenteilung-basisstufe-rund-50-52588"
+          "gemeinsam-spielen-zusammen-lernen-hier-beginnt-zukunft-i-stellenteilung-basisstufe-rund-50-52588",
+          "gemeinsam-spielen-zusammen-lernen-hier-beginnt-zukunft-i-stellenteilung-basisstufe-rund-50-52557"
+        ],
+        "de": [
+          "gemeinsam-spielen-zusammen-lernen-hier-beginnt-zukunft-i-stellenteilung-basisstufe-rund-50-52557"
         ]
       },
       "previousSlugs": [
-        "gemeinsam-spielen-zusammen-lernen-hier-beginnt-zukunft-i-stellenteilung-basisstufe-rund-50-52588"
+        "gemeinsam-spielen-zusammen-lernen-hier-beginnt-zukunft-i-stellenteilung-basisstufe-rund-50-52588",
+        "gemeinsam-spielen-zusammen-lernen-hier-beginnt-zukunft-i-stellenteilung-basisstufe-rund-50-52557"
       ],
       "salaryMin": 30500,
       "salaryMax": 49300,
@@ -3012,7 +3018,7 @@
       "companyDomain": "www.bkd.apps.be.ch",
       "title": "Heilpädagog:in - mit der Kraft der Vielfalt Zukunft gestalten",
       "titleByLocale": {
-        "it": "Heilpädagog:in - con der Kraft der Vielfalt Zukunft gestalten",
+        "it": "Heilpädagogik/in - plasmare il futuro con il potere della diversità",
         "en": "Heilpädagogik/in - shape the future with the power of diversity",
         "de": "Heilpädagog:in - mit der Kraft der Vielfalt Zukunft gestalten",
         "fr": "Heilpädagogik/in - façonner l'avenir avec la puissance de la diversité"
@@ -3100,7 +3106,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T23:08:36.739Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "retranslationAttempts": 1
     },
     {
       "id": "ksml-8b696b015919",
@@ -13237,7 +13244,7 @@
       "companyDomain": "www.bkd.apps.be.ch",
       "title": "Schulleitung Saanen (43%) oder Rütti (43 %), kombinierte Schulleitung Saanen und Rütti (ca. 63 %) – zusätzlich Tagesschulleitung (ca. 20 %)",
       "titleByLocale": {
-        "it": "Schulleitung Saanen (43%) o Rütti (43 %), kombinierte Schulleitung Saanen e Rütti (ca. 63 %) – zusätzlich Tagesschulleitung (ca. 20 %)",
+        "it": "Gestione scolastica Saanen (43%) o Rütti (43%), gestione scolastica combinata Saanen e Rütti (circa 63%). gestione scolastica giornaliera supplementare (circa 20 %)",
         "en": "School management Saanen (43%) or Rütti (43%), combined school management Saanen and Rütti (approx. 63%) – additional day school management (approx. 20 %)",
         "de": "Schulleitung Saanen (43%) oder Rütti (43 %), kombinierte Schulleitung Saanen und Rütti (ca. 63 %) – zusätzlich Tagesschulleitung (ca. 20 %)",
         "fr": "Gestion scolaire Saanen (43%) ou Rütti (43%), gestion scolaire combinée Saanen et Rütti (approx. 63%), gestion scolaire supplémentaire (approx. 20 %)"
@@ -13288,10 +13295,9 @@
           "schulleitung-saanen-43-oder-rutti-43-kombinierte-schulleitung-saanen-und-rutti-ca-63-52270"
         ]
       },
-      "needsRetranslation": true,
       "localeMismatchSuppressed": true,
       "localeMismatchSuppressedLen": 4714,
-      "retranslationAttempts": 16,
+      "retranslationAttempts": 17,
       "firstSeenAt": "2026-12-19T22:24:54.615Z",
       "salaryMin": 38400,
       "salaryMax": 62100,
@@ -13308,7 +13314,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T23:08:36.228Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "id": "ksml-ae0b595e191f",
