@@ -45,7 +45,7 @@ export const PROVIDER_LOGOS: Record<string, ProviderLogoEntry> = {
   'wingo':              { domain: 'wingo.ch', localPath: '/images/providers/wingo.png' },
   'aldi-mobile-ch':     { domain: 'aldisuisse.ch', localPath: '/images/providers/aldi-mobile-ch.png' },
   'm-budget-mobile':    { domain: 'm-budget.migros.ch', localPath: '/images/providers/m-budget-mobile.svg' },
-  'digitec-connect':    { domain: 'digitec.ch', localPath: '/images/providers/digitec-connect.png' },
+  'salt-europe-data':   { domain: 'salt.ch', localPath: '/images/providers/salt.png' },
 };
 
 /**
