@@ -1,7 +1,7 @@
 {
   "key": "absolut-liv-ch",
   "label": "absolutLIV AG",
-  "generatedAt": "2027-01-01T22:54:32.648Z",
+  "generatedAt": "2027-01-02T10:59:03.303Z",
   "total": 1,
   "discovered": 94,
   "parsed": 87,
@@ -229,19 +229,20 @@
   "detailRejected": 6,
   "listedUnpublishedCount": 2,
   "listedRetainedCount": 0,
-  "resurrectedJobs": 1,
+  "resurrectedJobs": 2,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
-  "removedCount": 1,
+  "newCount": 0,
+  "updatedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 111047,
-  "avgDurationMs": 111047,
+  "durationMs": 109956,
+  "avgDurationMs": 109956,
   "durationHistory": [
-    111047
+    109956
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "absolut-liv-ch-0334947c82e4",
       "slug": "gelernte-r-logistiker-in-cfc-nach-lehre-region-aarau-absolutliv-ag-region-aarau",
@@ -254,7 +255,7 @@
       "url": "https://absolut-liv.ch/jobs/2240-100005-116-1",
       "source": "absolutLIV AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:54:28.046Z",
+      "crawledAt": "2027-01-02T10:58:59.972Z",
       "addressLocality": "Region Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -277,7 +278,7 @@
       "salaryMax": 93500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T22:54:28.046Z",
+      "validThrough": "2027-02-25T10:58:59.972Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2027-01-01T22:54:28.046Z",
       "_qualityScore": 89,
@@ -289,54 +290,7 @@
       }
     }
   ],
-  "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "absolut-liv-ch-799f36c2a2d0",
-      "slug": "gelernte-r-logistiker-in-cfc-nach-lehre-region-aarau-absolutliv-ag-region-aarau",
-      "company": "absolutLIV AG",
-      "companyKey": "absolut-liv-ch",
-      "companyDomain": "absolut-liv.ch",
-      "title": "Leadership mit Herz: HR-Generalist*in, Region Aarau, 60 - 80%",
-      "location": "Region Aarau",
-      "canton": "AG",
-      "url": "https://absolut-liv.ch/jobs/2240-100054-13-1",
-      "source": "absolutLIV AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2027-01-01T10:54:43.031Z",
-      "addressLocality": "Region Aarau",
-      "addressRegion": "AG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "5034",
-      "streetAddress": "Region Aarau",
-      "category": "Risorse Umane",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "senior",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-27",
-      "postedDate": "2026-11-27",
-      "postingDateSource": "reported",
-      "applyUrl": "https://absolut-liv.ch/jobs/2240-100054-13-1",
-      "salaryMin": 50000,
-      "salaryMax": 74800,
-      "salarySource": "estimated",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T10:54:43.031Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-29T11:14:42.648Z",
-      "_qualityScore": 93,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 18,
-        "translation": 25,
-        "completeness": 25
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "9e63e8cd6e8d12673a4acef020eb7768ec3e5628"
+  "codeCommit": "ecd63a9abf0938202c0bcf746e445dc1d61cbb3c"
 }
