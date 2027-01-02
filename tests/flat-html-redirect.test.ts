@@ -323,6 +323,13 @@ ${metas.join('\n')}
     expect(child.stdout).not.toContain('must-not-leak');
   });
 
+  it('keeps a whole meta tag when a quoted value contains >', () => {
+    const description = '<meta name="description" content="A > B">';
+    const og = "<meta content='C > D' property='og:description' />";
+    expect(extractOgTags(`<!-- ${og} --><title>${description}</title>${description}${og}<meta name="robots" content="noindex">`))
+      .toBe(`${description}\n${og}`);
+  });
+
   it('keeps the parser contract required by the mirrored fast-publish engine', () => {
     const engine = fs.readFileSync(
       path.resolve('packages/articles/engine/flatHtmlRedirect.ts'),
