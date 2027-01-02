@@ -819,6 +819,7 @@ export async function runRobot(deps) {
             ledgerEntries: entry.ledgerEntries,
             confirmDispatched: false,
             ...(res.mediaId ? { mediaId: res.mediaId } : {}),
+            ...(res.mediaIdMissing ? { mediaIdMissing: res.mediaIdMissing } : {}),
             ...(res.music ? { music: res.music } : {}),
             ...(res.creativeVariant ? { creativeVariant: res.creativeVariant } : {}),
             ...(res.aiLabel ? { aiLabel: res.aiLabel } : {}),
