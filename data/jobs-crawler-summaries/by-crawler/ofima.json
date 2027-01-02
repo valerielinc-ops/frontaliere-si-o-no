@@ -1,7 +1,7 @@
 {
   "key": "ofima",
   "label": "Officine idroelettriche della Maggia (Ofima)",
-  "generatedAt": "2027-01-01T21:49:28.184Z",
+  "generatedAt": "2027-01-02T09:51:03.739Z",
   "total": 3,
   "discovered": null,
   "parsed": 3,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 6623,
-  "avgDurationMs": 6623,
+  "durationMs": 5445,
+  "avgDurationMs": 5445,
   "durationHistory": [
-    6623
+    5445
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -42,11 +42,11 @@
       "applyUrl": "https://www.ofima.ch/wp-content/uploads/2026/12/meccatronico-IF-ccif2026-siti-e-linkedin-2.pdf",
       "source": "ofima-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2027-01-01T21:49:25.330Z",
+      "crawledAt": "2027-01-02T09:51:00.952Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T21:49:25.330Z",
+      "validThrough": "2027-03-20T09:51:00.952Z",
       "firstSeenAt": "2026-12-20T09:14:09.542Z",
       "category": "engineering",
       "experienceLevel": "junior",
@@ -84,11 +84,11 @@
       "applyUrl": "https://www.ofima.ch/wp-content/uploads/2026/12/ing.-meccanico-ETH-EPF-o-FH-HES-2.pdf",
       "source": "ofima-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2027-01-01T21:49:24.063Z",
+      "crawledAt": "2027-01-02T09:50:59.966Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T21:49:24.063Z",
+      "validThrough": "2027-03-20T09:50:59.966Z",
       "firstSeenAt": "2026-12-20T09:13:59.506Z",
       "category": "engineering",
       "salaryMin": 56000,
@@ -125,11 +125,11 @@
       "applyUrl": "https://www.ofima.ch/wp-content/uploads/2026/12/ing.-elettrotecnico-ETH-EPF-o-FH-HES-2.pdf",
       "source": "ofima-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2027-01-01T21:49:23.145Z",
+      "crawledAt": "2027-01-02T09:50:59.080Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T21:49:23.145Z",
+      "validThrough": "2027-03-20T09:50:59.080Z",
       "firstSeenAt": "2026-12-20T09:13:51.320Z",
       "category": "engineering",
       "experienceLevel": "mid",
@@ -152,5 +152,5 @@
       }
     }
   ],
-  "codeCommit": "9e63e8cd6e8d12673a4acef020eb7768ec3e5628"
+  "codeCommit": "ecd63a9abf0938202c0bcf746e445dc1d61cbb3c"
 }
