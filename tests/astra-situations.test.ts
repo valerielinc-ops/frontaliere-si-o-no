@@ -1,6 +1,8 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   applyAstraPublication,
+  astraShadowActive,
+  countAstraFollowedPlaces,
   parseAstraSituations,
   projectAstraCrossingNotices,
   projectAstraRoadNotices,
@@ -216,6 +218,33 @@ describe('ASTRA DATEX II offline replay', () => {
   });
 });
 
+describe('ASTRA shadow counts', () => {
+  it('says where every notice in force ends up', () => {
+    const counts = countAstraFollowedPlaces(document([
+      situation('followed', record('1', { title: 'A2 Chiasso-Dogana commerciale: lavori' }), record('2', { title: '' })),
+      situation('a13', record('1', { title: 'A13 San Bernardino verso Mesocco: traffico' })),
+      situation('outside', record('1', { title: 'A2 Dogana Basel-Weil: lavori' })),
+      situation('a1', record('1', { title: 'A1 Zurigo, A21 Martigny: lavori' })),
+      situation('ended', record('1', { title: 'A2 Chiasso: lavori', end: 0 })),
+      situation('revoked', record('1', { title: 'A2 Chiasso-Dogana: lavori', cancel: true })),
+    ].join('')), now, now);
+    expect(counts).toEqual({
+      roads: { A2: 1, A13: 1 },
+      dropped: { noText: 1, otherRoad: 1, outsideStretchOrLater: 1 },
+      customs: { named: 2, located: 2 },
+    });
+  });
+
+  it('accepts only "true" or a UTC time still to come', () => {
+    const at = Date.parse('2027-01-03T10:00:00Z');
+    expect(astraShadowActive('true', at)).toBe(true);
+    expect(astraShadowActive('2027-01-03T10:00:01Z', at)).toBe(true);
+    for (const value of [undefined, '', 'false', '1', '2027-01-03T10:00:00Z', '2027-01-04', '2027-13-40T10:00:00Z']) {
+      expect(astraShadowActive(value, at)).toBe(false);
+    }
+  });
+});
+
 describe('ASTRA shadow on the canton collector full', () => {
   const flag = 'ASTRA_ROAD_EVENTS_SHADOW_ENABLED';
 
@@ -334,6 +363,14 @@ describe('ASTRA shadow on the canton collector full', () => {
       records: { valid: 1 }, canonicalLocated: 1, publicationAgeSeconds: 0,
     });
     expect(on.shadow[0]).not.toMatch(/test-only-private-id|Chiasso|<s:Envelope|http/u);
+
+    // A value with an end time switches the comparison off by itself.
+    const until = (offset: number) => new Date(now + offset).toISOString().replace(/\.\d+/u, '');
+    const inTime = await collect(xml, until(3_600_000));
+    expect(inTime.shadow).toEqual(on.shadow);
+    const ended = await collect(xml, until(-3_600_000));
+    expect(ended.shadow).toEqual([]);
+    expect(ended.outputs).toEqual(off.outputs);
 
     // The canton parser accepts the legacy tag layout despite a wrong namespace.
     const bad = await collect(xml.replace('http://datex2.eu/schema/2/2_0', 'https://example.test/'), 'true', 1);
