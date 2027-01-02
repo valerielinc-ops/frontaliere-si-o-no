@@ -154,6 +154,10 @@ jobs:
             exit "$backfill_status"
           fi
 
+      # Controlli del dry-run
+      # - Storia completa e confronto fra archivio iniziale, candidato e consolidato.
+      # - Totali concordi, nessuna violazione e nessun campione troncato per l’esito verde.
+      # - Al massimo 2.000 esempi integrali per motivo e crawler nell’artefatto.
       - name: Upload dry-run route-equivalence evidence
         if: always() && github.event_name == 'workflow_dispatch' && (inputs.dry_run == true || inputs.dry_run == 'true')
         uses: actions/upload-artifact@v6

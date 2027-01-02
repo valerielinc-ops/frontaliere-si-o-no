@@ -96,6 +96,7 @@ describe('backfill dry-run summary gate', () => {
     const routeFile = path.join(tempDir, 'routes.jsonl');
     const before = new Map();
     const after = new Map();
+    const added = new Set<string>();
     for (let index = 0; index < 2_500; index += 1) {
       const slug = `coop-route-${index}-${'x'.repeat(180)}`;
       const routeKey = `/cerca-lavoro-ticino/${slug}`;
@@ -103,23 +104,30 @@ describe('backfill dry-run summary gate', () => {
         record: { id: `coop-${index}`, slug },
         identities: new Set([`id:coop-${index}`]),
         locale: 'it',
+        source: 'active',
         slug,
         canton: 'TI',
         routeResolved: true,
       };
-      before.set(routeKey, [holder]);
+      if (index === 0) before.set(routeKey, [holder]);
+      else added.add(routeKey);
       after.set(routeKey, [holder]);
     }
     try {
-      writeRouteEvidenceJsonl(routeFile, 'coop-ticino', before, after, () => false);
+      writeRouteEvidenceJsonl(routeFile, {
+        crawlerKey: 'coop-ticino', beforeByKey: before, candidateByKey: after, afterByKey: after,
+        isAmbiguousIdentity: () => false, reasons: { added },
+      });
       const lines = fs.readFileSync(routeFile, 'utf8').trimEnd().split('\n');
-      expect(lines).toHaveLength(2_502);
+      expect(lines).toHaveLength(2_002);
       expect(Math.max(...lines.map((line) => line.length))).toBeLessThan(1_048_576);
 
       const input = report({
         routeEvidenceRecords: 1,
         reports: [{
           ...report().reports[0],
+          routesAdded: 2_499, ambiguousRoutes: 0, preexistingAmbiguousRoutes: 0,
+          duplicateArchiveRoutes: 0, collapseLostRoutes: 0,
           routesBefore: undefined,
           routesAfter: undefined,
         }],
@@ -129,11 +137,56 @@ describe('backfill dry-run summary gate', () => {
         expectedCommitsByKey: { 'coop-ticino': 672 },
         expectedHistorySince: input.historySince,
       });
-      expect(summary.complete).toBe(true);
+      expect(summary.complete).toBe(false);
+      expect(summary.perCrawler[0]).toMatchObject({ added: 2_499, unchanged: 1, truncated: true });
+      expect(summary.errors).toEqual(['coop-ticino: route evidence is truncated']);
       expect(summary.lost).toBe(0);
       expect(summary.ownerChanged).toBe(0);
     } finally {
       fs.rmSync(tempDir, { recursive: true, force: true });
+    }
+  });
+
+  it('riconta un titolare ignoto perso nel candidato e un nuovo titolare di una rotta già non risolta', async () => {
+    const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'backfill-route-delta-'));
+    const file = path.join(directory, 'routes.jsonl');
+    const resolved = '/cerca-lavoro-ticino/contabile';
+    const unresolved = 'unresolved:["it","venditore"]';
+    const holder = (slug: string, id?: string) => ({
+      record: { slug, ...(id ? { id } : {}) },
+      source: 'active',
+      identities: new Set(id ? [`id:${id}`] : []),
+      locale: 'it', slug, canton: slug === 'contabile' ? 'TI' : '',
+      routeResolved: slug === 'contabile',
+    });
+    const old = holder('venditore', 'venditore-1');
+    const before = new Map([[resolved, [holder('contabile')]], [unresolved, [old]]]);
+    const candidate = new Map([
+      [resolved, [holder('contabile', 'contabile-1')]],
+      [unresolved, [holder('venditore', 'venditore-2')]],
+    ]);
+    try {
+      writeRouteEvidenceJsonl(file, {
+        crawlerKey: 'coop-ticino', beforeByKey: before, candidateByKey: candidate, afterByKey: before,
+        isAmbiguousIdentity: () => false,
+        reasons: { ownerChanged: new Set([resolved, unresolved]), unresolved: new Set([unresolved]) },
+      });
+      const input = report({
+        routeEvidenceRecords: 1, reports: [{
+          ...report().reports[0], routesAdded: 0, ownerChanged: 2, unresolvedRoutes: 1,
+          ambiguousRoutes: 0, preexistingAmbiguousRoutes: 0, duplicateArchiveRoutes: 0, collapseLostRoutes: 0,
+          refusedRoutes: 2,
+        }],
+      });
+      const routeEvidence = parseRouteEvidenceJsonl(fs.readFileSync(file, 'utf8'));
+      const summary = await summarizeBackfillDryRun(input, { routeEvidence });
+      expect(summary).toMatchObject({ complete: false, ownerChanged: 2, unresolvedRoutes: 1 });
+      expect(summary.errors).not.toEqual(expect.arrayContaining([expect.stringMatching(/does not match|inconsistent/)]));
+      routeEvidence[1].sampledFor = ['lost'];
+      const inconsistent = await summarizeBackfillDryRun(input, { routeEvidence });
+      expect(inconsistent.errors.join(' ')).toContain('sample reasons do not match route evidence');
+    } finally {
+      fs.rmSync(directory, { recursive: true, force: true });
     }
   });
 

@@ -3,7 +3,8 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { processSlice } from '../scripts/backfill-expired-from-history.mjs';
+import { parseRouteEvidenceJsonl, summarizeBackfillDryRun } from '../scripts/ci/summarize-backfill-dry-run.mjs';
+import { processSlice, writeRouteEvidenceJsonl } from '../scripts/backfill-expired-from-history.mjs';
 
 const daysAgo = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
 
@@ -32,9 +33,14 @@ function backfill(history: object[], archive: object[]) {
     writeFileSync(expiredPath, JSON.stringify(archive));
     git(['commit', '-qam', 'current']);
     const before = readFileSync(expiredPath, 'utf8');
-    const result = processSlice('acme.json', { rootDir: root });
+    const routeFile = path.join(root, 'routes.jsonl');
+    const result = processSlice('acme.json', {
+      rootDir: root,
+      onRouteEvidence: (evidence) => writeRouteEvidenceJsonl(routeFile, evidence),
+    });
+    const routeEvidence = parseRouteEvidenceJsonl(readFileSync(routeFile, 'utf8'));
     const after = readFileSync(expiredPath, 'utf8');
-    return { result, written: after !== before, slugs: JSON.parse(after).map((job: { slug: string }) => job.slug).sort() };
+    return { result, routeEvidence, written: after !== before, slugs: JSON.parse(after).map((job: { slug: string }) => job.slug).sort() };
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
@@ -57,18 +63,31 @@ describe('expired backfill: routes two postings already share on disk', () => {
     location: 'Chiasso', canton: 'TI', firstSeenAt: daysAgo(40),
   };
 
-  it('recovers the other jobs and leaves both postings as they are', () => {
-    const { result, written, slugs } = backfill([dropped], [recent, earlier]);
+  it('recovers the other jobs and leaves both postings as they are', async () => {
+    const { result, routeEvidence, written, slugs } = backfill([dropped], [recent, earlier]);
     expect(result).toMatchObject({ refusedRoutes: 0, ambiguousRoutes: 0, lost: 0, ownerChanged: 0, added: 1 });
     expect(result?.preexistingAmbiguousRoutes).toBeGreaterThan(0);
     expect(written).toBe(true);
     expect(slugs).toEqual([dropped.slug, recent.slug, earlier.slug].sort());
+    const summary = await summarizeBackfillDryRun({
+      schemaVersion: 1, historySince: 'all', complete: true, requestedKeys: ['acme'],
+      reports: [result], routeEvidenceRecords: 1, elapsedSeconds: 1,
+    }, { routeEvidence });
+    expect(summary.errors).toEqual([]);
+    expect(summary.complete).toBe(true);
+  });
+
+  it('segnala che non c’è lavoro quando l’archivio rimane invariato', () => {
+    const { result, written } = backfill([], [recent, earlier]);
+    expect(result).toMatchObject({ outcome: 'nothing-to-recover', refusedRoutes: 0, lostJobs: 0 });
+    expect(written).toBe(false);
   });
 
   it('still refuses a conflict that the recovery itself would create', () => {
     const { result, written } = backfill([dropped, { ...earlier, id: 'acme-1', previousSlugs: [shared] }], [recent]);
     expect(result?.ambiguousRoutes).toBeGreaterThan(0);
     expect(result?.refusedRoutes).toBeGreaterThan(0);
+    expect(result).toMatchObject({ added: 0, lostJobs: 2, proposed: { added: 2 } });
     expect(written).toBe(false);
   });
 
