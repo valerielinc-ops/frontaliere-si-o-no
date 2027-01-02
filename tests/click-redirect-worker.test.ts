@@ -73,8 +73,9 @@ describe('a click on one of our pages', () => {
     expect(upstream).toBe(link.replace(TRACKER_HOST, MAILEROO_HOST));
     expect(init.redirect).toBe('manual');
     expect(init.headers.get('User-Agent')).toBe('Mozilla/5.0 test');
-    // A single address: Maileroo records this header verbatim.
-    expect(init.headers.get('X-Forwarded-For')).toBe('203.0.113.7');
+    expect(init.headers.get('X-Real-IP')).toBe('203.0.113.7');
+    // Cloudflare appends the visitor here, and Maileroo records it verbatim.
+    expect(init.headers.get('X-Forwarded-For')).toBeNull();
     expect(init.headers.get('Cookie')).toBeNull();
   });
 
@@ -160,8 +161,7 @@ describe('everything else reaches Maileroo whole', () => {
     expect(sent.redirect).toBe('manual');
     expect(sent.headers.get('User-Agent')).toBe('Mozilla/5.0 test');
     expect(sent.headers.get('X-Real-IP')).toBe('203.0.113.7');
-    // Towards our own host Cloudflare writes this header itself.
-    expect(sent.headers.get('X-Forwarded-For')).toBe(host === MAILEROO_HOST ? '203.0.113.7' : null);
+    expect(sent.headers.get('X-Forwarded-For')).toBeNull();
   });
 
   it('other methods keep their method and body', async () => {
