@@ -10,6 +10,7 @@ const mocks = vi.hoisted(() => ({
   checkout: vi.fn(),
   track: vi.fn(),
   markPaymentAttempt: vi.fn(async () => true),
+  resume: vi.fn(),
 }));
 
 const job = vi.hoisted(() => ({
@@ -62,6 +63,7 @@ vi.mock('@/services/assistedApplicationCheckout', async (importOriginal) => ({
 vi.mock('@/services/assistedApplicationPaymentRecovery', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/services/assistedApplicationPaymentRecovery')>()),
   markAssistedApplicationPaymentAttempt: mocks.markPaymentAttempt,
+  resumeAssistedApplicationPayment: mocks.resume,
 }));
 
 vi.mock('@/services/sumUpPaymentWidgetResources', () => ({
@@ -135,6 +137,7 @@ beforeEach(() => {
   mocks.checkout.mockResolvedValue({ ok: true, paymentProvider: 'sumup', checkoutId: 'checkout-1', orderId: 'order-1', amountCents: 399 });
   mocks.markPaymentAttempt.mockReset();
   mocks.markPaymentAttempt.mockResolvedValue(true);
+  mocks.resume.mockReset();
   mocks.track.mockClear();
   mount.mockClear();
   submit.mockClear();
@@ -188,6 +191,29 @@ describe('wallet payments on the board', () => {
     expect(screen.getByTestId('assisted-application-card-check-payment')).toBeEnabled();
     expect(submit).not.toHaveBeenCalled();
     expect(mocks.markPaymentAttempt).not.toHaveBeenCalled();
+  });
+
+  it('opens the form again for another card when SumUp refuses the payment, without leaving the page', async () => {
+    await openPaymentForm();
+    mocks.resume.mockResolvedValue({
+      ok: true, status: 'open', paymentProvider: 'sumup', orderId: 'order-1', checkoutId: 'checkout-1',
+      amountCents: 399, recoveryState: 'retryable', attemptEnded: true,
+    });
+    walletAnswers('sent');
+    walletAnswers('success', { status: 'FAILED' });
+    await settle();
+    act(() => sdk().onLoad?.());
+
+    expect(mocks.resume).toHaveBeenCalledExactlyOnceWith('order-1', account, { verifyPaymentStatus: true, expectedCheckoutId: 'checkout-1' });
+    expect(eventParams('checkout_failed')).toEqual([expect.objectContaining({ reason: 'payment_failed' })]);
+    expect(mount).toHaveBeenCalledTimes(2);
+    expect(screen.getByTestId('assisted-application-card-error')).toHaveTextContent(/errorRefused|rifiutato/);
+    expect(payButton()).toBeEnabled();
+
+    fireEvent.click(payButton());
+    await settle();
+    expect(mocks.markPaymentAttempt).toHaveBeenCalledExactlyOnceWith('order-1', 'checkout-1', 'now', 'it', account);
+    expect(submit).toHaveBeenCalledTimes(1);
   });
 
   it('goes to the order page when a wallet payment succeeds', async () => {

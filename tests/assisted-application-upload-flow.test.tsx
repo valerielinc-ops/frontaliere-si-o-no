@@ -859,6 +859,20 @@ describe('assisted application consent and CV upload flow', () => {
     await screen.findByRole('button', { name: itCore['jobBoard.assisted.confirmConsent'] });
   });
 
+  it.each([[true, 1], [undefined, 0]])('reopens the form of an order, and says whether the last payment was refused (%s)', async (attemptEnded, shown) => {
+    orderData = paidOrder({
+      paymentStatus: 'failed', paymentFailureReason: 'payment_not_confirmed', submissionStatus: 'awaiting_payment',
+      paymentProvider: 'sumup', sumupCheckoutId: 'sumup-refused',
+    });
+    mocks.fetch.mockResolvedValue({ ok: true, status: 200, json: async () => ({
+      ok: true, status: 'open', paymentProvider: 'sumup', checkoutId: 'sumup-refused', orderId: ORDER_ID, recoveryState: 'retryable', attemptEnded,
+    }) });
+    render(<AssistedApplicationUpload orderId={ORDER_ID} />);
+    await screen.findByRole('dialog', { name: 'SumUp' });
+    await waitFor(() => expect(screen.getByTestId('assisted-application-card-submit')).toBeEnabled());
+    expect(screen.queryAllByText(itCore['jobBoard.assisted.card.errorRefused'])).toHaveLength(shown);
+  });
+
   it('hears the retry allowed by a status check like the first attempt, and no longer the previous one', async () => {
     orderData = paidOrder({ paymentStatus: 'pending', submissionStatus: 'awaiting_payment', paymentProvider: 'sumup', sumupCheckoutId: 'sumup-retry' });
     mocks.fetch.mockResolvedValue({ ok: true, status: 200, json: async () => ({

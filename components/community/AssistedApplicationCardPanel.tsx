@@ -8,6 +8,7 @@ import {
   ASSISTED_APPLICATION_PRICE_EUR_CENTS,
   getAssistedApplicationSumUpResponseReason,
 } from '@/services/assistedApplicationExperiment';
+import { isSumUpPaymentRefused } from '@/services/sumUpPaymentResponse';
 import {
   ASSISTED_APPLICATION_ON_SUBMISSION_PRICE_EUR_CENTS,
   type AssistedApplicationPaymentOption,
@@ -103,6 +104,9 @@ export default function AssistedApplicationCardPanel({
   // A payment may be on its way from this form: our button was pressed, or SumUp answered for a wallet (Apple Pay,
   // Google Pay), whose button never passes through ours. Only a definitive `invalid` clears it.
   const paymentAttemptContextKeyRef = useRef<string | null>(null);
+  // The last payment was refused: once the order is free again the new form says so, until the next attempt.
+  const refusedRef = useRef(false);
+  const [refusedContextKey, setRefusedContextKey] = useState<string | null>(null);
   useLayoutEffect(() => {
     if (activeWidgetContextKeyRef.current !== widgetContextKey) {
       // The acknowledgement belongs to this mounted option/checkout/widget context only.
@@ -158,6 +162,10 @@ export default function AssistedApplicationCardPanel({
       setPaymentCheckAvailable(true);
     }
     if (!confirmedReset && (paymentCheckStatus !== 'idle' || submittingRef.current || paymentCheckRequired)) return;
+    if (confirmedReset) {
+      setRefusedContextKey(refusedRef.current ? widgetContextKey : null);
+      refusedRef.current = false;
+    }
     clearResponseTimeout();
     submittingRef.current = false;
     setSubmitting(false);
@@ -196,6 +204,7 @@ export default function AssistedApplicationCardPanel({
       submittingRef.current = true;
       setSubmitting(true);
       setLocalError(null);
+      setRefusedContextKey(null);
       if (startedByWallet && type === 'sent') startResponseTimeout();
     }
     if (type === 'invalid') {
@@ -264,8 +273,13 @@ export default function AssistedApplicationCardPanel({
       ...(markedAttemptInvalid ? { markedAttemptInvalid: true } : {}),
       ...(noPaymentAttempt ? { noPaymentAttempt: true } : {}),
     });
+    // SumUp itself says that the payment ended: the order is checked at once, without waiting for a press.
+    if (!registering && isSumUpPaymentRefused(type, body)) {
+      refusedRef.current = true;
+      onCheckPayment?.();
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [checkoutId, clearResponseTimeout, onResponse, option, paymentCheckStatus, registering, startResponseTimeout, t, widgetContextKey, widgetResetKey]);
+  }, [checkoutId, clearResponseTimeout, onCheckPayment, onResponse, option, paymentCheckStatus, registering, startResponseTimeout, t, widgetContextKey, widgetResetKey]);
 
   const markLoaded = useCallback((formOption: AssistedApplicationPaymentOption, formCheckoutId: string) => {
     if (activeWidgetContextKeyRef.current !== widgetContextKey || formOption !== option || formCheckoutId !== checkoutId) return;
@@ -291,6 +305,7 @@ export default function AssistedApplicationCardPanel({
     paymentAttemptContextKeyRef.current = widgetContextKey;
     setSubmitting(true);
     setLocalError(null);
+    setRefusedContextKey(null);
     try {
       if (!reusingConfirmedInvalidMarker) {
         // Record the exact order/checkout before SumUp receives submit().
@@ -321,7 +336,9 @@ export default function AssistedApplicationCardPanel({
     }
   };
 
-  const message = localError || error || (paymentCheckRequired ? t('jobBoard.assisted.card.errorNoResponse') : null);
+  const message = localError || error
+    || (paymentCheckRequired ? t('jobBoard.assisted.card.errorNoResponse') : null)
+    || (refusedContextKey === widgetContextKey ? t('jobBoard.assisted.card.errorRefused') : null);
   const reusingConfirmedInvalidMarker = confirmedMarkerContextKeyRef.current === widgetContextKey
     && invalidRetryContextKeyRef.current === widgetContextKey;
   const waiting = submitting || (!reusingConfirmedInvalidMarker && (busy || paymentCheckRequired || paymentCheckStatus !== 'idle'));

@@ -81,6 +81,18 @@ describe('SumUpPaymentWidget', () => {
     expect(screen.getByRole('dialog')).toHaveAttribute('aria-busy', 'false');
   });
 
+  it.each([
+    ['a refused payment answered as a success', 'success', { status: 'FAILED' }, 'fail'],
+    ['a payment that went through', 'success', { status: 'PAID' }, 'success'],
+    ['a payment still pending', 'success', { status: 'PENDING' }, 'success'],
+    ['a new bank step on a checkout refused before', 'auth-screen', { status: 'FAILED' }, 'auth-screen'],
+  ])('tells the caller what became of %s', async (_label, type, body, told) => {
+    const { onResponse } = renderWidget();
+    await act(async () => {});
+    act(() => mount.mock.calls[0][0].onResponse(type, body));
+    expect(onResponse).toHaveBeenCalledExactlyOnceWith(told, body);
+  });
+
   it('keeps the separate sheet header and mounts the registration checkout in the card panel', async () => {
     const onClose = vi.fn();
     const cardProps = { locale: 'it' as const, onClose, onError: vi.fn(), onResponse: vi.fn() };

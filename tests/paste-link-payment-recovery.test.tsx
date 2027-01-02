@@ -12,7 +12,7 @@ const mocks = vi.hoisted(() => ({
   checkout: vi.fn(),
   resume: vi.fn(),
   submit: vi.fn(),
-  answer: (() => {}) as (type: string) => void,
+  answer: (() => {}) as (type: string, body?: unknown) => void,
 }));
 
 vi.mock('@/services/firebase', () => ({ fetchAndActivate: async () => false, getPublicConfigValue: vi.fn(async () => 'on') }));
@@ -43,7 +43,7 @@ vi.mock('@/components/community/AssistedApplicationUpload', () => ({ default: ()
 // SumUp's form: `mocks.answer` is what it reports, by itself (a wallet) or after our submit.
 vi.mock('@/components/community/SumUpPaymentWidget', () => ({
   default: ({ checkoutId, onReady, onResponse, submitRef }: Record<string, any>) => {
-    mocks.answer = (type) => onResponse(type, {});
+    mocks.answer = (type, body = {}) => onResponse(type, body);
     React.useEffect(() => {
       submitRef.current = mocks.submit;
       // As the real widget: ready only after the panel's own reset effect.
@@ -71,7 +71,7 @@ async function settle() {
 }
 const payButton = () => screen.getByTestId('assisted-application-card-submit');
 const checkButton = () => screen.getByTestId('assisted-application-card-check-payment');
-const answers = (type: string) => act(() => mocks.answer(type));
+const answers = (type: string, body?: unknown) => act(() => mocks.answer(type, body));
 async function click(element: HTMLElement) {
   fireEvent.click(element);
   await settle();
@@ -140,6 +140,23 @@ describe('PasteLinkApplicationPage: a payment without a certain outcome', () => 
     expect(payButton()).toBeDisabled();
     expect(checkButton()).toBeEnabled();
     expect(mocks.submit).toHaveBeenCalledTimes(1);
+  });
+
+  it('lets the candidate try another card once SumUp refused our press and the server finds it ended', async () => {
+    await openPayment();
+    await click(payButton());
+    mocks.resume.mockResolvedValueOnce(open);
+    answers('fail', { status: 'FAILED' });
+    await settle();
+    expect(mocks.resume).toHaveBeenCalledExactlyOnceWith('order-1', user, { verifyPaymentStatus: true, expectedCheckoutId: 'checkout-1' });
+    expect(payButton()).toBeDisabled();
+
+    mocks.resume.mockResolvedValueOnce({ ...open, attemptEnded: true });
+    await click(checkButton());
+    expect(payButton()).toBeEnabled();
+    expect(screen.getByTestId('assisted-application-card-error')).toHaveTextContent('jobBoard.assisted.card.errorRefused');
+    await click(payButton());
+    expect(mocks.submit).toHaveBeenCalledTimes(2);
   });
 
   it('says that the posting closed when nothing but a wallet has answered, and stays locked after our own submit', async () => {

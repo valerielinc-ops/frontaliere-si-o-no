@@ -1010,6 +1010,7 @@ const deCore: Record<string, string> = {
  'jobBoard.assisted.card.errorChooseMethod': 'Wähle zuerst, wie du bezahlen möchtest: Karte oder PayPal.',
  'jobBoard.assisted.card.errorCancelled': 'Zahlung abgebrochen: Es wurde nichts abgebucht.',
  'jobBoard.assisted.card.errorNoResponse': 'Keine Antwort vom Zahlungsvorgang. Prüfe deine Verbindung und versuche es erneut.',
+ 'jobBoard.assisted.card.errorRefused': 'Die Zahlung wurde abgelehnt: Es wurde nichts abgebucht. Versuche es mit einer anderen Karte oder mit PayPal.',
  'jobBoard.assisted.card.errorInvalidRegister': 'Prüfe die Kartendaten und aktiviere, falls vorhanden, „Für zukünftige Zahlungen speichern“.',
  'jobBoard.assisted.paidConfirmedAuthorized': 'Karte hinterlegt: Heute musst du nichts bezahlen. Wir belasten {amount} erst, wenn die Bewerbung versendet ist. Du kannst jetzt den Lebenslauf und die nötigen Angaben für diese Stelle senden.',
  'jobBoard.assisted.chargeFailed.body': 'Die Bewerbung wurde versendet, aber wir konnten {amount} nicht von deiner Karte abbuchen. Du kannst jetzt mit einer Karte deiner Wahl bezahlen.',

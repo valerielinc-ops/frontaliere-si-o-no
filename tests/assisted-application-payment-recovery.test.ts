@@ -345,6 +345,7 @@ describe('assisted-application payment recovery policy', () => {
       verifyPaymentStatus: true,
       retrieveSumUp: vi.fn(async () => ({ id: 'sumup-same', checkout_reference: order.orderId, amount: 1.99, currency: 'EUR', status: 'PENDING', transactions: [] })),
       createSumUp: create,
+      nowMs: NOW,
     } as any);
 
     expect(result).toEqual({ status: 'pending' });
@@ -401,6 +402,96 @@ describe('assisted-application payment recovery policy', () => {
     expect(retryCreate).not.toHaveBeenCalled();
     expect(retryLookup).toHaveBeenCalledOnce();
     expect(retriedDb.store.assisted_applications[retriedOrder.orderId].sumupCheckoutId).toBe('sumup-same');
+  });
+
+  describe('a payment that SumUp refused, or that the candidate left half way', () => {
+    const MINUTE = 60_000;
+    const at = (minutesAgo: number) => new Date(NOW - minutesAgo * MINUTE).toISOString();
+    const inspect = async (overrides: Row, checkout: Row) => {
+      const order = pendingOrder('order-next-card', { paymentProvider: 'sumup', sumupCheckoutId: 'sumup-same', ...overrides });
+      const db = makeDb({ assisted_applications: { [order.orderId]: order } });
+      const createSumUp = vi.fn();
+      const result = await recovery.inspectPendingAssistedApplicationPayment({
+        db, orderId: order.orderId, order, nowMs: NOW, verifyPaymentStatus: true, createSumUp,
+        retrieveSumUp: vi.fn(async () => ({ id: 'sumup-same', checkout_reference: order.orderId, amount: 1.99, currency: 'EUR', ...checkout })),
+      } as any);
+      expect(createSumUp).not.toHaveBeenCalled();
+      return { result, stored: db.store.assisted_applications[order.orderId] };
+    };
+    const mark = (minutesAgo: number) => ({
+      paymentAttemptStartedAt: new Date(NOW - minutesAgo * MINUTE), paymentAttemptStartedCheckoutId: 'sumup-same',
+    });
+    const refused = (minutesAgo: number, id = 'txn-1') => ({ id, status: 'FAILED', timestamp: at(minutesAgo) });
+
+    it.each([
+      ['by a wallet, with no press recorded', {}, [refused(1)]],
+      ['after our button, whose press it answers', mark(2), [refused(1)]],
+      ['twice, the last one recorded by the webhook', { sumupTransactionId: 'txn-2' }, [refused(9), refused(1, 'txn-2')]],
+    ])('offers the same checkout to the next card when it was refused %s', async (_label, overrides, transactions) => {
+      const { result, stored } = await inspect({
+        paymentStatus: 'failed', paymentFailureReason: 'payment_not_confirmed', checkoutSessionStatus: 'failed', ...overrides,
+      }, { status: 'FAILED', transactions });
+      expect(result).toEqual({ status: 'retryable', checkoutId: 'sumup-same', attemptEnded: true });
+      expect(stored).toMatchObject({
+        paymentStatus: 'pending', submissionStatus: 'awaiting_payment', checkoutSessionStatus: 'open', paymentFailureReason: null,
+        paymentAttemptStartedAt: null, paymentAttemptStartedCheckoutId: null, sumupCheckoutId: 'sumup-same',
+      });
+    });
+
+    it.each([
+      ['a press made after the refusal has no answer yet', mark(1), [refused(5)]],
+      ['a press recorded at an unreadable time', { ...mark(1), paymentAttemptStartedAt: '__server_timestamp__' }, [refused(0)]],
+      ['another attempt is waiting for the bank', {}, [refused(5), { id: 'txn-2', status: 'PENDING', timestamp: at(1) }]],
+      ['an attempt went through', {}, [refused(60), { id: 'txn-2', status: 'SUCCESSFUL', timestamp: at(50) }]],
+      ['an attempt has a state SumUp does not document', {}, [refused(60), { id: 'txn-2', status: 'UNKNOWN', timestamp: at(50) }]],
+      ['the recorded payment is not among those listed', { sumupTransactionId: 'txn-other' }, [refused(5)]],
+    ])('keeps it closed when %s', async (_label, overrides, transactions) => {
+      const { result, stored } = await inspect(overrides, { status: 'FAILED', transactions });
+      expect(result).toEqual({ status: 'terminal', checkoutId: 'sumup-same', terminalStatus: 'FAILED' });
+      expect(stored).toMatchObject(overrides);
+    });
+
+    it.each([
+      ['a press without any payment', mark, () => []],
+      ['a PayPal window left open', () => ({}), (minutes: number) => [{ id: 'txn-1', status: 'PENDING', timestamp: at(minutes) }]],
+    ])('waits 15 minutes before it gives up on %s', async (_label, overrides, transactions) => {
+      expect((await inspect(overrides(14), { status: 'PENDING', transactions: transactions(14) })).result).toEqual({ status: 'pending' });
+      const { result, stored } = await inspect(overrides(15), { status: 'PENDING', transactions: transactions(15) });
+      expect(result).toEqual({ status: 'retryable', checkoutId: 'sumup-same' });
+      expect(stored.paymentAttemptStartedAt).toBeNull();
+    });
+
+    it('changes nothing else on an order whose fee failed, nor on one whose card was registered meanwhile', async () => {
+      for (const paymentStatus of ['charge_failed', 'authorized']) {
+        const { result, stored } = await inspect(
+          { paymentOption: 'on_submission', paymentStatus, submissionStatus: 'submitted' },
+          { status: 'FAILED', transactions: [refused(1)] },
+        );
+        expect(result).toMatchObject({ status: 'retryable' });
+        expect(stored).toMatchObject({ paymentStatus, submissionStatus: 'submitted' });
+      }
+    });
+
+    it('records the next press on the same checkout, which a status check then sees under way', async () => {
+      const order = pendingOrder('order-second-press', {
+        paymentProvider: 'sumup', sumupCheckoutId: 'sumup-same', ...mark(3),
+        paymentStatus: 'failed', paymentFailureReason: 'payment_not_confirmed',
+      });
+      const db = makeDb({ assisted_applications: { [order.orderId]: order } });
+      mocks.retrieveSumUpCheckout.mockResolvedValue({
+        id: 'sumup-same', checkout_reference: order.orderId, amount: 1.99, currency: 'EUR', status: 'FAILED', transactions: [refused(2)],
+      });
+      const ask = (body: Row) => recovery.handleResumeAssistedApplicationPayment({
+        method: 'POST', body: { orderId: order.orderId, quotedPriceEurCents: 399, expectedCheckoutId: 'sumup-same', ...body },
+      }, { db: db as any, postingClosed: mocks.postingClosedForOrder, nowMs: NOW } as any);
+
+      expect(await ask({ verifyPaymentStatus: true })).toMatchObject({
+        status: 200, body: { status: 'open', checkoutId: 'sumup-same', recoveryState: 'retryable', attemptEnded: true },
+      });
+      expect(await ask({ markPaymentAttemptStarted: true })).toMatchObject({ status: 200, body: { attemptRecorded: true } });
+      expect(await ask({ markPaymentAttemptStarted: true })).toMatchObject({ status: 409, body: { error: 'payment_processing' } });
+      expect(await ask({ verifyPaymentStatus: true })).toMatchObject({ status: 200, body: { status: 'terminal', terminalStatus: 'FAILED' } });
+    });
   });
 
   it('keeps a PENDING checkout locked when the pre-submit marker commits during SumUp retrieval', async () => {

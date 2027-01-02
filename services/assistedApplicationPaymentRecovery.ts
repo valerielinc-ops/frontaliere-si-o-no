@@ -37,6 +37,8 @@ export interface AssistedApplicationPaymentRecoverySumUpResult {
   amountCents?: number;
   /** Present only for a read-only verification of the exact checkout. */
   recoveryState?: 'retryable' | 'terminal';
+  /** `retryable` after a payment that SumUp lists as ended (a refused card), not because no payment is known. */
+  attemptEnded?: boolean;
   terminalStatus?: 'FAILED' | 'EXPIRED';
 }
 

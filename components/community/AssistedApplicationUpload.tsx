@@ -545,7 +545,7 @@ export default function AssistedApplicationUpload({
         setSumUpPaymentBusy(false);
         setSumUpPaymentWidgetResetKey((key) => key + 1);
         setSumUpPayment(payment);
-        setSumUpPaymentError(null);
+        setSumUpPaymentError(result.attemptEnded ? t('jobBoard.assisted.card.errorRefused') : null);
         return;
       }
       if (result.url) {

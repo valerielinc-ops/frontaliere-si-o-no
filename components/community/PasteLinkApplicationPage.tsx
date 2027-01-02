@@ -20,6 +20,7 @@ import {
   ASSISTED_APPLICATION_PRICE_EUR_CENTS,
   trackAssistedApplicationEvent,
 } from '@/services/assistedApplicationExperiment';
+import { isSumUpPaymentRefused } from '@/services/sumUpPaymentResponse';
 import { getAssistedApplicationPaymentRecoveryErrorCode, resumeAssistedApplicationPayment } from '@/services/assistedApplicationPaymentRecovery';
 import {
   previewExternalPosting,
@@ -89,6 +90,7 @@ export default function PasteLinkApplicationPage({
   const [exitQuestionRequested, setExitQuestionRequested] = useState(false);
   const paymentSubmittedRef = useRef(false);
   const paymentUncertainRef = useRef(false);
+  const paymentRefusedRef = useRef(false);
   // Counts SumUp's answers, so that a status check started before the last one cannot free the pay button.
   const paymentAnswersRef = useRef(0);
   // Each check has a number and remembers its link: an answer for another link, or for a check that is over, is dropped.
@@ -302,8 +304,9 @@ export default function PasteLinkApplicationPage({
     if (waiting) void checkLink(waiting);
   }, [signedIn, authLoading, switchState, checking, link, checkLink]);
 
-  const handlePaymentResponse = useCallback((type: string) => {
+  const handlePaymentResponse = useCallback((type: string, body?: unknown) => {
     if (!payment) return;
+    paymentRefusedRef.current = isSumUpPaymentRefused(type, body);
     if (type === 'invalid' && !paymentUncertainRef.current) paymentSubmittedRef.current = false;
     if (type === 'success' || isAssistedPaymentStartedResponse(type) || type === 'fail' || type === 'error' || type === 'timeout') {
       paymentUncertainRef.current = true;
@@ -354,9 +357,11 @@ export default function PasteLinkApplicationPage({
         return;
       }
       // This page records no attempt on the server before our button submits, so after a press `retryable` only
-      // says that the server knows of none: it frees the form when nothing but a wallet has answered.
+      // says that the server knows of none: it frees the form when nothing but a wallet has answered, or when
+      // SumUp refused that press and the server finds it ended.
       if (result.paymentProvider === 'sumup' && result.status === 'open' && result.recoveryState === 'retryable'
-        && result.checkoutId && !paymentSubmittedRef.current && answers === paymentAnswersRef.current) {
+        && result.checkoutId && answers === paymentAnswersRef.current
+        && (!paymentSubmittedRef.current || (paymentRefusedRef.current && result.attemptEnded))) {
         freeForm({ ...payment, checkoutId: result.checkoutId, amountCents: result.amountCents ?? payment.amountCents }, null);
         return;
       }
