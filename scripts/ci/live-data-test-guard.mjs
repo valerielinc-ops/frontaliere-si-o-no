@@ -55,12 +55,13 @@ const ROOT = path.resolve(__dirname, '..', '..');
  */
 export const BOT_AUDIT_LIVE_DATA_ROOTS = Object.freeze([
   'data/a9-closures.json',
+  'data/ai-visibility-history.jsonl',
   'data/alert-snoozes.json',
   'data/ats-application-forms.json',
   'data/build-history/memory-peaks.jsonl',
   'data/campaign-goal-status.json',
   'data/canton-notices.json',
-  'data/canton-tax/2026.json',
+  'data/canton-tax/',
   'data/canton-url-drift-history.jsonl',
   'data/cascade-company-skip.json',
   'data/cf-5xx-history.jsonl',
