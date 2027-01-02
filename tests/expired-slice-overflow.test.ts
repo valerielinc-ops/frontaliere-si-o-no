@@ -751,6 +751,8 @@ describe('expired slice overflow', () => {
           [...allLocaleRoutePaths('AG', slug), tiPath].sort(),
         );
         expect(routes.every(({ job, path }) => job === exact && owners.matchesRoute(exact, path))).toBe(true);
+        // Una scheda di rango più basso, con cantone ignoto, non toglie il rinvio.
+        expect(owners.hasOneScopedOwner(exact, 'it', slug)).toBe(true);
       } finally { overflow.close(); }
     }
   });
@@ -793,6 +795,8 @@ describe('expired slice overflow', () => {
         expect(owners.hasRouteClaim(tiPath)).toBe(true);
         expect(owners.matchesRoute(exact, agPath)).toBe(false);
         expect(owners.matchesRoute(exact, tiPath)).toBe(false);
+        expect(owners.hasOneScopedOwner(exact, 'it', slug)).toBe(false);
+        expect(owners.hasOneScopedOwner(exact, 'de', slug)).toBe(true);
         expect(routes.every(({ job, path }) => job === exact && owners.matchesRoute(exact, path))).toBe(true);
         expect(owners.exactClaimStats()).toEqual({ claims: 5, resolved: 3, payloadMissing: 0, ambiguous: 2, unverified: 0 });
       } finally { overflow.close(); }

@@ -897,7 +897,9 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
 
   /** Un prefisso del Worker vale per tutta la coppia lingua e slug. */
   hasOneScopedOwner(job: T, locale: string, slug: string): boolean {
-    if (this.unresolvedPathClaims.get(slug)?.has(locale)) return false;
+    // Come nell'indice: una scheda senza cantone toglie la prova solo se non è
+    // più vecchia di quella che possiede la rotta.
+    const unresolvedRank = this.unresolvedPathClaims.get(slug)?.get(locale);
     const paths = this.pathScopedPathsBySlug.get(slug);
     if (!paths) return false;
     let confirmed = false;
@@ -906,6 +908,7 @@ export class ExpiredArchiveOwnerIndex<T extends ArchiveRecord> {
       if (!owner) return false;
       if (owner.locale !== locale) continue;
       if (owner.ambiguous || owner.job !== job) return false;
+      if (unresolvedRank !== undefined && unresolvedRank >= owner.rank) return false;
       confirmed = true;
     }
     return confirmed;
