@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -13,6 +14,8 @@ import {
   extractDelemontRows,
   parseBaselStadtDutyPage,
   parseMoutierCalendar,
+  parseDelemontPdf,
+  parseJuraCalendars,
   parseSolothurnDutyPage,
   parseZurichDutyPage,
 } from '../scripts/lib/pharmacy-swiss-canton-parser.mjs';
@@ -246,6 +249,59 @@ describe('Swiss canton pharmacy calendar parser', () => {
     expect(new Set(parsed.rows.map((row) => row.pharmacyId))).toEqual(new Set(['ju-ajoie-amavita-porrentruy']));
   });
 
+  const pdf = Buffer.from('%PDF-trascrizione sintetica');
+  const transcription = {
+    sha256: createHash('sha256').update(pdf).digest('hex'),
+    startsOn: '2027-01-02',
+    endsOn: '2027-01-23',
+    rows: [
+      { startsOn: '2027-01-02', endsOn: '2027-01-09', name: 'Benu-Gare' },
+      { startsOn: '2027-01-09', endsOn: '2027-01-16', name: 'Voirol' },
+      { startsOn: '2027-01-16', endsOn: '2027-01-23', name: 'Val Terbi' },
+    ],
+  };
+  const scan = { pdf, text: '  ', transcription, fetchedAt: '2027-01-09T07:00:00Z', sourceUrl: SOURCE_URL, calendarYear: 2027 };
+
+  it('accetta la trascrizione con impronta uguale e risolve le identità canoniche', () => {
+    const parsed = parseDelemontPdf(scan);
+    expect(parsed.rows.map((row) => row.pharmacyId)).toEqual(['ju-delemont-benu-gare', 'ju-delemont-voirol', 'ju-delemont-val-terbi']);
+    expect(() => parseDelemontPdf({ ...scan, text: 'Testo estraibile' })).toThrow('only 0 weekly rows');
+  });
+
+  it('segnala l’impronta nuova del PDF e richiede una nuova trascrizione', () => {
+    const changed = Buffer.from('%PDF-nuovo');
+    expect(() => parseDelemontPdf({ ...scan, pdf: changed }))
+      .toThrow(`SHA-256 ${createHash('sha256').update(changed).digest('hex')}, serve una nuova trascrizione`);
+  });
+
+  it('rifiuta una riga mancante al margine e un buco o doppione tra settimane', () => {
+    const [first, middle, last] = transcription.rows;
+    for (const [rows, message] of [
+      [[first, middle], /righe mancanti/],
+      [[first, last], /settimane non contigue/],
+      [[first, middle, middle, last], /settimane non contigue/],
+    ] as const) {
+      expect(() => parseDelemontPdf({ ...scan, transcription: { ...transcription, rows } })).toThrow(message);
+    }
+  });
+
+  it('rifiuta Delémont già alla raccolta che supera la finestra pubblica', () => {
+    expect(() => parseDelemontPdf({ ...scan, fetchedAt: '2027-01-16T07:00:00Z' })).not.toThrow();
+    expect(() => parseDelemontPdf({ ...scan, fetchedAt: '2027-01-16T07:00:01Z' })).toThrow('prossimi 7 giorni');
+  });
+
+  it('richiede il piano Ajoie prima del 27 febbraio, appena restano meno di sette giorni', () => {
+    const official = JSON.parse(readFileSync(new URL('../data/pharmacy-duty-transcriptions.json', import.meta.url), 'utf8')).delemont;
+    const dates = (i: number) => new Date(Date.UTC(2026, 1, 28 + i * 7)).toISOString().slice(0, 10).split('-').reverse().join('.');
+    const ajoieText = Array.from({ length: 52 }, (_, i) => `du ${dates(i)} au ${dates(i + 1)} Pharmacie BENU`).join('\n');
+    const options = {
+      delemontText: '', delemontPdf: pdf, delemontTranscription: { ...official, sha256: transcription.sha256 },
+      delemontSourceUrl: SOURCE_URL, ajoieText, ajoieSourceUrl: SOURCE_URL, calendarYear: 2027,
+    };
+    expect(parseJuraCalendars({ ...options, fetchedAt: '2027-02-20T07:00:00Z' }).validTo).toBe('2027-02-27');
+    expect(() => parseJuraCalendars({ ...options, fetchedAt: '2027-02-20T07:00:01Z' })).toThrow(/Ajoie:.*serve il nuovo piano/);
+  });
+
   it('rejects a Moutier crop without a unique dominant colour', () => {
     const pixels = Buffer.alloc(8 * 3);
     for (let index = 0; index < 4; index += 1) {
@@ -256,6 +312,70 @@ describe('Swiss canton pharmacy calendar parser', () => {
     }
 
     expect(classifyColour(pixels)).toBeNull();
+  });
+
+  it('separa il 10 aprile dal 10 maggio quando manca l’intestazione OCR di maggio', async () => {
+    const directory = await mkdtemp(join(tmpdir(), 'frontaliere-moutier-2027-'));
+    const imagePath = join(directory, 'moutier.png');
+    const width = 595;
+    const height = 842;
+    const pitch = 15;
+    const words = [];
+    const shapes = ['<rect width="595" height="842" fill="white"/>'];
+    for (const side of [0, 1]) {
+      const left = width * (side === 0 ? 0.092 : 0.548);
+      const cellWidth = width * 0.365 / 8;
+      let y = 75;
+      const word = (x: number, top: number, value: string) =>
+        `<word xMin="${x}" yMin="${top}" xMax="${x + 8}" yMax="${top + 5}">${value}</word>`;
+      for (let index = 0; index < 6; index++) {
+        const month = side * 6 + index + 1;
+        const offset = (new Date(Date.UTC(2027, month - 1, 1)).getUTCDay() + 6) % 7;
+        const days = new Date(Date.UTC(2027, month, 0)).getUTCDate();
+        const rows = Math.ceil((offset + days) / 7) + 2;
+        words.push(word(side === 0 ? 59 : 331, y + 4, '2027'));
+        if (month === 4) words.push(word(left + 8 * cellWidth - 20, y + 4, 'Avril'));
+        for (let row = 0; row <= rows; row++) {
+          shapes.push(`<rect x="${left}" y="${y + row * pitch}" width="${8 * cellWidth}" height="2"/>`);
+        }
+        for (let day = 1; day <= days; day++) {
+          const cell = offset + day - 1;
+          const x = left + (1 + cell % 7) * cellWidth + 10;
+          const top = y + (2 + Math.floor(cell / 7)) * pitch + 4;
+          const red = month === 5 && day === 10;
+          shapes.push(`<rect x="${x}" y="${top}" width="6" height="6" fill="${red ? '#dc1414' : '#148c14'}"/>`);
+          if (day === 10 && (month === 4 || month === 5)) words.push(word(x, top, '10'));
+        }
+        y += rows * pitch;
+      }
+      if (side === 1) words.push(word(331, y + 4, '2028'));
+    }
+    try {
+      const render = () => sharp(Buffer.from(`<svg width="${width}" height="${height}">${shapes.join('')}</svg>`)).png().toFile(imagePath);
+      await render();
+      const parse = () => parseMoutierCalendar({
+        bboxHtml: words.join('\n'),
+        imagePath,
+        sourceUrl: SOURCE_URL,
+        fetchedAt: '2027-01-02T12:00:00Z',
+        calendarYear: 2027,
+      });
+      const { rows } = await parse();
+      expect(rows.find((row) => row.id === 'ju-moutier-night-2027-04-10')?.pharmacyName).toBe('Centre Coop');
+      expect(rows.find((row) => row.id === 'ju-moutier-night-2027-05-10')?.pharmacyName).toBe('Gare');
+      // Il primo gennaio è venerdì: una cella colorata di lunedì è ambigua.
+      shapes.push('<rect x="92" y="110" width="6" height="6" fill="#dc1414"/>');
+      await render();
+      await expect(parse()).rejects.toThrow('Cella colorata fuori mese');
+
+      shapes.pop();
+      // Due colori nella cella del primo gennaio impediscono l'assegnazione.
+      shapes.push('<rect x="207" y="111" width="2" height="4" fill="#dc1414"/>');
+      await render();
+      await expect(parse()).rejects.toThrow('due colori di farmacia');
+    } finally {
+      await rm(directory, { recursive: true, force: true });
+    }
   });
 
   it('rejects duplicate Moutier dates instead of overwriting their colour', async () => {

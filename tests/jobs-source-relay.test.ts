@@ -8,6 +8,8 @@ import {
   parseAllowedRelayTarget,
   verifyGithubOidcToken,
 } from '../functions/src/jobsSourceRelay.js';
+import { fetchResponse } from '../scripts/import-pharmacy-duties-swiss-cantons.mjs';
+import { JURA_SOURCE_URL } from '../scripts/lib/pharmacy-swiss-canton-parser.mjs';
 import { fetchSourceViaRelay } from '../scripts/lib/source-relay-fetch.mjs';
 
 const ALLOWED_REPOSITORY = 'valerielinc-ops/frontaliere-si-o-no';
@@ -64,6 +66,65 @@ afterEach(() => {
 });
 
 describe('jobsSourceRelay', () => {
+  const juraPdf = `https://www.jura.ch/Htdocs/Files/v/${'a'.repeat(64)}.pdf/PLAN-DE-GARDE_district-Moutier_2027.pdf?download=1`;
+  const pdfBytes = Buffer.from([37, 80, 68, 70, 45, 0, 128, 255]);
+
+  it('ammette soltanto la pagina del Giura e i percorsi dei PDF in GET', async () => {
+    for (const url of [JURA_SOURCE_URL, juraPdf]) {
+      expect(parseAllowedRelayTarget(url)).toMatchObject({ methods: ['GET'], upstream: 'jura' });
+    }
+    for (const url of [
+      JURA_SOURCE_URL + '?other=1',
+      'https://www.jura.ch/altro.html',
+      'https://www.jura.ch/Htdocs/Files/altro.pdf',
+      juraPdf.replace('www.jura.ch', 'jura.ch'),
+      juraPdf.replace('download=1', 'download=2'),
+      juraPdf.replace('PLAN-DE-GARDE_district-Moutier_2027', 'altro'),
+    ]) expect(parseAllowedRelayTarget(url)).toBeNull();
+
+    const fetchImpl = vi.fn();
+    const res = responseRecorder();
+    await authenticatedHandler(fetchImpl)(request(juraPdf, { method: 'POST' }), res);
+    expect(res.statusCode).toBe(405);
+    expect(fetchImpl).not.toHaveBeenCalled();
+  });
+
+  it('conserva i byte del PDF dal server al client del relay', async () => {
+    const handler = authenticatedHandler(vi.fn(async () =>
+      new Response(pdfBytes, { headers: { 'Content-Type': 'application/octet-stream' } })));
+    const fetchImpl = vi.fn(async (url) => {
+      if (url.hostname === 'token.actions.githubusercontent.com') return Response.json({ value: 'valid-token' });
+      const res = responseRecorder();
+      await handler(request(url.searchParams.get('url')), res);
+      return new Response(res.body as Buffer, { status: res.statusCode, headers: res.headers });
+    });
+    const result = await fetchSourceViaRelay(juraPdf, {
+      fetchImpl,
+      env: RELAY_ENV,
+      relayUrl: 'https://relay.example',
+      binary: true,
+    });
+    expect(result).toEqual({ status: 200, bytes: pdfBytes, upstream: true });
+  });
+
+  it.each([200, 403, 404])('gestisce HTTP %i per il PDF del Giura con fallback solo sul 403', async (status) => {
+    const relayFetch = vi.fn(async () => ({ status: 200, bytes: pdfBytes }));
+    const fetchImpl = vi.fn(async () => new Response(pdfBytes, { status }));
+    const pending = fetchResponse(juraPdf, { binary: true, fetchImpl, relayFetch });
+    if (status === 404) await expect(pending).rejects.toThrow('HTTP 404');
+    else await expect(pending).resolves.toEqual(pdfBytes);
+    expect(relayFetch).toHaveBeenCalledTimes(status === 403 ? 1 : 0);
+  });
+
+  it('recupera la pagina del Giura in modalità testo e ignora il 403 degli altri host', async () => {
+    const relayFetch = vi.fn(async () => ({ status: 200, text: '<html></html>' }));
+    const fetchImpl = vi.fn(async () => new Response(null, { status: 403 }));
+    await expect(fetchResponse(JURA_SOURCE_URL, { fetchImpl, relayFetch })).resolves.toBe('<html></html>');
+    expect(relayFetch).toHaveBeenCalledWith(JURA_SOURCE_URL, { binary: false, fetchImpl });
+    await expect(fetchResponse(CHUR_URL, { fetchImpl, relayFetch })).rejects.toThrow('HTTP 403');
+    expect(relayFetch).toHaveBeenCalledTimes(1);
+  });
+
   it('allows only the exact AXA Swiss Jibe listing JSON contract', () => {
     expect(parseAllowedRelayTarget(AXA_LISTING_URL)).toMatchObject({
       host: 'careers.axa.com',

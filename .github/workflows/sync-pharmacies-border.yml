@@ -19,6 +19,10 @@ concurrency:
 
 jobs:
   sync:
+    permissions:
+      contents: write
+      pull-requests: write
+      id-token: write
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -135,8 +139,31 @@ jobs:
       - name: Fail on unexpected Geneva importer failure
         if: steps.geneva.outputs.unexpected == 'true'
         run: exit 1
+      - name: Authenticate the jobs source relay
+        id: source_relay_auth
+        continue-on-error: true
+        uses: google-github-actions/auth@c200f3691d83b41bf9bbd8638997a462592937ed
+        with:
+          workload_identity_provider: projects/957502085858/locations/global/workloadIdentityPools/github-actions/providers/github
+          service_account: jobs-source-relay-ci@frontaliere-ticino.iam.gserviceaccount.com
+          token_format: id_token
+          id_token_audience: https://jobssourcerelay-cekssc5eoa-oa.a.run.app
+          id_token_include_email: true
+          create_credentials_file: false
+          export_environment_variables: false
+      - name: Wait for jobs source relay admission
+        id: source_relay_admission
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          JOBS_SOURCE_RELAY_URL: https://jobssourcerelay-cekssc5eoa-oa.a.run.app
+          JOBS_SOURCE_RELAY_ID_TOKEN: ${{ steps.source_relay_auth.outputs.id_token }}
+        run: node scripts/lib/source-relay-admission.mjs
       - name: Fetch verified Swiss canton duty release
         id: swiss_cantons
+        env:
+          JOBS_SOURCE_RELAY_URL: https://jobssourcerelay-cekssc5eoa-oa.a.run.app
+          JOBS_SOURCE_RELAY_ID_TOKEN: ${{ steps.source_relay_auth.outputs.id_token }}
         continue-on-error: true
         run: |
           set +e
