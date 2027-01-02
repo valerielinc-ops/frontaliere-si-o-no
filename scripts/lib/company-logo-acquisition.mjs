@@ -62,6 +62,31 @@ export const DOMAIN_OVERRIDES = {
   'amina-bank': ['amina.ch'],
   'apleona-schweiz-ag': ['apleona.com'],
   'badrutts-palace': ['badruttspalace.com'],
+  // Issue #18884: the employers with the most vacancies and no logo. Each home
+  // page was opened on 2027-01-02 and names the employer in its own title.
+  'bau-agro-personal-ag': ['bauagro.ch'],
+  'canton-du-jura': ['jura.ch'],
+  'etat-de-geneve': ['ge.ch'],
+  'hotel-eden-roc': ['edenroc.ch'],
+  'hotelis-sa-sion': ['hotelis.ch'],
+  'iss-facility-services-ag': ['iss.ch'],
+  'kanton-appenzell-ausserrhoden': ['ar.ch'],
+  'kanton-bern': ['be.ch'],
+  'kanton-luzern': ['lu.ch'],
+  'kanton-nidwalden': ['nw.ch'],
+  'kanton-uri': ['ur.ch'],
+  'kantonsspital-graubunden': ['ksgr.ch'],
+  'kobot-personal-gmbh': ['kobot.ch'],
+  'moreno-placements': ['moreno-placements.ch'],
+  'planova-human-capital-ag': ['planova.ch'],
+  'prospective-kanton-zug': ['zg.ch'],
+  randstad: ['randstad.ch'],
+  'stadt-schaffhausen': ['stadt-schaffhausen.ch'],
+  'stadt-thun': ['thun.ch'],
+  'stadt-winterthur': ['stadt.winterthur.ch'],
+  'stadt-zug': ['stadtzug.ch'],
+  'umantis-schaffhausen-schulen': ['sh.ch'],
+  'workmanagement-ag': ['workmanagement.ch'],
   cippatrasporti: ['cippatrasporti.ch', 'cippa.ch'],
   // The official contact page identifies Crans-Montana Food & Beverage SA;
   // the employer's vacancy page uses the same mycma.ch identity.
@@ -221,6 +246,11 @@ export const VERIFIED_LOGO_SOURCE_URLS = Object.freeze({
   ]),
   'kanton-graubunden': Object.freeze([
     'https://cdn.gr.ch/gr/prod/images/logo.svg',
+  ]),
+  // The home page icons are decorative drawings; this is the brand mark the
+  // site's own theme serves.
+  randstad: Object.freeze([
+    'https://www.randstad.ch/themes/custom/bluex/src/assets/img/logo-bluex.png',
   ]),
   'muntener-thomas-personal-und-unternehmensberatung-ag': Object.freeze([
     'https://www.mt-jobs.ch/wp-content/uploads/2025/08/cropped-MT_LOGO_SVG-192x192.png',
