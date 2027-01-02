@@ -1,7 +1,7 @@
 {
   "crawlerKey": "kanton-luzern",
-  "assembledAt": "2027-01-01T22:48:40.762Z",
-  "runId": "179883726829980621",
+  "assembledAt": "2027-01-02T11:12:53.166Z",
+  "runId": "179888047129981341",
   "jobs": [
     {
       "id": "kanton-luzern-6203",
@@ -19,7 +19,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:48:29.314Z",
+      "crawledAt": "2027-01-02T11:12:38.606Z",
       "title": "System Engineer on-Premises Plattform (a)",
       "titleByLocale": {
         "it": "System Ingegnere on-Premises Plattform (a)",
@@ -75,7 +75,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-31T22:48:29.314Z",
+      "validThrough": "2027-02-01T11:12:38.606Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -94,7 +94,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:48:27.810Z",
+      "crawledAt": "2027-01-02T11:12:37.105Z",
       "title": "Gerichtsschreiber/in (a)",
       "titleByLocale": {
         "it": "Cancelliere del tribunale (a)",
@@ -163,7 +163,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T22:48:27.810Z",
+      "validThrough": "2027-03-02T11:12:37.105Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -252,7 +252,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T22:48:26.311Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2027-01-02T11:12:38.629Z"
     },
     {
       "id": "kanton-luzern-6528",
@@ -341,7 +343,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T22:48:24.813Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2027-01-02T11:12:38.629Z"
     },
     {
       "id": "kanton-luzern-6545",
@@ -359,7 +363,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:48:23.310Z",
+      "crawledAt": "2027-01-02T11:12:35.605Z",
       "title": "Projektleiter/in Wasserbau und Naturgefahren (a)",
       "titleByLocale": {
         "it": "Project Manager Ingegneria Idraulica e Rischi Naturali (a)",
@@ -435,7 +439,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T22:48:23.310Z",
+      "validThrough": "2027-03-03T11:12:35.605Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -454,7 +458,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:48:21.812Z",
+      "crawledAt": "2027-01-02T11:12:34.108Z",
       "title": "Geschäftsführer/in Dienststelle Asyl- und Flüchtlingswesen (a)",
       "titleByLocale": {
         "it": "Direttore Generale dell'Ufficio per i Servizi per l'Asilo e i Rifugiati (a)",
@@ -531,7 +535,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T22:48:21.812Z",
+      "validThrough": "2027-03-04T11:12:34.108Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -550,7 +554,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:48:20.925Z",
+      "crawledAt": "2027-01-02T11:12:32.603Z",
       "title": "Chemielaborant/in Analytik und Koordination (a)",
       "titleByLocale": {
         "it": "Analisi e coordinamento del tecnico di laboratorio chimico (a)",
@@ -627,7 +631,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:48:20.925Z",
+      "validThrough": "2027-03-07T11:12:32.603Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -646,7 +650,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:48:18.810Z",
+      "crawledAt": "2027-01-02T11:12:31.525Z",
       "title": "Forstwart/in EFZ (a)",
       "titleByLocale": {
         "it": "Forester EFZ (a)",
@@ -709,7 +713,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:48:18.810Z",
+      "validThrough": "2027-03-07T11:12:31.525Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -728,7 +732,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:48:17.310Z",
+      "crawledAt": "2027-01-02T11:12:29.604Z",
       "title": "Klassenassistent/in Sonderschulung - Zyklus 3 (a)",
       "titleByLocale": {
         "it": "Addestramento Speciale per Assistenti di Classe - Ciclo 3 (a)",
@@ -797,7 +801,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:48:17.310Z",
+      "validThrough": "2027-03-07T11:12:29.604Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -816,7 +820,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:48:15.809Z",
+      "crawledAt": "2027-01-02T11:12:28.104Z",
       "title": "Koch/Köchin Justizvollzug mit agogischen Aufgaben (a)",
       "titleByLocale": {
         "it": "Cuoca donna nei Servizi Penitenzionali con Compiti Agogici (a)",
@@ -886,7 +890,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:48:15.809Z",
+      "validThrough": "2027-03-07T11:12:28.104Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -905,7 +909,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:48:14.310Z",
+      "crawledAt": "2027-01-02T11:12:26.603Z",
       "title": "Kommissionssekretär/in Justiz und Sicherheit (a)",
       "titleByLocale": {
         "it": "Segretario della Commissione Giustizia e Sicurezza (a)",
@@ -982,7 +986,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:48:14.310Z",
+      "validThrough": "2027-03-07T11:12:26.603Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1001,7 +1005,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:48:12.810Z",
+      "crawledAt": "2027-01-02T11:12:25.104Z",
       "title": "Sozialpädagogin / Sozialpädagoge oder Fachperson Betreuung Wohngruppe Erwachsene (a)",
       "titleByLocale": {
         "it": "Pedagogia sociale o specialista in assistenza residenziale per adulti (a)",
@@ -1078,7 +1082,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:48:12.810Z",
+      "validThrough": "2027-03-07T11:12:25.104Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1097,7 +1101,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:48:11.617Z",
+      "crawledAt": "2027-01-02T11:12:23.603Z",
       "title": "Mitarbeiter Aufsicht & Betreuung – Justizvollzug",
       "titleByLocale": {
         "it": "Supervisione e Supporto del Personale – Struttura Penitenziaria",
@@ -1174,7 +1178,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T22:48:11.617Z",
+      "validThrough": "2027-03-09T11:12:23.603Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1193,7 +1197,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:48:09.811Z",
+      "crawledAt": "2027-01-02T11:12:22.106Z",
       "title": "Fachperson Ernährung - Fourchette verte Ama terra (a)",
       "titleByLocale": {
         "it": "Specialista di nutrizione - Fourchette verte Ama terra (a)",
@@ -1263,7 +1267,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T22:48:09.811Z",
+      "validThrough": "2027-03-10T11:12:22.106Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1282,7 +1286,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:48:08.310Z",
+      "crawledAt": "2027-01-02T11:12:21.378Z",
       "title": "Pflegefachperson HF im Justizvollzug (a)",
       "titleByLocale": {
         "it": "Infermiera in prigione (a)",
@@ -1351,7 +1355,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T22:48:08.310Z",
+      "validThrough": "2027-03-11T11:12:21.378Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1370,7 +1374,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:48:06.810Z",
+      "crawledAt": "2027-01-02T11:12:19.106Z",
       "title": "Radargerätebedienerin / Radargerätebediener (a)",
       "titleByLocale": {
         "it": "Operatore radar (a)",
@@ -1439,7 +1443,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T22:48:06.810Z",
+      "validThrough": "2027-03-11T11:12:19.106Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1458,7 +1462,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:48:05.310Z",
+      "crawledAt": "2027-01-02T11:12:17.604Z",
       "title": "Fachbearbeiter/in landwirtschaftliche Baugesuche und Betriebsformen (a)",
       "titleByLocale": {
         "it": "Ufficiale Specialista per le Applicazioni Edilizie Agricole e Tipi di Operazioni (a)",
@@ -1535,7 +1539,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T22:48:05.310Z",
+      "validThrough": "2027-03-14T11:12:17.604Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1554,7 +1558,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:48:03.810Z",
+      "crawledAt": "2027-01-02T11:12:16.105Z",
       "title": "Naturwissenschaftler/in Grundwasser & Wasserversorgung (a)",
       "titleByLocale": {
         "it": "Natural Scientist Acqua sotterranea e approvvigionamento idrico (a)",
@@ -1623,7 +1627,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:48:03.810Z",
+      "validThrough": "2027-03-15T11:12:16.105Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1642,7 +1646,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:48:02.309Z",
+      "crawledAt": "2027-01-02T11:12:14.610Z",
       "title": "Praktikant/in Separative Sonderschule (a)",
       "titleByLocale": {
         "it": "Stagista presso la Scuola Speciale Separativa (a)",
@@ -1712,7 +1716,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T22:48:02.309Z",
+      "validThrough": "2027-03-16T11:12:14.610Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1731,7 +1735,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:48:01.370Z",
+      "crawledAt": "2027-01-02T11:12:13.104Z",
       "title": "Leiterin / Leiter Dienststelle Justizvollzug (a)",
       "titleByLocale": {
         "it": "Capo Dipartimento (a)",
@@ -1808,7 +1812,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T22:48:01.370Z",
+      "validThrough": "2027-03-17T11:12:13.104Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1827,7 +1831,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:59.312Z",
+      "crawledAt": "2027-01-02T11:12:11.605Z",
       "title": "Sozialarbeiter/in mit Projekt- und Leitungsverantwortung (a) – Fachstelle alternative Vollzugsformen (BAP)",
       "titleByLocale": {
         "it": "Assistente Sociale con Responsabilità di Progetto e Management (a) – Ufficio Specializzato per Moduli di Esecuzione Alternativi (BAP)",
@@ -1904,7 +1908,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T22:47:59.312Z",
+      "validThrough": "2027-03-17T11:12:11.605Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1923,7 +1927,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:57.811Z",
+      "crawledAt": "2027-01-02T11:12:11.388Z",
       "title": "Fachmann/Fachfrau Betriebsunterhalt / Hauswart/in (a)",
       "titleByLocale": {
         "it": "Specialista di manutenzione / custode (a)",
@@ -1993,7 +1997,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:47:57.811Z",
+      "validThrough": "2027-03-18T11:12:11.388Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2012,7 +2016,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:56.311Z",
+      "crawledAt": "2027-01-02T11:12:08.604Z",
       "title": "Fachspezialist/in Datenschutz (a)",
       "titleByLocale": {
         "it": "Specialista in Protezione dei Dati (a)",
@@ -2082,7 +2086,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:47:56.311Z",
+      "validThrough": "2027-03-18T11:12:08.604Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2101,7 +2105,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:54.810Z",
+      "crawledAt": "2027-01-02T11:12:07.104Z",
       "title": "Gerichtsschreiber/in Kantonsgericht im Zivil- und Strafrecht (a)",
       "titleByLocale": {
         "it": "Assistente giudiziario presso il Tribunale Cantonale in diritto civile e penale (a)",
@@ -2178,7 +2182,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:47:54.810Z",
+      "validThrough": "2027-03-18T11:12:07.104Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2197,7 +2201,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:53.313Z",
+      "crawledAt": "2027-01-02T11:12:05.604Z",
       "title": "Information Security Officer (a)",
       "titleByLocale": {
         "it": "Responsabile della sicurezza dell'informazione (a)",
@@ -2264,7 +2268,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:47:53.313Z",
+      "validThrough": "2027-03-18T11:12:05.604Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2283,7 +2287,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:51.810Z",
+      "crawledAt": "2027-01-02T11:12:04.103Z",
       "title": "Juristische Mitarbeiterin / Juristischer Mitarbeiter (a)",
       "titleByLocale": {
         "it": "Assistente legale (a)",
@@ -2359,7 +2363,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:47:51.810Z",
+      "validThrough": "2027-03-18T11:12:04.103Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2378,7 +2382,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:51.370Z",
+      "crawledAt": "2027-01-02T11:12:02.617Z",
       "title": "Lageanalystin / Lageanalyst BREL mit Ausrichtung Bevölkerungsschutzrelevante Lage (a)",
       "titleByLocale": {
         "it": "Analista della situazione BREL con particolare attenzione alla situazione rilevante per la protezione civile (a)",
@@ -2448,7 +2452,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:47:51.370Z",
+      "validThrough": "2027-03-18T11:12:02.617Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2467,7 +2471,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:48.808Z",
+      "crawledAt": "2027-01-02T11:12:01.405Z",
       "title": "Controller/in mit Buchhaltungsaufgaben (a)",
       "titleByLocale": {
         "it": "Controllore con compiti contabili (a)",
@@ -2537,7 +2541,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:47:48.808Z",
+      "validThrough": "2027-03-21T11:12:01.405Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2556,7 +2560,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:47.310Z",
+      "crawledAt": "2027-01-02T11:11:59.605Z",
       "title": "Gerichtsschreiber/in Kantonsgericht im Sozialversicherungsrecht (a)",
       "titleByLocale": {
         "it": "Cancelliere giudiziario presso il Tribunale Cantonale in Diritto della Sicurezza Sociale (a)",
@@ -2626,7 +2630,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:47:47.310Z",
+      "validThrough": "2027-03-21T11:11:59.605Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2645,7 +2649,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:45.811Z",
+      "crawledAt": "2027-01-02T11:11:58.129Z",
       "title": "Geschäftsführer/in Dienststelle Gesundheit und Sport (a)",
       "titleByLocale": {
         "it": "Direttore Generale del Dipartimento Salute e Sport (a)",
@@ -2722,7 +2726,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:47:45.811Z",
+      "validThrough": "2027-03-21T11:11:58.129Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2741,7 +2745,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:44.310Z",
+      "crawledAt": "2027-01-02T11:11:56.607Z",
       "title": "Juristische Mitarbeiterin / Juristischer Mitarbeiter (a)",
       "titleByLocale": {
         "it": "Assistente legale (a)",
@@ -2817,7 +2821,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:47:44.310Z",
+      "validThrough": "2027-03-21T11:11:56.607Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2836,7 +2840,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:42.812Z",
+      "crawledAt": "2027-01-02T11:11:55.111Z",
       "title": "M365 Product Owner (a)",
       "titleByLocale": {
         "it": "Proprietario del prodotto M365 (a)",
@@ -2903,7 +2907,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:47:42.812Z",
+      "validThrough": "2027-03-21T11:11:55.111Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2922,7 +2926,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:41.744Z",
+      "crawledAt": "2027-01-02T11:11:53.609Z",
       "title": "Mitarbeiter/in Bildung und Vermittlung Museum Luzern (a)",
       "titleByLocale": {
         "it": "Membro dello staff Museo dell'Istruzione e della Mediazione di Lucerna (a)",
@@ -2999,7 +3003,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:47:41.744Z",
+      "validThrough": "2027-03-21T11:11:53.609Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3018,7 +3022,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:39.812Z",
+      "crawledAt": "2027-01-02T11:11:52.112Z",
       "title": "People & Transformation Lead (a)",
       "titleByLocale": {
         "it": "Responsabile Persone e Trasformazione (a)",
@@ -3085,7 +3089,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:47:39.812Z",
+      "validThrough": "2027-03-21T11:11:52.112Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3104,7 +3108,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:38.310Z",
+      "crawledAt": "2027-01-02T11:11:51.403Z",
       "title": "Praktikant/in Portfoliomanagement Immobilien (a)",
       "titleByLocale": {
         "it": "Tirocinante in Gestione del Portafoglio Immobiliare (a)",
@@ -3174,7 +3178,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:47:38.310Z",
+      "validThrough": "2027-03-21T11:11:51.403Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3193,7 +3197,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:36.809Z",
+      "crawledAt": "2027-01-02T11:11:49.100Z",
       "title": "Praktikant/in und/oder Zivildienstleistende (a) Heilpädagogische Schule Willisau",
       "titleByLocale": {
         "it": "Tirocinante e/o volontario nel servizio civile (a) Scuola di Educazione Speciale Willisau",
@@ -3270,7 +3274,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:47:36.809Z",
+      "validThrough": "2027-03-21T11:11:49.100Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3289,7 +3293,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:35.310Z",
+      "crawledAt": "2027-01-02T11:11:47.602Z",
       "title": "Sachbearbeiter/in Zentrale Dienste (a)",
       "titleByLocale": {
         "it": "Servizi centrali per impieghieri (a)",
@@ -3359,7 +3363,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:47:35.310Z",
+      "validThrough": "2027-03-21T11:11:47.602Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3378,7 +3382,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:33.810Z",
+      "crawledAt": "2027-01-02T11:11:46.108Z",
       "title": "Senior ICT-Kundenberater/In (a)",
       "titleByLocale": {
         "it": "Consulente Senior ICT Customer (a)",
@@ -3447,7 +3451,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:47:33.810Z",
+      "validThrough": "2027-03-21T11:11:46.108Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3466,7 +3470,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:32.325Z",
+      "crawledAt": "2027-01-02T11:11:44.604Z",
       "title": "Senior IT Service Manager/in (a)",
       "titleByLocale": {
         "it": "Senior IT Service Manager (a)",
@@ -3521,7 +3525,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:47:32.325Z",
+      "validThrough": "2027-03-21T11:11:44.604Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3540,7 +3544,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:31.639Z",
+      "crawledAt": "2027-01-02T11:11:43.111Z",
       "title": "Strategic IT Product Manager (a) BKD",
       "titleByLocale": {
         "it": "Responsabile prodotto strategico IT (a) BKD",
@@ -3607,7 +3611,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:47:31.639Z",
+      "validThrough": "2027-03-21T11:11:43.111Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3626,7 +3630,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:29.313Z",
+      "crawledAt": "2027-01-02T11:11:41.604Z",
       "title": "Assistent/in Chemie, Natur und Technik (a)",
       "titleByLocale": {
         "it": "Assistente in Chimica, Natura e Tecnologia (a)",
@@ -3702,7 +3706,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T22:47:29.313Z",
+      "validThrough": "2027-03-22T11:11:41.604Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3721,7 +3725,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:27.812Z",
+      "crawledAt": "2027-01-02T11:11:41.397Z",
       "title": "Co-Prorektor/in mit Fachbereichsleitung Produktionstechnik (a)",
       "titleByLocale": {
         "it": "Co-Vice-Rettore con Responsabile della Tecnologia di Produzione (a)",
@@ -3791,7 +3795,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T22:47:27.812Z",
+      "validThrough": "2027-03-22T11:11:41.397Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3810,7 +3814,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:26.314Z",
+      "crawledAt": "2027-01-02T11:11:38.608Z",
       "title": "Senior Projektleiter/in Digitalisierung (a)",
       "titleByLocale": {
         "it": "Senior Project Manager Digitalizzazione (a)",
@@ -3886,7 +3890,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T22:47:26.314Z",
+      "validThrough": "2027-03-22T11:11:38.608Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3905,7 +3909,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:24.812Z",
+      "crawledAt": "2027-01-02T11:11:37.401Z",
       "title": "Sozialarbeiterin/Sozialarbeiter Asyl- und Flüchtlingswesen (a)",
       "titleByLocale": {
         "it": "Affari per assistenti sociali in materia di asilo e rifugiati (a)",
@@ -3982,7 +3986,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T22:47:24.812Z",
+      "validThrough": "2027-03-22T11:11:37.401Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4001,7 +4005,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:23.313Z",
+      "crawledAt": "2027-01-02T11:11:35.608Z",
       "title": "Applikationsverantwortliche/r (a)",
       "titleByLocale": {
         "it": "Responsabile domanda/r (a)",
@@ -4071,7 +4075,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:47:23.313Z",
+      "validThrough": "2027-03-23T11:11:35.608Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4090,7 +4094,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:21.812Z",
+      "crawledAt": "2027-01-02T11:11:34.109Z",
       "title": "Assistenz der Abteilungsleitung (a)",
       "titleByLocale": {
         "it": "Assistenza alla gestione dei servizi (a)",
@@ -4160,7 +4164,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:47:21.812Z",
+      "validThrough": "2027-03-23T11:11:34.109Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4179,7 +4183,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:21.377Z",
+      "crawledAt": "2027-01-02T11:11:32.607Z",
       "title": "Digital Workplace Product Manager – Microsoft 365 (a)",
       "titleByLocale": {
         "it": "Responsabile prodotto ambiente di lavoro digitale – Microsoft 365 (a)",
@@ -4248,7 +4252,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:47:21.377Z",
+      "validThrough": "2027-03-23T11:11:32.607Z",
       "validThroughSource": "last-observed-window",
       "needsRetranslation": true
     },
@@ -4268,7 +4272,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:18.812Z",
+      "crawledAt": "2027-01-02T11:11:31.409Z",
       "title": "HR Generalist/in (a)",
       "titleByLocale": {
         "it": "HR Generalist (a)",
@@ -4331,7 +4335,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:47:18.812Z",
+      "validThrough": "2027-03-23T11:11:31.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4350,7 +4354,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:17.311Z",
+      "crawledAt": "2027-01-02T11:11:29.603Z",
       "title": "Praktikant/in Sozialpädagogik (a) Atelier Bereich Erwachsene",
       "titleByLocale": {
         "it": "Tirocinante in Pedagogia Sociale (a) Studio nel Settore Adulti",
@@ -4420,7 +4424,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:47:17.311Z",
+      "validThrough": "2027-03-23T11:11:29.603Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4439,7 +4443,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:15.816Z",
+      "crawledAt": "2027-01-02T11:11:28.112Z",
       "title": "Product Manager eGovernment (a)",
       "titleByLocale": {
         "it": "Responsabile prodotto eGovernment (a)",
@@ -4506,7 +4510,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:47:15.816Z",
+      "validThrough": "2027-03-23T11:11:28.112Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4525,7 +4529,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:14.318Z",
+      "crawledAt": "2027-01-02T11:11:26.610Z",
       "title": "Senior DevOps Engineer Experience Technologies (a)",
       "titleByLocale": {
         "it": "Senior DevOps Ingegnere Experience Technologies (a)",
@@ -4540,6 +4544,7 @@
         "de": "## Beschreibung\n\nArbeiten beim Kanton Luzern heisst, die Zukunft mitzugestalten - die des Kantons, seiner Einwohnerinnen und Einwohner und nicht zuletzt die eigene. Zur ausgezeichneten Lebensqualität in unserem Kanton leisten täglich mehr als 7'000 Mitarbeiterinnen und Mitarbeiter in 200 verschiedenen Berufen ihren Beitrag.\n\nDie Dienststelle Informatik (DIIN) erbringt umfassende IT-Dienstleistungen für die Departemente, Gerichte und Schulen des Kantons Luzern. Neben der Beratung zu Fragestellungen der Informatik in den Bereichen Architektur, Sicherheit, Infrastruktur, Projekte und Applikationen und der Bereitstellung von IT-Services betreibt sie die kantonale Informatikinfrastruktur in zwei modernen Rechenzentren und ist für den Aufbau und den Betrieb des komplexen kantonalen Kommunikationsnetzes besorgt.\n\nDas «a» im Stellentitel steht für «alle». Der Kanton Luzern steht für Diversität und Vielfalt.\n\nSenior DevOps Engineer Experience Technologies (a)\n\n100% | Emmenbrücke | Hybrid\n\nDu möchtest die digitalen Angebote des Kantons Luzern technisch weiterentwickeln und zu einem guten Nutzererlebnis beitragen? Dich erwartet eine vielseitige Funktion rund um my.lu.ch und die kantonalen Webseiten. Dabei verbindest du moderne Content-Management-Technologien mit DevOps und sorgst gemeinsam mit internen und externen Partnern für eine zuverlässige und zukunftsfähige Applikationslandschaft.\n\n## Aufgaben\n\n- Content Management & Analytics: Du verantwortest die Roadmao für unsere Content-Management-Lösungen und entwickelst diese weiter.\n- Du etablierst mit Analytics Lösungen aussagekräftige Analysen zur Messung des Nutzererlebnisses.\n- Anforderungen & Betrieb: Du analysierst, strukturierst und priorisierst Anforderungen unterschiedlicher Anspruchsgruppen und entwickelst daraus nachhaltige Lösungskonzepte.\n- Du verantwortest die fachliche Weiterentwicklung der Applikationen, koordinierst Releases und Changes und sorgst gemeinsam mit internen und externen Partnern für einen stabilen und qualitativ hochwertigen Betrieb.\n- CI/CD & Infrastructure-as-Code: Du entwickelst die plattformübergreifende CI/CD-Pipeline mit Azure DevOps weiter und setzt Terraform für eine automatisierte und zuverlässige Bereitstellung der Applikationen ein.\n- Security & Secret Management: Du sorgst für ein sicheres Secret Management, integrierst Security-Scanning in die technischen Abläufe und koordinierst gemeinsam mit CISO/DevSecOps Sicherheitsprüfungen und Pentests.\n- Zusammenarbeit & Wissenstransfer: Du arbeitest eng mit internen und externen Partnern zusammen, bist offen, dich in neue Technologien deiner Teamkollegen einzuarbeiten und unterstützt den Kompetenzaufbau im Team.\n\n## Profil\n\n- Eine höhere Ausbildung in Informatik oder Wirtschaftsinformatik (HF, FH, Universität oder vergleichbar), idealerweise ergänzt durch eine fachbezogene Weiterbildung, bildet die Basis deiner Qualifikation.\n- Du bringst mehrjährige Erfahrung mit Content-Management-Lösungen, beispielsweise Sitecore, sowie mit Web- und UX-Analytics-Lösungen wie Matomo mit.\n- Du arbeitest eigenständig und verantwortungsbewusst, denkst vernetzt und lösungsorientiert und bringst unterschiedliche Anforderungen zu tragfähigen Lösungen zusammen.\n- Auch gegenüber nicht-technischen Anspruchsgruppen kommunizierst du sicher und verständlich.\n- Stilsicheres Deutsch in Wort und Schrift rundet dein Profil ab.\n- Mit Azure DevOps oder vergleichbaren Lösungen, Containern/Kubernetes und Secret Management hast du praktische Erfahrung gesammelt.\n- Du kennst Netzwerksicherheits- und WAF-Konzepte und bist mit Vulnerability Management vertraut.\n- Erfahrung in einem regulierten Umfeld sowie mit Datenschutz- und Compliance-Anforderungen ist von Vorteil.\n\nFinanzdepartement  \nDienststelle Informatik",
         "fr": "Travailler au canton de Lucerne, c'est façonner l'avenir - celui du canton, de ses habitants et, enfin, du sien. Chaque jour, plus de 7 000 employés dans 200 professions différentes contribuent à l'excellente qualité de vie dans notre canton.\n\nLe Département d'informatique (DIIN) fournit des services informatiques complets aux départements, tribunaux et écoles du canton de Lucerne. Outre la consultation sur les questions informatiques dans les domaines de l'architecture, de la sécurité, de l'infrastructure, des projets et des applications et de la fourniture de services informatiques, elle exploite l'infrastructure informatique cantonale dans deux centres de données modernes et est responsable de la mise en place et du fonctionnement du réseau de communication cantonal complexe.\n\nLe titre de l'emploi signifie \"all\". Le canton de Lucerne représente la diversité et la diversité.\n\nTechnologies d'expérience d'ingénieur DevOps senior (a)\n\n100 % de Emmenbrücke\n\nVoulez-vous développer davantage les offres numériques du canton de Lucerne et contribuer à une bonne expérience utilisateur ? Vous pouvez vous attendre à une fonction polyvalente autour de my.lu.ch et des sites cantonaux. Vous combinez les technologies modernes de gestion de contenu avec DevOps et avec des partenaires internes et externes assurent un paysage d'application fiable et durable.\n\nVos tâches\n\n• Gestion de contenu & Analytics: Vous êtes responsable de Roadmao pour nos solutions de gestion de contenu et les développer davantage. Avec des solutions d'analyse, vous créez des analyses significatives pour mesurer l'expérience utilisateur.\n\n• Exigences et fonctionnement : Vous analysez, structurez et priorisez les exigences des différents intervenants et développez des concepts de solutions durables à partir d'eux. Vous serez responsable du développement professionnel des applications, coordonner les versions et les changements et, avec des partenaires internes et externes, assurer une exploitation stable et de haute qualité.\n\n• CI/CD & Infrastructure-as-Code: Vous développez le pipeline interplateforme CI/CD avec Azure DevOps et utilisez Terraform pour un déploiement automatisé et fiable des applications.\n\n• Gestion de la sécurité et des secrets : vous assurez une gestion sécurisée des secrets, intégrez la numérisation de sécurité dans les processus techniques et coordonnez les contrôles de sécurité et les relevés avec CISO/DevSecOps.\n\n• Collaboration & transfert de connaissances : Vous travaillez en étroite collaboration avec des partenaires internes et externes, vous êtes ouvert à vous familiariser avec les nouvelles technologies de vos coéquipiers et soutenir le développement des compétences dans l'équipe.\n\nVotre profil\n\n• Un enseignement supérieur en informatique ou en informatique des affaires (HF, FH, université ou similaire), idéalement complété par une formation complémentaire liée à la matière, constitue la base de votre qualification.\n\n• Vous apportez plusieurs années d'expérience avec des solutions de gestion de contenu, comme Sitecore, ainsi qu'avec des solutions Web et UX analytiques comme Matomo.\n\n• Vous travaillez de manière indépendante et responsable, réfléchissez en réseau et orientée vers la solution et réunissez différentes exigences pour des solutions viables. Vous communiquez également de façon sûre et compréhensible avec les intervenants non techniques. L'allemand styliste en paroles et en écriture complète votre profil.\n\n• Avec Azure DevOps ou solutions similaires, conteneurs/Kubernetes et Secret Management vous avez acquis une expérience pratique.\n\n• Vous connaissez les concepts de sécurité réseau et WAF et la gestion de la vulnérabilité. L'expérience dans un environnement réglementé ainsi que les exigences en matière de protection et de conformité des données constituent un avantage.\n\nDépartement financier\nService informatique"
       },
+      "needsRetranslation": true,
       "url": "https://apply.refline.ch/891537/5996/pub/17",
       "applyUrl": "https://apply.refline.ch/891537/5996/pub/17",
       "location": "Emmenbrücke",
@@ -4583,9 +4588,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:47:14.318Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-03-23T11:11:26.610Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "kanton-luzern-6355",
@@ -4603,7 +4607,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:12.820Z",
+      "crawledAt": "2027-01-02T11:11:25.112Z",
       "title": "Senior Plattform Engineer (a) – DevOps Engineer für Microsoft Power Plattform",
       "titleByLocale": {
         "it": "Senior Plattform Ingegnere (a) – DevOps Ingegnere per Microsoft Power Plattform",
@@ -4666,7 +4670,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:47:12.820Z",
+      "validThrough": "2027-03-23T11:11:25.112Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4685,7 +4689,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:11.397Z",
+      "crawledAt": "2027-01-02T11:11:23.608Z",
       "title": "Abteilungsleiter/in Luft, Lärm und Strahlen - Mitglied der Geschäftsleitung (a)",
       "titleByLocale": {
         "it": "Capo Dipartimento Aria, Rumore e Radiazioni - Membro del Consiglio Direttivo (a)",
@@ -4762,7 +4766,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:47:11.397Z",
+      "validThrough": "2027-03-07T11:11:23.608Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4781,7 +4785,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:09.825Z",
+      "crawledAt": "2027-01-02T11:11:22.114Z",
       "title": "Stellvertretende Kanzleileitung mit Teamführungsverantwortung (a)",
       "titleByLocale": {
         "it": "Vice Capo dello Studio Legale con Responsabilità di Leadership del Team (a)",
@@ -4851,7 +4855,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-23T22:47:09.825Z",
+      "validThrough": "2027-02-23T11:11:22.114Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4870,7 +4874,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:08.313Z",
+      "crawledAt": "2027-01-02T11:11:21.725Z",
       "title": "Praktikant/in Betreuung Justizvollzug (a)",
       "titleByLocale": {
         "it": "Tirocinante nell’assistenza in ambito penitenziario (a)",
@@ -4940,7 +4944,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-28T22:47:08.313Z",
+      "validThrough": "2027-03-28T11:11:21.725Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4959,7 +4963,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:06.812Z",
+      "crawledAt": "2027-01-02T11:11:19.104Z",
       "title": "Sachbearbeiter/in Schuladministration (a)",
       "titleByLocale": {
         "it": "Addetto/a all’amministrazione scolastica (a)",
@@ -5029,7 +5033,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-28T22:47:06.812Z",
+      "validThrough": "2027-03-28T11:11:19.104Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5048,7 +5052,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:05.314Z",
+      "crawledAt": "2027-01-02T11:11:17.653Z",
       "title": "Mitarbeiter/in Tierhaltung (a) im Stundenlohn",
       "titleByLocale": {
         "it": "Collaboratore/trice nella cura degli animali (a) con retribuzione oraria",
@@ -5117,7 +5121,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-30T22:47:05.314Z",
+      "validThrough": "2027-03-30T11:11:17.653Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5136,7 +5140,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:03.822Z",
+      "crawledAt": "2027-01-02T11:11:16.108Z",
       "title": "Pflegefachperson, Fachperson Betreuung oder Sozialpädagogik (a) Tagesstruktur Kinder & Jugendliche",
       "titleByLocale": {
         "it": "Professionista infermieristico/a, operatore/trice socio-assistenziale o pedagogista sociale (a) struttura diurna per bambini e adolescenti",
@@ -5206,7 +5210,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-30T22:47:03.822Z",
+      "validThrough": "2027-03-30T11:11:16.108Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5225,7 +5229,7 @@
       "companyDomain": "lu.ch",
       "source": "Kanton Luzern (stellen.lu.ch)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:47:02.465Z",
+      "crawledAt": "2027-01-02T11:11:14.700Z",
       "title": "Leiter/in Hauswirtschaft & Services (a)",
       "titleByLocale": {
         "it": "Capo del Dipartimento di Pulizie e Servizi (a)",
@@ -5306,277 +5310,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T22:47:02.465Z",
+      "validThrough": "2027-03-01T11:11:14.700Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "kanton-luzern-6205",
-      "externalId": "6205",
-      "slug": "vice-rettore-della-scuola-cantonale-di-beromunster-a-kanton-luzern-beromunster-fdd24af3",
-      "slugByLocale": {
-        "it": "vice-rettore-della-scuola-cantonale-di-beromunster-a-kanton-luzern-beromunster-fdd24af3",
-        "en": "vice-rector-cantonal-school-beromunster-a-kanton-luzern-beromunster-fdd24af3",
-        "de": "prorektor-in-kantonsschule-beromunster-a-kanton-luzern-beromunster-fdd24af3",
-        "fr": "vice-recteur-de-l-ecole-cantonale-de-beromunster-a-kanton-luzern-beromunster-fdd24af3"
-      },
-      "slugDisambiguator": "fdd24af3",
-      "company": "Kanton Luzern",
-      "companyKey": "kanton-luzern",
-      "companyDomain": "lu.ch",
-      "source": "Kanton Luzern (stellen.lu.ch)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:59.470Z",
-      "title": "Prorektor/in Kantonsschule Beromünster (a)",
-      "titleByLocale": {
-        "it": "Vice-Rettore della Scuola Cantonale di Beromünster (a)",
-        "en": "Vice-Rector Cantonal School Beromünster (a)",
-        "de": "Prorektor/in Kantonsschule Beromünster (a)",
-        "fr": "Vice-recteur de l'École cantonale de Beromünster (a)"
-      },
-      "description": "Arbeiten beim Kanton Luzern heisst, die Zukunft mitzugestalten - die des Kantons, seiner Einwohnerinnen und Einwohner und nicht zuletzt die eigene. Zur ausgezeichneten Lebensqualität in unserem Kanton leisten täglich mehr als 7'000 Mitarbeiterinnen und Mitarbeiter in 200 verschiedenen Berufen ihren Beitrag.\n\nDie Kantonsschule Beromünster ist ein überregionales, überschaubares 6-jähriges Langzeitgymnasium mit den Strukturen einer Tagesschule im Luzerner Michelsamt. Die ländliche, ruhige Lage und die familiäre Atmosphäre bieten den ca. 330 Lernenden und den rund 45 Lehrpersonen ein optimales Lern- und Lehrklima. Das Langzeitgymnasium führt zur eidgenössisch anerkannten gymnasialen Maturität.\n\nDas «a» im Stellentitel steht für «alle». Der Kanton Luzern steht für Diversität und Vielfalt.\n\nProrektor/in Kantonsschule Beromünster (a)\n\n70% - 100% | Beromünster | Eintritt per 01.02.2027 oder nach Vereinbarung\n\nArbeiten mit Menschen heisst, gemeinsam etwas zu bewegen und Zukunft zu gestalten. An der Kantonsschule Beromünster bietet sich Ihnen als Teil der Schulleitung die Möglichkeit, in einem kleinen, persönlichen Gymnasium Verantwortung zu übernehmen und die Schule aktiv mitzuprägen – getragen von einer Kultur der Nähe, der Wertschätzung und der vertrauensvollen Zusammenarbeit.\n\nIhre Aufgaben\n\n• Als Mitglied der Schulleitung sind Sie für die pädagogische und organisatorische Leitung unserer Unterstufe (Sek-I-Stufe; 7. bis 9. Schuljahr) verantwortlich und übernehmen die personelle Verantwortung für einen Teil des Lehrpersonenkollegiums.\n\n• Sie pflegen den Kontakt zu den abgebenden Schulen im Rahmen des Übertritts und sind Anlaufstelle für Anliegen der Klassen, Eltern und Lehrpersonen.\n\n• Als Qualitätsbeauftragte/-r der Schulleitung setzen Sie sich federführend für unsere Schulentwicklungsprojekte und die Qualitätsarbeit ein.\n\n• Sie engagieren sich für Angebote und Projekte in unserem schulischen Umfeld (z. B. Kinderkanti, Mittagsbetreuung usw.) und betreuen gesamtschulische Ressorts (z. B. Begabungs- und Begabtenförderung).\n\n• Neben diesen spannenden Führungsaufgaben werden Sie in einem Teilpensum unterrichten.\n\nIhr Profil\n\n• Sie bringen ein abgeschlossenes Hochschulstudium und ein Lehrdiplom für Maturitätsschulen oder eine gleichwertige fachliche und pädagogische Ausbildung mit. Zudem konnten Sie bereits mehrere Jahre Unterrichtserfahrung sammeln und kennen die heutigen Schwerpunktthemen der Sekundarstufe I.\n\n• Idealerweise haben Sie eine Schulleitungsausbildung abgeschlossen oder sind motiviert, eine solche Ausbildung (z. B. CAS Schulleitung/Schulführung) zu absolvieren.\n\n• Sie haben Freude am Umgang mit Menschen, insbesondere mit Lernenden der Schulstufe Sek I, ihren Eltern sowie mit Lehrpersonen, sind organisations- und kommunikationsstark und besitzen eine Affinität im Umgang mit ICT-Mitteln.\n\n• Für Sie ist es Teil Ihrer Schulleitungsarbeit, Einsätze ausserhalb der regulären Unterrichtszeiten (z. B. Elternabende, Konferenzen, Schulanlässe etc.) zu leisten.\n\n• Wir freuen uns auf eine teamfähige, initiative und empathische Führungspersönlichkeit mit pädagogischer Grundhaltung, die Entwicklungen initiiert und gewinnbringend unterstützt.\n\nBildungs- und Kulturdepartement\n Kantonsschule Beromünster\n\nhttps://ksberomuenster.lu.ch",
-      "descriptionByLocale": {
-        "it": "Lavorare nel Cantone di Lucerne significa contribuire a plasmare il futuro - quello del Cantone, dei suoi abitanti e non ultimo dei suoi. Più di 7.000 dipendenti in 200 diverse professioni contribuiscono ogni giorno all'eccellente qualità della vita nel nostro Cantone.\n\nLa Scuola Cantonale Beromünster è una scuola completa e maneggevole di 6 anni con le strutture di un diurno nel Michelsamt a Lucarne. La posizione rurale, tranquilla e l'atmosfera familiare offrono ai circa 33% di persone e ai circa 45 insegnanti un clima di apprendimento e di insegnamento ottimale. La scuola di lunga durata conduce alla palestra eminentemente riconosciuta.\n\nLa \"a\" nel titolo di lavoro sta per \"tutti\" Il Cantone di Lucerne sta per diversità e diversità.\n\nVice-revisore della scuola cantonale di Beromünster (a)\n\n70% - 100%, beromünster, ingresso al 01.02.0227 o su appuntamento\n\nLavorare con le persone significa muoversi insieme e plasmare il futuro. Nell'ambito della direzione scolastica, la scuola cantonale Beromünster vi offre l'opportunità di assumersi la responsabilità in una piccola scuola superiore personale e di influenzare attivamente la scuola. sostenuta da una cultura di prossimità, apprezzamento e cooperazione fiduciosa.\n\nI tuoi compiti\n\n• In qualità di membro della direzione scolastica, siete responsabili della gestione pedagogica e organizzativa del nostro livello inferiore (livello Sek-I; 7. Fino 9. La scuola è responsabile del personale della scuola.\n\n• Essi mantengono contatti con le scuole dispensatrici nel contesto della transizione e sono un punto di contatto per gli interessi delle classi, dei genitori e degli insegnanti.\n\n• In qualità di responsabile della gestione della scuola, siete responsabili dei nostri progetti di sviluppo scolastico e del lavoro di qualità.\n\n• Si impegnano ad offrire e a realizzare progetti nel nostro ambiente scolastico (ad esempio mensa per bambini, servizio di assistenza a pranzo, ecc.) e a sostenere i dipartimenti di tutte le scuole (ad esempio, supporto dotato e dotato).\n\n• Oltre a questi compiti di gestione emozionanti, vi sarà insegnato in un psalm parziale.\n\nIl tuo profilo\n\n• Avrete una laurea universitaria completata e un diploma di insegnamento per le scuole di maturità o una formazione tecnica e pedagogica equivalente. Siete inoltre stati in grado di acquisire diversi anni di esperienza di insegnamento e conoscere gli attuali temi principali della scuola secondaria I.\n\n• Idealmente, hai completato una formazione di gestione scolastica o sei motivato a completare tale formazione (ad esempio, la gestione della scuola CAS / guida scolastica).\n\n• Essi amano trattare con persone, soprattutto con studenti a livello Sek I, i loro genitori e insegnanti, sono forti in termini di comunicazione e comunicazione e hanno una A-resinità nel trattare le risorse TIC.\n\n• Per voi, fa parte del vostro lavoro di gestione della scuola per eseguire incarichi al di fuori delle ore regolari di istruzione (ad esempio serate dei genitori, conferenze, eventi scolastici, ecc).\n\n• Siamo ansiosi di un leader team-enabled, iniziativa ed epathic con un atteggiamento pedagogico che avvia e sostiene gli sviluppi con profitto.\n\nDipartimento istruzione e cultura\nScuola cantonale di Beromünster\n\nhttps://ksberomuenster.lu.ch",
-        "en": "Working at the Canton of Lucerne means helping shape the future - that of the Canton, its inhabitants and not least its own. More than 7,000 employees in 200 different professions contribute to the excellent quality of life in our canton every day.\n\nThe Cantonal School Beromünster is a comprehensive, manageable 6-year long-term school with the structures of a day school in the Michelsamt in Lucerne. The rural, quiet location and the family atmosphere offer the approx. 33% learners and the around 45 teachers an optimal learning and teaching climate. The long-term school leads to the eminently recognized gymnasium.\n\nThe \"a\" in the job title stands for \"all\". The Canton of Lucerne stands for diversity and diversity.\n\nVice-Rector of the Beromünster Canton School (a)\n\n70% - 100%, Beromünster, admission on 01.02.2027 or by appointment\n\nWorking with people means moving something together and shaping the future. As part of the school management, the Canton School Beromünster offers you the opportunity to take responsibility in a small, personal high school and actively influence the school – supported by a culture of proximity, appreciation and trusting cooperation.\n\nYour tasks\n\n• As a member of the school management, you are responsible for the pedagogical and organisational management of our lower level (Sek-I-level; 7. Until 9. The school is responsible for the staffing of the school.\n\n• They maintain contact with the dispensing schools in the context of the transition and are a point of contact for the interests of the classes, parents and teachers.\n\n• As quality manager of the school management, you are responsible for our school development projects and quality work.\n\n• They are committed to offering and projects in our school environment (e.g. children's canteen, lunchtime care, etc.) and support all-school departments (e.g. gifted and gifted support).\n\n• In addition to these exciting management tasks, you will be taught in a partial psalm.\n\nYour profile\n\n• You will bring a completed university degree and a teaching diploma for Maturity Schools or equivalent technical and pedagogical training. You have also been able to gain several years of teaching experience and know the current main topics of secondary school I.\n\n• Ideally, you have completed a school management training or are motivated to complete such training (e.g., CAS school management/school guidance).\n\n• They enjoy dealing with people, especially with students at the Sek I level, their parents and teachers, are strong in terms of communication and communication and have an A-resinity in dealing with ICT resources.\n\n• For you, it is part of your school management work to perform assignments outside the regular hours of instruction (e.g. parents' evenings, conferences, school events, etc.).\n\n• We look forward to a team-enabled, initiative and epathic leader with a pedagogical attitude that initiates and supports developments profitably.\n\nEducation and cultural department\nCantonal School Beromünster\n\nhttps://ksberomuenster.lu.ch",
-        "de": "Arbeiten beim Kanton Luzern heisst, die Zukunft mitzugestalten - die des Kantons, seiner Einwohnerinnen und Einwohner und nicht zuletzt die eigene. Zur ausgezeichneten Lebensqualität in unserem Kanton leisten täglich mehr als 7'000 Mitarbeiterinnen und Mitarbeiter in 200 verschiedenen Berufen ihren Beitrag.\n\nDie Kantonsschule Beromünster ist ein überregionales, überschaubares 6-jähriges Langzeitgymnasium mit den Strukturen einer Tagesschule im Luzerner Michelsamt. Die ländliche, ruhige Lage und die familiäre Atmosphäre bieten den ca. 330 Lernenden und den rund 45 Lehrpersonen ein optimales Lern- und Lehrklima. Das Langzeitgymnasium führt zur eidgenössisch anerkannten gymnasialen Maturität.\n\nDas «a» im Stellentitel steht für «alle». Der Kanton Luzern steht für Diversität und Vielfalt.\n\nProrektor/in Kantonsschule Beromünster (a)\n\n70% - 100% | Beromünster | Eintritt per 01.02.2027 oder nach Vereinbarung\n\nArbeiten mit Menschen heisst, gemeinsam etwas zu bewegen und Zukunft zu gestalten. An der Kantonsschule Beromünster bietet sich Ihnen als Teil der Schulleitung die Möglichkeit, in einem kleinen, persönlichen Gymnasium Verantwortung zu übernehmen und die Schule aktiv mitzuprägen – getragen von einer Kultur der Nähe, der Wertschätzung und der vertrauensvollen Zusammenarbeit.\n\nIhre Aufgaben\n\n• Als Mitglied der Schulleitung sind Sie für die pädagogische und organisatorische Leitung unserer Unterstufe (Sek-I-Stufe; 7. bis 9. Schuljahr) verantwortlich und übernehmen die personelle Verantwortung für einen Teil des Lehrpersonenkollegiums.\n\n• Sie pflegen den Kontakt zu den abgebenden Schulen im Rahmen des Übertritts und sind Anlaufstelle für Anliegen der Klassen, Eltern und Lehrpersonen.\n\n• Als Qualitätsbeauftragte/-r der Schulleitung setzen Sie sich federführend für unsere Schulentwicklungsprojekte und die Qualitätsarbeit ein.\n\n• Sie engagieren sich für Angebote und Projekte in unserem schulischen Umfeld (z. B. Kinderkanti, Mittagsbetreuung usw.) und betreuen gesamtschulische Ressorts (z. B. Begabungs- und Begabtenförderung).\n\n• Neben diesen spannenden Führungsaufgaben werden Sie in einem Teilpensum unterrichten.\n\nIhr Profil\n\n• Sie bringen ein abgeschlossenes Hochschulstudium und ein Lehrdiplom für Maturitätsschulen oder eine gleichwertige fachliche und pädagogische Ausbildung mit. Zudem konnten Sie bereits mehrere Jahre Unterrichtserfahrung sammeln und kennen die heutigen Schwerpunktthemen der Sekundarstufe I.\n\n• Idealerweise haben Sie eine Schulleitungsausbildung abgeschlossen oder sind motiviert, eine solche Ausbildung (z. B. CAS Schulleitung/Schulführung) zu absolvieren.\n\n• Sie haben Freude am Umgang mit Menschen, insbesondere mit Lernenden der Schulstufe Sek I, ihren Eltern sowie mit Lehrpersonen, sind organisations- und kommunikationsstark und besitzen eine Affinität im Umgang mit ICT-Mitteln.\n\n• Für Sie ist es Teil Ihrer Schulleitungsarbeit, Einsätze ausserhalb der regulären Unterrichtszeiten (z. B. Elternabende, Konferenzen, Schulanlässe etc.) zu leisten.\n\n• Wir freuen uns auf eine teamfähige, initiative und empathische Führungspersönlichkeit mit pädagogischer Grundhaltung, die Entwicklungen initiiert und gewinnbringend unterstützt.\n\nBildungs- und Kulturdepartement\nKantonsschule Beromünster\n\nhttps://ksberomuenster.lu.ch",
-        "fr": "Travailler au canton de Lucerne, c'est aider à façonner l'avenir - celui du canton, de ses habitants et surtout des siens. Plus de 7.000 employés dans 200 professions différentes contribuent chaque jour à l'excellente qualité de vie dans notre canton.\n\nL'école cantonale Beromünster est une école complète et gérable de 6 ans avec les structures d'une école de jour dans le Michelsamt à Lucerne. L'emplacement rural, calme et l'atmosphère familiale offrent aux environ 33% apprenants et aux environ 45 enseignants un climat d'apprentissage et d'enseignement optimal. L'école de longue durée conduit au gymnase éminemment reconnu.\n\nLe « a » dans le titre de travail représente « tous ». Le canton de Lucerne représente la diversité et la diversité.\n\nVice-recteur de l'école du canton de Beromünster (a)\n\n70% - 100%, Beromünster, entrée au 01.02.2027 ou sur rendez-vous\n\nTravailler avec les gens signifie faire bouger quelque chose ensemble et façonner l'avenir. Dans le cadre de la gestion de l'école, l'école de canton Beromünster vous offre l'occasion de prendre la responsabilité dans un petit lycée personnel et influencer activement l'école – soutenu par une culture de proximité, d'appréciation et de coopération confiante.\n\nVos tâches\n\n• En tant que membre de la direction de l'école, vous êtes responsable de la gestion pédagogique et organisationnelle de notre niveau inférieur (niveau Sek-I; 7. Jusqu'à 9. L'école est responsable de la dotation en personnel de l'école.\n\n• Ils maintiennent le contact avec les établissements scolaires dans le contexte de la transition et sont un point de contact pour les intérêts des classes, des parents et des enseignants.\n\n• En tant que gestionnaire de la gestion de l'école, vous êtes responsable de nos projets de développement scolaire et de la qualité du travail.\n\n• Ils s'engagent à offrir et à réaliser des projets dans notre milieu scolaire (p. ex., cantine pour enfants, repas de midi, etc.) et à soutenir les départements scolaires (p. ex., un soutien doué et doué).\n\n• En plus de ces tâches de gestion passionnantes, vous serez enseigné dans un psaume partiel.\n\nVotre profil\n\n• Vous apporterez un diplôme universitaire et un diplôme d'enseignement pour les écoles de maturité ou une formation technique et pédagogique équivalente. Vous avez également pu acquérir plusieurs années d'expérience d'enseignement et connaître les principaux thèmes actuels de l'école secondaire I.\n\n• Idéalement, vous avez suivi une formation en gestion scolaire ou vous êtes motivé à suivre cette formation (p. ex., la gestion scolaire ou l'orientation scolaire du SAE).\n\n• Ils aiment traiter avec les gens, en particulier avec les étudiants du niveau Sek I, leurs parents et les enseignants, sont forts en termes de communication et de communication et ont une résinité dans le traitement des ressources TIC.\n\n• Pour vous, il s'agit d'un travail de gestion scolaire qui consiste à effectuer des tâches en dehors des heures normales d'enseignement (par exemple soirées des parents, conférences, événements scolaires, etc.).\n\n• Nous attendons avec impatience un chef d'équipe, d'initiative et d'epathie, avec une attitude pédagogique qui initie et soutient les développements avec profit.\n\nDépartement de l'éducation et de la culture\nÉcole cantonale Beromünster\n\nhttps://ksberomuenster.lu.ch"
-      },
-      "url": "https://apply.refline.ch/891537/6205/pub/5",
-      "applyUrl": "https://apply.refline.ch/891537/6205/pub/5",
-      "location": "Beromünster",
-      "canton": "LU",
-      "addressLocality": "Beromünster",
-      "addressRegion": "LU",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6215",
-      "streetAddress": "am Sandhübel 12",
-      "pensumMin": 70,
-      "pensumMax": 100,
-      "pensum": "70 - 100%",
-      "employmentType": "FULL_TIME",
-      "contract": "full-time",
-      "category": "Amministrazione Pubblica",
-      "sector": "Amministrazione Pubblica",
-      "experienceLevel": "mid",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-27",
-      "postedDate": "2026-11-27",
-      "postingDateSource": "reported",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "prorektor-in-kantonsschule-beromunster-a-kanton-luzern-beromunster-fdd24af3"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "prorektor-in-kantonsschule-beromunster-a-kanton-luzern-beromunster-fdd24af3"
-        ],
-        "en": [
-          "prorektor-in-kantonsschule-beromunster-a-kanton-luzern-beromunster-fdd24af3"
-        ],
-        "fr": [
-          "prorektor-in-kantonsschule-beromunster-a-kanton-luzern-beromunster-fdd24af3"
-        ]
-      },
-      "firstSeenAt": "2026-12-23T21:44:56.204Z",
-      "salaryMin": 76000,
-      "salaryMax": 122500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 76000,
-          "maxValue": 122500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T22:46:59.470Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T10:53:38.129Z"
-    },
-    {
-      "id": "kanton-luzern-6332",
-      "externalId": "6332",
-      "slug": "assistente-mna-minori-non-accompagnati-a-kanton-luzern-kriens-fb14342c",
-      "slugByLocale": {
-        "it": "assistente-mna-minori-non-accompagnati-a-kanton-luzern-kriens-fb14342c",
-        "en": "caregiver-mna-unaccompanied-minors-a-kanton-luzern-kriens-fb14342c",
-        "de": "betreuer-in-wohngruppe-mna-mineurs-non-accompagnes-a-kanton-luzern-kriens-fb14342c",
-        "fr": "betreuer-in-wohngruppe-mna-mineurs-non-accompagnes-a-kanton-luzern-kriens-fb14342c"
-      },
-      "slugDisambiguator": "fb14342c",
-      "company": "Kanton Luzern",
-      "companyKey": "kanton-luzern",
-      "companyDomain": "lu.ch",
-      "source": "Kanton Luzern (stellen.lu.ch)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:57.973Z",
-      "title": "Betreuer/in Wohngruppe MNA (mineurs non-accompagnés) (a)",
-      "titleByLocale": {
-        "it": "Assistente MNA (minori non accompagnati) (a)",
-        "en": "Caregiver MNA (unaccompanied minors) (a)",
-        "de": "Betreuer/in Wohngruppe MNA (mineurs non-accompagnés) (a)",
-        "fr": "MNA aidant (mineurs non accompagnés) (a)"
-      },
-      "description": "Arbeiten beim Kanton Luzern heisst, die Zukunft mitzugestalten - die des Kantons, seiner Einwohnerinnen und Einwohner und nicht zuletzt die eigene. Zur ausgezeichneten Lebensqualität in unserem Kanton leisten täglich mehr als 7'000 Mitarbeiterinnen und Mitarbeiter in 200 verschiedenen Berufen ihren Beitrag.\n\nDie Dienststelle Asyl- und Flüchtlingswesen (DAF) des Gesundheits- und Sozialdepartements ist für die strategische und operative Führung des Asyl- und Flüchtlingswesens im Kanton Luzern zuständig. Mit ihren rund 350 engagierten Mitarbeitenden stellt die DAF nebst der Unterbringung und Betreuung auch die Sozialhilfe für Personen aus dem Asyl- und Flüchtlingsbereich sicher und fördert deren Integration in die Gesellschaft und in den Arbeitsmarkt.\n\nDas «a» im Stellentitel steht für «alle». Der Kanton Luzern steht für Diversität und Vielfalt.\n\nBetreuer/in Wohngruppe MNA (mineurs non-accompagnés) (a)\n\n60% - 100% | Kriens | per sofort, befristet bis 31.12.2027\n\nFür eine Wohngruppe mit unbegleiteten minderjährigen Asylsuchenden (MNA) im Alter von 10 bis 14 Jahren suchen wir zwei engagierte und verantwortungsbewusste Persönlichkeiten, die sich die insgesamt 160 Stellenprozent teilen. Die Kinder und Jugendlichen leben gemeinsam in einer betreuten Wohngruppe im Durchgangszentrum Grosshof.\n\nDeine Aufgaben\n\n• Du begleitest und betreust die Kinder und Jugendlichen im Alltag und gestaltest eine verlässliche und altersgerechte Tagesstruktur.\n\n• Du baust tragfähige und professionelle Beziehungen zu den Kindern und Jugendlichen auf.\n\n• Bei schulischen, persönlichen und sozialen Fragestellungen unterstützt du die Kinder und Jugendlichen mit Geduld und Engagement\n\n• Unter Berücksichtigung des individuellen Entwicklungsstandes förderst du die Selbständigkeit der Kinder und Jugendlichen.\n\n• Du planst und führst Freizeitaktivitäten sowie altersgerechte Beschäftigungs- und Förderangebote durch.\n\nDein Profil\n\n• Du verfügst über eine Berufsausbildung im sozialen oder betreuerischen Bereich (z.B. EFZ Betreuung) oder über eine vergleichbare Qualifikation.\n\n• Idealerweise konntest du bereits Erfahrung in der Arbeit mit Kindern und Jugendlichen sammeln.\n\n• Du hast Freude und Interesse an der Arbeit mit jungen Menschen aus unterschiedlichen kulturellen und sozialen Lebenswelten.\n\n• Des Weiteren zeichnen dich ein hohes Verantwortungsbewusstsein sowie ein gutes Gespür für Nähe und professionelle Distanz aus.\n\n• Du bist belastbar und fähig, auch in herausfordernden Situationen ruhig und klar zu handeln und bist bereit, unregelmässige Arbeitszeiten und Schichtdienst zu übernehmen.\n\nGesundheits- und Sozialdepartement\n Dienststelle Asyl- und Flüchtlingswesen\n\nhttps://daf.lu.ch/",
-      "descriptionByLocale": {
-        "it": "Lavorare al Canton Lucerna significa plasmare il futuro - quello del cantone, dei suoi abitanti e, ultimo ma non meno importante, del proprio. Ogni giorno più di 7.000 dipendenti in 200 professioni diverse contribuiscono all'eccellente qualità della vita nel nostro cantone.\n\nL'Asylum and Refugee Service (DAF) del Dipartimento di Salute e Affari Sociali è responsabile della gestione strategica e operativa del sistema di asilo e rifugiati nel Cantone di Lucerna. Con i suoi circa 350 dipendenti dedicati, DAF fornisce alloggio e supporto, nonché assistenza sociale per le persone provenienti dai settori asilo e rifugiati e promuove la loro integrazione nella società e nel mercato del lavoro.\n\nLa “a” nel titolo del lavoro sta per “tutti”. Il Cantone di Lucerna è sinonimo di diversità e diversità.\n\nGruppo residenziale MNA (mineurs non-accompagnés) (a)\n\n60% - 100% | Kriens | al momento, limitato al 31.12.2027\n\nPer un gruppo residenziale con richiedenti asilo minori non accompagnati (MNA) tra i 10 e i 14 anni, stiamo cercando due personalità impegnate e responsabili che condividono la percentuale totale di 160 posti di lavoro. I bambini e i giovani vivono insieme in un gruppo residenziale supervisionato nel Centro di Trasmissione Grosshof.\n\nI tuoi compiti\n\n• Accompagnate e curate i bambini e i giovani nella vita quotidiana e progettate una struttura quotidiana affidabile e adatta all'età.\n\n• Costruisci relazioni sostenibili e professionali con bambini e giovani.\n\n• A scuola, questioni personali e sociali supportano i bambini e i giovani con pazienza e impegno\n\n• Tenendo conto del livello di sviluppo individuale, si promuove l'indipendenza dei bambini e dei giovani.\n\n• Si pianifica e svolge attività ricreative, così come le offerte di lavoro e di promozione appropriate per l'età.\n\nIl tuo profilo\n\n• Ha una formazione professionale nel settore sociale o della cura (ad esempio il sostegno EFZ) o una qualificazione comparabile.\n\n• Idealmente, si potrebbe già acquisire esperienza di lavoro con bambini e adolescenti.\n\n• Vi piace e siete interessati a lavorare con i giovani di diversi ambienti culturali e sociali.\n\n• Inoltre, siete caratterizzati da un elevato senso di responsabilità e da una buona sensazione di prossimità e distanza professionale.\n\n• Siete resilienti e in grado di agire con calma e chiaramente anche in situazioni difficili e sono pronti ad assumere ore di lavoro irregolari e lavoro a turni.\n\nDipartimento di Salute e Affari Sociali\nServizi di asilo e rifugiati\n\nhttp://daf.lu.ch/",
-        "en": "Working at the Canton of Lucerne means shaping the future - that of the canton, its inhabitants and, last but not least, its own. Every day more than 7,000 employees in 200 different professions contribute to the excellent quality of life in our canton.\n\nThe Asylum and Refugee Service (DAF) of the Department of Health and Social Affairs is responsible for the strategic and operational management of the asylum and refugee system in the Canton of Lucerne. With its approximately 350 dedicated employees, DAF provides accommodation and support as well as social assistance for people from the asylum and refugee sectors and promotes their integration into society and the labour market.\n\nThe “a” in the job title stands for “all”. The Canton of Lucerne stands for diversity and diversity.\n\nResidential group MNA (mineurs non-accompagnés) (a)\n\n60% - 100% | Kriens | as of now, limited to 31.12.2027\n\nFor a residential group with unaccompanied minor asylum seekers (MNA) between the ages of 10 and 14, we are looking for two committed and responsible personalities who share the total 160 job percentage. The children and young people live together in a supervised residential group in the Grosshof Transit Centre.\n\nYour tasks\n\n• You accompany and look after the children and young people in everyday life and design a reliable and age-appropriate daily structure.\n\n• You build sustainable and professional relationships with children and young people.\n\n• In school, personal and social issues you support the children and young people with patience and commitment\n\n• Taking into account the individual level of development, you promote the independence of children and young people.\n\n• You plan and carry out leisure activities as well as age-appropriate employment and promotion offers.\n\nYour profile\n\n• You have vocational training in the social or care sector (e.g. EFZ support) or a comparable qualification.\n\n• Ideally, you could already gain experience working with children and adolescents.\n\n• You enjoy and are interested in working with young people from different cultural and social environments.\n\n• Furthermore, you are characterized by a high sense of responsibility as well as a good feeling for proximity and professional distance.\n\n• You are resilient and able to act calmly and clearly even in challenging situations and are ready to take on irregular working hours and shift work.\n\nDepartment of Health and Social Affairs\nAsylum and refugee services\n\nhttp://daf.lu.ch/",
-        "de": "Arbeiten beim Kanton Luzern heisst, die Zukunft mitzugestalten - die des Kantons, seiner Einwohnerinnen und Einwohner und nicht zuletzt die eigene. Zur ausgezeichneten Lebensqualität in unserem Kanton leisten täglich mehr als 7'000 Mitarbeiterinnen und Mitarbeiter in 200 verschiedenen Berufen ihren Beitrag.\n\nDie Dienststelle Asyl- und Flüchtlingswesen (DAF) des Gesundheits- und Sozialdepartements ist für die strategische und operative Führung des Asyl- und Flüchtlingswesens im Kanton Luzern zuständig. Mit ihren rund 350 engagierten Mitarbeitenden stellt die DAF nebst der Unterbringung und Betreuung auch die Sozialhilfe für Personen aus dem Asyl- und Flüchtlingsbereich sicher und fördert deren Integration in die Gesellschaft und in den Arbeitsmarkt.\n\nDas «a» im Stellentitel steht für «alle». Der Kanton Luzern steht für Diversität und Vielfalt.\n\nBetreuer/in Wohngruppe MNA (mineurs non-accompagnés) (a)\n\n60% - 100% | Kriens | per sofort, befristet bis 31.12.2027\n\nFür eine Wohngruppe mit unbegleiteten minderjährigen Asylsuchenden (MNA) im Alter von 10 bis 14 Jahren suchen wir zwei engagierte und verantwortungsbewusste Persönlichkeiten, die sich die insgesamt 160 Stellenprozent teilen. Die Kinder und Jugendlichen leben gemeinsam in einer betreuten Wohngruppe im Durchgangszentrum Grosshof.\n\nDeine Aufgaben\n\n• Du begleitest und betreust die Kinder und Jugendlichen im Alltag und gestaltest eine verlässliche und altersgerechte Tagesstruktur.\n\n• Du baust tragfähige und professionelle Beziehungen zu den Kindern und Jugendlichen auf.\n\n• Bei schulischen, persönlichen und sozialen Fragestellungen unterstützt du die Kinder und Jugendlichen mit Geduld und Engagement\n\n• Unter Berücksichtigung des individuellen Entwicklungsstandes förderst du die Selbständigkeit der Kinder und Jugendlichen.\n\n• Du planst und führst Freizeitaktivitäten sowie altersgerechte Beschäftigungs- und Förderangebote durch.\n\nDein Profil\n\n• Du verfügst über eine Berufsausbildung im sozialen oder betreuerischen Bereich (z.B. EFZ Betreuung) oder über eine vergleichbare Qualifikation.\n\n• Idealerweise konntest du bereits Erfahrung in der Arbeit mit Kindern und Jugendlichen sammeln.\n\n• Du hast Freude und Interesse an der Arbeit mit jungen Menschen aus unterschiedlichen kulturellen und sozialen Lebenswelten.\n\n• Des Weiteren zeichnen dich ein hohes Verantwortungsbewusstsein sowie ein gutes Gespür für Nähe und professionelle Distanz aus.\n\n• Du bist belastbar und fähig, auch in herausfordernden Situationen ruhig und klar zu handeln und bist bereit, unregelmässige Arbeitszeiten und Schichtdienst zu übernehmen.\n\nGesundheits- und Sozialdepartement\nDienststelle Asyl- und Flüchtlingswesen\n\nhttps://daf.lu.ch/",
-        "fr": "Travailler au canton de Lucerne, c'est façonner l'avenir - celui du canton, de ses habitants et, enfin, du sien. Chaque jour, plus de 7 000 employés dans 200 professions différentes contribuent à l'excellente qualité de vie dans notre canton.\n\nLe Service de l ' asile et des réfugiés du Département de la santé et des affaires sociales est chargé de la gestion stratégique et opérationnelle du système d ' asile et de réfugiés dans le canton de Lucerne. Avec ses quelque 350 employés dévoués, le DAF fournit un hébergement et un soutien ainsi qu'une assistance sociale aux personnes des secteurs de l'asile et des réfugiés et favorise leur intégration dans la société et le marché du travail.\n\nLe titre de l'emploi signifie \"all\". Le canton de Lucerne représente la diversité et la diversité.\n\nGroupe résidentiel MNA (mineurs non accompagnés) (a)\n\n60 % - 100 % de Kriens, limité au 31.12.2027\n\nPour un groupe résidentiel avec des demandeurs d'asile mineurs non accompagnés (MNA) âgés de 10 à 14 ans, nous recherchons deux personnalités engagées et responsables qui partagent le pourcentage total de 160 emplois. Les enfants et les jeunes vivent ensemble dans un groupe d'hébergement supervisé au Centre de transit de Grosshof.\n\nVos tâches\n\n• Vous accompagnez et soignez les enfants et les jeunes dans la vie quotidienne et concevez une structure quotidienne fiable et adaptée à l'âge.\n\n• Vous établissez des relations durables et professionnelles avec les enfants et les jeunes.\n\n• À l'école, les questions personnelles et sociales vous aidez les enfants et les jeunes avec patience et engagement\n\n• Compte tenu du niveau de développement individuel, vous favorisez l'indépendance des enfants et des jeunes.\n\n• Vous planifiez et réalisez des activités de loisirs ainsi que des offres d'emploi et de promotion adaptées à l'âge.\n\nVotre profil\n\n• Vous avez une formation professionnelle dans le secteur social ou des soins (par exemple, le soutien de l'EFZ) ou une qualification comparable.\n\n• Idéalement, vous pourriez déjà acquérir de l'expérience en travaillant avec des enfants et des adolescents.\n\n• Vous appréciez et êtes intéressé à travailler avec des jeunes de différents environnements culturels et sociaux.\n\n• De plus, vous êtes caractérisé par un haut sens des responsabilités ainsi qu'un bon sentiment de proximité et de distance professionnelle.\n\n• Vous êtes résilient et capable d'agir calmement et clairement même dans des situations difficiles et êtes prêt à prendre des heures de travail irrégulières et de travail posté.\n\nDépartement de la santé et des affaires sociales\nServices d'asile et de réfugiés\n\nhttp://daf.lu.ch/"
-      },
-      "needsRetranslation": false,
-      "url": "https://apply.refline.ch/891537/6332/pub/6",
-      "applyUrl": "https://apply.refline.ch/891537/6332/pub/6",
-      "location": "Kriens",
-      "canton": "LU",
-      "addressLocality": "Kriens",
-      "addressRegion": "LU",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6010",
-      "streetAddress": "Eichwilstrasse 6",
-      "pensumMin": 60,
-      "pensumMax": 100,
-      "pensum": "60 - 100%",
-      "employmentType": "FULL_TIME",
-      "contract": "full-time",
-      "category": "Amministrazione Pubblica",
-      "sector": "Amministrazione Pubblica",
-      "experienceLevel": "mid",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-01",
-      "postedDate": "2026-12-01",
-      "postingDateSource": "reported",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "betreuer-in-wohngruppe-mna-mineurs-non-accompagnes-a-kanton-luzern-kriens-fb14342c"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "betreuer-in-wohngruppe-mna-mineurs-non-accompagnes-a-kanton-luzern-kriens-fb14342c"
-        ],
-        "en": [
-          "betreuer-in-wohngruppe-mna-mineurs-non-accompagnes-a-kanton-luzern-kriens-fb14342c"
-        ]
-      },
-      "firstSeenAt": "2026-12-23T21:44:49.375Z",
-      "salaryMin": 76000,
-      "salaryMax": 122500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 76000,
-          "maxValue": 122500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T22:46:57.973Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T10:53:38.129Z"
-    },
-    {
-      "id": "kanton-luzern-6558",
-      "externalId": "6558",
-      "slug": "responsabile-contabile-a-kanton-luzern-luzern-eaa35949",
-      "slugByLocale": {
-        "it": "responsabile-contabile-a-kanton-luzern-luzern-eaa35949",
-        "en": "accounting-officer-a-kanton-luzern-luzern-eaa35949",
-        "de": "sachbearbeiter-in-rechnungswesen-a-kanton-luzern-luzern-eaa35949",
-        "fr": "comptable-a-kanton-luzern-luzern-eaa35949"
-      },
-      "slugDisambiguator": "eaa35949",
-      "company": "Kanton Luzern",
-      "companyKey": "kanton-luzern",
-      "companyDomain": "lu.ch",
-      "source": "Kanton Luzern (stellen.lu.ch)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-31T22:46:33.974Z",
-      "title": "Sachbearbeiter/in Rechnungswesen (a)",
-      "titleByLocale": {
-        "it": "Responsabile contabile (a)",
-        "en": "Accounting Officer (a)",
-        "de": "Sachbearbeiter/in Rechnungswesen (a)",
-        "fr": "Comptable (a)"
-      },
-      "description": "Arbeiten beim Kanton Luzern heisst, die Zukunft mitzugestalten - die des Kantons, seiner Einwohnerinnen und Einwohner und nicht zuletzt die eigene. Zur ausgezeichneten Lebensqualität in unserem Kanton leisten täglich mehr als 7'000 Mitarbeiterinnen und Mitarbeiter in 200 verschiedenen Berufen ihren Beitrag.\n\nDie Staatsanwaltschaft ist verantwortlich für die Durchsetzung des staatlichen Strafanspruchs. Sie leitet das Vorverfahren gemäss Strafprozess­ordnung, verfolgt die Straftaten im Rahmen der Untersuchung, erhebt gegebenenfalls Anklage und vertritt diese vor Gericht.\n\nDas «a» im Stellentitel steht für «alle». Der Kanton Luzern steht für Diversität und Vielfalt.\n\nSachbearbeiter/in Rechnungswesen (a)\n\n80% - 100% | Luzern\n\nBei der Staatsanwaltschaft wirkt Ihre Sorgfalt weit über die Buchhaltung hinaus. Suchen Sie eine Aufgabe mit Sinn, bei der Genauigkeit und Menschlichkeit gleichermassen zählen? Dann freuen wir uns darauf, Sie kennenzulernen.\n\nIhre Aufgaben\n\n• Sie bewirtschaften und überwachen die Kreditoren und Debitoren und sorgen dafür, dass Mahnungen, Betreibungen und Konkursverfahren termingerecht erfolgen.\n\n• Ob am Schalter, am Telefon oder schriftlich geben Sie freundliche und verlässliche Auskünfte.\n\n• Mit Ihrem prüfenden Blick übernehmen Sie wichtige Kontrollaufgaben.\n\n• Zu Ihrem Verantwortungsbereich gehören zudem die Aufträge an die Vollzugs- und Bewährungsdienste.\n\n• Die Co-Leiterin Finanzen / FB Personal darf in definierten Aufgabenbereichen auf Ihre Unterstützung zählen, auch als Stellvertretung bei Abwesenheit.\n\nIhr Profil\n\n• Sie verfügen über eine abgeschlossene kaufmännische Ausbildung (Profil E oder M), vorzugsweise ergänzt durch Berufserfahrung in einem vergleichbaren Umfeld wie Polizei, Justiz oder Staatsanwaltschaft.\n\n• I m Rechnungs-, Mahn- und Betreibungswesen (SchKG) kennen Sie sich dank mehrjähriger Erfahrung bestens aus; Kenntnisse im Personalwesen sind zudem sehr willkommen.\n\n• Ihre effiziente und zugleich exakte, zielorientierte Arbeitsweise ist von Verantwortungsbewusstsein und Zuverlässigkeit geprägt.\n\n• Wird es kritisch, bewahren Sie Ruhe, erfassen rasch, worum es geht, und bleiben belastbar, flexibel und dienstleistungsorientiert – als Person, auf die das Team zählt.\n\n• MS Office beherrschen Sie gut, und in Fachanwendungen wie Tribuna oder eSchKG arbeiten Sie sich gerne ein.\n\nJustiz- und Sicherheitsdepartement\n Staatsanwaltschaft / Zentrale Dienste\n\nhttps://staatsanwaltschaft.lu.ch/",
-      "descriptionByLocale": {
-        "it": "Lavorare al Canton Lucerna significa plasmare il futuro - quello del cantone, dei suoi abitanti e, ultimo ma non meno importante, del proprio. Ogni giorno più di 7.000 dipendenti in 200 professioni diverse contribuiscono all'eccellente qualità della vita nel nostro cantone.\n\nL'ufficio del pubblico ministero è responsabile per l'esecuzione del reclamo penale statale. Dirige la procedura preliminare in conformità al Codice di procedura penale, persegue i reati nell'ambito dell'indagine, se necessario comporta accuse e li rappresenta in tribunale.\n\nLa “a” nel titolo del lavoro sta per “tutti”. Il Cantone di Lucerna è sinonimo di diversità e diversità.\n\nResponsabile contabile (a)\n\n80% - 100%\n\nNell'ufficio del pubblico ministero, la vostra cura va ben oltre la contabilità. Stai cercando un compito mirato in cui l'accuratezza e l'umanità contano ugualmente? Allora non vediamo l'ora di incontrarti.\n\nI loro compiti\n\n• Essi gestiscono e controllano creditori e debitori e assicurano che promemoria, esecuzioni e procedimenti di fallimento siano effettuati in tempo.\n\n• Se al bancone, al telefono o per iscritto, fornisci informazioni amichevoli e affidabili.\n\n• Con il vostro scrutinio, si assume importanti compiti di controllo.\n\n• La vostra area di responsabilità comprende anche gli ordini ai servizi di esecuzione e di prova.\n\n• Il Co-Head of Finance / FB Personnel può contare sul vostro sostegno in settori di responsabilità definiti, anche come deputato in caso di assenza.\n\nIl tuo profilo\n\n• Hanno completato la formazione commerciale (profilo E o M), preferibilmente completato da esperienza professionale in un ambiente paragonabile come polizia, giustizia o pubblico ministero.\n\n• Nel sistema contabile, disinvolto e operativo (SchKG), siete ben diversificati grazie a molti anni di esperienza; La conoscenza delle risorse umane è anche molto gradita.\n\n• Il loro metodo di lavoro efficiente e allo stesso tempo preciso, orientato agli obiettivi è caratterizzato da un senso di responsabilità e affidabilità.\n\n• Se diventa critico, mantenere la calma, capire rapidamente cosa si tratta e rimanere resiliente, flessibile e orientato al servizio – come una persona su cui il team conta.\n\n• Hai un buon comando di MS Office, e sei felice di essere coinvolto in applicazioni specialistiche come Tribuna o eSchKG.\n\nDipartimento di Giustizia e Sicurezza\nUfficio del Pubblico Procuratore / Servizi centrali\n\nhttps://anwaltschaft.lu.ch/",
-        "en": "Working at the Canton of Lucerne means shaping the future - that of the canton, its inhabitants and, last but not least, its own. Every day more than 7,000 employees in 200 different professions contribute to the excellent quality of life in our canton.\n\nThe public prosecutor’s office is responsible for enforcing the state criminal claim. She directs the preliminary proceedings in accordance with the Code of Criminal Procedure, prosecutes the offences within the framework of the investigation, if necessary brings charges and represents them in court.\n\nThe “a” in the job title stands for “all”. The Canton of Lucerne stands for diversity and diversity.\n\nAccounting Officer (a)\n\n80% - 100% | Lucerne\n\nAt the public prosecutor’s office, your care goes far beyond accounting. Are you looking for a purposeful task where accuracy and humanity count equally? Then we look forward to meeting you.\n\nTheir tasks\n\n• They manage and monitor creditors and debtors and ensure that reminders, executions and bankruptcy proceedings are carried out on time.\n\n• Whether at the counter, on the phone or in writing, you provide friendly and reliable information.\n\n• With your scrutiny, you take on important control tasks.\n\n• Your area of responsibility also includes orders to the enforcement and probation services.\n\n• The Co-Head of Finance / FB Personnel can count on your support in defined areas of responsibility, even as a deputy in case of absence.\n\nYour profile\n\n• They have completed commercial training (profile E or M), preferably supplemented by professional experience in a comparable environment such as police, justice or public prosecutor.\n\n• In the accounting, dunning and operation (SchKG) system, you are well-versed thanks to many years of experience; Knowledge of human resources is also very welcome.\n\n• Their efficient and at the same time exact, goal-oriented working method is characterized by a sense of responsibility and reliability.\n\n• If it becomes critical, keep calm, quickly understand what it is about and remain resilient, flexible and service-oriented – as a person on whom the team counts.\n\n• You have a good command of MS Office, and you are happy to get involved in specialist applications such as Tribuna or eSchKG.\n\nDepartment of Justice and Security\nPublic Prosecutor's Office / Central Services\n\nhttps://anwaltschaft.lu.ch/",
-        "de": "Arbeiten beim Kanton Luzern heisst, die Zukunft mitzugestalten - die des Kantons, seiner Einwohnerinnen und Einwohner und nicht zuletzt die eigene. Zur ausgezeichneten Lebensqualität in unserem Kanton leisten täglich mehr als 7'000 Mitarbeiterinnen und Mitarbeiter in 200 verschiedenen Berufen ihren Beitrag.\n\nDie Staatsanwaltschaft ist verantwortlich für die Durchsetzung des staatlichen Strafanspruchs. Sie leitet das Vorverfahren gemäss Strafprozess­ordnung, verfolgt die Straftaten im Rahmen der Untersuchung, erhebt gegebenenfalls Anklage und vertritt diese vor Gericht.\n\nDas «a» im Stellentitel steht für «alle». Der Kanton Luzern steht für Diversität und Vielfalt.\n\nSachbearbeiter/in Rechnungswesen (a)\n\n80% - 100% | Luzern\n\nBei der Staatsanwaltschaft wirkt Ihre Sorgfalt weit über die Buchhaltung hinaus. Suchen Sie eine Aufgabe mit Sinn, bei der Genauigkeit und Menschlichkeit gleichermassen zählen? Dann freuen wir uns darauf, Sie kennenzulernen.\n\nIhre Aufgaben\n\n• Sie bewirtschaften und überwachen die Kreditoren und Debitoren und sorgen dafür, dass Mahnungen, Betreibungen und Konkursverfahren termingerecht erfolgen.\n\n• Ob am Schalter, am Telefon oder schriftlich geben Sie freundliche und verlässliche Auskünfte.\n\n• Mit Ihrem prüfenden Blick übernehmen Sie wichtige Kontrollaufgaben.\n\n• Zu Ihrem Verantwortungsbereich gehören zudem die Aufträge an die Vollzugs- und Bewährungsdienste.\n\n• Die Co-Leiterin Finanzen / FB Personal darf in definierten Aufgabenbereichen auf Ihre Unterstützung zählen, auch als Stellvertretung bei Abwesenheit.\n\nIhr Profil\n\n• Sie verfügen über eine abgeschlossene kaufmännische Ausbildung (Profil E oder M), vorzugsweise ergänzt durch Berufserfahrung in einem vergleichbaren Umfeld wie Polizei, Justiz oder Staatsanwaltschaft.\n\n• I m Rechnungs-, Mahn- und Betreibungswesen (SchKG) kennen Sie sich dank mehrjähriger Erfahrung bestens aus; Kenntnisse im Personalwesen sind zudem sehr willkommen.\n\n• Ihre effiziente und zugleich exakte, zielorientierte Arbeitsweise ist von Verantwortungsbewusstsein und Zuverlässigkeit geprägt.\n\n• Wird es kritisch, bewahren Sie Ruhe, erfassen rasch, worum es geht, und bleiben belastbar, flexibel und dienstleistungsorientiert – als Person, auf die das Team zählt.\n\n• MS Office beherrschen Sie gut, und in Fachanwendungen wie Tribuna oder eSchKG arbeiten Sie sich gerne ein.\n\nJustiz- und Sicherheitsdepartement\nStaatsanwaltschaft / Zentrale Dienste\n\nhttps://staatsanwaltschaft.lu.ch/",
-        "fr": "Travailler au canton de Lucerne, c'est façonner l'avenir - celui du canton, de ses habitants et, enfin, du sien. Chaque jour, plus de 7 000 employés dans 200 professions différentes contribuent à l'excellente qualité de vie dans notre canton.\n\nLe ministère public est responsable de l'exécution de la plainte pénale de l'État. Elle dirige la procédure préliminaire conformément au Code de procédure pénale, poursuit les infractions dans le cadre de l ' enquête, le cas échéant porte des accusations et les représente devant les tribunaux.\n\nLe titre de l'emploi signifie \"all\". Le canton de Lucerne représente la diversité et la diversité.\n\nComptable a)\n\n80 % - 100 %\n\nAu ministère public, vos soins vont bien au-delà de la comptabilité. Cherchez-vous une tâche délibérée où la précision et l'humanité comptent également ? Alors nous avons hâte de vous rencontrer.\n\nLeurs tâches\n\n• Ils gèrent et surveillent les créanciers et les débiteurs et veillent à ce que les rappels, les exécutions et les procédures de faillite soient exécutés à temps.\n\n• Que ce soit au comptoir, au téléphone ou par écrit, vous fournissez des informations amicales et fiables.\n\n• Avec votre attention, vous assumez d'importantes tâches de contrôle.\n\n• Votre domaine de responsabilité comprend également les ordonnances aux services d'exécution et de probation.\n\n• Le Cochef des Finances / Personnel FB peut compter sur votre soutien dans des domaines de responsabilité définis, même en tant qu'adjoint en cas d'absence.\n\nVotre profil\n\n• Ils ont suivi une formation commerciale (profil E ou M), complétée de préférence par une expérience professionnelle dans un environnement comparable, comme la police, la justice ou le ministère public.\n\n• Dans le système de comptabilité, de dunning et de fonctionnement (SchKG), vous êtes bien tourné grâce à de nombreuses années d'expérience; la connaissance des ressources humaines est également très bienvenue.\n\n• Leur méthode de travail efficace et en même temps exacte et orientée vers les objectifs se caractérise par un sentiment de responsabilité et de fiabilité.\n\n• S'il devient critique, restez calme, comprenez rapidement ce qu'il est et restez résilient, flexible et axé sur le service – en tant que personne sur laquelle l'équipe compte.\n\n• Vous avez une bonne maîtrise de MS Office, et vous êtes heureux de vous impliquer dans des applications spécialisées telles que Tribuna ou eSchKG.\n\nDépartement de la justice et de la sécurité\nMinistère public / Services centraux\n\nhttps://anwaltschaft.lu.ch/"
-      },
-      "needsRetranslation": false,
-      "url": "https://apply.refline.ch/891537/6558/pub/1",
-      "applyUrl": "https://apply.refline.ch/891537/6558/pub/1",
-      "location": "Luzern",
-      "canton": "LU",
-      "addressLocality": "Luzern",
-      "addressRegion": "LU",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6003",
-      "streetAddress": "Zentralstrasse 28",
-      "pensumMin": 80,
-      "pensumMax": 100,
-      "pensum": "80 - 100%",
-      "employmentType": "FULL_TIME",
-      "contract": "full-time",
-      "category": "Amministrazione Pubblica",
-      "sector": "Amministrazione Pubblica",
-      "experienceLevel": "mid",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-11",
-      "postedDate": "2026-12-11",
-      "postingDateSource": "reported",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "sachbearbeiter-in-rechnungswesen-a-kanton-luzern-luzern-eaa35949"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "sachbearbeiter-in-rechnungswesen-a-kanton-luzern-luzern-eaa35949"
-        ],
-        "en": [
-          "sachbearbeiter-in-rechnungswesen-a-kanton-luzern-luzern-eaa35949"
-        ],
-        "fr": [
-          "sachbearbeiter-in-rechnungswesen-a-kanton-luzern-luzern-eaa35949"
-        ]
-      },
-      "firstSeenAt": "2026-12-23T21:44:20.198Z",
-      "salaryMin": 76000,
-      "salaryMax": 122500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 76000,
-          "maxValue": 122500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T22:46:33.974Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T10:53:38.129Z"
     }
   ]
 }
