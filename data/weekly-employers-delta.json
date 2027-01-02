@@ -1,200 +1,212 @@
 {
-  "generatedAt": "2026-12-28T16:15:02.197Z",
+  "generatedAt": "2027-01-02T00:35:46.283Z",
   "degraded": false,
   "currentWeek": "2026-53",
   "previousWeek": "2026-52",
   "cities": {
     "ticino": {
-      "totalActive": 35697,
+      "totalActive": 1495,
       "topCompanies": [
-        {
-          "employer": "Chrampfcheibe Dommen Nadig AG",
-          "employerKey": "chrampfcheibe-ch-2",
-          "active": 612,
-          "delta": 612
-        },
-        {
-          "employer": "ZÜRCHER Consulting",
-          "employerKey": "zuercherconsulting-ch",
-          "active": 466,
-          "delta": 466
-        },
-        {
-          "employer": "Medimeo AG",
-          "employerKey": "medimeo",
-          "active": 149,
-          "delta": 139
-        },
-        {
-          "employer": "Stiftung Drei Tannen",
-          "employerKey": "spitex-ch",
-          "active": 173,
-          "delta": 138
-        },
-        {
-          "employer": "Kanton Bern",
-          "employerKey": "kanton-bern",
-          "active": 129,
-          "delta": 129
-        },
-        {
-          "employer": "Sigma Suisse SA",
-          "employerKey": "sigma-tech",
-          "active": 126,
-          "delta": 126
-        },
-        {
-          "employer": "État de Genève",
-          "employerKey": "etat-de-geneve",
-          "active": 99,
-          "delta": 99
-        },
         {
           "employer": "Opus Personal AG, Zweigniederlassung Altdorf",
           "employerKey": "opus-personal",
-          "active": 241,
-          "delta": 97
+          "active": 27,
+          "delta": 27
         },
         {
-          "employer": "Convalere AG",
-          "employerKey": "convalere",
-          "active": 97,
-          "delta": 97
+          "employer": "Adecco",
+          "employerKey": "adecco",
+          "active": 58,
+          "delta": 15
         },
         {
-          "employer": "ACTIV FITNESS",
-          "employerKey": "migros-ticino",
-          "active": 1187,
-          "delta": 93
+          "employer": "das team ag",
+          "employerKey": "das-team-ag",
+          "active": 15,
+          "delta": 15
         },
         {
-          "employer": "Stadt Winterthur",
-          "employerKey": "stadt-winterthur",
-          "active": 75,
-          "delta": 75
+          "employer": "Randstad",
+          "employerKey": "randstad",
+          "active": 13,
+          "delta": 13
         },
         {
-          "employer": "Asanti AG",
-          "employerKey": "asanti-ch",
-          "active": 85,
-          "delta": 74
+          "employer": "Die Schweizerische Post",
+          "employerKey": "posta-svizzera-centro-regionale",
+          "active": 28,
+          "delta": 11
         },
         {
-          "employer": "Kanton Luzern",
-          "employerKey": "kanton-luzern",
-          "active": 65,
-          "delta": 65
+          "employer": "PEMSA",
+          "employerKey": "pemsa",
+          "active": 119,
+          "delta": 10
         },
         {
-          "employer": "Coople AG",
-          "employerKey": "coople-com",
-          "active": 60,
-          "delta": 60
+          "employer": "Invictor AG",
+          "employerKey": "invictor-ag",
+          "active": 10,
+          "delta": 10
         },
         {
-          "employer": "SEIRO GmbH",
-          "employerKey": "seiro",
-          "active": 64,
-          "delta": 42
+          "employer": "Hotel Giardino Ascona",
+          "employerKey": "hotel-giardino-ascona",
+          "active": 9,
+          "delta": 9
         },
         {
-          "employer": "JUMBO",
-          "employerKey": "jumbo",
-          "active": 249,
-          "delta": 37
+          "employer": "Swiss Armed Forces (VTG)",
+          "employerKey": "swiss-armed-forces-vtg",
+          "active": 14,
+          "delta": 8
         },
         {
-          "employer": "Organizzazione Turistica Regionale Bellinzonese e Alto Ticino",
-          "employerKey": "foglio-ufficiale-ti",
-          "active": 26,
-          "delta": 26
+          "employer": "Imerys",
+          "employerKey": "imerys",
+          "active": 6,
+          "delta": 6
         },
         {
-          "employer": "OMNIA PEOPLE AG",
-          "employerKey": "omniapeople-ch",
-          "active": 25,
-          "delta": 25
+          "employer": "Cornèr Banca",
+          "employerKey": "corner-banca",
+          "active": 16,
+          "delta": 5
         },
         {
-          "employer": "Apleona Schweiz AG",
-          "employerKey": "apleona-schweiz-ag",
-          "active": 34,
-          "delta": 24
+          "employer": "La Pulimania Sagl",
+          "employerKey": "la-pulimania-sagl",
+          "active": 5,
+          "delta": 5
         },
         {
-          "employer": "Stadt Schaffhausen",
-          "employerKey": "stadt-schaffhausen",
+          "employer": "Hotel Belvedere",
+          "employerKey": "hotel-belvedere",
+          "active": 5,
+          "delta": 5
+        },
+        {
+          "employer": "UBS",
+          "employerKey": "ubs",
+          "active": 5,
+          "delta": 5
+        },
+        {
+          "employer": "EOC – Ente Ospedaliero Cantonale",
+          "employerKey": "eoc-ente-ospedaliero-cantonale",
           "active": 24,
-          "delta": 24
+          "delta": 4
+        },
+        {
+          "employer": "LWP Ledermann Wieting & Partners",
+          "employerKey": "lwphr",
+          "active": 6,
+          "delta": 4
+        },
+        {
+          "employer": "JOB Ticino SA",
+          "employerKey": "job-ticino-sa",
+          "active": 5,
+          "delta": 4
+        },
+        {
+          "employer": "Pataki GmbH",
+          "employerKey": "mein-wab-kurs-ch",
+          "active": 4,
+          "delta": 4
+        },
+        {
+          "employer": "BMP Study & Consulting Sagl",
+          "employerKey": "bmp-study-consulting-sagl",
+          "active": 4,
+          "delta": 4
+        },
+        {
+          "employer": "Isotech Ticino",
+          "employerKey": "isotech-ticino",
+          "active": 4,
+          "delta": 4
         }
       ],
       "newcomers": [
         {
-          "employer": "Chrampfcheibe Dommen Nadig AG",
-          "employerKey": "chrampfcheibe-ch-2",
-          "active": 612
+          "employer": "Opus Personal AG, Zweigniederlassung Altdorf",
+          "employerKey": "opus-personal",
+          "active": 27
         },
         {
-          "employer": "ZÜRCHER Consulting",
-          "employerKey": "zuercherconsulting-ch",
-          "active": 466
+          "employer": "das team ag",
+          "employerKey": "das-team-ag",
+          "active": 15
         },
         {
-          "employer": "Kanton Bern",
-          "employerKey": "kanton-bern",
-          "active": 129
+          "employer": "Randstad",
+          "employerKey": "randstad",
+          "active": 13
         },
         {
-          "employer": "Sigma Suisse SA",
-          "employerKey": "sigma-tech",
-          "active": 126
+          "employer": "Invictor AG",
+          "employerKey": "invictor-ag",
+          "active": 10
         },
         {
-          "employer": "État de Genève",
-          "employerKey": "etat-de-geneve",
-          "active": 99
+          "employer": "Hotel Giardino Ascona",
+          "employerKey": "hotel-giardino-ascona",
+          "active": 9
         },
         {
-          "employer": "Convalere AG",
-          "employerKey": "convalere",
-          "active": 97
+          "employer": "Imerys",
+          "employerKey": "imerys",
+          "active": 6
         },
         {
-          "employer": "Stadt Winterthur",
-          "employerKey": "stadt-winterthur",
-          "active": 75
+          "employer": "La Pulimania Sagl",
+          "employerKey": "la-pulimania-sagl",
+          "active": 5
         },
         {
-          "employer": "Kanton Luzern",
-          "employerKey": "kanton-luzern",
-          "active": 65
+          "employer": "Hotel Belvedere",
+          "employerKey": "hotel-belvedere",
+          "active": 5
         },
         {
-          "employer": "Coople AG",
-          "employerKey": "coople-com",
-          "active": 60
+          "employer": "UBS",
+          "employerKey": "ubs",
+          "active": 5
         },
         {
-          "employer": "Organizzazione Turistica Regionale Bellinzonese e Alto Ticino",
-          "employerKey": "foglio-ufficiale-ti",
-          "active": 26
+          "employer": "Pataki GmbH",
+          "employerKey": "mein-wab-kurs-ch",
+          "active": 4
         }
       ]
     },
     "lugano": {
-      "totalActive": 318,
+      "totalActive": 329,
       "topCompanies": [
         {
-          "employer": "PEMSA",
-          "employerKey": "pemsa",
-          "active": 42,
+          "employer": "Cornèr Banca",
+          "employerKey": "corner-banca",
+          "active": 14,
           "delta": 5
         },
         {
-          "employer": "Repubblica e Cantone del Ticino",
-          "employerKey": "foglio-ufficiale-ti",
-          "active": 5,
-          "delta": 5
+          "employer": "PEMSA",
+          "employerKey": "pemsa",
+          "active": 41,
+          "delta": 4
+        },
+        {
+          "employer": "LWP Ledermann Wieting & Partners",
+          "employerKey": "lwphr",
+          "active": 6,
+          "delta": 4
+        },
+        {
+          "employer": "BMP Study & Consulting Sagl",
+          "employerKey": "bmp-study-consulting-sagl",
+          "active": 4,
+          "delta": 4
         },
         {
           "employer": "ETH Zürich",
@@ -203,22 +215,58 @@
           "delta": 3
         },
         {
-          "employer": "Artificialy",
-          "employerKey": "artificialy",
-          "active": 7,
-          "delta": 2
+          "employer": "Repubblica e Cantone del Ticino",
+          "employerKey": "repubblica-e-cantone-del-ticino",
+          "active": 3,
+          "delta": 3
         },
         {
-          "employer": "PKB Private Bank SA",
-          "employerKey": "pkb-private-bank",
+          "employer": "Randstad",
+          "employerKey": "randstad",
           "active": 3,
-          "delta": 2
+          "delta": 3
         },
         {
           "employer": "EOC – Ente Ospedaliero Cantonale",
           "employerKey": "eoc-ente-ospedaliero-cantonale",
+          "active": 10,
+          "delta": 2
+        },
+        {
+          "employer": "Fincons Group",
+          "employerKey": "fincons-group",
           "active": 9,
-          "delta": 1
+          "delta": 2
+        },
+        {
+          "employer": "Adecco",
+          "employerKey": "adecco",
+          "active": 9,
+          "delta": 2
+        },
+        {
+          "employer": "Hotel Splendide Royal",
+          "employerKey": "hotel-splendide-royal",
+          "active": 7,
+          "delta": 2
+        },
+        {
+          "employer": "ETH Zürich CSCS - Swiss National Supercomputing Centre",
+          "employerKey": "eth-zurich-cscs-swiss-national-supercomputing-centre",
+          "active": 4,
+          "delta": 2
+        },
+        {
+          "employer": "Lidl Svizzera",
+          "employerKey": "lidl-svizzera",
+          "active": 2,
+          "delta": 2
+        },
+        {
+          "employer": "Pataki GmbH",
+          "employerKey": "mein-wab-kurs-ch",
+          "active": 2,
+          "delta": 2
         },
         {
           "employer": "USI – Università della Svizzera italiana",
@@ -227,93 +275,70 @@
           "delta": 1
         },
         {
-          "employer": "Gruppo Ospedaliero Moncucco",
-          "employerKey": "moncucco",
+          "employer": "Artificialy",
+          "employerKey": "artificialy",
+          "active": 6,
+          "delta": 1
+        },
+        {
+          "employer": "FORFIRM CONSULTING SAGL",
+          "employerKey": "forfirm-consulting-sagl",
+          "active": 5,
+          "delta": 1
+        },
+        {
+          "employer": "PKB Private Bank SA",
+          "employerKey": "pkb-private-bank",
           "active": 2,
           "delta": 1
         },
         {
-          "employer": "Grand Hotel Villa Castagnola",
-          "employerKey": "villa-castagnola",
+          "employer": "Pane e Pomodoro",
+          "employerKey": "pane-e-pomodoro",
           "active": 2,
           "delta": 1
         },
         {
-          "employer": "Pataki GmbH",
-          "employerKey": "mein-wab-kurs-ch",
-          "active": 1,
+          "employer": "Randstad (Svizzera) SA",
+          "employerKey": "randstad-svizzera-sa",
+          "active": 2,
           "delta": 1
-        },
-        {
-          "employer": "Hermès",
-          "employerKey": "hermes",
-          "active": 1,
-          "delta": 1
-        },
-        {
-          "employer": "Protectas SA",
-          "employerKey": "protectas-sa",
-          "active": 1,
-          "delta": 1
-        },
-        {
-          "employer": "Tether Operations",
-          "employerKey": "tether",
-          "active": 20,
-          "delta": 0
-        },
-        {
-          "employer": "CSC Costruzioni SA",
-          "employerKey": "csc-costruzioni-sa",
-          "active": 9,
-          "delta": 0
-        },
-        {
-          "employer": "Cornèr Banca",
-          "employerKey": "corner-banca",
-          "active": 9,
-          "delta": 0
-        },
-        {
-          "employer": "Centiel",
-          "employerKey": "centiel",
-          "active": 8,
-          "delta": 0
-        },
-        {
-          "employer": "Fincons Group",
-          "employerKey": "fincons-group",
-          "active": 7,
-          "delta": 0
-        },
-        {
-          "employer": "EFG International AG",
-          "employerKey": "efg-international",
-          "active": 4,
-          "delta": 0
-        },
-        {
-          "employer": "Pro Senectute Ticino e Moesano",
-          "employerKey": "prosenectute-ti",
-          "active": 4,
-          "delta": 0
-        },
-        {
-          "employer": "BPS (Banca Popolare di Sondrio) SUISSE",
-          "employerKey": "bps-suisse",
-          "active": 4,
-          "delta": 0
         }
       ],
       "newcomers": [
         {
+          "employer": "BMP Study & Consulting Sagl",
+          "employerKey": "bmp-study-consulting-sagl",
+          "active": 4
+        },
+        {
           "employer": "Repubblica e Cantone del Ticino",
-          "employerKey": "foglio-ufficiale-ti",
-          "active": 5
+          "employerKey": "repubblica-e-cantone-del-ticino",
+          "active": 3
+        },
+        {
+          "employer": "Randstad",
+          "employerKey": "randstad",
+          "active": 3
+        },
+        {
+          "employer": "Lidl Svizzera",
+          "employerKey": "lidl-svizzera",
+          "active": 2
         },
         {
           "employer": "Pataki GmbH",
           "employerKey": "mein-wab-kurs-ch",
+          "active": 2
+        },
+        {
+          "employer": "Swiss Medical Network",
+          "employerKey": "swiss-medical-network",
+          "active": 1
+        },
+        {
+          "employer": "Senevita",
+          "employerKey": "senevita",
           "active": 1
         },
         {
@@ -322,25 +347,72 @@
           "active": 1
         },
         {
-          "employer": "Protectas SA",
-          "employerKey": "protectas-sa",
+          "employer": "CSS Assicurazione malattie SA Agenzia Lugano",
+          "employerKey": "css-assicurazione-malattie-sa-agenzia-lugano",
+          "active": 1
+        },
+        {
+          "employer": "ELOS",
+          "employerKey": "elos",
           "active": 1
         }
       ]
     },
     "mendrisio": {
-      "totalActive": 134,
+      "totalActive": 117,
       "topCompanies": [
         {
-          "employer": "OK Job SA, succursale di Mendrisio",
-          "employerKey": "okjob",
-          "active": 15,
-          "delta": 15
+          "employer": "Adecco",
+          "employerKey": "adecco",
+          "active": 9,
+          "delta": 3
         },
         {
-          "employer": "Delvitech SA",
-          "employerKey": "delvitech-sa",
-          "active": 36,
+          "employer": "Gescam Sagl",
+          "employerKey": "gescam-sagl",
+          "active": 2,
+          "delta": 2
+        },
+        {
+          "employer": "Blu Wash Service Sagl",
+          "employerKey": "blu-wash-service-sagl",
+          "active": 3,
+          "delta": 1
+        },
+        {
+          "employer": "AMAG Group",
+          "employerKey": "amag-group",
+          "active": 1,
+          "delta": 1
+        },
+        {
+          "employer": "Spediware Schenker",
+          "employerKey": "spediware-schenker",
+          "active": 1,
+          "delta": 1
+        },
+        {
+          "employer": "Flexsis SA, succursale di Lugano",
+          "employerKey": "flexsis-sa-succursale-di-lugano",
+          "active": 1,
+          "delta": 1
+        },
+        {
+          "employer": "La Pulimania Sagl",
+          "employerKey": "la-pulimania-sagl",
+          "active": 1,
+          "delta": 1
+        },
+        {
+          "employer": "Oerlikon",
+          "employerKey": "oerlikon",
+          "active": 1,
+          "delta": 1
+        },
+        {
+          "employer": "PEMSA",
+          "employerKey": "pemsa",
+          "active": 13,
           "delta": 0
         },
         {
@@ -362,9 +434,9 @@
           "delta": 0
         },
         {
-          "employer": "Organizzazione Sociopsichiatrica Cantonale (OSC) — Cantone Ticino",
-          "employerKey": "canton-ticino-osc",
-          "active": 6,
+          "employer": "EOC – Ente Ospedaliero Cantonale",
+          "employerKey": "eoc-ente-ospedaliero-cantonale",
+          "active": 2,
           "delta": 0
         },
         {
@@ -386,94 +458,101 @@
           "delta": 0
         },
         {
-          "employer": "EOC – Ente Ospedaliero Cantonale",
-          "employerKey": "eoc-ente-ospedaliero-cantonale",
-          "active": 2,
-          "delta": 0
-        },
-        {
-          "employer": "AXA Svizzera",
-          "employerKey": "axa-svizzera",
+          "employer": "The Swatch Group SA",
+          "employerKey": "the-swatch-group-sa",
           "active": 1,
           "delta": 0
         },
         {
-          "employer": "Helvetia Versicherungen",
-          "employerKey": "helvetia",
+          "employer": "AB Metal - Impianti SA",
+          "employerKey": "ab-metal-impianti-sa",
           "active": 1,
           "delta": 0
         },
         {
-          "employer": "Giorgio Armani S.p.A.",
-          "employerKey": "giorgio-armani",
+          "employer": "Flexsis SA",
+          "employerKey": "flexsis-ch",
           "active": 1,
           "delta": 0
         },
         {
-          "employer": "Riri Group",
-          "employerKey": "riri-group",
+          "employer": "S & S SERVICE & SERVICE SA",
+          "employerKey": "s-s-service-service-sa",
           "active": 1,
           "delta": 0
-        },
-        {
-          "employer": "JUMBO",
-          "employerKey": "jumbo",
-          "active": 1,
-          "delta": 0
-        },
-        {
-          "employer": "Tarchini Group",
-          "employerKey": "tarchini-group",
-          "active": 1,
-          "delta": 0
-        },
-        {
-          "employer": "Ente Ospedaliero Cantonale (EOC)",
-          "employerKey": "seco-jobroom",
-          "active": 23,
-          "delta": -1
-        },
-        {
-          "employer": "PEMSA",
-          "employerKey": "pemsa",
-          "active": 12,
-          "delta": -1
-        },
-        {
-          "employer": "Ente Case Anziani Mendrisiotto (ECAM)",
-          "employerKey": "ecam",
-          "active": 1,
-          "delta": -1
-        },
-        {
-          "employer": "Anker Swiss Ticino AG",
-          "employerKey": "anker-swiss",
-          "active": 3,
-          "delta": -3
         }
       ],
       "newcomers": [
         {
-          "employer": "OK Job SA, succursale di Mendrisio",
-          "employerKey": "okjob",
-          "active": 15
+          "employer": "Gescam Sagl",
+          "employerKey": "gescam-sagl",
+          "active": 2
+        },
+        {
+          "employer": "AMAG Group",
+          "employerKey": "amag-group",
+          "active": 1
+        },
+        {
+          "employer": "Spediware Schenker",
+          "employerKey": "spediware-schenker",
+          "active": 1
+        },
+        {
+          "employer": "Flexsis SA, succursale di Lugano",
+          "employerKey": "flexsis-sa-succursale-di-lugano",
+          "active": 1
+        },
+        {
+          "employer": "La Pulimania Sagl",
+          "employerKey": "la-pulimania-sagl",
+          "active": 1
+        },
+        {
+          "employer": "Oerlikon",
+          "employerKey": "oerlikon",
+          "active": 1
         }
       ]
     },
     "chiasso": {
-      "totalActive": 56,
+      "totalActive": 55,
       "topCompanies": [
         {
-          "employer": "Baumont AG",
-          "employerKey": "seco-jobroom",
-          "active": 9,
-          "delta": 3
+          "employer": "Swiss Medical Network",
+          "employerKey": "swiss-medical-network",
+          "active": 3,
+          "delta": 1
         },
         {
-          "employer": "Comune di Chiasso",
-          "employerKey": "foglio-ufficiale-ti",
-          "active": 2,
-          "delta": 2
+          "employer": "PEMSA",
+          "employerKey": "pemsa",
+          "active": 1,
+          "delta": 1
+        },
+        {
+          "employer": "Baumont AG",
+          "employerKey": "baumont-ag",
+          "active": 1,
+          "delta": 1
+        },
+        {
+          "employer": "FABB SA",
+          "employerKey": "fabb-sa",
+          "active": 1,
+          "delta": 1
+        },
+        {
+          "employer": "Randstad",
+          "employerKey": "randstad",
+          "active": 1,
+          "delta": 1
+        },
+        {
+          "employer": "B.N. IMPIANTI Sagl",
+          "employerKey": "b-n-impianti-sagl",
+          "active": 1,
+          "delta": 1
         },
         {
           "employer": "ReleWant",
@@ -506,8 +585,8 @@
           "delta": 0
         },
         {
-          "employer": "Swiss Medical Network",
-          "employerKey": "swiss-medical-network",
+          "employer": "Point Service Interim SA",
+          "employerKey": "point-service-interim-sa",
           "active": 2,
           "delta": 0
         },
@@ -536,46 +615,90 @@
           "delta": 0
         },
         {
-          "employer": "AXA Svizzera",
-          "employerKey": "axa-svizzera",
+          "employer": "Secrétariat d'Etat aux migrations SEM",
+          "employerKey": "secretariat-d-etat-aux-migrations-sem",
           "active": 1,
           "delta": 0
         },
         {
-          "employer": "Farmacia Internazionale dr Merloni",
-          "employerKey": "farmacia-internazionale-dr-merloni",
+          "employer": "Staatssekretariat für Migration SEM",
+          "employerKey": "staatssekretariat-fur-migration-sem",
           "active": 1,
           "delta": 0
         },
         {
-          "employer": "La Posta Svizzera",
-          "employerKey": "posta-svizzera-centro-regionale",
+          "employer": "Segreteria di Stato della migrazione SEM",
+          "employerKey": "segreteria-di-stato-della-migrazione-sem",
           "active": 1,
           "delta": 0
         },
         {
-          "employer": "Comune di Chiasso",
-          "employerKey": "comune-di-chiasso",
-          "active": 2,
-          "delta": -1
+          "employer": "DonTouch SA",
+          "employerKey": "dontouch-sa",
+          "active": 1,
+          "delta": 0
         }
       ],
       "newcomers": [
         {
-          "employer": "Comune di Chiasso",
-          "employerKey": "foglio-ufficiale-ti",
-          "active": 2
+          "employer": "PEMSA",
+          "employerKey": "pemsa",
+          "active": 1
+        },
+        {
+          "employer": "Baumont AG",
+          "employerKey": "baumont-ag",
+          "active": 1
+        },
+        {
+          "employer": "FABB SA",
+          "employerKey": "fabb-sa",
+          "active": 1
+        },
+        {
+          "employer": "Randstad",
+          "employerKey": "randstad",
+          "active": 1
+        },
+        {
+          "employer": "B.N. IMPIANTI Sagl",
+          "employerKey": "b-n-impianti-sagl",
+          "active": 1
         }
       ]
     },
     "stabio": {
-      "totalActive": 57,
+      "totalActive": 66,
       "topCompanies": [
         {
-          "employer": "VF International (The North Face, Timberland)",
-          "employerKey": "vf-international-the-north-face-timberland",
-          "active": 41,
-          "delta": 3
+          "employer": "Delvitech SA",
+          "employerKey": "delvitech-sa",
+          "active": 10,
+          "delta": 10
+        },
+        {
+          "employer": "PEMSA",
+          "employerKey": "pemsa",
+          "active": 2,
+          "delta": 1
+        },
+        {
+          "employer": "Flexsis SA",
+          "employerKey": "flexsis-ch",
+          "active": 2,
+          "delta": 1
+        },
+        {
+          "employer": "AIM CONSULTING SA",
+          "employerKey": "aim-consulting-sa",
+          "active": 1,
+          "delta": 1
+        },
+        {
+          "employer": "Randstad",
+          "employerKey": "randstad",
+          "active": 1,
+          "delta": 1
         },
         {
           "employer": "Rapelli - ORIOR Food AG",
@@ -584,14 +707,8 @@
           "delta": 0
         },
         {
-          "employer": "AIM CONSULTING SA",
-          "employerKey": "seco-jobroom",
-          "active": 3,
-          "delta": 0
-        },
-        {
-          "employer": "PEMSA",
-          "employerKey": "pemsa",
+          "employer": "avec compétence GmbH",
+          "employerKey": "avec-competence-gmbh",
           "active": 1,
           "delta": 0
         },
@@ -608,6 +725,12 @@
           "delta": 0
         },
         {
+          "employer": "VF International (The North Face, Timberland)",
+          "employerKey": "vf-international-the-north-face-timberland",
+          "active": 37,
+          "delta": -1
+        },
+        {
           "employer": "Guess Europe Sagl",
           "employerKey": "guess-europe",
           "active": 1,
@@ -620,10 +743,26 @@
           "delta": -1
         }
       ],
-      "newcomers": []
+      "newcomers": [
+        {
+          "employer": "Delvitech SA",
+          "employerKey": "delvitech-sa",
+          "active": 10
+        },
+        {
+          "employer": "AIM CONSULTING SA",
+          "employerKey": "aim-consulting-sa",
+          "active": 1
+        },
+        {
+          "employer": "Randstad",
+          "employerKey": "randstad",
+          "active": 1
+        }
+      ]
     },
     "bellinzona": {
-      "totalActive": 171,
+      "totalActive": 180,
       "topCompanies": [
         {
           "employer": "Opus Personal AG, Zweigniederlassung Altdorf",
@@ -634,19 +773,43 @@
         {
           "employer": "Die Schweizerische Post",
           "employerKey": "posta-svizzera-centro-regionale",
-          "active": 13,
-          "delta": 3
+          "active": 23,
+          "delta": 11
         },
         {
-          "employer": "Città di Bellinzona - Settore Risorse umane",
-          "employerKey": "foglio-ufficiale-ti",
+          "employer": "das team ag",
+          "employerKey": "das-team-ag",
+          "active": 8,
+          "delta": 8
+        },
+        {
+          "employer": "Associazione Bellinzonese per l’Assistenza e cura a Domicilio",
+          "employerKey": "abad",
           "active": 3,
           "delta": 3
         },
         {
-          "employer": "Ente Ospedaliero Cantonale (EOC)",
-          "employerKey": "seco-jobroom",
-          "active": 55,
+          "employer": "Amministrazione Cantonale Ticino",
+          "employerKey": "amministrazione-cantonale-ti",
+          "active": 25,
+          "delta": 2
+        },
+        {
+          "employer": "PEMSA",
+          "employerKey": "pemsa",
+          "active": 20,
+          "delta": 2
+        },
+        {
+          "employer": "Bellini",
+          "employerKey": "bellini",
+          "active": 2,
+          "delta": 2
+        },
+        {
+          "employer": "Pataki GmbH",
+          "employerKey": "mein-wab-kurs-ch",
+          "active": 2,
           "delta": 2
         },
         {
@@ -656,94 +819,70 @@
           "delta": 2
         },
         {
-          "employer": "Amministrazione Cantonale Ticino",
-          "employerKey": "amministrazione-cantonale-ti",
-          "active": 24,
-          "delta": 1
-        },
-        {
-          "employer": "PEMSA",
-          "employerKey": "pemsa",
-          "active": 19,
-          "delta": 1
-        },
-        {
           "employer": "EOC – Ente Ospedaliero Cantonale",
           "employerKey": "eoc-ente-ospedaliero-cantonale",
           "active": 8,
           "delta": 1
         },
         {
-          "employer": "Pataki GmbH",
-          "employerKey": "mein-wab-kurs-ch",
-          "active": 1,
-          "delta": 1
-        },
-        {
-          "employer": "Prada Group",
-          "employerKey": "prada-group",
-          "active": 1,
-          "delta": 1
-        },
-        {
-          "employer": "Confederazione Svizzera",
-          "employerKey": "confederazione-ticino",
+          "employer": "Baumont AG",
+          "employerKey": "baumont-ag",
           "active": 3,
-          "delta": 0
+          "delta": 1
         },
         {
-          "employer": "FFS Officine (Ferrovie Federali)",
-          "employerKey": "ffs-officine-ferrovie-federali",
+          "employer": "Organizzazione Sociopsichiatrica Cantonale (OSC) — Cantone Ticino",
+          "employerKey": "canton-ticino-osc",
           "active": 2,
-          "delta": 0
+          "delta": 1
         },
         {
-          "employer": "TSMG",
-          "employerKey": "tsmg",
-          "active": 2,
-          "delta": 0
-        },
-        {
-          "employer": "AFRY",
-          "employerKey": "afry",
-          "active": 2,
-          "delta": 0
-        },
-        {
-          "employer": "SWICA Gesundheitsorganisation",
-          "employerKey": "swica",
+          "employer": "Helsana Versicherungen AG",
+          "employerKey": "helsana-versicherungen-ag",
           "active": 1,
-          "delta": 0
+          "delta": 1
         },
         {
-          "employer": "Città di Bellinzona",
-          "employerKey": "citta-di-bellinzona",
+          "employer": "Pro Senectute Ticino e Moesano, centro regionale - Porza",
+          "employerKey": "pro-senectute-ticino-e-moesano-centro-regionale-porza",
           "active": 1,
-          "delta": 0
+          "delta": 1
         },
         {
-          "employer": "Società cooperativa Migros Ticino",
-          "employerKey": "migros-ticino",
+          "employer": "Manpower SA",
+          "employerKey": "manpower-sa",
           "active": 1,
-          "delta": 0
+          "delta": 1
         },
         {
-          "employer": "AXA Svizzera",
-          "employerKey": "axa-svizzera",
+          "employer": "La Pulimania Sagl",
+          "employerKey": "la-pulimania-sagl",
           "active": 1,
-          "delta": 0
+          "delta": 1
         },
         {
-          "employer": "Convit Holding GmbH",
-          "employerKey": "convit-holding",
+          "employer": "LUX SERVICES SAGL",
+          "employerKey": "lux-services-sagl",
           "active": 1,
-          "delta": 0
+          "delta": 1
         },
         {
-          "employer": "Helvetia Versicherungen",
-          "employerKey": "helvetia",
+          "employer": "Città di Bellinzona - Settore Risorse umane",
+          "employerKey": "citta-di-bellinzona-settore-risorse-umane",
           "active": 1,
-          "delta": 0
+          "delta": 1
+        },
+        {
+          "employer": "Istituto di previdenza del Cantone Ticino - IPCT",
+          "employerKey": "istituto-di-previdenza-del-cantone-ticino-ipct",
+          "active": 1,
+          "delta": 1
+        },
+        {
+          "employer": "Repubblica e Cantone del Ticino - Sezione amministrativa DECS",
+          "employerKey": "repubblica-e-cantone-del-ticino-sezione-amministrativa-decs",
+          "active": 1,
+          "delta": 1
         }
       ],
       "newcomers": [
@@ -753,9 +892,24 @@
           "active": 24
         },
         {
-          "employer": "Città di Bellinzona - Settore Risorse umane",
-          "employerKey": "foglio-ufficiale-ti",
+          "employer": "das team ag",
+          "employerKey": "das-team-ag",
+          "active": 8
+        },
+        {
+          "employer": "Associazione Bellinzonese per l’Assistenza e cura a Domicilio",
+          "employerKey": "abad",
           "active": 3
+        },
+        {
+          "employer": "Bellini",
+          "employerKey": "bellini",
+          "active": 2
+        },
+        {
+          "employer": "Pataki GmbH",
+          "employerKey": "mein-wab-kurs-ch",
+          "active": 2
         },
         {
           "employer": "BMS Building Materials",
@@ -763,25 +917,47 @@
           "active": 2
         },
         {
-          "employer": "Pataki GmbH",
-          "employerKey": "mein-wab-kurs-ch",
+          "employer": "Helsana Versicherungen AG",
+          "employerKey": "helsana-versicherungen-ag",
           "active": 1
         },
         {
-          "employer": "Prada Group",
-          "employerKey": "prada-group",
+          "employer": "Pro Senectute Ticino e Moesano, centro regionale - Porza",
+          "employerKey": "pro-senectute-ticino-e-moesano-centro-regionale-porza",
+          "active": 1
+        },
+        {
+          "employer": "Manpower SA",
+          "employerKey": "manpower-sa",
+          "active": 1
+        },
+        {
+          "employer": "La Pulimania Sagl",
+          "employerKey": "la-pulimania-sagl",
           "active": 1
         }
       ]
     },
     "locarno": {
-      "totalActive": 82,
+      "totalActive": 90,
       "topCompanies": [
         {
-          "employer": "Ente Ospedaliero Cantonale (EOC)",
-          "employerKey": "seco-jobroom",
-          "active": 49,
-          "delta": 13
+          "employer": "Adecco",
+          "employerKey": "adecco",
+          "active": 22,
+          "delta": 11
+        },
+        {
+          "employer": "das team ag",
+          "employerKey": "das-team-ag",
+          "active": 6,
+          "delta": 6
+        },
+        {
+          "employer": "Hotel Belvedere",
+          "employerKey": "hotel-belvedere",
+          "active": 5,
+          "delta": 5
         },
         {
           "employer": "Locarno Film Festival",
@@ -790,21 +966,75 @@
           "delta": 3
         },
         {
-          "employer": "Città di Locarno - Risorse Umane",
-          "employerKey": "foglio-ufficiale-ti",
+          "employer": "EOC – Ente Ospedaliero Cantonale",
+          "employerKey": "eoc-ente-ospedaliero-cantonale",
+          "active": 4,
+          "delta": 1
+        },
+        {
+          "employer": "Baumont AG",
+          "employerKey": "baumont-ag",
           "active": 2,
-          "delta": 2
+          "delta": 1
+        },
+        {
+          "employer": "Confiserie al Porto SA",
+          "employerKey": "confiserie-al-porto-sa",
+          "active": 1,
+          "delta": 1
+        },
+        {
+          "employer": "Snack Bar Al Cantinone",
+          "employerKey": "snack-bar-al-cantinone",
+          "active": 1,
+          "delta": 1
+        },
+        {
+          "employer": "Dr. med. Amanda Regina Marcollo Pini",
+          "employerKey": "dr-med-amanda-regina-marcollo-pini",
+          "active": 1,
+          "delta": 1
+        },
+        {
+          "employer": "Swiss Multi Groupe Sagl",
+          "employerKey": "swiss-multi-groupe-sagl",
+          "active": 1,
+          "delta": 1
+        },
+        {
+          "employer": "Ristorante il Boccalino",
+          "employerKey": "ristorante-il-boccalino",
+          "active": 1,
+          "delta": 1
+        },
+        {
+          "employer": "Randstad",
+          "employerKey": "randstad",
+          "active": 1,
+          "delta": 1
+        },
+        {
+          "employer": "Filotech Sagl",
+          "employerKey": "filotech-sagl",
+          "active": 1,
+          "delta": 1
+        },
+        {
+          "employer": "La Pulimania Sagl",
+          "employerKey": "la-pulimania-sagl",
+          "active": 1,
+          "delta": 1
+        },
+        {
+          "employer": "Istituto per Anziani San Carlo",
+          "employerKey": "istituto-per-anziani-san-carlo",
+          "active": 1,
+          "delta": 1
         },
         {
           "employer": "Officine idroelettriche di Blenio (Ofible)",
           "employerKey": "ofible",
           "active": 4,
-          "delta": 0
-        },
-        {
-          "employer": "EOC – Ente Ospedaliero Cantonale",
-          "employerKey": "eoc-ente-ospedaliero-cantonale",
-          "active": 3,
           "delta": 0
         },
         {
@@ -820,82 +1050,68 @@
           "delta": 0
         },
         {
+          "employer": "Grand Hotel Locarno",
+          "employerKey": "grand-hotel-locarno",
+          "active": 2,
+          "delta": 0
+        },
+        {
           "employer": "Schindler",
           "employerKey": "schindler",
           "active": 2,
           "delta": 0
-        },
-        {
-          "employer": "ALVAD",
-          "employerKey": "alvad",
-          "active": 2,
-          "delta": 0
-        },
-        {
-          "employer": "Città di Locarno",
-          "employerKey": "citta-di-locarno",
-          "active": 1,
-          "delta": 0
-        },
-        {
-          "employer": "Swiss Medical Network",
-          "employerKey": "swiss-medical-network",
-          "active": 1,
-          "delta": 0
-        },
-        {
-          "employer": "Convit Holding GmbH",
-          "employerKey": "convit-holding",
-          "active": 1,
-          "delta": 0
-        },
-        {
-          "employer": "Interdiscount",
-          "employerKey": "interdiscount",
-          "active": 1,
-          "delta": 0
-        },
-        {
-          "employer": "Cornèr Banca",
-          "employerKey": "corner-banca",
-          "active": 1,
-          "delta": 0
-        },
-        {
-          "employer": "Sun Store Apotheke (Galenica)",
-          "employerKey": "galenica",
-          "active": 1,
-          "delta": 0
-        },
-        {
-          "employer": "Skyguide",
-          "employerKey": "skyguide-sa",
-          "active": 1,
-          "delta": 0
-        },
-        {
-          "employer": "Manor AG",
-          "employerKey": "manor",
-          "active": 1,
-          "delta": -2
-        },
-        {
-          "employer": "PEMSA",
-          "employerKey": "pemsa",
-          "active": 4,
-          "delta": -4
         }
       ],
       "newcomers": [
+        {
+          "employer": "das team ag",
+          "employerKey": "das-team-ag",
+          "active": 6
+        },
+        {
+          "employer": "Hotel Belvedere",
+          "employerKey": "hotel-belvedere",
+          "active": 5
+        },
         {
           "employer": "Locarno Film Festival",
           "employerKey": "locarno-film-festival",
           "active": 3
         },
         {
-          "employer": "Città di Locarno - Risorse Umane",
-          "employerKey": "foglio-ufficiale-ti",
-          "active": 2
+          "employer": "Confiserie al Porto SA",
+          "employerKey": "confiserie-al-porto-sa",
+          "active": 1
+        },
+        {
+          "employer": "Snack Bar Al Cantinone",
+          "employerKey": "snack-bar-al-cantinone",
+          "active": 1
+        },
+        {
+          "employer": "Dr. med. Amanda Regina Marcollo Pini",
+          "employerKey": "dr-med-amanda-regina-marcollo-pini",
+          "active": 1
+        },
+        {
+          "employer": "Swiss Multi Groupe Sagl",
+          "employerKey": "swiss-multi-groupe-sagl",
+          "active": 1
+        },
+        {
+          "employer": "Ristorante il Boccalino",
+          "employerKey": "ristorante-il-boccalino",
+          "active": 1
+        },
+        {
+          "employer": "Randstad",
+          "employerKey": "randstad",
+          "active": 1
+        },
+        {
+          "employer": "Filotech Sagl",
+          "employerKey": "filotech-sagl",
+          "active": 1
         }
       ]
     }
