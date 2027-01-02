@@ -36,7 +36,11 @@
       "lavoratori-di-legno-m-f-yellowshark-ag-st-gallen-29db6947d3",
       "lavoratori-di-legno-m-f-yellowshark-ag-st-gallen-sg",
       "woodworkers-m-f-yellowshark-ag-st-gallen-sg",
-      "travailleurs-du-bois-h-f-yellowshark-ag-st-gallen-sg"
+      "travailleurs-du-bois-h-f-yellowshark-ag-st-gallen-sg",
+      "lavoratori-di-legno-m-f-yellowshark-ag-st-gallen-sg-54979eef",
+      "holzbau-arbeiter-m-w-st-gallen-sg-yellowshark-ch-80d875e6",
+      "woodworkers-m-f-yellowshark-ag-st-gallen-sg-449a54b2",
+      "travailleurs-du-bois-h-f-yellowshark-ag-st-gallen-sg-297c6056"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -209,7 +213,28 @@
       "maler-m-w-sarnen-ow-yellowshark-ch-3924fb5b",
       "maler-m-w-sarnen-ow-yellowshark-ch-a8a18a51",
       "maler-m-w-sarnen-ow-yellowshark-ch-f16ffc8e",
-      "maler-m-w-sarnen-ow-yellowshark-ch-e0c56763"
+      "maler-m-w-sarnen-ow-yellowshark-ch-e0c56763",
+      "maler-m-w-sarnen-ow-yellowshark-ch-a209b7d4",
+      "maler-m-w-sarnen-ow-yellowshark-ch-949497a2",
+      "maler-m-w-sarnen-ow-yellowshark-ch-69330e14",
+      "maler-m-w-sarnen-ow-yellowshark-ch-1fc6d4ed",
+      "maler-m-w-sarnen-ow-yellowshark-ch-a6b43da0",
+      "maler-m-w-sarnen-ow-yellowshark-ch-291afbda",
+      "maler-m-w-sarnen-ow-yellowshark-ch-e6d21ee7",
+      "maler-m-w-sarnen-ow-yellowshark-ch-b5d9ec74",
+      "maler-m-w-sarnen-ow-yellowshark-ch-042791d6",
+      "maler-m-w-sarnen-ow-yellowshark-ch-e25d1d5b",
+      "maler-m-w-sarnen-ow-yellowshark-ch-09fea1d2",
+      "maler-m-w-sarnen-ow-yellowshark-ch-1e41b2cf",
+      "maler-m-w-sarnen-ow-yellowshark-ch-5c7de9e7",
+      "maler-m-w-sarnen-ow-yellowshark-ch-2e97a0d0",
+      "maler-m-w-d-yellowshark-ag-sarnen",
+      "maler-m-w-d-yellowshark-ag-sarnen-405b7a04",
+      "maler-m-w-sarnen-ow-yellowshark-ch-3117330f",
+      "maler-m-w-yellowshark-ag-sarnen",
+      "pittura-m-f-yellowshark-ag-sarnen-ow",
+      "painter-m-f-yellowshark-ag-sarnen-ow",
+      "peintre-h-f-yellowshark-ag-sarnen-ow"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -642,7 +667,12 @@
     "expiredAt": "2027-01-02T10:35:38.439Z",
     "previousSlugs": [
       "schaler-m-w-liestal-bl-yellowshark-ch",
-      "shell-m-f-yellowshark-ag-liestal"
+      "shell-m-f-yellowshark-ag-liestal",
+      "schaler-m-w-liestal-bl-yellowshark-ch-28607e4e",
+      "shell-m-f-yellowshark-ag-liestal-dd317bf3",
+      "shell-h-f-yellowshark-ag-liestal-145a0c83",
+      "shell-h-f-yellowshark-ag-liestal-bl",
+      "schaler-m-w-yellowshark-ag-liestal"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -990,7 +1020,94 @@
       "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch",
       "consulente-del-personale-nel-settore-edile-m-f-yellowshark-ag-zurich",
       "construction-recruitment-consultant-m-f-yellowshark-ag-zurich",
-      "consultant-en-recrutement-dans-le-secteur-de-la-construction-h-f-yellowshark-ag-zurich"
+      "consultant-en-recrutement-dans-le-secteur-de-la-construction-h-f-yellowshark-ag-zurich",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-057b1ca6",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-0ca9448e",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-f278563f",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-ab79bf63",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-520c5919",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-6250ff53",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-3ff00eb1",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-95ec3994",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-d19cbe33",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-688c52b5",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-55abe5ce",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-2caffd96",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-c70d3ff8",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-b0ea9e73",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-e8b2a336",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-90973862",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-462aad84",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-96980073",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-eea4b8ac",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-aa296053",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-44e597b6",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-ba53da16",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-20daf86f",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-185809f8",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-4f45b4db",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-eb91f539",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-b0e53c11",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-b48dfb59",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-d91d323a",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-e7c81b63",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-250cf70f",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-c36d7a75",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-5f42fc21",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-2ea51058",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-e40124f0",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-7d6352cb",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-c635a02e",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-5baad9f3",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-f6ef707b",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-2693c6c2",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-eeea91d6",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-806eaad1",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-5414866e",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-4bb5aae6",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-4923f3bc",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-b8236c9e",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-7f9ef595",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-ced4254d",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-d6b59534",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-ee98cc74",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-3e4ce78e",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-0242392d",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-8b4e4bcf",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-8d96c479",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-1560d897",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-10f9dd0b",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-1fe65a97",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-1cffde06",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-04d5d424",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-702c14de",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-bf91fcbd",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-aae4d893",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-e30d328f",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-b67d76e2",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-e2624768",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-c3b63e86",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-1b0cf55b",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-8c29ecde",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-0125a5da",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-df88c2ed",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-10150deb",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-10f36493",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-d94c97ce",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-87fc19a3",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-f65534ee",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-70beb287",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-1a4cc891",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-91ce5ada",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-a841a777",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-56c45124",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-fbc53535",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-55a31dbc",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-0a3945bc",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-432cfe44",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-fa85944a",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-5e640a8d",
+      "personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-1289e067"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -1318,7 +1435,94 @@
       "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch",
       "consulente-junior-del-personale-settore-edile-m-f-yellowshark-ag-zurich",
       "junior-recruitment-consultant-construction-industry-m-f-yellowshark-ag-zurich",
-      "consultant-junior-en-recrutement-secteur-de-la-construction-h-f-yellowshark-ag-zurich"
+      "consultant-junior-en-recrutement-secteur-de-la-construction-h-f-yellowshark-ag-zurich",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-5ae094bd",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-01f239f5",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-185c4d6f",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-09a6301f",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-fcd206f5",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-fcd0ecd6",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-9a4fbd37",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-858b4d7d",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-e5298c51",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-8ef6c449",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-ed17c64a",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-479f465d",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-cd56cfe4",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-ebc0df58",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-64709935",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-d7a3129c",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-487132ac",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-96d2b81c",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-4eb7c878",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-8bdea87e",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-1f5ab153",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-702ffa28",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-702480aa",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-5cec3736",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-fcddd8e8",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-fc9e2632",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-3df156d5",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-268a3bf9",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-7203a38a",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-5a5feec6",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-153b06a1",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-902c4b5c",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-457a4f06",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-55747eeb",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-d2a99b09",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-36b79362",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-bfb45288",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-225f83f6",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-e0c91e40",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-9d6e8cee",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-74150277",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-8cb01985",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-0ba9de54",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-c743855a",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-8902a0f0",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-f64d2209",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-c53e952a",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-66474a61",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-d398ab3e",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-7ed853be",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-052db18b",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-ee0e8aea",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-1be65ade",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-61935ff9",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-5bd702aa",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-9953164a",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-5c9e73f5",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-4a89e376",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-8ad785fd",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-1cc6f791",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-2ffc7b0f",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-a665c8bc",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-f8565af1",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-7e6379c2",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-9238ea04",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-a3d6ded9",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-51ecacee",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-7c40d741",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-c415cd27",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-5ab23654",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-3a893a49",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-b6cf7263",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-ed637fa6",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-71fc3df0",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-164c80b2",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-4ec361b0",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-97867ac6",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-48506620",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-0af537c6",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-a6ddfe2f",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-9933805e",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-35ffa538",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-f323b66a",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-e067daa4",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-209c1173",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-c6dbd7f9",
+      "junior-personalberater-baugewerbe-m-w-zurich-zh-yellowshark-ch-c283ee49"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -2102,6 +2306,10 @@
         "path": "/fr/trouver-emploi-zurich/zimmermann-m-f-yellowshark-ag-zurich-06562f68b9",
         "canton": "ZH"
       }
+    ],
+    "previousSlugs": [
+      "zimmermann-m-f-yellowshark-ag-zurich",
+      "zimmermann-m-w-d-yellowshark-ag-zurich-5c9c2e55"
     ]
   },
   {
@@ -2398,7 +2606,25 @@
       "costruttore-m-f-yellowshark-ag-liestal-ead39e18",
       "manufacturer-m-f-yellowshark-ag-liestal-94410a86",
       "costruttore-m-f-yellowshark-ag-liestal",
-      "fabricant-h-f-yellowshark-ag-liestal-033ebcec"
+      "fabricant-h-f-yellowshark-ag-liestal-033ebcec",
+      "bauspengler-m-w-liestal-bl-yellowshark-ch-d1bad4c0",
+      "bauspengler-m-w-liestal-bl-yellowshark-ch-29d0adf4",
+      "bauspengler-m-w-liestal-bl-yellowshark-ch-977c0631",
+      "bauspengler-m-w-liestal-bl-yellowshark-ch-ed143853",
+      "bauspengler-m-w-liestal-bl-yellowshark-ch-b60acafd",
+      "bauspengler-m-w-liestal-bl-yellowshark-ch-6ba6ba04",
+      "bauspengler-m-w-liestal-bl-yellowshark-ch-9f549466",
+      "bauspengler-m-w-liestal-bl-yellowshark-ch-495c11ca",
+      "bauspengler-m-w-liestal-bl-yellowshark-ch-144e2abc",
+      "bauspengler-m-w-liestal-bl-yellowshark-ch-bbbec73b",
+      "bauspengler-m-w-liestal-bl-yellowshark-ch-a64485b6",
+      "bauspengler-m-w-liestal-bl-yellowshark-ch-4d6b16c3",
+      "bauspengler-m-w-liestal-bl-yellowshark-ch-86381624",
+      "bauspengler-m-w-liestal-bl-yellowshark-ch-04bce0f7",
+      "lattoniere-edile-m-f-yellowshark-ag-liestal",
+      "manufacturer-m-f-yellowshark-ag-liestal-bl",
+      "fabricant-h-f-yellowshark-ag-liestal-bl",
+      "bauspengler-m-w-yellowshark-ag-liestal"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -2584,7 +2810,30 @@
       "mobelschreiner-m-w-aarau-ag-yellowshark-ch-223a6079",
       "mobelschreiner-m-w-aarau-ag-yellowshark-ch-e8774904",
       "furniture-cabinet-m-f-yellowshark-ag-aarau-ag",
-      "armoire-de-meubles-h-f-yellowshark-ag-aarau-ag"
+      "armoire-de-meubles-h-f-yellowshark-ag-aarau-ag",
+      "carpenter-per-mobili-m-f-yellowshark-ag-aarau",
+      "mobelschreiner-m-w-aarau-ag-yellowshark-ch-c0fb3dfd",
+      "mobelschreiner-m-w-aarau-ag-yellowshark-ch-3da76c1c",
+      "mobelschreiner-m-w-aarau-ag-yellowshark-ch-432716a2",
+      "mobelschreiner-m-w-aarau-ag-yellowshark-ch-087786bf",
+      "mobelschreiner-m-w-aarau-ag-yellowshark-ch-eb57f1d3",
+      "mobelschreiner-m-w-aarau-ag-yellowshark-ch-63ef2bcc",
+      "mobelschreiner-m-w-aarau-ag-yellowshark-ch-7ea08905",
+      "mobelschreiner-m-w-aarau-ag-yellowshark-ch-c6953f14",
+      "mobelschreiner-m-w-aarau-ag-yellowshark-ch-45b56494",
+      "mobelschreiner-m-w-aarau-ag-yellowshark-ch-34dec524",
+      "mobelschreiner-m-w-aarau-ag-yellowshark-ch-34d2b913",
+      "mobelschreiner-m-w-aarau-ag-yellowshark-ch-b29af2d5",
+      "mobelschreiner-m-w-aarau-ag-yellowshark-ch-4563d633",
+      "mobelschreiner-m-w-aarau-ag-yellowshark-ch-3bf568ca",
+      "mobelschreiner-m-w-aarau-ag-yellowshark-ch-87b45c0c",
+      "mobelschreiner-m-w-aarau-ag-yellowshark-ch-533d6cda",
+      "mobelschreiner-m-w-aarau-ag-yellowshark-ch-99acb020",
+      "mobelschreiner-m-w-aarau-ag-yellowshark-ch-91ee89c1",
+      "mobelschreiner-m-w-d-yellowshark-ag-aarau",
+      "furniture-carpenter-m-f-yellowshark-ag-aarau",
+      "charpentier-de-meubles-h-f-yellowshark-ag-aarau",
+      "mobelschreiner-m-w-yellowshark-ag-aarau"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -2904,6 +3153,13 @@
         "path": "/de/jobs-in-zurich/luftungsmonteur-m-w-yellowshark-ag-zurich",
         "canton": "ZH"
       }
+    ],
+    "previousSlugs": [
+      "filetto-di-ventilazione-m-f-yellowshark-ag-zurich-b3632fd2",
+      "ventilation-fitter-m-f-yellowshark-ag-zurich",
+      "monteur-de-ventilation-h-f-yellowshark-ag-zurich",
+      "ventilation-fitter-m-f-yellowshark-ag-zurich-5fa9f736",
+      "monteur-de-ventilation-h-f-yellowshark-ag-zurich-d634ead8"
     ]
   },
   {
@@ -2937,7 +3193,16 @@
     "expiredAt": "2027-01-01T10:40:56.884Z",
     "previousSlugs": [
       "zimmermann-m-w-st-gallen-sg-yellowshark-ch",
-      "zimmermann-m-f-yellowshark-ag-st-gallen-bgtlhk"
+      "zimmermann-m-f-yellowshark-ag-st-gallen-bgtlhk",
+      "zimmermann-m-w-yellowshark-ag-st-gallen",
+      "falegname-m-f-yellowshark-ag-st-gallen-sg",
+      "zimmermann-m-f-yellowshark-ag-st-gallen-eb1d8c84",
+      "zimmermann-m-f-yellowshark-ag-st-gallen-26a74859",
+      "zimmermann-m-w-st-gallen-sg-yellowshark-ch-ac175300",
+      "zimmermann-m-w-d-yellowshark-ag-st-gallen-31bab97f",
+      "zimmermann-h-f-yellowshark-ag-st-gallen-09418f5f",
+      "zimmermann-m-w-st-gallen-sg-yellowshark-ch-bgu683",
+      "zimmermann-m-w-yellowshark-ag-st-gallen-a5bf90c9"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -3233,7 +3498,9 @@
     "sector": "Altro",
     "expiredAt": "2027-01-01T10:40:56.873Z",
     "previousSlugs": [
-      "it-system-engineer-cloud-038-infrastructure-m-w-80-100-wallisellen-zh-yellowshark-ch"
+      "it-system-engineer-cloud-038-infrastructure-m-w-80-100-wallisellen-zh-yellowshark-ch",
+      "it-system-engineer-cloud-infrastructure-m-w-80-100-wallisellen-zh-yellowshark-ch-3e0561df",
+      "it-system-ingegnere-cloud-infrastructure-m-w-80-100-yellowshark-ag-wallisellen-a5baffb8"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -4326,7 +4593,27 @@
       "gartner-unterhalt-m-w-zug-zg-yellowshark-ch-abae7717",
       "gartner-unterhalt-m-w-zug-zg-yellowshark-ch-2eba93a6",
       "gartner-unterhalt-m-w-zug-zg-yellowshark-ch-d58b07d2",
-      "gartner-unterhalt-m-w-zug-zg-yellowshark-ch-def40166"
+      "gartner-unterhalt-m-w-zug-zg-yellowshark-ch-def40166",
+      "gartner-unterhalt-m-w-zug-zg-yellowshark-ch-e50e0b53",
+      "gartner-unterhalt-m-w-zug-zg-yellowshark-ch-842d1d2f",
+      "gartner-unterhalt-m-w-zug-zg-yellowshark-ch-88e8381a",
+      "gartner-unterhalt-m-w-zug-zg-yellowshark-ch-0e561352",
+      "gartner-unterhalt-m-w-zug-zg-yellowshark-ch-a41be6dd",
+      "gartner-unterhalt-m-w-zug-zg-yellowshark-ch-ccc8ca19",
+      "gartner-unterhalt-m-w-zug-zg-yellowshark-ch-83d7d027",
+      "gartner-unterhalt-m-w-zug-zg-yellowshark-ch-a83bc3c7",
+      "manutenzione-dei-giardini-m-f-yellowshark-ag-zug-zg",
+      "gardeners-maintenance-m-f-yellowshark-ag-zug-zg",
+      "gartner-unterhalt-m-w-zug-zg-yellowshark-ch-bhx8vb",
+      "entretien-des-jardiniers-h-f-yellowshark-ag-zug-zg",
+      "gartner-unterhalt-m-w-zug-zg-yellowshark-ch-9fed5551",
+      "gartner-unterhalt-m-w-zug-zg-yellowshark-ch-8044e472",
+      "gartner-unterhalt-m-w-zug-zg-yellowshark-ch-553bbc1b",
+      "gartner-unterhalt-m-w-zug-zg-yellowshark-ch-1a39980c",
+      "gartner-unterhalt-m-w-zug-zg-yellowshark-ch-01573273",
+      "gartner-unterhalt-m-w-zug-zg-yellowshark-ch-d8867de6",
+      "gartner-unterhalt-m-w-zug-zg-yellowshark-ch-f0538a19",
+      "gartner-unterhalt-m-w-zug-zg-yellowshark-ch-e8942150"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -5114,7 +5401,169 @@
       "zimmermann-m-w-aarau-ag-yellowshark-ch",
       "zimmermann-m-f-yellowshark-ag-aarau",
       "zimmermann-m-w-yellowshark-ag-aarau",
-      "zimmermann-m-w-aarau-ag-yellowshark-ch-bfmu0d"
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-bfmu0d",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-421435e5",
+      "zimmermann-m-w-yellowshark-ag-aarau-30591e6f",
+      "falegname-m-f-yellowshark-ag-aarau-ag-f8b263b1",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-d575d7b0",
+      "zimmermann-m-w-yellowshark-ag-aarau-0538c21f",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-2abc36a8",
+      "zimmermann-m-w-yellowshark-ag-aarau-06e837b8",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-f8962afb",
+      "zimmermann-m-w-yellowshark-ag-aarau-21f55816",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-0fdf5d22",
+      "zimmermann-m-w-yellowshark-ag-aarau-880bf2f8",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-c4a76a5d",
+      "zimmermann-m-w-yellowshark-ag-aarau-7f838c26",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-bbfd3fde",
+      "zimmermann-m-w-yellowshark-ag-aarau-40c8415f",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-ad2bb32c",
+      "zimmermann-m-w-yellowshark-ag-aarau-c7dbe52d",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-89a863c5",
+      "zimmermann-m-w-yellowshark-ag-aarau-20aa1283",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-01cefd2a",
+      "zimmermann-m-w-yellowshark-ag-aarau-1bdf535b",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-94cafcd6",
+      "zimmermann-m-w-yellowshark-ag-aarau-09e8c3d8",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-955b1db7",
+      "zimmermann-m-w-yellowshark-ag-aarau-95613eaa",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-6d3dd064",
+      "zimmermann-m-w-yellowshark-ag-aarau-ca6d2473",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-9b4d3857",
+      "zimmermann-m-w-yellowshark-ag-aarau-9c188c57",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-bef6dc3b",
+      "zimmermann-m-w-yellowshark-ag-aarau-c1d378af",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-fc5e1246",
+      "zimmermann-m-w-yellowshark-ag-aarau-a6bb1a0a",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-965d353d",
+      "zimmermann-m-w-yellowshark-ag-aarau-5434c11e",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-81db9631",
+      "zimmermann-m-w-yellowshark-ag-aarau-25d963f8",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-879fd692",
+      "zimmermann-m-w-yellowshark-ag-aarau-397953f1",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-abaf6ef9",
+      "zimmermann-m-w-yellowshark-ag-aarau-27399514",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-607d772b",
+      "zimmermann-m-w-yellowshark-ag-aarau-c536947b",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-9c4ccb56",
+      "zimmermann-m-w-yellowshark-ag-aarau-3a9d57f9",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-743db5f2",
+      "zimmermann-m-w-yellowshark-ag-aarau-3cc6ad51",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-190204fc",
+      "zimmermann-m-w-yellowshark-ag-aarau-3aecf3be",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-ee392801",
+      "zimmermann-m-w-yellowshark-ag-aarau-bf57d8e0",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-356cc973",
+      "zimmermann-m-w-yellowshark-ag-aarau-834ce3fb",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-b240b54a",
+      "zimmermann-m-w-yellowshark-ag-aarau-8805d562",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-87b93b05",
+      "zimmermann-m-w-yellowshark-ag-aarau-084baa29",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-bb804026",
+      "zimmermann-m-w-yellowshark-ag-aarau-76daf1e8",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-996a6640",
+      "zimmermann-m-w-yellowshark-ag-aarau-f3e64b0d",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-b8f14302",
+      "zimmermann-m-w-yellowshark-ag-aarau-3e8adcbb",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-953801f3",
+      "zimmermann-m-w-yellowshark-ag-aarau-e0b8efb9",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-af1f0eb1",
+      "zimmermann-m-w-yellowshark-ag-aarau-d823319c",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-b822ee6e",
+      "zimmermann-m-w-yellowshark-ag-aarau-96d1cd1f",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-6c1beb99",
+      "zimmermann-m-w-yellowshark-ag-aarau-89dc1ca6",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-74e4db61",
+      "zimmermann-m-w-yellowshark-ag-aarau-6745d0b2",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-d1a481f5",
+      "zimmermann-m-w-yellowshark-ag-aarau-6dc0ad5c",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-1d6c5034",
+      "zimmermann-m-w-yellowshark-ag-aarau-c09d65c2",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-3c065227",
+      "zimmermann-m-w-yellowshark-ag-aarau-f10531c9",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-7b0cc20a",
+      "zimmermann-m-w-yellowshark-ag-aarau-51dc2d47",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-a4b2e316",
+      "zimmermann-m-w-yellowshark-ag-aarau-70eeba9e",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-0fbc4db3",
+      "zimmermann-m-w-yellowshark-ag-aarau-3bdaf6a5",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-a61c3f8d",
+      "zimmermann-m-w-yellowshark-ag-aarau-0b6ee273",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-cce374e7",
+      "zimmermann-m-w-yellowshark-ag-aarau-75607dab",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-1ae205a1",
+      "zimmermann-m-w-yellowshark-ag-aarau-88c5347d",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-fd40c31b",
+      "zimmermann-m-w-yellowshark-ag-aarau-2678347b",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-7a047748",
+      "zimmermann-m-w-yellowshark-ag-aarau-b00077bc",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-b70a040d",
+      "zimmermann-m-w-yellowshark-ag-aarau-a91b3b68",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-e0519b54",
+      "zimmermann-m-w-yellowshark-ag-aarau-11707604",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-ad2f583e",
+      "zimmermann-m-w-yellowshark-ag-aarau-733720e8",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-18904602",
+      "zimmermann-m-w-yellowshark-ag-aarau-fc0d9af8",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-e8868cc6",
+      "zimmermann-m-w-yellowshark-ag-aarau-ddedf6fb",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-5a4a497f",
+      "zimmermann-m-w-yellowshark-ag-aarau-d34ae974",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-c8a9e6a5",
+      "zimmermann-m-w-yellowshark-ag-aarau-25b1dbc5",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-ba6a0393",
+      "zimmermann-m-w-yellowshark-ag-aarau-fa66ecc0",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-0227cddc",
+      "zimmermann-m-w-yellowshark-ag-aarau-6eed60a7",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-c4bf98d2",
+      "zimmermann-m-w-yellowshark-ag-aarau-8ea9234a",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-f8516546",
+      "zimmermann-m-w-yellowshark-ag-aarau-997211c5",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-bfe418da",
+      "zimmermann-m-w-yellowshark-ag-aarau-1b111e4b",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-d581010a",
+      "zimmermann-m-w-yellowshark-ag-aarau-53904b5f",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-e03ebfa4",
+      "zimmermann-m-w-yellowshark-ag-aarau-9ff43efd",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-9963aef0",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-875bf9c8",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-45efef67",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-cf86dc47",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-d476286a",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-cbabbde6",
+      "zimmermann-m-f-yellowshark-ag-aarau-f0c8f407",
+      "zimmermann-m-w-yellowshark-ag-aarau-e8e992a4",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-747fdfcf",
+      "zimmermann-m-f-yellowshark-ag-aarau-42557944",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-dc94c7c2",
+      "zimmermann-m-f-yellowshark-ag-aarau-7ba69b34",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-af0f6f8c",
+      "zimmermann-m-f-yellowshark-ag-aarau-cc97ea24",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-9a42c57b",
+      "zimmermann-m-f-yellowshark-ag-aarau-646949ab",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-9b5a8bad",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-aaf1019d",
+      "zimmermann-m-f-yellowshark-ag-aarau-75a0cef5",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-6da45400",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-178d0451",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-a602fdbe",
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-ceb15f41",
+      "zimmermann-m-f-yellowshark-ag-aarau-75b0fb91",
+      "zimmermann-m-f-yellowshark-ag-aarau-41a246bb",
+      "zimmermann-m-f-yellowshark-ag-aarau-b1467d39",
+      "zimmermann-m-f-yellowshark-ag-aarau-9603c1d7",
+      "zimmermann-m-f-yellowshark-ag-aarau-a703f7ac",
+      "zimmermann-m-f-yellowshark-ag-aarau-a6e732c6",
+      "zimmermann-m-f-yellowshark-ag-aarau-9a683c35",
+      "zimmermann-m-f-yellowshark-ag-aarau-2baa5d92",
+      "zimmermann-h-f-yellowshark-ag-aarau-a9039b11",
+      "zimmermann-h-f-yellowshark-ag-aarau-844c819d",
+      "zimmermann-h-f-yellowshark-ag-aarau-19f45667",
+      "zimmermann-h-f-yellowshark-ag-aarau-1bff9437",
+      "zimmermann-h-f-yellowshark-ag-aarau-3235f6bb",
+      "zimmermann-h-f-yellowshark-ag-aarau-882775a6",
+      "zimmermann-h-f-yellowshark-ag-aarau-ec0197f2",
+      "zimmermann-h-f-yellowshark-ag-aarau-8297419e"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -7584,7 +8033,11 @@
         "technischer-innendienst-80-100-m-w-munchwilen-tg-tg-yellowshark-ch-be8c7e3f": "TG",
         "service-d-interieur-technique-80-100-h-f-yellowshark-ag-munchwilen-tg-tg-a54e5502": "TG"
       }
-    }
+    },
+    "previousSlugs": [
+      "technical-interior-service-80-100-m-f-yellowshark-ag-munchwilen-tg-tg",
+      "service-d-interieur-technique-80-100-h-f-yellowshark-ag-munchwilen-tg-tg"
+    ]
   },
   {
     "id": "yellowshark-1fb181b67139",
@@ -10733,6 +11186,9 @@
         "path": "/fr/trouver-emploi-soleure/incaricato-a-backoffice-francese-100-yellowshark-ag-oensingen-so",
         "canton": "SO"
       }
+    ],
+    "previousSlugs": [
+      "back-office-clerk-french-100-yellowshark-ag-oensingen-so"
     ]
   },
   {
@@ -11620,7 +12076,8 @@
       "carpenter-m-f-yellowshark-ag-zurich-zh-9349ae",
       "schreiner-m-w-d-yellowshark-ag-zurich",
       "charpentier-h-f-yellowshark-ag-zurich-zh-9349ae",
-      "charpentier-h-f-yellowshark-ag-zurich-775d5215"
+      "charpentier-h-f-yellowshark-ag-zurich-775d5215",
+      "charpentier-h-f-yellowshark-ag-zurich"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -11823,7 +12280,9 @@
       "couvreur-ferblantier-h-f-yellowshark-ag-liestal-bl-618114c8",
       "attrezzature-per-tetto-e-costruzione-m-f-yellowshark-ag-liestal-2d3e4473",
       "roofing-and-construction-equipment-m-f-yellowshark-ag-liestal-3252df1e",
-      "equipement-de-toiture-et-de-construction-h-f-yellowshark-ag-liestal-404b6b06"
+      "equipement-de-toiture-et-de-construction-h-f-yellowshark-ag-liestal-404b6b06",
+      "roofing-and-construction-equipment-m-f-yellowshark-ag-liestal",
+      "equipement-de-toiture-et-de-construction-h-f-yellowshark-ag-liestal"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -13299,7 +13758,9 @@
       "giardini-nuovi-m-f-yellowshark-ag-liestal-808aceff",
       "gardeners-new-m-f-yellowshark-ag-liestal-dc6e8624",
       "giardini-nuovi-m-f-yellowshark-ag-liestal-cc822347",
-      "jardiniers-nouveau-h-f-yellowshark-ag-liestal-e9eb82c8"
+      "jardiniers-nouveau-h-f-yellowshark-ag-liestal-e9eb82c8",
+      "gardeners-new-m-f-yellowshark-ag-liestal",
+      "jardiniers-nouveau-h-f-yellowshark-ag-liestal"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -15895,7 +16356,9 @@
       "jardinier-nouvelles-installations-h-f-yellowshark-ag-zug-zg",
       "gartner-neuanlagen-m-w-zug-zg-yellowshark-ch-bhx8ui",
       "giardini-nuovi-m-f-yellowshark-ag-zug-f14cd9f347",
-      "gartner-neuanlagen-m-w-yellowshark-ag-zug-d7901d1d59"
+      "gartner-neuanlagen-m-w-yellowshark-ag-zug-d7901d1d59",
+      "gartner-neuanlagen-m-w-yellowshark-ag-zug-84de97136d",
+      "gartner-neuanlagen-m-w-zug-zg-yellowshark-ch-bhx8um"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -17217,7 +17680,8 @@
       "zimmermann-h-f-yellowshark-ag-st-gallen",
       "zimmermann-m-w-d-yellowshark-ag-st-gallen-c5c19aff",
       "zimmermann-m-f-yellowshark-ag-st-gallen-ab989afb",
-      "zimmermann-h-f-yellowshark-ag-st-gallen-44ecc4b9"
+      "zimmermann-h-f-yellowshark-ag-st-gallen-44ecc4b9",
+      "zimmermann-m-w-yellowshark-ag-st-gallen-5b6c6049"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -18169,7 +18633,12 @@
     "expiredAt": "2026-12-21T21:24:40.910Z",
     "previousSlugs": [
       "holzbau-arbeiter-m-w-aarau-ag-yellowshark-ch",
-      "lavoratori-di-legno-m-f-yellowshark-ag-aarau-2ba0586266"
+      "lavoratori-di-legno-m-f-yellowshark-ag-aarau-2ba0586266",
+      "lavoratori-di-legno-m-f-yellowshark-ag-aarau-ag",
+      "lavoratori-di-legno-m-f-yellowshark-ag-aarau-916814614c",
+      "holzbau-arbeiter-m-w-aarau-ag-yellowshark-ch-a976d3cf",
+      "woodworkers-m-f-yellowshark-ag-aarau-ag",
+      "travailleurs-du-bois-h-f-yellowshark-ag-aarau-ag"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -18689,7 +19158,8 @@
       "installation-sanitaire-chauffage-h-f-yellowshark-ag-liestal-782502ee",
       "installation-sanitaire-chauffage-h-f-yellowshark-ag-liestal-65a00bf1",
       "installation-sanitaire-chauffage-h-f-yellowshark-ag-liestal-c63de502",
-      "installation-sanitaire-chauffage-h-f-yellowshark-ag-liestal-584244bb"
+      "installation-sanitaire-chauffage-h-f-yellowshark-ag-liestal-584244bb",
+      "installatore-sanitario-riscaldamento-m-f-yellowshark-ag-liestal-1b6a68ab66"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -18928,7 +19398,7 @@
   },
   {
     "id": "yellowshark-3e75c62e3914",
-    "slug": "carpenter-m-f-yellowshark-ag-bern",
+    "slug": "carpenter-m-f-yellowshark-ag-bern-0ca8946d",
     "title": "Schreiner Monteur (m/w)",
     "titleByLocale": {
       "it": "Carpenter (m/f)",
@@ -18948,7 +19418,7 @@
       "fr": "12.11.2026\nCharpentier (h/f)\n3020 Berne\nMenuiserie\n- Temporaire\nBureau\n01\nFutur employeur\nComme installateur, vous êtes toujours sur la route! Pour nos clients du canton de Berne (BE), nous recherchons des charpentiers expérimentés pour un emploi temporaire ou permanent.\n02\nVotre tâche\nEn tant que charpentier, vous êtes responsable de l'installation professionnelle de meubles, portes, fenêtres et cuisines, toujours selon le plan et la précision. Service travailler directement avec les clients est également une de vos tâches. Une apparence professionnelle et orientée client est donc essentielle. Selon l'ordre, vous travaillez indépendamment ou en équipe. Nos clients opèrent à la fois dans la région et à l'échelle nationale.\n04\nVotre profil\n– Expérience professionnelle en tant que charpentier en Suisse ou dans les pays de l'UE\n– Compétences linguistiques en allemand\nEn forme physique et résilient\n– Indépendant et flexible\n– Permis de conduire et voiture\n– Connaissance de la sécurité au travail\n– Connaissance du montage et de la manipulation des machines\n05\nVaut mieux savoir\nSeules les applications électroniques peuvent être envisagées. Les demandes par la poste ne seront pas retournées.\nAutres recommandations\nAppliquer maintenant\nMalheureusement, nous ne pouvons pas soutenir les applications de votre région.\nPersonne à contacter\nT\nCourriel\nÀ l'équipe\nProcessus de demande\n01\nSoumettre votre demande en 10 minutes\n02\nExamen des documents\n03\nRéponse dans les 5 jours\n04.12.2026 / 5000 Aarau\nInstallateur (h/f)\n21.11.2026 5000 Aarau\nInstallateur (h/f)\nJeu de rôle\nObtenez les dernières offres d'emploi directement dans votre boîte aux lettres.\nDemande spontanée\nVous prenez l'initiative, nous examinons les offres d'emploi appropriées.\nEMPLOI PRÉCÉDENT\nPROCHAINE EMPLOI\nAvons-nous suscité votre intérêt?\nEnvoyez votre application en 3 étapes faciles.\nAppliquer maintenant\nMalheureusement, nous ne pouvons pas soutenir les applications de votre région."
     },
     "slugByLocale": {
-      "it": "carpenter-m-f-yellowshark-ag-bern",
+      "it": "carpenter-m-f-yellowshark-ag-bern-0ca8946d",
       "en": "carpenter-m-f-yellowshark-ag-bern-0ca8946d",
       "de": "schreiner-monteur-m-w-bern-be-yellowshark-ch",
       "fr": "charpentier-h-f-yellowshark-ag-bern"
@@ -18985,6 +19455,9 @@
     },
     "previousSlugCantonByLocale": {
       "en": {
+        "carpenter-m-f-yellowshark-ag-bern-0ca8946d": "BE"
+      },
+      "it": {
         "carpenter-m-f-yellowshark-ag-bern-0ca8946d": "BE"
       }
     },
@@ -22454,7 +22927,9 @@
       "maurer-m-w-d-yellowshark-ag-bern",
       "mason-m-w-d-yellowshark-ag-bern",
       "bricklayer-m-f-yellowshark-ag-bern",
-      "macon-h-f-yellowshark-ag-bern"
+      "macon-h-f-yellowshark-ag-bern",
+      "muratore-m-f-yellowshark-ag-bern-be-22b4ac",
+      "bricklayer-m-f-yellowshark-ag-bern-be-22b4ac"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -34865,7 +35340,10 @@
       "carpenter-m-f-yellowshark-ag-chur-gr-0f42b280",
       "carpenter-m-f-yellowshark-ag-chur-gr-054b55f4",
       "schreiner-monteur-m-w-chur-gr-yellowshark-ch-be7508dd",
-      "charpentier-h-f-yellowshark-ag-chur-gr-e29d7d"
+      "charpentier-h-f-yellowshark-ag-chur-gr-e29d7d",
+      "carpenter-m-f-yellowshark-ag-chur-6ca583b4",
+      "carpenter-m-f-yellowshark-ag-chur-036b19c9bf",
+      "carpenter-m-f-yellowshark-ag-chur"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -39523,7 +40001,11 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.yellowshark.com/job/sa068327",
-    "firstSeenAt": "2026-10-16T09:58:21.663Z"
+    "firstSeenAt": "2026-10-16T09:58:21.663Z",
+    "previousSlugs": [
+      "technical-project-staff-switchgear-m-f-80-100-yellowshark-ag-wurenlos",
+      "technical-projet-personnel-switchgear-h-f-80-100-yellowshark-ag-wurenlos"
+    ]
   },
   {
     "id": "yellowshark-f887d35b8527",
@@ -45991,7 +46473,8 @@
         "montaggio-sanitario-m-f-yellowshark-ag-liestal-e9f75274",
         "sanitarmonteur-m-w-liestal-bl-yellowshark-ch-298f86b6",
         "sanitary-fitting-m-f-yellowshark-ag-liestal",
-        "fixation-sanitaire-h-f-yellowshark-ag-liestal"
+        "fixation-sanitaire-h-f-yellowshark-ag-liestal",
+        "sanitarmonteur-m-w-yellowshark-ag-liestal"
       ],
       "en": [
         "sanitary-fitting-m-f-yellowshark-ag-liestal-0888de9f",
@@ -46008,10 +46491,10 @@
         "sanitary-fitting-m-f-yellowshark-ag-liestal"
       ],
       "de": [
-        "sanitarmonteur-m-w-yellowshark-ag-liestal",
         "montaggio-sanitario-m-f-yellowshark-ag-liestal",
         "sanitary-fitting-m-f-yellowshark-ag-liestal",
-        "fixation-sanitaire-h-f-yellowshark-ag-liestal"
+        "fixation-sanitaire-h-f-yellowshark-ag-liestal",
+        "sanitarmonteur-m-w-yellowshark-ag-liestal"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -46030,7 +46513,8 @@
       },
       "de": {
         "sanitarmonteur-m-w-liestal-bl-yellowshark-ch-298f86b6": "BL",
-        "sanitarmonteur-m-w-d-yellowshark-ag-liestal-b62b717a": "BL"
+        "sanitarmonteur-m-w-d-yellowshark-ag-liestal-b62b717a": "BL",
+        "sanitarmonteur-m-w-yellowshark-ag-liestal-99a034c1": "BL"
       },
       "fr": {
         "fixation-sanitaire-h-f-yellowshark-ag-liestal-bl-f93f6f1e": "BL",
@@ -46054,9 +46538,9 @@
       "sanitary-fitting-m-f-yellowshark-ag-liestal",
       "fixation-sanitaire-h-f-yellowshark-ag-liestal",
       "sanitary-fitting-m-f-yellowshark-ag-liestal-0888de9f",
-      "sanitarmonteur-m-w-yellowshark-ag-liestal",
       "montaggio-sanitario-m-f-yellowshark-ag-liestal",
-      "fixation-sanitaire-h-f-yellowshark-ag-liestal-c0589143"
+      "fixation-sanitaire-h-f-yellowshark-ag-liestal-c0589143",
+      "sanitarmonteur-m-w-yellowshark-ag-liestal"
     ]
   },
   {
@@ -56537,7 +57021,10 @@
       "gipser-m-w-d-yellowshark-ag-schwyz-2adede8e",
       "gipser-m-w-d-yellowshark-ag-schwyz-235cf098",
       "gipser-m-w-d-yellowshark-ag-schwyz-53d0a3a7",
-      "gipser-m-w-schwyz-sz-yellowshark-ch-bgu8by"
+      "gipser-m-w-schwyz-sz-yellowshark-ch-bgu8by",
+      "plaster-m-f-yellowshark-ag-schwyz",
+      "gipser-m-w-schwyz-sz-yellowshark-ch",
+      "plaquette-h-f-yellowshark-ag-schwyz"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -57573,7 +58060,16 @@
       "charpentier-h-f-yellowshark-ag-luzern-01217749",
       "ajusteur-menuisier-h-f-yellowshark-ag-luzern-lu-85b8e609",
       "carpenter-m-f-yellowshark-ag-luzern-d216e0d6",
-      "charpentier-h-f-yellowshark-ag-luzern-19955b39"
+      "charpentier-h-f-yellowshark-ag-luzern-19955b39",
+      "carpenter-m-f-yellowshark-ag-luzern-26a6056046",
+      "falegname-m-f-yellowshark-ag-luzern-lu",
+      "falegname-m-f-yellowshark-ag-luzern",
+      "schreiner-m-w-luzern-lu-yellowshark-ch",
+      "carpenter-m-f-yellowshark-ag-luzern-lu",
+      "carpenter-m-f-yellowshark-ag-luzern-bhxqkr",
+      "carpenter-m-f-yellowshark-ag-luzern",
+      "menuisier-h-f-yellowshark-ag-luzern-lu",
+      "menuisier-h-f-yellowshark-ag-luzern"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -62199,7 +62695,9 @@
     "sourceIdentity": "url:https://jobs.yellowshark.com/job/sa067213",
     "firstSeenAt": "2026-09-28T21:58:25.608Z",
     "previousSlugs": [
-      "building-automation-technician-with-perspective-on-project-manager-m-f-80-100-yellowshark-ag-luzern-lu-18e3de75"
+      "building-automation-technician-with-perspective-on-project-manager-m-f-80-100-yellowshark-ag-luzern-lu-18e3de75",
+      "building-automation-technician-with-perspective-on-project-manager-m-f-80-100-yellowshark-ag-luzern-lu",
+      "technicien-d-automatisation-du-batiment-avec-perspective-sur-le-gestionnaire-de-projet-h-f-80-100-yellowshark-ag-luzern"
     ]
   },
   {
@@ -62522,7 +63020,13 @@
       "facade-fitter-m-f-yellowshark-ag-luzern",
       "facade-installer-m-f-yellowshark-ag-luzern-2f95acfc",
       "fixeur-de-facade-h-f-yellowshark-ag-luzern-lu",
-      "monteur-de-facades-h-f-yellowshark-ag-luzern-79c6b6df"
+      "monteur-de-facades-h-f-yellowshark-ag-luzern-79c6b6df",
+      "montatore-di-facciate-m-f-yellowshark-ag-luzern",
+      "montatore-di-facciate-m-f-yellowshark-ag-luzern-efe3167192",
+      "montatore-di-facciate-m-f-yellowshark-ag-luzern-b736e176c1",
+      "fassadenmonteur-m-w-luzern-lu-yellowshark-ch",
+      "facade-installer-m-f-yellowshark-ag-luzern",
+      "monteur-de-facades-h-f-yellowshark-ag-luzern"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -64242,7 +64746,8 @@
       "facade-fitter-m-w-d-yellowshark-ag-bern-4e6d8146",
       "facade-fitter-m-w-d-yellowshark-ag-bern-6c51334f",
       "facade-fitter-m-w-d-yellowshark-ag-bern-82e2d80c",
-      "fixeur-de-facade-h-f-yellowshark-ag-bern-be-eb888245"
+      "fixeur-de-facade-h-f-yellowshark-ag-bern-be-eb888245",
+      "facade-fitter-m-f-yellowshark-ag-bern-89c9157c3c"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -67861,7 +68366,6 @@
       "montaggio-sanitario-m-f-yellowshark-ag-liestal-bl",
       "fixation-sanitaire-h-f-yellowshark-ag-liestal-bl-a0ba6adb",
       "sanitarmonteur-m-w-liestal-bl-yellowshark-ch-bfmqeb",
-      "sanitarmonteur-m-w-yellowshark-ag-liestal",
       "montaggio-sanitario-m-f-yellowshark-ag-liestal",
       "sanitarmonteur-m-w-liestal-bl-yellowshark-ch",
       "sanitarmonteur-m-w-d-yellowshark-ag-liestal",
@@ -68163,7 +68667,6 @@
         "sanitarmonteur-m-w-yellowshark-ag-liestal-976eaa98",
         "sanitarmonteur-m-w-yellowshark-ag-liestal-4f66deb7",
         "montaggio-sanitario-m-f-yellowshark-ag-liestal-e78a19b8",
-        "sanitarmonteur-m-w-yellowshark-ag-liestal",
         "montaggio-sanitario-m-f-yellowshark-ag-liestal",
         "montaggio-sanitario-m-f-yellowshark-ag-liestal-bl",
         "sanitarmonteur-m-w-liestal-bl-yellowshark-ch",
@@ -69110,7 +69613,6 @@
         "sanitarmonteur-m-w-yellowshark-ag-liestal-9e216690": "BL",
         "sanitarmonteur-m-w-liestal-bl-yellowshark-ch-bd20e7f0": "BL",
         "montaggio-sanitario-m-f-yellowshark-ag-liestal-e78a19b8": "BL",
-        "sanitarmonteur-m-w-yellowshark-ag-liestal": "BL",
         "montaggio-sanitario-m-f-yellowshark-ag-liestal": "BL",
         "montaggio-sanitario-m-f-yellowshark-ag-liestal-bl": "BL",
         "sanitarmonteur-m-w-liestal-bl-yellowshark-ch": "BL",
@@ -73837,7 +74339,9 @@
       "kranfuhrer-unterdrehkran-m-w-schwyz-sz-yellowshark-ch-bgu5fk",
       "operateur-de-grue-h-f-yellowshark-ag-schwyz-sz-415d0cc8",
       "operatore-di-gru-m-f-yellowshark-ag-schwyz-aa75f0539f",
-      "kranfuhrer-unterdrehkran-m-w-schwyz-sz-yellowshark-ch-bgtmsu"
+      "kranfuhrer-unterdrehkran-m-w-schwyz-sz-yellowshark-ch-bgtmsu",
+      "operatore-di-gru-a-torre-a-rotazione-inferiore-m-f-yellowshark-ag-schwyz-sz",
+      "grutier-sur-grue-a-tour-a-montage-par-le-bas-h-f-yellowshark-ag-schwyz-sz"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -74878,7 +75382,11 @@
       "m-f-yellowshark-ag-zurich",
       "h-f-yellowshark-ag-zurich-07e04cac",
       "m-f-yellowshark-ag-zurich-98b14625",
-      "m-f-yellowshark-ag-zurich-b53f9fd2"
+      "m-f-yellowshark-ag-zurich-b53f9fd2",
+      "m-f-yellowshark-ag-zurich-5d77a2a4be",
+      "plattenleger-m-w-zurich-zh-yellowshark-ch-bgtjxf",
+      "m-f-yellowshark-ag-zurich-zh-bgtjxf",
+      "m-f-yellowshark-ag-zurich-zh"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -79068,7 +79576,8 @@
       "asciugatrici-m-f-yellowshark-ag-st-gallen",
       "dryers-m-f-yellowshark-ag-st-gallen",
       "trockenbauer-m-w-yellowshark-ag-st-gallen",
-      "sechoirs-h-f-yellowshark-ag-st-gallen"
+      "sechoirs-h-f-yellowshark-ag-st-gallen",
+      "asciugatrici-m-f-yellowshark-ag-st-gallen-0ab24804b8"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -79298,7 +79807,11 @@
       "facade-fitter-m-f-yellowshark-ag-zurich-zh-a753a3-9e8bda4f",
       "fixeur-de-facade-h-f-yellowshark-ag-zurich-zh-0c4532a7",
       "fixeur-de-facade-h-f-yellowshark-ag-zurich-zh-a753a3-00ad4c8f",
-      "fixeur-de-facade-h-f-yellowshark-ag-zurich-0f26e714"
+      "fixeur-de-facade-h-f-yellowshark-ag-zurich-0f26e714",
+      "fixeur-de-facade-h-f-yellowshark-ag-zurich",
+      "facade-fitter-m-f-yellowshark-ag-zurich-zh-c2a0ab",
+      "facade-fitter-m-f-yellowshark-ag-zurich-zh-bgtjvw",
+      "fixeur-de-facade-h-f-yellowshark-ag-zurich-zh-c2a0ab"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -79548,7 +80061,8 @@
       "deckenmonteur-m-w-luzern-lu-yellowshark-ch-2728259d",
       "deckenmonteur-m-w-luzern-lu-yellowshark-ch-dfb4f914",
       "deckenmonteur-m-w-luzern-lu-yellowshark-ch-8d02aa29",
-      "deckenmonteur-m-w-yellowshark-ag-luzern"
+      "deckenmonteur-m-w-yellowshark-ag-luzern",
+      "filetto-di-soffitto-m-f-yellowshark-ag-luzern-a6405f2a1f"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -79802,7 +80316,21 @@
       "installation-sanitaire-chauffage-h-f-yellowshark-ag-sarnen-ow-78f00348",
       "installation-sanitaire-chauffage-h-f-yellowshark-ag-sarnen-52cab31b",
       "sanitar-heizungsmonteur-m-w-yellowshark-ag-sarnen-501bcab762-ed9e33c8",
-      "sanitar-heizungsmonteur-m-w-sarnen-ow-yellowshark-ch-bgtmug"
+      "sanitar-heizungsmonteur-m-w-sarnen-ow-yellowshark-ch-bgtmug",
+      "installatore-sanitario-riscaldamento-m-f-yellowshark-ag-sarnen-ow",
+      "sanitar-heizungsmonteur-m-w-yellowshark-ag-sarnen-501bcab762",
+      "installatore-sanitario-riscaldamento-m-f-yellowshark-ag-sarnen-56199c6031",
+      "sanitar-heizungsmonteur-m-w-sarnen-ow-yellowshark-ch-2",
+      "installatore-sanitario-riscaldamento-m-f-yellowshark-ag-sarnen",
+      "sanitar-heizungsmonteur-m-w-sarnen-ow-yellowshark-ch",
+      "sanitary-heating-installer-m-f-yellowshark-ag-sarnen-ow",
+      "sanitary-heating-installer-m-f-yellowshark-ag-sarnen",
+      "sanitary-heating-installer-m-f-yellowshark-ag-sarnen-ow-027408",
+      "sanitary-heating-installer-m-f-yellowshark-ag-sarnen-ow-f4fc9e",
+      "installation-sanitaire-chauffage-h-f-yellowshark-ag-sarnen-ow",
+      "installation-sanitaire-chauffage-h-f-yellowshark-ag-sarnen",
+      "installation-sanitaire-chauffage-h-f-yellowshark-ag-sarnen-ow-027408",
+      "installation-sanitaire-chauffage-h-f-yellowshark-ag-sarnen-ow-f4fc9e"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -82141,7 +82669,8 @@
       "gru-girevole-superiore-operatore-gru-m-f-yellowshark-ag-zug",
       "crane-operator-upper-rotary-crane-m-f-yellowshark-ag-zug",
       "grue-tournante-superieure-operateur-de-grue-h-f-yellowshark-ag-zug",
-      "grue-rotative-superieure-operateur-de-grue-h-f-yellowshark-ag-zug"
+      "grue-rotative-superieure-operateur-de-grue-h-f-yellowshark-ag-zug",
+      "kranfuhrer-oberdrehkran-m-w-yellowshark-ag-zug-e49e9421ed"
     ],
     "previousSlugCantonByLocale": {
       "it": {
@@ -84711,7 +85240,10 @@
       "menuisier-monteur-h-f-yellowshark-ag-bern-be-5b4cac68",
       "charpentier-m-w-d-yellowshark-ag-bern",
       "carpenter-m-f-yellowshark-ag-bern-bfne3r",
-      "charpentier-m-w-d-yellowshark-ag-bern-2c9f420d"
+      "charpentier-m-w-d-yellowshark-ag-bern-2c9f420d",
+      "carpenter-m-f-yellowshark-ag-bern",
+      "carpenter-m-f-yellowshark-ag-bern-bhxqlk",
+      "schreiner-m-w-bern-be-yellowshark-ch-bhxqlk"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -87250,7 +87782,17 @@
       "h-f-yellowshark-ag-aarau-6ecb7285",
       "carreleur-h-f-yellowshark-ag-aarau-1169e626",
       "plattenleger-m-w-aarau-ag-yellowshark-ch-bhxact",
-      "plattenleger-m-w-yellowshark-ag-aarau-09e91db4"
+      "plattenleger-m-w-yellowshark-ag-aarau-09e91db4",
+      "m-f-yellowshark-ag-aarau-2c816be703",
+      "m-f-yellowshark-ag-aarau-ag-9a73fe",
+      "piastrellista-m-f-yellowshark-ag-aarau",
+      "plattenleger-m-w-aarau-ag-yellowshark-ch",
+      "m-f-yellowshark-ag-aarau-ag",
+      "panel-layer-m-f-yellowshark-ag-aarau",
+      "h-f-yellowshark-ag-aarau-ag-9a73fe",
+      "carreleur-h-f-yellowshark-ag-aarau",
+      "h-f-yellowshark-ag-aarau-ag",
+      "plattenleger-m-w-yellowshark-ag-aarau"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -88057,7 +88599,20 @@
       "roofing-flat-steep-roof-m-f-yellowshark-ag-zurich-6c9fea26",
       "roofing-flat-steep-roof-m-f-yellowshark-ag-zurich-zh-b75561-04856cfc",
       "toit-plat-toit-escarpe-h-f-yellowshark-ag-zurich-e64960a3",
-      "toit-plat-toit-escarpe-h-f-yellowshark-ag-zurich-zh-b75561-56dbcf67"
+      "toit-plat-toit-escarpe-h-f-yellowshark-ag-zurich-zh-b75561-56dbcf67",
+      "roofing-piano-tetto-ripido-m-f-yellowshark-ag-zurich-9fbb151810",
+      "roofing-piano-tetto-ripido-m-f-yellowshark-ag-zurich-zh",
+      "roofing-piano-tetto-ripido-m-f-yellowshark-ag-zurich-zh-2",
+      "dachdecker-flach-steildach-m-w-d-yellowshark-ag-zurich",
+      "roofing-piano-tetto-ripido-m-f-yellowshark-ag-zurich-7263c71c8e",
+      "roofing-piano-tetto-ripido-m-f-yellowshark-ag-zurich-zh-b75561",
+      "roofing-piano-tetto-ripido-m-f-yellowshark-ag-zurich-ce9bde9d59",
+      "dachdecker-flach-steildach-m-w-zurich-zh-yellowshark-ch",
+      "roofing-piano-tetto-ripido-m-f-yellowshark-ag-zurich",
+      "roofing-flat-steep-roof-m-f-yellowshark-ag-zurich-zh",
+      "roofing-flat-steep-roof-m-f-yellowshark-ag-zurich-zh-b75561",
+      "toit-plat-toit-escarpe-h-f-yellowshark-ag-zurich-zh",
+      "toit-plat-toit-escarpe-h-f-yellowshark-ag-zurich-zh-b75561"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -90868,7 +91423,8 @@
       "trockenbauer-m-w-aarau-ag-yellowshark-ch",
       "asciugatrici-m-f-yellowshark-ag-aarau-ag",
       "dryers-m-f-yellowshark-ag-aarau-ag",
-      "sechoirs-h-f-yellowshark-ag-aarau-ag"
+      "sechoirs-h-f-yellowshark-ag-aarau-ag",
+      "trockenbauer-m-w-aarau-ag-yellowshark-ch-bf34i5"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -91612,7 +92168,8 @@
       "shell-h-f-yellowshark-ag-luzern-lu",
       "shell-m-f-yellowshark-ag-luzern-lu-4604ea7b",
       "shell-h-f-yellowshark-ag-luzern-lu-f3d61ca5",
-      "schaler-m-w-yellowshark-ag-luzern-47e3b32e"
+      "schaler-m-w-yellowshark-ag-luzern-47e3b32e",
+      "schaler-m-w-yellowshark-ag-luzern"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -98199,7 +98756,8 @@
       "h-f-yellowshark-ag-luzern-lu-489333",
       "h-f-yellowshark-ag-luzern",
       "h-f-yellowshark-ag-luzern-lu",
-      "plattenleger-m-w-yellowshark-ag-luzern"
+      "plattenleger-m-w-yellowshark-ag-luzern",
+      "m-f-yellowshark-ag-luzern-bguc4w"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -98432,7 +98990,10 @@
     "expiredAt": "2026-11-14T22:03:11.502Z",
     "previousSlugs": [
       "it-cloud-system-engineer-it-administrator-8211-m365-038-azure-m-w-80-100-luzern-lu",
-      "it-cloud-system-ingegnere-it-administrator-m365-azure-m-w-80-100-yellowshark-ag-luzern"
+      "it-cloud-system-ingegnere-it-administrator-m365-azure-m-w-80-100-yellowshark-ag-luzern",
+      "it-cloud-system-ingegnere-it-administrator-m365-azure-m-w-80-100-yellowshark-ag-luzern-d0ba3de5b7",
+      "it-cloud-system-engineer-it-administrator-m365-azure-m-w-80-100-luzern-lu-yellowshark-ch-192f38de",
+      "it-cloud-system-engineer-it-administrator-m365-azure-m-f-80-100-yellowshark-ag-luzern"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -101419,7 +101980,9 @@
     "sector": "Altro",
     "expiredAt": "2026-11-12T13:41:29.941Z",
     "previousSlugs": [
-      "kranfuhrer-mit-suva-ausweis-m-w-bern-be-yellowshark-ch"
+      "kranfuhrer-mit-suva-ausweis-m-w-bern-be-yellowshark-ch",
+      "operatore-di-gru-con-attestato-suva-m-f-yellowshark-ag-bern-67e8c1a65a",
+      "gruista-con-patentino-suva-m-f-yellowshark-ag-bern-be"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -101765,7 +102328,6 @@
       "sanitary-fitting-m-f-yellowshark-ag-sarnen",
       "fixation-sanitaire-h-f-yellowshark-ag-sarnen",
       "montaggio-sanitario-m-f-yellowshark-ag-sarnen-ow-ec10a6ee",
-      "sanitarmonteur-m-w-yellowshark-ag-sarnen",
       "installatore-sanitario-m-f-yellowshark-ag-sarnen-ow",
       "sanitarmonteur-m-w-sarnen-ow-yellowshark-ch-58a128a8",
       "sanitarmonteur-m-w-sarnen-ow-yellowshark-ch-4de9ab31",
@@ -101807,7 +102369,9 @@
       "sanitarmonteur-m-w-sarnen-ow-yellowshark-ch-a2936ce0",
       "sanitary-fitter-m-f-yellowshark-ag-sarnen-ow",
       "montaggio-sanitario-m-f-yellowshark-ag-sarnen-ow",
-      "installateur-sanitaire-h-f-yellowshark-ag-sarnen-ow"
+      "installateur-sanitaire-h-f-yellowshark-ag-sarnen-ow",
+      "sanitarmonteur-m-w-yellowshark-ag-sarnen",
+      "sanitarmonteur-m-w-yellowshark-ag-sarnen-f64bbffe"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -101830,7 +102394,8 @@
         "montaggio-sanitario-m-f-yellowshark-ag-sarnen-ow-8c16496f",
         "sanitarmonteur-m-w-sarnen-ow-yellowshark-ch-a2936ce0",
         "sanitarmonteur-m-w-sarnen-ow-yellowshark-ch",
-        "sanitarmonteur-m-w-d-yellowshark-ag-sarnen"
+        "sanitarmonteur-m-w-d-yellowshark-ag-sarnen",
+        "sanitarmonteur-m-w-yellowshark-ag-sarnen"
       ],
       "en": [
         "montaggio-sanitario-m-f-yellowshark-ag-sarnen-ow",
@@ -101842,7 +102407,8 @@
         "sanitarmonteur-m-w-sarnen-ow-yellowshark-ch-210dcd36",
         "sanitarmonteur-m-w-sarnen-ow-yellowshark-ch-de862ad3",
         "sanitarmonteur-m-w-sarnen-ow-yellowshark-ch-4b2039f0",
-        "sanitarmonteur-m-w-sarnen-ow-yellowshark-ch"
+        "sanitarmonteur-m-w-sarnen-ow-yellowshark-ch",
+        "sanitarmonteur-m-w-yellowshark-ag-sarnen"
       ],
       "fr": [
         "montaggio-sanitario-m-f-yellowshark-ag-sarnen-ow",
@@ -101854,7 +102420,8 @@
         "sanitarmonteur-m-w-sarnen-ow-yellowshark-ch-210dcd36",
         "sanitarmonteur-m-w-sarnen-ow-yellowshark-ch-de862ad3",
         "sanitarmonteur-m-w-sarnen-ow-yellowshark-ch-4b2039f0",
-        "sanitarmonteur-m-w-sarnen-ow-yellowshark-ch"
+        "sanitarmonteur-m-w-sarnen-ow-yellowshark-ch",
+        "sanitarmonteur-m-w-yellowshark-ag-sarnen"
       ],
       "de": [
         "montaggio-sanitario-m-f-yellowshark-ag-sarnen-ow",
@@ -101866,7 +102433,8 @@
         "sanitarmonteur-m-w-sarnen-ow-yellowshark-ch-210dcd36",
         "sanitarmonteur-m-w-sarnen-ow-yellowshark-ch-de862ad3",
         "sanitarmonteur-m-w-sarnen-ow-yellowshark-ch-4b2039f0",
-        "sanitarmonteur-m-w-sarnen-ow-yellowshark-ch-a2936ce0"
+        "sanitarmonteur-m-w-sarnen-ow-yellowshark-ch-a2936ce0",
+        "sanitarmonteur-m-w-yellowshark-ag-sarnen-f64bbffe"
       ]
     },
     "postalCode": "6060",
@@ -102020,7 +102588,8 @@
         "sanitarmonteur-m-w-sarnen-ow-yellowshark-ch-210dcd36": "OW",
         "sanitarmonteur-m-w-sarnen-ow-yellowshark-ch-de862ad3": "OW",
         "sanitarmonteur-m-w-sarnen-ow-yellowshark-ch-4b2039f0": "OW",
-        "sanitarmonteur-m-w-sarnen-ow-yellowshark-ch-a2936ce0": "OW"
+        "sanitarmonteur-m-w-sarnen-ow-yellowshark-ch-a2936ce0": "OW",
+        "sanitarmonteur-m-w-yellowshark-ag-sarnen-f64bbffe": "OW"
       }
     }
   },
@@ -135401,7 +135970,8 @@
       "zimmermann-m-w-aarau-ag-yellowshark-ch-3a190593",
       "zimmermann-h-f-yellowshark-ag-aarau-5465e624",
       "zimmermann-m-f-yellowshark-ag-aarau-6f0ae979",
-      "zimmermann-m-w-aarau-ag-yellowshark-ch-981884c5"
+      "zimmermann-m-w-aarau-ag-yellowshark-ch-981884c5",
+      "zimmermann-m-w-yellowshark-ag-aarau-550c20fb"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -140853,7 +141423,9 @@
       "sanitarmonteur-m-w-schwyz-sz-yellowshark-ch",
       "sanitarmonteur-m-w-d-yellowshark-ag-schwyz",
       "sanitary-fitting-m-f-yellowshark-ag-schwyz",
-      "fixation-sanitaire-h-f-yellowshark-ag-schwyz"
+      "fixation-sanitaire-h-f-yellowshark-ag-schwyz",
+      "sanitary-fitter-m-f-yellowshark-ag-schwyz-sz",
+      "installateur-sanitaire-h-f-yellowshark-ag-schwyz-sz"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -235589,20 +236161,26 @@
     },
     "sector": "Altro",
     "expiredAt": "2026-10-09T10:08:05.208Z",
-    "previousSlugs": [
-      "agente-di-esportazione-m-f-80-100-yellowshark-ag-volketswil-zh",
-      "agent-d-exportation-h-f-80-100-yellowshark-ag-volketswil-zh"
-    ],
     "previousSlugsByLocale": {
       "it": [
         "sachbearbeiter-export-m-w-80-100-volketswil-zh-yellowshark-ch-1c918d8d",
+        "agente-di-esportazione-m-f-80-100-yellowshark-ag-volketswil-zh-09bdce50",
+        "agent-d-exportation-h-f-80-100-yellowshark-ag-volketswil-zh",
         "agente-di-esportazione-m-f-80-100-yellowshark-ag-volketswil-zh"
       ],
       "en": [
-        "sachbearbeiter-export-m-w-80-100-volketswil-zh-yellowshark-ch-1c918d8d"
+        "sachbearbeiter-export-m-w-80-100-volketswil-zh-yellowshark-ch-1c918d8d",
+        "agente-di-esportazione-m-f-80-100-yellowshark-ag-volketswil-zh",
+        "agent-d-exportation-h-f-80-100-yellowshark-ag-volketswil-zh"
       ],
       "fr": [
         "sachbearbeiter-export-m-w-80-100-volketswil-zh-yellowshark-ch-1c918d8d",
+        "agent-d-exportation-h-f-80-100-yellowshark-ag-volketswil-zh-8396ab31",
+        "agente-di-esportazione-m-f-80-100-yellowshark-ag-volketswil-zh",
+        "agent-d-exportation-h-f-80-100-yellowshark-ag-volketswil-zh"
+      ],
+      "de": [
+        "agente-di-esportazione-m-f-80-100-yellowshark-ag-volketswil-zh",
         "agent-d-exportation-h-f-80-100-yellowshark-ag-volketswil-zh"
       ]
     },
@@ -235616,20 +236194,26 @@
     "canton": "ZH",
     "previousSlugCantonByLocale": {
       "it": {
-        "agente-di-esportazione-m-f-80-100-yellowshark-ag-volketswil-zh": "ZH",
-        "sachbearbeiter-export-m-w-80-100-volketswil-zh-yellowshark-ch-1c918d8d": "ZH"
+        "sachbearbeiter-export-m-w-80-100-volketswil-zh-yellowshark-ch-1c918d8d": "ZH",
+        "agente-di-esportazione-m-f-80-100-yellowshark-ag-volketswil-zh-09bdce50": "ZH"
       },
       "en": {
         "sachbearbeiter-export-m-w-80-100-volketswil-zh-yellowshark-ch-1c918d8d": "ZH"
       },
       "fr": {
-        "agent-d-exportation-h-f-80-100-yellowshark-ag-volketswil-zh": "ZH",
-        "sachbearbeiter-export-m-w-80-100-volketswil-zh-yellowshark-ch-1c918d8d": "ZH"
+        "sachbearbeiter-export-m-w-80-100-volketswil-zh-yellowshark-ch-1c918d8d": "ZH",
+        "agent-d-exportation-h-f-80-100-yellowshark-ag-volketswil-zh-8396ab31": "ZH"
       },
       "de": {
         "sachbearbeiter-export-m-w-80-100-volketswil-zh-yellowshark-ch-1c918d8d": "ZH"
       }
-    }
+    },
+    "previousSlugs": [
+      "agente-di-esportazione-m-f-80-100-yellowshark-ag-volketswil-zh",
+      "agent-d-exportation-h-f-80-100-yellowshark-ag-volketswil-zh",
+      "agente-di-esportazione-m-f-80-100-yellowshark-ag-volketswil-zh-09bdce50",
+      "agent-d-exportation-h-f-80-100-yellowshark-ag-volketswil-zh-8396ab31"
+    ]
   },
   {
     "slug": "clerk-tecnico-metallo-m-f-100-yellowshark-ag-winterthur-zh",
@@ -240219,10 +240803,10 @@
       "it-cyber-security-and-infrastructure-specialist-m-w-80-100-aarau-ag-yellowshark-ch-ec2ef08f",
       "it-cyber-security-and-infrastructure-specialist-m-w-80-100-aarau-ag-yellowshark-ch-c74a5405",
       "it-cyber-security-and-infrastructure-specialist-m-w-80-100-aarau-ag-yellowshark-ch-0719663f",
-      "it-cyber-security-and-infrastructure-specialist-m-w-80-100-aarau-ag-yellowshark-ch",
       "it-cyber-security-and-infrastructure-specialista-m-w-80-100-yellowshark-ag-aarau-c5c8c007",
       "it-cyber-security-and-infrastructure-specialist-m-w-80-100-aarau-ag-yellowshark-ch-95a892e7",
-      "it-cyber-security-and-infrastructure-specialiste-m-w-80-100-yellowshark-ag-aarau-29a1b291"
+      "it-cyber-security-and-infrastructure-specialiste-m-w-80-100-yellowshark-ag-aarau-29a1b291",
+      "it-cyber-security-and-infrastructure-specialist-m-w-80-100-aarau-ag-yellowshark-ch"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -240230,18 +240814,18 @@
         "it-cyber-security-and-infrastructure-specialist-m-w-80-100-aarau-ag-yellowshark-ch-ec2ef08f",
         "it-cyber-security-and-infrastructure-specialist-m-w-80-100-aarau-ag-yellowshark-ch-c74a5405",
         "it-cyber-security-and-infrastructure-specialist-m-w-80-100-aarau-ag-yellowshark-ch-0719663f",
-        "it-cyber-security-and-infrastructure-specialist-m-w-80-100-aarau-ag-yellowshark-ch",
         "it-cyber-security-and-infrastructure-specialista-m-w-80-100-yellowshark-ag-aarau-c5c8c007",
-        "it-cyber-security-and-infrastructure-specialist-m-w-80-100-aarau-ag-yellowshark-ch-95a892e7"
+        "it-cyber-security-and-infrastructure-specialist-m-w-80-100-aarau-ag-yellowshark-ch-95a892e7",
+        "it-cyber-security-and-infrastructure-specialist-m-w-80-100-aarau-ag-yellowshark-ch"
       ],
       "fr": [
         "it-cyber-security-and-infrastructure-specialist-m-w-80-100-aarau-ag-yellowshark-ch-6258f322",
         "it-cyber-security-and-infrastructure-specialist-m-w-80-100-aarau-ag-yellowshark-ch-ec2ef08f",
         "it-cyber-security-and-infrastructure-specialist-m-w-80-100-aarau-ag-yellowshark-ch-c74a5405",
         "it-cyber-security-and-infrastructure-specialist-m-w-80-100-aarau-ag-yellowshark-ch-0719663f",
-        "it-cyber-security-and-infrastructure-specialist-m-w-80-100-aarau-ag-yellowshark-ch",
         "it-cyber-security-and-infrastructure-specialiste-m-w-80-100-yellowshark-ag-aarau-29a1b291",
-        "it-cyber-security-and-infrastructure-specialist-m-w-80-100-aarau-ag-yellowshark-ch-95a892e7"
+        "it-cyber-security-and-infrastructure-specialist-m-w-80-100-aarau-ag-yellowshark-ch-95a892e7",
+        "it-cyber-security-and-infrastructure-specialist-m-w-80-100-aarau-ag-yellowshark-ch"
       ],
       "en": [
         "it-cyber-security-and-infrastructure-specialist-m-w-80-100-aarau-ag-yellowshark-ch"
@@ -240271,16 +240855,16 @@
     ],
     "previousSlugCantonByLocale": {
       "it": {
-        "it-cyber-security-and-infrastructure-specialist-m-w-80-100-aarau-ag-yellowshark-ch": "AG"
+        "it-cyber-security-and-infrastructure-specialist-m-w-80-100-aarau-ag-yellowshark-ch-6258f322": "AG"
       },
       "en": {
-        "it-cyber-security-and-infrastructure-specialist-m-w-80-100-aarau-ag-yellowshark-ch": "AG"
+        "it-cyber-security-and-infrastructure-specialist-m-w-80-100-aarau-ag-yellowshark-ch-6258f322": "AG"
       },
       "de": {
-        "it-cyber-security-and-infrastructure-specialist-m-w-80-100-aarau-ag-yellowshark-ch": "AG"
+        "it-cyber-security-and-infrastructure-specialist-m-w-80-100-aarau-ag-yellowshark-ch-6258f322": "AG"
       },
       "fr": {
-        "it-cyber-security-and-infrastructure-specialist-m-w-80-100-aarau-ag-yellowshark-ch": "AG"
+        "it-cyber-security-and-infrastructure-specialist-m-w-80-100-aarau-ag-yellowshark-ch-6258f322": "AG"
       }
     }
   },
@@ -242697,7 +243281,7 @@
     }
   },
   {
-    "slug": "elettronica-ingegnere-m-f-80-100-yellowshark-ag-luzern-lu",
+    "slug": "elettronica-ingegnere-m-f-80-100-yellowshark-ag-luzern-lu-07e8db9d",
     "title": "Elektroniker (m/w) 80-100%",
     "titleByLocale": {
       "it": "Elettronica ingegnere (m/f) 80-100 %",
@@ -242716,10 +243300,10 @@
       "fr": "08.07.2026\nElektroniker (m/w) 80-100%\n6000 Luzern\nElektronik\n- Festanstellung\nOffice\nLohnband\n70'000 - 85'000 CHF\nPotenzial (2-3 Jahre)\nbis 5'000 CHF\n01\nZukünftiger Arbeitgeber\nFür unsere Kunden im Raum Luzern sind wir fortlaufend auf der Suche nach einem engagierten und strukturierten Elektroniker, der mit Leidenschaft und technischem Know-how punktet. Wenn Sie Herausforderungen lieben und Ihre Fähigkeiten in einem neuen Umfeld einbringen möchten, dann sollten wir uns kennenlernen!\nDie yellowshark AG unterstützt Sie zuverlässig bei der Gestaltung Ihrer beruflichen Zukunft. Mit unserem wertvollen Branchen Wissen und fundierten Marktkenntnissen helfen wir Ihnen dabei, die besten Entscheidungen für Ihre Karriere zu treffen. Gemeinsam identifizieren wir die Position, die optimal zu Ihren Fähigkeiten und Zielen passt.\n02\nIhre Aufgabe\n– Erarbeiten, Realisieren und Prüfen von elektronischen Prototypen\n– Erstellen von elektronischen Schaltplänen\n– Durchführung von Fertigungs- und Reparaturaufträgen hinsichtlich Qualität, Termin und Kosten\n– Dokumentation von Ergebnissen und Erstellung von Prüfprotokollen und Messberichten\n– Bereichsübergreifende Zusammenarbeit mit verschiedenen Abteilungen\n03\nBenefits\n- Beteiligung an externen Weiterbildungen\n- Flexible Jahres- und Vertrauensarbeitszeit\n- Fortschrittliche Anstellungsbedingungen\n- Karriere- und Aufstiegsmöglichkeiten\n- Kostenlose Parkplätze\n- Mindestens 5 Wochen Ferien\n- Verantwortungsvolle Tätigkeiten\n04\nIhr Profil\n– Abgeschlossene Ausbildung als Elektroniker EFZ oder vergleichbar\n– Erfahrung in der Analog- und Digitaltechnik\n– Kenntnisse im Umgang mit LabView oder Altium Designer von Vorteil\n– Berufserfahrung erwünscht, Lehrabgänger aber auch willkommen\n– Analytische Fähigkeiten und eine selbstständige, strukturierte Arbeitsweise\n– Fliessende Deutschkenntnisse, weitere Sprachen von Vorteil\n05\nWissenswertes\nHaben wir Ihr Interesse geweckt?\nDann freuen wir uns auf Ihre vollständigen Bewerbungsunterlagen. Dazu gehört ein Lebenslauf, die Arbeitszeugnisse sowie Diplome. Wir überprüfen Ihre Unterlagen und zeigen Ihnen nach Rücksprache die spannendsten Jobs auf dem Stellenmarkt auf, welche Ihren Fähigkeiten und Ambitionen entsprechen.\nStelle weiterempfehlen\nJetzt bewerben\nLeider können wir Bewerbungen aus Ihrer Region aktuell nicht unterstützen.\nAnsprechpartner\nT\nE-Mail\nZum Team\nBewerbungsprozess\n01\nEinreichen deiner Bewerbung in 10 Minuten\n02\nPrüfung der Unterlagen\n03\nRückmeldung innerhalb von 5 Tagen\nJob-Ticker\nErhalten Sie die neusten Jobangebote direkt in Ihr Postfach.\nSpontanbewerbung\nSie ergreifen die Initiative, wir prüfen passende Stellenangebote.\nVORHERIGER JOB\nNÄCHSTER JOB\nHaben wir Ihr Interesse geweckt?\nSenden Sie Ihre Bewerbung in 3 einfachen Schritten.\nJetzt bewerben\nLeider können wir Bewerbungen aus Ihrer Region aktuell nicht unterstützen."
     },
     "slugByLocale": {
-      "it": "elettronica-ingegnere-m-f-80-100-yellowshark-ag-luzern-lu",
-      "en": "electronics-engineer-m-f-80-100-yellowshark-ag-luzern-lu",
+      "it": "elettronica-ingegnere-m-f-80-100-yellowshark-ag-luzern-lu-07e8db9d",
+      "en": "electronics-engineer-m-f-80-100-yellowshark-ag-luzern-lu-23c60d3c",
       "de": "elektroniker-m-w-80-100-luzern-lu-yellowshark-ch-9d6799ce",
-      "fr": "ingenieur-electronique-h-f-80-100-yellowshark-ag-luzern-lu"
+      "fr": "ingenieur-electronique-h-f-80-100-yellowshark-ag-luzern-lu-d3d131cb"
     },
     "sector": "Altro",
     "expiredAt": "2026-10-06T10:09:16.288Z",
@@ -242744,13 +243328,16 @@
     "canton": "LU",
     "previousSlugCantonByLocale": {
       "it": {
-        "elektroniker-m-w-80-100-luzern-lu-yellowshark-ch-9d6799ce": "LU"
+        "elektroniker-m-w-80-100-luzern-lu-yellowshark-ch-9d6799ce": "LU",
+        "elettronica-ingegnere-m-f-80-100-yellowshark-ag-luzern-lu-07e8db9d": "LU"
       },
       "en": {
-        "elektroniker-m-w-80-100-luzern-lu-yellowshark-ch-9d6799ce": "LU"
+        "elektroniker-m-w-80-100-luzern-lu-yellowshark-ch-9d6799ce": "LU",
+        "electronics-engineer-m-f-80-100-yellowshark-ag-luzern-lu-23c60d3c": "LU"
       },
       "fr": {
-        "elektroniker-m-w-80-100-luzern-lu-yellowshark-ch-9d6799ce": "LU"
+        "elektroniker-m-w-80-100-luzern-lu-yellowshark-ch-9d6799ce": "LU",
+        "ingenieur-electronique-h-f-80-100-yellowshark-ag-luzern-lu-d3d131cb": "LU"
       },
       "de": {
         "elektroniker-m-w-80-100-luzern-lu-yellowshark-ch-9d6799ce": "LU"
