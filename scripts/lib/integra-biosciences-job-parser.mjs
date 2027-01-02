@@ -59,6 +59,7 @@ import { readMetaContent } from './html-attr.mjs';
 import { decodeEntities } from './prospector/entities.mjs';
 import { markAuthoritativeEmptySnapshot } from './authoritative-empty-snapshot.mjs';
 import { extractJobPostingNodes } from './jobposting-jsonld.mjs';
+import { classifyCountryValue } from './prospector/country-inventory.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -405,14 +406,13 @@ export function parseJobsAllData(html = '') {
 }
 
 /** Country values are source-owned fields; blank is unknown, not Swiss. */
+/** Refusals of the plain HTTP client that the headless browser may still read. */
+const BROWSER_RESCUE_STATUSES = new Set([403, 429, 520, 521, 522, 523, 524, 525, 526]);
+
+/** `unknown` covers an empty cell and anything that is not a country (`Europe`). */
 function classifyListingCountry(country = '') {
-  const value = normalize(country);
-  if (!value) return 'unknown';
-  if (value === 'switzerland' || value === 'ch') return 'swiss';
-  // Recorded source fixtures attest US and Canada rows. Other nonempty strings
-  // are not enough to prove that a malformed country cell is foreign.
-  if (value === 'united states' || value === 'canada') return 'foreign';
-  return 'unknown';
+  const answer = classifyCountryValue(country);
+  return answer === 'CH' ? 'swiss' : answer;
 }
 
 function listingSnapshotFailure(message, discoveredCount = 0, cause) {
@@ -584,7 +584,9 @@ export async function fetchAllIntegraBiosciencesJobs({
     } catch (cause) {
       // Il browser è limitato alle fonti ufficiali e applica robots.txt.
       const failure = cause.cause;
-      if (!failure?.sourceBlocked && ![403, 429].includes(failure?.status)) throw cause;
+      // Cloudflare turns the plain client away with 403 or with its own 52x; a
+      // source that is really down answers the browser the same way and fails there.
+      if (!failure?.sourceBlocked && !BROWSER_RESCUE_STATUSES.has(failure?.status)) throw cause;
       const target = new URL(url);
       if (target.protocol !== 'https:' || target.username || target.password
         || !isTrustedDomain(target.href)) throw cause;

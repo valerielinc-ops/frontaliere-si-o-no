@@ -743,13 +743,39 @@ describe('INTEGRA Biosciences — jobsAllData listing and Umantis detail pages',
     })).rejects.toMatchObject({ specListingFailure: true });
   });
 
-  it('keeps an unrecognized country value incomplete instead of filtering it as foreign', async () => {
-    const unknownCountry = LISTING.replace('"country":"Switzerland"', '"country":"Europe"');
+  it.each(['Europe', 'European Union'])('keeps the country value %s incomplete instead of filtering it as foreign', async (value) => {
+    const unknownCountry = LISTING.replace('"country":"Switzerland"', `"country":"${value}"`);
     await expect(fetchAllIntegraBiosciencesJobs({
       fetchListing: async () => unknownCountry,
       fetchDetail: async () => DETAIL_EN,
     })).rejects.toMatchObject({ specListingFailure: true });
   });
+
+  it('reads the Swiss offers when the vacancy array also carries one in Germany', async () => {
+    process.env.JOBS_CRAWLER_DELAY_MS = '1';
+    const swiss = (LISTING.match(/"country":"Switzerland"/g) || []).length;
+    const withGermany = LISTING.replace('"country":"Switzerland"', '"country":"Germany"');
+    const jobs = await fetchAllIntegraBiosciencesJobs({
+      fetchListing: async () => withGermany,
+      fetchDetail: async (url: string) => detailFor(url),
+    });
+    expect(jobs).toHaveLength(swiss - 1);
+  });
+
+  it.each([403, 521])('reads with the browser the pages Cloudflare refuses with HTTP %i', async (status) => {
+    vi.stubEnv('CRAWLER_RESPECT_ROBOTS', '0');
+    process.env.JOBS_CRAWLER_DELAY_MS = '1';
+    vi.stubGlobal('fetch', vi.fn(async () => new Response('refused', { status })));
+    // One Swiss offer is enough here: the reader waits between two requests.
+    let kept = 0;
+    const oneOffer = LISTING.replace(/"country":"Switzerland"/g, (cell) => ((kept += 1) === 1 ? cell : '"country":"Germany"'));
+    const fetchHtml = vi.fn(async (url: string) => (url.includes('/open-positions') ? oneOffer : detailFor(url)));
+    const close = vi.fn(async () => {});
+    const jobs = await fetchAllIntegraBiosciencesJobs({ createBrowserFetcher: () => ({ fetchHtml, close }) });
+    expect(jobs).toHaveLength(1);
+    expect(fetchHtml).toHaveBeenCalledTimes(2);
+    expect(close).toHaveBeenCalledTimes(1);
+  }, 60_000);
 
   it('filters a source-labeled Canada row while fully reading the Swiss row', async () => {
     const row = (country: string, slug: string, title: string) => `<tr><td class="views-field-title"><a href="/global/en/careers/${slug}">${title}</a></td><td class="views-field-field-job-country">${country}</td></tr>`;

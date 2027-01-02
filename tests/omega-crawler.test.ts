@@ -1,4 +1,4 @@
-import { afterEach, describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -10,8 +10,7 @@ import {
   parseListPage,
   parseDetailPage,
   parseJobLocation,
-  fetchPage,
-  jinaSafeUrl,
+  fetchAllOmegaJobs,
   detectCategory,
   detectExperienceLevel,
   detectContractType,
@@ -22,11 +21,6 @@ const FIXTURES = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtur
 const listHtml = readFileSync(path.join(FIXTURES, 'omega-swatchgroup-list.html'), 'utf8');
 const detailHtml = readFileSync(path.join(FIXTURES, 'omega-swatchgroup-detail.html'), 'utf8');
 const nestedDivDetailHtml = readFileSync(path.join(FIXTURES, 'omega-swatchgroup-detail-nested-div.html'), 'utf8');
-
-afterEach(() => {
-  vi.unstubAllEnvs();
-  vi.unstubAllGlobals();
-});
 
 describe('OMEGA SA crawler parser', () => {
   // ── Constants ──
@@ -214,34 +208,33 @@ describe('OMEGA SA crawler parser', () => {
     });
   });
 
-  // ── jinaSafeUrl ──
-  describe('jinaSafeUrl', () => {
-    it('percent-encodes query delimiters so Jina cannot claim them as its own params', () => {
-      expect(jinaSafeUrl('https://www.swatchgroup.com/en/job-finder?jf_country=40&page=0'))
-        .toBe('https://www.swatchgroup.com/en/job-finder%3Fjf_country%3D40%26page%3D0');
+  // ── page reader ──
+  describe('fetchAllOmegaJobs', () => {
+    /** A browser that answers the list, then the details, and remembers what it was asked. */
+    const browserFor = (answer: (url: string) => string | null) => {
+      const fetchHtml = vi.fn(async (url: string) => answer(url));
+      const close = vi.fn(async () => {});
+      return { fetchHtml, close, create: vi.fn(() => ({ fetchHtml, close })) };
+    };
+
+    it('reads the list and the details with the headless browser, then closes it', async () => {
+      const browser = browserFor((url) => {
+        if (url.includes('/job-finder')) return url.endsWith('page=0') ? listHtml : '<html><body>fine</body></html>';
+        return detailHtml;
+      });
+      const jobs = await fetchAllOmegaJobs({ createBrowserFetcher: browser.create });
+      expect(browser.create).toHaveBeenCalledWith({ step: 'browser' });
+      expect(jobs.length).toBe(parseListPage(listHtml).listings.length);
+      expect(jobs.length).toBeGreaterThan(0);
+      expect(browser.fetchHtml.mock.calls.every(([url]) => url.startsWith('https://www.swatchgroup.com/'))).toBe(true);
+      expect(browser.close).toHaveBeenCalledTimes(1);
     });
 
-    it('leaves query-less URLs untouched', () => {
-      expect(jinaSafeUrl('https://www.swatchgroup.com/en/job/32500'))
-        .toBe('https://www.swatchgroup.com/en/job/32500');
-    });
-  });
-
-  // ── shared fetch transport ──
-  describe('fetchPage', () => {
-    it('retries a transient direct connection before returning the page', async () => {
-      vi.stubEnv('JOBS_CRAWLER_RETRIES', '1');
-      vi.stubEnv('JOBS_CRAWLER_RETRY_BASE_MS', '0');
-      vi.stubEnv('JOBS_CRAWLER_TIMEOUT_MS', '1000');
-
-      const fetchMock = vi.fn()
-        .mockRejectedValueOnce(new TypeError('fetch failed'))
-        .mockResolvedValueOnce(new Response('<html><body>job page</body></html>', { status: 200 }));
-      vi.stubGlobal('fetch', fetchMock);
-
-      await expect(fetchPage('https://www.swatchgroup.com/en/job/32500'))
-        .resolves.toContain('job page');
-      expect(fetchMock).toHaveBeenCalledTimes(2);
+    it('keeps the previous jobs when a later list page cannot be read', async () => {
+      const browser = browserFor((url) => (url.endsWith('page=0') ? listHtml : null));
+      await expect(fetchAllOmegaJobs({ createBrowserFetcher: browser.create }))
+        .rejects.toMatchObject({ specListingFailure: true });
+      expect(browser.close).toHaveBeenCalledTimes(1);
     });
   });
 
