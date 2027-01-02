@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hfr-hopital-fribourgeois",
-  "assembledAt": "2027-01-01T09:51:45.402Z",
-  "runId": "179879407229979901",
+  "assembledAt": "2027-01-02T10:00:20.468Z",
+  "runId": "179888047129981341",
   "jobs": [
     {
       "id": "hfr-hopital-fribourgeois-533bf9597390",
@@ -34,7 +34,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1538",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:51:32.446Z",
+      "crawledAt": "2027-01-02T10:00:07.226Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -82,7 +82,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T09:51:32.446Z",
+      "validThrough": "2027-02-01T10:00:07.226Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1508",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:51:32.039Z",
+      "crawledAt": "2027-01-02T10:00:06.794Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -168,7 +168,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T09:51:32.039Z",
+      "validThrough": "2027-02-01T10:00:06.794Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -203,7 +203,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1511",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:51:31.646Z",
+      "crawledAt": "2027-01-02T10:00:06.344Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -276,7 +276,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T09:51:31.646Z",
+      "validThrough": "2027-02-01T10:00:06.344Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -311,7 +311,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1421",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:51:31.252Z",
+      "crawledAt": "2027-01-02T10:00:05.941Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -371,7 +371,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T09:51:31.252Z",
+      "validThrough": "2027-02-01T10:00:05.941Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -406,7 +406,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1397",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:51:30.848Z",
+      "crawledAt": "2027-01-02T10:00:05.536Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -495,7 +495,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T09:51:30.848Z",
+      "validThrough": "2027-02-01T10:00:05.536Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -529,7 +529,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1605",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:51:30.431Z",
+      "crawledAt": "2027-01-02T10:00:05.117Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -577,7 +577,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T09:51:30.431Z",
+      "validThrough": "2027-02-03T10:00:05.117Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -612,7 +612,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1604",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:51:30.027Z",
+      "crawledAt": "2027-01-02T10:00:04.694Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -663,7 +663,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T09:51:30.027Z",
+      "validThrough": "2027-02-03T10:00:04.694Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -698,7 +698,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1601",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:51:29.621Z",
+      "crawledAt": "2027-01-02T10:00:04.257Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -749,7 +749,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T09:51:29.621Z",
+      "validThrough": "2027-02-03T10:00:04.257Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -783,7 +783,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1599",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:51:29.219Z",
+      "crawledAt": "2027-01-02T10:00:03.771Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -831,7 +831,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T09:51:29.219Z",
+      "validThrough": "2027-02-03T10:00:03.771Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -866,7 +866,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1537",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:51:28.812Z",
+      "crawledAt": "2027-01-02T10:00:03.359Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -917,7 +917,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T09:51:28.812Z",
+      "validThrough": "2027-02-04T10:00:03.359Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -951,7 +951,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1627",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:51:28.395Z",
+      "crawledAt": "2027-01-02T10:00:02.927Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -1010,7 +1010,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T09:51:28.395Z",
+      "validThrough": "2027-02-12T10:00:02.927Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1045,7 +1045,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1480",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:51:27.987Z",
+      "crawledAt": "2027-01-02T10:00:02.507Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -1110,7 +1110,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T09:51:27.987Z",
+      "validThrough": "2027-02-12T10:00:02.507Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1145,7 +1145,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1646",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:51:27.563Z",
+      "crawledAt": "2027-01-02T10:00:01.941Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -1201,7 +1201,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T09:51:27.563Z",
+      "validThrough": "2027-02-16T10:00:01.941Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1236,7 +1236,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1676",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:51:27.164Z",
+      "crawledAt": "2027-01-02T10:00:01.441Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1287,7 +1287,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T09:51:27.164Z",
+      "validThrough": "2027-02-28T10:00:01.441Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1321,7 +1321,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1606",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:51:26.603Z",
+      "crawledAt": "2027-01-02T10:00:01.037Z",
       "addressLocality": "Tafers",
       "addressRegion": "FR",
       "streetAddress": "Tafers",
@@ -1372,7 +1372,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T09:51:26.603Z",
+      "validThrough": "2027-02-28T10:00:01.037Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1407,7 +1407,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1494",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:51:26.061Z",
+      "crawledAt": "2027-01-02T10:00:00.580Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1458,7 +1458,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T09:51:26.061Z",
+      "validThrough": "2027-03-02T10:00:00.580Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1493,7 +1493,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1678",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:51:25.631Z",
+      "crawledAt": "2027-01-02T10:00:00.145Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1530,7 +1530,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T09:51:25.631Z",
+      "validThrough": "2027-03-03T10:00:00.145Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1565,7 +1565,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1624",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:51:25.185Z",
+      "crawledAt": "2027-01-02T09:59:59.722Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1616,7 +1616,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T09:51:25.185Z",
+      "validThrough": "2027-03-04T09:59:59.722Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1650,7 +1650,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1688",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:51:24.784Z",
+      "crawledAt": "2027-01-02T09:59:59.213Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -1703,7 +1703,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T09:51:24.784Z",
+      "validThrough": "2027-03-08T09:59:59.213Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1737,7 +1737,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1668",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:51:24.370Z",
+      "crawledAt": "2027-01-02T09:59:58.746Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -1825,7 +1825,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T09:51:24.370Z",
+      "validThrough": "2027-03-10T09:59:58.746Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1860,7 +1860,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1657",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:51:23.983Z",
+      "crawledAt": "2027-01-02T09:59:58.319Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -1916,7 +1916,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T09:51:23.983Z",
+      "validThrough": "2027-03-10T09:59:58.319Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1950,7 +1950,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1714",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:51:23.483Z",
+      "crawledAt": "2027-01-02T09:59:57.881Z",
       "addressLocality": "Riaz",
       "addressRegion": "FR",
       "streetAddress": "Riaz",
@@ -2006,7 +2006,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T09:51:23.483Z",
+      "validThrough": "2027-03-11T09:59:57.881Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2040,7 +2040,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1694",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:51:23.024Z",
+      "crawledAt": "2027-01-02T09:59:57.464Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2122,7 +2122,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-12T09:51:23.024Z",
+      "validThrough": "2027-03-12T09:59:57.464Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2156,7 +2156,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1679",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:51:22.617Z",
+      "crawledAt": "2027-01-02T09:59:57.016Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2240,7 +2240,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-12T09:51:22.617Z",
+      "validThrough": "2027-03-12T09:59:57.016Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2274,7 +2274,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1685",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:51:22.151Z",
+      "crawledAt": "2027-01-02T09:59:56.587Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2325,7 +2325,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T09:51:22.151Z",
+      "validThrough": "2027-03-16T09:59:56.587Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2359,7 +2359,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1677",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:51:21.748Z",
+      "crawledAt": "2027-01-02T09:59:56.175Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2410,7 +2410,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T09:51:21.748Z",
+      "validThrough": "2027-03-16T09:59:56.175Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2445,7 +2445,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1722",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:51:21.293Z",
+      "crawledAt": "2027-01-02T09:59:55.660Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2496,7 +2496,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T09:51:21.293Z",
+      "validThrough": "2027-03-17T09:59:55.660Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2531,7 +2531,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1725",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:51:20.885Z",
+      "crawledAt": "2027-01-02T09:59:55.163Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2582,7 +2582,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T09:51:20.885Z",
+      "validThrough": "2027-03-22T09:59:55.163Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2616,7 +2616,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1675",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:51:20.451Z",
+      "crawledAt": "2027-01-02T09:59:54.713Z",
       "addressLocality": "Meyriez",
       "addressRegion": "FR",
       "streetAddress": "Meyriez",
@@ -2667,7 +2667,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T09:51:20.451Z",
+      "validThrough": "2027-03-29T09:59:54.713Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2702,7 +2702,7 @@
       "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1621",
       "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2027-01-01T09:51:20.024Z",
+      "crawledAt": "2027-01-02T09:59:54.179Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
@@ -2753,95 +2753,8 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-29T09:51:20.024Z",
+      "validThrough": "2027-03-29T09:59:54.179Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "hfr-hopital-fribourgeois-1f0fa0d125a7",
-      "slug": "infermiera-head-care-unit-icus-hopital-fribourgeois-hfr-fribourg-switzerland",
-      "slugByLocale": {
-        "it": "infermiera-head-care-unit-icus-hopital-fribourgeois-hfr-fribourg-switzerland",
-        "en": "nurse-head-care-unit-icus-hopital-fribourgeois-hfr-fribourg-switzerland",
-        "de": "krankenschwester-head-care-unit-icus-hopital-fribourgeois-hfr-fribourg-switzerland",
-        "fr": "infirmier-ere-chef-fe-d-unite-de-soins-icus-hfr-hopital-fribourgeois-fribourg"
-      },
-      "company": "Hôpital fribourgeois (HFR)",
-      "companyKey": "hfr-hopital-fribourgeois",
-      "companyDomain": "h-fr.ch",
-      "title": "Infirmier-ère-chef-fe d'unité de soins ICUS",
-      "titleByLocale": {
-        "it": "Infermiera Head Care Unit ICUS",
-        "en": "Nurse Head Care Unit ICUS",
-        "de": "Krankenschwester Head Care Unit ICUS",
-        "fr": "Infirmier-ère-chef-fe d'unité de soins ICUS"
-      },
-      "description": "Le service de pédiatrie de l’HFR recherche un-e infirmier-ère-chef-fe d’unité de soins (ICUS) pour rejoindre une équipe dynamique et engagée. Dans cette fonction clé, vous assurez le leadership et la gestion de l’équipe soignante, garantissez la qualité et la sécurité des soins et contribuez activement au développement du service. Vous évoluerez dans un environnement interprofessionnel stimulant, où l’accompagnement des équipes, l’innovation et l’amélioration continue occupent une place centrale.\n\n• Anticiper, organiser et gérer l'ensemble du personnel soignant de l'unité, en adaptant les ressources aux besoins et à l'activité du service.\n\n• Diriger, fédérer et accompagner les collaborateurs en favorisant un environnement de travail bienveillant, motivant et propice au développement professionnel.\n\n• Garantir la qualité, la sécurité et la continuité des soins pédiatriques, en plaçant l'enfant et sa famille au centre des préoccupations.\n\n• Collaborer étroitement avec le corps médical et les différents partenaires interdisciplinaires, notamment les urgences pédiatriques et la néonatologie.\n\n• Piloter des projets d'amélioration et de développement, accompagner les changements et contribuer à l'atteinte des objectifs du service et du département.\n\n• Favoriser la collaboration interprofessionnelle et assurer une communication transparente et constructive avec les équipes, le corps médical et la hiérarchie.\n\n• Participer à la politique générale et à l'organisation de l'HFR, en incarnant les valeurs institutionnelles.\n\n• Contribuer, en collaboration avec le chef de service, au processus budgétaire annuel et à une gestion efficiente des ressources.\n\n• Promouvoir le développement des compétences et organiser la formation continue du personnel en collaboration avec le ou la clinicien-ne du service.\n\n• Diplôme d'infirmier-ère reconnu par la Croix-Rouge suisse.\n\n• Diplôme de management de proximité, formation jugée équivalente ou volonté de l'entreprendre.\n\n• Expérience professionnelle confirmée en pédiatrie (minimum 3 ans).\n\n• Expérience en gestion d'équipe constituant un atout.\n\n• Maîtrise de la langue française et bonnes connaissances de la langue allemande.\n\n• Leadership fédérateur, capacité à mobiliser les équipes et à accompagner le changement.\n\n• Excellentes qualités relationnelles, sens de la communication, de l'écoute et de la négociation.\n\n• Sens développé de l'organisation, des priorités et des responsabilités.\n\n• Capacité à travailler en réseau et à favoriser la collaboration interprofessionnelle.\n\n• Personnalité proactive, dynamique, créative et flexible, faisant preuve de rigueur et d'autonomie.",
-      "descriptionByLocale": {
-        "it": "L'HFR Paediatric Service sta cercando un Head Nurse for Care Unit (ICUS) per unire un team dinamico e impegnato. In questa funzione chiave, si garantisce la leadership e la gestione del team di assistenza, garantire la qualità e la sicurezza della cura e contribuire attivamente allo sviluppo del servizio. Si evolverà in un ambiente stimolante interprofessionale, dove il supporto del team, l'innovazione e il miglioramento continuo sono centrali.\n\n• Anticipare, organizzare e gestire il personale sanitario dell'intera unità, adattando le risorse alle esigenze e all'attività del servizio.\n\n• Leader, federazione e supporto ai dipendenti, promuovendo un ambiente di lavoro attento, motivante e solidale per lo sviluppo professionale.\n\n• Assicurare la qualità, la sicurezza e la continuità della cura pediatrica, ponendo il bambino e la sua famiglia al centro della preoccupazione.\n\n• Lavorare a stretto contatto con la professione medica e i vari partner interdisciplinari, tra cui emergenze pedonali e neonatologia.\n\n• Piombo di progetti di miglioramento e sviluppo, cambiamenti di sostegno e contribuire a obiettivi di servizio e di reparto.\n\n• Promuovere la collaborazione interprofessionale e garantire una comunicazione trasparente e costruttiva con i team, la professione medica e la gerarchia.\n\n• Partecipazione alla politica generale e all'organizzazione dell'HFR, che comprende valori istituzionali.\n\n• Contribuisci, in collaborazione con il Responsabile del Servizio, al processo di bilancio annuale e alla gestione efficiente delle risorse.\n\n• Promuovere lo sviluppo delle competenze e organizzare la formazione continua del personale in collaborazione con il medico.\n\n• Diploma in allattamento riconosciuto dalla Croce Rossa svizzera.\n\n• Diploma di gestione comunitaria, formazione considerata equivalente o volontà di intraprenderla.\n\n• Confermata esperienza professionale in pediatria (minimo 3 anni).\n\n• Esperienza di gestione del team come risorsa.\n\n• Masterizzazione della lingua francese e buona conoscenza della lingua tedesca.\n\n• Leadership federata, capacità di mobilitare le squadre e il cambiamento di supporto.\n\n• Qualità relazionali eccellenti, senso di comunicazione, ascolto e negoziazione.\n\n• Un senso sviluppato di organizzazione, priorità e responsabilità.\n\n• Capacità di rete e favorire la collaborazione interprofessionale.\n\n• Personalità attiva, dinamica, creativa e flessibile, dimostrando rigore e autonomia.",
-        "en": "The HFR Paediatric Service is looking for a Head Nurse for Care Unit (ICUS) to join a dynamic and committed team. In this key function, you ensure the leadership and management of the care team, ensure the quality and safety of care and actively contribute to the development of the service. You will evolve in a stimulating interprofessional environment, where team support, innovation and continuous improvement are central.\n\n• Anticipate, organize and manage the entire unit's health care staff, adapting resources to the needs and activity of the service.\n\n• Lead, federate and support employees by fostering a caring, motivating and supportive work environment for professional development.\n\n• Ensure the quality, safety and continuity of paediatric care, placing the child and his/her family at the centre of concern.\n\n• Work closely with the medical profession and the various interdisciplinary partners, including paediatric emergencies and neonatology.\n\n• Lead improvement and development projects, support changes, and contribute to service and department objectives.\n\n• Promote interprofessional collaboration and ensure transparent and constructive communication with teams, the medical profession and the hierarchy.\n\n• Participate in the general policy and organization of the HFR, embodying institutional values.\n\n• Contribute, in collaboration with the Head of Service, to the annual budget process and to efficient resource management.\n\n• Promote skills development and organize continuous training of staff in collaboration with the clinician.\n\n• Diploma in nursing recognized by the Swiss Red Cross.\n\n• Community management diploma, training deemed equivalent or willingness to undertake it.\n\n• Confirmed professional experience in paediatrics (minimum 3 years).\n\n• Team management experience as an asset.\n\n• Mastery of the French language and good knowledge of the German language.\n\n• Federated leadership, ability to mobilize teams and support change.\n\n• Excellent relational qualities, sense of communication, listening and negotiation.\n\n• A developed sense of organization, priorities and responsibilities.\n\n• Ability to network and foster interprofessional collaboration.\n\n• Proactive, dynamic, creative and flexible personality, demonstrating rigour and autonomy.",
-        "de": "Der HFR Paediatric Service sucht eine Head Nurse for Care Unit (ICUS), die sich einem dynamischen und engagierten Team anschließt. In dieser Schlüsselfunktion stellen Sie die Führung und das Management des Pflegeteams sicher, gewährleisten die Qualität und Sicherheit der Pflege und tragen aktiv zur Entwicklung des Dienstes bei. Sie entwickeln sich in einem anregenden interprofessionellen Umfeld, in dem Teamunterstützung, Innovation und kontinuierliche Verbesserung von zentraler Bedeutung sind.\n\n• Antizipieren, organisieren und verwalten Sie das Gesundheitspersonal der gesamten Einheit und passen Sie die Ressourcen an die Bedürfnisse und Aktivitäten des Dienstes an.\n\n• Führen, föderieren und unterstützen Sie Mitarbeiter, indem Sie ein fürsorgliches, motivierendes und unterstützendes Arbeitsumfeld für die berufliche Entwicklung fördern.\n\n• Gewährleistung der Qualität, Sicherheit und Kontinuität der pädiatrischen Versorgung, wobei das Kind und seine Familie im Mittelpunkt stehen.\n\n• Arbeiten Sie eng mit der Ärzteschaft und den verschiedenen interdisziplinären Partnern zusammen, einschließlich pädiatrischer Notfälle und Neonatologie.\n\n• Führen Sie Verbesserungs- und Entwicklungsprojekte, unterstützen Sie Änderungen und tragen Sie zu Service- und Abteilungszielen bei.\n\n• Förderung der interprofessionellen Zusammenarbeit und Gewährleistung einer transparenten und konstruktiven Kommunikation mit Teams, Ärzteschaft und Hierarchie.\n\n• Beteiligen Sie sich an der allgemeinen Politik und Organisation des HFR und verkörpern Sie institutionelle Werte.\n\n• Tragen Sie in Zusammenarbeit mit dem Serviceleiter zum jährlichen Budgetprozess und zum effizienten Ressourcenmanagement bei.\n\n• Förderung der Kompetenzentwicklung und Organisation einer kontinuierlichen Schulung des Personals in Zusammenarbeit mit dem Kliniker.\n\n• Diplom in Krankenpflege vom Schweizerischen Roten Kreuz anerkannt.\n\n• Gemeinschaftliches Managementdiplom, als gleichwertig erachtete Ausbildung oder Bereitschaft, es durchzuführen.\n\n• Bestätigte Berufserfahrung in der Pädiatrie (mindestens 3 Jahre).\n\n• Teammanagement-Erfahrung als Asset.\n\n• Beherrschung der französischen Sprache und gute Kenntnisse der deutschen Sprache.\n\n• Föderierte Führung, Fähigkeit, Teams zu mobilisieren und Veränderungen zu unterstützen.\n\n• Hervorragende relationale Qualitäten, Kommunikationssinn, Zuhören und Verhandeln.\n\n• Ein entwickelter Sinn für Organisation, Prioritäten und Verantwortlichkeiten.\n\n• Fähigkeit, sich zu vernetzen und interprofessionelle Zusammenarbeit zu fördern.\n\n• Proaktive, dynamische, kreative und flexible Persönlichkeit, die Strenge und Autonomie demonstriert.",
-        "fr": "Le service de pédiatrie de l’HFR recherche un-e infirmier-ère-chef-fe d’unité de soins (ICUS) pour rejoindre une équipe dynamique et engagée. Dans cette fonction clé, vous assurez le leadership et la gestion de l’équipe soignante, garantissez la qualité et la sécurité des soins et contribuez activement au développement du service. Vous évoluerez dans un environnement interprofessionnel stimulant, où l’accompagnement des équipes, l’innovation et l’amélioration continue occupent une place centrale.\n\n• Anticiper, organiser et gérer l'ensemble du personnel soignant de l'unité, en adaptant les ressources aux besoins et à l'activité du service.\n\n• Diriger, fédérer et accompagner les collaborateurs en favorisant un environnement de travail bienveillant, motivant et propice au développement professionnel.\n\n• Garantir la qualité, la sécurité et la continuité des soins pédiatriques, en plaçant l'enfant et sa famille au centre des préoccupations.\n\n• Collaborer étroitement avec le corps médical et les différents partenaires interdisciplinaires, notamment les urgences pédiatriques et la néonatologie.\n\n• Piloter des projets d'amélioration et de développement, accompagner les changements et contribuer à l'atteinte des objectifs du service et du département.\n\n• Favoriser la collaboration interprofessionnelle et assurer une communication transparente et constructive avec les équipes, le corps médical et la hiérarchie.\n\n• Participer à la politique générale et à l'organisation de l'HFR, en incarnant les valeurs institutionnelles.\n\n• Contribuer, en collaboration avec le chef de service, au processus budgétaire annuel et à une gestion efficiente des ressources.\n\n• Promouvoir le développement des compétences et organiser la formation continue du personnel en collaboration avec le ou la clinicien-ne du service.\n\n• Diplôme d'infirmier-ère reconnu par la Croix-Rouge suisse.\n\n• Diplôme de management de proximité, formation jugée équivalente ou volonté de l'entreprendre.\n\n• Expérience professionnelle confirmée en pédiatrie (minimum 3 ans).\n\n• Expérience en gestion d'équipe constituant un atout.\n\n• Maîtrise de la langue française et bonnes connaissances de la langue allemande.\n\n• Leadership fédérateur, capacité à mobiliser les équipes et à accompagner le changement.\n\n• Excellentes qualités relationnelles, sens de la communication, de l'écoute et de la négociation.\n\n• Sens développé de l'organisation, des priorités et des responsabilités.\n\n• Capacité à travailler en réseau et à favoriser la collaboration interprofessionnelle.\n\n• Personnalité proactive, dynamique, créative et flexible, faisant preuve de rigueur et d'autonomie."
-      },
-      "location": "Fribourg, Switzerland",
-      "canton": "FR",
-      "url": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1493",
-      "source": "HFR Hôpital fribourgeois Dedicated Parser (Oracle HCM)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-31T10:00:08.322Z",
-      "addressLocality": "Fribourg",
-      "addressRegion": "FR",
-      "streetAddress": "Fribourg",
-      "postalCode": "1700",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "senior",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-05T14:55:56+00:00",
-      "postedDate": "2026-11-05T14:55:56+00:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://fa-eswr-saasfaprod1.fa.ocs.oraclecloud.com/hcmUI/CandidateExperience/fr/sites/CX_1/job/1493",
-      "jobReqId": "1493",
-      "externalId": "1493",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "infirmier-ere-chef-fe-d-unite-de-soins-icus-hfr-hopital-fribourgeois-fribourg"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "infirmier-ere-chef-fe-d-unite-de-soins-icus-hfr-hopital-fribourgeois-fribourg"
-        ],
-        "en": [
-          "infirmier-ere-chef-fe-d-unite-de-soins-icus-hfr-hopital-fribourgeois-fribourg"
-        ],
-        "de": [
-          "infirmier-ere-chef-fe-d-unite-de-soins-icus-hfr-hopital-fribourgeois-fribourg"
-        ]
-      },
-      "firstSeenAt": "2026-11-05T22:01:50.125Z",
-      "salaryMin": 114000,
-      "salaryMax": 161500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 114000,
-          "maxValue": 161500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T10:00:08.322Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T09:51:32.710Z"
     }
   ]
 }
