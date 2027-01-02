@@ -53,27 +53,54 @@ for name in R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY R2_S3_ENDPOINT R2_BUCKET; do
 done
 
 rtmp="${RUNNER_TEMP:-/tmp}"
-if [ -x "$rtmp/rclone-bin/rclone" ]; then
+rclone_path="$rtmp/rclone-bin/rclone"
+rclone_lock_fd=""
+if [ -x "$rclone_path" ]; then
   export PATH="$rtmp/rclone-bin:$PATH"
+fi
+if ! command -v rclone >/dev/null 2>&1; then
+  # This installer shares runner temp with upload-cdn-file.sh. The latter is
+  # invoked concurrently per asset, so protect the common binary path and keep
+  # each download/extraction in private staging until it has passed validation.
+  if command -v flock >/dev/null 2>&1; then
+    if exec {rclone_lock_fd}>"$rtmp/rclone-install.lock"; then
+      if ! flock -x "$rclone_lock_fd"; then
+        exec {rclone_lock_fd}>&-
+        rclone_lock_fd=""
+      fi
+    fi
+  fi
+  if [ -x "$rclone_path" ]; then
+    export PATH="$rtmp/rclone-bin:$PATH"
+  fi
 fi
 if ! command -v rclone >/dev/null 2>&1; then
   # Same install as upload-cdn-file.sh: unzip exit 1 is a warning (#7503), the
   # working binary on disk is the contract.
   # Version and hash as in scripts/ci/install-pinned-rclone.sh, repeated because
   # sparse checkouts have this file alone (tests/ci/publish-ui-release.test.ts).
-  if curl -fsSL --retry 3 --retry-delay 2 --retry-all-errors --connect-timeout 15 --max-time 120 \
-       https://downloads.rclone.org/v1.76.1/rclone-v1.76.1-linux-amd64.zip -o "$rtmp/rclone.zip" \
-     && echo "76e009a1d5d9325eeec3f9e0f6140c48f7b06a8cc66cec4d8ce8f1024ffa6c31  $rtmp/rclone.zip" | sha256sum -c - >/dev/null; then
-    unzip -q -o -j "$rtmp/rclone.zip" '*/rclone' -d "$rtmp/rclone-bin" || true
-    if [ -s "$rtmp/rclone-bin/rclone" ] && chmod +x "$rtmp/rclone-bin/rclone" \
-       && timeout -k 5 30 "$rtmp/rclone-bin/rclone" version >/dev/null 2>&1; then
+  install_dir="$(mktemp -d "$rtmp/rclone-install.XXXXXX" 2>/dev/null)" || install_dir=""
+  if [ -n "$install_dir" ] && curl -fsSL --retry 3 --retry-delay 2 --retry-all-errors --connect-timeout 15 --max-time 120 \
+       https://downloads.rclone.org/v1.76.1/rclone-v1.76.1-linux-amd64.zip -o "$install_dir/rclone.zip" \
+     && echo "76e009a1d5d9325eeec3f9e0f6140c48f7b06a8cc66cec4d8ce8f1024ffa6c31  $install_dir/rclone.zip" | sha256sum -c - >/dev/null; then
+    mkdir -p "$install_dir/bin"
+    unzip -q -o -j "$install_dir/rclone.zip" '*/rclone' -d "$install_dir/bin" || true
+    if [ -s "$install_dir/bin/rclone" ] && chmod +x "$install_dir/bin/rclone" \
+       && timeout -k 5 30 "$install_dir/bin/rclone" version >/dev/null 2>&1 \
+       && mkdir -p "$rtmp/rclone-bin" \
+       && mv -f "$install_dir/bin/rclone" "$rclone_path"; then
       export PATH="$rtmp/rclone-bin:$PATH"
     fi
   fi
-  if ! command -v rclone >/dev/null 2>&1; then
-    echo "::error::[cdn-json-dir] rclone install failed" >&2
-    exit 1
-  fi
+  [ -z "$install_dir" ] || rm -rf "$install_dir"
+fi
+if [ -n "$rclone_lock_fd" ]; then
+  flock -u "$rclone_lock_fd" || true
+  exec {rclone_lock_fd}>&-
+fi
+if ! command -v rclone >/dev/null 2>&1; then
+  echo "::error::[cdn-json-dir] rclone install failed" >&2
+  exit 1
 fi
 
 RC=(rclone

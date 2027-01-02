@@ -205,6 +205,24 @@ _publish_cdn_r2() {
   # R2 copy may re-PUT files stored multipart by aws — composite ETag ≠ plain
   # MD5 — once; thereafter single-part.)
   local rtmp="${RUNNER_TEMP:-/tmp}"
+  local rclone_path="$rtmp/rclone-bin/rclone"
+  local rclone_lock_fd=""
+  if [ -x "$rclone_path" ]; then
+    export PATH="$rtmp/rclone-bin:$PATH"
+  fi
+  if ! command -v rclone >/dev/null 2>&1; then
+    if command -v flock >/dev/null 2>&1; then
+      if exec {rclone_lock_fd}>"$rtmp/rclone-install.lock"; then
+        if ! flock -x "$rclone_lock_fd"; then
+          exec {rclone_lock_fd}>&-
+          rclone_lock_fd=""
+        fi
+      fi
+    fi
+    if [ -x "$rclone_path" ]; then
+      export PATH="$rtmp/rclone-bin:$PATH"
+    fi
+  fi
   if ! command -v rclone >/dev/null 2>&1; then
     echo "[r2] rclone not found — installing static binary…"
     # --retry: a bare Recv-failure/Connection-reset on this single-shot download
@@ -214,23 +232,33 @@ _publish_cdn_r2() {
     # anyway (>= 2 are the real errors), so gating the install on rc == 0
     # threw away a working binary and skipped the whole R2 sync. The binary on
     # disk is the contract, not unzip's exit code.
-    if curl -fsSL --retry 3 --retry-delay 2 --retry-all-errors --connect-timeout 15 --max-time 120 \
-         https://downloads.rclone.org/rclone-current-linux-amd64.zip -o "$rtmp/rclone.zip"; then
+    local rclone_install_dir
+    rclone_install_dir="$(mktemp -d "$rtmp/rclone-install.XXXXXX" 2>/dev/null)" || rclone_install_dir=""
+    if [ -n "$rclone_install_dir" ] && curl -fsSL --retry 3 --retry-delay 2 --retry-all-errors --connect-timeout 15 --max-time 120 \
+         https://downloads.rclone.org/rclone-current-linux-amd64.zip -o "$rclone_install_dir/rclone.zip"; then
+      mkdir -p "$rclone_install_dir/bin"
       unzip_rc=0
-      unzip -q -o -j "$rtmp/rclone.zip" '*/rclone' -d "$rtmp/rclone-bin" || unzip_rc=$?
+      unzip -q -o -j "$rclone_install_dir/rclone.zip" '*/rclone' -d "$rclone_install_dir/bin" || unzip_rc=$?
       if [ "$unzip_rc" -eq 1 ]; then
         echo "::warning::[r2] rclone archive extracted with unzip warnings (exit 1)"
       elif [ "$unzip_rc" -ge 2 ]; then
         echo "::warning::[r2] rclone archive extraction failed (unzip exit $unzip_rc)"
       fi
-      if [ "$unzip_rc" -lt 2 ] && [ -s "$rtmp/rclone-bin/rclone" ] \
-         && chmod +x "$rtmp/rclone-bin/rclone" 2>/dev/null \
-         && timeout -k 5 30 "$rtmp/rclone-bin/rclone" version >/dev/null 2>&1; then
+      if [ "$unzip_rc" -lt 2 ] && [ -s "$rclone_install_dir/bin/rclone" ] \
+         && chmod +x "$rclone_install_dir/bin/rclone" 2>/dev/null \
+         && timeout -k 5 30 "$rclone_install_dir/bin/rclone" version >/dev/null 2>&1 \
+         && mkdir -p "$rtmp/rclone-bin" \
+         && mv -f "$rclone_install_dir/bin/rclone" "$rclone_path"; then
         export PATH="$rtmp/rclone-bin:$PATH"
       fi
     fi
-    command -v rclone >/dev/null 2>&1 || { echo "::error::CDN_TARGET=r2 but rclone install failed — cannot sync to R2"; return 0; }
+    [ -z "$rclone_install_dir" ] || rm -rf "$rclone_install_dir"
   fi
+  if [ -n "$rclone_lock_fd" ]; then
+    flock -u "$rclone_lock_fd" || true
+    exec {rclone_lock_fd}>&-
+  fi
+  command -v rclone >/dev/null 2>&1 || { echo "::error::CDN_TARGET=r2 but rclone install failed — cannot sync to R2"; return 0; }
   # On-the-fly S3 remote (no config file). --checksum = content-hash compare;
   # --no-update-modtime avoids rewriting metadata on skipped files;
   # --s3-no-check-bucket skips a HeadBucket (1 fewer op, no CreateBucket perm).

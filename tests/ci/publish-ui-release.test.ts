@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -348,9 +348,15 @@ describe('ui-fast-publish.yml', () => {
     const version = /^VERSION=(\S+)$/m.exec(pinned)![1];
     const sha = /^SHA256=([0-9a-f]{64})$/m.exec(pinned)![1];
     for (const file of ['lib/upload-cdn-file.sh', 'lib/upload-cdn-json-dir.sh']) {
-      expect(read(file), file).toContain(`https://downloads.rclone.org/${version}/rclone-${version}-linux-amd64.zip`);
-      expect(read(file), file).toContain(`echo "${sha}  $rtmp/rclone.zip" | sha256sum -c -`);
+      const source = read(file);
+      expect(source, file).toContain(`https://downloads.rclone.org/${version}/rclone-${version}-linux-amd64.zip`);
+      expect(source, file).toContain(`echo "${sha}  $install_dir/rclone.zip" | sha256sum -c -`);
+      expect(source, file).toContain('flock -x "$rclone_lock_fd"');
+      expect(source, file).toContain('mktemp -d "$rtmp/rclone-install.XXXXXX"');
     }
+    const deployPrep = read('lib/deploy-it-pages-prep.sh');
+    expect(deployPrep).toContain('flock -x "$rclone_lock_fd"');
+    expect(deployPrep).toContain('mktemp -d "$rtmp/rclone-install.XXXXXX"');
   });
 
   it('upload-cdn-file.sh fails on a wrong rclone archive and only skips when the host is down', () => {
@@ -370,6 +376,74 @@ describe('ui-fast-publish.yml', () => {
     const down = upload('1');
     expect([down.status, down.stdout]).toEqual([0, expect.stringContaining('skipping CDN upload')]);
   });
+
+  it.skipIf(spawnSync('/bin/bash', ['-c', 'command -v flock >/dev/null 2>&1']).status !== 0)(
+    'parallel single-file uploads share one complete rclone install',
+    async () => {
+      const dir = assetsDir({});
+      const bin = path.join(dir, 'bin');
+      mkdirSync(bin, { recursive: true });
+      const downloads = path.join(dir, 'downloads.log');
+      writeFileSync(downloads, '');
+      const stub = (name: string, body: string) => writeFileSync(path.join(bin, name), `#!/bin/bash\n${body}\n`, { mode: 0o755 });
+      stub('curl', `
+printf 'download\\n' >> "$STUB_DOWNLOADS"
+output=''
+while [ "$#" -gt 0 ]; do
+  if [ "$1" = '-o' ]; then output="$2"; shift 2; else shift; fi
+done
+sleep 0.15
+printf 'archive bytes' > "$output"
+`);
+      stub('sha256sum', 'read -r _ file; [ "$(cat "$file")" = "archive bytes" ]');
+      stub('unzip', `
+destination=''
+while [ "$#" -gt 0 ]; do
+  if [ "$1" = '-d' ]; then destination="$2"; shift 2; else shift; fi
+done
+mkdir -p "$destination"
+cat > "$destination/rclone" <<'RCLONE'
+#!/bin/bash
+exit 0
+RCLONE
+chmod +x "$destination/rclone"
+`);
+
+      const children = Array.from({ length: 8 }, (_, index) => {
+        const file = path.join(dir, `asset-${index}.json`);
+        writeFileSync(file, '{}');
+        const child = spawn('/bin/bash', [path.join(ROOT, 'scripts/lib/upload-cdn-file.sh'), file, `data/asset-${index}.json`], {
+          cwd: ROOT,
+          stdio: ['ignore', 'pipe', 'pipe'],
+          env: {
+            PATH: `${bin}:${process.env.PATH ?? ''}`,
+            RUNNER_TEMP: dir,
+            STUB_DOWNLOADS: downloads,
+            R2_ACCESS_KEY_ID: 'k',
+            R2_SECRET_ACCESS_KEY: 's',
+            R2_S3_ENDPOINT: 'https://r2.invalid',
+            R2_BUCKET: 'b',
+          },
+        });
+        let stdout = '';
+        let stderr = '';
+        child.stdout?.on('data', (chunk: Buffer) => { stdout += chunk.toString(); });
+        child.stderr?.on('data', (chunk: Buffer) => { stderr += chunk.toString(); });
+        const result = new Promise<{ code: number | null; stdout: string; stderr: string }>((resolve) => {
+          child.once('close', (code) => resolve({ code, stdout, stderr }));
+        });
+        return result;
+      });
+
+      const results = await Promise.all(children);
+      for (const result of results) {
+        expect(result.code, result.stderr).toBe(0);
+        expect(result.stdout).toContain('✅ uploaded');
+      }
+      expect(readFileSync(downloads, 'utf8').trim().split('\n')).toHaveLength(1);
+      expect(readFileSync(path.join(dir, 'rclone-bin/rclone'), 'utf8')).toContain('exit 0');
+    },
+  );
 
   it('gives the live pair the cache policy of the full deploy', () => {
     const prep = readFileSync(path.join(ROOT, 'scripts/lib/deploy-it-pages-prep.sh'), 'utf8');
