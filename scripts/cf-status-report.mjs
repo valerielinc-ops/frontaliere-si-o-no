@@ -84,6 +84,7 @@ import {
   MAX_HOURS,
   CF_ANALYTICS_MAX_ROWS,
   DEFAULT_ZONE_NAME,
+  reportableUrl,
 } from './lib/cf-analytics.mjs';
 
 const ZONE_NAME = process.env.CF_ZONE_NAME || DEFAULT_ZONE_NAME;
@@ -248,7 +249,7 @@ async function main() {
           summaryByClass: byClass,
           detail: detailRows.map((r) => ({
             status: r.dimensions.edgeResponseStatus,
-            url: r.dimensions.clientRequestHTTPHost + r.dimensions.clientRequestPath,
+            url: reportableUrl(r.dimensions),
             count: r.count,
           })),
           // Present ONLY under --by-hour. Consumers must treat "absent" as
@@ -258,7 +259,7 @@ async function main() {
             ? {
                 detailByHour: hourlyRows.map((r) => ({
                   status: r.dimensions.edgeResponseStatus,
-                  url: r.dimensions.clientRequestHTTPHost + r.dimensions.clientRequestPath,
+                  url: reportableUrl(r.dimensions),
                   hour: r.dimensions.datetimeHour,
                   count: r.count,
                   originResponseStatus: r.dimensions.originResponseStatus ?? null,
@@ -315,7 +316,7 @@ async function main() {
   console.log('  STATUS    COUNT  URL');
   for (const r of detailRows) {
     const s = r.dimensions.edgeResponseStatus;
-    const url = r.dimensions.clientRequestHTTPHost + r.dimensions.clientRequestPath;
+    const url = reportableUrl(r.dimensions);
     console.log(
       `  ${ICON[classOf(s)]} ${String(s).padEnd(5)} ${String(r.count).padStart(7)}  ${url}`,
     );

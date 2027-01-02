@@ -1,0 +1,19 @@
+# Cloudflare Worker for click.frontaliereticino.ch (email click links).
+# Deployed by .github/workflows/deploy-click-worker.yml.
+
+name = "frontaliere-click-redirect"
+main = "click-redirect.js"
+compatibility_date = "2026-01-01"
+# Do NOT add `global_fetch_strictly_public`: on the route, the Worker's fetch to
+# its own host would come back to the Worker instead of reaching Maileroo.
+
+# No `routes` on purpose: a deploy only updates the code. What puts the Worker
+# in front of the live host, and takes it away, is scripts/cf-click-worker.mjs
+# (see README.md). workers_dev keeps an address for the check after each deploy.
+workers_dev = true
+preview_urls = false
+
+# Off, not sampled: a log line would carry the full link, and with it the
+# recipient's autologin code.
+[observability]
+enabled = false

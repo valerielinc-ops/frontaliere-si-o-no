@@ -26,6 +26,24 @@
 export const GRAPHQL_ENDPOINT = 'https://api.cloudflare.com/client/v4/graphql';
 export const REST_BASE = 'https://api.cloudflare.com/client/v4';
 export const DEFAULT_ZONE_NAME = 'frontaliereticino.ch';
+/** Email click links, behind our Worker (infra/cloudflare-click-worker). */
+export const CLICK_HOST = `click.${DEFAULT_ZONE_NAME}`;
+
+/**
+ * The request path as a report may print it. Reports end up in public issues
+ * and in data/cf-5xx-history.jsonl, while a path on the click host carries the
+ * message reference or, in older links, the whole destination with the
+ * recipient's autologin code: only the version segment is kept.
+ */
+export function reportablePath(host, path) {
+  if (String(host).toLowerCase() !== CLICK_HOST) return path;
+  return String(path ?? '').match(/^\/v\d+\//)?.[0] ?? '/';
+}
+
+/** host + reportable path of one `httpRequestsAdaptiveGroups` row. */
+export function reportableUrl({ clientRequestHTTPHost: host, clientRequestPath: path }) {
+  return host + reportablePath(host, path);
+}
 
 const DEFAULT_CF_ANALYTICS_TIMEOUT_MS = 30_000;
 const MAX_CF_ANALYTICS_TIMEOUT_MS = 120_000;
@@ -393,7 +411,7 @@ export async function fetchErrorPaths(token, zoneId, opts = {}) {
   return rows.map((r) => ({
     status: r.dimensions.edgeResponseStatus,
     host: r.dimensions.clientRequestHTTPHost,
-    path: r.dimensions.clientRequestPath,
+    path: reportablePath(r.dimensions.clientRequestHTTPHost, r.dimensions.clientRequestPath),
     count: r.count,
   }));
 }
