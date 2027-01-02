@@ -77,8 +77,9 @@ jobs:
           command: deploy
 
       # On the workers.dev address, so it says the same before and after the
-      # Worker is put on the live host. The signatures are invalid: Maileroo
-      # refuses both clicks (401) and counts nothing.
+      # Worker is put on the live host. The external URL is deliberately not
+      # redirected here and reaches Maileroo, which rejects this synthetic click
+      # with 400.
       - name: Live check (our destination redirected, external one left to Maileroo)
         env:
           WORKER_URL: ${{ steps.deploy.outputs.deployment-url }}
@@ -91,7 +92,7 @@ jobs:
             ours=$(curl -sS -A "$ua" --max-time 20 -o /dev/null -w '%{http_code} %header{location}' \
               "${base}https%3A%2F%2Ffrontaliereticino.ch%2F%3Fdwcheck%3Da%252Fb%26ac%3Dx%23y" || echo 000)
             other=$(curl -sS -A "$ua" --max-time 20 -o /dev/null -w '%{http_code}' "${base}https%3A%2F%2Fexample.com%2F" || echo 000)
-            if [ "$ours" = "302 $want" ] && [ "$other" = 401 ]; then
+            if [ "$ours" = "302 $want" ] && [ "$other" = 400 ]; then
               echo "click redirect live"; exit 0
             fi
             echo "attempt $attempt: ours='$ours' external=$other"; sleep 10
