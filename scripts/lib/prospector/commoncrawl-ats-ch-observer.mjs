@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fetch as undiciFetch } from 'undici';
 import { isInvokedDirectly } from '../is-invoked-directly.mjs';
+import { openAttemptRegistry, registryWarning } from './ats-attempt-registry.mjs';
 import { createSpecUrlPolicy } from './public-fetch-policy.mjs';
 import { XMLParser, XMLValidator } from 'fast-xml-parser';
 import { normalizePersonioJob } from '../ats-clients/personio-client.mjs';
@@ -288,7 +289,7 @@ async function reflineProbe(tenant, read, now) {
 
 /** Fixture-first API. The caller must supply a vetted one-attempt transport. */
 export async function observeHistoricalAtsKeys(keys, snapshots, {
-  fetchImpl, sampling, clock = Date.now, sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+  fetchImpl, sampling, onAttempt, clock = Date.now, sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
 } = {}) {
   if (typeof fetchImpl !== 'function') throw new Error('Vetted observer transport required');
   const selected = classifyHistoricalKeys(keys, snapshots, sampling);
@@ -300,10 +301,13 @@ export async function observeHistoricalAtsKeys(keys, snapshots, {
     const terminalReasons = {};
     const probe = provider === PERSONIO ? personioProbe : reflineProbe;
     for (const key of candidates) {
+      const before = metrics.requests;
       const { outcome, reason } = await probe(key, get, clock())
         .catch(() => ({ outcome: 'inconclusive', reason: 'probe_error' }));
       outcomes[outcome] += 1;
       terminalReasons[reason] = (terminalReasons[reason] ?? 0) + 1;
+      // A tenant skipped by the run budget was not attempted.
+      if (metrics.requests > before) onAttempt?.({ provider, key, outcome, reason });
     }
     providers[provider] = { ...report, selected: candidates.length, ...outcomes, terminal_reasons: terminalReasons };
   }
@@ -409,15 +413,24 @@ function validatedIndexReceipt(index) {
   };
 }
 
-export async function runVerifyCh(locatorRun, { loadInventory, extract = readPrivateObservation, observe } = {}) {
+export async function runVerifyCh(locatorRun, {
+  loadInventory, extract = readPrivateObservation, observe, openRegistry = openAttemptRegistry,
+} = {}) {
   requireLocator(locatorRun);
   const snapshots = await loadInventory();
   // Validate inventory presence before opening the Parquet fetch.
   classifyHistoricalKeys({ [PERSONIO]: [], [REFLINE]: [] }, snapshots);
   const { keys, index } = await extract(locatorRun);
   const receipt = validatedIndexReceipt(index);
-  const selected = classifyHistoricalKeys(keys, snapshots);
-  const observed = await observe(keys, snapshots, selected);
+  const registry = await openRegistry(keys, { checkpoint: receipt.crawl });
+  // Without a readable registry the selection stays the historical one.
+  const { sampling } = registry;
+  const selected = classifyHistoricalKeys(keys, snapshots, sampling);
+  const attempts = [];
+  const observed = await observe(keys, snapshots, selected, {
+    sampling, onAttempt: (attempt) => attempts.push(attempt),
+  });
+  await registry.record(attempts);
   return {
     mode: 'verify-ch',
     parquet: receipt,
@@ -429,12 +442,13 @@ export async function runVerifyCh(locatorRun, { loadInventory, extract = readPri
       complete_production_inventory: false,
       novelty: 'unseen_in_loaded_inventories_only',
     },
+    registry: registry.report,
     live: observed,
     candidate_writes: 0,
   };
 }
 
-async function observeWithPinnedDns(keys, snapshots, selected) {
+async function observeWithPinnedDns(keys, snapshots, selected, options) {
   const seedUrls = [
     ...selected[PERSONIO].selected.map((host) => `https://${host}/`),
     `https://${REFLINE_HOST}/`,
@@ -442,13 +456,22 @@ async function observeWithPinnedDns(keys, snapshots, selected) {
   const policy = createSpecUrlPolicy({ seedUrls });
   try {
     return await observeHistoricalAtsKeys(keys, snapshots, {
-      fetchImpl: async (url, options) => undiciFetch(await policy(url), {
-        ...options, headers: { ...options.headers, Connection: 'close' },
+      ...options,
+      fetchImpl: async (url, init) => undiciFetch(await policy(url), {
+        ...init, headers: { ...init.headers, Connection: 'close' },
         dispatcher: policy.dispatcher, redirect: 'manual',
       }),
     });
   } finally {
     await policy.dispatcher.destroy();
+  }
+}
+
+function parseCredentials(text) {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
   }
 }
 
@@ -458,11 +481,17 @@ if (isInvokedDirectly(import.meta.url)) {
         || process.argv.length !== 4 || process.argv[2] !== '--locator-run') {
       throw new Error('Invalid runner invocation');
     }
+    const credentials = parseCredentials(process.env.FIREBASE_SERVICE_ACCOUNT_JSON);
+    // The extractor child inherits the environment.
+    delete process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
     const report = await runVerifyCh(process.argv[3], {
       loadInventory: () => loadTrackedAtsInventory(process.cwd(), process.env.GITHUB_SHA),
       observe: observeWithPinnedDns,
+      openRegistry: (keys, options) => openAttemptRegistry(keys, { ...options, credentials }),
     });
     console.log(JSON.stringify(report));
+    const warning = registryWarning(report.registry);
+    if (warning) console.log(`::warning title=Registro tentativi ATS::${warning}`);
   } catch {
     console.error('P11 CH observation failed');
     process.exitCode = 1;

@@ -95,8 +95,9 @@ jobs:
       - name: Verify projection and private bridge offline
         run: |
           python -B -m unittest discover -s tests -p test_commoncrawl_parquet_slice.py -v
-          npm exec vitest -- run tests/commoncrawl-ats-ch-observer.test.ts
+          npm exec vitest -- run tests/commoncrawl-ats-ch-observer.test.ts tests/prospector-ats-attempt-registry.test.ts
       - name: Observe CH candidates from the pinned locator
         env:
           LOCATOR_RUN: ${{ inputs.locator_run }}
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
         run: timeout 540s node scripts/lib/prospector/commoncrawl-ats-ch-observer.mjs --locator-run "$LOCATOR_RUN"
