@@ -835,14 +835,16 @@ function routeClaimants(ownersByKey, routeKeys) {
   return claimants;
 }
 
-function conflictsAlreadyOnDisk(routeKeys, { before, after }) {
+export function conflictsAlreadyOnDisk(routeKeys, { before, after }) {
   if (routeKeys.size === 0) return new Set();
   const claimantsBefore = routeClaimants(before, routeKeys);
   const claimantsAfter = after.map((ownersByKey) => routeClaimants(ownersByKey, routeKeys));
   return new Set([...routeKeys].filter((routeKey) => {
     const known = claimantsBefore.get(routeKey);
+    // Uguaglianza, non inclusione: chi sparisce dalla rotta è un proprietario perso.
     return known.size > 1
-      && claimantsAfter.every((claimants) => [...claimants.get(routeKey)].every((claimant) => known.has(claimant)));
+      && claimantsAfter.every((claimants) => claimants.get(routeKey).size === known.size
+        && [...claimants.get(routeKey)].every((claimant) => known.has(claimant)));
   }));
 }
 

@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { parseRouteEvidenceJsonl, summarizeBackfillDryRun } from '../scripts/ci/summarize-backfill-dry-run.mjs';
-import { processSlice, writeRouteEvidenceJsonl } from '../scripts/backfill-expired-from-history.mjs';
+import { conflictsAlreadyOnDisk, processSlice, writeRouteEvidenceJsonl } from '../scripts/backfill-expired-from-history.mjs';
 
 const daysAgo = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
 
@@ -62,6 +62,20 @@ describe('expired backfill: routes two postings already share on disk', () => {
     id: 'acme-5', slug: 'contabile-acme-chiasso', title: 'Contabile', companyKey: 'acme',
     location: 'Chiasso', canton: 'TI', firstSeenAt: daysAgo(40),
   };
+
+  it('calls a conflict known only when the same postings hold it before and after', () => {
+    const route = '/cerca-lavoro-ticino/contabile-acme';
+    const holders = (...ids: string[]) => new Map([[route, ids.map((id) => ({
+      source: 'expired', canton: 'TI', locale: 'it', slug: 'contabile-acme', identities: new Set([`id:${id}`]),
+    }))]]);
+    const known = (before: string[], candidate: string[], after: string[]) => conflictsAlreadyOnDisk(
+      new Set([route]), { before: holders(...before), after: [holders(...candidate), holders(...after)] },
+    ).has(route);
+    expect(known(['a', 'b', 'c'], ['a', 'b', 'c'], ['c', 'b', 'a'])).toBe(true);
+    expect(known(['a', 'b', 'c'], ['a', 'b'], ['a', 'b'])).toBe(false);
+    expect(known(['a', 'b', 'c'], ['a', 'b', 'c'], ['a', 'b'])).toBe(false);
+    expect(known(['a', 'b'], ['a', 'b', 'c'], ['a', 'b', 'c'])).toBe(false);
+  });
 
   it('recovers the other jobs and leaves both postings as they are', async () => {
     const { result, routeEvidence, written, slugs } = backfill([dropped], [recent, earlier]);
