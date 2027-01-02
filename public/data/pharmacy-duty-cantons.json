@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2027-01-02T03:00:31.223Z",
+  "generatedAt": "2027-01-02T07:14:51.477Z",
   "windowDays": 7,
   "dutyHubPath": "/farmacie-di-turno/",
   "cantons": {
@@ -9,28 +9,10 @@
         "TI"
       ],
       "state": "fresh",
-      "fetchedAt": "2027-01-02T02:59:36.567Z",
+      "fetchedAt": "2027-01-02T07:13:57.017Z",
       "sourceUrl": "https://www.ofct.ch/farmacieturno/",
       "sourceType": "official",
       "duties": [
-        {
-          "pharmacy": "Farmacia Contrada dei Patrizi Molino Nuovo",
-          "city": "Lugano",
-          "coverageName": "Luganese",
-          "dutyType": "day",
-          "startsAt": "2026-12-31T07:00:00.000Z",
-          "endsAt": "2027-01-02T07:00:00.000Z",
-          "sourceUrl": "https://www.ofct.ch/luganese/"
-        },
-        {
-          "pharmacy": "Ferrari",
-          "city": "Mendrisio",
-          "coverageName": "Mendrisiotto",
-          "dutyType": "day",
-          "startsAt": "2027-01-01T07:00:00.000Z",
-          "endsAt": "2027-01-02T07:00:00.000Z",
-          "sourceUrl": "https://www.ofct.ch/mendrisiotto/"
-        },
         {
           "pharmacy": "S. Gottardo",
           "city": "Bellinzona",
@@ -129,6 +111,24 @@
           "startsAt": "2027-01-08T17:30:00.000Z",
           "endsAt": "2027-01-11T17:30:00.000Z",
           "sourceUrl": "https://www.ofct.ch/bellinzonese/"
+        },
+        {
+          "pharmacy": "Farmacia San Carlo",
+          "city": "Breganzona",
+          "coverageName": "Luganese",
+          "dutyType": "day",
+          "startsAt": "2027-01-09T07:00:00.000Z",
+          "endsAt": "2027-01-16T07:00:00.000Z",
+          "sourceUrl": "https://www.ofct.ch/luganese/"
+        },
+        {
+          "pharmacy": "Signer",
+          "city": "Stabio",
+          "coverageName": "Mendrisiotto",
+          "dutyType": "day",
+          "startsAt": "2027-01-09T07:00:00.000Z",
+          "endsAt": "2027-01-12T07:00:00.000Z",
+          "sourceUrl": "https://www.ofct.ch/mendrisiotto/"
         }
       ],
       "unresolvedDuties": 3
@@ -138,7 +138,7 @@
         "GE"
       ],
       "state": "fresh",
-      "fetchedAt": "2027-01-02T03:00:24.746Z",
+      "fetchedAt": "2027-01-02T07:14:45.542Z",
       "sourceUrl": "https://pharmageneve.swiss/pharmacie-de-garde/",
       "sourceType": "association",
       "duties": [
@@ -221,11 +221,129 @@
       "members": [
         "JU"
       ],
-      "state": "stale",
-      "fetchedAt": "2026-12-10T11:26:18.972Z",
+      "state": "fresh",
+      "fetchedAt": "2027-01-02T07:14:51.477Z",
       "sourceUrl": "https://www.jura.ch/fr/Autorites/Administration/CHA/SIC/Urgences/Numeros-d-urgence-Urgence.html",
       "sourceType": "official",
-      "duties": [],
+      "duties": [
+        {
+          "pharmacy": "Benu-Gare",
+          "city": "Delémont",
+          "coverageName": "Delémont",
+          "dutyType": "weekend",
+          "startsAt": "2027-01-02T07:00:00.000Z",
+          "endsAt": "2027-01-09T07:00:00.000Z",
+          "sourceUrl": "https://www.jura.ch/Htdocs/Files/v/f734f7fa0e608703b9412f1b297df895eeae0d6fc4d34c5d6a34270b64afabf3.pdf/PLAN-DE-GARDE_district-Delemont_2027.pdf?download=1"
+        },
+        {
+          "pharmacy": "Sun Store Esplanade",
+          "city": "Porrentruy",
+          "coverageName": "Ajoie",
+          "dutyType": "weekend",
+          "startsAt": "2027-01-02T07:00:00.000Z",
+          "endsAt": "2027-01-09T07:00:00.000Z",
+          "sourceUrl": "https://www.jura.ch/Htdocs/Files/v/cf870cc726e98e945551d2d9bf14db412111d06a31ed96503068c955fe97873e.pdf/Plan-de-garde-des-pharmacies-dAjoie-de-mars-2026-a-fevrier-2027.pdf?download=1"
+        },
+        {
+          "pharmacy": "Gare",
+          "city": "Moutier",
+          "coverageName": "Moutier",
+          "dutyType": "night",
+          "startsAt": "2027-01-02T17:30:00.000Z",
+          "endsAt": "2027-01-03T07:00:00.000Z",
+          "sourceUrl": "https://www.jura.ch/Htdocs/Files/v/15d63f452890f02dc3e9c0f02e391abf1e015d29722d0abe6a0dd7a676dc3914.pdf/PLAN-DE-GARDE_district-Moutier_2027.pdf?download=1"
+        },
+        {
+          "pharmacy": "Gare",
+          "city": "Moutier",
+          "coverageName": "Moutier",
+          "dutyType": "weekend",
+          "startsAt": "2027-01-03T09:00:00.000Z",
+          "endsAt": "2027-01-03T11:00:00.000Z",
+          "sourceUrl": "https://www.jura.ch/Htdocs/Files/v/15d63f452890f02dc3e9c0f02e391abf1e015d29722d0abe6a0dd7a676dc3914.pdf/PLAN-DE-GARDE_district-Moutier_2027.pdf?download=1"
+        },
+        {
+          "pharmacy": "Gare",
+          "city": "Moutier",
+          "coverageName": "Moutier",
+          "dutyType": "night",
+          "startsAt": "2027-01-03T17:30:00.000Z",
+          "endsAt": "2027-01-04T07:00:00.000Z",
+          "sourceUrl": "https://www.jura.ch/Htdocs/Files/v/15d63f452890f02dc3e9c0f02e391abf1e015d29722d0abe6a0dd7a676dc3914.pdf/PLAN-DE-GARDE_district-Moutier_2027.pdf?download=1"
+        },
+        {
+          "pharmacy": "Gare",
+          "city": "Moutier",
+          "coverageName": "Moutier",
+          "dutyType": "weekend",
+          "startsAt": "2027-01-03T17:30:00.000Z",
+          "endsAt": "2027-01-03T18:00:00.000Z",
+          "sourceUrl": "https://www.jura.ch/Htdocs/Files/v/15d63f452890f02dc3e9c0f02e391abf1e015d29722d0abe6a0dd7a676dc3914.pdf/PLAN-DE-GARDE_district-Moutier_2027.pdf?download=1"
+        },
+        {
+          "pharmacy": "Gare",
+          "city": "Moutier",
+          "coverageName": "Moutier",
+          "dutyType": "night",
+          "startsAt": "2027-01-04T17:30:00.000Z",
+          "endsAt": "2027-01-05T07:00:00.000Z",
+          "sourceUrl": "https://www.jura.ch/Htdocs/Files/v/15d63f452890f02dc3e9c0f02e391abf1e015d29722d0abe6a0dd7a676dc3914.pdf/PLAN-DE-GARDE_district-Moutier_2027.pdf?download=1"
+        },
+        {
+          "pharmacy": "Gare",
+          "city": "Moutier",
+          "coverageName": "Moutier",
+          "dutyType": "night",
+          "startsAt": "2027-01-05T17:30:00.000Z",
+          "endsAt": "2027-01-06T07:00:00.000Z",
+          "sourceUrl": "https://www.jura.ch/Htdocs/Files/v/15d63f452890f02dc3e9c0f02e391abf1e015d29722d0abe6a0dd7a676dc3914.pdf/PLAN-DE-GARDE_district-Moutier_2027.pdf?download=1"
+        },
+        {
+          "pharmacy": "Gare",
+          "city": "Moutier",
+          "coverageName": "Moutier",
+          "dutyType": "night",
+          "startsAt": "2027-01-06T17:30:00.000Z",
+          "endsAt": "2027-01-07T07:00:00.000Z",
+          "sourceUrl": "https://www.jura.ch/Htdocs/Files/v/15d63f452890f02dc3e9c0f02e391abf1e015d29722d0abe6a0dd7a676dc3914.pdf/PLAN-DE-GARDE_district-Moutier_2027.pdf?download=1"
+        },
+        {
+          "pharmacy": "Gare",
+          "city": "Moutier",
+          "coverageName": "Moutier",
+          "dutyType": "night",
+          "startsAt": "2027-01-07T17:30:00.000Z",
+          "endsAt": "2027-01-08T07:00:00.000Z",
+          "sourceUrl": "https://www.jura.ch/Htdocs/Files/v/15d63f452890f02dc3e9c0f02e391abf1e015d29722d0abe6a0dd7a676dc3914.pdf/PLAN-DE-GARDE_district-Moutier_2027.pdf?download=1"
+        },
+        {
+          "pharmacy": "Gare",
+          "city": "Moutier",
+          "coverageName": "Moutier",
+          "dutyType": "night",
+          "startsAt": "2027-01-08T17:30:00.000Z",
+          "endsAt": "2027-01-09T07:00:00.000Z",
+          "sourceUrl": "https://www.jura.ch/Htdocs/Files/v/15d63f452890f02dc3e9c0f02e391abf1e015d29722d0abe6a0dd7a676dc3914.pdf/PLAN-DE-GARDE_district-Moutier_2027.pdf?download=1"
+        },
+        {
+          "pharmacy": "Pharmacie Neukomm",
+          "city": "Courgenay",
+          "coverageName": "Ajoie",
+          "dutyType": "weekend",
+          "startsAt": "2027-01-09T07:00:00.000Z",
+          "endsAt": "2027-01-16T07:00:00.000Z",
+          "sourceUrl": "https://www.jura.ch/Htdocs/Files/v/cf870cc726e98e945551d2d9bf14db412111d06a31ed96503068c955fe97873e.pdf/Plan-de-garde-des-pharmacies-dAjoie-de-mars-2026-a-fevrier-2027.pdf?download=1"
+        },
+        {
+          "pharmacy": "Voirol",
+          "city": "Delémont",
+          "coverageName": "Delémont",
+          "dutyType": "weekend",
+          "startsAt": "2027-01-09T07:00:00.000Z",
+          "endsAt": "2027-01-16T07:00:00.000Z",
+          "sourceUrl": "https://www.jura.ch/Htdocs/Files/v/f734f7fa0e608703b9412f1b297df895eeae0d6fc4d34c5d6a34270b64afabf3.pdf/PLAN-DE-GARDE_district-Delemont_2027.pdf?download=1"
+        }
+      ],
       "unresolvedDuties": 0
     },
     "BASILEA": {
@@ -233,7 +351,7 @@
         "BS"
       ],
       "state": "fresh",
-      "fetchedAt": "2027-01-02T03:00:31.223Z",
+      "fetchedAt": "2027-01-02T07:14:51.477Z",
       "sourceUrl": "https://www.bs.ch/gd/md/hoheitliche-funktionen/kantonsapothekerin/liste-der-apotheken-basel-stadt",
       "sourceType": "official",
       "duties": [
@@ -317,7 +435,7 @@
         "ZH"
       ],
       "state": "fresh",
-      "fetchedAt": "2027-01-02T03:00:31.223Z",
+      "fetchedAt": "2027-01-02T07:14:51.477Z",
       "sourceUrl": "https://www.avkz.ch/notfalldienst",
       "sourceType": "association",
       "duties": [
@@ -401,7 +519,7 @@
         "SO"
       ],
       "state": "fresh",
-      "fetchedAt": "2027-01-02T03:00:31.223Z",
+      "fetchedAt": "2027-01-02T07:14:51.477Z",
       "sourceUrl": "https://avso.ch/notfalldienst-apotheken/",
       "sourceType": "association",
       "duties": [
