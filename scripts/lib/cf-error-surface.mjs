@@ -21,6 +21,7 @@
  * tunnel configuration, and status codes alone do not attribute a failure to a tunnel hop.
  */
 
+import { CLICK_HOST } from './cf-analytics.mjs';
 import { PUBLIC_CONFIG_PATH } from '../../services/publicConfigConstants.mjs';
 import { SECTION_ROUTES } from '../../infra/cloudflare-worker/locale-router.js';
 
@@ -114,6 +115,11 @@ export const SURFACES = {
     cacheRule: null,
     serveStale: false,
   },
+  'click-worker': {
+    origin: 'frontaliere-click-redirect Worker -> Maileroo (click.maileroo.net)',
+    cacheRule: null,
+    serveStale: false,
+  },
   'www-redirect': { origin: 'www -> apex redirect', cacheRule: null, serveStale: false },
   other: { origin: 'unknown', cacheRule: null, serveStale: false },
 };
@@ -131,7 +137,7 @@ export function isWebhookTunnelSurface(surface) {
   return WEBHOOK_TUNNEL_SURFACES.includes(surface);
 }
 
-/** @typedef {'cdn-r2'|'worker-shard'|'worker-public-config'|'apex-pages'|'github-webhook-default'|'github-webhook-default-agenti'|'github-webhook-nanako'|'github-webhook-nanako-agenti'|'www-redirect'|'other'} SurfaceKey */
+/** @typedef {'cdn-r2'|'worker-shard'|'worker-public-config'|'apex-pages'|'github-webhook-default'|'github-webhook-default-agenti'|'github-webhook-nanako'|'github-webhook-nanako-agenti'|'click-worker'|'www-redirect'|'other'} SurfaceKey */
 
 /**
  * Classify a request into the surface that served it.
@@ -156,6 +162,7 @@ export function classifySurface(row) {
   if (host === GH_DEFAULT_AGENTI_TUNNEL_HOST) return 'github-webhook-default-agenti';
   if (host === GH_NANAKO_TUNNEL_HOST) return 'github-webhook-nanako';
   if (host === GH_NANAKO_AGENTI_TUNNEL_HOST) return 'github-webhook-nanako-agenti';
+  if (host === CLICK_HOST) return 'click-worker';
   if (host.startsWith('www.')) return 'www-redirect';
   if (host !== APEX_HOST) return 'other';
 

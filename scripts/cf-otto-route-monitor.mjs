@@ -62,6 +62,7 @@
  */
 
 import { REST_BASE, DEFAULT_ZONE_NAME, resolveZoneId } from './lib/cf-analytics.mjs';
+import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 
 const ZONE_NAME = process.env.CF_ZONE_NAME || DEFAULT_ZONE_NAME;
 
@@ -69,6 +70,10 @@ const ZONE_NAME = process.env.CF_ZONE_NAME || DEFAULT_ZONE_NAME;
 // no matter how broad the pattern looks. Match by substring so a re-deploy that
 // suffixes the name (e.g. -staging) still allow-lists.
 const SITE_WORKER_SCRIPT = 'frontaliere-locale-router';
+
+// Our other Worker on a whole host (scripts/cf-click-worker.mjs binds it). Exact
+// script AND pattern: any other route on it is still worth an alarm.
+const CLICK_WORKER_ROUTE = { script: 'frontaliere-click-redirect', pattern: 'click.frontaliereticino.ch/*' };
 
 // A bound Worker whose script name matches this is the SearchAtlas OTTO
 // integration (observed name: `otto-pixel-worker`).
@@ -101,11 +106,12 @@ async function cfGet(token, path) {
 }
 
 /** True if a Worker route is the OTTO/SearchAtlas integration. */
-function isOttoRoute(route) {
+export function isOttoRoute(route) {
   const script = (route.script || '').trim();
   const pattern = (route.pattern || '').trim();
   // The site's own worker is never OTTO.
   if (script.includes(SITE_WORKER_SCRIPT)) return false;
+  if (script === CLICK_WORKER_ROUTE.script && pattern === CLICK_WORKER_ROUTE.pattern) return false;
   // Named OTTO/SearchAtlas/pixel worker.
   if (OTTO_SCRIPT_RX.test(script)) return true;
   // A broad catch-all bound to any other (foreign) worker is the OTTO signature
@@ -170,7 +176,9 @@ async function main() {
   process.exit(0);
 }
 
-main().catch((err) => {
-  console.error(`❌ Unexpected error: ${err.stack || err.message}`);
-  process.exit(1);
-});
+if (isInvokedDirectly(import.meta.url)) {
+  main().catch((err) => {
+    console.error(`❌ Unexpected error: ${err.stack || err.message}`);
+    process.exit(1);
+  });
+}
