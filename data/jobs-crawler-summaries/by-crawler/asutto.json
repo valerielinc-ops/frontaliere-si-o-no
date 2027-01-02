@@ -1,7 +1,7 @@
 {
   "key": "asutto",
   "label": "A. Sutto",
-  "generatedAt": "2027-01-01T22:59:24.737Z",
+  "generatedAt": "2027-01-02T11:10:01.212Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 12625,
-  "avgDurationMs": 12625,
+  "durationMs": 14219,
+  "avgDurationMs": 14219,
   "durationHistory": [
-    12625
+    14219
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -42,11 +42,11 @@
       "applyUrl": "https://asutto.com/it-it/lavora-con-noi?job_id=1",
       "source": "asutto-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2027-01-01T22:59:13.128Z",
+      "crawledAt": "2027-01-02T11:09:47.800Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T22:59:13.128Z",
+      "validThrough": "2027-03-20T11:09:47.800Z",
       "firstSeenAt": "2026-12-20T09:29:31.615Z",
       "category": "engineering",
       "experienceLevel": "junior",
@@ -69,5 +69,5 @@
       }
     }
   ],
-  "codeCommit": "9e63e8cd6e8d12673a4acef020eb7768ec3e5628"
+  "codeCommit": "ecd63a9abf0938202c0bcf746e445dc1d61cbb3c"
 }

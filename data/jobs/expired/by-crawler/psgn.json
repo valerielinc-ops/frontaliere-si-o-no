@@ -436,22 +436,24 @@
     "slugByLocale": {
       "it": "salute-professionale-psychiatrie-st-gallen-pfafers-f2471e2a46",
       "en": "health-professional-psychiatrie-st-gallen-pfafers",
-      "de": "fachperson-gesundheit-psgn-pfafers",
+      "de": "fachperson-gesundheit-psgn-pfafers-63cab30e",
       "fr": "professionnels-de-la-sante-psychiatrie-st-gallen-pfafers"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-12-30T10:48:46.583Z",
     "previousSlugs": [
-      "fachperson-gesundheit-psgn-pfafers",
-      "salute-professionale-psychiatrie-st-gallen-pfafers"
+      "salute-professionale-psychiatrie-st-gallen-pfafers",
+      "fachperson-gesundheit-psgn-pfafers"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "fachperson-gesundheit-psgn-pfafers",
-        "salute-professionale-psychiatrie-st-gallen-pfafers"
+        "fachperson-gesundheit-psgn-pfafers-63cab30e",
+        "salute-professionale-psychiatrie-st-gallen-pfafers",
+        "fachperson-gesundheit-psgn-pfafers"
       ],
       "en": [
         "salute-professionale-psychiatrie-st-gallen-pfafers",
+        "fachperson-gesundheit-psgn-pfafers-63cab30e",
         "fachperson-gesundheit-psgn-pfafers"
       ],
       "de": [
@@ -459,6 +461,7 @@
       ],
       "fr": [
         "salute-professionale-psychiatrie-st-gallen-pfafers",
+        "fachperson-gesundheit-psgn-pfafers-63cab30e",
         "fachperson-gesundheit-psgn-pfafers"
       ]
     },
@@ -495,7 +498,21 @@
         "path": "/fr/trouver-emploi-saint-gall/salute-professionale-psychiatrie-st-gallen-pfafers-f2471e2a46",
         "canton": "SG"
       }
-    ]
+    ],
+    "previousSlugCantonByLocale": {
+      "it": {
+        "fachperson-gesundheit-psgn-pfafers-63cab30e": "SG"
+      },
+      "en": {
+        "fachperson-gesundheit-psgn-pfafers-63cab30e": "SG"
+      },
+      "de": {
+        "fachperson-gesundheit-psgn-pfafers-63cab30e": "SG"
+      },
+      "fr": {
+        "fachperson-gesundheit-psgn-pfafers-63cab30e": "SG"
+      }
+    }
   },
   {
     "id": "psgn-34d6f471afa1",
@@ -1884,8 +1901,8 @@
       "dipl-pflegefachperson-hf-fh-psgn-pfafers-2-0780ed5c",
       "dipl-pflegefachperson-hf-fh-psgn-pfafers-8ddb42d1",
       "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-a8689084",
-      "dipl-pflegefachperson-hf-fh-psgn-wil-sg",
-      "dipl-pflegefachperson-hf-fh-psgn-wil-sg-c7fd2e37"
+      "dipl-pflegefachperson-hf-fh-psgn-wil-sg-c7fd2e37",
+      "dipl-pflegefachperson-hf-fh-psgn-wil-sg"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -3188,37 +3205,44 @@
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-12-15T07:51:28.522Z",
     "previousSlugs": [
+      "dipl-pflegefachperson-berufsbildung-hf-fh-psychiatrie-st-gallen-pfafers",
       "dipl-pflegefachperson-berufsbildung-hf-fh-psgn-pfafers",
-      "dipl-pflegefachperson-berufsbildung-hf-fh-psychiatrie-st-gallen-pfafers"
+      "dipl-pflegefachperson-berufsbildung-hf-fh-psgn-pfafers-07776260"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "dipl-pflegefachperson-berufsbildung-hf-fh-psgn-pfafers",
-        "dipl-pflegefachperson-berufsbildung-hf-fh-psychiatrie-st-gallen-pfafers"
+        "dipl-pflegefachperson-berufsbildung-hf-fh-psgn-pfafers-07776260",
+        "dipl-pflegefachperson-berufsbildung-hf-fh-psychiatrie-st-gallen-pfafers",
+        "dipl-pflegefachperson-berufsbildung-hf-fh-psgn-pfafers"
       ],
       "en": [
-        "dipl-pflegefachperson-berufsbildung-hf-fh-psychiatrie-st-gallen-pfafers"
+        "dipl-pflegefachperson-berufsbildung-hf-fh-psychiatrie-st-gallen-pfafers",
+        "dipl-pflegefachperson-berufsbildung-hf-fh-psgn-pfafers-07776260"
       ],
       "de": [
+        "dipl-pflegefachperson-berufsbildung-hf-fh-psgn-pfafers-07776260",
         "dipl-pflegefachperson-berufsbildung-hf-fh-psgn-pfafers"
       ],
       "fr": [
-        "dipl-pflegefachperson-berufsbildung-hf-fh-psychiatrie-st-gallen-pfafers"
+        "dipl-pflegefachperson-berufsbildung-hf-fh-psychiatrie-st-gallen-pfafers",
+        "dipl-pflegefachperson-berufsbildung-hf-fh-psgn-pfafers-07776260"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "dipl-pflegefachperson-berufsbildung-hf-fh-psgn-pfafers": "SG",
-        "dipl-pflegefachperson-berufsbildung-hf-fh-psychiatrie-st-gallen-pfafers": "SG"
+        "dipl-pflegefachperson-berufsbildung-hf-fh-psychiatrie-st-gallen-pfafers": "SG",
+        "dipl-pflegefachperson-berufsbildung-hf-fh-psgn-pfafers-07776260": "SG"
       },
       "en": {
-        "dipl-pflegefachperson-berufsbildung-hf-fh-psychiatrie-st-gallen-pfafers": "SG"
+        "dipl-pflegefachperson-berufsbildung-hf-fh-psychiatrie-st-gallen-pfafers": "SG",
+        "dipl-pflegefachperson-berufsbildung-hf-fh-psgn-pfafers-07776260": "SG"
       },
       "de": {
-        "dipl-pflegefachperson-berufsbildung-hf-fh-psgn-pfafers": "SG"
+        "dipl-pflegefachperson-berufsbildung-hf-fh-psgn-pfafers-07776260": "SG"
       },
       "fr": {
-        "dipl-pflegefachperson-berufsbildung-hf-fh-psychiatrie-st-gallen-pfafers": "SG"
+        "dipl-pflegefachperson-berufsbildung-hf-fh-psychiatrie-st-gallen-pfafers": "SG",
+        "dipl-pflegefachperson-berufsbildung-hf-fh-psgn-pfafers-07776260": "SG"
       }
     },
     "postalCode": "7312",
@@ -3260,39 +3284,46 @@
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-12-15T07:51:28.522Z",
     "previousSlugs": [
-      "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psgn-pfafers",
       "dipl-health-care-professional-or-health-care-pool-psychiatrie-st-gallen-pfafers",
       "dipl-professionnels-de-la-sante-ou-pool-de-soins-psychiatrie-st-gallen-pfafers",
-      "dipl-pflegefachperson-o-fachperson-gesundheit-per-pflegepool-psychiatrie-st-gallen-pfafers"
+      "dipl-pflegefachperson-o-fachperson-gesundheit-per-pflegepool-psychiatrie-st-gallen-pfafers",
+      "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psgn-pfafers",
+      "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psgn-pfafers-c966c93b"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psgn-pfafers",
-        "dipl-pflegefachperson-o-fachperson-gesundheit-per-pflegepool-psychiatrie-st-gallen-pfafers"
+        "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psgn-pfafers-c966c93b",
+        "dipl-pflegefachperson-o-fachperson-gesundheit-per-pflegepool-psychiatrie-st-gallen-pfafers",
+        "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psgn-pfafers"
       ],
       "en": [
-        "dipl-health-care-professional-or-health-care-pool-psychiatrie-st-gallen-pfafers"
+        "dipl-health-care-professional-or-health-care-pool-psychiatrie-st-gallen-pfafers",
+        "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psgn-pfafers-c966c93b"
       ],
       "fr": [
-        "dipl-professionnels-de-la-sante-ou-pool-de-soins-psychiatrie-st-gallen-pfafers"
+        "dipl-professionnels-de-la-sante-ou-pool-de-soins-psychiatrie-st-gallen-pfafers",
+        "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psgn-pfafers-c966c93b"
       ],
       "de": [
+        "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psgn-pfafers-c966c93b",
         "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psgn-pfafers"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psgn-pfafers": "SG",
-        "dipl-pflegefachperson-o-fachperson-gesundheit-per-pflegepool-psychiatrie-st-gallen-pfafers": "SG"
+        "dipl-pflegefachperson-o-fachperson-gesundheit-per-pflegepool-psychiatrie-st-gallen-pfafers": "SG",
+        "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psgn-pfafers-c966c93b": "SG"
       },
       "en": {
-        "dipl-health-care-professional-or-health-care-pool-psychiatrie-st-gallen-pfafers": "SG"
+        "dipl-health-care-professional-or-health-care-pool-psychiatrie-st-gallen-pfafers": "SG",
+        "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psgn-pfafers-c966c93b": "SG"
       },
       "de": {
-        "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psgn-pfafers": "SG"
+        "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psgn-pfafers-c966c93b": "SG"
       },
       "fr": {
-        "dipl-professionnels-de-la-sante-ou-pool-de-soins-psychiatrie-st-gallen-pfafers": "SG"
+        "dipl-professionnels-de-la-sante-ou-pool-de-soins-psychiatrie-st-gallen-pfafers": "SG",
+        "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psgn-pfafers-c966c93b": "SG"
       }
     },
     "postalCode": "7312",
@@ -3719,35 +3750,36 @@
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-12-15T07:51:28.520Z",
-    "previousSlugs": [
-      "fachperson-gesundheit-psgn-wil"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "fachperson-gesundheit-psgn-wil-f7838819",
         "fachperson-gesundheit-psgn-wil"
       ],
       "en": [
+        "fachperson-gesundheit-psgn-wil-f7838819",
         "fachperson-gesundheit-psgn-wil"
       ],
       "de": [
+        "fachperson-gesundheit-psgn-wil-f7838819",
         "fachperson-gesundheit-psgn-wil"
       ],
       "fr": [
+        "fachperson-gesundheit-psgn-wil-f7838819",
         "fachperson-gesundheit-psgn-wil"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "fachperson-gesundheit-psgn-wil": "SG"
+        "fachperson-gesundheit-psgn-wil-f7838819": "SG"
       },
       "en": {
-        "fachperson-gesundheit-psgn-wil": "SG"
+        "fachperson-gesundheit-psgn-wil-f7838819": "SG"
       },
       "de": {
-        "fachperson-gesundheit-psgn-wil": "SG"
+        "fachperson-gesundheit-psgn-wil-f7838819": "SG"
       },
       "fr": {
-        "fachperson-gesundheit-psgn-wil": "SG"
+        "fachperson-gesundheit-psgn-wil-f7838819": "SG"
       }
     },
     "postalCode": "9500",
@@ -3757,7 +3789,11 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/fachperson-gesundheit/123f0832-d2ea-43a4-8c5c-17158cdab65e",
-    "firstSeenAt": "2026-11-26T21:28:40.620Z"
+    "firstSeenAt": "2026-11-26T21:28:40.620Z",
+    "previousSlugs": [
+      "fachperson-gesundheit-psgn-wil",
+      "fachperson-gesundheit-psgn-wil-f7838819"
+    ]
   },
   {
     "id": "psgn-d29e48782aec",
@@ -5115,14 +5151,12 @@
       "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-wil-sg-j7tjzr",
       "dipl-pflegefachperson-hf-fh-psgn-wil-sg-h13xx8",
       "dipl-pflegefachperson-hf-fh-psgn-wil-sg-ehmziy",
-      "dipl-care-professional-hf-fh-psychiatrie-st-gallen-wil-sg",
       "dipl-care-professional-hf-fh-psychiatrie-st-gallen-wil-sg-a7403a",
       "dipl-care-professional-hf-fh-psychiatrie-st-gallen-wil-sg-78f93b",
       "dipl-care-professional-hf-fh-psychiatrie-st-gallen-wil-sg-cb1d19",
       "dipl-care-professional-hf-fh-psychiatrie-st-gallen-wil-sg-6a1a98",
       "dipl-pflegefachperson-hf-fh-psgn-wil-sg-jge9kk",
       "dipl-pflegefachperson-hf-fh-psgn-wil-sg-qidiqr",
-      "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-wil-sg",
       "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-wil-sg-a7403a",
       "dipl-care-professional-hf-fh-psychiatrie-st-gallen-wil-sg-c1f9b3",
       "dipl-pflegefachperson-hf-fh-psgn-pfafers-46162496",
@@ -5169,7 +5203,6 @@
       "dipl-pflegefachperson-hf-fh-psgn-wil-sg-4",
       "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-wil-sg-ehmziy",
       "dipl-pflegefachperson-hf-fh-psgn-wil-sg-qggz5d",
-      "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-wil-sg",
       "dipl-pflegefachperson-hf-fh-psgn-pfafers-2-17a746eb",
       "dipl-pflegefachperson-hf-fh-psgn-pfafers-3-cec71548",
       "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-cff5a065-5eb0c4e1",
@@ -5188,7 +5221,13 @@
       "dipl-care-professional-hf-fh-psychiatrie-st-gallen-pfafers-6c3fd5a9",
       "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-pfafers-17c3ee03",
       "dipl-pflegefachperson-hf-fh-psgn-wil-sg-b8cb8402",
-      "dipl-pflegefachperson-hf-fh-psgn-wil-sg"
+      "dipl-care-professional-hf-fh-psychiatrie-st-gallen-wil-sg",
+      "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-wil-sg",
+      "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-wil-sg",
+      "dipl-pflegefachperson-hf-fh-psgn-wil-sg",
+      "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-wil-sg-a0c58fde",
+      "dipl-care-professional-hf-fh-psychiatrie-st-gallen-wil-sg-14b8f707",
+      "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-wil-sg-ee1fe454"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -5217,7 +5256,8 @@
         "dipl-care-professional-hf-fh-psychiatrie-st-gallen-pfafers-ece5ee",
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-741fd992",
         "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-pfafers-ece5ee",
-        "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-7a39aef5"
+        "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-7a39aef5",
+        "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-wil-sg-a0c58fde"
       ],
       "en": [
         "dipl-care-professional-hf-fh-psychiatrie-st-gallen-pfafers-6c3fd5a9",
@@ -5230,8 +5270,10 @@
         "dipl-care-professional-hf-fh-psychiatrie-st-gallen-pfafers-ece5ee-b1482a3e",
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-741fd992",
         "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-pfafers-ece5ee",
-        "dipl-care-professional-hf-fh-psychiatrie-st-gallen-wil-sg",
+        "dipl-care-professional-hf-fh-psychiatrie-st-gallen-wil-sg-14b8f707",
         "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-wil-sg",
+        "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-wil-sg-a0c58fde",
+        "dipl-care-professional-hf-fh-psychiatrie-st-gallen-wil-sg",
         "dipl-pflegefachperson-hf-fh-psgn-wil-sg"
       ],
       "de": [
@@ -5244,7 +5286,8 @@
         "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-pfafers-ece5ee",
         "dipl-pflegefachperson-hf-fh-psgn-wil-sg-b8cb8402",
         "dipl-care-professional-hf-fh-psychiatrie-st-gallen-wil-sg",
-        "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-wil-sg"
+        "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-wil-sg",
+        "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-wil-sg-a0c58fde"
       ],
       "fr": [
         "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-pfafers-17c3ee03",
@@ -5259,6 +5302,8 @@
         "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-pfafers-ece5ee-531df308",
         "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-wil-sg-8e26ae",
         "dipl-care-professional-hf-fh-psychiatrie-st-gallen-wil-sg",
+        "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-wil-sg-ee1fe454",
+        "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-wil-sg-a0c58fde",
         "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-wil-sg",
         "dipl-pflegefachperson-hf-fh-psgn-wil-sg"
       ]
@@ -5327,7 +5372,6 @@
         "dipl-pflegefachperson-hf-fh-psgn-wil-sg-4": "SG",
         "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-wil-sg-ehmziy": "SG",
         "dipl-pflegefachperson-hf-fh-psgn-wil-sg-qggz5d": "SG",
-        "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-wil-sg": "SG",
         "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-8cd690dd1a-66aaecee": "SG",
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-2-17a746eb": "SG",
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-3-cec71548": "SG",
@@ -5338,7 +5382,8 @@
         "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-7a39aef5": "SG",
         "dipl-pflegefachperson-hf-fh-psgn-wil-sg-b8cb8402": "SG",
         "dipl-care-professional-hf-fh-psychiatrie-st-gallen-pfafers-6c3fd5a9": "SG",
-        "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-pfafers-17c3ee03": "SG"
+        "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-pfafers-17c3ee03": "SG",
+        "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-wil-sg-a0c58fde": "SG"
       },
       "en": {
         "dipl-care-professional-hf-fh-psychiatrie-st-gallen-wil-sg-c1f9b3": "SG",
@@ -5387,7 +5432,6 @@
         "dipl-pflegefachperson-hf-fh-psgn-wil-sg-4": "SG",
         "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-wil-sg-ehmziy": "SG",
         "dipl-pflegefachperson-hf-fh-psgn-wil-sg-qggz5d": "SG",
-        "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-wil-sg": "SG",
         "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-cff5a065-5eb0c4e1": "SG",
         "dipl-care-professional-hf-fh-psychiatrie-st-gallen-pfafers-ece5ee-b1482a3e": "SG",
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-741fd992": "SG",
@@ -5400,7 +5444,9 @@
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-3-cec71548": "SG",
         "dipl-care-professional-hf-fh-psychiatrie-st-gallen-pfafers-6c3fd5a9": "SG",
         "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-pfafers-17c3ee03": "SG",
-        "dipl-pflegefachperson-hf-fh-psgn-wil-sg-b8cb8402": "SG"
+        "dipl-pflegefachperson-hf-fh-psgn-wil-sg-b8cb8402": "SG",
+        "dipl-care-professional-hf-fh-psychiatrie-st-gallen-wil-sg-14b8f707": "SG",
+        "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-wil-sg-a0c58fde": "SG"
       },
       "de": {
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-46162496": "SG",
@@ -5450,7 +5496,6 @@
         "dipl-pflegefachperson-hf-fh-psgn-wil-sg-4": "SG",
         "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-wil-sg-ehmziy": "SG",
         "dipl-pflegefachperson-hf-fh-psgn-wil-sg-qggz5d": "SG",
-        "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-wil-sg": "SG",
         "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-cff5a065": "SG",
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-741fd992-3663b28e": "SG",
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-fa98d84e": "SG",
@@ -5459,7 +5504,8 @@
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-3-cec71548": "SG",
         "dipl-pflegefachperson-hf-fh-psgn-wil-sg-b8cb8402": "SG",
         "dipl-care-professional-hf-fh-psychiatrie-st-gallen-pfafers-6c3fd5a9": "SG",
-        "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-pfafers-17c3ee03": "SG"
+        "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-pfafers-17c3ee03": "SG",
+        "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-wil-sg-a0c58fde": "SG"
       },
       "fr": {
         "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-wil-sg-c1f9b3": "SG",
@@ -5508,7 +5554,6 @@
         "dipl-pflegefachperson-hf-fh-psgn-wil-sg-4": "SG",
         "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-wil-sg-ehmziy": "SG",
         "dipl-pflegefachperson-hf-fh-psgn-wil-sg-qggz5d": "SG",
-        "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-wil-sg": "SG",
         "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-cff5a065-5eb0c4e1": "SG",
         "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-pfafers-ece5ee-531df308": "SG",
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-741fd992": "SG",
@@ -5521,7 +5566,9 @@
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-3-cec71548": "SG",
         "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-pfafers-17c3ee03": "SG",
         "dipl-care-professional-hf-fh-psychiatrie-st-gallen-pfafers-6c3fd5a9": "SG",
-        "dipl-pflegefachperson-hf-fh-psgn-wil-sg-b8cb8402": "SG"
+        "dipl-pflegefachperson-hf-fh-psgn-wil-sg-b8cb8402": "SG",
+        "dipl-soins-professionnels-hf-fh-psychiatrie-st-gallen-wil-sg-ee1fe454": "SG",
+        "dipl-cura-professionale-hf-fh-psychiatrie-st-gallen-wil-sg-a0c58fde": "SG"
       }
     },
     "postalCode": "7312",
@@ -6137,8 +6184,8 @@
       "oberarztin-oberarzt-mbf-psgn-pfafers-a23f4a46",
       "senior-physician-senior-physician-mbf-psychiatrie-st-gallen-pfafers",
       "senior-physician-senior-physician-mbf-psychiatrie-st-gallen-pfafers-550d1e22",
-      "oberarztin-oberarzt-mbf-psgn-wil-sg",
-      "oberarztin-oberarzt-mbf-psgn-wil-sg-c5f9d4d5"
+      "oberarztin-oberarzt-mbf-psgn-wil-sg-c5f9d4d5",
+      "oberarztin-oberarzt-mbf-psgn-wil-sg"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -9231,15 +9278,17 @@
       ],
       "en": [
         "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psychiatrie-st-gallen-pfafers-6965ac30",
-        "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psgn-pfafers",
+        "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psgn-pfafers-9fc3f0b6",
         "dipl-pflegefachperson-o-fachperson-gesundheit-per-pflegepool-psychiatrie-st-gallen-pfafers",
-        "dipl-professionnels-de-la-sante-ou-pool-de-soins-psychiatrie-st-gallen-pfafers"
+        "dipl-professionnels-de-la-sante-ou-pool-de-soins-psychiatrie-st-gallen-pfafers",
+        "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psgn-pfafers"
       ],
       "fr": [
         "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psychiatrie-st-gallen-pfafers-6965ac30",
-        "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psgn-pfafers",
+        "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psgn-pfafers-9fc3f0b6",
         "dipl-pflegefachperson-o-fachperson-gesundheit-per-pflegepool-psychiatrie-st-gallen-pfafers",
-        "dipl-health-care-professional-or-health-care-pool-psychiatrie-st-gallen-pfafers"
+        "dipl-health-care-professional-or-health-care-pool-psychiatrie-st-gallen-pfafers",
+        "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psgn-pfafers"
       ],
       "de": [
         "dipl-pflegefachperson-o-fachperson-gesundheit-per-pflegepool-psychiatrie-st-gallen-pfafers",
@@ -9263,11 +9312,13 @@
       },
       "en": {
         "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psychiatrie-st-gallen-pfafers-6965ac30": "SG",
-        "dipl-health-care-professional-or-health-care-pool-psychiatrie-st-gallen-pfafers-8e477575": "SG"
+        "dipl-health-care-professional-or-health-care-pool-psychiatrie-st-gallen-pfafers-8e477575": "SG",
+        "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psgn-pfafers-9fc3f0b6": "SG"
       },
       "fr": {
         "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psychiatrie-st-gallen-pfafers-6965ac30": "SG",
-        "dipl-professionnels-de-la-sante-ou-pool-de-soins-psychiatrie-st-gallen-pfafers-0ff0528a": "SG"
+        "dipl-professionnels-de-la-sante-ou-pool-de-soins-psychiatrie-st-gallen-pfafers-0ff0528a": "SG",
+        "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psgn-pfafers-9fc3f0b6": "SG"
       },
       "de": {
         "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psgn-pfafers-9fc3f0b6": "SG",
@@ -9280,8 +9331,8 @@
       "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psychiatrie-st-gallen-pfafers",
       "dipl-health-care-professional-or-health-care-pool-psychiatrie-st-gallen-pfafers",
       "dipl-professionnels-de-la-sante-ou-pool-de-soins-psychiatrie-st-gallen-pfafers",
-      "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psgn-pfafers",
-      "dipl-pflegefachperson-o-fachperson-gesundheit-per-pflegepool-psychiatrie-st-gallen-pfafers"
+      "dipl-pflegefachperson-o-fachperson-gesundheit-per-pflegepool-psychiatrie-st-gallen-pfafers",
+      "dipl-pflegefachperson-oder-fachperson-gesundheit-fur-pflegepool-psgn-pfafers"
     ]
   },
   {

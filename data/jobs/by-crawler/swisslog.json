@@ -1,7 +1,7 @@
 {
   "crawlerKey": "swisslog",
-  "assembledAt": "2027-01-01T22:54:47.029Z",
-  "runId": "179883726829980621",
+  "assembledAt": "2027-01-02T11:05:31.615Z",
+  "runId": "179888047129981341",
   "jobs": [
     {
       "id": "swisslog-3eb104f66d1b",
@@ -34,7 +34,7 @@
       "url": "https://www.swisslog.com/de-de/karriere/offene-stellen/instandhaltungstechniker-mwd-4963",
       "source": "Swisslog Dedicated Parser (custom Sitecore job API)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:54:35.586Z",
+      "crawledAt": "2027-01-02T11:05:20.271Z",
       "addressLocality": "Buchs",
       "addressRegion": "AG",
       "streetAddress": "Webereiweg 3",
@@ -78,7 +78,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-31T22:54:35.586Z",
+      "validThrough": "2027-02-01T11:05:20.271Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -112,7 +112,7 @@
       "url": "https://www.swisslog.com/de-de/karriere/offene-stellen/apprentice-computer-scientist-mwd-4458",
       "source": "Swisslog Dedicated Parser (custom Sitecore job API)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:54:35.586Z",
+      "crawledAt": "2027-01-02T11:05:20.271Z",
       "addressLocality": "Buchs",
       "addressRegion": "AG",
       "streetAddress": "Webereiweg 3",
@@ -159,7 +159,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-31T22:54:35.586Z",
+      "validThrough": "2027-02-01T11:05:20.271Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -193,7 +193,7 @@
       "url": "https://www.swisslog.com/de-de/karriere/offene-stellen/automatikerin-efz-4097",
       "source": "Swisslog Dedicated Parser (custom Sitecore job API)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:54:35.586Z",
+      "crawledAt": "2027-01-02T11:05:20.272Z",
       "addressLocality": "Buchs",
       "addressRegion": "AG",
       "streetAddress": "Webereiweg 3",
@@ -245,7 +245,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-31T22:54:35.586Z",
+      "validThrough": "2027-02-01T11:05:20.272Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -279,10 +279,10 @@
       "url": "https://www.swisslog.com/de-de/karriere/offene-stellen/field-service-engineer-4740",
       "source": "Swisslog Dedicated Parser (custom Sitecore job API)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:54:35.585Z",
+      "crawledAt": "2027-01-02T11:05:20.271Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
-      "streetAddress": "Aarau",
+      "streetAddress": "Weihermattstrasse 90",
       "postalCode": "5000",
       "addressCountry": "CH",
       "country": "CH",
@@ -354,8 +354,22 @@
           "unitText": "YEAR"
         }
       },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:54:35.585Z",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Swisslog",
+        "streetAddress": "Weihermattstrasse 90",
+        "postalCode": "5000",
+        "registeredName": "Swisslog AG",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "5000",
+        "addressLocality": "Aarau",
+        "addressRegion": "AG",
+        "checkedAt": "2027-01-02T00:38:07.683Z"
+      },
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-02-01T11:05:20.271Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -389,10 +403,10 @@
       "url": "https://www.swisslog.com/de-de/karriere/offene-stellen/support-coordinator-field-service-mwd-4677",
       "source": "Swisslog Dedicated Parser (custom Sitecore job API)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:54:35.585Z",
+      "crawledAt": "2027-01-02T11:05:20.270Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
-      "streetAddress": "Aarau",
+      "streetAddress": "Weihermattstrasse 90",
       "postalCode": "5000",
       "addressCountry": "CH",
       "country": "CH",
@@ -477,8 +491,22 @@
           "unitText": "YEAR"
         }
       },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T22:54:35.585Z",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Swisslog",
+        "streetAddress": "Weihermattstrasse 90",
+        "postalCode": "5000",
+        "registeredName": "Swisslog AG",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "5000",
+        "addressLocality": "Aarau",
+        "addressRegion": "AG",
+        "checkedAt": "2027-01-02T00:38:07.683Z"
+      },
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-02-11T11:05:20.270Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -512,10 +540,10 @@
       "url": "https://www.swisslog.com/de-de/karriere/offene-stellen/controls-project-manager-3751",
       "source": "Swisslog Dedicated Parser (custom Sitecore job API)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:54:35.584Z",
+      "crawledAt": "2027-01-02T11:05:20.269Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
-      "streetAddress": "Aarau",
+      "streetAddress": "Weihermattstrasse 90",
       "postalCode": "5000",
       "addressCountry": "CH",
       "country": "CH",
@@ -568,8 +596,22 @@
           "unitText": "YEAR"
         }
       },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T22:54:35.584Z",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Swisslog",
+        "streetAddress": "Weihermattstrasse 90",
+        "postalCode": "5000",
+        "registeredName": "Swisslog AG",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "5000",
+        "addressLocality": "Aarau",
+        "addressRegion": "AG",
+        "checkedAt": "2027-01-02T00:38:07.683Z"
+      },
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-02-03T11:05:20.269Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -603,7 +645,7 @@
       "url": "https://www.swisslog.com/de-de/karriere/offene-stellen/instandhaltungstechniker-mwd-4982",
       "source": "Swisslog Dedicated Parser (custom Sitecore job API)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:54:35.583Z",
+      "crawledAt": "2027-01-02T11:05:20.269Z",
       "addressLocality": "Kaiseraugst",
       "addressRegion": "AG",
       "streetAddress": "Kaiseraugst",
@@ -653,7 +695,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T22:54:35.583Z",
+      "validThrough": "2027-02-22T11:05:20.269Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -687,10 +729,10 @@
       "url": "https://www.swisslog.com/de-de/karriere/offene-stellen/employee-health--safety-manager-mfd-5073",
       "source": "Swisslog Dedicated Parser (custom Sitecore job API)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:54:35.581Z",
+      "crawledAt": "2027-01-02T11:05:20.267Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
-      "streetAddress": "Aarau",
+      "streetAddress": "Weihermattstrasse 90",
       "postalCode": "5000",
       "addressCountry": "CH",
       "country": "CH",
@@ -754,10 +796,24 @@
           "unitText": "YEAR"
         }
       },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:54:35.581Z",
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-03-15T11:05:20.267Z",
       "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "needsRetranslation": true,
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Swisslog",
+        "streetAddress": "Weihermattstrasse 90",
+        "postalCode": "5000",
+        "registeredName": "Swisslog AG",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "5000",
+        "addressLocality": "Aarau",
+        "addressRegion": "AG",
+        "checkedAt": "2027-01-02T00:38:07.683Z"
+      }
     },
     {
       "id": "swisslog-2179ac2fd5f7",
@@ -790,7 +846,7 @@
       "url": "https://www.swisslog.com/de-de/karriere/offene-stellen/instandhaltungstechniker-mwd-4964",
       "source": "Swisslog Dedicated Parser (custom Sitecore job API)",
       "sourceLang": "de",
-      "crawledAt": "2027-01-01T22:54:35.578Z",
+      "crawledAt": "2027-01-02T11:05:20.264Z",
       "addressLocality": "Mägenwil",
       "addressRegion": "AG",
       "streetAddress": "Mägenwil",
@@ -840,7 +896,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T22:54:35.578Z",
+      "validThrough": "2027-02-19T11:05:20.264Z",
       "validThroughSource": "last-observed-window"
     }
   ]

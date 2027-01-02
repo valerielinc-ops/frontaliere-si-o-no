@@ -1,7 +1,7 @@
 {
   "key": "moncucco",
   "label": "Gruppo Ospedaliero Moncucco",
-  "generatedAt": "2027-01-01T22:56:23.890Z",
+  "generatedAt": "2027-01-02T11:06:48.794Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 3378,
-  "avgDurationMs": 3378,
+  "durationMs": 3391,
+  "avgDurationMs": 3391,
   "durationHistory": [
-    3378
+    3391
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -53,7 +53,7 @@
       "applyUrl": "https://www.moncucco.ch/specialista_diagnostica_neurofisiologica_tecnico_neurofisiopatologia2.php5",
       "source": "Gruppo Ospedaliero Moncucco Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2027-01-01T22:56:20.865Z",
+      "crawledAt": "2027-01-02T11:06:45.905Z",
       "firstSeenAt": "2026-12-28T10:43:00.761Z",
       "salaryMin": 69500,
       "salaryMax": 99000,
@@ -72,7 +72,7 @@
       },
       "streetAddress": "Via Soldino 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-28T22:56:20.865Z",
+      "validThrough": "2027-03-28T11:06:45.905Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -109,7 +109,7 @@
       "applyUrl": "https://www.moncucco.ch/medici_pronto_soccorso_interessati_completare_formazione_medicina_demergenza_urgenza_intraospedaliera.php5",
       "source": "Gruppo Ospedaliero Moncucco Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2027-01-01T22:56:20.715Z",
+      "crawledAt": "2027-01-02T11:06:45.725Z",
       "firstSeenAt": "2026-10-19T21:14:20.071Z",
       "salaryMin": 69500,
       "salaryMax": 99000,
@@ -128,7 +128,7 @@
       },
       "streetAddress": "Via Soldino 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-31T22:56:20.715Z",
+      "validThrough": "2027-02-01T11:06:45.725Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -139,5 +139,5 @@
       }
     }
   ],
-  "codeCommit": "9e63e8cd6e8d12673a4acef020eb7768ec3e5628"
+  "codeCommit": "ecd63a9abf0938202c0bcf746e445dc1d61cbb3c"
 }
