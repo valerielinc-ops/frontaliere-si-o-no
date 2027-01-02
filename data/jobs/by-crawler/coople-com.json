@@ -4409,13 +4409,16 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "verkaufsmitarbeiter-ebikon-coople-com-ch"
+          "verkaufsmitarbeiter-ebikon-coople-com-ch",
+          "personale-commerciale-coople-ag-ebikon"
         ],
         "en": [
-          "verkaufsmitarbeiter-ebikon-coople-com-ch"
+          "verkaufsmitarbeiter-ebikon-coople-com-ch",
+          "sales-staff-coople-ag-ebikon"
         ],
         "fr": [
-          "verkaufsmitarbeiter-ebikon-coople-com-ch"
+          "verkaufsmitarbeiter-ebikon-coople-com-ch",
+          "personnel-de-vente-coople-ag-ebikon"
         ],
         "de": [
           "verkaufsmitarbeiter-coople-ag-ebikon"
@@ -4423,7 +4426,10 @@
       },
       "previousSlugs": [
         "verkaufsmitarbeiter-ebikon-coople-com-ch",
-        "verkaufsmitarbeiter-coople-ag-ebikon"
+        "verkaufsmitarbeiter-coople-ag-ebikon",
+        "personale-commerciale-coople-ag-ebikon",
+        "sales-staff-coople-ag-ebikon",
+        "personnel-de-vente-coople-ag-ebikon"
       ],
       "salaryMin": 79500,
       "salaryMax": 124000,
@@ -4445,10 +4451,10 @@
     },
     {
       "id": "coople-com-8c372c66a582",
-      "slug": "buffet-zurich-coople-com-ch",
+      "slug": "addetto-a-al-buffet-coople-ag-zurich",
       "slugByLocale": {
         "en": "buffet-zurich-coople-com-ch",
-        "it": "buffet-zurich-coople-com-ch",
+        "it": "addetto-a-al-buffet-coople-ag-zurich",
         "de": "bufett-coople-ag-zurich",
         "fr": "buffet-zurich-coople-com-ch"
       },
@@ -4496,6 +4502,7 @@
       "requirementsByLocale": {
         "en": []
       },
+      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 91500,
       "salarySource": "estimated",
@@ -4519,12 +4526,19 @@
         ],
         "de": [
           "buffet-zurich-coople-com-ch"
+        ],
+        "fr": [
+          "le-buffet-coople-ag-zurich"
+        ],
+        "it": [
+          "buffet-zurich-coople-com-ch"
         ]
       },
       "previousSlugs": [
-        "buffet-coople-ag-zurich"
-      ],
-      "needsRetranslation": true
+        "buffet-coople-ag-zurich",
+        "buffet-zurich-coople-com-ch",
+        "le-buffet-coople-ag-zurich"
+      ]
     },
     {
       "id": "coople-com-caea660f3be8",
@@ -4581,7 +4595,8 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "verkaufsmitarbeiter-in-lager-und-warenpflege-zurich-coople-com-ch"
+          "verkaufsmitarbeiter-in-lager-und-warenpflege-zurich-coople-com-ch",
+          "addetto-a-alle-vendite-magazzino-e-cura-della-merce-coople-ag-zurich"
         ],
         "en": [
           "verkaufsmitarbeiter-in-lager-und-warenpflege-zurich-coople-com-ch"
@@ -4591,7 +4606,8 @@
         ]
       },
       "previousSlugs": [
-        "verkaufsmitarbeiter-in-lager-und-warenpflege-zurich-coople-com-ch"
+        "verkaufsmitarbeiter-in-lager-und-warenpflege-zurich-coople-com-ch",
+        "addetto-a-alle-vendite-magazzino-e-cura-della-merce-coople-ag-zurich"
       ],
       "salaryMin": 84000,
       "salaryMax": 131000,
@@ -4830,7 +4846,8 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "verkauf-von-schmuck-i-poubel-jewellery-pop-up-17-12-26-30-01-27-i-zurich-coople-com-ch"
+          "verkauf-von-schmuck-i-poubel-jewellery-pop-up-17-12-26-30-01-27-i-zurich-coople-com-ch",
+          "vendita-di-gioielli-i-poubel-jewellery-pop-up-17-12-26-30-01-27-i-coople-ag-zurich"
         ],
         "en": [
           "verkauf-von-schmuck-i-poubel-jewellery-pop-up-17-12-26-30-01-27-i-zurich-coople-com-ch"
@@ -4840,7 +4857,8 @@
         ]
       },
       "previousSlugs": [
-        "verkauf-von-schmuck-i-poubel-jewellery-pop-up-17-12-26-30-01-27-i-zurich-coople-com-ch"
+        "verkauf-von-schmuck-i-poubel-jewellery-pop-up-17-12-26-30-01-27-i-zurich-coople-com-ch",
+        "vendita-di-gioielli-i-poubel-jewellery-pop-up-17-12-26-30-01-27-i-coople-ag-zurich"
       ],
       "salaryMin": 84000,
       "salaryMax": 131000,

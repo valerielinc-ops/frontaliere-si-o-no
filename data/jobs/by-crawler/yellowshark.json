@@ -3078,7 +3078,7 @@
       "slugByLocale": {
         "it": "carpenter-per-mobili-m-f-yellowshark-ag-zurich-zh",
         "en": "furniture-carpenter-m-f-yellowshark-ag-zurich-zh",
-        "de": "mobelschreiner-m-w-zurich-zh-yellowshark-ch-bgtjws",
+        "de": "mobelschreiner-m-w-zurich-zh-yellowshark-ch",
         "fr": "charpentier-de-meubles-h-f-yellowshark-ag-zurich-zh"
       },
       "company": "yellowshark AG",
@@ -3132,7 +3132,8 @@
         "mobelschreiner-m-w-zurich-zh-yellowshark-ch-bh9h4c",
         "mobelschreiner-m-w-yellowshark-ag-zurich",
         "charpentier-de-meubles-h-f-yellowshark-ag-zurich-zh-465548",
-        "charpentier-de-meubles-h-f-yellowshark-ag-zurich"
+        "charpentier-de-meubles-h-f-yellowshark-ag-zurich",
+        "mobelschreiner-m-w-zurich-zh-yellowshark-ch-bgtjws"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3149,7 +3150,7 @@
         "de": [
           "mobelschreiner-m-w-zurich-zh-yellowshark-ch-bh9h4c",
           "mobelschreiner-m-w-yellowshark-ag-zurich",
-          "mobelschreiner-m-w-zurich-zh-yellowshark-ch"
+          "mobelschreiner-m-w-zurich-zh-yellowshark-ch-bgtjws"
         ],
         "fr": [
           "mobelschreiner-m-w-zurich-zh-yellowshark-ch",
@@ -31486,7 +31487,7 @@
       "slugByLocale": {
         "it": "plaster-m-f-yellowshark-ag-bern-be",
         "en": "plaster-m-f-yellowshark-ag-bern-be",
-        "de": "gipser-m-w-bern-be-yellowshark-ch-bhx8wd",
+        "de": "gipser-m-w-bern-be-yellowshark-ch",
         "fr": "gipser-m-w-yellowshark-ag-bern"
       },
       "company": "yellowshark AG",
@@ -31531,7 +31532,8 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "gipser-m-w-bern-be-yellowshark-ch"
+        "gipser-m-w-bern-be-yellowshark-ch",
+        "gipser-m-w-bern-be-yellowshark-ch-bhx8wd"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -31544,7 +31546,7 @@
           "gipser-m-w-bern-be-yellowshark-ch"
         ],
         "de": [
-          "gipser-m-w-bern-be-yellowshark-ch"
+          "gipser-m-w-bern-be-yellowshark-ch-bhx8wd"
         ]
       },
       "firstSeenAt": "2026-09-28T21:58:25.555Z",
@@ -69596,7 +69598,7 @@
       "slugByLocale": {
         "de": "schreiner-monteur-m-w-zurich-zh-yellowshark-ch",
         "it": "carpenter-m-f-yellowshark-ag-zurich-4c8aa4ce20",
-        "en": "carpenter-m-f-yellowshark-ag-zurich-bh9h7v",
+        "en": "carpenter-m-f-yellowshark-ag-zurich",
         "fr": "charpentier-h-f-yellowshark-ag-zurich-zh"
       },
       "company": "yellowshark AG",
@@ -69648,7 +69650,7 @@
         ],
         "en": [
           "schreiner-monteur-m-w-zurich-zh-yellowshark-ch",
-          "carpenter-m-f-yellowshark-ag-zurich"
+          "carpenter-m-f-yellowshark-ag-zurich-bh9h7v"
         ],
         "fr": [
           "schreiner-monteur-m-w-zurich-zh-yellowshark-ch"
@@ -69656,7 +69658,7 @@
       },
       "previousSlugs": [
         "schreiner-monteur-m-w-zurich-zh-yellowshark-ch",
-        "carpenter-m-f-yellowshark-ag-zurich"
+        "carpenter-m-f-yellowshark-ag-zurich-bh9h7v"
       ],
       "salaryMin": 79000,
       "salaryMax": 116000,
@@ -69749,9 +69751,14 @@
       "firstSeenAt": "2026-09-28T21:58:25.555Z",
       "previousSlugsByLocale": {
         "it": [
-          "gipser-m-w-bern-be-yellowshark-ch"
+          "gipser-m-w-bern-be-yellowshark-ch",
+          "plaster-m-f-yellowshark-ag-bern"
         ]
-      }
+      },
+      "previousSlugs": [
+        "gipser-m-w-bern-be-yellowshark-ch",
+        "plaster-m-f-yellowshark-ag-bern"
+      ]
     },
     {
       "id": "yellowshark-0c776c452780",
@@ -69993,15 +70000,24 @@
       "firstSeenAt": "2026-09-28T21:58:25.626Z",
       "previousSlugsByLocale": {
         "it": [
-          "mobelschreiner-m-w-zurich-zh-yellowshark-ch"
+          "mobelschreiner-m-w-zurich-zh-yellowshark-ch",
+          "falegnameria-per-mobili-m-f-yellowshark-ag-zurich"
         ],
         "en": [
-          "mobelschreiner-m-w-zurich-zh-yellowshark-ch"
+          "mobelschreiner-m-w-zurich-zh-yellowshark-ch",
+          "furniture-carpenters-m-f-yellowshark-ag-zurich"
         ],
         "fr": [
-          "mobelschreiner-m-w-zurich-zh-yellowshark-ch"
+          "mobelschreiner-m-w-zurich-zh-yellowshark-ch",
+          "charpentiers-de-meubles-h-f-yellowshark-ag-zurich"
         ]
-      }
+      },
+      "previousSlugs": [
+        "mobelschreiner-m-w-zurich-zh-yellowshark-ch",
+        "falegnameria-per-mobili-m-f-yellowshark-ag-zurich",
+        "furniture-carpenters-m-f-yellowshark-ag-zurich",
+        "charpentiers-de-meubles-h-f-yellowshark-ag-zurich"
+      ]
     },
     {
       "id": "yellowshark-726cb340e916",
@@ -70772,9 +70788,22 @@
       "firstSeenAt": "2027-01-02T10:34:55.325Z",
       "previousSlugsByLocale": {
         "fr": [
-          "payroll-spezialist-m-w-80-100-munchwilen-tg-tg-yellowshark-ch"
+          "payroll-spezialist-m-w-80-100-munchwilen-tg-tg-yellowshark-ch",
+          "specialiste-de-la-paie-h-f-80-100-yellowshark-ag-munchwilen-tg"
+        ],
+        "it": [
+          "specialista-di-payroll-m-f-80-100-yellowshark-ag-munchwilen-tg"
+        ],
+        "en": [
+          "payroll-specialist-m-f-80-100-yellowshark-ag-munchwilen-tg"
         ]
-      }
+      },
+      "previousSlugs": [
+        "payroll-spezialist-m-w-80-100-munchwilen-tg-tg-yellowshark-ch",
+        "specialista-di-payroll-m-f-80-100-yellowshark-ag-munchwilen-tg",
+        "payroll-specialist-m-f-80-100-yellowshark-ag-munchwilen-tg",
+        "specialiste-de-la-paie-h-f-80-100-yellowshark-ag-munchwilen-tg"
+      ]
     },
     {
       "id": "yellowshark-5ffb314bf1a2",
@@ -70848,12 +70877,23 @@
       "firstSeenAt": "2027-01-02T10:34:55.325Z",
       "previousSlugsByLocale": {
         "it": [
-          "sachbearbeiter-export-m-w-80-100-volketswil-zh-yellowshark-ch"
+          "sachbearbeiter-export-m-w-80-100-volketswil-zh-yellowshark-ch",
+          "agente-di-esportazione-m-f-80-100-yellowshark-ag-volketswil"
         ],
         "fr": [
-          "sachbearbeiter-export-m-w-80-100-volketswil-zh-yellowshark-ch"
+          "sachbearbeiter-export-m-w-80-100-volketswil-zh-yellowshark-ch",
+          "agent-d-exportation-h-f-80-100-yellowshark-ag-volketswil"
+        ],
+        "en": [
+          "export-agent-m-f-80-100-yellowshark-ag-volketswil"
         ]
-      }
+      },
+      "previousSlugs": [
+        "sachbearbeiter-export-m-w-80-100-volketswil-zh-yellowshark-ch",
+        "agente-di-esportazione-m-f-80-100-yellowshark-ag-volketswil",
+        "export-agent-m-f-80-100-yellowshark-ag-volketswil",
+        "agent-d-exportation-h-f-80-100-yellowshark-ag-volketswil"
+      ]
     },
     {
       "id": "yellowshark-caa3700d8492",
@@ -71019,9 +71059,22 @@
       "firstSeenAt": "2027-01-02T10:34:55.323Z",
       "previousSlugsByLocale": {
         "fr": [
-          "ict-techniker-m-w-80-100-st-gallen-sg-yellowshark-ch"
+          "ict-techniker-m-w-80-100-st-gallen-sg-yellowshark-ch",
+          "technicien-en-tic-h-f-80-100-yellowshark-ag-st-gallen"
+        ],
+        "it": [
+          "ict-tecnico-m-f-80-100-yellowshark-ag-st-gallen"
+        ],
+        "en": [
+          "ict-technician-m-f-80-100-yellowshark-ag-st-gallen"
         ]
-      }
+      },
+      "previousSlugs": [
+        "ict-techniker-m-w-80-100-st-gallen-sg-yellowshark-ch",
+        "ict-tecnico-m-f-80-100-yellowshark-ag-st-gallen",
+        "ict-technician-m-f-80-100-yellowshark-ag-st-gallen",
+        "technicien-en-tic-h-f-80-100-yellowshark-ag-st-gallen"
+      ]
     },
     {
       "id": "yellowshark-23374933f182",
@@ -71095,15 +71148,24 @@
       "firstSeenAt": "2027-01-02T10:34:55.322Z",
       "previousSlugsByLocale": {
         "it": [
-          "fachspezialist-projekteinkauf-m-w-100-gossau-sg-sg-yellowshark-ch"
+          "fachspezialist-projekteinkauf-m-w-100-gossau-sg-sg-yellowshark-ch",
+          "progetto-specializzato-acquisto-m-f-100-yellowshark-ag-gossau-sg"
         ],
         "en": [
-          "fachspezialist-projekteinkauf-m-w-100-gossau-sg-sg-yellowshark-ch"
+          "fachspezialist-projekteinkauf-m-w-100-gossau-sg-sg-yellowshark-ch",
+          "specialist-project-purchasing-m-f-100-yellowshark-ag-gossau-sg"
         ],
         "fr": [
-          "fachspezialist-projekteinkauf-m-w-100-gossau-sg-sg-yellowshark-ch"
+          "fachspezialist-projekteinkauf-m-w-100-gossau-sg-sg-yellowshark-ch",
+          "achat-de-projets-specialises-h-f-100-yellowshark-ag-gossau-sg"
         ]
-      }
+      },
+      "previousSlugs": [
+        "fachspezialist-projekteinkauf-m-w-100-gossau-sg-sg-yellowshark-ch",
+        "progetto-specializzato-acquisto-m-f-100-yellowshark-ag-gossau-sg",
+        "specialist-project-purchasing-m-f-100-yellowshark-ag-gossau-sg",
+        "achat-de-projets-specialises-h-f-100-yellowshark-ag-gossau-sg"
+      ]
     },
     {
       "id": "yellowshark-8f38d1287cdd",
@@ -71177,15 +71239,24 @@
       "firstSeenAt": "2027-01-02T10:34:55.321Z",
       "previousSlugsByLocale": {
         "it": [
-          "elektroniker-m-w-80-100-luzern-lu-yellowshark-ch"
+          "elektroniker-m-w-80-100-luzern-lu-yellowshark-ch",
+          "elettronica-ingegnere-m-f-80-100-yellowshark-ag-luzern"
         ],
         "en": [
-          "elektroniker-m-w-80-100-luzern-lu-yellowshark-ch"
+          "elektroniker-m-w-80-100-luzern-lu-yellowshark-ch",
+          "electronics-engineer-m-f-80-100-yellowshark-ag-luzern"
         ],
         "fr": [
-          "elektroniker-m-w-80-100-luzern-lu-yellowshark-ch"
+          "elektroniker-m-w-80-100-luzern-lu-yellowshark-ch",
+          "ingenieur-electronique-h-f-80-100-yellowshark-ag-luzern"
         ]
-      }
+      },
+      "previousSlugs": [
+        "elektroniker-m-w-80-100-luzern-lu-yellowshark-ch",
+        "elettronica-ingegnere-m-f-80-100-yellowshark-ag-luzern",
+        "electronics-engineer-m-f-80-100-yellowshark-ag-luzern",
+        "ingenieur-electronique-h-f-80-100-yellowshark-ag-luzern"
+      ]
     },
     {
       "id": "yellowshark-d6a58a905c26",

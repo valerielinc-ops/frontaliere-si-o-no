@@ -2770,15 +2770,24 @@
       "firstSeenAt": "2027-01-02T11:11:13.581Z",
       "previousSlugsByLocale": {
         "it": [
-          "facharz-t-facharztin-80-100-medipersonal-kanton-solothurn-so"
+          "facharz-t-facharztin-80-100-medipersonal-kanton-solothurn-so",
+          "medico-specializzato-t-specialist-80-100-medipersonal-solothurn"
         ],
         "en": [
-          "facharz-t-facharztin-80-100-medipersonal-kanton-solothurn-so"
+          "facharz-t-facharztin-80-100-medipersonal-kanton-solothurn-so",
+          "specialist-doctor-t-specialist-80-100-medipersonal-solothurn"
         ],
         "fr": [
-          "facharz-t-facharztin-80-100-medipersonal-kanton-solothurn-so"
+          "facharz-t-facharztin-80-100-medipersonal-kanton-solothurn-so",
+          "medecin-specialiste-t-specialiste-80-100-medipersonal-solothurn"
         ]
-      }
+      },
+      "previousSlugs": [
+        "facharz-t-facharztin-80-100-medipersonal-kanton-solothurn-so",
+        "medico-specializzato-t-specialist-80-100-medipersonal-solothurn",
+        "specialist-doctor-t-specialist-80-100-medipersonal-solothurn",
+        "medecin-specialiste-t-specialiste-80-100-medipersonal-solothurn"
+      ]
     },
     {
       "id": "ipersonal-c361e1acb78c",

@@ -801,7 +801,23 @@
       "postalCode": "7500",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-01T14:09:07.390Z"
+      "firstSeenAt": "2026-09-01T14:09:07.390Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sommelier-capo-rango-m-f-d-grand-hotel-des-bains-kempinski-st-moritz-st-moritz"
+        ],
+        "de": [
+          "sommelier-chef-de-rang-m-w-d-grand-hotel-des-bains-kempinski-st-moritz-st-moritz"
+        ],
+        "fr": [
+          "sommelier-chef-de-rang-h-f-d-grand-hotel-des-bains-kempinski-st-moritz-st-moritz"
+        ]
+      },
+      "previousSlugs": [
+        "sommelier-capo-rango-m-f-d-grand-hotel-des-bains-kempinski-st-moritz-st-moritz",
+        "sommelier-chef-de-rang-m-w-d-grand-hotel-des-bains-kempinski-st-moritz-st-moritz",
+        "sommelier-chef-de-rang-h-f-d-grand-hotel-des-bains-kempinski-st-moritz-st-moritz"
+      ]
     }
   ]
 }
