@@ -1660,13 +1660,27 @@ async function ensureInstagramAccount(page, startUrl, step, guard, timeout) {
   return cookies[0].value;
 }
 
-function instagramConfigureMedia(payload, account, captions) {
+/** The post's ID from Instagram's own answer, or the one check that refused it. */
+export function instagramConfigureMedia(payload, account, captions) {
   const media = payload?.media;
-  const id = typeof media?.pk === 'string' ? media.pk : '';
-  if (payload?.status !== 'ok' || !/^\d+$/.test(id)
-      || String(media.user?.pk ?? '') !== account || typeof media.caption?.text !== 'string'
-      || !captions.has(instagramCaptionText(media.caption.text))) return null;
-  return id;
+  if (payload?.status !== 'ok' || !media) return { refused: 'status' };
+  // A numeric `pk` has already lost its last digits in JSON.parse: the string
+  // form `<pk>_<account>` in `id` is the other exact source.
+  const fromId = /^(\d+)_(\d+)$/.exec(typeof media.id === 'string' ? media.id : '');
+  const id = typeof media.pk === 'string' ? media.pk : fromId?.[2] === account ? fromId[1] : '';
+  if (!/^\d+$/.test(id)) return { refused: 'id' };
+  const author = media.user?.pk ?? media.user?.pk_id ?? media.user?.id ?? fromId?.[2] ?? '';
+  if (String(author) !== account) return { refused: 'author' };
+  if (typeof media.caption?.text !== 'string' || !captions.has(instagramCaptionText(media.caption.text))) return { refused: 'caption' };
+  return { id };
+}
+
+/** Name of a publishing request, without its parameters: what the journal keeps when no ID was read. */
+export function instagramRequestName(rawUrl, friendlyName = '') {
+  const url = new URL(rawUrl);
+  if (!/(^|\.)instagram\.com$/.test(url.hostname)) return '';
+  if (/graphql/.test(url.pathname)) return /media|clip|post|publish|share|create/i.test(friendlyName) ? `graphql:${friendlyName.slice(0, 80)}` : '';
+  return /media|clip|configure/.test(url.pathname) ? `${url.hostname}${url.pathname.replace(/\d{4,}/g, 'N')}`.slice(0, 120) : '';
 }
 
 function instagramCaptionText(value) {
@@ -1685,16 +1699,23 @@ async function pressInstagramShare({ page, share, editor, caption, account, step
     }
     const captions = new Set([instagramCaptionText(caption), instagramCaptionText(renderedCaption)]);
     const matches = new Set();
+    const refused = new Set();
+    const seen = new Set();
     const pending = [];
     const listen = (response) => {
       const url = new URL(response.url());
+      if (response.request().method() === 'POST' && seen.size < 12) {
+        const name = instagramRequestName(url.href, response.request().headers()['x-fb-friendly-name']);
+        if (name) seen.add(`${name} ${response.status()}`);
+      }
       if (url.origin !== new URL(page.url()).origin
           || !/^\/api\/v1\/media\/configure(?:_to_clips)?\/$/.test(url.pathname)
           || response.request().method() !== 'POST' || response.status() !== 200) return;
       pending.push(response.json().then((body) => {
-        const id = instagramConfigureMedia(body, account, captions);
-        if (id) matches.add(id);
-      }).catch(() => {}));
+        const read = instagramConfigureMedia(body, account, captions);
+        if (read.id) matches.add(read.id);
+        else refused.add(read.refused);
+      }).catch(() => { refused.add('body'); }));
     };
     page.on('response', listen);
     try {
@@ -1711,7 +1732,13 @@ async function pressInstagramShare({ page, share, editor, caption, account, step
       page.off('response', listen);
       await Promise.race([Promise.all(pending), sleep(Math.min(1_000, timeout))]);
       await snap('confirmed');
-      return { status: 'published', evidence, ...(matches.size === 1 ? { mediaId: [...matches][0] } : {}) };
+      return {
+        status: 'published',
+        evidence,
+        ...(matches.size === 1
+          ? { mediaId: [...matches][0] }
+          : { mediaIdMissing: { refused: matches.size ? ['ambiguous'] : [...refused], seen: [...seen] } }),
+      };
     } finally {
       page.off('response', listen);
     }

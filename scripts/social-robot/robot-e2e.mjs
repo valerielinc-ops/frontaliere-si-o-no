@@ -584,6 +584,7 @@ async function main() {
     check(r.result?.status === 'dry-run', `the icon-only rail is recognised by its avatar link (${r.error?.message || r.result?.status})`);
     r = await run('instagram', `${base}/ig-wrong-author/`, { dryRun: false, label: 'ig-wrong-author' });
     check(r.result?.status === 'published' && !r.result.mediaId, 'visible proof still counts but a different author supplies no native ID');
+    check(r.result?.mediaIdMissing?.refused.join() === 'author', `the journal says which check refused the ID (${JSON.stringify(r.result?.mediaIdMissing)})`);
 
     const sharesBeforeDiscardPrompt = state.igShares.length;
     const keepEditingBeforeDiscardPrompt = state.igKeepEditingClicks;
