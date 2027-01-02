@@ -373,17 +373,23 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "landschaftsgartner-m-w-d-baselland-sympajobs-ch-2ac9b4c6"
+        "landschaftsgartner-m-w-d-baselland-sympajobs-ch-2ac9b4c6",
+        "paesaggio-m-f-d-sympajobs-ag-basel-2ac9b4c6",
+        "landschaftsgartner-m-w-d-sympajobs-ag-basel-2ac9b4c6"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "landschaftsgartner-m-w-d-baselland-sympajobs-ch-2ac9b4c6"
+          "landschaftsgartner-m-w-d-baselland-sympajobs-ch-2ac9b4c6",
+          "paesaggio-m-f-d-sympajobs-ag-basel-2ac9b4c6"
         ],
         "en": [
           "landschaftsgartner-m-w-d-baselland-sympajobs-ch-2ac9b4c6"
         ],
         "fr": [
           "landschaftsgartner-m-w-d-baselland-sympajobs-ch-2ac9b4c6"
+        ],
+        "de": [
+          "landschaftsgartner-m-w-d-sympajobs-ag-basel-2ac9b4c6"
         ]
       },
       "firstSeenAt": "2026-10-19T09:25:37.401Z",
@@ -455,17 +461,24 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "gartner-m-w-d-baselland-sympajobs-ch-f9a78dd5"
+        "gartner-m-w-d-baselland-sympajobs-ch-f9a78dd5",
+        "gardener-m-f-d-sympajobs-ag-basel-f9a78dd5",
+        "gartner-m-w-d-sympajobs-ag-basel-f9a78dd5"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "gartner-m-w-d-baselland-sympajobs-ch-f9a78dd5"
+          "gartner-m-w-d-baselland-sympajobs-ch-f9a78dd5",
+          "gardener-m-f-d-sympajobs-ag-basel-f9a78dd5"
         ],
         "en": [
-          "gartner-m-w-d-baselland-sympajobs-ch-f9a78dd5"
+          "gartner-m-w-d-baselland-sympajobs-ch-f9a78dd5",
+          "gardener-m-f-d-sympajobs-ag-basel-f9a78dd5"
         ],
         "fr": [
           "gartner-m-w-d-baselland-sympajobs-ch-f9a78dd5"
+        ],
+        "de": [
+          "gartner-m-w-d-sympajobs-ag-basel-f9a78dd5"
         ]
       },
       "firstSeenAt": "2026-10-19T09:25:37.402Z",
@@ -720,7 +733,19 @@
       "streetAddress": "Baselland",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-01T09:13:23.260Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "couvreur-ferblantier-f-m-d-sympajobs-ag-basel-6cd0cfad"
+        ],
+        "fr": [
+          "couvreur-ferblantier-h-f-d-sympajobs-ag-basel-6cd0cfad"
+        ]
+      },
+      "previousSlugs": [
+        "couvreur-ferblantier-f-m-d-sympajobs-ag-basel-6cd0cfad",
+        "couvreur-ferblantier-h-f-d-sympajobs-ag-basel-6cd0cfad"
+      ]
     },
     {
       "id": "sympajobs-reinach-bl-d78219990ede",
@@ -773,11 +798,14 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "platrier-h-f-d-baselland-sympajobs-ch-d7821999",
-        "platrier-m-w-d-sympajobs-ag-baselland"
+        "platrier-m-w-d-sympajobs-ag-baselland",
+        "gessatore-m-f-d-sympajobs-ag-basel-d7821999",
+        "platrier-h-f-d-sympajobs-ag-basel-d7821999"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "platrier-h-f-d-baselland-sympajobs-ch-d7821999"
+          "platrier-h-f-d-baselland-sympajobs-ch-d7821999",
+          "gessatore-m-f-d-sympajobs-ag-basel-d7821999"
         ],
         "en": [
           "platrier-h-f-d-baselland-sympajobs-ch-d7821999",
@@ -785,6 +813,9 @@
         ],
         "de": [
           "platrier-h-f-d-baselland-sympajobs-ch-d7821999"
+        ],
+        "fr": [
+          "platrier-h-f-d-sympajobs-ag-basel-d7821999"
         ]
       },
       "firstSeenAt": "2026-10-19T09:25:37.396Z",
@@ -934,17 +965,23 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "grutier-h-f-d-baselland-sympajobs-ch-961255fa"
+        "grutier-h-f-d-baselland-sympajobs-ch-961255fa",
+        "gruista-m-f-d-sympajobs-ag-basel-961255fa",
+        "grutier-h-f-d-sympajobs-ag-basel-961255fa"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "grutier-h-f-d-baselland-sympajobs-ch-961255fa"
+          "grutier-h-f-d-baselland-sympajobs-ch-961255fa",
+          "gruista-m-f-d-sympajobs-ag-basel-961255fa"
         ],
         "en": [
           "grutier-h-f-d-baselland-sympajobs-ch-961255fa"
         ],
         "de": [
           "grutier-h-f-d-baselland-sympajobs-ch-961255fa"
+        ],
+        "fr": [
+          "grutier-h-f-d-sympajobs-ag-basel-961255fa"
         ]
       },
       "firstSeenAt": "2026-10-19T09:25:37.393Z",

@@ -451,12 +451,12 @@
     },
     {
       "id": "rituals-cosmetics-7974d4e8b91c",
-      "slug": "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3498",
+      "slug": "consulente-commerciale-m-f-d-rituals-cosmetics-switzerland-wallisellen-r3498",
       "slugByLocale": {
-        "de": "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3498",
-        "it": "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3498",
-        "en": "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3498",
-        "fr": "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3498"
+        "de": "verkaufsberater-m-w-d-rituals-cosmetics-switzerland-wallisellen",
+        "it": "consulente-commerciale-m-f-d-rituals-cosmetics-switzerland-wallisellen-r3498",
+        "en": "sales-consultant-m-f-d-rituals-cosmetics-switzerland-wallisellen-r3498",
+        "fr": "consultant-en-ventes-h-f-d-rituals-cosmetics-switzerland-wallisellen-r3498"
       },
       "slugDisambiguator": "r3498",
       "company": "Rituals Cosmetics Switzerland",
@@ -520,7 +520,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-04-02T11:11:44.616Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-02T11:11:44.616Z"
+      "firstSeenAt": "2027-01-02T11:11:44.616Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3498"
+        ],
+        "en": [
+          "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3498"
+        ],
+        "de": [
+          "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3498"
+        ],
+        "fr": [
+          "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3498"
+        ]
+      },
+      "previousSlugs": [
+        "verkaufsberater-m-w-d-rituals-cosmetics-ch-r3498"
+      ]
     },
     {
       "id": "rituals-cosmetics-9e1cc2eee1f0",

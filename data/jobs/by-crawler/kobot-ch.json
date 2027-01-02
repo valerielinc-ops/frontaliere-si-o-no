@@ -1851,7 +1851,8 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "zimmermann-efz-mit-freude-am-holzbau-m-w-d-region-graubunden-davos-dorf-gr-kobot-ch-ch"
+        "zimmermann-efz-mit-freude-am-holzbau-m-w-d-region-graubunden-davos-dorf-gr-kobot-ch-ch",
+        "zimmermann-efz-mit-freude-am-holzbau-m-w-d-region-graubunden-kobot-personal-gmbh-davos"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1862,6 +1863,9 @@
         ],
         "fr": [
           "zimmermann-efz-mit-freude-am-holzbau-m-w-d-region-graubunden-davos-dorf-gr-kobot-ch-ch"
+        ],
+        "de": [
+          "zimmermann-efz-mit-freude-am-holzbau-m-w-d-region-graubunden-kobot-personal-gmbh-davos"
         ]
       },
       "firstSeenAt": "2026-12-28T22:55:51.562Z",
@@ -6574,12 +6578,12 @@
     },
     {
       "id": "kobot-ch-f75646667a5f",
-      "slug": "flachdachisoleur-100-zurich-zh-kobot-ch-ch",
+      "slug": "suola-per-tetto-piatto-100-kobot-personal-gmbh-zurich",
       "slugByLocale": {
         "de": "flachdachisoleur-100-zurich-zh-kobot-ch-ch",
-        "it": "flachdachisoleur-100-zurich-zh-kobot-ch-ch",
-        "en": "flachdachisoleur-100-zurich-zh-kobot-ch-ch",
-        "fr": "flachdachisoleur-100-zurich-zh-kobot-ch-ch"
+        "it": "suola-per-tetto-piatto-100-kobot-personal-gmbh-zurich",
+        "en": "flat-roof-insole-100-kobot-personal-gmbh-zurich",
+        "fr": "semelle-interieure-plate-100-kobot-personal-gmbh-zurich"
       },
       "company": "Kobot Personal GmbH",
       "companyKey": "kobot-ch",
@@ -6632,18 +6636,21 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "suola-per-tetto-piatto-100-kobot-personal-gmbh-zurich-zh"
+          "suola-per-tetto-piatto-100-kobot-personal-gmbh-zurich-zh",
+          "flachdachisoleur-100-zurich-zh-kobot-ch-ch"
         ],
         "en": [
           "suola-per-tetto-piatto-100-kobot-personal-gmbh-zurich-zh",
-          "flat-roof-insole-100-kobot-personal-gmbh-zurich-zh"
+          "flat-roof-insole-100-kobot-personal-gmbh-zurich-zh",
+          "flachdachisoleur-100-zurich-zh-kobot-ch-ch"
         ],
         "de": [
           "suola-per-tetto-piatto-100-kobot-personal-gmbh-zurich-zh"
         ],
         "fr": [
           "suola-per-tetto-piatto-100-kobot-personal-gmbh-zurich-zh",
-          "semelle-interieure-plate-100-kobot-personal-gmbh-zurich-zh"
+          "semelle-interieure-plate-100-kobot-personal-gmbh-zurich-zh",
+          "flachdachisoleur-100-zurich-zh-kobot-ch-ch"
         ]
       },
       "salaryMin": 79000,

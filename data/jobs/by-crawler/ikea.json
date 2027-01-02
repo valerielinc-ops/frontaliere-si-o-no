@@ -1933,8 +1933,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-ikea-restaurant-20-40-ikea-ch",
         "it": "collaboratore-trice-ikea-restaurant-20-40-ikea-lyssach",
-        "en": "mitarbeiter-in-ikea-restaurant-20-40-ikea-lyssach",
-        "fr": "mitarbeiter-in-ikea-restaurant-20-40-ikea-lyssach"
+        "en": "associate-ikea-restaurant-20-40-ikea-lyssach-bern",
+        "fr": "collaborateur-trice-ikea-restaurant-20-40-ikea-lyssach-bern"
       },
       "company": "IKEA",
       "companyKey": "ikea",
@@ -1984,14 +1984,24 @@
           "mitarbeiter-in-ikea-restaurant-20-40-ikea-ch"
         ],
         "en": [
-          "mitarbeiter-in-ikea-restaurant-20-40-ikea-ch"
+          "mitarbeiter-in-ikea-restaurant-20-40-ikea-ch",
+          "associate-ikea-restaurant-20-40-ikea-lyssach",
+          "mitarbeiter-in-ikea-restaurant-20-40-ikea-lyssach"
         ],
         "fr": [
-          "mitarbeiter-in-ikea-restaurant-20-40-ikea-ch"
+          "mitarbeiter-in-ikea-restaurant-20-40-ikea-ch",
+          "collaborateur-trice-ikea-restaurant-20-40-ikea-lyssach",
+          "mitarbeiter-in-ikea-restaurant-20-40-ikea-lyssach"
+        ],
+        "de": [
+          "mitarbeiter-in-ikea-restaurant-20-40-ikea-lyssach"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-ikea-restaurant-20-40-ikea-ch"
+        "mitarbeiter-in-ikea-restaurant-20-40-ikea-ch",
+        "associate-ikea-restaurant-20-40-ikea-lyssach",
+        "mitarbeiter-in-ikea-restaurant-20-40-ikea-lyssach",
+        "collaborateur-trice-ikea-restaurant-20-40-ikea-lyssach"
       ],
       "salaryMin": 27400,
       "salaryMax": 33800,

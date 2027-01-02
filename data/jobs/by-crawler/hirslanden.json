@@ -1529,6 +1529,12 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-pflegefachmann-mit-uberwachungspflegekurs-a-80-100-hirslanden"
+        ],
+        "en": [
+          "certified-nursing-specialist-with-a-monitoring-care-course-a-80-100-hirslanden-klinik-luzern"
+        ],
+        "fr": [
+          "infirmiere-infirmier-diplome-e-avec-cours-de-soins-de-surveillance-a-80-100-hirslanden-klinik-luzern"
         ]
       },
       "firstSeenAt": "2026-09-02T13:42:11.457Z",
@@ -1548,7 +1554,12 @@
       "streetAddress": "Hirslanden Klinik St. Anna",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-11T11:10:21.626Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugs": [
+        "dipl-pflegefachfrau-pflegefachmann-mit-uberwachungspflegekurs-a-80-100-hirslanden",
+        "certified-nursing-specialist-with-a-monitoring-care-course-a-80-100-hirslanden-klinik-luzern",
+        "infirmiere-infirmier-diplome-e-avec-cours-de-soins-de-surveillance-a-80-100-hirslanden-klinik-luzern"
+      ]
     },
     {
       "id": "hirslanden-ea36bc784c31",
@@ -3247,12 +3258,15 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "mitarbeiterin-collaboratore-trice-hotelservice-a-50-hirslanden-klinik-hirslanden-salem-spital",
-        "mitarbeiterin-mitarbeiter-hotelservice-a-50-hirslanden-hirslanden-salem-spital"
+        "mitarbeiterin-mitarbeiter-hotelservice-a-50-hirslanden-hirslanden-salem-spital",
+        "addetta-addetto-al-servizio-alberghiero-a-50-hirslanden-klinik-bern-3a5d7f3b6c",
+        "mitarbeiterin-mitarbeiter-hotelservice-a-50-hirslanden-klinik-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiterin-mitarbeiter-hotelservice-a-50-hirslanden-hirslanden-salem-spital",
-          "mitarbeiterin-collaboratore-trice-hotelservice-a-50-hirslanden-klinik-hirslanden-salem-spital"
+          "mitarbeiterin-collaboratore-trice-hotelservice-a-50-hirslanden-klinik-hirslanden-salem-spital",
+          "addetta-addetto-al-servizio-alberghiero-a-50-hirslanden-klinik-bern-3a5d7f3b6c"
         ],
         "en": [
           "mitarbeiterin-collaboratore-trice-hotelservice-a-50-hirslanden-klinik-hirslanden-salem-spital",
@@ -3263,7 +3277,8 @@
           "mitarbeiterin-mitarbeiter-hotelservice-a-50-hirslanden-hirslanden-salem-spital"
         ],
         "de": [
-          "mitarbeiterin-collaboratore-trice-hotelservice-a-50-hirslanden-klinik-hirslanden-salem-spital"
+          "mitarbeiterin-collaboratore-trice-hotelservice-a-50-hirslanden-klinik-hirslanden-salem-spital",
+          "mitarbeiterin-mitarbeiter-hotelservice-a-50-hirslanden-klinik-bern"
         ]
       },
       "firstSeenAt": "2026-12-29T11:09:54.498Z",
@@ -3337,11 +3352,15 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office"
+        "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office",
+        "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office-u0zwud"
       ],
       "previousSlugsByLocale": {
         "en": [
           "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office"
+        ],
+        "de": [
+          "chief-information-officer-cio-a-100-hirslanden-hirslanden-corporate-office-u0zwud"
         ]
       },
       "firstSeenAt": "2026-12-19T00:07:58.794Z",
@@ -3976,12 +3995,17 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "mitarbeiterin-collaboratore-trice-hotelservice-a-50-hirslanden-klinik-beau-site",
-        "mitarbeiterin-mitarbeiter-hotelservice-a-50-hirslanden-hirslanden-klinik-beau-site"
+        "mitarbeiterin-mitarbeiter-hotelservice-a-50-hirslanden-hirslanden-klinik-beau-site",
+        "mitarbeiterin-collaboratore-trice-hotelservice-a-50-hirslanden-klinik-bern",
+        "addetta-addetto-al-servizio-alberghiero-a-50-hirslanden-klinik-bern-508627033e",
+        "mitarbeiterin-mitarbeiter-hotelservice-a-50-hirslanden-klinik-bern-rsk4jg"
       ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiterin-mitarbeiter-hotelservice-a-50-hirslanden-hirslanden-klinik-beau-site",
-          "mitarbeiterin-collaboratore-trice-hotelservice-a-50-hirslanden-klinik-beau-site"
+          "mitarbeiterin-collaboratore-trice-hotelservice-a-50-hirslanden-klinik-beau-site",
+          "mitarbeiterin-collaboratore-trice-hotelservice-a-50-hirslanden-klinik-bern",
+          "addetta-addetto-al-servizio-alberghiero-a-50-hirslanden-klinik-bern-508627033e"
         ],
         "en": [
           "mitarbeiterin-collaboratore-trice-hotelservice-a-50-hirslanden-klinik-beau-site",
@@ -3992,7 +4016,8 @@
           "mitarbeiterin-mitarbeiter-hotelservice-a-50-hirslanden-hirslanden-klinik-beau-site"
         ],
         "de": [
-          "mitarbeiterin-collaboratore-trice-hotelservice-a-50-hirslanden-klinik-beau-site"
+          "mitarbeiterin-collaboratore-trice-hotelservice-a-50-hirslanden-klinik-beau-site",
+          "mitarbeiterin-mitarbeiter-hotelservice-a-50-hirslanden-klinik-bern-rsk4jg"
         ]
       },
       "firstSeenAt": "2027-01-01T10:50:41.912Z",
@@ -5682,7 +5707,22 @@
       "streetAddress": "Hirslanden Corporate Office",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T11:09:52.635Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "network-administrator-ingegnere-romandie-a-80-100-hirslanden-klinik-geneve"
+        ],
+        "de": [
+          "network-administrator-ingenieur-romandie-a-80-100-hirslanden-klinik-geneve"
+        ],
+        "fr": [
+          "network-administrator-ingenieur-romandie-a-80-100-hirslanden-klinik-geneve"
+        ]
+      },
+      "previousSlugs": [
+        "network-administrator-ingegnere-romandie-a-80-100-hirslanden-klinik-geneve",
+        "network-administrator-ingenieur-romandie-a-80-100-hirslanden-klinik-geneve"
+      ]
     },
     {
       "id": "hirslanden-91d669b916d0",
@@ -6564,7 +6604,8 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "mitarbeiter-facility-management-a-80-hirslanden-hirslanden-klinik-linde"
+        "mitarbeiter-facility-management-a-80-hirslanden-hirslanden-klinik-linde",
+        "employee-facility-management-a-80-hirslanden-klinik-biel-bienne"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -6572,6 +6613,9 @@
         ],
         "fr": [
           "mitarbeiter-facility-management-a-80-hirslanden-hirslanden-klinik-linde"
+        ],
+        "en": [
+          "employee-facility-management-a-80-hirslanden-klinik-biel-bienne"
         ]
       },
       "firstSeenAt": "2026-12-08T21:29:06.515Z",
@@ -8089,7 +8133,21 @@
       "streetAddress": "Hirslanden Clinique Bois-Cerf",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-25T11:09:34.551Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "100-cdd-atsso-hirslanden-klinik-lausanne"
+        ],
+        "en": [
+          "100-cdd-atsso-hirslanden-klinik-lausanne"
+        ],
+        "de": [
+          "100-cdd-atsso-hirslanden-klinik-lausanne"
+        ]
+      },
+      "previousSlugs": [
+        "100-cdd-atsso-hirslanden-klinik-lausanne"
+      ]
     },
     {
       "id": "hirslanden-b081f0275a2e",
@@ -11301,11 +11359,13 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "med-practice-assistant-a-80-100-emergency-department-hirslanden-klinik-hirslanden-klinik-permanence",
-        "med-praxisassistentin-praxisassistent-a-80-100-notfallstation-hirslanden-hirslanden-klinik"
+        "med-praxisassistentin-praxisassistent-a-80-100-notfallstation-hirslanden-hirslanden-klinik",
+        "med-practice-assistant-a-80-100-emergency-department-hirslanden-klinik-bern"
       ],
       "previousSlugsByLocale": {
         "en": [
-          "med-practice-assistant-a-80-100-emergency-department-hirslanden-klinik-hirslanden-klinik-permanence"
+          "med-practice-assistant-a-80-100-emergency-department-hirslanden-klinik-hirslanden-klinik-permanence",
+          "med-practice-assistant-a-80-100-emergency-department-hirslanden-klinik-bern"
         ],
         "it": [
           "med-praxisassistentin-praxisassistent-a-80-100-notfallstation-hirslanden-hirslanden-klinik"
@@ -13661,7 +13721,8 @@
         "pflegeassistentin-pflegeassistent-a-80-100-hirslanden-hirslanden-klinik-beau-site",
         "assistente-di-cura-a-80-100-hirslanden-klinik-hirslanden-klinik-beau-site",
         "nursing-assistant-nursing-assistant-a-80-100-hirslanden-klinik-hirslanden-klinik-beau-site",
-        "aide-soignante-aide-soignant-a-80-100-hirslanden-klinik-hirslanden-klinik-beau-site"
+        "aide-soignante-aide-soignant-a-80-100-hirslanden-klinik-hirslanden-klinik-beau-site",
+        "pflegeassistentin-pflegeassistent-a-80-100-hirslanden-hirslanden-klinik-beau-site-yqk266"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -13675,6 +13736,9 @@
         "fr": [
           "pflegeassistentin-pflegeassistent-a-80-100-hirslanden-hirslanden-klinik-beau-site",
           "aide-soignante-aide-soignant-a-80-100-hirslanden-klinik-hirslanden-klinik-beau-site"
+        ],
+        "de": [
+          "pflegeassistentin-pflegeassistent-a-80-100-hirslanden-hirslanden-klinik-beau-site-yqk266"
         ]
       },
       "firstSeenAt": "2026-12-08T21:25:45.181Z",
@@ -20024,11 +20088,18 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "dipl-exp-anasthesiepflege-hf-nds-a-60-100-hirslanden-hirslanden-klinik-stephanshorn"
+        "dipl-exp-anasthesiepflege-hf-nds-a-60-100-hirslanden-hirslanden-klinik-stephanshorn",
+        "dipl-exp-anesthesia-care-hf-nds-a-60-100-hirslanden-klinik-st-gallen"
       ],
       "previousSlugsByLocale": {
         "fr": [
           "dipl-exp-anasthesiepflege-hf-nds-a-60-100-hirslanden-hirslanden-klinik-stephanshorn"
+        ],
+        "it": [
+          "dipl-exp-anesthesia-care-hf-nds-a-60-100-hirslanden-klinik-st-gallen"
+        ],
+        "en": [
+          "dipl-exp-anesthesia-care-hf-nds-a-60-100-hirslanden-klinik-st-gallen"
         ]
       },
       "firstSeenAt": "2026-12-08T21:28:47.981Z",
@@ -23352,12 +23423,14 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "stv-leiterin-leiter-a-op-klinik-permanence-80-100-hirslanden-hirslanden-klinik-permanence",
-        "stv-leiterin-leiter-a-op-klinik-permanence-80-100-hirslanden-klinik-permanence"
+        "stv-leiterin-leiter-a-op-klinik-permanence-80-100-hirslanden-klinik-permanence",
+        "testa-a-permanenza-clinica-op-80-100-hirslanden-klinik-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
           "stv-leiterin-leiter-a-op-klinik-permanence-80-100-hirslanden-hirslanden-klinik-permanence",
-          "stv-leiterin-leiter-a-op-klinik-permanence-80-100-hirslanden-klinik-permanence"
+          "stv-leiterin-leiter-a-op-klinik-permanence-80-100-hirslanden-klinik-permanence",
+          "testa-a-permanenza-clinica-op-80-100-hirslanden-klinik-bern"
         ]
       },
       "firstSeenAt": "2026-12-08T21:26:37.288Z",
@@ -23767,11 +23840,15 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "business-unit-controllerin-controller-a-80-100-hirslanden-hirslanden-klinik-hirslanden"
+        "business-unit-controllerin-controller-a-80-100-hirslanden-hirslanden-klinik-hirslanden",
+        "unita-di-business-controllerin-controller-a-80-100-hirslanden-klinik-zurich"
       ],
       "previousSlugsByLocale": {
         "fr": [
           "business-unit-controllerin-controller-a-80-100-hirslanden-hirslanden-klinik-hirslanden"
+        ],
+        "it": [
+          "unita-di-business-controllerin-controller-a-80-100-hirslanden-klinik-zurich"
         ]
       },
       "firstSeenAt": "2026-11-05T09:20:27.954Z",
@@ -25341,13 +25418,17 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "marketingspezialist-in-mit-schwerpunkt-socialmedia-a-80-hirslanden-hirslanden-klinik"
+          "marketingspezialist-in-mit-schwerpunkt-socialmedia-a-80-hirslanden-hirslanden-klinik",
+          "specialista-di-marketing-con-focus-sui-social-media-a-80-hirslanden-klinik-st-gallen"
         ],
         "en": [
           "marketingspezialist-in-mit-schwerpunkt-socialmedia-a-80-hirslanden-hirslanden-klinik"
         ],
         "fr": [
           "marketingspezialist-in-mit-schwerpunkt-socialmedia-a-80-hirslanden-hirslanden-klinik"
+        ],
+        "de": [
+          "marketingspezialist-in-mit-schwerpunkt-social-media-a-80-hirslanden-klinik-st-gallen"
         ]
       },
       "firstSeenAt": "2026-12-30T11:06:39.316Z",
@@ -25367,7 +25448,12 @@
       "streetAddress": "Hirslanden Klinik Stephanshorn",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-30T11:07:29.381Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugs": [
+        "marketingspezialist-in-mit-schwerpunkt-socialmedia-a-80-hirslanden-hirslanden-klinik",
+        "specialista-di-marketing-con-focus-sui-social-media-a-80-hirslanden-klinik-st-gallen",
+        "marketingspezialist-in-mit-schwerpunkt-social-media-a-80-hirslanden-klinik-st-gallen"
+      ]
     },
     {
       "id": "hirslanden-2a46ce81dd54",

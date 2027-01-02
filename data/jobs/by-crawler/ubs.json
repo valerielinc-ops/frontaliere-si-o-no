@@ -4291,17 +4291,20 @@
       "previousSlugs": [
         "office-manager-ilanz-80-100-ubs-ostschweiz",
         "geschaftsstellenleiterin-geschaftsstellenleiter-ilanz-80-100-ubs-ostschweiz",
-        "geschaftsstellenleiterin-geschaftsstellenleiter-ilanz-80-100-ubs-ilanz"
+        "geschaftsstellenleiterin-geschaftsstellenleiter-ilanz-80-100-ubs-ilanz",
+        "office-manager-ilanz-80-100-ubs-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
           "geschaftsstellenleiterin-geschaftsstellenleiter-ilanz-80-100-ubs-ostschweiz",
           "geschaftsstellenleiterin-geschaftsstellenleiter-ilanz-80-100-ubs-ilanz",
-          "office-manager-ilanz-80-100-ubs-ostschweiz"
+          "office-manager-ilanz-80-100-ubs-ostschweiz",
+          "office-manager-ilanz-80-100-ubs-zurich"
         ],
         "en": [
           "geschaftsstellenleiterin-geschaftsstellenleiter-ilanz-80-100-ubs-ostschweiz",
-          "geschaftsstellenleiterin-geschaftsstellenleiter-ilanz-80-100-ubs-ilanz"
+          "geschaftsstellenleiterin-geschaftsstellenleiter-ilanz-80-100-ubs-ilanz",
+          "office-manager-ilanz-80-100-ubs-zurich"
         ],
         "de": [
           "office-manager-ilanz-80-100-ubs-ostschweiz",
@@ -5555,7 +5558,8 @@
       },
       "previousSlugs": [
         "wealth-planner-und-vorsorgespezialist-in-region-ag-so-80-100-ubs-aargau-solothurn",
-        "wealth-planner-e-vorsorgespezialist-in-region-ag-so-80-100-ubs-aargau-solothurn"
+        "wealth-planner-e-vorsorgespezialist-in-region-ag-so-80-100-ubs-aargau-solothurn",
+        "wealth-planner-et-specialiste-en-prevoyance-region-ag-so-80-100-ubs-solothurn"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -5564,6 +5568,9 @@
         ],
         "en": [
           "wealth-planner-und-vorsorgespezialist-in-region-ag-so-80-100-ubs-aargau-solothurn"
+        ],
+        "fr": [
+          "wealth-planner-et-specialiste-en-prevoyance-region-ag-so-80-100-ubs-solothurn"
         ]
       },
       "firstSeenAt": "2026-12-03T09:15:45.673Z",
@@ -5942,7 +5949,8 @@
         "jobType": ""
       },
       "previousSlugs": [
-        "proxy-voting-securities-specialist-temporary-ubs-zurich"
+        "proxy-voting-securities-specialist-temporary-ubs-zurich",
+        "proxy-voting-securities-specialist-temporary-ubs-zurich-uhbwav"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -5950,6 +5958,12 @@
         ],
         "en": [
           "proxy-voting-securities-specialist-temporary-ubs-zurich"
+        ],
+        "de": [
+          "proxy-voting-securities-specialist-temporary-ubs-zurich-uhbwav"
+        ],
+        "fr": [
+          "proxy-voting-securities-specialist-temporary-ubs-zurich-uhbwav"
         ]
       },
       "firstSeenAt": "2026-12-03T21:19:03.882Z",
@@ -6524,17 +6538,21 @@
         "jobType": ""
       },
       "previousSlugs": [
-        "conseiller-ere-clientele-privee-affluent-international-80-100-ubs-suisse-romande"
+        "conseiller-ere-clientele-privee-affluent-international-80-100-ubs-suisse-romande",
+        "advisor-ere-private-clientele-affifluent-international-80-100-ubs-geneve"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "conseiller-ere-clientele-privee-affluent-international-80-100-ubs-suisse-romande"
+          "conseiller-ere-clientele-privee-affluent-international-80-100-ubs-suisse-romande",
+          "advisor-ere-private-clientele-affifluent-international-80-100-ubs-geneve"
         ],
         "en": [
-          "conseiller-ere-clientele-privee-affluent-international-80-100-ubs-suisse-romande"
+          "conseiller-ere-clientele-privee-affluent-international-80-100-ubs-suisse-romande",
+          "advisor-ere-private-clientele-affifluent-international-80-100-ubs-geneve"
         ],
         "de": [
-          "conseiller-ere-clientele-privee-affluent-international-80-100-ubs-suisse-romande"
+          "conseiller-ere-clientele-privee-affluent-international-80-100-ubs-suisse-romande",
+          "advisor-ere-private-clientele-affifluent-international-80-100-ubs-geneve"
         ]
       },
       "firstSeenAt": "2026-11-18T21:20:16.867Z",
@@ -7579,11 +7597,11 @@
     },
     {
       "id": "ubs-7f6c70e18863",
-      "slug": "senior-client-advisor-affluent-eaux-vives-ubs-suisse-romande",
+      "slug": "senior-client-consulente-affluent-eaux-vives-ubs-geneve",
       "slugByLocale": {
-        "it": "senior-client-advisor-affluent-eaux-vives-ubs-suisse-romande",
-        "en": "senior-client-advisor-affluent-eaux-vives-ubs-suisse-romande",
-        "de": "senior-client-advisor-affluent-eaux-vives-ubs-suisse-romande",
+        "it": "senior-client-consulente-affluent-eaux-vives-ubs-geneve",
+        "en": "senior-client-adviser-affluent-eaux-vives-ubs-geneve",
+        "de": "senior-client-berater-affluent-eaux-vives-ubs-geneve",
         "fr": "senior-client-advisor-affluent-geneva-ubs-suisse-romande"
       },
       "company": "UBS",
@@ -7692,21 +7710,30 @@
         ],
         "it": [
           "senior-client-advisor-affluent-geneva-ubs-suisse-romande",
-          "senior-client-advisor-affluent-geneva-ubs-geneve"
+          "senior-client-advisor-affluent-geneva-ubs-geneve",
+          "senior-client-consulente-affluent-eaux-vives-ubs-zurich",
+          "senior-client-advisor-affluent-eaux-vives-ubs-suisse-romande"
         ],
         "en": [
           "senior-client-advisor-affluent-geneva-ubs-suisse-romande",
-          "senior-client-advisor-affluent-geneva-ubs-geneve"
+          "senior-client-advisor-affluent-geneva-ubs-geneve",
+          "senior-client-adviser-affluent-eaux-vives-ubs-zurich",
+          "senior-client-advisor-affluent-eaux-vives-ubs-suisse-romande"
         ],
         "de": [
           "senior-client-advisor-affluent-geneva-ubs-suisse-romande",
-          "senior-client-advisor-affluent-geneva-ubs-geneve"
+          "senior-client-advisor-affluent-geneva-ubs-geneve",
+          "senior-client-berater-affluent-eaux-vives-ubs-zurich",
+          "senior-client-advisor-affluent-eaux-vives-ubs-suisse-romande"
         ]
       },
       "previousSlugs": [
         "senior-client-advisor-affluent-eaux-vives-ubs-suisse-romande",
         "senior-client-advisor-affluent-geneva-ubs-suisse-romande",
-        "senior-client-advisor-affluent-geneva-ubs-geneve"
+        "senior-client-advisor-affluent-geneva-ubs-geneve",
+        "senior-client-consulente-affluent-eaux-vives-ubs-zurich",
+        "senior-client-adviser-affluent-eaux-vives-ubs-zurich",
+        "senior-client-berater-affluent-eaux-vives-ubs-zurich"
       ],
       "firstSeenAt": "2026-12-16T22:46:56.303Z",
       "salaryMin": 103000,
@@ -9388,12 +9415,14 @@
         "conseiller-ere-clientele-entreprises-lausanne-ubs-suisse-romande",
         "adviser-ere-clientele-enterprises-lausanne-ubs-suisse-romande",
         "berater-ere-clientele-enterprises-lausanne-ubs-suisse-romande",
-        "conseiller-ere-clientele-entreprises-lausanne-ubs-lausanne"
+        "conseiller-ere-clientele-entreprises-lausanne-ubs-lausanne",
+        "adviser-ere-clientele-enterprises-losanna-ubs-lausanne"
       ],
       "previousSlugsByLocale": {
         "it": [
           "conseiller-ere-clientele-entreprises-lausanne-ubs-suisse-romande",
-          "conseiller-ere-clientele-entreprises-lausanne-ubs-lausanne"
+          "conseiller-ere-clientele-entreprises-lausanne-ubs-lausanne",
+          "adviser-ere-clientele-enterprises-losanna-ubs-lausanne"
         ],
         "en": [
           "adviser-ere-clientele-enterprises-lausanne-ubs-suisse-romande",

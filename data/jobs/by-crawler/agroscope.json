@@ -354,12 +354,14 @@
           "risorse-umane-leiter-in-agroscope-posieux",
           "responsabile-hr-agroscope-wadenswil",
           "hr-leiter-in-agroscope-posieux",
-          "hr-leiter-in-agroscope-wadenswil"
+          "hr-leiter-in-agroscope-wadenswil",
+          "responsabile-hr-agroscope-bern"
         ],
         "de": [
           "hr-leiter-in-agroscope-wadenswil",
           "responsabile-hr-agroscope-wadenswil",
-          "responsabile-hr-agroscope-posieux"
+          "responsabile-hr-agroscope-posieux",
+          "hr-leiter-in-agroscope-bern"
         ],
         "en": [
           "hr-leiter-in-agroscope-wadenswil",
@@ -383,7 +385,9 @@
         "hr-leiter-in-agroscope-posieux",
         "hr-manager-agroscope-wadenswil",
         "responsable-rh-agroscope-wadenswil",
-        "responsabile-hr-agroscope-posieux"
+        "responsabile-hr-agroscope-posieux",
+        "responsabile-hr-agroscope-bern",
+        "hr-leiter-in-agroscope-bern"
       ],
       "salaryMin": 110500,
       "salaryMax": 178000,
@@ -456,7 +460,8 @@
         "de": [
           "technische-hilfskraft-im-futterbau-agroscope-wadenswil",
           "assistente-tecnico-nella-costruzione-di-foraggi-agroscope-wadenswil",
-          "assistente-tecnico-nella-costruzione-di-foraggi-agroscope-posieux"
+          "assistente-tecnico-nella-costruzione-di-foraggi-agroscope-posieux",
+          "technische-hilfskraft-im-futterbau-agroscope-bern"
         ],
         "en": [
           "technische-hilfskraft-im-futterbau-agroscope-wadenswil",
@@ -473,14 +478,17 @@
         "it": [
           "technische-hilfskraft-im-futterbau-agroscope-posieux",
           "assistente-tecnico-nella-costruzione-di-foraggi-agroscope-wadenswil",
-          "technische-hilfskraft-im-futterbau-agroscope-wadenswil"
+          "technische-hilfskraft-im-futterbau-agroscope-wadenswil",
+          "assistente-tecnico-nella-costruzione-di-foraggi-agroscope-bern"
         ]
       },
       "previousSlugs": [
         "technische-hilfskraft-im-futterbau-agroscope-wadenswil",
         "assistente-tecnico-nella-costruzione-di-foraggi-agroscope-wadenswil",
         "technische-hilfskraft-im-futterbau-agroscope-posieux",
-        "assistente-tecnico-nella-costruzione-di-foraggi-agroscope-posieux"
+        "assistente-tecnico-nella-costruzione-di-foraggi-agroscope-posieux",
+        "assistente-tecnico-nella-costruzione-di-foraggi-agroscope-bern",
+        "technische-hilfskraft-im-futterbau-agroscope-bern"
       ],
       "salaryMin": 94000,
       "salaryMax": 158500,
@@ -943,7 +951,8 @@
         "it": [
           "apprendista-come-chemielaborant-in-cfc-agroscope-posieux",
           "lernende-als-chemielaborant-in-efz-agroscope-posieux",
-          "lernende-als-chemielaborant-in-efz-agroscope-wadenswil"
+          "lernende-als-chemielaborant-in-efz-agroscope-wadenswil",
+          "apprendista-laboratorista-in-chimica-afc-agroscope-bern"
         ],
         "en": [
           "lernende-als-chemielaborant-in-efz-agroscope-posieux",
@@ -957,14 +966,17 @@
         ],
         "de": [
           "apprendista-laboratorista-in-chimica-afc-agroscope-posieux",
-          "lernende-als-chemielaborant-in-efz-agroscope-wadenswil"
+          "lernende-als-chemielaborant-in-efz-agroscope-wadenswil",
+          "lernende-als-chemielaborant-in-efz-agroscope-bern"
         ]
       },
       "previousSlugs": [
         "apprendista-come-chemielaborant-in-cfc-agroscope-posieux",
         "lernende-als-chemielaborant-in-efz-agroscope-posieux",
         "apprendista-laboratorista-in-chimica-afc-agroscope-posieux",
-        "lernende-als-chemielaborant-in-efz-agroscope-wadenswil"
+        "lernende-als-chemielaborant-in-efz-agroscope-wadenswil",
+        "apprendista-laboratorista-in-chimica-afc-agroscope-bern",
+        "lernende-als-chemielaborant-in-efz-agroscope-bern"
       ],
       "salaryMin": 10000,
       "salaryMax": 18200,

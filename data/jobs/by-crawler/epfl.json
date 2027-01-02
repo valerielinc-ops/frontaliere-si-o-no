@@ -2461,6 +2461,9 @@
         ],
         "de": [
           "postdoc-epfl-lausanne"
+        ],
+        "en": [
+          "postdoc-epfl-lausanne-jg3irb"
         ]
       },
       "firstSeenAt": "2026-08-14T10:18:01.685Z",
@@ -2482,7 +2485,11 @@
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-15T09:04:14.678Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugs": [
+        "postdoc-epfl-lausanne",
+        "postdoc-epfl-lausanne-jg3irb"
+      ]
     },
     {
       "id": "epfl-68046edc6ee9",

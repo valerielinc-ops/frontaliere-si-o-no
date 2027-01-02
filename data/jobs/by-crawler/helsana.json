@@ -1760,11 +1760,19 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "senior-controller-projekte-esg-a-60-80-helsana-dubendorf-stettbach"
+        "senior-controller-projekte-esg-a-60-80-helsana-dubendorf-stettbach",
+        "controller-senior-progetti-esg-a-60-80-helsana-dubendorf",
+        "senior-project-esg-controller-a-60-80-helsana-dubendorf"
       ],
       "previousSlugsByLocale": {
         "fr": [
           "senior-controller-projekte-esg-a-60-80-helsana-dubendorf-stettbach"
+        ],
+        "it": [
+          "controller-senior-progetti-esg-a-60-80-helsana-dubendorf"
+        ],
+        "en": [
+          "senior-project-esg-controller-a-60-80-helsana-dubendorf"
         ]
       },
       "firstSeenAt": "2026-12-19T01:06:13.773Z",
@@ -1938,7 +1946,23 @@
       "streetAddress": "Dübendorf-Stettbach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-17T10:34:59.396Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "security-ingegnere-a-80-100-helsana-dubendorf"
+        ],
+        "en": [
+          "security-engineer-m-f-other-80-100-helsana-dubendorf"
+        ],
+        "fr": [
+          "security-ingenieur-a-80-100-helsana-dubendorf"
+        ]
+      },
+      "previousSlugs": [
+        "security-ingegnere-a-80-100-helsana-dubendorf",
+        "security-engineer-m-f-other-80-100-helsana-dubendorf",
+        "security-ingenieur-a-80-100-helsana-dubendorf"
+      ]
     },
     {
       "id": "helsana-db2cbb3f3bfc",
@@ -2263,7 +2287,19 @@
       "streetAddress": "Dübendorf-Stettbach",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T10:34:57.943Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "digital-content-marketing-specialista-a-80-100-helsana-dubendorf"
+        ],
+        "fr": [
+          "digital-content-marketing-specialiste-a-80-100-helsana-dubendorf"
+        ]
+      },
+      "previousSlugs": [
+        "digital-content-marketing-specialista-a-80-100-helsana-dubendorf",
+        "digital-content-marketing-specialiste-a-80-100-helsana-dubendorf"
+      ]
     },
     {
       "id": "helsana-41afd10c44aa",

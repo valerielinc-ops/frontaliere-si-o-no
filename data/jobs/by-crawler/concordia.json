@@ -1469,7 +1469,21 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-29T11:09:09.798Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "en": [
+          "devops-client-engineer-w-m-d-80-100-concordia-luzern-q5o2fd"
+        ],
+        "de": [
+          "devops-client-engineer-w-m-d-80-100-concordia-luzern-q5o2fd"
+        ],
+        "fr": [
+          "devops-client-engineer-w-m-d-80-100-concordia-luzern-q5o2fd"
+        ]
+      },
+      "previousSlugs": [
+        "devops-client-engineer-w-m-d-80-100-concordia-luzern-q5o2fd"
+      ]
     },
     {
       "id": "concordia-8d582a0756c9",
@@ -2058,7 +2072,10 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "kundenberater-in-temporar-100-in-affoltern-am-albis-concordia-affoltern-am-albis",
-        "consulente-alla-clientela-temporaneo-a-100-ad-affoltern-am-albis-concordia-affoltern-am-albis"
+        "consulente-alla-clientela-temporaneo-a-100-ad-affoltern-am-albis-concordia-affoltern-am-albis",
+        "temporary-customer-advisor-100-in-affoltern-am-albis-concordia-affoltern-am-albis-tslj0g",
+        "kundenberater-in-temporar-100-in-affoltern-am-albis-concordia-affoltern-am-albis-tslj0g",
+        "conseiller-ere-clientele-temporaire-100-a-affoltern-am-albis-concordia-affoltern-am-albis-tslj0g"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2067,14 +2084,17 @@
         ],
         "en": [
           "consulente-alla-clientela-temporaneo-a-100-ad-affoltern-am-albis-concordia-affoltern-am-albis",
-          "kundenberater-in-temporar-100-in-affoltern-am-albis-concordia-affoltern-am-albis"
+          "kundenberater-in-temporar-100-in-affoltern-am-albis-concordia-affoltern-am-albis",
+          "temporary-customer-advisor-100-in-affoltern-am-albis-concordia-affoltern-am-albis-tslj0g"
         ],
         "de": [
-          "consulente-alla-clientela-temporaneo-a-100-ad-affoltern-am-albis-concordia-affoltern-am-albis"
+          "consulente-alla-clientela-temporaneo-a-100-ad-affoltern-am-albis-concordia-affoltern-am-albis",
+          "kundenberater-in-temporar-100-in-affoltern-am-albis-concordia-affoltern-am-albis-tslj0g"
         ],
         "fr": [
           "consulente-alla-clientela-temporaneo-a-100-ad-affoltern-am-albis-concordia-affoltern-am-albis",
-          "kundenberater-in-temporar-100-in-affoltern-am-albis-concordia-affoltern-am-albis"
+          "kundenberater-in-temporar-100-in-affoltern-am-albis-concordia-affoltern-am-albis",
+          "conseiller-ere-clientele-temporaire-100-a-affoltern-am-albis-concordia-affoltern-am-albis-tslj0g"
         ]
       },
       "firstSeenAt": "2026-10-15T09:14:12.019Z",
@@ -3295,11 +3315,15 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "senior-client-engineer-w-m-d-80-100-concordia-luzern"
+        "senior-client-engineer-w-m-d-80-100-concordia-luzern",
+        "senior-client-engineer-w-m-d-80-100-concordia-luzern-fnhiqw"
       ],
       "previousSlugsByLocale": {
         "it": [
           "senior-client-engineer-w-m-d-80-100-concordia-luzern"
+        ],
+        "de": [
+          "senior-client-engineer-w-m-d-80-100-concordia-luzern-fnhiqw"
         ]
       },
       "firstSeenAt": "2026-09-19T22:53:52.908Z",

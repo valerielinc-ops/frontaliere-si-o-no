@@ -243,7 +243,23 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T13:50:52.658Z",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "previousSlugsByLocale": {
+        "it": [
+          "product-development-ingegnere-hand-tools-100-w-m-div-ref303971q-bosch-thermotechnik-ag-solothurn"
+        ],
+        "en": [
+          "product-development-engineer-hand-tools-100-f-m-div-ref303971q-bosch-thermotechnik-ag-solothurn"
+        ],
+        "fr": [
+          "product-development-ingenieur-hand-tools-100-w-m-div-ref303971q-bosch-thermotechnik-ag-solothurn"
+        ]
+      },
+      "previousSlugs": [
+        "product-development-ingegnere-hand-tools-100-w-m-div-ref303971q-bosch-thermotechnik-ag-solothurn",
+        "product-development-engineer-hand-tools-100-f-m-div-ref303971q-bosch-thermotechnik-ag-solothurn",
+        "product-development-ingenieur-hand-tools-100-w-m-div-ref303971q-bosch-thermotechnik-ag-solothurn"
+      ]
     },
     {
       "title": "Teamleader Technikteam (w/m/div.) 100% - REF303957Q",
@@ -657,10 +673,18 @@
       "previousSlugsByLocale": {
         "fr": [
           "back-office-manager-bosch-power-tools-100-w-m-div-ref303401k-bosch-solothurn-zuchwil"
+        ],
+        "it": [
+          "back-office-manager-bosch-power-tools-100-f-m-altro-ref303401k-bosch-thermotechnik-ag-solothurn"
+        ],
+        "en": [
+          "back-office-manager-bosch-power-tools-100-f-m-other-ref303401k-bosch-thermotechnik-ag-solothurn"
         ]
       },
       "previousSlugs": [
-        "back-office-manager-bosch-power-tools-100-w-m-div-ref303401k-bosch-solothurn-zuchwil"
+        "back-office-manager-bosch-power-tools-100-w-m-div-ref303401k-bosch-solothurn-zuchwil",
+        "back-office-manager-bosch-power-tools-100-f-m-altro-ref303401k-bosch-thermotechnik-ag-solothurn",
+        "back-office-manager-bosch-power-tools-100-f-m-other-ref303401k-bosch-thermotechnik-ag-solothurn"
       ]
     }
   ]

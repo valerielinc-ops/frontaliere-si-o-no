@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "capo-partita-in-cucina-60-100-bar-acht-heiden",
         "en": "chef-de-partie-40-m-w-d-41-60-100-heiden-hotelheiden-ch-ch",
-        "de": "chef-de-partie-40-m-w-d-41-60-100-heiden-hotelheiden-ch-ch",
+        "de": "chef-de-partie-m-w-d-60-100-bar-acht-heiden",
         "fr": "chef-de-partie-40-m-w-d-41-60-100-heiden-hotelheiden-ch-ch"
       },
       "company": "Bar Acht",
@@ -56,6 +56,9 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
+          "chef-de-partie-40-m-w-d-41-60-100-heiden-hotelheiden-ch-ch"
+        ],
+        "de": [
           "chef-de-partie-40-m-w-d-41-60-100-heiden-hotelheiden-ch-ch"
         ]
       },

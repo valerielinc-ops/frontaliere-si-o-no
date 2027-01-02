@@ -363,7 +363,19 @@
       "streetAddress": "Eschen (FL) oder Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-28T22:31:56.032Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "application-ingegnere-ebanking-operations-e-recruiting-llb-gruppe-stellen-zurich"
+        ],
+        "fr": [
+          "application-ingenieur-ebanking-operations-e-recruiting-llb-gruppe-stellen-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "application-ingegnere-ebanking-operations-e-recruiting-llb-gruppe-stellen-zurich",
+        "application-ingenieur-ebanking-operations-e-recruiting-llb-gruppe-stellen-zurich"
+      ]
     }
   ]
 }

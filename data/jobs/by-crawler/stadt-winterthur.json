@@ -6405,9 +6405,9 @@
     {
       "id": "stadt-winterthur-8600",
       "externalId": "8600",
-      "slug": "assistenza-agli-stage-50-100-durata-limitata-per-3-12-mesi-alterszentrum-bruhlgut-stadt-winterthur-winterthur-3c4b73e6",
+      "slug": "praktikum-pflege-50-100-befristet-per-3-bis-12-monate-alterszentrum-bruhlgut-stadt-winterthur",
       "slugByLocale": {
-        "it": "assistenza-agli-stage-50-100-durata-limitata-per-3-12-mesi-alterszentrum-bruhlgut-stadt-winterthur-winterthur-3c4b73e6",
+        "it": "praktikum-pflege-50-100-befristet-per-3-bis-12-monate-alterszentrum-bruhlgut-stadt-winterthur",
         "en": "internship-care-50-100-limited-duration-for-3-to-12-months-alterszentrum-bruhlgut-stadt-winterthur-winterthur-3c4b73e6",
         "de": "praktikum-pflege-50-100-befristet-fur-3-bis-12-monate-alterszentrum-bruhlgut-stadt-3c4b73e6",
         "fr": "soins-de-stagiaire-50-100-duree-limitee-de-3-a-12-mois-alterszentrum-bruhlgut-stadt-winterthur-winterthur-3c4b73e6"
@@ -6460,17 +6460,24 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
+        "assistenza-agli-stage-50-100-durata-limitata-per-3-12-mesi-alterszentrum-bruhlgut-stadt-winterthur-winterthur-3c4b73e6",
         "praktikum-pflege-50-100-befristet-fur-3-bis-12-monate-alterszentrum-bruhlgut-stadt-3c4b73e6"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "praktikum-pflege-50-100-befristet-fur-3-bis-12-monate-alterszentrum-bruhlgut-stadt-3c4b73e6"
+          "praktikum-pflege-50-100-befristet-fur-3-bis-12-monate-alterszentrum-bruhlgut-stadt-3c4b73e6",
+          "assistenza-agli-stage-50-100-durata-limitata-per-3-12-mesi-alterszentrum-bruhlgut-stadt-winterthur-winterthur-3c4b73e6"
         ],
         "en": [
+          "assistenza-agli-stage-50-100-durata-limitata-per-3-12-mesi-alterszentrum-bruhlgut-stadt-winterthur-winterthur-3c4b73e6",
           "praktikum-pflege-50-100-befristet-fur-3-bis-12-monate-alterszentrum-bruhlgut-stadt-3c4b73e6"
         ],
         "fr": [
+          "assistenza-agli-stage-50-100-durata-limitata-per-3-12-mesi-alterszentrum-bruhlgut-stadt-winterthur-winterthur-3c4b73e6",
           "praktikum-pflege-50-100-befristet-fur-3-bis-12-monate-alterszentrum-bruhlgut-stadt-3c4b73e6"
+        ],
+        "de": [
+          "assistenza-agli-stage-50-100-durata-limitata-per-3-12-mesi-alterszentrum-bruhlgut-stadt-winterthur-winterthur-3c4b73e6"
         ]
       },
       "firstSeenAt": "2027-01-01T10:10:08.733Z",
@@ -6583,12 +6590,12 @@
     {
       "id": "stadt-winterthur-8688",
       "externalId": "8688",
-      "slug": "portfolio-e-assetmanager-in-80-100-stadt-winterthur",
+      "slug": "gestore-trice-di-portafoglio-e-asset-manager-80-100-stadt-winterthur-winterthur-5ecca0f2",
       "slugByLocale": {
         "de": "portfolio-und-assetmanager-in-80-100-stadt-winterthur-winterthur-5ecca0f2",
-        "it": "portfolio-e-assetmanager-in-80-100-stadt-winterthur",
-        "en": "portfolio-und-assetmanager-in-80-100-stadt-winterthur-winterthur-5ecca0f2",
-        "fr": "portfolio-und-assetmanager-in-80-100-stadt-winterthur-winterthur-5ecca0f2"
+        "it": "gestore-trice-di-portafoglio-e-asset-manager-80-100-stadt-winterthur-winterthur-5ecca0f2",
+        "en": "portfolio-and-asset-manager-80-100-stadt-winterthur-winterthur-5ecca0f2",
+        "fr": "gestionnaire-de-portefeuille-et-d-actifs-80-100-stadt-winterthur-winterthur-5ecca0f2"
       },
       "slugDisambiguator": "5ecca0f2",
       "company": "Stadt Winterthur",
@@ -6640,10 +6647,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "portfolio-und-assetmanager-in-80-100-stadt-winterthur-winterthur-5ecca0f2",
+          "portfolio-e-assetmanager-in-80-100-stadt-winterthur"
+        ],
+        "en": [
+          "portfolio-e-assetmanager-in-80-100-stadt-winterthur",
           "portfolio-und-assetmanager-in-80-100-stadt-winterthur-winterthur-5ecca0f2"
+        ],
+        "fr": [
+          "portfolio-e-assetmanager-in-80-100-stadt-winterthur",
+          "portfolio-und-assetmanager-in-80-100-stadt-winterthur-winterthur-5ecca0f2"
+        ],
+        "de": [
+          "portfolio-e-assetmanager-in-80-100-stadt-winterthur"
         ]
       },
       "previousSlugs": [
+        "portfolio-e-assetmanager-in-80-100-stadt-winterthur",
         "portfolio-und-assetmanager-in-80-100-stadt-winterthur-winterthur-5ecca0f2"
       ],
       "salaryMin": 80500,

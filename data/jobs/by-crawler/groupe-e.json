@@ -70,7 +70,22 @@
       "streetAddress": "Granges-Paccot - Plexus",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-04T10:36:26.578Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "head-it-digital-cio-m-f-80-100-groupe-e-granges-paccot"
+        ],
+        "en": [
+          "head-it-digital-cio-m-f-80-100-groupe-e-granges-paccot"
+        ],
+        "de": [
+          "head-it-digital-cio-m-w-80-100-groupe-e-granges-paccot"
+        ]
+      },
+      "previousSlugs": [
+        "head-it-digital-cio-m-f-80-100-groupe-e-granges-paccot",
+        "head-it-digital-cio-m-w-80-100-groupe-e-granges-paccot"
+      ]
     },
     {
       "id": "groupe-e-a0d3090ba41e",
@@ -2833,7 +2848,8 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "technico-commercial-solaire-photovoltaique-h-f-80-100-groupe-e-matran-mad-4",
-        "technico-commercial-solaire-photovoltaique-region-broye-h-f-80-100-groupe-e-matran-mad-4"
+        "technico-commercial-solaire-photovoltaique-region-broye-h-f-80-100-groupe-e-matran-mad-4",
+        "technico-commercial-solaire-photovoltaique-region-broye-h-f-80-100-groupe-e-matran"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2849,7 +2865,8 @@
           "technico-commercial-solaire-photovoltaique-region-broye-h-f-80-100-groupe-e-matran-mad-4"
         ],
         "fr": [
-          "technico-commercial-solaire-photovoltaique-region-broye-h-f-80-100-groupe-e-matran-mad-4"
+          "technico-commercial-solaire-photovoltaique-region-broye-h-f-80-100-groupe-e-matran-mad-4",
+          "technico-commercial-solaire-photovoltaique-region-broye-h-f-80-100-groupe-e-matran"
         ]
       },
       "firstSeenAt": "2026-11-04T21:28:26.838Z",

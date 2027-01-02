@@ -6322,12 +6322,12 @@
     },
     {
       "id": "anker-swiss-f4ee2a527e1e",
-      "slug": "plattenleger-100-anker-swiss-ticino-ag-biel-bienne-f4ee2a52",
+      "slug": "piastre-100-anker-swiss-ticino-ag-biel-bienne-f4ee2a52",
       "slugByLocale": {
         "de": "plattenleger-100-anker-swiss-ticino-ag-biel-bienne-f4ee2a52",
-        "it": "plattenleger-100-anker-swiss-ticino-ag-biel-bienne-f4ee2a52",
-        "en": "plattenleger-100-anker-swiss-ticino-ag-biel-bienne-f4ee2a52",
-        "fr": "plattenleger-100-anker-swiss-ticino-ag-biel-bienne-f4ee2a52"
+        "it": "piastre-100-anker-swiss-ticino-ag-biel-bienne-f4ee2a52",
+        "en": "plates-100-anker-swiss-ticino-ag-biel-bienne-f4ee2a52",
+        "fr": "plaques-100-anker-swiss-ticino-ag-biel-bienne-f4ee2a52"
       },
       "slugDisambiguator": "f4ee2a52",
       "company": "Anker Swiss Ticino AG",
@@ -6388,7 +6388,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T11:11:45.082Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-21T21:43:48.423Z"
+      "firstSeenAt": "2026-11-21T21:43:48.423Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "plattenleger-100-anker-swiss-ticino-ag-biel-bienne-f4ee2a52"
+        ],
+        "en": [
+          "plattenleger-100-anker-swiss-ticino-ag-biel-bienne-f4ee2a52"
+        ],
+        "fr": [
+          "plattenleger-100-anker-swiss-ticino-ag-biel-bienne-f4ee2a52"
+        ]
+      }
     },
     {
       "id": "anker-swiss-09a4384aa09f",

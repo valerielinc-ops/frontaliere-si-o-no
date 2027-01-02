@@ -5,9 +5,9 @@
   "jobs": [
     {
       "id": "integra-biosciences-33b677ab0fbd",
-      "slug": "logistiker-cfc-m-w-d-100-integra-biosciences-zizers",
+      "slug": "addetto-a-alla-logistica-efz-m-f-d-100-integra-biosciences-zizers",
       "slugByLocale": {
-        "it": "logistiker-cfc-m-w-d-100-integra-biosciences-zizers",
+        "it": "addetto-a-alla-logistica-efz-m-f-d-100-integra-biosciences-zizers",
         "en": "logistics-efz-m-f-d-100-integra-biosciences-zizers",
         "de": "logistiker-efz-m-w-d-100-integra-biosciences-ch",
         "fr": "logistique-efz-m-f-d-100-integra-biosciences-zizers"
@@ -58,16 +58,23 @@
       "pensumMax": 100,
       "previousSlugsByLocale": {
         "it": [
-          "logistiker-efz-m-w-d-100-integra-biosciences-ch"
+          "logistiker-efz-m-w-d-100-integra-biosciences-ch",
+          "logistiker-cfc-m-w-d-100-integra-biosciences-zizers"
         ],
         "en": [
+          "logistiker-cfc-m-w-d-100-integra-biosciences-zizers",
           "logistiker-efz-m-w-d-100-integra-biosciences-ch"
         ],
         "fr": [
+          "logistiker-cfc-m-w-d-100-integra-biosciences-zizers",
           "logistiker-efz-m-w-d-100-integra-biosciences-ch"
+        ],
+        "de": [
+          "logistiker-cfc-m-w-d-100-integra-biosciences-zizers"
         ]
       },
       "previousSlugs": [
+        "logistiker-cfc-m-w-d-100-integra-biosciences-zizers",
         "logistiker-efz-m-w-d-100-integra-biosciences-ch"
       ],
       "salaryMin": 58000,

@@ -6268,9 +6268,9 @@
       },
       "slugByLocale": {
         "it": "elettricista-pemsa-mendrisio-b5740ca0c0",
-        "en": "elettricista-pemsa-mendrisio-ne77nv",
-        "de": "elettricista-pemsa-mendrisio-ne77nv",
-        "fr": "elettricista-pemsa-mendrisio-ne77nv"
+        "en": "elettricista-pemsa-mendrisio",
+        "de": "elettricista-pemsa-mendrisio",
+        "fr": "elettricista-pemsa-mendrisio"
       },
       "id": "pemsa-0627de1fc3eb",
       "salaryMin": 65500,
@@ -6312,17 +6312,17 @@
         "en": [
           "electricity-pemsa-mendrisio",
           "elettricista-pemsa-mendrisio-b5740ca0c0",
-          "elettricista-pemsa-mendrisio"
+          "elettricista-pemsa-mendrisio-ne77nv"
         ],
         "de": [
           "strom-pemsa-mendrisio",
           "elettricista-pemsa-mendrisio-b5740ca0c0",
-          "elettricista-pemsa-mendrisio"
+          "elettricista-pemsa-mendrisio-ne77nv"
         ],
         "fr": [
           "electricite-pemsa-mendrisio",
           "elettricista-pemsa-mendrisio-b5740ca0c0",
-          "elettricista-pemsa-mendrisio"
+          "elettricista-pemsa-mendrisio-ne77nv"
         ]
       }
     },
@@ -11909,7 +11909,23 @@
       "streetAddress": "Estavayer-le-Lac",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-07T21:27:00.794Z"
+      "firstSeenAt": "2026-12-07T21:27:00.794Z",
+      "previousSlugsByLocale": {
+        "en": [
+          "manager-di-progetto-nel-settore-dei-quadri-elettrici-pemsa-estavayer"
+        ],
+        "de": [
+          "verantwortlicher-di-progetto-nel-settore-dei-quadri-elettrici-pemsa-estavayer"
+        ],
+        "fr": [
+          "responsable-di-progetto-nel-settore-dei-quadri-elettrici-pemsa-estavayer"
+        ]
+      },
+      "previousSlugs": [
+        "manager-di-progetto-nel-settore-dei-quadri-elettrici-pemsa-estavayer",
+        "verantwortlicher-di-progetto-nel-settore-dei-quadri-elettrici-pemsa-estavayer",
+        "responsable-di-progetto-nel-settore-dei-quadri-elettrici-pemsa-estavayer"
+      ]
     },
     {
       "title": "Installatore di porte e armadi (M/F)",
@@ -14275,15 +14291,18 @@
       "previousSlugsByLocale": {
         "en": [
           "installatore-idraulico-pemsa-mendrisio",
-          "installatore-idraulico-pemsa-mendrisio-b1aaa3e849"
+          "installatore-idraulico-pemsa-mendrisio-b1aaa3e849",
+          "hydraulic-installer-pemsa-mendrisio-1ks0pn"
         ],
         "de": [
           "installatore-idraulico-pemsa-mendrisio",
-          "installatore-idraulico-pemsa-mendrisio-b1aaa3e849"
+          "installatore-idraulico-pemsa-mendrisio-b1aaa3e849",
+          "hydraulikinstallateur-pemsa-mendrisio-1ks0pn"
         ],
         "fr": [
           "installatore-idraulico-pemsa-mendrisio",
-          "installatore-idraulico-pemsa-mendrisio-b1aaa3e849"
+          "installatore-idraulico-pemsa-mendrisio-b1aaa3e849",
+          "installation-hydraulique-pemsa-mendrisio-1ks0pn"
         ],
         "it": [
           "installatore-idraulico-pemsa-mendrisio"
@@ -14291,7 +14310,10 @@
       },
       "previousSlugs": [
         "installatore-idraulico-pemsa-mendrisio",
-        "installatore-idraulico-pemsa-mendrisio-b1aaa3e849"
+        "installatore-idraulico-pemsa-mendrisio-b1aaa3e849",
+        "hydraulic-installer-pemsa-mendrisio-1ks0pn",
+        "hydraulikinstallateur-pemsa-mendrisio-1ks0pn",
+        "installation-hydraulique-pemsa-mendrisio-1ks0pn"
       ]
     },
     {
@@ -14367,7 +14389,10 @@
         "hydraulik-pemsa-lugano",
         "hydraulique-pemsa-lugano",
         "idraulico-pemsa-lugano",
-        "idraulico-pemsa-lugano-cc41f8db64"
+        "idraulico-pemsa-lugano-cc41f8db64",
+        "idraulation-pemsa-lugano-5mhtvh",
+        "idraulierung-pemsa-lugano-5mhtvh",
+        "l-idraulation-pemsa-lugano-5mhtvh"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -14379,17 +14404,20 @@
         "en": [
           "hydraulic-pemsa-lugano",
           "idraulico-pemsa-lugano",
-          "idraulico-pemsa-lugano-cc41f8db64"
+          "idraulico-pemsa-lugano-cc41f8db64",
+          "idraulation-pemsa-lugano-5mhtvh"
         ],
         "de": [
           "hydraulik-pemsa-lugano",
           "idraulico-pemsa-lugano",
-          "idraulico-pemsa-lugano-cc41f8db64"
+          "idraulico-pemsa-lugano-cc41f8db64",
+          "idraulierung-pemsa-lugano-5mhtvh"
         ],
         "fr": [
           "hydraulique-pemsa-lugano",
           "idraulico-pemsa-lugano",
-          "idraulico-pemsa-lugano-cc41f8db64"
+          "idraulico-pemsa-lugano-cc41f8db64",
+          "l-idraulation-pemsa-lugano-5mhtvh"
         ]
       }
     },
@@ -14985,15 +15013,18 @@
       "previousSlugsByLocale": {
         "en": [
           "idraulico-pemsa-mendrisio",
-          "idraulico-pemsa-mendrisio-aaf959cd6c"
+          "idraulico-pemsa-mendrisio-aaf959cd6c",
+          "idraulation-pemsa-mendrisio-5micmr"
         ],
         "de": [
           "idraulico-pemsa-mendrisio",
-          "idraulico-pemsa-mendrisio-aaf959cd6c"
+          "idraulico-pemsa-mendrisio-aaf959cd6c",
+          "idraulierung-pemsa-mendrisio-5micmr"
         ],
         "fr": [
           "idraulico-pemsa-mendrisio",
-          "idraulico-pemsa-mendrisio-aaf959cd6c"
+          "idraulico-pemsa-mendrisio-aaf959cd6c",
+          "l-idraulation-pemsa-mendrisio-5micmr"
         ],
         "it": [
           "idraulico-pemsa-mendrisio"
@@ -15001,7 +15032,10 @@
       },
       "previousSlugs": [
         "idraulico-pemsa-mendrisio",
-        "idraulico-pemsa-mendrisio-aaf959cd6c"
+        "idraulico-pemsa-mendrisio-aaf959cd6c",
+        "idraulation-pemsa-mendrisio-5micmr",
+        "idraulierung-pemsa-mendrisio-5micmr",
+        "l-idraulation-pemsa-mendrisio-5micmr"
       ]
     },
     {
@@ -16710,15 +16744,18 @@
       "previousSlugsByLocale": {
         "en": [
           "idraulico-pemsa-lugano",
-          "idraulico-pemsa-lugano-17a0c1bafc"
+          "idraulico-pemsa-lugano-17a0c1bafc",
+          "idraulation-pemsa-lugano-5mkcj6"
         ],
         "de": [
           "idraulico-pemsa-lugano",
-          "idraulico-pemsa-lugano-17a0c1bafc"
+          "idraulico-pemsa-lugano-17a0c1bafc",
+          "idraulierung-pemsa-lugano-5mkcj6"
         ],
         "fr": [
           "idraulico-pemsa-lugano",
-          "idraulico-pemsa-lugano-17a0c1bafc"
+          "idraulico-pemsa-lugano-17a0c1bafc",
+          "l-idraulation-pemsa-lugano-5mkcj6"
         ],
         "it": [
           "idraulico-pemsa-lugano-17a0c1bafc"
@@ -16726,7 +16763,10 @@
       },
       "previousSlugs": [
         "idraulico-pemsa-lugano",
-        "idraulico-pemsa-lugano-17a0c1bafc"
+        "idraulico-pemsa-lugano-17a0c1bafc",
+        "idraulation-pemsa-lugano-5mkcj6",
+        "idraulierung-pemsa-lugano-5mkcj6",
+        "l-idraulation-pemsa-lugano-5mkcj6"
       ]
     },
     {
@@ -17429,7 +17469,9 @@
         "saldatore-tubista-pemsa-lugano-7ac7b43c08",
         "saldatore-tubista-pemsa-lugano",
         "soudeur-tuyauteur-pemsa-lugano",
-        "saldatore-tubista-pemsa-lugano-eeb9b80d9b"
+        "saldatore-tubista-pemsa-lugano-eeb9b80d9b",
+        "pipe-welder-pemsa-lugano-uq9sa2",
+        "rohrschweisser-pemsa-lugano-uq9sa2"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -17446,11 +17488,13 @@
         ],
         "en": [
           "saldatore-tubista-pemsa-lugano",
-          "saldatore-tubista-pemsa-lugano-eeb9b80d9b"
+          "saldatore-tubista-pemsa-lugano-eeb9b80d9b",
+          "pipe-welder-pemsa-lugano-uq9sa2"
         ],
         "de": [
           "saldatore-tubista-pemsa-lugano",
-          "saldatore-tubista-pemsa-lugano-eeb9b80d9b"
+          "saldatore-tubista-pemsa-lugano-eeb9b80d9b",
+          "rohrschweisser-pemsa-lugano-uq9sa2"
         ],
         "fr": [
           "saldatore-tubista-pemsa-lugano",
@@ -20600,7 +20644,23 @@
       "validThroughSource": "source",
       "crawledAt": "2027-01-02T09:12:48.707Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/operatore-operatrice-addetto-a-alla-levigatura-2692509"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/operatore-operatrice-addetto-a-alla-levigatura-2692509",
+      "previousSlugsByLocale": {
+        "en": [
+          "operatore-operatrice-associate-alla-levigatura-pemsa-estavayer"
+        ],
+        "de": [
+          "operatore-operatrice-mitarbeiter-in-alla-levigatura-pemsa-estavayer"
+        ],
+        "fr": [
+          "operatore-operatrice-prepose-e-alla-levigatura-pemsa-estavayer"
+        ]
+      },
+      "previousSlugs": [
+        "operatore-operatrice-associate-alla-levigatura-pemsa-estavayer",
+        "operatore-operatrice-mitarbeiter-in-alla-levigatura-pemsa-estavayer",
+        "operatore-operatrice-prepose-e-alla-levigatura-pemsa-estavayer"
+      ]
     },
     {
       "title": "Aiuto piastrellista (M/F)",
@@ -24300,7 +24360,8 @@
         ],
         "fr": [
           "responsabile-di-squadra-infrastrutture-industriali-linee-elettriche-ferroviarie-pemsa-lausanne",
-          "responsabile-di-squadra-infrastrutture-industriali-linee-elettriche-ferroviarie-pemsa-lausanne-d3c9d3c478"
+          "responsabile-di-squadra-infrastrutture-industriali-linee-elettriche-ferroviarie-pemsa-lausanne-d3c9d3c478",
+          "chef-d-equipe-infrastructures-industrielles-lignes-electriques-ferroviaires-pemsa-lausanne-cbce42"
         ],
         "it": [
           "responsabile-di-squadra-infrastrutture-industriali-linee-elettriche-ferroviarie-pemsa-lausanne"
@@ -24308,7 +24369,8 @@
       },
       "previousSlugs": [
         "responsabile-di-squadra-infrastrutture-industriali-linee-elettriche-ferroviarie-pemsa-lausanne-d3c9d3c478",
-        "responsabile-di-squadra-infrastrutture-industriali-linee-elettriche-ferroviarie-pemsa-lausanne"
+        "responsabile-di-squadra-infrastrutture-industriali-linee-elettriche-ferroviarie-pemsa-lausanne",
+        "chef-d-equipe-infrastructures-industrielles-lignes-electriques-ferroviaires-pemsa-lausanne-cbce42"
       ]
     },
     {
@@ -24478,7 +24540,8 @@
         "electrician-installer-afc-repairs-after-sales-service-pemsa-lausanne",
         "elektroinstallateur-afc-reparaturen-kundendienst-pemsa-lausanne",
         "installatore-elettricista-afc-riparazioni-assistenza-post-vendita-pemsa-lausanne-91a991a774",
-        "installatore-elettricista-afc-riparazioni-assistenza-post-vendita-pemsa-lausanne"
+        "installatore-elettricista-afc-riparazioni-assistenza-post-vendita-pemsa-lausanne",
+        "installateur-electricien-afc-reparations-service-apres-vente-pemsa-lausanne-ygpnez"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -24497,7 +24560,8 @@
         ],
         "fr": [
           "installatore-elettricista-afc-riparazioni-assistenza-post-vendita-pemsa-lausanne",
-          "installatore-elettricista-afc-riparazioni-assistenza-post-vendita-pemsa-lausanne-91a991a774"
+          "installatore-elettricista-afc-riparazioni-assistenza-post-vendita-pemsa-lausanne-91a991a774",
+          "installateur-electricien-afc-reparations-service-apres-vente-pemsa-lausanne-ygpnez"
         ]
       }
     },
@@ -24569,7 +24633,10 @@
       "previousSlugs": [
         "piastrellista-qualificato-pemsa-lausanne-943a7bbcf4",
         "piastrellista-qualificato-pemsa-lausanne-cc8b2dccc6",
-        "piastrellista-qualificato-pemsa-lausanne"
+        "piastrellista-qualificato-pemsa-lausanne",
+        "qualified-tile-pemsa-lausanne-0z109w",
+        "qualifiziertes-tile-pemsa-lausanne-0z109w",
+        "tuiles-qualifiees-pemsa-lausanne-0z109w"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -24578,15 +24645,18 @@
         ],
         "en": [
           "piastrellista-qualificato-pemsa-lausanne",
-          "piastrellista-qualificato-pemsa-lausanne-cc8b2dccc6"
+          "piastrellista-qualificato-pemsa-lausanne-cc8b2dccc6",
+          "qualified-tile-pemsa-lausanne-0z109w"
         ],
         "de": [
           "piastrellista-qualificato-pemsa-lausanne",
-          "piastrellista-qualificato-pemsa-lausanne-cc8b2dccc6"
+          "piastrellista-qualificato-pemsa-lausanne-cc8b2dccc6",
+          "qualifiziertes-tile-pemsa-lausanne-0z109w"
         ],
         "fr": [
           "piastrellista-qualificato-pemsa-lausanne",
-          "piastrellista-qualificato-pemsa-lausanne-cc8b2dccc6"
+          "piastrellista-qualificato-pemsa-lausanne-cc8b2dccc6",
+          "tuiles-qualifiees-pemsa-lausanne-0z109w"
         ]
       }
     },

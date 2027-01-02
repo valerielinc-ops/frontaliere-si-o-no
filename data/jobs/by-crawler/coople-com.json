@@ -335,14 +335,27 @@
           "pflegehelfer-in-altendorf-coople-com-ch"
         ],
         "en": [
-          "pflegehelfer-in-altendorf-coople-com-ch"
+          "pflegehelfer-in-altendorf-coople-com-ch",
+          "nursing-assistant-coople-ag-altendorf-1f2ffa",
+          "nursing-assistant-coople-ag-altendorf-4hurf8"
         ],
         "fr": [
-          "pflegehelfer-in-altendorf-coople-com-ch"
+          "pflegehelfer-in-altendorf-coople-com-ch",
+          "aide-soignant-e-coople-ag-altendorf-q5x727"
+        ],
+        "de": [
+          "pflegehelfer-in-altendorf-coople-com-ch-4hurf8"
         ]
       },
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T22:33:23.806Z"
+      "crawlerMissAt": "2027-01-01T22:33:23.806Z",
+      "previousSlugs": [
+        "pflegehelfer-in-altendorf-coople-com-ch",
+        "nursing-assistant-coople-ag-altendorf-1f2ffa",
+        "nursing-assistant-coople-ag-altendorf-4hurf8",
+        "aide-soignant-e-coople-ag-altendorf-q5x727",
+        "pflegehelfer-in-altendorf-coople-com-ch-4hurf8"
+      ]
     },
     {
       "id": "coople-com-2782fe55eaaa",
@@ -737,7 +750,8 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "pflegehelfer-in-srk-oder-ags-uetikon-am-see-coople-com-ch",
-        "pflegehelfer-in-srk-o-ags-coople-ag-uetikon-am-see"
+        "pflegehelfer-in-srk-o-ags-coople-ag-uetikon-am-see",
+        "pflegehelfer-in-srk-oder-ags-uetikon-am-see-coople-com-ch-nhhmtm"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -748,7 +762,8 @@
           "pflegehelfer-in-srk-o-ags-coople-ag-uetikon-am-see"
         ],
         "de": [
-          "pflegehelfer-in-srk-o-ags-coople-ag-uetikon-am-see"
+          "pflegehelfer-in-srk-o-ags-coople-ag-uetikon-am-see",
+          "pflegehelfer-in-srk-oder-ags-uetikon-am-see-coople-com-ch-nhhmtm"
         ],
         "fr": [
           "pflegehelfer-in-srk-o-ags-coople-ag-uetikon-am-see"
@@ -846,7 +861,8 @@
       "firstSeenAt": "2027-01-01T10:30:53.031Z",
       "previousSlugsByLocale": {
         "it": [
-          "fachfrau-fachmann-gesundheit-fage-efz-horgen-coople-com-ch"
+          "fachfrau-fachmann-gesundheit-fage-efz-horgen-coople-com-ch",
+          "fachfrau-fachmann-gesundheit-fage-cfc-coople-ag-horgen"
         ],
         "en": [
           "fachfrau-fachmann-gesundheit-fage-efz-horgen-coople-com-ch"
@@ -856,7 +872,11 @@
         ]
       },
       "crawlerMissStreak": 1,
-      "crawlerMissAt": "2027-01-01T22:33:23.806Z"
+      "crawlerMissAt": "2027-01-01T22:33:23.806Z",
+      "previousSlugs": [
+        "fachfrau-fachmann-gesundheit-fage-efz-horgen-coople-com-ch",
+        "fachfrau-fachmann-gesundheit-fage-cfc-coople-ag-horgen"
+      ]
     },
     {
       "id": "coople-com-a16386acbdf9",
@@ -1265,7 +1285,8 @@
       "previousSlugs": [
         "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen-c97481dc4c",
         "pflegeassistent-in-oder-pflegehelfer-in-srk-munsingen-coople-com-ch-2",
-        "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen"
+        "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen",
+        "pflegeassistent-in-oder-pflegehelfer-in-srk-munsingen-coople-com-ch-pu8eak"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1281,7 +1302,8 @@
         "de": [
           "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen-c97481dc4c",
           "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen",
-          "pflegeassistent-in-oder-pflegehelfer-in-srk-munsingen-coople-com-ch-2"
+          "pflegeassistent-in-oder-pflegehelfer-in-srk-munsingen-coople-com-ch-2",
+          "pflegeassistent-in-oder-pflegehelfer-in-srk-munsingen-coople-com-ch-pu8eak"
         ],
         "fr": [
           "pflegeassistent-in-o-pflegehelfer-in-srk-coople-ag-munsingen-c97481dc4c",
@@ -4303,10 +4325,14 @@
         ],
         "de": [
           "plongeur-geneve-coople-com-ch"
+        ],
+        "fr": [
+          "plongeur-coople-ag-geneve"
         ]
       },
       "previousSlugs": [
-        "plongeur-geneve-coople-com-ch"
+        "plongeur-geneve-coople-com-ch",
+        "plongeur-coople-ag-geneve"
       ],
       "salaryMin": 67500,
       "salaryMax": 83500,
@@ -4388,10 +4414,14 @@
         ],
         "fr": [
           "verkaufsmitarbeiter-ebikon-coople-com-ch"
+        ],
+        "de": [
+          "verkaufsmitarbeiter-coople-ag-ebikon"
         ]
       },
       "previousSlugs": [
-        "verkaufsmitarbeiter-ebikon-coople-com-ch"
+        "verkaufsmitarbeiter-ebikon-coople-com-ch",
+        "verkaufsmitarbeiter-coople-ag-ebikon"
       ],
       "salaryMin": 79500,
       "salaryMax": 124000,
@@ -4417,7 +4447,7 @@
       "slugByLocale": {
         "en": "buffet-zurich-coople-com-ch",
         "it": "buffet-zurich-coople-com-ch",
-        "de": "buffet-zurich-coople-com-ch",
+        "de": "bufett-coople-ag-zurich",
         "fr": "buffet-zurich-coople-com-ch"
       },
       "company": "Coople AG",
@@ -4482,7 +4512,18 @@
       "validThrough": "2027-04-02T10:43:38.119Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2027-01-02T10:43:38.119Z",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "previousSlugsByLocale": {
+        "en": [
+          "buffet-coople-ag-zurich"
+        ],
+        "de": [
+          "buffet-zurich-coople-com-ch"
+        ]
+      },
+      "previousSlugs": [
+        "buffet-coople-ag-zurich"
+      ]
     },
     {
       "id": "coople-com-caea660f3be8",
@@ -4490,8 +4531,8 @@
       "slugByLocale": {
         "de": "verkaufsmitarbeiter-in-lager-und-warenpflege-zurich-coople-com-ch",
         "it": "verkaufsmitarbeiter-in-magazzino-e-warenpflege-coople-ag-zurich",
-        "en": "verkaufsmitarbeiter-in-lager-und-warenpflege-zurich-coople-com-ch",
-        "fr": "verkaufsmitarbeiter-in-lager-und-warenpflege-zurich-coople-com-ch"
+        "en": "sales-associate-warehouse-and-merchandise-care-coople-ag-zurich",
+        "fr": "employe-e-de-vente-entrepot-et-entretien-des-marchandises-coople-ag-zurich"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -4540,6 +4581,12 @@
       "previousSlugsByLocale": {
         "it": [
           "verkaufsmitarbeiter-in-lager-und-warenpflege-zurich-coople-com-ch"
+        ],
+        "en": [
+          "verkaufsmitarbeiter-in-lager-und-warenpflege-zurich-coople-com-ch"
+        ],
+        "fr": [
+          "verkaufsmitarbeiter-in-lager-und-warenpflege-zurich-coople-com-ch"
         ]
       },
       "previousSlugs": [
@@ -4565,12 +4612,12 @@
     },
     {
       "id": "coople-com-298d40bf1071",
-      "slug": "produktionsmitarbeiter-in-verpackung-konigskuchen-luzern-coople-com-ch",
+      "slug": "addetto-a-alla-produzione-e-al-confezionamento-della-torta-dei-re-coople-ag-luzern",
       "slugByLocale": {
         "de": "produktionsmitarbeiter-in-verpackung-konigskuchen-luzern-coople-com-ch",
-        "it": "produktionsmitarbeiter-in-verpackung-konigskuchen-luzern-coople-com-ch",
-        "en": "produktionsmitarbeiter-in-verpackung-konigskuchen-luzern-coople-com-ch",
-        "fr": "produktionsmitarbeiter-in-verpackung-konigskuchen-luzern-coople-com-ch"
+        "it": "addetto-a-alla-produzione-e-al-confezionamento-della-torta-dei-re-coople-ag-luzern",
+        "en": "production-worker-king-cake-packaging-coople-ag-luzern",
+        "fr": "employe-e-de-production-emballage-de-gateaux-des-rois-coople-ag-luzern"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -4632,16 +4679,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-04-02T10:43:38.112Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-02T10:43:38.112Z"
+      "firstSeenAt": "2027-01-02T10:43:38.112Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "produktionsmitarbeiter-in-verpackung-konigskuchen-luzern-coople-com-ch"
+        ],
+        "en": [
+          "produktionsmitarbeiter-in-verpackung-konigskuchen-luzern-coople-com-ch"
+        ],
+        "fr": [
+          "produktionsmitarbeiter-in-verpackung-konigskuchen-luzern-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-f1dfeb3e86d3",
-      "slug": "event-servicemitarbeitende-zurich-coople-com-ch",
+      "slug": "evento-personale-di-servizio-coople-ag-zurich",
       "slugByLocale": {
         "de": "event-servicemitarbeitende-zurich-coople-com-ch",
-        "it": "event-servicemitarbeitende-zurich-coople-com-ch",
-        "en": "event-servicemitarbeitende-zurich-coople-com-ch",
-        "fr": "event-servicemitarbeitende-zurich-coople-com-ch"
+        "it": "evento-personale-di-servizio-coople-ag-zurich",
+        "en": "event-service-staff-coople-ag-zurich",
+        "fr": "evenement-personnel-de-service-coople-ag-zurich"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -4703,7 +4761,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-04-02T10:43:38.111Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2027-01-02T10:43:38.111Z"
+      "firstSeenAt": "2027-01-02T10:43:38.111Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "event-servicemitarbeitende-zurich-coople-com-ch"
+        ],
+        "en": [
+          "event-servicemitarbeitende-zurich-coople-com-ch"
+        ],
+        "fr": [
+          "event-servicemitarbeitende-zurich-coople-com-ch"
+        ]
+      }
     },
     {
       "id": "coople-com-5cded1742f74",
@@ -4711,8 +4780,8 @@
       "slugByLocale": {
         "de": "verkauf-von-schmuck-i-poubel-jewellery-pop-up-17-12-26-30-01-27-i-zurich-coople-com-ch",
         "it": "vendita-von-schmuck-i-poubel-jewellery-pop-up-17-12-26-30-01-27-i-coople-ag-zurich",
-        "en": "verkauf-von-schmuck-i-poubel-jewellery-pop-up-17-12-26-30-01-27-i-zurich-coople-com-ch",
-        "fr": "verkauf-von-schmuck-i-poubel-jewellery-pop-up-17-12-26-30-01-27-i-zurich-coople-com-ch"
+        "en": "jewelry-sales-i-poubel-jewellery-pop-up-dec-17-2026-jan-30-2027-i-coople-ag-zurich",
+        "fr": "vente-de-bijoux-i-poubel-jewellery-pop-up-17-12-26-30-01-27-i-coople-ag-zurich"
       },
       "company": "Coople AG",
       "companyKey": "coople-com",
@@ -4760,6 +4829,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "verkauf-von-schmuck-i-poubel-jewellery-pop-up-17-12-26-30-01-27-i-zurich-coople-com-ch"
+        ],
+        "en": [
+          "verkauf-von-schmuck-i-poubel-jewellery-pop-up-17-12-26-30-01-27-i-zurich-coople-com-ch"
+        ],
+        "fr": [
           "verkauf-von-schmuck-i-poubel-jewellery-pop-up-17-12-26-30-01-27-i-zurich-coople-com-ch"
         ]
       },

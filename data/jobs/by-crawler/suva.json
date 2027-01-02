@@ -72,7 +72,19 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-04-01T11:07:19.789Z",
       "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 2
+      "retranslationAttempts": 2,
+      "previousSlugsByLocale": {
+        "it": [
+          "analista-all-genders-80-100-suva-luzern"
+        ],
+        "fr": [
+          "analyste-all-genders-80-100-suva-luzern"
+        ]
+      },
+      "previousSlugs": [
+        "analista-all-genders-80-100-suva-luzern",
+        "analyste-all-genders-80-100-suva-luzern"
+      ]
     },
     {
       "id": "suva-f42c7c17317c",
@@ -141,7 +153,19 @@
       "streetAddress": "Luzern, Luzern 6004 Schweiz",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-18T11:07:19.028Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "risorse-umane-application-manager-sap-successfactors-80-100-suva-luzern"
+        ],
+        "fr": [
+          "ressources-humaines-application-manager-sap-successfactors-80-100-suva-luzern"
+        ]
+      },
+      "previousSlugs": [
+        "risorse-umane-application-manager-sap-successfactors-80-100-suva-luzern",
+        "ressources-humaines-application-manager-sap-successfactors-80-100-suva-luzern"
+      ]
     },
     {
       "id": "suva-8cfeb210d5bd",

@@ -10,7 +10,7 @@
         "it": "preformazione-infermieristica-chuv-lausanne-a08c235296",
         "en": "nursing-pre-training-chuv-lausanne",
         "de": "krankenpflegevorschulung-chuv-lausanne",
-        "fr": "pre-stage-en-soins-infirmiers-chuv-317587"
+        "fr": "pre-stage-en-soins-infirmiers-chuv-lausanne"
       },
       "company": "CHUV",
       "companyKey": "chuv",
@@ -73,7 +73,8 @@
           "pre-stage-en-soins-infirmiers-chuv-317587"
         ],
         "fr": [
-          "preformazione-infermieristica-chuv-lausanne"
+          "preformazione-infermieristica-chuv-lausanne",
+          "pre-stage-en-soins-infirmiers-chuv-317587"
         ]
       },
       "firstSeenAt": "2026-12-28T22:55:30.778Z",
@@ -1791,7 +1792,7 @@
         "it": "apprendista-laboratorista-afc-indirizzo-chimica-chuv-lausanne-774bec",
         "en": "laboratory-technician-apprentice-chemistry-option-federal-vet-diploma-chuv-lausanne",
         "de": "auszubildende-laborantin-e-cfc-option-chemie-chuv-lausanne-774bec",
-        "fr": "apprenti-e-laborantin-e-cfc-option-chimie-chuv-319907"
+        "fr": "apprenti-e-laborantin-e-cfc-option-chimie-chuv-lausanne"
       },
       "company": "CHUV",
       "companyKey": "chuv",
@@ -1838,7 +1839,9 @@
       "referenceCode": "14091-ST-888-2026",
       "previousSlugs": [
         "apprenti-e-laborantin-e-cfc-option-chimie-chuv-318265",
-        "apprenti-e-laborantin-e-cfc-option-chimie-chuv-319907"
+        "apprenti-e-laborantin-e-cfc-option-chimie-chuv-319907",
+        "apprentice-laboratory-technician-cfc-specializing-in-chemistry-chuv-lausanne",
+        "auszubildende-laborantin-e-cfc-option-chemie-chuv-lausanne"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1847,14 +1850,17 @@
         ],
         "en": [
           "apprenti-e-laborantin-e-cfc-option-chimie-chuv-318265",
-          "apprenti-e-laborantin-e-cfc-option-chimie-chuv-319907"
+          "apprenti-e-laborantin-e-cfc-option-chimie-chuv-319907",
+          "apprentice-laboratory-technician-cfc-specializing-in-chemistry-chuv-lausanne"
         ],
         "de": [
           "apprenti-e-laborantin-e-cfc-option-chimie-chuv-318265",
-          "apprenti-e-laborantin-e-cfc-option-chimie-chuv-319907"
+          "apprenti-e-laborantin-e-cfc-option-chimie-chuv-319907",
+          "auszubildende-laborantin-e-cfc-option-chemie-chuv-lausanne"
         ],
         "fr": [
-          "apprenti-e-laborantin-e-cfc-option-chimie-chuv-318265"
+          "apprenti-e-laborantin-e-cfc-option-chimie-chuv-318265",
+          "apprenti-e-laborantin-e-cfc-option-chimie-chuv-319907"
         ]
       },
       "firstSeenAt": "2026-12-28T22:55:28.661Z",
@@ -2018,7 +2024,8 @@
       "referenceCode": "14010-AD-230-2026",
       "previousSlugs": [
         "collaborateur-trice-auxiliaire-pour-la-gestion-des-archives-en-psychiatrie-chuv-prilly-site-de-cery",
-        "collaborateur-trice-auxiliaire-pour-la-gestion-des-archives-en-psychiatrie-chuv-319086"
+        "collaborateur-trice-auxiliaire-pour-la-gestion-des-archives-en-psychiatrie-chuv-319086",
+        "collaborateur-trice-auxiliaire-pour-la-gestion-des-archives-en-psychiatrie-chuv-prilly"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2034,7 +2041,8 @@
           "collaborateur-trice-auxiliaire-pour-la-gestion-des-archives-en-psychiatrie-chuv-319086"
         ],
         "fr": [
-          "collaborateur-trice-auxiliaire-pour-la-gestion-des-archives-en-psychiatrie-chuv-prilly-site-de-cery"
+          "collaborateur-trice-auxiliaire-pour-la-gestion-des-archives-en-psychiatrie-chuv-prilly-site-de-cery",
+          "collaborateur-trice-auxiliaire-pour-la-gestion-des-archives-en-psychiatrie-chuv-prilly"
         ]
       },
       "firstSeenAt": "2026-12-28T22:54:35.584Z",
@@ -3358,17 +3366,25 @@
       "department": "DP - Dpt de psychiatrie",
       "referenceCode": "14130-IN-230-2026",
       "previousSlugs": [
-        "infirmier-ere-pour-le-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-320125"
+        "infirmier-ere-pour-le-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-320125",
+        "infermiera-per-il-servizio-universitario-di-psichiatria-avanzata-chuv-lausanne",
+        "infirmier-ere-pour-le-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-lausanne",
+        "infirmier-ere-pour-le-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-prilly"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "infirmier-ere-pour-le-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-320125"
+          "infirmier-ere-pour-le-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-320125",
+          "infermiera-per-il-servizio-universitario-di-psichiatria-avanzata-chuv-lausanne"
         ],
         "en": [
           "infirmier-ere-pour-le-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-320125"
         ],
         "de": [
           "infirmier-ere-pour-le-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-320125"
+        ],
+        "fr": [
+          "infirmier-ere-pour-le-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-lausanne",
+          "infirmier-ere-pour-le-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-prilly"
         ]
       },
       "firstSeenAt": "2026-12-28T22:54:13.249Z",
@@ -3628,7 +3644,8 @@
       "referenceCode": "14134-IN-230-2026",
       "previousSlugs": [
         "physiotherapeute-pour-le-service-de-psychiatrie-generale-chuv-prilly-site-de-cery",
-        "physiotherapeute-pour-le-service-de-psychiatrie-generale-chuv-320147"
+        "physiotherapeute-pour-le-service-de-psychiatrie-generale-chuv-320147",
+        "physiotherapeute-pour-le-service-de-psychiatrie-generale-chuv-prilly"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3644,7 +3661,8 @@
           "physiotherapeute-pour-le-service-de-psychiatrie-generale-chuv-320147"
         ],
         "fr": [
-          "physiotherapeute-pour-le-service-de-psychiatrie-generale-chuv-prilly-site-de-cery"
+          "physiotherapeute-pour-le-service-de-psychiatrie-generale-chuv-prilly-site-de-cery",
+          "physiotherapeute-pour-le-service-de-psychiatrie-generale-chuv-prilly"
         ]
       },
       "firstSeenAt": "2026-12-28T22:54:10.071Z",
@@ -3807,17 +3825,25 @@
       "department": "DP - Dpt de psychiatrie",
       "referenceCode": "14020-MT-230-2026",
       "previousSlugs": [
-        "ergotherapeute-pour-le-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-319165"
+        "ergotherapeute-pour-le-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-319165",
+        "ergoterapista-per-il-servizio-universitario-di-psichiatria-avanzata-chuv-lausanne",
+        "ergotherapeute-pour-le-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-lausanne",
+        "ergotherapeute-pour-le-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-prilly"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "ergotherapeute-pour-le-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-319165"
+          "ergotherapeute-pour-le-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-319165",
+          "ergoterapista-per-il-servizio-universitario-di-psichiatria-avanzata-chuv-lausanne"
         ],
         "en": [
           "ergotherapeute-pour-le-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-319165"
         ],
         "de": [
           "ergotherapeute-pour-le-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-319165"
+        ],
+        "fr": [
+          "ergotherapeute-pour-le-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-lausanne",
+          "ergotherapeute-pour-le-service-universitaire-de-psychiatrie-de-l-age-avance-chuv-prilly"
         ]
       },
       "firstSeenAt": "2026-12-28T22:54:07.944Z",
@@ -5142,17 +5168,25 @@
       "department": "DP - Dpt de psychiatrie",
       "referenceCode": "13686-ME-230-2026",
       "previousSlugs": [
-        "medecin-hospitalier-ere-ou-medecin-associe-e-aupres-du-supaa-chuv-316645"
+        "medecin-hospitalier-ere-ou-medecin-associe-e-aupres-du-supaa-chuv-316645",
+        "medico-ospedaliero-o-medico-associato-con-supaa-chuv-yverdon-les-bains",
+        "medecin-hospitalier-ere-ou-medecin-associe-e-aupres-du-supaa-chuv-yverdon-les-bains",
+        "medecin-hospitalier-ere-ou-medecin-associe-e-aupres-du-supaa-chuv-prilly"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "medecin-hospitalier-ere-ou-medecin-associe-e-aupres-du-supaa-chuv-316645"
+          "medecin-hospitalier-ere-ou-medecin-associe-e-aupres-du-supaa-chuv-316645",
+          "medico-ospedaliero-o-medico-associato-con-supaa-chuv-yverdon-les-bains"
         ],
         "en": [
           "medecin-hospitalier-ere-ou-medecin-associe-e-aupres-du-supaa-chuv-316645"
         ],
         "de": [
           "medecin-hospitalier-ere-ou-medecin-associe-e-aupres-du-supaa-chuv-316645"
+        ],
+        "fr": [
+          "medecin-hospitalier-ere-ou-medecin-associe-e-aupres-du-supaa-chuv-yverdon-les-bains",
+          "medecin-hospitalier-ere-ou-medecin-associe-e-aupres-du-supaa-chuv-prilly"
         ]
       },
       "firstSeenAt": "2026-12-28T22:55:08.498Z",
@@ -5577,23 +5611,31 @@
       "referenceCode": "13732-IN-230-2026",
       "previousSlugs": [
         "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-majeurs-upch-chuv-prilly-site-de-cery",
-        "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-majeurs-upch-chuv-317085"
+        "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-majeurs-upch-chuv-317085",
+        "assc-in-stsa-unita-di-ospedalizzazione-per-major-upch-chuv-lausanne",
+        "assc-in-stsa-hospitalization-unit-for-majors-upch-chuv-lausanne",
+        "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-majeurs-upch-chuv-lausanne",
+        "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-majeurs-upch-chuv-prilly"
       ],
       "previousSlugsByLocale": {
         "it": [
           "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-majeurs-upch-chuv-317085",
-          "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-majeurs-upch-chuv-prilly-site-de-cery"
+          "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-majeurs-upch-chuv-prilly-site-de-cery",
+          "assc-in-stsa-unita-di-ospedalizzazione-per-major-upch-chuv-lausanne"
         ],
         "en": [
           "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-majeurs-upch-chuv-317085",
-          "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-majeurs-upch-chuv-prilly-site-de-cery"
+          "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-majeurs-upch-chuv-prilly-site-de-cery",
+          "assc-in-stsa-hospitalization-unit-for-majors-upch-chuv-lausanne"
         ],
         "de": [
           "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-majeurs-upch-chuv-prilly-site-de-cery",
           "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-majeurs-upch-chuv-317085"
         ],
         "fr": [
-          "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-majeurs-upch-chuv-prilly-site-de-cery"
+          "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-majeurs-upch-chuv-prilly-site-de-cery",
+          "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-majeurs-upch-chuv-lausanne",
+          "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-majeurs-upch-chuv-prilly"
         ]
       },
       "firstSeenAt": "2026-12-28T22:54:31.334Z",
@@ -5669,23 +5711,31 @@
       "referenceCode": "13979-IN-230-2026",
       "previousSlugs": [
         "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-prilly-site-de-cery",
-        "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-318866"
+        "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-318866",
+        "assc-in-stsa-unita-di-ospedalizzazione-per-minori-upmh-chuv-lausanne",
+        "assc-in-stsa-hospitalization-unit-for-minors-upmh-chuv-lausanne",
+        "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-lausanne",
+        "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-prilly"
       ],
       "previousSlugsByLocale": {
         "it": [
           "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-318866",
-          "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-prilly-site-de-cery"
+          "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-prilly-site-de-cery",
+          "assc-in-stsa-unita-di-ospedalizzazione-per-minori-upmh-chuv-lausanne"
         ],
         "en": [
           "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-318866",
-          "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-prilly-site-de-cery"
+          "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-prilly-site-de-cery",
+          "assc-in-stsa-hospitalization-unit-for-minors-upmh-chuv-lausanne"
         ],
         "de": [
           "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-prilly-site-de-cery",
           "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-318866"
         ],
         "fr": [
-          "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-prilly-site-de-cery"
+          "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-prilly-site-de-cery",
+          "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-lausanne",
+          "assc-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-prilly"
         ]
       },
       "firstSeenAt": "2026-12-28T22:54:32.401Z",
@@ -5761,23 +5811,31 @@
       "referenceCode": "13248-PS-230-2026",
       "previousSlugs": [
         "ase-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-prilly-site-de-cery",
-        "ase-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-313787"
+        "ase-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-313787",
+        "ase-in-stsa-unita-di-ospedalizzazione-per-minori-upmh-chuv-lausanne",
+        "ase-in-stsa-hospitalization-unit-for-minors-upmh-chuv-lausanne",
+        "ase-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-lausanne",
+        "ase-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-prilly"
       ],
       "previousSlugsByLocale": {
         "it": [
           "ase-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-313787",
-          "ase-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-prilly-site-de-cery"
+          "ase-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-prilly-site-de-cery",
+          "ase-in-stsa-unita-di-ospedalizzazione-per-minori-upmh-chuv-lausanne"
         ],
         "en": [
           "ase-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-313787",
-          "ase-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-prilly-site-de-cery"
+          "ase-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-prilly-site-de-cery",
+          "ase-in-stsa-hospitalization-unit-for-minors-upmh-chuv-lausanne"
         ],
         "de": [
           "ase-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-prilly-site-de-cery",
           "ase-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-313787"
         ],
         "fr": [
-          "ase-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-prilly-site-de-cery"
+          "ase-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-prilly-site-de-cery",
+          "ase-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-lausanne",
+          "ase-au-sein-du-stsa-unite-d-hospitalisation-pour-mineurs-upmh-chuv-prilly"
         ]
       },
       "firstSeenAt": "2026-12-28T22:54:46.206Z",
@@ -5853,7 +5911,8 @@
       "referenceCode": "14002-IN-230-2026",
       "previousSlugs": [
         "infirmier-ere-s-a-l-unite-d-hospitalisation-psychiatrique-pour-adultes-stsa-chuv-prilly-site-de-cery",
-        "infirmier-ere-s-a-l-unite-d-hospitalisation-psychiatrique-pour-adultes-stsa-chuv-319045"
+        "infirmier-ere-s-a-l-unite-d-hospitalisation-psychiatrique-pour-adultes-stsa-chuv-319045",
+        "infirmier-ere-s-a-l-unite-d-hospitalisation-psychiatrique-pour-adultes-stsa-chuv-prilly"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -5869,7 +5928,8 @@
           "infirmier-ere-s-a-l-unite-d-hospitalisation-psychiatrique-pour-adultes-stsa-chuv-319045"
         ],
         "fr": [
-          "infirmier-ere-s-a-l-unite-d-hospitalisation-psychiatrique-pour-adultes-stsa-chuv-prilly-site-de-cery"
+          "infirmier-ere-s-a-l-unite-d-hospitalisation-psychiatrique-pour-adultes-stsa-chuv-prilly-site-de-cery",
+          "infirmier-ere-s-a-l-unite-d-hospitalisation-psychiatrique-pour-adultes-stsa-chuv-prilly"
         ]
       },
       "firstSeenAt": "2026-12-28T22:55:11.684Z",
@@ -6036,17 +6096,25 @@
       "department": "DP - Dpt de psychiatrie",
       "referenceCode": "14140-RE-230-2026",
       "previousSlugs": [
-        "data-manager-data-steward-en-recherche-clinique-au-supaa-chuv-320207"
+        "data-manager-data-steward-en-recherche-clinique-au-supaa-chuv-320207",
+        "data-manager-data-steward-in-ricerca-clinica-presso-supaa-chuv-lausanne",
+        "data-manager-data-steward-en-recherche-clinique-au-supaa-chuv-lausanne",
+        "data-manager-data-steward-en-recherche-clinique-au-supaa-chuv-prilly"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "data-manager-data-steward-en-recherche-clinique-au-supaa-chuv-320207"
+          "data-manager-data-steward-en-recherche-clinique-au-supaa-chuv-320207",
+          "data-manager-data-steward-in-ricerca-clinica-presso-supaa-chuv-lausanne"
         ],
         "en": [
           "data-manager-data-steward-en-recherche-clinique-au-supaa-chuv-320207"
         ],
         "de": [
           "data-manager-data-steward-en-recherche-clinique-au-supaa-chuv-320207"
+        ],
+        "fr": [
+          "data-manager-data-steward-en-recherche-clinique-au-supaa-chuv-lausanne",
+          "data-manager-data-steward-en-recherche-clinique-au-supaa-chuv-prilly"
         ]
       },
       "firstSeenAt": "2026-12-30T22:36:09.442Z",

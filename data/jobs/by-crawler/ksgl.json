@@ -887,7 +887,9 @@
       "previousSlugs": [
         "leitende-arztin-leitender-arzt-frauenklinik-ksgl-glarus",
         "medico-senior-clinica-senior-femminile-kantonsspital-glarus-ksgl-glarus",
-        "medico-senior-clinica-senior-femminile-kantonsspital-glarus-ksgl-glarus-357bc0b2e7"
+        "medico-senior-clinica-senior-femminile-kantonsspital-glarus-ksgl-glarus-357bc0b2e7",
+        "senior-physician-senior-physician-women-s-clinic-kantonsspital-glarus-ksgl-glarus-4b5ah3",
+        "medecin-principal-medecin-principal-clinique-pour-femmes-kantonsspital-glarus-ksgl-glarus-4b5ah3"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -896,14 +898,16 @@
         ],
         "en": [
           "medico-senior-clinica-senior-femminile-kantonsspital-glarus-ksgl-glarus",
-          "leitende-arztin-leitender-arzt-frauenklinik-ksgl-glarus"
+          "leitende-arztin-leitender-arzt-frauenklinik-ksgl-glarus",
+          "senior-physician-senior-physician-women-s-clinic-kantonsspital-glarus-ksgl-glarus-4b5ah3"
         ],
         "de": [
           "medico-senior-clinica-senior-femminile-kantonsspital-glarus-ksgl-glarus"
         ],
         "fr": [
           "medico-senior-clinica-senior-femminile-kantonsspital-glarus-ksgl-glarus",
-          "leitende-arztin-leitender-arzt-frauenklinik-ksgl-glarus"
+          "leitende-arztin-leitender-arzt-frauenklinik-ksgl-glarus",
+          "medecin-principal-medecin-principal-clinique-pour-femmes-kantonsspital-glarus-ksgl-glarus-4b5ah3"
         ]
       },
       "firstSeenAt": "2026-12-24T09:06:27.816Z",
@@ -1100,12 +1104,12 @@
     },
     {
       "id": "ksgl-2ffcdd0ba3ed",
-      "slug": "medizinische-r-praxisassistent-in-ksgl-glarus",
+      "slug": "assistente-di-studio-medico-kantonsspital-glarus-ksgl-glarus",
       "slugByLocale": {
         "de": "medizinische-r-praxisassistent-in-ksgl-glarus",
-        "it": "medizinische-r-praxisassistent-in-ksgl-glarus",
-        "en": "medizinische-r-praxisassistent-in-ksgl-glarus",
-        "fr": "medizinische-r-praxisassistent-in-ksgl-glarus"
+        "it": "assistente-di-studio-medico-kantonsspital-glarus-ksgl-glarus",
+        "en": "medical-practice-assistant-kantonsspital-glarus-ksgl-glarus",
+        "fr": "assistant-e-medical-e-en-cabinet-kantonsspital-glarus-ksgl-glarus"
       },
       "company": "Kantonsspital Glarus (KSGL)",
       "companyKey": "ksgl",
@@ -1167,7 +1171,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-31T09:11:19.453Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-31T09:10:47.334Z"
+      "firstSeenAt": "2026-12-31T09:10:47.334Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "medizinische-r-praxisassistent-in-ksgl-glarus"
+        ],
+        "en": [
+          "medizinische-r-praxisassistent-in-ksgl-glarus"
+        ],
+        "fr": [
+          "medizinische-r-praxisassistent-in-ksgl-glarus"
+        ]
+      }
     },
     {
       "id": "ksgl-bf4fbb4e721a",
