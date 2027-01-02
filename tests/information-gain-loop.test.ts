@@ -20,6 +20,7 @@ import path from 'node:path';
 import {
   FULL_FAMILY_MAX_URLS,
   classifyCohorts,
+  EXPLAINED_TARGET_GAPS,
   selectFamilyUrls,
 } from '@/scripts/ci/information-gain-live-scan.mjs';
 import { INFORMATION_GAIN_GATE } from '@/scripts/audit-information-gain.mjs';
@@ -153,6 +154,31 @@ describe('classifyCohorts — i tre bucket sono tre loop diversi', () => {
       OPTS,
     );
     expect(opportunities.map((o) => o.label)).toEqual(['it:/bassa/', 'it:/media/', 'it:/alta/']);
+  });
+
+  it('un limite spiegato lascia il posto alla famiglia successiva, ma torna in coda se peggiora', () => {
+    const explainedGaps = new Map([['it:/spiegata/p-', { medianIgs: 11, issue: 1, missing: 'un dato' }]]);
+    const scan = (median: number) =>
+      classifyCohorts([cohort('it:/spiegata/p-~2dbb39', median), cohort('it:/altra/', 20)], { ...OPTS, explainedGaps });
+    const steady = scan(11 - OPTS.tolerance);
+    expect(steady.opportunities.map((o) => o.label)).toEqual(['it:/altra/']);
+    expect(steady.explained).toMatchObject([{ label: 'it:/spiegata/p-~2dbb39', issue: 1, medianIgs: 11 - OPTS.tolerance }]);
+    expect(scan(11 - OPTS.tolerance - 0.1).opportunities.map((o) => o.label)).toEqual(['it:/spiegata/p-~2dbb39', 'it:/altra/']);
+    // Sotto il floor resta una regressione: la spiegazione non copre un guasto.
+    expect(scan(OPTS.floor - 1).regressions.map((r) => r.label)).toEqual(['it:/spiegata/p-~2dbb39']);
+    // La chiave vale solo per la famiglia, non per le sotto-famiglie con altri scenari.
+    expect(
+      classifyCohorts([cohort('it:/spiegata/p-100000-~2dbb39', 11)], { ...OPTS, explainedGaps }).opportunities,
+    ).toHaveLength(1);
+  });
+
+  it('ogni limite spiegato dice la issue e il dato che manca', () => {
+    for (const [stem, gap] of EXPLAINED_TARGET_GAPS) {
+      expect(stem).not.toContain('~');
+      expect(gap.issue).toBeGreaterThan(0);
+      expect(gap.missing.length).toBeGreaterThan(20);
+      expect(gap.medianIgs).toBeGreaterThan(INFORMATION_GAIN_GATE.MEDIAN_IGS_FLOOR_PCT);
+    }
   });
 
   it('una coorte che ha raggiunto il target non produce niente', () => {

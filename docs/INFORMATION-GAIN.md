@@ -531,6 +531,15 @@ senza quella fonte produrrebbe affermazioni non verificate. Il target del 40%
 resta da rimisurare quando sarà disponibile un payload per pagina fondato su
 questi dati; questa nota non dichiara il target raggiunto.
 
+Dal 2 gennaio 2027 la pagina dice anche quali settori ticinesi pagano una cifra
+vicina (#24466, mediane UST 2024): dal vivo la coorte è passata da 8,3% a 11,0%.
+La issue #21481 si chiude quindi con il dato mancante, come prevede il suo
+criterio, e la famiglia entra in `EXPLAINED_TARGET_GAPS`
+(`scripts/ci/information-gain-live-scan.mjs`): lo scan passa alla famiglia
+successiva invece di riaprire ogni giorno la stessa issue. Se la mediana scende
+sotto 9,5% (11 meno la tolleranza) la famiglia torna in coda da sola; floor,
+tolleranza e target non cambiano. Quando il dato arriva, la riga si toglie.
+
 ## Cosa è cambiato con #7594 — la prima famiglia a payload numerico
 
 `build-plugins/shared/peerCohortComparison.ts` dice dove la pagina sta nella
